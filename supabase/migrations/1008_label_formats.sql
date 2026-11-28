@@ -17,6 +17,8 @@
 --     the labels of the items print: name, the gross price of the unit it sells by as the till sells it
 --     (item_unit_price), that unit and its factor to the stock unit, the format in force (its own, else its group's)
 --     and the text that was lost, and the item's codes (GTIN first).
+--   * a no-op `alter function public.system_columns_stamp() cost 100` after the new columns: the stamp rebuilds each row
+--     it stamps, and a session that ran it before the columns existed would stamp them away; this recompiles it.
 --   * the flag stockLabels (default off, under stockManagement): the feature registry rows below, the builtin
 --     association template that writes every flag, and the setup levels that name it.
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
