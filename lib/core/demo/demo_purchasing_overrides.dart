@@ -33,6 +33,8 @@ List<Override> demoPurchasingOverrides(
 }) {
   final DemoSpaces<DemoPurchasing> all = spaces ?? DemoSpaces((_) => purchasing);
   return [
+    // #4512 -- the business's expense categories, kept in memory
+    expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
     supplierRepositoryProvider.overrideWith(
       (ref) => demoPickSpace(ref, all).suppliers,
     ),

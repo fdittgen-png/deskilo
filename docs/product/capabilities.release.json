@@ -1572,6 +1572,12 @@
       "capabilities": []
     },
     {
+      "key": "counterCashReasons",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "counterEmbeddedTerminal",
       "maturity": "beta",
       "lifecycle": "active",
@@ -1701,6 +1707,12 @@
     },
     {
       "key": "eventsTab",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "expenseCategories",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

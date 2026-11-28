@@ -3954,6 +3954,20 @@
   "carnetsTitle": "Bonos",
   "cashHubInOut": "Entradas y salidas por mes",
   "cashHubToPay": "Por pagar",
+  "cashReasonsAdd": "Añadir un motivo",
+  "cashReasonsArchived": "Archivado",
+  "cashReasonsArchivedHelp": "Un motivo archivado ya no se ofrece; los movimientos registrados con él lo conservan.",
+  "cashReasonsArchivedName": "{name} (archivado)",
+  "cashReasonsBuiltinHint": "Nombrado por la aplicación en cada idioma.",
+  "cashReasonsEdit": "Motivo",
+  "cashReasonsName": "Nombre",
+  "cashReasonsNameMissing": "Dé un nombre al motivo.",
+  "cashReasonsNameTooLong": "Un nombre tiene como máximo {max} caracteres.",
+  "cashReasonsProcessMissing": "Elija al menos un uso.",
+  "cashReasonsProcesses": "Se usa para",
+  "cashReasonsSaved": "Motivo guardado.",
+  "cashReasonsSubtitle": "Los motivos que una persona da para el efectivo que entra o sale de un cajón y para un recuento que difiere.",
+  "cashReasonsTitle": "Motivos de efectivo",
   "chBareLetting": "Solo alquilamos locales desnudos",
   "@chBareLetting": {
     "description": "#2360: chBareLetting"
@@ -6930,9 +6944,85 @@
   "eventsEmpty": "Aún no hay eventos.",
   "eventsFilterAll": "Todos",
   "eventsPendingHeader": "Esperando su confirmación",
+  "expenseCategoriesEmpty": "Todavía no hay ninguna categoría.",
+  "@expenseCategoriesEmpty": {
+    "description": "#4512 expense categories: expenseCategoriesEmpty"
+  },
+  "expenseCategoriesSubtitle": "Las categorías bajo las que se registra un gasto o un justificante",
+  "@expenseCategoriesSubtitle": {
+    "description": "#4512 expense categories: expenseCategoriesSubtitle"
+  },
+  "expenseCategoriesTitle": "Categorías de gastos",
+  "@expenseCategoriesTitle": {
+    "description": "#4512 expense categories: expenseCategoriesTitle"
+  },
+  "expenseCategoryAdd": "Nueva categoría",
+  "@expenseCategoryAdd": {
+    "description": "#4512 expense categories: expenseCategoryAdd"
+  },
+  "expenseCategoryBuiltInMark": "Integrada",
+  "@expenseCategoryBuiltInMark": {
+    "description": "#4512 expense categories: expenseCategoryBuiltInMark"
+  },
   "expenseCategoryCoffee": "Café y cocina",
+  "expenseCategoryEditTitle": "Editar la categoría",
+  "@expenseCategoryEditTitle": {
+    "description": "#4512 expense categories: expenseCategoryEditTitle"
+  },
   "expenseCategoryEquipment": "Equipamiento",
+  "expenseCategoryMoveDown": "Bajar",
+  "@expenseCategoryMoveDown": {
+    "description": "#4512 expense categories: expenseCategoryMoveDown"
+  },
+  "expenseCategoryMoveUp": "Subir",
+  "@expenseCategoryMoveUp": {
+    "description": "#4512 expense categories: expenseCategoryMoveUp"
+  },
+  "expenseCategoryName": "Nombre",
+  "@expenseCategoryName": {
+    "description": "#4512 expense categories: expenseCategoryName"
+  },
+  "expenseCategoryNameHint": "Cómo se lee la categoría en un gasto, por ejemplo Limpieza",
+  "@expenseCategoryNameHint": {
+    "description": "#4512 expense categories: expenseCategoryNameHint"
+  },
+  "expenseCategoryNameRequired": "Dé un nombre a la categoría.",
+  "@expenseCategoryNameRequired": {
+    "description": "#4512 expense categories: expenseCategoryNameRequired"
+  },
+  "expenseCategoryNameTaken": "Otra categoría activa ya tiene este nombre.",
+  "@expenseCategoryNameTaken": {
+    "description": "#4512 expense categories: expenseCategoryNameTaken"
+  },
+  "expenseCategoryNewTitle": "Nueva categoría de gastos",
+  "@expenseCategoryNewTitle": {
+    "description": "#4512 expense categories: expenseCategoryNewTitle"
+  },
   "expenseCategoryOther": "Otro",
+  "expenseCategoryRestore": "Recuperar",
+  "@expenseCategoryRestore": {
+    "description": "#4512 expense categories: expenseCategoryRestore"
+  },
+  "expenseCategoryRetire": "Retirar",
+  "@expenseCategoryRetire": {
+    "description": "#4512 expense categories: expenseCategoryRetire"
+  },
+  "expenseCategoryRetiredMark": "Retirada",
+  "@expenseCategoryRetiredMark": {
+    "description": "#4512 expense categories: expenseCategoryRetiredMark"
+  },
+  "expenseCategoryRetiredSection": "Categorías retiradas",
+  "@expenseCategoryRetiredSection": {
+    "description": "#4512 expense categories: expenseCategoryRetiredSection"
+  },
+  "expenseCategorySaveFailed": "La categoría no se guardó. Inténtelo de nuevo.",
+  "@expenseCategorySaveFailed": {
+    "description": "#4512 expense categories: expenseCategorySaveFailed"
+  },
+  "expenseCategoryScheduled": "Gastos programados",
+  "@expenseCategoryScheduled": {
+    "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
+  },
   "expenseCategorySupplies": "Material",
   "expenseInvalidAmount": "Introduzca un importe mayor que cero.",
   "expenseInvalidDeductible": "Introduzca una parte entre 0 y 100.",
@@ -7399,6 +7489,8 @@
   "@featureConfigurationTransferDesc": {
     "description": "#916 configuration transfer: featureConfigurationTransferDesc"
   },
+  "featureCounterCashReasonsDesc": "Nombrar los motivos del efectivo que entra en un cajón de caja o sale de él, y de un recuento que difiere, junto a los previstos. Desactivado: la caja ofrece los motivos tal como están.",
+  "featureCounterCashReasonsTitle": "Motivos de efectivo",
   "featureCounterEmbeddedTerminalDesc": "Conectar un terminal de caja, la pequeña pantalla del mostrador que cobra, a esta empresa: Ajustes › Dispositivos lee su código QR o su código escrito y muestra qué terminal es. Desactivado: sin página de dispositivos.",
   "featureCounterEmbeddedTerminalTitle": "Terminales de caja",
   "featureCounterOfflineCashDesc": "Si se pierde la conexión, la caja sigue vendiendo en efectivo, guarda cada venta en el dispositivo y envía las ventas en orden cuando vuelve la conexión. Los demás medios de pago esperan la conexión.",
@@ -7529,6 +7621,14 @@
   },
   "featureEventsTab": "Pestaña Eventos",
   "featureEventsTabDesc": "Actividad y confirmaciones pendientes.",
+  "featureExpenseCategoriesDesc": "El negocio lleva su propia lista de las categorías bajo las que se registra un gasto: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un gasto conserva la categoría bajo la que se registró.",
+  "@featureExpenseCategoriesDesc": {
+    "description": "#4512 expense categories: featureExpenseCategoriesDesc"
+  },
+  "featureExpenseCategoriesTitle": "Categorías de gastos",
+  "@featureExpenseCategoriesTitle": {
+    "description": "#4512 expense categories: featureExpenseCategoriesTitle"
+  },
   "featureExpenseRepartitionDesc": "Un gasto común (limpieza, mejora de internet, una silla rota) repartido entre los socios — partes iguales, prorrata de la suscripción, prorrata del uso o una clave por socio — con cada parte previsualizada antes de contabilizarse. Las partes se convierten en líneas de la próxima factura de uso; una reversión genera notas de crédito. Pasa por las reglas de validación. Desactivado: sin reparto.",
   "featureExpenseRepartitionTitle": "Gastos compartidos",
   "featureExpenseRepartitionWizard": "Asistente de reparto",
@@ -12999,6 +13099,10 @@
   },
   "masterDataCount": "{count, plural, =0{Ningún registro} one{{count} registro} other{{count} registros}}",
   "masterDataCustomersDesc": "A quién factura",
+  "masterDataExpenseCategoriesDesc": "Las categorías bajo las que se registra un gasto o un justificante: su propia lista, con sus propias palabras.",
+  "@masterDataExpenseCategoriesDesc": {
+    "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
   "masterDataGroupCatalogue": "Catálogo",
   "masterDataGroupMeasures": "Medidas e impuestos",
   "masterDataGroupPartners": "Socios comerciales",
@@ -17070,6 +17174,10 @@
   "refusalCounterTenders": "Los cobros no saldan exactamente esta venta, o uno de ellos no se acepta aquí.",
   "refusalCounterTill": "La caja no está lista para esto: ábrala primero, o ya está abierta o cerrada.",
   "refusalCounterUnsupported": "Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.",
+  "refusalExpenseCategory": "Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
+  "@refusalExpenseCategory": {
+    "description": "#4512 expense categories: refusalExpenseCategory"
+  },
   "refusalExpenseVat": "No se acepta el IVA de este gasto: elija un tipo de IVA de este negocio e indique el IVA repercutido por un proveedor en el extranjero solo como el tipo y el importe de su documento.",
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
@@ -19563,7 +19671,6 @@
     "description": "#2487 settings: Setting hint."
   },
   "settingHintCounterBlindCount": "Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.",
-  "settingHintCounterCashReasons": "Los motivos que una persona puede dar para el dinero que entra o sale del cajón, separados por comas (por ejemplo cambio, gasto, otro).",
   "settingHintCounterCountByDenomination": "El fondo y el cajón contado se dan por denominaciones (cuántos de cada billete y moneda) en lugar de un total. Las cuentas deben sumar el importe.",
   "settingHintCounterCustomerlessSales": "Permitidas: se puede vender sin nombrar un cliente. Rechazadas: cada venta nombra uno. Una venta sin cliente nunca crea una cuenta, un miembro ni una suscripción.",
   "settingHintCounterDocumentChannel": "Compartido (mensaje o correo), impreso o ambos. El ticket es el mismo documento inmutable en todos los casos.",
@@ -19829,7 +19936,6 @@
     "description": "#2487 settings: Setting label."
   },
   "settingLabelCounterBlindCount": "Contar el cajón a ciegas",
-  "settingLabelCounterCashReasons": "Motivos de entradas y salidas de efectivo",
   "settingLabelCounterCountByDenomination": "Contar por denominaciones",
   "settingLabelCounterCustomerlessSales": "Ventas sin cliente nombrado",
   "settingLabelCounterDocumentChannel": "Cómo sale el ticket del mostrador",
@@ -24410,6 +24516,11 @@
   "tillCashExact": "Importe exacto",
   "tillCashGiven": "Efectivo entregado",
   "tillCashInvalid": "Introduzca el importe entregado como número.",
+  "tillCashReasonChange": "Cambio",
+  "tillCashReasonCountDifference": "Diferencia de recuento",
+  "tillCashReasonCountingError": "Error de recuento",
+  "tillCashReasonExpense": "Gasto",
+  "tillCashReasonOther": "Otro",
   "tillCashShort": "El efectivo entregado es inferior al total.",
   "tillCategoryAll": "Todos",
   "@tillCategoryAll": {
