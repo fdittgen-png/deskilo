@@ -9,7 +9,8 @@
 --   * counter_board_receipt_finalize_v1   the finalization of a draft of that till
 -- A receipt of another till is answered as an unknown one (DKL04, "this receipt is not an open draft"): the board
 -- learns nothing of another till's receipts. A receipt's till is its till session's (0907); a board always sells with
--- till sessions on, which till boards require. Each then calls the till's own function unchanged, as the cashier.
+-- till sessions on, which till boards require. Each first checks that the caller may sell where till boards are on, then
+-- calls the till's own function unchanged, as the cashier.
 -- audience: all row readers (no read changes; the board's two commands are scoped to the lease's till)
 
 -- Refuses [p_receipt_id] unless it is a receipt of [p_workspace_id] in a session of [p_till_id].
@@ -30,6 +31,8 @@ create or replace function public.counter_board_receipt_draft_v1(
   p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision int, p_lines jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $fn$
 begin
+  perform public.command_actor(p_workspace_id, 'issueInvoices', 'counterEmbeddedTerminal',
+    'only who sells in this business sells on its till boards', 'till boards are off in this business');
   if p_till_id is null then
     perform public.refuse('DKL02', '{"reason": "till"}'::jsonb, 'a board sells on the till of its lease');
   end if;
@@ -47,6 +50,8 @@ create or replace function public.counter_board_receipt_finalize_v1(
   p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision int, p_tenders jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $fn$
 begin
+  perform public.command_actor(p_workspace_id, 'issueInvoices', 'counterEmbeddedTerminal',
+    'only who sells in this business sells on its till boards', 'till boards are off in this business');
   perform public.counter_board_receipt_of_till(p_workspace_id, p_till_id, p_receipt_id);
   return public.counter_receipt_finalize_v1(p_workspace_id, p_request_id, p_receipt_id, p_expected_revision, p_tenders);
 end;
