@@ -417,7 +417,7 @@ enum WorkspaceFeature {
   stockManagement,
   /// #4004 — the organisation of a customer's businesses.
   organisation,
-  expenseCategories, supplierContacts, // #4512, #4518
+  expenseCategories,
   /// #4165 — a standalone customer invoice, with no member-month behind it.
   standaloneInvoicing,
   /// #4164 — billing customers: who the business invoices, account or not.
@@ -449,7 +449,8 @@ enum WorkspaceFeature {
   counterTillLayout,
   counterReceiptPrinter,
   counterEmbeddedTerminal,
-  counterCashReasons;
+  counterCashReasons,
+  supplierContacts; // #4518
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

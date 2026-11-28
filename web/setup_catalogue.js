@@ -644,10 +644,6 @@ window.SETUP_REGISTRY={
    false
   ],
   [
-   "supplierContacts",
-   false
-  ],
-  [
    "standaloneInvoicing",
    false
   ],
@@ -745,7 +741,11 @@ window.SETUP_REGISTRY={
   ],
   [
    "counterCashReasons",
-   true
+   false
+  ],
+  [
+   "supplierContacts",
+   false
   ]
  ],
  "requires": {
@@ -855,7 +855,6 @@ window.SETUP_REGISTRY={
   "invoiceEmail": "invoicing",
   "kioskEnrolment": "kioskMode",
   "stockManagement": "services",
-  "supplierContacts": "supplyExpenses",
   "standaloneInvoicing": "invoicing",
   "billingCustomers": "invoicing",
   "customerQuotes": "invoicing",
@@ -878,7 +877,9 @@ window.SETUP_REGISTRY={
   "counterOfflineCash": "counterTillSessions",
   "counterTillLayout": "counterTillSessions",
   "counterReceiptPrinter": "counterTillSessions",
-  "counterEmbeddedTerminal": "counterTillSessions"
+  "counterEmbeddedTerminal": "counterTillSessions",
+  "counterCashReasons": "counterTillSessions",
+  "supplierContacts": "supplyExpenses"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2120,6 +2121,7 @@ window.SETUP_LEVELS={
       "expenseRepartitionWizard",
       "scheduledExpenses",
       "expenseRepartition",
+      "expenseCategories",
       "supplierContacts"
      ],
      "needs": {
