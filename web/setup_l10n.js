@@ -1679,6 +1679,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Cash reasons",
     "Name the reasons of cash put into or taken out of a till drawer, and of a count that differs, beside the built-in ones. Off: the till offers the reasons as they are."
+   ],
+   "stockLabels": [
+    "Shelf labels and price tags",
+    "Print shelf labels on an A4 sheet and price tags on the till's printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept."
    ]
   },
   "process": {
@@ -3777,6 +3781,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motifs d'espèces",
     "Nommer les motifs des espèces versées dans un tiroir de caisse ou retirées, et d'un comptage qui diffère, à côté des motifs prévus. Désactivé : la caisse propose les motifs tels quels."
+   ],
+   "stockLabels": [
+    "Étiquettes de rayon et étiquettes de prix",
+    "Imprimer depuis les articles des étiquettes de rayon sur une feuille A4 et des étiquettes de prix sur l'imprimante de la caisse, dans le format d'étiquette que nomme l'article ou son groupe. Désactivé : aucun format n'est choisi et rien n'est imprimé ; un format déjà défini est conservé."
    ]
   },
   "process": {
@@ -5875,6 +5883,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Bargeldgründe",
     "Die Gründe für Bargeld, das in eine Kassenschublade eingezahlt oder entnommen wird, und für eine abweichende Zählung benennen, neben den vorgegebenen. Aus: Die Kasse bietet die Gründe an, wie sie sind."
+   ],
+   "stockLabels": [
+    "Regaletiketten und Preisschilder",
+    "Aus den Artikeln Regaletiketten auf einem A4-Bogen und Preisschilder auf dem Drucker der Kasse drucken, im Etikettenformat, das der Artikel oder seine Gruppe nennt. Aus: Es wird kein Format gewählt und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten."
    ]
   },
   "process": {
@@ -7973,6 +7985,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motivos de efectivo",
     "Nombrar los motivos del efectivo que entra en un cajón de caja o sale de él, y de un recuento que difiere, junto a los previstos. Desactivado: la caja ofrece los motivos tal como están."
+   ],
+   "stockLabels": [
+    "Etiquetas de estante y de precio",
+    "Imprimir desde los artículos etiquetas de estante en una hoja A4 y etiquetas de precio en la impresora de la caja, en el formato de etiqueta que indica el artículo o su grupo. Desactivado: no se elige ningún formato y no se imprime nada; un formato ya definido se conserva."
    ]
   },
   "process": {
@@ -10071,6 +10087,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motivi di contante",
     "Indicare i motivi del contante versato in un cassetto di cassa o prelevato, e di un conteggio che differisce, accanto a quelli previsti. Disattivato: la cassa propone i motivi così come sono."
+   ],
+   "stockLabels": [
+    "Etichette da scaffale e cartellini prezzo",
+    "Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato."
    ]
   },
   "process": {

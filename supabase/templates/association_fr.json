@@ -217,6 +217,7 @@
         "stockExpiryReport": false,
         "stockHandlingUnits": false,
         "stockItemGroups": false,
+        "stockLabels": false,
         "stockLots": false,
         "stockManagement": false,
         "stockReceiving": false,
