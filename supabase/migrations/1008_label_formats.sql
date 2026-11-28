@@ -18,6 +18,9 @@
 --     (item_unit_price), that unit and its factor to the stock unit, the format in force (its own, else its group's)
 --     and the text that was lost, and the item's codes (GTIN first).
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
+insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values
+('stockLabels', 'stockManagement', false, false, null)
+on conflict (feature_key) do update set parent = excluded.parent, default_on = excluded.default_on, core = excluded.core, countries = excluded.countries;
 -- END FEATURE REGISTRY ROWS
 
 -- audience: all row readers (the formats a business may print are the same for every business)
@@ -47,6 +50,30 @@ create policy personal_native_session on public.label_formats as restrictive for
 alter table public.services add column label_template_lost text check (char_length(label_template_lost) <= 60);
 -- audience: all row readers (what a group's label format was before the upgrade, as readable as the format itself)
 alter table public.item_groups add column label_template_lost text check (char_length(label_template_lost) <= 60);
+-- The system columns' stamp rebuilds each row it stamps (jsonb_populate_record(new, ...)); a session that ran it before
+-- these columns existed keeps its compiled form and would stamp them away. Touching its catalogue row (its cost stays
+-- the default 100) recompiles it, so the upgrade below keeps what it writes in any session.
+alter function public.system_columns_stamp() cost 100;
+
+-- ── only a format the server knows; choosing one clears what was lost ──
+create or replace function public.label_format_guard()
+returns trigger language plpgsql security definer set search_path = '' as $fn$
+begin
+  if new.label_template is not null then
+    if not exists (select 1 from public.label_formats f where f.key = new.label_template) then
+      perform public.refuse('DKL02', jsonb_build_object('reason', 'label_format', 'format', left(new.label_template, 60)),
+        'no such label format');
+    end if;
+    new.label_template_lost := null;
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.label_format_guard() from public, anon, authenticated;
+create trigger label_format_guard before insert or update of label_template on public.services
+  for each row execute function public.label_format_guard();
+create trigger label_format_guard before insert or update of label_template on public.item_groups
+  for each row execute function public.label_format_guard();
 
 -- ── the upgrade: a matching id is kept, any other text is cleared and named ──
 do $upgrade$
@@ -81,26 +108,6 @@ begin
   raise notice '1008: % label format(s) to choose again', v_lost;
 end
 $upgrade$;
-
--- ── only a format the server knows; choosing one clears what was lost ──
-create or replace function public.label_format_guard()
-returns trigger language plpgsql security definer set search_path = '' as $fn$
-begin
-  if new.label_template is not null then
-    if not exists (select 1 from public.label_formats f where f.key = new.label_template) then
-      perform public.refuse('DKL02', jsonb_build_object('reason', 'label_format', 'format', left(new.label_template, 60)),
-        'no such label format');
-    end if;
-    new.label_template_lost := null;
-  end if;
-  return new;
-end;
-$fn$;
-revoke execute on function public.label_format_guard() from public, anon, authenticated;
-create trigger label_format_guard before insert or update of label_template on public.services
-  for each row execute function public.label_format_guard();
-create trigger label_format_guard before insert or update of label_template on public.item_groups
-  for each row execute function public.label_format_guard();
 
 -- ── what the labels of some items print ──
 create or replace function public.stock_label_items_v1(p_workspace_id uuid, p_item_ids uuid[])
