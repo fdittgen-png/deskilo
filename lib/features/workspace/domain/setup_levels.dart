@@ -284,6 +284,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.stockCycleCounts,
         // #4361
         WorkspaceFeature.stockItemGroups,
+        // #4523 — shelf labels and price tags.
+        WorkspaceFeature.stockLabels,
         // #4362 — RFID tags.
         WorkspaceFeature.stockTags,
         // #4359 — scanning.

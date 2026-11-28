@@ -449,7 +449,8 @@ enum WorkspaceFeature {
   counterTillLayout,
   counterReceiptPrinter,
   counterEmbeddedTerminal,
-  counterCashReasons;
+  counterCashReasons,
+  stockLabels;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

@@ -219,4 +219,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 999,
   ),
+  // #4523 — shelf labels and price tags printed from the items, in a governed label format an item or its group names.
+  // Under the goods ledger, off until a business asks for it. Off: no format picker and no printing; a format already
+  // stored is kept.
+  WorkspaceFeature.stockLabels: FeatureManifestEntry(
+    feature: WorkspaceFeature.stockLabels,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.stockManagement,
+    defaultOn: false,
+    since: 1008,
+  ),
 };

@@ -16,6 +16,7 @@ import '../data/supabase_stock_config_commands.dart';
 import '../data/supabase_stock_cycle_counts.dart';
 import '../data/supabase_stock_expiry.dart';
 import '../data/supabase_stock_handling_units.dart';
+import '../data/supabase_stock_labels.dart';
 import '../data/supabase_stock_operations.dart';
 import '../data/supabase_stock_queries.dart';
 import '../data/supabase_stock_receiving_commands.dart';
@@ -29,6 +30,7 @@ import '../data/supabase_stock_track_find.dart';
 import '../data/supabase_stock_where_is.dart';
 import '../domain/handling_units.dart';
 import '../domain/item_groups.dart';
+import '../domain/item_labels.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -182,6 +184,9 @@ final itemGroupsProvider = Provider<ItemGroups>(
 /// The item groups when the business has them on, else null: what an item's editor reads to mark an own value.
 ItemGroups? itemGroupsIfOn(WidgetRef ref) =>
     ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups) ? ref.read(itemGroupsProvider) : null;
+
+/// #4523 -- what the labels of the items print (the Demo answers from its own items).
+final stockLabelsProvider = Provider<StockLabels>((ref) => SupabaseStockLabels(ref.watch(selectedWorkspaceClientProvider)));
 
 /// #4361 -- the groups of [workspaceId], for the screens.
 final itemGroupListProvider = FutureProvider.autoDispose.family<List<ItemGroup>, String>(

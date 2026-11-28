@@ -161,6 +161,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.stockManagement,
       // #4361
       WorkspaceFeature.stockItemGroups,
+      // #4523
+      WorkspaceFeature.stockLabels,
       // #4442
       WorkspaceFeature.unitsOfMeasure,
       // #4435
