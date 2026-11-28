@@ -253,6 +253,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.expenseRepartition,
         WorkspaceFeature.expenseRepartitionWizard,
         WorkspaceFeature.scheduledExpenses,
+        WorkspaceFeature.expenseCategories,
       },
     ),
     SetupLevel(
@@ -301,7 +302,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.counterOfflineCash,
         // #4442
         WorkspaceFeature.unitsOfMeasure,
-        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, // #4448, #4368, #4466
+        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, // #4448, #4368, #4466, #4514
       },
     ),
   ],
@@ -429,8 +430,7 @@ const Map<SetupPreset, SetupLevelVector> setupPresets = {
   },
 };
 
-/// The rank of [level] within [process]; -1 when it is not one of its
-/// levels.
+/// The rank of [level] within [process]; -1 when it is not one of its levels.
 @visibleForTesting
 int setupLevelRank(SetupProcess process, String level) =>
     setupLevels[process]!.indexWhere((l) => l.id == level);
