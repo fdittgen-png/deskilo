@@ -36,6 +36,7 @@ import '../../../core/ui/kit/records_table_model.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_walk.dart';
@@ -45,6 +46,7 @@ import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
+import 'print_labels_sheet.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_add.dart';
 import 'stock_item_card.dart';
@@ -318,6 +320,19 @@ class _ItemsState extends ConsumerState<_Items> {
       child: Text(l10n.stockItemsIntro, style: Theme.of(context).textTheme.bodyMedium),
     );
     final add = mayAdd ? () => unawaited(_add()) : null;
+    // #4523 -- the labels of the items shown, the selected one ticked
+    final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels)
+        ? () => unawaited(
+            showPrintLabels(
+              context,
+              workspaceId: widget.workspaceId,
+              items: [
+                for (final r in {for (final r in shown) r.itemId: r}.values) (id: r.itemId, name: r.itemName),
+              ],
+              selected: {?selected?.itemId},
+            ),
+          )
+        : null;
     if (!widget.desk) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -334,6 +349,15 @@ class _ItemsState extends ConsumerState<_Items> {
                     icon: const Icon(Icons.add),
                     label: Text(l10n.stockItemAddButton),
                     onPressed: add,
+                  ),
+                  const FormGap.small(),
+                ],
+                if (print != null) ...[
+                  OutlinedButton.icon(
+                    key: const ValueKey('stock-items-print-labels'),
+                    icon: const Icon(Icons.local_offer_outlined),
+                    label: Text(l10n.printLabelsAction),
+                    onPressed: print,
                   ),
                   const FormGap.small(),
                 ],
@@ -358,6 +382,7 @@ class _ItemsState extends ConsumerState<_Items> {
             onOpen: () => _open(selected!),
             onClear: _clear,
             onAdd: add,
+            onPrintLabels: print,
           ),
         ),
         const FormGap.small(),

@@ -34,7 +34,9 @@ class DemoStockConfigCommands implements StockConfigCommands {
     ),
     'demo-item-milk': const StockItemConfig(
       itemId: 'demo-item-milk', revision: 1, stockable: true, purchasable: true, sellable: true,
-      inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+      inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null, units: [],
+      // #4523 -- its GTIN: its labels carry it as EAN-13
+      codes: [StockCodeDraft(code: '4006381333931', kind: 'gtin')],
     ),
     // #4487 -- the bottle deposit of the syrup: kept in stock, untracked, so a bottle brought back is counted again
     'demo-item-bottle': const StockItemConfig(

@@ -8142,6 +8142,8 @@
   },
   "featureStockItemGroupsDesc": "Raggruppi gli articoli per condividerne le impostazioni: tracciabilità, scadenza, modalità etichetta, unità, IVA, cassa e altro. Un articolo eredita il valore del suo gruppo salvo che mantenga il proprio; una modifica al gruppo mostra quanti articoli raggiunge prima di essere salvata.",
   "featureStockItemGroupsTitle": "Gruppi di articoli",
+  "featureStockLabelsDesc": "Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato.",
+  "featureStockLabelsTitle": "Etichette da scaffale e cartellini prezzo",
   "featureStockLotsDesc": "Seguire le merci per lotto o per data di scadenza, con una durata di conservazione. Disattivato: nessun articolo è seguito per lotto e ciò che è stato registrato resta invariato.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -15609,6 +15611,31 @@
       }
     }
   },
+  "printLabelsAction": "Stampare etichette",
+  "printLabelsAllShown": "Tutti quelli mostrati",
+  "printLabelsChooseAgain": "Formato da scegliere di nuovo (era «{text}»)",
+  "printLabelsCopies": "{count, plural, one{1 copia} other{{count} copie}}",
+  "printLabelsCopyLess": "Una copia in meno",
+  "printLabelsCopyMore": "Una copia in più",
+  "printLabelsFailed": "Non è stato possibile stampare le etichette.",
+  "printLabelsFormatOfPrint": "Formato di questa stampa",
+  "printLabelsFormatShelf2x7": "Etichette da scaffale, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Etichette da scaffale, A4, 3 × 8",
+  "printLabelsFormatTag58": "Cartellino prezzo, rotolo da 58 mm",
+  "printLabelsFormatTag80": "Cartellino prezzo, rotolo da 80 mm",
+  "printLabelsItemFormat": "Formato di etichetta di questo articolo",
+  "printLabelsItems": "Articoli da stampare",
+  "printLabelsMediumRoll": "la stampante della cassa",
+  "printLabelsMediumSheet": "un foglio A4 (PDF)",
+  "printLabelsNoPrinter": "Su questo dispositivo non è impostata alcuna stampante di cassa: i cartellini prezzo non sono proposti.",
+  "printLabelsNothing": "Scelga gli articoli da stampare.",
+  "printLabelsOtherFormats": "{count, plural, one{1 di questi articoli ha un altro formato proprio: questa stampa usa quello scelto qui.} other{{count} di questi articoli hanno un altro formato proprio: questa stampa usa quello scelto qui.}}",
+  "printLabelsPages": "{count, plural, one{1 pagina} other{{count} pagine}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPreview": "Anteprima",
+  "printLabelsPrint": "Stampare",
+  "printLabelsReadFailed": "Non è stato possibile leggere le etichette di questi articoli.",
+  "printLabelsTagsSent": "{count, plural, one{1 cartellino prezzo inviato alla stampante.} other{{count} cartellini prezzo inviati alla stampante.}}",
   "privacyAdminActionFailed": "Il server ha rifiutato: {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {

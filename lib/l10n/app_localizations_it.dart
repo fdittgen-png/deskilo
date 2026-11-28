@@ -13447,6 +13447,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureStockItemGroupsTitle => 'Gruppi di articoli';
 
   @override
+  String get featureStockLabelsDesc =>
+      'Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall\'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato.';
+
+  @override
+  String get featureStockLabelsTitle =>
+      'Etichette da scaffale e cartellini prezzo';
+
+  @override
   String get featureStockLotsDesc =>
       'Seguire le merci per lotto o per data di scadenza, con una durata di conservazione. Disattivato: nessun articolo è seguito per lotto e ciò che è stato registrato resta invariato.';
 
@@ -27537,6 +27545,121 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String priceVatIncluded(String rate) {
     return 'IVA $rate incl.';
+  }
+
+  @override
+  String get printLabelsAction => 'Stampare etichette';
+
+  @override
+  String get printLabelsAllShown => 'Tutti quelli mostrati';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Formato da scegliere di nuovo (era «$text»)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copie',
+      one: '1 copia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'Una copia in meno';
+
+  @override
+  String get printLabelsCopyMore => 'Una copia in più';
+
+  @override
+  String get printLabelsFailed =>
+      'Non è stato possibile stampare le etichette.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Formato di questa stampa';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Etichette da scaffale, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Etichette da scaffale, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Cartellino prezzo, rotolo da 58 mm';
+
+  @override
+  String get printLabelsFormatTag80 => 'Cartellino prezzo, rotolo da 80 mm';
+
+  @override
+  String get printLabelsItemFormat => 'Formato di etichetta di questo articolo';
+
+  @override
+  String get printLabelsItems => 'Articoli da stampare';
+
+  @override
+  String get printLabelsMediumRoll => 'la stampante della cassa';
+
+  @override
+  String get printLabelsMediumSheet => 'un foglio A4 (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'Su questo dispositivo non è impostata alcuna stampante di cassa: i cartellini prezzo non sono proposti.';
+
+  @override
+  String get printLabelsNothing => 'Scelga gli articoli da stampare.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count di questi articoli hanno un altro formato proprio: questa stampa usa quello scelto qui.',
+      one: '1 di questi articoli ha un altro formato proprio: questa stampa usa quello scelto qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagine',
+      one: '1 pagina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPreview => 'Anteprima';
+
+  @override
+  String get printLabelsPrint => 'Stampare';
+
+  @override
+  String get printLabelsReadFailed =>
+      'Non è stato possibile leggere le etichette di questi articoli.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cartellini prezzo inviati alla stampante.',
+      one: '1 cartellino prezzo inviato alla stampante.',
+    );
+    return '$_temp0';
   }
 
   @override

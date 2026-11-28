@@ -8142,6 +8142,8 @@
   },
   "featureStockItemGroupsDesc": "Regroupez les articles pour partager leurs réglages : suivi, durée de conservation, mode d'étiquette, unités, TVA, caisse et plus. Un article hérite de la valeur de son groupe sauf s'il garde la sienne ; un changement de groupe montre combien d'articles il touche avant d'être enregistré.",
   "featureStockItemGroupsTitle": "Groupes d'articles",
+  "featureStockLabelsDesc": "Imprimer depuis les articles des étiquettes de rayon sur une feuille A4 et des étiquettes de prix sur l'imprimante de la caisse, dans le format d'étiquette que nomme l'article ou son groupe. Désactivé : aucun format n'est choisi et rien n'est imprimé ; un format déjà défini est conservé.",
+  "featureStockLabelsTitle": "Étiquettes de rayon et étiquettes de prix",
   "featureStockLotsDesc": "Suivre les marchandises par lot ou par date de péremption, avec une durée de conservation. Désactivé : aucun article n’est suivi par lot, et ce qui a été enregistré est conservé tel quel.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -15609,6 +15611,31 @@
       }
     }
   },
+  "printLabelsAction": "Imprimer des étiquettes",
+  "printLabelsAllShown": "Tous ceux affichés",
+  "printLabelsChooseAgain": "Format à choisir à nouveau (c'était « {text} »)",
+  "printLabelsCopies": "{count, plural, one{1 exemplaire} other{{count} exemplaires}}",
+  "printLabelsCopyLess": "Un exemplaire de moins",
+  "printLabelsCopyMore": "Un exemplaire de plus",
+  "printLabelsFailed": "Les étiquettes n'ont pas pu être imprimées.",
+  "printLabelsFormatOfPrint": "Format de cette impression",
+  "printLabelsFormatShelf2x7": "Étiquettes de rayon, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Étiquettes de rayon, A4, 3 × 8",
+  "printLabelsFormatTag58": "Étiquette de prix, rouleau de 58 mm",
+  "printLabelsFormatTag80": "Étiquette de prix, rouleau de 80 mm",
+  "printLabelsItemFormat": "Format d'étiquette de cet article",
+  "printLabelsItems": "Articles à imprimer",
+  "printLabelsMediumRoll": "l'imprimante de la caisse",
+  "printLabelsMediumSheet": "une feuille A4 (PDF)",
+  "printLabelsNoPrinter": "Aucune imprimante de caisse n'est définie sur cet appareil : les étiquettes de prix ne sont pas proposées.",
+  "printLabelsNothing": "Choisissez les articles à imprimer.",
+  "printLabelsOtherFormats": "{count, plural, one{1 de ces articles a un autre format qui lui est propre : cette impression utilise celui choisi ici.} other{{count} de ces articles ont un autre format qui leur est propre : cette impression utilise celui choisi ici.}}",
+  "printLabelsPages": "{count, plural, one{1 page} other{{count} pages}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPreview": "Aperçu",
+  "printLabelsPrint": "Imprimer",
+  "printLabelsReadFailed": "Les étiquettes de ces articles n'ont pas pu être lues.",
+  "printLabelsTagsSent": "{count, plural, one{1 étiquette de prix envoyée à l'imprimante.} other{{count} étiquettes de prix envoyées à l'imprimante.}}",
   "privacyAdminActionFailed": "Le serveur a refusé : {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {

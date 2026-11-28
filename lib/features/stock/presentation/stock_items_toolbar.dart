@@ -148,6 +148,7 @@ class StockItemsToolbar extends StatelessWidget {
     required this.onOpen,
     required this.onClear,
     this.onAdd,
+    this.onPrintLabels,
   });
 
   final Widget filters;
@@ -161,6 +162,9 @@ class StockItemsToolbar extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback? onAdd;
 
+  /// #4523 -- Print labels of the items shown (the selected one ticked); null where labels are off.
+  final VoidCallback? onPrintLabels;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -171,6 +175,14 @@ class StockItemsToolbar extends StatelessWidget {
       l10n.stockItemsTitle,
       anchor: HelpAnchor.moneyStockActions,
     );
+    final print = onPrintLabels == null
+        ? null
+        : OutlinedButton.icon(
+            key: const ValueKey('stock-items-print-labels'),
+            icon: const Icon(Icons.local_offer_outlined),
+            label: Text(l10n.printLabelsAction),
+            onPressed: onPrintLabels,
+          );
     final Widget acting = name == null
         ? Wrap(
             key: const ValueKey('stock-items-idle'),
@@ -193,6 +205,7 @@ class StockItemsToolbar extends StatelessWidget {
                   label: Text(l10n.stockItemAddButton),
                   onPressed: add,
                 ),
+              ?print,
               help,
             ],
           )
@@ -243,6 +256,7 @@ class StockItemsToolbar extends StatelessWidget {
                     label: Text(l10n.financesOpenDocument),
                     onPressed: onOpen,
                   ),
+                  ?print,
                   IconButton(
                     key: const ValueKey('stock-items-clear-selection'),
                     tooltip: l10n.recordsClearSelection,

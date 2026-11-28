@@ -17654,6 +17654,14 @@
   "@featureStockItemGroupsTitle": {
     "description": "#4361 feature name"
   },
+  "featureStockLabelsDesc": "Print shelf labels on an A4 sheet and price tags on the till's printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.",
+  "@featureStockLabelsDesc": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "featureStockLabelsTitle": "Shelf labels and price tags",
+  "@featureStockLabelsTitle": {
+    "description": "#4523 shelf labels and price tags"
+  },
   "featureStockLotsDesc": "Track goods by lot or by expiry date, with a shelf life. Off: no item is tracked by lot, and what was recorded is kept as it is.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -36017,6 +36025,139 @@
     "placeholders": {
       "rate": {
         "type": "String"
+      }
+    }
+  },
+  "printLabelsAction": "Print labels",
+  "@printLabelsAction": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsAllShown": "All shown",
+  "@printLabelsAllShown": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsChooseAgain": "Format to choose again (it was “{text}”)",
+  "@printLabelsChooseAgain": {
+    "description": "#4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: text]",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "printLabelsCopies": "{count, plural, one{1 copy} other{{count} copies}}",
+  "@printLabelsCopies": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsCopyLess": "One copy less",
+  "@printLabelsCopyLess": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsCopyMore": "One copy more",
+  "@printLabelsCopyMore": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFailed": "The labels could not be printed.",
+  "@printLabelsFailed": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatOfPrint": "Format of this print",
+  "@printLabelsFormatOfPrint": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatShelf2x7": "Shelf labels, A4, 2 × 7",
+  "@printLabelsFormatShelf2x7": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatShelf3x8": "Shelf labels, A4, 3 × 8",
+  "@printLabelsFormatShelf3x8": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatTag58": "Price tag, 58 mm roll",
+  "@printLabelsFormatTag58": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatTag80": "Price tag, 80 mm roll",
+  "@printLabelsFormatTag80": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsItemFormat": "Label format of this item",
+  "@printLabelsItemFormat": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsItems": "Items to print",
+  "@printLabelsItems": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsMediumRoll": "the till's printer",
+  "@printLabelsMediumRoll": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsMediumSheet": "an A4 sheet (PDF)",
+  "@printLabelsMediumSheet": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsNoPrinter": "No till printer is set on this device: price tags are not offered.",
+  "@printLabelsNoPrinter": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsNothing": "Choose the items to print.",
+  "@printLabelsNothing": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsOtherFormats": "{count, plural, one{1 of these items has another format of its own: this print uses the one chosen here.} other{{count} of these items have another format of their own: this print uses the one chosen here.}}",
+  "@printLabelsOtherFormats": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsPages": "{count, plural, one{1 page} other{{count} pages}}",
+  "@printLabelsPages": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsPerUnit": "{price} / {unit}",
+  "@printLabelsPerUnit": {
+    "description": "#4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: price, unit]",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "printLabelsPreview": "Preview",
+  "@printLabelsPreview": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsPrint": "Print",
+  "@printLabelsPrint": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsReadFailed": "The labels of these items could not be read.",
+  "@printLabelsReadFailed": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsTagsSent": "{count, plural, one{1 price tag sent to the printer.} other{{count} price tags sent to the printer.}}",
+  "@printLabelsTagsSent": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

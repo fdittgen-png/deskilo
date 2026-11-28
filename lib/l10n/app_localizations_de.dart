@@ -13467,6 +13467,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureStockItemGroupsTitle => 'Artikelgruppen';
 
   @override
+  String get featureStockLabelsDesc =>
+      'Aus den Artikeln Regaletiketten auf einem A4-Bogen und Preisschilder auf dem Drucker der Kasse drucken, im Etikettenformat, das der Artikel oder seine Gruppe nennt. Aus: Es wird kein Format gewählt und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.';
+
+  @override
+  String get featureStockLabelsTitle => 'Regaletiketten und Preisschilder';
+
+  @override
   String get featureStockLotsDesc =>
       'Waren nach Charge oder Verfallsdatum verfolgen, mit einer Haltbarkeit. Aus: kein Artikel wird nach Charge verfolgt, und Erfasstes bleibt unverändert.';
 
@@ -27576,6 +27583,121 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String priceVatIncluded(String rate) {
     return 'inkl. $rate USt';
+  }
+
+  @override
+  String get printLabelsAction => 'Etiketten drucken';
+
+  @override
+  String get printLabelsAllShown => 'Alle angezeigten';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Format neu zu wählen (es war „$text“)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Exemplare',
+      one: '1 Exemplar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'Ein Exemplar weniger';
+
+  @override
+  String get printLabelsCopyMore => 'Ein Exemplar mehr';
+
+  @override
+  String get printLabelsFailed =>
+      'Die Etiketten konnten nicht gedruckt werden.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Format dieses Drucks';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Regaletiketten, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Regaletiketten, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Preisschild, 58-mm-Rolle';
+
+  @override
+  String get printLabelsFormatTag80 => 'Preisschild, 80-mm-Rolle';
+
+  @override
+  String get printLabelsItemFormat => 'Etikettenformat dieses Artikels';
+
+  @override
+  String get printLabelsItems => 'Zu druckende Artikel';
+
+  @override
+  String get printLabelsMediumRoll => 'der Drucker der Kasse';
+
+  @override
+  String get printLabelsMediumSheet => 'ein A4-Bogen (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'Auf diesem Gerät ist kein Kassendrucker eingerichtet: Preisschilder werden nicht angeboten.';
+
+  @override
+  String get printLabelsNothing => 'Wählen Sie die zu druckenden Artikel.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count dieser Artikel haben ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.',
+      one: '1 dieser Artikel hat ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seiten',
+      one: '1 Seite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPreview => 'Vorschau';
+
+  @override
+  String get printLabelsPrint => 'Drucken';
+
+  @override
+  String get printLabelsReadFailed =>
+      'Die Etiketten dieser Artikel konnten nicht gelesen werden.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Preisschilder an den Drucker gesendet.',
+      one: '1 Preisschild an den Drucker gesendet.',
+    );
+    return '$_temp0';
   }
 
   @override

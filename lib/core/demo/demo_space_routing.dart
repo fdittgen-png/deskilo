@@ -62,6 +62,7 @@ import 'data/demo_stock_config_commands.dart';
 import 'data/demo_stock_cycle_counts.dart';
 import 'data/demo_stock_expiry.dart';
 import 'data/demo_stock_handling_units.dart';
+import 'data/demo_stock_labels.dart';
 import 'data/demo_stock_ledger.dart';
 import 'data/demo_stock_operations.dart';
 import 'data/demo_stock_queries.dart';
@@ -357,6 +358,7 @@ List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, 
   stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
   // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.
   itemGroupsProvider.overrideWith((ref) => stocks.of(ref).itemGroups),
+  stockLabelsProvider.overrideWith((ref) => stocks.of(ref).labels),
   // #4434 — and answers where an item is, now and on a past day, from that same ledger.
   stockWhereIsProvider.overrideWith((ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags)),
   // #4295 — and keeps a cycle count plan for its high-value shelf, whose task counts into those same counts.
@@ -423,6 +425,9 @@ class _DemoStock {
     operations = DemoStockOperations(ledger);
     reversals = DemoStockReversals(ledger);
     itemGroups = DemoItemGroups(id, config, now);
+    labels = DemoStockLabels(id, config, itemGroups, () async => {
+      for (final s in await money.fetchServices(id)) s.id: (name: s.name, priceCents: s.priceCents),
+    });
     tags = DemoStockTags(
       tagModeOf: (item) async => (await itemGroups.effective(id, item)).params['tag_mode']?.value as String?,
       nameOf: (item) async => DemoStockLedger.items.where((i) => i.id == item).firstOrNull?.name,
@@ -441,6 +446,7 @@ class _DemoStock {
   late final DemoStockOperations operations;
   late final DemoStockReversals reversals;
   late final DemoItemGroups itemGroups;
+  late final DemoStockLabels labels;
   late final DemoStockTags tags;
   late final DemoStockExpiry expiry;
   late final DemoStockHandlingUnits units;

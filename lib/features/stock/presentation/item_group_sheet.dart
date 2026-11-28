@@ -29,6 +29,7 @@ import '../domain/stock_service_creator.dart';
 import '../domain/workspace_units.dart';
 import 'item_group_text.dart';
 import 'item_group_units.dart';
+import 'label_format_field.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
@@ -36,6 +37,10 @@ import 'stock_quantity_field.dart';
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the
 /// person may see and set what an item costs or sells for (manageServices and viewFinances).
 typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units});
+
+/// #4523 -- whether the business prints labels (stockLabels): only then the sheet offers the label format; off, the
+/// format a group holds is kept as it is.
+typedef GroupLabels = ({bool on});
 
 /// Opens the sheet of [group] (null: a new group); true when something was saved or deleted.
 Future<bool> showItemGroupSheet(
@@ -45,9 +50,10 @@ Future<bool> showItemGroupSheet(
   required ItemGroup? group,
   required List<ItemGroup> groups,
   GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[]),
+  GroupLabels labels = const (on: false),
 }) {
   final l10n = context.l10n;
-  final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context));
+  final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context), labelsOn: labels.on);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -71,8 +77,9 @@ String _shownQuantity(AppFormat format, Object? held) {
 }
 
 class _GroupDraft {
-  _GroupDraft(this.port, this.workspaceId, this.group, this.groups, this.choices, this.format)
+  _GroupDraft(this.port, this.workspaceId, this.group, this.groups, this.choices, this.format, {required this.labelsOn})
     : _id = group?.id ?? newRequestId(),
+      labelFormat = group?.params[groupParamLabelTemplate] as String?,
       parentId = group?.parentId,
       tracking = group?.params['tracking'] as String?,
       tagMode = group?.params['tag_mode'] as String?,
@@ -91,7 +98,6 @@ class _GroupDraft {
         'tillCategory': '${group?.params[groupParamCategory] ?? ''}',
         'keyColour': '${group?.params[groupParamColour] ?? ''}',
         'depositMinor': '${group?.params[groupParamDepositMinor] ?? ''}',
-        'labelTemplate': '${group?.params[groupParamLabelTemplate] ?? ''}',
         ...GroupUnitProposals.initial(group?.params ?? const {}, format),
         'reorderPoint': _shownQuantity(format, group?.params['reorder_point_default']),
         'reorderQty': _shownQuantity(format, group?.params['reorder_quantity_default']),
@@ -104,6 +110,7 @@ class _GroupDraft {
   final List<ItemGroup> groups;
   final GroupChoices choices;
   final AppFormat format;
+  final bool labelsOn;
   String get locale => format.locale;
 
   List<StockPlaceConfig> get places => choices.places;
@@ -126,6 +133,9 @@ class _GroupDraft {
   String? vat;
   String? supply;
   String? rounding;
+
+  /// #4523 -- the label format: one of the formats, or none.
+  String? labelFormat;
 
   GroupSaved? _preview;
   String? _previewOf;
@@ -163,7 +173,7 @@ class _GroupDraft {
       groupParamColour: _text('keyColour'),
       groupParamDepositItem: depositItem,
       groupParamDepositMinor: _int('depositMinor'),
-      groupParamLabelTemplate: _text('labelTemplate'),
+      groupParamLabelTemplate: labelFormat,
       // the units decide what an item sells for and costs: sent only by someone who may see it, as the VAT rate is
       if (financeAllowed) ..._units.parameters(),
       'reorder_point_default': _decimal('reorderPoint'),
@@ -179,12 +189,11 @@ class _GroupDraft {
     },
   );
 
-  /// The till's own settings: a category and a template are words, a colour is #rrggbb, a deposit an amount.
+  /// The till's own settings: a category is words, a colour is #rrggbb, a deposit an amount.
   FieldErrors _tillErrors(AppLocalizations l10n) => {
     if (fields.text('keyColour').isNotEmpty && !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(fields.text('keyColour'))) 'keyColour': l10n.stockReasonOutOfRange,
     if (fields.text('depositMinor').isNotEmpty && _int('depositMinor') == null) 'depositMinor': l10n.stockReasonOutOfRange,
     if (fields.text('tillCategory').trim().length > 40) 'tillCategory': l10n.stockReasonOutOfRange,
-    if (fields.text('labelTemplate').trim().length > 60) 'labelTemplate': l10n.stockReasonOutOfRange,
   };
 
   FieldErrors validate(AppLocalizations l10n) => {
@@ -325,7 +334,7 @@ class _GroupDraft {
       )
   ];
 
-  /// #4366 -- what the till reads: the quick key's category and colour, the deposit and the label template.
+  /// #4366 -- what the till reads: the quick key's category and colour, the deposit; and the label format (#4523).
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
       const FormGap(), AppTextField(key: const ValueKey('item-group-till-category'), controller: fields['tillCategory'], fieldKey: 'tillCategory', label: l10n.itemGroupTillCategory, onChanged: (_) => _preview = null),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
@@ -347,8 +356,15 @@ class _GroupDraft {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         onChanged: (_) => _preview = null,
       ),
-      const FormGap(),
-      AppTextField(key: const ValueKey('item-group-label-template'), controller: fields['labelTemplate'], fieldKey: 'labelTemplate', label: l10n.itemGroupLabelTemplate, onChanged: (_) => _preview = null),
+      if (labelsOn) ...[
+        const FormGap(),
+        LabelFormatField(
+          fieldKey: const ValueKey('item-group-label-template'),
+          value: labelFormat,
+          lost: labelFormat == null ? group?.labelLost : null,
+          onChanged: (v) => edit(() => labelFormat = v),
+        ),
+      ],
   ];
 
   List<Widget> _proposalFields(BuildContext context, AppLocalizations l10n, void Function(void Function()) edit) => [
