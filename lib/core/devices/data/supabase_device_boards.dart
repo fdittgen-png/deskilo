@@ -109,9 +109,14 @@ class SupabaseTillBoards implements TillBoardPort {
     final Object? data;
     try {
       data = (await _client.functions.invoke('embedded-till', body: {'action': 'operator.authorize', 'terminal_id': boardId})).data;
-    } on FunctionException catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'till', 'a board was not authorized: ${e.status}', error: e, stackTrace: st);
-      Error.throwWithStackTrace(TillBoardAuthorizeRefused(_authorizeRefusalOf(e.details)), st);
+    } on Object catch (e, st) {
+      // the function's refusal comes as its answer's body; anything else is a lost answer, said as uncertain
+      final details = switch (e) {
+        FunctionException(:final details) => details,
+        _ => null,
+      };
+      TraceLogger.instance.log(TraceLevel.info, 'till', 'a board was not authorized', error: e, stackTrace: st);
+      Error.throwWithStackTrace(TillBoardAuthorizeRefused(_authorizeRefusalOf(details)), st);
     }
     final r = JsonReader.of(data, context: 'embedded-till operator.authorize');
     if (r.boolOr('ok', fallback: false)) {

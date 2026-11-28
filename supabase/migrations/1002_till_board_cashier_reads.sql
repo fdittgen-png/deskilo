@@ -40,6 +40,7 @@ returns jsonb language sql stable security definer set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.till_terminal_lease_shown(public.till_terminal_leases) from public, anon, authenticated;
 
+-- restates 0984
 create or replace function public.till_terminals_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
 begin

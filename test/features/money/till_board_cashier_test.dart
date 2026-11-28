@@ -60,6 +60,7 @@ void main() {
           await _open(tester, boards, size);
           expect(find.text(_en.boardCashierAsks), findsOneWidget);
           final shortId = (await boards.cashierBoards('ws-1')).single.shortId;
+          await tester.ensureVisible(find.byKey(ValueKey('board-cashier-sell-$shortId')));
           await tester.tap(find.byKey(ValueKey('board-cashier-sell-$shortId')));
           await _settle(tester);
           expect(
@@ -70,6 +71,9 @@ void main() {
             find.byKey(ValueKey('board-cashier-sell-$shortId')),
             findsNothing,
           );
+          // the snack of the authorization still stands: the ending's own snack queues behind it
+          ScaffoldMessenger.of(tester.element(find.byKey(const ValueKey('board-cashier')))).removeCurrentSnackBar();
+          await tester.ensureVisible(find.byKey(ValueKey('board-cashier-end-$shortId')));
           await tester.tap(find.byKey(ValueKey('board-cashier-end-$shortId')));
           await _settle(tester);
           expect(find.text(_en.boardCashierEnded), findsOneWidget);
@@ -87,6 +91,7 @@ void main() {
         final boards = _Refusing(TillBoardAuthorizeRefusal.noRequest)..seed();
         await _open(tester, boards, size);
         final shortId = (await boards.cashierBoards('ws-1')).single.shortId;
+        await tester.ensureVisible(find.byKey(ValueKey('board-cashier-sell-$shortId')));
         await tester.tap(find.byKey(ValueKey('board-cashier-sell-$shortId')));
         await _settle(tester);
         expect(find.text(_en.boardCashierRefusedNoRequest), findsOneWidget);

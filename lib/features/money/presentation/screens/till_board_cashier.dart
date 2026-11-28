@@ -18,6 +18,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The words for a refused authorization.
+@visibleForTesting
 String boardAuthorizeFailureText(AppLocalizations l10n, Object error) =>
     switch (error) {
       TillBoardAuthorizeRefused(reason: TillBoardAuthorizeRefusal.notAllowed) =>
