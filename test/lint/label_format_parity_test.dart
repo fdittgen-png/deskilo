@@ -17,8 +17,7 @@ List<(String, String, int)> _serverRows() {
     final at = sql.indexOf('insert into public.label_formats');
     if (at < 0) continue;
     final block = sql.substring(at, sql.indexOf(';\n', at) + 2);
-    final rows = [for (final m in _row.allMatches(block)) (m[1]!, m[2]!, int.parse(m[3]!), int.parse(m[4]!))]
-      ..sort((a, b) => a.$4.compareTo(b.$4));
+    final rows = [for (final m in _row.allMatches(block)) (m[1]!, m[2]!, int.parse(m[3]!), int.parse(m[4]!))]..sort((a, b) => a.$4.compareTo(b.$4));
     return [for (final r in rows) (r.$1, r.$2, r.$3)];
   }
   return const [];
@@ -28,8 +27,6 @@ void main() {
   test('the server seeds the app\'s label formats, row for row', () {
     final server = _serverRows();
     expect(server, isNotEmpty, reason: 'no migration seeds public.label_formats');
-    expect(server, [
-      for (final f in labelFormats) (f.id, f.medium == LabelMedium.a4Sheet ? 'a4_sheet' : 'thermal_roll', f.minRollMm),
-    ]);
+    expect(server, [for (final f in labelFormats) (f.id, f.medium == LabelMedium.a4Sheet ? 'a4_sheet' : 'thermal_roll', f.minRollMm)]);
   });
 }

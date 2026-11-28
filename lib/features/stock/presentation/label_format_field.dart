@@ -25,8 +25,7 @@ String labelFormatMedium(AppLocalizations l10n, LabelFormat format) => switch (f
 };
 
 /// One line for [format]: its name and where it prints.
-String labelFormatLine(AppLocalizations l10n, LabelFormat format) =>
-    l10n.labelWithValue(labelFormatName(l10n, format), labelFormatMedium(l10n, format));
+String labelFormatLine(AppLocalizations l10n, LabelFormat format) => l10n.labelWithValue(labelFormatName(l10n, format), labelFormatMedium(l10n, format));
 
 /// The stored [id] as a person reads it: the format's name, or the id itself when no format has it.
 String labelFormatText(AppLocalizations l10n, Object? id) {
@@ -69,10 +68,7 @@ class LabelFormatField extends StatelessWidget {
           key: fieldKey,
           label: label ?? l10n.itemGroupLabelTemplate,
           value: shown,
-          items: [
-            if (allowNone) (null, l10n.itemGroupNotSet),
-            for (final f in formats) (f.id, labelFormatLine(l10n, f)),
-          ],
+          items: [if (allowNone) (null, l10n.itemGroupNotSet), for (final f in formats) (f.id, labelFormatLine(l10n, f))],
           onChanged: onChanged,
         ),
         if (lost != null)

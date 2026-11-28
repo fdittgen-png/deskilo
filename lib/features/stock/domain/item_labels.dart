@@ -77,8 +77,7 @@ class ItemLabelFacts {
   }
 
   /// Whether the item sells by a unit other than its stock unit, with a factor to it.
-  bool get sellsByOtherUnit =>
-      saleUnit != null && saleUnit != inventoryUnit && (saleFactorNum ?? 0) > 0 && (saleFactorDen ?? 0) > 0;
+  bool get sellsByOtherUnit => saleUnit != null && saleUnit != inventoryUnit && (saleFactorNum ?? 0) > 0 && (saleFactorDen ?? 0) > 0;
 
   /// The price of one stock unit, in minor units, rounded half away from zero; null when the item sells by its stock
   /// unit (the price says it already) or has no price.
@@ -163,7 +162,9 @@ Future<Uint8List> buildShelfLabelsPdf({
   required pw.Font boldFont,
 }) async {
   assert(format.medium == LabelMedium.a4Sheet, 'a tag prints on the till printer');
-  final document = pw.Document(theme: pw.ThemeData.withFont(base: baseFont, bold: boldFont));
+  final document = pw.Document(
+    theme: pw.ThemeData.withFont(base: baseFont, bold: boldFont),
+  );
   const page = PdfPageFormat.a4;
   final w = format.widthMm * PdfPageFormat.mm;
   final h = format.heightMm * PdfPageFormat.mm;
@@ -181,7 +182,12 @@ Future<Uint8List> buildShelfLabelsPdf({
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
         if (format.prints(LabelField.name))
-          pw.Text(l.name, maxLines: 2, overflow: pw.TextOverflow.clip, style: pw.TextStyle(fontSize: small ? 9 : 11, fontWeight: pw.FontWeight.bold)),
+          pw.Text(
+            l.name,
+            maxLines: 2,
+            overflow: pw.TextOverflow.clip,
+            style: pw.TextStyle(fontSize: small ? 9 : 11, fontWeight: pw.FontWeight.bold),
+          ),
         pw.Row(
           crossAxisAlignment: pw.CrossAxisAlignment.end,
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
@@ -191,7 +197,10 @@ Future<Uint8List> buildShelfLabelsPdf({
             else
               pw.SizedBox(),
             if (format.prints(LabelField.price) && l.price.isNotEmpty)
-              pw.Text(l.price, style: pw.TextStyle(fontSize: small ? 14 : 18, fontWeight: pw.FontWeight.bold)),
+              pw.Text(
+                l.price,
+                style: pw.TextStyle(fontSize: small ? 14 : 18, fontWeight: pw.FontWeight.bold),
+              ),
           ],
         ),
         if (format.prints(LabelField.barcode) && l.barcode != null)

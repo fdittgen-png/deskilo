@@ -78,4 +78,7 @@ bool labelFormatFits(LabelFormat format, LabelDevice device) => switch (format.m
 };
 
 /// The formats [device] can print, in the picker's order.
-List<LabelFormat> labelFormatsFor(LabelDevice device) => [for (final f in labelFormats) if (labelFormatFits(f, device)) f];
+List<LabelFormat> labelFormatsFor(LabelDevice device) => [
+  for (final f in labelFormats)
+    if (labelFormatFits(f, device)) f,
+];

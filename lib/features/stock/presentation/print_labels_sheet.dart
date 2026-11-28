@@ -42,11 +42,10 @@ Future<void> showPrintLabels(
   required String workspaceId,
   required List<({String id, String name})> items,
   Set<String> selected = const {},
-}) =>
-    showDialog<void>(
-      context: context,
-      builder: (_) => _PrintLabelsDialog(workspaceId: workspaceId, items: items, selected: selected),
-    );
+}) => showDialog<void>(
+  context: context,
+  builder: (_) => _PrintLabelsDialog(workspaceId: workspaceId, items: items, selected: selected),
+);
 
 /// What the dialog reads once: the items' labels and this device's printer.
 typedef _Read = ({List<ItemLabelFacts> facts, TillPrinterSettings printer});
@@ -90,7 +89,10 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
 
   LabelDevice _device(TillPrinterSettings printer) => LabelDevice(rollMm: printer.configured ? printer.paperMm : null);
 
-  List<ItemLabelFacts> _ticked(List<ItemLabelFacts> facts) => [for (final f in facts) if (_copies.containsKey(f.itemId)) f];
+  List<ItemLabelFacts> _ticked(List<ItemLabelFacts> facts) => [
+    for (final f in facts)
+      if (_copies.containsKey(f.itemId)) f,
+  ];
 
   /// The format of this print: the one chosen, else the one most ticked items name that this device prints, else the
   /// first it prints.
@@ -152,13 +154,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
       }
       final tags = [
         for (final l in labels)
-          TagPrint(
-            name: l.name,
-            price: l.price,
-            unitPrice: l.unitPrice,
-            barcode: l.barcode?.data ?? '',
-            ean13: l.barcode?.symbology == LabelSymbology.ean13,
-          ),
+          TagPrint(name: l.name, price: l.price, unitPrice: l.unitPrice, barcode: l.barcode?.data ?? '', ean13: l.barcode?.symbology == LabelSymbology.ean13),
       ];
       try {
         await ref.read(receiptSenderProvider(printer)).send(encodeTags(tags, printer.profile));
@@ -284,10 +280,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
               child: Text(l10n.printLabelsPreview),
             ),
           ),
-          if (_preview) ...[
-            const SizedBox(height: AppSpacing.sm),
-            LabelPreview(format: format, labels: _labels(l10n, ticked, format)),
-          ],
+          if (_preview) ...[const SizedBox(height: AppSpacing.sm), LabelPreview(format: format, labels: _labels(l10n, ticked, format))],
         ],
       ],
     );
@@ -299,8 +292,8 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
     final subtitle = own != null
         ? labelFormatName(l10n, own)
         : f.formatLost != null
-            ? l10n.printLabelsChooseAgain(f.formatLost!)
-            : null;
+        ? l10n.printLabelsChooseAgain(f.formatLost!)
+        : null;
     return Column(
       key: ValueKey('print-labels-item-${f.itemId}'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -357,7 +350,10 @@ class LabelPreview extends StatelessWidget {
               width: format.widthMm * 3,
               margin: const EdgeInsets.only(bottom: AppSpacing.xs),
               padding: const EdgeInsets.all(AppSpacing.xs),
-              decoration: BoxDecoration(color: Colors.white, border: Border.all(color: Colors.black26)),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: Colors.black26),
+              ),
               child: DefaultTextStyle(
                 style: const TextStyle(color: Colors.black, fontFamily: 'monospace'),
                 textAlign: TextAlign.center,
@@ -407,8 +403,15 @@ class LabelPreview extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(l.name, style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
-                                  if (l.price.isNotEmpty) Text(l.price, style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18)),
+                                  Text(
+                                    l.name,
+                                    style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+                                  ),
+                                  if (l.price.isNotEmpty)
+                                    Text(
+                                      l.price,
+                                      style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
+                                    ),
                                   if (l.unitPrice.isNotEmpty) Text(l.unitPrice, style: const TextStyle(color: Colors.black, fontSize: 10)),
                                   if (l.barcode != null) Text(l.barcode!.data, style: const TextStyle(color: Colors.black, fontSize: 9)),
                                 ],
