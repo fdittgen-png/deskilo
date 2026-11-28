@@ -3117,6 +3117,27 @@ Apra **Magazzino → Gruppi di articoli** (serve la funzione *Gruppi di articoli
 - Un sottogruppo non può avere sottogruppi; i tag per pezzo richiedono il tracciamento per pezzo; un gruppo ancora usato da articoli non si elimina (li sposti prima). Ciò che è già registrato — fatture, ricezioni, movimenti — non cambia mai.
 - Modificare i gruppi richiede il diritto di gestire il magazzino; leggerli, quello di vederlo.
 
+### Etichette da scaffale e cartellini prezzo
+
+**Destinatari:** Amministratore · Proprietario
+
+Desidera che gli scaffali mostrino nome, prezzo e codice a barre di ogni articolo, stampati da ciò che DesKilo sa già.
+
+Serve la funzione *Etichette da scaffale e cartellini prezzo* sotto la gestione del magazzino. Un gruppo di articoli, o un articolo che mantiene il proprio, indica un **formato di etichetta** scelto da un elenco:
+
+- **Etichette da scaffale, A4, 2 × 7** ed **Etichette da scaffale, A4, 3 × 8**: un foglio di etichette, creato come PDF e inviato alla stampa o alla condivisione del sistema.
+- **Cartellino prezzo, rotolo da 58 mm** e **Cartellino prezzo, rotolo da 80 mm**: cartellini stampati uno dopo l'altro sulla stampante di cassa di questo dispositivo.
+
+Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Modifica il gruppo** (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
+
+Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. Selezioni gli articoli (o **Tutti quelli mostrati**), imposti le copie di ciascuno (una per impostazione predefinita) e controlli il **Formato di questa stampa**: parte dal formato che ha la maggior parte degli articoli selezionati. **Anteprima** mostra le etichette come verranno stampate — le pagine A4 nella griglia del formato, o i cartellini alla larghezza del rotolo — e **Stampare** le stampa.
+
+- **Cosa riporta un'etichetta.** Il nome dell'articolo; il suo prezzo come lo vende la cassa, nella valuta dell'azienda; quando si vende in un'unità diversa dalla sua unità di magazzino (una bottiglia da 0,75 l), il prezzo per unità di magazzino (per l, kg o pezzo); e il suo codice a barre: il suo GTIN come EAN-13, altrimenti il suo codice come Code 128.
+- **Si propone solo ciò che questo dispositivo può stampare.** Senza una stampante di cassa impostata su questo dispositivo i cartellini prezzo non sono proposti; su una stampante da 58 mm solo quello da 58 mm.
+- **Articoli di un altro formato.** Gli articoli il cui formato proprio è diverso si stampano in quello scelto per questa stampa, e la finestra indica quanti sono.
+- **Formato da scegliere di nuovo.** Un formato di etichetta inserito come testo libero prima che i formati fossero un elenco mantiene il suo formato quando il testo ne indica uno; qualsiasi altro viene cancellato, e il gruppo o l'articolo mostra *Formato da scegliere di nuovo* con il testo che conteneva, finché non si sceglie un formato.
+- Stampare etichette richiede il diritto di vedere il magazzino. Con la funzione disattivata non si propone alcun formato e non si stampa nulla; un formato già impostato viene conservato.
+
 ### Lavorare con uno scanner
 
 **Destinatari:** Amministratore · Proprietario

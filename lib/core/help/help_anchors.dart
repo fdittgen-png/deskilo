@@ -56,6 +56,9 @@ abstract final class HelpAnchor {
   /// #4483 — acting on an item from the list: the phone's chips, the desk's toolbar.
   static const moneyStockActions = 'user.money.stock.actions';
   static const moneyStockGroups = 'user.money.stock.groups';
+
+  /// #4523 -- shelf labels and price tags: the formats and Print labels.
+  static const moneyStockLabels = 'user.money.stock.labels';
   static const moneyStockReversals = 'user.money.stock.reversals';
   static const moneyStockCycleCounts = 'user.money.stock.cycle';
   static const moneyStockScanning = 'user.money.stock.scanning';

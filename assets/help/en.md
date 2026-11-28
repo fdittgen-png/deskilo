@@ -3117,6 +3117,27 @@ Open **Stock → Item groups** (it needs the *Item groups* feature under stock m
 - A sub-group cannot have sub-groups; per-piece tags need tracking by piece; a group still used by items cannot be deleted (move them first). Facts already recorded — invoices, receipts, movements — never change.
 - Changing groups needs the right to manage the stock; reading them needs the right to see it.
 
+### Shelf labels and price tags
+
+**Audience:** Administrator · Owner
+
+You want the shelves to show each item's name, price and barcode, printed from what DesKilo already knows.
+
+It needs the *Shelf labels and price tags* feature under stock management. An item group, or an item that keeps its own, names a **label format** chosen from a list:
+
+- **Shelf labels, A4, 2 × 7** and **Shelf labels, A4, 3 × 8**: a sheet of labels, made as a PDF and sent to the system print or share.
+- **Price tag, 58 mm roll** and **Price tag, 80 mm roll**: tags printed one after the other on the till's printer of this device.
+
+Choose the format in the group's sheet (**Label format**), or for one item in **Change group** (**Label format of this item**). An item follows its group's format unless it keeps its own.
+
+To print, open **Stock → Items** and choose **Print labels**. Tick the items (or **All shown**), set the copies of each (one by default) and check the **Format of this print**: it starts as the format most of the ticked items have. **Preview** shows the labels as they will print — the A4 pages in the format's grid, or the tags at the roll's width — and **Print** prints them.
+
+- **What a label says.** The item's name; its price as the till sells it, in the business's currency; where it sells by a unit other than its stock unit (a bottle of 0.75 l), the price per stock unit (per l, kg or piece); and its barcode: its GTIN as EAN-13, else its own code as Code 128.
+- **Only what this device can print is offered.** Without a till printer set on this device the price tags are not offered; on a 58 mm printer only the 58 mm tag is.
+- **Items of another format.** Items whose own format differs print in the one chosen for this print, and the dialog says how many.
+- **Format to choose again.** A label format typed as free text before formats were a list keeps its format when its text names one; any other is cleared, and the group or item shows *Format to choose again* with the text it held, until a format is chosen.
+- Printing labels needs the right to see the stock. With the feature off, no format is offered and nothing is printed; a format already set is kept.
+
 ### Working with a scanner
 
 **Audience:** Administrator · Owner

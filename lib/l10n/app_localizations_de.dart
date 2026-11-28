@@ -19620,7 +19620,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupKeyColour => 'Farbe der Schnelltaste (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Etikettenvorlage';
+  String get itemGroupLabelTemplate => 'Etikettenformat';
 
   @override
   String get itemGroupMargin => 'Zielmarge auf die Kosten (%)';

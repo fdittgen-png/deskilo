@@ -20,7 +20,7 @@
   "printLabelsPreview": "Aperçu",
   "printLabelsPrint": "Imprimer",
   "printLabelsNothing": "Choisissez les articles à imprimer.",
-  "printLabelsPages": "{count, plural, one{1 page} other{{count} pages}}",
+  "printLabelsPages": "{count, plural, one{1 feuille} other{{count} feuilles}}",
   "printLabelsTagsSent": "{count, plural, one{1 étiquette de prix envoyée à l'imprimante.} other{{count} étiquettes de prix envoyées à l'imprimante.}}",
   "printLabelsFailed": "Les étiquettes n'ont pas pu être imprimées.",
   "printLabelsReadFailed": "Les étiquettes de ces articles n'ont pas pu être lues.",

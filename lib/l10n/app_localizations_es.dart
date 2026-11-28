@@ -19568,7 +19568,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupKeyColour => 'Color de la tecla rápida (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Plantilla de etiqueta';
+  String get itemGroupLabelTemplate => 'Formato de etiqueta';
 
   @override
   String get itemGroupMargin => 'Margen objetivo sobre el coste (%)';

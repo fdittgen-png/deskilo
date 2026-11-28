@@ -3262,6 +3262,28 @@ Ouvrez **Stock → Groupes d’articles** (il faut la fonction *Groupes d’arti
 - **Historique.** La feuille du groupe liste chaque changement avec le nombre d’articles atteints ; la ligne d’origine d’un article dit depuis quand.
 - Un sous-groupe ne peut pas avoir de sous-groupes ; les puces par pièce demandent un suivi à la pièce ; un groupe encore utilisé par des articles ne se supprime pas (déplacez-les d’abord). Ce qui est déjà enregistré — factures, réceptions, mouvements — ne change jamais.
 - Modifier les groupes demande le droit de gérer le stock ; les lire, celui de le voir.
+<!-- anchor: user.money.stock.labels -->
+### Étiquettes de rayon et étiquettes de prix
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que les rayons affichent le nom, le prix et le code-barres de chaque article, imprimés à partir de ce que DesKilo sait déjà.
+
+Il faut la fonction *Étiquettes de rayon et étiquettes de prix* sous la gestion du stock. Un groupe d'articles, ou un article qui garde le sien, nomme un **format d'étiquette** choisi dans une liste :
+
+- **Étiquettes de rayon, A4, 2 × 7** et **Étiquettes de rayon, A4, 3 × 8** : une feuille d'étiquettes, faite en PDF et envoyée à l'impression ou au partage du système.
+- **Étiquette de prix, rouleau de 58 mm** et **Étiquette de prix, rouleau de 80 mm** : des étiquettes imprimées l'une après l'autre sur l'imprimante de la caisse de cet appareil.
+
+Choisissez le format dans la fiche du groupe (**Format d'étiquette**), ou pour un article dans **Changer de groupe** (**Format d'étiquette de cet article**). Un article suit le format de son groupe, sauf s'il garde le sien.
+
+Pour imprimer, ouvrez **Stock → Articles** et choisissez **Imprimer des étiquettes**. Cochez les articles (ou **Tous ceux affichés**), réglez les exemplaires de chacun (un par défaut) et vérifiez le **Format de cette impression** : il part du format qu'ont la plupart des articles cochés. **Aperçu** montre les étiquettes telles qu'elles s'imprimeront — les pages A4 dans la grille du format, ou les étiquettes à la largeur du rouleau — et **Imprimer** les imprime.
+
+- **Ce que dit une étiquette.** Le nom de l'article ; son prix tel que la caisse le vend, dans la devise de l'entreprise ; quand il se vend dans une autre unité que son unité de stock (une bouteille de 0,75 l), le prix par unité de stock (par l, kg ou pièce) ; et son code-barres : son GTIN en EAN-13, sinon son propre code en Code 128.
+- **Seul ce que cet appareil peut imprimer est proposé.** Sans imprimante de caisse définie sur cet appareil, les étiquettes de prix ne sont pas proposées ; sur une imprimante de 58 mm, seule celle de 58 mm l'est.
+- **Articles d'un autre format.** Les articles dont le format propre diffère s'impriment dans celui choisi pour cette impression, et la fenêtre dit combien.
+- **Format à choisir à nouveau.** Un format d'étiquette saisi en texte libre avant que les formats soient une liste garde son format quand son texte en nomme un ; tout autre est effacé, et le groupe ou l'article affiche *Format à choisir à nouveau* avec le texte qu'il contenait, jusqu'à ce qu'un format soit choisi.
+- Imprimer des étiquettes demande le droit de voir le stock. Fonction désactivée, aucun format n'est proposé et rien n'est imprimé ; un format déjà défini est conservé.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Travailler avec un scanner
 

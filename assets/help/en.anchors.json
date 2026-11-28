@@ -142,6 +142,7 @@
   "user.money.stock.actions": "Acting on an item from the list",
   "user.money.stock.item": "An item's page",
   "user.money.stock.groups": "Item groups",
+  "user.money.stock.labels": "Shelf labels and price tags",
   "user.money.stock.scanning": "Working with a scanner",
   "user.money.stock.nfc": "Tags with the phone's NFC",
   "user.money.till": "Till",

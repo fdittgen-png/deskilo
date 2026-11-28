@@ -11631,7 +11631,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Etikettenvorlage",
+  "itemGroupLabelTemplate": "Etikettenformat",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },

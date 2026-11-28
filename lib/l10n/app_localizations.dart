@@ -30939,7 +30939,7 @@ abstract class AppLocalizations {
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
-  /// **'Label template'**
+  /// **'Label format'**
   String get itemGroupLabelTemplate;
 
   /// #4361 G12 finance parameters of an item group

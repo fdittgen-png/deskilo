@@ -25534,7 +25534,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Label template",
+  "itemGroupLabelTemplate": "Label format",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },

@@ -19652,7 +19652,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemGroupKeyColour => 'Couleur de la touche (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Modèle d\'étiquette';
+  String get itemGroupLabelTemplate => 'Format d\'étiquette';
 
   @override
   String get itemGroupMargin => 'Marge cible sur le coût (%)';
@@ -27713,8 +27713,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pages',
-      one: '1 page',
+      other: '$count feuilles',
+      one: '1 feuille',
     );
     return '$_temp0';
   }

@@ -19433,7 +19433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupKeyColour => 'Quick-key colour (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Label template';
+  String get itemGroupLabelTemplate => 'Label format';
 
   @override
   String get itemGroupMargin => 'Target margin on cost (%)';

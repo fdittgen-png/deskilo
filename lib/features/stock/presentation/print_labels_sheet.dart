@@ -15,6 +15,8 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -176,7 +178,12 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       key: const ValueKey('print-labels'),
-      title: Text(l10n.printLabelsAction),
+      title: Row(
+        children: [
+          Expanded(child: Text(l10n.printLabelsAction)),
+          HelpDot(l10n.printLabelsAction, anchor: HelpAnchor.moneyStockLabels),
+        ],
+      ),
       content: SizedBox(
         width: 520,
         child: FutureBuilder<_Read>(

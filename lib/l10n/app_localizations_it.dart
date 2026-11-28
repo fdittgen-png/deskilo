@@ -19586,7 +19586,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupKeyColour => 'Colore del tasto rapido (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Modello di etichetta';
+  String get itemGroupLabelTemplate => 'Formato di etichetta';
 
   @override
   String get itemGroupMargin => 'Margine obiettivo sul costo (%)';

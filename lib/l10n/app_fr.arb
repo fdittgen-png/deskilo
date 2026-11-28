@@ -11631,7 +11631,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Modèle d'étiquette",
+  "itemGroupLabelTemplate": "Format d'étiquette",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -15630,7 +15630,7 @@
   "printLabelsNoPrinter": "Aucune imprimante de caisse n'est définie sur cet appareil : les étiquettes de prix ne sont pas proposées.",
   "printLabelsNothing": "Choisissez les articles à imprimer.",
   "printLabelsOtherFormats": "{count, plural, one{1 de ces articles a un autre format qui lui est propre : cette impression utilise celui choisi ici.} other{{count} de ces articles ont un autre format qui leur est propre : cette impression utilise celui choisi ici.}}",
-  "printLabelsPages": "{count, plural, one{1 page} other{{count} pages}}",
+  "printLabelsPages": "{count, plural, one{1 feuille} other{{count} feuilles}}",
   "printLabelsPerUnit": "{price} / {unit}",
   "printLabelsPreview": "Aperçu",
   "printLabelsPrint": "Imprimer",
