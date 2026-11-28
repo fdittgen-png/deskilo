@@ -108,6 +108,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_assistant_journeys.dart';
+import '../../helpers/demo_cash_reasons_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_outbox_journeys.dart';
@@ -1901,6 +1902,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'a cash sale prints its receipt and opens the drawer; a second print is the copy the server counted, COPY 1, never a '
     'new receipt; a printer that cannot be reached is refused and the sale stays made',
     (_) => receiptPrinterJourney(),
+  ),
+  // #4514 — a reason of the business's own for paid-outs, offered for them only, and refused once archived.
+  WorkspaceFeature.counterCashReasons: _action(
+    _owner,
+    'the owner adds a reason of the business for paid-outs; the till offers it for a paid-out and not for a paid-in and '
+    'records a paid-out with it; archived, it is offered no more and a paid-out with it is refused',
+    (_) => cashReasonsJourney(),
   ),
   // #4466 — the Demo's till board read by its typed code, a typo refused, its QR the same board.
   WorkspaceFeature.counterEmbeddedTerminal: _action(
