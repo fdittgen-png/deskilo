@@ -6873,6 +6873,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cashHubToPay => 'Zu zahlen';
 
   @override
+  String get cashReasonsAdd => 'Grund hinzufügen';
+
+  @override
+  String get cashReasonsArchived => 'Archiviert';
+
+  @override
+  String get cashReasonsArchivedHelp =>
+      'Ein archivierter Grund wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn.';
+
+  @override
+  String cashReasonsArchivedName(String name) {
+    return '$name (archiviert)';
+  }
+
+  @override
+  String get cashReasonsBuiltinHint => 'Von der App in jeder Sprache benannt.';
+
+  @override
+  String get cashReasonsEdit => 'Grund';
+
+  @override
+  String get cashReasonsName => 'Name';
+
+  @override
+  String get cashReasonsNameMissing => 'Geben Sie dem Grund einen Namen.';
+
+  @override
+  String cashReasonsNameTooLong(int max) {
+    return 'Ein Name hat höchstens $max Zeichen.';
+  }
+
+  @override
+  String get cashReasonsProcessMissing =>
+      'Wählen Sie mindestens eine Verwendung.';
+
+  @override
+  String get cashReasonsProcesses => 'Verwendet für';
+
+  @override
+  String get cashReasonsSaved => 'Grund gespeichert.';
+
+  @override
+  String get cashReasonsSubtitle =>
+      'Die Gründe, die jemand für Bargeld in oder aus einer Schublade und für eine abweichende Zählung angibt.';
+
+  @override
+  String get cashReasonsTitle => 'Bargeldgründe';
+
+  @override
   String get chBareLetting => 'Wir vermieten nur Räume';
 
   @override
@@ -11304,13 +11353,75 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventsPendingHeader => 'Wartet auf Ihre Bestätigung';
 
   @override
+  String get expenseCategoriesEmpty => 'Noch keine Kategorie.';
+
+  @override
+  String get expenseCategoriesSubtitle =>
+      'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird';
+
+  @override
+  String get expenseCategoriesTitle => 'Ausgabenkategorien';
+
+  @override
+  String get expenseCategoryAdd => 'Neue Kategorie';
+
+  @override
+  String get expenseCategoryBuiltInMark => 'Vorgegeben';
+
+  @override
   String get expenseCategoryCoffee => 'Kaffee & Küche';
+
+  @override
+  String get expenseCategoryEditTitle => 'Kategorie bearbeiten';
 
   @override
   String get expenseCategoryEquipment => 'Ausstattung';
 
   @override
+  String get expenseCategoryMoveDown => 'Nach unten';
+
+  @override
+  String get expenseCategoryMoveUp => 'Nach oben';
+
+  @override
+  String get expenseCategoryName => 'Bezeichnung';
+
+  @override
+  String get expenseCategoryNameHint =>
+      'Wie die Kategorie auf einer Ausgabe steht, zum Beispiel Reinigung';
+
+  @override
+  String get expenseCategoryNameRequired =>
+      'Geben Sie der Kategorie einen Namen.';
+
+  @override
+  String get expenseCategoryNameTaken =>
+      'Eine andere aktive Kategorie hat bereits diesen Namen.';
+
+  @override
+  String get expenseCategoryNewTitle => 'Neue Ausgabenkategorie';
+
+  @override
   String get expenseCategoryOther => 'Sonstiges';
+
+  @override
+  String get expenseCategoryRestore => 'Wieder aktivieren';
+
+  @override
+  String get expenseCategoryRetire => 'Stilllegen';
+
+  @override
+  String get expenseCategoryRetiredMark => 'Stillgelegt';
+
+  @override
+  String get expenseCategoryRetiredSection => 'Stillgelegte Kategorien';
+
+  @override
+  String get expenseCategorySaveFailed =>
+      'Die Kategorie wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String get expenseCategoryScheduled => 'Geplante Ausgaben';
 
   @override
   String get expenseCategorySupplies => 'Verbrauchsmaterial';
@@ -12359,6 +12470,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Raumdatei (XML) trägt die gesamte Konfiguration — Tarife, rechtliche Identität, Buchungs- und Freigaberegeln, Rollen, Dokumentvorlagen, Standorte, Schließtage — und der Import wendet sie an, auch auf einen Raum, der schon Buchungen hat. Aus: die Datei trägt nur Einstellungen und Grundriss.';
 
   @override
+  String get featureCounterCashReasonsDesc =>
+      'Die Gründe für Bargeld, das in eine Kassenschublade eingezahlt oder entnommen wird, und für eine abweichende Zählung benennen, neben den vorgegebenen. Aus: Die Kasse bietet die Gründe an, wie sie sind.';
+
+  @override
+  String get featureCounterCashReasonsTitle => 'Bargeldgründe';
+
+  @override
   String get featureCounterEmbeddedTerminalDesc =>
       'Ein Kassenterminal, den kleinen Bildschirm an der Theke, der Zahlungen annimmt, mit diesem Unternehmen verbinden: Einstellungen › Geräte liest seinen QR-Code oder seinen eingetippten Code und zeigt, welches Terminal es ist. Aus: keine Geräteseite.';
 
@@ -12551,6 +12669,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureEventsTabDesc =>
       'Aktivitätsverlauf und ausstehende Bestätigungen.';
+
+  @override
+  String get featureExpenseCategoriesDesc =>
+      'Das Unternehmen führt seine eigene Liste der Kategorien, unter denen eine Ausgabe erfasst wird: eine hinzufügen, umbenennen, ordnen, eine nicht mehr gebrauchte stilllegen. Eine Ausgabe behält die Kategorie, unter der sie erfasst wurde.';
+
+  @override
+  String get featureExpenseCategoriesTitle => 'Ausgabenkategorien';
 
   @override
   String get featureExpenseRepartitionDesc =>
@@ -21620,6 +21745,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataCustomersDesc => 'Wem Sie Rechnungen stellen';
 
   @override
+  String get masterDataExpenseCategoriesDesc =>
+      'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.';
+
+  @override
   String get masterDataGroupCatalogue => 'Verkaufskatalog';
 
   @override
@@ -30122,6 +30251,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.';
 
   @override
+  String get refusalExpenseCategory =>
+      'Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
+
+  @override
   String get refusalExpenseVat =>
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
 
@@ -33265,10 +33398,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.';
 
   @override
-  String get settingHintCounterCashReasons =>
-      'Die Gründe, die jemand für Geld angeben kann, das in die Schublade eingezahlt oder entnommen wird, durch Kommas getrennt (zum Beispiel Wechselgeld, Ausgabe, sonstiges).';
-
-  @override
   String get settingHintCounterCountByDenomination =>
       'Wechselgeld und gezählte Schublade werden nach Stückelung angegeben (wie viele von jedem Schein und jeder Münze) statt als Summe. Die Zahlen müssen den Betrag ergeben.';
 
@@ -33732,9 +33861,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Die Schublade blind zählen';
-
-  @override
-  String get settingLabelCounterCashReasons => 'Gründe für Bargeld ein und aus';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Nach Stückelung zählen';
@@ -42115,6 +42241,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillCashInvalid => 'Geben Sie den gegebenen Betrag als Zahl ein.';
+
+  @override
+  String get tillCashReasonChange => 'Wechselgeld';
+
+  @override
+  String get tillCashReasonCountDifference => 'Zähldifferenz';
+
+  @override
+  String get tillCashReasonCountingError => 'Zählfehler';
+
+  @override
+  String get tillCashReasonExpense => 'Ausgabe';
+
+  @override
+  String get tillCashReasonOther => 'Sonstiges';
 
   @override
   String get tillCashShort => 'Der gegebene Betrag ist kleiner als die Summe.';

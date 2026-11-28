@@ -207,4 +207,16 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     requires: WorkspaceFeature.counterTillSessions,
     defaultOn: false,
   ),
+  // #4514 — the cash reasons' card on Master data: a business names its own reasons of cash in and out and of a count's
+  // difference, beside the built-in ones. Under till sessions, so it is never on without a till; off until an owner asks
+  // for it to edit the reasons. Off: the till offers the reasons as they are (the built-in ones and any the business
+  // named), and none is edited. The till reads the reasons whatever this flag.
+  WorkspaceFeature.counterCashReasons: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterCashReasons,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    defaultOn: false,
+    since: 999,
+  ),
 };

@@ -847,7 +847,7 @@ wait_marker "$scratch/ready20" "$scratch/holder20"
 PGAPPNAME="transfer-race-close" psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/contender20" 2>&1 <<SQL &
 begin;
 $as_owner
-select 'closed ' || (public.counter_session_close_v1('$ws', gen_random_uuid(), '$qsession', 11200, null, 'race', 0) ->> 'expected_minor');
+select 'closed ' || (public.counter_session_close_v1('$ws', gen_random_uuid(), '$qsession', 11200, null, 'counting_error', 0) ->> 'expected_minor');
 commit;
 SQL
 contender20=$!

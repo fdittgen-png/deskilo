@@ -3954,6 +3954,20 @@
   "carnetsTitle": "Carnet",
   "cashHubInOut": "Entrate e uscite per mese",
   "cashHubToPay": "Da pagare",
+  "cashReasonsAdd": "Aggiungere un motivo",
+  "cashReasonsArchived": "Archiviato",
+  "cashReasonsArchivedHelp": "Un motivo archiviato non è più proposto; i movimenti registrati con esso lo conservano.",
+  "cashReasonsArchivedName": "{name} (archiviato)",
+  "cashReasonsBuiltinHint": "Indicato dall'app in ogni lingua.",
+  "cashReasonsEdit": "Motivo",
+  "cashReasonsName": "Nome",
+  "cashReasonsNameMissing": "Indichi un nome per il motivo.",
+  "cashReasonsNameTooLong": "Un nome ha al massimo {max} caratteri.",
+  "cashReasonsProcessMissing": "Scelga almeno un uso.",
+  "cashReasonsProcesses": "Usato per",
+  "cashReasonsSaved": "Motivo salvato.",
+  "cashReasonsSubtitle": "I motivi indicati per il contante entrato o uscito da un cassetto e per un conteggio che differisce.",
+  "cashReasonsTitle": "Motivi di contante",
   "chBareLetting": "Affittiamo solo locali nudi",
   "@chBareLetting": {
     "description": "#2360: chBareLetting"
@@ -6930,9 +6944,85 @@
   "eventsEmpty": "Ancora nessun evento.",
   "eventsFilterAll": "Tutti",
   "eventsPendingHeader": "In attesa della sua conferma",
+  "expenseCategoriesEmpty": "Nessuna categoria per ora.",
+  "@expenseCategoriesEmpty": {
+    "description": "#4512 expense categories: expenseCategoriesEmpty"
+  },
+  "expenseCategoriesSubtitle": "Le categorie sotto cui si registra una spesa o un giustificativo",
+  "@expenseCategoriesSubtitle": {
+    "description": "#4512 expense categories: expenseCategoriesSubtitle"
+  },
+  "expenseCategoriesTitle": "Categorie di spesa",
+  "@expenseCategoriesTitle": {
+    "description": "#4512 expense categories: expenseCategoriesTitle"
+  },
+  "expenseCategoryAdd": "Nuova categoria",
+  "@expenseCategoryAdd": {
+    "description": "#4512 expense categories: expenseCategoryAdd"
+  },
+  "expenseCategoryBuiltInMark": "Predefinita",
+  "@expenseCategoryBuiltInMark": {
+    "description": "#4512 expense categories: expenseCategoryBuiltInMark"
+  },
   "expenseCategoryCoffee": "Caffè e cucina",
+  "expenseCategoryEditTitle": "Modificare la categoria",
+  "@expenseCategoryEditTitle": {
+    "description": "#4512 expense categories: expenseCategoryEditTitle"
+  },
   "expenseCategoryEquipment": "Attrezzatura",
+  "expenseCategoryMoveDown": "Sposta giù",
+  "@expenseCategoryMoveDown": {
+    "description": "#4512 expense categories: expenseCategoryMoveDown"
+  },
+  "expenseCategoryMoveUp": "Sposta su",
+  "@expenseCategoryMoveUp": {
+    "description": "#4512 expense categories: expenseCategoryMoveUp"
+  },
+  "expenseCategoryName": "Nome",
+  "@expenseCategoryName": {
+    "description": "#4512 expense categories: expenseCategoryName"
+  },
+  "expenseCategoryNameHint": "Come si legge la categoria su una spesa, ad esempio Pulizia",
+  "@expenseCategoryNameHint": {
+    "description": "#4512 expense categories: expenseCategoryNameHint"
+  },
+  "expenseCategoryNameRequired": "Dare un nome alla categoria.",
+  "@expenseCategoryNameRequired": {
+    "description": "#4512 expense categories: expenseCategoryNameRequired"
+  },
+  "expenseCategoryNameTaken": "Un’altra categoria attiva ha già questo nome.",
+  "@expenseCategoryNameTaken": {
+    "description": "#4512 expense categories: expenseCategoryNameTaken"
+  },
+  "expenseCategoryNewTitle": "Nuova categoria di spesa",
+  "@expenseCategoryNewTitle": {
+    "description": "#4512 expense categories: expenseCategoryNewTitle"
+  },
   "expenseCategoryOther": "Altro",
+  "expenseCategoryRestore": "Ripristinare",
+  "@expenseCategoryRestore": {
+    "description": "#4512 expense categories: expenseCategoryRestore"
+  },
+  "expenseCategoryRetire": "Ritirare",
+  "@expenseCategoryRetire": {
+    "description": "#4512 expense categories: expenseCategoryRetire"
+  },
+  "expenseCategoryRetiredMark": "Ritirata",
+  "@expenseCategoryRetiredMark": {
+    "description": "#4512 expense categories: expenseCategoryRetiredMark"
+  },
+  "expenseCategoryRetiredSection": "Categorie ritirate",
+  "@expenseCategoryRetiredSection": {
+    "description": "#4512 expense categories: expenseCategoryRetiredSection"
+  },
+  "expenseCategorySaveFailed": "La categoria non è stata salvata. Riprovare.",
+  "@expenseCategorySaveFailed": {
+    "description": "#4512 expense categories: expenseCategorySaveFailed"
+  },
+  "expenseCategoryScheduled": "Spese pianificate",
+  "@expenseCategoryScheduled": {
+    "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
+  },
   "expenseCategorySupplies": "Materiale",
   "expenseInvalidAmount": "Inserisca un importo maggiore di zero.",
   "expenseInvalidDeductible": "Inserisca una quota tra 0 e 100.",
@@ -7399,6 +7489,8 @@
   "@featureConfigurationTransferDesc": {
     "description": "#916 configuration transfer: featureConfigurationTransferDesc"
   },
+  "featureCounterCashReasonsDesc": "Indicare i motivi del contante versato in un cassetto di cassa o prelevato, e di un conteggio che differisce, accanto a quelli previsti. Disattivato: la cassa propone i motivi così come sono.",
+  "featureCounterCashReasonsTitle": "Motivi di contante",
   "featureCounterEmbeddedTerminalDesc": "Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.",
   "featureCounterEmbeddedTerminalTitle": "Terminali di cassa",
   "featureCounterOfflineCashDesc": "Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.",
@@ -7529,6 +7621,14 @@
   },
   "featureEventsTab": "Scheda Eventi",
   "featureEventsTabDesc": "Cronologia delle attività e conferme in sospeso.",
+  "featureExpenseCategoriesDesc": "L’attività tiene un proprio elenco delle categorie sotto cui si registra una spesa: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Una spesa conserva la categoria sotto cui è stata registrata.",
+  "@featureExpenseCategoriesDesc": {
+    "description": "#4512 expense categories: featureExpenseCategoriesDesc"
+  },
+  "featureExpenseCategoriesTitle": "Categorie di spesa",
+  "@featureExpenseCategoriesTitle": {
+    "description": "#4512 expense categories: featureExpenseCategoriesTitle"
+  },
   "featureExpenseRepartitionDesc": "Una spesa comune (pulizie, potenziamento internet, una sedia rotta) ripartita tra i membri — quote uguali, in proporzione all'abbonamento, in proporzione all'utilizzo o una chiave per membro — con ogni quota in anteprima prima della registrazione. Le quote diventano righe della prossima fattura di utilizzo; uno storno genera note di credito. Passa dalle regole di convalida. Disattivato: nessuna ripartizione.",
   "featureExpenseRepartitionTitle": "Spese condivise",
   "featureExpenseRepartitionWizard": "Assistente di ripartizione",
@@ -12999,6 +13099,10 @@
   },
   "masterDataCount": "{count, plural, =0{Nessuna voce} one{{count} voce} other{{count} voci}}",
   "masterDataCustomersDesc": "A chi si fattura",
+  "masterDataExpenseCategoriesDesc": "Le categorie sotto cui si registra una spesa o un giustificativo: un elenco proprio, con parole proprie.",
+  "@masterDataExpenseCategoriesDesc": {
+    "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
   "masterDataGroupCatalogue": "Catalogo",
   "masterDataGroupMeasures": "Misure e imposte",
   "masterDataGroupPartners": "Partner commerciali",
@@ -17070,6 +17174,10 @@
   "refusalCounterTenders": "I pagamenti non saldano esattamente questa vendita, oppure uno di essi non è accettato qui.",
   "refusalCounterTill": "La cassa non è pronta per questo: la apra prima, oppure è già aperta o chiusa.",
   "refusalCounterUnsupported": "Questa operazione non è supportata per il Suo paese nel caso dichiarato nelle impostazioni: non è stato numerato nulla e non è stato incassato nulla.",
+  "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
+  "@refusalExpenseCategory": {
+    "description": "#4512 expense categories: refusalExpenseCategory"
+  },
   "refusalExpenseVat": "L’IVA di questa spesa non è accettata: scegliere un’aliquota IVA di questa attività e indicare l’IVA addebitata da un fornitore all’estero solo come aliquota e importo del suo documento.",
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
@@ -19563,7 +19671,6 @@
     "description": "#2487 settings: Setting hint."
   },
   "settingHintCounterBlindCount": "Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.",
-  "settingHintCounterCashReasons": "I motivi che una persona può indicare per il denaro versato nel cassetto o prelevato, separati da virgole (per esempio resto, spesa, altro).",
   "settingHintCounterCountByDenomination": "Il fondo e il cassetto contato si indicano per tagli (quanti di ogni banconota e moneta) invece che come totale. I conteggi devono dare l'importo.",
   "settingHintCounterCustomerlessSales": "Consentite: si può vendere senza indicare un cliente. Rifiutate: ogni vendita ne indica uno. Una vendita senza cliente non crea mai un account, un socio o un abbonamento.",
   "settingHintCounterDocumentChannel": "Condiviso (messaggio o posta), stampato o entrambi. Lo scontrino è lo stesso documento immutabile in ogni caso.",
@@ -19829,7 +19936,6 @@
     "description": "#2487 settings: Setting label."
   },
   "settingLabelCounterBlindCount": "Contare il cassetto alla cieca",
-  "settingLabelCounterCashReasons": "Motivi di entrate e uscite di contante",
   "settingLabelCounterCountByDenomination": "Contare per tagli",
   "settingLabelCounterCustomerlessSales": "Vendite senza cliente indicato",
   "settingLabelCounterDocumentChannel": "Come lo scontrino lascia il banco",
@@ -24473,6 +24579,11 @@
   "tillCashExact": "Importo esatto",
   "tillCashGiven": "Contanti dati",
   "tillCashInvalid": "Inserisca l'importo dato come numero.",
+  "tillCashReasonChange": "Resto",
+  "tillCashReasonCountDifference": "Differenza di conteggio",
+  "tillCashReasonCountingError": "Errore di conteggio",
+  "tillCashReasonExpense": "Spesa",
+  "tillCashReasonOther": "Altro",
   "tillCashShort": "I contanti dati sono inferiori al totale.",
   "tillCategoryAll": "Tutti",
   "@tillCategoryAll": {

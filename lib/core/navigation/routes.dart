@@ -62,6 +62,8 @@ abstract final class Routes {
   static const moneySuppliers = '/money/suppliers';
   /// #4496 -- the bank accounts statements are imported into.
   static const moneyBankAccounts = '/money/bank-accounts';
+  /// #4512 -- the categories an expense is filed under.
+  static const moneyExpenseCategories = '/money/expense-categories';
   static const nfcConfig = '/nfc-config';
   static const onboarding = '/onboarding';
   static const onboardingJoin = '/onboarding?join=1';
@@ -104,6 +106,9 @@ abstract final class Routes {
   static const stockSettings = '/stock/settings';
   static const tillReceipts = '/till/receipts';
   static const tillDrawer = '/till/drawer';
+
+  /// #4514 -- the business's cash reasons, from the Master data page.
+  static const tillCashReasons = '/till/reasons';
 
   /// #4448 -- the layout editor of one till (`?name=` its name); [tillLayoutOf] fills in the till.
   static const tillLayout = '/till/layout/:tillId';

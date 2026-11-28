@@ -300,6 +300,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/till', RouteClass.workspace, namesRole: true, place: 'drawer-till', measure: PageMeasure.work), // #4366
   RouteRule('/till/drawer', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4367
   RouteRule('/till/day', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4367
+  RouteRule('/till/reasons', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4514
   RouteRule('/till/layout/:tillId', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4448
   RouteRule('/till/receipts', RouteClass.workspace, namesRole: true, place: 'drawer-till', measure: PageMeasure.reading), // #4185
   RouteRule('/money/quotes', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4492: a records table
@@ -317,6 +318,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/sales', RouteClass.workspace, namesRole: true, place: 'drawer-invoices', measure: PageMeasure.work),
   RouteRule('/money/cash', RouteClass.workspace, namesRole: true, place: 'drawer-cash', measure: PageMeasure.work),
   RouteRule('/money/bank-accounts', RouteClass.workspace, namesRole: true, place: 'drawer-cash', measure: PageMeasure.form), // #4496
+  RouteRule('/money/expense-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4512
   RouteRule('/money/accounting', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616: a dashboard
   RouteRule('/money/accounting/exports', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616
   RouteRule('/accounting/connected', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.reading), // #3906: a target's sign-in, completed

@@ -150,6 +150,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.counterReceiptPrinter,
       // #4466
       WorkspaceFeature.counterEmbeddedTerminal,
+      // #4514
+      WorkspaceFeature.counterCashReasons,
     ]),
   ]),
   // #4449 — the goods the business keeps, moves, counts and traces: out of pricing, into a process of their own.
@@ -226,6 +228,7 @@ const workspaceProcesses = <WorkspaceProcess>[
     ]),
     WorkspaceSubprocess('expenses', [
       WorkspaceFeature.supplyExpenses,
+      WorkspaceFeature.expenseCategories, // #4512
       WorkspaceFeature.expenseRepartitionWizard,
       WorkspaceFeature.scheduledExpenses,
       WorkspaceFeature.expenseRepartition,

@@ -6822,6 +6822,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cashHubToPay => 'To pay';
 
   @override
+  String get cashReasonsAdd => 'Add a reason';
+
+  @override
+  String get cashReasonsArchived => 'Archived';
+
+  @override
+  String get cashReasonsArchivedHelp =>
+      'An archived reason is no longer offered; the entries recorded with it keep it.';
+
+  @override
+  String cashReasonsArchivedName(String name) {
+    return '$name (archived)';
+  }
+
+  @override
+  String get cashReasonsBuiltinHint => 'Named by the app in every language.';
+
+  @override
+  String get cashReasonsEdit => 'Reason';
+
+  @override
+  String get cashReasonsName => 'Name';
+
+  @override
+  String get cashReasonsNameMissing => 'Give the reason a name.';
+
+  @override
+  String cashReasonsNameTooLong(int max) {
+    return 'A name has at most $max characters.';
+  }
+
+  @override
+  String get cashReasonsProcessMissing => 'Choose at least one use.';
+
+  @override
+  String get cashReasonsProcesses => 'Used for';
+
+  @override
+  String get cashReasonsSaved => 'Reason saved.';
+
+  @override
+  String get cashReasonsSubtitle =>
+      'The reasons a person gives for cash in or out of a drawer and for a count that differs.';
+
+  @override
+  String get cashReasonsTitle => 'Cash reasons';
+
+  @override
   String get chBareLetting => 'We only let bare rooms';
 
   @override
@@ -11203,13 +11251,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsPendingHeader => 'Waiting for your confirmation';
 
   @override
+  String get expenseCategoriesEmpty => 'No category yet.';
+
+  @override
+  String get expenseCategoriesSubtitle =>
+      'The categories an expense or a receipt is filed under';
+
+  @override
+  String get expenseCategoriesTitle => 'Expense categories';
+
+  @override
+  String get expenseCategoryAdd => 'New category';
+
+  @override
+  String get expenseCategoryBuiltInMark => 'Built in';
+
+  @override
   String get expenseCategoryCoffee => 'Coffee & kitchen';
+
+  @override
+  String get expenseCategoryEditTitle => 'Edit the category';
 
   @override
   String get expenseCategoryEquipment => 'Equipment';
 
   @override
+  String get expenseCategoryMoveDown => 'Move down';
+
+  @override
+  String get expenseCategoryMoveUp => 'Move up';
+
+  @override
+  String get expenseCategoryName => 'Name';
+
+  @override
+  String get expenseCategoryNameHint =>
+      'How the category reads on an expense, for instance Cleaning';
+
+  @override
+  String get expenseCategoryNameRequired => 'Give the category a name.';
+
+  @override
+  String get expenseCategoryNameTaken =>
+      'Another active category already has this name.';
+
+  @override
+  String get expenseCategoryNewTitle => 'New expense category';
+
+  @override
   String get expenseCategoryOther => 'Other';
+
+  @override
+  String get expenseCategoryRestore => 'Bring back';
+
+  @override
+  String get expenseCategoryRetire => 'Retire';
+
+  @override
+  String get expenseCategoryRetiredMark => 'Retired';
+
+  @override
+  String get expenseCategoryRetiredSection => 'Retired categories';
+
+  @override
+  String get expenseCategorySaveFailed =>
+      'The category was not saved. Try again.';
+
+  @override
+  String get expenseCategoryScheduled => 'Scheduled expenses';
 
   @override
   String get expenseCategorySupplies => 'Supplies';
@@ -12251,6 +12360,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The space file (XML) carries the whole configuration — tariffs, legal identity, booking and validation rules, roles, document designs, sites, closure days — and importing it applies it, even on a space that already has bookings. Off: the file carries settings and floor plan only.';
 
   @override
+  String get featureCounterCashReasonsDesc =>
+      'Name the reasons of cash put into or taken out of a till drawer, and of a count that differs, beside the built-in ones. Off: the till offers the reasons as they are.';
+
+  @override
+  String get featureCounterCashReasonsTitle => 'Cash reasons';
+
+  @override
   String get featureCounterEmbeddedTerminalDesc =>
       'Connect a till board, the small screen at the counter that takes payments, to this business: Settings › Devices reads its QR code or its typed code and shows which board it is. Off: no devices page.';
 
@@ -12441,6 +12557,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureEventsTabDesc => 'Activity feed and pending confirmations.';
+
+  @override
+  String get featureExpenseCategoriesDesc =>
+      'The business keeps its own list of the categories an expense is filed under: add one, rename one, put them in order, retire one that is no longer used. An expense keeps the category it was filed under.';
+
+  @override
+  String get featureExpenseCategoriesTitle => 'Expense categories';
 
   @override
   String get featureExpenseRepartitionDesc =>
@@ -21420,6 +21543,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataCustomersDesc => 'Who you invoice';
 
   @override
+  String get masterDataExpenseCategoriesDesc =>
+      'The categories an expense or a receipt is filed under: your own list, in your own words.';
+
+  @override
   String get masterDataGroupCatalogue => 'Catalogue';
 
   @override
@@ -29829,6 +29956,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
 
   @override
+  String get refusalExpenseCategory =>
+      'This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
+
+  @override
   String get refusalExpenseVat =>
       'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.';
 
@@ -32935,10 +33066,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.';
 
   @override
-  String get settingHintCounterCashReasons =>
-      'The reasons a person may give for money paid into or out of the drawer, separated by commas (for example change, expense, other).';
-
-  @override
   String get settingHintCounterCountByDenomination =>
       'The float and the counted drawer are given by denomination (how many of each note and coin) rather than as a total. The counts must add up to the amount.';
 
@@ -33400,9 +33527,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Count the drawer blind';
-
-  @override
-  String get settingLabelCounterCashReasons => 'Reasons for cash in and out';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Count by denomination';
@@ -41645,6 +41769,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillCashInvalid => 'Enter the amount given as a number.';
+
+  @override
+  String get tillCashReasonChange => 'Change';
+
+  @override
+  String get tillCashReasonCountDifference => 'Count difference';
+
+  @override
+  String get tillCashReasonCountingError => 'Counting error';
+
+  @override
+  String get tillCashReasonExpense => 'Expense';
+
+  @override
+  String get tillCashReasonOther => 'Other';
 
   @override
   String get tillCashShort => 'The cash given is less than the total.';

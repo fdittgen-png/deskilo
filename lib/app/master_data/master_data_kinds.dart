@@ -80,6 +80,13 @@ enum MasterDataKind {
     Icons.point_of_sale_outlined,
     [WorkspaceFeature.counterTillSessions],
   ),
+  // #4514 — the reasons of cash in and out and of a count's difference
+  cashReasons(
+    MasterDataGroup.placesAndStock,
+    Routes.tillCashReasons,
+    Icons.label_outline,
+    [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterCashReasons],
+  ),
   // #4466 — the till boards: one connected by its QR code or its typed code
   devices(
     MasterDataGroup.placesAndStock,
@@ -98,6 +105,12 @@ enum MasterDataKind {
     Routes.moneyCustomers,
     Icons.people_outline,
     [WorkspaceFeature.billingCustomers],
+  ),
+  expenseCategories(
+    MasterDataGroup.organisation,
+    Routes.moneyExpenseCategories,
+    Icons.sell_outlined,
+    [WorkspaceFeature.expenseCategories],
   ),
   bankAccounts(
     MasterDataGroup.organisation,
@@ -132,10 +145,12 @@ enum MasterDataKind {
     services => l10n.servicesTitle,
     places => l10n.stockPlacesTitle,
     tills => l10n.masterDataTills,
+    cashReasons => l10n.cashReasonsTitle,
     devices => l10n.devicePairingTitle,
     suppliers => l10n.bookRoleSuppliers,
     customers => l10n.billingCustomersTitle,
     bankAccounts => l10n.bankAccountsTitle,
+    expenseCategories => l10n.expenseCategoriesTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -148,10 +163,12 @@ enum MasterDataKind {
     services => l10n.masterDataServicesDesc,
     places => l10n.masterDataPlacesDesc,
     tills => l10n.masterDataTillsDesc,
+    cashReasons => l10n.cashReasonsSubtitle,
     devices => l10n.devicePairingSubtitle,
     suppliers => l10n.masterDataSuppliersDesc,
     customers => l10n.masterDataCustomersDesc,
     bankAccounts => l10n.bankAccountsSubtitle,
+    expenseCategories => l10n.masterDataExpenseCategoriesDesc,
     sites => l10n.masterDataSitesDesc,
   };
 

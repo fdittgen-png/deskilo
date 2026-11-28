@@ -6861,6 +6861,54 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cashHubToPay => 'Da pagare';
 
   @override
+  String get cashReasonsAdd => 'Aggiungere un motivo';
+
+  @override
+  String get cashReasonsArchived => 'Archiviato';
+
+  @override
+  String get cashReasonsArchivedHelp =>
+      'Un motivo archiviato non è più proposto; i movimenti registrati con esso lo conservano.';
+
+  @override
+  String cashReasonsArchivedName(String name) {
+    return '$name (archiviato)';
+  }
+
+  @override
+  String get cashReasonsBuiltinHint => 'Indicato dall\'app in ogni lingua.';
+
+  @override
+  String get cashReasonsEdit => 'Motivo';
+
+  @override
+  String get cashReasonsName => 'Nome';
+
+  @override
+  String get cashReasonsNameMissing => 'Indichi un nome per il motivo.';
+
+  @override
+  String cashReasonsNameTooLong(int max) {
+    return 'Un nome ha al massimo $max caratteri.';
+  }
+
+  @override
+  String get cashReasonsProcessMissing => 'Scelga almeno un uso.';
+
+  @override
+  String get cashReasonsProcesses => 'Usato per';
+
+  @override
+  String get cashReasonsSaved => 'Motivo salvato.';
+
+  @override
+  String get cashReasonsSubtitle =>
+      'I motivi indicati per il contante entrato o uscito da un cassetto e per un conteggio che differisce.';
+
+  @override
+  String get cashReasonsTitle => 'Motivi di contante';
+
+  @override
   String get chBareLetting => 'Affittiamo solo locali nudi';
 
   @override
@@ -11285,13 +11333,74 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventsPendingHeader => 'In attesa della sua conferma';
 
   @override
+  String get expenseCategoriesEmpty => 'Nessuna categoria per ora.';
+
+  @override
+  String get expenseCategoriesSubtitle =>
+      'Le categorie sotto cui si registra una spesa o un giustificativo';
+
+  @override
+  String get expenseCategoriesTitle => 'Categorie di spesa';
+
+  @override
+  String get expenseCategoryAdd => 'Nuova categoria';
+
+  @override
+  String get expenseCategoryBuiltInMark => 'Predefinita';
+
+  @override
   String get expenseCategoryCoffee => 'Caffè e cucina';
+
+  @override
+  String get expenseCategoryEditTitle => 'Modificare la categoria';
 
   @override
   String get expenseCategoryEquipment => 'Attrezzatura';
 
   @override
+  String get expenseCategoryMoveDown => 'Sposta giù';
+
+  @override
+  String get expenseCategoryMoveUp => 'Sposta su';
+
+  @override
+  String get expenseCategoryName => 'Nome';
+
+  @override
+  String get expenseCategoryNameHint =>
+      'Come si legge la categoria su una spesa, ad esempio Pulizia';
+
+  @override
+  String get expenseCategoryNameRequired => 'Dare un nome alla categoria.';
+
+  @override
+  String get expenseCategoryNameTaken =>
+      'Un’altra categoria attiva ha già questo nome.';
+
+  @override
+  String get expenseCategoryNewTitle => 'Nuova categoria di spesa';
+
+  @override
   String get expenseCategoryOther => 'Altro';
+
+  @override
+  String get expenseCategoryRestore => 'Ripristinare';
+
+  @override
+  String get expenseCategoryRetire => 'Ritirare';
+
+  @override
+  String get expenseCategoryRetiredMark => 'Ritirata';
+
+  @override
+  String get expenseCategoryRetiredSection => 'Categorie ritirate';
+
+  @override
+  String get expenseCategorySaveFailed =>
+      'La categoria non è stata salvata. Riprovare.';
+
+  @override
+  String get expenseCategoryScheduled => 'Spese pianificate';
 
   @override
   String get expenseCategorySupplies => 'Materiale';
@@ -12340,6 +12449,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il file dello spazio (XML) porta l\'intera configurazione — tariffe, identità legale, regole di prenotazione e convalida, ruoli, layout dei documenti, sedi, giorni di chiusura — e l\'importazione la applica, anche su uno spazio che ha già prenotazioni. Disattivato: il file porta solo impostazioni e planimetria.';
 
   @override
+  String get featureCounterCashReasonsDesc =>
+      'Indicare i motivi del contante versato in un cassetto di cassa o prelevato, e di un conteggio che differisce, accanto a quelli previsti. Disattivato: la cassa propone i motivi così come sono.';
+
+  @override
+  String get featureCounterCashReasonsTitle => 'Motivi di contante';
+
+  @override
   String get featureCounterEmbeddedTerminalDesc =>
       'Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.';
 
@@ -12534,6 +12650,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureEventsTabDesc =>
       'Cronologia delle attività e conferme in sospeso.';
+
+  @override
+  String get featureExpenseCategoriesDesc =>
+      'L’attività tiene un proprio elenco delle categorie sotto cui si registra una spesa: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Una spesa conserva la categoria sotto cui è stata registrata.';
+
+  @override
+  String get featureExpenseCategoriesTitle => 'Categorie di spesa';
 
   @override
   String get featureExpenseRepartitionDesc =>
@@ -21587,6 +21710,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataCustomersDesc => 'A chi si fattura';
 
   @override
+  String get masterDataExpenseCategoriesDesc =>
+      'Le categorie sotto cui si registra una spesa o un giustificativo: un elenco proprio, con parole proprie.';
+
+  @override
   String get masterDataGroupCatalogue => 'Catalogo';
 
   @override
@@ -30076,6 +30203,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa operazione non è supportata per il Suo paese nel caso dichiarato nelle impostazioni: non è stato numerato nulla e non è stato incassato nulla.';
 
   @override
+  String get refusalExpenseCategory =>
+      'Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
+
+  @override
   String get refusalExpenseVat =>
       'L’IVA di questa spesa non è accettata: scegliere un’aliquota IVA di questa attività e indicare l’IVA addebitata da un fornitore all’estero solo come aliquota e importo del suo documento.';
 
@@ -33216,10 +33347,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.';
 
   @override
-  String get settingHintCounterCashReasons =>
-      'I motivi che una persona può indicare per il denaro versato nel cassetto o prelevato, separati da virgole (per esempio resto, spesa, altro).';
-
-  @override
   String get settingHintCounterCountByDenomination =>
       'Il fondo e il cassetto contato si indicano per tagli (quanti di ogni banconota e moneta) invece che come totale. I conteggi devono dare l\'importo.';
 
@@ -33688,10 +33815,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Contare il cassetto alla cieca';
-
-  @override
-  String get settingLabelCounterCashReasons =>
-      'Motivi di entrate e uscite di contante';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Contare per tagli';
@@ -42041,6 +42164,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillCashInvalid => 'Inserisca l\'importo dato come numero.';
+
+  @override
+  String get tillCashReasonChange => 'Resto';
+
+  @override
+  String get tillCashReasonCountDifference => 'Differenza di conteggio';
+
+  @override
+  String get tillCashReasonCountingError => 'Errore di conteggio';
+
+  @override
+  String get tillCashReasonExpense => 'Spesa';
+
+  @override
+  String get tillCashReasonOther => 'Altro';
 
   @override
   String get tillCashShort => 'I contanti dati sono inferiori al totale.';

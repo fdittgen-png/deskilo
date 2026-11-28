@@ -10727,6 +10727,90 @@ abstract class AppLocalizations {
   /// **'To pay'**
   String get cashHubToPay;
 
+  /// #4514 button adding a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reason'**
+  String get cashReasonsAdd;
+
+  /// #4514 the archive switch
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get cashReasonsArchived;
+
+  /// #4514 under the archive switch
+  ///
+  /// In en, this message translates to:
+  /// **'An archived reason is no longer offered; the entries recorded with it keep it.'**
+  String get cashReasonsArchivedHelp;
+
+  /// #4514 an archived reason in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String cashReasonsArchivedName(String name);
+
+  /// #4514 a built-in reason has no name to type
+  ///
+  /// In en, this message translates to:
+  /// **'Named by the app in every language.'**
+  String get cashReasonsBuiltinHint;
+
+  /// #4514 the reason sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get cashReasonsEdit;
+
+  /// #4514 the reason name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cashReasonsName;
+
+  /// #4514 refusal: no name
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason a name.'**
+  String get cashReasonsNameMissing;
+
+  /// #4514 refusal: a name too long [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A name has at most {max} characters.'**
+  String cashReasonsNameTooLong(int max);
+
+  /// #4514 refusal: no use chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one use.'**
+  String get cashReasonsProcessMissing;
+
+  /// #4514 the uses of a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Used for'**
+  String get cashReasonsProcesses;
+
+  /// #4514 after a save
+  ///
+  /// In en, this message translates to:
+  /// **'Reason saved.'**
+  String get cashReasonsSaved;
+
+  /// #4514 the master data card line
+  ///
+  /// In en, this message translates to:
+  /// **'The reasons a person gives for cash in or out of a drawer and for a count that differs.'**
+  String get cashReasonsSubtitle;
+
+  /// #4514 the cash reasons screen title and master data card
+  ///
+  /// In en, this message translates to:
+  /// **'Cash reasons'**
+  String get cashReasonsTitle;
+
   /// #2360: chBareLetting
   ///
   /// In en, this message translates to:
@@ -17872,11 +17956,47 @@ abstract class AppLocalizations {
   /// **'Waiting for your confirmation'**
   String get eventsPendingHeader;
 
+  /// #4512 expense categories: expenseCategoriesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No category yet.'**
+  String get expenseCategoriesEmpty;
+
+  /// #4512 expense categories: expenseCategoriesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The categories an expense or a receipt is filed under'**
+  String get expenseCategoriesSubtitle;
+
+  /// #4512 expense categories: expenseCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Expense categories'**
+  String get expenseCategoriesTitle;
+
+  /// #4512 expense categories: expenseCategoryAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get expenseCategoryAdd;
+
+  /// #4512 expense categories: expenseCategoryBuiltInMark
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get expenseCategoryBuiltInMark;
+
   /// Expense category option
   ///
   /// In en, this message translates to:
   /// **'Coffee & kitchen'**
   String get expenseCategoryCoffee;
+
+  /// #4512 expense categories: expenseCategoryEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get expenseCategoryEditTitle;
 
   /// Expense category option
   ///
@@ -17884,11 +18004,89 @@ abstract class AppLocalizations {
   /// **'Equipment'**
   String get expenseCategoryEquipment;
 
+  /// #4512 expense categories: expenseCategoryMoveDown
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get expenseCategoryMoveDown;
+
+  /// #4512 expense categories: expenseCategoryMoveUp
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get expenseCategoryMoveUp;
+
+  /// #4512 expense categories: expenseCategoryName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get expenseCategoryName;
+
+  /// #4512 expense categories: expenseCategoryNameHint
+  ///
+  /// In en, this message translates to:
+  /// **'How the category reads on an expense, for instance Cleaning'**
+  String get expenseCategoryNameHint;
+
+  /// #4512 expense categories: expenseCategoryNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get expenseCategoryNameRequired;
+
+  /// #4512 expense categories: expenseCategoryNameTaken
+  ///
+  /// In en, this message translates to:
+  /// **'Another active category already has this name.'**
+  String get expenseCategoryNameTaken;
+
+  /// #4512 expense categories: expenseCategoryNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New expense category'**
+  String get expenseCategoryNewTitle;
+
   /// Expense category option
   ///
   /// In en, this message translates to:
   /// **'Other'**
   String get expenseCategoryOther;
+
+  /// #4512 expense categories: expenseCategoryRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get expenseCategoryRestore;
+
+  /// #4512 expense categories: expenseCategoryRetire
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get expenseCategoryRetire;
+
+  /// #4512 expense categories: expenseCategoryRetiredMark
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get expenseCategoryRetiredMark;
+
+  /// #4512 expense categories: expenseCategoryRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired categories'**
+  String get expenseCategoryRetiredSection;
+
+  /// #4512 expense categories: expenseCategorySaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The category was not saved. Try again.'**
+  String get expenseCategorySaveFailed;
+
+  /// #4512 expense categories: the built-in category scheduled occurrences are filed under
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled expenses'**
+  String get expenseCategoryScheduled;
 
   /// Expense category option
   ///
@@ -19834,6 +20032,18 @@ abstract class AppLocalizations {
   /// **'The space file (XML) carries the whole configuration — tariffs, legal identity, booking and validation rules, roles, document designs, sites, closure days — and importing it applies it, even on a space that already has bookings. Off: the file carries settings and floor plan only.'**
   String get featureConfigurationTransferDesc;
 
+  /// #4514 what the cash reasons feature does
+  ///
+  /// In en, this message translates to:
+  /// **'Name the reasons of cash put into or taken out of a till drawer, and of a count that differs, beside the built-in ones. Off: the till offers the reasons as they are.'**
+  String get featureCounterCashReasonsDesc;
+
+  /// #4514 the cash reasons feature
+  ///
+  /// In en, this message translates to:
+  /// **'Cash reasons'**
+  String get featureCounterCashReasonsTitle;
+
   /// #4466 the till boards feature
   ///
   /// In en, this message translates to:
@@ -20163,6 +20373,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Activity feed and pending confirmations.'**
   String get featureEventsTabDesc;
+
+  /// #4512 expense categories: featureExpenseCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its own list of the categories an expense is filed under: add one, rename one, put them in order, retire one that is no longer used. An expense keeps the category it was filed under.'**
+  String get featureExpenseCategoriesDesc;
+
+  /// #4512 expense categories: featureExpenseCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Expense categories'**
+  String get featureExpenseCategoriesTitle;
 
   /// Shown as a text in feature copy (workspace).
   ///
@@ -34018,6 +34240,12 @@ abstract class AppLocalizations {
   /// **'Who you invoice'**
   String get masterDataCustomersDesc;
 
+  /// #4512 expense categories: masterDataExpenseCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The categories an expense or a receipt is filed under: your own list, in your own words.'**
+  String get masterDataExpenseCategoriesDesc;
+
   /// #4485 group of the Master data page: items, item groups, services
   ///
   /// In en, this message translates to:
@@ -47850,6 +48078,12 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
+  /// #4512 expense categories: refusalExpenseCategory
+  ///
+  /// In en, this message translates to:
+  /// **'This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.'**
+  String get refusalExpenseCategory;
+
   /// #4479 (0994) DKV02: the VAT treatment of an expense is refused
   ///
   /// In en, this message translates to:
@@ -52827,12 +53061,6 @@ abstract class AppLocalizations {
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
-  /// **'The reasons a person may give for money paid into or out of the drawer, separated by commas (for example change, expense, other).'**
-  String get settingHintCounterCashReasons;
-
-  /// #4367 setting label/hint or refusal
-  ///
-  /// In en, this message translates to:
   /// **'The float and the counted drawer are given by denomination (how many of each note and coin) rather than as a total. The counts must add up to the amount.'**
   String get settingHintCounterCountByDenomination;
 
@@ -53555,12 +53783,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Count the drawer blind'**
   String get settingLabelCounterBlindCount;
-
-  /// #4367 setting label/hint or refusal
-  ///
-  /// In en, this message translates to:
-  /// **'Reasons for cash in and out'**
-  String get settingLabelCounterCashReasons;
 
   /// #4367 setting label/hint or refusal
   ///
@@ -67035,6 +67257,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4514 the built-in reason: change for the drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get tillCashReasonChange;
+
+  /// #4514 a use of a reason: a count that differs at close
+  ///
+  /// In en, this message translates to:
+  /// **'Count difference'**
+  String get tillCashReasonCountDifference;
+
+  /// #4514 the built-in reason of a count difference: a counting error
+  ///
+  /// In en, this message translates to:
+  /// **'Counting error'**
+  String get tillCashReasonCountingError;
+
+  /// #4514 the built-in reason: a small expense paid from the drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get tillCashReasonExpense;
+
+  /// #4514 the built-in reason: other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tillCashReasonOther;
 
   /// #4366 the till
   ///
