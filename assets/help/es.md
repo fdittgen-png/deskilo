@@ -3162,6 +3162,8 @@ Un artículo trazado indica de dónde se tomó. Cuando vende un artículo seguid
 
 Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lotes en existencia aparecen con su fecha y lo que queda, el primero en caducar primero. Un lote caducado se muestra y no se puede elegir. **El primero en caducar (elegido por el stock)** devuelve la elección al stock. Un artículo que no se sigue por lote dice que no tiene lote que elegir.
 
+**Existencias en las teclas.** Un artículo cuyo ajuste de caja **Mostrar las existencias en la caja** está activado, en su grupo de artículos o en el propio artículo, muestra en su tecla cuántos hay en existencias, en su unidad de existencias (**12 en existencias**). El número cuenta los lugares del negocio que tienen existencias, ni pérdidas ni mercancía en camino, y se vuelve a leer tras cada venta. Es solo información: la caja sigue vendiendo un artículo a 0.
+
 ### Imprimir el tique y abrir el cajón
 
 **Público:** Administrador/a · Propietario

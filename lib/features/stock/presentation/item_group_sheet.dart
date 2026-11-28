@@ -78,6 +78,7 @@ class _GroupDraft {
       tagMode = group?.params['tag_mode'] as String?,
       unit = group?.params['inventory_unit'] as String?,
       sold = group?.params['sold_by_weight'] as bool?,
+      showsStock = group?.params['till_shows_stock'] as bool?,
       depositItem = group?.params[groupParamDepositItem] as String?,
       zone = group?.params['home_zone_id'] as String?,
       vat = group?.params['vat_rate_id'] as String?,
@@ -121,6 +122,7 @@ class _GroupDraft {
   String? tagMode;
   String? unit;
   bool? sold;
+  bool? showsStock;
   String? depositItem;
   String? zone;
   String? vat;
@@ -161,6 +163,7 @@ class _GroupDraft {
       'sold_by_weight': sold,
       groupParamCategory: _text('tillCategory'),
       groupParamColour: _text('keyColour'),
+      'till_shows_stock': showsStock,
       groupParamDepositItem: depositItem,
       groupParamDepositMinor: _int('depositMinor'),
       groupParamLabelTemplate: _text('labelTemplate'),
@@ -329,6 +332,15 @@ class _GroupDraft {
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
       const FormGap(), AppTextField(key: const ValueKey('item-group-till-category'), controller: fields['tillCategory'], fieldKey: 'tillCategory', label: l10n.itemGroupTillCategory, onChanged: (_) => _preview = null),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
+      // #4520 -- how many are in stock, on the item's till key
+      const FormGap(),
+      AppDropdownField<bool?>(
+        key: const ValueKey('item-group-shows-stock'),
+        label: l10n.itemGroupTillShowsStock,
+        value: showsStock,
+        items: [(null, l10n.itemGroupNotSet), (true, l10n.itemGroupYes), (false, l10n.itemGroupNo)],
+        onChanged: (v) => edit(() => showsStock = v),
+      ),
       const FormGap(),
       AppDropdownField<String?>(
         key: const ValueKey('item-group-deposit-item'),

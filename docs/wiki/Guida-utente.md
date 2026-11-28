@@ -3310,6 +3310,8 @@ Un articolo tracciato indica da dove è stato preso. Quando vende un articolo ge
 
 Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti disponibili sono elencati con la data e quanto resta, il primo a scadere per primo. Un lotto scaduto è mostrato e non può essere scelto. **Il primo a scadere (scelto dal magazzino)** restituisce la scelta al magazzino. Un articolo non tracciato per lotto dice che non ha un lotto da scegliere.
 
+**Giacenza sui tasti.** Un articolo con l'impostazione di cassa **Mostrare la giacenza alla cassa** attiva, sul suo gruppo di articoli o sull'articolo stesso, mostra sul tasto quanti ce ne sono in giacenza, nella sua unità di magazzino (**12 in giacenza**). Il numero conta i luoghi dell'attività che tengono giacenza, né le perdite né la merce in viaggio, e viene riletto dopo ogni vendita. È solo un'informazione: la cassa vende comunque un articolo a 0.
+
 <!-- anchor: user.money.till-printer -->
 ### Stampare lo scontrino e aprire il cassetto
 

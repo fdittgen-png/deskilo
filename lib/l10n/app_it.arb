@@ -11732,6 +11732,7 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Mostrare la giacenza alla cassa",
   "itemGroupTrackingSerial": "Per pezzo (seriale)",
   "itemGroupUnitsFollowHint": "La seguono tutti gli articoli di questo gruppo senza unità propria",
   "@itemGroupUnitsFollowHint": {
@@ -24663,6 +24664,7 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Articoli da battere",
   "tillLayoutAdd": "Aggiungere un elemento",

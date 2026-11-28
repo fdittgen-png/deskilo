@@ -19793,6 +19793,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupTillCategory => 'Kassenkategorie';
 
   @override
+  String get itemGroupTillShowsStock => 'Bestand an der Kasse anzeigen';
+
+  @override
   String get itemGroupTrackingSerial => 'Pro Stück (seriell)';
 
   @override
@@ -42706,6 +42709,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillFailed =>
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity auf Lager';
+  }
 
   @override
   String get tillKeysEmpty =>

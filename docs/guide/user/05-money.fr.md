@@ -899,6 +899,8 @@ Un article tracé indique d'où il a été pris. Quand vous vendez un article su
 
 Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : les lots en stock sont listés avec leur date et ce qu'il en reste, le premier à expirer en premier. Un lot dont la date est dépassée est affiché et ne peut pas être choisi. **Le premier à expirer (choisi par le stock)** rend le choix au stock. Un article qui n'est pas suivi par lot dit qu'il n'a pas de lot à choisir.
 
+**Stock sur les touches.** Un article dont le réglage **Afficher le stock à la caisse** est activé, sur son groupe d'articles ou sur l'article lui-même, indique sur sa touche combien il y en a en stock, dans son unité de stock (**12 en stock**). Le nombre compte les emplacements de l'entreprise qui tiennent du stock, ni les pertes ni la marchandise en route, et il est relu après chaque vente. C'est une information : la caisse vend toujours un article à 0.
+
 <!-- anchor: user.money.till-printer -->
 ### Imprimer le ticket et ouvrir le tiroir
 

@@ -25740,6 +25740,10 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Show the stock at the till",
+  "@itemGroupTillShowsStock": {
+    "description": "#4520 an item setting: its till key shows how many are in stock"
+  },
   "itemGroupTrackingSerial": "By piece (serial)",
   "@itemGroupTrackingSerial": {
     "description": "#4361 G12 item groups: itemGroupTrackingSerial"
@@ -55085,6 +55089,15 @@
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {
     "description": "#4366 the till"
+  },
+  "tillKeyInStock": "{quantity} in stock",
+  "@tillKeyInStock": {
+    "description": "#4520 on a till key: the quantity in stock with its unit [not a count: quantity]",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   },
   "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
   "@tillKeysEmpty": {

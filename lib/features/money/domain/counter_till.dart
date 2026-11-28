@@ -461,6 +461,7 @@ class TillKey {
     this.minAge,
     this.weighed = false,
     this.depositItemId,
+    this.inStock,
   });
 
   final String id;
@@ -485,10 +486,25 @@ class TillKey {
 
   /// The item whose deposit is added with this one, or null.
   final String? depositItemId;
+
+  /// #4520 -- how many are in stock, in [unit], for an item that shows it at the till; null for one that does not.
+  final String? inStock;
 }
 
 /// #4476 -- a copy of a finalized receipt, printed again: counted by the server and never numbered again. Its number
 /// among the copies (1, 2, ...) is what the copy shows.
+/// #4520 -- the stock on hand of the items that show it at the till (their setting, or their group's): item id -> the
+/// quantity as the server gives it, in the item's stock unit. Information only: the till sells at 0 as before.
+abstract interface class TillStockPort {
+  Future<Map<String, String>> stockOnKeys(String workspaceId, {String? tillId});
+}
+
+/// The answer of `counter_till_stock_v1`: item id -> quantity, every digit as the server sent it.
+Map<String, String> tillStockOf(Object? json) => {
+  for (final row in json is List ? json : const <Object?>[])
+    if (row is Map && row['item_id'] is String) row['item_id'] as String: '${row['quantity'] ?? 0}',
+};
+
 abstract interface class TillCopyPort {
   Future<int> copy(String workspaceId, {required String requestId, required String receiptId});
 }

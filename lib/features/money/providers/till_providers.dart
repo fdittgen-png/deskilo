@@ -19,6 +19,19 @@ final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(
   _ => null,
 });
 
+/// #4520 -- the stock at the till: the till port itself where it reads it, null where it does not.
+final tillStockPortProvider = Provider<TillStockPort?>((ref) => switch (ref.watch(tillPortProvider)) {
+  final TillStockPort stock => stock,
+  _ => null,
+});
+
+/// #4520 -- the stock of the items that show it at the till, read again after each sale (the till invalidates it).
+/// Empty where the till does not read it; a read that fails is the till's to say, never a quantity of 0.
+final tillStockProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
+  (ref, workspaceId) async => await ref.watch(tillStockPortProvider)?.stockOnKeys(workspaceId) ?? const {},
+  retry: (_, _) => null,
+);
+
 /// #4366 -- the lots a till may sell an item from: the till port itself where it reads them, null where it does not.
 final tillLotsPortProvider = Provider<TillLotsPort?>((ref) => switch (ref.watch(tillPortProvider)) {
   final TillLotsPort lots => lots,

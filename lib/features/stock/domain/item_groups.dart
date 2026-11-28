@@ -19,6 +19,7 @@ const itemGroupEditable = [
   'sold_by_weight',
   'till_category',
   'quick_key_colour',
+  'till_shows_stock',
   'deposit_item_id',
   'deposit_minor',
   'label_template',

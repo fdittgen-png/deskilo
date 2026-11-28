@@ -19758,6 +19758,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupTillCategory => 'Categoria in cassa';
 
   @override
+  String get itemGroupTillShowsStock => 'Mostrare la giacenza alla cassa';
+
+  @override
   String get itemGroupTrackingSerial => 'Per pezzo (seriale)';
 
   @override
@@ -42627,6 +42630,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity in giacenza';
+  }
 
   @override
   String get tillKeysEmpty =>

@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4520 -- an item shows its stock at the till: its key says how many are in stock, in the reader's own format and the
+// item's unit; a key of an item that does not show it says nothing more; the Demo reads the stock as the server does.
+import 'package:deskilo/core/demo/data/demo_item_groups.dart';
+import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
+import 'package:deskilo/core/demo/data/demo_till_stock.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/presentation/till_keys.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
+    show ExactQuantity;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump_app.dart';
+
+final _en = AppLocalizationsEn();
+
+void main() {
+  testWidgets(
+    'a key of an item that shows its stock says how many are in stock; another key says nothing more',
+    (tester) async {
+      await pumpApp(
+        tester,
+        Builder(
+          builder: (context) => Column(
+            children: [
+              tillKeyLabel(
+                context,
+                const TillKey(
+                  id: 'mugs',
+                  name: 'Mugs',
+                  unit: 'piece',
+                  inStock: '12',
+                ),
+              ),
+              tillKeyLabel(
+                context,
+                const TillKey(id: 'milk', name: 'Oat milk', unit: 'l'),
+              ),
+              tillKeyLabel(
+                context,
+                const TillKey(
+                  id: 'jam',
+                  name: 'Jam',
+                  unit: 'piece',
+                  inStock: '0',
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const ValueKey('till-key-stock-mugs')), findsOneWidget);
+      expect(
+        find.textContaining(_en.tillKeyInStock('').trim()),
+        findsNWidgets(2),
+      );
+      expect(find.byKey(const ValueKey('till-key-stock-milk')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('till-key-stock-jam')),
+        findsOneWidget,
+        reason: '0 in stock is said, and the item still sells',
+      );
+    },
+  );
+
+  test('the Demo reads the stock of the items that show it, over their places, and no other', () async {
+    const ws = 'ws-1';
+    final config = DemoStockConfigCommands(ws);
+    final ledger = DemoStockLedger(ws, config);
+    final stock = await DemoTillStock(
+      ledger,
+      DemoItemGroups(ws, config, () => DateTime(2026, 11, 28)),
+    ).stockOnKeys(ws);
+    var mugs = ExactQuantity.zero;
+    for (final row in await ledger.onHand(itemId: 'demo-item-mugs')) {
+      mugs = mugs + row.quantity;
+    }
+    expect(stock, {'demo-item-mugs': mugs.text});
+  });
+
+  test('the server\'s answer is read by item, every digit kept', () {
+    expect(
+      tillStockOf([
+        {'item_id': 'a', 'quantity': '12.500000'},
+        {'item_id': 'b', 'quantity': 0},
+        {'quantity': 3},
+      ]),
+      {'a': '12.500000', 'b': '0'},
+    );
+  });
+}

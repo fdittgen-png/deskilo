@@ -11732,6 +11732,7 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Afficher le stock à la caisse",
   "itemGroupTrackingSerial": "À la pièce (série)",
   "itemGroupUnitsFollowHint": "Suivi par chaque article de ce groupe qui n’a pas d’unité propre",
   "@itemGroupUnitsFollowHint": {
@@ -24663,6 +24664,7 @@
   "tillDrawerTillSave": "Enregistrer la caisse",
   "tillDrawerTitle": "Tiroir-caisse",
   "tillFailed": "La caisse n'a pas pu le faire. Réessayez.",
+  "tillKeyInStock": "{quantity} en stock",
   "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
   "tillKeysTitle": "Articles à encaisser",
   "tillLayoutAdd": "Ajouter un élément",

@@ -19740,6 +19740,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupTillCategory => 'Categoría en caja';
 
   @override
+  String get itemGroupTillShowsStock => 'Mostrar las existencias en la caja';
+
+  @override
   String get itemGroupTrackingSerial => 'Por pieza (serie)';
 
   @override
@@ -42577,6 +42580,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity en existencias';
+  }
 
   @override
   String get tillKeysEmpty =>

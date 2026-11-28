@@ -31205,6 +31205,12 @@ abstract class AppLocalizations {
   /// **'Till category'**
   String get itemGroupTillCategory;
 
+  /// #4520 an item setting: its till key shows how many are in stock
+  ///
+  /// In en, this message translates to:
+  /// **'Show the stock at the till'**
+  String get itemGroupTillShowsStock;
+
   /// #4361 G12 item groups: itemGroupTrackingSerial
   ///
   /// In en, this message translates to:
@@ -67999,6 +68005,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
+
+  /// #4520 on a till key: the quantity in stock with its unit [not a count: quantity]
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} in stock'**
+  String tillKeyInStock(String quantity);
 
   /// #4366 the till
   ///

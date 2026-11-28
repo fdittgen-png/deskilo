@@ -76,6 +76,7 @@ import 'data/demo_stock_track_find.dart';
 import 'data/demo_stock_where_is.dart';
 import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
+import 'data/demo_till_stock.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
@@ -376,6 +377,8 @@ List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, 
 /// #4432 — the whole chain of a lot, from the business's own ledger; #4436 — and of a line its till sold, read
 /// backwards, and what carries a track ID: the lots, the pieces and those sales.
 List<Override> _stockTraceOverrides(_DemoStocks stocks, DemoSpaces<DemoTill> tills) => [
+  // #4520 -- the till reads the stock of the items that show it, from the business's own ledger
+  tillStockPortProvider.overrideWith((ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups)),
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(stocks.of(ref).ledger, sold: () => demoPickSpace(ref, tills).soldLines),
   ),

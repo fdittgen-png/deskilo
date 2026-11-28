@@ -4737,6 +4737,7 @@ Map<String, _Getter> _part10() => {
   'itemGroupAssignNone': (l) => l.itemGroupAssignNone,
   'itemGroupMinAge': (l) => l.itemGroupMinAge,
   'itemGroupReasonDepth': (l) => l.itemGroupReasonDepth,
+  'itemGroupTillShowsStock': (l) => l.itemGroupTillShowsStock,
   'journeyMemberValidators': (l) => l.journeyMemberValidators,
   'jpkKrPdGapReconciliation': (l) => l.jpkKrPdGapReconciliation,
   'kioskBadgeHint': (l) => l.kioskBadgeHint,

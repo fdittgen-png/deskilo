@@ -19605,6 +19605,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupTillCategory => 'Till category';
 
   @override
+  String get itemGroupTillShowsStock => 'Show the stock at the till';
+
+  @override
   String get itemGroupTrackingSerial => 'By piece (serial)';
 
   @override
@@ -42230,6 +42233,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillFailed => 'The till could not do that. Try again.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity in stock';
+  }
 
   @override
   String get tillKeysEmpty =>

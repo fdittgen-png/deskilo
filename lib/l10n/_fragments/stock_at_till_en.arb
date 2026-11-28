@@ -1,0 +1,15 @@
+{
+  "itemGroupTillShowsStock": "Show the stock at the till",
+  "@itemGroupTillShowsStock": {
+    "description": "#4520 an item setting: its till key shows how many are in stock"
+  },
+  "tillKeyInStock": "{quantity} in stock",
+  "@tillKeyInStock": {
+    "description": "#4520 on a till key: the quantity in stock with its unit [not a count: quantity]",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  }
+}

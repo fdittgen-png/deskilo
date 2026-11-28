@@ -12,7 +12,7 @@ import '../domain/counter_till.dart';
 /// The table of the counter's receipts, read by this file and by the counter's book.
 const String counterReceiptsTable = 'counter_receipts';
 
-class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort {
+class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort {
   SupabaseCounterTill(this._client);
 
   final SupabaseClient _client;
@@ -63,6 +63,11 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort {
   Future<int> copy(String workspaceId, {required String requestId, required String receiptId}) async => tillCopyNumberOf(
     await _call('counter_receipt_copy_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_receipt_id': receiptId}),
   );
+
+  /// #4520 (1006).
+  @override
+  Future<Map<String, String>> stockOnKeys(String workspaceId, {String? tillId}) async =>
+      tillStockOf(await _call('counter_till_stock_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId}));
 
   @override
   Future<List<TillLot>> lots(String workspaceId, String itemId) async =>
