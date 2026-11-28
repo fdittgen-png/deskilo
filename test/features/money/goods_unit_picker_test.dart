@@ -74,17 +74,23 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  await _settle(tester);
   await tester.tap(find.byKey(const ValueKey('standalone-line-0-goods')));
-  await tester.pumpAndSettle();
+  await _settle(tester);
   await tester.tap(find.text('Mugs').last);
-  await tester.pumpAndSettle();
+  await _settle(tester);
   return w;
+}
+
+/// Lets the menus and dialogs finish their animations and the pending saves complete.
+Future<void> _settle(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }
 
 Future<void> _openPicker(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('standalone-line-0-goods-unit-pick')));
-  await tester.pumpAndSettle();
+  await _settle(tester);
 }
 
 void main() {
@@ -110,11 +116,11 @@ void main() {
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
         await tester.tap(find.text('Box (set a conversion)').last);
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(find.byKey(const ValueKey('goods-conversion-dialog')), findsOneWidget);
         await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '12');
         await tester.tap(find.byKey(const ValueKey('goods-conversion-save')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(w.saved, [(unit: 'box', num: 12, den: 1)]);
         expect(form.goodsUnit?.code, 'box');
         expect(form.price.text, '12.00', reason: 'the box\'s price follows the conversion');
@@ -126,9 +132,9 @@ void main() {
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
         await tester.tap(find.text('Box (set a conversion)').last);
-        await tester.pumpAndSettle();
+        await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('goods-conversion-cancel')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(w.saved, isEmpty);
         expect(form.goodsUnit?.code, 'piece');
       });
@@ -139,17 +145,17 @@ void main() {
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
         await tester.tap(find.text('Box (set a conversion)').last);
-        await tester.pumpAndSettle();
+        await _settle(tester);
         await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '0');
         await tester.tap(find.byKey(const ValueKey('goods-conversion-save')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(find.text('Enter a number above 0, with at most three decimals.'), findsOneWidget);
         expect(w.saved, isEmpty);
 
         w.refuse = true;
         await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '12');
         await tester.tap(find.byKey(const ValueKey('goods-conversion-save')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(find.text('The conversion was not saved. The line keeps its unit.'), findsOneWidget);
         expect(form.goodsUnit?.code, 'piece');
       });
@@ -160,7 +166,7 @@ void main() {
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
         await tester.tap(find.text('New unit…').last);
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(w.opened, 1);
         expect(form.goodsUnit?.code, 'piece');
       });

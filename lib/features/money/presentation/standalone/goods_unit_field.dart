@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/pickable_units_provider.dart';
@@ -64,6 +65,26 @@ Future<void> startGoodsLine(
 /// What the picker answers for the entry that opens the units editor.
 const _newUnit = '#new-unit';
 
+/// What the picker can offer for the line's item: the units it converts from, the others it could define, and what writes either.
+class _Offer {
+  const _Offer({required this.converts, required this.all, required this.others, required this.save, required this.open, required this.base});
+
+  final List<LineUnit>? converts;
+  final List<LineUnit> all;
+  final List<LineUnit> others;
+  final ItemConversionSaver? save;
+  final Future<void> Function(BuildContext, String)? open;
+  final String? base;
+
+  Set<String> get convertCodes => {for (final u in converts ?? const <LineUnit>[]) u.code};
+
+  /// Whether there is anything to pick besides the unit the line already has.
+  bool offersChoice(String current) {
+    final c = converts;
+    return c != null && convertCodes.contains(current) && (c.length >= 2 || others.isNotEmpty || open != null);
+  }
+}
+
 /// The unit of a goods line: a picker over the business's units, the ones the item converts from first.
 class GoodsUnitField extends ConsumerWidget {
   const GoodsUnitField({super.key, required this.index, required this.workspaceId, required this.form, required this.enabled, required this.onChanged, required this.locale});
@@ -90,10 +111,11 @@ class GoodsUnitField extends ConsumerWidget {
   }
 
   /// Asks how many of the item's own unit one [unit] holds, saves it as the item's conversion, and gives the line the unit.
-  Future<void> _define(BuildContext context, WidgetRef ref, ItemConversionSaver save, List<LineUnit> all, String item, String base, String unit) async {
+  Future<void> _define(BuildContext context, WidgetRef ref, _Offer offer, String item, String unit) async {
     final l = context.l10n;
+    final save = offer.save!;
     final container = ProviderScope.containerOf(context);
-    final read = await askConversion(context, unit: _name(context, all, unit), base: _name(context, all, base));
+    final read = await askConversion(context, unit: _name(context, offer.all, unit), base: _name(context, offer.all, offer.base!));
     if (read == null || !context.mounted) return;
     var saved = false;
     final problem = await guardSave(
@@ -108,20 +130,16 @@ class GoodsUnitField extends ConsumerWidget {
       return;
     }
     ref.invalidate(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: item, supplierId: null)));
-    final words = (workspaceId: workspaceId, locale: locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label));
-    unawaited(startGoodsLine(container, form, item, words, unit: unit, done: onChanged));
+    unawaited(startGoodsLine(container, form, item, _words(l), unit: unit, done: onChanged));
   }
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    final goods = form.goodsUnit!;
-    final item = form.itemId;
+  GoodsLineWords _words(AppLocalizations l) => (workspaceId: workspaceId, locale: locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label));
+
+  _Offer _offer(WidgetRef ref, String? item) {
     final order = item == null ? null : ref.watch(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: item, supplierId: null))).value;
     final converts = order?.units;
     final all = ref.watch(pickableUnitsProvider(workspaceId));
     final save = ref.watch(itemConversionSaverProvider);
-    final open = ref.watch(newUnitOpenerProvider);
     final base = order?.inventoryUnit;
     final convertCodes = {for (final u in converts ?? const <LineUnit>[]) u.code};
     // a unit the item cannot convert to is offered only where the conversion can be written and its base is known
@@ -131,7 +149,28 @@ class GoodsUnitField extends ConsumerWidget {
             for (final u in all)
               if (!convertCodes.contains(u.code)) u,
           ];
-    if (converts == null || !convertCodes.contains(goods.code) || (converts.length < 2 && others.isEmpty && open == null)) {
+    return _Offer(converts: converts, all: all, others: others, save: save, open: ref.watch(newUnitOpenerProvider), base: base);
+  }
+
+  /// What choosing [v] does: opens the units editor, takes a unit the item converts from, or asks for the missing conversion.
+  void _pick(BuildContext context, WidgetRef ref, _Offer offer, String item, String v) {
+    if (v == _newUnit) {
+      final open = offer.open;
+      if (open != null) unawaited(_addUnit(context, ref, open, item));
+    } else if (offer.convertCodes.contains(v)) {
+      unawaited(startGoodsLine(ProviderScope.containerOf(context), form, item, _words(context.l10n), unit: v, done: onChanged));
+    } else if (offer.save != null && offer.base != null) {
+      unawaited(_define(context, ref, offer, item, v));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final goods = form.goodsUnit!;
+    final item = form.itemId;
+    final offer = _offer(ref, item);
+    if (!offer.offersChoice(goods.code)) {
       return InputDecorator(
         key: ValueKey('standalone-line-$index-goods-unit'),
         decoration: InputDecoration(labelText: l.standaloneInvoiceLineUnit, enabled: false),
@@ -143,21 +182,13 @@ class GoodsUnitField extends ConsumerWidget {
       label: l.standaloneInvoiceLineUnit,
       value: goods.code,
       items: [
-        for (final u in converts) (u.code, lineUnitName(l, code: u.code, label: u.label)),
-        for (final u in others) (u.code, l.standaloneInvoiceLineUnitDefine(lineUnitName(l, code: u.code, label: u.label))),
-        if (open != null) (_newUnit, l.standaloneInvoiceLineNewUnit),
+        for (final u in offer.converts!) (u.code, lineUnitName(l, code: u.code, label: u.label)),
+        for (final u in offer.others) (u.code, l.standaloneInvoiceLineUnitDefine(lineUnitName(l, code: u.code, label: u.label))),
+        if (offer.open != null) (_newUnit, l.standaloneInvoiceLineNewUnit),
       ],
       onChanged: enabled && item != null
           ? (v) {
-              if (v == null || v == goods.code) return;
-              if (v == _newUnit) {
-                if (open != null) unawaited(_addUnit(context, ref, open, item));
-              } else if (convertCodes.contains(v)) {
-                final container = ProviderScope.containerOf(context);
-                unawaited(startGoodsLine(container, form, item, (workspaceId: workspaceId, locale: locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label)), unit: v, done: onChanged));
-              } else if (save != null && base != null) {
-                unawaited(_define(context, ref, save, all, item, base, v));
-              }
+              if (v != null && v != goods.code) _pick(context, ref, offer, item, v);
             }
           : null,
     );

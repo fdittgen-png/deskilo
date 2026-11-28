@@ -4,8 +4,10 @@
 // many of the item's own unit one of the chosen unit holds; saving it makes an authored conversion of the item, and the line then takes the
 // unit. Cancelling leaves the line as it was.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/conversion_factor.dart';
 
@@ -51,6 +53,7 @@ class _ConversionDialogState extends State<_ConversionDialog> {
     final l = context.l10n;
     return AlertDialog(
       key: const ValueKey('goods-conversion-dialog'),
+      scrollable: true,
       title: Text(l.standaloneInvoiceLineConversionTitle(widget.unit, widget.base)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -61,7 +64,7 @@ class _ConversionDialogState extends State<_ConversionDialog> {
           Row(
             children: [
               Text(l.standaloneInvoiceLineConversionOne(widget.unit)),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: AppTextField(
                   key: const ValueKey('goods-conversion-factor'),
@@ -70,6 +73,7 @@ class _ConversionDialogState extends State<_ConversionDialog> {
                   error: _error,
                   autofocus: true,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                   onChanged: (_) => setState(() => _error = null),
                 ),
               ),
