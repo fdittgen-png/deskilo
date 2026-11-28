@@ -107,50 +107,61 @@ class TillBoardCashierCard extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (final b in boards)
-                          ListTile(
+                          // a column, not a list tile: the button goes under the words and keeps its whole label on a phone
+                          Padding(
                             key: ValueKey('board-cashier-${b.shortId}'),
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(l10n.devicePairingTill(b.tillName)),
-                            subtitle: Text(switch (b.lease) {
-                              final TillBoardLease lease => boardLeaseText(
-                                context,
-                                lease,
-                              ),
-                              null =>
-                                b.cashierAsked
-                                    ? l10n.boardCashierAsks
-                                    : l10n.devicePairingFingerprint(
-                                        b.fingerprint,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.sm,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(l10n.devicePairingTill(b.tillName)),
+                                Text(switch (b.lease) {
+                                  final TillBoardLease lease => boardLeaseText(
+                                    context,
+                                    lease,
+                                  ),
+                                  null =>
+                                    b.cashierAsked
+                                        ? l10n.boardCashierAsks
+                                        : l10n.devicePairingFingerprint(
+                                            b.fingerprint,
+                                          ),
+                                }),
+                                ?switch (b.lease) {
+                                  TillBoardLease(mine: true, :final id) =>
+                                    TextButton(
+                                      key: ValueKey(
+                                        'board-cashier-end-${b.shortId}',
                                       ),
-                            }),
-                            trailing: switch (b.lease) {
-                              TillBoardLease(mine: true, :final id) =>
-                                TextButton(
-                                  key: ValueKey(
-                                    'board-cashier-end-${b.shortId}',
+                                      onPressed: () =>
+                                          _act(context, ref, (port) async {
+                                            await port.endLease(id);
+                                            return l10n.boardCashierEnded;
+                                          }),
+                                      child: Text(l10n.boardCashierEnd),
+                                    ),
+                                  null when b.cashierAsked => FilledButton(
+                                    key: ValueKey(
+                                      'board-cashier-sell-${b.shortId}',
+                                    ),
+                                    onPressed: () => _act(
+                                      context,
+                                      ref,
+                                      (port) async =>
+                                          l10n.boardCashierAuthorized(
+                                            format.time(
+                                              await port.authorize(b.id),
+                                            ),
+                                          ),
+                                    ),
+                                    child: Text(l10n.boardCashierSellAsMe),
                                   ),
-                                  onPressed: () =>
-                                      _act(context, ref, (port) async {
-                                        await port.endLease(id);
-                                        return l10n.boardCashierEnded;
-                                      }),
-                                  child: Text(l10n.boardCashierEnd),
-                                ),
-                              null when b.cashierAsked => FilledButton(
-                                key: ValueKey(
-                                  'board-cashier-sell-${b.shortId}',
-                                ),
-                                onPressed: () => _act(
-                                  context,
-                                  ref,
-                                  (port) async => l10n.boardCashierAuthorized(
-                                    format.time(await port.authorize(b.id)),
-                                  ),
-                                ),
-                                child: Text(l10n.boardCashierSellAsMe),
-                              ),
-                              _ => null,
-                            },
+                                  _ => null,
+                                },
+                              ],
+                            ),
                           ),
                       ],
                     ),
