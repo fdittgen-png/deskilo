@@ -1,0 +1,168 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: transforming
+-- apps: additive
+-- (a group parameter changes kind; items that only mirrored their group's sale VAT now follow it; the effective values in force are unchanged)
+--
+-- #4479 -- an item group carries the tax its items are SOLD under and BOUGHT under, and the unit they are RECEIVED in. All three are followed
+-- live, as the group's units are (0992): an item with no value of its own reads the group's current one (its sub-group's first, then its
+-- group's); a change of the group reaches every such item the moment it is saved and never an item that keeps its own; an item sets its own
+-- or goes back to the group's with `item_override_save_v1`, which records it in the history.
+--   * The sale VAT default is the group's existing `vat_rate_id` parameter, which keeps its name: it changes from `stored` (copied into each
+--     item and kept in sync) to `item` (read live). No old name is kept for older clients, so nothing here is a compatibility mapping to
+--     drop later. An item that only mirrored its group's rate (no own mark in `group_overrides`, the same rate as the group chain gives) now
+--     holds none and follows the group; an item with its own mark, or a rate other than its group's, keeps its rate as its own value. The
+--     rate in force is the same for every item before and after.
+--   * `default_purchase_vat_rate_id`: the VAT an item is bought under (an input tax rate picked by id from the business's rates).
+--   * `default_receive_unit` with its factor: the unit goods are counted in on receipt; where a group names none, receipts keep the order
+--     line's unit as before. `unit_factor` converts it like the group's purchase and sale units.
+--   * `item_rate_in_force(workspace, item, param)`: the rate an item is under, its own else its group's, for the producers that resolve a
+--     rate on the server; the till's receipt producer reads the sale rate through it.
+-- Expense input tax keeps its own treatment (0994). Anchored patches of the live definitions, each asserted once.
+
+create or replace function pg_temp.anchor_once(p_def text, p_old text, p_new text, p_what text)
+returns text language plpgsql as $f$
+begin
+  if (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then
+    raise exception '1015: % is not found exactly once', p_what using errcode = 'P0001';
+  end if;
+  return replace(p_def, p_old, p_new);
+end
+$f$;
+
+-- audience: all row readers (a group's tax and receive unit are as readable as its other units)
+alter table public.item_groups
+  add column default_purchase_vat_rate_id uuid references public.vat_rates (id),
+  add column default_receive_unit text check (char_length(btrim(default_receive_unit)) between 1 and 30),
+  add column default_receive_factor_num bigint check (default_receive_factor_num > 0),
+  add column default_receive_factor_den bigint check (default_receive_factor_den > 0),
+  add constraint item_groups_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null));
+-- audience: all row readers (an item's own tax and unit are read with the item)
+alter table public.services
+  add column default_purchase_vat_rate_id uuid references public.vat_rates (id),
+  add column default_receive_unit text check (char_length(btrim(default_receive_unit)) between 1 and 30),
+  add column default_receive_factor_num bigint check (default_receive_factor_num > 0),
+  add column default_receive_factor_den bigint check (default_receive_factor_den > 0),
+  add constraint services_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null));
+
+-- ── the catalogue of parameters ──────────────────────────────────────────────────────────────────────────────────────
+do $catalogue$
+declare
+  v_def text;
+begin
+  v_def := pg_get_functiondef('public.item_group_param_kind(text)'::regprocedure);
+  v_def := pg_temp.anchor_once(v_def, $a$'inventory_unit', 'vat_rate_id', 'supply_class') then 'stored'$a$,
+    $a$'inventory_unit', 'supply_class') then 'stored'$a$, 'the stored parameters');
+  v_def := pg_temp.anchor_once(v_def, $a$                     'default_sale_price_cents') then 'item'$a$,
+    $a$                     'default_sale_price_cents', 'vat_rate_id', 'default_purchase_vat_rate_id',
+                     'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den') then 'item'$a$, 'the item parameters');
+  execute v_def;
+
+  v_def := pg_get_functiondef('public.item_group_params()'::regprocedure);
+  v_def := pg_temp.anchor_once(v_def, $a$'default_sale_price_cents'];$a$,
+    $a$'default_sale_price_cents', 'default_purchase_vat_rate_id', 'default_receive_unit', 'default_receive_factor_num',
+               'default_receive_factor_den'];$a$, 'the parameters');
+  execute v_def;
+
+  v_def := pg_get_functiondef('public.item_group_param_finance(text)'::regprocedure);
+  v_def := pg_temp.anchor_once(v_def, $a$'default_sale_factor_den', 'default_sale_price_cents');$a$,
+    $a$'default_sale_factor_den', 'default_sale_price_cents', 'default_purchase_vat_rate_id',
+                     'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den');$a$, 'the finance parameters');
+  execute v_def;
+
+  v_def := pg_get_functiondef('public.item_group_check_value(uuid, text, jsonb)'::regprocedure);
+  v_def := pg_temp.anchor_once(v_def, $a$elsif p_param = 'default_sale_unit' and not exists ($a$,
+    $a$elsif p_param in ('default_sale_unit', 'default_receive_unit') and not exists ($a$, 'the unit checks');
+  v_def := pg_temp.anchor_once(v_def, $a$elsif p_param = 'vat_rate_id' and not exists ($a$,
+    $a$elsif p_param in ('vat_rate_id', 'default_purchase_vat_rate_id') and not exists ($a$, 'the rate checks');
+  execute v_def;
+
+  v_def := pg_get_functiondef('public.item_group_save_core(uuid, uuid, uuid, uuid, integer, jsonb, jsonb, boolean)'::regprocedure);
+  v_def := pg_temp.anchor_once(v_def, $a$        default_sale_price_cents)
+      values ($a$, $a$        default_sale_price_cents, default_purchase_vat_rate_id, default_receive_unit, default_receive_factor_num,
+        default_receive_factor_den)
+      values ($a$, 'the insert columns');
+  v_def := pg_temp.anchor_once(v_def, $a$        v_new.default_sale_price_cents);$a$,
+    $a$        v_new.default_sale_price_cents, v_new.default_purchase_vat_rate_id, v_new.default_receive_unit, v_new.default_receive_factor_num,
+        v_new.default_receive_factor_den);$a$, 'the insert values');
+  v_def := pg_temp.anchor_once(v_def, $a$default_sale_price_cents = v_new.default_sale_price_cents
+       where id = v_new.id;$a$,
+    $a$default_sale_price_cents = v_new.default_sale_price_cents,
+        default_purchase_vat_rate_id = v_new.default_purchase_vat_rate_id, default_receive_unit = v_new.default_receive_unit,
+        default_receive_factor_num = v_new.default_receive_factor_num, default_receive_factor_den = v_new.default_receive_factor_den
+       where id = v_new.id;$a$, 'the update');
+  execute v_def;
+end
+$catalogue$;
+
+-- ── the sale VAT default is read live: an item that only mirrored its group's rate follows it ──────────────────────
+update public.services s
+   set vat_rate_id = null
+  from public.item_groups n
+  left join public.item_groups q on q.id = n.parent_id
+ where n.id = s.group_id
+   and not ('vat_rate_id' = any (s.group_overrides))
+   and s.vat_rate_id is not null
+   and s.vat_rate_id = coalesce(n.vat_rate_id, q.vat_rate_id);
+update public.services set group_overrides = array_remove(group_overrides, 'vat_rate_id') where 'vat_rate_id' = any (group_overrides);
+
+-- ── the rate an item is under, for the producers that resolve one on the server ───────────────────────────────────────
+create or replace function public.item_rate_in_force(p_workspace_id uuid, p_item_id uuid, p_param text)
+returns uuid language sql stable security definer set search_path = public as $fn$
+  select nullif(public.item_effective_core(s.id) #>> array['parameters', p_param, 'value'], 'null')::uuid
+    from public.services s
+   where s.id = p_item_id and s.workspace_id = p_workspace_id and p_param in ('vat_rate_id', 'default_purchase_vat_rate_id');
+$fn$;
+revoke execute on function public.item_rate_in_force(uuid, uuid, text) from public, anon, authenticated;
+
+-- the till's receipt line reads the sale rate in force (its own, else its group's), then the business default
+do $producer$
+declare
+  v_def text := pg_get_functiondef('public.counter_line_compute(uuid, jsonb, integer, text, date)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_once(v_def,
+    $a$(select s.vat_rate_id from public.services s where s.id = v_item and s.workspace_id = p_workspace_id),$a$,
+    $a$public.item_rate_in_force(p_workspace_id, v_item, 'vat_rate_id'),$a$, 'the item rate');
+  execute v_def;
+end
+$producer$;
+
+-- ── the unit goods are received in ────────────────────────────────────────────────────────────────────────────────────
+create or replace function public.item_group_receive_values(p_item_id uuid)
+returns table (receive_unit text, receive_num bigint, receive_den bigint)
+language sql stable security definer set search_path = public as $fn$
+  select coalesce(s.default_receive_unit, n.default_receive_unit, q.default_receive_unit),
+         coalesce(s.default_receive_factor_num, n.default_receive_factor_num, q.default_receive_factor_num),
+         coalesce(s.default_receive_factor_den, n.default_receive_factor_den, q.default_receive_factor_den)
+    from public.services s
+    left join public.item_groups n on n.id = s.group_id
+    left join public.item_groups q on q.id = n.parent_id
+   where s.id = p_item_id;
+$fn$;
+revoke execute on function public.item_group_receive_values(uuid) from public, anon, authenticated;
+
+-- the one conversion rule knows the receive unit too: an item's own conversion first, then the sale, purchase or receive unit in force
+do $factor$
+declare
+  v_def text := pg_get_functiondef('public.unit_factor(uuid, uuid, text, text)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_once(v_def, E'  g record;\nbegin', E'  g record;\n  r record;\nbegin', 'the declarations');
+  v_def := pg_temp.anchor_once(v_def,
+    $a$                            case when p_to = v_inventory then coalesce(g.purchase_den, 1) else g.purchase_num end;
+        return;
+      end if;
+$a$,
+    $a$                            case when p_to = v_inventory then coalesce(g.purchase_den, 1) else g.purchase_num end;
+        return;
+      end if;
+      select * into r from public.item_group_receive_values(p_item_id);
+      if r.receive_unit = v_unit and r.receive_num is not null then
+        return query select case when p_to = v_inventory then r.receive_num else coalesce(r.receive_den, 1) end,
+                            case when p_to = v_inventory then coalesce(r.receive_den, 1) else r.receive_num end;
+        return;
+      end if;
+$a$, 'the receive unit');
+  execute v_def;
+end
+$factor$;
+
+select public.set_deskilo_schema_version(1015);
