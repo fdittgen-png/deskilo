@@ -339,10 +339,10 @@ class PutAwayDraft {
         label: l10n.stockPutAwayQuantity(p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit)),
         helper: followsDelivery ? l10n.stockPutAwayAll : null,
       ),
-      if (!this.context.perUnit.contains(n) && putAwayUnits(item, p.line.unit).length > 1)
+      if (!this.context.perUnit.contains(n) && putAwayUnits(item, p.line.unit, receive: this.context.receive[n]).length > 1)
         PutAwayUnitField(
           fieldKey: 'putaway-$n-unit',
-          units: putAwayUnits(item, p.line.unit),
+          units: putAwayUnits(item, p.line.unit, receive: this.context.receive[n]),
           value: p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit),
           onChanged: (u) {
             p.unit = u == (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit) ? null : u;

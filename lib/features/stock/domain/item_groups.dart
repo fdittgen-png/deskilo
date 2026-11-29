@@ -23,6 +23,7 @@ const itemGroupEditable = [
   'deposit_minor',
   'label_template',
   'vat_rate_id',
+  groupParamPurchaseVat,
   'supply_class',
 ];
 
@@ -36,6 +37,13 @@ const groupParamSaleFactorNum = 'default_sale_factor_num';
 const groupParamSaleFactorDen = 'default_sale_factor_den';
 const groupParamSalePrice = 'default_sale_price_cents';
 
+/// #4479 -- the VAT its items are BOUGHT under (the one they are sold under is `vat_rate_id`), and the unit goods are RECEIVED in with its
+/// factor: followed live by the items that keep none of their own.
+const groupParamPurchaseVat = 'default_purchase_vat_rate_id';
+const groupParamReceiveUnit = 'default_receive_unit';
+const groupParamReceiveFactorNum = 'default_receive_factor_num';
+const groupParamReceiveFactorDen = 'default_receive_factor_den';
+
 /// The units a group carries (#4479): followed live by every item of the group that keeps no unit of its own, as the till category is.
 const itemGroupUnits = [
   groupParamPurchaseUnit,
@@ -45,6 +53,9 @@ const itemGroupUnits = [
   groupParamSaleFactorNum,
   groupParamSaleFactorDen,
   groupParamSalePrice,
+  groupParamReceiveUnit,
+  groupParamReceiveFactorNum,
+  groupParamReceiveFactorDen,
 ];
 
 /// The proposals a group carries: copied into a new item as a starting point, never inherited and never linked, so a

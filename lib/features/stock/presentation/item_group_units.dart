@@ -34,6 +34,8 @@ class GroupUnitProposals {
     return {
       'purchaseUnit': '${params[groupParamPurchaseUnit] ?? ''}',
       'purchaseFactor': factor(groupParamPurchaseFactorNum, groupParamPurchaseFactorDen),
+      'receiveUnit': '${params[groupParamReceiveUnit] ?? ''}',
+      'receiveFactor': factor(groupParamReceiveFactorNum, groupParamReceiveFactorDen),
       'saleUnit': '${params[groupParamSaleUnit] ?? ''}',
       'saleFactor': factor(groupParamSaleFactorNum, groupParamSaleFactorDen),
       'salePrice': price == null ? '' : amountInputText((price as num).toInt(), currency: format.currencyCode, locale: format.locale),
@@ -47,13 +49,20 @@ class GroupUnitProposals {
       : readAmountInput(fields.text('salePrice'), locale: format.locale, currency: format.currencyCode, allowNegative: false).minor;
 
   /// What is sent for these units: the group's values, or an item's own.
-  Map<String, Object?> parameters() => {...purchaseParameters(), ...saleParameters()};
+  Map<String, Object?> parameters() => {...purchaseParameters(), ...saleParameters(), ...receiveParameters()};
 
   /// The purchase block: the unit and its factor.
   Map<String, Object?> purchaseParameters() => {
     groupParamPurchaseUnit: fields.text('purchaseUnit').isEmpty ? null : fields.text('purchaseUnit'),
     groupParamPurchaseFactorNum: _factorOf('purchaseFactor')?.num,
     groupParamPurchaseFactorDen: _factorOf('purchaseFactor')?.den,
+  };
+
+  /// The receive block: the unit goods are counted in on receipt and its factor.
+  Map<String, Object?> receiveParameters() => {
+    groupParamReceiveUnit: fields.text('receiveUnit').isEmpty ? null : fields.text('receiveUnit'),
+    groupParamReceiveFactorNum: _factorOf('receiveFactor')?.num,
+    groupParamReceiveFactorDen: _factorOf('receiveFactor')?.den,
   };
 
   /// The sale block: the unit, its factor and its price.
@@ -66,7 +75,7 @@ class GroupUnitProposals {
 
   /// A unit and its factor go together, the factor is one number or a fraction above zero, the unit is one of the business's, and a price is an amount.
   FieldErrors errors(AppLocalizations l10n) => {
-    for (final (unit, factor) in [('purchaseUnit', 'purchaseFactor'), ('saleUnit', 'saleFactor')]) ...{
+    for (final (unit, factor) in [('purchaseUnit', 'purchaseFactor'), ('saleUnit', 'saleFactor'), ('receiveUnit', 'receiveFactor')]) ...{
       if (fields.text(factor).isNotEmpty && _factorOf(factor) == null) factor: l10n.stockReasonOutOfRange,
       if (fields.text(unit).isNotEmpty && fields.text(factor).isEmpty) factor: l10n.stockReasonOutOfRange,
       if (fields.text(unit).isEmpty && fields.text(factor).isNotEmpty) unit: l10n.stockReasonNameMalformed,
@@ -77,7 +86,7 @@ class GroupUnitProposals {
 
   /// The fields of the sheet; [edit] redraws it and [touched] drops its preview.
   List<Widget> widgets(AppLocalizations l10n, void Function(void Function()) edit, VoidCallback touched) =>
-      [...purchaseWidgets(l10n, edit, touched), ...saleWidgets(l10n, edit, touched)];
+      [...purchaseWidgets(l10n, edit, touched), ...receiveWidgets(l10n, edit, touched), ...saleWidgets(l10n, edit, touched)];
 
   /// The purchase block's fields.
   List<Widget> purchaseWidgets(AppLocalizations l10n, void Function(void Function()) edit, VoidCallback touched) => [
@@ -95,6 +104,25 @@ class GroupUnitProposals {
     ),
     const FormGap(),
     AppTextField(key: const ValueKey('item-group-factor'), controller: fields['purchaseFactor'], fieldKey: 'purchaseFactor', label: l10n.itemGroupPurchaseFactor, onChanged: (_) => touched()),
+    const FormGap(),
+  ];
+
+  /// The receive block's fields.
+  List<Widget> receiveWidgets(AppLocalizations l10n, void Function(void Function()) edit, VoidCallback touched) => [
+    StockUnitPicker(
+      key: const ValueKey('item-group-receive-unit'),
+      workspaceId: workspaceId,
+      fieldKey: 'receiveUnit',
+      value: fields.text('receiveUnit'),
+      label: l10n.itemGroupReceiveUnit,
+      none: l10n.masterDataNoUnit,
+      onChanged: (code) => edit(() {
+        fields['receiveUnit'].text = code;
+        touched();
+      }),
+    ),
+    const FormGap(),
+    AppTextField(key: const ValueKey('item-group-receive-factor'), controller: fields['receiveFactor'], fieldKey: 'receiveFactor', label: l10n.itemGroupReceiveFactor, onChanged: (_) => touched()),
     const FormGap(),
   ];
 
@@ -133,6 +161,8 @@ class GroupUnitProposals {
 String? groupUnitParamLabel(AppLocalizations l10n, String param) => switch (param) {
   groupParamPurchaseUnit => l10n.itemGroupPurchaseUnit,
   groupParamPurchaseFactorNum || groupParamPurchaseFactorDen => l10n.itemGroupPurchaseFactor,
+  groupParamReceiveUnit => l10n.itemGroupReceiveUnit,
+  groupParamReceiveFactorNum || groupParamReceiveFactorDen => l10n.itemGroupReceiveFactor,
   groupParamSaleUnit => l10n.itemGroupSaleUnit,
   groupParamSaleFactorNum || groupParamSaleFactorDen => l10n.itemGroupSaleFactor,
   groupParamSalePrice => l10n.itemGroupSalePrice,

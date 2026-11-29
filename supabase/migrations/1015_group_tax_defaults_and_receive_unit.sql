@@ -188,6 +188,31 @@ returns uuid language sql stable security definer set search_path = public as $f
 $fn$;
 revoke execute on function public.item_rate_in_force(uuid, uuid, text) from public, anon, authenticated;
 
+-- The rates in force for every item of a business that has one, own or its group's, in one call: what the composer and the order form
+-- read to start a line (a member reads the services, so a member reads this).
+create or replace function public.item_rates_in_force_v1(p_workspace_id uuid)
+returns table (item_id uuid, vat_rate_id uuid, purchase_vat_rate_id uuid)
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  if public.mcp_is_delegated() then
+    raise exception 'not allowed to read the rates of the items' using errcode = 'DKN01';
+  end if;
+  if not public.is_member_of(p_workspace_id) then
+    raise exception 'not allowed to read the rates of the items' using errcode = 'DKN01';
+  end if;
+  return query
+    select s.id, r.sale, r.purchase
+      from public.services s
+      left join public.item_groups n on n.id = s.group_id
+      left join public.item_groups q on q.id = n.parent_id
+      cross join lateral (select coalesce(s.vat_rate_id, n.vat_rate_id, q.vat_rate_id) as sale,
+                                 coalesce(s.default_purchase_vat_rate_id, n.default_purchase_vat_rate_id, q.default_purchase_vat_rate_id) as purchase) r
+     where s.workspace_id = p_workspace_id and (r.sale is not null or r.purchase is not null);
+end;
+$fn$;
+revoke execute on function public.item_rates_in_force_v1(uuid) from public, anon;
+grant execute on function public.item_rates_in_force_v1(uuid) to authenticated;
+
 -- the till's receipt line reads the sale rate in force (its own, else its group's), then the business default
 do $producer$
 declare

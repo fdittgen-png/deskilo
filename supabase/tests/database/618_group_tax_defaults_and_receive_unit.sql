@@ -5,7 +5,7 @@
 -- before its group's; a rate that is not the business's active one is refused; the stock manager without the finances changes none of
 -- them; the till's receipt line takes the sale rate in force. Nothing is written into the item by the group. Rolled back.
 begin;
-select plan(21);
+select plan(23);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -112,6 +112,11 @@ select is(pg_temp.run_as(pg_temp.u(2), format('update public.services set defaul
 -- nor can the move into another group, which changes the purchase rate in force, be made without the finances
 select is(pg_temp.run_as(pg_temp.u(2), format('update public.services set group_id = null where id = %L', pg_temp.u(301))), 'ERR DKN01', 'taking an item out of a group whose purchase rate it follows is refused without the finances');
 select is(pg_temp.run_as(pg_temp.u(1), format('update public.services set group_id = null where id = %L returning id::text', pg_temp.u(301))), pg_temp.u(301)::text, 'and made with them');
+
+-- every item's rates in force in one call
+select is(pg_temp.run_as(pg_temp.u(1), format('select r.vat_rate_id::text || '':'' || coalesce(r.purchase_vat_rate_id::text, ''-'') from public.item_rates_in_force_v1(%L) r where r.item_id = %L', pg_temp.u(101), pg_temp.u(302))),
+  pg_temp.u(601)::text || ':' || pg_temp.u(601)::text, 'the rates in force of an item, own or its group''s, in one read');
+select is(pg_temp.run_as(pg_temp.u(1), format('select count(*)::text from public.item_rates_in_force_v1(%L)', pg_temp.u(102))), 'ERR DKN01', 'and a business reads only its own');
 
 select * from finish();
 rollback;

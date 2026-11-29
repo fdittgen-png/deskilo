@@ -11687,6 +11687,10 @@
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
   },
+  "itemGroupPurchaseVat": "Vorsteuer beim Einkauf",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
   "itemGroupReasonDepth": "Eine Untergruppe kann keine Untergruppen haben.",
   "itemGroupReasonGroupUnknown": "Diese Gruppe gibt es nicht.",
   "itemGroupReasonHasMovements": "es hat schon Bewegungen",
@@ -11694,6 +11698,14 @@
   "itemGroupReasonInUse": "Diese Gruppe wird von Artikeln verwendet: Verschieben Sie sie zuerst.",
   "itemGroupReasonNeedsSerial": "Tags pro Stück brauchen Nachverfolgung pro Stück.",
   "itemGroupReasonNotOverridable": "Für diese Einstellung gibt es keinen eigenen Wert.",
+  "itemGroupReceiveFactor": "Eine Wareneingangseinheit ergibt (der Lagereinheit)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveUnit": "Einheit beim Wareneingang",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
   "itemGroupReorderPoint": "Standard-Meldebestand",
   "@itemGroupReorderPoint": {
     "description": "#4361 G12 proposals: the reorder point a group proposes to an item that has none"
@@ -11721,6 +11733,10 @@
   "itemGroupSaleUnit": "Verkauft in (Einheit)",
   "@itemGroupSaleUnit": {
     "description": "#4479 a group's proposed sale unit"
+  },
+  "itemGroupSaleVat": "Umsatzsteuer beim Verkauf",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
   },
   "itemGroupSet": "Gesetzt",
   "@itemGroupSet": {

@@ -19777,6 +19777,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupPurchaseUnit => 'Standard-Einkaufseinheit';
 
   @override
+  String get itemGroupPurchaseVat => 'Vorsteuer beim Einkauf';
+
+  @override
   String get itemGroupReasonDepth =>
       'Eine Untergruppe kann keine Untergruppen haben.';
 
@@ -19803,6 +19806,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese Einstellung gibt es keinen eigenen Wert.';
 
   @override
+  String get itemGroupReceiveFactor =>
+      'Eine Wareneingangseinheit ergibt (der Lagereinheit)';
+
+  @override
+  String get itemGroupReceiveUnit => 'Einheit beim Wareneingang';
+
+  @override
   String get itemGroupReorderPoint => 'Standard-Meldebestand';
 
   @override
@@ -19823,6 +19833,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupSaleUnit => 'Verkauft in (Einheit)';
+
+  @override
+  String get itemGroupSaleVat => 'Umsatzsteuer beim Verkauf';
 
   @override
   String get itemGroupSet => 'Gesetzt';

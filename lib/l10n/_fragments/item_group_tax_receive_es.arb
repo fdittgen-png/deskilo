@@ -1,0 +1,18 @@
+{
+  "itemGroupSaleVat": "IVA en la venta",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
+  },
+  "itemGroupPurchaseVat": "IVA en la compra",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
+  "itemGroupReceiveUnit": "Unidad de recepción de mercancías",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
+  "itemGroupReceiveFactor": "Una unidad recibida equivale a (de la unidad de inventario)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  }
+}

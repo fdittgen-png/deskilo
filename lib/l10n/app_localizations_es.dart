@@ -19722,6 +19722,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupPurchaseUnit => 'Unidad de compra por defecto';
 
   @override
+  String get itemGroupPurchaseVat => 'IVA en la compra';
+
+  @override
   String get itemGroupReasonDepth => 'Un subgrupo no puede tener subgrupos.';
 
   @override
@@ -19747,6 +19750,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este ajuste no puede tener un valor propio.';
 
   @override
+  String get itemGroupReceiveFactor =>
+      'Una unidad recibida equivale a (de la unidad de inventario)';
+
+  @override
+  String get itemGroupReceiveUnit => 'Unidad de recepción de mercancías';
+
+  @override
   String get itemGroupReorderPoint => 'Punto de pedido por defecto';
 
   @override
@@ -19767,6 +19777,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get itemGroupSaleUnit => 'Se vende en (unidad)';
+
+  @override
+  String get itemGroupSaleVat => 'IVA en la venta';
 
   @override
   String get itemGroupSet => 'Definido';

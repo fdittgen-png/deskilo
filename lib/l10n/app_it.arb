@@ -11687,6 +11687,10 @@
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
   },
+  "itemGroupPurchaseVat": "IVA all'acquisto",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
   "itemGroupReasonDepth": "Un sottogruppo non può avere sottogruppi.",
   "itemGroupReasonGroupUnknown": "Questo gruppo non esiste.",
   "itemGroupReasonHasMovements": "ha già movimenti",
@@ -11694,6 +11698,14 @@
   "itemGroupReasonInUse": "Questo gruppo è usato da articoli: li sposti prima.",
   "itemGroupReasonNeedsSerial": "I tag per pezzo richiedono il tracciamento per pezzo.",
   "itemGroupReasonNotOverridable": "Questa impostazione non può avere un valore proprio.",
+  "itemGroupReceiveFactor": "Un'unità ricevuta vale (dell'unità di magazzino)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveUnit": "Unità di ricezione delle merci",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
   "itemGroupReorderPoint": "Punto di riordino predefinito",
   "@itemGroupReorderPoint": {
     "description": "#4361 G12 proposals: the reorder point a group proposes to an item that has none"
@@ -11721,6 +11733,10 @@
   "itemGroupSaleUnit": "Venduto in (unità)",
   "@itemGroupSaleUnit": {
     "description": "#4479 a group's proposed sale unit"
+  },
+  "itemGroupSaleVat": "IVA alla vendita",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
   },
   "itemGroupSet": "Impostato",
   "@itemGroupSet": {

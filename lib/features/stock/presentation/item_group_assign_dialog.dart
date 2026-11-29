@@ -25,6 +25,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
+import '../domain/stock_service_creator.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'item_group_text.dart';
@@ -72,6 +73,20 @@ class _AssignDialog extends ConsumerStatefulWidget {
 
 class _AssignDialogState extends ConsumerState<_AssignDialog> {
   late final ValueNotifier<_View> _view = ValueNotifier(_View(read: _load()));
+
+  /// The business's VAT rates an item may take its own of (none for someone who may not change what an item costs).
+  List<StockVatChoice> _vatChoices = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (_mayChangeUnits) unawaited(_readVat());
+  }
+
+  Future<void> _readVat() async {
+    final read = await ref.read(stockServiceCreatorProvider)?.vatChoices(widget.workspaceId);
+    if (read != null && mounted) setState(() => _vatChoices = read);
+  }
 
   @override
   void dispose() {
@@ -138,7 +153,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
     final saved = await showAppFormSheet(
       context,
       AppFormSheet(
-        title: block == ItemUnitBlock.sale ? l10n.itemGroupSaleUnit : l10n.itemGroupPurchaseUnit,
+        title: itemUnitBlockLabel(l10n, block),
         submitLabel: l10n.itemGroupSetOwn,
         submitKey: const ValueKey('item-group-unit-own-save'),
         validate: () => form.fields.errors(l10n),
@@ -282,6 +297,16 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
               ),
               HelpDot(l10n.itemGroupTagModeOwn, anchor: HelpAnchor.moneyStockRfid),
             ],
+          ),
+        if ((p == 'vat_rate_id' || p == groupParamPurchaseVat) && _vatChoices.isNotEmpty)
+          AppDropdownField<String?>(
+            key: ValueKey('item-group-own-$p'),
+            label: l10n.itemGroupSetOwn,
+            value: param.own ? param.value as String? : null,
+            items: [(null, l10n.itemGroupNotSet), for (final v in _vatChoices) (v.id, v.label)],
+            onChanged: (v) {
+              if (v != null && v != param.value) unawaited(_setOwn(revision, p, v));
+            },
           ),
         if (param.own && canGiveBack)
           TextButton(key: ValueKey('item-group-use-$p'), onPressed: () => _useGroup(revision, p), child: Text(l10n.itemGroupUseGroup)),

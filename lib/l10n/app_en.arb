@@ -25716,6 +25716,10 @@
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
   },
+  "itemGroupPurchaseVat": "VAT when buying",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
   "itemGroupReasonDepth": "A sub-group cannot have sub-groups.",
   "@itemGroupReasonDepth": {
     "description": "#4361 G12 item groups: itemGroupReasonDepth"
@@ -25744,6 +25748,14 @@
   "@itemGroupReasonNotOverridable": {
     "description": "#4361 G12 item groups: itemGroupReasonNotOverridable"
   },
+  "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveUnit": "Unit goods are received in",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
   "itemGroupReorderPoint": "Default reorder point",
   "@itemGroupReorderPoint": {
     "description": "#4361 G12 proposals: the reorder point a group proposes to an item that has none"
@@ -25771,6 +25783,10 @@
   "itemGroupSaleUnit": "Sold in (unit)",
   "@itemGroupSaleUnit": {
     "description": "#4479 a group's proposed sale unit"
+  },
+  "itemGroupSaleVat": "VAT when selling",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
   },
   "itemGroupSet": "Set",
   "@itemGroupSet": {

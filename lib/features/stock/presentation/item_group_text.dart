@@ -31,7 +31,8 @@ String itemGroupParamLabel(AppLocalizations l10n, String param) => switch (param
   'reorder_point_default' => l10n.itemGroupReorderPoint,
   'reorder_quantity_default' => l10n.itemGroupReorderQty,
   'home_zone_id' => l10n.itemGroupHomeZone,
-  'vat_rate_id' => l10n.vatServiceRate,
+  'vat_rate_id' => l10n.itemGroupSaleVat,
+  groupParamPurchaseVat => l10n.itemGroupPurchaseVat,
   'supply_class' => l10n.itemGroupSupply,
   'price_rounding' => l10n.itemGroupRounding,
   'target_margin_bps' => l10n.itemGroupMargin,
@@ -57,7 +58,7 @@ String itemGroupValueText(AppLocalizations l10n, String param, Object? value) {
     'supply_class' => value == 'property' ? l10n.itemGroupSupplyProperty : l10n.itemGroupSupplyGeneral,
     'price_rounding' => value == 'none' ? l10n.itemGroupRoundingNone : '$value',
     'target_margin_bps' => ratePercentText((value as num) / 100, locale: l10n.localeName),
-    'vat_rate_id' || 'home_zone_id' || groupParamDepositItem => l10n.itemGroupSet,
+    'vat_rate_id' || groupParamPurchaseVat || 'home_zone_id' || groupParamDepositItem => l10n.itemGroupSet,
     _ => '$value',
   };
 }

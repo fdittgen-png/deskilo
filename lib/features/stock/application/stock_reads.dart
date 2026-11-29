@@ -5,6 +5,7 @@
 // articles, where it stands in its group, the variants a sheet offers, whether its pieces carry a tag each, and the
 // stock side of a put-away. The screens ask for what they show; the ports (Supabase or the Demo) are called here.
 import '../../../core/trace/guarded.dart';
+import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -33,6 +34,8 @@ typedef StockPutAwayRead = ({
   Map<int, StockItemConfig> items,
   Map<int, List<StockVariant>> variants,
   Set<int> perUnit,
+  // #4479 -- the unit the item's own settings or its group name for receiving goods, by line number.
+  Map<int, String> receive,
 });
 
 class StockReads {
@@ -98,6 +101,12 @@ class StockReads {
     );
   }
 
+  /// The unit goods of the item are received in, its own or its group's; none where there are no groups or none is named.
+  Future<String?> _receiveUnit(String workspaceId, String itemId) async {
+    final groups = _groups;
+    return groups == null ? null : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).receiveUnit;
+  }
+
   /// Needs the item groups.
   Future<StockGroupRead> groupOf(String workspaceId, String itemId) async {
     final groups = _groups ?? (throw StateError('the item groups are not wired for this read'));
@@ -114,6 +123,7 @@ class StockReads {
     final items = <int, StockItemConfig>{};
     final variants = <int, List<StockVariant>>{};
     final perUnit = <int>{};
+    final receive = <int, String>{};
     for (final MapEntry(key: lineNo, value: id) in lines.entries) {
       if (id == null) continue;
       final item = await _config.item(workspaceId, id);
@@ -128,7 +138,9 @@ class StockReads {
         fallback: (_) => false,
       );
       if (perPiece) perUnit.add(lineNo);
+      final unit = await _receiveUnit(workspaceId, id);
+      if (unit != null) receive[lineNo] = unit;
     }
-    return (places: places, items: items, variants: variants, perUnit: perUnit);
+    return (places: places, items: items, variants: variants, perUnit: perUnit, receive: receive);
   }
 }
