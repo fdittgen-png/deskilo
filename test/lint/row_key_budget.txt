@@ -247,7 +247,7 @@
 3 lib/features/workspace/domain/sample_data.dart
 10 lib/features/workspace/domain/setup_steps.dart
 13 lib/features/workspace/domain/site.dart
-4 lib/features/workspace/domain/template_feature_profile.dart
+1 lib/features/workspace/domain/template_feature_profile.dart
 1 lib/features/workspace/domain/template_field_registry.dart
 6 lib/features/workspace/domain/template_inspection.dart
 4 lib/features/workspace/domain/template_preview.dart

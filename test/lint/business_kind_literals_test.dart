@@ -8,9 +8,9 @@
 //   * `shop` and `service`, which other things are called too (a sale's kind, an invoice line's category), when they are
 //     compared to a kind (`kind == 'shop'`, `kinds.contains('shop')`) or looked for with `contains('shop')`;
 //   * `kinds.first ==` and a profile read by hand (`profile['...']`).
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 const _enumFile = 'lib/features/workspace/domain/known_business_kind.dart';
 
@@ -45,11 +45,8 @@ List<String> kindLiterals(Map<String, String> sources) {
 void main() {
   test('no business kind is compared by hand under lib/features: the ceiling is 0', () {
     final sources = {
-      for (final f in Directory(
-        'lib/features',
-      ).listSync(recursive: true).whereType<File>())
-        if (f.path.endsWith('.dart') && !f.path.endsWith('.g.dart'))
-          f.path: f.readAsStringSync(),
+      for (final f in handWrittenDartFiles('lib/features'))
+        f.path: f.readAsStringSync(),
     };
     final found = kindLiterals(sources);
     expect(
