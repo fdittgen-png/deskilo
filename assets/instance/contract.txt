@@ -2299,6 +2299,15 @@ constraint seats.seats_x_check CHECK ((x >= 0))
 constraint seats.seats_y_check CHECK ((y >= 0))
 constraint seats.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint seats.system_company_present CHECK ((company_id IS NOT NULL))
+constraint service_categories.service_categories_check CHECK ((built_in OR (btrim(label) <> ''::text)))
+constraint service_categories.service_categories_code_check CHECK ((code ~ '^[a-z][a-z0-9_]{0,39}$'::text))
+constraint service_categories.service_categories_label_check CHECK ((char_length(label) <= 40))
+constraint service_categories.service_categories_pkey PRIMARY KEY (id)
+constraint service_categories.service_categories_sort_order_check CHECK (((sort_order >= 0) AND (sort_order <= 100000)))
+constraint service_categories.service_categories_workspace_id_code_key UNIQUE (workspace_id, code)
+constraint service_categories.service_categories_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint service_categories.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint service_categories.system_company_present CHECK ((company_id IS NOT NULL))
 constraint service_fulfilment_invoice_links.service_fulfilment_invoice_li_workspace_id_invoice_id_line__key UNIQUE (workspace_id, invoice_id, line_id)
 constraint service_fulfilment_invoice_links.service_fulfilment_invoice_li_workspace_id_linked_by_membe_fkey FOREIGN KEY (workspace_id, linked_by_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint service_fulfilment_invoice_links.service_fulfilment_invoice_link_workspace_id_fulfilment_id_fkey FOREIGN KEY (workspace_id, fulfilment_id) REFERENCES service_fulfilments(workspace_id, id) ON DELETE CASCADE
@@ -2333,6 +2342,7 @@ constraint service_fulfilments.service_fulfilments_workspace_id_source_kind_sour
 constraint service_fulfilments.service_fulfilments_workspace_id_subject_member_id_fkey FOREIGN KEY (workspace_id, subject_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint service_fulfilments.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint service_fulfilments.system_company_present CHECK ((company_id IS NOT NULL))
+constraint services.services_category_id_fkey FOREIGN KEY (category_id) REFERENCES service_categories(id)
 constraint services.services_category_shape CHECK (((category IS NULL) OR (((char_length(category) >= 1) AND (char_length(category) <= 40)) AND (btrim(category) <> ''::text))))
 constraint services.services_count_every_days_check CHECK (((count_every_days >= 1) AND (count_every_days <= 365)))
 constraint services.services_default_purchase_factor_den_check CHECK ((default_purchase_factor_den > 0))
@@ -3519,7 +3529,7 @@ routine public.create_reservation(p_workspace_id uuid, p_seat_id uuid, p_office_
 routine public.create_reservation_once(p_client_request_id uuid, p_workspace_id uuid, p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_check_in boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:98d868b4bfc6
 routine public.create_sample_data(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87e5c8c21a8b
 routine public.create_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:219bb9acbee8
-routine public.create_service_v1(p_workspace_id uuid, p_request_id uuid, p_service jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:dd6568a6cf5b
+routine public.create_service_v1(p_workspace_id uuid, p_request_id uuid, p_service jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:274f8901d548
 routine public.create_stock_item_v1(p_workspace_id uuid, p_request_id uuid, p_item jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bc653cd0acca
 routine public.create_subscription_level(p_workspace_id uuid, p_percent integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1da31a0f2287
 routine public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:7362a342e0eb
@@ -3633,7 +3643,7 @@ routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | defi
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:60e99a54bb53
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7b715189c7e
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
-routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6d76da785236
+routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8975d48f7d53
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
 routine public.feature_available_in(p_country text, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:afd99a4fede6
 routine public.feature_effective(p_workspace_id uuid, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:1d4c5b503042
@@ -4647,6 +4657,10 @@ routine public.send_inquiry_message(p_inquiry uuid, p_body text) -> uuid | funct
 routine public.send_inquiry_message_v1(p_inquiry uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:7d361a3ffe89
 routine public.send_member_note(p_workspace_id uuid, p_to_member_id uuid, p_body text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:05c9229611ea
 routine public.send_workspace_application_message(p_event_id uuid, p_body text, p_expected_account uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:f316d7071863
+routine public.service_categories_follow() -> trigger | function | definer | volatile | exec:service_role | body:88f96335c259
+routine public.service_categories_guard() -> trigger | function | invoker | volatile | exec:service_role | body:7373c8af04d8
+routine public.service_category_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6c9a0f80e068
+routine public.service_category_save_v1(p_workspace_id uuid, p_request_id uuid, p_category jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3843fdd2825e
 routine public.service_fulfilment_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:1a9e2c1cd693
 routine public.service_fulfilment_digest(p_text text) -> text | function | invoker | immutable | exec:service_role | body:98b5527e39bb
 routine public.service_fulfilment_direct_scope(p_workspace uuid, p_scope jsonb) -> jsonb | function | definer | stable | exec:service_role | body:e43c4dc05ddc
@@ -4659,6 +4673,7 @@ routine public.service_fulfilment_source(p_workspace uuid, p_kind text, p_id uui
 routine public.service_fulfilment_v1(p_workspace_id uuid, p_fulfilment_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:aeee36fa6c8f
 routine public.service_fulfilments_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:5bd6602ab4ad
 routine public.service_fulfilments_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e46019f2545e
+routine public.services_category_rules() -> trigger | function | definer | volatile | exec:service_role | body:cc7190b133aa
 routine public.services_group_overrides() -> trigger | function | invoker | volatile | exec:service_role | body:b413ec22ffa6
 routine public.services_keep_stock_history() -> trigger | function | invoker | volatile | exec:service_role | body:3fff17b7b78e
 routine public.services_stock_ledger_after() -> trigger | function | definer | volatile | exec:service_role | body:ffa2212c4d72
@@ -4763,7 +4778,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:616e003525ab
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:b97d7c5494b9
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -4982,7 +4997,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:5ecdca3d59fd
+routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f4de53c3cfcd
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753
@@ -5412,6 +5427,7 @@ trigger item_dimensions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns
 trigger item_group_history.item_group_history_append_only CREATE TRIGGER item_group_history_append_only BEFORE DELETE OR UPDATE ON public.item_group_history FOR EACH ROW EXECUTE FUNCTION item_group_history_append_only()
 trigger item_group_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_group_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger item_groups.item_groups_depth CREATE TRIGGER item_groups_depth BEFORE INSERT OR UPDATE OF parent_id ON public.item_groups FOR EACH ROW EXECUTE FUNCTION item_groups_depth()
+trigger item_groups.item_groups_till_category_known CREATE TRIGGER item_groups_till_category_known BEFORE INSERT OR UPDATE OF till_category ON public.item_groups FOR EACH ROW EXECUTE FUNCTION till_category_known()
 trigger item_groups.label_format_guard CREATE TRIGGER label_format_guard BEFORE INSERT OR UPDATE OF label_template ON public.item_groups FOR EACH ROW EXECUTE FUNCTION label_format_guard()
 trigger item_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger item_units.item_units_archived CREATE TRIGGER item_units_archived BEFORE INSERT OR UPDATE OF unit ON public.item_units FOR EACH ROW EXECUTE FUNCTION item_units_archived_guard()
@@ -5644,6 +5660,9 @@ trigger seats.analytics_seat_history_update CREATE TRIGGER analytics_seat_histor
 trigger seats.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.seats REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger seats.seats_resource_guard CREATE TRIGGER seats_resource_guard BEFORE INSERT OR UPDATE ON public.seats FOR EACH ROW EXECUTE FUNCTION seats_resource_guard()
 trigger seats.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.seats FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger service_categories.service_categories_follow CREATE TRIGGER service_categories_follow AFTER UPDATE OF label ON public.service_categories FOR EACH ROW EXECUTE FUNCTION service_categories_follow()
+trigger service_categories.service_categories_rules CREATE TRIGGER service_categories_rules BEFORE DELETE OR UPDATE ON public.service_categories FOR EACH ROW EXECUTE FUNCTION service_categories_guard()
+trigger service_categories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.service_categories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger service_fulfilment_invoice_links.service_fulfilment_invoice_links_frozen CREATE TRIGGER service_fulfilment_invoice_links_frozen BEFORE DELETE OR UPDATE ON public.service_fulfilment_invoice_links FOR EACH ROW EXECUTE FUNCTION service_fulfilment_frozen()
 trigger service_fulfilment_invoice_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.service_fulfilment_invoice_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger service_fulfilment_transitions.service_fulfilment_transitions_frozen CREATE TRIGGER service_fulfilment_transitions_frozen BEFORE DELETE OR UPDATE ON public.service_fulfilment_transitions FOR EACH ROW EXECUTE FUNCTION service_fulfilment_frozen()
@@ -5653,11 +5672,13 @@ trigger service_fulfilments.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger services.label_format_guard CREATE TRIGGER label_format_guard BEFORE INSERT OR UPDATE OF label_template ON public.services FOR EACH ROW EXECUTE FUNCTION label_format_guard()
 trigger services.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.services REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger services.refresh_public_services CREATE TRIGGER refresh_public_services AFTER INSERT OR DELETE OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
+trigger services.services_category_rules CREATE TRIGGER services_category_rules BEFORE INSERT OR UPDATE OF category, category_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION services_category_rules()
 trigger services.services_group_overrides CREATE TRIGGER services_group_overrides BEFORE UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_group_overrides()
 trigger services.services_keep_stock_history CREATE TRIGGER services_keep_stock_history BEFORE DELETE ON public.services FOR EACH ROW EXECUTE FUNCTION services_keep_stock_history()
 trigger services.services_stock_ledger_after CREATE TRIGGER services_stock_ledger_after AFTER INSERT ON public.services FOR EACH ROW EXECUTE FUNCTION services_stock_ledger_after()
 trigger services.services_stock_ledger_before CREATE TRIGGER services_stock_ledger_before BEFORE INSERT OR UPDATE OF stock, inventory_unit, tracking ON public.services FOR EACH ROW EXECUTE FUNCTION services_stock_ledger_before()
 trigger services.services_tax_guard CREATE TRIGGER services_tax_guard BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_tax_guard()
+trigger services.services_till_category_known CREATE TRIGGER services_till_category_known BEFORE INSERT OR UPDATE OF till_category ON public.services FOR EACH ROW EXECUTE FUNCTION till_category_known()
 trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.services FOR EACH ROW EXECUTE FUNCTION stock_home_check()
 trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_definitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setting_definitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
