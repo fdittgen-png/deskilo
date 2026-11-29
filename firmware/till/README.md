@@ -62,7 +62,7 @@ idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
 bash test/host/run.sh       # payment, board, pairing code, calibration, server address and text rules on the host
 bash test/host/run_ui.sh    # the screens in five languages (needs the LVGL of one build above)
 python3 ../../tools/build_till_strings.py --check       # the board's texts (l10n/till_*.json) are generated
-idf.py -B build -p <port> flash                          # then provision the board:
+python3 ../../tools/till_flash.py --port <port> --build build   # refuses an image of another board (by MAC); then provision:
 python3 ../../tools/till_provision.py --port <port> --role till --anon <the project's public key>
 # then, on the board: the code from Deskilo › Devices; approve it there; a cashier chooses Sell on this board as me
 ```
