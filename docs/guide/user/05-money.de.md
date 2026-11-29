@@ -650,6 +650,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 - Der alte Kontakttext eines Lieferanten kann mit **Aus dem alten Kontakttext einen Kontakt machen** sein erster Kontakt werden.
 - Die Rollen sind Bestellungen, Rechnungen und Zahlungen, Lieferung, Buchhaltung und Sonstiges, bis Sie eine eigene Liste führen.
 - Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.
+- Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Nettopreis je Einkaufseinheit** mit der **Währung des Preises**, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Lieferantensalden
@@ -849,7 +850,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
-- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu.
+- **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten.
 
 **Gut zu wissen**
 
@@ -875,6 +876,28 @@ Sie möchten einmal festlegen, was eine Familie von Artikeln gemeinsam hat – w
 - **Verlauf.** Das Blatt der Gruppe listet jede Änderung mit der Zahl der erreichten Artikel; die Herkunftszeile eines Artikels nennt, seit wann.
 - Eine Untergruppe kann keine Untergruppen haben; Tags pro Stück brauchen Nachverfolgung pro Stück; eine Gruppe, die noch Artikel verwenden, wird nicht gelöscht (verschieben Sie sie zuerst). Bereits Festgehaltenes – Rechnungen, Wareneingänge, Bewegungen – ändert sich nie.
 - Gruppen ändern braucht das Recht, das Lager zu verwalten; sie lesen das Recht, es einzusehen.
+<!-- anchor: user.money.stock.labels -->
+### Regaletiketten und Preisschilder
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Regale sollen Namen, Preis und Barcode jedes Artikels zeigen, gedruckt aus dem, was DesKilo schon weiß.
+
+Dafür braucht es die Funktion *Regaletiketten und Preisschilder* unter der Lagerverwaltung. Eine Artikelgruppe, oder ein Artikel mit eigenem Wert, nennt ein **Etikettenformat** aus einer Liste:
+
+- **Regaletiketten, A4, 2 × 7** und **Regaletiketten, A4, 3 × 8**: ein Bogen Etiketten, als PDF erstellt und an Drucken oder Teilen des Systems gegeben.
+- **Preisschild, 58-mm-Rolle** und **Preisschild, 80-mm-Rolle**: Schilder, die nacheinander auf dem Kassendrucker dieses Geräts gedruckt werden.
+
+Wählen Sie das Format im Blatt der Gruppe (**Etikettenformat**) oder für einen Artikel unter **Gruppe ändern** (**Etikettenformat dieses Artikels**). Ein Artikel folgt dem Format seiner Gruppe, außer er behält ein eigenes.
+
+Zum Drucken öffnen Sie **Lager → Artikel** und wählen **Etiketten drucken**. Haken Sie die Artikel an (oder **Alle angezeigten**), stellen Sie die Exemplare je Artikel ein (standardmäßig eines) und prüfen Sie das **Format dieses Drucks**: Es beginnt mit dem Format, das die meisten angehakten Artikel haben. **Vorschau** zeigt die Etiketten so, wie sie gedruckt werden — die A4-Seiten im Raster des Formats oder die Schilder in der Breite der Rolle — und **Drucken** druckt sie.
+
+- **Was ein Etikett zeigt.** Den Namen des Artikels; seinen Preis, wie die Kasse ihn verkauft, in der Währung des Unternehmens; wird er in einer anderen Einheit als seiner Lagereinheit verkauft (eine Flasche zu 0,75 l), den Preis je Lagereinheit (je l, kg oder Stück); und seinen Barcode: seine GTIN als EAN-13, sonst seinen eigenen Code als Code 128.
+- **Angeboten wird nur, was dieses Gerät drucken kann.** Ohne Kassendrucker auf diesem Gerät werden keine Preisschilder angeboten; auf einem 58-mm-Drucker nur das 58-mm-Schild.
+- **Artikel mit anderem Format.** Artikel mit einem anderen eigenen Format werden im für diesen Druck gewählten gedruckt, und der Dialog sagt, wie viele es sind.
+- **Format neu zu wählen.** Ein Etikettenformat, das als freier Text eingegeben wurde, bevor die Formate eine Liste waren, behält sein Format, wenn sein Text eines nennt; jedes andere wird geleert, und Gruppe oder Artikel zeigen *Format neu zu wählen* mit dem früheren Text, bis ein Format gewählt ist.
+- Etiketten drucken setzt das Recht voraus, das Lager zu sehen. Ist die Funktion aus, wird kein Format angeboten und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Mit einem Scanner arbeiten
 
@@ -922,6 +945,8 @@ Wo Ihr Land die Kasse noch nicht erlaubt, nennt die Kasse den fehlenden Vorgang 
 Ein rückverfolgter Artikel nennt, woraus er entnommen wurde. Verkaufen Sie einen chargengeführten Artikel, ohne eine Charge zu wählen, entnimmt der Verkauf ihn den vorrätigen Chargen, die zuerst ablaufende zuerst und nie eine abgelaufene; unter der verkauften Zeile zeigt die Kasse den Code jeder Charge wie beim Wareneingang mit der entnommenen Menge, zum Beispiel **Charge SUP-A × 2 · Charge SUP-B × 1**, und jedes Stück mit seinem Tag. Nutzt das Unternehmen einen Scanner, scannen Sie den Tag eines Stücks, um dieses Stück zu buchen: Der Verkauf nimmt genau die gescannten Stücke, und dasselbe Stück zweimal wird abgelehnt. Diese Rückverfolgungs-IDs werden mit dem Beleg festgeschrieben: Eine spätere Änderung einer Charge oder eines Tags ändert einen bereits ausgestellten Beleg nie. Im Lager nennt die Rückverfolgung einer Charge oder eines Stücks den Beleg, mit dem es verkauft wurde.
 
 Um die Charge selbst zu wählen, tippen Sie auf der Zeile auf **Charge wählen**: Die vorrätigen Chargen stehen mit ihrem Datum und dem Rest da, die zuerst ablaufende zuerst. Eine abgelaufene Charge wird gezeigt und kann nicht gewählt werden. **Die zuerst ablaufende (vom Bestand gewählt)** überlässt die Wahl wieder dem Bestand. Ein Artikel ohne Chargenverfolgung sagt, dass es keine Charge zu wählen gibt.
+
+**Bestand auf den Tasten.** Ein Artikel, dessen Kasseneinstellung **Bestand an der Kasse anzeigen** an seiner Artikelgruppe oder am Artikel selbst eingeschaltet ist, zeigt auf seiner Taste, wie viele auf Lager sind, in seiner Lagereinheit (**12 auf Lager**). Die Zahl zählt die Orte des Betriebs, die Bestand führen, weder Verluste noch Ware unterwegs, und wird nach jedem Verkauf neu gelesen. Sie ist nur ein Hinweis: Die Kasse verkauft einen Artikel auch bei 0. Diese Funktion wird beantragt: Schalten Sie zuerst **Bestand auf den Kassentasten** im Bildschirm **Funktionen** ein.
 
 <!-- anchor: user.money.till-printer -->
 ### Den Beleg drucken und die Kassenlade öffnen

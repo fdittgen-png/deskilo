@@ -22,6 +22,8 @@ typedef StockMappingsRead = ({
   List<SupplierItemMapping> mappings,
   List<StockSupplierRef> suppliers,
   List<StockVariant> variants,
+  // #4479 -- the unit the item's group buys it in (null: no groups, or none named): what an article without a unit of its own follows.
+  String? inheritedUnit,
 });
 
 /// Where an item stands in its group: the groups to choose from, what it takes from its group, and its revision.
@@ -98,6 +100,7 @@ class StockReads {
       mappings: [for (final m in await _config.mappings(workspaceId)) if (m.itemId == itemId) m],
       suppliers: await _config.suppliers(workspaceId),
       variants: await _config.variants(workspaceId, itemId),
+      inheritedUnit: await _groupPurchaseUnit(workspaceId, itemId),
     );
   }
 
@@ -105,6 +108,12 @@ class StockReads {
   Future<String?> _receiveUnit(String workspaceId, String itemId) async {
     final groups = _groups;
     return groups == null ? null : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).receiveUnit;
+  }
+
+  /// The purchase unit the item's group gives it; none where there are no groups. A failed read fails the sheet's read, never an empty answer.
+  Future<String?> _groupPurchaseUnit(String workspaceId, String itemId) async {
+    final groups = _groups;
+    return groups == null ? null : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).purchaseUnit;
   }
 
   /// Needs the item groups.

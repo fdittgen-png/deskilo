@@ -20,21 +20,15 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/service_item.dart';
-import '../../providers/item_rates_provider.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/pickable_units_provider.dart';
-import '../screens/money_view_data.dart';
 import 'master_data_pickers.dart';
-import 'supplier_order_defaults.dart';
-
-/// The recipient field's name inside the form's controllers.
-const _recipientField = 'email';
+import 'purchase_order_starts.dart';
 
 /// The form's state: its controllers, the chosen supplier, date and items,
 /// and the request id the current entries go under.
@@ -87,6 +81,9 @@ class PurchaseOrderForm {
 
   /// #4518 -- the preferred purchasing contact whose address the recipient was filled in from; null when it was typed.
   String? recipientFrom;
+
+  /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
+  late final PurchaseOrderStarts starts = PurchaseOrderStarts(lines);
   DateTime? expectedOn;
   DateInputProblem? expectedProblem;
   int lines;
@@ -123,25 +120,22 @@ class PurchaseOrderForm {
     }
   }
 
-  /// #4518 -- a new order to [supplier] starts from what the supplier gave: the preferred contact's e-mail and the expected day, each only
-  /// where the entry is still empty. A read that fails leaves the draft as it was.
-  Future<void> _startFrom(WidgetRef ref, String supplier, VoidCallback refresh) async {
-    if (!MoneyViewData.gates(ref).supplierContactsOn) return;
-    final SupplierOrderStart start;
-    try {
-      start = await SupplierOrderDefaults.of(ref, workspaceId, supplier);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
-      return; // the person types them as before
-    }
-    if (supplierId != supplier) return;
-    final email = start.email;
-    final recipient = fields[_recipientField];
-    if (email != null && recipient.text.trim().isEmpty) {
-      recipient.text = email;
-      recipientFrom = start.contactName;
-    }
-    if (expectedOn == null && start.expectedOn != null) expectedOn = start.expectedOn;
+  /// #4518, #4521 -- what the order and its lines start from (see `startFromSupplier`); the order's own part is put in here.
+  Future<void> _propose(BuildContext context, WidgetRef ref, VoidCallback refresh, {bool order = false}) async {
+    final supplier = supplierId;
+    if (supplier == null) return;
+    final scope = OrderStartScope(
+      starts: starts,
+      fields: fields,
+      itemIds: itemIds,
+      supplierId: supplier,
+      workspaceId: workspaceId,
+      currency: currency,
+      expectedOn: expectedOn,
+    );
+    final started = await scope.start(context, ref, order: order, stillCurrent: () => supplierId == supplier);
+    if (started?.contactName case final name?) recipientFrom = name;
+    if (started?.expectedOn case final day?) expectedOn = day;
     refresh();
   }
 
@@ -311,7 +305,7 @@ class PurchaseOrderForm {
         onChanged: (v) {
           supplierId = v;
           refresh();
-          if (v != null && order == null) unawaited(_startFrom(ref, v, refresh));
+          if (v != null && order == null) unawaited(_propose(context, ref, refresh, order: true));
         },
       ),
       const FormGap(),
@@ -345,7 +339,7 @@ class PurchaseOrderForm {
         label: l10n.purchaseOrderNote,
         maxLength: 1000,
       ),
-      for (var i = 0; i < lines; i++) ..._line(context, l10n, i, refresh),
+      for (var i = 0; i < lines; i++) ..._line(context, ref, l10n, i, refresh),
       const FormGap(),
       TextButton.icon(
         key: const ValueKey('purchase-order-add-line'),
@@ -354,6 +348,7 @@ class PurchaseOrderForm {
             : () {
                 lines++;
                 itemIds.add(null);
+                starts.add();
                 vatPercents.add(null);
                 vatRateIds.add(null);
                 _bump();
@@ -365,31 +360,23 @@ class PurchaseOrderForm {
     ];
   }
 
-  /// #4479 -- a line that names an item starts under the purchase rate the item is under (its own, else its group's), unless one was picked.
-  Future<void> _startRate(BuildContext context, int i, String itemId, VoidCallback refresh) async {
-    final container = ProviderScope.containerOf(context);
-    final id = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.purchase;
-    final rate = container.read(vatRatesProvider).value?.where((r) => r.id == id && r.active).firstOrNull;
-    if (itemIds[i] != itemId || rate == null || vatRateIds[i] != null || vatPercents[i] != null) return;
-    vatRateIds[i] = rate.id;
-    vatPercents[i] = rate.percent;
-    refresh();
-  }
-
-  /// #4479 -- a line that names a stocked item starts in the unit the supplier sells it in, else its default purchase unit, else its own;
-  /// a unit already chosen that the item converts from is kept.
-  Future<void> _startUnit(BuildContext context, int i, String itemId, VoidCallback refresh) async {
-    final container = ProviderScope.containerOf(context);
-    final found = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)).future);
-    final current = fields['unit-$i'].text;
-    final start = found?.defaultUnit;
-    if (itemIds[i] != itemId || start == null || (current.isNotEmpty && found!.units.any((u) => u.code == current))) return;
-    fields['unit-$i'].text = start;
+  /// A line that names an item starts from the supplier's article, then in the unit and under the purchase rate the item is bought with.
+  Future<void> _startLine(BuildContext context, WidgetRef ref, int i, String itemId, VoidCallback refresh) async {
+    if (supplierId != null) await _propose(context, ref, refresh, order: true);
+    if (!context.mounted) return;
+    final start = await lineStartOf(ProviderScope.containerOf(context), workspaceId: workspaceId, supplierId: supplierId, itemId: itemId, unitNow: () => fields['unit-$i'].text);
+    if (itemIds[i] != itemId) return;
+    if (start.unit case final unit?) fields['unit-$i'].text = unit;
+    if (start.rate case final rate? when vatRateIds[i] == null && vatPercents[i] == null) {
+      vatRateIds[i] = rate.id;
+      vatPercents[i] = rate.percent;
+    }
     refresh();
   }
 
   List<Widget> _line(
     BuildContext context,
+    WidgetRef ref,
     AppLocalizations l10n,
     int i,
     VoidCallback refresh,
@@ -415,11 +402,13 @@ class PurchaseOrderForm {
                   fields['$k-$j'].text = fields['$k-${j + 1}'].text;
                 }
                 itemIds[j] = itemIds[j + 1];
+                starts[j] = starts[j + 1];
                 vatPercents[j] = vatPercents[j + 1];
                 vatRateIds[j] = vatRateIds[j + 1];
               }
               lines--;
               itemIds.removeLast();
+              starts.removeLast();
               vatPercents.removeLast();
               vatRateIds.removeLast();
               _bump();
@@ -443,8 +432,7 @@ class PurchaseOrderForm {
       onChanged: (v) {
         itemIds[i] = v;
         refresh();
-        if (v != null) unawaited(_startUnit(context, i, v, refresh));
-        if (v != null) unawaited(_startRate(context, i, v, refresh));
+        if (v != null) unawaited(_startLine(context, ref, i, v, refresh));
       },
     ),
     AppTextField(
@@ -480,6 +468,10 @@ class PurchaseOrderForm {
       controller: fields['price-$i'],
       fieldKey: 'price-$i',
       label: l10n.purchaseOrderUnitPrice,
+      helper: switch (starts[i].elsewhere) {
+        final other? => l10n.purchaseOrderPriceElsewhere(appFormatOf(context).moneyIn(other.currency).formatMinor(other.cents), currency),
+        null => null,
+      },
       currency: currency,
       allowNegative: false,
     ),

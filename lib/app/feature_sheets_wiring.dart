@@ -16,6 +16,7 @@ import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
 import '../features/money/domain/line_unit.dart';
+import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/providers/item_rates_provider.dart';
@@ -23,6 +24,7 @@ import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show StockItemConfig, StockUnitDraft, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
@@ -148,6 +150,22 @@ final List<Override> featureSheetsFromApp = [
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
     if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};
     return ref.watch(itemGroupsProvider).ratesInForce(workspaceId);
+  }),
+  // #4521 — what a supplier's article says for a purchase, read through the stock's one reader (money never imports the stock).
+  supplierItemTermsProvider.overrideWith((ref, key) async {
+    final found = await ref.watch(supplierTermsReaderProvider).termsFor(key.workspaceId, supplierId: key.supplierId, itemId: key.itemId);
+    if (found == null) return null;
+    final t = found.terms;
+    return SupplierItemTerms(
+      articleRef: found.articleRef,
+      purchaseUnit: found.purchaseUnit,
+      description: t.description,
+      netPriceCents: t.netPriceCents,
+      priceCurrency: t.priceCurrency,
+      minOrderQuantity: t.minOrderQuantity,
+      orderMultiple: t.orderMultiple,
+      leadDays: t.leadDays,
+    );
   }),
   // #4495 — the places a setting may name, each with its full path as site › place (the workspace feature never imports the stock).
   settingPlacesProvider.overrideWith((ref, workspaceId) async {

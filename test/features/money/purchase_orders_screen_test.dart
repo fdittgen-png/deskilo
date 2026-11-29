@@ -10,11 +10,13 @@ import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
 import 'package:deskilo/features/money/providers/item_rates_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_item_terms_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -529,6 +531,71 @@ void main() {
         await _settle(tester);
         expect(tester.takeException(), isNull);
         expect(find.descendant(of: find.byKey(const ValueKey('purchase-order-unit-0')), matching: find.text('kg')), findsWidgets);
+      });
+
+      testWidgets('#4521 a line that names an item the supplier sells starts from its article: description, unit, quantity raised to the minimum and the multiple, price', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final (_, app) = await _app(
+          {WorkspacePermission.managePurchases},
+          items: const [ServiceItem(id: 'mugs', workspaceId: 'ws', name: 'Mugs', priceCents: 100, active: true)],
+          extra: [
+            itemOrderUnitsProvider.overrideWith((ref, key) async => const ItemOrderUnits(units: [LineUnit(code: 'piece'), LineUnit(code: 'kg')], defaultUnit: 'piece')),
+            supplierItemTermsProvider.overrideWith(
+              (ref, key) async => const SupplierItemTerms(
+                purchaseUnit: 'kg',
+                description: 'Mug, white, box of 6',
+                netPriceCents: 450,
+                priceCurrency: 'EUR',
+                minOrderQuantity: 10,
+                orderMultiple: 6,
+                leadDays: 3,
+              ),
+            ),
+          ],
+        );
+        await tester.pumpWidget(app);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+        await _settle(tester);
+        await _pick(tester, 'purchase-order-supplier', 'Alpha');
+        await _settle(tester);
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-desc-0')), 'Typed first');
+        await _pick(tester, 'purchase-order-item-0', 'Mugs');
+        await _settle(tester);
+        String text(String key) => tester.widget<TextField>(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(TextField))).controller!.text;
+        expect(text('purchase-order-desc-0'), 'Typed first', reason: 'what was typed stays');
+        expect(text('purchase-order-qty-0'), '12', reason: 'the minimum of 10 raised to a multiple of 6');
+        expect(text('purchase-order-price-0'), isNot(isEmpty));
+        expect(text('purchase-order-price-0'), contains('4'));
+        expect(find.descendant(of: find.byKey(const ValueKey('purchase-order-unit-0')), matching: find.text('kg')), findsWidgets);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#4521 a price the supplier asks in another currency than the order\'s is shown, never applied or converted', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final (_, app) = await _app(
+          {WorkspacePermission.managePurchases},
+          items: const [ServiceItem(id: 'mugs', workspaceId: 'ws', name: 'Mugs', priceCents: 100, active: true)],
+          extra: [
+            supplierItemTermsProvider.overrideWith((ref, key) async => const SupplierItemTerms(netPriceCents: 1850, priceCurrency: 'CHF')),
+          ],
+        );
+        await tester.pumpWidget(app);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+        await _settle(tester);
+        await _pick(tester, 'purchase-order-supplier', 'Alpha');
+        await _settle(tester);
+        await _pick(tester, 'purchase-order-item-0', 'Mugs');
+        await _settle(tester);
+        final price = tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('purchase-order-price-0')), matching: find.byType(TextField))).controller!.text;
+        expect(price, isEmpty, reason: 'no silent conversion');
+        expect(find.textContaining('not converted'), findsOneWidget);
+        expect(find.textContaining('CHF'), findsWidgets);
       });
 
       testWidgets('#4479 a line that names an item starts under the purchase rate the item is under, and keeps one that was picked', (tester) async {

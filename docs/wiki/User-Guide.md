@@ -3061,6 +3061,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
+- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Net price per purchase unit** with its **Currency of the price**, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Supplier balances
@@ -3260,7 +3261,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units.
 
 **Good to know**
 
@@ -3286,6 +3287,28 @@ Open **Stock → Item groups** (it needs the *Item groups* feature under stock m
 - **History.** The group's sheet lists every change with how many items it reached; an item's source line says since when.
 - A sub-group cannot have sub-groups; per-piece tags need tracking by piece; a group still used by items cannot be deleted (move them first). Facts already recorded — invoices, receipts, movements — never change.
 - Changing groups needs the right to manage the stock; reading them needs the right to see it.
+<!-- anchor: user.money.stock.labels -->
+### Shelf labels and price tags
+
+**Audience:** Administrator · Owner
+
+You want the shelves to show each item's name, price and barcode, printed from what DesKilo already knows.
+
+It needs the *Shelf labels and price tags* feature under stock management. An item group, or an item that keeps its own, names a **label format** chosen from a list:
+
+- **Shelf labels, A4, 2 × 7** and **Shelf labels, A4, 3 × 8**: a sheet of labels, made as a PDF and sent to the system print or share.
+- **Price tag, 58 mm roll** and **Price tag, 80 mm roll**: tags printed one after the other on the till's printer of this device.
+
+Choose the format in the group's sheet (**Label format**), or for one item in **Change group** (**Label format of this item**). An item follows its group's format unless it keeps its own.
+
+To print, open **Stock → Items** and choose **Print labels**. Tick the items (or **All shown**), set the copies of each (one by default) and check the **Format of this print**: it starts as the format most of the ticked items have. **Preview** shows the labels as they will print — the A4 pages in the format's grid, or the tags at the roll's width — and **Print** prints them.
+
+- **What a label says.** The item's name; its price as the till sells it, in the business's currency; where it sells by a unit other than its stock unit (a bottle of 0.75 l), the price per stock unit (per l, kg or piece); and its barcode: its GTIN as EAN-13, else its own code as Code 128.
+- **Only what this device can print is offered.** Without a till printer set on this device the price tags are not offered; on a 58 mm printer only the 58 mm tag is.
+- **Items of another format.** Items whose own format differs print in the one chosen for this print, and the dialog says how many.
+- **Format to choose again.** A label format typed as free text before formats were a list keeps its format when its text names one; any other is cleared, and the group or item shows *Format to choose again* with the text it held, until a format is chosen.
+- Printing labels needs the right to see the stock. With the feature off, no format is offered and nothing is printed; a format already set is kept.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Working with a scanner
 
@@ -3333,6 +3356,8 @@ Where your country does not yet allow the counter, the till says which operation
 A traced good names what it was taken from. When you sell an item tracked by lot without choosing a lot, the sale takes it from the lots on hand, the first to expire first and never an expired one; under the sold line the till shows each lot's code as received with the quantity taken from it, for example **Lot SUP-A × 2 · Lot SUP-B × 1**, and each piece by its tag. Where the business uses a scanner, scan a piece's tag to ring up that piece: the sale takes exactly the pieces scanned, and the same piece twice is refused. These track IDs are frozen with the receipt: changing a lot or a tag later never alters a receipt already issued. In the stock, the trace of a lot or a piece names the receipt that sold it.
 
 To choose the lot yourself, press **Choose the lot** on the line: the lots on hand are listed with their date and what is left, the first to expire first. A lot past its date is shown and cannot be chosen. **The first to expire (chosen by the stock)** leaves the choice to the stock again. An item that is not tracked by lot says it has no lot to choose.
+
+**Stock on the keys.** An item whose till setting **Show the stock at the till** is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (**12 in stock**). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on **Stock on the till keys** on the **Features** screen first.
 
 <!-- anchor: user.money.till-printer -->
 ### Print the receipt and open the drawer

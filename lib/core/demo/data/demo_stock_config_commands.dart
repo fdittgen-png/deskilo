@@ -16,7 +16,7 @@ import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'demo_stock_candidates.dart';
 
 /// The in-memory configuration of the reference business.
-class DemoStockConfigCommands implements StockConfigCommands {
+class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
 
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
@@ -34,7 +34,9 @@ class DemoStockConfigCommands implements StockConfigCommands {
     ),
     'demo-item-milk': const StockItemConfig(
       itemId: 'demo-item-milk', revision: 1, stockable: true, purchasable: true, sellable: true,
-      inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+      inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null, units: [],
+      // #4523 -- its GTIN: its labels carry it as EAN-13
+      codes: [StockCodeDraft(code: '4006381333931', kind: 'gtin')],
     ),
     // #4487 -- the bottle deposit of the syrup: kept in stock, untracked, so a bottle brought back is counted again
     'demo-item-bottle': const StockItemConfig(
@@ -381,6 +383,17 @@ class DemoStockConfigCommands implements StockConfigCommands {
     return parts.map((p) => '${p.$1}: ${p.$2}').join(' · ');
   }
 
+  /// #4521 -- as the server's reader: the variant's own active mapping before the item's.
+  @override
+  Future<MappedTerms?> termsFor(String workspaceId, {required String supplierId, required String itemId, String? variantId}) async {
+    if (!_mine(workspaceId)) return null;
+    final own = _mappings.values.where((m) => m.active && m.supplierId == supplierId && m.itemId == itemId);
+    final found = own.where((m) => variantId != null && m.variantId == variantId).firstOrNull ?? own.where((m) => m.variantId == null).firstOrNull;
+    return found == null
+        ? null
+        : MappedTerms(mappingId: found.id, articleRef: found.articleRef, purchaseUnit: found.purchaseUnit, terms: found.terms);
+  }
+
   @override
   Future<StockSaved> saveMapping(
     String workspaceId, {
@@ -403,6 +416,7 @@ class DemoStockConfigCommands implements StockConfigCommands {
       articleRef: ref,
       purchaseUnit: unit,
       refTaken: _mappings.values.any((m) => m.supplierId == supplier && m.articleRef == ref && m.id != mappingId),
+      terms: mapping.terms,
     );
     if (refused != null) throw refused;
     final id = mappingId ?? 'demo-map-${_next++}';
@@ -410,7 +424,7 @@ class DemoStockConfigCommands implements StockConfigCommands {
     _mappings[id] = SupplierItemMapping(
       id: id, revision: revision, supplierId: supplier!, itemId: itemId!,
       variantId: body.containsKey('variant_id') ? body['variant_id'] as String? : old?.variantId,
-      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? true,
+      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? true, terms: mapping.terms,
     );
     return (id: id, revision: revision, replayed: false);
   }

@@ -217,8 +217,7 @@ enum WorkspaceFeature {
 
   /// #1287 — roles a workspace defines itself, each an ADDITIVE set of
   /// permissions on top of a member's base role (ADR 0029). Off, the
-  /// four built-in roles are all there are, which is what every space
-  /// had before.
+  /// four built-in roles are all there are, which is what every space had before.
   customRoles,
 
   /// #1288 — questions a workspace asks its members beyond the identity
@@ -429,13 +428,12 @@ enum WorkspaceFeature {
   stockReceiving,
   stockTakeOut,
   serviceFulfilment,
-  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts (feature_manifest_stock.dart).
+  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts; #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockReorder,
   stockReturns,
   stockCounts,
   stockCycleCounts,
   stockItemGroups,
-  /// #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockTags,
   stockScanning,
   counterReceipts,
@@ -449,7 +447,9 @@ enum WorkspaceFeature {
   counterReceiptPrinter,
   counterEmbeddedTerminal,
   counterCashReasons,
-  supplierContacts;
+  supplierContacts,
+  stockLabels,
+  counterStockOnKeys;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

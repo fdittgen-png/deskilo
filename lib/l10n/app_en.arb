@@ -16612,6 +16612,14 @@
   "@featureCounterReceiptsTitle": {
     "description": "#4184 feature name"
   },
+  "featureCounterStockOnKeysDesc": "The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group's. The till still sells at zero: the quantity is information.",
+  "@featureCounterStockOnKeysDesc": {
+    "description": "#4520 stock at the till: featureCounterStockOnKeysDesc"
+  },
+  "featureCounterStockOnKeysTitle": "Stock on the till keys",
+  "@featureCounterStockOnKeysTitle": {
+    "description": "#4520 stock at the till: featureCounterStockOnKeysTitle"
+  },
   "featureCounterTillLayoutDesc": "Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.",
   "@featureCounterTillLayoutDesc": {
     "description": "#4448 feature description: the till layout editor"
@@ -17744,6 +17752,14 @@
   "featureStockItemGroupsTitle": "Item groups",
   "@featureStockItemGroupsTitle": {
     "description": "#4361 feature name"
+  },
+  "featureStockLabelsDesc": "Print shelf labels on an A4 sheet and price tags on the till's printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.",
+  "@featureStockLabelsDesc": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "featureStockLabelsTitle": "Shelf labels and price tags",
+  "@featureStockLabelsTitle": {
+    "description": "#4523 shelf labels and price tags"
   },
   "featureStockLotsDesc": "Track goods by lot or by expiry date, with a shelf life. Off: no item is tracked by lot, and what was recorded is kept as it is.",
   "@featureStockLotsDesc": {
@@ -25625,7 +25641,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Label template",
+  "itemGroupLabelTemplate": "Label format",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -25854,6 +25870,10 @@
   "itemGroupTillCategory": "Till category",
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
+  },
+  "itemGroupTillShowsStock": "Show the stock at the till",
+  "@itemGroupTillShowsStock": {
+    "description": "#4520 an item setting: its till key shows how many are in stock"
   },
   "itemGroupTrackingSerial": "By piece (serial)",
   "@itemGroupTrackingSerial": {
@@ -36139,6 +36159,135 @@
       }
     }
   },
+  "printLabelsAction": "Print labels",
+  "@printLabelsAction": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsAllShown": "All shown",
+  "@printLabelsAllShown": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsChooseAgain": "Format to choose again (it was “{text}”)",
+  "@printLabelsChooseAgain": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "printLabelsCopies": "{count, plural, one{1 copy} other{{count} copies}}",
+  "@printLabelsCopies": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsCopyLess": "One copy less",
+  "@printLabelsCopyLess": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsCopyMore": "One copy more",
+  "@printLabelsCopyMore": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFailed": "The labels could not be printed.",
+  "@printLabelsFailed": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatOfPrint": "Format of this print",
+  "@printLabelsFormatOfPrint": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatShelf2x7": "Shelf labels, A4, 2 × 7",
+  "@printLabelsFormatShelf2x7": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatShelf3x8": "Shelf labels, A4, 3 × 8",
+  "@printLabelsFormatShelf3x8": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatTag58": "Price tag, 58 mm roll",
+  "@printLabelsFormatTag58": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsFormatTag80": "Price tag, 80 mm roll",
+  "@printLabelsFormatTag80": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsItemFormat": "Label format of this item",
+  "@printLabelsItemFormat": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsItems": "Items to print",
+  "@printLabelsItems": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsMediumRoll": "the till's printer",
+  "@printLabelsMediumRoll": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsMediumSheet": "an A4 sheet (PDF)",
+  "@printLabelsMediumSheet": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsNoPrinter": "No till printer is set on this device: price tags are not offered.",
+  "@printLabelsNoPrinter": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsNothing": "Choose the items to print.",
+  "@printLabelsNothing": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsOtherFormats": "{count, plural, one{1 of these items has another format of its own: this print uses the one chosen here.} other{{count} of these items have another format of their own: this print uses the one chosen here.}}",
+  "@printLabelsOtherFormats": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsPages": "{count, plural, one{1 page} other{{count} pages}}",
+  "@printLabelsPages": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabelsPerUnit": "{price} / {unit}",
+  "@printLabelsPerUnit": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "printLabelsPrint": "Print",
+  "@printLabelsPrint": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsReadFailed": "The labels of these items could not be read.",
+  "@printLabelsReadFailed": {
+    "description": "#4523 shelf labels and price tags"
+  },
+  "printLabelsTagsSent": "{count, plural, one{1 price tag sent to the printer.} other{{count} price tags sent to the printer.}}",
+  "@printLabelsTagsSent": {
+    "description": "#4523 shelf labels and price tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "privacyAdminActionFailed": "The server refused: {reason}",
   "@privacyAdminActionFailed": {
     "description": "Shown as the text in privacy admin sheets (members). Placeholders: {reason} (String).",
@@ -37461,6 +37610,18 @@
   "purchaseOrderPickDate": "Pick the expected delivery date",
   "@purchaseOrderPickDate": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderPriceElsewhere": "The supplier's price is {price}. This order is in {currency}: the price is not converted.",
+  "@purchaseOrderPriceElsewhere": {
+    "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
@@ -49180,6 +49341,22 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingDescription": "Purchase description",
+  "@stockMappingDescription": {
+    "description": "#4521 supplier item purchasing terms: stockMappingDescription"
+  },
+  "stockMappingLeadDays": "Lead time in days",
+  "@stockMappingLeadDays": {
+    "description": "#4521 supplier item purchasing terms: stockMappingLeadDays"
+  },
+  "stockMappingMinimum": "Minimum order quantity",
+  "@stockMappingMinimum": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMinimum"
+  },
+  "stockMappingMultiple": "Order multiple",
+  "@stockMappingMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
+  },
   "stockMappingNoVariant": "No variant",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -49188,6 +49365,14 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingPrice": "Net price per purchase unit",
+  "@stockMappingPrice": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+  },
+  "stockMappingPriceCurrency": "Currency of the price",
+  "@stockMappingPriceCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
   "stockMappingSupplier": "Supplier of the article",
   "@stockMappingSupplier": {
     "description": "#4169 the stock editors: a label or message"
@@ -49195,6 +49380,23 @@
   "stockMappingUnit": "Purchase unit",
   "@stockMappingUnit": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockMappingUnitFollowsHelp": "This article follows its item's group: when the group changes its purchase unit, the article changes with it.",
+  "@stockMappingUnitFollowsHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)"
+  },
+  "stockMappingUnitFromGroup": "From the item's group: {unit}",
+  "@stockMappingUnitFromGroup": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingUnitOwnHelp": "This article has a unit of its own. Choose \"From the item's group\" to follow the group again.",
+  "@stockMappingUnitOwnHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
   "stockMappingVariant": "Variant",
   "@stockMappingVariant": {
@@ -49631,6 +49833,10 @@
   "@stockReasonCostRateMissing": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
+  "stockReasonCurrencyUnknown": "This currency is not in the currency list.",
+  "@stockReasonCurrencyUnknown": {
+    "description": "#4521 supplier item purchasing terms: stockReasonCurrencyUnknown"
+  },
   "stockReasonDefaultPurchaseTwice": "Only one unit can be the default for purchases.",
   "@stockReasonDefaultPurchaseTwice": {
     "description": "#4169 the stock editors: a text under a field the server refused"
@@ -49795,6 +50001,10 @@
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonNotAMultiple": "The minimum must be a multiple of the order multiple.",
+  "@stockReasonNotAMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"
+  },
   "stockReasonOneSource": "One transfer has one place to take from.",
   "@stockReasonOneSource": {
     "description": "#4170 transfers and take-out: a label or message"
@@ -49838,6 +50048,10 @@
   "stockReasonPriceInvalid": "A price is zero or more.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonPriceNeedsCurrency": "A price needs a currency.",
+  "@stockReasonPriceNeedsCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency"
   },
   "stockReasonQuantityAndTarget": "Name a quantity to order or a level to order up to, not both.",
   "@stockReasonQuantityAndTarget": {
@@ -55456,6 +55670,15 @@
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {
     "description": "#4366 the till"
+  },
+  "tillKeyInStock": "{quantity} in stock",
+  "@tillKeyInStock": {
+    "description": "#4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   },
   "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
   "@tillKeysEmpty": {

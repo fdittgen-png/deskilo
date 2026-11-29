@@ -26,14 +26,15 @@ class _Group {
 
 class DemoItemGroups implements ItemGroups {
   DemoItemGroups(this._workspaceId, this._config, this._now) {
-    _groups['demo-group-drinks'] = _Group('demo-group-drinks', null, 'Drinks', {'tracking': 'lot', 'shelf_life_days': 180, 'count_every_days': 14, 'vat_rate_id': 'demo-vat-20', 'supply_class': 'general', 'price_rounding': '0.05', 'target_margin_bps': 3500});
+    _groups['demo-group-drinks'] = _Group('demo-group-drinks', null, 'Drinks', {'tracking': 'lot', 'shelf_life_days': 180, 'count_every_days': 14, 'vat_rate_id': 'demo-vat-20', 'supply_class': 'general', 'price_rounding': '0.05', 'target_margin_bps': 3500, 'label_template': 'tag_58'});
     _groups['demo-group-hot'] = _Group('demo-group-hot', 'demo-group-drinks', 'Hot drinks', {'shelf_life_days': 365, 'price_rounding': '0.99', 'target_margin_bps': 4200});
     _groups['demo-group-home'] = _Group('demo-group-home', null, 'Homeware', {'tracking': 'none'});
     _member.addAll({'demo-item-milk': 'demo-group-drinks', 'demo-item-syrup': 'demo-group-drinks', 'demo-item-beans': 'demo-group-hot', 'demo-item-mugs': 'demo-group-home'});
     _own['demo-item-syrup'] = {'shelf_life_days': 365};
     // #4362 -- the gift basket carries a tag per piece, the crate of apples one tag per crate.
     // the mugs carry a tag per batch (the Demo binds a chip to them)
-    _own['demo-item-mugs'] = {'tag_mode': 'per_batch'};
+    // #4523 -- the drinks print price tags on the till's roll; the mugs a shelf label of their own
+    _own['demo-item-mugs'] = {'tag_mode': 'per_batch', 'label_template': 'shelf_a4_2x7'};
     _own['demo-item-basket'] = {'tracking': 'serial', 'tag_mode': 'per_unit'};
     _own['demo-item-apples'] = {'tracking': 'lot', 'tag_mode': 'per_batch'};
   }

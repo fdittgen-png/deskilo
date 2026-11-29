@@ -49,6 +49,12 @@ void main() {
         'article_ref': 'TX-100',
         'purchase_unit': 'box',
         'active': true,
+        'purchase_description': null,
+        'net_price_cents': null,
+        'price_currency': null,
+        'min_order_quantity': null,
+        'order_multiple': null,
+        'lead_days': null,
       },
     );
   });
