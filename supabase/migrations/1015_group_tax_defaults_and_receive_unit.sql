@@ -115,8 +115,8 @@ begin
   v_def := pg_get_functiondef('public.item_group_param_kind(text)'::regprocedure);
   v_def := pg_temp.anchor_once(v_def, $a$'inventory_unit', 'vat_rate_id', 'supply_class') then 'stored'$a$,
     $a$'inventory_unit', 'supply_class') then 'stored'$a$, 'the stored parameters');
-  v_def := pg_temp.anchor_once(v_def, $a$                     'default_sale_price_cents') then 'item'$a$,
-    $a$                     'default_sale_price_cents', 'vat_rate_id', 'default_purchase_vat_rate_id',
+  v_def := pg_temp.anchor_once(v_def, $a$                     'default_sale_price_cents', 'till_shows_stock') then 'item'$a$,
+    $a$                     'default_sale_price_cents', 'till_shows_stock', 'vat_rate_id', 'default_purchase_vat_rate_id',
                      'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den') then 'item'$a$, 'the item parameters');
   execute v_def;
 
