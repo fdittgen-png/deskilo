@@ -7,7 +7,7 @@ import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
-import '../../../workspace/providers/business_date_provider.dart';
+import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/supplier_contact_providers.dart';
 
 /// What the supplier gave the order.
@@ -15,7 +15,7 @@ typedef SupplierOrderStart = ({String? email, String? contactName, DateTime? exp
 
 abstract final class SupplierOrderDefaults {
   /// Today on the business's calendar (not the device's).
-  static DateTime _today(WidgetRef ref) => ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+  static DateTime _today(WidgetRef ref) => ref.read(invoicingBusinessProvider).dayOf(ref.read(clockProvider).now());
 
   /// The day a bill from [supplierId] is due: [from] (the bill's date, or today) plus the days the supplier agreed; null where it agreed none.
   static Future<DateTime?> dueOn(WidgetRef ref, String workspaceId, String supplierId, {DateTime? from}) async {

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4518 — Master data › Contact roles on a phone and on a desk: the five a business starts with read in the app's words; one is added
 // through its sheet, a name already taken is said, one is retired and brought back.
-import 'package:deskilo/features/money/data/in_memory_supplier_contact_repository.dart';
 import 'package:deskilo/features/money/presentation/screens/supplier_contact_roles_screen.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
