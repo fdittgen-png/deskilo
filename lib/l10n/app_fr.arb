@@ -24919,7 +24919,7 @@
   "tillDayPaidIn": "Espèces entrées : {amount}",
   "tillDayPaidOut": "Espèces sorties : {amount}",
   "tillDayPast": "Journées clôturées",
-  "tillDayRateLine": "{rate} % : HT {net}, taxe {tax}, TTC {gross}",
+  "tillDayRateLine": "{rate} : HT {net}, taxe {tax}, TTC {gross}",
   "tillDayReceiptRange": "Tickets {first} à {last}",
   "tillDayRefunds": "Remboursements : {amount}",
   "tillDayRefusalClosed": "Cette journée est déjà clôturée.",

@@ -19,6 +19,10 @@ import '../../providers/till_printer_providers.dart';
 import 'day_report_view.dart' show dayTenderName;
 
 
+/// One line of the day's sales by rate: the rate as the locale writes a percentage, then the three amounts.
+String dayRateLine(AppLocalizations l10n, AppFormat fmt, String Function(int) m, DayRate r) =>
+    l10n.tillDayRateLine(fmt.ratePercent(num.tryParse(r.percent) ?? 0), m(r.netMinor), m(r.taxMinor), m(r.grossMinor));
+
 /// What the day report [report] prints, in [currency].
 @visibleForTesting
 ReceiptPrint dayReportPrint({required AppLocalizations l10n, required AppFormat fmt, required String business, required DayReport report, required String currency}) {
@@ -35,7 +39,7 @@ ReceiptPrint dayReportPrint({required AppLocalizations l10n, required AppFormat 
       said(l10n.tillDayDifferences(m(report.differencesMinor))),
       if (report.firstReceipt.isNotEmpty) said(l10n.tillDayReceiptRange(report.firstReceipt, report.lastReceipt)),
       if (report.salesByRate.isNotEmpty) said(l10n.tillDayByRate),
-      for (final r in report.salesByRate) said(l10n.tillDayRateLine(r.percent, m(r.netMinor), m(r.taxMinor), m(r.grossMinor))),
+      for (final r in report.salesByRate) said(dayRateLine(l10n, fmt, m, r)),
       said(l10n.tillDayPaidIn(m(report.paidInMinor))),
       said(l10n.tillDayPaidOut(m(report.paidOutMinor))),
       if (report.correctionsMinor != 0) said(l10n.tillDayCorrections(m(report.correctionsMinor))),

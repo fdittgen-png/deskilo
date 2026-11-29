@@ -24919,7 +24919,7 @@
   "tillDayPaidIn": "Contanti versati: {amount}",
   "tillDayPaidOut": "Contanti prelevati: {amount}",
   "tillDayPast": "Giornate chiuse",
-  "tillDayRateLine": "{rate}%: netto {net}, imposta {tax}, lordo {gross}",
+  "tillDayRateLine": "{rate}: netto {net}, imposta {tax}, lordo {gross}",
   "tillDayReceiptRange": "Scontrini da {first} a {last}",
   "tillDayRefunds": "Rimborsi: {amount}",
   "tillDayRefusalClosed": "Questa giornata è già chiusa.",

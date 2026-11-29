@@ -24919,7 +24919,7 @@
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",
   "tillDayPaidOut": "Bargeld entnommen: {amount}",
   "tillDayPast": "Abgeschlossene Tage",
-  "tillDayRateLine": "{rate} %: netto {net}, Steuer {tax}, brutto {gross}",
+  "tillDayRateLine": "{rate}: netto {net}, Steuer {tax}, brutto {gross}",
   "tillDayReceiptRange": "Belege {first} bis {last}",
   "tillDayRefunds": "Erstattungen: {amount}",
   "tillDayRefusalClosed": "Dieser Tag ist bereits abgeschlossen.",
