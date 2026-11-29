@@ -36,6 +36,9 @@ const groupParamSaleFactorNum = 'default_sale_factor_num';
 const groupParamSaleFactorDen = 'default_sale_factor_den';
 const groupParamSalePrice = 'default_sale_price_cents';
 
+/// The name of the label format a group or an item prints with (#4523).
+const groupParamLabelTemplate = 'label_template';
+
 /// The units a group carries (#4479): followed live by every item of the group that keeps no unit of its own, as the till category is.
 const itemGroupUnits = [
   groupParamPurchaseUnit,
@@ -60,7 +63,7 @@ const itemGroupProposals = [
 /// A group: its name, its parent (a group nests one level), the parameters it sets (a parameter it does not set
 /// is absent or null) and how many items belong to it.
 class ItemGroup {
-  const ItemGroup({required this.id, required this.parentId, required this.name, required this.revision, required this.params, required this.items});
+  const ItemGroup({required this.id, required this.parentId, required this.name, required this.revision, required this.params, required this.items, this.labelLost});
 
   final String id;
   final String? parentId;
@@ -68,6 +71,10 @@ class ItemGroup {
   final int revision;
   final Map<String, Object?> params;
   final int items;
+
+  /// #4523 -- the text the group's label format held before the upgrade cleared it (no format had that name); null
+  /// when there is none. Choosing a format clears it.
+  final String? labelLost;
 
   factory ItemGroup.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_groups');
@@ -79,6 +86,7 @@ class ItemGroup {
       revision: r.intOrNull('revision') ?? 0,
       params: {for (final k in [...itemGroupEditable, ...itemGroupUnits, ...itemGroupProposals]) if (raw[k] != null) k: raw[k]},
       items: r.intOrNull('items') ?? 0,
+      labelLost: r.stringOrNull('label_template_lost'),
     );
   }
 }

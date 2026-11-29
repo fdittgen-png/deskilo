@@ -52,6 +52,7 @@ Future<DemoItemGroups> _open(
   Widget? home,
   bool places = true,
   bool finance = false,
+  bool labels = true,
   Future<void> Function(DemoItemGroups groups)? seed,
 }) async {
   final config = places ? DemoStockConfigCommands('ws-1') : _NoPlaces();
@@ -70,7 +71,7 @@ Future<DemoItemGroups> _open(
       stockConfigCommandsProvider.overrideWithValue(config),
       myPermissionsProvider.overrideWithValue({WorkspacePermission.viewStock, WorkspacePermission.manageStock, if (finance) ...{WorkspacePermission.manageServices, WorkspacePermission.viewFinances}}),
       vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'vat-std', label: 'Standard 20 %', percent: 20, isDefault: true), VatRate(id: 'vat-red', label: 'Reduced 5.5 %', percent: 5.5), VatRate(id: 'demo-vat-20', label: 'Demo standard 20 %', percent: 20)]),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockItemGroups}),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockItemGroups, if (labels) WorkspaceFeature.stockLabels}),
     ],
   );
   await _frames(tester);
@@ -165,7 +166,8 @@ void main() {
         expect((await w.groups('ws-1')).where((g) => g.name == 'Beverages'), isEmpty);
         await tester.enterText(find.byKey(const ValueKey('item-group-key-colour')), '#1E88E5');
         await tester.enterText(find.byKey(const ValueKey('item-group-deposit-minor')), '25');
-        await tester.enterText(find.byKey(const ValueKey('item-group-label-template')), 'shelf-small');
+        // #4523 -- the label format is chosen from the formats, never typed
+        await _choose(tester, 'item-group-label-template', _en.labelWithValue(_en.printLabelsFormatShelf2x7, _en.printLabelsMediumSheet));
         await _tap(tester, 'item-group-save');
         // the settings are previewed first; a second save applies them
         await _tap(tester, 'item-group-save');
@@ -173,7 +175,19 @@ void main() {
         expect(saved.params['till_category'], 'Cold drinks');
         expect(saved.params['quick_key_colour'], '#1E88E5');
         expect(saved.params['deposit_minor'], 25);
-        expect(saved.params['label_template'], 'shelf-small');
+        expect(saved.params['label_template'], 'shelf_a4_2x7');
+      });
+
+      testWidgets('#4523 with labels off the group offers no label format, and the one it holds is kept', (tester) async {
+        final w = await _open(tester, size, labels: false);
+        await tester.tap(find.byKey(const ValueKey('item-group-demo-group-drinks')));
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('item-group-label-template')), findsNothing);
+        await tester.enterText(find.byKey(const ValueKey('item-group-shelf')), '120');
+        await _tap(tester, 'item-group-save');
+        await _tap(tester, 'item-group-save');
+        final drinks = (await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks');
+        expect(drinks.params['label_template'], 'tag_58', reason: 'a format already stored is kept');
       });
 
       testWidgets('#4471 an old free purchase unit is shown, flagged and must be replaced from the list before the group is saved', (tester) async {

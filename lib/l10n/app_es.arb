@@ -8159,6 +8159,8 @@
   },
   "featureStockItemGroupsDesc": "Agrupe artículos para compartir sus ajustes: seguimiento, caducidad, modo de etiqueta, unidades, IVA, caja y más. Un artículo hereda el valor de su grupo salvo que conserve el suyo; un cambio de grupo muestra a cuántos artículos llega antes de guardarse.",
   "featureStockItemGroupsTitle": "Grupos de artículos",
+  "featureStockLabelsDesc": "Imprimir desde los artículos etiquetas de estante en una hoja A4 y etiquetas de precio en la impresora de la caja, en el formato de etiqueta que indica el artículo o su grupo. Desactivado: no se elige ningún formato y no se imprime nada; un formato ya definido se conserva.",
+  "featureStockLabelsTitle": "Etiquetas de estante y de precio",
   "featureStockLotsDesc": "Seguir las mercancías por lote o por fecha de caducidad, con una vida útil. Desactivado: ningún artículo se sigue por lote y lo registrado se conserva tal cual.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -11654,7 +11656,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Plantilla de etiqueta",
+  "itemGroupLabelTemplate": "Formato de etiqueta",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -15638,6 +15640,30 @@
       }
     }
   },
+  "printLabelsAction": "Imprimir etiquetas",
+  "printLabelsAllShown": "Todos los mostrados",
+  "printLabelsChooseAgain": "Formato que elegir de nuevo (era «{text}»)",
+  "printLabelsCopies": "{count, plural, one{1 copia} other{{count} copias}}",
+  "printLabelsCopyLess": "Una copia menos",
+  "printLabelsCopyMore": "Una copia más",
+  "printLabelsFailed": "No se pudieron imprimir las etiquetas.",
+  "printLabelsFormatOfPrint": "Formato de esta impresión",
+  "printLabelsFormatShelf2x7": "Etiquetas de estante, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Etiquetas de estante, A4, 3 × 8",
+  "printLabelsFormatTag58": "Etiqueta de precio, rollo de 58 mm",
+  "printLabelsFormatTag80": "Etiqueta de precio, rollo de 80 mm",
+  "printLabelsItemFormat": "Formato de etiqueta de este artículo",
+  "printLabelsItems": "Artículos que imprimir",
+  "printLabelsMediumRoll": "la impresora de la caja",
+  "printLabelsMediumSheet": "una hoja A4 (PDF)",
+  "printLabelsNoPrinter": "No hay ninguna impresora de caja definida en este dispositivo: no se ofrecen etiquetas de precio.",
+  "printLabelsNothing": "Elija los artículos que imprimir.",
+  "printLabelsOtherFormats": "{count, plural, one{1 de estos artículos tiene otro formato propio: esta impresión usa el elegido aquí.} other{{count} de estos artículos tienen otro formato propio: esta impresión usa el elegido aquí.}}",
+  "printLabelsPages": "{count, plural, one{1 página} other{{count} páginas}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPrint": "Imprimir",
+  "printLabelsReadFailed": "No se pudieron leer las etiquetas de estos artículos.",
+  "printLabelsTagsSent": "{count, plural, one{1 etiqueta de precio enviada a la impresora.} other{{count} etiquetas de precio enviadas a la impresora.}}",
   "privacyAdminActionFailed": "El servidor lo rechazó: {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {

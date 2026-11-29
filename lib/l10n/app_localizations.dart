@@ -21808,6 +21808,18 @@ abstract class AppLocalizations {
   /// **'Item groups'**
   String get featureStockItemGroupsTitle;
 
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print shelf labels on an A4 sheet and price tags on the till\'s printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.'**
+  String get featureStockLabelsDesc;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels and price tags'**
+  String get featureStockLabelsTitle;
+
   /// #4169 what the lots and expiry feature does, and what off means
   ///
   /// In en, this message translates to:
@@ -31041,7 +31053,7 @@ abstract class AppLocalizations {
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
-  /// **'Label template'**
+  /// **'Label format'**
   String get itemGroupLabelTemplate;
 
   /// #4361 G12 finance parameters of an item group
@@ -43855,6 +43867,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'incl. VAT {rate}'**
   String priceVatIncluded(String rate);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print labels'**
+  String get printLabelsAction;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'All shown'**
+  String get printLabelsAllShown;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Format to choose again (it was “{text}”)'**
+  String printLabelsChooseAgain(String text);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 copy} other{{count} copies}}'**
+  String printLabelsCopies(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'One copy less'**
+  String get printLabelsCopyLess;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'One copy more'**
+  String get printLabelsCopyMore;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'The labels could not be printed.'**
+  String get printLabelsFailed;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Format of this print'**
+  String get printLabelsFormatOfPrint;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels, A4, 2 × 7'**
+  String get printLabelsFormatShelf2x7;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels, A4, 3 × 8'**
+  String get printLabelsFormatShelf3x8;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag, 58 mm roll'**
+  String get printLabelsFormatTag58;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag, 80 mm roll'**
+  String get printLabelsFormatTag80;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Label format of this item'**
+  String get printLabelsItemFormat;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Items to print'**
+  String get printLabelsItems;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'the till\'s printer'**
+  String get printLabelsMediumRoll;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'an A4 sheet (PDF)'**
+  String get printLabelsMediumSheet;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'No till printer is set on this device: price tags are not offered.'**
+  String get printLabelsNoPrinter;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the items to print.'**
+  String get printLabelsNothing;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 of these items has another format of its own: this print uses the one chosen here.} other{{count} of these items have another format of their own: this print uses the one chosen here.}}'**
+  String printLabelsOtherFormats(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 page} other{{count} pages}}'**
+  String printLabelsPages(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / {unit}'**
+  String printLabelsPerUnit(String price, String unit);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printLabelsPrint;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'The labels of these items could not be read.'**
+  String get printLabelsReadFailed;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 price tag sent to the printer.} other{{count} price tags sent to the printer.}}'**
+  String printLabelsTagsSent(int count);
 
   /// Shown as the text in privacy admin sheets (members). Placeholders: {reason} (String).
   ///

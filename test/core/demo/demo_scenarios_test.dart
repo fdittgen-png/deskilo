@@ -86,8 +86,11 @@ import 'package:deskilo/features/money/providers/expense_category_providers.dart
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
+import 'package:deskilo/features/stock/domain/item_labels.dart';
+import 'package:deskilo/features/stock/domain/label_formats.dart';
 import 'package:deskilo/features/stock/domain/stock_code_resolver.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
@@ -1933,6 +1936,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'the owner adds a reason of the business for paid-outs; the till offers it for a paid-out and not for a paid-in and '
     'records a paid-out with it; archived, it is offered no more and a paid-out with it is refused',
     (_) => cashReasonsJourney(),
+  ),
+  // #4523 — the Demo's labels: the milk in its group's price tag with its GTIN as EAN-13, the mugs on a shelf label of
+  // their own, and fifteen labels in 2 x 7 on two A4 pages.
+  WorkspaceFeature.stockLabels: _action(
+    _owner,
+    "the milk prints in the drinks group's 58 mm price tag with its GTIN as EAN-13; the mugs keep a shelf label of their "
+    'own, with their own code as Code 128; fifteen shelf labels in 2 x 7 take two A4 pages',
+    (w) async {
+      final config = DemoStockConfigCommands(demoFirstSpaceId);
+      final groups = DemoItemGroups(demoFirstSpaceId, config, () => DateTime(2026, 5, 13));
+      final labels = PortStockLabels(groups, config, (_) async => {'demo-item-milk': (name: 'Oat milk', priceCents: 249), 'demo-item-mugs': (name: 'Mugs', priceCents: 1200)});
+      final read = await labels.items(demoFirstSpaceId, const ['demo-item-milk', 'demo-item-mugs']);
+      final milk = read.firstWhere((f) => f.itemId == 'demo-item-milk');
+      final mugs = read.firstWhere((f) => f.itemId == 'demo-item-mugs');
+      return milk.format == 'tag_58' &&
+          milk.barcode?.symbology == LabelSymbology.ean13 &&
+          mugs.format == 'shelf_a4_2x7' &&
+          mugs.barcode?.symbology == LabelSymbology.code128 &&
+          shelfPagesOf(labelFormatOf('shelf_a4_2x7')!, 15) == 2;
+    },
   ),
   // #4466 — the Demo's till board read by its typed code, a typo refused, its QR the same board.
   WorkspaceFeature.counterEmbeddedTerminal: _action(

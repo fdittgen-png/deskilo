@@ -875,6 +875,28 @@ Abra **Stock → Grupos de artículos** (requiere la función *Grupos de artícu
 - **Historial.** La hoja del grupo lista cada cambio con cuántos artículos alcanzó; la línea de origen de un artículo dice desde cuándo.
 - Un subgrupo no puede tener subgrupos; las etiquetas por pieza necesitan seguimiento por pieza; un grupo que aún usan artículos no se elimina (muévalos primero). Lo ya registrado — facturas, recepciones, movimientos — nunca cambia.
 - Cambiar los grupos requiere el derecho de gestionar el stock; leerlos, el de verlo.
+<!-- anchor: user.money.stock.labels -->
+### Etiquetas de estante y de precio
+
+**Público:** Administrador/a · Propietario
+
+Quiere que los estantes muestren el nombre, el precio y el código de barras de cada artículo, impresos a partir de lo que DesKilo ya sabe.
+
+Necesita la función *Etiquetas de estante y de precio* bajo la gestión de stock. Un grupo de artículos, o un artículo que conserva el suyo, indica un **formato de etiqueta** elegido de una lista:
+
+- **Etiquetas de estante, A4, 2 × 7** y **Etiquetas de estante, A4, 3 × 8**: una hoja de etiquetas, hecha en PDF y enviada a la impresión o al compartir del sistema.
+- **Etiqueta de precio, rollo de 58 mm** y **Etiqueta de precio, rollo de 80 mm**: etiquetas impresas una tras otra en la impresora de caja de este dispositivo.
+
+Elija el formato en la ficha del grupo (**Formato de etiqueta**), o para un artículo en **Cambiar de grupo** (**Formato de etiqueta de este artículo**). Un artículo sigue el formato de su grupo salvo que conserve el suyo.
+
+Para imprimir, abra **Stock → Artículos** y elija **Imprimir etiquetas**. Marque los artículos (o **Todos los mostrados**), indique las copias de cada uno (una por defecto) y compruebe el **Formato de esta impresión**: parte del formato que tienen la mayoría de los artículos marcados. **Vista previa** muestra las etiquetas tal como se imprimirán — las páginas A4 en la cuadrícula del formato, o las etiquetas al ancho del rollo — e **Imprimir** las imprime.
+
+- **Qué dice una etiqueta.** El nombre del artículo; su precio tal como lo vende la caja, en la moneda de la empresa; cuando se vende en otra unidad que su unidad de stock (una botella de 0,75 l), el precio por unidad de stock (por l, kg o pieza); y su código de barras: su GTIN como EAN-13, si no su propio código como Code 128.
+- **Solo se ofrece lo que este dispositivo puede imprimir.** Sin impresora de caja definida en este dispositivo no se ofrecen etiquetas de precio; en una impresora de 58 mm, solo la de 58 mm.
+- **Artículos de otro formato.** Los artículos cuyo formato propio difiere se imprimen en el elegido para esta impresión, y el diálogo dice cuántos son.
+- **Formato que elegir de nuevo.** Un formato de etiqueta escrito como texto libre antes de que los formatos fueran una lista conserva su formato cuando su texto nombra uno; cualquier otro se borra, y el grupo o el artículo muestra *Formato que elegir de nuevo* con el texto que tenía, hasta que se elija un formato.
+- Imprimir etiquetas requiere el derecho a ver el stock. Con la función desactivada no se ofrece ningún formato y no se imprime nada; un formato ya definido se conserva.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Trabajar con un escáner
 

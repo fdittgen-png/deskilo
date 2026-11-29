@@ -38,6 +38,9 @@ const _switches = <WorkspaceFeature>{
   // #4178 — service fulfilment: its screens are where an engagement is opened
   // and followed, in the money area; the switch sets nothing up.
   WorkspaceFeature.serviceFulfilment,
+  // #4523 — shelf labels and price tags: the format is chosen on a group or an
+  // item and the labels are printed from the items; the switch sets nothing up.
+  WorkspaceFeature.stockLabels,
   // #3824 — the goods ledger opens itself when switched on (its places and
   // the opening of each count); its places and items are set up on the
   // stock screens of #3823, not in the setup guide.

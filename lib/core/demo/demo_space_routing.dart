@@ -358,6 +358,7 @@ List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, 
   stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
   // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.
   itemGroupsProvider.overrideWith((ref) => stocks.of(ref).itemGroups),
+  stockLabelsProvider.overrideWith((ref) => ref.watch(portStockLabelsProvider)),
   // #4434 — and answers where an item is, now and on a past day, from that same ledger.
   stockWhereIsProvider.overrideWith((ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags)),
   // #4295 — and keeps a cycle count plan for its high-value shelf, whose task counts into those same counts.

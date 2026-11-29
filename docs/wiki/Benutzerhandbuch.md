@@ -3286,6 +3286,28 @@ Sie möchten einmal festlegen, was eine Familie von Artikeln gemeinsam hat – w
 - **Verlauf.** Das Blatt der Gruppe listet jede Änderung mit der Zahl der erreichten Artikel; die Herkunftszeile eines Artikels nennt, seit wann.
 - Eine Untergruppe kann keine Untergruppen haben; Tags pro Stück brauchen Nachverfolgung pro Stück; eine Gruppe, die noch Artikel verwenden, wird nicht gelöscht (verschieben Sie sie zuerst). Bereits Festgehaltenes – Rechnungen, Wareneingänge, Bewegungen – ändert sich nie.
 - Gruppen ändern braucht das Recht, das Lager zu verwalten; sie lesen das Recht, es einzusehen.
+<!-- anchor: user.money.stock.labels -->
+### Regaletiketten und Preisschilder
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Regale sollen Namen, Preis und Barcode jedes Artikels zeigen, gedruckt aus dem, was DesKilo schon weiß.
+
+Dafür braucht es die Funktion *Regaletiketten und Preisschilder* unter der Lagerverwaltung. Eine Artikelgruppe, oder ein Artikel mit eigenem Wert, nennt ein **Etikettenformat** aus einer Liste:
+
+- **Regaletiketten, A4, 2 × 7** und **Regaletiketten, A4, 3 × 8**: ein Bogen Etiketten, als PDF erstellt und an Drucken oder Teilen des Systems gegeben.
+- **Preisschild, 58-mm-Rolle** und **Preisschild, 80-mm-Rolle**: Schilder, die nacheinander auf dem Kassendrucker dieses Geräts gedruckt werden.
+
+Wählen Sie das Format im Blatt der Gruppe (**Etikettenformat**) oder für einen Artikel unter **Gruppe ändern** (**Etikettenformat dieses Artikels**). Ein Artikel folgt dem Format seiner Gruppe, außer er behält ein eigenes.
+
+Zum Drucken öffnen Sie **Lager → Artikel** und wählen **Etiketten drucken**. Haken Sie die Artikel an (oder **Alle angezeigten**), stellen Sie die Exemplare je Artikel ein (standardmäßig eines) und prüfen Sie das **Format dieses Drucks**: Es beginnt mit dem Format, das die meisten angehakten Artikel haben. **Vorschau** zeigt die Etiketten so, wie sie gedruckt werden — die A4-Seiten im Raster des Formats oder die Schilder in der Breite der Rolle — und **Drucken** druckt sie.
+
+- **Was ein Etikett zeigt.** Den Namen des Artikels; seinen Preis, wie die Kasse ihn verkauft, in der Währung des Unternehmens; wird er in einer anderen Einheit als seiner Lagereinheit verkauft (eine Flasche zu 0,75 l), den Preis je Lagereinheit (je l, kg oder Stück); und seinen Barcode: seine GTIN als EAN-13, sonst seinen eigenen Code als Code 128.
+- **Angeboten wird nur, was dieses Gerät drucken kann.** Ohne Kassendrucker auf diesem Gerät werden keine Preisschilder angeboten; auf einem 58-mm-Drucker nur das 58-mm-Schild.
+- **Artikel mit anderem Format.** Artikel mit einem anderen eigenen Format werden im für diesen Druck gewählten gedruckt, und der Dialog sagt, wie viele es sind.
+- **Format neu zu wählen.** Ein Etikettenformat, das als freier Text eingegeben wurde, bevor die Formate eine Liste waren, behält sein Format, wenn sein Text eines nennt; jedes andere wird geleert, und Gruppe oder Artikel zeigen *Format neu zu wählen* mit dem früheren Text, bis ein Format gewählt ist.
+- Etiketten drucken setzt das Recht voraus, das Lager zu sehen. Ist die Funktion aus, wird kein Format angeboten und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Mit einem Scanner arbeiten
 

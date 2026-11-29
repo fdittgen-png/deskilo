@@ -13506,6 +13506,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureStockItemGroupsTitle => 'Grupos de artículos';
 
   @override
+  String get featureStockLabelsDesc =>
+      'Imprimir desde los artículos etiquetas de estante en una hoja A4 y etiquetas de precio en la impresora de la caja, en el formato de etiqueta que indica el artículo o su grupo. Desactivado: no se elige ningún formato y no se imprime nada; un formato ya definido se conserva.';
+
+  @override
+  String get featureStockLabelsTitle => 'Etiquetas de estante y de precio';
+
+  @override
   String get featureStockLotsDesc =>
       'Seguir las mercancías por lote o por fecha de caducidad, con una vida útil. Desactivado: ningún artículo se sigue por lote y lo registrado se conserva tal cual.';
 
@@ -19634,7 +19641,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupKeyColour => 'Color de la tecla rápida (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Plantilla de etiqueta';
+  String get itemGroupLabelTemplate => 'Formato de etiqueta';
 
   @override
   String get itemGroupMargin => 'Margen objetivo sobre el coste (%)';
@@ -27576,6 +27583,117 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String priceVatIncluded(String rate) {
     return 'IVA $rate incl.';
+  }
+
+  @override
+  String get printLabelsAction => 'Imprimir etiquetas';
+
+  @override
+  String get printLabelsAllShown => 'Todos los mostrados';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Formato que elegir de nuevo (era «$text»)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copias',
+      one: '1 copia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'Una copia menos';
+
+  @override
+  String get printLabelsCopyMore => 'Una copia más';
+
+  @override
+  String get printLabelsFailed => 'No se pudieron imprimir las etiquetas.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Formato de esta impresión';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Etiquetas de estante, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Etiquetas de estante, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Etiqueta de precio, rollo de 58 mm';
+
+  @override
+  String get printLabelsFormatTag80 => 'Etiqueta de precio, rollo de 80 mm';
+
+  @override
+  String get printLabelsItemFormat => 'Formato de etiqueta de este artículo';
+
+  @override
+  String get printLabelsItems => 'Artículos que imprimir';
+
+  @override
+  String get printLabelsMediumRoll => 'la impresora de la caja';
+
+  @override
+  String get printLabelsMediumSheet => 'una hoja A4 (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'No hay ninguna impresora de caja definida en este dispositivo: no se ofrecen etiquetas de precio.';
+
+  @override
+  String get printLabelsNothing => 'Elija los artículos que imprimir.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count de estos artículos tienen otro formato propio: esta impresión usa el elegido aquí.',
+      one: '1 de estos artículos tiene otro formato propio: esta impresión usa el elegido aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count páginas',
+      one: '1 página',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPrint => 'Imprimir';
+
+  @override
+  String get printLabelsReadFailed =>
+      'No se pudieron leer las etiquetas de estos artículos.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count etiquetas de precio enviadas a la impresora.',
+      one: '1 etiqueta de precio enviada a la impresora.',
+    );
+    return '$_temp0';
   }
 
   @override

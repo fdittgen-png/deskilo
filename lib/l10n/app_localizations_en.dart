@@ -13413,6 +13413,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureStockItemGroupsTitle => 'Item groups';
 
   @override
+  String get featureStockLabelsDesc =>
+      'Print shelf labels on an A4 sheet and price tags on the till\'s printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.';
+
+  @override
+  String get featureStockLabelsTitle => 'Shelf labels and price tags';
+
+  @override
   String get featureStockLotsDesc =>
       'Track goods by lot or by expiry date, with a shelf life. Off: no item is tracked by lot, and what was recorded is kept as it is.';
 
@@ -19497,7 +19504,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupKeyColour => 'Quick-key colour (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Label template';
+  String get itemGroupLabelTemplate => 'Label format';
 
   @override
   String get itemGroupMargin => 'Target margin on cost (%)';
@@ -27383,6 +27390,117 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String priceVatIncluded(String rate) {
     return 'incl. VAT $rate';
+  }
+
+  @override
+  String get printLabelsAction => 'Print labels';
+
+  @override
+  String get printLabelsAllShown => 'All shown';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Format to choose again (it was “$text”)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copies',
+      one: '1 copy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'One copy less';
+
+  @override
+  String get printLabelsCopyMore => 'One copy more';
+
+  @override
+  String get printLabelsFailed => 'The labels could not be printed.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Format of this print';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Shelf labels, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Shelf labels, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Price tag, 58 mm roll';
+
+  @override
+  String get printLabelsFormatTag80 => 'Price tag, 80 mm roll';
+
+  @override
+  String get printLabelsItemFormat => 'Label format of this item';
+
+  @override
+  String get printLabelsItems => 'Items to print';
+
+  @override
+  String get printLabelsMediumRoll => 'the till\'s printer';
+
+  @override
+  String get printLabelsMediumSheet => 'an A4 sheet (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'No till printer is set on this device: price tags are not offered.';
+
+  @override
+  String get printLabelsNothing => 'Choose the items to print.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count of these items have another format of their own: this print uses the one chosen here.',
+      one: '1 of these items has another format of its own: this print uses the one chosen here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPrint => 'Print';
+
+  @override
+  String get printLabelsReadFailed =>
+      'The labels of these items could not be read.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count price tags sent to the printer.',
+      one: '1 price tag sent to the printer.',
+    );
+    return '$_temp0';
   }
 
   @override

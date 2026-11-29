@@ -1194,6 +1194,11 @@ constraint kiosk_devices.kiosk_devices_secret_hash_check CHECK ((secret_hash ~ '
 constraint kiosk_devices.kiosk_devices_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint kiosk_devices.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint kiosk_devices.system_company_present CHECK ((company_id IS NOT NULL))
+constraint label_formats.label_formats_key_check CHECK ((key ~ '^[a-z0-9_]{1,40}$'::text))
+constraint label_formats.label_formats_medium_check CHECK ((medium = ANY (ARRAY['a4_sheet'::text, 'thermal_roll'::text])))
+constraint label_formats.label_formats_min_roll_mm_check CHECK (((min_roll_mm >= 0) AND (min_roll_mm <= 120)))
+constraint label_formats.label_formats_pkey PRIMARY KEY (key)
+constraint label_formats.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint lease_settlements.lease_settlements_actual_cents_check CHECK ((actual_cents >= 0))
 constraint lease_settlements.lease_settlements_advances_cents_check CHECK ((advances_cents >= 0))
 constraint lease_settlements.lease_settlements_check CHECK ((period_end >= period_start))
@@ -3819,6 +3824,7 @@ routine public.kpi_resource_counts(p_workspace_id uuid, p_from timestamp with ti
 routine public.kpi_sales_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cf59f375be67
 routine public.kpi_seat_capacity(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_level_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6d664ea5b5e7
 routine public.kpi_vendor_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4d8555a26e40
+routine public.label_format_guard() -> trigger | function | definer | volatile | exec:service_role | body:8f8212b1ec68
 routine public.lease_actor(p_workspace_id uuid, p_write boolean) -> uuid | function | definer | stable | exec:service_role | body:60a893c64c97
 routine public.lease_apply_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:b19ccb1abbac
 routine public.lease_change_apply() -> trigger | function | definer | volatile | exec:service_role | body:052842acae0d
@@ -4695,7 +4701,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:0366dc86d3f9
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:677c5a4f516d
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -4779,6 +4785,7 @@ routine public.stock_hu_unpack_v1(p_workspace_id uuid, p_request_id uuid, p_unit
 routine public.stock_hu_uuid(p_text text, p_what text) -> uuid | function | invoker | immutable | exec:service_role | body:4834156f4d74
 routine public.stock_hu_v1(p_workspace_id uuid, p_unit_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ee9b0bc22e32
 routine public.stock_initialized(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:1c264a71eaa3
+routine public.stock_label_items_v1(p_workspace_id uuid, p_item_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:979db5c0490f
 routine public.stock_locations_address() -> trigger | function | invoker | volatile | exec:service_role | body:431f5aea467c
 routine public.stock_locations_address_follow() -> trigger | function | invoker | volatile | exec:service_role | body:af7484d9fbf7
 routine public.stock_locations_keep_history() -> trigger | function | invoker | volatile | exec:service_role | body:1826d91a77de
@@ -4909,7 +4916,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:4feb45c744ee
+routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:6e05fe27ab73
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753
@@ -5342,6 +5349,7 @@ trigger item_variant_values.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger item_variants.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.item_variants FOR EACH ROW EXECUTE FUNCTION stock_home_check()
 trigger item_variants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_variants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger kiosk_devices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.kiosk_devices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger label_formats.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.label_formats FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger lease_settlements.lease_settlements_guard CREATE TRIGGER lease_settlements_guard BEFORE DELETE OR UPDATE ON public.lease_settlements FOR EACH ROW EXECUTE FUNCTION lease_settlements_guard()
 trigger lease_settlements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.lease_settlements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger lease_terms.lease_terms_guard CREATE TRIGGER lease_terms_guard BEFORE DELETE OR UPDATE ON public.lease_terms FOR EACH ROW EXECUTE FUNCTION lease_terms_guard()

@@ -8159,6 +8159,8 @@
   },
   "featureStockItemGroupsDesc": "Artikel gruppieren, damit ihre Einstellungen geteilt werden: Nachverfolgung, Haltbarkeit, Etikettenmodus, Einheiten, Mehrwertsteuer, Kasse und mehr. Ein Artikel erbt den Wert seiner Gruppe, außer er behält seinen eigenen; eine Änderung an der Gruppe zeigt vor dem Speichern, wie viele Artikel sie erreicht.",
   "featureStockItemGroupsTitle": "Artikelgruppen",
+  "featureStockLabelsDesc": "Aus den Artikeln Regaletiketten auf einem A4-Bogen und Preisschilder auf dem Drucker der Kasse drucken, im Etikettenformat, das der Artikel oder seine Gruppe nennt. Aus: Es wird kein Format gewählt und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.",
+  "featureStockLabelsTitle": "Regaletiketten und Preisschilder",
   "featureStockLotsDesc": "Waren nach Charge oder Verfallsdatum verfolgen, mit einer Haltbarkeit. Aus: kein Artikel wird nach Charge verfolgt, und Erfasstes bleibt unverändert.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -11654,7 +11656,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Etikettenvorlage",
+  "itemGroupLabelTemplate": "Etikettenformat",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -15638,6 +15640,30 @@
       }
     }
   },
+  "printLabelsAction": "Etiketten drucken",
+  "printLabelsAllShown": "Alle angezeigten",
+  "printLabelsChooseAgain": "Format neu zu wählen (es war „{text}“)",
+  "printLabelsCopies": "{count, plural, one{1 Exemplar} other{{count} Exemplare}}",
+  "printLabelsCopyLess": "Ein Exemplar weniger",
+  "printLabelsCopyMore": "Ein Exemplar mehr",
+  "printLabelsFailed": "Die Etiketten konnten nicht gedruckt werden.",
+  "printLabelsFormatOfPrint": "Format dieses Drucks",
+  "printLabelsFormatShelf2x7": "Regaletiketten, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Regaletiketten, A4, 3 × 8",
+  "printLabelsFormatTag58": "Preisschild, 58-mm-Rolle",
+  "printLabelsFormatTag80": "Preisschild, 80-mm-Rolle",
+  "printLabelsItemFormat": "Etikettenformat dieses Artikels",
+  "printLabelsItems": "Zu druckende Artikel",
+  "printLabelsMediumRoll": "der Drucker der Kasse",
+  "printLabelsMediumSheet": "ein A4-Bogen (PDF)",
+  "printLabelsNoPrinter": "Auf diesem Gerät ist kein Kassendrucker eingerichtet: Preisschilder werden nicht angeboten.",
+  "printLabelsNothing": "Wählen Sie die zu druckenden Artikel.",
+  "printLabelsOtherFormats": "{count, plural, one{1 dieser Artikel hat ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.} other{{count} dieser Artikel haben ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.}}",
+  "printLabelsPages": "{count, plural, one{1 Seite} other{{count} Seiten}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPrint": "Drucken",
+  "printLabelsReadFailed": "Die Etiketten dieser Artikel konnten nicht gelesen werden.",
+  "printLabelsTagsSent": "{count, plural, one{1 Preisschild an den Drucker gesendet.} other{{count} Preisschilder an den Drucker gesendet.}}",
   "privacyAdminActionFailed": "Der Server hat abgelehnt: {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {
