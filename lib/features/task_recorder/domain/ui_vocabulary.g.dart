@@ -14187,6 +14187,7 @@ const Set<String> uiLabelKeys = {
   'refStatusRefunded',
   'refTypeCreditNote',
   'refusalAccountingClosed',
+  'refusalAccountingMapAccount',
   'refusalAccountingValue',
   'refusalAlreadyDecided',
   'refusalBankFileRefused',
