@@ -1,0 +1,100 @@
+# Copyright (c) 2026 Florian DITTGEN
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Release · Android deploy (alpha, beta, production)
+
+# One manual dispatch that deploys ANDROID ONLY, to one of three Play tracks —
+# alpha (the closed test the testers are enrolled in), beta or production —
+# from a branch (or tag, or SHA) you choose. No Apple, macOS, Windows or web
+# leg, no nightly, no internal track: the build and the upload are the existing
+# "Release · Play track upload" workflow (play-internal.yml), called verbatim
+# with the commit this run resolved, so what ships is what a solo dispatch of
+# that workflow would build.
+#
+# The branch is an input (`ref`). Empty means the branch this dispatch runs on
+# (the "Use workflow from" selector). It is resolved ONCE to a full commit SHA
+# in the first job; the build job receives that SHA, checks it out and refuses
+# to build any other commit (same pin as the release train, #1446 C4).
+#
+# `alpha1` is deliberately not an option: it is suspended and must never
+# receive a release (play-internal.yml and its uploader refuse it as well).
+#
+# Unlike the release train, this workflow does not read the installation gate
+# first (contracts/release/installations.json names alpha and production only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: >-
+          Branch, tag or SHA to deploy. Empty means the branch this dispatch
+          runs on. Resolved once to a commit; the build uses that commit.
+        required: false
+        type: string
+        default: ''
+      track:
+        description: Play track to deploy to
+        required: true
+        type: choice
+        options:
+          - alpha
+          - beta
+          - production
+        default: alpha
+      release_notes:
+        description: Release notes (empty uses the per-version changelog files)
+        required: false
+        type: string
+        default: ''
+
+# One deploy at a time, and a running one is never cancelled by the next.
+concurrency:
+  group: play-deploy
+  cancel-in-progress: false
+
+# The called workflow's permissions must fit inside this grant: contents:write
+# is the tag push that maps every shipped versionCode back to a commit.
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    name: resolve the candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.candidate.outputs.sha }}
+    steps:
+      - name: Resolve the requested ref to one commit
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref || github.ref_name }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$(jq -rn --arg r "$REF" '$r|@uri')" --jq .sha)
+          if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::'$REF' did not resolve to a commit (got '$sha')"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Candidate"
+            echo
+            echo "- **Requested:** \`$REF\`"
+            echo "- **Resolved once to:** \`$sha\` — the build uses this commit and refuses any other"
+            echo "- **Play track:** $TRACK"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: build and upload to Play
+    needs: [resolve]
+    uses: ./.github/workflows/play-internal.yml
+    with:
+      source_sha: ${{ needs.resolve.outputs.sha }}
+      track: ${{ inputs.track }}
+      release_notes: ${{ inputs.release_notes }}
+    secrets: inherit
