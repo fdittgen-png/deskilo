@@ -3722,6 +3722,7 @@ const Set<String> uiKeys = {
   'service-printing',
   'services-active',
   'services-category',
+  'services-category-field',
   'services-description',
   'services-duration',
   'services-name',
