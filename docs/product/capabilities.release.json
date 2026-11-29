@@ -2338,6 +2338,12 @@
       "capabilities": []
     },
     {
+      "key": "stockCountReasons",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "stockCounts",
       "maturity": "beta",
       "lifecycle": "active",

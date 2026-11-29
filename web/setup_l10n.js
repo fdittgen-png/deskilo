@@ -1695,6 +1695,10 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Payment-term profiles",
     "The business keeps its payment terms as profiles: the days an invoice or a bill is due after its date, to the end of that month or not, an early-payment discount, the late penalty and the recovery indemnity. One profile is the default; a member or a supplier may have its own. An invoice is due after its member's profile, else the default, and keeps the date it was given when it was issued."
+   ],
+   "stockCountReasons": [
+    "Stock count reasons",
+    "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before."
    ]
   },
   "process": {
@@ -3809,6 +3813,10 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Profils de conditions de paiement",
     "L'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission."
+   ],
+   "stockCountReasons": [
+    "Motifs de comptage de stock",
+    "Un comptage de stock qui diffère du stock nomme un des motifs de l'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d'espèces. Désactivé, un comptage prend ses mots comme avant."
    ]
   },
   "process": {
@@ -5923,6 +5931,10 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Zahlungsbedingungsprofile",
     "Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt."
+   ],
+   "stockCountReasons": [
+    "Gründe für Bestandszählungen",
+    "Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher."
    ]
   },
   "process": {
@@ -8037,6 +8049,10 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Perfiles de condiciones de pago",
     "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse."
+   ],
+   "stockCountReasons": [
+    "Motivos de recuento de stock",
+    "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes."
    ]
   },
   "process": {
@@ -10151,6 +10167,10 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Profili di condizioni di pagamento",
     "L'azienda tiene le sue condizioni di pagamento come profili: i giorni dopo la data in cui scade una fattura o una fattura del fornitore, a fine mese o no, uno sconto per pagamento anticipato, la penale di mora e l'indennità di recupero. Un profilo è quello predefinito; un membro o un fornitore può averne uno proprio. Una fattura scade secondo il profilo del suo membro, altrimenti quello predefinito, e conserva la data ricevuta all'emissione."
+   ],
+   "stockCountReasons": [
+    "Motivi dei conteggi di magazzino",
+    "Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell'attività accanto alle sue parole, dall'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima."
    ]
   },
   "process": {

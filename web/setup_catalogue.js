@@ -758,6 +758,10 @@ window.SETUP_REGISTRY={
   [
    "paymentTermProfiles",
    false
+  ],
+  [
+   "stockCountReasons",
+   false
   ]
  ],
  "requires": {
@@ -894,7 +898,8 @@ window.SETUP_REGISTRY={
   "supplierContacts": "supplyExpenses",
   "stockLabels": "stockManagement",
   "counterStockOnKeys": "counterTillSessions",
-  "paymentTermProfiles": "invoicing"
+  "paymentTermProfiles": "invoicing",
+  "stockCountReasons": "stockCounts"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1656,6 +1661,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "stockCounts",
      "stockCycleCounts",
+     "stockCountReasons",
      "stockReorder"
     ]
    },
@@ -2179,7 +2185,8 @@ window.SETUP_LEVELS={
       "counterEmbeddedTerminal",
       "counterCashReasons",
       "stockLabels",
-      "counterStockOnKeys"
+      "counterStockOnKeys",
+      "stockCountReasons"
      ],
      "needs": {
       "money": "invoices"

@@ -57,7 +57,12 @@ class TillLine {
   final String? discount;
 
   /// The line at the item's price again, or at [price] for [reason], or with [discount] percent off: one of the three.
-  TillLine withPricing({String? price, String? reason, String? reasonCode, String? discount}) => TillLine(
+  TillLine withPricing({
+    String? price,
+    String? reason,
+    String? reasonCode,
+    String? discount,
+  }) => TillLine(
     itemId: itemId,
     name: name,
     quantity: quantity,
@@ -116,26 +121,28 @@ class TillLine {
   );
 
   /// The line with the piece tagged [tag] added: one more, named (a piece names its own lot).
-  TillLine withPiece(String tag) =>
-      TillLine(
-        itemId: itemId,
-        name: name,
-        quantity: '${pieces.length + 1}',
-        unit: unit,
-        pieces: [...pieces, tag],
-        ageConfirmed: ageConfirmed,
-        depositFor: depositFor,
-        price: price,
-        priceReason: priceReason,
-        priceReasonCode: priceReasonCode,
-        discount: discount,
-        returned: returned,
-      );
+  TillLine withPiece(String tag) => TillLine(
+    itemId: itemId,
+    name: name,
+    quantity: '${pieces.length + 1}',
+    unit: unit,
+    pieces: [...pieces, tag],
+    ageConfirmed: ageConfirmed,
+    depositFor: depositFor,
+    price: price,
+    priceReason: priceReason,
+    priceReasonCode: priceReasonCode,
+    discount: discount,
+    returned: returned,
+  );
 
   Map<String, Object?> toJson() => {
     'item_id': itemId,
     'quantity': quantity,
-    if (pieces.isNotEmpty) 'units': [for (final t in pieces) {'tag': t}],
+    if (pieces.isNotEmpty)
+      'units': [
+        for (final t in pieces) {'tag': t},
+      ],
     'unit_price': ?price,
     'price_reason': ?priceReason,
     'price_reason_code': ?priceReasonCode,

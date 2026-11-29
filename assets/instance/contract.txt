@@ -3445,7 +3445,7 @@ routine public.counter_cash_entries_reason() -> trigger | function | definer | v
 routine public.counter_cash_entry_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text, p_purchase_document_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:42339a6f0eda
 routine public.counter_cash_reason_active(p_workspace_id uuid, p_code text, p_process text) -> boolean | function | definer | stable | exec:service_role | body:e5b089ec5b57
 routine public.counter_cash_reason_save_v1(p_workspace_id uuid, p_code text, p_name text, p_processes text[], p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:714a8ff3dcc2
-routine public.counter_cash_reasons_builtin() -> TABLE(code text, processes text[], sort_order integer) | function | invoker | immutable | exec:service_role | body:3684a2d09de7
+routine public.counter_cash_reasons_builtin() -> TABLE(code text, processes text[], sort_order integer) | function | invoker | immutable | exec:service_role | body:aa8005c96b6b
 routine public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text) -> void | function | definer | volatile | exec:service_role | body:d357d6c4b2c1
 routine public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_stored jsonb) -> bigint | function | definer | stable | exec:service_role | body:b002311fd1e8
 routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:574e10fa7ef5
@@ -4756,7 +4756,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:1d0f1530b8e5
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:34c26072c342
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -4804,12 +4804,14 @@ routine public.stock_count_history_v1(p_workspace_id uuid, p_item_id uuid, p_loc
 routine public.stock_count_plan_save_v1(p_workspace_id uuid, p_request_id uuid, p_plan_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:88610495c880
 routine public.stock_count_record_core(p_workspace_id uuid, p_request_id uuid, p_count_id uuid, p_scope jsonb, p_observed text, p_reason text, p_member uuid) -> jsonb | function | definer | volatile | exec:service_role | body:9d4fbe7df126
 routine public.stock_count_record_v1(p_workspace_id uuid, p_request_id uuid, p_count_id uuid, p_scope jsonb, p_observed text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:412ddc6a50b6
+routine public.stock_count_record_with_reason_v1(p_workspace_id uuid, p_request_id uuid, p_count_id uuid, p_scope jsonb, p_observed text, p_reason text, p_reason_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7c8f7520d0b4
 routine public.stock_count_tag_read_v1(p_workspace_id uuid, p_request_id uuid, p_task_id uuid, p_codes text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4e954b2811be
 routine public.stock_count_task_close(p_task_id uuid) -> void | function | definer | volatile | exec:service_role | body:6c0a1b0c5569
 routine public.stock_count_task_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:0cdbf6bd61df
 routine public.stock_count_task_v1(p_workspace_id uuid, p_task_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a7fb160538fe
 routine public.stock_count_tasks_v1(p_workspace_id uuid, p_state text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:03c34420d664
 routine public.stock_counts_guard() -> trigger | function | invoker | volatile | exec:service_role | body:8b7de5fb18a8
+routine public.stock_counts_reason_code() -> trigger | function | definer | volatile | exec:service_role | body:fa297d58d97f
 routine public.stock_counts_v1(p_workspace_id uuid, p_state text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b894cf909c62
 routine public.stock_cycle_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:2c03f476ae0f
 routine public.stock_cycle_count_line_v1(p_workspace_id uuid, p_request_id uuid, p_line_id uuid, p_observed text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5b960221d61
@@ -4975,7 +4977,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:6029d49d0f51
+routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:c08aa7b9b2d3
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753

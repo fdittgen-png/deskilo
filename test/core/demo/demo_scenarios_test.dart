@@ -17,6 +17,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
@@ -2001,6 +2002,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+    },
+  ),
+  // #4537 — a count of the beans that differs names its reason from the business's list; a reason of a changed price is not
+  // one of a count's.
+  WorkspaceFeature.stockCountReasons: _action(
+    _owner,
+    'the owner counts 9 kg of beans with the reason Counting error and the count keeps it; a count naming Goodwill, a '
+    'reason of a changed price, is refused',
+    (_) async {
+      final ledger = DemoStockLedger(demoFirstSpaceId, DemoStockConfigCommands(demoFirstSpaceId));
+      final reversals = DemoStockReversals(ledger);
+      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-r1', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-r1', variantId: null, lotId: null, reason: 'shelf', reasonCode: 'counting_error'));
+      var refused = false;
+      try {
+        await reversals.recordCount(demoFirstSpaceId, (countId: 'count-r2', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-r2', variantId: null, lotId: null, reason: '', reasonCode: 'goodwill'));
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl13;
+      }
+      final counts = await reversals.counts(demoFirstSpaceId);
+      return counts.any((c) => c.countId == 'count-r1') && !counts.any((c) => c.countId == 'count-r2') && refused;
     },
   ),
 };
