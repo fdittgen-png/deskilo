@@ -25,11 +25,13 @@ void main() {
     await pumpApp(
       tester,
       Consumer(
-        builder: (context, ref, _) => Column(
-          children: [
-            TillScanField(onScan: (_) async {}),
-            SizedBox(height: 300, child: TillKeypadTool(typed: typed, separator: ',', target: ref.watch(tillKeypadTargetProvider))),
-          ],
+        builder: (context, ref, _) => Scaffold(
+          body: Column(
+            children: [
+              TillScanField(onScan: (_) async {}),
+              SizedBox(height: 300, child: TillKeypadTool(typed: typed, separator: ',', target: ref.watch(tillKeypadTargetProvider))),
+            ],
+          ),
         ),
       ),
       overrides: standardTestOverrides(),

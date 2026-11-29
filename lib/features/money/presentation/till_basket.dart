@@ -375,6 +375,7 @@ class _QuantityDialogState extends State<_QuantityDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(widget.current.name),
       content: Column(
         mainAxisSize: MainAxisSize.min,

@@ -16,8 +16,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/counter_till.dart';
 import '../../domain/till_keypad.dart';
 import '../../domain/till_layout.dart';
@@ -322,7 +320,7 @@ class _LaidOutState extends State<_LaidOut> {
         return TillKeypadTool(key: key, typed: _typed, separator: decimalSeparatorOf(appFormatOf(context).locale), target: _target);
       case TillWidgetKind.calculator:
         final separator = decimalSeparatorOf(appFormatOf(context).locale);
-        final mayPrice = ProviderScope.containerOf(context).read(myPermissionsProvider).contains(WorkspacePermission.overrideTillPrice);
+        final mayPrice = ProviderScope.containerOf(context).read(mayOverrideTillPriceProvider);
         // the price is the member's to set only with the right; the dialog asks its reason and the server checks it again
         return TillCalculatorTool(key: key, onQuantity: _onLast, onAmount: mayPrice ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator))) : null);
       default:

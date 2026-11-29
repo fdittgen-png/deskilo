@@ -24,7 +24,7 @@ class TillScanField extends StatefulWidget {
 class _TillScanFieldState extends State<TillScanField> {
   final _text = TextEditingController();
   final _focus = FocusNode();
-  late final ValueNotifier<TillKeypadTarget?> _target = ProviderScope.containerOf(context).read(tillKeypadTargetProvider);
+  late final ValueNotifier<TillKeypadTarget?> _target;
   late final _asTarget = TillKeypadTarget(_text, decimal: false);
 
   /// #4448 -- the keypad of the layout types a barcode into this field while it has the focus.
@@ -39,6 +39,7 @@ class _TillScanFieldState extends State<TillScanField> {
   @override
   void initState() {
     super.initState();
+    _target = ProviderScope.containerOf(context, listen: false).read(tillKeypadTargetProvider);
     _focus.addListener(_focused);
   }
 

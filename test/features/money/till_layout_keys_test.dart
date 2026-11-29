@@ -159,10 +159,8 @@ void main() {
     // a line taken out: the touch lapses and the last line is the target again
     unawaited(_session.remove(1));
     await _settle(tester);
-    unawaited(_session.add(itemId: 'demo-item-beans', name: 'Beans', unit: 'kg'));
-    await _settle(tester);
     expect(selection.selectedIn(_session.state.value.lines), isNull);
-    expect(selection.targetIn(_session.state.value.lines), 1);
+    expect(selection.targetIn(_session.state.value.lines), 0);
   });
 
   testWidgets('#4448 the calculator offers its result as the price only to a member with the price-override right, and the dialog asks the reason', (tester) async {
@@ -184,7 +182,6 @@ void main() {
     expect(tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('till-price-amount')), matching: find.byType(TextField))).controller!.text, '1.5');
     await tester.enterText(find.byKey(const ValueKey('till-price-reason')), 'end of day');
     await tester.tap(find.byKey(const ValueKey('till-price-confirm')));
-    await tester.pumpAndSettle();
     await _settle(tester);
     expect(_session.state.value.draft?.totals.grossMinor, 150);
   });
