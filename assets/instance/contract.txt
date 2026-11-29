@@ -2700,6 +2700,26 @@ constraint supplier_bank_revisions.supplier_bank_revisions_validation_detail_che
 constraint supplier_bank_revisions.supplier_bank_revisions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint supplier_bank_revisions.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint supplier_bank_revisions.system_company_present CHECK ((company_id IS NOT NULL))
+constraint supplier_contact_roles.supplier_contact_roles_check CHECK ((built_in OR (btrim(label) <> ''::text)))
+constraint supplier_contact_roles.supplier_contact_roles_code_check CHECK ((code ~ '^[a-z][a-z0-9_]{0,39}$'::text))
+constraint supplier_contact_roles.supplier_contact_roles_label_check CHECK ((char_length(label) <= 60))
+constraint supplier_contact_roles.supplier_contact_roles_pkey PRIMARY KEY (id)
+constraint supplier_contact_roles.supplier_contact_roles_sort_order_check CHECK (((sort_order >= 0) AND (sort_order <= 100000)))
+constraint supplier_contact_roles.supplier_contact_roles_workspace_id_code_key UNIQUE (workspace_id, code)
+constraint supplier_contact_roles.supplier_contact_roles_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint supplier_contact_roles.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint supplier_contact_roles.system_company_present CHECK ((company_id IS NOT NULL))
+constraint supplier_contacts.supplier_contacts_check CHECK (((NOT preferred) OR ((email <> ''::text) AND (retired_at IS NULL))))
+constraint supplier_contacts.supplier_contacts_email_check CHECK ((char_length(email) <= 254))
+constraint supplier_contacts.supplier_contacts_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
+constraint supplier_contacts.supplier_contacts_note_check CHECK ((char_length(note) <= 300))
+constraint supplier_contacts.supplier_contacts_phone_check CHECK ((char_length(phone) <= 40))
+constraint supplier_contacts.supplier_contacts_pkey PRIMARY KEY (id)
+constraint supplier_contacts.supplier_contacts_role_id_fkey FOREIGN KEY (role_id) REFERENCES supplier_contact_roles(id)
+constraint supplier_contacts.supplier_contacts_supplier_id_fkey FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE CASCADE
+constraint supplier_contacts.supplier_contacts_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint supplier_contacts.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint supplier_contacts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint supplier_item_mappings.supplier_item_mappings_article_ref_check CHECK (((char_length(btrim(article_ref)) >= 1) AND (char_length(btrim(article_ref)) <= 80)))
 constraint supplier_item_mappings.supplier_item_mappings_item_id_purchase_unit_fkey FOREIGN KEY (item_id, purchase_unit) REFERENCES item_units(item_id, unit) ON UPDATE CASCADE
 constraint supplier_item_mappings.supplier_item_mappings_item_id_variant_id_fkey FOREIGN KEY (item_id, variant_id) REFERENCES item_variants(item_id, id)
@@ -2730,6 +2750,9 @@ constraint suppliers.suppliers_contact_check CHECK ((char_length(contact) <= 300
 constraint suppliers.suppliers_country_code_check CHECK (((country_code = ''::text) OR (country_code ~ '^[A-Z]{2}$'::text)))
 constraint suppliers.suppliers_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id)
 constraint suppliers.suppliers_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 300)))
+constraint suppliers.suppliers_order_currency_check CHECK (((order_currency IS NULL) OR (order_currency ~ '^[A-Z]{3}$'::text)))
+constraint suppliers.suppliers_order_lead_days_check CHECK (((order_lead_days IS NULL) OR ((order_lead_days >= 0) AND (order_lead_days <= 365))))
+constraint suppliers.suppliers_payment_term_days_check CHECK (((payment_term_days IS NULL) OR ((payment_term_days >= 0) AND (payment_term_days <= 365))))
 constraint suppliers.suppliers_pkey PRIMARY KEY (id)
 constraint suppliers.suppliers_postal_code_check CHECK ((char_length(postal_code) <= 20))
 constraint suppliers.suppliers_status_check CHECK ((status = ANY (ARRAY['active'::text, 'archived'::text])))
@@ -3555,7 +3578,7 @@ routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | defi
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:60e99a54bb53
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7b715189c7e
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
-routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:518145d126b2
+routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:66deff9067c1
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
 routine public.feature_available_in(p_country text, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:afd99a4fede6
 routine public.feature_effective(p_workspace_id uuid, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:1d4c5b503042
@@ -4532,6 +4555,7 @@ routine public.save_stock_location_v1(p_workspace_id uuid, p_place_id uuid, p_ex
 routine public.save_stock_reorder_point_v1(p_workspace_id uuid, p_point_id uuid, p_expected_revision integer, p_request_id uuid, p_point jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:222f8211fec5
 routine public.save_supplier(p_workspace_id uuid, p_supplier_id uuid, p_name text, p_tax_id text, p_tax_id_kind text, p_street text, p_postal_code text, p_city text, p_country_code text, p_contact text, p_number text, p_subdivision text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:527806d558d6
 routine public.save_supplier_item_mapping_v1(p_workspace_id uuid, p_mapping_id uuid, p_expected_revision integer, p_request_id uuid, p_mapping jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:33d5f8523d87
+routine public.save_supplier_terms_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_terms jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f841d8942c0d
 routine public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb, p_total_net_cents integer, p_total_vat_cents integer, p_currency text, p_invoice_count integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0729051c79e0
 routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[]) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:21c016636d3b
 routine public.save_workspace_as_template_once(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[], p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2800511d785e
@@ -4671,7 +4695,6 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:660f5030b84f
 routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:0366dc86d3f9
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
@@ -4849,11 +4872,20 @@ routine public.submit_rights_request(p_workspace_id uuid, p_kind text, p_details
 routine public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text) -> text | function | definer | volatile | exec:authenticated,service_role | body:8584c15cec6b
 routine public.supplier_backfill(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:fea258b2c4f8
 routine public.supplier_balances_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ea99246303e
+routine public.supplier_contact_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d7778ab12702
+routine public.supplier_contact_role_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c95b207116d9
+routine public.supplier_contact_role_save_v1(p_workspace_id uuid, p_request_id uuid, p_role jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:beef5556e6a1
+routine public.supplier_contact_roles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:6d4f632ed73e
+routine public.supplier_contact_roles_seed(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:10ba46b341c1
+routine public.supplier_contact_roles_seed_trigger() -> trigger | function | definer | volatile | exec:service_role | body:7773b89042d3
+routine public.supplier_contact_save_v1(p_workspace_id uuid, p_request_id uuid, p_contact jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0caf8a095fd
+routine public.supplier_contacts_need_suppliers(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:f3a8125d583b
 routine public.supplier_guard(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:bc6e9123a7cd
 routine public.supplier_iban_check(p_iban text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:0e83b912b0b2
 routine public.supplier_link_source(p_source_table text, p_source_id uuid) -> text | function | definer | volatile | exec:service_role | body:94484303da4f
 routine public.supplier_next_number(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:bab10c3c4364
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493
+routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:145f2bb69450
 routine public.supplier_tax_identifier(p_raw text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:7ee1c14ed5c0
 routine public.supply_vat_category(p_treatment text, p_supply text, p_seller_regime text, p_seller_country text, p_buyer_country text, p_buyer_capacity text, p_reverse_charge_on boolean) -> text | function | invoker | stable | exec:authenticated,service_role | body:d8ac330204ef
 routine public.supply_vat_category_for(p_workspace_id uuid, p_on date, p_treatment text, p_supply text, p_seller_regime text, p_seller_country text, p_buyer_country text, p_buyer_capacity text, p_reverse_charge_on boolean) -> text | function | definer | stable | exec:service_role | body:fd775fa414d3
@@ -4877,7 +4909,6 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:c62e47574888
 routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:4feb45c744ee
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
@@ -5612,6 +5643,9 @@ trigger stock_transfer_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_co
 trigger stock_transfers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.stock_transfers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger stock_units.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.stock_units FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_bank_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_bank_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger supplier_contact_roles.supplier_contact_roles_rules CREATE TRIGGER supplier_contact_roles_rules BEFORE DELETE OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION supplier_contact_roles_guard()
+trigger supplier_contact_roles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger supplier_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contacts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_item_mappings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_review_candidates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_review_candidates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5699,6 +5733,7 @@ trigger workspaces.workspaces_personal_data_admin_role CREATE TRIGGER workspaces
 trigger workspaces.workspaces_sample_data_stays_test CREATE TRIGGER workspaces_sample_data_stays_test BEFORE UPDATE OF environment ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_sample_data_stays_test()
 trigger workspaces.workspaces_seed_expense_categories CREATE TRIGGER workspaces_seed_expense_categories AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION expense_categories_seed_trigger()
 trigger workspaces.workspaces_seed_plans CREATE TRIGGER workspaces_seed_plans AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION seed_default_plans()
+trigger workspaces.workspaces_seed_supplier_contact_roles CREATE TRIGGER workspaces_seed_supplier_contact_roles AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION supplier_contact_roles_seed_trigger()
 trigger workspaces.workspaces_seed_units CREATE TRIGGER workspaces_seed_units AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspace_units_seed_trigger()
 trigger workspaces.workspaces_stock_open CREATE TRIGGER workspaces_stock_open AFTER INSERT OR UPDATE OF feature_flags, country_code ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_stock_open()
 trigger workspaces.workspaces_validate_timezone CREATE TRIGGER workspaces_validate_timezone BEFORE INSERT OR UPDATE OF timezone ON public.workspaces FOR EACH ROW EXECUTE FUNCTION validate_workspace_timezone()
