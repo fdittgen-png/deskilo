@@ -19736,6 +19736,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupsTitle => 'Item groups';
 
   @override
+  String get itemKindProduct => 'A product: its stock is managed';
+
+  @override
+  String get itemKindService => 'A service: no stock is managed';
+
+  @override
   String journalBlocked(String roles) {
     return 'Map these roles in the book chart first: $roles';
   }

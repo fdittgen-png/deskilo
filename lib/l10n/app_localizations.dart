@@ -31427,6 +31427,18 @@ abstract class AppLocalizations {
   /// **'Item groups'**
   String get itemGroupsTitle;
 
+  /// #4547 under the stock switch of an item: its stock is managed, so it is a product
+  ///
+  /// In en, this message translates to:
+  /// **'A product: its stock is managed'**
+  String get itemKindProduct;
+
+  /// #4547 under the stock switch of an item: its stock is not managed, so it is a service
+  ///
+  /// In en, this message translates to:
+  /// **'A service: no stock is managed'**
+  String get itemKindService;
+
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:

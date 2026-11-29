@@ -271,5 +271,6 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     category: row['category'] as String? ?? '',
     isPublic: row['is_public'] as bool? ?? false,
     sortOrder: row['sort_order'] as int? ?? 0,
+    stockable: row['stockable'] as bool? ?? false,
   );
 }

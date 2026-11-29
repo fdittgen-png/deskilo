@@ -25911,6 +25911,14 @@
   "@itemGroupsTitle": {
     "description": "#4361 G12 item groups: itemGroupsTitle"
   },
+  "itemKindProduct": "A product: its stock is managed",
+  "@itemKindProduct": {
+    "description": "#4547 under the stock switch of an item: its stock is managed, so it is a product"
+  },
+  "itemKindService": "A service: no stock is managed",
+  "@itemKindService": {
+    "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
+  },
   "journalBlocked": "Map these roles in the book chart first: {roles}",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",

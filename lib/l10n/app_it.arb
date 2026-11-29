@@ -11796,6 +11796,8 @@
   "itemGroupsAdd": "Aggiungi un gruppo",
   "itemGroupsEmpty": "Ancora nessun gruppo. Un gruppo raccoglie impostazioni che i suoi articoli condividono.",
   "itemGroupsTitle": "Gruppi di articoli",
+  "itemKindProduct": "Un prodotto: la sua giacenza è gestita",
+  "itemKindService": "Un servizio: nessuna giacenza è gestita",
   "journalBlocked": "Associa prima questi ruoli nel piano dei conti: {roles}",
   "journalFecMissingRate": "Questi documenti sono in una valuta diversa da quella della contabilità e non hanno un tasso di cambio registrato; il FEC non è stato generato: {documents}",
   "journalFecPartyCode": "Il FEC richiede un codice cliente per ogni terzo, fino a 13 lettere e cifre: assegni prima un numero di membro o di fornitore a: {names}",

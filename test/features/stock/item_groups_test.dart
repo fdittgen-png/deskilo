@@ -387,6 +387,30 @@ void main() {
         expect((await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks').params['target_margin_bps'], 4000);
       });
 
+      // #4547 -- an item's type follows its stock management: the editor says it under the switch
+      testWidgets('the item editor says the item\'s type, which follows its stock management', (tester) async {
+        await _open(
+          tester,
+          size,
+          home: Consumer(
+            builder: (context, ref, _) => Scaffold(
+              body: TextButton(
+                key: const ValueKey('open'),
+                onPressed: () => showStockItemEditor(context, ref.read(stockConfigCommandsProvider), workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk'),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.byKey(const ValueKey('open')));
+        await _frames(tester);
+        Text kind() => tester.widget<Text>(find.byKey(const ValueKey('stock-item-kind')));
+        expect(kind().data, _en.itemKindProduct, reason: 'the milk\'s stock is managed');
+        await tester.tap(find.byKey(const ValueKey('stock-item-stockable')));
+        await _frames(tester);
+        expect(kind().data, _en.itemKindService);
+      });
+
       testWidgets('the item editor marks a setting the item keeps of its own against its group, and only that one', (tester) async {
         final w = await _open(
           tester,

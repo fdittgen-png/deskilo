@@ -19960,6 +19960,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemGroupsTitle => 'Groupes d’articles';
 
   @override
+  String get itemKindProduct => 'Un produit : son stock est géré';
+
+  @override
+  String get itemKindService => 'Un service : aucun stock n\'est géré';
+
+  @override
   String journalBlocked(String roles) {
     return 'Associez d\'abord ces rôles dans le plan de comptes : $roles';
   }
