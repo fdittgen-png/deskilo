@@ -21,7 +21,7 @@
 --                              changes one's name, order or archive. Answers the category.
 --   * till_category_in_force(services)
 --                              the category an item shows at the till: its own, else its sub-group's, else its group's.
---                              The till reads it beside the item's columns.
+--                              The till reads it beside the item's columns, as its caller (the groups' own policies).
 --   * the flag tillCategories (default off, under till sessions): the Master data card. The till and the group sheet
 --                              read the list whatever the flag. The template field registry is 1020, a file of its own.
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
@@ -170,9 +170,10 @@ drop trigger if exists services_till_category_known on public.services;
 create trigger services_till_category_known before insert or update of till_category on public.services
   for each row execute function public.till_category_known();
 
--- The category [s] shows at the till: its own, else its sub-group's, else its group's; null when none says.
+-- The category [s] shows at the till: its own, else its sub-group's, else its group's; null when none says. It runs as its
+-- caller, so the groups are read through their own policies: a row naming another business's group reads no category.
 create or replace function public.till_category_in_force(s public.services)
-returns text language sql stable security definer set search_path = '' as $fn$
+returns text language sql stable security invoker set search_path = '' as $fn$
   select coalesce(s.till_category, n.till_category, q.till_category)
     from (select 1) one
     left join public.item_groups n on n.id = s.group_id
