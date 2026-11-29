@@ -5,7 +5,5 @@
 // the stock); with nothing wired no item has one and a line starts from the business's default.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The sale and purchase rate of each item that has one.
-typedef ItemRatesOf = Map<String, ({String? sale, String? purchase})>;
-
-final itemRatesInForceProvider = FutureProvider.autoDispose.family<ItemRatesOf, String>((ref, workspaceId) async => const {});
+/// The sale and purchase rate of each item that has one, by item id.
+final itemRatesInForceProvider = FutureProvider.autoDispose.family<Map<String, ({String? sale, String? purchase})>, String>((ref, workspaceId) async => const {});

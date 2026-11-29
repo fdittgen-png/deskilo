@@ -317,16 +317,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
               HelpDot(l10n.itemGroupTagModeOwn, anchor: HelpAnchor.moneyStockRfid),
             ],
           ),
-        if ((p == 'vat_rate_id' || p == groupParamPurchaseVat) && _vatChoices.isNotEmpty)
-          AppDropdownField<String?>(
-            key: ValueKey('item-group-own-$p'),
-            label: l10n.itemGroupSetOwn,
-            value: param.own ? param.value as String? : null,
-            items: [(null, l10n.itemGroupNotSet), for (final v in _vatChoices) (v.id, v.label)],
-            onChanged: (v) {
-              if (v != null && v != param.value) unawaited(_setOwn(revision, p, v));
-            },
-          ),
+        if (itemGroupVatParams.contains(p) && _vatChoices.isNotEmpty) _ownVat(l10n, p, param, revision),
         // #4523 -- the item's own label format, offered where the business prints labels
         if (p == groupParamLabelTemplate && _labelsOn)
           FutureBuilder<String?>(
@@ -346,6 +337,17 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
           TextButton(key: ValueKey('item-group-use-$p'), onPressed: () => _useGroup(revision, p), child: Text(l10n.itemGroupUseGroup)),
       ],
     ),
+  );
+
+  /// #4479 -- an item takes its own VAT rate of the business's rates; its group's stays when it picks none.
+  Widget _ownVat(AppLocalizations l10n, String p, EffectiveParam param, int revision) => AppDropdownField<String?>(
+    key: ValueKey('item-group-own-$p'),
+    label: l10n.itemGroupSetOwn,
+    value: param.own ? param.value as String? : null,
+    items: [(null, l10n.itemGroupNotSet), for (final v in _vatChoices) (v.id, v.label)],
+    onChanged: (v) {
+      if (v != null && v != param.value) unawaited(_setOwn(revision, p, v));
+    },
   );
 
   String _source(BuildContext context, AppLocalizations l10n, EffectiveParam p) {

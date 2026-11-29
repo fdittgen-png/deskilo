@@ -41,6 +41,8 @@ const groupParamSalePrice = 'default_sale_price_cents';
 /// #4479 -- the VAT its items are BOUGHT under (the one they are sold under is `vat_rate_id`), and the unit goods are RECEIVED in with its
 /// factor: followed live by the items that keep none of their own.
 const groupParamPurchaseVat = 'default_purchase_vat_rate_id';
+/// The two VAT parameters of a group and of an item (the sale one is `vat_rate_id`).
+const itemGroupVatParams = {'vat_rate_id', groupParamPurchaseVat};
 const groupParamReceiveUnit = 'default_receive_unit';
 const groupParamReceiveFactorNum = 'default_receive_factor_num';
 const groupParamReceiveFactorDen = 'default_receive_factor_den';

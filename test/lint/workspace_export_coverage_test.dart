@@ -647,6 +647,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // from the group's sheet by a configuration transfer.
     'default_purchase_unit', 'default_purchase_factor_num', 'default_purchase_factor_den',
     'default_sale_unit', 'default_sale_factor_num', 'default_sale_factor_den', 'default_sale_price_cents',
+    // #4479 — the purchase VAT and the receive unit an item keeps of its own against its group: overrides like the units above, read
+    // through item_effective_core and set again from the group's sheet by a configuration transfer.
+    'default_purchase_vat_rate_id', 'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den',
     // #4523 — the text a label format held before the upgrade cleared it: a mark for this installation's owner to choose
     // a format again, read through the label read; a configuration transfer carries the format itself.
     'label_template_lost',
