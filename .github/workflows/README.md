@@ -57,6 +57,7 @@ is fixed, not rerun.
 | CI · SAF-T schemas | `saft-validate.yml` | builds one SAF-T Financial sample per profile and reads each against the schema its authority publishes, shipped under `test/fixtures/saft/` and pinned by SHA-256 — Norway 1.30, Luxembourg FAIA 2.01 (#2379) |
 | Nightly · Journey latency benchmark | `perf-bench.yml` | runs `tool/bench` on the large workload and gates its SHAPE — round trips, elements, frames, the retry budget. The wall clock is reported, never gated, and the record declares what is not measured at all |
 | Release · Train (all platforms) | `release-train.yml` | one dispatch, every store, one commit: the ref is resolved **once** to a SHA and every leg builds that SHA or fails (#1446 C4) |
+| Release · Android deploy (alpha, beta, production) | `play-deploy.yml` | Android only, one dispatch: pick the track (alpha, beta or production) and the branch, tag or SHA; the ref is resolved once to a SHA and `play-internal.yml` builds and uploads exactly that commit. No other platform, no nightly, no internal track |
 | Release · Play track upload | `play-internal.yml` | builds the signed AAB from the pinned SHA and uploads it to the chosen Play track |
 | Release · iOS TestFlight build | `ios-testflight.yml` | builds the pinned SHA, uploads, and optionally distributes to the external group |
 | Release · macOS DMG | `macos-app.yml` | the desktop disk image, from the pinned SHA |
