@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4537 (1022): one list of reasons serves the till's cash, a changed price and a stock count's difference. A business
+-- #4537 (1025): one list of reasons serves the till's cash, a changed price and a stock count's difference. A business
 -- has the built-in reasons of each use; a reason is saved for the new uses; a changed price may name an active reason
 -- of its use beside its words, and its name stands for words not typed; a reason of another use, an archived one or
 -- one the business has not is refused; a code on a line whose price did not change is not kept. A stock count takes an

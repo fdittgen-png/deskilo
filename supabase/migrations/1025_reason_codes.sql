@@ -20,7 +20,7 @@
 --     reason_unknown), set once while the count is undecided (DKG08). stock_count_record_with_reason_v1 records a count
 --     with its words and its code; the code needs stockCountReasons.
 --   * the flag stockCountReasons (default off, under the counts): the feature registry rows below, the builtin template
---     and the setup levels restated at the end; the template field registry is 1023, a file of its own.
+--     and the setup levels restated at the end; the template field registry is 1026, a file of its own.
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
 insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values
 ('stockCountReasons', 'stockCounts', false, false, null)
@@ -67,7 +67,7 @@ language plpgsql
 as $f$
 begin
   if (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then
-    raise exception '1022: % is not found exactly once', p_what using errcode = 'P0001';
+    raise exception '1025: % is not found exactly once', p_what using errcode = 'P0001';
   end if;
   return replace(p_def, p_old, p_new);
 end
@@ -200,4 +200,4 @@ returns jsonb language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1022);
+select public.set_deskilo_schema_version(1025);

@@ -31,7 +31,7 @@ enum CashReasonProcess {
   }
 }
 
-/// The reasons every business has (`counter_cash_reasons_builtin()`, 0999, 1022), named by the app: their codes, processes
+/// The reasons every business has (`counter_cash_reasons_builtin()`, 0999, 1025), named by the app: their codes, processes
 /// and order.
 const List<CashReason> kBuiltinCashReasons = [
   CashReason(

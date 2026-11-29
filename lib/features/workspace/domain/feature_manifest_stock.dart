@@ -248,6 +248,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.stockCounts,
     defaultOn: false,
-    since: 1022,
+    since: 1025,
   ),
 };

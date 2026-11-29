@@ -77,7 +77,7 @@ int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing, {required
   if (code != null && !pricing.priceReasons.contains(code)) {
     throw demoTillRefused(DkCode.dkl13, 'this reason is not on the business\'s list', reason: 'reason_unknown');
   }
-  // a coded reason's name stands for words not typed, as the server takes it (1022)
+  // a coded reason's name stands for words not typed, as the server takes it (1025)
   if (code == null && (l.priceReason ?? '').trim().isEmpty) throw demoTillRefused(DkCode.dkl02, 'a changed price needs its reason', reason: 'price_reason');
   return minor;
 }
