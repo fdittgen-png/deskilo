@@ -8,7 +8,7 @@
 -- generator knows, so it is generated again from a tree that holds them all. The builtin template that writes the flags is
 -- updated in 1008.
 --
--- restates 1000
+-- restates 1006
 create or replace function public.template_field_registry()
 returns jsonb
 language sql
@@ -374,6 +374,7 @@ as $registry$
     {"id":"workspace.feature_flags.stockTags","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockTakeOut","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.subscriptionInvoices","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.invoicing"],"process":"billingPayments"},
+    {"id":"workspace.feature_flags.supplierContacts","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.supplyExpenses"],"process":"billingPayments"},
     {"id":"workspace.feature_flags.supplyClassification","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.vatManagement"],"process":"billingPayments"},
     {"id":"workspace.feature_flags.supplyExpenses","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.services"],"process":"billingPayments"},
     {"id":"workspace.feature_flags.taskRecorder","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"operations"},
@@ -478,7 +479,6 @@ as $registry$
     {"id":"workspace.whatsapp_group","entity":"identity","type":"text","portability":"never","absent":"inherit","reason":"the source's own identity","process":"operations"}
   ]$json$::jsonb
 $registry$;
-
 revoke execute on function public.template_field_registry() from public, anon;
 
 select public.set_deskilo_schema_version(1009);

@@ -5493,6 +5493,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedPeopleTitle => 'Blocked people';
 
   @override
+  String get boardCashierAsks => 'Asks for a cashier';
+
+  @override
+  String boardCashierAuthorized(String time) {
+    return 'The board sells as you until $time.';
+  }
+
+  @override
+  String get boardCashierEnd => 'End';
+
+  @override
+  String get boardCashierEnded => 'The board no longer sells under this name.';
+
+  @override
+  String boardCashierMine(String time) {
+    return 'You sell on it until $time';
+  }
+
+  @override
+  String get boardCashierNone => 'No till board is connected to this business.';
+
+  @override
+  String get boardCashierRefusedNoRequest =>
+      'This board is not asking for a cashier now. Wait until it shows that it waits for one.';
+
+  @override
+  String get boardCashierRefusedNotAllowed =>
+      'You may not sell in this business.';
+
+  @override
+  String get boardCashierRefusedNotConfigured =>
+      'Till boards cannot be authorized on this installation yet.';
+
+  @override
+  String get boardCashierRefusedNotPaired => 'This board is not connected.';
+
+  @override
+  String get boardCashierRefusedSignIn => 'Sign in again, then try once more.';
+
+  @override
+  String get boardCashierRefusedUncertain =>
+      'No answer from Deskilo. Look at the board, then try again.';
+
+  @override
+  String get boardCashierRenewHint =>
+      'A board sells under your name until the time shown, never past your own sign-in. When it ends, the board keeps its basket and asks for a cashier again.';
+
+  @override
+  String get boardCashierSellAsMe => 'Sell on this board as me';
+
+  @override
+  String boardCashierSoldBy(String name, String time) {
+    return '$name sells on it until $time';
+  }
+
+  @override
+  String boardCashierSoldByUnnamed(String time) {
+    return 'A cashier sells on it until $time';
+  }
+
+  @override
+  String get boardCashierTitle => 'Till boards';
+
+  @override
   String get bookAccountCode => 'Account code';
 
   @override
@@ -13425,6 +13489,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSubscriptionInvoicesTitle => 'Subscription invoices';
+
+  @override
+  String get featureSupplierContactsDesc =>
+      'Each supplier has contacts, each with a role, and one of them is its preferred purchasing contact; the supplier also carries the terms agreed once (the currency of its orders, the days its bills are due, the days its orders take). A new order starts from them.';
+
+  @override
+  String get featureSupplierContactsTitle => 'Supplier contacts';
 
   @override
   String get featureSupplyClassificationDesc =>
@@ -21598,6 +21669,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataSitesDesc => 'Your addresses and the levels at each';
 
   @override
+  String get masterDataSupplierContactRolesDesc =>
+      'The roles of a supplier\'s contacts: orders, invoices, delivery, accounting, your own.';
+
+  @override
   String get masterDataSuppliersDesc => 'Who you buy from';
 
   @override
@@ -28437,6 +28512,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderMailTextTo(
+    String reference,
+    String space,
+    String contact,
+  ) {
+    return 'Hello $contact,\n\nPlease find attached our purchase order $reference.\n\nKind regards,\n$space';
+  }
+
+  @override
   String get purchaseOrderMarkSent => 'Mark as sent';
 
   @override
@@ -28490,6 +28574,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderReceivedOn => 'Arrived on';
+
+  @override
+  String purchaseOrderRecipientFromContact(String name) {
+    return 'Preferred purchasing contact: $name';
+  }
 
   @override
   String get purchaseOrderRefused =>
@@ -30225,6 +30314,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalStockVariant =>
       'This item has variants: name which one (colour, size) to move, sell or count. Nothing was changed.';
+
+  @override
+  String get refusalSupplierContact =>
+      'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -36677,6 +36770,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String standaloneInvoiceLineConversionFactor(String base) {
+    return 'How many $base';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionFailed =>
+      'The conversion was not saved. The line keeps its unit.';
+
+  @override
+  String standaloneInvoiceLineConversionHint(String unit, String base) {
+    return 'The item is counted in $base: say how many $base one $unit holds, and the line can be sold in $unit.';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionInvalid =>
+      'Enter a number above 0, with at most three decimals.';
+
+  @override
+  String standaloneInvoiceLineConversionOne(String unit) {
+    return '1 $unit =';
+  }
+
+  @override
+  String standaloneInvoiceLineConversionTitle(String unit, String base) {
+    return '$unit in $base';
+  }
+
+  @override
   String get standaloneInvoiceLineDescription => 'Description';
 
   @override
@@ -36684,6 +36805,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineGross => 'The price includes tax';
+
+  @override
+  String get standaloneInvoiceLineNewUnit => 'New unit…';
 
   @override
   String get standaloneInvoiceLineNoGoods => 'Nothing from stock (a service)';
@@ -36715,6 +36839,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineUnit => 'Unit';
+
+  @override
+  String standaloneInvoiceLineUnitDefine(String unit) {
+    return '$unit (set a conversion)';
+  }
 
   @override
   String get standaloneInvoiceLines => 'Lines';
@@ -39493,6 +39622,110 @@ class AppLocalizationsEn extends AppLocalizations {
       'Maintain VAT groups, rates and declarations.';
 
   @override
+  String get supplierContactAdd => 'New contact';
+
+  @override
+  String get supplierContactEditTitle => 'Edit the contact';
+
+  @override
+  String get supplierContactEmail => 'E-mail';
+
+  @override
+  String get supplierContactEmailInvalid =>
+      'Enter an e-mail address, or leave it empty.';
+
+  @override
+  String get supplierContactFromText =>
+      'Make a contact of the old contact text';
+
+  @override
+  String get supplierContactName => 'Name';
+
+  @override
+  String get supplierContactNameRequired => 'Give the contact a name.';
+
+  @override
+  String get supplierContactNote => 'Note';
+
+  @override
+  String get supplierContactPreferred => 'Preferred purchasing contact';
+
+  @override
+  String get supplierContactPreferredMark => 'Preferred for orders';
+
+  @override
+  String get supplierContactPreferredNeedsEmail =>
+      'The preferred purchasing contact has an e-mail.';
+
+  @override
+  String get supplierContactRestore => 'Bring back';
+
+  @override
+  String get supplierContactRetire => 'Retire';
+
+  @override
+  String get supplierContactRetiredMark => 'Retired';
+
+  @override
+  String get supplierContactRole => 'Role';
+
+  @override
+  String get supplierContactRoleAdd => 'New role';
+
+  @override
+  String get supplierContactRoleDelivery => 'Delivery';
+
+  @override
+  String get supplierContactRoleEditTitle => 'Edit the role';
+
+  @override
+  String get supplierContactRoleInvoices => 'Invoices and payments';
+
+  @override
+  String get supplierContactRoleName => 'Name';
+
+  @override
+  String get supplierContactRoleNameRequired => 'Give the role a name.';
+
+  @override
+  String get supplierContactRoleNameTaken =>
+      'Another active role already has this name.';
+
+  @override
+  String get supplierContactRoleNewTitle => 'New contact role';
+
+  @override
+  String get supplierContactRoleOrders => 'Orders';
+
+  @override
+  String get supplierContactRoleOther => 'Other';
+
+  @override
+  String get supplierContactRoleRetiredSection => 'Retired roles';
+
+  @override
+  String get supplierContactRolesEmpty => 'No role yet.';
+
+  @override
+  String get supplierContactRolesSubtitle =>
+      'The roles a business gives the contacts of its suppliers';
+
+  @override
+  String get supplierContactRolesTitle => 'Contact roles';
+
+  @override
+  String get supplierContactSaveFailed =>
+      'The contact was not saved. Try again.';
+
+  @override
+  String get supplierContactsNone => 'No contact yet.';
+
+  @override
+  String supplierContactsTitle(String supplier) {
+    return 'Contacts of $supplier';
+  }
+
+  @override
   String get supplierFieldEdited => 'Edited by you';
 
   @override
@@ -39631,6 +39864,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get supplierTermsCurrency => 'Currency of its orders';
+
+  @override
+  String get supplierTermsInvalid =>
+      'Enter a currency code of three letters and days between 0 and 365.';
+
+  @override
+  String get supplierTermsLeadDays =>
+      'Days an order expects its goods after it is sent';
+
+  @override
+  String get supplierTermsNone => 'none';
+
+  @override
+  String get supplierTermsPaymentDays => 'Days a bill is due after its date';
+
+  @override
+  String get supplierTermsTitle => 'Terms agreed with this supplier';
+
+  @override
   String get suppliersAdd => 'Add supplier';
 
   @override
@@ -39678,6 +39931,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersBankValid => 'valid';
+
+  @override
+  String get suppliersContacts => 'Contacts';
 
   @override
   String get suppliersEdit => 'Edit supplier';

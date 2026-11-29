@@ -8645,6 +8645,108 @@ abstract class AppLocalizations {
   /// **'Blocked people'**
   String get blockedPeopleTitle;
 
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for a cashier'**
+  String get boardCashierAsks;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'The board sells as you until {time}.'**
+  String boardCashierAuthorized(String time);
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get boardCashierEnd;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'The board no longer sells under this name.'**
+  String get boardCashierEnded;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'You sell on it until {time}'**
+  String boardCashierMine(String time);
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'No till board is connected to this business.'**
+  String get boardCashierNone;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not asking for a cashier now. Wait until it shows that it waits for one.'**
+  String get boardCashierRefusedNoRequest;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'You may not sell in this business.'**
+  String get boardCashierRefusedNotAllowed;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'Till boards cannot be authorized on this installation yet.'**
+  String get boardCashierRefusedNotConfigured;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not connected.'**
+  String get boardCashierRefusedNotPaired;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again, then try once more.'**
+  String get boardCashierRefusedSignIn;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from Deskilo. Look at the board, then try again.'**
+  String get boardCashierRefusedUncertain;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'A board sells under your name until the time shown, never past your own sign-in. When it ends, the board keeps its basket and asks for a cashier again.'**
+  String get boardCashierRenewHint;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'Sell on this board as me'**
+  String get boardCashierSellAsMe;
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sells on it until {time}'**
+  String boardCashierSoldBy(String name, String time);
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'A cashier sells on it until {time}'**
+  String boardCashierSoldByUnnamed(String time);
+
+  /// #4517 a cashier authorizes a till board
+  ///
+  /// In en, this message translates to:
+  /// **'Till boards'**
+  String get boardCashierTitle;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
@@ -21838,6 +21940,18 @@ abstract class AppLocalizations {
   /// **'Subscription invoices'**
   String get featureSubscriptionInvoicesTitle;
 
+  /// #4518 supplier contacts: featureSupplierContactsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Each supplier has contacts, each with a role, and one of them is its preferred purchasing contact; the supplier also carries the terms agreed once (the currency of its orders, the days its bills are due, the days its orders take). A new order starts from them.'**
+  String get featureSupplierContactsDesc;
+
+  /// #4518 supplier contacts: featureSupplierContactsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier contacts'**
+  String get featureSupplierContactsTitle;
+
   /// #2354 place of supply: featureSupplyClassificationDesc
   ///
   /// In en, this message translates to:
@@ -34342,6 +34456,12 @@ abstract class AppLocalizations {
   /// **'Your addresses and the levels at each'**
   String get masterDataSitesDesc;
 
+  /// #4518 supplier contacts: masterDataSupplierContactRolesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The roles of a supplier\'s contacts: orders, invoices, delivery, accounting, your own.'**
+  String get masterDataSupplierContactRolesDesc;
+
   /// #4485 one line under the Suppliers card
   ///
   /// In en, this message translates to:
@@ -45486,6 +45606,16 @@ abstract class AppLocalizations {
   /// **'Hello,\n\nPlease find attached our purchase order {reference}.\n\nKind regards,\n{space}'**
   String purchaseOrderMailText(String reference, String space);
 
+  /// #4518 purchase order e-mail to the preferred contact
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {contact},\n\nPlease find attached our purchase order {reference}.\n\nKind regards,\n{space}'**
+  String purchaseOrderMailTextTo(
+    String reference,
+    String space,
+    String contact,
+  );
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -45581,6 +45711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrived on'**
   String get purchaseOrderReceivedOn;
+
+  /// #4518 supplier contacts: purchaseOrderRecipientFromContact
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred purchasing contact: {name}'**
+  String purchaseOrderRecipientFromContact(String name);
 
   /// #3307 purchase orders
   ///
@@ -48461,6 +48597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item has variants: name which one (colour, size) to move, sell or count. Nothing was changed.'**
   String get refusalStockVariant;
+
+  /// #4518 supplier contacts: refusalSupplierContact
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
+  String get refusalSupplierContact;
 
   /// #2356: refusalVatRateVersioned
   ///
@@ -58763,6 +58905,42 @@ abstract class AppLocalizations {
   /// **'Invoice {number} issued'**
   String standaloneInvoiceIssued(String number);
 
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionFactor
+  ///
+  /// In en, this message translates to:
+  /// **'How many {base}'**
+  String standaloneInvoiceLineConversionFactor(String base);
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The conversion was not saved. The line keeps its unit.'**
+  String get standaloneInvoiceLineConversionFailed;
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionHint
+  ///
+  /// In en, this message translates to:
+  /// **'The item is counted in {base}: say how many {base} one {unit} holds, and the line can be sold in {unit}.'**
+  String standaloneInvoiceLineConversionHint(String unit, String base);
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number above 0, with at most three decimals.'**
+  String get standaloneInvoiceLineConversionInvalid;
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionOne
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} ='**
+  String standaloneInvoiceLineConversionOne(String unit);
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineConversionTitle
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} in {base}'**
+  String standaloneInvoiceLineConversionTitle(String unit, String base);
+
   /// #4165 standalone invoice composer: standaloneInvoiceLineDescription
   ///
   /// In en, this message translates to:
@@ -58780,6 +58958,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The price includes tax'**
   String get standaloneInvoiceLineGross;
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineNewUnit
+  ///
+  /// In en, this message translates to:
+  /// **'New unit…'**
+  String get standaloneInvoiceLineNewUnit;
 
   /// #4433 goods sold on an invoice: standaloneInvoiceLineNoGoods
   ///
@@ -58840,6 +59024,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit'**
   String get standaloneInvoiceLineUnit;
+
+  /// #4516 the unit of a goods line: standaloneInvoiceLineUnitDefine
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} (set a conversion)'**
+  String standaloneInvoiceLineUnitDefine(String unit);
 
   /// #4165 standalone invoice composer: standaloneInvoiceLines
   ///
@@ -63340,6 +63530,198 @@ abstract class AppLocalizations {
   /// **'Maintain VAT groups, rates and declarations.'**
   String get subprocessTaxDesc;
 
+  /// #4518 supplier contacts: supplierContactAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New contact'**
+  String get supplierContactAdd;
+
+  /// #4518 supplier contacts: supplierContactEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the contact'**
+  String get supplierContactEditTitle;
+
+  /// #4518 supplier contacts: supplierContactEmail
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get supplierContactEmail;
+
+  /// #4518 supplier contacts: supplierContactEmailInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an e-mail address, or leave it empty.'**
+  String get supplierContactEmailInvalid;
+
+  /// #4518 supplier contacts: supplierContactFromText
+  ///
+  /// In en, this message translates to:
+  /// **'Make a contact of the old contact text'**
+  String get supplierContactFromText;
+
+  /// #4518 supplier contacts: supplierContactName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get supplierContactName;
+
+  /// #4518 supplier contacts: supplierContactNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the contact a name.'**
+  String get supplierContactNameRequired;
+
+  /// #4518 supplier contacts: supplierContactNote
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get supplierContactNote;
+
+  /// #4518 supplier contacts: supplierContactPreferred
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred purchasing contact'**
+  String get supplierContactPreferred;
+
+  /// #4518 supplier contacts: supplierContactPreferredMark
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred for orders'**
+  String get supplierContactPreferredMark;
+
+  /// #4518 supplier contacts: supplierContactPreferredNeedsEmail
+  ///
+  /// In en, this message translates to:
+  /// **'The preferred purchasing contact has an e-mail.'**
+  String get supplierContactPreferredNeedsEmail;
+
+  /// #4518 supplier contacts: supplierContactRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get supplierContactRestore;
+
+  /// #4518 supplier contacts: supplierContactRetire
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get supplierContactRetire;
+
+  /// #4518 supplier contacts: supplierContactRetiredMark
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get supplierContactRetiredMark;
+
+  /// #4518 supplier contacts: supplierContactRole
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get supplierContactRole;
+
+  /// #4518 supplier contacts: supplierContactRoleAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New role'**
+  String get supplierContactRoleAdd;
+
+  /// #4518 supplier contacts: supplierContactRoleDelivery
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get supplierContactRoleDelivery;
+
+  /// #4518 supplier contacts: supplierContactRoleEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the role'**
+  String get supplierContactRoleEditTitle;
+
+  /// #4518 supplier contacts: supplierContactRoleInvoices
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices and payments'**
+  String get supplierContactRoleInvoices;
+
+  /// #4518 supplier contacts: supplierContactRoleName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get supplierContactRoleName;
+
+  /// #4518 supplier contacts: supplierContactRoleNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the role a name.'**
+  String get supplierContactRoleNameRequired;
+
+  /// #4518 supplier contacts: supplierContactRoleNameTaken
+  ///
+  /// In en, this message translates to:
+  /// **'Another active role already has this name.'**
+  String get supplierContactRoleNameTaken;
+
+  /// #4518 supplier contacts: supplierContactRoleNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New contact role'**
+  String get supplierContactRoleNewTitle;
+
+  /// #4518 supplier contacts: supplierContactRoleOrders
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get supplierContactRoleOrders;
+
+  /// #4518 supplier contacts: supplierContactRoleOther
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get supplierContactRoleOther;
+
+  /// #4518 supplier contacts: supplierContactRoleRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired roles'**
+  String get supplierContactRoleRetiredSection;
+
+  /// #4518 supplier contacts: supplierContactRolesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No role yet.'**
+  String get supplierContactRolesEmpty;
+
+  /// #4518 supplier contacts: supplierContactRolesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The roles a business gives the contacts of its suppliers'**
+  String get supplierContactRolesSubtitle;
+
+  /// #4518 supplier contacts: supplierContactRolesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Contact roles'**
+  String get supplierContactRolesTitle;
+
+  /// #4518 supplier contacts: supplierContactSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The contact was not saved. Try again.'**
+  String get supplierContactSaveFailed;
+
+  /// #4518 supplier contacts: supplierContactsNone
+  ///
+  /// In en, this message translates to:
+  /// **'No contact yet.'**
+  String get supplierContactsNone;
+
+  /// #4518 supplier contacts: supplierContactsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts of {supplier}'**
+  String supplierContactsTitle(String supplier);
+
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
@@ -63562,6 +63944,42 @@ abstract class AppLocalizations {
   /// **'A supplier with the same name exists: {supplier}. Check it is not the same company; you can still save.'**
   String supplierSimilarName(String supplier);
 
+  /// #4518 supplier contacts: supplierTermsCurrency
+  ///
+  /// In en, this message translates to:
+  /// **'Currency of its orders'**
+  String get supplierTermsCurrency;
+
+  /// #4518 supplier contacts: supplierTermsInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a currency code of three letters and days between 0 and 365.'**
+  String get supplierTermsInvalid;
+
+  /// #4518 supplier contacts: supplierTermsLeadDays
+  ///
+  /// In en, this message translates to:
+  /// **'Days an order expects its goods after it is sent'**
+  String get supplierTermsLeadDays;
+
+  /// #4518 supplier contacts: supplierTermsNone
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get supplierTermsNone;
+
+  /// #4518 supplier contacts: supplierTermsPaymentDays
+  ///
+  /// In en, this message translates to:
+  /// **'Days a bill is due after its date'**
+  String get supplierTermsPaymentDays;
+
+  /// #4518 supplier contacts: supplierTermsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Terms agreed with this supplier'**
+  String get supplierTermsTitle;
+
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
@@ -63651,6 +64069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'valid'**
   String get suppliersBankValid;
+
+  /// #4518 supplier contacts: suppliersContacts
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get suppliersContacts;
 
   /// #2567 suppliers
   ///

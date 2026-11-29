@@ -5523,6 +5523,72 @@ class AppLocalizationsIt extends AppLocalizations {
   String get blockedPeopleTitle => 'Persone bloccate';
 
   @override
+  String get boardCashierAsks => 'Chiede un cassiere';
+
+  @override
+  String boardCashierAuthorized(String time) {
+    return 'Il terminale vende a Suo nome fino alle $time.';
+  }
+
+  @override
+  String get boardCashierEnd => 'Terminare';
+
+  @override
+  String get boardCashierEnded => 'Il terminale non vende più con questo nome.';
+
+  @override
+  String boardCashierMine(String time) {
+    return 'Lei vende su di esso fino alle $time';
+  }
+
+  @override
+  String get boardCashierNone =>
+      'Nessun terminale di cassa è collegato a questa attività.';
+
+  @override
+  String get boardCashierRefusedNoRequest =>
+      'Questo terminale non chiede un cassiere ora. Attenda che mostri di attenderne uno.';
+
+  @override
+  String get boardCashierRefusedNotAllowed =>
+      'Non può vendere in questa attività.';
+
+  @override
+  String get boardCashierRefusedNotConfigured =>
+      'I terminali di cassa non possono ancora essere autorizzati su questa installazione.';
+
+  @override
+  String get boardCashierRefusedNotPaired =>
+      'Questo terminale non è collegato.';
+
+  @override
+  String get boardCashierRefusedSignIn => 'Acceda di nuovo, poi riprovi.';
+
+  @override
+  String get boardCashierRefusedUncertain =>
+      'Nessuna risposta da Deskilo. Guardi il terminale, poi riprovi.';
+
+  @override
+  String get boardCashierRenewHint =>
+      'Un terminale vende a Suo nome fino all\'ora indicata, mai oltre il Suo accesso. Quando termina, il terminale conserva il carrello e chiede di nuovo un cassiere.';
+
+  @override
+  String get boardCashierSellAsMe => 'Vendere su questo terminale a mio nome';
+
+  @override
+  String boardCashierSoldBy(String name, String time) {
+    return '$name vende su di esso fino alle $time';
+  }
+
+  @override
+  String boardCashierSoldByUnnamed(String time) {
+    return 'Un cassiere vende su di esso fino alle $time';
+  }
+
+  @override
+  String get boardCashierTitle => 'Terminali di cassa';
+
+  @override
   String get bookAccountCode => 'Codice conto';
 
   @override
@@ -13524,6 +13590,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureSubscriptionInvoicesTitle => 'Fatture di abbonamento';
+
+  @override
+  String get featureSupplierContactsDesc =>
+      'Ogni fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito; il fornitore porta anche le condizioni concordate una volta (la valuta dei suoi ordini, i giorni di scadenza delle sue fatture, i giorni di consegna dei suoi ordini). Un nuovo ordine parte da queste.';
+
+  @override
+  String get featureSupplierContactsTitle => 'Contatti dei fornitori';
 
   @override
   String get featureSupplyClassificationDesc =>
@@ -21768,6 +21841,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataSitesDesc => 'Gli indirizzi e i piani di ciascuno';
 
   @override
+  String get masterDataSupplierContactRolesDesc =>
+      'I ruoli dei contatti di un fornitore: ordini, fatture, consegna, contabilità, i propri.';
+
+  @override
   String get masterDataSuppliersDesc => 'Da chi si acquista';
 
   @override
@@ -28675,6 +28752,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderMailTextTo(
+    String reference,
+    String space,
+    String contact,
+  ) {
+    return 'Buongiorno $contact,\n\nin allegato il nostro ordine $reference.\n\nCordiali saluti,\n$space';
+  }
+
+  @override
   String get purchaseOrderMarkSent => 'Segna come inviato';
 
   @override
@@ -28728,6 +28814,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderReceivedOn => 'Arrivato il';
+
+  @override
+  String purchaseOrderRecipientFromContact(String name) {
+    return 'Contatto di acquisto preferito: $name';
+  }
 
   @override
   String get purchaseOrderRefused =>
@@ -30474,6 +30565,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalStockVariant =>
       'Questo articolo ha delle varianti: indicare quale (colore, taglia) spostare, vendere o contare. Nulla è stato modificato.';
+
+  @override
+  String get refusalSupplierContact =>
+      'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -37017,6 +37112,34 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String standaloneInvoiceLineConversionFactor(String base) {
+    return 'Quanti $base';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionFailed =>
+      'La conversione non è stata salvata. La riga conserva la sua unità.';
+
+  @override
+  String standaloneInvoiceLineConversionHint(String unit, String base) {
+    return 'L’articolo è contato in $base: indicare quanti $base contiene un $unit, e la riga potrà essere venduta in $unit.';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionInvalid =>
+      'Inserire un numero maggiore di 0, con al massimo tre decimali.';
+
+  @override
+  String standaloneInvoiceLineConversionOne(String unit) {
+    return '1 $unit =';
+  }
+
+  @override
+  String standaloneInvoiceLineConversionTitle(String unit, String base) {
+    return '$unit in $base';
+  }
+
+  @override
   String get standaloneInvoiceLineDescription => 'Descrizione';
 
   @override
@@ -37024,6 +37147,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineGross => 'Il prezzo include l’imposta';
+
+  @override
+  String get standaloneInvoiceLineNewUnit => 'Nuova unità…';
 
   @override
   String get standaloneInvoiceLineNoGoods => 'Nulla dalle scorte (un servizio)';
@@ -37056,6 +37182,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineUnit => 'Unità';
+
+  @override
+  String standaloneInvoiceLineUnitDefine(String unit) {
+    return '$unit (definire una conversione)';
+  }
 
   @override
   String get standaloneInvoiceLines => 'Righe';
@@ -39859,6 +39990,110 @@ class AppLocalizationsIt extends AppLocalizations {
       'Gestire gruppi, aliquote e dichiarazioni IVA.';
 
   @override
+  String get supplierContactAdd => 'Nuovo contatto';
+
+  @override
+  String get supplierContactEditTitle => 'Modificare il contatto';
+
+  @override
+  String get supplierContactEmail => 'E-mail';
+
+  @override
+  String get supplierContactEmailInvalid =>
+      'Inserire un indirizzo e-mail, oppure lasciare il campo vuoto.';
+
+  @override
+  String get supplierContactFromText =>
+      'Fare un contatto dal vecchio testo di contatto';
+
+  @override
+  String get supplierContactName => 'Nome';
+
+  @override
+  String get supplierContactNameRequired => 'Dare un nome al contatto.';
+
+  @override
+  String get supplierContactNote => 'Nota';
+
+  @override
+  String get supplierContactPreferred => 'Contatto di acquisto preferito';
+
+  @override
+  String get supplierContactPreferredMark => 'Preferito per gli ordini';
+
+  @override
+  String get supplierContactPreferredNeedsEmail =>
+      'Il contatto di acquisto preferito ha un indirizzo e-mail.';
+
+  @override
+  String get supplierContactRestore => 'Ripristinare';
+
+  @override
+  String get supplierContactRetire => 'Ritirare';
+
+  @override
+  String get supplierContactRetiredMark => 'Ritirato';
+
+  @override
+  String get supplierContactRole => 'Ruolo';
+
+  @override
+  String get supplierContactRoleAdd => 'Nuovo ruolo';
+
+  @override
+  String get supplierContactRoleDelivery => 'Consegna';
+
+  @override
+  String get supplierContactRoleEditTitle => 'Modificare il ruolo';
+
+  @override
+  String get supplierContactRoleInvoices => 'Fatture e pagamenti';
+
+  @override
+  String get supplierContactRoleName => 'Nome';
+
+  @override
+  String get supplierContactRoleNameRequired => 'Dare un nome al ruolo.';
+
+  @override
+  String get supplierContactRoleNameTaken =>
+      'Un altro ruolo attivo ha già questo nome.';
+
+  @override
+  String get supplierContactRoleNewTitle => 'Nuovo ruolo di contatto';
+
+  @override
+  String get supplierContactRoleOrders => 'Ordini';
+
+  @override
+  String get supplierContactRoleOther => 'Altro';
+
+  @override
+  String get supplierContactRoleRetiredSection => 'Ruoli ritirati';
+
+  @override
+  String get supplierContactRolesEmpty => 'Nessun ruolo per ora.';
+
+  @override
+  String get supplierContactRolesSubtitle =>
+      'I ruoli che un’attività dà ai contatti dei suoi fornitori';
+
+  @override
+  String get supplierContactRolesTitle => 'Ruoli dei contatti';
+
+  @override
+  String get supplierContactSaveFailed =>
+      'Il contatto non è stato salvato. Riprovare.';
+
+  @override
+  String get supplierContactsNone => 'Nessun contatto per ora.';
+
+  @override
+  String supplierContactsTitle(String supplier) {
+    return 'Contatti di $supplier';
+  }
+
+  @override
   String get supplierFieldEdited => 'Modificato da Lei';
 
   @override
@@ -39997,6 +40232,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get supplierTermsCurrency => 'Valuta dei suoi ordini';
+
+  @override
+  String get supplierTermsInvalid =>
+      'Inserire un codice valuta di tre lettere e giorni tra 0 e 365.';
+
+  @override
+  String get supplierTermsLeadDays =>
+      'Giorni di consegna attesi per un ordine dopo il suo invio';
+
+  @override
+  String get supplierTermsNone => 'nessuna';
+
+  @override
+  String get supplierTermsPaymentDays =>
+      'Giorni di scadenza di una fattura dopo la sua data';
+
+  @override
+  String get supplierTermsTitle => 'Condizioni concordate con questo fornitore';
+
+  @override
   String get suppliersAdd => 'Aggiungi fornitore';
 
   @override
@@ -40044,6 +40300,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersBankValid => 'valido';
+
+  @override
+  String get suppliersContacts => 'Contatti';
 
   @override
   String get suppliersEdit => 'Modifica fornitore';

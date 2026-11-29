@@ -744,6 +744,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "supplierContacts",
+   false
+  ],
+  [
    "stockLabels",
    false
   ]
@@ -879,6 +883,7 @@ window.SETUP_REGISTRY={
   "counterReceiptPrinter": "counterTillSessions",
   "counterEmbeddedTerminal": "counterTillSessions",
   "counterCashReasons": "counterTillSessions",
+  "supplierContacts": "supplyExpenses",
   "stockLabels": "stockManagement"
  },
  "availableIn": {
@@ -1698,6 +1703,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "supplyExpenses",
      "expenseCategories",
+     "supplierContacts",
      "expenseRepartitionWizard",
      "scheduledExpenses",
      "expenseRepartition",
@@ -2121,7 +2127,8 @@ window.SETUP_LEVELS={
       "expenseRepartitionWizard",
       "scheduledExpenses",
       "expenseRepartition",
-      "expenseCategories"
+      "expenseCategories",
+      "supplierContacts"
      ],
      "needs": {
       "money": "invoices"

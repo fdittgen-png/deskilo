@@ -228,6 +228,7 @@
         "stockTags": false,
         "stockTakeOut": false,
         "subscriptionInvoices": false,
+        "supplierContacts": false,
         "supplyClassification": false,
         "supplyExpenses": false,
         "taskRecorder": false,
