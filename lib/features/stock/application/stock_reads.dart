@@ -5,7 +5,6 @@
 // articles, where it stands in its group, the variants a sheet offers, whether its pieces carry a tag each, and the
 // stock side of a put-away. The screens ask for what they show; the ports (Supabase or the Demo) are called here.
 import '../../../core/trace/guarded.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
@@ -103,16 +102,10 @@ class StockReads {
     );
   }
 
-  /// The purchase unit the item's group gives it; none where there are no groups or the read fails (the article then shows the item's own).
+  /// The purchase unit the item's group gives it; none where there are no groups. A failed read fails the sheet's read, never an empty answer.
   Future<String?> _groupPurchaseUnit(String workspaceId, String itemId) async {
     final groups = _groups;
-    if (groups == null) return null;
-    try {
-      return GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).purchaseUnit;
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('stock', 'the unit of the item group could not be read', error: e, stackTrace: st);
-      return null;
-    }
+    return groups == null ? null : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).purchaseUnit;
   }
 
   /// Needs the item groups.
