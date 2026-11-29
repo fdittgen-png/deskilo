@@ -206,6 +206,7 @@
         "scheduledExpenses": false,
         "seatDayTimeline": true,
         "seriesBooking": true,
+        "serviceCategories": false,
         "serviceFulfilment": false,
         "services": true,
         "settlementFold": false,

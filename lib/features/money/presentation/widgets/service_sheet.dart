@@ -94,8 +94,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   late final TextEditingController _price;
   late final TextEditingController _description;
   late final TextEditingController _duration;
-  late String _categoryId;
-  late String _categoryLabel;
+  late final ValueNotifier<({String id, String label})> _category;
   late bool _active;
   late bool _public;
   late String _vatRateId;
@@ -115,8 +114,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _duration = TextEditingController(
       text: service?.durationMinutes?.toString() ?? '',
     );
-    _categoryId = service?.categoryId ?? '';
-    _categoryLabel = service?.category ?? '';
+    _category = ValueNotifier((id: service?.categoryId ?? '', label: service?.category ?? ''));
     _active = service?.active ?? true;
     _public = service?.isPublic ?? false;
     _vatRateId = service?.vatRateId ?? '';
@@ -130,6 +128,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _price.dispose();
     _description.dispose();
     _duration.dispose();
+    _category.dispose();
     super.dispose();
   }
 
@@ -147,8 +146,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       details: ServiceDetails(
         description: _description.text,
         durationMinutes: duration.minutes,
-        category: _categoryLabel,
-        categoryId: _categoryId,
+        category: _category.value.label,
+        categoryId: _category.value.id,
         isPublic: _public,
       ),
     );
@@ -248,13 +247,10 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             ),
             const FormGap(),
             _CategoryField(
+              key: const ValueKey('services-category-field'),
               workspaceId: widget.workspaceId,
               held: widget.service,
-              categoryId: _categoryId,
-              onChanged: (id, label) => setState(() {
-                _categoryId = id;
-                _categoryLabel = label;
-              }),
+              category: _category,
             ),
             SwitchListTile(
               key: const ValueKey('services-public'),
@@ -297,33 +293,35 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
 /// #4529 -- the category, picked among the business's own: the active ones, none, and the one the service already holds when it has
 /// been retired since (it stays, marked, and is not offered to another service).
 class _CategoryField extends ConsumerWidget {
-  const _CategoryField({required this.workspaceId, required this.held, required this.categoryId, required this.onChanged});
+  const _CategoryField({super.key, required this.workspaceId, required this.held, required this.category});
 
   final String workspaceId;
   final ServiceItem? held;
-  final String categoryId;
-  final void Function(String id, String label) onChanged;
+  final ValueNotifier<({String id, String label})> category;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final all = ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const <ServiceCategory>[];
+    final all = ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const <ServiceCategory>[]; // empty-ok: only options; an unread list offers none
     final heldId = held?.categoryId ?? '';
     final options = [
       for (final c in all)
         if (!c.retired || c.id == heldId) c,
     ];
-    return AppDropdownField<String>(
-      key: const ValueKey('services-category'),
-      label: l10n.servicesCategory,
-      value: options.any((c) => c.id == categoryId) ? categoryId : '',
-      items: [
-        ('', l10n.servicesCategoryNone),
-        for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
-      ],
-      onChanged: (v) {
-        if (v != null) onChanged(v, options.where((c) => c.id == v).map((c) => c.label).firstOrNull ?? '');
-      },
+    return ValueListenableBuilder(
+      valueListenable: category,
+      builder: (context, current, _) => AppDropdownField<String>(
+        key: const ValueKey('services-category'),
+        label: l10n.servicesCategory,
+        value: options.any((c) => c.id == current.id) ? current.id : '',
+        items: [
+          ('', l10n.servicesCategoryNone),
+          for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
+        ],
+        onChanged: (v) {
+          if (v != null) category.value = (id: v, label: options.where((c) => c.id == v).map((c) => c.label).firstOrNull ?? '');
+        },
+      ),
     );
   }
 }

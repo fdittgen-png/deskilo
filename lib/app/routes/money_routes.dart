@@ -281,20 +281,13 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
       builder: (context, state) => const GuestPassesScreen(),
     ),
     // #4496 — the bank accounts statements are imported into (Master data).
-    GoRoute(
-      path: Routes.moneyBankAccounts,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money')),
-      builder: (context, state) => const BankAccountsScreen(),
-    ),
-    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles (Master data).
+    GoRoute(path: Routes.moneyBankAccounts, builder: (context, state) => const BankAccountsScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money'))),
+    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories (Master data).
     GoRoute(path: Routes.moneyExpenseCategories, builder: (context, state) => const ExpenseCategoriesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money'))),
-    // #4529 — the categories a service is listed under (Master data).
-    GoRoute(
-      path: Routes.moneyServiceCategories,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.serviceCategories], to: '/money')),
-      builder: (context, state) => const ServiceCategoriesScreen(),
-    ),
+    GoRoute(path: Routes.moneyServiceCategories, builder: (context, state) => const ServiceCategoriesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.serviceCategories], to: '/money'))),
     GoRoute(path: Routes.moneyPaymentTermProfiles, builder: (context, state) => const PaymentTermProfilesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.paymentTermProfiles], to: '/money'))),
     GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),

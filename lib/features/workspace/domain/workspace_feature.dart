@@ -464,8 +464,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFea
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>
     entry.tier == FeatureTier.core && entry.defaultOn;
 
-/// #2566 — the platform flags registered on by default (what an absent key
-/// used to resolve to); the demo and the server choice state them.
+/// #2566 — the platform flags registered on by default (what an absent key used to resolve to); the demo and the server choice state them.
 Map<String, bool> get platformFeaturesOnByDefault => {
       for (final e in featureManifest.values)
         if (e.tier == FeatureTier.platform && e.defaultOn) e.feature.dbKey: true,

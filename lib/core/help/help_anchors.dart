@@ -17,15 +17,12 @@ abstract final class HelpAnchor {
   /// #3549/#3550 — the kind of business and what it proposes.
   static const workspaceBusinessKind = 'user.workspace.settings.business-kind';
 
-  /// The supplier balance and its scoped payable list.
   /// #4496 -- Master data › Bank accounts.
   static const moneyBankAccounts = 'user.money.bank.accounts';
 
-  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles: both kept on the Master data page.
+  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
-
-  /// #4529 — the categories a service is listed under, kept on the Master data page.
   static const moneyServiceCategories = 'user.money.service.categories';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
