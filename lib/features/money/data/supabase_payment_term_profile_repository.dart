@@ -78,6 +78,16 @@ class SupabasePaymentTermProfileRepository
   }
 
   @override
+  Future<Map<String, String>> memberProfiles(String workspaceId) async {
+    final rows = await fetchAllPages(table: 'members', build: () => _client.from('members')
+        .select('id, payment_term_profile_id')
+        .eq('workspace_id', workspaceId)
+        .not('payment_term_profile_id', 'is', null)
+        .order('id', ascending: true));
+    return {for (final r in rows) r['id'] as String: r['payment_term_profile_id'] as String};
+  }
+
+  @override
   Future<String> requestMemberProfile(
     String memberId, {
     required String? profileId,

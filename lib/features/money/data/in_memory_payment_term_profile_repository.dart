@@ -153,6 +153,12 @@ class InMemoryPaymentTermProfiles implements PaymentTermProfileRepository {
       _memberProfiles[memberId];
 
   @override
+  Future<Map<String, String>> memberProfiles(String workspaceId) async => {
+    for (final e in _memberProfiles.entries)
+      if (e.value != null) e.key: e.value!,
+  };
+
+  @override
   Future<String> requestMemberProfile(
     String memberId, {
     required String? profileId,

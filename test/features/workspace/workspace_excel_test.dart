@@ -266,4 +266,32 @@ void main() {
     expect(row(1)['currency'], 'EUR');
     expect((row(1)['total']! as XlsxAmount).value, 123.45);
   });
+
+  test('#4522 — a member who names a payment-term profile carries its code, the identity a restore maps it by', () {
+    final workspaceRepo = FakeWorkspaceRepository.withWorkspace();
+    final member = workspaceRepo.myMember;
+    List<String> usersOf(Map<String, String> profiles) {
+      final rows = buildWorkspaceExcelExport(
+        workspace: workspaceRepo.workspaces.single,
+        enabledFeatures: const {},
+        levels: const [],
+        plansByLevel: const {},
+        members: [member],
+        profilesByUserId: const {},
+        reservations: const [],
+        ledger: const [],
+        pendingEvents: const [],
+        paymentIntents: const [],
+        services: const [],
+        invoices: const [],
+        transmissionsByInvoice: const {},
+        memberPaymentTermProfiles: profiles,
+      ).singleWhere((s) => s.name == 'Users').rows;
+      final row = Map.fromIterables(rows.first.cast<String>(), rows[1]);
+      return [rows.first.contains('payment_term_profile').toString(), '${row['payment_term_profile']}'];
+    }
+
+    expect(usersOf({member.id: 'p_45eom'}), ['true', 'p_45eom']);
+    expect(usersOf(const {}), ['true', 'null'], reason: 'a member on the business\'s default names none');
+  });
 }

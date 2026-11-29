@@ -51,6 +51,12 @@ Future<void> exportWorkspaceExcel(
           level.id: await ref.read(floorPlanProvider(level.id).future),
       };
       final members = await ref.read(workspaceMembersProvider.future);
+      // #4522 -- the payment-term profile each member names, by its code: the profile's identity in any installation
+      final termProfiles = ref.read(paymentTermProfileRepositoryProvider);
+      final profileCodes = {for (final p in await termProfiles.profiles(workspace.id)) p.id: p.code};
+      final memberTerms = {
+        for (final e in (await termProfiles.memberProfiles(workspace.id)).entries) e.key: ?profileCodes[e.value],
+      };
       final profiles = await ref
           .read(memberProfileRepositoryProvider)
           .fetchProfiles(workspace.id, accountIdsOf(members));
@@ -97,6 +103,7 @@ Future<void> exportWorkspaceExcel(
           for (final entry in transmissions.entries)
             entry.key: entry.value.sentAt,
         },
+        memberPaymentTermProfiles: memberTerms,
       ),
         ...buildWorkspaceExcelDetailSheets(WorkspaceExportDetails(
           workspace: workspace,

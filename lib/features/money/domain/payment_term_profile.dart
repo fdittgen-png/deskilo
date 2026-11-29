@@ -221,6 +221,9 @@ abstract interface class PaymentTermProfileRepository {
   /// The profile [memberId] names of its own; null when it follows the business's default.
   Future<String?> memberProfileId(String workspaceId, String memberId);
 
+  /// Every member of [workspaceId] that names a profile of its own: member id -> profile id.
+  Future<Map<String, String>> memberProfiles(String workspaceId);
+
   /// Asks that [memberId] be due after [profileId] (null: the business's default again): a payment_terms_change request that
   /// validators decide, as the clause texts are.
   Future<String> requestMemberProfile(

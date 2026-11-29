@@ -45,6 +45,7 @@ List<XlsxSheet> buildWorkspaceExcelExport({
   required List<ServiceItem> services,
   required List<Invoice> invoices,
   required Map<String, DateTime> transmissionsByInvoice,
+  Map<String, String> memberPaymentTermProfiles = const {},
 }) {
   return _ExcelExport(
     workspace: workspace,
@@ -60,6 +61,7 @@ List<XlsxSheet> buildWorkspaceExcelExport({
     services: services,
     invoices: invoices,
     transmissionsByInvoice: transmissionsByInvoice,
+    memberPaymentTermProfiles: memberPaymentTermProfiles,
   ).sheets();
 }
 
@@ -90,6 +92,7 @@ class _ExcelExport {
     required this.services,
     required this.invoices,
     required this.transmissionsByInvoice,
+    this.memberPaymentTermProfiles = const {},
   })  : levelName = {for (final l in levels) l.id: l.name},
         memberName = workspaceMemberNames(members, profilesByUserId),
         attended = reservations.where((r) => r.checkedInAt != null).toList();
@@ -106,6 +109,8 @@ class _ExcelExport {
   final List<PaymentIntent> paymentIntents;
   final List<ServiceItem> services;
   final List<Invoice> invoices;
+  /// #4522 -- member id -> the code of the payment-term profile it names (its identity across installations).
+  final Map<String, String> memberPaymentTermProfiles;
   final Map<String, DateTime> transmissionsByInvoice;
   final Map<String, String> levelName;
   final Map<String, String> memberName;
@@ -208,7 +213,7 @@ class _ExcelExport {
       'member_id', 'name', 'status', 'owner', 'admin', 'kiosk',
       'subscription_pct', 'overage_policy', 'country', 'vat_id',
       'address', 'whatsapp', 'last_seen', 'member_number', 'joined_at',
-      'co_owner', 'vat_treatment', 'payment_terms', 'first_name',
+      'co_owner', 'vat_treatment', 'payment_terms', 'payment_term_profile', 'first_name',
       'last_name', 'company', 'street', 'postal_code', 'city', 'email',
       'phone', 'legal_id',
     ],
@@ -230,6 +235,7 @@ class _ExcelExport {
         m.coOwner.name,
         m.vatTreatment,
         m.paymentTerms?.paymentTerms,
+        memberPaymentTermProfiles[m.id],
         ..._identityCells(m),
       ],
   ]);

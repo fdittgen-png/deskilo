@@ -165,7 +165,7 @@ const List<ExportSource> workspaceExportSources = [
       'is_owner': 'owner',
       'is_admin': 'admin',
       'is_kiosk': 'kiosk',
-      'managed_identity': 'first_name',
+      'managed_identity': 'first_name', 'payment_term_profile_id': 'payment_term_profile',
     },
     sheets: ['Users'],
     columns: {
@@ -181,7 +181,7 @@ const List<ExportSource> workspaceExportSources = [
       'joined_at',
       'co_owner',
       'vat_treatment',
-      'payment_terms',
+      'payment_terms', 'payment_term_profile_id', // #4522: written by the profile's code
       'managed_identity',
     },
   ),
