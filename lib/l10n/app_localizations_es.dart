@@ -30460,6 +30460,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta conexión ya no lo admite: se revocó o ya ha enviado documentos. Revóquela y vuelva a conectarse. No se ha guardado nada.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Esta correspondencia no puede guardarse: no hay ninguna cuenta del plan detrás de su rol. Asocie un rol que el plan tenga.';
+
+  @override
   String get refusalAccountingValue =>
       'El servidor ha rechazado este valor: compruebe el token, la clave o el emisor e inténtelo de nuevo. No se ha guardado nada.';
 

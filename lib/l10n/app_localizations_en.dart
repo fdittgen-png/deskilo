@@ -30237,6 +30237,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.';
+
+  @override
   String get refusalAccountingValue =>
       'The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.';
 

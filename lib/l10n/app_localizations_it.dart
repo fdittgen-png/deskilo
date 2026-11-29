@@ -30492,6 +30492,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo collegamento non lo consente più: è stato revocato o ha già inviato documenti. Lo revochi e si colleghi di nuovo. Non è stato salvato nulla.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Questa corrispondenza non può essere salvata: nessun conto del piano si trova dietro il suo ruolo. Associare un ruolo che il piano contiene.';
+
+  @override
   String get refusalAccountingValue =>
       'Il server ha rifiutato questo valore: verifichi il token, la chiave o l\'emittente e riprovi. Non è stato salvato nulla.';
 

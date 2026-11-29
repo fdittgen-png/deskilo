@@ -1,0 +1,6 @@
+{
+  "refusalAccountingMapAccount": "Ce rapprochement ne peut pas être enregistré : aucun compte du plan ne se trouve derrière son rôle. Rapprochez un rôle que le plan comporte.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  }
+}

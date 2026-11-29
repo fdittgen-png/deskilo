@@ -39811,6 +39811,10 @@
   "@refusalAccountingClosed": {
     "description": "#2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change."
   },
+  "refusalAccountingMapAccount": "This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.",
   "@refusalAccountingValue": {
     "description": "#2370 Refusal (DKA03): the server refused a value of an accounting connection (token, key, issuer, file)."

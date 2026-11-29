@@ -30582,6 +30582,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette connexion n\'accepte plus cela : elle a été révoquée, ou elle a déjà envoyé des pièces. Révoquez-la et connectez-vous de nouveau. Rien n\'a été enregistré.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Ce rapprochement ne peut pas être enregistré : aucun compte du plan ne se trouve derrière son rôle. Rapprochez un rôle que le plan comporte.';
+
+  @override
   String get refusalAccountingValue =>
       'Le serveur a refusé cette valeur : vérifiez le jeton, la clé ou l\'émetteur et réessayez. Rien n\'a été enregistré.';
 

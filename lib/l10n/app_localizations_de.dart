@@ -30541,6 +30541,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Verbindung lässt das nicht mehr zu: Sie wurde widerrufen oder hat bereits übermittelt. Widerrufen Sie sie und verbinden Sie neu. Nichts wurde gespeichert.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Diese Zuordnung kann nicht gespeichert werden: Hinter ihrer Rolle steht kein Konto des Kontenplans. Ordnen Sie eine Rolle zu, die der Kontenplan führt.';
+
+  @override
   String get refusalAccountingValue =>
       'Der Server hat diesen Wert abgelehnt: Prüfen Sie Token, Schlüssel oder Aussteller und versuchen Sie es erneut. Nichts wurde gespeichert.';
 
