@@ -1,0 +1,18 @@
+{
+  "itemGroupSaleVat": "Umsatzsteuer beim Verkauf",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
+  },
+  "itemGroupPurchaseVat": "Vorsteuer beim Einkauf",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
+  "itemGroupReceiveUnit": "Einheit beim Wareneingang",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
+  "itemGroupReceiveFactor": "Eine Wareneingangseinheit ergibt (der Lagereinheit)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  }
+}

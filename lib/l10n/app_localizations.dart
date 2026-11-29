@@ -31187,6 +31187,12 @@ abstract class AppLocalizations {
   /// **'Default purchase unit'**
   String get itemGroupPurchaseUnit;
 
+  /// #4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)
+  ///
+  /// In en, this message translates to:
+  /// **'VAT when buying'**
+  String get itemGroupPurchaseVat;
+
   /// #4361 G12 item groups: itemGroupReasonDepth
   ///
   /// In en, this message translates to:
@@ -31229,6 +31235,18 @@ abstract class AppLocalizations {
   /// **'This setting cannot be given its own value.'**
   String get itemGroupReasonNotOverridable;
 
+  /// #4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)
+  ///
+  /// In en, this message translates to:
+  /// **'One received unit makes (of the inventory unit)'**
+  String get itemGroupReceiveFactor;
+
+  /// #4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)
+  ///
+  /// In en, this message translates to:
+  /// **'Unit goods are received in'**
+  String get itemGroupReceiveUnit;
+
   /// #4361 G12 proposals: the reorder point a group proposes to an item that has none
   ///
   /// In en, this message translates to:
@@ -31270,6 +31288,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sold in (unit)'**
   String get itemGroupSaleUnit;
+
+  /// #4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)
+  ///
+  /// In en, this message translates to:
+  /// **'VAT when selling'**
+  String get itemGroupSaleVat;
 
   /// #4361 G12 finance parameters of an item group
   ///

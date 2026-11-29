@@ -233,8 +233,9 @@ abstract interface class StockReceivingCommands {
 
 /// #4479 -- the units a put-away of [item]'s order line may be counted in: the line's own unit, the item's inventory unit and the units of its
 /// own conversions (the server also accepts a unit with a general conversion; the pickers offer the ones the item itself names).
-List<String> putAwayUnits(StockItemConfig item, String lineUnit) => {
+List<String> putAwayUnits(StockItemConfig item, String lineUnit, {String? receive}) => {
   if (lineUnit.isNotEmpty) lineUnit,
   item.inventoryUnit,
   for (final u in item.units) u.unit,
+  ?receive,
 }.toList();

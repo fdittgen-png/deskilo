@@ -19606,6 +19606,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupPurchaseUnit => 'Default purchase unit';
 
   @override
+  String get itemGroupPurchaseVat => 'VAT when buying';
+
+  @override
   String get itemGroupReasonDepth => 'A sub-group cannot have sub-groups.';
 
   @override
@@ -19631,6 +19634,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This setting cannot be given its own value.';
 
   @override
+  String get itemGroupReceiveFactor =>
+      'One received unit makes (of the inventory unit)';
+
+  @override
+  String get itemGroupReceiveUnit => 'Unit goods are received in';
+
+  @override
   String get itemGroupReorderPoint => 'Default reorder point';
 
   @override
@@ -19651,6 +19661,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemGroupSaleUnit => 'Sold in (unit)';
+
+  @override
+  String get itemGroupSaleVat => 'VAT when selling';
 
   @override
   String get itemGroupSet => 'Set';

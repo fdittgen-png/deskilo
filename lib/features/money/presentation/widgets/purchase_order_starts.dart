@@ -4,6 +4,7 @@
 // description, unit, quantity and price (`proposeLine`), and for the order the preferred contact's e-mail and the expected day
 // (`proposeOrder`). Each fills only an entry that is still empty (a price and the expected day also while they are still the ones
 // proposed before); a price in another currency than the order's is shown, not applied. A read that fails leaves the draft as it was.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +15,9 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/supplier_item_terms.dart';
+import '../../providers/item_rates_provider.dart';
+import '../../providers/money_providers.dart' show vatRatesProvider;
+import '../../providers/pickable_units_provider.dart' show itemOrderUnitsProvider;
 import '../../providers/supplier_item_terms_provider.dart';
 import '../screens/money_view_data.dart';
 import 'supplier_order_defaults.dart';
@@ -142,4 +146,21 @@ void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, Supplier
   if (text != null) price.text = text;
   final kept = starts[i].price == price.text ? starts[i].price : null;
   starts[i] = LineStart(price: text ?? kept, lead: proposal.leadDays, elsewhere: proposal.elsewhere);
+}
+
+/// What a line that names an item starts with besides the supplier's article (#4479): the unit the supplier sells it in, else its default
+/// purchase unit, unless a unit the item converts from is already chosen; and the purchase rate the item is under, its own else its group's.
+Future<({String? unit, VatRate? rate})> lineStartOf(
+  ProviderContainer container, {
+  required String workspaceId,
+  required String? supplierId,
+  required String itemId,
+  required String Function() unitNow,
+}) async {
+  final found = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)).future);
+  final rateId = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.purchase;
+  final start = found?.defaultUnit;
+  final chosen = unitNow();
+  final keeps = start == null || (chosen.isNotEmpty && found!.units.any((u) => u.code == chosen));
+  return (unit: keeps ? null : start, rate: container.read(vatRatesProvider).value?.where((r) => r.id == rateId && r.active).firstOrNull);
 }

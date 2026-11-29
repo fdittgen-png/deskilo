@@ -19,6 +19,7 @@ import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
+import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
@@ -144,6 +145,11 @@ final List<Override> featureSheetsFromApp = [
           itemUnits: group.unitsWith(config.units),
           general: general,
         );
+  }),
+  // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
+  itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
+    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};
+    return ref.watch(itemGroupsProvider).ratesInForce(workspaceId);
   }),
   // #4521 — what a supplier's article says for a purchase, read through the stock's one reader (money never imports the stock).
   supplierItemTermsProvider.overrideWith((ref, key) async {
