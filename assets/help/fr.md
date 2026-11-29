@@ -2906,6 +2906,25 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
 
+### Catégories de services
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique, forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec les textes que ses services portaient déjà.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services**.
+2. Touchez **Nouvelle catégorie**, donnez son **Nom** et enregistrez. Touchez une catégorie pour la renommer, ou utilisez **Monter** et **Descendre** pour les ranger.
+3. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée à un autre service. **Catégories retirées** les liste, avec **Rétablir**.
+4. Dans la fiche d’un service, choisissez sa **Catégorie** dans cette liste, ou **Aucune catégorie**.
+
+**Bon à savoir**
+
+- Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
+- La fiche d’un service ne propose que les catégories de cette liste.
+
 ### Profils de paiement
 
 **Public:** Administrateur·rice · Propriétaire

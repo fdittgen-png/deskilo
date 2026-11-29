@@ -86,6 +86,7 @@ import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
+import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -1587,6 +1588,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'label_taken';
       }
       return offered.contains(cleaning.code) && !offered.contains('supplies') && refused;
+    },
+  ),
+  // #4529 — service categories: the business keeps its own list; one added is offered, one retired is not, a name is kept once.
+  WorkspaceFeature.serviceCategories: _action(
+    _owner,
+    'Ada adds Massages and Rooms and retires Rooms: a service is offered Massages and not Rooms, and a second Massages is refused',
+    (w) async {
+      final repo = InMemoryServiceCategories();
+      final massages = await repo.save(demoFirstSpaceId, label: 'Massages', requestId: 'req-1');
+      final rooms = await repo.save(demoFirstSpaceId, label: 'Rooms', requestId: 'req-2');
+      await repo.setRetired(demoFirstSpaceId, rooms.id, retired: true, requestId: 'req-3');
+      final offered = [for (final c in await repo.categories(demoFirstSpaceId)) if (!c.retired) c.id];
+      var refused = false;
+      try {
+        await repo.save(demoFirstSpaceId, label: 'massages', requestId: 'req-4');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'label_taken';
+      }
+      return offered.contains(massages.id) && !offered.contains(rooms.id) && refused;
     },
   ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.

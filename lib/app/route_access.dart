@@ -101,6 +101,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/cash': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
   '/money/bank-accounts': {_P.viewFinances, _P.issueInvoices}, // #4496
   '/money/expense-categories': {_P.workspaceSettings}, // #4512
+  '/money/service-categories': {_P.workspaceSettings}, // #4529
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522
   '/money/supplier-contact-roles': {_P.manageBilling}, // #4518
   '/invoices': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},

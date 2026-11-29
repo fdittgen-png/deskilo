@@ -66,6 +66,8 @@ abstract final class Routes {
   static const moneyExpenseCategories = '/money/expense-categories';
   /// #4522 -- the payment-term profiles.
   static const moneyPaymentTermProfiles = '/money/payment-term-profiles';
+  /// #4529 -- the categories a service is listed under.
+  static const moneyServiceCategories = '/money/service-categories';
   /// #4518 -- the roles of a supplier's contacts.
   static const moneySupplierContactRoles = '/money/supplier-contact-roles';
   static const nfcConfig = '/nfc-config';

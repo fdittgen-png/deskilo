@@ -2906,6 +2906,25 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+### Categorie di servizi
+
+**Destinatari:** Amministratore · Proprietario
+
+Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica, sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con i testi che i suoi servizi portavano già.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**.
+2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle.
+3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta a un altro servizio. **Categorie ritirate** le elenca, con **Ripristinare**.
+4. Nella scheda di un servizio, scegliere la sua **Categoria** da questo elenco, oppure **Nessuna categoria**.
+
+**Da sapere**
+
+- Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
+- La scheda di un servizio propone solo le categorie di questo elenco.
+
 ### Profili di pagamento
 
 **Destinatari:** Amministratore · Proprietario

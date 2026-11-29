@@ -13336,6 +13336,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Repeat a reservation daily, weekly or on weekdays.';
 
   @override
+  String get featureServiceCategoriesDesc =>
+      'The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it.';
+
+  @override
+  String get featureServiceCategoriesTitle => 'Service categories';
+
+  @override
   String get featureServiceFulfilmentDesc =>
       'Follow an ordered service as an engagement of its own: ordered, started, done, or cancelled with a reason, with every step kept. The quote, the invoice and the payments stay as they are beside it. Nothing is invoiced or paid by it. Asked for, under billing customers.';
 
@@ -21695,6 +21702,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get masterDataSearchHint =>
       'Type a name or a code, or pick from the list';
+
+  @override
+  String get masterDataServiceCategoriesDesc =>
+      'The categories the services are listed under, on the services page and on the public page: your own list, in your own words.';
 
   @override
   String get masterDataServicesDesc => 'The services you sell';
@@ -30382,6 +30393,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.';
 
   @override
+  String get refusalServiceCategory =>
+      'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
+
+  @override
   String get refusalSession =>
       'Your session has ended. Sign in again, then retry.';
 
@@ -33179,6 +33194,61 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get serviceCategoriesEmpty => 'No category yet.';
+
+  @override
+  String get serviceCategoriesSubtitle =>
+      'The categories the services are listed under';
+
+  @override
+  String get serviceCategoriesTitle => 'Service categories';
+
+  @override
+  String get serviceCategoryAdd => 'New category';
+
+  @override
+  String get serviceCategoryEditTitle => 'Edit the category';
+
+  @override
+  String get serviceCategoryMoveDown => 'Move down';
+
+  @override
+  String get serviceCategoryMoveUp => 'Move up';
+
+  @override
+  String get serviceCategoryName => 'Name';
+
+  @override
+  String get serviceCategoryNameHint =>
+      'How the category reads on the services page, for instance Massages';
+
+  @override
+  String get serviceCategoryNameRequired => 'Give the category a name.';
+
+  @override
+  String get serviceCategoryNameTaken =>
+      'Another active category already has this name.';
+
+  @override
+  String get serviceCategoryNewTitle => 'New service category';
+
+  @override
+  String get serviceCategoryRestore => 'Bring back';
+
+  @override
+  String get serviceCategoryRetire => 'Retire';
+
+  @override
+  String get serviceCategoryRetiredMark => 'Retired';
+
+  @override
+  String get serviceCategoryRetiredSection => 'Retired categories';
+
+  @override
+  String get serviceCategorySaveFailed =>
+      'The category was not saved. Try again.';
+
+  @override
   String serviceChargeSettlementOf(String supplier) {
     return 'Service charge settlement — $supplier';
   }
@@ -33196,6 +33266,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Category';
+
+  @override
+  String get servicesCategoryNone => 'No category';
+
+  @override
+  String servicesCategoryRetired(String name) {
+    return '$name (retired)';
+  }
 
   @override
   String get servicesDescription => 'Description';

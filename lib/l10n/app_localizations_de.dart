@@ -13458,6 +13458,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Reservierung täglich, wöchentlich oder an Werktagen wiederholen.';
 
   @override
+  String get featureServiceCategoriesDesc =>
+      'Das Unternehmen führt seine eigene Liste der Kategorien, unter denen eine Leistung geführt wird: eine hinzufügen, umbenennen, ordnen, eine nicht mehr gebrauchte stilllegen. Eine Leistung behält ihre Kategorie, und eine stillgelegte bleibt an den Leistungen, die sie tragen.';
+
+  @override
+  String get featureServiceCategoriesTitle => 'Leistungskategorien';
+
+  @override
   String get featureServiceFulfilmentDesc =>
       'Verfolgen Sie eine bestellte Leistung als eigenen Auftrag: bestellt, begonnen, erledigt oder mit Begründung storniert, jeder Schritt bleibt erhalten. Angebot, Rechnung und Zahlungen bleiben daneben unverändert. Dadurch wird nichts in Rechnung gestellt oder bezahlt. Auf Anfrage, unter den Rechnungskunden.';
 
@@ -21903,6 +21910,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get masterDataSearchHint =>
       'Namen oder Code eingeben oder aus der Liste wählen';
+
+  @override
+  String get masterDataServiceCategoriesDesc =>
+      'Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der öffentlichen Seite geführt werden: Ihre eigene Liste, in Ihren eigenen Worten.';
 
   @override
   String get masterDataServicesDesc => 'Die Leistungen, die Sie verkaufen';
@@ -30686,6 +30697,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Installation ist ein persönliches Zuhause und beherbergt keinen Arbeitsbereich. Legen Sie den Arbeitsbereich auf einer Installation an, die Arbeitsbereiche beherbergt.';
 
   @override
+  String get refusalServiceCategory =>
+      'Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
+
+  @override
   String get refusalSession =>
       'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.';
 
@@ -33517,6 +33532,62 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get serviceCategoriesEmpty => 'Noch keine Kategorie.';
+
+  @override
+  String get serviceCategoriesSubtitle =>
+      'Die Kategorien, unter denen die Leistungen geführt werden';
+
+  @override
+  String get serviceCategoriesTitle => 'Leistungskategorien';
+
+  @override
+  String get serviceCategoryAdd => 'Neue Kategorie';
+
+  @override
+  String get serviceCategoryEditTitle => 'Kategorie bearbeiten';
+
+  @override
+  String get serviceCategoryMoveDown => 'Nach unten';
+
+  @override
+  String get serviceCategoryMoveUp => 'Nach oben';
+
+  @override
+  String get serviceCategoryName => 'Name';
+
+  @override
+  String get serviceCategoryNameHint =>
+      'Wie die Kategorie auf der Leistungsseite steht, zum Beispiel Massagen';
+
+  @override
+  String get serviceCategoryNameRequired =>
+      'Geben Sie der Kategorie einen Namen.';
+
+  @override
+  String get serviceCategoryNameTaken =>
+      'Eine andere aktive Kategorie hat diesen Namen bereits.';
+
+  @override
+  String get serviceCategoryNewTitle => 'Neue Leistungskategorie';
+
+  @override
+  String get serviceCategoryRestore => 'Wieder aktivieren';
+
+  @override
+  String get serviceCategoryRetire => 'Stilllegen';
+
+  @override
+  String get serviceCategoryRetiredMark => 'Stillgelegt';
+
+  @override
+  String get serviceCategoryRetiredSection => 'Stillgelegte Kategorien';
+
+  @override
+  String get serviceCategorySaveFailed =>
+      'Die Kategorie wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
   String serviceChargeSettlementOf(String supplier) {
     return 'Nebenkostenabrechnung — $supplier';
   }
@@ -33534,6 +33605,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Kategorie';
+
+  @override
+  String get servicesCategoryNone => 'Keine Kategorie';
+
+  @override
+  String servicesCategoryRetired(String name) {
+    return '$name (stillgelegt)';
+  }
 
   @override
   String get servicesDescription => 'Beschreibung';

@@ -629,6 +629,26 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
 
+<!-- anchor: user.money.service.categories -->
+### Leistungskategorien
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der öffentlichen Seite geführt werden, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit den Texten, die seine Leistungen schon trugen.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**.
+2. Tippen Sie auf **Neue Kategorie**, geben Sie den **Name** ein und speichern Sie. Tippen Sie auf eine Kategorie, um sie umzubenennen, oder ordnen Sie sie mit **Nach oben** und **Nach unten**.
+3. Tippen Sie bei einer nicht mehr gebrauchten Kategorie auf **Stilllegen**: Sie wird für weitere Leistungen nicht mehr angeboten. **Stillgelegte Kategorien** führt sie mit **Wieder aktivieren** auf.
+4. Wählen Sie im Blatt einer Leistung ihre **Kategorie** aus dieser Liste, oder **Keine Kategorie**.
+
+**Gut zu wissen**
+
+- Eine Leistung behält ihre Kategorie: Umbenennen ändert den Namen an allen Leistungen, die sie tragen, und Stilllegen lässt sie an ihnen.
+- Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
+- Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Zahlungsprofile
 

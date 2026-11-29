@@ -21676,6 +21676,18 @@ abstract class AppLocalizations {
   /// **'Repeat a reservation daily, weekly or on weekdays.'**
   String get featureSeriesBookingDesc;
 
+  /// #4529 service categories: featureServiceCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it.'**
+  String get featureServiceCategoriesDesc;
+
+  /// #4529 service categories: featureServiceCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get featureServiceCategoriesTitle;
+
   /// a feature in the Features list (#4178)
   ///
   /// In en, this message translates to:
@@ -34503,6 +34515,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type a name or a code, or pick from the list'**
   String get masterDataSearchHint;
+
+  /// #4529 service categories: masterDataServiceCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The categories the services are listed under, on the services page and on the public page: your own list, in your own words.'**
+  String get masterDataServiceCategoriesDesc;
 
   /// #4485 one line under the Services card
   ///
@@ -48700,6 +48718,12 @@ abstract class AppLocalizations {
   /// **'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.'**
   String get refusalPersonalHomeHostsNoWorkspace;
 
+  /// #4529 service categories: refusalServiceCategory
+  ///
+  /// In en, this message translates to:
+  /// **'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.'**
+  String get refusalServiceCategory;
+
   /// #1305 Shown when the session expired during an action
   ///
   /// In en, this message translates to:
@@ -53206,6 +53230,108 @@ abstract class AppLocalizations {
   /// **'reference server ({host})'**
   String serverReferenceLabel(String host);
 
+  /// #4529 service categories: serviceCategoriesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No category yet.'**
+  String get serviceCategoriesEmpty;
+
+  /// #4529 service categories: serviceCategoriesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The categories the services are listed under'**
+  String get serviceCategoriesSubtitle;
+
+  /// #4529 service categories: serviceCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get serviceCategoriesTitle;
+
+  /// #4529 service categories: serviceCategoryAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get serviceCategoryAdd;
+
+  /// #4529 service categories: serviceCategoryEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get serviceCategoryEditTitle;
+
+  /// #4529 service categories: serviceCategoryMoveDown
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get serviceCategoryMoveDown;
+
+  /// #4529 service categories: serviceCategoryMoveUp
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get serviceCategoryMoveUp;
+
+  /// #4529 service categories: serviceCategoryName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get serviceCategoryName;
+
+  /// #4529 service categories: serviceCategoryNameHint
+  ///
+  /// In en, this message translates to:
+  /// **'How the category reads on the services page, for instance Massages'**
+  String get serviceCategoryNameHint;
+
+  /// #4529 service categories: serviceCategoryNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get serviceCategoryNameRequired;
+
+  /// #4529 service categories: serviceCategoryNameTaken
+  ///
+  /// In en, this message translates to:
+  /// **'Another active category already has this name.'**
+  String get serviceCategoryNameTaken;
+
+  /// #4529 service categories: serviceCategoryNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New service category'**
+  String get serviceCategoryNewTitle;
+
+  /// #4529 service categories: serviceCategoryRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get serviceCategoryRestore;
+
+  /// #4529 service categories: serviceCategoryRetire
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get serviceCategoryRetire;
+
+  /// #4529 service categories: serviceCategoryRetiredMark
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get serviceCategoryRetiredMark;
+
+  /// #4529 service categories: serviceCategoryRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired categories'**
+  String get serviceCategoryRetiredSection;
+
+  /// #4529 service categories: serviceCategorySaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The category was not saved. Try again.'**
+  String get serviceCategorySaveFailed;
+
   /// #3813 the expense schedule of a service charge settlement, named after its supplier
   ///
   /// In en, this message translates to:
@@ -53235,6 +53361,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get servicesCategory;
+
+  /// #4529 service categories: servicesCategoryNone
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get servicesCategoryNone;
+
+  /// #4529 service categories: servicesCategoryRetired
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (retired)'**
+  String servicesCategoryRetired(String name);
 
   /// #3552 the service editor: what a stranger reads about the service
   ///

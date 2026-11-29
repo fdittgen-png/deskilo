@@ -1,0 +1,99 @@
+{
+  "featureServiceCategoriesTitle": "Service categories",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
+  "featureServiceCategoriesDesc": "The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "serviceCategoriesTitle": "Service categories",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoriesSubtitle": "The categories the services are listed under",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "masterDataServiceCategoriesDesc": "The categories the services are listed under, on the services page and on the public page: your own list, in your own words.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
+  },
+  "serviceCategoryAdd": "New category",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryName": "Name",
+  "@serviceCategoryName": {
+    "description": "#4529 service categories: serviceCategoryName"
+  },
+  "serviceCategoryNameHint": "How the category reads on the services page, for instance Massages",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Give the category a name.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Another active category already has this name.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryRetire": "Retire",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRestore": "Bring back",
+  "@serviceCategoryRestore": {
+    "description": "#4529 service categories: serviceCategoryRestore"
+  },
+  "serviceCategoryRetiredMark": "Retired",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryEditTitle": "Edit the category",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryNewTitle": "New service category",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetiredSection": "Retired categories",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategoriesEmpty": "No category yet.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "refusalServiceCategory": "This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
+  "serviceCategorySaveFailed": "The category was not saved. Try again.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
+  "serviceCategoryMoveUp": "Move up",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryMoveDown": "Move down",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "servicesCategoryNone": "No category",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retired)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -2906,6 +2906,25 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
 
+### Categorías de servicios
+
+**Público:** Administrador/a · Propietario
+
+Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública, son la lista propia del negocio, con sus propias palabras. Un negocio empieza con los textos que sus servicios ya llevaban.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**.
+2. Toque **Nueva categoría**, indique su **Nombre** y guarde. Toque una categoría para renombrarla, o use **Subir** y **Bajar** para ordenarlas.
+3. Toque **Retirar** en una categoría que ya no se usa: deja de ofrecerse a otro servicio. **Categorías retiradas** las lista, con **Recuperar**.
+4. En la ficha de un servicio, elija su **Categoría** de esta lista, o **Sin categoría**.
+
+**Conviene saber**
+
+- Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
+- Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
+- La ficha de un servicio ofrece solo las categorías de esta lista.
+
 ### Perfiles de pago
 
 **Público:** Administrador/a · Propietario

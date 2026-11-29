@@ -45,6 +45,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/money/bank-accounts': '#4496 the accounts and a sheet; its widget tests render them at phone and desk',
   '/money/expense-categories': '#4512 the categories and a sheet; its widget tests render them at phone and desk',
   '/money/payment-term-profiles': '#4522 the profiles and a sheet; its widget tests render them at phone and desk',
+  '/money/service-categories': '#4529 the categories and a sheet; its widget tests render them at phone and desk',
   '/money/supplier-contact-roles': '#4518 the roles and a sheet; its widget tests render them at phone and desk',
   '/settings/devices': '#4466 the boards connected and a code to read; its widget tests render it at phone and desk',
   '/till/layout/:tillId': '#4448 a grid, its toolbar and sheets; widget tests render it at three widths',

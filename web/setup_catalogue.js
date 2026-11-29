@@ -758,6 +758,10 @@ window.SETUP_REGISTRY={
   [
    "paymentTermProfiles",
    false
+  ],
+  [
+   "serviceCategories",
+   false
   ]
  ],
  "requires": {
@@ -894,7 +898,8 @@ window.SETUP_REGISTRY={
   "supplierContacts": "supplyExpenses",
   "stockLabels": "stockManagement",
   "counterStockOnKeys": "counterTillSessions",
-  "paymentTermProfiles": "invoicing"
+  "paymentTermProfiles": "invoicing",
+  "serviceCategories": "services"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1613,6 +1618,7 @@ window.SETUP_PROCESSES=[
     "key": "pricing",
     "features": [
      "services",
+     "serviceCategories",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
@@ -2020,7 +2026,8 @@ window.SETUP_LEVELS={
       "memberReports",
       "dataAccessLog",
       "financeFaces",
-      "priceNegotiations"
+      "priceNegotiations",
+      "serviceCategories"
      ],
      "needs": {}
     },

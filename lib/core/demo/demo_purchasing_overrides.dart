@@ -3,6 +3,7 @@
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
@@ -35,6 +36,8 @@ List<Override> demoPurchasingOverrides(
   return [
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
+    // #4529 -- the business's service categories, kept in memory
+    serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories()),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
     // #4522 -- the business's payment-term profiles, kept in memory
     paymentTermProfileRepositoryProvider.overrideWith((ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id)),

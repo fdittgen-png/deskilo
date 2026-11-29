@@ -3040,6 +3040,26 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+<!-- anchor: user.money.service.categories -->
+### Service categories
+
+**Audience:** Administrator · Owner
+
+The categories the services are listed under, on the services page and on the public page, are the business's own list, in its own words. A business starts with the texts its services already carried.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Service categories**.
+2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in order.
+3. Tap **Retire** on a category that is no longer used: it is no longer offered to another service. **Retired categories** lists them, with **Bring back**.
+4. In a service's sheet, pick its **Category** from this list, or **No category**.
+
+**Good to know**
+
+- A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- Two active categories cannot share a name. A category is never deleted, only retired.
+- The service sheet offers only the categories on this list.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Payment-term profiles
 

@@ -13436,6 +13436,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ripeta una prenotazione ogni giorno, ogni settimana o nei giorni feriali.';
 
   @override
+  String get featureServiceCategoriesDesc =>
+      'L’attività tiene un proprio elenco delle categorie sotto cui si presenta un servizio: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Un servizio conserva la sua categoria, e una ritirata resta sui servizi che la portano.';
+
+  @override
+  String get featureServiceCategoriesTitle => 'Categorie di servizi';
+
+  @override
   String get featureServiceFulfilmentDesc =>
       'Seguite un servizio ordinato come un impegno a sé: ordinato, avviato, concluso o annullato con un motivo, conservando ogni passaggio. Il preventivo, la fattura e i pagamenti restano invariati accanto. Nulla viene fatturato o pagato da questo. Su richiesta, sotto i clienti fatturati.';
 
@@ -21868,6 +21875,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get masterDataSearchHint =>
       'Digiti un nome o un codice, oppure scelga dall\'elenco';
+
+  @override
+  String get masterDataServiceCategoriesDesc =>
+      'Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica: il proprio elenco, con parole proprie.';
 
   @override
   String get masterDataServicesDesc => 'I servizi in vendita';
@@ -30637,6 +30648,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa installazione è uno spazio personale: non ospita alcuno spazio di lavoro. Crei lo spazio di lavoro su un\'installazione che ne ospita.';
 
   @override
+  String get refusalServiceCategory =>
+      'Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
+
+  @override
   String get refusalSession =>
       'La sua sessione è scaduta. Acceda di nuovo, poi riprovi.';
 
@@ -33467,6 +33482,61 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get serviceCategoriesEmpty => 'Ancora nessuna categoria.';
+
+  @override
+  String get serviceCategoriesSubtitle =>
+      'Le categorie sotto cui sono presentati i servizi';
+
+  @override
+  String get serviceCategoriesTitle => 'Categorie di servizi';
+
+  @override
+  String get serviceCategoryAdd => 'Nuova categoria';
+
+  @override
+  String get serviceCategoryEditTitle => 'Modificare la categoria';
+
+  @override
+  String get serviceCategoryMoveDown => 'Sposta giù';
+
+  @override
+  String get serviceCategoryMoveUp => 'Sposta su';
+
+  @override
+  String get serviceCategoryName => 'Nome';
+
+  @override
+  String get serviceCategoryNameHint =>
+      'Come si legge la categoria nella pagina dei servizi, ad esempio Massaggi';
+
+  @override
+  String get serviceCategoryNameRequired => 'Dare un nome alla categoria.';
+
+  @override
+  String get serviceCategoryNameTaken =>
+      'Un’altra categoria attiva ha già questo nome.';
+
+  @override
+  String get serviceCategoryNewTitle => 'Nuova categoria di servizi';
+
+  @override
+  String get serviceCategoryRestore => 'Ripristinare';
+
+  @override
+  String get serviceCategoryRetire => 'Ritirare';
+
+  @override
+  String get serviceCategoryRetiredMark => 'Ritirata';
+
+  @override
+  String get serviceCategoryRetiredSection => 'Categorie ritirate';
+
+  @override
+  String get serviceCategorySaveFailed =>
+      'La categoria non è stata salvata. Riprovare.';
+
+  @override
   String serviceChargeSettlementOf(String supplier) {
     return 'Conguaglio spese — $supplier';
   }
@@ -33484,6 +33554,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Categoria';
+
+  @override
+  String get servicesCategoryNone => 'Nessuna categoria';
+
+  @override
+  String servicesCategoryRetired(String name) {
+    return '$name (ritirata)';
+  }
 
   @override
   String get servicesDescription => 'Descrizione';

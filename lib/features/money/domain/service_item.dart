@@ -32,6 +32,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     int? durationMinutes,
     /// #3552 — the group it is listed under; '' = none.
     @Default('') String category,
+    /// #4529 — the record of that category; '' = none. [category] is its label now.
+    @Default('') String categoryId,
     /// #3552 — shown on the public page only when the business says so.
     @Default(false) bool isPublic,
     /// #3552 — the order within its category.
@@ -59,13 +61,14 @@ abstract final class ServiceLimits {
 
 /// #3552 — what a service says about itself, written together: its
 /// description ('' = none), its duration in minutes (null = not time-based),
-/// its category ('' = none) and whether it is shown on the public page.
+/// its category ('' = none; named by its identity, #4529) and whether it is shown on the public page.
 @immutable
 class ServiceDetails {
   const ServiceDetails({
     this.description = '',
     this.durationMinutes,
     this.category = '',
+    this.categoryId = '',
     this.isPublic = false,
   });
 
@@ -74,19 +77,23 @@ class ServiceDetails {
     description: service.description,
     durationMinutes: service.durationMinutes,
     category: service.category,
+    categoryId: service.categoryId,
     isPublic: service.isPublic,
   );
 
   final String description;
   final int? durationMinutes;
   final String category;
+
+  /// #4529 — the identity of the category ('' = none): what is sent, the label being the category's own.
+  final String categoryId;
   final bool isPublic;
 
-  /// The columns of public.services (0711); '' is stored as null.
+  /// The columns of public.services (0711, 1018); '' is stored as null.
   Map<String, Object?> toRow() => {
     'description': description.trim().isEmpty ? null : description.trim(),
     'duration_minutes': durationMinutes,
-    'category': category.trim().isEmpty ? null : category.trim(),
+    'category_id': categoryId.isEmpty ? null : categoryId,
     'is_public': isPublic,
   };
 }

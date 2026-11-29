@@ -1,0 +1,99 @@
+{
+  "featureServiceCategoriesTitle": "Catégories de services",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
+  "featureServiceCategoriesDesc": "L’entreprise tient sa propre liste des catégories sous lesquelles un service est présenté : en ajouter une, la renommer, les ordonner, retirer celle qui ne sert plus. Un service garde sa catégorie, et une catégorie retirée reste sur les services qui la portent.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "serviceCategoriesTitle": "Catégories de services",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoriesSubtitle": "Les catégories sous lesquelles les services sont présentés",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "masterDataServiceCategoriesDesc": "Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique : votre propre liste, avec vos propres mots.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
+  },
+  "serviceCategoryAdd": "Nouvelle catégorie",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryName": "Nom",
+  "@serviceCategoryName": {
+    "description": "#4529 service categories: serviceCategoryName"
+  },
+  "serviceCategoryNameHint": "Comment la catégorie se lit sur la page des services, par exemple Massages",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Donnez un nom à la catégorie.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Une autre catégorie active porte déjà ce nom.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryRetire": "Retirer",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRestore": "Rétablir",
+  "@serviceCategoryRestore": {
+    "description": "#4529 service categories: serviceCategoryRestore"
+  },
+  "serviceCategoryRetiredMark": "Retirée",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryEditTitle": "Modifier la catégorie",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryNewTitle": "Nouvelle catégorie de services",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetiredSection": "Catégories retirées",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategoriesEmpty": "Aucune catégorie pour l’instant.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
+  "serviceCategorySaveFailed": "La catégorie n’a pas été enregistrée. Réessayez.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
+  "serviceCategoryMoveUp": "Monter",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryMoveDown": "Descendre",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "servicesCategoryNone": "Aucune catégorie",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retirée)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}
