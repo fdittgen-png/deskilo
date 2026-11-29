@@ -13692,6 +13692,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureTierPlatform => 'Piattaforma';
 
   @override
+  String get featureTillCategoriesDesc =>
+      'I chip della cassa raggruppano i tasti secondo queste categorie, in quest\'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov\'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli.';
+
+  @override
+  String get featureTillCategoriesTitle => 'Categorie di cassa';
+
+  @override
   String get featureUiAnimationsDesc =>
       'Transizioni fluide e animazioni di stato in tutta l\'app. Disattivato, ogni cambiamento è istantaneo; l\'impostazione di riduzione del movimento del dispositivo prevale sempre.';
 
@@ -42825,6 +42832,53 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillCashShort => 'I contanti dati sono inferiori al totale.';
+
+  @override
+  String get tillCategoriesAdd => 'Aggiungi una categoria';
+
+  @override
+  String get tillCategoriesArchived => 'Archiviata';
+
+  @override
+  String get tillCategoriesArchivedHelp =>
+      'Una categoria archiviata resta sui gruppi e sugli articoli che la portano e sui loro tasti di cassa; non viene più proposta.';
+
+  @override
+  String tillCategoriesArchivedName(String name) {
+    return '$name (archiviata)';
+  }
+
+  @override
+  String get tillCategoriesEdit => 'Modifica la categoria';
+
+  @override
+  String get tillCategoriesName => 'Nome';
+
+  @override
+  String get tillCategoriesNameMissing => 'Dia un nome alla categoria.';
+
+  @override
+  String get tillCategoriesNameTaken =>
+      'Un\'altra categoria ha già questo nome.';
+
+  @override
+  String tillCategoriesNameTooLong(int max) {
+    return 'Al massimo $max caratteri.';
+  }
+
+  @override
+  String get tillCategoriesSaved => 'La categoria è salvata.';
+
+  @override
+  String get tillCategoriesSubtitle =>
+      'I chip sotto cui la cassa raggruppa i tasti, nell\'ordine mostrato qui.';
+
+  @override
+  String get tillCategoriesTitle => 'Categorie di cassa';
+
+  @override
+  String get tillCategoriesUnknown =>
+      'Questa categoria non appartiene a questa attività.';
 
   @override
   String get tillCategoryAll => 'Tutti';

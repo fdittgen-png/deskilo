@@ -3433,6 +3433,17 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
 
+<!-- anchor: user.money.till-categories -->
+### Agrupar las teclas de la caja en categorías
+
+**Público:** Administrador/a · Propietario
+
+Vende muchos artículos en el mostrador y quiere que la caja los presente bajo unos pocos chips — café, frescos, regalos — en el orden que usted elija.
+
+La caja agrupa sus teclas bajo chips, uno por categoría de caja, en el orden de la lista de su negocio; **Todos** muestra todas las teclas. Un grupo elige su categoría en su ficha (**Categoría en caja**), y un artículo sin categoría propia muestra la de su grupo. Solo se puede elegir una categoría de la lista, nunca una palabra escrita: dos grafías de la misma palabra son siempre un solo chip.
+
+Active **Categorías de caja** (requiere las sesiones de caja) y abra **Datos maestros** › **Categorías de caja**, donde las edita quien puede configurar las cajas. **Añadir una categoría** crea una con su **Nombre**; otra categoría activa del mismo nombre se rechaza. Las flechas suben o bajan una categoría: es el orden de los chips en la caja. Una categoría **Archivada** ya no se ofrece; los grupos y artículos que la llevan la conservan, y su chip se queda mientras una tecla la lleve. Las categorías que un negocio escribía en sus grupos y artículos se convirtieron una vez en su lista: las grafías que solo diferían en mayúsculas o espacios formaron una categoría, con el nombre escrito más a menudo. Con la función desactivada, la caja y la ficha del grupo usan la lista tal como está, y ninguna se edita. (#4530)
+
 <!-- anchor: user.money.till-layout -->
 ### Organizar su caja
 

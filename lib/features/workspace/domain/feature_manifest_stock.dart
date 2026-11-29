@@ -240,4 +240,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1010,
   ),
+  // #4530 — the till categories are a list of the business: a group or an item names one by its code, the till's chips follow
+  // the list's order and names. The list is read whatever the flag; on, its card on Master data edits it.
+  WorkspaceFeature.tillCategories: FeatureManifestEntry(
+    feature: WorkspaceFeature.tillCategories,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    defaultOn: false,
+    since: 1019,
+  ),
 };

@@ -762,6 +762,10 @@ window.SETUP_REGISTRY={
   [
    "serviceCategories",
    false
+  ],
+  [
+   "tillCategories",
+   false
   ]
  ],
  "requires": {
@@ -899,7 +903,8 @@ window.SETUP_REGISTRY={
   "stockLabels": "stockManagement",
   "counterStockOnKeys": "counterTillSessions",
   "paymentTermProfiles": "invoicing",
-  "serviceCategories": "services"
+  "serviceCategories": "services",
+  "tillCategories": "counterTillSessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1631,7 +1636,8 @@ window.SETUP_PROCESSES=[
      "counterReceiptPrinter",
      "counterEmbeddedTerminal",
      "counterCashReasons",
-     "counterStockOnKeys"
+     "counterStockOnKeys",
+     "tillCategories"
     ]
    }
   ]
@@ -2186,7 +2192,8 @@ window.SETUP_LEVELS={
       "counterEmbeddedTerminal",
       "counterCashReasons",
       "stockLabels",
-      "counterStockOnKeys"
+      "counterStockOnKeys",
+      "tillCategories"
      ],
      "needs": {
       "money": "invoices"

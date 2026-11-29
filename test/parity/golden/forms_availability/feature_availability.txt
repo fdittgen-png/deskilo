@@ -189,3 +189,4 @@ stockLabels | everywhere | y y y y y y y y y y
 counterStockOnKeys | everywhere | y y y y y y y y y y
 paymentTermProfiles | everywhere | y y y y y y y y y y
 serviceCategories | everywhere | y y y y y y y y y y
+tillCategories | everywhere | y y y y y y y y y y

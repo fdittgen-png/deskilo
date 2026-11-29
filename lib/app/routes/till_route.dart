@@ -10,12 +10,15 @@ import '../../core/navigation/routes.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/counter_till.dart';
 import '../../features/money/domain/service_item.dart';
+import '../../features/money/domain/till_category.dart';
 import '../../features/money/presentation/till_drawer/cash_reasons_screen.dart';
+import '../../features/money/presentation/till_drawer/till_categories_screen.dart';
 import '../../features/money/presentation/till_drawer/till_day_screen.dart';
 import '../../features/money/presentation/till_drawer/till_drawer_screen.dart';
 import '../../features/money/presentation/till_layout/till_layout_screen.dart';
 import '../../features/money/presentation/till_screen.dart';
 import '../../features/money/providers/money_providers.dart' show servicesProvider;
+import '../../features/money/providers/till_drawer_providers.dart' show tillCategoriesProvider;
 import '../../features/money/providers/till_providers.dart' show tillStockProvider;
 import '../../features/stock/domain/stock_code_resolver.dart';
 import '../../features/stock/providers/stock_providers.dart';
@@ -38,6 +41,8 @@ class TillRoute extends ConsumerWidget {
     final prices = {for (final s in ref.watch(servicesProvider).value ?? const <ServiceItem>[]) s.id: s.priceCents}; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
     // #4520 -- how many are in stock, for the items that show it; none while it is read or where it is not shown
     final stock = workspaceId == null ? const <String, String>{} : ref.watch(tillStockProvider(workspaceId)).value ?? const <String, String>{}; // empty-ok: the stock is information only, a key without it still sells
+    // #4530 -- the business's till categories by code: the name and the place of each chip; a code the list does not have shows as stored
+    final categories = {for (final c in (workspaceId == null ? null : ref.watch(tillCategoriesProvider(workspaceId)).value) ?? const <TillCategory>[]) c.code: c}; // empty-ok: a key whose category is not read yet shows its code, and sells
     final keys = workspaceId == null
         ? const AsyncValue<List<TillKey>>.loading()
         : ref
@@ -50,7 +55,8 @@ class TillRoute extends ConsumerWidget {
                       name: i.name,
                       unit: i.unit,
                       grossMinor: prices[i.id],
-                      category: i.tillCategory,
+                      category: categories[i.tillCategory]?.name ?? i.tillCategory,
+                      categoryOrder: categories[i.tillCategory]?.position,
                       colour: i.quickKeyColour,
                       minAge: i.minAge,
                       weighed: i.soldByWeight,
@@ -128,6 +134,14 @@ class _CashReasonsRoute extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => CashReasonsScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
 }
 
+/// #4530 — the till categories of the open business.
+class _TillCategoriesRoute extends ConsumerWidget {
+  const _TillCategoriesRoute();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => TillCategoriesScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
+}
+
 /// #4436 -- what a scanned code rings up at the till: an item by its own code or its tag, one piece by its tag.
 /// A variant, a lot, a package unit or a place is not something the till rings up yet: it names nothing here.
 @visibleForTesting
@@ -177,6 +191,14 @@ List<RouteBase> tillRoutes(RouteEnv env) => [
         const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterCashReasons], permission: WorkspacePermission.configureTill, to: '/till/drawer'),
       ),
       builder: (context, state) => const _CashReasonsRoute(),
+    ),
+    // #4530 — the till categories: who configures the tills names and orders them, where till sessions and till categories are on.
+    GoRoute(
+      path: Routes.tillCategories,
+      redirect: env.guard(
+        const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.tillCategories], permission: WorkspacePermission.configureTill, to: '/till/drawer'),
+      ),
+      builder: (context, state) => const _TillCategoriesRoute(),
     ),
     // #4367 — the day close: the finances close the business day and read its report.
     GoRoute(

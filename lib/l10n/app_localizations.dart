@@ -22102,6 +22102,18 @@ abstract class AppLocalizations {
   /// **'Platform'**
   String get featureTierPlatform;
 
+  /// #4530 the till categories feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'The till\'s chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry.'**
+  String get featureTillCategoriesDesc;
+
+  /// #4530 the till categories feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Till categories'**
+  String get featureTillCategoriesTitle;
+
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
@@ -68299,6 +68311,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cash given is less than the total.'**
   String get tillCashShort;
+
+  /// #4530 the button adding a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category'**
+  String get tillCategoriesAdd;
+
+  /// #4530 the switch archiving a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get tillCategoriesArchived;
+
+  /// #4530 under the archive switch
+  ///
+  /// In en, this message translates to:
+  /// **'An archived category stays on the groups and items that hold it and on their till keys; it is no longer offered.'**
+  String get tillCategoriesArchivedHelp;
+
+  /// #4530 the name of an archived till category in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String tillCategoriesArchivedName(String name);
+
+  /// #4530 the title of the sheet editing a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get tillCategoriesEdit;
+
+  /// #4530 the field: a till category's name
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tillCategoriesName;
+
+  /// #4530 a till category without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get tillCategoriesNameMissing;
+
+  /// #4530 another active till category has this name
+  ///
+  /// In en, this message translates to:
+  /// **'Another category already has this name.'**
+  String get tillCategoriesNameTaken;
+
+  /// #4530 a till category's name is too long
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} characters.'**
+  String tillCategoriesNameTooLong(int max);
+
+  /// #4530 the snack after a till category was saved
+  ///
+  /// In en, this message translates to:
+  /// **'The category is saved.'**
+  String get tillCategoriesSaved;
+
+  /// #4530 under the title: what the till categories are
+  ///
+  /// In en, this message translates to:
+  /// **'The chips the till groups its keys under, in the order shown here.'**
+  String get tillCategoriesSubtitle;
+
+  /// #4530 the till categories screen and its Master data card
+  ///
+  /// In en, this message translates to:
+  /// **'Till categories'**
+  String get tillCategoriesTitle;
+
+  /// #4530 the till category is not one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'This category is not one of this business\'s.'**
+  String get tillCategoriesUnknown;
 
   /// #4366 the till
   ///

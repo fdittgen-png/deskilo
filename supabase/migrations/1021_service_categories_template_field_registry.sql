@@ -7,7 +7,7 @@
 -- A file of its own: restated beside anything else it outgrows the installer's argument limit. It carries every feature the
 -- generator knows. The feature, its registry row, the builtin template and the setup levels are 1018.
 --
--- restates 1014
+-- restates 1020
 create or replace function public.template_field_registry()
 returns jsonb
 language sql
@@ -380,6 +380,7 @@ as $registry$
     {"id":"workspace.feature_flags.supplyClassification","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.vatManagement"],"process":"billingPayments"},
     {"id":"workspace.feature_flags.supplyExpenses","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.services"],"process":"billingPayments"},
     {"id":"workspace.feature_flags.taskRecorder","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"operations"},
+    {"id":"workspace.feature_flags.tillCategories","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.uiAnimations","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"operations"},
     {"id":"workspace.feature_flags.uniqueMonograms","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"spaceManagement"},
     {"id":"workspace.feature_flags.unitsOfMeasure","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"goodsStock"},

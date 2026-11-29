@@ -17941,6 +17941,14 @@
   "@featureTierPlatform": {
     "description": "Shown as a text in feature tile (workspace)."
   },
+  "featureTillCategoriesDesc": "The till's chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry.",
+  "@featureTillCategoriesDesc": {
+    "description": "#4530 the till categories feature: what it does"
+  },
+  "featureTillCategoriesTitle": "Till categories",
+  "@featureTillCategoriesTitle": {
+    "description": "#4530 the till categories feature: its title"
+  },
   "featureUiAnimationsDesc": "Smooth transitions and state animations across the app. Off means every change is instant; the device's reduced-motion setting always wins.",
   "@featureUiAnimationsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
@@ -55231,6 +55239,68 @@
   "tillCashShort": "The cash given is less than the total.",
   "@tillCashShort": {
     "description": "#4366 the till"
+  },
+  "tillCategoriesAdd": "Add a category",
+  "@tillCategoriesAdd": {
+    "description": "#4530 the button adding a till category"
+  },
+  "tillCategoriesArchived": "Archived",
+  "@tillCategoriesArchived": {
+    "description": "#4530 the switch archiving a till category"
+  },
+  "tillCategoriesArchivedHelp": "An archived category stays on the groups and items that hold it and on their till keys; it is no longer offered.",
+  "@tillCategoriesArchivedHelp": {
+    "description": "#4530 under the archive switch"
+  },
+  "tillCategoriesArchivedName": "{name} (archived)",
+  "@tillCategoriesArchivedName": {
+    "description": "#4530 the name of an archived till category in the list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCategoriesEdit": "Edit the category",
+  "@tillCategoriesEdit": {
+    "description": "#4530 the title of the sheet editing a till category"
+  },
+  "tillCategoriesName": "Name",
+  "@tillCategoriesName": {
+    "description": "#4530 the field: a till category's name"
+  },
+  "tillCategoriesNameMissing": "Give the category a name.",
+  "@tillCategoriesNameMissing": {
+    "description": "#4530 a till category without a name"
+  },
+  "tillCategoriesNameTaken": "Another category already has this name.",
+  "@tillCategoriesNameTaken": {
+    "description": "#4530 another active till category has this name"
+  },
+  "tillCategoriesNameTooLong": "At most {max} characters.",
+  "@tillCategoriesNameTooLong": {
+    "description": "#4530 a till category's name is too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tillCategoriesSaved": "The category is saved.",
+  "@tillCategoriesSaved": {
+    "description": "#4530 the snack after a till category was saved"
+  },
+  "tillCategoriesSubtitle": "The chips the till groups its keys under, in the order shown here.",
+  "@tillCategoriesSubtitle": {
+    "description": "#4530 under the title: what the till categories are"
+  },
+  "tillCategoriesTitle": "Till categories",
+  "@tillCategoriesTitle": {
+    "description": "#4530 the till categories screen and its Master data card"
+  },
+  "tillCategoriesUnknown": "This category is not one of this business's.",
+  "@tillCategoriesUnknown": {
+    "description": "#4530 the till category is not one of the business"
   },
   "tillCategoryAll": "All",
   "@tillCategoryAll": {

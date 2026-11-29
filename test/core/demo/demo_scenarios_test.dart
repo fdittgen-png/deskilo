@@ -17,6 +17,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
@@ -37,6 +38,7 @@ import 'package:deskilo/core/demo/data/demo_stock_reorder.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
@@ -2021,6 +2023,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+    },
+  ),
+  // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.
+  WorkspaceFeature.tillCategories: _action(
+    _owner,
+    'the owner renames Gifts to Presents and moves it first: the mugs keep their category and the till names their chip '
+    'Presents, before Coffee; a second category named presents is refused',
+    (_) async {
+      final drawer = DemoTillDrawer();
+      await drawer.saveTillCategory(demoFirstSpaceId, code: 'gifts', name: 'Presents', position: 5);
+      final list = await drawer.tillCategories(demoFirstSpaceId);
+      final mugs = (await DemoStockQueries(DemoStockLedger(demoFirstSpaceId, DemoStockConfigCommands(demoFirstSpaceId))).items(demoFirstSpaceId))
+          .firstWhere((i) => i.id == 'demo-item-mugs');
+      var refused = false;
+      try {
+        await drawer.saveTillCategory(demoFirstSpaceId, name: 'presents');
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl13;
+      }
+      return mugs.tillCategory == 'gifts' && list.first.code == 'gifts' && list.first.name == 'Presents' && refused;
     },
   ),
 };

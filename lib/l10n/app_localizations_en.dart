@@ -13588,6 +13588,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureTierPlatform => 'Platform';
 
   @override
+  String get featureTillCategoriesDesc =>
+      'The till\'s chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry.';
+
+  @override
+  String get featureTillCategoriesTitle => 'Till categories';
+
+  @override
   String get featureUiAnimationsDesc =>
       'Smooth transitions and state animations across the app. Off means every change is instant; the device\'s reduced-motion setting always wins.';
 
@@ -42421,6 +42428,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillCashShort => 'The cash given is less than the total.';
+
+  @override
+  String get tillCategoriesAdd => 'Add a category';
+
+  @override
+  String get tillCategoriesArchived => 'Archived';
+
+  @override
+  String get tillCategoriesArchivedHelp =>
+      'An archived category stays on the groups and items that hold it and on their till keys; it is no longer offered.';
+
+  @override
+  String tillCategoriesArchivedName(String name) {
+    return '$name (archived)';
+  }
+
+  @override
+  String get tillCategoriesEdit => 'Edit the category';
+
+  @override
+  String get tillCategoriesName => 'Name';
+
+  @override
+  String get tillCategoriesNameMissing => 'Give the category a name.';
+
+  @override
+  String get tillCategoriesNameTaken =>
+      'Another category already has this name.';
+
+  @override
+  String tillCategoriesNameTooLong(int max) {
+    return 'At most $max characters.';
+  }
+
+  @override
+  String get tillCategoriesSaved => 'The category is saved.';
+
+  @override
+  String get tillCategoriesSubtitle =>
+      'The chips the till groups its keys under, in the order shown here.';
+
+  @override
+  String get tillCategoriesTitle => 'Till categories';
+
+  @override
+  String get tillCategoriesUnknown =>
+      'This category is not one of this business\'s.';
 
   @override
   String get tillCategoryAll => 'All';

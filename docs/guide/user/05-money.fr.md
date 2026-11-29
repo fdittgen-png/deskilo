@@ -1022,6 +1022,17 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 **Clôture de la journée.** Une personne qui peut voir les finances ouvre **Clôture de la journée** depuis le tiroir-caisse et appuie sur **Clôturer la journée** quand chaque caisse est fermée (une caisse encore ouverte est nommée et refuse la clôture). Les sessions fermées du jour forment un rapport numéroté : chaque session avec l'attendu, le compté, l'écart et son motif, les encaissements par moyen de paiement et par taux de taxe, les espèces entrées et sorties, les remboursements et la plage des numéros de tickets. **Journées clôturées** liste les rapports déjà faits ; une journée clôturée ne change jamais. C'est le registre propre de l'entreprise ; le contenu légal qu'un pays demande à une clôture de journée vient avec son propre module.
 
+<!-- anchor: user.money.till-categories -->
+### Regrouper les touches de la caisse en catégories
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez beaucoup d'articles au comptoir et voulez que la caisse les présente sous quelques puces — café, frais, cadeaux — dans l'ordre que vous choisissez.
+
+La caisse regroupe ses touches sous des puces, une par **Catégorie de caisse**, dans l'ordre de la liste de votre entreprise ; **Tous** montre toutes les touches. Un groupe choisit sa catégorie dans sa fiche (**Catégorie en caisse**), et un article sans catégorie propre montre celle de son groupe. Seule une catégorie de la liste peut être choisie, jamais un mot tapé : deux orthographes du même mot font toujours une seule puce.
+
+Activez **Catégories de caisse** (cela demande les sessions de caisse) et ouvrez **Données de base** › **Catégories de caisse**, où une personne qui peut configurer les caisses les modifie. **Ajouter une catégorie** en crée une avec son **Nom** ; une autre catégorie active du même nom est refusée. Les flèches montent ou descendent une catégorie : c'est l'ordre des puces en caisse. Une catégorie **Archivée** n'est plus proposée ; les groupes et les articles qui la portent la gardent, et sa puce reste tant qu'une touche la porte. Les catégories qu'une entreprise tapait sur ses groupes et ses articles sont devenues sa liste une fois : les orthographes qui ne diffèrent que par les majuscules ou les espaces ont formé une seule catégorie, nommée comme elle était le plus souvent écrite. Fonction désactivée, la caisse et la fiche du groupe utilisent la liste telle quelle, et aucune n'est modifiée. (#4530)
+
 <!-- anchor: user.money.till-layout -->
 ### Disposer votre caisse
 

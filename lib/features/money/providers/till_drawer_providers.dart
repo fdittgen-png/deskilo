@@ -45,6 +45,13 @@ final cashReasonsProvider = FutureProvider.autoDispose.family<List<CashReason>, 
   retry: (_, _) => null,
 );
 
+/// #4530 -- the business's till categories, archived ones included, in its order: the till names and orders its chips by
+/// them, the group sheet offers the active ones, the Master data page lists and edits them all. Read whatever the feature.
+final tillCategoriesProvider = FutureProvider.autoDispose.family<List<TillCategory>, String>(
+  (ref, workspaceId) => ref.watch(tillDrawerPortProvider).tillCategories(workspaceId),
+  retry: (_, _) => null,
+);
+
 /// #4367 -- whether the business runs till sessions (a sale needs an open session on its till). Off until the app wires it from
 /// the business's features (`tillSessionsFromApp`): a business that does not run them sells as before, on no till.
 final tillSessionsEnabledProvider = Provider<bool>((ref) => false);

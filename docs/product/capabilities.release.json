@@ -2468,6 +2468,12 @@
       "capabilities": []
     },
     {
+      "key": "tillCategories",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "uiAnimations",
       "maturity": "beta",
       "lifecycle": "active",

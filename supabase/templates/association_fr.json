@@ -235,6 +235,7 @@
         "supplyClassification": false,
         "supplyExpenses": false,
         "taskRecorder": false,
+        "tillCategories": false,
         "uiAnimations": true,
         "uniqueMonograms": true,
         "unitsOfMeasure": false,

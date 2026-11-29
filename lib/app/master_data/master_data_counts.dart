@@ -34,6 +34,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.places => stockPlaceConfigsProvider(workspaceId),
   MasterDataKind.tills => tillDrawerProvider(workspaceId),
   MasterDataKind.cashReasons => cashReasonsProvider(workspaceId),
+  MasterDataKind.tillCategories => tillCategoriesProvider(workspaceId),
   MasterDataKind.devices => connectedTillBoardsProvider(workspaceId),
   MasterDataKind.suppliers => suppliersProvider(workspaceId),
   MasterDataKind.supplierContactRoles => supplierContactRolesProvider(workspaceId),

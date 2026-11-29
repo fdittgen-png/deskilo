@@ -450,7 +450,8 @@ enum WorkspaceFeature {
   stockLabels,
   counterStockOnKeys,
   paymentTermProfiles,
-  serviceCategories;
+  serviceCategories,
+  tillCategories;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
@@ -494,8 +495,7 @@ Set<WorkspaceFeature> resolveEnabledFeatures(
 ///
 /// The registry has always expressed the hierarchy downwards — a child
 /// is ineffective while its parent is off. Read upwards it answers the
-/// question an owner actually asks at the switch: "what does this one
-/// need?"
+/// question an owner actually asks at the switch: "what does this one need?"
 List<WorkspaceFeature> requirementChain(WorkspaceFeature feature) {
   final chain = <WorkspaceFeature>[];
   var current = featureManifest[feature]?.requires;

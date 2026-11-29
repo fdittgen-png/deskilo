@@ -1699,6 +1699,10 @@ window.SETUP_L10N={
    "serviceCategories": [
     "Service categories",
     "The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it."
+   ],
+   "tillCategories": [
+    "Till categories",
+    "The till's chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry."
    ]
   },
   "process": {
@@ -3817,6 +3821,10 @@ window.SETUP_L10N={
    "serviceCategories": [
     "Catégories de services",
     "L’entreprise tient sa propre liste des catégories sous lesquelles un service est présenté : en ajouter une, la renommer, les ordonner, retirer celle qui ne sert plus. Un service garde sa catégorie, et une catégorie retirée reste sur les services qui la portent."
+   ],
+   "tillCategories": [
+    "Catégories de caisse",
+    "Les puces de la caisse regroupent ses touches selon ces catégories, dans cet ordre. Un groupe ou un article en choisit une ; une catégorie archivée reste là où elle est et n'est plus proposée. Désactivée, la caisse regroupe toujours ses touches selon les catégories de ses articles."
    ]
   },
   "process": {
@@ -5935,6 +5943,10 @@ window.SETUP_L10N={
    "serviceCategories": [
     "Leistungskategorien",
     "Das Unternehmen führt seine eigene Liste der Kategorien, unter denen eine Leistung geführt wird: eine hinzufügen, umbenennen, ordnen, eine nicht mehr gebrauchte stilllegen. Eine Leistung behält ihre Kategorie, und eine stillgelegte bleibt an den Leistungen, die sie tragen."
+   ],
+   "tillCategories": [
+    "Kassenkategorien",
+    "Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel."
    ]
   },
   "process": {
@@ -8053,6 +8065,10 @@ window.SETUP_L10N={
    "serviceCategories": [
     "Categorías de servicios",
     "El negocio lleva su propia lista de las categorías bajo las que se presenta un servicio: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un servicio conserva su categoría, y una retirada se queda en los servicios que la tienen."
+   ],
+   "tillCategories": [
+    "Categorías de caja",
+    "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos."
    ]
   },
   "process": {
@@ -10171,6 +10187,10 @@ window.SETUP_L10N={
    "serviceCategories": [
     "Categorie di servizi",
     "L’attività tiene un proprio elenco delle categorie sotto cui si presenta un servizio: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Un servizio conserva la sua categoria, e una ritirata resta sui servizi che la portano."
+   ],
+   "tillCategories": [
+    "Categorie di cassa",
+    "I chip della cassa raggruppano i tasti secondo queste categorie, in quest'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli."
    ]
   },
   "process": {
