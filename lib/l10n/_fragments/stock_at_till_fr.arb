@@ -1,4 +1,6 @@
 {
+  "featureCounterStockOnKeysTitle": "Stock sur les touches de caisse",
+  "featureCounterStockOnKeysDesc": "La touche de caisse d'un article qui montre son stock dit combien il y en a en stock, sur les emplacements qui tiennent du stock. Un article le montre par son propre réglage ou celui de son groupe. La caisse vend toujours à zéro : la quantité est une information.",
   "itemGroupTillShowsStock": "Afficher le stock à la caisse",
   "tillKeyInStock": "{quantity} en stock"
 }

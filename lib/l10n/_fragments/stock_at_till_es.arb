@@ -1,4 +1,6 @@
 {
+  "featureCounterStockOnKeysTitle": "Existencias en las teclas de caja",
+  "featureCounterStockOnKeysDesc": "La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información.",
   "itemGroupTillShowsStock": "Mostrar las existencias en la caja",
   "tillKeyInStock": "{quantity} en existencias"
 }

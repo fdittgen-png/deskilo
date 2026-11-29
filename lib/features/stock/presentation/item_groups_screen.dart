@@ -11,6 +11,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/item_groups.dart';
@@ -72,7 +73,8 @@ class _GroupList extends ConsumerWidget {
     );
     final units = await pickableUnitsOf(ref, workspaceId, keep: group?.params['inventory_unit'] as String?);
     if (!context.mounted) return;
-    final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units));
+    final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units,
+        stockOnKeys: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys)));
     if (saved) ref.invalidate(itemGroupListProvider(workspaceId));
   }
 

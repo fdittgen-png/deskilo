@@ -37,6 +37,7 @@ import 'package:deskilo/core/demo/data/demo_stock_reorder.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
@@ -1940,6 +1941,22 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     "the owner types the Demo till board's code and the ideaspark board is shown with its fingerprint; the same code with "
     'two symbols swapped is refused by its check, and the QR names the same board',
     (_) => tillBoardJourney(),
+  ),
+  // #4520 — the till keys of the items that show their stock say how many are in stock; the others say nothing more.
+  WorkspaceFeature.counterStockOnKeys: _action(
+    _owner,
+    'the Mugs key at the till says how many mugs are in stock over the places that hold stock, and no other key carries a quantity',
+    (_) async {
+      const ws = demoFirstSpaceId;
+      final config = DemoStockConfigCommands(ws);
+      final ledger = DemoStockLedger(ws, config);
+      final stock = await DemoTillStock(ledger, DemoItemGroups(ws, config, () => DateTime(2026, 11, 28))).stockOnKeys(ws);
+      var mugs = ExactQuantity.zero;
+      for (final row in await ledger.onHand(itemId: 'demo-item-mugs')) {
+        mugs = mugs + row.quantity;
+      }
+      return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+    },
   ),
 };
 

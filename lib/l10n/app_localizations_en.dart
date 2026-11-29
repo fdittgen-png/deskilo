@@ -12459,6 +12459,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Counter receipts';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group\'s. The till still sells at zero: the quantity is information.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.';
 

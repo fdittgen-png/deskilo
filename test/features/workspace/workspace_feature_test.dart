@@ -94,6 +94,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.counterEmbeddedTerminal,
   // #4514 — editing the cash reasons is asked for; the till reads them anyway.
   WorkspaceFeature.counterCashReasons,
+  // #4520 — the stock on the till keys is asked for.
+  WorkspaceFeature.counterStockOnKeys,
   // #4165 — a customer invoice without a member-month is asked for.
   WorkspaceFeature.standaloneInvoicing,
   // #1598 — renaming the gear a member sees is asked for, never
@@ -291,6 +293,7 @@ void main() {
       'counterReceiptPrinter': true,
       'counterEmbeddedTerminal': true,
       'counterCashReasons': true,
+      'counterStockOnKeys': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

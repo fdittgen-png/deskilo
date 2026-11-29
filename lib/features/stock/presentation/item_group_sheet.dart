@@ -35,7 +35,7 @@ import 'stock_quantity_field.dart';
 
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the
 /// person may see and set what an item costs or sells for (manageServices and viewFinances).
-typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units});
+typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool stockOnKeys});
 
 /// Opens the sheet of [group] (null: a new group); true when something was saved or deleted.
 Future<bool> showItemGroupSheet(
@@ -44,7 +44,7 @@ Future<bool> showItemGroupSheet(
   required String workspaceId,
   required ItemGroup? group,
   required List<ItemGroup> groups,
-  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[]),
+  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], stockOnKeys: false),
 }) {
   final l10n = context.l10n;
   final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context));
@@ -332,15 +332,9 @@ class _GroupDraft {
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
       const FormGap(), AppTextField(key: const ValueKey('item-group-till-category'), controller: fields['tillCategory'], fieldKey: 'tillCategory', label: l10n.itemGroupTillCategory, onChanged: (_) => _preview = null),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
-      // #4520 -- how many are in stock, on the item's till key
-      const FormGap(),
-      AppDropdownField<bool?>(
-        key: const ValueKey('item-group-shows-stock'),
-        label: l10n.itemGroupTillShowsStock,
-        value: showsStock,
-        items: [(null, l10n.itemGroupNotSet), (true, l10n.itemGroupYes), (false, l10n.itemGroupNo)],
-        onChanged: (v) => edit(() => showsStock = v),
-      ),
+      // #4520 -- how many are in stock, on the item's till key, where the business asked for it (counterStockOnKeys)
+      if (choices.stockOnKeys) ...[const FormGap(), AppDropdownField<bool?>(key: const ValueKey('item-group-shows-stock'), label: l10n.itemGroupTillShowsStock, value: showsStock,
+        items: [(null, l10n.itemGroupNotSet), (true, l10n.itemGroupYes), (false, l10n.itemGroupNo)], onChanged: (v) => edit(() => showsStock = v))],
       const FormGap(),
       AppDropdownField<String?>(
         key: const ValueKey('item-group-deposit-item'),

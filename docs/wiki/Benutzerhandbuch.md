@@ -3333,7 +3333,7 @@ Ein rückverfolgter Artikel nennt, woraus er entnommen wurde. Verkaufen Sie eine
 
 Um die Charge selbst zu wählen, tippen Sie auf der Zeile auf **Charge wählen**: Die vorrätigen Chargen stehen mit ihrem Datum und dem Rest da, die zuerst ablaufende zuerst. Eine abgelaufene Charge wird gezeigt und kann nicht gewählt werden. **Die zuerst ablaufende (vom Bestand gewählt)** überlässt die Wahl wieder dem Bestand. Ein Artikel ohne Chargenverfolgung sagt, dass es keine Charge zu wählen gibt.
 
-**Bestand auf den Tasten.** Ein Artikel, dessen Kasseneinstellung **Bestand an der Kasse anzeigen** an seiner Artikelgruppe oder am Artikel selbst eingeschaltet ist, zeigt auf seiner Taste, wie viele auf Lager sind, in seiner Lagereinheit (**12 auf Lager**). Die Zahl zählt die Orte des Betriebs, die Bestand führen, weder Verluste noch Ware unterwegs, und wird nach jedem Verkauf neu gelesen. Sie ist nur ein Hinweis: Die Kasse verkauft einen Artikel auch bei 0.
+**Bestand auf den Tasten.** Ein Artikel, dessen Kasseneinstellung **Bestand an der Kasse anzeigen** an seiner Artikelgruppe oder am Artikel selbst eingeschaltet ist, zeigt auf seiner Taste, wie viele auf Lager sind, in seiner Lagereinheit (**12 auf Lager**). Die Zahl zählt die Orte des Betriebs, die Bestand führen, weder Verluste noch Ware unterwegs, und wird nach jedem Verkauf neu gelesen. Sie ist nur ein Hinweis: Die Kasse verkauft einen Artikel auch bei 0. Diese Funktion wird beantragt: Schalten Sie zuerst **Bestand auf den Kassentasten** im Bildschirm **Funktionen** ein.
 
 <!-- anchor: user.money.till-printer -->
 ### Den Beleg drucken und die Kassenlade öffnen

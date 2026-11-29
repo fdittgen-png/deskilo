@@ -20194,6 +20194,18 @@ abstract class AppLocalizations {
   /// **'Counter receipts'**
   String get featureCounterReceiptsTitle;
 
+  /// #4520 stock at the till: featureCounterStockOnKeysDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group\'s. The till still sells at zero: the quantity is information.'**
+  String get featureCounterStockOnKeysDesc;
+
+  /// #4520 stock at the till: featureCounterStockOnKeysTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Stock on the till keys'**
+  String get featureCounterStockOnKeysTitle;
+
   /// #4448 feature description: the till layout editor
   ///
   /// In en, this message translates to:

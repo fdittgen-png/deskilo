@@ -5,20 +5,47 @@
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
-import 'package:deskilo/core/demo/data/demo_till_stock.dart';
+import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/till_keys.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
 
+/// A till that answers the stock of one item.
+class _Port implements TillStockPort {
+  int reads = 0;
+  @override
+  Future<Map<String, String>> stockOnKeys(String workspaceId, {String? tillId}) async {
+    reads++;
+    return {'mugs': '12'};
+  }
+}
+
 void main() {
+  test('the till reads the stock only where the business asked for it (counterStockOnKeys)', () async {
+    for (final (on, want) in [(false, <String, String>{}), (true, {'mugs': '12'})]) {
+      final port = _Port();
+      final c = ProviderContainer(overrides: [
+        tillStockPortProvider.overrideWithValue(port),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.counterTillSessions, if (on) WorkspaceFeature.counterStockOnKeys}),
+      ]);
+      addTearDown(c.dispose);
+      expect(await c.read(tillStockProvider('ws-1').future), want);
+      expect(port.reads, on ? 1 : 0, reason: on ? 'asked for: the till reads it' : 'not asked for: nothing is read');
+    }
+  });
+
   testWidgets(
     'a key of an item that shows its stock says how many are in stock; another key says nothing more',
     (tester) async {

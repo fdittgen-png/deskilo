@@ -12544,6 +12544,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Tickets de caja';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información.';
+
+  @override
+  String get featureCounterStockOnKeysTitle =>
+      'Existencias en las teclas de caja';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.';
 

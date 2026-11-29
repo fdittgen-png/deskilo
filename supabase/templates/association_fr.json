@@ -100,6 +100,7 @@
         "counterOfflineCash": false,
         "counterReceiptPrinter": false,
         "counterReceipts": false,
+        "counterStockOnKeys": false,
         "counterTillLayout": false,
         "counterTillSessions": false,
         "customFields": false,

@@ -8,6 +8,7 @@ import '../domain/counter_till.dart';
 import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
 import '../presentation/till_session.dart';
+import 'bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 
 /// #4366 -- the till's server: readiness, a priced draft and the one command that makes the sale. The app wires the
 /// live one (`tillPortFromApp`); the Demo and the tests replace it.
@@ -26,9 +27,12 @@ final tillStockPortProvider = Provider<TillStockPort?>((ref) => switch (ref.watc
 });
 
 /// #4520 -- the stock of the items that show it at the till, read again after each sale (the till invalidates it).
-/// Empty where the till does not read it; a read that fails is the till's to say, never a quantity of 0.
+/// Empty where the till does not read it, or where the business has not asked for it (counterStockOnKeys); a read that fails is
+/// the till's to say, never a quantity of 0.
 final tillStockProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
-  (ref, workspaceId) async => await ref.watch(tillStockPortProvider)?.stockOnKeys(workspaceId) ?? const {},
+  (ref, workspaceId) async => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys)
+      ? await ref.watch(tillStockPortProvider)?.stockOnKeys(workspaceId) ?? const {}
+      : const {},
   retry: (_, _) => null,
 );
 

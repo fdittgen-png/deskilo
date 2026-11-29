@@ -746,6 +746,10 @@ window.SETUP_REGISTRY={
   [
    "supplierContacts",
    false
+  ],
+  [
+   "counterStockOnKeys",
+   false
   ]
  ],
  "requires": {
@@ -879,7 +883,8 @@ window.SETUP_REGISTRY={
   "counterReceiptPrinter": "counterTillSessions",
   "counterEmbeddedTerminal": "counterTillSessions",
   "counterCashReasons": "counterTillSessions",
-  "supplierContacts": "supplyExpenses"
+  "supplierContacts": "supplyExpenses",
+  "counterStockOnKeys": "counterTillSessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1608,7 +1613,8 @@ window.SETUP_PROCESSES=[
      "counterTillLayout",
      "counterReceiptPrinter",
      "counterEmbeddedTerminal",
-     "counterCashReasons"
+     "counterCashReasons",
+     "counterStockOnKeys"
     ]
    }
   ]
@@ -2158,7 +2164,8 @@ window.SETUP_LEVELS={
       "counterTillLayout",
       "counterReceiptPrinter",
       "counterEmbeddedTerminal",
-      "counterCashReasons"
+      "counterCashReasons",
+      "counterStockOnKeys"
      ],
      "needs": {
       "money": "invoices"

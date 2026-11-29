@@ -10173,6 +10173,8 @@ const Set<String> uiLabelKeys = {
   'featureCounterReceiptPrinterTitle',
   'featureCounterReceiptsDesc',
   'featureCounterReceiptsTitle',
+  'featureCounterStockOnKeysDesc',
+  'featureCounterStockOnKeysTitle',
   'featureCounterTillLayoutDesc',
   'featureCounterTillLayoutTitle',
   'featureCounterTillSessionsDesc',

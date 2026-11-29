@@ -97,7 +97,8 @@ void main() {
     // #4368 — counterReceiptPrinter: the receipt printer is asked for.
     // #4466 — counterEmbeddedTerminal: till boards are asked for.
     // #4514 — counterCashReasons: editing the cash reasons is asked for.
-    expect(onCount, featureManifest.length - 81);
+    // #4520 — counterStockOnKeys: the stock on the till keys is asked for.
+    expect(onCount, featureManifest.length - 82);
   });
 
   testWidgets(
