@@ -240,4 +240,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1010,
   ),
+  // #4537 — a count's difference takes a coded reason of the business beside its words: the reasons serving a stock count
+  // difference, kept with the cash reasons. Asked for, under the counts. Off: a count takes its words as before.
+  WorkspaceFeature.stockCountReasons: FeatureManifestEntry(
+    feature: WorkspaceFeature.stockCountReasons,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.stockCounts,
+    defaultOn: false,
+    since: 1022,
+  ),
 };

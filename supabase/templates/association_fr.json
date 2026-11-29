@@ -214,6 +214,7 @@
         "spaceInquiries": true,
         "spaceQrCodes": true,
         "standaloneInvoicing": false,
+        "stockCountReasons": false,
         "stockCounts": false,
         "stockCycleCounts": false,
         "stockExpiryReport": false,

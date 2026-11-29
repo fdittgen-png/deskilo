@@ -13487,6 +13487,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureStandaloneInvoicingTitle => 'Facturas independientes';
 
   @override
+  String get featureStockCountReasonsDesc =>
+      'Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Motivos de recuento de stock';
+
+  @override
   String get featureStockCountsDesc =>
       'Cuente un artículo en un lugar. El recuento espera a alguien que pueda aprobar ajustes y solo se aplica si el stock no se ha movido desde entonces. Desactivado: no se registra ningún recuento; el registro no cambia.';
 
@@ -37735,6 +37742,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockCountsReason => 'Motivo (opcional)';
 
   @override
+  String get stockCountsReasonCode => 'Motivo';
+
+  @override
   String get stockCountsReject => 'Rechazar';
 
   @override
@@ -42696,10 +42706,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillCashReasonCountingError => 'Error de recuento';
 
   @override
+  String get tillCashReasonDamaged => 'Dañado';
+
+  @override
   String get tillCashReasonExpense => 'Gasto';
 
   @override
+  String get tillCashReasonGoodwill => 'Gesto comercial';
+
+  @override
   String get tillCashReasonOther => 'Otro';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Precio cambiado';
+
+  @override
+  String get tillCashReasonStockCountDifference =>
+      'Diferencia de recuento de stock';
 
   @override
   String get tillCashShort => 'El efectivo entregado es inferior al total.';

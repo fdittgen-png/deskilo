@@ -184,6 +184,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.stockCounts,
       // #4295 — scheduled cycle counts.
       WorkspaceFeature.stockCycleCounts,
+      // #4537 — a count's difference with a coded reason.
+      WorkspaceFeature.stockCountReasons,
       // #4294 — reorder points, low-stock alerts and the replenishment list.
       WorkspaceFeature.stockReorder,
     ]),

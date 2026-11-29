@@ -1,0 +1,9 @@
+{
+  "featureStockCountReasonsTitle": "Motifs de comptage de stock",
+  "featureStockCountReasonsDesc": "Un comptage de stock qui diffère du stock nomme un des motifs de l'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d'espèces. Désactivé, un comptage prend ses mots comme avant.",
+  "tillCashReasonGoodwill": "Geste commercial",
+  "tillCashReasonDamaged": "Abîmé",
+  "tillCashReasonPriceOverride": "Prix modifié",
+  "tillCashReasonStockCountDifference": "Écart de comptage de stock",
+  "stockCountsReasonCode": "Motif"
+}

@@ -17721,6 +17721,14 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.",
+  "@featureStockCountReasonsDesc": {
+    "description": "#4537 the stock count reasons feature: what it does"
+  },
+  "featureStockCountReasonsTitle": "Stock count reasons",
+  "@featureStockCountReasonsTitle": {
+    "description": "#4537 the stock count reasons feature: its title"
+  },
   "featureStockCountsDesc": "Count an item at a place. The count waits for someone who may approve adjustments, and it is applied only if the stock has not moved since it was counted. Off: no count is recorded; the ledger is unaffected.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -48666,6 +48674,10 @@
   "@stockCountsReason": {
     "description": "#4172 stock returns and counts screens"
   },
+  "stockCountsReasonCode": "Reason",
+  "@stockCountsReasonCode": {
+    "description": "#4537 the field of a stock count: the business's coded reason of its difference"
+  },
   "stockCountsReject": "Reject",
   "@stockCountsReject": {
     "description": "#4172 stock returns and counts screens"
@@ -55131,13 +55143,29 @@
   "@tillCashReasonCountingError": {
     "description": "#4514 the built-in reason of a count difference: a counting error"
   },
+  "tillCashReasonDamaged": "Damaged",
+  "@tillCashReasonDamaged": {
+    "description": "#4537 a built-in reason of a changed price: the goods are damaged"
+  },
   "tillCashReasonExpense": "Expense",
   "@tillCashReasonExpense": {
     "description": "#4514 the built-in reason: a small expense paid from the drawer"
   },
+  "tillCashReasonGoodwill": "Goodwill",
+  "@tillCashReasonGoodwill": {
+    "description": "#4537 a built-in reason of a changed price: a gesture to the customer"
+  },
   "tillCashReasonOther": "Other",
   "@tillCashReasonOther": {
     "description": "#4514 the built-in reason: other"
+  },
+  "tillCashReasonPriceOverride": "Changed price",
+  "@tillCashReasonPriceOverride": {
+    "description": "#4537 a use of a reason: a changed price at the till"
+  },
+  "tillCashReasonStockCountDifference": "Stock count difference",
+  "@tillCashReasonStockCountDifference": {
+    "description": "#4537 a use of a reason: a stock count that differs from the stock"
   },
   "tillCashShort": "The cash given is less than the total.",
   "@tillCashShort": {

@@ -8135,6 +8135,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher.",
+  "featureStockCountReasonsTitle": "Gründe für Bestandszählungen",
   "featureStockCountsDesc": "Zählen Sie einen Artikel an einem Ort. Die Zählung wartet auf jemanden, der Anpassungen genehmigen darf, und wird nur angewendet, wenn sich der Bestand seit der Zählung nicht bewegt hat. Aus: keine Zählung wird erfasst; das Buch bleibt unberührt.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -22020,6 +22022,7 @@
   "stockCountsOpen": "Zählen",
   "stockCountsPlace": "Ort",
   "stockCountsReason": "Grund (optional)",
+  "stockCountsReasonCode": "Grund",
   "stockCountsReject": "Ablehnen",
   "stockCountsStale": "Der Bestand hat sich seit dieser Zählung bewegt: zählen Sie erneut.",
   "stockCountsStateApplied": "Angewendet",
@@ -25090,8 +25093,12 @@
   "tillCashReasonChange": "Wechselgeld",
   "tillCashReasonCountDifference": "Zähldifferenz",
   "tillCashReasonCountingError": "Zählfehler",
+  "tillCashReasonDamaged": "Beschädigt",
   "tillCashReasonExpense": "Ausgabe",
+  "tillCashReasonGoodwill": "Kulanz",
   "tillCashReasonOther": "Sonstiges",
+  "tillCashReasonPriceOverride": "Geänderter Preis",
+  "tillCashReasonStockCountDifference": "Abweichung bei der Bestandszählung",
   "tillCashShort": "Der gegebene Betrag ist kleiner als die Summe.",
   "tillCategoryAll": "Alle",
   "@tillCategoryAll": {

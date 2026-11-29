@@ -13547,6 +13547,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureStandaloneInvoicingTitle => 'Factures ponctuelles';
 
   @override
+  String get featureStockCountReasonsDesc =>
+      'Un comptage de stock qui diffère du stock nomme un des motifs de l\'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d\'espèces. Désactivé, un comptage prend ses mots comme avant.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Motifs de comptage de stock';
+
+  @override
   String get featureStockCountsDesc =>
       'Comptez un article à un endroit. Le comptage attend quelqu’un qui peut approuver les ajustements, et il n’est appliqué que si le stock n’a pas bougé depuis. Désactivé : aucun comptage n’est enregistré ; le registre n’est pas touché.';
 
@@ -37891,6 +37898,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockCountsReason => 'Motif (facultatif)';
 
   @override
+  String get stockCountsReasonCode => 'Motif';
+
+  @override
   String get stockCountsReject => 'Rejeter';
 
   @override
@@ -42874,10 +42884,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillCashReasonCountingError => 'Erreur de comptage';
 
   @override
+  String get tillCashReasonDamaged => 'Abîmé';
+
+  @override
   String get tillCashReasonExpense => 'Dépense';
 
   @override
+  String get tillCashReasonGoodwill => 'Geste commercial';
+
+  @override
   String get tillCashReasonOther => 'Autre';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Prix modifié';
+
+  @override
+  String get tillCashReasonStockCountDifference => 'Écart de comptage de stock';
 
   @override
   String get tillCashShort => 'Les espèces remises sont inférieures au total.';

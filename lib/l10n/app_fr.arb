@@ -8135,6 +8135,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Un comptage de stock qui diffère du stock nomme un des motifs de l'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d'espèces. Désactivé, un comptage prend ses mots comme avant.",
+  "featureStockCountReasonsTitle": "Motifs de comptage de stock",
   "featureStockCountsDesc": "Comptez un article à un endroit. Le comptage attend quelqu’un qui peut approuver les ajustements, et il n’est appliqué que si le stock n’a pas bougé depuis. Désactivé : aucun comptage n’est enregistré ; le registre n’est pas touché.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -22020,6 +22022,7 @@
   "stockCountsOpen": "Compter",
   "stockCountsPlace": "Lieu",
   "stockCountsReason": "Motif (facultatif)",
+  "stockCountsReasonCode": "Motif",
   "stockCountsReject": "Rejeter",
   "stockCountsStale": "Le stock a bougé depuis ce comptage : comptez à nouveau.",
   "stockCountsStateApplied": "Appliqué",
@@ -25090,8 +25093,12 @@
   "tillCashReasonChange": "Monnaie",
   "tillCashReasonCountDifference": "Écart de comptage",
   "tillCashReasonCountingError": "Erreur de comptage",
+  "tillCashReasonDamaged": "Abîmé",
   "tillCashReasonExpense": "Dépense",
+  "tillCashReasonGoodwill": "Geste commercial",
   "tillCashReasonOther": "Autre",
+  "tillCashReasonPriceOverride": "Prix modifié",
+  "tillCashReasonStockCountDifference": "Écart de comptage de stock",
   "tillCashShort": "Les espèces remises sont inférieures au total.",
   "tillCategoryAll": "Tous",
   "@tillCategoryAll": {

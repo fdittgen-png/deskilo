@@ -8135,6 +8135,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes.",
+  "featureStockCountReasonsTitle": "Motivos de recuento de stock",
   "featureStockCountsDesc": "Cuente un artículo en un lugar. El recuento espera a alguien que pueda aprobar ajustes y solo se aplica si el stock no se ha movido desde entonces. Desactivado: no se registra ningún recuento; el registro no cambia.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -22020,6 +22022,7 @@
   "stockCountsOpen": "Contar",
   "stockCountsPlace": "Lugar",
   "stockCountsReason": "Motivo (opcional)",
+  "stockCountsReasonCode": "Motivo",
   "stockCountsReject": "Rechazar",
   "stockCountsStale": "El stock se movió desde este recuento: cuente de nuevo.",
   "stockCountsStateApplied": "Aplicado",
@@ -25090,8 +25093,12 @@
   "tillCashReasonChange": "Cambio",
   "tillCashReasonCountDifference": "Diferencia de recuento",
   "tillCashReasonCountingError": "Error de recuento",
+  "tillCashReasonDamaged": "Dañado",
   "tillCashReasonExpense": "Gasto",
+  "tillCashReasonGoodwill": "Gesto comercial",
   "tillCashReasonOther": "Otro",
+  "tillCashReasonPriceOverride": "Precio cambiado",
+  "tillCashReasonStockCountDifference": "Diferencia de recuento de stock",
   "tillCashShort": "El efectivo entregado es inferior al total.",
   "tillCategoryAll": "Todos",
   "@tillCategoryAll": {

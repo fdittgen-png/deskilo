@@ -8135,6 +8135,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell'attività accanto alle sue parole, dall'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima.",
+  "featureStockCountReasonsTitle": "Motivi dei conteggi di magazzino",
   "featureStockCountsDesc": "Conti un articolo in un luogo. Il conteggio attende qualcuno che possa approvare le rettifiche e viene applicato solo se la giacenza non si è mossa da allora. Disattivato: nessun conteggio viene registrato; il registro non cambia.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -22020,6 +22022,7 @@
   "stockCountsOpen": "Conta",
   "stockCountsPlace": "Luogo",
   "stockCountsReason": "Motivo (facoltativo)",
+  "stockCountsReasonCode": "Motivo",
   "stockCountsReject": "Rifiuta",
   "stockCountsStale": "La giacenza si è mossa da questo conteggio: conti di nuovo.",
   "stockCountsStateApplied": "Applicato",
@@ -25090,8 +25093,12 @@
   "tillCashReasonChange": "Resto",
   "tillCashReasonCountDifference": "Differenza di conteggio",
   "tillCashReasonCountingError": "Errore di conteggio",
+  "tillCashReasonDamaged": "Danneggiato",
   "tillCashReasonExpense": "Spesa",
+  "tillCashReasonGoodwill": "Gesto commerciale",
   "tillCashReasonOther": "Altro",
+  "tillCashReasonPriceOverride": "Prezzo modificato",
+  "tillCashReasonStockCountDifference": "Differenza del conteggio di magazzino",
   "tillCashShort": "I contanti dati sono inferiori al totale.",
   "tillCategoryAll": "Tutti",
   "@tillCategoryAll": {

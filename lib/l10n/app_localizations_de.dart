@@ -13515,6 +13515,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureStandaloneInvoicingTitle => 'Einzelrechnungen';
 
   @override
+  String get featureStockCountReasonsDesc =>
+      'Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Gründe für Bestandszählungen';
+
+  @override
   String get featureStockCountsDesc =>
       'Zählen Sie einen Artikel an einem Ort. Die Zählung wartet auf jemanden, der Anpassungen genehmigen darf, und wird nur angewendet, wenn sich der Bestand seit der Zählung nicht bewegt hat. Aus: keine Zählung wird erfasst; das Buch bleibt unberührt.';
 
@@ -37827,6 +37834,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockCountsReason => 'Grund (optional)';
 
   @override
+  String get stockCountsReasonCode => 'Grund';
+
+  @override
   String get stockCountsReject => 'Ablehnen';
 
   @override
@@ -42827,10 +42837,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillCashReasonCountingError => 'Zählfehler';
 
   @override
+  String get tillCashReasonDamaged => 'Beschädigt';
+
+  @override
   String get tillCashReasonExpense => 'Ausgabe';
 
   @override
+  String get tillCashReasonGoodwill => 'Kulanz';
+
+  @override
   String get tillCashReasonOther => 'Sonstiges';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Geänderter Preis';
+
+  @override
+  String get tillCashReasonStockCountDifference =>
+      'Abweichung bei der Bestandszählung';
 
   @override
   String get tillCashShort => 'Der gegebene Betrag ist kleiner als die Summe.';

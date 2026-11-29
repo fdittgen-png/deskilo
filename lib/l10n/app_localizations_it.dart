@@ -13493,6 +13493,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureStandaloneInvoicingTitle => 'Fatture singole';
 
   @override
+  String get featureStockCountReasonsDesc =>
+      'Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell\'attività accanto alle sue parole, dall\'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima.';
+
+  @override
+  String get featureStockCountReasonsTitle =>
+      'Motivi dei conteggi di magazzino';
+
+  @override
   String get featureStockCountsDesc =>
       'Conti un articolo in un luogo. Il conteggio attende qualcuno che possa approvare le rettifiche e viene applicato solo se la giacenza non si è mossa da allora. Disattivato: nessun conteggio viene registrato; il registro non cambia.';
 
@@ -37768,6 +37776,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockCountsReason => 'Motivo (facoltativo)';
 
   @override
+  String get stockCountsReasonCode => 'Motivo';
+
+  @override
   String get stockCountsReject => 'Rifiuta';
 
   @override
@@ -42746,10 +42757,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillCashReasonCountingError => 'Errore di conteggio';
 
   @override
+  String get tillCashReasonDamaged => 'Danneggiato';
+
+  @override
   String get tillCashReasonExpense => 'Spesa';
 
   @override
+  String get tillCashReasonGoodwill => 'Gesto commerciale';
+
+  @override
   String get tillCashReasonOther => 'Altro';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Prezzo modificato';
+
+  @override
+  String get tillCashReasonStockCountDifference =>
+      'Differenza del conteggio di magazzino';
 
   @override
   String get tillCashShort => 'I contanti dati sono inferiori al totale.';

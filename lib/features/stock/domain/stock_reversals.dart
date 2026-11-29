@@ -153,6 +153,8 @@ typedef StockCountDraft = ({
   String? variantId,
   String? lotId,
   String reason,
+  // #4537 -- the business's coded reason of the difference, beside the words; null when none was picked
+  String? reasonCode,
 });
 
 abstract interface class StockReversals {

@@ -13392,6 +13392,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureStandaloneInvoicingTitle => 'Standalone invoices';
 
   @override
+  String get featureStockCountReasonsDesc =>
+      'A stock count that differs from the stock names one of the business\'s reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Stock count reasons';
+
+  @override
   String get featureStockCountsDesc =>
       'Count an item at a place. The count waits for someone who may approve adjustments, and it is applied only if the stock has not moved since it was counted. Off: no count is recorded; the ledger is unaffected.';
 
@@ -37421,6 +37428,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockCountsReason => 'Reason (optional)';
 
   @override
+  String get stockCountsReasonCode => 'Reason';
+
+  @override
   String get stockCountsReject => 'Reject';
 
   @override
@@ -42342,10 +42352,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillCashReasonCountingError => 'Counting error';
 
   @override
+  String get tillCashReasonDamaged => 'Damaged';
+
+  @override
   String get tillCashReasonExpense => 'Expense';
 
   @override
+  String get tillCashReasonGoodwill => 'Goodwill';
+
+  @override
   String get tillCashReasonOther => 'Other';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Changed price';
+
+  @override
+  String get tillCashReasonStockCountDifference => 'Stock count difference';
 
   @override
   String get tillCashShort => 'The cash given is less than the total.';

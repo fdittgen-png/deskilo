@@ -100,6 +100,7 @@ StockCountDraft _draft(String observed, String request) => (
   variantId: null,
   lotId: null,
   reason: '',
+  reasonCode: null,
 );
 
 void main() {

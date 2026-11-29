@@ -21772,6 +21772,18 @@ abstract class AppLocalizations {
   /// **'Standalone invoices'**
   String get featureStandaloneInvoicingTitle;
 
+  /// #4537 the stock count reasons feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'A stock count that differs from the stock names one of the business\'s reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.'**
+  String get featureStockCountReasonsDesc;
+
+  /// #4537 the stock count reasons feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count reasons'**
+  String get featureStockCountReasonsTitle;
+
   /// #4172 feature description
   ///
   /// In en, this message translates to:
@@ -59877,6 +59889,12 @@ abstract class AppLocalizations {
   /// **'Reason (optional)'**
   String get stockCountsReason;
 
+  /// #4537 the field of a stock count: the business's coded reason of its difference
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get stockCountsReasonCode;
+
   /// #4172 stock returns and counts screens
   ///
   /// In en, this message translates to:
@@ -68156,17 +68174,41 @@ abstract class AppLocalizations {
   /// **'Counting error'**
   String get tillCashReasonCountingError;
 
+  /// #4537 a built-in reason of a changed price: the goods are damaged
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get tillCashReasonDamaged;
+
   /// #4514 the built-in reason: a small expense paid from the drawer
   ///
   /// In en, this message translates to:
   /// **'Expense'**
   String get tillCashReasonExpense;
 
+  /// #4537 a built-in reason of a changed price: a gesture to the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Goodwill'**
+  String get tillCashReasonGoodwill;
+
   /// #4514 the built-in reason: other
   ///
   /// In en, this message translates to:
   /// **'Other'**
   String get tillCashReasonOther;
+
+  /// #4537 a use of a reason: a changed price at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Changed price'**
+  String get tillCashReasonPriceOverride;
+
+  /// #4537 a use of a reason: a stock count that differs from the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count difference'**
+  String get tillCashReasonStockCountDifference;
 
   /// #4366 the till
   ///

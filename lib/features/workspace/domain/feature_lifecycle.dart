@@ -248,6 +248,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.stockReorder: _ownerBeta,
   WorkspaceFeature.stockReturns: _ownerBeta,
   WorkspaceFeature.stockCounts: _ownerBeta,
+  WorkspaceFeature.stockCountReasons: _ownerBeta,
   WorkspaceFeature.stockCycleCounts: _ownerBeta,
   WorkspaceFeature.stockItemGroups: _ownerBeta,
   WorkspaceFeature.stockTags: _ownerBeta,

@@ -218,8 +218,8 @@ class _LaidOutState extends State<_LaidOut> {
       final percent = await showTillDiscountDialog(context, line, typed: typed);
       if (percent != null) await widget.session.setPricing(index, discount: percent);
     } else {
-      final set = await showTillPriceDialog(context, line, typed: typed);
-      if (set != null) await widget.session.setPricing(index, price: set.price, reason: set.reason);
+      final set = await showTillPriceDialog(context, line, typed: typed, workspaceId: widget.session.workspaceId);
+      if (set != null) await widget.session.setPricing(index, price: set.price, reason: set.reason, reasonCode: set.code);
     }
   }
 
