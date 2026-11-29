@@ -8,7 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 /// The format the DATEV settings belong to (`accounting_format.dart`).
 const datevProfileFormat = 'datev';
 
-/// The settings a DATEV profile keeps (the server checks each, 1024).
+/// The settings a DATEV profile keeps (the server checks each, 1027).
 class DatevProfileSettings {
   const DatevProfileSettings({
     this.consultantNumber = '',

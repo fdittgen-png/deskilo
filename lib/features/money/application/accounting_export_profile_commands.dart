@@ -31,7 +31,7 @@ enum AccountingExportProfileProblem {
   failed,
 }
 
-// the reasons the server names in the detail of its refusal (DKX05, 1024)
+// the reasons the server names in the detail of its refusal (DKX05, 1027)
 const _reasons = {
   'consultant_number': AccountingExportProfileProblem.consultantNumber,
   'client_number': AccountingExportProfileProblem.clientNumber,

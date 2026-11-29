@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4532 (1024): an accounting export starts from the profile its issuer keeps. The owner keeps a DATEV profile per issuer site with the
+-- #4532 (1027): an accounting export starts from the profile its issuer keeps. The owner keeps a DATEV profile per issuer site with the
 -- right and the feature, a plain member cannot; the numbers are validated (consultant 1-7 digits, client 1-5, account length 4-8); one
 -- active profile per issuer, target and format; an issuer's site must be the business's; a profile is never deleted and never changes
 -- its issuer or format; an export is logged with the profile it started from, and one that names another business's profile is refused
