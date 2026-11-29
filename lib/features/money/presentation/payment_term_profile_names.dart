@@ -28,7 +28,7 @@ String paymentTermProfileSummary(
   if (pct == null || days == null) return due;
   return l10n.labelWithValue(
     due,
-    l10n.paymentTermProfileDiscount(format.numbers().format(pct), days),
+    l10n.paymentTermProfileDiscount(format.ratePercent(pct), days),
   );
 }
 

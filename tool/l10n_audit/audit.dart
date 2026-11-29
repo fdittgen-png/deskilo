@@ -125,6 +125,11 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
     allowed: 2,
     reason: 'demo records: the values of the Demo shop\'s Colour dimension',
   ),
+  // #4522 -- the Demo business's own names for its payment-term profiles: master data a business names itself.
+  'lib/features/money/data/in_memory_payment_term_profile_repository.dart': (
+    allowed: 2,
+    reason: 'the Demo business\'s own names for its payment-term profiles, master data and not interface text',
+  ),
   // #2313 — the demo session's own records: invented data stored as a
   // space would store it (a cleaning contract, its VAT rates, calendar
   // rows), never interface text; a real space's records are not

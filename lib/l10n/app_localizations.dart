@@ -41708,10 +41708,10 @@ abstract class AppLocalizations {
   /// **'The default profile is not retired: make another one the default first.'**
   String get paymentTermProfileDefaultRetired;
 
-  /// #4522 payment-term profiles: paymentTermProfileDiscount
+  /// #4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, one{{percent} % off when paid within {days} day} other{{percent} % off when paid within {days} days}}'**
+  /// **'{days, plural, one{{percent} off when paid within {days} day} other{{percent} off when paid within {days} days}}'**
   String paymentTermProfileDiscount(String percent, int days);
 
   /// #4522 payment-term profiles: paymentTermProfileDiscountDays

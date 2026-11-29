@@ -2910,7 +2910,7 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 
 **Public:** Administrateur·rice · Propriétaire
 
-Un profil de paiement dit quand une facture ou une facture fournisseur est due : les jours après sa date, puis jusqu’à la fin de ce mois ou non. Il porte aussi un escompte (un pourcentage et ses jours), la pénalité de retard en taux annuel et l’indemnité de recouvrement. Un profil est celui de l’entreprise par défaut ; un membre ou un fournisseur peut avoir le sien (#4522).
+Un profil de paiement dit quand une facture ou une facture fournisseur est due : les jours après sa date, puis jusqu’à la fin de ce mois ou non. Il porte aussi un escompte (un pourcentage et ses jours), la pénalité de retard en taux annuel et l’indemnité de recouvrement. Un profil est celui de l’entreprise par défaut ; un membre ou un fournisseur peut avoir le sien.
 
 **Étapes**
 

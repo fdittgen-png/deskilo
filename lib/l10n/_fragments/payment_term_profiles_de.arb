@@ -93,9 +93,9 @@
       }
     }
   },
-  "paymentTermProfileDiscount": "{days, plural, one{{percent} % Skonto bei Zahlung innerhalb von {days} Tag} other{{percent} % Skonto bei Zahlung innerhalb von {days} Tagen}}",
+  "paymentTermProfileDiscount": "{days, plural, one{{percent} Skonto bei Zahlung innerhalb von {days} Tag} other{{percent} Skonto bei Zahlung innerhalb von {days} Tagen}}",
   "@paymentTermProfileDiscount": {
-    "description": "#4522 payment-term profiles: paymentTermProfileDiscount",
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)",
     "placeholders": {
       "percent": {
         "type": "String"

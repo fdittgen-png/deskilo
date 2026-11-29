@@ -117,7 +117,7 @@ on conflict (workspace_id, code) do nothing;
 create or replace function public.payment_term_due_on(p_day date, p_days int, p_end_of_month boolean)
 returns date language sql immutable set search_path = '' as $fn$
   select case when p_end_of_month
-              then (date_trunc('month', p_day + p_days) + interval '1 month' - interval '1 day')::date
+              then (date_trunc('month', p_day + p_days) + make_interval(months => 1))::date - 1
               else p_day + p_days end;
 $fn$;
 revoke execute on function public.payment_term_due_on(date, int, boolean) from public, anon;
@@ -291,17 +291,14 @@ declare
   v_before jsonb;
   v_id uuid;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'member not found'; end if;
+  if v_member.id is null then
+    raise exception 'member_unknown' using errcode = 'DKX03', detail = 'member_unknown';
+  end if;
+  -- who asks: an active member with paymentTermsEdit, where the profiles are on (DKN01 otherwise)
+  perform public.command_actor(v_member.workspace_id, 'paymentTermsEdit', 'paymentTermProfiles',
+    'payment conditions are changed by an authorised admin', 'the payment-term profiles are off');
   select * into v_actor from public.members where workspace_id = v_member.workspace_id and user_id = auth.uid() and status = 'active';
-  if v_actor.id is null then raise exception 'not an active member'; end if;
-  if not public.has_permission(v_member.workspace_id, 'paymentTermsEdit') then
-    raise exception 'payment conditions are changed by an authorised admin';
-  end if;
-  if not public.feature_effective(v_member.workspace_id, 'paymentTermProfiles') then
-    raise exception 'the payment-term profiles are off' using errcode = 'DKX03', detail = 'feature_off';
-  end if;
   if p_profile_id is not null then
     v_after := public.payment_term_profile(v_member.workspace_id, p_profile_id);
     if v_after is null or (v_after ->> 'retired')::boolean then
@@ -324,7 +321,7 @@ $fn$;
 revoke execute on function public.request_payment_term_profile_change(uuid, uuid, text) from public, anon;
 grant execute on function public.request_payment_term_profile_change(uuid, uuid, text) to authenticated;
 
--- restates the live definition (0154): a confirmed change of the profile part writes the member's profile; of the clause part, the
+-- restates 0154 (the live definition): a confirmed change of the profile part writes the member's profile; of the clause part, the
 -- clause texts as before
 create or replace function public.apply_payment_terms_decision()
 returns trigger language plpgsql security definer set search_path = public as $fn$
@@ -346,9 +343,10 @@ begin
   return new;
 end;
 $fn$;
+revoke execute on function public.apply_payment_terms_decision() from public, anon, authenticated;
 
 -- ── the invoice falls due after its profile ────────────────────────────────────────────────────────────
--- restates the live definition (0820): after the standalone invoice's confirmed date, the member's profile, else the business's
+-- restates 0820 (the live definition): after the standalone invoice's confirmed date, the member's profile, else the business's
 -- default, gives the days where the feature is on; else the dunning days as before
 create or replace function public.invoice_maturity_freeze()
 returns trigger language plpgsql security definer set search_path = public as $fn$

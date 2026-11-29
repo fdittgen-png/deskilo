@@ -26314,8 +26314,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Sconto del $percent % se pagata entro $days giorni',
-      one: 'Sconto del $percent % se pagata entro $days giorno',
+      other: 'Sconto del $percent se pagata entro $days giorni',
+      one: 'Sconto del $percent se pagata entro $days giorno',
     );
     return '$_temp0';
   }

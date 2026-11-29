@@ -4,6 +4,7 @@
 // one, makes one the default and retires one that is no longer used (it stays on whoever names it, and can be brought back). The
 // default is never retired; nothing is deleted.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -106,7 +107,9 @@ class PaymentTermProfilesScreen extends ConsumerWidget {
   }
 }
 
-// the fields of the sheet
+// the fields of the sheet, and what each number field takes as it is typed
+final _digits = [FilteringTextInputFormatter.digitsOnly];
+final _decimals = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
 const _name = 'profileName';
 const _days = 'profileDays';
 const _pct = 'profileDiscountPercent';
@@ -133,6 +136,7 @@ abstract final class _Editor {
   static PaymentTermProfileDraft _draft(
     AppFormat format,
     FormControllers fields, {
+    required String currency,
     required bool endOfMonth,
     required bool isDefault,
   }) {
@@ -148,10 +152,61 @@ abstract final class _Editor {
       latePenaltyRate: n(_rate)?.toDouble(),
       recoveryIndemnityMinor: fields.text(_indemnity).trim().isEmpty
           ? null
-          : format.parseMinor(fields.text(_indemnity)) ?? -1,
+          : format
+                    .readAmount(
+                      fields.text(_indemnity),
+                      currency: currency,
+                      allowNegative: false,
+                    )
+                    .minor ??
+                -1,
       isDefault: isDefault,
     );
   }
+
+  /// The values a profile keeps beside its days: the discount and its days, the late penalty and the recovery indemnity.
+  static List<Widget> _numbers(
+    AppLocalizations l10n,
+    FormControllers fields,
+    String currency,
+  ) => [
+    const FormGap(),
+    AppTextField(
+      key: const ValueKey('payment-term-profile-discount'),
+      controller: fields[_pct],
+      fieldKey: _pct,
+      label: l10n.paymentTermProfileDiscountPercent,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: _decimals,
+    ),
+    const FormGap(),
+    AppTextField(
+      key: const ValueKey('payment-term-profile-discount-days'),
+      controller: fields[_pctDays],
+      fieldKey: _pctDays,
+      label: l10n.paymentTermProfileDiscountDays,
+      keyboardType: TextInputType.number,
+      inputFormatters: _digits,
+    ),
+    const FormGap(),
+    AppTextField(
+      key: const ValueKey('payment-term-profile-penalty'),
+      controller: fields[_rate],
+      fieldKey: _rate,
+      label: l10n.paymentTermProfileLatePenalty,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: _decimals,
+    ),
+    const FormGap(),
+    AppAmountField(
+      key: const ValueKey('payment-term-profile-recovery'),
+      controller: fields[_indemnity],
+      fieldKey: _indemnity,
+      label: l10n.paymentTermsFieldRecovery,
+      currency: currency,
+      allowNegative: false,
+    ),
+  ];
 
   static Future<void> open(
     BuildContext context,
@@ -173,7 +228,11 @@ abstract final class _Editor {
       _rate: number(profile?.latePenaltyRate),
       _indemnity: indemnity == null
           ? ''
-          : format.moneyIn(currency).formatMinor(indemnity),
+          : amountInputText(
+              indemnity,
+              currency: currency,
+              locale: format.locale,
+            ),
     });
     var endOfMonth = profile?.endOfMonth ?? false;
     var isDefault = profile?.isDefault ?? false;
@@ -192,6 +251,7 @@ abstract final class _Editor {
             _draft(
               format,
               fields,
+              currency: currency,
               endOfMonth: endOfMonth,
               isDefault: isDefault,
             ),
@@ -215,6 +275,7 @@ abstract final class _Editor {
             draft: _draft(
               format,
               fields,
+              currency: currency,
               endOfMonth: endOfMonth,
               isDefault: isDefault,
             ),
@@ -239,6 +300,7 @@ abstract final class _Editor {
             label: l10n.paymentTermProfileDueDays,
             helper: l10n.paymentTermProfileDueDaysHint,
             keyboardType: TextInputType.number,
+            inputFormatters: _digits,
           ),
           AppSwitchRow(
             key: const ValueKey('payment-term-profile-end-of-month'),
@@ -249,38 +311,7 @@ abstract final class _Editor {
               refresh();
             },
           ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('payment-term-profile-discount'),
-            controller: fields[_pct],
-            fieldKey: _pct,
-            label: l10n.paymentTermProfileDiscountPercent,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('payment-term-profile-discount-days'),
-            controller: fields[_pctDays],
-            fieldKey: _pctDays,
-            label: l10n.paymentTermProfileDiscountDays,
-            keyboardType: TextInputType.number,
-          ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('payment-term-profile-penalty'),
-            controller: fields[_rate],
-            fieldKey: _rate,
-            label: l10n.paymentTermProfileLatePenalty,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('payment-term-profile-recovery'),
-            controller: fields[_indemnity],
-            fieldKey: _indemnity,
-            label: l10n.paymentTermsFieldRecovery,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          ),
+          ..._numbers(l10n, fields, currency),
           AppSwitchRow(
             key: const ValueKey('payment-term-profile-default'),
             title: l10n.paymentTermProfileIsDefault,

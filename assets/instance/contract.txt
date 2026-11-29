@@ -3236,7 +3236,7 @@ routine public.apply_expense_schedule_decision() -> trigger | function | definer
 routine public.apply_member_term_change(p_change_id uuid) -> text | function | definer | volatile | exec:service_role | body:be2d4f5e1538
 routine public.apply_negotiation_on_decision() -> trigger | function | definer | volatile | exec:service_role | body:f0abd055f2fe
 routine public.apply_payment_claim(p_ledger uuid, p_ids uuid[], p_payer uuid, p_source uuid, p_currency text) -> jsonb | function | definer | volatile | exec:service_role | body:cf42519d2863
-routine public.apply_payment_terms_decision() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:39401d83a38c
+routine public.apply_payment_terms_decision() -> trigger | function | definer | volatile | exec:service_role | body:39401d83a38c
 routine public.apply_payment_to_invoices(p_workspace_id uuid, p_payment_ledger_id uuid, p_allocations jsonb, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b453ba22b852
 routine public.apply_role_permission_delta(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean) -> jsonb | function | definer | volatile | exec:service_role | body:269e43fa895e
 routine public.apply_stock_on_confirm() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:e557aa5d2976
@@ -4242,7 +4242,7 @@ routine public.payment_reconciliation_retention() -> interval | function | invok
 routine public.payment_reconciliation_tick() -> text | function | definer | volatile | exec:service_role | body:eddab0b00001
 routine public.payment_resend_window() -> interval | function | invoker | immutable | exec:service_role | body:cf85131d159c
 routine public.payment_resend_window(p_provider text) -> interval | function | definer | stable | exec:service_role | body:dd53229b77ba
-routine public.payment_term_due_on(p_day date, p_days integer, p_end_of_month boolean) -> date | function | invoker | immutable | exec:authenticated,service_role | body:3bb5a80aac6f
+routine public.payment_term_due_on(p_day date, p_days integer, p_end_of_month boolean) -> date | function | invoker | immutable | exec:authenticated,service_role | body:b9274e16e8fb
 routine public.payment_term_profile(p_workspace_id uuid, p_profile_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:218cfc61ca6e
 routine public.payment_term_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5d0ff32b1edf
 routine public.payment_term_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:277ab18766ed
@@ -4458,7 +4458,7 @@ routine public.request_matrix_change(p_workspace_id uuid, p_role text, p_permiss
 routine public.request_matrix_permission(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:878c342ab312
 routine public.request_mcp_eligibility() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5499a8467624
 routine public.request_member_status_change(p_member_id uuid, p_status text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:35f706b8c0f1
-routine public.request_payment_term_profile_change(p_member_id uuid, p_profile_id uuid, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8a2834d67589
+routine public.request_payment_term_profile_change(p_member_id uuid, p_profile_id uuid, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:de847b125f8e
 routine public.request_payment_terms_change(p_member_id uuid, p_terms jsonb, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a645bee432a2
 routine public.request_public_workspace_profile(p_workspace uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:538e4fde0ef9
 routine public.request_quota_extension(p_workspace_id uuid, p_period text, p_half_days integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:1fd0b2127eaa

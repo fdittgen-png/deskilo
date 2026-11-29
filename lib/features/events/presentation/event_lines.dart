@@ -8,6 +8,7 @@ import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
+import '../domain/payment_terms_change_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_labels.dart';
@@ -433,7 +434,7 @@ String _paymentAttemptUnreadableLine(
 /// #881 — what a payment_terms_change asks for: the clause text, or its workspace's default again; #4522 — a request for a
 /// profile names the profile, or the business's default profile again.
 String _paymentTermsAsked(AppLocalizations l10n, WorkspaceEvent event) {
-  final p = event.payload;
-  if (p['inherit'] == true) return p.containsKey('profile_after') ? l10n.paymentTermProfileFollowDefault : l10n.paymentTermsInherit;
-  return p['profile_after_label'] as String? ?? (p['after'] as Map?)?['payment_terms'] as String? ?? '';
+  final asked = paymentTermsAskedFromJson(event.payload);
+  if (asked.inherit) return asked.profile ? l10n.paymentTermProfileFollowDefault : l10n.paymentTermsInherit;
+  return asked.profileLabel ?? asked.terms ?? '';
 }

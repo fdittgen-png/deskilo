@@ -6,9 +6,7 @@
 // reads a profile through one function (`payment_term_profile`); the day a document falls due follows one rule, the same here
 // as `payment_term_due_on` there.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-
-/// The code of the profile the clauses printed before #4522 became.
-const builtInWorkspaceDefaultProfile = 'workspace_default';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// One payment-term profile of a business.
 class PaymentTermProfile {
@@ -93,6 +91,7 @@ class PaymentTermProfile {
 }
 
 /// The day a document dated [day] falls due after [days], to the end of that month when [endOfMonth] (`payment_term_due_on`).
+@visibleForTesting
 DateTime paymentTermDueOn(DateTime day, int days, {bool endOfMonth = false}) {
   final due = DateTime(day.year, day.month, day.day + days);
   return endOfMonth ? DateTime(due.year, due.month + 1, 0) : due;

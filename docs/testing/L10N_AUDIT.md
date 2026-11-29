@@ -114,6 +114,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 - **`packages/deskilo_jurisdiction_fr/lib/src/fr_fec_format.dart`** (4) — the FEC journal labels (Ventes, Banque, Achats, Opérations diverses): statutory French names written into the file
 - **`lib/core/demo/data/demo_workspace_units.dart`** (4) — the Demo business's own names for its packaging units, master data and not interface text
 - **`lib/core/demo/data/demo_stock_config_commands.dart`** (2) — demo records: the values of the Demo shop's Colour dimension
+- **`lib/features/money/data/in_memory_payment_term_profile_repository.dart`** (2) — the Demo business's own names for its payment-term profiles, master data and not interface text
 - **`lib/core/demo/seed/demo_calendar_seed.dart`** (4) — demo records: calendar rows as a space stores them, an event titled `type.action` as the server writes it
 - **`lib/core/demo/seed/demo_people_seed.dart`** (8) — demo records: badge labels, document titles and a group name as a space stores them
 - **`lib/core/demo/seed/demo_second_space_seed.dart`** (2) — demo records: the German space's document titles as it stores them

@@ -634,7 +634,7 @@ The categories an expense or a receipt is filed under are the business's own lis
 
 **Audience:** Administrator · Owner
 
-A payment-term profile says when an invoice or a bill falls due: the days after its date, then to the end of that month or not. It also holds an early-payment discount (a percent and its days), the late penalty as a yearly rate and the recovery indemnity. One profile is the business's default; a member or a supplier may have its own (#4522).
+A payment-term profile says when an invoice or a bill falls due: the days after its date, then to the end of that month or not. It also holds an early-payment discount (a percent and its days), the late penalty as a yearly rate and the recovery indemnity. One profile is the business's default; a member or a supplier may have its own.
 
 **Steps**
 

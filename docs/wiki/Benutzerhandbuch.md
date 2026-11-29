@@ -3045,7 +3045,7 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: die Tage nach ihrem Datum, dann bis zum Monatsende oder nicht. Es trägt außerdem ein Skonto (einen Prozentsatz und seine Tage), den Verzugszins als Jahressatz und die Mahnpauschale. Ein Profil ist der Standard des Unternehmens; ein Mitglied oder ein Lieferant kann ein eigenes haben (#4522).
+Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: die Tage nach ihrem Datum, dann bis zum Monatsende oder nicht. Es trägt außerdem ein Skonto (einen Prozentsatz und seine Tage), den Verzugszins als Jahressatz und die Mahnpauschale. Ein Profil ist der Standard des Unternehmens; ein Mitglied oder ein Lieferant kann ein eigenes haben.
 
 **Schritte**
 

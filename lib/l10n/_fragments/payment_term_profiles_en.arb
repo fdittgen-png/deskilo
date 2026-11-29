@@ -93,9 +93,9 @@
       }
     }
   },
-  "paymentTermProfileDiscount": "{days, plural, one{{percent} % off when paid within {days} day} other{{percent} % off when paid within {days} days}}",
+  "paymentTermProfileDiscount": "{days, plural, one{{percent} off when paid within {days} day} other{{percent} off when paid within {days} days}}",
   "@paymentTermProfileDiscount": {
-    "description": "#4522 payment-term profiles: paymentTermProfileDiscount",
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)",
     "placeholders": {
       "percent": {
         "type": "String"

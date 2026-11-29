@@ -634,7 +634,7 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 
 **Destinatari:** Amministratore · Proprietario
 
-Un profilo di pagamento dice quando scade una fattura o una fattura del fornitore: i giorni dopo la data, poi fino alla fine di quel mese oppure no. Porta anche uno sconto per pagamento anticipato (una percentuale e i suoi giorni), la penale di mora come tasso annuo e l’indennità di recupero. Un profilo è quello predefinito dell’azienda; un membro o un fornitore può averne uno proprio (#4522).
+Un profilo di pagamento dice quando scade una fattura o una fattura del fornitore: i giorni dopo la data, poi fino alla fine di quel mese oppure no. Porta anche uno sconto per pagamento anticipato (una percentuale e i suoi giorni), la penale di mora come tasso annuo e l’indennità di recupero. Un profilo è quello predefinito dell’azienda; un membro o un fornitore può averne uno proprio.
 
 **Passaggi**
 

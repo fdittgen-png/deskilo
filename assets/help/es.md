@@ -2910,7 +2910,7 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 
 **Público:** Administrador/a · Propietario
 
-Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los días tras su fecha, luego hasta el final de ese mes o no. También lleva un descuento por pronto pago (un porcentaje y sus días), la penalización por demora como tipo anual y la indemnización de cobro. Un perfil es el predeterminado de la empresa; un miembro o un proveedor puede tener el suyo (#4522).
+Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los días tras su fecha, luego hasta el final de ese mes o no. También lleva un descuento por pronto pago (un porcentaje y sus días), la penalización por demora como tipo anual y la indemnización de cobro. Un perfil es el predeterminado de la empresa; un miembro o un proveedor puede tener el suyo.
 
 **Pasos**
 

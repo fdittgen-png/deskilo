@@ -272,9 +272,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.text(
-            'Due 45 days after the date, end of month: 2 % off when paid within 10 days',
-          ),
+          find.textContaining(RegExp(r'^Due 45 days after the date, end of month: 2\s?% off when paid within 10 days$')),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);

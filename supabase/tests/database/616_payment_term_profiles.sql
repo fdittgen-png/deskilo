@@ -89,7 +89,7 @@ select is(pg_temp.issue(102, 204, 'P-2'), 'document_term 2026-02-04 20', 'with t
 select set_config('ev.one', pg_temp.run_as(1, format('select public.request_payment_term_profile_change(%L, %L, ''agreed'')::text', pg_temp.u(202), current_setting('p.e')::jsonb ->> 'id')), false);
 select ok(current_setting('ev.one') ~ '^[0-9a-f-]{36}$', 'an admin with paymentTermsEdit asks for a member''s profile: ' || current_setting('ev.one'));
 select is(pg_temp.run_as(2, format('select public.request_payment_term_profile_change(%L, %L, '''')::text', pg_temp.u(202), current_setting('p.e')::jsonb ->> 'id')),
-  'ERR P0001', 'the member cannot ask for it');
+  'ERR DKN01', 'the member cannot ask for it');
 select is((select payment_term_profile_id from public.members where id = pg_temp.u(202)), null, 'nothing is written while it is pending');
 update public.events set status = 'confirmed' where id = current_setting('ev.one')::uuid;
 select is((select payment_term_profile_id from public.members where id = pg_temp.u(202)), (current_setting('p.e')::jsonb ->> 'id')::uuid,
