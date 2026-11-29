@@ -75,15 +75,15 @@ select is(pg_temp.run_as(pg_temp.u(1), format('insert into public.till_categorie
 insert into public.item_groups (id, workspace_id, name, till_category) values (pg_temp.u(301), pg_temp.u(101), 'Drinks', 'hot_drinks');
 insert into public.services (id, workspace_id, name, group_id) values (pg_temp.u(401), pg_temp.u(101), 'Espresso', pg_temp.u(301));
 insert into public.services (id, workspace_id, name, till_category) values (pg_temp.u(402), pg_temp.u(101), 'Tea', 'hot_drinks_2');
--- a group of the other business, with a category of its own
-insert into public.till_categories (workspace_id, code, name) values (pg_temp.u(102), 'secret', 'Secret');
-insert into public.item_groups (id, workspace_id, name, till_category) values (pg_temp.u(302), pg_temp.u(102), 'Theirs', 'secret');
+-- a group of the business 102, with a category of its own
+insert into public.till_categories (workspace_id, code, name) values (pg_temp.u(102), 'pastries', 'Pastries');
+insert into public.item_groups (id, workspace_id, name, till_category) values (pg_temp.u(302), pg_temp.u(102), 'Bakery', 'pastries');
 select is((select public.till_category_in_force(s) from public.services s where s.id = pg_temp.u(401)), 'hot_drinks',
   'an item without a category of its own shows its group''s');
 select is(pg_temp.run_as(pg_temp.u(2), format(
     'select coalesce(public.till_category_in_force(jsonb_populate_record(null::public.services, jsonb_build_object(''id'', %L, ''workspace_id'', %L, ''group_id'', %L))), ''none'')',
     pg_temp.u(499), pg_temp.u(101), pg_temp.u(302))),
-  'none', 'a row a member builds naming another business''s group reads no category through it');
+  'none', 'the reader runs with the caller''s rights: a group the caller does not read gives no category');
 select is(pg_temp.err(format('update public.services set till_category = ''snacks'' where id = %L', pg_temp.u(401))),
   'ERR DKG04 {"reason": "till_category"}', 'a category the business has not is refused on a direct write of an item');
 select is(pg_temp.err(format('update public.item_groups set till_category = ''hot_drinks'' where id = %L', pg_temp.u(301))),
