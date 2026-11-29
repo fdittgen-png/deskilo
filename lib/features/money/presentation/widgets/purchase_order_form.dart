@@ -124,22 +124,17 @@ class PurchaseOrderForm {
   Future<void> _propose(BuildContext context, WidgetRef ref, VoidCallback refresh, {bool order = false}) async {
     final supplier = supplierId;
     if (supplier == null) return;
-    final started = await startFromSupplier(
-      context: context,
-      ref: ref,
+    final scope = OrderStartScope(
       starts: starts,
       fields: fields,
       itemIds: itemIds,
-      supplierId: supplier, workspaceId: workspaceId,
+      supplierId: supplier,
+      workspaceId: workspaceId,
       currency: currency,
       expectedOn: expectedOn,
-      order: order,
-      stillCurrent: () => supplierId == supplier,
     );
-    if (started?.email case final email?) {
-      fields['email'].text = email;
-      recipientFrom = started?.contactName;
-    }
+    final started = await startFromSupplier(context, ref, scope, order: order, stillCurrent: () => supplierId == supplier);
+    if (started?.contactName case final name?) recipientFrom = name;
     if (started?.expectedOn case final day?) expectedOn = day;
     refresh();
   }

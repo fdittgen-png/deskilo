@@ -11,7 +11,7 @@
 --     currency_unknown, not_a_multiple, out_of_range.
 --   * supplier_item_terms_v1(workspace, supplier, item, variant) is the ONE reader: the terms of the active mapping of that supplier
 --     for the item and variant -- the variant's own mapping first, else the item's mapping without a variant, the preferred one first.
---     Order lines read only through it (managePurchases, with stockManagement on); nothing else reads the
+--     Order lines read only through it (whoever reads the articles or places orders, with stockManagement on); nothing else reads the
 --     columns, so an order stores what was entered and a later change to a mapping never rewrites one.
 --   * No new flag: the columns, the editor and the reader are stockManagement's. The table is exported with every column
 --     (workspace_export_sources); a mapping holds no personal data.
@@ -147,7 +147,16 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_row public.supplier_item_mappings;
 begin
-  perform public.command_actor(p_workspace_id, 'managePurchases', null, 'not allowed to read what a supplier sells');
+  -- who may read: whoever reads the articles themselves (viewStock or manageStock, the table's own policy) and whoever places orders
+  begin
+    perform public.command_actor(p_workspace_id, 'managePurchases', null, 'not allowed to read what a supplier sells');
+  exception when sqlstate 'DKN01' then
+    begin
+      perform public.command_actor(p_workspace_id, 'manageStock', null, 'not allowed to read what a supplier sells');
+    exception when sqlstate 'DKN01' then
+      perform public.command_actor(p_workspace_id, 'viewStock', null, 'not allowed to read what a supplier sells');
+    end;
+  end;
   if not public.feature_effective(p_workspace_id, 'stockManagement') then return null; end if;
   select * into v_row from public.supplier_item_mappings m
    where m.workspace_id = p_workspace_id and m.supplier_id = p_supplier_id and m.item_id = p_item_id and m.active

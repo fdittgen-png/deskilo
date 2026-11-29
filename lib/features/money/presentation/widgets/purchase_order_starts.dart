@@ -48,70 +48,85 @@ class PurchaseOrderStarts {
   Iterable<int?> get leads => [for (final s in _lines) s.lead];
 }
 
-/// What the order itself starts from: the contact whose address is the recipient, and the expected day; null parts leave the entries as
-/// they are.
-typedef OrderStartResult = ({String? email, String? contactName, DateTime? expectedOn});
+/// What the starting reads and writes: the entries of the form, its items and supplier, and what it holds of the order.
+class OrderStartScope {
+  const OrderStartScope({
+    required this.starts,
+    required this.fields,
+    required this.itemIds,
+    required this.supplierId,
+    required this.workspaceId,
+    required this.currency,
+    required this.expectedOn,
+  });
+
+  final PurchaseOrderStarts starts;
+  final FormControllers fields;
+  final List<String?> itemIds;
+  final String supplierId;
+  final String workspaceId;
+  final String currency;
+  final DateTime? expectedOn;
+}
+
+/// What the order itself starts from: the contact whose address went into the recipient entry (null where the entry was kept), and the
+/// expected day (null where it is kept).
+typedef OrderStartResult = ({String? contactName, DateTime? expectedOn});
+
+const _recipientField = 'email';
 
 String _quantityText(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
-/// Puts the proposals of [supplierId] into the entries of [fields] (the lines of [itemIds]) and answers what the order starts from when
-/// [order]; null when nothing was read or the form moved on while it was read.
-Future<OrderStartResult?> startFromSupplier({
-  required BuildContext context,
-  required WidgetRef ref,
-  required PurchaseOrderStarts starts,
-  required FormControllers fields,
-  required List<String?> itemIds,
-  required String supplierId,
-  required String workspaceId,
-  required String currency,
-  required DateTime? expectedOn,
+/// Puts the proposals of the supplier into the entries of the lines, and, when [order], into the recipient; answers what the order
+/// starts from; null when nothing was read or the form moved on while it was read ([stillCurrent]).
+Future<OrderStartResult?> startFromSupplier(
+  BuildContext context,
+  WidgetRef ref,
+  OrderStartScope scope, {
   required bool order,
   required bool Function() stillCurrent,
 }) async {
   final locale = appFormatOf(context).locale;
-  final snapshot = [...itemIds];
+  final snapshot = [...scope.itemIds];
   final SupplierDefaults defaults;
   final terms = <SupplierItemTerms?>[];
   try {
     defaults = MoneyViewData.gates(ref).supplierContactsOn
-        ? await SupplierOrderDefaults.read(ref, workspaceId, supplierId)
+        ? await SupplierOrderDefaults.read(ref, scope.workspaceId, scope.supplierId)
         : (email: null, contactName: null, leadDays: null, orderCurrency: null);
     for (final item in snapshot) {
-      terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplierId, itemId: item)).future));
+      terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: scope.workspaceId, supplierId: scope.supplierId, itemId: item)).future));
     }
   } on Object catch (e, st) {
     TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
     return null; // the person types them as before
   }
-  if (!stillCurrent() || snapshot.length != itemIds.length) return null;
+  if (!stillCurrent() || snapshot.length != scope.itemIds.length) return null;
   for (var i = 0; i < snapshot.length; i++) {
-    if (itemIds[i] == snapshot[i]) _startLine(starts, fields, i, terms[i], defaults, currency: currency, locale: locale);
+    if (scope.itemIds[i] == snapshot[i]) _startLine(scope, i, terms[i], defaults, locale);
   }
-  if (!order) return null;
-  final proposal = proposeOrder(
-    entry: (
-      recipient: fields['email'].text,
-      expectedOn: expectedOn,
-      expectedIsProposed: expectedOn != null && expectedOn == starts.expectedProposed,
-    ),
-    defaults: defaults,
-    lineLeads: starts.leads,
-    today: SupplierOrderDefaults.today(ref),
-  );
-  if (proposal.expectedOn case final day?) starts.expectedProposed = day;
-  return (email: proposal.email, contactName: proposal.contactName, expectedOn: proposal.expectedOn);
+  return order ? _startOrder(ref, scope, defaults) : null;
 }
 
-void _startLine(
-  PurchaseOrderStarts starts,
-  FormControllers fields,
-  int i,
-  SupplierItemTerms? terms,
-  SupplierDefaults defaults, {
-  required String currency,
-  required String locale,
-}) {
+OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults) {
+  final recipient = scope.fields[_recipientField];
+  final expectedOn = scope.expectedOn;
+  final proposal = proposeOrder(
+    entry: (recipient: recipient.text, expectedOn: expectedOn, expectedIsProposed: expectedOn != null && expectedOn == scope.starts.expectedProposed),
+    defaults: defaults,
+    lineLeads: scope.starts.leads,
+    today: SupplierOrderDefaults.today(ref),
+  );
+  if (proposal.expectedOn case final day?) scope.starts.expectedProposed = day;
+  final email = proposal.email;
+  if (email != null) recipient.text = email;
+  return (contactName: email == null ? null : proposal.contactName, expectedOn: proposal.expectedOn);
+}
+
+void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, SupplierDefaults defaults, String locale) {
+  final fields = scope.fields;
+  final starts = scope.starts;
+  final currency = scope.currency;
   final price = fields['price-$i'];
   final proposal = proposeLine(
     entry: (

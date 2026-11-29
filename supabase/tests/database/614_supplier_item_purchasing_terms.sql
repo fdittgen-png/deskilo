@@ -5,7 +5,7 @@
 -- item's, the preferred article first, nothing for an inactive one or another supplier's, nothing without the right to read or with
 -- the stock off. Each refusal names its field and its reason (DKG11). Rolled back.
 begin;
-select plan(28);
+select plan(29);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -51,7 +51,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'terms-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Terms A', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"stockManagement": true}', '{"member": ["managePurchases"]}'),
+  (pg_temp.u(101), 'Terms A', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"stockManagement": true}', '{"member": ["viewStock"]}'),
   (pg_temp.u(102), 'Terms B', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"stockManagement": false}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
@@ -126,13 +126,15 @@ select pg_temp.save(1, (select id from public.supplier_item_mappings where artic
 select is(pg_temp.terms(1, 401, 301, pg_temp.u(501))::jsonb ->> 'article_ref', 'SH-1', 'an inactive mapping is not read');
 
 -- Who reads, and when.
-select is(pg_temp.terms(2, 401, 301)::jsonb ->> 'article_ref', 'SH-1', 'someone who may place purchase orders reads the terms');
+select is(pg_temp.terms(2, 401, 301)::jsonb ->> 'article_ref', 'SH-1', 'someone who may see the stock reads the terms, as the table lets them read the articles');
 select is(pg_temp.terms(3, 401, 301), 'ERR DKN01', 'someone who is no member of the business does not');
 select is(pg_temp.terms(null, 401, 301), 'ERR DKN01', 'nobody signed out does');
 select is(pg_temp.terms(1, 401, 301, null, 101, true), 'ERR DKN01', 'an assistant acting for the person does not');
 select is(pg_temp.terms(5, 401, 301, null, 102), null, 'with the stock off the reader answers nothing');
-update public.workspaces set role_permissions = '{"member": ["viewStock", "manageStock"]}' where id = pg_temp.u(101);
-select is(pg_temp.terms(2, 401, 301), 'ERR DKN01', 'seeing or managing the stock is no right to the terms of a purchase: only whoever places orders reads them');
+update public.workspaces set role_permissions = '{"member": ["managePurchases"]}' where id = pg_temp.u(101);
+select is(pg_temp.terms(2, 401, 301)::jsonb ->> 'article_ref', 'SH-1', 'someone who only places orders reads them too');
+update public.workspaces set role_permissions = '{"member": ["viewFinances"]}' where id = pg_temp.u(101);
+select is(pg_temp.terms(2, 401, 301), 'ERR DKN01', 'a member with no right to the stock or the orders does not');
 
 select * from finish();
 rollback;
