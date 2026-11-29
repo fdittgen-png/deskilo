@@ -4978,6 +4978,7 @@ Map<String, _Getter> _part10() => {
   'tillDiscountBeyond': (l) => l.tillDiscountBeyond,
   'tillDrawerLoadFailed': (l) => l.tillDrawerLoadFailed,
   'tillDrawerTillActive': (l) => l.tillDrawerTillActive,
+  'tillLayoutCalcPrice': (l) => l.tillLayoutCalcPrice,
   'tillLayoutChoosePage': (l) => l.tillLayoutChoosePage,
   'tillLayoutKindCalculator': (l) => l.tillLayoutKindCalculator,
   'tillLayoutPublished': (l) => l.tillLayoutPublished,

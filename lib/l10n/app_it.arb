@@ -24947,7 +24947,11 @@
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Articoli da battere",
   "tillLayoutAdd": "Aggiungere un elemento",
-  "tillLayoutCalcPush": "Sull'ultima riga",
+  "tillLayoutCalcPrice": "Usa come prezzo",
+  "@tillLayoutCalcPrice": {
+    "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
+  },
+  "tillLayoutCalcPush": "Sulla riga scelta",
   "tillLayoutChooseFunction": "Quale funzione?",
   "tillLayoutChooseItem": "Quale articolo?",
   "tillLayoutChoosePage": "Quale pagina apre?",

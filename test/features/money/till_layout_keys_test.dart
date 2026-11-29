@@ -12,10 +12,13 @@ import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_keys.dart';
+import 'package:deskilo/features/money/presentation/till_selection.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_printer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -61,7 +64,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 late DemoReceiptPrinter _printer;
 
-Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required bool on, bool printing = false}) async {
+Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required bool on, bool printing = false, Set<WorkspacePermission> permissions = const {}}) async {
   _printer = DemoReceiptPrinter();
   final calls = <String>[];
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
@@ -84,6 +87,7 @@ Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required
       tillLayoutsOnProvider.overrideWithValue(on),
       tillPortProvider.overrideWithValue(till),
       tillPrinterOnProvider.overrideWithValue(printing),
+      myPermissionsProvider.overrideWithValue(permissions),
       tillPrinterStoreProvider.overrideWithValue(DemoTillPrinterStore()),
       receiptSenderProvider.overrideWith((ref, s) => _printer),
     ],
@@ -134,6 +138,55 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('till-calc-push')));
     await tester.runAsync(() => untilReal(() => _session.state.value.lines.last.quantity == '6', what: 'the quantity onto the last line'));
     expect(_session.state.value.lines.last.quantity, '6');
+  });
+
+  testWidgets('#4448 the calculator works on the line the cashier touched, else the last; a basket that changed forgets the touch', (tester) async {
+    await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
+    unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
+    await _settle(tester);
+    unawaited(_session.add(itemId: 'demo-item-beans', name: 'Beans', unit: 'kg'));
+    await _settle(tester);
+    final selection = ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('till-layout-keys')))).read(tillSelectionProvider)..select(0, _session.state.value.lines);
+    for (final k in ['till-calc-2', 'till-calc-multiply', 'till-calc-3', 'till-calc-equals']) {
+      await tester.ensureVisible(find.byKey(ValueKey(k)));
+      await tester.tap(find.byKey(ValueKey(k)));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.byKey(const ValueKey('till-calc-push')));
+    await tester.tap(find.byKey(const ValueKey('till-calc-push')));
+    await _settle(tester);
+    expect([for (final l in _session.state.value.lines) l.quantity], ['6', '1'], reason: 'the touched line, not the last one');
+    // a line taken out: the touch lapses and the last line is the target again
+    unawaited(_session.remove(1));
+    await _settle(tester);
+    unawaited(_session.add(itemId: 'demo-item-beans', name: 'Beans', unit: 'kg'));
+    await _settle(tester);
+    expect(selection.selectedIn(_session.state.value.lines), isNull);
+    expect(selection.targetIn(_session.state.value.lines), 1);
+  });
+
+  testWidgets('#4448 the calculator offers its result as the price only to a member with the price-override right, and the dialog asks the reason', (tester) async {
+    await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
+    await tester.ensureVisible(find.byKey(const ValueKey('till-calc-push')));
+    expect(find.byKey(const ValueKey('till-calc-price')), findsNothing, reason: 'without the right: a quantity only');
+
+    await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true, permissions: {WorkspacePermission.overrideTillPrice});
+    unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
+    await _settle(tester);
+    for (final k in ['till-calc-1', 'till-calc-.', 'till-calc-5', 'till-calc-equals']) {
+      await tester.ensureVisible(find.byKey(ValueKey(k)));
+      await tester.tap(find.byKey(ValueKey(k)));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.byKey(const ValueKey('till-calc-price')));
+    await tester.tap(find.byKey(const ValueKey('till-calc-price')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('till-price-amount')), matching: find.byType(TextField))).controller!.text, '1.5');
+    await tester.enterText(find.byKey(const ValueKey('till-price-reason')), 'end of day');
+    await tester.tap(find.byKey(const ValueKey('till-price-confirm')));
+    await tester.pumpAndSettle();
+    await _settle(tester);
+    expect(_session.state.value.draft?.totals.grossMinor, 150);
   });
 
   testWidgets('a category key opens the page it names', (tester) async {

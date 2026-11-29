@@ -16,6 +16,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/counter_till.dart';
 import '../../domain/till_keypad.dart';
 import '../../domain/till_layout.dart';
@@ -24,7 +26,9 @@ import '../../providers/till_layout_providers.dart';
 import '../../providers/till_printer_providers.dart';
 import '../../providers/till_providers.dart';
 import '../counter_receipt_view.dart';
+import '../till_keypad_pad.dart';
 import '../till_keys.dart';
+import '../till_selection.dart';
 import '../till_session.dart';
 import '../till_text.dart';
 import 'till_layout_tools.dart';
@@ -133,11 +137,27 @@ class _LaidOutState extends State<_LaidOut> {
 
   @override
   void dispose() {
+    if (_announced) _separator.value = null;
     _typed.dispose();
     super.dispose();
   }
 
-  int get _last => widget.session.state.value.lines.length - 1;
+  /// The line the tools work on: the one touched last in the basket, else the last rung up (-1: none).
+  int get _last => _selection.targetIn(widget.session.state.value.lines);
+  late final TillSelection _selection = ProviderScope.containerOf(context).read(tillSelectionProvider);
+  late final ValueNotifier<String?> _separator = ProviderScope.containerOf(context).read(tillKeypadSeparatorProvider);
+  late final ValueNotifier<TillKeypadTarget?> _target = ProviderScope.containerOf(context).read(tillKeypadTargetProvider);
+  bool _announced = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // a till with a keypad in its layout offers the pad to the windows that open over it (a weight, a price, the cash handed over)
+    if (!_announced && widget.layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.keypad)))) {
+      _announced = true;
+      _separator.value = decimalSeparatorOf(appFormatOf(context).locale);
+    }
+  }
 
   /// [quantity] onto the basket's last line; nothing when the basket is empty.
   void _onLast(String quantity) {
@@ -205,14 +225,14 @@ class _LaidOutState extends State<_LaidOut> {
   }
 
   /// #4476 -- the last line at another price with its reason, or with a discount: the keypad's number is the start.
-  Future<void> _pricing({required bool discount}) async {
+  Future<void> _pricing({required bool discount, String? amount}) async {
     if (_last < 0) {
       AppSnack.info(context, context.l10n.tillRingUpFirst);
       return;
     }
     final index = _last;
     final line = widget.session.state.value.lines[index];
-    final typed = _typed.value.isEmpty ? null : _typed.value.text;
+    final typed = amount ?? (_typed.value.isEmpty ? null : _typed.value.text);
     _typed.value = const TillKeypadEntry();
     if (discount) {
       final percent = await showTillDiscountDialog(context, line, typed: typed);
@@ -299,9 +319,12 @@ class _LaidOutState extends State<_LaidOut> {
         final f = c.function!;
         return FilledButton(key: key, onPressed: _function(f), child: Text(tillFunctionName(l10n, f), textAlign: TextAlign.center));
       case TillWidgetKind.keypad:
-        return TillKeypadTool(key: key, typed: _typed, separator: decimalSeparatorOf(appFormatOf(context).locale));
+        return TillKeypadTool(key: key, typed: _typed, separator: decimalSeparatorOf(appFormatOf(context).locale), target: _target);
       case TillWidgetKind.calculator:
-        return TillCalculatorTool(key: key, onQuantity: _onLast);
+        final separator = decimalSeparatorOf(appFormatOf(context).locale);
+        final mayPrice = ProviderScope.containerOf(context).read(myPermissionsProvider).contains(WorkspacePermission.overrideTillPrice);
+        // the price is the member's to set only with the right; the dialog asks its reason and the server checks it again
+        return TillCalculatorTool(key: key, onQuantity: _onLast, onAmount: mayPrice ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator))) : null);
       default:
         // the basket, its total and the scan field have their place beside the keys
         return Card(key: key, child: Center(child: Text(tillWidgetName(l10n, c.kind), textAlign: TextAlign.center)));

@@ -55453,7 +55453,11 @@
   "@tillLayoutAdd": {
     "description": "#4448 the till layout editor"
   },
-  "tillLayoutCalcPush": "Onto the last line",
+  "tillLayoutCalcPrice": "Use as price",
+  "@tillLayoutCalcPrice": {
+    "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
+  },
+  "tillLayoutCalcPush": "Onto the selected line",
   "@tillLayoutCalcPush": {
     "description": "#4448 the calculator's result becomes the last basket line's quantity"
   },

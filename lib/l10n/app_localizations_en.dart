@@ -42498,7 +42498,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutAdd => 'Add a widget';
 
   @override
-  String get tillLayoutCalcPush => 'Onto the last line';
+  String get tillLayoutCalcPrice => 'Use as price';
+
+  @override
+  String get tillLayoutCalcPush => 'Onto the selected line';
 
   @override
   String get tillLayoutChooseFunction => 'Which function?';

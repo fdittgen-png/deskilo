@@ -4,6 +4,7 @@
 // refusal of the last act in words, and the one way on (pay, or the next customer once it is paid).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
@@ -14,9 +15,11 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
+import 'till_keypad_pad.dart';
 import 'till_offline_mode.dart';
 import 'till_offline_panel.dart';
 import 'till_print_panel.dart';
+import 'till_selection.dart';
 import 'till_session.dart';
 import 'till_text.dart';
 
@@ -72,7 +75,10 @@ class TillBasket extends StatelessWidget {
     final draft = state.draft;
     final theme = Theme.of(context);
     final money = appFormatOf(context).moneyIn(sold?.totals.currency ?? draft?.totals.currency);
-    return Column(
+    final selection = ProviderScope.containerOf(context).read(tillSelectionProvider);
+    return ListenableBuilder(
+      listenable: selection,
+      builder: (context, _) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // the banner and the title scroll with the lines: only the footer is fixed, so a short phone basket never overflows
@@ -89,11 +95,17 @@ class TillBasket extends StatelessWidget {
               else
                 for (var i = 0; i < state.lines.length; i++)
                   _Line(
+                    selected: selection.selectedIn(state.lines) == i,
                     line: state.lines[i],
                     priced: draft != null && i < draft.lines.length ? draft.lines[i] : null,
                     tracks: sold?.tracksOf(i + 1) ?? const [],
                     money: money,
-                    onQuantity: sold == null && !state.unconfirmed ? () => onQuantity(i) : null,
+                    onQuantity: sold == null && !state.unconfirmed
+                        ? () {
+                            selection.select(i, state.lines);
+                            onQuantity(i);
+                          }
+                        : null,
                     onRemove: sold == null && !state.unconfirmed ? () => onRemove(i) : null,
                     onLot: sold == null && !state.unconfirmed && onLot != null && state.lines[i].pieces.isEmpty ? () => onLot!(i) : null,
                   ),
@@ -106,6 +118,7 @@ class TillBasket extends StatelessWidget {
           child: _bottom(sold, money),
         ),
       ],
+    ),
     );
   }
 
@@ -131,8 +144,10 @@ class TillBasket extends StatelessWidget {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({required this.line, required this.priced, required this.money, required this.onQuantity, required this.onRemove, this.onLot, this.tracks = const []});
+  const _Line({this.selected = false, required this.line, required this.priced, required this.money, required this.onQuantity, required this.onRemove, this.onLot, this.tracks = const []});
 
+  /// #4448 -- the line the tools of the till work on.
+  final bool selected;
   final TillLine line;
   final TillPricedLine? priced;
 
@@ -168,6 +183,7 @@ class _Line extends StatelessWidget {
     final l10n = context.l10n;
     return ListTile(
       key: ValueKey('till-line-${line.itemId}'),
+      selected: selected,
       title: Text(line.name, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: _subtitle(l10n),
       onTap: onQuantity,
@@ -360,15 +376,21 @@ class _QuantityDialogState extends State<_QuantityDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(widget.current.name),
-      content: AppTextField(
-        key: const ValueKey('till-quantity'),
-        controller: _text,
-        label: widget.weigh ? l10n.tillWeightTitle(widget.current.unit) : l10n.tillQuantityTitle,
-        helper: widget.weigh ? l10n.tillWeightHint : l10n.tillQuantityHint,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-        autofocus: true,
-        onSubmitted: (v) => Navigator.of(context).pop(v),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppTextField(
+            key: const ValueKey('till-quantity'),
+            controller: _text,
+            label: widget.weigh ? l10n.tillWeightTitle(widget.current.unit) : l10n.tillQuantityTitle,
+            helper: widget.weigh ? l10n.tillWeightHint : l10n.tillQuantityHint,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+            autofocus: true,
+            onSubmitted: (v) => Navigator.of(context).pop(v),
+          ),
+          TillKeypadPad(target: TillKeypadTarget(_text)),
+        ],
       ),
       actions: [
         TextButton(key: const ValueKey('till-quantity-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),

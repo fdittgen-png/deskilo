@@ -68442,10 +68442,16 @@ abstract class AppLocalizations {
   /// **'Add a widget'**
   String get tillLayoutAdd;
 
+  /// #4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)
+  ///
+  /// In en, this message translates to:
+  /// **'Use as price'**
+  String get tillLayoutCalcPrice;
+
   /// #4448 the calculator's result becomes the last basket line's quantity
   ///
   /// In en, this message translates to:
-  /// **'Onto the last line'**
+  /// **'Onto the selected line'**
   String get tillLayoutCalcPush;
 
   /// #4448 the till layout editor
