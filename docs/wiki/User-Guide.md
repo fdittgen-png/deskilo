@@ -3115,6 +3115,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
+- A line sold from stock is in the item's own unit until you change it: the **Unit** picker lists the units the item already converts from first, then every other unit of the business. Choosing one of those asks how many of the item's unit it holds (1 box = 12 pieces); once saved, the line takes the unit at its converted price and the stock moves in the item's unit. **New unit…** opens the units editor and brings you back to the draft.
 
 **See also:** [Billing customers](#billing-customers) · [Paying invoices without a month](#paying-invoices-without-a-month)
 
@@ -4363,6 +4364,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- **Sell on a till board.** In **Till drawer**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
 
 <!-- anchor: user.workspace.settings.organisation -->

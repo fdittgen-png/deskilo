@@ -5493,6 +5493,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedPeopleTitle => 'Blocked people';
 
   @override
+  String get boardCashierAsks => 'Asks for a cashier';
+
+  @override
+  String boardCashierAuthorized(String time) {
+    return 'The board sells as you until $time.';
+  }
+
+  @override
+  String get boardCashierEnd => 'End';
+
+  @override
+  String get boardCashierEnded => 'The board no longer sells under this name.';
+
+  @override
+  String boardCashierMine(String time) {
+    return 'You sell on it until $time';
+  }
+
+  @override
+  String get boardCashierNone => 'No till board is connected to this business.';
+
+  @override
+  String get boardCashierRefusedNoRequest =>
+      'This board is not asking for a cashier now. Wait until it shows that it waits for one.';
+
+  @override
+  String get boardCashierRefusedNotAllowed =>
+      'You may not sell in this business.';
+
+  @override
+  String get boardCashierRefusedNotConfigured =>
+      'Till boards cannot be authorized on this installation yet.';
+
+  @override
+  String get boardCashierRefusedNotPaired => 'This board is not connected.';
+
+  @override
+  String get boardCashierRefusedSignIn => 'Sign in again, then try once more.';
+
+  @override
+  String get boardCashierRefusedUncertain =>
+      'No answer from Deskilo. Look at the board, then try again.';
+
+  @override
+  String get boardCashierRenewHint =>
+      'A board sells under your name until the time shown, never past your own sign-in. When it ends, the board keeps its basket and asks for a cashier again.';
+
+  @override
+  String get boardCashierSellAsMe => 'Sell on this board as me';
+
+  @override
+  String boardCashierSoldBy(String name, String time) {
+    return '$name sells on it until $time';
+  }
+
+  @override
+  String boardCashierSoldByUnnamed(String time) {
+    return 'A cashier sells on it until $time';
+  }
+
+  @override
+  String get boardCashierTitle => 'Till boards';
+
+  @override
   String get bookAccountCode => 'Account code';
 
   @override
@@ -36593,6 +36657,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String standaloneInvoiceLineConversionFactor(String base) {
+    return 'How many $base';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionFailed =>
+      'The conversion was not saved. The line keeps its unit.';
+
+  @override
+  String standaloneInvoiceLineConversionHint(String unit, String base) {
+    return 'The item is counted in $base: say how many $base one $unit holds, and the line can be sold in $unit.';
+  }
+
+  @override
+  String get standaloneInvoiceLineConversionInvalid =>
+      'Enter a number above 0, with at most three decimals.';
+
+  @override
+  String standaloneInvoiceLineConversionOne(String unit) {
+    return '1 $unit =';
+  }
+
+  @override
+  String standaloneInvoiceLineConversionTitle(String unit, String base) {
+    return '$unit in $base';
+  }
+
+  @override
   String get standaloneInvoiceLineDescription => 'Description';
 
   @override
@@ -36600,6 +36692,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineGross => 'The price includes tax';
+
+  @override
+  String get standaloneInvoiceLineNewUnit => 'New unit…';
 
   @override
   String get standaloneInvoiceLineNoGoods => 'Nothing from stock (a service)';
@@ -36631,6 +36726,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneInvoiceLineUnit => 'Unit';
+
+  @override
+  String standaloneInvoiceLineUnitDefine(String unit) {
+    return '$unit (set a conversion)';
+  }
 
   @override
   String get standaloneInvoiceLines => 'Lines';

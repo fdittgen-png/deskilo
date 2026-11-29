@@ -3103,6 +3103,23 @@
   "blockedPeopleEmpty": "No ha bloqueado a nadie.",
   "blockedPeopleHint": "Una persona bloqueada no puede verle ni escribirle, y usted no puede verla ni contactarla.",
   "blockedPeopleTitle": "Personas bloqueadas",
+  "boardCashierAsks": "Pide un cajero",
+  "boardCashierAuthorized": "El terminal vende a su nombre hasta las {time}.",
+  "boardCashierEnd": "Terminar",
+  "boardCashierEnded": "El terminal ya no vende con este nombre.",
+  "boardCashierMine": "Usted vende en él hasta las {time}",
+  "boardCashierNone": "No hay ningún terminal de caja conectado a este negocio.",
+  "boardCashierRefusedNoRequest": "Este terminal no pide un cajero ahora. Espere a que muestre que espera uno.",
+  "boardCashierRefusedNotAllowed": "No puede vender en este negocio.",
+  "boardCashierRefusedNotConfigured": "Los terminales de caja aún no pueden autorizarse en esta instalación.",
+  "boardCashierRefusedNotPaired": "Este terminal no está conectado.",
+  "boardCashierRefusedSignIn": "Vuelva a iniciar sesión y pruebe otra vez.",
+  "boardCashierRefusedUncertain": "Sin respuesta de Deskilo. Mire el terminal y vuelva a intentarlo.",
+  "boardCashierRenewHint": "Un terminal vende a su nombre hasta la hora indicada, nunca más allá de su propia sesión. Cuando termina, el terminal conserva su cesta y vuelve a pedir un cajero.",
+  "boardCashierSellAsMe": "Vender en este terminal a mi nombre",
+  "boardCashierSoldBy": "{name} vende en él hasta las {time}",
+  "boardCashierSoldByUnnamed": "Un cajero vende en él hasta las {time}",
+  "boardCashierTitle": "Terminales de caja",
   "bookAccountCode": "Código de cuenta",
   "bookAccountName": "Nombre de la cuenta",
   "bookAccountPosting": "Admite asientos",
@@ -21454,6 +21471,56 @@
       }
     }
   },
+  "standaloneInvoiceLineConversionFactor": "Cuántos {base}",
+  "@standaloneInvoiceLineConversionFactor": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionFactor",
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionFailed": "No se guardó la conversión. La línea conserva su unidad.",
+  "@standaloneInvoiceLineConversionFailed": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionFailed"
+  },
+  "standaloneInvoiceLineConversionHint": "El artículo se cuenta en {base}: indique cuántos {base} contiene un {unit} y la línea podrá venderse en {unit}.",
+  "@standaloneInvoiceLineConversionHint": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionHint",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionInvalid": "Introduzca un número mayor que 0, con tres decimales como máximo.",
+  "@standaloneInvoiceLineConversionInvalid": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionInvalid"
+  },
+  "standaloneInvoiceLineConversionOne": "1 {unit} =",
+  "@standaloneInvoiceLineConversionOne": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionOne",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionTitle": "{unit} en {base}",
+  "@standaloneInvoiceLineConversionTitle": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionTitle",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneInvoiceLineDescription": "Descripción",
   "@standaloneInvoiceLineDescription": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineDescription"
@@ -21465,6 +21532,10 @@
   "standaloneInvoiceLineGross": "El precio incluye el impuesto",
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
+  },
+  "standaloneInvoiceLineNewUnit": "Nueva unidad…",
+  "@standaloneInvoiceLineNewUnit": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"
   },
   "standaloneInvoiceLineNoGoods": "Nada de las existencias (un servicio)",
   "@standaloneInvoiceLineNoGoods": {
@@ -21505,6 +21576,15 @@
   "standaloneInvoiceLineUnit": "Unidad",
   "@standaloneInvoiceLineUnit": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineUnit"
+  },
+  "standaloneInvoiceLineUnitDefine": "{unit} (definir una conversión)",
+  "@standaloneInvoiceLineUnitDefine": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineUnitDefine",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "standaloneInvoiceLines": "Líneas",
   "@standaloneInvoiceLines": {
