@@ -1136,6 +1136,7 @@ constraint item_groups.item_groups_default_sale_unit_check CHECK (((char_length(
 constraint item_groups.item_groups_deposit_minor_check CHECK ((deposit_minor >= 0))
 constraint item_groups.item_groups_inventory_unit_fkey FOREIGN KEY (workspace_id, inventory_unit) REFERENCES workspace_units(workspace_id, code)
 constraint item_groups.item_groups_label_template_check CHECK (((char_length(btrim(label_template)) >= 1) AND (char_length(btrim(label_template)) <= 60)))
+constraint item_groups.item_groups_label_template_lost_check CHECK ((char_length(label_template_lost) <= 60))
 constraint item_groups.item_groups_min_age_check CHECK (((min_age >= 1) AND (min_age <= 120)))
 constraint item_groups.item_groups_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 80)))
 constraint item_groups.item_groups_pkey PRIMARY KEY (id)
@@ -2328,6 +2329,7 @@ constraint services.services_group_overrides_known CHECK ((group_overrides <@ AR
 constraint services.services_home_location_fkey FOREIGN KEY (workspace_id, home_location_id) REFERENCES stock_locations(workspace_id, id)
 constraint services.services_inventory_unit_fkey FOREIGN KEY (workspace_id, inventory_unit) REFERENCES workspace_units(workspace_id, code)
 constraint services.services_label_template_check CHECK (((char_length(btrim(label_template)) >= 1) AND (char_length(btrim(label_template)) <= 60)))
+constraint services.services_label_template_lost_check CHECK ((char_length(label_template_lost) <= 60))
 constraint services.services_min_age_check CHECK (((min_age >= 1) AND (min_age <= 120)))
 constraint services.services_name_check CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))
 constraint services.services_pkey PRIMARY KEY (id)
@@ -2726,9 +2728,17 @@ constraint supplier_contacts.supplier_contacts_workspace_id_fkey FOREIGN KEY (wo
 constraint supplier_contacts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint supplier_contacts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint supplier_item_mappings.supplier_item_mappings_article_ref_check CHECK (((char_length(btrim(article_ref)) >= 1) AND (char_length(btrim(article_ref)) <= 80)))
+constraint supplier_item_mappings.supplier_item_mappings_description_check CHECK (((purchase_description IS NULL) OR ((char_length(purchase_description) >= 1) AND (char_length(purchase_description) <= 200))))
 constraint supplier_item_mappings.supplier_item_mappings_item_id_purchase_unit_fkey FOREIGN KEY (item_id, purchase_unit) REFERENCES item_units(item_id, unit) ON UPDATE CASCADE
 constraint supplier_item_mappings.supplier_item_mappings_item_id_variant_id_fkey FOREIGN KEY (item_id, variant_id) REFERENCES item_variants(item_id, id)
+constraint supplier_item_mappings.supplier_item_mappings_lead_check CHECK (((lead_days IS NULL) OR ((lead_days >= 0) AND (lead_days <= 365))))
+constraint supplier_item_mappings.supplier_item_mappings_minimum_check CHECK (((min_order_quantity IS NULL) OR (min_order_quantity > (0)::numeric)))
+constraint supplier_item_mappings.supplier_item_mappings_multiple_check CHECK (((order_multiple IS NULL) OR (order_multiple > (0)::numeric)))
+constraint supplier_item_mappings.supplier_item_mappings_multiple_of_check CHECK (((min_order_quantity IS NULL) OR (order_multiple IS NULL) OR (mod(min_order_quantity, order_multiple) = (0)::numeric)))
 constraint supplier_item_mappings.supplier_item_mappings_pkey PRIMARY KEY (id)
+constraint supplier_item_mappings.supplier_item_mappings_price_check CHECK (((net_price_cents IS NULL) OR (net_price_cents >= 0)))
+constraint supplier_item_mappings.supplier_item_mappings_price_currency_check CHECK (((net_price_cents IS NULL) OR (price_currency IS NOT NULL)))
+constraint supplier_item_mappings.supplier_item_mappings_price_currency_fkey FOREIGN KEY (price_currency) REFERENCES currency_reference(code)
 constraint supplier_item_mappings.supplier_item_mappings_supplier_id_article_ref_key UNIQUE (supplier_id, article_ref)
 constraint supplier_item_mappings.supplier_item_mappings_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint supplier_item_mappings.supplier_item_mappings_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -3466,7 +3476,7 @@ routine public.create_invoice_replacement_v1(p_workspace_id uuid, p_member_id uu
 routine public.create_managed_member(p_workspace_id uuid, p_identity jsonb, p_access jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:7871b90b4b5f
 routine public.create_organisation(p_head uuid, p_name text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:9d51c01834e5
 routine public.create_organisation_house_once(p_organisation uuid, p_name text, p_country text, p_currency text, p_timezone text, p_language text, p_client_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f556c76b2da9
-routine public.create_replenishment_draft_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1e4853c842d4
+routine public.create_replenishment_draft_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ed1c2524311b
 routine public.create_reservation(p_workspace_id uuid, p_seat_id uuid, p_office_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_check_in boolean, p_level_id uuid, p_desk_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:845d8aa4f859
 routine public.create_reservation_once(p_client_request_id uuid, p_workspace_id uuid, p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_check_in boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:98d868b4bfc6
 routine public.create_sample_data(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87e5c8c21a8b
@@ -3786,9 +3796,9 @@ routine public.item_group_history_append_only() -> trigger | function | invoker 
 routine public.item_group_history_v1(p_workspace_id uuid, p_group_id uuid, p_item_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:df9e7a4b0cd5
 routine public.item_group_lock(p_ids uuid[], p_exclusive boolean) -> void | function | definer | volatile | exec:service_role | body:7773d10092c7
 routine public.item_group_param_finance(p_param text) -> boolean | function | invoker | immutable | exec:service_role | body:5bd6f7715fa0
-routine public.item_group_param_kind(p_param text) -> text | function | invoker | immutable | exec:service_role | body:7d13d843f40e
-routine public.item_group_params() -> text[] | function | invoker | immutable | exec:service_role | body:c324f52d1e64
-routine public.item_group_save_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_group_id uuid, p_expected integer, p_body jsonb, p_params jsonb, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:417ae580e991
+routine public.item_group_param_kind(p_param text) -> text | function | invoker | immutable | exec:service_role | body:b78a145c325d
+routine public.item_group_params() -> text[] | function | invoker | immutable | exec:service_role | body:94567bdf8c33
+routine public.item_group_save_core(p_workspace_id uuid, p_me uuid, p_request_id uuid, p_group_id uuid, p_expected integer, p_body jsonb, p_params jsonb, p_dry boolean) -> jsonb | function | definer | volatile | exec:service_role | body:2a3338f8f32d
 routine public.item_group_save_v1(p_workspace_id uuid, p_request_id uuid, p_group_id uuid, p_expected_revision integer, p_body jsonb, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:72cbd8667efa
 routine public.item_group_unit_values(p_item_id uuid) -> TABLE(sale_unit text, sale_num bigint, sale_den bigint, sale_price bigint, purchase_unit text, purchase_num bigint, purchase_den bigint) | function | definer | stable | exec:service_role | body:80790331a108
 routine public.item_groups_depth() -> trigger | function | invoker | volatile | exec:service_role | body:d4c86b15b62f
@@ -4562,7 +4572,7 @@ routine public.save_stock_item_v1(p_workspace_id uuid, p_item_id uuid, p_expecte
 routine public.save_stock_location_v1(p_workspace_id uuid, p_place_id uuid, p_expected_revision integer, p_request_id uuid, p_place jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7caa3b8e9970
 routine public.save_stock_reorder_point_v1(p_workspace_id uuid, p_point_id uuid, p_expected_revision integer, p_request_id uuid, p_point jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:222f8211fec5
 routine public.save_supplier(p_workspace_id uuid, p_supplier_id uuid, p_name text, p_tax_id text, p_tax_id_kind text, p_street text, p_postal_code text, p_city text, p_country_code text, p_contact text, p_number text, p_subdivision text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:527806d558d6
-routine public.save_supplier_item_mapping_v1(p_workspace_id uuid, p_mapping_id uuid, p_expected_revision integer, p_request_id uuid, p_mapping jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:33d5f8523d87
+routine public.save_supplier_item_mapping_v1(p_workspace_id uuid, p_mapping_id uuid, p_expected_revision integer, p_request_id uuid, p_mapping jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1161b6f58ac0
 routine public.save_supplier_terms_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_terms jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f841d8942c0d
 routine public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb, p_total_net_cents integer, p_total_vat_cents integer, p_currency text, p_invoice_count integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0729051c79e0
 routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[]) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:21c016636d3b
@@ -4703,8 +4713,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:677c5a4f516d
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:efda773b5487
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:c58cad53ad46
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -4739,8 +4748,10 @@ routine public.stock_command_outcome_v1(p_workspace_id uuid, p_request_id uuid) 
 routine public.stock_config_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:2138595cf366
 routine public.stock_config_bool(p_obj jsonb, p_key text, p_field text, p_default boolean) -> boolean | function | invoker | immutable | exec:service_role | body:9e767539fd7b
 routine public.stock_config_int(p_obj jsonb, p_key text, p_field text) -> integer | function | invoker | immutable | exec:service_role | body:4d79fbde3696
+routine public.stock_config_number(p_obj jsonb, p_key text, p_field text, p_default numeric) -> numeric | function | invoker | immutable | exec:service_role | body:d35227278ec5
 routine public.stock_config_refuse(p_field text, p_reason text) -> void | function | invoker | immutable | exec:service_role | body:7df4c900e26f
 routine public.stock_config_uuid(p_obj jsonb, p_key text, p_field text) -> uuid | function | invoker | immutable | exec:service_role | body:44939cbcaa4c
+routine public.stock_config_whole(p_obj jsonb, p_key text, p_field text, p_default bigint) -> bigint | function | invoker | immutable | exec:service_role | body:fc9f5733ce8c
 routine public.stock_consume_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fec6db5939ae
 routine public.stock_correction_root_reason(p_workspace_id uuid, p_movement_id uuid) -> text | function | definer | stable | exec:service_role | body:214292572d0e
 routine public.stock_count_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:d3b0836023b9
@@ -4828,7 +4839,7 @@ routine public.stock_registry_page_v1(p_workspace_id uuid, p_location_id uuid, p
 routine public.stock_reorder_check(p_point_id uuid) -> void | function | definer | volatile | exec:service_role | body:ae171724a26b
 routine public.stock_reorder_quantity(p_obj jsonb, p_key text, p_default numeric) -> numeric | function | invoker | immutable | exec:service_role | body:0b131a38cdb8
 routine public.stock_reorder_reader(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:4e84c60e590e
-routine public.stock_replenishment_v1(p_workspace_id uuid, p_site_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b71e455d57e3
+routine public.stock_replenishment_v1(p_workspace_id uuid, p_site_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:df8c6999691e
 routine public.stock_resolve_code_v1(p_workspace_id uuid, p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a8fbc1e311e3
 routine public.stock_resolve_codes_v1(p_workspace_id uuid, p_codes text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6815bbd1a0a1
 routine public.stock_return_v1(p_workspace_id uuid, p_request_id uuid, p_return_id uuid, p_kind text, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6746c086b09f
@@ -4892,7 +4903,9 @@ routine public.supplier_contact_save_v1(p_workspace_id uuid, p_request_id uuid, 
 routine public.supplier_contacts_need_suppliers(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:f3a8125d583b
 routine public.supplier_guard(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:bc6e9123a7cd
 routine public.supplier_iban_check(p_iban text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:0e83b912b0b2
+routine public.supplier_item_terms_v1(p_workspace_id uuid, p_supplier_id uuid, p_item_id uuid, p_variant_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:978b20e2694b
 routine public.supplier_link_source(p_source_table text, p_source_id uuid) -> text | function | definer | volatile | exec:service_role | body:94484303da4f
+routine public.supplier_mapping_unit(p_workspace_id uuid, p_item_id uuid, p_mapping_unit text) -> text | function | definer | stable | exec:service_role | body:33fed52fa7fb
 routine public.supplier_next_number(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:bab10c3c4364
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493
 routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:145f2bb69450
@@ -4919,8 +4932,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:6e05fe27ab73
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:8a700273d054
+routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:b7feb925236d
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753
@@ -5346,6 +5358,7 @@ trigger item_dimensions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns
 trigger item_group_history.item_group_history_append_only CREATE TRIGGER item_group_history_append_only BEFORE DELETE OR UPDATE ON public.item_group_history FOR EACH ROW EXECUTE FUNCTION item_group_history_append_only()
 trigger item_group_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_group_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger item_groups.item_groups_depth CREATE TRIGGER item_groups_depth BEFORE INSERT OR UPDATE OF parent_id ON public.item_groups FOR EACH ROW EXECUTE FUNCTION item_groups_depth()
+trigger item_groups.label_format_guard CREATE TRIGGER label_format_guard BEFORE INSERT OR UPDATE OF label_template ON public.item_groups FOR EACH ROW EXECUTE FUNCTION label_format_guard()
 trigger item_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger item_units.item_units_archived CREATE TRIGGER item_units_archived BEFORE INSERT OR UPDATE OF unit ON public.item_units FOR EACH ROW EXECUTE FUNCTION item_units_archived_guard()
 trigger item_units.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_units FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5581,6 +5594,7 @@ trigger service_fulfilment_transitions.service_fulfilment_transitions_frozen CRE
 trigger service_fulfilment_transitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.service_fulfilment_transitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger service_fulfilments.service_fulfilments_frozen CREATE TRIGGER service_fulfilments_frozen BEFORE DELETE OR UPDATE ON public.service_fulfilments FOR EACH ROW EXECUTE FUNCTION service_fulfilment_frozen()
 trigger service_fulfilments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.service_fulfilments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger services.label_format_guard CREATE TRIGGER label_format_guard BEFORE INSERT OR UPDATE OF label_template ON public.services FOR EACH ROW EXECUTE FUNCTION label_format_guard()
 trigger services.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.services REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger services.refresh_public_services CREATE TRIGGER refresh_public_services AFTER INSERT OR DELETE OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger services.services_group_overrides CREATE TRIGGER services_group_overrides BEFORE UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_group_overrides()
