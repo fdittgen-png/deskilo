@@ -10,9 +10,12 @@
 --     business's own words, at most 40 characters like the text it replaces. No category is built in yet: the column is the one
 --     every master-data table carries, so a business's starter list can be added without a new shape.
 --   * services.category_id names the record. The text column `category` stays beside it as the label the category has now, kept by
---     a trigger: a rename rewrites the text of the services that hold the category, and a service that names a category by its
---     text (an importer, an app that has not been updated) is given the record of that label, made where the business has none.
---     So the public page, the exports and every reader of the text read what they read, and nothing is orphaned.
+--     a trigger: a rename rewrites the text of the services that hold the category. So the public page, the exports and every reader
+--     of the text read what they read, and nothing is orphaned.
+--   * COMPATIBILITY, dropped with the next major version (as the old VAT name was): a writer that sends only the text of a category,
+--     an app that has not been updated, is given the record of the category of that label, active or already held. A label that names
+--     none is refused with DKX04: nothing makes a category from a word, so there is no free text. The app's sheet, create_service_v1
+--     and every new writer send category_id; an assistant (mcp_delegated) writes no service at all.
 --   * The existing texts become categories in this file: one per distinct text of a business (case and edge spaces folded, the
 --     spelling of the oldest service kept), put in the order the services were grouped in, alphabetical; every service is given its record.
 --   * A category is named by its identity. One that is not the business's, or that is retired and not already on the service, is
@@ -97,18 +100,21 @@ update public.services s
 
 -- ── the one rule, at every door: a service holds a category of its business ──────────────────────────────
 -- By identity (the identity is new or changed): it must be one of the business's, and active. By text (the text is new or changed
--- while the identity is not): the active category of that label, else the one the service already holds, else a new one. Clearing
+-- while the identity is not; compatibility, see the header): the active category of that label, else the one the service already
+-- holds, else DKX04: a category is never made from a word. Clearing
 -- the identity clears the text, and clearing the text clears the identity.
 create or replace function public.services_category_rules()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
   c public.service_categories;
   v_text text;
+  -- a service moved to another business must hold a category of that one
+  v_moved boolean := tg_op = 'UPDATE' and new.workspace_id is distinct from old.workspace_id;
 begin
-  if tg_op = 'UPDATE' and new.category_id is not distinct from old.category_id and new.category is not distinct from old.category then
+  if tg_op = 'UPDATE' and not v_moved and new.category_id is not distinct from old.category_id and new.category is not distinct from old.category then
     return new;
   end if;
-  if new.category_id is not null and (tg_op = 'INSERT' or new.category_id is distinct from old.category_id) then
+  if new.category_id is not null and (tg_op = 'INSERT' or v_moved or new.category_id is distinct from old.category_id) then
     select * into c from public.service_categories x where x.id = new.category_id and x.workspace_id = new.workspace_id;
     if c.id is null then
       raise exception 'service_category_unknown' using errcode = 'DKX04', detail = 'service_category_unknown';
@@ -130,11 +136,9 @@ begin
       select * into c from public.service_categories x
        where x.workspace_id = new.workspace_id and lower(btrim(x.label)) = lower(v_text)
        order by (x.retired_at is null) desc, x.sort_order limit 1;
+      -- never made here: a label that names no category of the business, or a retired one the service does not hold, is refused
       if c.id is null or (c.retired_at is not null and c.id is distinct from case when tg_op = 'UPDATE' then old.category_id end) then
-        insert into public.service_categories (workspace_id, code, label, sort_order)
-        values (new.workspace_id, 'c_' || replace(left(gen_random_uuid()::text, 8), '-', ''), v_text,
-                coalesce((select max(y.sort_order) + 10 from public.service_categories y where y.workspace_id = new.workspace_id and y.sort_order < 100000 - 10), 10))
-        returning * into c;
+        raise exception 'service_category_unknown' using errcode = 'DKX04', detail = 'service_category_unknown';
       end if;
       new.category_id := c.id;
       new.category := c.label;
@@ -144,7 +148,7 @@ begin
 end;
 $fn$;
 revoke execute on function public.services_category_rules() from public, anon, authenticated;
-create trigger services_category_rules before insert or update of category, category_id on public.services
+create trigger services_category_rules before insert or update of category, category_id, workspace_id on public.services
   for each row execute function public.services_category_rules();
 
 -- a rename of a category rewrites the text of the services that hold it

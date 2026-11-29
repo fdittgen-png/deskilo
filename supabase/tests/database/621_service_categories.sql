@@ -6,7 +6,7 @@
 -- writer that names the label gets the record of it, made where there is none; a category is never deleted and its code never
 -- moves. Rolled back.
 begin;
-select plan(22);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004529' || lpad(n::text, 4, '0'))::uuid;
@@ -91,11 +91,15 @@ select is(pg_temp.try(format('update public.services set name = ''Deep tissue 90
   'the service that holds it is edited on');
 select ok(pg_temp.run_as(1, format('select public.service_category_retire_v1(%L, gen_random_uuid(), %L, false)::text', pg_temp.u(101), current_setting('c.a')::jsonb ->> 'id')) like '{%', 'and the category is brought back');
 
--- ── a writer that names the label ──
-select is(pg_temp.try(format('update public.services set category = %L where id = %L returning category', 'Rooms', (current_setting('s.a')::jsonb ->> 'id'))), 'Rooms',
-  'a service given a text takes the record of it, made where the business has none');
-select is(pg_temp.try(format('update public.services set category = %L where id = %L returning (select count(*)::int from public.service_categories where workspace_id = %L)::text', ' ROOMS ', (current_setting('s.a')::jsonb ->> 'id'), pg_temp.u(101))),
-  '2', 'and the same word, in another case, is the same category');
+-- ── a writer that names only the label (compatibility): it picks, it never makes ──
+select pg_temp.save(1, 101, '{"label": "Rooms"}');
+select is(pg_temp.try(format('update public.services set category = %L where id = %L returning category', ' ROOMS ', (current_setting('s.a')::jsonb ->> 'id'))), 'Rooms',
+  'a service given the text of a category takes that category, whatever the case');
+select is(pg_temp.try(format('update public.services set category = %L where id = %L returning category', 'Nowhere', (current_setting('s.a')::jsonb ->> 'id'))), 'ERR DKX04 service_category_unknown',
+  'a text that names no category is refused, and no category is made of it');
+select is((select count(*)::int from public.service_categories where workspace_id = pg_temp.u(101)), 2, 'so the business still has its two categories');
+select is(pg_temp.try(format('update public.services set workspace_id = %L where id = %L', pg_temp.u(102), (current_setting('s.a')::jsonb ->> 'id'))), 'ERR DKX04 service_category_unknown',
+  'a service moved to another business cannot keep the category of the first');
 select is(pg_temp.try(format('update public.services set category_id = null where id = %L returning coalesce(category, ''none'')', (current_setting('s.a')::jsonb ->> 'id'))), 'none',
   'clearing the category clears its text');
 
