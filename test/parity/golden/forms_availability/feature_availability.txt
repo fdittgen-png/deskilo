@@ -184,3 +184,4 @@ counterTillLayout | everywhere | y y y y y y y y y y
 counterReceiptPrinter | everywhere | y y y y y y y y y y
 counterEmbeddedTerminal | everywhere | y y y y y y y y y y
 counterCashReasons | everywhere | y y y y y y y y y y
+supplierContacts | everywhere | y y y y y y y y y y

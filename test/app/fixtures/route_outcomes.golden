@@ -100,6 +100,7 @@ signed-out on  /money/repartition-wizard -> /auth
 signed-out on  /money/sales -> /auth
 signed-out on  /money/settlement -> /auth
 signed-out on  /money/status -> /auth
+signed-out on  /money/supplier-contact-roles -> /auth
 signed-out on  /money/suppliers -> /auth
 signed-out on  /money/suppliers/:id -> /auth
 signed-out on  /nfc-config -> /auth
@@ -176,6 +177,7 @@ signed-out on  /till -> /auth
 signed-out on  /till/day -> /auth
 signed-out on  /till/drawer -> /auth
 signed-out on  /till/layout/:tillId -> /auth
+signed-out on  /till/reasons -> /auth
 signed-out on  /till/receipts -> /auth
 signed-out on  /validation -> /auth
 signed-out on  /vat -> /auth
@@ -286,6 +288,7 @@ signed-out off /money/repartition-wizard -> /auth
 signed-out off /money/sales -> /auth
 signed-out off /money/settlement -> /auth
 signed-out off /money/status -> /auth
+signed-out off /money/supplier-contact-roles -> /auth
 signed-out off /money/suppliers -> /auth
 signed-out off /money/suppliers/:id -> /auth
 signed-out off /nfc-config -> /auth
@@ -362,6 +365,7 @@ signed-out off /till -> /auth
 signed-out off /till/day -> /auth
 signed-out off /till/drawer -> /auth
 signed-out off /till/layout/:tillId -> /auth
+signed-out off /till/reasons -> /auth
 signed-out off /till/receipts -> /auth
 signed-out off /validation -> /auth
 signed-out off /vat -> /auth
@@ -472,6 +476,7 @@ no-space on  /money/repartition-wizard -> /me
 no-space on  /money/sales -> /me
 no-space on  /money/settlement -> /me
 no-space on  /money/status -> /me
+no-space on  /money/supplier-contact-roles -> /me
 no-space on  /money/suppliers -> /me
 no-space on  /money/suppliers/:id -> /me
 no-space on  /nfc-config -> /me
@@ -548,6 +553,7 @@ no-space on  /till -> /me
 no-space on  /till/day -> /me
 no-space on  /till/drawer -> /me
 no-space on  /till/layout/:tillId -> /me
+no-space on  /till/reasons -> /me
 no-space on  /till/receipts -> /me
 no-space on  /validation -> /me
 no-space on  /vat -> /me
@@ -658,6 +664,7 @@ no-space off /money/repartition-wizard -> /me
 no-space off /money/sales -> /me
 no-space off /money/settlement -> /me
 no-space off /money/status -> /me
+no-space off /money/supplier-contact-roles -> /me
 no-space off /money/suppliers -> /me
 no-space off /money/suppliers/:id -> /me
 no-space off /nfc-config -> /me
@@ -734,6 +741,7 @@ no-space off /till -> /me
 no-space off /till/day -> /me
 no-space off /till/drawer -> /me
 no-space off /till/layout/:tillId -> /me
+no-space off /till/reasons -> /me
 no-space off /till/receipts -> /me
 no-space off /validation -> /me
 no-space off /vat -> /me
@@ -844,6 +852,7 @@ member on  /money/repartition-wizard -> /calendar
 member on  /money/sales -> /calendar
 member on  /money/settlement -> (open)
 member on  /money/status -> /calendar
+member on  /money/supplier-contact-roles -> /calendar
 member on  /money/suppliers -> /calendar
 member on  /money/suppliers/:id -> /calendar
 member on  /nfc-config -> /calendar
@@ -920,6 +929,7 @@ member on  /till -> /calendar
 member on  /till/day -> /calendar
 member on  /till/drawer -> /calendar
 member on  /till/layout/:tillId -> /calendar
+member on  /till/reasons -> /calendar
 member on  /till/receipts -> /calendar
 member on  /validation -> /calendar
 member on  /vat -> /calendar
@@ -1030,6 +1040,7 @@ member off /money/repartition-wizard -> /messages
 member off /money/sales -> /messages
 member off /money/settlement -> /messages
 member off /money/status -> /messages
+member off /money/supplier-contact-roles -> /messages
 member off /money/suppliers -> /messages
 member off /money/suppliers/:id -> /messages
 member off /nfc-config -> /messages
@@ -1106,6 +1117,7 @@ member off /till -> /messages
 member off /till/day -> /messages
 member off /till/drawer -> /messages
 member off /till/layout/:tillId -> /messages
+member off /till/reasons -> /messages
 member off /till/receipts -> /messages
 member off /validation -> /messages
 member off /vat -> /messages
@@ -1216,6 +1228,7 @@ admin on  /money/repartition-wizard -> /calendar
 admin on  /money/sales -> /invoices
 admin on  /money/settlement -> (open)
 admin on  /money/status -> /money
+admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)
 admin on  /money/suppliers/:id -> (open)
 admin on  /nfc-config -> (open)
@@ -1292,6 +1305,7 @@ admin on  /till -> /calendar
 admin on  /till/day -> /calendar
 admin on  /till/drawer -> /calendar
 admin on  /till/layout/:tillId -> /calendar
+admin on  /till/reasons -> /calendar
 admin on  /till/receipts -> /money
 admin on  /validation -> /calendar
 admin on  /vat -> /calendar
@@ -1403,6 +1417,7 @@ admin off /money/repartition-wizard -> /messages
 admin off /money/sales -> /messages
 admin off /money/settlement -> /messages
 admin off /money/status -> /messages
+admin off /money/supplier-contact-roles -> /messages
 admin off /money/suppliers -> /messages
 admin off /money/suppliers/:id -> /messages
 admin off /nfc-config -> /messages
@@ -1479,6 +1494,7 @@ admin off /till -> /messages
 admin off /till/day -> /messages
 admin off /till/drawer -> /messages
 admin off /till/layout/:tillId -> /messages
+admin off /till/reasons -> /messages
 admin off /till/receipts -> /messages
 admin off /validation -> /messages
 admin off /vat -> /messages
@@ -1589,6 +1605,7 @@ owner on  /money/repartition-wizard -> /money
 owner on  /money/sales -> /invoices
 owner on  /money/settlement -> (open)
 owner on  /money/status -> /money
+owner on  /money/supplier-contact-roles -> (open)
 owner on  /money/suppliers -> (open)
 owner on  /money/suppliers/:id -> (open)
 owner on  /nfc-config -> (open)
@@ -1665,6 +1682,7 @@ owner on  /till -> /money
 owner on  /till/day -> /money
 owner on  /till/drawer -> /money
 owner on  /till/layout/:tillId -> /money
+owner on  /till/reasons -> /money
 owner on  /till/receipts -> /money
 owner on  /validation -> (open)
 owner on  /vat -> (open)
@@ -1776,6 +1794,7 @@ owner off /money/repartition-wizard -> /messages
 owner off /money/sales -> /messages
 owner off /money/settlement -> /messages
 owner off /money/status -> /messages
+owner off /money/supplier-contact-roles -> /messages
 owner off /money/suppliers -> /messages
 owner off /money/suppliers/:id -> /messages
 owner off /nfc-config -> /messages
@@ -1852,6 +1871,7 @@ owner off /till -> /messages
 owner off /till/day -> /messages
 owner off /till/drawer -> /messages
 owner off /till/layout/:tillId -> /messages
+owner off /till/reasons -> /messages
 owner off /till/receipts -> /messages
 owner off /validation -> (open)
 owner off /vat -> /messages

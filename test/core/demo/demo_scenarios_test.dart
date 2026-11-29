@@ -79,9 +79,11 @@ import 'package:deskilo/features/money/domain/lease_commitment.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
+import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -108,6 +110,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_assistant_journeys.dart';
+import '../../helpers/demo_cash_reasons_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_outbox_journeys.dart';
@@ -1580,6 +1583,28 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return offered.contains(cleaning.code) && !offered.contains('supplies') && refused;
     },
   ),
+  // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.
+  WorkspaceFeature.supplierContacts: _action(
+    _owner,
+    'Ada gives a supplier two contacts and makes the second the preferred purchasing one: the first stops being preferred, and an address that is no address is refused',
+    (w) async {
+      final repo = InMemorySupplierContacts();
+      final roles = await repo.roles(demoFirstSpaceId);
+      final orders = roles.firstWhere((r) => r.code == 'orders').id;
+      Future<void> add(String name, String email, {bool preferred = false}) => repo.saveContact(
+        demoFirstSpaceId, SupplierContactDraft(supplierId: 's1', name: name, roleId: orders, email: email, preferred: preferred), requestId: 'r-$name');
+      await add('Ana', 'ana@acme.test', preferred: true);
+      await add('Bob', 'bob@acme.test', preferred: true);
+      final contacts = await repo.contacts(demoFirstSpaceId, 's1');
+      var refused = false;
+      try {
+        await add('Cy', 'not-an-address');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'email_invalid';
+      }
+      return contacts.where((c) => c.preferred).map((c) => c.name).toList().join() == 'Bob' && refused;
+    },
+  ),
   // #4431 — the expiry report: what expired and what is about to, by date, the five basket pieces one by one, and a place keeps
   // its own.
   WorkspaceFeature.stockExpiryReport: _action(
@@ -1901,6 +1926,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'a cash sale prints its receipt and opens the drawer; a second print is the copy the server counted, COPY 1, never a '
     'new receipt; a printer that cannot be reached is refused and the sale stays made',
     (_) => receiptPrinterJourney(),
+  ),
+  // #4514 — a reason of the business's own for paid-outs, offered for them only, and refused once archived.
+  WorkspaceFeature.counterCashReasons: _action(
+    _owner,
+    'the owner adds a reason of the business for paid-outs; the till offers it for a paid-out and not for a paid-in and '
+    'records a paid-out with it; archived, it is offered no more and a paid-out with it is refused',
+    (_) => cashReasonsJourney(),
   ),
   // #4466 — the Demo's till board read by its typed code, a typo refused, its QR the same board.
   WorkspaceFeature.counterEmbeddedTerminal: _action(
