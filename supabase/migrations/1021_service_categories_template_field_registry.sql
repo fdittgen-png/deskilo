@@ -483,4 +483,4 @@ as $registry$
 $registry$;
 revoke execute on function public.template_field_registry() from public, anon;
 
-select public.set_deskilo_schema_version(1019);
+select public.set_deskilo_schema_version(1021);
