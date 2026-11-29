@@ -181,7 +181,7 @@ const List<ExportSource> workspaceExportSources = [
       'joined_at',
       'co_owner',
       'vat_treatment',
-      'payment_terms', 'payment_term_profile_id', // #4522: the member's profile beside its clause texts
+      'payment_terms',
       'managed_identity',
     },
   ),

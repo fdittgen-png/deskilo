@@ -627,6 +627,12 @@ List<String> declaredNotWritten(
 
 /// Columns of an exported table left out on purpose, and why.
 const Map<String, Set<String>> _notExportedColumns = {
+  'members': {
+    // #4522 — the member's payment-term profile: this installation's own profile row. The profiles are the business's
+    // master data (payment_term_profiles is exported whole); the member's row names one by its id, which means nothing
+    // in another installation, so a transfer names it again from there, as it names an item's group.
+    'payment_term_profile_id',
+  },
   'services': {
     // #4293 — the place an item belongs at: this installation's own place row. The places of a
     // configuration transfer are made again on import, so the id means nothing there; the home
