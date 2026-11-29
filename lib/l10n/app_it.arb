@@ -8254,6 +8254,8 @@
     "description": "#1865 task recorder: the feature's name"
   },
   "featureTierPlatform": "Piattaforma",
+  "featureTillCategoriesDesc": "I chip della cassa raggruppano i tasti secondo queste categorie, in quest'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli.",
+  "featureTillCategoriesTitle": "Categorie di cassa",
   "featureUiAnimationsDesc": "Transizioni fluide e animazioni di stato in tutta l'app. Disattivato, ogni cambiamento è istantaneo; l'impostazione di riduzione del movimento del dispositivo prevale sempre.",
   "featureUiAnimationsTitle": "Animazioni dell'interfaccia",
   "featureUniqueMonogramsDesc": "Un avatar senza foto mostra iniziali che appartengono a un solo membro: iniziale del nome e del cognome, una lettera in più in caso di conflitto, numeri solo come ultima risorsa. Disattivato: solo la prima lettera, uguale per tutti quelli che la condividono.",
@@ -25093,6 +25095,19 @@
   "tillCashReasonExpense": "Spesa",
   "tillCashReasonOther": "Altro",
   "tillCashShort": "I contanti dati sono inferiori al totale.",
+  "tillCategoriesAdd": "Aggiungi una categoria",
+  "tillCategoriesArchived": "Archiviata",
+  "tillCategoriesArchivedHelp": "Una categoria archiviata resta sui gruppi e sugli articoli che la portano e sui loro tasti di cassa; non viene più proposta.",
+  "tillCategoriesArchivedName": "{name} (archiviata)",
+  "tillCategoriesEdit": "Modifica la categoria",
+  "tillCategoriesName": "Nome",
+  "tillCategoriesNameMissing": "Dia un nome alla categoria.",
+  "tillCategoriesNameTaken": "Un'altra categoria ha già questo nome.",
+  "tillCategoriesNameTooLong": "Al massimo {max} caratteri.",
+  "tillCategoriesSaved": "La categoria è salvata.",
+  "tillCategoriesSubtitle": "I chip sotto cui la cassa raggruppa i tasti, nell'ordine mostrato qui.",
+  "tillCategoriesTitle": "Categorie di cassa",
+  "tillCategoriesUnknown": "Questa categoria non appartiene a questa attività.",
   "tillCategoryAll": "Tutti",
   "@tillCategoryAll": {
     "description": "#4366 the till"

@@ -87,6 +87,13 @@ enum MasterDataKind {
     Icons.label_outline,
     [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterCashReasons],
   ),
+  // #4530 — the categories the till groups its keys under
+  tillCategories(
+    MasterDataGroup.placesAndStock,
+    Routes.tillCategories,
+    Icons.category_outlined,
+    [WorkspaceFeature.counterTillSessions, WorkspaceFeature.tillCategories],
+  ),
   // #4466 — the till boards: one connected by its QR code or its typed code
   devices(
     MasterDataGroup.placesAndStock,
@@ -158,6 +165,7 @@ enum MasterDataKind {
     places => l10n.stockPlacesTitle,
     tills => l10n.masterDataTills,
     cashReasons => l10n.cashReasonsTitle,
+    tillCategories => l10n.tillCategoriesTitle,
     devices => l10n.devicePairingTitle,
     suppliers => l10n.bookRoleSuppliers,
     supplierContactRoles => l10n.supplierContactRolesTitle,
@@ -178,6 +186,7 @@ enum MasterDataKind {
     places => l10n.masterDataPlacesDesc,
     tills => l10n.masterDataTillsDesc,
     cashReasons => l10n.cashReasonsSubtitle,
+    tillCategories => l10n.tillCategoriesSubtitle,
     devices => l10n.devicePairingSubtitle,
     suppliers => l10n.masterDataSuppliersDesc,
     supplierContactRoles => l10n.masterDataSupplierContactRolesDesc,

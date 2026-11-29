@@ -7,9 +7,11 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'cash_reason.dart';
+import 'till_category.dart';
 import 'till_day.dart';
 
 export 'cash_reason.dart';
+export 'till_category.dart';
 
 /// One session of a till, open: the float it started with and who opened it.
 class DrawerSession {
@@ -241,6 +243,13 @@ abstract interface class TillDrawerPort {
   /// #4514 -- writes a reason: a new one of the business's own (no [code]), or an existing one's name (its own only),
   /// processes, position and archive. Who configures the tills, where cash reasons are on.
   Future<CashReason> saveCashReason(String workspaceId, {String? code, required String name, required Set<CashReasonProcess> processes, int? position, bool? archived});
+
+  /// #4530 -- the business's till categories, archived ones included, in its order. Read whatever the feature.
+  Future<List<TillCategory>> tillCategories(String workspaceId);
+
+  /// #4530 -- writes a category: a new one (no [code]; its code made from its name) or an existing one's name, position and
+  /// archive. Who configures the tills, where till categories are on.
+  Future<TillCategory> saveTillCategory(String workspaceId, {String? code, required String name, int? position, bool? archived});
 
   /// A cash entry in or out of the drawer of [sessionId]; a request id replays the entry it made.
   Future<DrawerEntryMade> cashEntry(String workspaceId, {required String requestId, required String sessionId, required DrawerEntry entry});

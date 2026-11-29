@@ -1002,6 +1002,17 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
+<!-- anchor: user.money.till-categories -->
+### Group the till's keys in categories
+
+**Audience:** Administrator · Owner
+
+You sell many items at a counter and want the till to show them under a few chips — coffee, fresh, gifts — in the order you choose.
+
+The till groups its keys under chips, one per **Till category**, in the order of your business's list; **All** shows every key. A group picks its category in its sheet (**Till category**), and an item without one of its own shows its group's. Only a category from the list can be picked, never a typed word: two spellings of the same word are always one chip.
+
+Turn on **Till categories** (it needs till sessions) and open **Master data** › **Till categories**, where someone who may configure the tills edits them. **Add a category** gives one with its **Name**; another active category of the same name is refused. The arrows move a category up or down, which is the order of the chips at the till. A category marked **Archived** is no longer offered; the groups and items that hold it keep it, and its chip stays while a key carries it. The categories a business typed on its groups and items before became its list once: spellings that differ only in capitals or spaces became one category, named as they were written most often. With the feature off, the till and the group sheet still use the list as it is, and none is edited. (#4530)
+
 <!-- anchor: user.money.till-layout -->
 ### Lay out your till
 

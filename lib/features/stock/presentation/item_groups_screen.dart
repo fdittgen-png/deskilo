@@ -11,6 +11,8 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../money/domain/till_category.dart';
+import '../../money/providers/till_drawer_providers.dart' show tillCategoriesProvider;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -72,10 +74,17 @@ class _GroupList extends ConsumerWidget {
       fallback: (_) => const <StockItem>[],
     );
     final units = await pickableUnitsOf(ref, workspaceId, keep: group?.params['inventory_unit'] as String?);
+    // #4530 -- the till categories are a choice too: a failed read opens the sheet with the group's own only
+    final tillCategories = await guardRead(
+      domain: 'stock',
+      message: 'the till categories could not be read for a group',
+      read: () => ref.read(tillCategoriesProvider(workspaceId).future),
+      fallback: (_) => const <TillCategory>[],
+    );
     if (!context.mounted) return;
     final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units,
         labels: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels),
-        stockOnKeys: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys)));
+        stockOnKeys: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys), tillCategories: tillCategories));
     if (saved) ref.invalidate(itemGroupListProvider(workspaceId));
   }
 

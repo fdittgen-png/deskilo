@@ -8254,6 +8254,8 @@
     "description": "#1865 task recorder: the feature's name"
   },
   "featureTierPlatform": "Plattform",
+  "featureTillCategoriesDesc": "Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel.",
+  "featureTillCategoriesTitle": "Kassenkategorien",
   "featureUiAnimationsDesc": "Sanfte Übergänge und Zustandsanimationen in der ganzen App. Aus bedeutet: Jede Änderung erfolgt sofort; die Bewegung-reduzieren-Einstellung des Geräts hat immer Vorrang.",
   "featureUiAnimationsTitle": "Oberflächen-Animationen",
   "featureUniqueMonogramsDesc": "Ein Avatar ohne Foto zeigt Initialen, die zu genau einem Mitglied gehören: Anfangsbuchstabe von Vor- und Nachname, bei einer Kollision ein weiterer Buchstabe, Zahlen erst als letzter Ausweg. Aus: nur der erste Buchstabe, gleich für alle, die ihn teilen.",
@@ -25093,6 +25095,19 @@
   "tillCashReasonExpense": "Ausgabe",
   "tillCashReasonOther": "Sonstiges",
   "tillCashShort": "Der gegebene Betrag ist kleiner als die Summe.",
+  "tillCategoriesAdd": "Kategorie hinzufügen",
+  "tillCategoriesArchived": "Archiviert",
+  "tillCategoriesArchivedHelp": "Eine archivierte Kategorie bleibt an den Gruppen und Artikeln, die sie tragen, und an ihren Kassentasten; sie wird nicht mehr angeboten.",
+  "tillCategoriesArchivedName": "{name} (archiviert)",
+  "tillCategoriesEdit": "Kategorie bearbeiten",
+  "tillCategoriesName": "Name",
+  "tillCategoriesNameMissing": "Geben Sie der Kategorie einen Namen.",
+  "tillCategoriesNameTaken": "Eine andere Kategorie trägt diesen Namen bereits.",
+  "tillCategoriesNameTooLong": "Höchstens {max} Zeichen.",
+  "tillCategoriesSaved": "Die Kategorie ist gespeichert.",
+  "tillCategoriesSubtitle": "Die Chips, unter denen die Kasse ihre Tasten gruppiert, in der hier gezeigten Reihenfolge.",
+  "tillCategoriesTitle": "Kassenkategorien",
+  "tillCategoriesUnknown": "Diese Kategorie gehört nicht zu diesem Unternehmen.",
   "tillCategoryAll": "Alle",
   "@tillCategoryAll": {
     "description": "#4366 the till"

@@ -73,6 +73,7 @@ abstract final class HelpAnchor {
   static const moneyTill = 'user.money.till';
   static const moneyTillDrawer = 'user.money.till-drawer';
   static const moneyTillLayout = 'user.money.till-layout';
+  static const moneyTillCategories = 'user.money.till-categories'; // #4530
   static const moneyTillOffline = 'user.money.till-offline';
   static const moneyTillPrinter = 'user.money.till-printer';
   static const moneyTillReceipts = 'user.money.till.receipts';

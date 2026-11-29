@@ -8254,6 +8254,8 @@
     "description": "#1865 task recorder: the feature's name"
   },
   "featureTierPlatform": "Plataforma",
+  "featureTillCategoriesDesc": "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos.",
+  "featureTillCategoriesTitle": "Categorías de caja",
   "featureUiAnimationsDesc": "Transiciones suaves y animaciones de estado en toda la aplicación. Desactivado, cada cambio es instantáneo; el ajuste de reducción de movimiento del dispositivo siempre prevalece.",
   "featureUiAnimationsTitle": "Animaciones de la interfaz",
   "featureUniqueMonogramsDesc": "Un avatar sin foto muestra iniciales que pertenecen a un solo miembro: inicial del nombre y del apellido, una letra más si dos coinciden, y números solo como último recurso. Desactivado: solo la primera letra, repetida en todos los que la comparten.",
@@ -25093,6 +25095,19 @@
   "tillCashReasonExpense": "Gasto",
   "tillCashReasonOther": "Otro",
   "tillCashShort": "El efectivo entregado es inferior al total.",
+  "tillCategoriesAdd": "Añadir una categoría",
+  "tillCategoriesArchived": "Archivada",
+  "tillCategoriesArchivedHelp": "Una categoría archivada se queda en los grupos y artículos que la llevan y en sus teclas de caja; ya no se ofrece.",
+  "tillCategoriesArchivedName": "{name} (archivada)",
+  "tillCategoriesEdit": "Editar la categoría",
+  "tillCategoriesName": "Nombre",
+  "tillCategoriesNameMissing": "Dé un nombre a la categoría.",
+  "tillCategoriesNameTaken": "Otra categoría ya tiene este nombre.",
+  "tillCategoriesNameTooLong": "Como máximo {max} caracteres.",
+  "tillCategoriesSaved": "La categoría está guardada.",
+  "tillCategoriesSubtitle": "Los chips bajo los que la caja agrupa sus teclas, en el orden que se muestra aquí.",
+  "tillCategoriesTitle": "Categorías de caja",
+  "tillCategoriesUnknown": "Esta categoría no es de este negocio.",
   "tillCategoryAll": "Todos",
   "@tillCategoryAll": {
     "description": "#4366 the till"

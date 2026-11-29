@@ -13705,6 +13705,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureTierPlatform => 'Plattform';
 
   @override
+  String get featureTillCategoriesDesc =>
+      'Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel.';
+
+  @override
+  String get featureTillCategoriesTitle => 'Kassenkategorien';
+
+  @override
   String get featureUiAnimationsDesc =>
       'Sanfte Übergänge und Zustandsanimationen in der ganzen App. Aus bedeutet: Jede Änderung erfolgt sofort; die Bewegung-reduzieren-Einstellung des Geräts hat immer Vorrang.';
 
@@ -42834,6 +42841,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillCashShort => 'Der gegebene Betrag ist kleiner als die Summe.';
+
+  @override
+  String get tillCategoriesAdd => 'Kategorie hinzufügen';
+
+  @override
+  String get tillCategoriesArchived => 'Archiviert';
+
+  @override
+  String get tillCategoriesArchivedHelp =>
+      'Eine archivierte Kategorie bleibt an den Gruppen und Artikeln, die sie tragen, und an ihren Kassentasten; sie wird nicht mehr angeboten.';
+
+  @override
+  String tillCategoriesArchivedName(String name) {
+    return '$name (archiviert)';
+  }
+
+  @override
+  String get tillCategoriesEdit => 'Kategorie bearbeiten';
+
+  @override
+  String get tillCategoriesName => 'Name';
+
+  @override
+  String get tillCategoriesNameMissing =>
+      'Geben Sie der Kategorie einen Namen.';
+
+  @override
+  String get tillCategoriesNameTaken =>
+      'Eine andere Kategorie trägt diesen Namen bereits.';
+
+  @override
+  String tillCategoriesNameTooLong(int max) {
+    return 'Höchstens $max Zeichen.';
+  }
+
+  @override
+  String get tillCategoriesSaved => 'Die Kategorie ist gespeichert.';
+
+  @override
+  String get tillCategoriesSubtitle =>
+      'Die Chips, unter denen die Kasse ihre Tasten gruppiert, in der hier gezeigten Reihenfolge.';
+
+  @override
+  String get tillCategoriesTitle => 'Kassenkategorien';
+
+  @override
+  String get tillCategoriesUnknown =>
+      'Diese Kategorie gehört nicht zu diesem Unternehmen.';
 
   @override
   String get tillCategoryAll => 'Alle';

@@ -150,6 +150,7 @@
   "user.money.till": "Kasse",
   "user.money.till-printer": "Den Beleg drucken und die Kassenlade öffnen",
   "user.money.till-drawer": "Kasse öffnen, zählen und schließen",
+  "user.money.till-categories": "Die Tasten der Kasse in Kategorien gruppieren",
   "user.money.till-layout": "Ihre Kasse gestalten",
   "user.money.till-offline": "Wenn die Kasse offline ist",
   "user.money.till.receipts": "Belege und Kartenantworten an der Kasse",

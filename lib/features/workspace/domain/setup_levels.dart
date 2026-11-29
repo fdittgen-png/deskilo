@@ -303,6 +303,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         // #4442
         WorkspaceFeature.unitsOfMeasure,
         WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, // #4448, #4368, #4466, #4514, #4520
+        WorkspaceFeature.tillCategories, // #4530
       },
     ),
   ],
