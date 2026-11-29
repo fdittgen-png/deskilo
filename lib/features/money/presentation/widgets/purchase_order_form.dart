@@ -26,6 +26,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/service_item.dart';
+import '../../providers/item_rates_provider.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/pickable_units_provider.dart';
 import '../screens/money_view_data.dart';
@@ -364,6 +365,17 @@ class PurchaseOrderForm {
     ];
   }
 
+  /// #4479 -- a line that names an item starts under the purchase rate the item is under (its own, else its group's), unless one was picked.
+  Future<void> _startRate(BuildContext context, int i, String itemId, VoidCallback refresh) async {
+    final container = ProviderScope.containerOf(context);
+    final id = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.purchase;
+    final rate = container.read(vatRatesProvider).value?.where((r) => r.id == id && r.active).firstOrNull;
+    if (itemIds[i] != itemId || rate == null || vatRateIds[i] != null || vatPercents[i] != null) return;
+    vatRateIds[i] = rate.id;
+    vatPercents[i] = rate.percent;
+    refresh();
+  }
+
   /// #4479 -- a line that names a stocked item starts in the unit the supplier sells it in, else its default purchase unit, else its own;
   /// a unit already chosen that the item converts from is kept.
   Future<void> _startUnit(BuildContext context, int i, String itemId, VoidCallback refresh) async {
@@ -432,6 +444,7 @@ class PurchaseOrderForm {
         itemIds[i] = v;
         refresh();
         if (v != null) unawaited(_startUnit(context, i, v, refresh));
+        if (v != null) unawaited(_startRate(context, i, v, refresh));
       },
     ),
     AppTextField(

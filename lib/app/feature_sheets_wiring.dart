@@ -18,6 +18,7 @@ import '../features/members/presentation/member_profile_link.dart';
 import '../features/money/domain/line_unit.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
+import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
@@ -142,6 +143,11 @@ final List<Override> featureSheetsFromApp = [
           itemUnits: group.unitsWith(config.units),
           general: general,
         );
+  }),
+  // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
+  itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
+    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};
+    return ref.watch(itemGroupsProvider).ratesInForce(workspaceId);
   }),
   // #4495 — the places a setting may name, each with its full path as site › place (the workspace feature never imports the stock).
   settingPlacesProvider.overrideWith((ref, workspaceId) async {

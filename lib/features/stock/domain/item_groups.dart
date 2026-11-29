@@ -276,6 +276,9 @@ class ItemGroupDraft {
   Map<String, Object?> toJson() => {'name': name, 'parent_id': parentId, 'parameters': parameters};
 }
 
+/// The sale and purchase VAT rate an item is under, its own or its group's (#4479).
+typedef ItemRates = ({String? sale, String? purchase});
+
 /// The item groups of a business.
 abstract interface class ItemGroups {
   Future<List<ItemGroup>> groups(String workspaceId);
@@ -291,6 +294,9 @@ abstract interface class ItemGroups {
   Future<void> delete(String workspaceId, {required String requestId, required String groupId, required int expectedRevision});
 
   Future<ItemEffective> effective(String workspaceId, String itemId);
+
+  /// The rates in force of every item of the business that has one, by item id, in one read.
+  Future<Map<String, ItemRates>> ratesInForce(String workspaceId);
 
   Future<List<GroupHistoryRow>> history(String workspaceId, {String? groupId, String? itemId, int limit = 50});
 }

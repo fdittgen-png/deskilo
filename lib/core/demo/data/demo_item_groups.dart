@@ -229,6 +229,13 @@ class DemoItemGroups implements ItemGroups {
   }
 
   @override
+  Future<Map<String, ItemRates>> ratesInForce(String workspaceId) async => {
+    for (final item in {..._member.keys, ..._own.keys})
+      if (_pick(item, 'vat_rate_id').value != null || _pick(item, groupParamPurchaseVat).value != null)
+        item: (sale: _pick(item, 'vat_rate_id').value as String?, purchase: _pick(item, groupParamPurchaseVat).value as String?),
+  };
+
+  @override
   Future<List<GroupHistoryRow>> history(String workspaceId, {String? groupId, String? itemId, int limit = 50}) async => [
     for (final h in _history)
       if ((groupId == null || h.groupId == groupId) && (itemId == null || h.itemId == itemId)) h,
