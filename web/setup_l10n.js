@@ -1679,6 +1679,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Cash reasons",
     "Name the reasons of cash put into or taken out of a till drawer, and of a count that differs, beside the built-in ones. Off: the till offers the reasons as they are."
+   ],
+   "supplierContacts": [
+    "Supplier contacts",
+    "Each supplier has contacts, each with a role, and one of them is its preferred purchasing contact; the supplier also carries the terms agreed once (the currency of its orders, the days its bills are due, the days its orders take). A new order starts from them."
    ]
   },
   "process": {
@@ -3777,6 +3781,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motifs d'espèces",
     "Nommer les motifs des espèces versées dans un tiroir de caisse ou retirées, et d'un comptage qui diffère, à côté des motifs prévus. Désactivé : la caisse propose les motifs tels quels."
+   ],
+   "supplierContacts": [
+    "Contacts des fournisseurs",
+    "Chaque fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré ; le fournisseur porte aussi les conditions convenues une fois (la devise de ses commandes, les jours d’échéance de ses factures, les jours de livraison de ses commandes). Une nouvelle commande en part."
    ]
   },
   "process": {
@@ -5875,6 +5883,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Bargeldgründe",
     "Die Gründe für Bargeld, das in eine Kassenschublade eingezahlt oder entnommen wird, und für eine abweichende Zählung benennen, neben den vorgegebenen. Aus: Die Kasse bietet die Gründe an, wie sie sind."
+   ],
+   "supplierContacts": [
+    "Lieferantenkontakte",
+    "Jeder Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter Einkaufskontakt; der Lieferant trägt außerdem die einmal vereinbarten Bedingungen (die Währung seiner Bestellungen, die Tage bis zur Fälligkeit seiner Rechnungen, die Tage bis zur Lieferung seiner Bestellungen). Eine neue Bestellung geht von ihnen aus."
    ]
   },
   "process": {
@@ -7973,6 +7985,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motivos de efectivo",
     "Nombrar los motivos del efectivo que entra en un cajón de caja o sale de él, y de un recuento que difiere, junto a los previstos. Desactivado: la caja ofrece los motivos tal como están."
+   ],
+   "supplierContacts": [
+    "Contactos de proveedores",
+    "Cada proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido; el proveedor lleva además las condiciones acordadas una vez (la moneda de sus pedidos, los días de vencimiento de sus facturas, los días de entrega de sus pedidos). Un pedido nuevo parte de ellas."
    ]
   },
   "process": {
@@ -10071,6 +10087,10 @@ window.SETUP_L10N={
    "counterCashReasons": [
     "Motivi di contante",
     "Indicare i motivi del contante versato in un cassetto di cassa o prelevato, e di un conteggio che differisce, accanto a quelli previsti. Disattivato: la cassa propone i motivi così come sono."
+   ],
+   "supplierContacts": [
+    "Contatti dei fornitori",
+    "Ogni fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito; il fornitore porta anche le condizioni concordate una volta (la valuta dei suoi ordini, i giorni di scadenza delle sue fatture, i giorni di consegna dei suoi ordini). Un nuovo ordine parte da queste."
    ]
   },
   "process": {
