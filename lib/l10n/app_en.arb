@@ -56002,6 +56002,10 @@
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutNothingToSell": "This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?",
+  "@tillLayoutNothingToSell": {
+    "description": "#4543 before publishing a till layout that has nothing to sell"
+  },
   "tillLayoutPageDesk": "Desk",
   "@tillLayoutPageDesk": {
     "description": "#4448 the till layout editor"

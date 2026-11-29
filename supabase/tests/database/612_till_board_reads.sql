@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4519 (1004): what a till board reads under a cashier's lease, with the lease's till: the till's published layout and
--- the sellable items its keys name, or the first sellable items without one; the till's newest open draft, never another
+-- the sellable items its keys name, or the first sellable items without one; #4543 (1029): a layout with nothing to sell
+-- (no item key and no category key) reads as no layout; the till's newest open draft, never another
 -- till's; nothing for a member who may not sell. Rolled back.
 begin;
-select plan(9);
+select plan(12);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -90,6 +91,8 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select set_config('t.a', pg_temp.f(pg_temp.till(1, 62001, null, 'Till A'), 'till_id'), false);
 select set_config('t.b', pg_temp.f(pg_temp.till(1, 62002, null, 'Till B'), 'till_id'), false);
+select set_config('t.c', pg_temp.f(pg_temp.till(1, 62005, null, 'Till C'), 'till_id'), false);
+select set_config('t.d', pg_temp.f(pg_temp.till(1, 62006, null, 'Till D'), 'till_id'), false);
 insert into public.services (id, workspace_id, name, price_cents, active, sellable, sort_order) values
   (pg_temp.u(901), pg_temp.u(101), 'Bread', 250, true, true, 1),
   (pg_temp.u(902), pg_temp.u(101), 'Croissant', 120, true, true, 2),
@@ -99,6 +102,15 @@ insert into public.till_layouts (workspace_id, till_id, name, status, layout) va
     jsonb_build_object('tablet', jsonb_build_object('cells', jsonb_build_array(
       jsonb_build_object('kind', 'item_key', 'row', 0, 'col', 0, 'params', jsonb_build_object('item_id', pg_temp.u(902))),
       jsonb_build_object('kind', 'item_key', 'row', 0, 'col', 1, 'params', jsonb_build_object('item_id', pg_temp.u(903))))))))));
+-- till C's layout holds the basket and the payment keys only; till D's a category key
+insert into public.till_layouts (workspace_id, till_id, name, status, layout) values
+  (pg_temp.u(101), current_setting('t.c')::uuid, 'Pay only', 'published', jsonb_build_object('pages', jsonb_build_array(jsonb_build_object('grids',
+    jsonb_build_object('tablet', jsonb_build_object('cells', jsonb_build_array(
+      jsonb_build_object('kind', 'basket', 'row', 0, 'col', 0),
+      jsonb_build_object('kind', 'function_key', 'row', 2, 'col', 0, 'params', jsonb_build_object('function', 'pay_cash'))))))))),
+  (pg_temp.u(101), current_setting('t.d')::uuid, 'Pages', 'published', jsonb_build_object('pages', jsonb_build_array(jsonb_build_object('grids',
+    jsonb_build_object('tablet', jsonb_build_object('cells', jsonb_build_array(
+      jsonb_build_object('kind', 'category_key', 'row', 0, 'col', 0, 'params', jsonb_build_object('page', 0, 'label', 'Drinks')))))))));
 select pg_temp.sopen(1, 62003, current_setting('t.a')::uuid, 0);
 select pg_temp.sopen(1, 62004, current_setting('t.b')::uuid, 0);
 select set_config('t.rb', pg_temp.f(pg_temp.draft(1, 62010, current_setting('t.b')::uuid, '{"lines": [{"description": "Item", "quantity": "1", "unit_price": "3.00", "supply": "general", "unit": {"code": "unit", "label": "unit", "un_ece_code": "C62"}}]}'), 'receipt_id'), false);
@@ -110,6 +122,10 @@ select ok(pg_temp.cat(2, current_setting('t.a')::uuid)::jsonb -> 'layout' ? 'pag
 select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.b')::uuid)::jsonb -> 'items') x),
   array['Bread', 'Croissant'], 'till B, without a layout, reads the sellable items by their order');
 select is(pg_temp.cat(2, current_setting('t.b')::uuid)::jsonb -> 'layout', 'null'::jsonb, 'and no layout');
+select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.c')::uuid)::jsonb -> 'items') x),
+  array['Bread', 'Croissant'], 'till C, whose layout sells nothing, reads the sellable items as a till without a layout');
+select is(pg_temp.cat(2, current_setting('t.c')::uuid)::jsonb -> 'layout', 'null'::jsonb, 'and no layout');
+select ok(pg_temp.cat(2, current_setting('t.d')::uuid)::jsonb -> 'layout' ? 'pages', 'a layout with a category key is kept');
 select is(left(pg_temp.cat(2, pg_temp.u(999)), 9), 'ERR DKL02', 'a till that is not the business''s reads nothing');
 select is(left(pg_temp.cat(4, current_setting('t.a')::uuid), 9), 'ERR DKN01', 'nor does someone of another business');
 

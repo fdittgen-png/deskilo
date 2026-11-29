@@ -43476,6 +43476,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n\'y a pas de place libre pour cet élément sur cette grille.';
 
   @override
+  String get tillLayoutNothingToSell =>
+      'Cette disposition n\'a aucune touche d\'article ni de catégorie : la caisse et son boîtier gardent les touches qu\'ils font de vos articles. La publier quand même ?';
+
+  @override
   String get tillLayoutPageDesk => 'Accueil';
 
   @override

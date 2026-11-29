@@ -43296,6 +43296,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay sitio libre para este elemento en esta cuadrícula.';
 
   @override
+  String get tillLayoutNothingToSell =>
+      'Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?';
+
+  @override
   String get tillLayoutPageDesk => 'Mostrador';
 
   @override

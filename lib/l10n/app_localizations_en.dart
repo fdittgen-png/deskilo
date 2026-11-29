@@ -42940,6 +42940,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no free place for this widget on this grid.';
 
   @override
+  String get tillLayoutNothingToSell =>
+      'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?';
+
+  @override
   String get tillLayoutPageDesk => 'Desk';
 
   @override
