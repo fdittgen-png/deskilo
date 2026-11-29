@@ -60353,6 +60353,30 @@ abstract class AppLocalizations {
   /// **'Article reference'**
   String get stockMappingArticle;
 
+  /// #4521 supplier item purchasing terms: stockMappingDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase description'**
+  String get stockMappingDescription;
+
+  /// #4521 supplier item purchasing terms: stockMappingLeadDays
+  ///
+  /// In en, this message translates to:
+  /// **'Lead time in days'**
+  String get stockMappingLeadDays;
+
+  /// #4521 supplier item purchasing terms: stockMappingMinimum
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum order quantity'**
+  String get stockMappingMinimum;
+
+  /// #4521 supplier item purchasing terms: stockMappingMultiple
+  ///
+  /// In en, this message translates to:
+  /// **'Order multiple'**
+  String get stockMappingMultiple;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -60364,6 +60388,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
+
+  /// #4521 supplier item purchasing terms: stockMappingPrice
+  ///
+  /// In en, this message translates to:
+  /// **'Net price per purchase unit'**
+  String get stockMappingPrice;
+
+  /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
+  ///
+  /// In en, this message translates to:
+  /// **'Currency of the price'**
+  String get stockMappingPriceCurrency;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -60905,6 +60941,12 @@ abstract class AppLocalizations {
   /// **'An order in another currency needs its rate.'**
   String get stockReasonCostRateMissing;
 
+  /// #4521 supplier item purchasing terms: stockReasonCurrencyUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'This currency is not in the currency list.'**
+  String get stockReasonCurrencyUnknown;
+
   /// #4169 the stock editors: a text under a field the server refused
   ///
   /// In en, this message translates to:
@@ -61151,6 +61193,12 @@ abstract class AppLocalizations {
   /// **'A name has 1 to 60 characters.'**
   String get stockReasonNameMalformed;
 
+  /// #4521 supplier item purchasing terms: stockReasonNotAMultiple
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum must be a multiple of the order multiple.'**
+  String get stockReasonNotAMultiple;
+
   /// #4170 transfers and take-out: a label or message
   ///
   /// In en, this message translates to:
@@ -61216,6 +61264,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A price is zero or more.'**
   String get stockReasonPriceInvalid;
+
+  /// #4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency
+  ///
+  /// In en, this message translates to:
+  /// **'A price needs a currency.'**
+  String get stockReasonPriceNeedsCurrency;
 
   /// #4294 reorder points: a label or a message
   ///

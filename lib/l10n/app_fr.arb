@@ -22052,6 +22052,22 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingDescription": "Description d'achat",
+  "@stockMappingDescription": {
+    "description": "#4521 supplier item purchasing terms: stockMappingDescription"
+  },
+  "stockMappingLeadDays": "Délai en jours",
+  "@stockMappingLeadDays": {
+    "description": "#4521 supplier item purchasing terms: stockMappingLeadDays"
+  },
+  "stockMappingMinimum": "Quantité minimale de commande",
+  "@stockMappingMinimum": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMinimum"
+  },
+  "stockMappingMultiple": "Multiple de commande",
+  "@stockMappingMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
+  },
   "stockMappingNoVariant": "Sans variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -22059,6 +22075,14 @@
   "stockMappingNone": "Aucun article fournisseur n’est encore associé.",
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockMappingPrice": "Prix net par unité d'achat",
+  "@stockMappingPrice": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+  },
+  "stockMappingPriceCurrency": "Devise du prix",
+  "@stockMappingPriceCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
   },
   "stockMappingSupplier": "Fournisseur de l’article",
   "@stockMappingSupplier": {
@@ -22353,6 +22377,10 @@
   "@stockReasonCostRateMissing": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
+  "stockReasonCurrencyUnknown": "Cette devise ne figure pas dans la liste des devises.",
+  "@stockReasonCurrencyUnknown": {
+    "description": "#4521 supplier item purchasing terms: stockReasonCurrencyUnknown"
+  },
   "stockReasonDefaultPurchaseTwice": "Une seule unité peut être celle par défaut pour les achats.",
   "@stockReasonDefaultPurchaseTwice": {
     "description": "#4169 the stock editors: a text under a field the server refused"
@@ -22475,6 +22503,10 @@
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonNotAMultiple": "Le minimum doit être un multiple du multiple de commande.",
+  "@stockReasonNotAMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"
+  },
   "stockReasonOneSource": "Un transfert n’a qu’un emplacement de départ.",
   "@stockReasonOneSource": {
     "description": "#4170 transfers and take-out: a label or message"
@@ -22509,6 +22541,10 @@
   "stockReasonPriceInvalid": "Un prix est nul ou positif.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonPriceNeedsCurrency": "Un prix a besoin d’une devise.",
+  "@stockReasonPriceNeedsCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency"
   },
   "stockReasonQuantityAndTarget": "Indiquez une quantité à commander ou un niveau à atteindre, pas les deux.",
   "stockReasonQuantityInvalid": "Une quantité est un nombre supérieur à zéro avec six décimales au plus.",

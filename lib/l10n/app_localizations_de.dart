@@ -38032,10 +38032,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMappingArticle => 'Artikelnummer';
 
   @override
+  String get stockMappingDescription => 'Einkaufsbeschreibung';
+
+  @override
+  String get stockMappingLeadDays => 'Lieferzeit in Tagen';
+
+  @override
+  String get stockMappingMinimum => 'Mindestbestellmenge';
+
+  @override
+  String get stockMappingMultiple => 'Bestellvielfaches';
+
+  @override
   String get stockMappingNoVariant => 'Ohne Variante';
 
   @override
   String get stockMappingNone => 'Noch kein Lieferantenartikel zugeordnet.';
+
+  @override
+  String get stockMappingPrice => 'Nettopreis je Einkaufseinheit';
+
+  @override
+  String get stockMappingPriceCurrency => 'Währung des Preises';
 
   @override
   String get stockMappingSupplier => 'Lieferant des Artikels';
@@ -38378,6 +38396,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Bestellung in anderer Währung braucht ihren Kurs.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'Diese Währung steht nicht in der Währungsliste.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Nur eine Einheit kann Standard für Einkäufe sein.';
 
@@ -38536,6 +38558,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockReasonNameMalformed => 'Ein Name hat 1 bis 60 Zeichen.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'Die Mindestmenge muss ein Vielfaches des Bestellvielfachen sein.';
+
+  @override
   String get stockReasonOneSource =>
       'Eine Umlagerung hat genau einen Entnahmeplatz.';
 
@@ -38576,6 +38602,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'Ein Preis ist null oder größer.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'Ein Preis braucht eine Währung.';
 
   @override
   String get stockReasonQuantityAndTarget =>

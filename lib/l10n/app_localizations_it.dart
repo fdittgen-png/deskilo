@@ -37972,11 +37972,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockMappingArticle => 'Riferimento dell’articolo';
 
   @override
+  String get stockMappingDescription => 'Descrizione di acquisto';
+
+  @override
+  String get stockMappingLeadDays => 'Tempi di consegna in giorni';
+
+  @override
+  String get stockMappingMinimum => 'Quantità minima d\'ordine';
+
+  @override
+  String get stockMappingMultiple => 'Multiplo d\'ordine';
+
+  @override
   String get stockMappingNoVariant => 'Senza variante';
 
   @override
   String get stockMappingNone =>
       'Nessun articolo del fornitore è ancora associato.';
+
+  @override
+  String get stockMappingPrice => 'Prezzo netto per unità di acquisto';
+
+  @override
+  String get stockMappingPriceCurrency => 'Valuta del prezzo';
 
   @override
   String get stockMappingSupplier => 'Fornitore dell’articolo';
@@ -38320,6 +38338,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un ordine in un’altra valuta richiede il suo tasso.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'Questa valuta non è nell\'elenco delle valute.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Una sola unità può essere quella predefinita per gli acquisti.';
 
@@ -38479,6 +38501,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReasonNameMalformed => 'Un nome ha da 1 a 60 caratteri.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'Il minimo deve essere un multiplo del multiplo d\'ordine.';
+
+  @override
   String get stockReasonOneSource =>
       'Un trasferimento ha un solo luogo di prelievo.';
 
@@ -38518,6 +38544,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'Un prezzo è zero o più.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'Un prezzo richiede una valuta.';
 
   @override
   String get stockReasonQuantityAndTarget =>

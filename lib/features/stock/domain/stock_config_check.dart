@@ -3,7 +3,10 @@
 // #4169 (B1) -- what the editors check before they ask: the cheap, local half
 // of the server's rules, so a mistake is shown under its field at once. The
 // server decides; a refusal it gives is shown under the same field.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
 import 'stock_config.dart';
+import 'stock_variants.dart';
 
 /// The location kinds a person can create, from the broadest level to the narrowest. The
 /// legacy `warehouse` is a site made before the levels: it is kept, not offered.
@@ -204,6 +207,7 @@ StockConfigRefused? supplierMappingRefusal({
   required String articleRef,
   required String? purchaseUnit,
   required bool refTaken,
+  MappingTerms terms = const MappingTerms(),
 }) {
   if (!supplierKnown) return const StockConfigRefused('supplier_id', StockRefusal.supplierForeign);
   if (item == null) return const StockConfigRefused('item_id', StockRefusal.itemForeign);
@@ -212,5 +216,33 @@ StockConfigRefused? supplierMappingRefusal({
     return const StockConfigRefused('purchase_unit', StockRefusal.unitNotOfItem);
   }
   if (refTaken) return const StockConfigRefused('article_ref', StockRefusal.mappingDuplicate);
+  return mappingTermsRefusal(terms);
+}
+
+/// #4521 -- what the server refuses of an article's purchasing terms (1007): a description of at most 200 characters, a price that
+/// is not negative and has a currency of the reference, a minimum and a multiple above zero with the minimum a multiple of the
+/// multiple, and a lead time of 0 to 365 days. Null: none.
+StockConfigRefused? mappingTermsRefusal(MappingTerms t) {
+  final price = t.netPriceCents;
+  final currency = t.priceCurrency;
+  final minimum = t.minOrderQuantity;
+  final multiple = t.orderMultiple;
+  final lead = t.leadDays;
+  if ((t.description?.length ?? 0) > 200) return const StockConfigRefused('purchase_description', StockRefusal.outOfRange);
+  if (price != null && price < 0) return const StockConfigRefused('net_price_cents', StockRefusal.outOfRange);
+  if (currency != null && !Currencies.isKnown(currency)) return const StockConfigRefused('price_currency', StockRefusal.currencyUnknown);
+  if (price != null && currency == null) return const StockConfigRefused('price_currency', StockRefusal.priceNeedsCurrency);
+  if (minimum != null && minimum <= 0) return const StockConfigRefused('min_order_quantity', StockRefusal.outOfRange);
+  if (multiple != null && multiple <= 0) return const StockConfigRefused('order_multiple', StockRefusal.outOfRange);
+  if (minimum != null && multiple != null && !_isMultiple(minimum, multiple)) {
+    return const StockConfigRefused('min_order_quantity', StockRefusal.notAMultiple);
+  }
+  if (lead != null && (lead < 0 || lead > 365)) return const StockConfigRefused('lead_days', StockRefusal.outOfRange);
   return null;
+}
+
+/// Whether [value] is a whole number of [step]s, to the thousandth (the quantities of an order have no finer grain).
+bool _isMultiple(double value, double step) {
+  final n = (value / step * 1000).round();
+  return n % 1000 == 0;
 }

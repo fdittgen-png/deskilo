@@ -2,6 +2,7 @@
 //
 // #4401 -- what a stock save sends, typed: no map crosses a port. Each draft writes the body its server function
 // reads (`toJson`), key for key as the screens built it before, and the Demo reads the same fields.
+import 'stock_variants.dart';
 
 /// A place as it is saved: a new one or one read at its revision (the port names which).
 class StockPlaceDraft {
@@ -52,6 +53,7 @@ class SupplierMappingDraft {
     required this.active,
     this.variantId,
     this.purchaseUnit,
+    this.terms = const MappingTerms(),
   });
 
   final String? supplierId;
@@ -61,6 +63,9 @@ class SupplierMappingDraft {
   final String? purchaseUnit;
   final bool active;
 
+  /// #4521 -- the purchasing terms of the article.
+  final MappingTerms terms;
+
   Map<String, Object?> toJson() => {
     'supplier_id': supplierId,
     'item_id': itemId,
@@ -68,6 +73,7 @@ class SupplierMappingDraft {
     'article_ref': articleRef,
     'purchase_unit': purchaseUnit,
     'active': active,
+    ...terms.toJson(),
   };
 }
 

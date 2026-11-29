@@ -84,6 +84,36 @@ class StockVariant {
   };
 }
 
+/// #4521 -- the purchasing terms of a supplier's article, all optional: a description, a net price per purchase unit in a currency of
+/// the currency reference, a minimum order quantity that is a multiple of the order multiple, and the days an order takes.
+class MappingTerms {
+  const MappingTerms({
+    this.description,
+    this.netPriceCents,
+    this.priceCurrency,
+    this.minOrderQuantity,
+    this.orderMultiple,
+    this.leadDays,
+  });
+
+  final String? description;
+  final int? netPriceCents;
+  final String? priceCurrency;
+  final double? minOrderQuantity;
+  final double? orderMultiple;
+  final int? leadDays;
+
+  /// The six keys of the save command, each carried (null clears a field).
+  Map<String, Object?> toJson() => {
+    'purchase_description': description,
+    'net_price_cents': netPriceCents,
+    'price_currency': priceCurrency,
+    'min_order_quantity': minOrderQuantity,
+    'order_multiple': orderMultiple,
+    'lead_days': leadDays,
+  };
+}
+
 /// A supplier's article mapped to an item.
 class SupplierItemMapping {
   const SupplierItemMapping({
@@ -95,6 +125,7 @@ class SupplierItemMapping {
     required this.articleRef,
     required this.purchaseUnit,
     required this.active,
+    this.terms = const MappingTerms(),
   });
 
   final String id;
@@ -108,6 +139,9 @@ class SupplierItemMapping {
   final String? purchaseUnit;
   final bool active;
 
+  /// #4521 -- what a purchase from this article needs: its description, net price and currency, minimum, multiple and lead time.
+  final MappingTerms terms;
+
   factory SupplierItemMapping.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'supplier_item_mappings');
     return SupplierItemMapping(
@@ -119,6 +153,14 @@ class SupplierItemMapping {
       articleRef: r.string('article_ref'),
       purchaseUnit: r.stringOrNull('purchase_unit'),
       active: r.boolOr('active', fallback: true),
+      terms: MappingTerms(
+        description: r.stringOrNull('purchase_description'),
+        netPriceCents: r.intOrNull('net_price_cents'),
+        priceCurrency: r.stringOrNull('price_currency'),
+        minOrderQuantity: r.doubleOrNull('min_order_quantity'),
+        orderMultiple: r.doubleOrNull('order_multiple'),
+        leadDays: r.intOrNull('lead_days'),
+      ),
     );
   }
 }

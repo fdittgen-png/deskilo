@@ -37939,11 +37939,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockMappingArticle => 'Referencia del artículo';
 
   @override
+  String get stockMappingDescription => 'Descripción de compra';
+
+  @override
+  String get stockMappingLeadDays => 'Plazo en días';
+
+  @override
+  String get stockMappingMinimum => 'Cantidad mínima de pedido';
+
+  @override
+  String get stockMappingMultiple => 'Múltiplo de pedido';
+
+  @override
   String get stockMappingNoVariant => 'Sin variante';
 
   @override
   String get stockMappingNone =>
       'Aún no hay ningún artículo del proveedor asociado.';
+
+  @override
+  String get stockMappingPrice => 'Precio neto por unidad de compra';
+
+  @override
+  String get stockMappingPriceCurrency => 'Moneda del precio';
 
   @override
   String get stockMappingSupplier => 'Proveedor del artículo';
@@ -38287,6 +38305,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un pedido en otra moneda necesita su tipo.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'Esta moneda no está en la lista de monedas.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Solo una unidad puede ser la predeterminada para compras.';
 
@@ -38445,6 +38467,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un nombre tiene de 1 a 60 caracteres.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'El mínimo debe ser múltiplo del múltiplo de pedido.';
+
+  @override
   String get stockReasonOneSource =>
       'Un traslado tiene un solo lugar de origen.';
 
@@ -38483,6 +38509,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'Un precio es cero o más.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'Un precio necesita una moneda.';
 
   @override
   String get stockReasonQuantityAndTarget =>

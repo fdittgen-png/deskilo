@@ -403,6 +403,7 @@ class DemoStockConfigCommands implements StockConfigCommands {
       articleRef: ref,
       purchaseUnit: unit,
       refTaken: _mappings.values.any((m) => m.supplierId == supplier && m.articleRef == ref && m.id != mappingId),
+      terms: mapping.terms,
     );
     if (refused != null) throw refused;
     final id = mappingId ?? 'demo-map-${_next++}';
@@ -410,7 +411,7 @@ class DemoStockConfigCommands implements StockConfigCommands {
     _mappings[id] = SupplierItemMapping(
       id: id, revision: revision, supplierId: supplier!, itemId: itemId!,
       variantId: body.containsKey('variant_id') ? body['variant_id'] as String? : old?.variantId,
-      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? true,
+      articleRef: ref, purchaseUnit: unit, active: body['active'] as bool? ?? true, terms: mapping.terms,
     );
     return (id: id, revision: revision, replayed: false);
   }

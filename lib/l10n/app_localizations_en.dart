@@ -37628,10 +37628,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingArticle => 'Article reference';
 
   @override
+  String get stockMappingDescription => 'Purchase description';
+
+  @override
+  String get stockMappingLeadDays => 'Lead time in days';
+
+  @override
+  String get stockMappingMinimum => 'Minimum order quantity';
+
+  @override
+  String get stockMappingMultiple => 'Order multiple';
+
+  @override
   String get stockMappingNoVariant => 'No variant';
 
   @override
   String get stockMappingNone => 'No supplier article is mapped yet.';
+
+  @override
+  String get stockMappingPrice => 'Net price per purchase unit';
+
+  @override
+  String get stockMappingPriceCurrency => 'Currency of the price';
 
   @override
   String get stockMappingSupplier => 'Supplier of the article';
@@ -37971,6 +37989,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'An order in another currency needs its rate.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'This currency is not in the currency list.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Only one unit can be the default for purchases.';
 
@@ -38123,6 +38145,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockReasonNameMalformed => 'A name has 1 to 60 characters.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'The minimum must be a multiple of the order multiple.';
+
+  @override
   String get stockReasonOneSource => 'One transfer has one place to take from.';
 
   @override
@@ -38161,6 +38187,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'A price is zero or more.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'A price needs a currency.';
 
   @override
   String get stockReasonQuantityAndTarget =>

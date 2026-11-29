@@ -5,14 +5,19 @@
 // An explicit save, never a guess from a name; the same article of one
 // supplier is mapped once, and a unit the item does not list is refused with
 // its field.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/currency_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -144,17 +149,19 @@ Future<bool> _showMappingEditor(
   required SupplierItemMapping? mapping,
 }) {
   final l10n = context.l10n;
-  final draft = _MappingDraft(data, mapping);
+  final format = appFormatOf(context);
+  final draft = _MappingDraft(data, mapping, format);
   return showAppFormSheet(
     context,
     AppFormSheet(
       title: l10n.stockMappingsEdit,
       submitLabel: l10n.stockEditSave,
       submitKey: const ValueKey('stock-mapping-save'),
-      onDispose: draft.article.dispose,
+      onDispose: draft.dispose,
       validate: () => {
         if (draft.supplier == null) 'supplier_id': l10n.stockRequiredSupplier,
         if (draft.article.text.trim().isEmpty) 'article_ref': l10n.stockRequiredArticle,
+        ...draft.termProblems(l10n),
       },
       onSubmit: () => draft.save(l10n, commands, workspaceId),
       builder: draft.build,
@@ -163,21 +170,77 @@ Future<bool> _showMappingEditor(
 }
 
 class _MappingDraft {
-  _MappingDraft(this.data, this.mapping)
+  _MappingDraft(this.data, this.mapping, this.format)
     : article = TextEditingController(text: mapping?.articleRef ?? ''),
+      description = TextEditingController(text: mapping?.terms.description ?? ''),
+      currency = TextEditingController(text: mapping?.terms.priceCurrency ?? ''),
+      price = TextEditingController(text: _priceText(mapping?.terms, format)),
+      minimum = TextEditingController(text: _quantityText(mapping?.terms.minOrderQuantity)),
+      multiple = TextEditingController(text: _quantityText(mapping?.terms.orderMultiple)),
+      lead = TextEditingController(text: mapping?.terms.leadDays?.toString() ?? ''),
       supplier = mapping?.supplierId,
       variant = mapping?.variantId,
       unit = mapping?.purchaseUnit;
 
+  static String _priceText(MappingTerms? t, AppFormat format) {
+    final cents = t?.netPriceCents;
+    final code = t?.priceCurrency;
+    if (cents == null || code == null || !Currencies.isKnown(code)) return '';
+    return amountInputText(cents, currency: code, locale: format.locale);
+  }
+
+  static String _quantityText(double? q) => q == null ? '' : (q == q.roundToDouble() ? q.toInt().toString() : q.toString());
+
   final _Loaded data;
   final SupplierItemMapping? mapping;
+  final AppFormat format;
   final TextEditingController article;
+  final TextEditingController description;
+  final TextEditingController currency;
+  final TextEditingController price;
+  final TextEditingController minimum;
+  final TextEditingController multiple;
+  final TextEditingController lead;
   String? supplier;
   String? variant;
   String? unit;
 
   /// One per editor: a retry of the same save answers once.
   final String requestId = newRequestId();
+
+  void dispose() {
+    for (final c in [article, description, currency, price, minimum, multiple, lead]) {
+      c.dispose();
+    }
+  }
+
+  String? get _currencyCode {
+    final code = currency.text.trim().toUpperCase();
+    return code.isEmpty ? null : code;
+  }
+
+  bool get _priceCurrencyKnown => _currencyCode != null && Currencies.isKnown(_currencyCode!);
+
+  /// The terms as typed; null in a part that is empty or cannot be read (what cannot be read is a problem of its field).
+  MappingTerms terms() => MappingTerms(
+    description: description.text.trim().isEmpty ? null : description.text.trim(),
+    netPriceCents: _priceCurrencyKnown ? format.readAmount(price.text, currency: _currencyCode!, allowNegative: false).minor : null,
+    priceCurrency: _currencyCode,
+    minOrderQuantity: _number(minimum.text),
+    orderMultiple: _number(multiple.text),
+    leadDays: int.tryParse(lead.text.trim()),
+  );
+
+  double? _number(String text) => text.trim().isEmpty ? null : format.parseNumber(text, grouping: false)?.toDouble();
+
+  /// What a person typed that is not a number, each under its field.
+  Map<String, String> termProblems(AppLocalizations l10n) => {
+    if (price.text.trim().isNotEmpty && _priceCurrencyKnown && format.readAmount(price.text, currency: _currencyCode!, allowNegative: false).minor == null)
+      'net_price_cents': l10n.amountFieldNotANumber,
+    if (minimum.text.trim().isNotEmpty && _number(minimum.text) == null) 'min_order_quantity': l10n.stockReasonMalformed,
+    if (multiple.text.trim().isNotEmpty && _number(multiple.text) == null) 'order_multiple': l10n.stockReasonMalformed,
+    if (lead.text.trim().isNotEmpty && int.tryParse(lead.text.trim()) == null) 'lead_days': l10n.stockReasonMalformed,
+  };
 
   Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId) async {
     return guardSave(
@@ -193,6 +256,7 @@ class _MappingDraft {
             articleRef: article.text.trim(),
             purchaseUnit: unit,
             active: true,
+            terms: terms(),
           ),
           requestId: requestId,
           mappingId: mapping?.id,
@@ -255,6 +319,58 @@ class _MappingDraft {
           unit = v;
           refresh();
         },
+      ),
+      const FormGap(),
+      AppTextField(
+        key: const ValueKey('stock-mapping-description'),
+        controller: description,
+        fieldKey: 'purchase_description',
+        label: l10n.stockMappingDescription,
+      ),
+      const FormGap(),
+      CurrencyField(
+        textKey: const ValueKey('stock-mapping-currency'),
+        controller: currency,
+        fieldKey: 'price_currency',
+        label: l10n.stockMappingPriceCurrency,
+        onChanged: (_) => refresh(),
+      ),
+      const FormGap(),
+      if (_priceCurrencyKnown)
+        AppAmountField(
+          key: const ValueKey('stock-mapping-price'),
+          controller: price,
+          fieldKey: 'net_price_cents',
+          label: l10n.stockMappingPrice,
+          currency: _currencyCode!,
+          allowNegative: false,
+        ),
+      if (_priceCurrencyKnown) const FormGap(),
+      AppTextField(
+        key: const ValueKey('stock-mapping-minimum'),
+        controller: minimum,
+        fieldKey: 'min_order_quantity',
+        label: l10n.stockMappingMinimum,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+      ),
+      const FormGap(),
+      AppTextField(
+        key: const ValueKey('stock-mapping-multiple'),
+        controller: multiple,
+        fieldKey: 'order_multiple',
+        label: l10n.stockMappingMultiple,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+      ),
+      const FormGap(),
+      AppTextField(
+        key: const ValueKey('stock-mapping-lead-days'),
+        controller: lead,
+        fieldKey: 'lead_days',
+        label: l10n.stockMappingLeadDays,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
     ];
   }
