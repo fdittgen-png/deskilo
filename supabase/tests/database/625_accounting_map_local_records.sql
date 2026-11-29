@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4531 (1026): the local side of an accounting map is a record of the business and the key is derived from it. A tax map picks a rate by
+-- #4531 (1029): the local side of an accounting map is a record of the business and the key is derived from it. A tax map picks a rate by
 -- its id and keeps the link when the rate is renamed or when its percent changes (the key is read for the day asked, following the rate's
 -- versions); an unknown or another business's record is refused (DKA03); an account or item map needs a book mapping of the chart behind
 -- its role (DKA04), the typed key included; a party is picked by id; a map whose record is retired or gone says so in the connection's

@@ -16,7 +16,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dka01 => l10n.refusalChangedMeanwhile,
       DkCode.dka02 => l10n.refusalAccountingClosed,
       DkCode.dka03 => l10n.refusalAccountingValue,
-      // #4531 (1026): an account or item map whose role no account of the chart carries.
+      // #4531 (1029): an account or item map whose role no account of the chart carries.
       DkCode.dka04 => l10n.refusalAccountingMapAccount,
       DkCode.dkb01 => l10n.refusalBankLineDecided,
       DkCode.dkb02 => l10n.refusalBankLineRefused,

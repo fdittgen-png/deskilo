@@ -124,7 +124,7 @@ declare
   v_old text := $a$'remote_code', m.remote_code, 'remote_name', m.remote_name)$a$;
 begin
   if length(v_def) - length(replace(v_def, v_old, '')) <> length(v_old) then
-    raise exception '1026: the map columns are not found exactly once' using errcode = 'P0001';
+    raise exception '1029: the map columns are not found exactly once' using errcode = 'P0001';
   end if;
   v_def := replace(v_def, v_old,
     $a$'remote_code', m.remote_code, 'remote_name', m.remote_name,
@@ -220,4 +220,4 @@ update public.accounting_maps m
          order by mm.id, v.active desc, v.valid_from desc) r
  where r.map_id = m.id;
 
-select public.set_deskilo_schema_version(1026);
+select public.set_deskilo_schema_version(1029);
