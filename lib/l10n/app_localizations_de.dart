@@ -12574,6 +12574,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Kassenbelege';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Bestand auf den Kassentasten';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.';
 
@@ -19874,6 +19881,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Kassenkategorie';
+
+  @override
+  String get itemGroupTillShowsStock => 'Bestand an der Kasse anzeigen';
 
   @override
   String get itemGroupTrackingSerial => 'Pro Stück (seriell)';
@@ -43137,6 +43147,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillFailed =>
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity auf Lager';
+  }
 
   @override
   String get tillKeysEmpty =>

@@ -96,6 +96,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.counterCashReasons,
   // #4523 — printing shelf labels and price tags is asked for.
   WorkspaceFeature.stockLabels,
+  // #4520 — the stock on the till keys is asked for.
+  WorkspaceFeature.counterStockOnKeys,
   // #4165 — a customer invoice without a member-month is asked for.
   WorkspaceFeature.standaloneInvoicing,
   // #1598 — renaming the gear a member sees is asked for, never
@@ -294,6 +296,7 @@ void main() {
       'counterEmbeddedTerminal': true,
       'counterCashReasons': true,
       'stockLabels': true,
+      'counterStockOnKeys': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

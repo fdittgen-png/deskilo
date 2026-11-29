@@ -89,6 +89,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterEmbeddedTerminal,
   // #4514 — the cash reasons are named on Master data, beside the tills.
   WorkspaceFeature.counterCashReasons,
+  // #4520 — the item's till setting is in its till section; nothing to set up.
+  WorkspaceFeature.counterStockOnKeys,
   // Booking and the plan read what is already set up.
   WorkspaceFeature.seriesBooking,
   WorkspaceFeature.seatDayTimeline,

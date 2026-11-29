@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4361 (G12) -- one item group in a sheet: its name, where it sits (a group nests one level), the shared settings
-// it carries and, for a group that exists, what changed it. Saving first PREVIEWS: the sheet says which settings
-// reach how many items, which keep their own value and which cannot be reached, and a second save applies it
-// (editing anything in between asks for a new preview). The group's id is made once per sheet and the save carries
-// one request id and the revision it read, so a retry after a lost answer answers once and a group that moved
-// meanwhile is refused. A group nothing uses can be deleted here.
+// #4361 (G12) -- one item group in a sheet: its name, where it sits (a group nests one level), the shared settings it carries and, for a group that
+// exists, what changed it. Saving first PREVIEWS: the sheet says which settings reach how many items, which keep their own value and which cannot be
+// reached, and a second save applies it (editing anything in between asks for a new preview). The group's id is made once per sheet and the save
+// carries one request id and the revision it read, so a retry after a lost answer answers once and a group that moved meanwhile is refused. A group
+// nothing uses can be deleted here.
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
@@ -34,10 +33,10 @@ import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
-/// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the
-/// person may see and set what an item costs or sells for (manageServices and viewFinances); #4523: whether the business
-/// prints labels (stockLabels), only then the label format is offered, else the group's is kept as it is.
-typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool labels});
+/// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the person may see and set what an
+/// item costs or sells for (manageServices and viewFinances); #4523: whether the business prints labels (stockLabels), only then the label format is
+/// offered, else the group's is kept as it is; #4520: whether the till keys may show the stock (counterStockOnKeys).
+typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool labels, bool stockOnKeys});
 
 /// Opens the sheet of [group] (null: a new group); true when something was saved or deleted.
 Future<bool> showItemGroupSheet(
@@ -46,7 +45,7 @@ Future<bool> showItemGroupSheet(
   required String workspaceId,
   required ItemGroup? group,
   required List<ItemGroup> groups,
-  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], labels: false),
+  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], labels: false, stockOnKeys: false),
 }) {
   final l10n = context.l10n;
   final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context));
@@ -81,6 +80,7 @@ class _GroupDraft {
       tagMode = group?.params['tag_mode'] as String?,
       unit = group?.params['inventory_unit'] as String?,
       sold = group?.params['sold_by_weight'] as bool?,
+      showsStock = group?.params[groupParamTillShowsStock] as bool?,
       depositItem = group?.params[groupParamDepositItem] as String?,
       zone = group?.params['home_zone_id'] as String?,
       vat = group?.params['vat_rate_id'] as String?,
@@ -123,6 +123,7 @@ class _GroupDraft {
   String? tagMode;
   String? unit;
   bool? sold;
+  bool? showsStock;
   String? depositItem;
   String? zone;
   String? vat;
@@ -165,6 +166,7 @@ class _GroupDraft {
       'sold_by_weight': sold,
       groupParamCategory: _text('tillCategory'),
       groupParamColour: _text('keyColour'),
+      groupParamTillShowsStock: showsStock,
       groupParamDepositItem: depositItem,
       groupParamDepositMinor: _int('depositMinor'),
       groupParamLabelTemplate: labelFormat,
@@ -332,24 +334,15 @@ class _GroupDraft {
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
       const FormGap(), AppTextField(key: const ValueKey('item-group-till-category'), controller: fields['tillCategory'], fieldKey: 'tillCategory', label: l10n.itemGroupTillCategory, onChanged: (_) => _preview = null),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
+      // #4520 -- how many are in stock, on the item's till key, where the business asked for it (counterStockOnKeys)
+      if (choices.stockOnKeys) ...[const FormGap(), AppDropdownField<bool?>(key: const ValueKey('item-group-shows-stock'), label: l10n.itemGroupTillShowsStock, value: showsStock,
+        items: [(null, l10n.itemGroupNotSet), (true, l10n.itemGroupYes), (false, l10n.itemGroupNo)], onChanged: (v) => edit(() => showsStock = v))],
       const FormGap(),
-      AppDropdownField<String?>(
-        key: const ValueKey('item-group-deposit-item'),
-        label: l10n.itemGroupDepositItem,
-        value: depositItem,
-        items: [(null, l10n.itemGroupNotSet), for (final i in choices.items) (i.id, i.name)],
-        onChanged: (v) => edit(() => depositItem = v),
-      ),
+      AppDropdownField<String?>(key: const ValueKey('item-group-deposit-item'), label: l10n.itemGroupDepositItem, value: depositItem,
+        items: [(null, l10n.itemGroupNotSet), for (final i in choices.items) (i.id, i.name)], onChanged: (v) => edit(() => depositItem = v)),
       const FormGap(),
-      AppTextField(
-        key: const ValueKey('item-group-deposit-minor'),
-        controller: fields['depositMinor'],
-        fieldKey: 'depositMinor',
-        label: l10n.itemGroupDepositAmount,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        onChanged: (_) => _preview = null,
-      ),
+      AppTextField(key: const ValueKey('item-group-deposit-minor'), controller: fields['depositMinor'], fieldKey: 'depositMinor', label: l10n.itemGroupDepositAmount,
+        keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly], onChanged: (_) => _preview = null),
       if (choices.labels) ...[const FormGap(), LabelFormatField(fieldKey: const ValueKey('item-group-label-template'), value: labelFormat,
         lost: labelFormat == null ? group?.labelLost : null, onChanged: (v) => edit(() => labelFormat = v))],
   ];

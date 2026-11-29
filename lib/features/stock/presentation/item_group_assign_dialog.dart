@@ -258,7 +258,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
         if (view.reaches != null) Text(l10n.itemGroupMoveReaches(view.reaches!), key: const ValueKey('item-group-move-reaches')),
         const Divider(),
         for (final p in itemGroupEditable)
-          if (data.effective.params[p] != null) _param(context, l10n, p, data.effective.params[p]!, canGiveBack: current != null, revision: data.revision),
+          if (data.effective.params[p] != null && (p != groupParamTillShowsStock || _stockOnKeys)) _param(context, l10n, p, data.effective.params[p]!, canGiveBack: current != null, revision: data.revision),
         // #4479 -- the units follow the group live: from it, or the item's own
         if (current != null)
           for (final block in ItemUnitBlock.values)
@@ -273,6 +273,9 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       ],
     );
   }
+
+  /// #4520 -- the stock on the till keys is asked for (counterStockOnKeys): only then is the item's setting offered.
+  bool get _stockOnKeys => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys);
 
   Widget _param(BuildContext context, AppLocalizations l10n, String p, EffectiveParam param, {required bool canGiveBack, required int revision}) => Padding(
     key: ValueKey('item-group-param-$p'),

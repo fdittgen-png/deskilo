@@ -7522,6 +7522,8 @@
   "featureCounterReceiptPrinterTitle": "Impresora de tiques",
   "featureCounterReceiptsDesc": "Una venta en el mostrador da un ticket inmutable, numerado una sola vez, con el cobro recibido. Solo se ofrece donde la operación del país está soportada, y dice claramente cuándo no lo está.",
   "featureCounterReceiptsTitle": "Tickets de caja",
+  "featureCounterStockOnKeysDesc": "La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información.",
+  "featureCounterStockOnKeysTitle": "Existencias en las teclas de caja",
   "featureCounterTillLayoutDesc": "Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.",
   "featureCounterTillLayoutTitle": "Diseños de caja",
   "featureCounterTillSessionsDesc": "Abra una caja con su fondo, cuente el cajón al cierre y cierre el día con su informe. Una venta necesita una caja abierta; el efectivo esperado se deriva de lo cobrado, nunca se escribe.",
@@ -11759,6 +11761,7 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Mostrar las existencias en la caja",
   "itemGroupTrackingSerial": "Por pieza (serie)",
   "itemGroupUnitsFollowHint": "La siguen todos los artículos de este grupo que no tienen unidad propia",
   "@itemGroupUnitsFollowHint": {
@@ -25035,6 +25038,7 @@
   "tillDrawerTillSave": "Guardar la caja",
   "tillDrawerTitle": "Cajón de caja",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
+  "tillKeyInStock": "{quantity} en existencias",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Artículos para cobrar",
   "tillLayoutAdd": "Añadir un elemento",

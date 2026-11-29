@@ -193,4 +193,5 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.counterEmbeddedTerminal => l10n.featureCounterEmbeddedTerminalTitle,
       WorkspaceFeature.counterCashReasons => l10n.featureCounterCashReasonsTitle,
       WorkspaceFeature.stockLabels => l10n.featureStockLabelsTitle,
+      WorkspaceFeature.counterStockOnKeys => l10n.featureCounterStockOnKeysTitle,
 };

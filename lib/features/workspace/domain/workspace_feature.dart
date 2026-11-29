@@ -217,8 +217,7 @@ enum WorkspaceFeature {
 
   /// #1287 — roles a workspace defines itself, each an ADDITIVE set of
   /// permissions on top of a member's base role (ADR 0029). Off, the
-  /// four built-in roles are all there are, which is what every space
-  /// had before.
+  /// four built-in roles are all there are, which is what every space had before.
   customRoles,
 
   /// #1288 — questions a workspace asks its members beyond the identity
@@ -449,7 +448,8 @@ enum WorkspaceFeature {
   counterEmbeddedTerminal,
   counterCashReasons,
   supplierContacts,
-  stockLabels;
+  stockLabels,
+  counterStockOnKeys;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

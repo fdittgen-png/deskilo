@@ -19,6 +19,7 @@ const itemGroupEditable = [
   'sold_by_weight',
   'till_category',
   'quick_key_colour',
+  'till_shows_stock',
   'deposit_item_id',
   'deposit_minor',
   'label_template',
@@ -38,6 +39,8 @@ const groupParamSalePrice = 'default_sale_price_cents';
 
 /// The name of the label format a group or an item prints with (#4523).
 const groupParamLabelTemplate = 'label_template';
+/// The name of the item setting that shows the stock on its till key (#4520).
+const groupParamTillShowsStock = 'till_shows_stock';
 
 /// The units a group carries (#4479): followed live by every item of the group that keeps no unit of its own, as the till category is.
 const itemGroupUnits = [

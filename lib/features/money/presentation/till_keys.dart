@@ -2,9 +2,11 @@
 //
 // #4366 -- the till's quick keys: the items as a grid of keys, each in the colour its item settings give it, under the
 // category chips the items' till categories make. The keys without a category are under "All" only.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
@@ -92,6 +94,26 @@ class _TillKeysState extends State<TillKeys> {
   }
 }
 
+/// #4520 -- a till key's words: the item's name and, for an item that shows its stock, how many are in stock.
+Widget tillKeyLabel(BuildContext context, TillKey item) {
+  final name = Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center);
+  final stock = item.inStock;
+  final parsed = stock == null ? null : ExactQuantity.tryParse(stock).value;
+  if (parsed == null) return name;
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      name,
+      Text(
+        context.l10n.tillKeyInStock(appFormatOf(context).quantity(parsed, unit: item.unit)),
+        key: ValueKey('till-key-stock-${item.id}'),
+        style: Theme.of(context).textTheme.labelSmall,
+        textAlign: TextAlign.center,
+      ),
+    ],
+  );
+}
+
 class _Key extends StatelessWidget {
   const _Key({required this.item, required this.onTap});
 
@@ -101,7 +123,7 @@ class _Key extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colour = _tillKeyColour(item.colour);
-    final text = Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center);
+    final text = tillKeyLabel(context, item);
     final key = ValueKey('till-key-${item.id}');
     if (colour == null) return FilledButton.tonal(key: key, onPressed: () => onTap(item), child: text);
     // the label stays readable on whatever colour the item was given

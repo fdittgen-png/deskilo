@@ -3206,6 +3206,8 @@ A traced good names what it was taken from. When you sell an item tracked by lot
 
 To choose the lot yourself, press **Choose the lot** on the line: the lots on hand are listed with their date and what is left, the first to expire first. A lot past its date is shown and cannot be chosen. **The first to expire (chosen by the stock)** leaves the choice to the stock again. An item that is not tracked by lot says it has no lot to choose.
 
+**Stock on the keys.** An item whose till setting **Show the stock at the till** is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (**12 in stock**). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on **Stock on the till keys** on the **Features** screen first.
+
 ### Print the receipt and open the drawer
 
 **Audience:** Administrator · Owner

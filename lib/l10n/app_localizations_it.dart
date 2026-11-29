@@ -12551,6 +12551,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Scontrini di cassa';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un\'informazione.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Giacenza sui tasti di cassa';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.';
 
@@ -19837,6 +19844,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Categoria in cassa';
+
+  @override
+  String get itemGroupTillShowsStock => 'Mostrare la giacenza alla cassa';
 
   @override
   String get itemGroupTrackingSerial => 'Per pezzo (seriale)';
@@ -43053,6 +43063,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity in giacenza';
+  }
 
   @override
   String get tillKeysEmpty =>

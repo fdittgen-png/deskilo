@@ -12599,6 +12599,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Tickets de caisse';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'La touche de caisse d\'un article qui montre son stock dit combien il y en a en stock, sur les emplacements qui tiennent du stock. Un article le montre par son propre réglage ou celui de son groupe. La caisse vend toujours à zéro : la quantité est une information.';
+
+  @override
+  String get featureCounterStockOnKeysTitle =>
+      'Stock sur les touches de caisse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Disposez chaque caisse selon votre métier : quelles touches où, ses pages et des outils à côté du panier comme un pavé numérique, une calculatrice ou un champ de scan. Partez d\'un modèle, publiez-le, et une caisse le prend à sa prochaine session. Désactivé, chaque caisse garde ses touches générées.';
 
@@ -19903,6 +19911,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Catégorie en caisse';
+
+  @override
+  String get itemGroupTillShowsStock => 'Afficher le stock à la caisse';
 
   @override
   String get itemGroupTrackingSerial => 'À la pièce (série)';
@@ -43183,6 +43194,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity en stock';
+  }
 
   @override
   String get tillKeysEmpty =>

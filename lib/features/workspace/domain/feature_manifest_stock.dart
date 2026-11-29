@@ -230,4 +230,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1008,
   ),
+  // #4520 — the till key of an item that shows its stock says how many are in stock. Asked for, under till sessions; the
+  // quantities come from stock management. Off: the keys show what they showed.
+  WorkspaceFeature.counterStockOnKeys: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterStockOnKeys,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    defaultOn: false,
+    since: 1010,
+  ),
 };

@@ -12,6 +12,7 @@ import 'till_quantity.dart';
 
 export 'till_lots.dart';
 export 'till_returns.dart';
+export 'till_stock.dart';
 
 /// One operation of the counter in the business's country, under the case the owner declared, with the evidence the
 /// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether
@@ -461,6 +462,7 @@ class TillKey {
     this.minAge,
     this.weighed = false,
     this.depositItemId,
+    this.inStock,
   });
 
   final String id;
@@ -485,6 +487,7 @@ class TillKey {
 
   /// The item whose deposit is added with this one, or null.
   final String? depositItemId;
+  final String? inStock; // #4520 -- how many are in stock, in [unit], for an item that shows it at the till; null for one that does not
 }
 
 /// #4476 -- a copy of a finalized receipt, printed again: counted by the server and never numbered again. Its number

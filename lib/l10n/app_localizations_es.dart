@@ -12544,6 +12544,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Tickets de caja';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información.';
+
+  @override
+  String get featureCounterStockOnKeysTitle =>
+      'Existencias en las teclas de caja';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.';
 
@@ -19818,6 +19826,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Categoría en caja';
+
+  @override
+  String get itemGroupTillShowsStock => 'Mostrar las existencias en la caja';
 
   @override
   String get itemGroupTrackingSerial => 'Por pieza (serie)';
@@ -43001,6 +43012,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity en existencias';
+  }
 
   @override
   String get tillKeysEmpty =>

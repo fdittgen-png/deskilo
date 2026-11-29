@@ -76,6 +76,7 @@ import 'data/demo_stock_track_find.dart';
 import 'data/demo_stock_where_is.dart';
 import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
+import 'data/demo_till_lots.dart' show DemoTillStock;
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
@@ -93,14 +94,12 @@ import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 
-/// Demo's one fictional installation: nothing is verified against a
-/// server, and every client borrows the fakes (#1625).
+/// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
 
 /// #2553 — the spaces as the own-reservations read sees them: one
 /// installation, read the way a workspace host answers. A space's name is
-/// looked up when a page is built, and a space the session no longer lists
-/// is named by its id rather than refused.
+/// looked up when a page is built, and a space the session no longer lists is named by its id rather than refused.
 DemoMyReservationsRepository _myReservations(DemoFixture fixture) =>
     DemoMyReservationsRepository(
       installationId: kDemoInstallationId,
@@ -217,8 +216,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.issueInvoices));
     }), bankAccountRepositoryProvider.overrideWith((ref) => demoBankAccountsOf(demoPickSpace<FakeBankStatementRepository>(ref, banks))), // #4496
-    // #3060 F5 — the register a plain member reads is their own invoices,
-    // as on the server.
+    // #3060 F5 — the register a plain member reads is their own invoices, as on the server.
     invoiceQueriesProvider.overrideWith((ref) {
       return money(ref).invoiceQueries..ownOnlyFor = () {
         final rights = ref.read(myPermissionsProvider);
@@ -378,6 +376,7 @@ List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, 
 /// #4432 — the whole chain of a lot, from the business's own ledger; #4436 — and of a line its till sold, read
 /// backwards, and what carries a track ID: the lots, the pieces and those sales.
 List<Override> _stockTraceOverrides(_DemoStocks stocks, DemoSpaces<DemoTill> tills) => [
+  tillStockPortProvider.overrideWith((ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups)), // #4520 the stock from the ledger
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(stocks.of(ref).ledger, sold: () => demoPickSpace(ref, tills).soldLines),
   ),

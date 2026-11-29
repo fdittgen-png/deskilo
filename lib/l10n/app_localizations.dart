@@ -20194,6 +20194,18 @@ abstract class AppLocalizations {
   /// **'Counter receipts'**
   String get featureCounterReceiptsTitle;
 
+  /// #4520 stock at the till: featureCounterStockOnKeysDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group\'s. The till still sells at zero: the quantity is information.'**
+  String get featureCounterStockOnKeysDesc;
+
+  /// #4520 stock at the till: featureCounterStockOnKeysTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Stock on the till keys'**
+  String get featureCounterStockOnKeysTitle;
+
   /// #4448 feature description: the till layout editor
   ///
   /// In en, this message translates to:
@@ -31330,6 +31342,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till category'**
   String get itemGroupTillCategory;
+
+  /// #4520 an item setting: its till key shows how many are in stock
+  ///
+  /// In en, this message translates to:
+  /// **'Show the stock at the till'**
+  String get itemGroupTillShowsStock;
 
   /// #4361 G12 item groups: itemGroupTrackingSerial
   ///
@@ -68657,6 +68675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
+
+  /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} in stock'**
+  String tillKeyInStock(String quantity);
 
   /// #4366 the till
   ///
