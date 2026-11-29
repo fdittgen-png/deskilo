@@ -36,7 +36,7 @@ List<Override> demoPurchasingOverrides(
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
     // #4529 -- the business's service categories, kept in memory
-    serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories()),
+    serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
     // #4522 -- the business's payment-term profiles, kept in memory
     paymentTermProfileRepositoryProvider.overrideWith((ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id)),

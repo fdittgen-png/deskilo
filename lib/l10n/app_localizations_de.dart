@@ -33554,9 +33554,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get serviceCategoryMoveUp => 'Nach oben';
 
   @override
-  String get serviceCategoryName => 'Name';
-
-  @override
   String get serviceCategoryNameHint =>
       'Wie die Kategorie auf der Leistungsseite steht, zum Beispiel Massagen';
 
@@ -33570,9 +33567,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get serviceCategoryNewTitle => 'Neue Leistungskategorie';
-
-  @override
-  String get serviceCategoryRestore => 'Wieder aktivieren';
 
   @override
   String get serviceCategoryRetire => 'Stilllegen';

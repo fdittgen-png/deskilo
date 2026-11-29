@@ -106,7 +106,7 @@ abstract final class _Editor {
             key: const ValueKey('service-category-name'),
             controller: fields['categoryName'],
             fieldKey: 'categoryName',
-            label: l10n.serviceCategoryName,
+            label: l10n.expenseCategoryName,
             helper: l10n.serviceCategoryNameHint,
             autofocus: true,
           ),
@@ -189,7 +189,7 @@ class _Lists extends ConsumerWidget {
                 trailing: TextButton(
                   key: ValueKey('service-category-restore-${c.id}'),
                   onPressed: () => retire(c, retired: false),
-                  child: Text(l10n.serviceCategoryRestore),
+                  child: Text(l10n.expenseCategoryRestore),
                 ),
               ),
             ),

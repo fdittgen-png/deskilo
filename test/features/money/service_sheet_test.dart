@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_money_seed.dart';
 import 'package:deskilo/features/money/application/save_service.dart';
+import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
@@ -29,6 +30,7 @@ Future<FakeMoneyRepository> _pump(
   FakeMoneyRepository? money,
   Size size = const Size(800, 1600),
   List<Override> extra = const [],
+  ServiceCategoryRepository? categories,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -37,7 +39,7 @@ Future<FakeMoneyRepository> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money),
+        ...standardTestOverrides(money: money, serviceCategories: categories),
         ...extra,
       ],
       child: const DeskiloApp(),
@@ -84,7 +86,7 @@ void main() {
       'page only when switched on', (tester) async {
     final categories = InMemoryServiceCategories();
     await categories.save('ws-1', label: 'Sessions', requestId: 'r1');
-    final money = await _pump(tester, extra: [serviceCategoryRepositoryProvider.overrideWithValue(categories)]);
+    final money = await _pump(tester, categories: categories);
     await _openNew(tester);
     await tester.enterText(_key('services-name'), 'Coaching');
     await tester.enterText(_key('services-price'), '80');

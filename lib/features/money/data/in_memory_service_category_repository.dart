@@ -9,6 +9,16 @@ import '../../../core/codes/dk_code.dart';
 import '../domain/service_category.dart';
 
 class InMemoryServiceCategories implements ServiceCategoryRepository {
+  InMemoryServiceCategories();
+
+  /// The Demo's: [workspaceId] already lists [labels], in that order.
+  InMemoryServiceCategories.starter(String workspaceId, List<String> labels) {
+    _byWorkspace[workspaceId] = [
+      for (final (i, label) in labels.indexed)
+        ServiceCategory(id: '$workspaceId-cat-s$i', code: 'c_s$i', label: label, sortOrder: (i + 1) * 10, retired: false),
+    ];
+  }
+
   final Map<String, List<ServiceCategory>> _byWorkspace = {};
   int _next = 0;
 

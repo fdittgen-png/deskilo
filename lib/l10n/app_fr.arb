@@ -19827,10 +19827,6 @@
   "@serviceCategoryMoveUp": {
     "description": "#4529 service categories: serviceCategoryMoveUp"
   },
-  "serviceCategoryName": "Nom",
-  "@serviceCategoryName": {
-    "description": "#4529 service categories: serviceCategoryName"
-  },
   "serviceCategoryNameHint": "Comment la catégorie se lit sur la page des services, par exemple Massages",
   "@serviceCategoryNameHint": {
     "description": "#4529 service categories: serviceCategoryNameHint"
@@ -19846,10 +19842,6 @@
   "serviceCategoryNewTitle": "Nouvelle catégorie de services",
   "@serviceCategoryNewTitle": {
     "description": "#4529 service categories: serviceCategoryNewTitle"
-  },
-  "serviceCategoryRestore": "Rétablir",
-  "@serviceCategoryRestore": {
-    "description": "#4529 service categories: serviceCategoryRestore"
   },
   "serviceCategoryRetire": "Retirer",
   "@serviceCategoryRetire": {

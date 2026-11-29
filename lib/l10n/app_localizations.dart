@@ -53272,12 +53272,6 @@ abstract class AppLocalizations {
   /// **'Move up'**
   String get serviceCategoryMoveUp;
 
-  /// #4529 service categories: serviceCategoryName
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get serviceCategoryName;
-
   /// #4529 service categories: serviceCategoryNameHint
   ///
   /// In en, this message translates to:
@@ -53301,12 +53295,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New service category'**
   String get serviceCategoryNewTitle;
-
-  /// #4529 service categories: serviceCategoryRestore
-  ///
-  /// In en, this message translates to:
-  /// **'Bring back'**
-  String get serviceCategoryRestore;
 
   /// #4529 service categories: serviceCategoryRetire
   ///
