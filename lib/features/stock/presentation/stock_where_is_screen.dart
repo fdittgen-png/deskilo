@@ -12,6 +12,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/date_field.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../money/providers/business_day_provider.dart';
@@ -87,7 +88,7 @@ class _Answer extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [

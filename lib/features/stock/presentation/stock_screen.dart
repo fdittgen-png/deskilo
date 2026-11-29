@@ -15,6 +15,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
@@ -135,7 +136,7 @@ class _Filters extends ConsumerWidget {
       List<(String, String)> options,
       void Function(String? id) onChanged,
     ) => ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: 200, maxWidth: 320),
+      constraints: const BoxConstraints(minWidth: 200, maxWidth: kFilterFieldMaxWidth),
       child: DropdownButtonFormField<String?>(
         key: key,
         initialValue: value,

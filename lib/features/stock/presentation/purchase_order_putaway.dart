@@ -19,6 +19,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
@@ -314,7 +315,7 @@ class PutAwayDraft {
       for (final l in _lines)
         if (!this.context.items.containsKey(l.lineNo))
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: Text(
               l10n.stockPutAwayNotStock(l.description),
               key: ValueKey('putaway-${l.lineNo}-not-stock'),

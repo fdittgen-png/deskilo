@@ -57,7 +57,7 @@
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
-      "lib/features/stock/presentation/item_group_sheet.dart": 540,
+      "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
@@ -753,13 +753,9 @@
 
       "lib/features/reservations/presentation/widgets/week_grid_cells.dart": 1,
 
-      "lib/features/stock/presentation/item_group_sheet.dart": 2,
 
-      "lib/features/stock/presentation/item_groups_screen.dart": 1,
 
-      "lib/features/stock/presentation/purchase_order_putaway.dart": 1,
 
-      "lib/features/stock/presentation/stock_item_add.dart": 2,
 
       "lib/features/task_recorder/presentation/guide_host/guide_bubble.dart": 1,
 
@@ -844,9 +840,7 @@
 
       "lib/features/reservations/presentation/widgets/space_scan_sheet.dart": 1,
 
-      "lib/features/stock/presentation/stock_item_editor.dart": 2,
 
-      "lib/features/stock/presentation/stock_nfc_button.dart": 1,
 
       "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1,
 
@@ -871,9 +865,7 @@
 
       "lib/features/search/presentation/search_palette.dart": 1,
 
-      "lib/features/stock/presentation/stock_bulk_read_sheet.dart": 1,
 
-      "lib/features/stock/presentation/stock_camera_scan.dart": 1,
 
       "lib/features/task_recorder/presentation/guide_host/guide_attention.dart": 2,
 
@@ -996,13 +988,9 @@
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
-      "lib/features/stock/presentation/stock_bulk_read_sheet.dart": 1,
 
-      "lib/features/stock/presentation/stock_first_run.dart": 1,
 
-      "lib/features/stock/presentation/stock_screen.dart": 1,
 
-      "lib/features/stock/presentation/stock_where_is_screen.dart": 1,
 
       "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
 
