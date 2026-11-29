@@ -2906,6 +2906,27 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
 
+### Profils de paiement
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un profil de paiement dit quand une facture ou une facture fournisseur est due : les jours après sa date, puis jusqu’à la fin de ce mois ou non. Il porte aussi un escompte (un pourcentage et ses jours), la pénalité de retard en taux annuel et l’indemnité de recouvrement. Un profil est celui de l’entreprise par défaut ; un membre ou un fournisseur peut avoir le sien (#4522).
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de paiement**.
+2. Touchez **Nouveau profil**, indiquez **Nom** et **Jours avant échéance**, activez **Puis jusqu'à la fin de ce mois** s’il y a lieu, et remplissez **Escompte (%)** avec **Escompte sous (jours)**, **Pénalité de retard (% par an)** et **Indemnité de recouvrement** si l’entreprise les indique. Activez **Par défaut pour l'entreprise** pour le profil que suit un membre ou un fournisseur qui n’a pas le sien.
+3. Sur un profil, touchez l’étoile pour en faire le profil par défaut, ou **Retirer** pour ne plus le proposer ; un profil retiré revient avec **Rétablir**.
+4. Pour un membre, ouvrez sa page : la carte **Conditions de paiement** nomme le profil selon lequel ses factures sont dues. Un administrateur qui peut changer les conditions de paiement choisit un autre **Profil de paiement** et touche **Demander ce profil** ; le changement passe en validation comme un changement du texte des conditions.
+5. Pour un fournisseur, ouvrez ses **Contacts** et choisissez son **Profil de paiement** sous les conditions convenues avec lui.
+
+**Bon à savoir**
+
+- Une facture est due selon le profil de son membre, sinon le profil par défaut, sinon les jours des réglages de relance. La date est fixée à l’émission : changer un profil ensuite ne déplace aucune facture émise.
+- Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
+- Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
+- Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
+
 ### Contacts et conditions des fournisseurs
 
 **Public:** Administrateur·rice · Propriétaire

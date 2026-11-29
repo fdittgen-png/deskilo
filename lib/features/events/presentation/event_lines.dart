@@ -158,14 +158,7 @@ String eventLine(
         ),
     // #881 — validators decide on the conditions themselves.
     (EventType.paymentTermsChange, _) =>
-      l10n.eventPaymentTermsChangeLine(
-            actor,
-            (event.payload['inherit'] == true)
-                ? (l10n.paymentTermsInherit)
-                : ((event.payload['after'] as Map?)?['payment_terms']
-                        as String? ??
-                    ''),
-          ),
+      l10n.eventPaymentTermsChangeLine(actor, _paymentTermsAsked(l10n, event)),
     (EventType.usageRecordDelete ||
             EventType.leaseChange ||
             EventType.commitmentVariance,
@@ -435,4 +428,12 @@ String _paymentAttemptUnreadableLine(
     'ended' => '$line · ${l10n.eventPaymentAttemptNoticeEnded}',
     _ => line,
   };
+}
+
+/// #881 — what a payment_terms_change asks for: the clause text, or its workspace's default again; #4522 — a request for a
+/// profile names the profile, or the business's default profile again.
+String _paymentTermsAsked(AppLocalizations l10n, WorkspaceEvent event) {
+  final p = event.payload;
+  if (p['inherit'] == true) return p.containsKey('profile_after') ? l10n.paymentTermProfileFollowDefault : l10n.paymentTermsInherit;
+  return p['profile_after_label'] as String? ?? (p['after'] as Map?)?['payment_terms'] as String? ?? '';
 }

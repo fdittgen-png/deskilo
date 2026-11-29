@@ -3040,6 +3040,28 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Profili di pagamento
+
+**Destinatari:** Amministratore · Proprietario
+
+Un profilo di pagamento dice quando scade una fattura o una fattura del fornitore: i giorni dopo la data, poi fino alla fine di quel mese oppure no. Porta anche uno sconto per pagamento anticipato (una percentuale e i suoi giorni), la penale di mora come tasso annuo e l’indennità di recupero. Un profilo è quello predefinito dell’azienda; un membro o un fornitore può averne uno proprio (#4522).
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di pagamento**.
+2. Toccare **Nuovo profilo**, indicare **Nome** e **Giorni alla scadenza**, attivare **Poi fino alla fine di quel mese** dove vale, e compilare **Sconto per pagamento anticipato (%)** con **Sconto entro (giorni)**, **Penale di mora (% annuo)** e **Indennità di recupero** dove l’azienda li indica. Attivare **Predefinito dell'azienda** per il profilo che segue un membro o un fornitore senza un profilo proprio.
+3. Su un profilo, toccare la stella per renderlo predefinito, o **Ritirare** per non offrirlo più; un profilo ritirato torna con **Ripristinare**.
+4. Per un membro, aprire la sua pagina: la scheda **Condizioni di pagamento** nomina il profilo secondo cui scadono le sue fatture. Un amministratore che può cambiare le condizioni di pagamento sceglie un altro **Profilo di pagamento** e tocca **Richiedere questo profilo**; la modifica passa in convalida come una modifica del testo delle condizioni.
+5. Per un fornitore, aprire i suoi **Contatti** e scegliere il suo **Profilo di pagamento** tra le condizioni concordate con lui.
+
+**Da sapere**
+
+- Una fattura scade secondo il profilo del suo membro, altrimenti secondo il profilo predefinito, altrimenti secondo i giorni delle impostazioni dei solleciti. La data si fissa all’emissione: cambiare un profilo in seguito non sposta nessuna fattura emessa.
+- Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
+- Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
+- I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Contatti e condizioni dei fornitori
 

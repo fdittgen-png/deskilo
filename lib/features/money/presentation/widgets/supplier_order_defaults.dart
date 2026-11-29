@@ -7,7 +7,9 @@ import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
+import '../../domain/payment_term_profile.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
+import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/supplier_contact_providers.dart';
 
 /// What the supplier gave the order.
@@ -19,9 +21,11 @@ abstract final class SupplierOrderDefaults {
 
   /// The day a bill from [supplierId] is due: [from] (the bill's date, or today) plus the days the supplier agreed; null where it agreed none.
   static Future<DateTime?> dueOn(WidgetRef ref, String workspaceId, String supplierId, {DateTime? from}) async {
-    final days = (await ref.read(supplierTermsProvider((workspaceId: workspaceId, supplierId: supplierId)).future)).paymentTermDays;
-    if (days == null) return null;
-    return DateUtils.addDaysToDate(from ?? _today(ref), days);
+    final terms = await ref.read(supplierTermsProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
+    // #4522 -- the supplier's profile first, where the business keeps profiles; then its days
+    final profileId = ref.read(paymentTermProfilesOnProvider) ? terms.paymentTermProfileId : null;
+    final profiles = profileId == null ? const <PaymentTermProfile>[] : await ref.read(paymentTermProfilesProvider(workspaceId).future);
+    return billDueOn(from ?? _today(ref), profileId: profileId, days: terms.paymentTermDays, profiles: profiles);
   }
 
   /// The recipient and the expected day of a new order to [supplierId]; null parts where the supplier states none.

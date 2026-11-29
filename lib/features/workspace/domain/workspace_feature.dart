@@ -446,10 +446,10 @@ enum WorkspaceFeature {
   counterOfflineCash,
   unitsOfMeasure,
   counterTillLayout,
-  counterReceiptPrinter,
-  counterEmbeddedTerminal,
+  counterReceiptPrinter, counterEmbeddedTerminal,
   counterCashReasons,
-  supplierContacts;
+  supplierContacts,
+  paymentTermProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

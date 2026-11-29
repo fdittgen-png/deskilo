@@ -7928,6 +7928,14 @@
   },
   "featurePaymentRemindersDesc": "Les factures ouvertes au-delà du délai configuré reçoivent leurs niveaux de relance automatiquement — une alerte dans le fil du membre et une notification, une fois par jour. Désactivé : la relance reste un geste manuel.",
   "featurePaymentRemindersTitle": "Relances de paiement automatiques",
+  "featurePaymentTermProfilesDesc": "L'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission.",
+  "@featurePaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesDesc"
+  },
+  "featurePaymentTermProfilesTitle": "Profils de conditions de paiement",
+  "@featurePaymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesTitle"
+  },
   "featurePdfExport": "Export PDF",
   "featurePdfExportDesc": "Exporter la facture mensuelle et les rapports d’analyse en PDF.",
   "featurePersonalInfo": "Informations personnelles",
@@ -13144,6 +13152,10 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataPaymentTermProfilesDesc": "Quand les factures sont dues : vos profils, dont un par défaut.",
+  "@masterDataPaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
+  },
   "masterDataPlacesDesc": "Où vos marchandises sont rangées",
   "masterDataSearchHint": "Saisissez un nom ou un code, ou choisissez dans la liste",
   "masterDataServicesDesc": "Les services que vous vendez",
@@ -14967,6 +14979,170 @@
   "paymentSortCodeLabel": "Code guichet (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"
+  },
+  "paymentTermProfileAdd": "Nouveau profil",
+  "@paymentTermProfileAdd": {
+    "description": "#4522 payment-term profiles: paymentTermProfileAdd"
+  },
+  "paymentTermProfileDaysInvalid": "Un délai va de 0 à 365 jours.",
+  "@paymentTermProfileDaysInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDaysInvalid"
+  },
+  "paymentTermProfileDefaultMark": "Profil par défaut",
+  "@paymentTermProfileDefaultMark": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultMark"
+  },
+  "paymentTermProfileDefaultRetired": "Le profil par défaut ne se retire pas : faites d'abord d'un autre le profil par défaut.",
+  "@paymentTermProfileDefaultRetired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultRetired"
+  },
+  "paymentTermProfileDiscount": "{days, plural, one{Escompte de {percent} % sous {days} jour} other{Escompte de {percent} % sous {days} jours}}",
+  "@paymentTermProfileDiscount": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDiscountDays": "Escompte sous (jours)",
+  "@paymentTermProfileDiscountDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountDays"
+  },
+  "paymentTermProfileDiscountInvalid": "Un escompte a son pourcentage et ses jours, ou aucun des deux.",
+  "@paymentTermProfileDiscountInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountInvalid"
+  },
+  "paymentTermProfileDiscountPercent": "Escompte (%)",
+  "@paymentTermProfileDiscountPercent": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountPercent"
+  },
+  "paymentTermProfileDue": "{days, plural, one{Dû {days} jour après la date} other{Dû {days} jours après la date}}",
+  "@paymentTermProfileDue": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDue",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDueDays": "Jours avant échéance",
+  "@paymentTermProfileDueDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDays"
+  },
+  "paymentTermProfileDueDaysHint": "Après la date du document, de 0 à 365",
+  "@paymentTermProfileDueDaysHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDaysHint"
+  },
+  "paymentTermProfileDueEndOfMonth": "{days, plural, one{Dû {days} jour après la date, fin de mois} other{Dû {days} jours après la date, fin de mois}}",
+  "@paymentTermProfileDueEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueEndOfMonth",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileEditTitle": "Modifier le profil",
+  "@paymentTermProfileEditTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEditTitle"
+  },
+  "paymentTermProfileEndOfMonth": "Puis jusqu'à la fin de ce mois",
+  "@paymentTermProfileEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEndOfMonth"
+  },
+  "paymentTermProfileField": "Profil de paiement",
+  "@paymentTermProfileField": {
+    "description": "#4522 payment-term profiles: paymentTermProfileField"
+  },
+  "paymentTermProfileFollowDefault": "Le profil par défaut de l'entreprise",
+  "@paymentTermProfileFollowDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileFollowDefault"
+  },
+  "paymentTermProfileIsDefault": "Par défaut pour l'entreprise",
+  "@paymentTermProfileIsDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileIsDefault"
+  },
+  "paymentTermProfileKeepsClauses": "Imprime : {text}",
+  "@paymentTermProfileKeepsClauses": {
+    "description": "#4522 payment-term profiles: paymentTermProfileKeepsClauses",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileLatePenalty": "Pénalité de retard (% par an)",
+  "@paymentTermProfileLatePenalty": {
+    "description": "#4522 payment-term profiles: paymentTermProfileLatePenalty"
+  },
+  "paymentTermProfileMakeDefault": "En faire le profil par défaut",
+  "@paymentTermProfileMakeDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileMakeDefault"
+  },
+  "paymentTermProfileNameHint": "Comme on lit les conditions, par exemple 30 jours fin de mois",
+  "@paymentTermProfileNameHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameHint"
+  },
+  "paymentTermProfileNameRequired": "Donnez un nom au profil.",
+  "@paymentTermProfileNameRequired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameRequired"
+  },
+  "paymentTermProfileNameTaken": "Un autre profil actif porte déjà ce nom.",
+  "@paymentTermProfileNameTaken": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
+  },
+  "paymentTermProfileNewTitle": "Nouveau profil de paiement",
+  "@paymentTermProfileNewTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
+  },
+  "paymentTermProfileNone": "Aucun : les jours ci-dessous",
+  "@paymentTermProfileNone": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNone"
+  },
+  "paymentTermProfileOfMember": "Échéance selon : {name}",
+  "@paymentTermProfileOfMember": {
+    "description": "#4522 payment-term profiles: paymentTermProfileOfMember",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfilePenaltyInvalid": "Saisissez un nombre positif ou nul.",
+  "@paymentTermProfilePenaltyInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfilePenaltyInvalid"
+  },
+  "paymentTermProfileRequest": "Demander ce profil",
+  "@paymentTermProfileRequest": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRequest"
+  },
+  "paymentTermProfileRetiredSection": "Profils retirés",
+  "@paymentTermProfileRetiredSection": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRetiredSection"
+  },
+  "paymentTermProfileSaveFailed": "Le profil n'a pas été enregistré. Réessayez.",
+  "@paymentTermProfileSaveFailed": {
+    "description": "#4522 payment-term profiles: paymentTermProfileSaveFailed"
+  },
+  "paymentTermProfileWorkspaceDefault": "Les conditions de l'entreprise",
+  "@paymentTermProfileWorkspaceDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileWorkspaceDefault"
+  },
+  "paymentTermProfilesEmpty": "Aucun profil pour l'instant.",
+  "@paymentTermProfilesEmpty": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesEmpty"
+  },
+  "paymentTermProfilesSubtitle": "Quand une facture ou une facture fournisseur est due : un profil est celui de l'entreprise par défaut, un membre ou un fournisseur peut avoir le sien.",
+  "@paymentTermProfilesSubtitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesSubtitle"
+  },
+  "paymentTermProfilesTitle": "Profils de paiement",
+  "@paymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
   },
   "paymentTermsEdit": "Demander un changement",
   "@paymentTermsEdit": {
@@ -17267,6 +17443,10 @@
   "refusalOpenStock": "Ouvrir le stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
+  },
+  "refusalPaymentTermProfile": "Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l'entreprise.",
+  "@refusalPaymentTermProfile": {
+    "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
   },
   "refusalPermission": "Vous n'avez pas l'autorisation pour cela. Un propriétaire de l'espace peut l'accorder dans Gestion des rôles.",
   "refusalPersonalHomeHostsNoWorkspace": "Cette installation est un espace personnel : elle n'héberge aucun espace de travail. Créez l'espace de travail sur une installation qui en héberge.",

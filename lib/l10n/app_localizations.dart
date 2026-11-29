@@ -21250,6 +21250,18 @@ abstract class AppLocalizations {
   /// **'Automatic payment reminders'**
   String get featurePaymentRemindersTitle;
 
+  /// #4522 payment-term profiles: featurePaymentTermProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its payment terms as profiles: the days an invoice or a bill is due after its date, to the end of that month or not, an early-payment discount, the late penalty and the recovery indemnity. One profile is the default; a member or a supplier may have its own. An invoice is due after its member\'s profile, else the default, and keeps the date it was given when it was issued.'**
+  String get featurePaymentTermProfilesDesc;
+
+  /// #4522 payment-term profiles: featurePaymentTermProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Payment-term profiles'**
+  String get featurePaymentTermProfilesTitle;
+
   /// Feature switch: bill PDF export
   ///
   /// In en, this message translates to:
@@ -34420,6 +34432,12 @@ abstract class AppLocalizations {
   /// **'No VAT'**
   String get masterDataNoVat;
 
+  /// #4522 payment-term profiles: masterDataPaymentTermProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'When invoices and bills fall due: your profiles, one of them the default.'**
+  String get masterDataPaymentTermProfilesDesc;
+
   /// #4485 one line under the stock Places card
   ///
   /// In en, this message translates to:
@@ -41666,6 +41684,210 @@ abstract class AppLocalizations {
   /// **'Sort code'**
   String get paymentSortCodeLabel;
 
+  /// #4522 payment-term profiles: paymentTermProfileAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New profile'**
+  String get paymentTermProfileAdd;
+
+  /// #4522 payment-term profiles: paymentTermProfileDaysInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'A term is 0 to 365 days.'**
+  String get paymentTermProfileDaysInvalid;
+
+  /// #4522 payment-term profiles: paymentTermProfileDefaultMark
+  ///
+  /// In en, this message translates to:
+  /// **'Business default'**
+  String get paymentTermProfileDefaultMark;
+
+  /// #4522 payment-term profiles: paymentTermProfileDefaultRetired
+  ///
+  /// In en, this message translates to:
+  /// **'The default profile is not retired: make another one the default first.'**
+  String get paymentTermProfileDefaultRetired;
+
+  /// #4522 payment-term profiles: paymentTermProfileDiscount
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{percent} % off when paid within {days} day} other{{percent} % off when paid within {days} days}}'**
+  String paymentTermProfileDiscount(String percent, int days);
+
+  /// #4522 payment-term profiles: paymentTermProfileDiscountDays
+  ///
+  /// In en, this message translates to:
+  /// **'Discount within (days)'**
+  String get paymentTermProfileDiscountDays;
+
+  /// #4522 payment-term profiles: paymentTermProfileDiscountInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'A discount needs its percent and its days, or neither.'**
+  String get paymentTermProfileDiscountInvalid;
+
+  /// #4522 payment-term profiles: paymentTermProfileDiscountPercent
+  ///
+  /// In en, this message translates to:
+  /// **'Early-payment discount (%)'**
+  String get paymentTermProfileDiscountPercent;
+
+  /// #4522 payment-term profiles: paymentTermProfileDue
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Due {days} day after the date} other{Due {days} days after the date}}'**
+  String paymentTermProfileDue(int days);
+
+  /// #4522 payment-term profiles: paymentTermProfileDueDays
+  ///
+  /// In en, this message translates to:
+  /// **'Days until due'**
+  String get paymentTermProfileDueDays;
+
+  /// #4522 payment-term profiles: paymentTermProfileDueDaysHint
+  ///
+  /// In en, this message translates to:
+  /// **'After the document\'s date, 0 to 365'**
+  String get paymentTermProfileDueDaysHint;
+
+  /// #4522 payment-term profiles: paymentTermProfileDueEndOfMonth
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Due {days} day after the date, end of month} other{Due {days} days after the date, end of month}}'**
+  String paymentTermProfileDueEndOfMonth(int days);
+
+  /// #4522 payment-term profiles: paymentTermProfileEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the profile'**
+  String get paymentTermProfileEditTitle;
+
+  /// #4522 payment-term profiles: paymentTermProfileEndOfMonth
+  ///
+  /// In en, this message translates to:
+  /// **'Then to the end of that month'**
+  String get paymentTermProfileEndOfMonth;
+
+  /// #4522 payment-term profiles: paymentTermProfileField
+  ///
+  /// In en, this message translates to:
+  /// **'Payment-term profile'**
+  String get paymentTermProfileField;
+
+  /// #4522 payment-term profiles: paymentTermProfileFollowDefault
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s default profile'**
+  String get paymentTermProfileFollowDefault;
+
+  /// #4522 payment-term profiles: paymentTermProfileIsDefault
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s default'**
+  String get paymentTermProfileIsDefault;
+
+  /// #4522 payment-term profiles: paymentTermProfileKeepsClauses
+  ///
+  /// In en, this message translates to:
+  /// **'Prints: {text}'**
+  String paymentTermProfileKeepsClauses(String text);
+
+  /// #4522 payment-term profiles: paymentTermProfileLatePenalty
+  ///
+  /// In en, this message translates to:
+  /// **'Late penalty (% per year)'**
+  String get paymentTermProfileLatePenalty;
+
+  /// #4522 payment-term profiles: paymentTermProfileMakeDefault
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the default'**
+  String get paymentTermProfileMakeDefault;
+
+  /// #4522 payment-term profiles: paymentTermProfileNameHint
+  ///
+  /// In en, this message translates to:
+  /// **'How the terms read, for instance 30 days end of month'**
+  String get paymentTermProfileNameHint;
+
+  /// #4522 payment-term profiles: paymentTermProfileNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the profile a name.'**
+  String get paymentTermProfileNameRequired;
+
+  /// #4522 payment-term profiles: paymentTermProfileNameTaken
+  ///
+  /// In en, this message translates to:
+  /// **'Another active profile already has this name.'**
+  String get paymentTermProfileNameTaken;
+
+  /// #4522 payment-term profiles: paymentTermProfileNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New payment-term profile'**
+  String get paymentTermProfileNewTitle;
+
+  /// #4522 payment-term profiles: paymentTermProfileNone
+  ///
+  /// In en, this message translates to:
+  /// **'None: the days below'**
+  String get paymentTermProfileNone;
+
+  /// #4522 payment-term profiles: paymentTermProfileOfMember
+  ///
+  /// In en, this message translates to:
+  /// **'Due after: {name}'**
+  String paymentTermProfileOfMember(String name);
+
+  /// #4522 payment-term profiles: paymentTermProfilePenaltyInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number that is not negative.'**
+  String get paymentTermProfilePenaltyInvalid;
+
+  /// #4522 payment-term profiles: paymentTermProfileRequest
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for this profile'**
+  String get paymentTermProfileRequest;
+
+  /// #4522 payment-term profiles: paymentTermProfileRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired profiles'**
+  String get paymentTermProfileRetiredSection;
+
+  /// #4522 payment-term profiles: paymentTermProfileSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The profile was not saved. Try again.'**
+  String get paymentTermProfileSaveFailed;
+
+  /// #4522 payment-term profiles: paymentTermProfileWorkspaceDefault
+  ///
+  /// In en, this message translates to:
+  /// **'The business\'s terms'**
+  String get paymentTermProfileWorkspaceDefault;
+
+  /// #4522 payment-term profiles: paymentTermProfilesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No profile yet.'**
+  String get paymentTermProfilesEmpty;
+
+  /// #4522 payment-term profiles: paymentTermProfilesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'When an invoice or a bill falls due: one profile is the business\'s default, a member or a supplier may have its own.'**
+  String get paymentTermProfilesSubtitle;
+
+  /// #4522 payment-term profiles: paymentTermProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Payment-term profiles'**
+  String get paymentTermProfilesTitle;
+
   /// #881 member payment conditions: paymentTermsEdit
   ///
   /// In en, this message translates to:
@@ -48255,6 +48477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the stock'**
   String get refusalOpenStock;
+
+  /// #4522 payment-term profiles: refusalPaymentTermProfile
+  ///
+  /// In en, this message translates to:
+  /// **'This payment-term profile cannot be used: pick an active one of the business.'**
+  String get refusalPaymentTermProfile;
 
   /// #1305 Shown when the server refuses an action for lack of a permission
   ///

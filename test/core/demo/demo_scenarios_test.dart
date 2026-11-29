@@ -76,6 +76,7 @@ import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart' show PaymentTermProfileDraft;
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
@@ -83,6 +84,7 @@ import 'package:deskilo/features/money/domain/supplier_contact.dart' show Suppli
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -1603,6 +1605,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'email_invalid';
       }
       return contacts.where((c) => c.preferred).map((c) => c.name).toList().join() == 'Bob' && refused;
+    },
+  ),
+  // #4522 — payment-term profiles: one is the default and is never retired; a member asked for another is due after it once confirmed.
+  WorkspaceFeature.paymentTermProfiles: _action(
+    _owner,
+    'Ada makes 45 days end of month the default, cannot retire it, and asks it for a member: once confirmed, an invoice of 15 January is due on 31 March',
+    (w) async {
+      final repo = InMemoryPaymentTermProfiles.starter(demoFirstSpaceId);
+      final eom = (await repo.profiles(demoFirstSpaceId)).firstWhere((p) => p.code == 'p_45eom');
+      await repo.save(demoFirstSpaceId, id: eom.id, draft: PaymentTermProfileDraft.of(eom).asDefault(), requestId: 'r-1');
+      var refused = false;
+      try {
+        await repo.setRetired(demoFirstSpaceId, eom.id, retired: true, requestId: 'r-2');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'default_retired';
+      }
+      repo.confirm(await repo.requestMemberProfile('m-2', profileId: eom.id));
+      final defaults = (await repo.profiles(demoFirstSpaceId)).where((p) => p.isDefault).map((p) => p.id).toList();
+      return refused && await repo.memberProfileId(demoFirstSpaceId, 'm-2') == eom.id && defaults.single == eom.id &&
+          eom.dueOn(DateTime(2026, 1, 15)) == DateTime(2026, 3, 31);
     },
   ),
   // #4431 — the expiry report: what expired and what is about to, by date, the five basket pieces one by one, and a place keeps

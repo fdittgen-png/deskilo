@@ -1683,6 +1683,10 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Supplier contacts",
     "Each supplier has contacts, each with a role, and one of them is its preferred purchasing contact; the supplier also carries the terms agreed once (the currency of its orders, the days its bills are due, the days its orders take). A new order starts from them."
+   ],
+   "paymentTermProfiles": [
+    "Payment-term profiles",
+    "The business keeps its payment terms as profiles: the days an invoice or a bill is due after its date, to the end of that month or not, an early-payment discount, the late penalty and the recovery indemnity. One profile is the default; a member or a supplier may have its own. An invoice is due after its member's profile, else the default, and keeps the date it was given when it was issued."
    ]
   },
   "process": {
@@ -3785,6 +3789,10 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contacts des fournisseurs",
     "Chaque fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré ; le fournisseur porte aussi les conditions convenues une fois (la devise de ses commandes, les jours d’échéance de ses factures, les jours de livraison de ses commandes). Une nouvelle commande en part."
+   ],
+   "paymentTermProfiles": [
+    "Profils de conditions de paiement",
+    "L'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission."
    ]
   },
   "process": {
@@ -5887,6 +5895,10 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Lieferantenkontakte",
     "Jeder Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter Einkaufskontakt; der Lieferant trägt außerdem die einmal vereinbarten Bedingungen (die Währung seiner Bestellungen, die Tage bis zur Fälligkeit seiner Rechnungen, die Tage bis zur Lieferung seiner Bestellungen). Eine neue Bestellung geht von ihnen aus."
+   ],
+   "paymentTermProfiles": [
+    "Zahlungsbedingungsprofile",
+    "Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt."
    ]
   },
   "process": {
@@ -7989,6 +8001,10 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contactos de proveedores",
     "Cada proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido; el proveedor lleva además las condiciones acordadas una vez (la moneda de sus pedidos, los días de vencimiento de sus facturas, los días de entrega de sus pedidos). Un pedido nuevo parte de ellas."
+   ],
+   "paymentTermProfiles": [
+    "Perfiles de condiciones de pago",
+    "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse."
    ]
   },
   "process": {
@@ -10091,6 +10107,10 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contatti dei fornitori",
     "Ogni fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito; il fornitore porta anche le condizioni concordate una volta (la valuta dei suoi ordini, i giorni di scadenza delle sue fatture, i giorni di consegna dei suoi ordini). Un nuovo ordine parte da queste."
+   ],
+   "paymentTermProfiles": [
+    "Profili di condizioni di pagamento",
+    "L'azienda tiene le sue condizioni di pagamento come profili: i giorni dopo la data in cui scade una fattura o una fattura del fornitore, a fine mese o no, uno sconto per pagamento anticipato, la penale di mora e l'indennità di recupero. Un profilo è quello predefinito; un membro o un fornitore può averne uno proprio. Una fattura scade secondo il profilo del suo membro, altrimenti quello predefinito, e conserva la data ricevuta all'emissione."
    ]
   },
   "process": {

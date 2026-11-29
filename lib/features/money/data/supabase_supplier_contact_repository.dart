@@ -36,7 +36,7 @@ class SupabaseSupplierContactRepository implements SupplierContactRepository {
   @override
   Future<SupplierTerms> terms(String workspaceId, String supplierId) async {
     final row = await _client.from(ServerTable.suppliers)
-        .select('order_currency, payment_term_days, order_lead_days')
+        .select('order_currency, payment_term_days, order_lead_days, payment_term_profile_id')
         .eq('workspace_id', workspaceId)
         .eq('id', supplierId)
         .maybeSingle();
@@ -100,6 +100,7 @@ class SupabaseSupplierContactRepository implements SupplierContactRepository {
         'order_currency': terms.orderCurrency,
         'payment_term_days': terms.paymentTermDays,
         'order_lead_days': terms.orderLeadDays,
+        'payment_term_profile_id': terms.paymentTermProfileId,
       },
     });
   }
