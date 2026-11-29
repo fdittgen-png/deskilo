@@ -3,7 +3,7 @@
 // #4399 -- a new table gets its guards from `ensure_table_guards(...)` (1017), as it gets its system columns from
 // `ensure_system_columns`: row level security, the read policy, client writes only where named, the restrictive
 // `mcp_delegated_deny` and, for a table without workspace_id, `personal_native_session`. Until 1017 each table wrote them
-// by hand, 29 identical `mcp_delegated_deny` policies by the review and 13 more since. From 1018 on, a migration that
+// by hand, 29 identical `mcp_delegated_deny` policies in 0809–0890 and 13 more by 1012. From 1018 on, a migration that
 // creates a table of public calls the helper for it, and writes no `mcp_delegated_deny` by hand.
 //
 // The migrations up to 1017 keep what they have (applied files never change).
