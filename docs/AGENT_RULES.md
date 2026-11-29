@@ -946,7 +946,8 @@ new project starts with these six columns on its first table.
 migration calls `select public.ensure_table_guards('public.<table>',
 <read permissions>, <write permissions>);` (1017): row level security, the
 `<table>_select` read policy (the business's members, or whoever holds a
-read permission named), `<table>_write` only where write permissions are
+read permission named), `<table>_insert`, `_update` and `_delete` (one per verb, never `for
+all`, so writing never grants a read) only where write permissions are
 named, the restrictive `mcp_delegated_deny`, and `personal_native_session`
 for a table without `workspace_id`. Those policies are never written by
 hand — `test/lint/table_guards_test.dart` refuses a migration that does.

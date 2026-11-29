@@ -55,7 +55,7 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   (lint `system_columns_test`) and, from 1018 on, by
   `select public.ensure_table_guards('public.<table>', <read permissions>, <write permissions>);`
   (1017, lint `table_guards_test`): RLS, the `<table>_select` read policy (members, or the
-  permissions named), `<table>_write` only where write permissions are named, the restrictive
+  permissions named), `<table>_insert`/`_update`/`_delete` (one per verb, never `for all`, so writing never grants a read) only where write permissions are named, the restrictive
   `mcp_delegated_deny`, and `personal_native_session` for a table without `workspace_id`.
   Never write those policies by hand. Each policy still gets its line in
   `assets/instance/policies.txt` (pgTAP 61/79 and `policy_manifest_test`), and a decision in the export-coverage lints

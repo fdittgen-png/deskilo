@@ -10,8 +10,9 @@
 --   * a business's table (it has workspace_id): select for authenticated through the policy <table>_select -- the
 --     business's members when [p_read_permissions] is null or empty, else whoever holds one of them in the business
 --     (workspaces_permitting); and only when [p_write_permissions] names some, insert, update and delete through the
---     policy <table>_write for whoever holds one of them. A table written only by its commands (security definer) names
---     none: no client writes it;
+--     policies <table>_insert, <table>_update and <table>_delete for whoever holds one of them -- one per verb, so that
+--     writing never lets anyone read: reading is <table>_select's alone. A table written only by its commands (security
+--     definer) names none: no client writes it;
 --   * a table without workspace_id is a personal surface: the restrictive personal_native_session policy, and no read
 --     policy (the table's own migration adds one where a person reads it);
 --   * on every table the restrictive mcp_delegated_deny: an assistant acting for a person (mcp_is_delegated) reads and
@@ -46,12 +47,18 @@ begin
     execute format('grant select on table %s to authenticated', p_table);
     execute format('drop policy if exists %I on %s', v_name || '_select', p_table);
     execute format('create policy %I on %s for select to authenticated using (%s)', v_name || '_select', p_table, v_read);
-    execute format('drop policy if exists %I on %s', v_name || '_write', p_table);
+    execute format('drop policy if exists %I on %s', v_name || '_insert', p_table);
+    execute format('drop policy if exists %I on %s', v_name || '_update', p_table);
+    execute format('drop policy if exists %I on %s', v_name || '_delete', p_table);
     if coalesce(cardinality(p_write_permissions), 0) > 0 then
+      -- one policy per verb, never `for all`: a permissive policy for all would also let a writer read, and reading is
+      -- the read policy's alone
       v_write := format('workspace_id in (select public.workspaces_permitting(%L::text[]))', p_write_permissions);
       execute format('grant insert, update, delete on table %s to authenticated', p_table);
-      execute format('create policy %I on %s for all to authenticated using (%s) with check (%s)',
-                     v_name || '_write', p_table, v_write, v_write);
+      execute format('create policy %I on %s for insert to authenticated with check (%s)', v_name || '_insert', p_table, v_write);
+      execute format('create policy %I on %s for update to authenticated using (%s) with check (%s)',
+                     v_name || '_update', p_table, v_write, v_write);
+      execute format('create policy %I on %s for delete to authenticated using (%s)', v_name || '_delete', p_table, v_write);
     end if;
   else
     execute format('drop policy if exists personal_native_session on %s', p_table);
