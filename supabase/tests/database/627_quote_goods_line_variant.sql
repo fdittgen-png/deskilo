@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4544 (1028): a quote's goods line names the variant of an item that has active variants, as an invoice's goods line does; a variant
+-- #4544 (1023): a quote's goods line names the variant of an item that has active variants, as an invoice's goods line does; a variant
 -- of another item or an inactive one is refused the same way; an item with none, a line that sells no goods and an item of another
 -- business need none (and the check says nothing about the other business's stock). Rolled back.
 begin;
