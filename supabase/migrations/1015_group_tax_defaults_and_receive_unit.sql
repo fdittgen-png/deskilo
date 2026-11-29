@@ -35,22 +35,37 @@ alter table public.item_groups
   add column default_receive_unit text check (char_length(btrim(default_receive_unit)) between 1 and 30),
   add column default_receive_factor_num bigint check (default_receive_factor_num > 0),
   add column default_receive_factor_den bigint check (default_receive_factor_den > 0),
-  add constraint item_groups_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null));
+  add constraint item_groups_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null)),
+  add constraint item_groups_receive_factor_unit check (default_receive_unit is not null or default_receive_factor_num is null);
 -- audience: all row readers (an item's own tax and unit are read with the item)
 alter table public.services
   add column default_purchase_vat_rate_id uuid references public.vat_rates (id),
   add column default_receive_unit text check (char_length(btrim(default_receive_unit)) between 1 and 30),
   add column default_receive_factor_num bigint check (default_receive_factor_num > 0),
   add column default_receive_factor_den bigint check (default_receive_factor_den > 0),
-  add constraint services_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null));
+  add constraint services_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null)),
+  add constraint services_receive_factor_unit check (default_receive_unit is not null or default_receive_factor_num is null);
 
 -- ── the tax and the receive unit of an item belong to its business and to the finances ──────────────────────────────
 -- The service editor writes `services` directly, so the columns are guarded where they are written: the rates an item names (its sale rate
 -- and its purchase rate) are rates of ITS business, and the purchase rate and the receive unit, which are what an item costs, change only
 -- for someone who sees the finances (the override command holds that gate too). The group functions write `item_groups`, which no member
 -- writes directly.
+-- the levels of a group, its own first then its parent's, as `item_chain_pick` reads them
+create or replace function public.item_group_levels(p_group_id uuid)
+returns jsonb[] language sql stable security definer set search_path = public as $fn$
+  select coalesce(array[to_jsonb(n)] || case when q.id is null then array[]::jsonb[] else array[to_jsonb(q)] end, array[]::jsonb[])
+    from (select 1) one
+    left join public.item_groups n on n.id = p_group_id
+    left join public.item_groups q on q.id = n.parent_id
+$fn$;
+revoke execute on function public.item_group_levels(uuid) from public, anon, authenticated;
+
 create or replace function public.services_tax_guard()
 returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_param text;
+  v_costs boolean := false;
 begin
   if new.vat_rate_id is not null and not exists (select 1 from public.vat_rates r where r.id = new.vat_rate_id and r.workspace_id = new.workspace_id) then
     perform public.stock_config_refuse('vat_rate_id', 'unknown_reference');
@@ -59,12 +74,30 @@ begin
      and not exists (select 1 from public.vat_rates r where r.id = new.default_purchase_vat_rate_id and r.workspace_id = new.workspace_id) then
     perform public.stock_config_refuse('default_purchase_vat_rate_id', 'unknown_reference');
   end if;
-  if auth.uid() is not null and not public.has_permission(new.workspace_id, 'viewFinances')
-     and (tg_op = 'INSERT' and (new.default_purchase_vat_rate_id is not null or new.default_receive_unit is not null)
-          or tg_op = 'UPDATE' and (new.default_purchase_vat_rate_id is distinct from old.default_purchase_vat_rate_id
-                                   or new.default_receive_unit is distinct from old.default_receive_unit
-                                   or new.default_receive_factor_num is distinct from old.default_receive_factor_num
-                                   or new.default_receive_factor_den is distinct from old.default_receive_factor_den)) then
+  if auth.uid() is null or public.has_permission(new.workspace_id, 'viewFinances') then
+    return new;
+  end if;
+  -- no finances: nothing that sets what the item costs, its own value or the one its group gives it
+  if tg_op = 'INSERT' then
+    v_costs := new.default_purchase_vat_rate_id is not null or new.default_receive_unit is not null
+               or new.default_receive_factor_num is not null or new.default_receive_factor_den is not null;
+  else
+    v_costs := new.default_purchase_vat_rate_id is distinct from old.default_purchase_vat_rate_id
+               or new.default_receive_unit is distinct from old.default_receive_unit
+               or new.default_receive_factor_num is distinct from old.default_receive_factor_num
+               or new.default_receive_factor_den is distinct from old.default_receive_factor_den;
+  end if;
+  if not v_costs and new.group_id is distinct from (case when tg_op = 'UPDATE' then old.group_id end) then
+    foreach v_param in array array['default_purchase_vat_rate_id', 'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den'] loop
+      if (to_jsonb(new) -> v_param) in ('null'::jsonb) or to_jsonb(new) -> v_param is null then
+        if public.item_chain_pick(public.item_group_levels(case when tg_op = 'UPDATE' then old.group_id end), v_param)
+           is distinct from public.item_chain_pick(public.item_group_levels(new.group_id), v_param) then
+          v_costs := true;
+        end if;
+      end if;
+    end loop;
+  end if;
+  if v_costs then
     raise exception 'not allowed to change what an item costs' using errcode = 'DKN01';
   end if;
   return new;
