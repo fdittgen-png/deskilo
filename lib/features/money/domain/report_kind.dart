@@ -114,7 +114,7 @@ enum ReportDocument {
 /// One report the designer can edit and the exchange format can carry.
 class ReportKind {
   const ReportKind({required this.id, required this.slot,
-      this.numbersFirstPage = false, this.papers = Paper.values});
+      this.numbersFirstPage = false, this.papers = Paper.sheets});
 
   /// The id used in the editor, the export file and every widget key.
   final String id;

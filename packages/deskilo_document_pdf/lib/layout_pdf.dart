@@ -48,7 +48,9 @@ Future<Uint8List> buildLayoutPdf({
   List<String>? diagnostics,
 }) async {
   final format = pdfPageFormatOf(document.paper);
-  final pageW = format.width, pageH = format.height;
+  // #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one
+  final measure = format.height.isFinite ? format : PdfPageFormat(format.width, document.paper.heightMm * PdfPageFormat.mm);
+  final pageW = measure.width, pageH = measure.height;
   final margin = document.margin.resolve(pageW);
   // #902 — the letterhead sits near the top edge and the footer near the
   // bottom one; the text column keeps the side margin.
@@ -59,7 +61,7 @@ Future<Uint8List> buildLayoutPdf({
   final ctx = _Box(contentW, contentH, images, markup, diagnostics);
 
   final theme = pw.ThemeData.withFont(base: baseFont, bold: boldFont);
-  final place = RecipientPlacement(document, format, contentH, marginTop,
+  final place = RecipientPlacement(document, measure, contentH, marginTop,
       theme, (name: recipientName, address: recipientAddress));
   final windowOn = place.windowOn;
   final headerH = place.headerH;
@@ -70,6 +72,27 @@ Future<Uint8List> buildLayoutPdf({
 
   final doc = pw.Document(title: documentTitle);
   final markSize = math.min(120.0, 820 / math.max(watermark.length, 1));
+
+  // #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column
+  if (document.paper.roll) {
+    doc.addPage(pw.Page(
+      pageFormat: format,
+      theme: theme,
+      margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
+      build: (context) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        children: [
+          ctx.zone(document.header),
+          ...place.recipientInFlow(),
+          ...ctx.children(document.body.children, height: contentH),
+          ...additionalBody,
+          ctx.zone(document.footer, bottomAligned: true),
+        ],
+      ),
+    ));
+    if (lastPage != null) doc.addPage(lastPage);
+    return doc.save();
+  }
 
   doc.addPage(
     pw.MultiPage(

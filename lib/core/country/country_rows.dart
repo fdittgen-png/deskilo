@@ -13,7 +13,7 @@ import 'country_catalog.dart';
 /// both.
 List<Paper> _papers(List<String>? wire) {
   final papers = [for (final w in wire ?? const <String>[]) ?Paper.fromWire(w)];
-  return papers.isEmpty ? Paper.values : papers;
+  return papers.isEmpty ? Paper.sheets : papers;
 }
 
 List<Country> countriesOfReference(TaxReferenceSet set) {

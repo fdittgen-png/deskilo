@@ -335,7 +335,7 @@ void main() {
   });
 
   test('golden: one invoice on A4 and on Letter, banded and positioned', () async {
-    for (final paper in Paper.values) {
+    for (final paper in Paper.sheets) {
       final name = paper.wire.toLowerCase();
       _golden('invoice_ink_banded_$name', _inkGolden(await _banded(_recipient, paper), paper));
       _golden('invoice_ink_positioned_$name', _inkGolden(await _positioned(_recipient, paper), paper));
