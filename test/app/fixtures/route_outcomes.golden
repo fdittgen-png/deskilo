@@ -84,6 +84,7 @@ signed-out on  /money/engagements -> /auth
 signed-out on  /money/engagements/:id -> /auth
 signed-out on  /money/expense-categories -> /auth
 signed-out on  /money/guest-passes -> /auth
+signed-out on  /money/payment-term-profiles -> /auth
 signed-out on  /money/payments -> /auth
 signed-out on  /money/purchase-orders -> /auth
 signed-out on  /money/purchase-orders/:id/edit -> /auth
@@ -272,6 +273,7 @@ signed-out off /money/engagements -> /auth
 signed-out off /money/engagements/:id -> /auth
 signed-out off /money/expense-categories -> /auth
 signed-out off /money/guest-passes -> /auth
+signed-out off /money/payment-term-profiles -> /auth
 signed-out off /money/payments -> /auth
 signed-out off /money/purchase-orders -> /auth
 signed-out off /money/purchase-orders/:id/edit -> /auth
@@ -460,6 +462,7 @@ no-space on  /money/engagements -> /me
 no-space on  /money/engagements/:id -> /me
 no-space on  /money/expense-categories -> /me
 no-space on  /money/guest-passes -> /me
+no-space on  /money/payment-term-profiles -> /me
 no-space on  /money/payments -> /me
 no-space on  /money/purchase-orders -> /me
 no-space on  /money/purchase-orders/:id/edit -> /me
@@ -648,6 +651,7 @@ no-space off /money/engagements -> /me
 no-space off /money/engagements/:id -> /me
 no-space off /money/expense-categories -> /me
 no-space off /money/guest-passes -> /me
+no-space off /money/payment-term-profiles -> /me
 no-space off /money/payments -> /me
 no-space off /money/purchase-orders -> /me
 no-space off /money/purchase-orders/:id/edit -> /me
@@ -836,6 +840,7 @@ member on  /money/engagements -> /calendar
 member on  /money/engagements/:id -> /calendar
 member on  /money/expense-categories -> /calendar
 member on  /money/guest-passes -> /calendar
+member on  /money/payment-term-profiles -> /calendar
 member on  /money/payments -> /calendar
 member on  /money/purchase-orders -> /calendar
 member on  /money/purchase-orders/:id/edit -> /money
@@ -1024,6 +1029,7 @@ member off /money/engagements -> /messages
 member off /money/engagements/:id -> /messages
 member off /money/expense-categories -> /messages
 member off /money/guest-passes -> /messages
+member off /money/payment-term-profiles -> /messages
 member off /money/payments -> /messages
 member off /money/purchase-orders -> /messages
 member off /money/purchase-orders/:id/edit -> /messages
@@ -1212,6 +1218,7 @@ admin on  /money/engagements -> /money
 admin on  /money/engagements/:id -> /money
 admin on  /money/expense-categories -> /calendar
 admin on  /money/guest-passes -> /money
+admin on  /money/payment-term-profiles -> /calendar
 admin on  /money/payments -> (open)
 admin on  /money/purchase-orders -> /money
 admin on  /money/purchase-orders/:id/edit -> /money
@@ -1401,6 +1408,7 @@ admin off /money/engagements -> /messages
 admin off /money/engagements/:id -> /messages
 admin off /money/expense-categories -> /messages
 admin off /money/guest-passes -> /messages
+admin off /money/payment-term-profiles -> /messages
 admin off /money/payments -> /messages
 admin off /money/purchase-orders -> /messages
 admin off /money/purchase-orders/:id/edit -> /messages
@@ -1589,6 +1597,7 @@ owner on  /money/engagements -> /money
 owner on  /money/engagements/:id -> /money
 owner on  /money/expense-categories -> (open)
 owner on  /money/guest-passes -> /money
+owner on  /money/payment-term-profiles -> (open)
 owner on  /money/payments -> (open)
 owner on  /money/purchase-orders -> /money
 owner on  /money/purchase-orders/:id/edit -> /money
@@ -1778,6 +1787,7 @@ owner off /money/engagements -> /messages
 owner off /money/engagements/:id -> /messages
 owner off /money/expense-categories -> /messages
 owner off /money/guest-passes -> /messages
+owner off /money/payment-term-profiles -> /messages
 owner off /money/payments -> /messages
 owner off /money/purchase-orders -> /messages
 owner off /money/purchase-orders/:id/edit -> /messages

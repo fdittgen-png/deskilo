@@ -187,3 +187,4 @@ counterCashReasons | everywhere | y y y y y y y y y y
 supplierContacts | everywhere | y y y y y y y y y y
 stockLabels | everywhere | y y y y y y y y y y
 counterStockOnKeys | everywhere | y y y y y y y y y y
+paymentTermProfiles | everywhere | y y y y y y y y y y

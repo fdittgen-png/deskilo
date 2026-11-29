@@ -14,10 +14,14 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/payment_term_profile.dart';
+import '../../providers/payment_term_profile_providers.dart';
+import '../payment_term_profile_names.dart';
 
 class PaymentTermsCard extends ConsumerWidget {
   const PaymentTermsCard({super.key, required this.member, required this.isSelf});
@@ -87,6 +91,9 @@ class PaymentTermsCard extends ConsumerWidget {
                   ],
                 ),
               ),
+            // #4522 -- the profile the member's invoices are due after
+            if (ref.watch(paymentTermProfilesOnProvider))
+              _MemberProfile(member: member, canRequest: canRequest),
             const SizedBox(height: AppSpacing.sm),
             if (isSelf)
               Text(
@@ -268,6 +275,80 @@ class _RequestSheetState extends ConsumerState<_RequestSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// #4522 -- the profile [member]'s invoices are due after (its own, else the business's default), and for an authorised admin the
+/// request for another one: a payment_terms_change that validators decide, as the clause texts are.
+class _MemberProfile extends ConsumerStatefulWidget {
+  const _MemberProfile({required this.member, required this.canRequest});
+
+  final Member member;
+  final bool canRequest;
+
+  @override
+  ConsumerState<_MemberProfile> createState() => _MemberProfileState();
+}
+
+class _MemberProfileState extends ConsumerState<_MemberProfile> {
+  String? _chosen;
+  bool _touched = false;
+
+  Future<void> _request(String? profileId) async {
+    final l10n = context.l10n;
+    final problem = await ref.read(paymentTermProfileCommandsProvider).requestMemberProfile(widget.member.id, profileId: profileId);
+    if (!mounted) return;
+    if (problem != null) {
+      AppSnack.error(context, l10n.paymentTermProfileSaveFailed);
+      return;
+    }
+    ref.invalidate(eventsProvider);
+    AppSnack.success(context, l10n.paymentTermsRequested);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final ws = widget.member.workspaceId;
+    final all = ref.watch(paymentTermProfilesProvider(ws)).value ?? const <PaymentTermProfile>[]; // empty-ok: no profile, nothing to name
+    final own = ref.watch(memberPaymentTermProfileProvider((workspaceId: ws, memberId: widget.member.id))).value;
+    final shown = all.where((p) => p.id == own).firstOrNull ?? all.where((p) => p.isDefault).firstOrNull;
+    final active = activePaymentTermProfiles(all);
+    final chosen = _touched ? _chosen : own;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (shown != null)
+            Text(
+              l10n.paymentTermProfileOfMember(paymentTermProfileName(l10n, shown)),
+              key: const ValueKey('payment-terms-profile'),
+            ),
+          if (widget.canRequest && active.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppDropdownField<String?>(
+              key: const ValueKey('payment-terms-profile-pick'),
+              label: l10n.paymentTermProfileField,
+              value: active.any((p) => p.id == chosen) ? chosen : null,
+              items: [(null, l10n.paymentTermProfileFollowDefault), for (final p in active) (p.id, paymentTermProfileName(l10n, p))],
+              onChanged: (v) => setState(() {
+                _chosen = v;
+                _touched = true;
+              }),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                key: const ValueKey('payment-terms-profile-request'),
+                onPressed: !_touched || _chosen == own ? null : () => _request(_chosen),
+                child: Text(l10n.paymentTermProfileRequest),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

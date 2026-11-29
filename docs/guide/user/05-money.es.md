@@ -629,6 +629,28 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Perfiles de pago
+
+**Público:** Administrador/a · Propietario
+
+Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los días tras su fecha, luego hasta el final de ese mes o no. También lleva un descuento por pronto pago (un porcentaje y sus días), la penalización por demora como tipo anual y la indemnización de cobro. Un perfil es el predeterminado de la empresa; un miembro o un proveedor puede tener el suyo.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de pago**.
+2. Pulse **Nuevo perfil**, indique **Nombre** y **Días hasta el vencimiento**, active **Luego hasta el final de ese mes** si procede, y rellene **Descuento por pronto pago (%)** con **Descuento en (días)**, **Penalización por demora (% anual)** e **Indemnización de cobro** si la empresa los indica. Active **Predeterminado de la empresa** para el perfil que sigue un miembro o un proveedor sin perfil propio.
+3. En un perfil, pulse la estrella para hacerlo predeterminado, o **Retirar** para dejar de ofrecerlo; un perfil retirado vuelve con **Recuperar**.
+4. Para un miembro, abra su página: la tarjeta **Condiciones de pago** nombra el perfil según el que vencen sus facturas. Un administrador que puede cambiar las condiciones de pago elige otro **Perfil de pago** y pulsa **Solicitar este perfil**; el cambio pasa a validación como un cambio del texto de las condiciones.
+5. Para un proveedor, abra sus **Contactos** y elija su **Perfil de pago** en las condiciones acordadas con él.
+
+**Conviene saber**
+
+- Una factura vence según el perfil de su miembro, si no según el perfil predeterminado, si no según los días de los ajustes de recordatorio. La fecha se fija al emitirla: cambiar un perfil después no mueve ninguna factura emitida.
+- Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
+- El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
+- Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Contactos y condiciones de proveedores
 

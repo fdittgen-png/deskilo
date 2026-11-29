@@ -13181,6 +13181,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Recordatorios de pago automáticos';
 
   @override
+  String get featurePaymentTermProfilesDesc =>
+      'La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse.';
+
+  @override
+  String get featurePaymentTermProfilesTitle =>
+      'Perfiles de condiciones de pago';
+
+  @override
   String get featurePdfExport => 'Exportar PDF';
 
   @override
@@ -21819,6 +21827,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get masterDataNoVat => 'Sin IVA';
 
   @override
+  String get masterDataPaymentTermProfilesDesc =>
+      'Cuándo vencen las facturas: sus perfiles, uno de ellos el predeterminado.';
+
+  @override
   String get masterDataPlacesDesc => 'Dónde se guardan sus mercancías';
 
   @override
@@ -26265,6 +26277,148 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paymentSortCodeLabel => 'Código de sucursal (sort code)';
 
   @override
+  String get paymentTermProfileAdd => 'Nuevo perfil';
+
+  @override
+  String get paymentTermProfileDaysInvalid => 'Un plazo va de 0 a 365 días.';
+
+  @override
+  String get paymentTermProfileDefaultMark => 'Perfil predeterminado';
+
+  @override
+  String get paymentTermProfileDefaultRetired =>
+      'El perfil predeterminado no se retira: convierta antes otro en predeterminado.';
+
+  @override
+  String paymentTermProfileDiscount(String percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$percent de descuento si se paga en $days días',
+      one: '$percent de descuento si se paga en $days día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDiscountDays => 'Descuento en (días)';
+
+  @override
+  String get paymentTermProfileDiscountInvalid =>
+      'Un descuento necesita su porcentaje y sus días, o ninguno.';
+
+  @override
+  String get paymentTermProfileDiscountPercent =>
+      'Descuento por pronto pago (%)';
+
+  @override
+  String paymentTermProfileDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Vence $days días tras la fecha',
+      one: 'Vence $days día tras la fecha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDueDays => 'Días hasta el vencimiento';
+
+  @override
+  String get paymentTermProfileDueDaysHint =>
+      'Tras la fecha del documento, de 0 a 365';
+
+  @override
+  String paymentTermProfileDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Vence $days días tras la fecha, a fin de mes',
+      one: 'Vence $days día tras la fecha, a fin de mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileEditTitle => 'Editar el perfil';
+
+  @override
+  String get paymentTermProfileEndOfMonth => 'Luego hasta el final de ese mes';
+
+  @override
+  String get paymentTermProfileField => 'Perfil de pago';
+
+  @override
+  String get paymentTermProfileFollowDefault =>
+      'El perfil predeterminado de la empresa';
+
+  @override
+  String get paymentTermProfileIsDefault => 'Predeterminado de la empresa';
+
+  @override
+  String paymentTermProfileKeepsClauses(String text) {
+    return 'Imprime: $text';
+  }
+
+  @override
+  String get paymentTermProfileLatePenalty =>
+      'Penalización por demora (% anual)';
+
+  @override
+  String get paymentTermProfileMakeDefault => 'Convertir en predeterminado';
+
+  @override
+  String get paymentTermProfileNameHint =>
+      'Cómo se leen las condiciones, por ejemplo 30 días fin de mes';
+
+  @override
+  String get paymentTermProfileNameRequired => 'Dé un nombre al perfil.';
+
+  @override
+  String get paymentTermProfileNameTaken =>
+      'Otro perfil activo ya tiene este nombre.';
+
+  @override
+  String get paymentTermProfileNewTitle => 'Nuevo perfil de pago';
+
+  @override
+  String get paymentTermProfileNone => 'Ninguno: los días de abajo';
+
+  @override
+  String paymentTermProfileOfMember(String name) {
+    return 'Vence según: $name';
+  }
+
+  @override
+  String get paymentTermProfilePenaltyInvalid =>
+      'Introduzca un número que no sea negativo.';
+
+  @override
+  String get paymentTermProfileRequest => 'Solicitar este perfil';
+
+  @override
+  String get paymentTermProfileRetiredSection => 'Perfiles retirados';
+
+  @override
+  String get paymentTermProfileSaveFailed =>
+      'El perfil no se guardó. Inténtelo de nuevo.';
+
+  @override
+  String get paymentTermProfileWorkspaceDefault =>
+      'Las condiciones de la empresa';
+
+  @override
+  String get paymentTermProfilesEmpty => 'Todavía no hay perfiles.';
+
+  @override
+  String get paymentTermProfilesSubtitle =>
+      'Cuándo vence una factura o una factura de proveedor: un perfil es el predeterminado de la empresa, un miembro o un proveedor puede tener el suyo.';
+
+  @override
+  String get paymentTermProfilesTitle => 'Perfiles de pago';
+
+  @override
   String get paymentTermsEdit => 'Solicitar un cambio';
 
   @override
@@ -30424,6 +30578,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Abrir las existencias';
+
+  @override
+  String get refusalPaymentTermProfile =>
+      'Este perfil de pago no se puede usar: elija uno activo de la empresa.';
 
   @override
   String get refusalPermission =>

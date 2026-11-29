@@ -165,7 +165,7 @@ const List<ExportSource> workspaceExportSources = [
       'is_owner': 'owner',
       'is_admin': 'admin',
       'is_kiosk': 'kiosk',
-      'managed_identity': 'first_name',
+      'managed_identity': 'first_name', 'payment_term_profile_id': 'payment_term_profile',
     },
     sheets: ['Users'],
     columns: {
@@ -181,7 +181,7 @@ const List<ExportSource> workspaceExportSources = [
       'joined_at',
       'co_owner',
       'vat_treatment',
-      'payment_terms',
+      'payment_terms', 'payment_term_profile_id', // #4522: written by the profile's code
       'managed_identity',
     },
   ),
@@ -413,7 +413,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('usage_records'),
   ExportSource.everyColumn('invoice_matches'),
   ExportSource.everyColumn('invoice_reminders'),
-  ExportSource.everyColumn('invoice_dunning_holds'), ExportSource.everyColumn('invoice_line_tracks'), ExportSource.everyColumn('workspace_units'), ExportSource.everyColumn('unit_conversions'), ExportSource.everyColumn('expense_categories'), ExportSource.everyColumn('supplier_contact_roles'), ExportSource.everyColumn('supplier_contacts'), // #4436, #4442, #4512, #4518
+  ExportSource.everyColumn('invoice_dunning_holds'), ExportSource.everyColumn('invoice_line_tracks'), ExportSource.everyColumn('workspace_units'), ExportSource.everyColumn('unit_conversions'), ExportSource.everyColumn('expense_categories'), ExportSource.everyColumn('supplier_contact_roles'), ExportSource.everyColumn('supplier_contacts'), ExportSource.everyColumn('payment_term_profiles'), // #4436, #4442, #4512, #4518, #4522
   ExportSource.everyColumn('tax_exemption_certificates'),
   ExportSource.everyColumn('suppliers'),
   // #4164 — the billing identity of each customer the business invoices.

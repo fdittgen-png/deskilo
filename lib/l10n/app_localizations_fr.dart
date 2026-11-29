@@ -13241,6 +13241,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Relances de paiement automatiques';
 
   @override
+  String get featurePaymentTermProfilesDesc =>
+      'L\'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l\'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission.';
+
+  @override
+  String get featurePaymentTermProfilesTitle =>
+      'Profils de conditions de paiement';
+
+  @override
   String get featurePdfExport => 'Export PDF';
 
   @override
@@ -21909,6 +21917,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterDataNoVat => 'Sans TVA';
 
   @override
+  String get masterDataPaymentTermProfilesDesc =>
+      'Quand les factures sont dues : vos profils, dont un par défaut.';
+
+  @override
   String get masterDataPlacesDesc => 'Où vos marchandises sont rangées';
 
   @override
@@ -26379,6 +26391,146 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paymentSortCodeLabel => 'Code guichet (sort code)';
 
   @override
+  String get paymentTermProfileAdd => 'Nouveau profil';
+
+  @override
+  String get paymentTermProfileDaysInvalid => 'Un délai va de 0 à 365 jours.';
+
+  @override
+  String get paymentTermProfileDefaultMark => 'Profil par défaut';
+
+  @override
+  String get paymentTermProfileDefaultRetired =>
+      'Le profil par défaut ne se retire pas : faites d\'abord d\'un autre le profil par défaut.';
+
+  @override
+  String paymentTermProfileDiscount(String percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Escompte de $percent sous $days jours',
+      one: 'Escompte de $percent sous $days jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDiscountDays => 'Escompte sous (jours)';
+
+  @override
+  String get paymentTermProfileDiscountInvalid =>
+      'Un escompte a son pourcentage et ses jours, ou aucun des deux.';
+
+  @override
+  String get paymentTermProfileDiscountPercent => 'Escompte (%)';
+
+  @override
+  String paymentTermProfileDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dû $days jours après la date',
+      one: 'Dû $days jour après la date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDueDays => 'Jours avant échéance';
+
+  @override
+  String get paymentTermProfileDueDaysHint =>
+      'Après la date du document, de 0 à 365';
+
+  @override
+  String paymentTermProfileDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dû $days jours après la date, fin de mois',
+      one: 'Dû $days jour après la date, fin de mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileEditTitle => 'Modifier le profil';
+
+  @override
+  String get paymentTermProfileEndOfMonth => 'Puis jusqu\'à la fin de ce mois';
+
+  @override
+  String get paymentTermProfileField => 'Profil de paiement';
+
+  @override
+  String get paymentTermProfileFollowDefault =>
+      'Le profil par défaut de l\'entreprise';
+
+  @override
+  String get paymentTermProfileIsDefault => 'Par défaut pour l\'entreprise';
+
+  @override
+  String paymentTermProfileKeepsClauses(String text) {
+    return 'Imprime : $text';
+  }
+
+  @override
+  String get paymentTermProfileLatePenalty => 'Pénalité de retard (% par an)';
+
+  @override
+  String get paymentTermProfileMakeDefault => 'En faire le profil par défaut';
+
+  @override
+  String get paymentTermProfileNameHint =>
+      'Comme on lit les conditions, par exemple 30 jours fin de mois';
+
+  @override
+  String get paymentTermProfileNameRequired => 'Donnez un nom au profil.';
+
+  @override
+  String get paymentTermProfileNameTaken =>
+      'Un autre profil actif porte déjà ce nom.';
+
+  @override
+  String get paymentTermProfileNewTitle => 'Nouveau profil de paiement';
+
+  @override
+  String get paymentTermProfileNone => 'Aucun : les jours ci-dessous';
+
+  @override
+  String paymentTermProfileOfMember(String name) {
+    return 'Échéance selon : $name';
+  }
+
+  @override
+  String get paymentTermProfilePenaltyInvalid =>
+      'Saisissez un nombre positif ou nul.';
+
+  @override
+  String get paymentTermProfileRequest => 'Demander ce profil';
+
+  @override
+  String get paymentTermProfileRetiredSection => 'Profils retirés';
+
+  @override
+  String get paymentTermProfileSaveFailed =>
+      'Le profil n\'a pas été enregistré. Réessayez.';
+
+  @override
+  String get paymentTermProfileWorkspaceDefault =>
+      'Les conditions de l\'entreprise';
+
+  @override
+  String get paymentTermProfilesEmpty => 'Aucun profil pour l\'instant.';
+
+  @override
+  String get paymentTermProfilesSubtitle =>
+      'Quand une facture ou une facture fournisseur est due : un profil est celui de l\'entreprise par défaut, un membre ou un fournisseur peut avoir le sien.';
+
+  @override
+  String get paymentTermProfilesTitle => 'Profils de paiement';
+
+  @override
   String get paymentTermsEdit => 'Demander un changement';
 
   @override
@@ -30548,6 +30700,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Ouvrir le stock';
+
+  @override
+  String get refusalPaymentTermProfile =>
+      'Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l\'entreprise.';
 
   @override
   String get refusalPermission =>

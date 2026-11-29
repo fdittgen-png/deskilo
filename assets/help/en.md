@@ -2906,6 +2906,27 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+### Payment-term profiles
+
+**Audience:** Administrator · Owner
+
+A payment-term profile says when an invoice or a bill falls due: the days after its date, then to the end of that month or not. It also holds an early-payment discount (a percent and its days), the late penalty as a yearly rate and the recovery indemnity. One profile is the business's default; a member or a supplier may have its own.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Payment-term profiles**.
+2. Tap **New profile**, give its **Name** and its **Days until due**, switch on **Then to the end of that month** where it applies, and fill in **Early-payment discount (%)** with **Discount within (days)**, **Late penalty (% per year)** and **Recovery indemnity** where the business states them. Switch on **The business's default** for the profile a member or a supplier with none of its own follows.
+3. On a profile, tap the star to make it the default, or **Retire** to stop offering it; a retired profile comes back with **Bring back**.
+4. For a member, open their page: the **Payment conditions** card names the profile their invoices are due after. An administrator who may change payment conditions picks another **Payment-term profile** and taps **Ask for this profile**; the change goes to validation like a change of the conditions' text.
+5. For a supplier, open its **Contacts** and pick its **Payment-term profile** under the terms agreed with it.
+
+**Good to know**
+
+- An invoice is due after its member's profile, else after the default profile, else after the days of the reminder settings. The date is fixed when the invoice is issued: changing a profile later moves no issued invoice.
+- A bill proposes its due date from its supplier's profile, else from the supplier's days.
+- The default profile is never retired: make another one the default first. A profile is never deleted.
+- The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
+
 ### Supplier contacts and terms
 
 **Audience:** Administrator · Owner

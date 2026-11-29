@@ -30,6 +30,7 @@ import '../../features/money/presentation/screens/my_finances_screen.dart';
 import '../../features/money/presentation/screens/my_payment_terms_screen.dart';
 import '../../features/money/presentation/screens/number_sequences_screen.dart';
 import '../../features/money/presentation/screens/payment_config_screen.dart';
+import '../../features/money/presentation/screens/payment_term_profiles_screen.dart';
 import '../../features/money/presentation/screens/purchase_approvals_screen.dart';
 import '../../features/money/presentation/screens/purchase_order_page.dart';
 import '../../features/money/presentation/screens/purchase_orders_screen.dart';
@@ -284,12 +285,11 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money')),
       builder: (context, state) => const BankAccountsScreen(),
     ),
-    // #4512 — the categories an expense is filed under (Master data).
-    GoRoute(
-      path: Routes.moneyExpenseCategories,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money')),
-      builder: (context, state) => const ExpenseCategoriesScreen(),
-    ),
+    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles (Master data).
+    GoRoute(path: Routes.moneyExpenseCategories, builder: (context, state) => const ExpenseCategoriesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money'))),
+    GoRoute(path: Routes.moneyPaymentTermProfiles, builder: (context, state) => const PaymentTermProfilesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.paymentTermProfiles], to: '/money'))),
     GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.supplyExpenses, WorkspaceFeature.supplierContacts], to: '/money'))),
     // #3070 — the suppliers as a screen: list, search, a deep link.
