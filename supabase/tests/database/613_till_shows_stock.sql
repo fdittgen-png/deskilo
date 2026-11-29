@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4520 (1006): an item shows its stock at the till by its own setting, else its subgroup's, else its group's, and is
+-- #4520 (1010): an item shows its stock at the till by its own setting, else its subgroup's, else its group's, and is
 -- off when none says; whoever may sell reads, where it is on, the quantity on hand of each item that shows it, over the
 -- places that hold stock (not a virtual one), 0 included; no other item; nothing for someone who may not sell. Rolled back.
 begin;

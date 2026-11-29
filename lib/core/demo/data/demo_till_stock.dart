@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4520 -- the Demo's stock at the till, read as the server reads it (1006): the items that show it, by their own setting
+// #4520 -- the Demo's stock at the till, read as the server reads it (1010): the items that show it, by their own setting
 // or their group's, each with its quantity on hand over the places that hold stock.
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
