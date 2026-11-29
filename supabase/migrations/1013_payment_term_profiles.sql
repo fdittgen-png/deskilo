@@ -14,7 +14,8 @@
 --     never retired.
 --   * members.payment_term_profile_id: a member's own profile, set only through the approved payment_terms_change request (right
 --     paymentTermsEdit, the same validation and audit as the clause texts): request_payment_term_profile_change asks for it, and
---     apply_payment_terms_decision writes it on confirmation. null = the business's default.
+--     apply_payment_terms_decision writes it on confirmation. null = the business's default. A member who returns starts on
+--     the default: house_member_return_columns names it reset, as their clause texts are.
 --   * suppliers.payment_term_profile_id, written by save_supplier_terms_v1 beside the supplier's days.
 --   * payment_term_profile(workspace, profile) is the one reader of a profile; payment_term_due_on(profile, day) is the one rule for
 --     the day a document falls due.
@@ -101,6 +102,29 @@ alter table public.members add column if not exists payment_term_profile_id uuid
 alter table public.suppliers add column if not exists payment_term_profile_id uuid references public.payment_term_profiles (id);
 -- the stamp trigger rebuilds a row from its compiled form; recompile it now that both tables have a new column
 alter function public.system_columns_stamp() cost 100;
+
+-- restates 0781 (house_member_return_columns, its live definition at 1012): a returning member starts on the business's
+-- default payment terms (rejoin is first time), so their own profile is reset with their own clause texts
+CREATE OR REPLACE FUNCTION public.house_member_return_columns()
+ RETURNS jsonb
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+AS $function$
+  select '{"kept": ["id", "workspace_id", "user_id", "joined_at", "member_number", "origin", "person_id",
+                    "managed_identity", "managed_name", "claimed_at", "preferred_locale_override",
+                    "customer_capacity", "vies_vat_id", "vies_status", "vies_consultation",
+                    "vies_checked_at", "vies_detail", "einvoice_endpoint_id",
+                    "einvoice_endpoint_scheme", "billing_subdivision",
+                    "created_datetime", "modified_datetime", "company_id", "site_id",
+                    "created_by_user", "modified_by_user"],
+           "reset": ["status", "is_admin", "is_owner", "co_owner", "managed_access", "managed_by",
+                     "plan_id", "subscription_pct", "overage_policy", "is_kiosk",
+                     "max_active_reservations", "max_simultaneous_reservations",
+                     "can_reserve_level", "payment_terms", "home_site_id",
+                     "vat_treatment", "vat_exemption_reason", "payment_term_profile_id"]}'::jsonb
+$function$;
+revoke execute on function public.house_member_return_columns() from public, anon, authenticated;
 
 -- ── the clauses printed today become the business's first profile ──────────────────────────────────────
 insert into public.payment_term_profiles (workspace_id, code, built_in, sort_order, due_days, clauses, is_default)
