@@ -942,6 +942,15 @@ A guard that compares whole rows subtracts `system_column_names()`.
 ADR 0018 has the reasoning. The rule is not specific to DesKilo: any
 new project starts with these six columns on its first table.
 
+**And its guards from one call (#4399).** From 1018 on, the same
+migration calls `select public.ensure_table_guards('public.<table>',
+<read permissions>, <write permissions>);` (1017): row level security, the
+`<table>_select` read policy (the business's members, or whoever holds a
+read permission named), `<table>_write` only where write permissions are
+named, the restrictive `mcp_delegated_deny`, and `personal_native_session`
+for a table without `workspace_id`. Those policies are never written by
+hand — `test/lint/table_guards_test.dart` refuses a migration that does.
+
 ## The cache belongs to one person on one server (#1124)
 
 A cached row is a row somebody was allowed to read at the moment it was

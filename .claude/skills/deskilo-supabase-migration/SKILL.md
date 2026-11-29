@@ -52,9 +52,13 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - Line 1 `-- SPDX-License-Identifier: AGPL-3.0-or-later`; line 2
   `-- risk: additive|transforming|destructive` (a destructive one names the backup).
 - Every `create table` is followed by `select public.ensure_system_columns('<table>');`
-  (lint `system_columns_test`). Every RLS table gets its `mcp_delegated_deny`-style
-  policy and a line in `assets/instance/policies.txt` (pgTAP 61/79 and
-  `policy_manifest_test`), and a decision in the export-coverage lints
+  (lint `system_columns_test`) and, from 1018 on, by
+  `select public.ensure_table_guards('public.<table>', <read permissions>, <write permissions>);`
+  (1017, lint `table_guards_test`): RLS, the `<table>_select` read policy (members, or the
+  permissions named), `<table>_write` only where write permissions are named, the restrictive
+  `mcp_delegated_deny`, and `personal_native_session` for a table without `workspace_id`.
+  Never write those policies by hand. Each policy still gets its line in
+  `assets/instance/policies.txt` (pgTAP 61/79 and `policy_manifest_test`), and a decision in the export-coverage lints
   (`workspace_export_coverage_test`, `gdpr_export_coverage_test`).
 - `revoke execute … from public, anon` in the SAME file that first creates a
   function: `CREATE OR REPLACE` keeps the existing ACL, so a later file cannot fix it.
