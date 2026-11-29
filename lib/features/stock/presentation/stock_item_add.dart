@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -70,7 +71,7 @@ class StockItemAdd {
             child: Text(l10n.stockItemNewOption),
           ),
         if (candidates.isNotEmpty) ...[
-          Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 8), child: Text(l10n.stockItemAddIntro)),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.sm), child: Text(l10n.stockItemAddIntro)),
           for (final c in candidates)
             SimpleDialogOption(
               key: ValueKey('stock-item-candidate-${c.id}'),
@@ -79,7 +80,7 @@ class StockItemAdd {
             ),
         ] else if (!mayCreate)
           Padding(
-            padding: const EdgeInsets.all(24),
+            padding: AppSpacing.xlAll,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

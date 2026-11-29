@@ -90,7 +90,7 @@
   "tillDayTenderOther": "Autre",
   "tillDayAmountLine": "{label} : {amount}",
   "tillDayByRate": "Ventes par taux de taxe",
-  "tillDayRateLine": "{rate} % : HT {net}, taxe {tax}, TTC {gross}",
+  "tillDayRateLine": "{rate} : HT {net}, taxe {tax}, TTC {gross}",
   "tillDayPaidIn": "Espèces entrées : {amount}",
   "tillDayPaidOut": "Espèces sorties : {amount}",
   "tillDayRefunds": "Remboursements : {amount}",

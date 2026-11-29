@@ -10,6 +10,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/till_quantity.dart';
+import 'till_keypad_pad.dart';
 
 /// Asks the cash given for [totalMinor] of [currency]; a typed amount that is not a number is said under its field.
 Future<int?> showTillCashDialog(BuildContext context, {required int totalMinor, required String currency}) =>
@@ -68,6 +69,7 @@ class _CashDialogState extends State<_CashDialog> {
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
               autofocus: true,
             ),
+            TillKeypadPad(target: TillKeypadTarget(_given)),
             const FormGap.small(),
             Align(
               alignment: Alignment.centerLeft,

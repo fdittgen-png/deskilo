@@ -88,7 +88,7 @@ class _DayReportView extends StatelessWidget {
             if (report.salesByRate.isNotEmpty) ...[
               const FormGap.small(),
               Text(l10n.tillDayByRate, style: title),
-              for (final r in report.salesByRate) Text(l10n.tillDayRateLine(r.percent, m(r.netMinor), m(r.taxMinor), m(r.grossMinor))),
+              for (final r in report.salesByRate) Text(dayRateLine(l10n, format, m, r)),
             ],
             const FormGap(),
             Text(l10n.tillDayPaidIn(m(report.paidInMinor))),

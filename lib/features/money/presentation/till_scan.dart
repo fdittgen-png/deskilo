@@ -4,10 +4,12 @@
 // the next one (a repeat scan adds one more). What a code names is the stock's to resolve; the till only rings up the
 // item it names, or says in words why it cannot.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import 'till_keypad_pad.dart';
 
 class TillScanField extends StatefulWidget {
   const TillScanField({super.key, required this.onScan});
@@ -21,11 +23,33 @@ class TillScanField extends StatefulWidget {
 
 class _TillScanFieldState extends State<TillScanField> {
   final _text = TextEditingController();
+  final _focus = FocusNode();
+  late final ValueNotifier<TillKeypadTarget?> _target;
+  late final _asTarget = TillKeypadTarget(_text, decimal: false);
+
+  /// #4448 -- the keypad of the layout types a barcode into this field while it has the focus.
+  void _focused() {
+    if (_focus.hasFocus) {
+      _target.value = _asTarget;
+    } else if (_target.value == _asTarget) {
+      _target.value = null;
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _target = ProviderScope.containerOf(context, listen: false).read(tillKeypadTargetProvider);
+    _focus.addListener(_focused);
+  }
+
   /// Counts the scans: a new field is built after each one, so it takes the focus again for the next code.
   int _scans = 0;
 
   @override
   void dispose() {
+    if (_target.value == _asTarget) _target.value = null;
+    _focus.dispose();
     _text.dispose();
     super.dispose();
   }
@@ -48,6 +72,7 @@ class _TillScanFieldState extends State<TillScanField> {
         child: AppTextField(
           key: const ValueKey('till-scan'),
           controller: _text,
+          focusNode: _focus,
           label: l10n.tillScanLabel,
           autofocus: true,
           textInputAction: TextInputAction.done,

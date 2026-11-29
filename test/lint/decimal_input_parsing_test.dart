@@ -35,8 +35,7 @@ void main() {
     final files = handWrittenDartFiles('lib').where(
       (f) =>
           RegExp(r'^lib/features/[^/]+/(presentation|application|domain)/')
-              .hasMatch(f.path) &&
-          !_tillLeft.contains(f.path),
+              .hasMatch(f.path),
     );
     final hits = scanLines(files, _byHand);
     expect(
@@ -69,7 +68,3 @@ void main() {
 bool _byHand(String line) =>
     RegExp(r"replaceAll\(',',\s*'\.'\)").hasMatch(line) ||
     line.contains(r"RegExp(r'[0-9.]')");
-
-/// The till's own quantity parser, left to the till's workstream (#4425); the
-/// list only shrinks.
-const _tillLeft = {'lib/features/money/domain/till_quantity.dart'};

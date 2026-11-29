@@ -25115,7 +25115,7 @@
   "tillDayPaidIn": "Efectivo entrado: {amount}",
   "tillDayPaidOut": "Efectivo salido: {amount}",
   "tillDayPast": "Días cerrados",
-  "tillDayRateLine": "{rate} %: neto {net}, impuesto {tax}, bruto {gross}",
+  "tillDayRateLine": "{rate}: neto {net}, impuesto {tax}, bruto {gross}",
   "tillDayReceiptRange": "Tickets {first} a {last}",
   "tillDayRefunds": "Reembolsos: {amount}",
   "tillDayRefusalClosed": "Este día ya está cerrado.",
@@ -25238,7 +25238,11 @@
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Artículos para cobrar",
   "tillLayoutAdd": "Añadir un elemento",
-  "tillLayoutCalcPush": "A la última línea",
+  "tillLayoutCalcPrice": "Usar como precio",
+  "@tillLayoutCalcPrice": {
+    "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
+  },
+  "tillLayoutCalcPush": "A la línea elegida",
   "tillLayoutChooseFunction": "¿Qué función?",
   "tillLayoutChooseItem": "¿Qué artículo?",
   "tillLayoutChoosePage": "¿Qué página abre?",

@@ -14,6 +14,7 @@ import '../../../core/format/amount_input.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
@@ -358,7 +359,7 @@ class _ItemDraft {
               },
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             flex: 2,
             child: AppTextField(
@@ -370,7 +371,7 @@ class _ItemDraft {
               key: ValueKey('stock-unit-$i-num'),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             flex: 2,
             child: AppTextField(

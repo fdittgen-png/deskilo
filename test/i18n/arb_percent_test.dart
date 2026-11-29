@@ -121,10 +121,7 @@ void main() {
 
 /// The keys that still add a literal sign to a bare number handed in as text,
 /// each with the call site that formats it (#4429). The list only shrinks.
-const _textPercentLeft = {
-  // till_drawer/day_report_view.dart: the till's day report, which this work does not touch (b5 owns the till)
-  'tillDayRateLine',
-};
+const _textPercentLeft = <String>{};
 
 /// Every literal sign beside a TEXT placeholder, as `key language: the text`.
 List<String> percentBesideText(Map<String, Map<String, dynamic>> arbs) {

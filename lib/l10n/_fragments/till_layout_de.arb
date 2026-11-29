@@ -51,7 +51,7 @@
   "tillLayoutInvalid": "Dieses Layout kann nicht gespeichert werden: {reason}",
   "tillLayoutReload": "Neu laden",
   "tillLayoutGone": "Nicht mehr im Verkauf",
-  "tillLayoutCalcPush": "Auf die letzte Zeile",
+  "tillLayoutCalcPush": "Auf die gewählte Zeile",
   "tillLayoutCopy": "Auf eine andere Kasse kopieren",
   "tillLayoutCopied": "Als Entwurf von {till} kopiert. Dort veröffentlichen.",
   "tillLayoutCopyTo": "Auf welche Kasse kopieren?",
