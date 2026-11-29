@@ -42975,7 +42975,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tillDayRateLine(String rate, String net, String tax, String gross) {
-    return '$rate %: netto $net, Steuer $tax, brutto $gross';
+    return '$rate: netto $net, Steuer $tax, brutto $gross';
   }
 
   @override
@@ -43407,7 +43407,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutAdd => 'Element hinzufügen';
 
   @override
-  String get tillLayoutCalcPush => 'Auf die letzte Zeile';
+  String get tillLayoutCalcPrice => 'Als Preis übernehmen';
+
+  @override
+  String get tillLayoutCalcPush => 'Auf die gewählte Zeile';
 
   @override
   String get tillLayoutChooseFunction => 'Welche Funktion?';

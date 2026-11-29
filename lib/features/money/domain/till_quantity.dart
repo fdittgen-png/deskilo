@@ -3,16 +3,21 @@
 // #4366 -- a quantity at the till is an exact decimal: up to twelve whole digits and six decimals, above zero, kept as
 // TEXT so a weighed 0.350 kg is never a float. The server reads the same shape (`^[0-9]{1,12}(\.[0-9]{1,6})?$`).
 
+import '../../../core/format/decimal_input.dart';
+
 final RegExp _quantityShape = RegExp(r'^[0-9]{1,12}(\.[0-9]{1,6})?$');
 const int _scale = 1000000;
 
 /// [typed] as the exact quantity text the server takes (a comma reads as the point), or null when it is not above
 /// zero or has more than six decimals.
 String? tillQuantityOf(String typed) {
-  final text = typed.trim().replaceAll(',', '.');
-  if (!_quantityShape.hasMatch(text)) return null;
-  return _units(text) == 0 ? null : _text(_units(text));
+  final read = exactQuantityFromInput(typed.trim(), grouping: false).value;
+  if (read == null || read.micro <= BigInt.zero || read.micro >= _ceiling) return null;
+  return read.text;
 }
+
+/// Twelve whole digits, the most a quantity holds.
+final BigInt _ceiling = BigInt.from(10).pow(12) * BigInt.from(_scale);
 
 /// [a] plus [b], both quantity texts, exactly; null when either is not a quantity.
 String? tillQuantitySum(String a, String b) {

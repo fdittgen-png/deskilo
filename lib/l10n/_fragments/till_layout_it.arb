@@ -51,7 +51,7 @@
   "tillLayoutInvalid": "Questo layout non può essere salvato: {reason}",
   "tillLayoutReload": "Ricaricare",
   "tillLayoutGone": "Non più in vendita",
-  "tillLayoutCalcPush": "Sull'ultima riga",
+  "tillLayoutCalcPush": "Sulla riga scelta",
   "tillLayoutCopy": "Copiare su un'altra cassa",
   "tillLayoutCopied": "Copiato come bozza di {till}. Lo pubblichi lì.",
   "tillLayoutCopyTo": "Copiare su quale cassa?",

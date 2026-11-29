@@ -16,6 +16,8 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/app_durations.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/stock_bulk_read.dart';
 import '../providers/stock_providers.dart';
@@ -24,7 +26,7 @@ import '../providers/stock_providers.dart';
 typedef BulkReadConfirm = Future<String?> Function(BulkResolution resolution, List<String> codes);
 
 /// How long after the last tag the tally is asked again (the reader types a burst; one question follows it).
-const _quiet = Duration(milliseconds: 600);
+const _quiet = AppDurations.bulkReadQuiet;
 
 class StockBulkReadSheet extends ConsumerStatefulWidget {
   const StockBulkReadSheet({
@@ -140,7 +142,7 @@ class _State extends ConsumerState<StockBulkReadSheet> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
+          constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
           child: ListView(
             shrinkWrap: true,
             children: [

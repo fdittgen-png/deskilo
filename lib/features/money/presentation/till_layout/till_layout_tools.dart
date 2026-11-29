@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4448 -- the tools a till layout places beside the keys: the numeric keypad, whose typed quantity goes with the next
-// item key (or onto the last line with Quantity ×), and the calculator, whose result goes onto the last line as its
-// quantity. Both are exact (till_keypad.dart); neither sets a price.
+// item key (or onto the selected line with Quantity ×) or types into the field in focus, and the calculator, whose result goes onto the
+// selected line as its quantity, or as its price for a member with the price-override right (the dialog asks the reason). Both are exact
+// (till_keypad.dart).
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/till_keypad.dart';
+import '../till_keypad_pad.dart';
 
 /// The height of the line that shows what is typed or counted.
 const double _shownHeight = 36;
@@ -30,30 +32,50 @@ Widget _pad(List<Widget> buttons, {int columns = 3}) => LayoutBuilder(
 );
 
 class TillKeypadTool extends StatelessWidget {
-  const TillKeypadTool({super.key, required this.typed, required this.separator});
+  const TillKeypadTool({super.key, required this.typed, required this.separator, required this.target});
 
   final ValueNotifier<TillKeypadEntry> typed;
+
+  /// The field in focus the keypad types into (the scan field's barcode); none: the quantity of the next key.
+  final ValueNotifier<TillKeypadTarget?> target;
 
   /// The reader's decimal mark: a comma in French, a point in English.
   final String separator;
 
   @override
   Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: AppSpacing.xsAll,
-      child: ValueListenableBuilder<TillKeypadEntry>(
-        valueListenable: typed,
-        builder: (context, entry, _) => Column(
-          children: [
-            SizedBox(height: _shownHeight, child: Center(child: Text(entry.text, key: const ValueKey('till-keypad-shown'), style: Theme.of(context).textTheme.titleLarge))),
-            Expanded(
-              child: _pad([
-                for (final d in [..._digits, separator, '0'])
-                  OutlinedButton(key: ValueKey('till-keypad-$d'), onPressed: () => typed.value = entry.type(d, separator: separator), child: Text(d)),
-                IconButton(key: const ValueKey('till-keypad-back'), tooltip: MaterialLocalizations.of(context).deleteButtonTooltip, onPressed: () => typed.value = entry.back(), icon: const Icon(Icons.backspace_outlined)),
-              ]),
-            ),
-          ],
+    // the keys never take the focus: the field the keypad types into keeps it
+    child: ExcludeFocus(
+      child: Padding(
+        padding: AppSpacing.xsAll,
+        child: ListenableBuilder(
+          listenable: Listenable.merge([typed, target]),
+          builder: (context, _) {
+            final entry = typed.value;
+            final field = target.value;
+            return Column(
+              children: [
+                SizedBox(
+                  height: _shownHeight,
+                  child: Center(
+                    child: field == null
+                        ? Text(entry.text, key: const ValueKey('till-keypad-shown'), style: Theme.of(context).textTheme.titleLarge)
+                        : ListenableBuilder(listenable: field.controller, builder: (context, _) => Text(field.controller.text, key: const ValueKey('till-keypad-shown'), style: Theme.of(context).textTheme.titleLarge)),
+                  ),
+                ),
+                Expanded(
+                  child: _pad([
+                    for (final d in [..._digits, if (field?.decimal ?? true) separator else '', '0'])
+                      if (d.isEmpty)
+                        const SizedBox.shrink()
+                      else
+                        OutlinedButton(key: ValueKey('till-keypad-$d'), onPressed: () => field == null ? typed.value = entry.type(d, separator: separator) : field.type(d, separator: separator), child: Text(d)),
+                    IconButton(key: const ValueKey('till-keypad-back'), tooltip: MaterialLocalizations.of(context).deleteButtonTooltip, onPressed: () => field == null ? typed.value = entry.back() : field.back(), icon: const Icon(Icons.backspace_outlined)),
+                  ]),
+                ),
+              ],
+            );
+          },
         ),
       ),
     ),
@@ -61,10 +83,13 @@ class TillKeypadTool extends StatelessWidget {
 }
 
 class TillCalculatorTool extends StatefulWidget {
-  const TillCalculatorTool({super.key, required this.onQuantity});
+  const TillCalculatorTool({super.key, required this.onQuantity, this.onAmount});
 
-  /// The result, as a quantity for the last line.
+  /// The result, as a quantity for the selected line.
   final ValueChanged<String> onQuantity;
+
+  /// The result, as the price of the selected line (the price override asks its reason); null for a member without that right.
+  final ValueChanged<String>? onAmount;
 
   @override
   State<TillCalculatorTool> createState() => _TillCalculatorToolState();
@@ -114,10 +139,26 @@ class _TillCalculatorToolState extends State<TillCalculatorTool> {
                 FilledButton(key: const ValueKey('till-calc-equals'), onPressed: () => _apply(null), child: const Icon(Icons.drag_handle)),
               ]),
             ),
-            FilledButton(
-              key: const ValueKey('till-calc-push'),
-              onPressed: shown == null || shown <= 0 || _failed ? null : () => widget.onQuantity(tillDecimalText(shown)),
-              child: Text(l10n.tillLayoutCalcPush),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    key: const ValueKey('till-calc-push'),
+                    onPressed: shown == null || shown <= 0 || _failed ? null : () => widget.onQuantity(tillDecimalText(shown)),
+                    child: Text(l10n.tillLayoutCalcPush),
+                  ),
+                ),
+                if (widget.onAmount case final amount?) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: FilledButton.tonal(
+                      key: const ValueKey('till-calc-price'),
+                      onPressed: shown == null || shown < 0 || _failed ? null : () => amount(tillDecimalText(shown)),
+                      child: Text(l10n.tillLayoutCalcPrice),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),

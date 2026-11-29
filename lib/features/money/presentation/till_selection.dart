@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4448 -- the line of the basket the till's tools work on: the one the cashier touched last, else the last one rung up. A touch is
+// remembered with what the basket held then (its size and the item of that line), so a basket that changed (a line taken out, the next
+// customer) never leaves a tool acting on another line than the one that was meant: the selection simply lapses.
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../domain/counter_till.dart';
+
+class TillSelection extends ChangeNotifier {
+  int? _index;
+  int _count = 0;
+  String? _itemId;
+
+  /// Remembers [index] of [lines] as the line the tools work on.
+  void select(int index, List<TillLine> lines) {
+    if (index < 0 || index >= lines.length) return;
+    _index = index;
+    _count = lines.length;
+    _itemId = lines[index].itemId;
+    notifyListeners();
+  }
+
+  /// The selected line of [lines], or null when none was touched or the basket is no longer what it was.
+  int? selectedIn(List<TillLine> lines) {
+    final i = _index;
+    return i != null && i < lines.length && lines.length == _count && lines[i].itemId == _itemId ? i : null;
+  }
+
+  /// The line the tools work on: the selected one, else the last; -1 for an empty basket.
+  int targetIn(List<TillLine> lines) => selectedIn(lines) ?? lines.length - 1;
+}
+
+/// The selection of the till on screen.
+final tillSelectionProvider = Provider<TillSelection>((ref) {
+  final selection = TillSelection();
+  ref.onDispose(selection.dispose);
+  return selection;
+});

@@ -25204,7 +25204,7 @@
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",
   "tillDayPaidOut": "Bargeld entnommen: {amount}",
   "tillDayPast": "Abgeschlossene Tage",
-  "tillDayRateLine": "{rate} %: netto {net}, Steuer {tax}, brutto {gross}",
+  "tillDayRateLine": "{rate}: netto {net}, Steuer {tax}, brutto {gross}",
   "tillDayReceiptRange": "Belege {first} bis {last}",
   "tillDayRefunds": "Erstattungen: {amount}",
   "tillDayRefusalClosed": "Dieser Tag ist bereits abgeschlossen.",
@@ -25327,7 +25327,11 @@
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillKeysTitle": "Artikel zum Kassieren",
   "tillLayoutAdd": "Element hinzufügen",
-  "tillLayoutCalcPush": "Auf die letzte Zeile",
+  "tillLayoutCalcPrice": "Als Preis übernehmen",
+  "@tillLayoutCalcPrice": {
+    "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
+  },
+  "tillLayoutCalcPush": "Auf die gewählte Zeile",
   "tillLayoutChooseFunction": "Welche Funktion?",
   "tillLayoutChooseItem": "Welcher Artikel?",
   "tillLayoutChoosePage": "Welche Seite öffnet sie?",

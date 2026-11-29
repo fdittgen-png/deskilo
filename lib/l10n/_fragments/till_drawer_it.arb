@@ -90,7 +90,7 @@
   "tillDayTenderOther": "Altro",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Vendite per aliquota",
-  "tillDayRateLine": "{rate}%: netto {net}, imposta {tax}, lordo {gross}",
+  "tillDayRateLine": "{rate}: netto {net}, imposta {tax}, lordo {gross}",
   "tillDayPaidIn": "Contanti versati: {amount}",
   "tillDayPaidOut": "Contanti prelevati: {amount}",
   "tillDayRefunds": "Rimborsi: {amount}",
