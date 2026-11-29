@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_variant.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show invoicingBusinessProvider;
 import 'package:deskilo/features/money/providers/item_variants_provider.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show invoiceLineFromSnapshot;
@@ -29,6 +30,7 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        invoicingBusinessProvider.overrideWithValue((id: 'ws', currency: 'EUR', country: 'FR', dayOf: (d) => d)),
         itemVariantsProvider.overrideWith((ref, key) async => key.itemId == 'item-mug' ? const [_red, _blue] : const <LineVariant>[]),
       ],
       child: MaterialApp(
