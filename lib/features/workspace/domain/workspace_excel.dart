@@ -31,13 +31,15 @@ import 'workspace_overview_sheets.dart';
 ///
 /// Money lands as MAJOR units (a `cents / 100` double) so Excel can sum
 /// a column without every consumer re-deriving the currency's scale.
+/// The members, their accounts' profiles by user id, and (#4522) member id -> the code of the payment-term profile it names.
+typedef WorkspaceExportPeople = ({List<Member> members, Map<String, Profile> profilesByUserId, Map<String, String> paymentTermProfiles});
+
 List<XlsxSheet> buildWorkspaceExcelExport({
   required Workspace workspace,
   required Set<String> enabledFeatures,
   required List<Level> levels,
   required Map<String, FloorPlan> plansByLevel,
-  required List<Member> members,
-  required Map<String, Profile> profilesByUserId,
+  required WorkspaceExportPeople people,
   required List<Reservation> reservations,
   required List<LedgerEntry> ledger,
   required List<WorkspaceEvent> pendingEvents,
@@ -51,8 +53,8 @@ List<XlsxSheet> buildWorkspaceExcelExport({
     enabledFeatures: enabledFeatures,
     levels: levels,
     plansByLevel: plansByLevel,
-    members: members,
-    profilesByUserId: profilesByUserId,
+    members: people.members,
+    profilesByUserId: people.profilesByUserId,
     reservations: reservations,
     ledger: ledger,
     pendingEvents: pendingEvents,
@@ -60,6 +62,7 @@ List<XlsxSheet> buildWorkspaceExcelExport({
     services: services,
     invoices: invoices,
     transmissionsByInvoice: transmissionsByInvoice,
+    memberPaymentTermProfiles: people.paymentTermProfiles,
   ).sheets();
 }
 
@@ -90,6 +93,7 @@ class _ExcelExport {
     required this.services,
     required this.invoices,
     required this.transmissionsByInvoice,
+    this.memberPaymentTermProfiles = const {},
   })  : levelName = {for (final l in levels) l.id: l.name},
         memberName = workspaceMemberNames(members, profilesByUserId),
         attended = reservations.where((r) => r.checkedInAt != null).toList();
@@ -106,6 +110,8 @@ class _ExcelExport {
   final List<PaymentIntent> paymentIntents;
   final List<ServiceItem> services;
   final List<Invoice> invoices;
+  /// #4522 -- member id -> the code of the payment-term profile it names (its identity across installations).
+  final Map<String, String> memberPaymentTermProfiles;
   final Map<String, DateTime> transmissionsByInvoice;
   final Map<String, String> levelName;
   final Map<String, String> memberName;
@@ -208,7 +214,7 @@ class _ExcelExport {
       'member_id', 'name', 'status', 'owner', 'admin', 'kiosk',
       'subscription_pct', 'overage_policy', 'country', 'vat_id',
       'address', 'whatsapp', 'last_seen', 'member_number', 'joined_at',
-      'co_owner', 'vat_treatment', 'payment_terms', 'first_name',
+      'co_owner', 'vat_treatment', 'payment_terms', 'payment_term_profile', 'first_name',
       'last_name', 'company', 'street', 'postal_code', 'city', 'email',
       'phone', 'legal_id',
     ],
@@ -230,6 +236,7 @@ class _ExcelExport {
         m.coOwner.name,
         m.vatTreatment,
         m.paymentTerms?.paymentTerms,
+        memberPaymentTermProfiles[m.id],
         ..._identityCells(m),
       ],
   ]);

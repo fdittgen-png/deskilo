@@ -1691,6 +1691,10 @@ window.SETUP_L10N={
    "counterStockOnKeys": [
     "Stock on the till keys",
     "The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group's. The till still sells at zero: the quantity is information."
+   ],
+   "paymentTermProfiles": [
+    "Payment-term profiles",
+    "The business keeps its payment terms as profiles: the days an invoice or a bill is due after its date, to the end of that month or not, an early-payment discount, the late penalty and the recovery indemnity. One profile is the default; a member or a supplier may have its own. An invoice is due after its member's profile, else the default, and keeps the date it was given when it was issued."
    ]
   },
   "process": {
@@ -3801,6 +3805,10 @@ window.SETUP_L10N={
    "counterStockOnKeys": [
     "Stock sur les touches de caisse",
     "La touche de caisse d'un article qui montre son stock dit combien il y en a en stock, sur les emplacements qui tiennent du stock. Un article le montre par son propre réglage ou celui de son groupe. La caisse vend toujours à zéro : la quantité est une information."
+   ],
+   "paymentTermProfiles": [
+    "Profils de conditions de paiement",
+    "L'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission."
    ]
   },
   "process": {
@@ -5911,6 +5919,10 @@ window.SETUP_L10N={
    "counterStockOnKeys": [
     "Bestand auf den Kassentasten",
     "Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information."
+   ],
+   "paymentTermProfiles": [
+    "Zahlungsbedingungsprofile",
+    "Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt."
    ]
   },
   "process": {
@@ -8021,6 +8033,10 @@ window.SETUP_L10N={
    "counterStockOnKeys": [
     "Existencias en las teclas de caja",
     "La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información."
+   ],
+   "paymentTermProfiles": [
+    "Perfiles de condiciones de pago",
+    "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse."
    ]
   },
   "process": {
@@ -10131,6 +10147,10 @@ window.SETUP_L10N={
    "counterStockOnKeys": [
     "Giacenza sui tasti di cassa",
     "Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un'informazione."
+   ],
+   "paymentTermProfiles": [
+    "Profili di condizioni di pagamento",
+    "L'azienda tiene le sue condizioni di pagamento come profili: i giorni dopo la data in cui scade una fattura o una fattura del fornitore, a fine mese o no, uno sconto per pagamento anticipato, la penale di mora e l'indennità di recupero. Un profilo è quello predefinito; un membro o un fornitore può averne uno proprio. Una fattura scade secondo il profilo del suo membro, altrimenti quello predefinito, e conserva la data ricevuta all'emissione."
    ]
   },
   "process": {

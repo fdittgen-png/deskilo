@@ -45,6 +45,7 @@ import 'money_queries_providers.dart';
 export '../domain/bill_sections.dart' show currentPeriod;
 export 'credit_providers.dart' show InvoicingBusiness, invoicingBusinessProvider;
 export 'money_queries_providers.dart';
+export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
 
 part 'money_providers.g.dart';
 

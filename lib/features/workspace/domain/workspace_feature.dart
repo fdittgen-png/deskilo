@@ -137,8 +137,7 @@ enum WorkspaceFeature {
   /// #821 — the Messages tab reworked: one inbox bar with All / Unread /
   /// Archived and search, pin / mute / archive / mark unread on a
   /// thread, the thread as a full-screen page with date separators, the
-  /// composer's attach menu and draft. OFF keeps the two-bar inbox and
-  /// the sheet thread.
+  /// composer's attach menu and draft. OFF keeps the two-bar inbox and the sheet thread.
   messagesHub,
 
   /// #822 — the report editor as a full-screen designer: direct
@@ -449,7 +448,8 @@ enum WorkspaceFeature {
   counterCashReasons,
   supplierContacts,
   stockLabels,
-  counterStockOnKeys;
+  counterStockOnKeys,
+  paymentTermProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

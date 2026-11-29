@@ -54,7 +54,7 @@ jobs:
           IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools" "$RUNNER_TEMP/esp-idf/install.sh" esp32
       - name: Host tests of the rules
         run: IDF_PATH="$RUNNER_TEMP/esp-idf" bash firmware/till/test/host/run.sh
-      - name: Build the E32R40T and the ideaspark images
+      - name: Build the E32R40T, the ideaspark and the E32R28T images
         run: |
           set -euo pipefail
           export IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools"
@@ -63,8 +63,11 @@ jobs:
           idf.py -B build build
           idf.py -B build-ideaspark -D SDKCONFIG=sdkconfig.ideaspark \
             -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.ideaspark" build
+          idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
+            -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.e32r28t" build
           idf.py -B build size > build/size-report.txt
           idf.py -B build-ideaspark size > build-ideaspark/size-report.txt
+          idf.py -B build-e32r28t size > build-e32r28t/size-report.txt
           git diff --exit-code -- dependencies.lock
       - name: Host tests of the screens in five languages
         run: bash firmware/till/test/host/run_ui.sh
@@ -91,4 +94,12 @@ jobs:
             firmware/till/build-ideaspark/deskilo_till.bin
             firmware/till/build-ideaspark/deskilo_till.elf
             firmware/till/build-ideaspark/size-report.txt
+            firmware/till/build-e32r28t/flasher_args.json
+            firmware/till/build-e32r28t/flash_args
+            firmware/till/build-e32r28t/bootloader/bootloader.bin
+            firmware/till/build-e32r28t/partition_table/partition-table.bin
+            firmware/till/build-e32r28t/ota_data_initial.bin
+            firmware/till/build-e32r28t/deskilo_till.bin
+            firmware/till/build-e32r28t/deskilo_till.elf
+            firmware/till/build-e32r28t/size-report.txt
             firmware/till/third_party/

@@ -1,0 +1,3 @@
+# #4474 -- the LCDWiki E32R28T (ESP32-32E, 2.8 in ILI9341) (build: idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t
+# -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.e32r28t" build)
+CONFIG_DESKILO_BOARD_E32R28T=y

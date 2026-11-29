@@ -1,0 +1,18 @@
+{
+  "itemGroupSaleVat": "VAT when selling",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
+  },
+  "itemGroupPurchaseVat": "VAT when buying",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
+  "itemGroupReceiveUnit": "Unit goods are received in",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
+  "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  }
+}

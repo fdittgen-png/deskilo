@@ -12,6 +12,7 @@ import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/expense_category_providers.dart';
 import '../../features/money/providers/money_providers.dart';
+import '../../features/money/providers/payment_term_profile_providers.dart';
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
@@ -38,5 +39,6 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.customers => billingCustomersProvider(workspaceId),
   MasterDataKind.bankAccounts => bankAccountsProvider(workspaceId),
   MasterDataKind.expenseCategories => expenseCategoriesProvider(workspaceId),
+  MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.sites => sitesProvider,
 };

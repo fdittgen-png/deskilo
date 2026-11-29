@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
+import 'package:deskilo/features/money/providers/item_rates_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
@@ -595,6 +596,35 @@ void main() {
         expect(price, isEmpty, reason: 'no silent conversion');
         expect(find.textContaining('not converted'), findsOneWidget);
         expect(find.textContaining('CHF'), findsWidgets);
+      });
+
+      testWidgets('#4479 a line that names an item starts under the purchase rate the item is under, and keeps one that was picked', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final (_, app) = await _app(
+          {WorkspacePermission.managePurchases},
+          items: const [
+            ServiceItem(id: 'mugs', workspaceId: 'ws', name: 'Mugs', priceCents: 100, active: true),
+            ServiceItem(id: 'cups', workspaceId: 'ws', name: 'Cups', priceCents: 100, active: true),
+          ],
+          extra: [
+            itemRatesInForceProvider.overrideWith((ref, ws) async => {'mugs': (sale: null, purchase: 'r-red'), 'cups': (sale: null, purchase: 'r-red')}),
+          ],
+        );
+        await tester.pumpWidget(app);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+        await _settle(tester);
+        await _pick(tester, 'purchase-order-item-0', 'Mugs');
+        await _settle(tester);
+        expect(find.descendant(of: find.byKey(const ValueKey('purchase-order-vat-0')), matching: find.textContaining('Reduced')), findsWidgets);
+        // a rate that was picked stays when the item changes
+        await _pick(tester, 'purchase-order-vat-0', 'Books');
+        await _pick(tester, 'purchase-order-item-0', 'Cups');
+        await _settle(tester);
+        expect(find.descendant(of: find.byKey(const ValueKey('purchase-order-vat-0')), matching: find.textContaining('Books')), findsWidgets);
+        expect(tester.takeException(), isNull);
       });
 
       testWidgets('an old free unit and percent are shown, flagged, and must be replaced before saving', (tester) async {

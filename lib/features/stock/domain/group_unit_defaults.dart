@@ -9,7 +9,7 @@ import 'item_groups.dart';
 import 'stock_config.dart';
 
 class GroupUnitDefaults {
-  const GroupUnitDefaults({this.saleUnit, this.saleFactor, this.salePriceCents, this.purchaseUnit, this.purchaseFactor});
+  const GroupUnitDefaults({this.saleUnit, this.saleFactor, this.salePriceCents, this.purchaseUnit, this.purchaseFactor, this.receiveUnit, this.receiveFactor});
 
   /// Nothing is read: no group, groups off, or the item could not be read.
   static const none = GroupUnitDefaults();
@@ -20,12 +20,15 @@ class GroupUnitDefaults {
         value(numKey) is num ? (num: (value(numKey)! as num).toInt(), den: ((value(denKey) ?? 1) as num).toInt()) : null;
     final sale = value(groupParamSaleUnit);
     final purchase = value(groupParamPurchaseUnit);
+    final receive = value(groupParamReceiveUnit);
     return GroupUnitDefaults(
       saleUnit: sale is String && sale.isNotEmpty ? sale : null,
       saleFactor: factor(groupParamSaleFactorNum, groupParamSaleFactorDen),
       salePriceCents: value(groupParamSalePrice) is num ? (value(groupParamSalePrice)! as num).toInt() : null,
       purchaseUnit: purchase is String && purchase.isNotEmpty ? purchase : null,
       purchaseFactor: factor(groupParamPurchaseFactorNum, groupParamPurchaseFactorDen),
+      receiveUnit: receive is String && receive.isNotEmpty ? receive : null,
+      receiveFactor: factor(groupParamReceiveFactorNum, groupParamReceiveFactorDen),
     );
   }
 
@@ -35,6 +38,10 @@ class GroupUnitDefaults {
   final String? purchaseUnit;
   final ({int num, int den})? purchaseFactor;
 
+  /// #4479 -- the unit goods are counted in on receipt, with its factor: offered besides the units a put-away already names.
+  final String? receiveUnit;
+  final ({int num, int den})? receiveFactor;
+
   /// The units the item converts from, [own] and those its group sells or buys it in (a unit it lists itself is its own: its factor and price
   /// are the item's, as on the server).
   List<StockUnitDraft> unitsWith(List<StockUnitDraft> own) => [
@@ -43,6 +50,8 @@ class GroupUnitDefaults {
       StockUnitDraft(unit: saleUnit!, factorNum: saleFactor!.num, factorDen: saleFactor!.den),
     if (purchaseUnit != null && purchaseFactor != null && purchaseUnit != saleUnit && !own.any((u) => u.unit == purchaseUnit))
       StockUnitDraft(unit: purchaseUnit!, factorNum: purchaseFactor!.num, factorDen: purchaseFactor!.den),
+    if (receiveUnit != null && receiveFactor != null && receiveUnit != saleUnit && receiveUnit != purchaseUnit && !own.any((u) => u.unit == receiveUnit))
+      StockUnitDraft(unit: receiveUnit!, factorNum: receiveFactor!.num, factorDen: receiveFactor!.den),
   ];
 
   /// The unit a line that BUYS the item starts in: the item's own default purchase unit, else its group's.

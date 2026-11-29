@@ -56,8 +56,7 @@ void main() {
       enabledFeatures: const {'moneyTab', 'dataExport'},
       levels: levels,
       plansByLevel: {levels.first.id: plan},
-      members: [workspaceRepo.myMember],
-      profilesByUserId: const {},
+      people: (members: [workspaceRepo.myMember], profilesByUserId: const {}, paymentTermProfiles: const {}),
       reservations: [
         Reservation(
           id: 'res-1',
@@ -236,8 +235,7 @@ void main() {
       enabledFeatures: const {},
       levels: const [],
       plansByLevel: const {},
-      members: const [],
-      profilesByUserId: const {},
+      people: (members: const [], profilesByUserId: const {}, paymentTermProfiles: const {}),
       reservations: const [],
       ledger: const [],
       pendingEvents: const [],
@@ -265,5 +263,31 @@ void main() {
     // The amount keeps its currency beside it.
     expect(row(1)['currency'], 'EUR');
     expect((row(1)['total']! as XlsxAmount).value, 123.45);
+  });
+
+  test('#4522 — a member who names a payment-term profile carries its code, the identity a restore maps it by', () {
+    final workspaceRepo = FakeWorkspaceRepository.withWorkspace();
+    final member = workspaceRepo.myMember;
+    List<String> usersOf(Map<String, String> profiles) {
+      final rows = buildWorkspaceExcelExport(
+        workspace: workspaceRepo.workspaces.single,
+        enabledFeatures: const {},
+        levels: const [],
+        plansByLevel: const {},
+        people: (members: [member], profilesByUserId: const {}, paymentTermProfiles: profiles),
+        reservations: const [],
+        ledger: const [],
+        pendingEvents: const [],
+        paymentIntents: const [],
+        services: const [],
+        invoices: const [],
+        transmissionsByInvoice: const {},
+      ).singleWhere((s) => s.name == 'Users').rows;
+      final row = Map.fromIterables(rows.first.cast<String>(), rows[1]);
+      return [rows.first.contains('payment_term_profile').toString(), '${row['payment_term_profile']}'];
+    }
+
+    expect(usersOf({member.id: 'p_45eom'}), ['true', 'p_45eom']);
+    expect(usersOf(const {}), ['true', 'null'], reason: 'a member on the business\'s default names none');
   });
 }

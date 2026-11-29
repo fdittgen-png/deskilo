@@ -106,7 +106,8 @@ select is(pg_temp.f(pg_temp.asg(1, 920, 301, pg_temp.rev(301), 501, false), 'app
 select is((select tracking || '|' || coalesce(shelf_life_days::text, '-') from public.services where id = pg_temp.u(301)), 'none|-',
   'and wrote nothing');
 select is(pg_temp.f(pg_temp.asg(1, 921, 301, pg_temp.rev(301), 501), 'affected'), '4', 'the move reaches tracking, shelf life, VAT and the count cadence');
-select is((select tracking || '|' || shelf_life_days::text || '|' || (vat_rate_id = pg_temp.u(401))::text from public.services where id = pg_temp.u(301)),
+-- #4479: the sale VAT is read live, so the item keeps no column of its own for it and shows its group's through the effective values
+select is((select tracking || '|' || shelf_life_days::text || '|' || (pg_temp.eff(301, 'vat_rate_id') = pg_temp.u(401)::text || '|group')::text from public.services where id = pg_temp.u(301)),
   'expiry|7|true', 'the item now holds its group''s values');
 select pg_temp.asg(1, 922, 302, pg_temp.rev(302), 501);
 select pg_temp.asg(1, 923, 303, pg_temp.rev(303), 502);
@@ -149,8 +150,8 @@ select is((pg_temp.f(pg_temp.sv(1, 935, 501, 2, '{"parameters": {"shelf_life_day
   'a change of the group does not reach what the sub-group speaks for');
 select is(pg_temp.f(pg_temp.sv(1, 936, 501, 2, '{"parameters": {"vat_rate_id": null}}'), 'revision'), '3',
   'clearing a parameter at a level is a change too');
-select is((select vat_rate_id = pg_temp.u(401) from public.services where id = pg_temp.u(301)), true,
-  'it leaves the items as they are written');
+select is((select vat_rate_id is null from public.services where id = pg_temp.u(301)), true,
+  'it leaves the items as they are written: no column of their own for the VAT, which is read live');
 
 select * from finish();
 rollback;

@@ -1,0 +1,182 @@
+{
+  "featurePaymentTermProfilesTitle": "Zahlungsbedingungsprofile",
+  "@featurePaymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesTitle"
+  },
+  "featurePaymentTermProfilesDesc": "Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt.",
+  "@featurePaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesDesc"
+  },
+  "paymentTermProfilesTitle": "Zahlungsprofile",
+  "@paymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
+  },
+  "paymentTermProfilesSubtitle": "Wann eine Rechnung oder Eingangsrechnung fällig ist: ein Profil ist der Standard des Unternehmens, ein Mitglied oder ein Lieferant kann ein eigenes haben.",
+  "@paymentTermProfilesSubtitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesSubtitle"
+  },
+  "masterDataPaymentTermProfilesDesc": "Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.",
+  "@masterDataPaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
+  },
+  "paymentTermProfilesEmpty": "Noch kein Profil.",
+  "@paymentTermProfilesEmpty": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesEmpty"
+  },
+  "paymentTermProfileAdd": "Neues Profil",
+  "@paymentTermProfileAdd": {
+    "description": "#4522 payment-term profiles: paymentTermProfileAdd"
+  },
+  "paymentTermProfileNewTitle": "Neues Zahlungsprofil",
+  "@paymentTermProfileNewTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
+  },
+  "paymentTermProfileEditTitle": "Profil bearbeiten",
+  "@paymentTermProfileEditTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEditTitle"
+  },
+  "paymentTermProfileNameHint": "Wie die Bedingungen lauten, zum Beispiel 30 Tage zum Monatsende",
+  "@paymentTermProfileNameHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameHint"
+  },
+  "paymentTermProfileDueDays": "Tage bis zur Fälligkeit",
+  "@paymentTermProfileDueDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDays"
+  },
+  "paymentTermProfileDueDaysHint": "Nach dem Datum des Belegs, 0 bis 365",
+  "@paymentTermProfileDueDaysHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDaysHint"
+  },
+  "paymentTermProfileEndOfMonth": "Dann bis zum Ende dieses Monats",
+  "@paymentTermProfileEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEndOfMonth"
+  },
+  "paymentTermProfileDiscountPercent": "Skonto (%)",
+  "@paymentTermProfileDiscountPercent": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountPercent"
+  },
+  "paymentTermProfileDiscountDays": "Skonto innerhalb von (Tagen)",
+  "@paymentTermProfileDiscountDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountDays"
+  },
+  "paymentTermProfileLatePenalty": "Verzugszins (% pro Jahr)",
+  "@paymentTermProfileLatePenalty": {
+    "description": "#4522 payment-term profiles: paymentTermProfileLatePenalty"
+  },
+  "paymentTermProfileIsDefault": "Standard des Unternehmens",
+  "@paymentTermProfileIsDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileIsDefault"
+  },
+  "paymentTermProfileDefaultMark": "Unternehmensstandard",
+  "@paymentTermProfileDefaultMark": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultMark"
+  },
+  "paymentTermProfileMakeDefault": "Zum Standard machen",
+  "@paymentTermProfileMakeDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileMakeDefault"
+  },
+  "paymentTermProfileDue": "{days, plural, one{Fällig {days} Tag nach dem Datum} other{Fällig {days} Tage nach dem Datum}}",
+  "@paymentTermProfileDue": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDue",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDueEndOfMonth": "{days, plural, one{Fällig {days} Tag nach dem Datum, zum Monatsende} other{Fällig {days} Tage nach dem Datum, zum Monatsende}}",
+  "@paymentTermProfileDueEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueEndOfMonth",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDiscount": "{days, plural, one{{percent} Skonto bei Zahlung innerhalb von {days} Tag} other{{percent} Skonto bei Zahlung innerhalb von {days} Tagen}}",
+  "@paymentTermProfileDiscount": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileWorkspaceDefault": "Die Bedingungen des Unternehmens",
+  "@paymentTermProfileWorkspaceDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileWorkspaceDefault"
+  },
+  "paymentTermProfileKeepsClauses": "Druckt: {text}",
+  "@paymentTermProfileKeepsClauses": {
+    "description": "#4522 payment-term profiles: paymentTermProfileKeepsClauses",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileRetiredSection": "Stillgelegte Profile",
+  "@paymentTermProfileRetiredSection": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRetiredSection"
+  },
+  "paymentTermProfileNameTaken": "Ein anderes aktives Profil trägt diesen Namen bereits.",
+  "@paymentTermProfileNameTaken": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
+  },
+  "paymentTermProfileNameRequired": "Geben Sie dem Profil einen Namen.",
+  "@paymentTermProfileNameRequired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameRequired"
+  },
+  "paymentTermProfileDaysInvalid": "Eine Frist beträgt 0 bis 365 Tage.",
+  "@paymentTermProfileDaysInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDaysInvalid"
+  },
+  "paymentTermProfileDiscountInvalid": "Ein Skonto braucht seinen Prozentsatz und seine Tage, oder keines von beiden.",
+  "@paymentTermProfileDiscountInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountInvalid"
+  },
+  "paymentTermProfilePenaltyInvalid": "Geben Sie eine Zahl ein, die nicht negativ ist.",
+  "@paymentTermProfilePenaltyInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfilePenaltyInvalid"
+  },
+  "paymentTermProfileDefaultRetired": "Das Standardprofil wird nicht stillgelegt: machen Sie zuerst ein anderes zum Standard.",
+  "@paymentTermProfileDefaultRetired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultRetired"
+  },
+  "paymentTermProfileSaveFailed": "Das Profil wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "@paymentTermProfileSaveFailed": {
+    "description": "#4522 payment-term profiles: paymentTermProfileSaveFailed"
+  },
+  "refusalPaymentTermProfile": "Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.",
+  "@refusalPaymentTermProfile": {
+    "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
+  },
+  "paymentTermProfileField": "Zahlungsprofil",
+  "@paymentTermProfileField": {
+    "description": "#4522 payment-term profiles: paymentTermProfileField"
+  },
+  "paymentTermProfileFollowDefault": "Das Standardprofil des Unternehmens",
+  "@paymentTermProfileFollowDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileFollowDefault"
+  },
+  "paymentTermProfileRequest": "Dieses Profil beantragen",
+  "@paymentTermProfileRequest": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRequest"
+  },
+  "paymentTermProfileOfMember": "Fällig nach: {name}",
+  "@paymentTermProfileOfMember": {
+    "description": "#4522 payment-term profiles: paymentTermProfileOfMember",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileNone": "Keines: die Tage unten",
+  "@paymentTermProfileNone": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNone"
+  }
+}

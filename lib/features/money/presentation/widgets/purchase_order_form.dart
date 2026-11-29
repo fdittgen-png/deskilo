@@ -360,21 +360,17 @@ class PurchaseOrderForm {
     ];
   }
 
-  /// A line that names an item starts from the supplier's article, then in the item's own purchase unit where it names none.
+  /// A line that names an item starts from the supplier's article, then in the unit and under the purchase rate the item is bought with.
   Future<void> _startLine(BuildContext context, WidgetRef ref, int i, String itemId, VoidCallback refresh) async {
     if (supplierId != null) await _propose(context, ref, refresh, order: true);
-    if (context.mounted) await _startUnit(context, i, itemId, refresh);
-  }
-
-  /// #4479 -- a line that names a stocked item starts in the unit the supplier sells it in, else its default purchase unit, else its own;
-  /// a unit already chosen that the item converts from is kept.
-  Future<void> _startUnit(BuildContext context, int i, String itemId, VoidCallback refresh) async {
-    final container = ProviderScope.containerOf(context);
-    final found = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)).future);
-    final current = fields['unit-$i'].text;
-    final start = found?.defaultUnit;
-    if (itemIds[i] != itemId || start == null || (current.isNotEmpty && found!.units.any((u) => u.code == current))) return;
-    fields['unit-$i'].text = start;
+    if (!context.mounted) return;
+    final start = await lineStartOf(ProviderScope.containerOf(context), workspaceId: workspaceId, supplierId: supplierId, itemId: itemId, unitNow: () => fields['unit-$i'].text);
+    if (itemIds[i] != itemId) return;
+    if (start.unit case final unit?) fields['unit-$i'].text = unit;
+    if (start.rate case final rate? when vatRateIds[i] == null && vatPercents[i] == null) {
+      vatRateIds[i] = rate.id;
+      vatPercents[i] = rate.percent;
+    }
     refresh();
   }
 

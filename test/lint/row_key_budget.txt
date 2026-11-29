@@ -94,7 +94,7 @@
 1 lib/features/events/domain/notification_feed.dart
 6 lib/features/events/domain/workspace_event.dart
 1 lib/features/events/presentation/event_destination.dart
-83 lib/features/events/presentation/event_lines.dart
+80 lib/features/events/presentation/event_lines.dart
 4 lib/features/events/presentation/event_stock_low_line.dart
 2 lib/features/events/presentation/screens/events_screen.dart
 1 lib/features/events/presentation/widgets/event_validation_trail.dart

@@ -19,8 +19,11 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/supplier_contact_commands.dart';
+import '../../domain/payment_term_profile.dart';
 import '../../domain/supplier_contact.dart';
+import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/supplier_contact_providers.dart';
+import '../payment_term_profile_names.dart';
 import '../supplier_contact_names.dart';
 
 /// What a refusal says.
@@ -220,6 +223,9 @@ class _SupplierContactsDialog extends ConsumerWidget {
     final l10n = context.l10n;
     final commands = ref.read(supplierContactCommandsProvider);
     final roles = ref.watch(supplierContactRolesProvider(workspaceId)).value ?? const <SupplierContactRole>[]; // empty-ok: the roles only name a contact; none leaves a contact unnamed
+    // #4522 -- the profiles a supplier may name, where the business keeps them
+    final profilesOn = ref.watch(paymentTermProfilesOnProvider);
+    final profiles = profilesOn ? activePaymentTermProfiles(ref.watch(paymentTermProfilesProvider(workspaceId)).value ?? const []) : const <PaymentTermProfile>[]; // empty-ok: no profile offers the days alone
     return AlertDialog(
       key: const ValueKey('supplier-contacts-dialog'),
       title: Row(
@@ -246,7 +252,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
               AsyncReadBody<SupplierTerms>.part(
                 value: ref.watch(supplierTermsProvider(_key)),
                 onRetry: () => ref.invalidate(supplierTermsProvider(_key)),
-                data: (terms) => _Terms(key: ValueKey('supplier-terms-${supplier.id}'), terms: terms, onSave: (t) async {
+                data: (terms) => _Terms(key: ValueKey('supplier-terms-${supplier.id}'), terms: terms, profiles: profiles, onSave: (t) async {
                   final problem = await commands.saveTerms(workspaceId, supplier.id, t);
                   if (context.mounted) await _done(context, ref, problem);
                 }),
@@ -262,9 +268,12 @@ class _SupplierContactsDialog extends ConsumerWidget {
 
 /// The terms of a supplier: each filled in or left empty.
 class _Terms extends StatefulWidget {
-  const _Terms({super.key, required this.terms, required this.onSave});
+  const _Terms({super.key, required this.terms, required this.onSave, this.profiles = const []});
 
   final SupplierTerms terms;
+
+  /// The active profiles the supplier may name; none: the picker is not shown.
+  final List<PaymentTermProfile> profiles;
   final Future<void> Function(SupplierTerms terms) onSave;
 
   @override
@@ -275,6 +284,7 @@ class _TermsState extends State<_Terms> {
   late final _currency = TextEditingController(text: widget.terms.orderCurrency ?? '');
   late final _term = TextEditingController(text: widget.terms.paymentTermDays?.toString() ?? '');
   late final _lead = TextEditingController(text: widget.terms.orderLeadDays?.toString() ?? '');
+  late String? _profile = widget.terms.paymentTermProfileId;
 
   @override
   void dispose() {
@@ -294,6 +304,16 @@ class _TermsState extends State<_Terms> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CurrencyField(textKey: const ValueKey('supplier-terms-currency'), controller: _currency, label: l10n.supplierTermsCurrency),
+        if (widget.profiles.isNotEmpty) ...[
+          const FormGap(),
+          AppDropdownField<String?>(
+            key: const ValueKey('supplier-terms-profile'),
+            label: l10n.paymentTermProfileField,
+            value: widget.profiles.any((p) => p.id == _profile) ? _profile : null,
+            items: [(null, l10n.paymentTermProfileNone), for (final p in widget.profiles) (p.id, paymentTermProfileName(l10n, p))],
+            onChanged: (v) => setState(() => _profile = v),
+          ),
+        ],
         const FormGap(),
         AppTextField(
           key: const ValueKey('supplier-terms-payment-days'),
@@ -320,6 +340,7 @@ class _TermsState extends State<_Terms> {
                 orderCurrency: _currency.text.trim().isEmpty ? null : _currency.text.trim().toUpperCase(),
                 paymentTermDays: _days(_term),
                 orderLeadDays: _days(_lead),
+                paymentTermProfileId: _profile,
               ),
             ),
             child: Text(MaterialLocalizations.of(context).saveButtonLabel),

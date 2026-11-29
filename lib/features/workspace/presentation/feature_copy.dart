@@ -66,6 +66,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.supplyExpenses => l10n.featureSupplyExpensesDesc,
       WorkspaceFeature.expenseCategories => l10n.featureExpenseCategoriesDesc,
       WorkspaceFeature.supplierContacts => l10n.featureSupplierContactsDesc,
+      WorkspaceFeature.paymentTermProfiles => l10n.featurePaymentTermProfilesDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsDesc,

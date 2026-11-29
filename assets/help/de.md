@@ -2906,6 +2906,27 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
 
+### Zahlungsprofile
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: die Tage nach ihrem Datum, dann bis zum Monatsende oder nicht. Es trägt außerdem ein Skonto (einen Prozentsatz und seine Tage), den Verzugszins als Jahressatz und die Mahnpauschale. Ein Profil ist der Standard des Unternehmens; ein Mitglied oder ein Lieferant kann ein eigenes haben.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Zahlungsprofile**.
+2. Tippen Sie auf **Neues Profil**, geben Sie **Bezeichnung** und **Tage bis zur Fälligkeit** an, schalten Sie **Dann bis zum Ende dieses Monats** ein, wo es gilt, und füllen Sie **Skonto (%)** mit **Skonto innerhalb von (Tagen)**, **Verzugszins (% pro Jahr)** und **Mahnpauschale** aus, wo das Unternehmen sie angibt. Schalten Sie **Standard des Unternehmens** für das Profil ein, dem ein Mitglied oder ein Lieferant ohne eigenes folgt.
+3. Tippen Sie bei einem Profil auf den Stern, um es zum Standard zu machen, oder auf **Stilllegen**, um es nicht mehr anzubieten; ein stillgelegtes Profil kommt mit **Wieder aktivieren** zurück.
+4. Für ein Mitglied öffnen Sie seine Seite: Die Karte **Zahlungsbedingungen** nennt das Profil, nach dem seine Rechnungen fällig sind. Wer Zahlungsbedingungen ändern darf, wählt ein anderes **Zahlungsprofil** und tippt auf **Dieses Profil beantragen**; die Änderung geht in die Freigabe wie eine Änderung des Bedingungstexts.
+5. Für einen Lieferanten öffnen Sie seine **Kontakte** und wählen sein **Zahlungsprofil** unter den mit ihm vereinbarten Bedingungen.
+
+**Gut zu wissen**
+
+- Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standardprofil, sonst nach den Tagen der Mahneinstellungen. Das Datum wird bei der Ausstellung festgelegt: Eine spätere Änderung des Profils verschiebt keine ausgestellte Rechnung.
+- Eine Eingangsrechnung schlägt ihr Fälligkeitsdatum nach dem Profil ihres Lieferanten vor, sonst nach den Tagen des Lieferanten.
+- Das Standardprofil wird nie stillgelegt: Machen Sie zuerst ein anderes zum Standard. Ein Profil wird nie gelöscht.
+- Die Texte, die das Unternehmen schon als Zahlungsbedingungen druckte, bleiben in einem eingebauten Profil, **Die Bedingungen des Unternehmens**, das dort der Standard ist, wo die Mahneinstellungen ihre Tage angeben.
+
 ### Lieferantenkontakte und Bedingungen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3136,6 +3157,7 @@ Sie möchten einmal festlegen, was eine Familie von Artikeln gemeinsam hat – w
 - **Ein Artikel folgt seiner Gruppe, solange er keinen eigenen Wert hat.** Es gilt der eigene Wert des Artikels, sonst der seiner Untergruppe, sonst der seiner Gruppe. Öffnen Sie einen Artikel unter **Lager → Artikel** und wählen Sie **Gruppe ändern**, um zu sehen, woher jede Einstellung kommt (*Von Getränke seit 3. Dez.* oder *Eigener Wert*), ihn in eine andere Gruppe zu verschieben und einen eigenen Wert mit **Wert der Gruppe verwenden** zurückzugeben. In den **Lagereinstellungen** des Artikels steht *Eigener Wert* neben einer Einstellung, bei der der Artikel gegenüber seiner Gruppe einen eigenen Wert behält (Nachverfolgung, Haltbarkeit, Bestandseinheit).
 - **Jede Änderung wird vorab gezeigt.** Beim Speichern einer Gruppe sehen Sie zuerst, was die Änderung erreicht: *gilt für 1, 1 behalten ihren eigenen Wert, 0 sind nicht erreichbar*. Erst das zweite Speichern wendet sie an; jede Änderung dazwischen verlangt eine neue Vorschau. Ein Artikel, den die Änderung nicht erreichen kann (etwa eine Einheit bei einem Artikel mit Bewegungen), wird aufgeführt, und die Änderung der Gruppe wird für die anderen trotzdem gespeichert.
 - **Vorschläge und Preise.** Eine Gruppe kann einem neuen Artikel eine **Standard-Einkaufseinheit** mit ihrem Faktor (eine Zahl oder ein Bruch wie 1/3), einen **Meldebestand und eine Nachbestellmenge** und eine **Lagerzone** vorschlagen: Sie werden als Ausgangswert in einen neuen Artikel kopiert und erreichen keinen bestehenden. **Steuersatz**, **Leistungsart**, **Preisrundung** und **Zielmarge auf die Kosten** zeigt und setzt nur, wer Leistungen verwalten und die Finanzen sehen darf; für alle anderen werden sie weder angezeigt noch durch ein Speichern geändert.
+- **Steuer und Wareneingangseinheit.** Eine Gruppe nennt auch die **Umsatzsteuer beim Verkauf**, die **Vorsteuer beim Einkauf** (je aus den Sätzen des Betriebs gewählt) und die **Einheit beim Wareneingang** mit ihrem Faktor. Wie die Einheiten der Gruppe werden sie live befolgt: Ein Artikel ohne eigenen Wert liest den aktuellen der Gruppe und sagt es, eine Änderung der Gruppe erreicht ihn sofort, und ein Artikel kann einen eigenen nehmen und der Gruppe zurückgeben. Eine neue Bestell- oder Rechnungszeile für den Artikel beginnt unter diesem Satz, und ein Wareneingang bietet die Eingangseinheit neben den Einheiten der Zeile an. Sie werden nur von wem Leistungen verwalten und die Finanzen sehen darf angezeigt und gesetzt.
 - **Verlauf.** Das Blatt der Gruppe listet jede Änderung mit der Zahl der erreichten Artikel; die Herkunftszeile eines Artikels nennt, seit wann.
 - Eine Untergruppe kann keine Untergruppen haben; Tags pro Stück brauchen Nachverfolgung pro Stück; eine Gruppe, die noch Artikel verwenden, wird nicht gelöscht (verschieben Sie sie zuerst). Bereits Festgehaltenes – Rechnungen, Wareneingänge, Bewegungen – ändert sich nie.
 - Gruppen ändern braucht das Recht, das Lager zu verwalten; sie lesen das Recht, es einzusehen.
