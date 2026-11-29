@@ -67,6 +67,31 @@ class OrderStartScope {
   final String workspaceId;
   final String currency;
   final DateTime? expectedOn;
+
+  /// Puts the proposals of the supplier into the entries of the lines, and, when [order], into the recipient; answers what the order
+  /// starts from; null when nothing was read or the form moved on while it was read ([stillCurrent]).
+  Future<OrderStartResult?> start(BuildContext context, WidgetRef ref, {required bool order, required bool Function() stillCurrent}) async {
+    final locale = appFormatOf(context).locale;
+    final snapshot = [...itemIds];
+    final SupplierDefaults defaults;
+    final terms = <SupplierItemTerms?>[];
+    try {
+      defaults = MoneyViewData.gates(ref).supplierContactsOn
+          ? await SupplierOrderDefaults.read(ref, workspaceId, supplierId)
+          : (email: null, contactName: null, leadDays: null, orderCurrency: null);
+      for (final item in snapshot) {
+        terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplierId, itemId: item)).future));
+      }
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
+      return null; // the person types them as before
+    }
+    if (!stillCurrent() || snapshot.length != itemIds.length) return null;
+    for (var i = 0; i < snapshot.length; i++) {
+      if (itemIds[i] == snapshot[i]) _startLine(this, i, terms[i], defaults, locale);
+    }
+    return order ? _startOrder(ref, this, defaults) : null;
+  }
 }
 
 /// What the order itself starts from: the contact whose address went into the recipient entry (null where the entry was kept), and the
@@ -76,37 +101,6 @@ typedef OrderStartResult = ({String? contactName, DateTime? expectedOn});
 const _recipientField = 'email';
 
 String _quantityText(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
-
-/// Puts the proposals of the supplier into the entries of the lines, and, when [order], into the recipient; answers what the order
-/// starts from; null when nothing was read or the form moved on while it was read ([stillCurrent]).
-Future<OrderStartResult?> startFromSupplier(
-  BuildContext context,
-  WidgetRef ref,
-  OrderStartScope scope, {
-  required bool order,
-  required bool Function() stillCurrent,
-}) async {
-  final locale = appFormatOf(context).locale;
-  final snapshot = [...scope.itemIds];
-  final SupplierDefaults defaults;
-  final terms = <SupplierItemTerms?>[];
-  try {
-    defaults = MoneyViewData.gates(ref).supplierContactsOn
-        ? await SupplierOrderDefaults.read(ref, scope.workspaceId, scope.supplierId)
-        : (email: null, contactName: null, leadDays: null, orderCurrency: null);
-    for (final item in snapshot) {
-      terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: scope.workspaceId, supplierId: scope.supplierId, itemId: item)).future));
-    }
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
-    return null; // the person types them as before
-  }
-  if (!stillCurrent() || snapshot.length != scope.itemIds.length) return null;
-  for (var i = 0; i < snapshot.length; i++) {
-    if (scope.itemIds[i] == snapshot[i]) _startLine(scope, i, terms[i], defaults, locale);
-  }
-  return order ? _startOrder(ref, scope, defaults) : null;
-}
 
 OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults) {
   final recipient = scope.fields[_recipientField];

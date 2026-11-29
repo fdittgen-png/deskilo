@@ -133,7 +133,7 @@ class PurchaseOrderForm {
       currency: currency,
       expectedOn: expectedOn,
     );
-    final started = await startFromSupplier(context, ref, scope, order: order, stillCurrent: () => supplierId == supplier);
+    final started = await scope.start(context, ref, order: order, stillCurrent: () => supplierId == supplier);
     if (started?.contactName case final name?) recipientFrom = name;
     if (started?.expectedOn case final day?) expectedOn = day;
     refresh();
