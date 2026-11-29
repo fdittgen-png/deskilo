@@ -44,6 +44,36 @@ alter table public.services
   add column default_receive_factor_den bigint check (default_receive_factor_den > 0),
   add constraint services_receive_factor_pair check ((default_receive_factor_num is null) = (default_receive_factor_den is null));
 
+-- ── the tax and the receive unit of an item belong to its business and to the finances ──────────────────────────────
+-- The service editor writes `services` directly, so the columns are guarded where they are written: the rates an item names (its sale rate
+-- and its purchase rate) are rates of ITS business, and the purchase rate and the receive unit, which are what an item costs, change only
+-- for someone who sees the finances (the override command holds that gate too). The group functions write `item_groups`, which no member
+-- writes directly.
+create or replace function public.services_tax_guard()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  if new.vat_rate_id is not null and not exists (select 1 from public.vat_rates r where r.id = new.vat_rate_id and r.workspace_id = new.workspace_id) then
+    perform public.stock_config_refuse('vat_rate_id', 'unknown_reference');
+  end if;
+  if new.default_purchase_vat_rate_id is not null
+     and not exists (select 1 from public.vat_rates r where r.id = new.default_purchase_vat_rate_id and r.workspace_id = new.workspace_id) then
+    perform public.stock_config_refuse('default_purchase_vat_rate_id', 'unknown_reference');
+  end if;
+  if auth.uid() is not null and not public.has_permission(new.workspace_id, 'viewFinances')
+     and (tg_op = 'INSERT' and (new.default_purchase_vat_rate_id is not null or new.default_receive_unit is not null)
+          or tg_op = 'UPDATE' and (new.default_purchase_vat_rate_id is distinct from old.default_purchase_vat_rate_id
+                                   or new.default_receive_unit is distinct from old.default_receive_unit
+                                   or new.default_receive_factor_num is distinct from old.default_receive_factor_num
+                                   or new.default_receive_factor_den is distinct from old.default_receive_factor_den)) then
+    raise exception 'not allowed to change what an item costs' using errcode = 'DKN01';
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.services_tax_guard() from public, anon, authenticated;
+create trigger services_tax_guard before insert or update on public.services
+  for each row execute function public.services_tax_guard();
+
 -- ── the catalogue of parameters ──────────────────────────────────────────────────────────────────────────────────────
 do $catalogue$
 declare
@@ -94,6 +124,15 @@ begin
 end
 $catalogue$;
 
+do $overrides$
+declare
+  v_def text := pg_get_functiondef('public.services_group_overrides()'::regprocedure);
+begin
+  v_def := pg_temp.anchor_once(v_def, $a$'inventory_unit', 'vat_rate_id', 'supply_class']$a$, $a$'inventory_unit', 'supply_class']$a$, 'the stored columns');
+  execute v_def;
+end
+$overrides$;
+
 -- ── the sale VAT default is read live: an item that only mirrored its group's rate follows it ──────────────────────
 update public.services s
    set vat_rate_id = null
@@ -108,8 +147,10 @@ update public.services set group_overrides = array_remove(group_overrides, 'vat_
 -- ── the rate an item is under, for the producers that resolve one on the server ───────────────────────────────────────
 create or replace function public.item_rate_in_force(p_workspace_id uuid, p_item_id uuid, p_param text)
 returns uuid language sql stable security definer set search_path = public as $fn$
-  select nullif(public.item_effective_core(s.id) #>> array['parameters', p_param, 'value'], 'null')::uuid
+  select r.id
     from public.services s
+    join public.vat_rates r on r.workspace_id = s.workspace_id
+     and r.id::text = nullif(public.item_effective_core(s.id) #>> array['parameters', p_param, 'value'], 'null')
    where s.id = p_item_id and s.workspace_id = p_workspace_id and p_param in ('vat_rate_id', 'default_purchase_vat_rate_id');
 $fn$;
 revoke execute on function public.item_rate_in_force(uuid, uuid, text) from public, anon, authenticated;

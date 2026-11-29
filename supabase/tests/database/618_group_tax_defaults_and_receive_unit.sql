@@ -5,7 +5,7 @@
 -- before its group's; a rate that is not the business's active one is refused; the stock manager without the finances changes none of
 -- them; the till's receipt line takes the sale rate in force. Nothing is written into the item by the group. Rolled back.
 begin;
-select plan(16);
+select plan(19);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -50,7 +50,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'grouptax-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 2) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Group tax', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"services": true, "stockManagement": true, "stockItemGroups": true}', '{"admin": ["manageStock"]}'),
+   '{"services": true, "stockManagement": true, "stockItemGroups": true}', '{"admin": ["manageStock", "manageServices"]}'),
   (pg_temp.u(102), 'Other', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(2), '{"services": true, "stockManagement": true, "stockItemGroups": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
@@ -103,6 +103,11 @@ select is(pg_temp.ovr(908, 302, pg_temp.rev(302), 'default_receive_unit', 'set',
 
 -- the tax and the unit are what an item costs: the stock manager who may not see the finances changes none of them
 select is(pg_temp.ovr(909, 301, pg_temp.rev(301), 'default_purchase_vat_rate_id', 'set', format('"%s"', pg_temp.u(603)), 2), 'ERR DKN01', 'a stock manager without the finances cannot give an item its own purchase rate');
+
+-- the service editor writes the table directly: the rates are the business's, and the purchase rate needs the finances
+select is(pg_temp.run_as(pg_temp.u(1), format('update public.services set default_purchase_vat_rate_id = %L where id = %L', pg_temp.u(699), pg_temp.u(301))), 'ERR DKG11', 'a rate of another business is refused on a direct write too');
+select is(pg_temp.run_as(pg_temp.u(1), format('update public.services set vat_rate_id = %L where id = %L', pg_temp.u(699), pg_temp.u(301))), 'ERR DKG11', 'and so is a sale rate of another business');
+select is(pg_temp.run_as(pg_temp.u(2), format('update public.services set default_receive_unit = %L where id = %L', 'carton', pg_temp.u(301))), 'ERR DKN01', 'a direct write of the receive unit without the finances is refused');
 
 select * from finish();
 rollback;
