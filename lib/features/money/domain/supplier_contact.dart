@@ -117,7 +117,7 @@ class SupplierContact {
 
 /// What a supplier's orders and bills start from; each is null where none is stated.
 class SupplierTerms {
-  const SupplierTerms({this.orderCurrency, this.paymentTermDays, this.orderLeadDays});
+  const SupplierTerms({this.orderCurrency, this.paymentTermDays, this.orderLeadDays, this.paymentTermProfileId});
 
   factory SupplierTerms.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'suppliers');
@@ -125,6 +125,7 @@ class SupplierTerms {
       orderCurrency: r.stringOrNull('order_currency'),
       paymentTermDays: r.intOrNull('payment_term_days'),
       orderLeadDays: r.intOrNull('order_lead_days'),
+      paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
     );
   }
 
@@ -133,6 +134,9 @@ class SupplierTerms {
   final String? orderCurrency;
   final int? paymentTermDays;
   final int? orderLeadDays;
+
+  /// #4522 -- the payment-term profile its bills are due after; null: the days above.
+  final String? paymentTermProfileId;
 }
 
 /// Reads and keeps the contacts, the contact roles and the terms of the suppliers of a business.

@@ -81,8 +81,7 @@ Future<void> exportWorkspaceExcel(
         enabledFeatures: {for (final f in features) f.dbKey},
         levels: levels,
         plansByLevel: plans,
-        members: members,
-        profilesByUserId: profilesByUserId,
+        people: (members: members, profilesByUserId: profilesByUserId, paymentTermProfiles: await _memberTermProfiles(ref, workspace.id)),
         reservations: bookings.rows,
         ledger: ledger,
         pendingEvents: [
@@ -235,4 +234,11 @@ Future<({WorkspaceExportDetails details, int unreadable})>
     reservations: bookings.rows,
     invoiceMatches: await invoices.fetchInvoiceMatches(workspace.id),
   ));
+}
+
+/// #4522 -- the payment-term profile each member names, by its code: the profile's identity in any installation.
+Future<Map<String, String>> _memberTermProfiles(WidgetRef ref, String workspaceId) async {
+  final repository = ref.read(paymentTermProfileRepositoryProvider);
+  final codes = {for (final p in await repository.profiles(workspaceId)) p.id: p.code};
+  return {for (final e in (await repository.memberProfiles(workspaceId)).entries) e.key: ?codes[e.value]};
 }

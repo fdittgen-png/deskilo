@@ -20,7 +20,8 @@ import 'item_group_units.dart';
 /// The blocks of unit parameters an item can take its own of.
 enum ItemUnitBlock {
   sale([groupParamSaleUnit, groupParamSaleFactorNum, groupParamSaleFactorDen, groupParamSalePrice]),
-  purchase([groupParamPurchaseUnit, groupParamPurchaseFactorNum, groupParamPurchaseFactorDen]);
+  purchase([groupParamPurchaseUnit, groupParamPurchaseFactorNum, groupParamPurchaseFactorDen]),
+  receive([groupParamReceiveUnit, groupParamReceiveFactorNum, groupParamReceiveFactorDen]);
 
   const ItemUnitBlock(this.parameters);
 
@@ -38,6 +39,13 @@ String _itemUnitBlockText(AppLocalizations l10n, AppFormat format, ItemUnitBlock
   final price = block == ItemUnitBlock.sale && value(groupParamSalePrice) != null ? format.money((value(groupParamSalePrice)! as num).toInt()) : null;
   return [unit, ?factor, ?price].join(' · ');
 }
+
+/// The name of a unit block.
+String itemUnitBlockLabel(AppLocalizations l10n, ItemUnitBlock block) => switch (block) {
+  ItemUnitBlock.sale => l10n.itemGroupSaleUnit,
+  ItemUnitBlock.purchase => l10n.itemGroupPurchaseUnit,
+  ItemUnitBlock.receive => l10n.itemGroupReceiveUnit,
+};
 
 /// One block of an item: what is in force, where it comes from, and the ways to take its own or give it back.
 class ItemGroupUnitRow extends StatelessWidget {
@@ -59,7 +67,7 @@ class ItemGroupUnitRow extends StatelessWidget {
     final format = appFormatOf(context);
     final name = block.name;
     final lead = effective.params[block.parameters.first];
-    final label = block == ItemUnitBlock.sale ? l10n.itemGroupSaleUnit : l10n.itemGroupPurchaseUnit;
+    final label = itemUnitBlockLabel(l10n, block);
     final source = _own
         ? l10n.itemGroupOwn
         : (lead == null || lead.group == null ? '' : (lead.since == null ? l10n.itemGroupFrom(lead.group!) : l10n.itemGroupFromSince(lead.group!, format.date(lead.since!))));
@@ -97,7 +105,15 @@ class ItemGroupUnitRow extends StatelessWidget {
   final form = GroupUnitProposals(FormControllers(started), format, workspaceId, units);
   return (
     fields: form,
-    widgets: block == ItemUnitBlock.sale ? form.saleWidgets : form.purchaseWidgets,
-    values: block == ItemUnitBlock.sale ? form.saleParameters : form.purchaseParameters,
+    widgets: switch (block) {
+      ItemUnitBlock.sale => form.saleWidgets,
+      ItemUnitBlock.purchase => form.purchaseWidgets,
+      ItemUnitBlock.receive => form.receiveWidgets,
+    },
+    values: switch (block) {
+      ItemUnitBlock.sale => form.saleParameters,
+      ItemUnitBlock.purchase => form.purchaseParameters,
+      ItemUnitBlock.receive => form.receiveParameters,
+    },
   );
 }

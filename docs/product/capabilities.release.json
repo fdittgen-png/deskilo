@@ -2068,6 +2068,12 @@
       "capabilities": []
     },
     {
+      "key": "paymentTermProfiles",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "pdfExport",
       "maturity": "beta",
       "lifecycle": "active",

@@ -2,7 +2,7 @@
 // #4412 -- the invariant: a catch of an edge function logs, rethrows or says why it is handled; an empty or
 // swallowing one fails the CI check, and the ones that predate the rule only fall.
 import { assertEquals } from "jsr:@std/assert@1";
-import { checkTree, consoleCalls, unaccountedCatches } from "./catch_check.ts";
+import { checkTree, consoleCalls, envReads, unaccountedCatches } from "./catch_check.ts";
 
 Deno.test("#4412 an empty or swallowing catch is seen; one that logs, rethrows or says why is not", () => {
   assertEquals(unaccountedCatches("try { a(); } catch (e) {}"), [""]);
@@ -63,6 +63,25 @@ Deno.test("#4412 a function logs only through logLine: console.* outside the log
     Deno.mkdirSync(`${dir}/_shared`);
     Deno.writeTextFileSync(`${dir}/fn/index.ts`, "export const f = () => 1;\n");
     Deno.writeTextFileSync(`${dir}/_shared/log.ts`, "export const w = (l: string) => console.error(l);\n");
+    assertEquals(checkTree(dir, {}).problems, []);
+  } finally {
+    Deno.removeSync(dir, { recursive: true });
+  }
+});
+
+Deno.test("#4423 a direct environment read outside _shared fails, in a function or in its tests; _shared and text do not", () => {
+  assertEquals(envReads('const k = Deno.env.get("X");\nconst t = "Deno.env.get(";\n// Deno.env.get("Y")'), [1]);
+  const dir = Deno.makeTempDirSync();
+  try {
+    Deno.mkdirSync(`${dir}/fn`);
+    Deno.mkdirSync(`${dir}/_shared`);
+    Deno.writeTextFileSync(`${dir}/fn/index.ts`, "export const a = 1;\n");
+    Deno.writeTextFileSync(`${dir}/fn/index_test.ts`, 'if (Deno.env.get("UPDATE_GOLDEN") === "1") {}\n');
+    Deno.writeTextFileSync(`${dir}/_shared/config.ts`, "export const env = (k: string) => Deno.env.get(k);\n");
+    const { problems } = checkTree(dir, {});
+    assertEquals(problems.length, 1);
+    assertEquals(problems[0].startsWith("fn/index_test.ts:1: Deno.env.get"), true);
+    Deno.writeTextFileSync(`${dir}/fn/index_test.ts`, 'import { env } from "../_shared/config.ts";\nif (env("UPDATE_GOLDEN") === "1") {}\n');
     assertEquals(checkTree(dir, {}).problems, []);
   } finally {
     Deno.removeSync(dir, { recursive: true });

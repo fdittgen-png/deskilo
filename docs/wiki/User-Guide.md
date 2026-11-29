@@ -3040,6 +3040,28 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Payment-term profiles
+
+**Audience:** Administrator · Owner
+
+A payment-term profile says when an invoice or a bill falls due: the days after its date, then to the end of that month or not. It also holds an early-payment discount (a percent and its days), the late penalty as a yearly rate and the recovery indemnity. One profile is the business's default; a member or a supplier may have its own.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Payment-term profiles**.
+2. Tap **New profile**, give its **Name** and its **Days until due**, switch on **Then to the end of that month** where it applies, and fill in **Early-payment discount (%)** with **Discount within (days)**, **Late penalty (% per year)** and **Recovery indemnity** where the business states them. Switch on **The business's default** for the profile a member or a supplier with none of its own follows.
+3. On a profile, tap the star to make it the default, or **Retire** to stop offering it; a retired profile comes back with **Bring back**.
+4. For a member, open their page: the **Payment conditions** card names the profile their invoices are due after. An administrator who may change payment conditions picks another **Payment-term profile** and taps **Ask for this profile**; the change goes to validation like a change of the conditions' text.
+5. For a supplier, open its **Contacts** and pick its **Payment-term profile** under the terms agreed with it.
+
+**Good to know**
+
+- An invoice is due after its member's profile, else after the default profile, else after the days of the reminder settings. The date is fixed when the invoice is issued: changing a profile later moves no issued invoice.
+- A bill proposes its due date from its supplier's profile, else from the supplier's days.
+- The default profile is never retired: make another one the default first. A profile is never deleted.
+- The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Supplier contacts and terms
 
@@ -3283,6 +3305,7 @@ Open **Stock → Item groups** (it needs the *Item groups* feature under stock m
 - **An item follows its group unless it keeps its own value.** The value in force is the item's own if it has one, else its sub-group's, else its group's. Open an item in **Stock → Items** and choose **Change group** to see where each setting comes from (*From Drinks since 3 Dec* or *Own value*), to move it into another group, and to give an own value back with **Use the group's value**. The item's own **Stock settings** (tracking, shelf life, inventory unit) say *Own value* beside a setting where the item keeps a value of its own against its group.
 - **Every change is previewed.** Saving a group first shows what the change reaches: *applies to 1, 1 keep their own value, 0 cannot be reached*. Nothing is applied until you save a second time; editing anything in between asks for a new preview. An item the change cannot reach (for example a unit on an item that already has movements) is listed, and the group's change still saves for the others.
 - **Proposals and prices.** A group can propose to a new item a **default purchase unit** with its factor (a number or a fraction such as 1/3), a **reorder point and quantity** and a **home zone**: they are copied into a new item as a starting point and reach no existing item. **VAT rate**, **supply class**, **price rounding** and **target margin on cost** are shown and set only by someone who may manage services and see the finances; for anyone else they are neither shown nor changed by a save.
+- **Tax and receive unit.** A group also names the **VAT when selling**, the **VAT when buying** (each picked from the business's rates) and the **Unit goods are received in** with its factor. Like the group's units they are followed live: an item with no value of its own reads its group's current one and says so, a change of the group reaches it at once, and an item can take its own and give it back to the group's. A new order line or invoice line for the item starts under that rate, and a goods receipt offers the receive unit besides the units of the line. They are shown and set only by someone who may manage services and see the finances.
 - **History.** The group's sheet lists every change with how many items it reached; an item's source line says since when.
 - A sub-group cannot have sub-groups; per-piece tags need tracking by piece; a group still used by items cannot be deleted (move them first). Facts already recorded — invoices, receipts, movements — never change.
 - Changing groups needs the right to manage the stock; reading them needs the right to see it.

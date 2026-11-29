@@ -24,6 +24,7 @@ const itemGroupEditable = [
   'deposit_minor',
   'label_template',
   'vat_rate_id',
+  groupParamPurchaseVat,
   'supply_class',
 ];
 
@@ -37,6 +38,14 @@ const groupParamSaleFactorNum = 'default_sale_factor_num';
 const groupParamSaleFactorDen = 'default_sale_factor_den';
 const groupParamSalePrice = 'default_sale_price_cents';
 
+/// #4479 -- the VAT its items are BOUGHT under (the one they are sold under is `vat_rate_id`), and the unit goods are RECEIVED in with its
+/// factor: followed live by the items that keep none of their own.
+const groupParamPurchaseVat = 'default_purchase_vat_rate_id';
+/// The two VAT parameters of a group and of an item (the sale one is `vat_rate_id`).
+const itemGroupVatParams = {'vat_rate_id', groupParamPurchaseVat};
+const groupParamReceiveUnit = 'default_receive_unit';
+const groupParamReceiveFactorNum = 'default_receive_factor_num';
+const groupParamReceiveFactorDen = 'default_receive_factor_den';
 /// The name of the label format a group or an item prints with (#4523).
 const groupParamLabelTemplate = 'label_template';
 /// The name of the item setting that shows the stock on its till key (#4520).
@@ -51,6 +60,9 @@ const itemGroupUnits = [
   groupParamSaleFactorNum,
   groupParamSaleFactorDen,
   groupParamSalePrice,
+  groupParamReceiveUnit,
+  groupParamReceiveFactorNum,
+  groupParamReceiveFactorDen,
 ];
 
 /// The proposals a group carries: copied into a new item as a starting point, never inherited and never linked, so a
@@ -276,6 +288,9 @@ class ItemGroupDraft {
   Map<String, Object?> toJson() => {'name': name, 'parent_id': parentId, 'parameters': parameters};
 }
 
+/// The sale and purchase VAT rate an item is under, its own or its group's (#4479).
+typedef ItemRates = ({String? sale, String? purchase});
+
 /// The item groups of a business.
 abstract interface class ItemGroups {
   Future<List<ItemGroup>> groups(String workspaceId);
@@ -291,6 +306,9 @@ abstract interface class ItemGroups {
   Future<void> delete(String workspaceId, {required String requestId, required String groupId, required int expectedRevision});
 
   Future<ItemEffective> effective(String workspaceId, String itemId);
+
+  /// The rates in force of every item of the business that has one, by item id, in one read.
+  Future<Map<String, ItemRates>> ratesInForce(String workspaceId);
 
   Future<List<GroupHistoryRow>> history(String workspaceId, {String? groupId, String? itemId, int limit = 50});
 }

@@ -304,6 +304,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.invoicing,
   ),
+  // #4522 — the payment terms as the business's own profiles (days, end of month, discount, penalty), on members and suppliers.
+  WorkspaceFeature.paymentTermProfiles: FeatureManifestEntry(
+    feature: WorkspaceFeature.paymentTermProfiles,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.invoicing,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

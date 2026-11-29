@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/item_groups.dart';
@@ -68,6 +69,18 @@ class SupabaseItemGroups implements ItemGroups {
   @override
   Future<ItemEffective> effective(String workspaceId, String itemId) async =>
       ItemEffective.fromJson(await _call('item_effective_settings_v1', {'p_workspace_id': workspaceId, 'p_item_id': itemId}));
+
+  @override
+  Future<Map<String, ItemRates>> ratesInForce(String workspaceId) async {
+    final answer = await _call('item_rates_in_force_v1', {'p_workspace_id': workspaceId});
+    if (answer is! List) throw const FormatException('item_rates_in_force_v1 did not answer a list');
+    final out = <String, ItemRates>{};
+    for (final row in answer) {
+      final r = JsonReader.of(row, context: 'item_rates_in_force_v1');
+      out[r.string('item_id')] = (sale: r.stringOrNull('vat_rate_id'), purchase: r.stringOrNull('purchase_vat_rate_id'));
+    }
+    return out;
+  }
 
   @override
   Future<List<GroupHistoryRow>> history(String workspaceId, {String? groupId, String? itemId, int limit = 50}) async {

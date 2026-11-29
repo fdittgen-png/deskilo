@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-94 literal(s) in 21 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+96 literal(s) in 22 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -90,6 +90,8 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/instance/instance_builder.dart:25` | label | Tokyo (ap-northeast-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:26` | label | Sydney (ap-southeast-2) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:27` | label | São Paulo (sa-east-1) | core/instance | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:30` | label | Net 30 | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:37` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/widgets/report_texts_panel.dart:186` | field label | text.$key | features/money | KEEP_NON_UI_LITERAL |
 | `packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart:35` | document lines (list item) | Nothing declares these records kept in Canada (ETA s.286,  | deskilo_jurisdiction_ca/lib | KEEP_NON_UI_LITERAL |
 | `packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart:36` | document lines (list item) | ITA s.230). | deskilo_jurisdiction_ca/lib | KEEP_NON_UI_LITERAL |
@@ -112,6 +114,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 - **`packages/deskilo_jurisdiction_fr/lib/src/fr_fec_format.dart`** (4) — the FEC journal labels (Ventes, Banque, Achats, Opérations diverses): statutory French names written into the file
 - **`lib/core/demo/data/demo_workspace_units.dart`** (4) — the Demo business's own names for its packaging units, master data and not interface text
 - **`lib/core/demo/data/demo_stock_config_commands.dart`** (2) — demo records: the values of the Demo shop's Colour dimension
+- **`lib/features/money/data/in_memory_payment_term_profile_repository.dart`** (2) — the Demo business's own names for its payment-term profiles, master data and not interface text
 - **`lib/core/demo/seed/demo_calendar_seed.dart`** (4) — demo records: calendar rows as a space stores them, an event titled `type.action` as the server writes it
 - **`lib/core/demo/seed/demo_people_seed.dart`** (8) — demo records: badge labels, document titles and a group name as a space stores them
 - **`lib/core/demo/seed/demo_second_space_seed.dart`** (2) — demo records: the German space's document titles as it stores them

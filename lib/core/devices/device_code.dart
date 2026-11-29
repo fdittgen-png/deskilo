@@ -5,7 +5,9 @@ import 'package:meta/meta.dart' show immutable;
 /// `BOARD_PROFILE_CODE`, firmware/till/main/board.h).
 enum BoardProfile {
   e32r40t('lcdwiki_e32r40t_v1', 'LCDwiki E32R40T'),
-  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789');
+  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789'),
+  // #4474 -- the 2.8 in board (ESP32-32E, ILI9341)
+  e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T');
 
   const BoardProfile(this.key, this.model);
 

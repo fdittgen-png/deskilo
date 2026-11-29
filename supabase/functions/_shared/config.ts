@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4423 -- the environment an edge function reads, in one place. A function asks `env(KEYS.x)`
-// or `requiredEnv(KEYS.x)` and never spells a key twice; `config_test.ts` holds a ceiling on the
-// `Deno.env.get(` calls left outside this module, and the ceiling only falls as functions adopt it.
+// or `requiredEnv(KEYS.x)` and never spells a key twice. `catch_check.ts`, which CI runs over every function and
+// its tests, refuses a `Deno.env.get(` anywhere outside `_shared/`: the ceiling is 0.
 
 /** The environment keys the functions read: the Supabase client's three and the provider bases. */
 export const KEYS = {
@@ -15,6 +15,8 @@ export const KEYS = {
   fcmServiceAccount: "FCM_SERVICE_ACCOUNT",
   /** #4454 -- the key the embedded-till function seals the cashiers' tokens with: 32 random bytes, base64. */
   embeddedTillTokenKey: "EMBEDDED_TILL_TOKEN_KEY",
+  /** A test run that rewrites its golden files instead of comparing with them (`UPDATE_GOLDEN=1 deno test ...`). */
+  updateGolden: "UPDATE_GOLDEN",
 } as const;
 
 /** The value of an environment key, or undefined. */

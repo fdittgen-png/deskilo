@@ -8,6 +8,7 @@ import 'credit_providers.dart';
 
 // #4512 -- the business's expense categories are read where a purchase is filed
 export 'expense_category_providers.dart';
+export 'payment_term_profile_providers.dart';
 
 final purchaseRepositoryProvider = Provider<PurchaseRepository>(
   (ref) => SupabasePurchaseRepository(ref.watch(moneyClientProvider)),

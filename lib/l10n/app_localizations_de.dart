@@ -13214,6 +13214,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Automatische Zahlungserinnerungen';
 
   @override
+  String get featurePaymentTermProfilesDesc =>
+      'Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt.';
+
+  @override
+  String get featurePaymentTermProfilesTitle => 'Zahlungsbedingungsprofile';
+
+  @override
   String get featurePdfExport => 'PDF-Export';
 
   @override
@@ -19791,6 +19798,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupPurchaseUnit => 'Standard-Einkaufseinheit';
 
   @override
+  String get itemGroupPurchaseVat => 'Vorsteuer beim Einkauf';
+
+  @override
   String get itemGroupReasonDepth =>
       'Eine Untergruppe kann keine Untergruppen haben.';
 
@@ -19817,6 +19827,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese Einstellung gibt es keinen eigenen Wert.';
 
   @override
+  String get itemGroupReceiveFactor =>
+      'Eine Wareneingangseinheit ergibt (der Lagereinheit)';
+
+  @override
+  String get itemGroupReceiveUnit => 'Einheit beim Wareneingang';
+
+  @override
   String get itemGroupReorderPoint => 'Standard-Meldebestand';
 
   @override
@@ -19837,6 +19854,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupSaleUnit => 'Verkauft in (Einheit)';
+
+  @override
+  String get itemGroupSaleVat => 'Umsatzsteuer beim Verkauf';
 
   @override
   String get itemGroupSet => 'Gesetzt';
@@ -21872,6 +21892,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataNoVat => 'Keine MwSt.';
+
+  @override
+  String get masterDataPaymentTermProfilesDesc =>
+      'Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.';
 
   @override
   String get masterDataPlacesDesc => 'Wo Ihre Waren lagern';
@@ -26338,6 +26362,148 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentSortCodeLabel => 'Bankleitzahl (Sort Code)';
 
   @override
+  String get paymentTermProfileAdd => 'Neues Profil';
+
+  @override
+  String get paymentTermProfileDaysInvalid =>
+      'Eine Frist beträgt 0 bis 365 Tage.';
+
+  @override
+  String get paymentTermProfileDefaultMark => 'Unternehmensstandard';
+
+  @override
+  String get paymentTermProfileDefaultRetired =>
+      'Das Standardprofil wird nicht stillgelegt: machen Sie zuerst ein anderes zum Standard.';
+
+  @override
+  String paymentTermProfileDiscount(String percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$percent Skonto bei Zahlung innerhalb von $days Tagen',
+      one: '$percent Skonto bei Zahlung innerhalb von $days Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDiscountDays => 'Skonto innerhalb von (Tagen)';
+
+  @override
+  String get paymentTermProfileDiscountInvalid =>
+      'Ein Skonto braucht seinen Prozentsatz und seine Tage, oder keines von beiden.';
+
+  @override
+  String get paymentTermProfileDiscountPercent => 'Skonto (%)';
+
+  @override
+  String paymentTermProfileDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fällig $days Tage nach dem Datum',
+      one: 'Fällig $days Tag nach dem Datum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileDueDays => 'Tage bis zur Fälligkeit';
+
+  @override
+  String get paymentTermProfileDueDaysHint =>
+      'Nach dem Datum des Belegs, 0 bis 365';
+
+  @override
+  String paymentTermProfileDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fällig $days Tage nach dem Datum, zum Monatsende',
+      one: 'Fällig $days Tag nach dem Datum, zum Monatsende',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentTermProfileEditTitle => 'Profil bearbeiten';
+
+  @override
+  String get paymentTermProfileEndOfMonth => 'Dann bis zum Ende dieses Monats';
+
+  @override
+  String get paymentTermProfileField => 'Zahlungsprofil';
+
+  @override
+  String get paymentTermProfileFollowDefault =>
+      'Das Standardprofil des Unternehmens';
+
+  @override
+  String get paymentTermProfileIsDefault => 'Standard des Unternehmens';
+
+  @override
+  String paymentTermProfileKeepsClauses(String text) {
+    return 'Druckt: $text';
+  }
+
+  @override
+  String get paymentTermProfileLatePenalty => 'Verzugszins (% pro Jahr)';
+
+  @override
+  String get paymentTermProfileMakeDefault => 'Zum Standard machen';
+
+  @override
+  String get paymentTermProfileNameHint =>
+      'Wie die Bedingungen lauten, zum Beispiel 30 Tage zum Monatsende';
+
+  @override
+  String get paymentTermProfileNameRequired =>
+      'Geben Sie dem Profil einen Namen.';
+
+  @override
+  String get paymentTermProfileNameTaken =>
+      'Ein anderes aktives Profil trägt diesen Namen bereits.';
+
+  @override
+  String get paymentTermProfileNewTitle => 'Neues Zahlungsprofil';
+
+  @override
+  String get paymentTermProfileNone => 'Keines: die Tage unten';
+
+  @override
+  String paymentTermProfileOfMember(String name) {
+    return 'Fällig nach: $name';
+  }
+
+  @override
+  String get paymentTermProfilePenaltyInvalid =>
+      'Geben Sie eine Zahl ein, die nicht negativ ist.';
+
+  @override
+  String get paymentTermProfileRequest => 'Dieses Profil beantragen';
+
+  @override
+  String get paymentTermProfileRetiredSection => 'Stillgelegte Profile';
+
+  @override
+  String get paymentTermProfileSaveFailed =>
+      'Das Profil wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String get paymentTermProfileWorkspaceDefault =>
+      'Die Bedingungen des Unternehmens';
+
+  @override
+  String get paymentTermProfilesEmpty => 'Noch kein Profil.';
+
+  @override
+  String get paymentTermProfilesSubtitle =>
+      'Wann eine Rechnung oder Eingangsrechnung fällig ist: ein Profil ist der Standard des Unternehmens, ein Mitglied oder ein Lieferant kann ein eigenes haben.';
+
+  @override
+  String get paymentTermProfilesTitle => 'Zahlungsprofile';
+
+  @override
   String get paymentTermsEdit => 'Änderung beantragen';
 
   @override
@@ -30506,6 +30672,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Lager öffnen';
+
+  @override
+  String get refusalPaymentTermProfile =>
+      'Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.';
 
   @override
   String get refusalPermission =>

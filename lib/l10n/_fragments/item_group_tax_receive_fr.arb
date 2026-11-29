@@ -1,0 +1,18 @@
+{
+  "itemGroupSaleVat": "TVA à la vente",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
+  },
+  "itemGroupPurchaseVat": "TVA à l'achat",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
+  "itemGroupReceiveUnit": "Unité de réception des marchandises",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
+  "itemGroupReceiveFactor": "Une unité reçue vaut (de l'unité de stock)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  }
+}

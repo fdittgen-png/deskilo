@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4522 -- the payment-term profiles of the current business, for the pickers and for the editor on the Master data page, and the
+// profile a member names. The Demo overrides the repository.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../application/payment_term_profile_commands.dart';
+import '../data/supabase_payment_term_profile_repository.dart';
+import '../domain/payment_term_profile.dart';
+import 'bank_statement_providers.dart'
+    show WorkspaceFeature, enabledFeaturesSyncProvider;
+import 'credit_providers.dart' show moneyClientProvider;
+
+export '../data/in_memory_payment_term_profile_repository.dart'
+    show InMemoryPaymentTermProfiles;
+
+/// Whether the business keeps payment-term profiles (the feature paymentTermProfiles).
+final paymentTermProfilesOnProvider = Provider<bool>(
+  (ref) => ref
+      .watch(enabledFeaturesSyncProvider)
+      .contains(WorkspaceFeature.paymentTermProfiles),
+);
+
+/// The repository of the profiles. The Demo overrides it.
+final paymentTermProfileRepositoryProvider =
+    Provider<PaymentTermProfileRepository>(
+      (ref) =>
+          SupabasePaymentTermProfileRepository(ref.watch(moneyClientProvider)),
+    );
+
+/// Every profile of [workspaceId], active and retired, in the business's order.
+final paymentTermProfilesProvider = FutureProvider.autoDispose
+    .family<List<PaymentTermProfile>, String>(
+      (ref, workspaceId) =>
+          ref.watch(paymentTermProfileRepositoryProvider).profiles(workspaceId),
+      retry: (_, _) => null,
+    );
+
+/// The profile a member names of its own; null when it follows the business's default.
+final memberPaymentTermProfileProvider = FutureProvider.autoDispose
+    .family<String?, ({String workspaceId, String memberId})>(
+      (ref, key) => ref
+          .watch(paymentTermProfileRepositoryProvider)
+          .memberProfileId(key.workspaceId, key.memberId),
+      retry: (_, _) => null,
+    );
+
+/// What the owner does to the profiles, and what an admin asks for a member.
+final paymentTermProfileCommandsProvider = Provider<PaymentTermProfileCommands>(
+  (ref) => PaymentTermProfileCommands(
+    ref.watch(paymentTermProfileRepositoryProvider),
+  ),
+);

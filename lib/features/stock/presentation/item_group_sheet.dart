@@ -83,7 +83,7 @@ class _GroupDraft {
       showsStock = group?.params[groupParamTillShowsStock] as bool?,
       depositItem = group?.params[groupParamDepositItem] as String?,
       zone = group?.params['home_zone_id'] as String?,
-      vat = group?.params['vat_rate_id'] as String?,
+      vat = group?.params['vat_rate_id'] as String?, purchaseVat = group?.params[groupParamPurchaseVat] as String?,
       supply = group?.params['supply_class'] as String?,
       rounding = group?.params['price_rounding'] as String?,
       fields = FormControllers({
@@ -126,7 +126,7 @@ class _GroupDraft {
   bool? showsStock;
   String? depositItem;
   String? zone;
-  String? vat;
+  String? vat, purchaseVat;
   String? supply;
   String? rounding;
 
@@ -178,6 +178,7 @@ class _GroupDraft {
       // what an item costs or sells for is sent only by someone who may see it: absent, the server leaves it as it is
       if (financeAllowed) ...{
         'vat_rate_id': vat,
+        groupParamPurchaseVat: purchaseVat,
         'supply_class': supply,
         'price_rounding': rounding,
         'target_margin_bps': fields.text('margin').isEmpty ? null : marginBpsOfPercent(decimalTextFromInput(fields.text('margin'), locale: locale, grouping: false) ?? ''),
@@ -390,11 +391,15 @@ class _GroupDraft {
         if (vatChoices.isNotEmpty)
           AppDropdownField<String?>(
             key: const ValueKey('item-group-vat'),
-            label: l10n.vatServiceRate,
+            label: l10n.itemGroupSaleVat,
             value: vat,
             items: [(null, l10n.itemGroupNotSet), for (final v in vatChoices) (v.id, v.label)],
             onChanged: (v) => edit(() => vat = v),
           ),
+        if (vatChoices.isNotEmpty) ...[
+          const FormGap(),
+          AppDropdownField<String?>(key: const ValueKey('item-group-purchase-vat'), label: l10n.itemGroupPurchaseVat, value: purchaseVat, items: [(null, l10n.itemGroupNotSet), for (final v in vatChoices) (v.id, v.label)], onChanged: (v) => edit(() => purchaseVat = v)),
+        ],
         const FormGap(),
         AppDropdownField<String?>(
           key: const ValueKey('item-group-supply'),

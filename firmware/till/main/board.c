@@ -18,6 +18,31 @@ static esp_lcd_panel_io_handle_t s_io;
 static spi_device_handle_t s_touch;
 
 typedef struct { uint8_t cmd; uint8_t data[16]; uint8_t len; uint16_t delay_ms; } init_cmd_t;
+#if CONFIG_DESKILO_BOARD_E32R28T
+// ILI9341 power-on sequence (the controller's datasheet defaults the vendor demo sets); MADCTL 0x28 = landscape (MV | BGR);
+// COLMOD 0x55 = RGB565.
+static const init_cmd_t INIT[] = {
+    {0x01, {0}, 0, 120},
+    {0x11, {0}, 0, 120},
+    {0xCF, {0x00, 0xC1, 0x30}, 3, 0},
+    {0xED, {0x64, 0x03, 0x12, 0x81}, 4, 0},
+    {0xE8, {0x85, 0x00, 0x78}, 3, 0},
+    {0xCB, {0x39, 0x2C, 0x00, 0x34, 0x02}, 5, 0},
+    {0xF7, {0x20}, 1, 0},
+    {0xEA, {0x00, 0x00}, 2, 0},
+    {0xC0, {0x23}, 1, 0}, {0xC1, {0x10}, 1, 0}, {0xC5, {0x3E, 0x28}, 2, 0}, {0xC7, {0x86}, 1, 0},
+    {0x36, {0x28}, 1, 0},
+    {0x3A, {0x55}, 1, 0},
+    {0xB1, {0x00, 0x18}, 2, 0},
+    {0xB6, {0x08, 0x82, 0x27}, 3, 0},
+    {0xF2, {0x00}, 1, 0},
+    {0x26, {0x01}, 1, 0},
+    {0xE0, {0x0F, 0x31, 0x2B, 0x0C, 0x0E, 0x08, 0x4E, 0xF1, 0x37, 0x07, 0x10, 0x03, 0x0E, 0x09, 0x00}, 15, 0},
+    {0xE1, {0x00, 0x0E, 0x14, 0x03, 0x11, 0x07, 0x31, 0xC1, 0x48, 0x08, 0x0F, 0x0C, 0x31, 0x36, 0x0F}, 15, 0},
+    {0x20, {0}, 0, 0},
+    {0x29, {0}, 0, 120},
+};
+#else
 // ST7796S power-on sequence (vendor demo values); MADCTL 0x28 = landscape (MV | BGR); COLMOD 0x55 = RGB565.
 static const init_cmd_t INIT[] = {
     {0x01, {0}, 0, 120},
@@ -37,6 +62,7 @@ static const init_cmd_t INIT[] = {
     {0x20, {0}, 0, 0},
     {0x29, {0}, 0, 120},
 };
+#endif
 
 esp_err_t board_init(void) {
     gpio_config_t bl = {.pin_bit_mask = 1ULL << PIN_LCD_BL, .mode = GPIO_MODE_OUTPUT};
@@ -44,9 +70,11 @@ esp_err_t board_init(void) {
     gpio_set_level(PIN_LCD_BL, 0);
     gpio_config_t irq = {.pin_bit_mask = 1ULL << PIN_TOUCH_IRQ, .mode = GPIO_MODE_INPUT};
     ESP_ERROR_CHECK(gpio_config(&irq));
-    // #4474: the drawer's pin is held low through its pull-down and never driven (board.h)
+    // #4474: the drawer's pin is held low through its pull-down and never driven (board.h); a board without one has none
+#if PIN_DRAWER >= 0
     gpio_config_t drawer = {.pin_bit_mask = 1ULL << PIN_DRAWER, .mode = GPIO_MODE_INPUT, .pull_down_en = GPIO_PULLDOWN_ENABLE};
     ESP_ERROR_CHECK(gpio_config(&drawer));
+#endif
 
     spi_bus_config_t bus = {.mosi_io_num = PIN_LCD_MOSI, .miso_io_num = PIN_LCD_MISO, .sclk_io_num = PIN_LCD_SCLK,
                             .quadwp_io_num = -1, .quadhd_io_num = -1, .max_transfer_sz = MAX_TRANSFER};
@@ -60,7 +88,7 @@ esp_err_t board_init(void) {
     }
     spi_device_interface_config_t t = {.clock_speed_hz = TOUCH_CLOCK_HZ, .mode = 0, .spics_io_num = PIN_TOUCH_CS, .queue_size = 1};
     ESP_ERROR_CHECK(spi_bus_add_device(LCD_HOST, &t, &s_touch));
-    ESP_LOGI(TAG, "display and touch ready");
+    ESP_LOGI(TAG, "display and touch ready (%s)", BOARD_PROFILE);
     return ESP_OK;
 }
 
