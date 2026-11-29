@@ -1,0 +1,10 @@
+{
+  "standaloneInvoiceLineVariant": "Variante",
+  "@standaloneInvoiceLineVariant": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariant"
+  },
+  "standaloneInvoiceLineVariantHint": "Choisissez la variante (obligatoire)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  }
+}

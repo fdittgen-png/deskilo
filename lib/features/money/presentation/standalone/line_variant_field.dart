@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4544 -- the variant a goods line sells: shown when the item has active variants, one is required (the server asks it of an invoice
+// and of a quote), and picking one takes its own price while the price is empty or still the one this form filled in.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/format/amount_input.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../domain/line_variant.dart';
+import '../../providers/item_variants_provider.dart';
+import '../../providers/money_providers.dart' show invoicingBusinessProvider;
+import 'standalone_line_form.dart';
+
+class LineVariantField extends ConsumerWidget {
+  const LineVariantField({super.key, required this.index, required this.workspaceId, required this.form, required this.enabled, required this.onChanged});
+
+  final int index;
+  final String workspaceId;
+  final StandaloneLineForm form;
+  final bool enabled;
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final item = form.itemId;
+    if (item == null) return const SizedBox.shrink();
+    final variants = ref.watch(itemVariantsProvider((workspaceId: workspaceId, itemId: item))).value ?? const <LineVariant>[]; // empty-ok: only the choice; an unread list shows no picker
+    if (variants.isEmpty) return const SizedBox.shrink();
+    final l = context.l10n;
+    final held = form.variantId;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: AppDropdownField<String>(
+        key: ValueKey('standalone-line-$index-variant'),
+        label: l.standaloneInvoiceLineVariant,
+        hint: l.standaloneInvoiceLineVariantHint,
+        value: variants.any((v) => v.id == held) ? held : null,
+        items: [for (final v in variants) (v.id, v.label)],
+        onChanged: enabled
+            ? (id) {
+                final picked = variants.where((v) => v.id == id).firstOrNull;
+                form.variantId = picked?.id;
+                final cents = picked?.priceCents;
+                final typed = form.price.text.trim();
+                if (cents != null && (typed.isEmpty || typed == form.autoPrice)) {
+                  final text = amountInputText(cents, currency: ref.read(invoicingBusinessProvider).currency, locale: appFormatOf(context).locale);
+                  form.price.text = text;
+                  form.autoPrice = text;
+                }
+                onChanged();
+              }
+            : null,
+      ),
+    );
+  }
+}
