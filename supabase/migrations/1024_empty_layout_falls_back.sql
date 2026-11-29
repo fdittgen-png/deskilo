@@ -47,4 +47,4 @@ $fn$;
 revoke execute on function public.counter_board_catalogue_v1(uuid, uuid, int) from public, anon;
 grant execute on function public.counter_board_catalogue_v1(uuid, uuid, int) to authenticated;
 
-select public.set_deskilo_schema_version(1029);
+select public.set_deskilo_schema_version(1024);

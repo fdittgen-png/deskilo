@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4519 (1004): what a till board reads under a cashier's lease, with the lease's till: the till's published layout and
--- the sellable items its keys name, or the first sellable items without one; #4543 (1029): a layout with nothing to sell
+-- the sellable items its keys name, or the first sellable items without one; #4543 (1024): a layout with nothing to sell
 -- (no item key and no category key) reads as no layout; the till's newest open draft, never another
 -- till's; nothing for a member who may not sell. Rolled back.
 begin;
