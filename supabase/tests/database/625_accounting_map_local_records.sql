@@ -5,7 +5,7 @@
 -- its role (DKA04), the typed key included; a party is picked by id; a map whose record is retired or gone says so in the connection's
 -- JSON and stays readable; the typed key still works for an older app where a record answers it. Rolled back.
 begin;
-select plan(18);
+select plan(22);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004531' || lpad(n::text, 4, '0'))::uuid;
@@ -102,6 +102,11 @@ select is(pg_temp.state('account', 'revenue:standard'), 'gone', 'a map whose boo
 select ok(pg_temp.save('party', '', pg_temp.u(201)) like '{%', 'a member is picked by id');
 select is(pg_temp.state('party', 'member:' || pg_temp.u(201)), 'ok', 'the key carries the id, the state is read from the member');
 select is(pg_temp.save('party', 'member:' || pg_temp.u(202), null), 'ERR DKA03', 'a typed party of another business is refused');
+insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(801), pg_temp.u(101), 1, 'Paper Ltd');
+select ok(pg_temp.save('party', '', pg_temp.u(301)) like '{%', 'a site is picked by id too');
+select is(pg_temp.state('party', 'site:' || pg_temp.u(301)), 'ok', 'its key is site:<id>');
+select ok(pg_temp.save('party', '', pg_temp.u(801)) like '{%', 'and a supplier');
+select is(pg_temp.state('party', 'supplier:' || pg_temp.u(801)), 'ok', 'its key is supplier:<id>');
 
 select * from finish();
 rollback;
