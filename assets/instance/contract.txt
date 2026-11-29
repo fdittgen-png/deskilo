@@ -3584,6 +3584,7 @@ routine public.enrol_kiosk_device_v1(p_workspace_id uuid, p_name text) -> jsonb 
 routine public.ensure_administrator_role(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:73409c9aaa89
 routine public.ensure_personal_data_admin_role(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:1ba95e4a6314
 routine public.ensure_system_columns(p_table text) -> void | function | invoker | volatile | exec:service_role | body:b82cfcf514ba
+routine public.ensure_table_guards(p_table regclass, p_read_permissions text[], p_write_permissions text[]) -> void | function | invoker | volatile | exec:service_role | body:f369b3b644e0
 routine public.ensure_usage_records(p_workspace_id uuid, p_period text) -> integer | function | definer | volatile | exec:service_role | body:b8c745441adc
 routine public.entity_row_key(p_table text, p_row jsonb) -> text | function | invoker | immutable | exec:authenticated,service_role | body:ea5668823281
 routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:3dd8d10f03a2
