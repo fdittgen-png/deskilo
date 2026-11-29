@@ -7930,6 +7930,14 @@
   },
   "featurePaymentRemindersDesc": "Las facturas abiertas más allá del plazo configurado reciben sus niveles de recordatorio automáticamente — un aviso en el feed del miembro y una notificación, una vez al día. Desactivado: recordar sigue siendo una acción manual.",
   "featurePaymentRemindersTitle": "Recordatorios de pago automáticos",
+  "featurePaymentTermProfilesDesc": "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse.",
+  "@featurePaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesDesc"
+  },
+  "featurePaymentTermProfilesTitle": "Perfiles de condiciones de pago",
+  "@featurePaymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesTitle"
+  },
   "featurePdfExport": "Exportar PDF",
   "featurePdfExportDesc": "Exporte la factura mensual y los informes de análisis como PDF.",
   "featurePersonalInfo": "Datos personales",
@@ -11691,6 +11699,10 @@
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
   },
+  "itemGroupPurchaseVat": "IVA en la compra",
+  "@itemGroupPurchaseVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
+  },
   "itemGroupReasonDepth": "Un subgrupo no puede tener subgrupos.",
   "itemGroupReasonGroupUnknown": "Este grupo no existe.",
   "itemGroupReasonHasMovements": "ya tiene movimientos",
@@ -11698,6 +11710,14 @@
   "itemGroupReasonInUse": "Este grupo lo usan artículos: muévalos primero.",
   "itemGroupReasonNeedsSerial": "Las etiquetas por pieza necesitan seguimiento por pieza.",
   "itemGroupReasonNotOverridable": "Este ajuste no puede tener un valor propio.",
+  "itemGroupReceiveFactor": "Una unidad recibida equivale a (de la unidad de inventario)",
+  "@itemGroupReceiveFactor": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveUnit": "Unidad de recepción de mercancías",
+  "@itemGroupReceiveUnit": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)"
+  },
   "itemGroupReorderPoint": "Punto de pedido por defecto",
   "@itemGroupReorderPoint": {
     "description": "#4361 G12 proposals: the reorder point a group proposes to an item that has none"
@@ -11725,6 +11745,10 @@
   "itemGroupSaleUnit": "Se vende en (unidad)",
   "@itemGroupSaleUnit": {
     "description": "#4479 a group's proposed sale unit"
+  },
+  "itemGroupSaleVat": "IVA en la venta",
+  "@itemGroupSaleVat": {
+    "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupSaleVat)"
   },
   "itemGroupSet": "Definido",
   "@itemGroupSet": {
@@ -13148,6 +13172,10 @@
   "masterDataNoVat": "Sin IVA",
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
+  },
+  "masterDataPaymentTermProfilesDesc": "Cuándo vencen las facturas: sus perfiles, uno de ellos el predeterminado.",
+  "@masterDataPaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
   },
   "masterDataPlacesDesc": "Dónde se guardan sus mercancías",
   "masterDataSearchHint": "Escriba un nombre o un código, o elija de la lista",
@@ -14972,6 +15000,170 @@
   "paymentSortCodeLabel": "Código de sucursal (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"
+  },
+  "paymentTermProfileAdd": "Nuevo perfil",
+  "@paymentTermProfileAdd": {
+    "description": "#4522 payment-term profiles: paymentTermProfileAdd"
+  },
+  "paymentTermProfileDaysInvalid": "Un plazo va de 0 a 365 días.",
+  "@paymentTermProfileDaysInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDaysInvalid"
+  },
+  "paymentTermProfileDefaultMark": "Perfil predeterminado",
+  "@paymentTermProfileDefaultMark": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultMark"
+  },
+  "paymentTermProfileDefaultRetired": "El perfil predeterminado no se retira: convierta antes otro en predeterminado.",
+  "@paymentTermProfileDefaultRetired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultRetired"
+  },
+  "paymentTermProfileDiscount": "{days, plural, one{{percent} de descuento si se paga en {days} día} other{{percent} de descuento si se paga en {days} días}}",
+  "@paymentTermProfileDiscount": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDiscountDays": "Descuento en (días)",
+  "@paymentTermProfileDiscountDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountDays"
+  },
+  "paymentTermProfileDiscountInvalid": "Un descuento necesita su porcentaje y sus días, o ninguno.",
+  "@paymentTermProfileDiscountInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountInvalid"
+  },
+  "paymentTermProfileDiscountPercent": "Descuento por pronto pago (%)",
+  "@paymentTermProfileDiscountPercent": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountPercent"
+  },
+  "paymentTermProfileDue": "{days, plural, one{Vence {days} día tras la fecha} other{Vence {days} días tras la fecha}}",
+  "@paymentTermProfileDue": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDue",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDueDays": "Días hasta el vencimiento",
+  "@paymentTermProfileDueDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDays"
+  },
+  "paymentTermProfileDueDaysHint": "Tras la fecha del documento, de 0 a 365",
+  "@paymentTermProfileDueDaysHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDaysHint"
+  },
+  "paymentTermProfileDueEndOfMonth": "{days, plural, one{Vence {days} día tras la fecha, a fin de mes} other{Vence {days} días tras la fecha, a fin de mes}}",
+  "@paymentTermProfileDueEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueEndOfMonth",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileEditTitle": "Editar el perfil",
+  "@paymentTermProfileEditTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEditTitle"
+  },
+  "paymentTermProfileEndOfMonth": "Luego hasta el final de ese mes",
+  "@paymentTermProfileEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEndOfMonth"
+  },
+  "paymentTermProfileField": "Perfil de pago",
+  "@paymentTermProfileField": {
+    "description": "#4522 payment-term profiles: paymentTermProfileField"
+  },
+  "paymentTermProfileFollowDefault": "El perfil predeterminado de la empresa",
+  "@paymentTermProfileFollowDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileFollowDefault"
+  },
+  "paymentTermProfileIsDefault": "Predeterminado de la empresa",
+  "@paymentTermProfileIsDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileIsDefault"
+  },
+  "paymentTermProfileKeepsClauses": "Imprime: {text}",
+  "@paymentTermProfileKeepsClauses": {
+    "description": "#4522 payment-term profiles: paymentTermProfileKeepsClauses",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileLatePenalty": "Penalización por demora (% anual)",
+  "@paymentTermProfileLatePenalty": {
+    "description": "#4522 payment-term profiles: paymentTermProfileLatePenalty"
+  },
+  "paymentTermProfileMakeDefault": "Convertir en predeterminado",
+  "@paymentTermProfileMakeDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileMakeDefault"
+  },
+  "paymentTermProfileNameHint": "Cómo se leen las condiciones, por ejemplo 30 días fin de mes",
+  "@paymentTermProfileNameHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameHint"
+  },
+  "paymentTermProfileNameRequired": "Dé un nombre al perfil.",
+  "@paymentTermProfileNameRequired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameRequired"
+  },
+  "paymentTermProfileNameTaken": "Otro perfil activo ya tiene este nombre.",
+  "@paymentTermProfileNameTaken": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
+  },
+  "paymentTermProfileNewTitle": "Nuevo perfil de pago",
+  "@paymentTermProfileNewTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
+  },
+  "paymentTermProfileNone": "Ninguno: los días de abajo",
+  "@paymentTermProfileNone": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNone"
+  },
+  "paymentTermProfileOfMember": "Vence según: {name}",
+  "@paymentTermProfileOfMember": {
+    "description": "#4522 payment-term profiles: paymentTermProfileOfMember",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfilePenaltyInvalid": "Introduzca un número que no sea negativo.",
+  "@paymentTermProfilePenaltyInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfilePenaltyInvalid"
+  },
+  "paymentTermProfileRequest": "Solicitar este perfil",
+  "@paymentTermProfileRequest": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRequest"
+  },
+  "paymentTermProfileRetiredSection": "Perfiles retirados",
+  "@paymentTermProfileRetiredSection": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRetiredSection"
+  },
+  "paymentTermProfileSaveFailed": "El perfil no se guardó. Inténtelo de nuevo.",
+  "@paymentTermProfileSaveFailed": {
+    "description": "#4522 payment-term profiles: paymentTermProfileSaveFailed"
+  },
+  "paymentTermProfileWorkspaceDefault": "Las condiciones de la empresa",
+  "@paymentTermProfileWorkspaceDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileWorkspaceDefault"
+  },
+  "paymentTermProfilesEmpty": "Todavía no hay perfiles.",
+  "@paymentTermProfilesEmpty": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesEmpty"
+  },
+  "paymentTermProfilesSubtitle": "Cuándo vence una factura o una factura de proveedor: un perfil es el predeterminado de la empresa, un miembro o un proveedor puede tener el suyo.",
+  "@paymentTermProfilesSubtitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesSubtitle"
+  },
+  "paymentTermProfilesTitle": "Perfiles de pago",
+  "@paymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
   },
   "paymentTermsEdit": "Solicitar un cambio",
   "@paymentTermsEdit": {
@@ -17308,6 +17500,10 @@
   "refusalOpenStock": "Abrir las existencias",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
+  },
+  "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",
+  "@refusalPaymentTermProfile": {
+    "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
   },
   "refusalPermission": "No tiene permiso para esto. Un propietario del espacio puede concederlo en Gestión de roles.",
   "refusalPersonalHomeHostsNoWorkspace": "Esta instalación es un espacio personal: no aloja ningún espacio de trabajo. Cree el espacio de trabajo en una instalación que los aloje.",

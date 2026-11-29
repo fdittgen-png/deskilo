@@ -31,5 +31,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkx01 => l10n.refusalExpenseCategory,
       // #4518 (1003): a supplier contact, its role or its terms are refused.
       DkCode.dkx02 => l10n.refusalSupplierContact,
+      // #4522 (1013): a payment-term profile that is unknown, retired or not the business's own, or a value of it refused.
+      DkCode.dkx03 => l10n.refusalPaymentTermProfile,
       _ => null,
     };

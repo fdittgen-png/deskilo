@@ -38,6 +38,8 @@ void main() {
     expect(GroupUnitProposals.initial(group.params, _format), {
       'purchaseUnit': 'kg',
       'purchaseFactor': '1/3',
+      'receiveUnit': '',
+      'receiveFactor': '',
       'saleUnit': 'l',
       'saleFactor': '12',
       'salePrice': '11.00',

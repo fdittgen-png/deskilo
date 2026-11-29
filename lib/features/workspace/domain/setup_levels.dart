@@ -191,7 +191,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.settlementFold,
         WorkspaceFeature.numberSequences,
         WorkspaceFeature.dunning,
-        WorkspaceFeature.memberPaymentTerms,
+        WorkspaceFeature.memberPaymentTerms, WorkspaceFeature.paymentTermProfiles,
         WorkspaceFeature.invoicePdfTemplate,
         WorkspaceFeature.invoiceAddressWindow,
         // #4164 — the people and businesses invoiced without an account.

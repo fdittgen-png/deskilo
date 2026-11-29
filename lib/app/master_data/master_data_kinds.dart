@@ -118,6 +118,12 @@ enum MasterDataKind {
     Icons.sell_outlined,
     [WorkspaceFeature.expenseCategories],
   ),
+  paymentTermProfiles(
+    MasterDataGroup.organisation,
+    Routes.moneyPaymentTermProfiles,
+    Icons.event_available_outlined,
+    [WorkspaceFeature.paymentTermProfiles],
+  ),
   bankAccounts(
     MasterDataGroup.organisation,
     Routes.moneyBankAccounts,
@@ -158,6 +164,7 @@ enum MasterDataKind {
     customers => l10n.billingCustomersTitle,
     bankAccounts => l10n.bankAccountsTitle,
     expenseCategories => l10n.expenseCategoriesTitle,
+    paymentTermProfiles => l10n.paymentTermProfilesTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -177,6 +184,7 @@ enum MasterDataKind {
     customers => l10n.masterDataCustomersDesc,
     bankAccounts => l10n.bankAccountsSubtitle,
     expenseCategories => l10n.masterDataExpenseCategoriesDesc,
+    paymentTermProfiles => l10n.masterDataPaymentTermProfilesDesc,
     sites => l10n.masterDataSitesDesc,
   };
 

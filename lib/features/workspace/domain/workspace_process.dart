@@ -137,6 +137,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.accessorySupplements,
       WorkspaceFeature.priceNegotiations,
       WorkspaceFeature.memberPaymentTerms,
+      WorkspaceFeature.paymentTermProfiles, // #4522
       WorkspaceFeature.carnets,
       // #4184
       WorkspaceFeature.counterReceipts,

@@ -172,6 +172,7 @@
         "organisation": true,
         "parking": false,
         "paymentReminders": false,
+        "paymentTermProfiles": false,
         "pdfExport": true,
         "personalInfo": true,
         "personalShell": false,

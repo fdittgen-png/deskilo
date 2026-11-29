@@ -24,6 +24,24 @@
 #define PIN_LCD_DC   2
 #define PIN_LCD_RST  4
 #define PIN_LCD_BL   32
+#elif CONFIG_DESKILO_BOARD_E32R28T
+// LCDWiki E32R28T: an ESP32-32E with a 2.8 in ILI9341 240x320, used landscape, on SPI2 shared with its XPT2046 touch -- the
+// E32R40T's bus and pins, with the backlight on IO21 (where the E32R40T has its drawer output) and no drawer output.
+#define BOARD_PROFILE "lcdwiki_e32r28t_v1"
+#define BOARD_PROFILE_CODE 2   // #4466: the profile in the readable pairing code
+#define BOARD_LCD_W 320   // landscape, after the controller's rotation
+#define BOARD_LCD_H 240
+#define BOARD_HAS_TOUCH 1
+#define PIN_LCD_MISO 12
+#define PIN_LCD_MOSI 13
+#define PIN_LCD_SCLK 14
+#define PIN_LCD_CS   15
+#define PIN_LCD_DC   2
+#define PIN_LCD_BL   21
+#define PIN_TOUCH_CS 33
+#define PIN_TOUCH_IRQ 36
+#define PIN_LCD_RST  -1   // the panel's reset is the board's EN
+#define PIN_DRAWER   -1   // no drawer output on this board
 #else
 #define BOARD_PROFILE "lcdwiki_e32r40t_v1"
 #define BOARD_PROFILE_CODE 0   // #4466: the profile in the readable pairing code

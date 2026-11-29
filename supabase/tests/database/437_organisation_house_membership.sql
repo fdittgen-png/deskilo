@@ -14,7 +14,7 @@
 -- back: asking a house, the business's code, a new invitation.
 -- Rolled back.
 begin;
-select plan(25);
+select plan(26);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -245,6 +245,9 @@ select is((select coalesce(string_agg(c.column_name, ', ' order by c.column_name
               and not ((public.house_member_return_columns()->'kept') ? c.column_name
                        or (public.house_member_return_columns()->'reset') ? c.column_name)),
   '', 'every column of members is named as kept or reset for a returning member');
+-- #4522: rejoin is first time -- a returning member starts on the business's default payment terms
+select ok((public.house_member_return_columns()->'reset') ? 'payment_term_profile_id',
+  'a returning member''s own payment-term profile is reset, as their clause texts are');
 
 select * from finish();
 rollback;
