@@ -640,6 +640,8 @@ const Map<String, Set<String>> _notExportedColumns = {
     'group_id', 'group_overrides', 'tag_mode', 'count_every_days',
     'sold_by_weight', 'weight_basis', 'min_age', 'label_template',
     'till_category', 'quick_key_colour', 'deposit_item_id', 'deposit_minor',
+    // #4520 — whether the item's till key shows its stock: a parameter like the till category above.
+    'till_shows_stock',
     // #4479 — the units an item keeps of its own against its group (purchase and sale unit, factors, sale price):
     // overrides of the group's values, read through item_effective_core like the parameters above and set again
     // from the group's sheet by a configuration transfer.

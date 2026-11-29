@@ -68442,7 +68442,7 @@ abstract class AppLocalizations {
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
 
-  /// #4520 on a till key: the quantity in stock with its unit [not a count: quantity]
+  /// #4520 on a till key: the quantity in stock with its unit
   ///
   /// In en, this message translates to:
   /// **'{quantity} in stock'**

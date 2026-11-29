@@ -37,7 +37,7 @@ class TillRoute extends ConsumerWidget {
     // the price of each item, gross: what the till falls back on when it sells offline (the server prices every online sale)
     final prices = {for (final s in ref.watch(servicesProvider).value ?? const <ServiceItem>[]) s.id: s.priceCents}; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
     // #4520 -- how many are in stock, for the items that show it; none while it is read or where it is not shown
-    final stock = workspaceId == null ? const <String, String>{} : ref.watch(tillStockProvider(workspaceId)).value ?? const <String, String>{};
+    final stock = workspaceId == null ? const <String, String>{} : ref.watch(tillStockProvider(workspaceId)).value ?? const <String, String>{}; // empty-ok: the stock is information only, a key without it still sells
     final keys = workspaceId == null
         ? const AsyncValue<List<TillKey>>.loading()
         : ref

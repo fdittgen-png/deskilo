@@ -6,6 +6,7 @@ import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
+import 'package:deskilo/features/money/data/supabase_counter_till.dart' show tillStockOf;
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/till_keys.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';

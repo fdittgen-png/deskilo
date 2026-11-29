@@ -55455,7 +55455,7 @@
   },
   "tillKeyInStock": "{quantity} in stock",
   "@tillKeyInStock": {
-    "description": "#4520 on a till key: the quantity in stock with its unit [not a count: quantity]",
+    "description": "#4520 on a till key: the quantity in stock with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"

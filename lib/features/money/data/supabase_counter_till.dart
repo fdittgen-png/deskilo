@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -127,3 +128,11 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
     return (state: '${out['state'] ?? outcome}', reconciliation: out['reconciliation'] as String?);
   }
 }
+
+/// The answer of `counter_till_stock_v1`: item id -> quantity, every digit as the server sent it.
+@visibleForTesting
+Map<String, String> tillStockOf(Object? json) => {
+  for (final row in json is List ? json : const <Object?>[])
+    if (row is Map && row['item_id'] is String)
+      row['item_id'] as String: '${row['quantity'] ?? 0}',
+};

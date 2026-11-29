@@ -7,10 +7,3 @@
 abstract interface class TillStockPort {
   Future<Map<String, String>> stockOnKeys(String workspaceId, {String? tillId});
 }
-
-/// The answer of `counter_till_stock_v1`: item id -> quantity, every digit as the server sent it.
-Map<String, String> tillStockOf(Object? json) => {
-  for (final row in json is List ? json : const <Object?>[])
-    if (row is Map && row['item_id'] is String)
-      row['item_id'] as String: '${row['quantity'] ?? 0}',
-};
