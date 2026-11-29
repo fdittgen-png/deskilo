@@ -100,6 +100,7 @@ signed-out on  /money/repartition-wizard -> /auth
 signed-out on  /money/sales -> /auth
 signed-out on  /money/settlement -> /auth
 signed-out on  /money/status -> /auth
+signed-out on  /money/supplier-contact-roles -> /auth
 signed-out on  /money/suppliers -> /auth
 signed-out on  /money/suppliers/:id -> /auth
 signed-out on  /nfc-config -> /auth
@@ -287,6 +288,7 @@ signed-out off /money/repartition-wizard -> /auth
 signed-out off /money/sales -> /auth
 signed-out off /money/settlement -> /auth
 signed-out off /money/status -> /auth
+signed-out off /money/supplier-contact-roles -> /auth
 signed-out off /money/suppliers -> /auth
 signed-out off /money/suppliers/:id -> /auth
 signed-out off /nfc-config -> /auth
@@ -474,6 +476,7 @@ no-space on  /money/repartition-wizard -> /me
 no-space on  /money/sales -> /me
 no-space on  /money/settlement -> /me
 no-space on  /money/status -> /me
+no-space on  /money/supplier-contact-roles -> /me
 no-space on  /money/suppliers -> /me
 no-space on  /money/suppliers/:id -> /me
 no-space on  /nfc-config -> /me
@@ -661,6 +664,7 @@ no-space off /money/repartition-wizard -> /me
 no-space off /money/sales -> /me
 no-space off /money/settlement -> /me
 no-space off /money/status -> /me
+no-space off /money/supplier-contact-roles -> /me
 no-space off /money/suppliers -> /me
 no-space off /money/suppliers/:id -> /me
 no-space off /nfc-config -> /me
@@ -848,6 +852,7 @@ member on  /money/repartition-wizard -> /calendar
 member on  /money/sales -> /calendar
 member on  /money/settlement -> (open)
 member on  /money/status -> /calendar
+member on  /money/supplier-contact-roles -> /calendar
 member on  /money/suppliers -> /calendar
 member on  /money/suppliers/:id -> /calendar
 member on  /nfc-config -> /calendar
@@ -1035,6 +1040,7 @@ member off /money/repartition-wizard -> /messages
 member off /money/sales -> /messages
 member off /money/settlement -> /messages
 member off /money/status -> /messages
+member off /money/supplier-contact-roles -> /messages
 member off /money/suppliers -> /messages
 member off /money/suppliers/:id -> /messages
 member off /nfc-config -> /messages
@@ -1222,6 +1228,7 @@ admin on  /money/repartition-wizard -> /calendar
 admin on  /money/sales -> /invoices
 admin on  /money/settlement -> (open)
 admin on  /money/status -> /money
+admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)
 admin on  /money/suppliers/:id -> (open)
 admin on  /nfc-config -> (open)
@@ -1410,6 +1417,7 @@ admin off /money/repartition-wizard -> /messages
 admin off /money/sales -> /messages
 admin off /money/settlement -> /messages
 admin off /money/status -> /messages
+admin off /money/supplier-contact-roles -> /messages
 admin off /money/suppliers -> /messages
 admin off /money/suppliers/:id -> /messages
 admin off /nfc-config -> /messages
@@ -1597,6 +1605,7 @@ owner on  /money/repartition-wizard -> /money
 owner on  /money/sales -> /invoices
 owner on  /money/settlement -> (open)
 owner on  /money/status -> /money
+owner on  /money/supplier-contact-roles -> (open)
 owner on  /money/suppliers -> (open)
 owner on  /money/suppliers/:id -> (open)
 owner on  /nfc-config -> (open)
@@ -1785,6 +1794,7 @@ owner off /money/repartition-wizard -> /messages
 owner off /money/sales -> /messages
 owner off /money/settlement -> /messages
 owner off /money/status -> /messages
+owner off /money/supplier-contact-roles -> /messages
 owner off /money/suppliers -> /messages
 owner off /money/suppliers/:id -> /messages
 owner off /nfc-config -> /messages

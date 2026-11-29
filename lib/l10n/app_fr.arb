@@ -3103,6 +3103,23 @@
   "blockedPeopleEmpty": "Vous n'avez bloqué personne.",
   "blockedPeopleHint": "Une personne bloquée ne peut ni vous voir ni vous écrire, et vous ne pouvez ni la voir ni la joindre.",
   "blockedPeopleTitle": "Personnes bloquées",
+  "boardCashierAsks": "Demande un caissier",
+  "boardCashierAuthorized": "Le terminal vend en votre nom jusqu'à {time}.",
+  "boardCashierEnd": "Terminer",
+  "boardCashierEnded": "Le terminal ne vend plus sous ce nom.",
+  "boardCashierMine": "Vous vendez dessus jusqu'à {time}",
+  "boardCashierNone": "Aucun terminal de caisse n'est relié à cette entreprise.",
+  "boardCashierRefusedNoRequest": "Ce terminal ne demande pas de caissier en ce moment. Attendez qu'il indique qu'il en attend un.",
+  "boardCashierRefusedNotAllowed": "Vous ne pouvez pas vendre dans cette entreprise.",
+  "boardCashierRefusedNotConfigured": "Les terminaux de caisse ne peuvent pas encore être autorisés sur cette installation.",
+  "boardCashierRefusedNotPaired": "Ce terminal n'est pas relié.",
+  "boardCashierRefusedSignIn": "Reconnectez-vous, puis réessayez.",
+  "boardCashierRefusedUncertain": "Pas de réponse de Deskilo. Regardez le terminal, puis réessayez.",
+  "boardCashierRenewHint": "Un terminal vend à votre nom jusqu'à l'heure indiquée, jamais au-delà de votre propre connexion. Quand cela se termine, le terminal garde son panier et demande de nouveau un caissier.",
+  "boardCashierSellAsMe": "Vendre sur ce terminal en mon nom",
+  "boardCashierSoldBy": "{name} vend dessus jusqu'à {time}",
+  "boardCashierSoldByUnnamed": "Un caissier vend dessus jusqu'à {time}",
+  "boardCashierTitle": "Terminaux de caisse",
   "bookAccountCode": "Numéro de compte",
   "bookAccountName": "Intitulé du compte",
   "bookAccountPosting": "Reçoit des écritures",
@@ -8192,6 +8209,14 @@
   },
   "featureSubscriptionInvoicesDesc": "La cotisation est facturée avant le mois qu'elle paie, à une date que vous choisissez. Désactivé : la cotisation reste sur la facture du mois.",
   "featureSubscriptionInvoicesTitle": "Factures d'abonnement",
+  "featureSupplierContactsDesc": "Chaque fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré ; le fournisseur porte aussi les conditions convenues une fois (la devise de ses commandes, les jours d’échéance de ses factures, les jours de livraison de ses commandes). Une nouvelle commande en part.",
+  "@featureSupplierContactsDesc": {
+    "description": "#4518 supplier contacts: featureSupplierContactsDesc"
+  },
+  "featureSupplierContactsTitle": "Contacts des fournisseurs",
+  "@featureSupplierContactsTitle": {
+    "description": "#4518 supplier contacts: featureSupplierContactsTitle"
+  },
   "featureSupplyClassificationDesc": "Chaque service du catalogue indique s'il est rattaché aux locaux (par défaut : imposé là où se trouve l'immeuble, pour tout client) ou s'il s'agit d'une prestation générale, comme le traitement du courrier ou la domiciliation, qu'une entreprise d'un autre État de l'UE autoliquide. Désactivé : le choix disparaît, sauf dans une activité qui ne réserve aucun espace, dont les nouveaux services commencent comme prestations générales.",
   "featureSupplyClassificationTitle": "Lieu de prestation par service",
   "featureSupplyExpensesDesc": "Une dépense peut être une fourniture pour l'espace (capsules, sacs d'aspirateur…) : validée, elle réapprovisionne ou crée un service consommable avec un prix unitaire ; les consommations décomptent le stock.",
@@ -13123,6 +13148,10 @@
   "masterDataSearchHint": "Saisissez un nom ou un code, ou choisissez dans la liste",
   "masterDataServicesDesc": "Les services que vous vendez",
   "masterDataSitesDesc": "Vos adresses et les niveaux de chacune",
+  "masterDataSupplierContactRolesDesc": "Les rôles des contacts d’un fournisseur : commandes, factures, livraison, comptabilité, les vôtres.",
+  "@masterDataSupplierContactRolesDesc": {
+    "description": "#4518 supplier contacts: masterDataSupplierContactRolesDesc"
+  },
   "masterDataSuppliersDesc": "Ceux à qui vous achetez",
   "masterDataTills": "Caisses",
   "masterDataTillsDesc": "Les caisses du comptoir et la disposition de leurs touches",
@@ -16128,6 +16157,21 @@
   "purchaseOrderMailSenderName": "Nom de l’expéditeur",
   "purchaseOrderMailSettings": "Envoi par e-mail",
   "purchaseOrderMailText": "Bonjour,\n\nVeuillez trouver ci-joint notre bon de commande {reference}.\n\nCordialement,\n{space}",
+  "purchaseOrderMailTextTo": "Bonjour {contact},\n\nVeuillez trouver ci-joint notre bon de commande {reference}.\n\nCordialement,\n{space}",
+  "@purchaseOrderMailTextTo": {
+    "description": "#4518 purchase order e-mail to the preferred contact",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "space": {
+        "type": "String"
+      },
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderMarkSent": "Marquer comme envoyée",
   "purchaseOrderNeedsDescription": "Indiquez ce qui est commandé ou choisissez un article",
   "purchaseOrderNeedsPrice": "Un prix unitaire, 0 ou plus",
@@ -16144,6 +16188,15 @@
   "purchaseOrderReceiveTitle": "Réception de {reference}",
   "purchaseOrderReceiveTooMany": "Plus que ce qui reste à recevoir de cette ligne",
   "purchaseOrderReceivedOn": "Arrivé le",
+  "purchaseOrderRecipientFromContact": "Contact d’achat préféré : {name}",
+  "@purchaseOrderRecipientFromContact": {
+    "description": "#4518 supplier contacts: purchaseOrderRecipientFromContact",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderRefused": "La commande n’a pas été modifiée. Vérifiez les saisies et réessayez.",
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",
@@ -17275,6 +17328,10 @@
   "refusalStockVariant": "Cet article a des variantes : indiquez laquelle (couleur, taille) déplacer, vendre ou compter. Rien n’a été modifié.",
   "@refusalStockVariant": {
     "description": "#4169 (0837) DKG12: an item with variants moved, sold or counted without naming one."
+  },
+  "refusalSupplierContact": "Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.",
+  "@refusalSupplierContact": {
+    "description": "#4518 supplier contacts: refusalSupplierContact"
   },
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
@@ -21402,6 +21459,56 @@
       }
     }
   },
+  "standaloneInvoiceLineConversionFactor": "Combien de {base}",
+  "@standaloneInvoiceLineConversionFactor": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionFactor",
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionFailed": "La conversion n’a pas été enregistrée. La ligne garde son unité.",
+  "@standaloneInvoiceLineConversionFailed": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionFailed"
+  },
+  "standaloneInvoiceLineConversionHint": "L’article est compté en {base} : dites combien de {base} contient un {unit}, et la ligne pourra être vendue en {unit}.",
+  "@standaloneInvoiceLineConversionHint": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionHint",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionInvalid": "Saisissez un nombre supérieur à 0, avec trois décimales au plus.",
+  "@standaloneInvoiceLineConversionInvalid": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionInvalid"
+  },
+  "standaloneInvoiceLineConversionOne": "1 {unit} =",
+  "@standaloneInvoiceLineConversionOne": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionOne",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneInvoiceLineConversionTitle": "{unit} en {base}",
+  "@standaloneInvoiceLineConversionTitle": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineConversionTitle",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneInvoiceLineDescription": "Description",
   "@standaloneInvoiceLineDescription": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineDescription"
@@ -21413,6 +21520,10 @@
   "standaloneInvoiceLineGross": "Le prix est TTC",
   "@standaloneInvoiceLineGross": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineGross"
+  },
+  "standaloneInvoiceLineNewUnit": "Nouvelle unité…",
+  "@standaloneInvoiceLineNewUnit": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineNewUnit"
   },
   "standaloneInvoiceLineNoGoods": "Rien du stock (une prestation)",
   "@standaloneInvoiceLineNoGoods": {
@@ -21453,6 +21564,15 @@
   "standaloneInvoiceLineUnit": "Unité",
   "@standaloneInvoiceLineUnit": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLineUnit"
+  },
+  "standaloneInvoiceLineUnitDefine": "{unit} (définir une conversion)",
+  "@standaloneInvoiceLineUnitDefine": {
+    "description": "#4516 the unit of a goods line: standaloneInvoiceLineUnitDefine",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "standaloneInvoiceLines": "Lignes",
   "@standaloneInvoiceLines": {
@@ -23077,6 +23197,139 @@
   "subprocessStructureDesc": "Gérer les sites et la disponibilité des objets du plan.",
   "subprocessTax": "Gestion de la TVA",
   "subprocessTaxDesc": "Gérer les groupes, taux et déclarations de TVA.",
+  "supplierContactAdd": "Nouveau contact",
+  "@supplierContactAdd": {
+    "description": "#4518 supplier contacts: supplierContactAdd"
+  },
+  "supplierContactEditTitle": "Modifier le contact",
+  "@supplierContactEditTitle": {
+    "description": "#4518 supplier contacts: supplierContactEditTitle"
+  },
+  "supplierContactEmail": "E-mail",
+  "@supplierContactEmail": {
+    "description": "#4518 supplier contacts: supplierContactEmail"
+  },
+  "supplierContactEmailInvalid": "Saisissez une adresse e-mail, ou laissez le champ vide.",
+  "@supplierContactEmailInvalid": {
+    "description": "#4518 supplier contacts: supplierContactEmailInvalid"
+  },
+  "supplierContactFromText": "Faire un contact de l’ancien texte de contact",
+  "@supplierContactFromText": {
+    "description": "#4518 supplier contacts: supplierContactFromText"
+  },
+  "supplierContactName": "Nom",
+  "@supplierContactName": {
+    "description": "#4518 supplier contacts: supplierContactName"
+  },
+  "supplierContactNameRequired": "Donnez un nom au contact.",
+  "@supplierContactNameRequired": {
+    "description": "#4518 supplier contacts: supplierContactNameRequired"
+  },
+  "supplierContactNote": "Note",
+  "@supplierContactNote": {
+    "description": "#4518 supplier contacts: supplierContactNote"
+  },
+  "supplierContactPreferred": "Contact d’achat préféré",
+  "@supplierContactPreferred": {
+    "description": "#4518 supplier contacts: supplierContactPreferred"
+  },
+  "supplierContactPreferredMark": "Préféré pour les commandes",
+  "@supplierContactPreferredMark": {
+    "description": "#4518 supplier contacts: supplierContactPreferredMark"
+  },
+  "supplierContactPreferredNeedsEmail": "Le contact d’achat préféré a une adresse e-mail.",
+  "@supplierContactPreferredNeedsEmail": {
+    "description": "#4518 supplier contacts: supplierContactPreferredNeedsEmail"
+  },
+  "supplierContactRestore": "Rétablir",
+  "@supplierContactRestore": {
+    "description": "#4518 supplier contacts: supplierContactRestore"
+  },
+  "supplierContactRetire": "Retirer",
+  "@supplierContactRetire": {
+    "description": "#4518 supplier contacts: supplierContactRetire"
+  },
+  "supplierContactRetiredMark": "Retiré",
+  "@supplierContactRetiredMark": {
+    "description": "#4518 supplier contacts: supplierContactRetiredMark"
+  },
+  "supplierContactRole": "Rôle",
+  "@supplierContactRole": {
+    "description": "#4518 supplier contacts: supplierContactRole"
+  },
+  "supplierContactRoleAdd": "Nouveau rôle",
+  "@supplierContactRoleAdd": {
+    "description": "#4518 supplier contacts: supplierContactRoleAdd"
+  },
+  "supplierContactRoleDelivery": "Livraison",
+  "@supplierContactRoleDelivery": {
+    "description": "#4518 supplier contacts: supplierContactRoleDelivery"
+  },
+  "supplierContactRoleEditTitle": "Modifier le rôle",
+  "@supplierContactRoleEditTitle": {
+    "description": "#4518 supplier contacts: supplierContactRoleEditTitle"
+  },
+  "supplierContactRoleInvoices": "Factures et paiements",
+  "@supplierContactRoleInvoices": {
+    "description": "#4518 supplier contacts: supplierContactRoleInvoices"
+  },
+  "supplierContactRoleName": "Nom",
+  "@supplierContactRoleName": {
+    "description": "#4518 supplier contacts: supplierContactRoleName"
+  },
+  "supplierContactRoleNameRequired": "Donnez un nom au rôle.",
+  "@supplierContactRoleNameRequired": {
+    "description": "#4518 supplier contacts: supplierContactRoleNameRequired"
+  },
+  "supplierContactRoleNameTaken": "Un autre rôle actif porte déjà ce nom.",
+  "@supplierContactRoleNameTaken": {
+    "description": "#4518 supplier contacts: supplierContactRoleNameTaken"
+  },
+  "supplierContactRoleNewTitle": "Nouveau rôle de contact",
+  "@supplierContactRoleNewTitle": {
+    "description": "#4518 supplier contacts: supplierContactRoleNewTitle"
+  },
+  "supplierContactRoleOrders": "Commandes",
+  "@supplierContactRoleOrders": {
+    "description": "#4518 supplier contacts: supplierContactRoleOrders"
+  },
+  "supplierContactRoleOther": "Autre",
+  "@supplierContactRoleOther": {
+    "description": "#4518 supplier contacts: supplierContactRoleOther"
+  },
+  "supplierContactRoleRetiredSection": "Rôles retirés",
+  "@supplierContactRoleRetiredSection": {
+    "description": "#4518 supplier contacts: supplierContactRoleRetiredSection"
+  },
+  "supplierContactRolesEmpty": "Aucun rôle pour l’instant.",
+  "@supplierContactRolesEmpty": {
+    "description": "#4518 supplier contacts: supplierContactRolesEmpty"
+  },
+  "supplierContactRolesSubtitle": "Les rôles qu’une entreprise donne aux contacts de ses fournisseurs",
+  "@supplierContactRolesSubtitle": {
+    "description": "#4518 supplier contacts: supplierContactRolesSubtitle"
+  },
+  "supplierContactRolesTitle": "Rôles des contacts",
+  "@supplierContactRolesTitle": {
+    "description": "#4518 supplier contacts: supplierContactRolesTitle"
+  },
+  "supplierContactSaveFailed": "Le contact n’a pas été enregistré. Réessayez.",
+  "@supplierContactSaveFailed": {
+    "description": "#4518 supplier contacts: supplierContactSaveFailed"
+  },
+  "supplierContactsNone": "Aucun contact pour l’instant.",
+  "@supplierContactsNone": {
+    "description": "#4518 supplier contacts: supplierContactsNone"
+  },
+  "supplierContactsTitle": "Contacts de {supplier}",
+  "@supplierContactsTitle": {
+    "description": "#4518 supplier contacts: supplierContactsTitle",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
   "supplierFieldEdited": "Modifié par vous",
   "@supplierFieldEdited": {
     "description": "#2863 supplier lookup"
@@ -23244,6 +23497,30 @@
   "supplierNameMissing": "Un fournisseur a besoin d’un nom.",
   "supplierSaving": "Enregistrement du fournisseur…",
   "supplierSimilarName": "Un fournisseur porte déjà ce nom : {supplier}. Vérifiez qu’il ne s’agit pas de la même société ; vous pouvez tout de même enregistrer.",
+  "supplierTermsCurrency": "Devise de ses commandes",
+  "@supplierTermsCurrency": {
+    "description": "#4518 supplier contacts: supplierTermsCurrency"
+  },
+  "supplierTermsInvalid": "Saisissez un code de devise de trois lettres et des jours entre 0 et 365.",
+  "@supplierTermsInvalid": {
+    "description": "#4518 supplier contacts: supplierTermsInvalid"
+  },
+  "supplierTermsLeadDays": "Jours de livraison attendus d’une commande après son envoi",
+  "@supplierTermsLeadDays": {
+    "description": "#4518 supplier contacts: supplierTermsLeadDays"
+  },
+  "supplierTermsNone": "aucune",
+  "@supplierTermsNone": {
+    "description": "#4518 supplier contacts: supplierTermsNone"
+  },
+  "supplierTermsPaymentDays": "Jours d’échéance d’une facture après sa date",
+  "@supplierTermsPaymentDays": {
+    "description": "#4518 supplier contacts: supplierTermsPaymentDays"
+  },
+  "supplierTermsTitle": "Conditions convenues avec ce fournisseur",
+  "@supplierTermsTitle": {
+    "description": "#4518 supplier contacts: supplierTermsTitle"
+  },
   "suppliersAdd": "Ajouter un fournisseur",
   "@suppliersAdd": {
     "description": "#2567 suppliers"
@@ -23313,6 +23590,10 @@
   "suppliersBankValid": "valide",
   "@suppliersBankValid": {
     "description": "#2567 suppliers"
+  },
+  "suppliersContacts": "Contacts",
+  "@suppliersContacts": {
+    "description": "#4518 supplier contacts: suppliersContacts"
   },
   "suppliersEdit": "Modifier le fournisseur",
   "@suppliersEdit": {

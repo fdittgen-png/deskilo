@@ -629,6 +629,28 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
 
+<!-- anchor: user.money.supplier.contacts -->
+### Lieferantenkontakte und Bedingungen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter Einkaufskontakt. Außerdem trägt er, was einmal vereinbart wurde: die Währung seiner Bestellungen, die Tage bis zur Fälligkeit seiner Rechnungen und die Tage bis zur Lieferung seiner Bestellungen.
+
+**Schritte**
+
+1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**.
+2. Tippen Sie auf **Neuer Kontakt**, geben Sie **Name**, **Rolle**, **E-Mail** und **Telefon** an und schalten Sie **Bevorzugter Einkaufskontakt** für die Person ein, an die eine neue Bestellung geht. Ein anderer bisher bevorzugter Kontakt ist es dann nicht mehr.
+3. Geben Sie unter **Mit diesem Lieferanten vereinbarte Bedingungen** die **Währung seiner Bestellungen**, die **Tage bis zur Fälligkeit einer Rechnung nach ihrem Datum** und die **Tage, nach denen eine Bestellung nach dem Versand ihre Ware erwartet** an und speichern Sie.
+4. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kontaktrollen**, um Rollen hinzuzufügen, umzubenennen, zu ordnen oder stillzulegen.
+
+**Gut zu wissen**
+
+- Der bevorzugte Einkaufskontakt hat eine E-Mail-Adresse. Eine neue Bestellung an den Lieferanten beginnt mit dieser Adresse als Empfänger und mit der Lieferzeit als erwartetem Tag; was Sie darüber tippen, bleibt.
+- Ein stillgelegter Kontakt ist nicht mehr bevorzugt und kann wieder aktiviert werden. Ein Kontakt wird nie gelöscht.
+- Der alte Kontakttext eines Lieferanten kann mit **Aus dem alten Kontakttext einen Kontakt machen** sein erster Kontakt werden.
+- Die Rollen sind Bestellungen, Rechnungen und Zahlungen, Lieferung, Buchhaltung und Sonstiges, bis Sie eine eigene Liste führen.
+- Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.
+
 <!-- anchor: user.money.suppliers.balance -->
 ### Lieferantensalden
 
@@ -681,6 +703,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
+- Eine Zeile aus dem Bestand steht in der eigenen Einheit des Artikels, bis Sie sie ändern: Die Auswahl **Einheit** führt zuerst die Einheiten auf, in die der Artikel schon umrechnet, dann jede andere Einheit des Unternehmens. Wählen Sie eine davon, wird gefragt, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück); nach dem Speichern nimmt die Zeile die Einheit zu ihrem umgerechneten Preis, und der Bestand bewegt sich in der Einheit des Artikels. **Neue Einheit…** öffnet den Einheiteneditor und führt zum Entwurf zurück.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Rechnungen ohne Monat bezahlen](help:user.money.finances.standalone)
 

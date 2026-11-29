@@ -159,6 +159,7 @@ de stockPlaceName
 de stockScanSettingsTitle
 de stockTagsOpen
 de stockTagsTitle
+de supplierContactName
 de supplierLookupProviderVies
 de suppliersBankIban
 de suppliersBankRevision
@@ -469,8 +470,11 @@ fr stockReorderPointSite
 fr stockScanSettingsTitle
 fr stockTrackFindLots
 fr stockUnitKindCarton
+fr supplierContactEmail
+fr supplierContactNote
 fr supplierLookupProviderVies
 fr suppliersBankIban
+fr suppliersContacts
 fr suppliersFieldContact
 fr tabPlan
 fr taskExportProtectedMessenger
@@ -584,6 +588,7 @@ it setupLevelNamePaymentsOnline
 it setupPresetNameStandard
 it spaceHostedOn
 it stockScanSettingsTitle
+it supplierContactEmail
 it supplierLookupProviderVies
 it suppliersBankIban
 it taskOutputStoryboard
