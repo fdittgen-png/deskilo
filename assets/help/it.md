@@ -2926,6 +2926,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
 ### Saldi dei fornitori
 
@@ -3114,7 +3115,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro.
+- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere.
 
 **Da sapere**
 
@@ -3138,6 +3139,27 @@ Apra **Magazzino → Gruppi di articoli** (serve la funzione *Gruppi di articoli
 - **Cronologia.** Il foglio del gruppo elenca ogni modifica con quanti articoli ha raggiunto; la riga di origine di un articolo dice da quando.
 - Un sottogruppo non può avere sottogruppi; i tag per pezzo richiedono il tracciamento per pezzo; un gruppo ancora usato da articoli non si elimina (li sposti prima). Ciò che è già registrato — fatture, ricezioni, movimenti — non cambia mai.
 - Modificare i gruppi richiede il diritto di gestire il magazzino; leggerli, quello di vederlo.
+
+### Etichette da scaffale e cartellini prezzo
+
+**Destinatari:** Amministratore · Proprietario
+
+Desidera che gli scaffali mostrino nome, prezzo e codice a barre di ogni articolo, stampati da ciò che DesKilo sa già.
+
+Serve la funzione *Etichette da scaffale e cartellini prezzo* sotto la gestione del magazzino. Un gruppo di articoli, o un articolo che mantiene il proprio, indica un **formato di etichetta** scelto da un elenco:
+
+- **Etichette da scaffale, A4, 2 × 7** ed **Etichette da scaffale, A4, 3 × 8**: un foglio di etichette, creato come PDF e inviato alla stampa o alla condivisione del sistema.
+- **Cartellino prezzo, rotolo da 58 mm** e **Cartellino prezzo, rotolo da 80 mm**: cartellini stampati uno dopo l'altro sulla stampante di cassa di questo dispositivo.
+
+Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Modifica il gruppo** (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
+
+Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. Selezioni gli articoli (o **Tutti quelli mostrati**), imposti le copie di ciascuno (una per impostazione predefinita) e controlli il **Formato di questa stampa**: parte dal formato che ha la maggior parte degli articoli selezionati. **Anteprima** mostra le etichette come verranno stampate — le pagine A4 nella griglia del formato, o i cartellini alla larghezza del rotolo — e **Stampare** le stampa.
+
+- **Cosa riporta un'etichetta.** Il nome dell'articolo; il suo prezzo come lo vende la cassa, nella valuta dell'azienda; quando si vende in un'unità diversa dalla sua unità di magazzino (una bottiglia da 0,75 l), il prezzo per unità di magazzino (per l, kg o pezzo); e il suo codice a barre: il suo GTIN come EAN-13, altrimenti il suo codice come Code 128.
+- **Si propone solo ciò che questo dispositivo può stampare.** Senza una stampante di cassa impostata su questo dispositivo i cartellini prezzo non sono proposti; su una stampante da 58 mm solo quello da 58 mm.
+- **Articoli di un altro formato.** Gli articoli il cui formato proprio è diverso si stampano in quello scelto per questa stampa, e la finestra indica quanti sono.
+- **Formato da scegliere di nuovo.** Un formato di etichetta inserito come testo libero prima che i formati fossero un elenco mantiene il suo formato quando il testo ne indica uno; qualsiasi altro viene cancellato, e il gruppo o l'articolo mostra *Formato da scegliere di nuovo* con il testo che conteneva, finché non si sceglie un formato.
+- Stampare etichette richiede il diritto di vedere il magazzino. Con la funzione disattivata non si propone alcun formato e non si stampa nulla; un formato già impostato viene conservato.
 
 ### Lavorare con uno scanner
 
@@ -3183,6 +3205,8 @@ Dove il suo paese non consente ancora la cassa, questa indica l'operazione manca
 Un articolo tracciato indica da dove è stato preso. Quando vende un articolo gestito a lotti senza scegliere un lotto, la vendita lo preleva dai lotti in giacenza, prima quello che scade per primo e mai uno scaduto; sotto la riga venduta la cassa mostra il codice di ogni lotto come è stato ricevuto, con la quantità prelevata, per esempio **Lotto SUP-A × 2 · Lotto SUP-B × 1**, e ogni pezzo con la sua etichetta. Se l'azienda usa un lettore, scansioni l'etichetta di un pezzo per aggiungerlo: la vendita preleva esattamente i pezzi scansionati, e lo stesso pezzo due volte viene rifiutato. Questi identificativi di tracciabilità sono fissati con lo scontrino: modificare in seguito un lotto o un'etichetta non altera mai uno scontrino già emesso. Nel magazzino, la tracciabilità di un lotto o di un pezzo indica lo scontrino che lo ha venduto.
 
 Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti disponibili sono elencati con la data e quanto resta, il primo a scadere per primo. Un lotto scaduto è mostrato e non può essere scelto. **Il primo a scadere (scelto dal magazzino)** restituisce la scelta al magazzino. Un articolo non tracciato per lotto dice che non ha un lotto da scegliere.
+
+**Giacenza sui tasti.** Un articolo con l'impostazione di cassa **Mostrare la giacenza alla cassa** attiva, sul suo gruppo di articoli o sull'articolo stesso, mostra sul tasto quanti ce ne sono in giacenza, nella sua unità di magazzino (**12 in giacenza**). Il numero conta i luoghi dell'attività che tengono giacenza, né le perdite né la merce in viaggio, e viene riletto dopo ogni vendita. È solo un'informazione: la cassa vende comunque un articolo a 0. È una funzione da richiedere: attivare prima **Giacenza sui tasti di cassa** nella schermata **Funzionalità**.
 
 ### Stampare lo scontrino e aprire il cassetto
 

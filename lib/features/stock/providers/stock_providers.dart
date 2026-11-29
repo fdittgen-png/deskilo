@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:async' show FutureRecord2, ParallelWaitError;
 import 'dart:async' as async show AsyncError;
+import 'dart:async' show FutureRecord2, ParallelWaitError;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/settings/active_settings.dart';
 import '../../../core/settings/setting_defaults.g.dart';
+import '../../money/providers/money_providers.dart';
 import '../../money/providers/purchase_order_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/port_stock_labels.dart';
 import '../application/stock_walk.dart';
 import '../data/supabase_item_groups.dart';
 import '../data/supabase_stock_code_resolver.dart';
@@ -16,6 +18,7 @@ import '../data/supabase_stock_config_commands.dart';
 import '../data/supabase_stock_cycle_counts.dart';
 import '../data/supabase_stock_expiry.dart';
 import '../data/supabase_stock_handling_units.dart';
+import '../data/supabase_stock_labels.dart';
 import '../data/supabase_stock_operations.dart';
 import '../data/supabase_stock_queries.dart';
 import '../data/supabase_stock_receiving_commands.dart';
@@ -27,8 +30,10 @@ import '../data/supabase_stock_trace.dart';
 import '../data/supabase_stock_trace_chain.dart';
 import '../data/supabase_stock_track_find.dart';
 import '../data/supabase_stock_where_is.dart';
+import '../data/supabase_supplier_terms_reader.dart';
 import '../domain/handling_units.dart';
 import '../domain/item_groups.dart';
+import '../domain/item_labels.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -46,6 +51,7 @@ import '../domain/stock_tags.dart';
 import '../domain/stock_trace.dart';
 import '../domain/stock_trace_chain.dart';
 import '../domain/stock_track_find.dart';
+import '../domain/stock_variants.dart' show SupplierTermsReader;
 import '../domain/stock_where_is.dart';
 import '../presentation/stock_expiry_printer.dart';
 
@@ -132,6 +138,12 @@ final stockConfigCommandsProvider = Provider<StockConfigCommands>(
   (ref) => SupabaseStockConfigCommands(ref.watch(selectedWorkspaceClientProvider)),
 );
 
+/// #4521 -- the reader of what a supplier's article says for a purchase: the one door an order line reads the terms through. The Demo and
+/// the tests replace it.
+final supplierTermsReaderProvider = Provider<SupplierTermsReader>(
+  (ref) => SupabaseSupplierTermsReader(ref.watch(selectedWorkspaceClientProvider)),
+);
+
 /// #4293 -- the product and place registry of the selected business. The Demo and the tests
 /// replace it.
 final stockRegistryProvider = Provider<StockRegistry>(
@@ -182,6 +194,17 @@ final itemGroupsProvider = Provider<ItemGroups>(
 /// The item groups when the business has them on, else null: what an item's editor reads to mark an own value.
 ItemGroups? itemGroupsIfOn(WidgetRef ref) =>
     ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups) ? ref.read(itemGroupsProvider) : null;
+
+/// #4523 -- what the labels of the items print (the Demo answers from its own items).
+final stockLabelsProvider = Provider<StockLabels>((ref) => SupabaseStockLabels(ref.watch(selectedWorkspaceClientProvider)));
+
+/// #4523 -- the same read composed from the item groups, the stock settings and the catalogue: what an installation
+/// that answers from memory (the Demo) reads its labels through.
+final portStockLabelsProvider = Provider<StockLabels>(
+  (ref) => PortStockLabels(ref.watch(itemGroupsProvider), ref.watch(stockConfigCommandsProvider), (_) async => {
+    for (final s in await ref.read(allServicesProvider.future)) s.id: (name: s.name, priceCents: s.priceCents),
+  }),
+);
 
 /// #4361 -- the groups of [workspaceId], for the screens.
 final itemGroupListProvider = FutureProvider.autoDispose.family<List<ItemGroup>, String>(

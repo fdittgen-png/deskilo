@@ -1,0 +1,19 @@
+{
+  "stockMappingUnitFromGroup": "Dal gruppo dell'articolo: {unit}",
+  "@stockMappingUnitFromGroup": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingUnitFollowsHelp": "Questo articolo segue il gruppo del suo articolo: se il gruppo cambia unità di acquisto, l'articolo cambia con esso.",
+  "@stockMappingUnitFollowsHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)"
+  },
+  "stockMappingUnitOwnHelp": "Questo articolo ha un'unità propria. Scelga «Dal gruppo dell'articolo» per seguire di nuovo il gruppo.",
+  "@stockMappingUnitOwnHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
+  }
+}

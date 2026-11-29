@@ -1683,6 +1683,14 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Supplier contacts",
     "Each supplier has contacts, each with a role, and one of them is its preferred purchasing contact; the supplier also carries the terms agreed once (the currency of its orders, the days its bills are due, the days its orders take). A new order starts from them."
+   ],
+   "stockLabels": [
+    "Shelf labels and price tags",
+    "Print shelf labels on an A4 sheet and price tags on the till's printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept."
+   ],
+   "counterStockOnKeys": [
+    "Stock on the till keys",
+    "The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group's. The till still sells at zero: the quantity is information."
    ]
   },
   "process": {
@@ -3785,6 +3793,14 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contacts des fournisseurs",
     "Chaque fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré ; le fournisseur porte aussi les conditions convenues une fois (la devise de ses commandes, les jours d’échéance de ses factures, les jours de livraison de ses commandes). Une nouvelle commande en part."
+   ],
+   "stockLabels": [
+    "Étiquettes de rayon et étiquettes de prix",
+    "Imprimer depuis les articles des étiquettes de rayon sur une feuille A4 et des étiquettes de prix sur l'imprimante de la caisse, dans le format d'étiquette que nomme l'article ou son groupe. Désactivé : aucun format n'est choisi et rien n'est imprimé ; un format déjà défini est conservé."
+   ],
+   "counterStockOnKeys": [
+    "Stock sur les touches de caisse",
+    "La touche de caisse d'un article qui montre son stock dit combien il y en a en stock, sur les emplacements qui tiennent du stock. Un article le montre par son propre réglage ou celui de son groupe. La caisse vend toujours à zéro : la quantité est une information."
    ]
   },
   "process": {
@@ -5887,6 +5903,14 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Lieferantenkontakte",
     "Jeder Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter Einkaufskontakt; der Lieferant trägt außerdem die einmal vereinbarten Bedingungen (die Währung seiner Bestellungen, die Tage bis zur Fälligkeit seiner Rechnungen, die Tage bis zur Lieferung seiner Bestellungen). Eine neue Bestellung geht von ihnen aus."
+   ],
+   "stockLabels": [
+    "Regaletiketten und Preisschilder",
+    "Aus den Artikeln Regaletiketten auf einem A4-Bogen und Preisschilder auf dem Drucker der Kasse drucken, im Etikettenformat, das der Artikel oder seine Gruppe nennt. Aus: Es wird kein Format gewählt und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten."
+   ],
+   "counterStockOnKeys": [
+    "Bestand auf den Kassentasten",
+    "Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information."
    ]
   },
   "process": {
@@ -7989,6 +8013,14 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contactos de proveedores",
     "Cada proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido; el proveedor lleva además las condiciones acordadas una vez (la moneda de sus pedidos, los días de vencimiento de sus facturas, los días de entrega de sus pedidos). Un pedido nuevo parte de ellas."
+   ],
+   "stockLabels": [
+    "Etiquetas de estante y de precio",
+    "Imprimir desde los artículos etiquetas de estante en una hoja A4 y etiquetas de precio en la impresora de la caja, en el formato de etiqueta que indica el artículo o su grupo. Desactivado: no se elige ningún formato y no se imprime nada; un formato ya definido se conserva."
+   ],
+   "counterStockOnKeys": [
+    "Existencias en las teclas de caja",
+    "La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información."
    ]
   },
   "process": {
@@ -10091,6 +10123,14 @@ window.SETUP_L10N={
    "supplierContacts": [
     "Contatti dei fornitori",
     "Ogni fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito; il fornitore porta anche le condizioni concordate una volta (la valuta dei suoi ordini, i giorni di scadenza delle sue fatture, i giorni di consegna dei suoi ordini). Un nuovo ordine parte da queste."
+   ],
+   "stockLabels": [
+    "Etichette da scaffale e cartellini prezzo",
+    "Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato."
+   ],
+   "counterStockOnKeys": [
+    "Giacenza sui tasti di cassa",
+    "Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un'informazione."
    ]
   },
   "process": {

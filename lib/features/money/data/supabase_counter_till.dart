@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -12,7 +13,7 @@ import '../domain/counter_till.dart';
 /// The table of the counter's receipts, read by this file and by the counter's book.
 const String counterReceiptsTable = 'counter_receipts';
 
-class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort {
+class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort {
   SupabaseCounterTill(this._client);
 
   final SupabaseClient _client;
@@ -63,6 +64,11 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort {
   Future<int> copy(String workspaceId, {required String requestId, required String receiptId}) async => tillCopyNumberOf(
     await _call('counter_receipt_copy_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_receipt_id': receiptId}),
   );
+
+  /// #4520 (1010).
+  @override
+  Future<Map<String, String>> stockOnKeys(String workspaceId, {String? tillId}) async =>
+      tillStockOf(await _call('counter_till_stock_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId}));
 
   @override
   Future<List<TillLot>> lots(String workspaceId, String itemId) async =>
@@ -122,3 +128,11 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort {
     return (state: '${out['state'] ?? outcome}', reconciliation: out['reconciliation'] as String?);
   }
 }
+
+/// The answer of `counter_till_stock_v1`: item id -> quantity, every digit as the server sent it.
+@visibleForTesting
+Map<String, String> tillStockOf(Object? json) => {
+  for (final row in json is List ? json : const <Object?>[])
+    if (row is Map && row['item_id'] is String)
+      row['item_id'] as String: '${row['quantity'] ?? 0}',
+};

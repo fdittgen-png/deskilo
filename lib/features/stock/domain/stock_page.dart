@@ -202,6 +202,7 @@ class StockItem {
     this.quickKeyColour,
     this.minAge,
     this.soldByWeight = false,
+    this.tillShowsStock = false,
     this.depositItemId,
   });
 
@@ -218,6 +219,9 @@ class StockItem {
   final String? quickKeyColour;
   final int? minAge;
   final bool soldByWeight;
+
+  /// #4520 -- the item's own setting to show its stock at the till (its group's is the server's to apply).
+  final bool tillShowsStock;
   final String? depositItemId;
 
   factory StockItem.fromJson(Object? json) {
@@ -231,6 +235,7 @@ class StockItem {
       quickKeyColour: r.stringOrNull('quick_key_colour'),
       minAge: r.intOrNull('min_age'),
       soldByWeight: r.boolOr('sold_by_weight', fallback: false),
+      tillShowsStock: r.boolOr('till_shows_stock', fallback: false),
       depositItemId: r.stringOrNull('deposit_item_id'),
     );
   }

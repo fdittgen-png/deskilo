@@ -20194,6 +20194,18 @@ abstract class AppLocalizations {
   /// **'Counter receipts'**
   String get featureCounterReceiptsTitle;
 
+  /// #4520 stock at the till: featureCounterStockOnKeysDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group\'s. The till still sells at zero: the quantity is information.'**
+  String get featureCounterStockOnKeysDesc;
+
+  /// #4520 stock at the till: featureCounterStockOnKeysTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Stock on the till keys'**
+  String get featureCounterStockOnKeysTitle;
+
   /// #4448 feature description: the till layout editor
   ///
   /// In en, this message translates to:
@@ -21807,6 +21819,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item groups'**
   String get featureStockItemGroupsTitle;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print shelf labels on an A4 sheet and price tags on the till\'s printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.'**
+  String get featureStockLabelsDesc;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels and price tags'**
+  String get featureStockLabelsTitle;
 
   /// #4169 what the lots and expiry feature does, and what off means
   ///
@@ -31041,7 +31065,7 @@ abstract class AppLocalizations {
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
-  /// **'Label template'**
+  /// **'Label format'**
   String get itemGroupLabelTemplate;
 
   /// #4361 G12 finance parameters of an item group
@@ -31318,6 +31342,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till category'**
   String get itemGroupTillCategory;
+
+  /// #4520 an item setting: its till key shows how many are in stock
+  ///
+  /// In en, this message translates to:
+  /// **'Show the stock at the till'**
+  String get itemGroupTillShowsStock;
 
   /// #4361 G12 item groups: itemGroupTrackingSerial
   ///
@@ -43856,6 +43886,150 @@ abstract class AppLocalizations {
   /// **'incl. VAT {rate}'**
   String priceVatIncluded(String rate);
 
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print labels'**
+  String get printLabelsAction;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'All shown'**
+  String get printLabelsAllShown;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Format to choose again (it was “{text}”)'**
+  String printLabelsChooseAgain(String text);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 copy} other{{count} copies}}'**
+  String printLabelsCopies(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'One copy less'**
+  String get printLabelsCopyLess;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'One copy more'**
+  String get printLabelsCopyMore;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'The labels could not be printed.'**
+  String get printLabelsFailed;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Format of this print'**
+  String get printLabelsFormatOfPrint;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels, A4, 2 × 7'**
+  String get printLabelsFormatShelf2x7;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf labels, A4, 3 × 8'**
+  String get printLabelsFormatShelf3x8;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag, 58 mm roll'**
+  String get printLabelsFormatTag58;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag, 80 mm roll'**
+  String get printLabelsFormatTag80;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Label format of this item'**
+  String get printLabelsItemFormat;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Items to print'**
+  String get printLabelsItems;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'the till\'s printer'**
+  String get printLabelsMediumRoll;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'an A4 sheet (PDF)'**
+  String get printLabelsMediumSheet;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'No till printer is set on this device: price tags are not offered.'**
+  String get printLabelsNoPrinter;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the items to print.'**
+  String get printLabelsNothing;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 of these items has another format of its own: this print uses the one chosen here.} other{{count} of these items have another format of their own: this print uses the one chosen here.}}'**
+  String printLabelsOtherFormats(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 page} other{{count} pages}}'**
+  String printLabelsPages(int count);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / {unit}'**
+  String printLabelsPerUnit(String price, String unit);
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printLabelsPrint;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'The labels of these items could not be read.'**
+  String get printLabelsReadFailed;
+
+  /// #4523 shelf labels and price tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 price tag sent to the printer.} other{{count} price tags sent to the printer.}}'**
+  String printLabelsTagsSent(int count);
+
   /// Shown as the text in privacy admin sheets (members). Placeholders: {reason} (String).
   ///
   /// In en, this message translates to:
@@ -45507,6 +45681,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick the expected delivery date'**
   String get purchaseOrderPickDate;
+
+  /// #4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s price is {price}. This order is in {currency}: the price is not converted.'**
+  String purchaseOrderPriceElsewhere(String price, String currency);
 
   /// #3307 purchase orders
   ///
@@ -60543,6 +60723,30 @@ abstract class AppLocalizations {
   /// **'Article reference'**
   String get stockMappingArticle;
 
+  /// #4521 supplier item purchasing terms: stockMappingDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase description'**
+  String get stockMappingDescription;
+
+  /// #4521 supplier item purchasing terms: stockMappingLeadDays
+  ///
+  /// In en, this message translates to:
+  /// **'Lead time in days'**
+  String get stockMappingLeadDays;
+
+  /// #4521 supplier item purchasing terms: stockMappingMinimum
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum order quantity'**
+  String get stockMappingMinimum;
+
+  /// #4521 supplier item purchasing terms: stockMappingMultiple
+  ///
+  /// In en, this message translates to:
+  /// **'Order multiple'**
+  String get stockMappingMultiple;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -60555,6 +60759,18 @@ abstract class AppLocalizations {
   /// **'No supplier article is mapped yet.'**
   String get stockMappingNone;
 
+  /// #4521 supplier item purchasing terms: stockMappingPrice
+  ///
+  /// In en, this message translates to:
+  /// **'Net price per purchase unit'**
+  String get stockMappingPrice;
+
+  /// #4521 supplier item purchasing terms: stockMappingPriceCurrency
+  ///
+  /// In en, this message translates to:
+  /// **'Currency of the price'**
+  String get stockMappingPriceCurrency;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -60566,6 +60782,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase unit'**
   String get stockMappingUnit;
+
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)
+  ///
+  /// In en, this message translates to:
+  /// **'This article follows its item\'s group: when the group changes its purchase unit, the article changes with it.'**
+  String get stockMappingUnitFollowsHelp;
+
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)
+  ///
+  /// In en, this message translates to:
+  /// **'From the item\'s group: {unit}'**
+  String stockMappingUnitFromGroup(String unit);
+
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)
+  ///
+  /// In en, this message translates to:
+  /// **'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.'**
+  String get stockMappingUnitOwnHelp;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -61095,6 +61329,12 @@ abstract class AppLocalizations {
   /// **'An order in another currency needs its rate.'**
   String get stockReasonCostRateMissing;
 
+  /// #4521 supplier item purchasing terms: stockReasonCurrencyUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'This currency is not in the currency list.'**
+  String get stockReasonCurrencyUnknown;
+
   /// #4169 the stock editors: a text under a field the server refused
   ///
   /// In en, this message translates to:
@@ -61341,6 +61581,12 @@ abstract class AppLocalizations {
   /// **'A name has 1 to 60 characters.'**
   String get stockReasonNameMalformed;
 
+  /// #4521 supplier item purchasing terms: stockReasonNotAMultiple
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum must be a multiple of the order multiple.'**
+  String get stockReasonNotAMultiple;
+
   /// #4170 transfers and take-out: a label or message
   ///
   /// In en, this message translates to:
@@ -61406,6 +61652,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A price is zero or more.'**
   String get stockReasonPriceInvalid;
+
+  /// #4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency
+  ///
+  /// In en, this message translates to:
+  /// **'A price needs a currency.'**
+  String get stockReasonPriceNeedsCurrency;
 
   /// #4294 reorder points: a label or a message
   ///
@@ -68423,6 +68675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
+
+  /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} in stock'**
+  String tillKeyInStock(String quantity);
 
   /// #4366 the till
   ///

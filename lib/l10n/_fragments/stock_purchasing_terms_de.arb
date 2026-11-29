@@ -1,0 +1,38 @@
+{
+  "stockReasonCurrencyUnknown": "Diese Währung steht nicht in der Währungsliste.",
+  "@stockReasonCurrencyUnknown": {
+    "description": "#4521 supplier item purchasing terms: stockReasonCurrencyUnknown"
+  },
+  "stockReasonNotAMultiple": "Die Mindestmenge muss ein Vielfaches des Bestellvielfachen sein.",
+  "@stockReasonNotAMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"
+  },
+  "stockReasonPriceNeedsCurrency": "Ein Preis braucht eine Währung.",
+  "@stockReasonPriceNeedsCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency"
+  },
+  "stockMappingDescription": "Einkaufsbeschreibung",
+  "@stockMappingDescription": {
+    "description": "#4521 supplier item purchasing terms: stockMappingDescription"
+  },
+  "stockMappingPrice": "Nettopreis je Einkaufseinheit",
+  "@stockMappingPrice": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+  },
+  "stockMappingPriceCurrency": "Währung des Preises",
+  "@stockMappingPriceCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
+  "stockMappingMinimum": "Mindestbestellmenge",
+  "@stockMappingMinimum": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMinimum"
+  },
+  "stockMappingMultiple": "Bestellvielfaches",
+  "@stockMappingMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
+  },
+  "stockMappingLeadDays": "Lieferzeit in Tagen",
+  "@stockMappingLeadDays": {
+    "description": "#4521 supplier item purchasing terms: stockMappingLeadDays"
+  }
+}

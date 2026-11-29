@@ -12574,6 +12574,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Kassenbelege';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Bestand auf den Kassentasten';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.';
 
@@ -13534,6 +13541,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureStockItemGroupsTitle => 'Artikelgruppen';
+
+  @override
+  String get featureStockLabelsDesc =>
+      'Aus den Artikeln Regaletiketten auf einem A4-Bogen und Preisschilder auf dem Drucker der Kasse drucken, im Etikettenformat, das der Artikel oder seine Gruppe nennt. Aus: Es wird kein Format gewählt und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.';
+
+  @override
+  String get featureStockLabelsTitle => 'Regaletiketten und Preisschilder';
 
   @override
   String get featureStockLotsDesc =>
@@ -19689,7 +19703,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupKeyColour => 'Farbe der Schnelltaste (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Etikettenvorlage';
+  String get itemGroupLabelTemplate => 'Etikettenformat';
 
   @override
   String get itemGroupMargin => 'Zielmarge auf die Kosten (%)';
@@ -19867,6 +19881,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Kassenkategorie';
+
+  @override
+  String get itemGroupTillShowsStock => 'Bestand an der Kasse anzeigen';
 
   @override
   String get itemGroupTrackingSerial => 'Pro Stück (seriell)';
@@ -27659,6 +27676,118 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get printLabelsAction => 'Etiketten drucken';
+
+  @override
+  String get printLabelsAllShown => 'Alle angezeigten';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Format neu zu wählen (es war „$text“)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Exemplare',
+      one: '1 Exemplar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'Ein Exemplar weniger';
+
+  @override
+  String get printLabelsCopyMore => 'Ein Exemplar mehr';
+
+  @override
+  String get printLabelsFailed =>
+      'Die Etiketten konnten nicht gedruckt werden.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Format dieses Drucks';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Regaletiketten, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Regaletiketten, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Preisschild, 58-mm-Rolle';
+
+  @override
+  String get printLabelsFormatTag80 => 'Preisschild, 80-mm-Rolle';
+
+  @override
+  String get printLabelsItemFormat => 'Etikettenformat dieses Artikels';
+
+  @override
+  String get printLabelsItems => 'Zu druckende Artikel';
+
+  @override
+  String get printLabelsMediumRoll => 'der Drucker der Kasse';
+
+  @override
+  String get printLabelsMediumSheet => 'ein A4-Bogen (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'Auf diesem Gerät ist kein Kassendrucker eingerichtet: Preisschilder werden nicht angeboten.';
+
+  @override
+  String get printLabelsNothing => 'Wählen Sie die zu druckenden Artikel.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count dieser Artikel haben ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.',
+      one: '1 dieser Artikel hat ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seiten',
+      one: '1 Seite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPrint => 'Drucken';
+
+  @override
+  String get printLabelsReadFailed =>
+      'Die Etiketten dieser Artikel konnten nicht gelesen werden.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Preisschilder an den Drucker gesendet.',
+      one: '1 Preisschild an den Drucker gesendet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String privacyAdminActionFailed(String reason) {
     return 'Der Server hat abgelehnt: $reason';
   }
@@ -28711,6 +28840,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseOrderPickDate => 'Erwartetes Lieferdatum wählen';
+
+  @override
+  String purchaseOrderPriceElsewhere(String price, String currency) {
+    return 'Der Preis des Lieferanten ist $price. Diese Bestellung lautet auf $currency: Der Preis wird nicht umgerechnet.';
+  }
 
   @override
   String get purchaseOrderPrint => 'Drucken';
@@ -38166,16 +38300,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockMappingArticle => 'Artikelnummer';
 
   @override
+  String get stockMappingDescription => 'Einkaufsbeschreibung';
+
+  @override
+  String get stockMappingLeadDays => 'Lieferzeit in Tagen';
+
+  @override
+  String get stockMappingMinimum => 'Mindestbestellmenge';
+
+  @override
+  String get stockMappingMultiple => 'Bestellvielfaches';
+
+  @override
   String get stockMappingNoVariant => 'Ohne Variante';
 
   @override
   String get stockMappingNone => 'Noch kein Lieferantenartikel zugeordnet.';
 
   @override
+  String get stockMappingPrice => 'Nettopreis je Einkaufseinheit';
+
+  @override
+  String get stockMappingPriceCurrency => 'Währung des Preises';
+
+  @override
   String get stockMappingSupplier => 'Lieferant des Artikels';
 
   @override
   String get stockMappingUnit => 'Einkaufseinheit';
+
+  @override
+  String get stockMappingUnitFollowsHelp =>
+      'Dieser Artikel folgt der Gruppe seines Artikels: Ändert die Gruppe ihre Einkaufseinheit, ändert er sich mit.';
+
+  @override
+  String stockMappingUnitFromGroup(String unit) {
+    return 'Von der Artikelgruppe: $unit';
+  }
+
+  @override
+  String get stockMappingUnitOwnHelp =>
+      'Dieser Artikel hat eine eigene Einheit. Wählen Sie „Von der Artikelgruppe“, um der Gruppe wieder zu folgen.';
 
   @override
   String get stockMappingVariant => 'Variante';
@@ -38512,6 +38677,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Bestellung in anderer Währung braucht ihren Kurs.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'Diese Währung steht nicht in der Währungsliste.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Nur eine Einheit kann Standard für Einkäufe sein.';
 
@@ -38670,6 +38839,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockReasonNameMalformed => 'Ein Name hat 1 bis 60 Zeichen.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'Die Mindestmenge muss ein Vielfaches des Bestellvielfachen sein.';
+
+  @override
   String get stockReasonOneSource =>
       'Eine Umlagerung hat genau einen Entnahmeplatz.';
 
@@ -38710,6 +38883,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'Ein Preis ist null oder größer.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'Ein Preis braucht eine Währung.';
 
   @override
   String get stockReasonQuantityAndTarget =>
@@ -42971,6 +43147,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillFailed =>
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity auf Lager';
+  }
 
   @override
   String get tillKeysEmpty =>

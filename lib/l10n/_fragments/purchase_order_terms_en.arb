@@ -1,0 +1,14 @@
+{
+  "purchaseOrderPriceElsewhere": "The supplier's price is {price}. This order is in {currency}: the price is not converted.",
+  "@purchaseOrderPriceElsewhere": {
+    "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_config_check.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -139,6 +140,38 @@ void main() {
           }
         }
       });
+
+      testWidgets('#4521 a supplier article carries its description, price, currency, minimum, multiple and lead time; a minimum that is no multiple is said under its field', (tester) async {
+        final config = DemoStockConfigCommands('ws-1');
+        await _open(tester, config, size);
+        await openStockItem(tester, _itemId);
+        await tapItemAction(tester, 'stock-edit-mappings-$_itemId');
+        await tester.tap(find.byKey(const ValueKey('stock-mapping-add')));
+        await _settle(tester);
+        await _choose(tester, 'stock-mapping-supplier', 'Textiles Nord');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-article')), 'TX-200');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-description')), 'Cotton shirt, box of 10');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-currency')), 'CHF');
+        await _settle(tester);
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-price')), '18.50');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-minimum')), '10');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-multiple')), '4');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-lead-days')), '14');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-mapping-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-mapping-save')));
+        await _settle(tester);
+        expect(find.text(_en.stockReasonNotAMultiple), findsOneWidget);
+        expect((await config.mappings('ws-1')).where((m) => m.articleRef == 'TX-200'), isEmpty, reason: 'nothing was saved');
+        await tester.enterText(find.byKey(const ValueKey('stock-mapping-minimum')), '12');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-mapping-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-mapping-save')));
+        await _settle(tester);
+        final saved = (await config.mappings('ws-1')).singleWhere((m) => m.articleRef == 'TX-200').terms;
+        expect(
+          (saved.description, saved.priceCurrency, saved.netPriceCents, saved.minOrderQuantity, saved.orderMultiple, saved.leadDays),
+          ('Cotton shirt, box of 10', 'CHF', 1850, 12.0, 4.0, 14),
+        );
+      });
     });
   }
 
@@ -156,5 +189,22 @@ void main() {
       config.saveVariants('ws-1', 'demo-item-shirt', variants: const [StockVariant(id: null, values: {'demo-dim-colour': 'demo-val-m'}, priceCents: null, active: true, label: '')], expectedRevision: 1, requestId: 'r'),
       throwsA(isA<StockConfigRefused>().having((e) => e.reason, 'reason', StockRefusal.valueForeign)),
     );
+  });
+
+  test('#4521 the terms of an article are refused as the server refuses them: field, then reason', () {
+    StockRefusal? reason(MappingTerms t) => mappingTermsRefusal(t)?.reason;
+    String? field(MappingTerms t) => mappingTermsRefusal(t)?.field;
+    expect(mappingTermsRefusal(const MappingTerms()), isNull, reason: 'every term is optional');
+    expect(reason(const MappingTerms(netPriceCents: 100)), StockRefusal.priceNeedsCurrency);
+    expect(reason(const MappingTerms(netPriceCents: 100, priceCurrency: 'QQQ')), StockRefusal.currencyUnknown);
+    expect(field(const MappingTerms(netPriceCents: -1, priceCurrency: 'EUR')), 'net_price_cents');
+    expect(reason(MappingTerms(description: ''.padRight(201, 'x'))), StockRefusal.outOfRange);
+    expect(field(const MappingTerms(minOrderQuantity: 0)), 'min_order_quantity');
+    expect(field(const MappingTerms(orderMultiple: -3)), 'order_multiple');
+    expect(reason(const MappingTerms(minOrderQuantity: 10, orderMultiple: 4)), StockRefusal.notAMultiple);
+    expect(mappingTermsRefusal(const MappingTerms(minOrderQuantity: 12, orderMultiple: 4)), isNull);
+    expect(mappingTermsRefusal(const MappingTerms(minOrderQuantity: 1.2, orderMultiple: 0.4)), isNull, reason: 'decimals are multiples to the thousandth');
+    expect(field(const MappingTerms(leadDays: 366)), 'lead_days');
+    expect(mappingTermsRefusal(const MappingTerms(leadDays: 0)), isNull);
   });
 }

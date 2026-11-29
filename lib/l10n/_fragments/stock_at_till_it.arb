@@ -1,0 +1,6 @@
+{
+  "featureCounterStockOnKeysTitle": "Giacenza sui tasti di cassa",
+  "featureCounterStockOnKeysDesc": "Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un'informazione.",
+  "itemGroupTillShowsStock": "Mostrare la giacenza alla cassa",
+  "tillKeyInStock": "{quantity} in giacenza"
+}

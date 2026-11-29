@@ -12459,6 +12459,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Counter receipts';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group\'s. The till still sells at zero: the quantity is information.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.';
 
@@ -13411,6 +13418,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureStockItemGroupsTitle => 'Item groups';
+
+  @override
+  String get featureStockLabelsDesc =>
+      'Print shelf labels on an A4 sheet and price tags on the till\'s printer from the items, in the label format an item or its group names. Off: no format is chosen and nothing is printed; a format already set is kept.';
+
+  @override
+  String get featureStockLabelsTitle => 'Shelf labels and price tags';
 
   @override
   String get featureStockLotsDesc =>
@@ -19497,7 +19511,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupKeyColour => 'Quick-key colour (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Label template';
+  String get itemGroupLabelTemplate => 'Label format';
 
   @override
   String get itemGroupMargin => 'Target margin on cost (%)';
@@ -19674,6 +19688,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Till category';
+
+  @override
+  String get itemGroupTillShowsStock => 'Show the stock at the till';
 
   @override
   String get itemGroupTrackingSerial => 'By piece (serial)';
@@ -27386,6 +27403,117 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get printLabelsAction => 'Print labels';
+
+  @override
+  String get printLabelsAllShown => 'All shown';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Format to choose again (it was “$text”)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copies',
+      one: '1 copy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'One copy less';
+
+  @override
+  String get printLabelsCopyMore => 'One copy more';
+
+  @override
+  String get printLabelsFailed => 'The labels could not be printed.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Format of this print';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Shelf labels, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Shelf labels, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Price tag, 58 mm roll';
+
+  @override
+  String get printLabelsFormatTag80 => 'Price tag, 80 mm roll';
+
+  @override
+  String get printLabelsItemFormat => 'Label format of this item';
+
+  @override
+  String get printLabelsItems => 'Items to print';
+
+  @override
+  String get printLabelsMediumRoll => 'the till\'s printer';
+
+  @override
+  String get printLabelsMediumSheet => 'an A4 sheet (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'No till printer is set on this device: price tags are not offered.';
+
+  @override
+  String get printLabelsNothing => 'Choose the items to print.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count of these items have another format of their own: this print uses the one chosen here.',
+      one: '1 of these items has another format of its own: this print uses the one chosen here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPrint => 'Print';
+
+  @override
+  String get printLabelsReadFailed =>
+      'The labels of these items could not be read.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count price tags sent to the printer.',
+      one: '1 price tag sent to the printer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String privacyAdminActionFailed(String reason) {
     return 'The server refused: $reason';
   }
@@ -28426,6 +28554,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderPickDate => 'Pick the expected delivery date';
+
+  @override
+  String purchaseOrderPriceElsewhere(String price, String currency) {
+    return 'The supplier\'s price is $price. This order is in $currency: the price is not converted.';
+  }
 
   @override
   String get purchaseOrderPrint => 'Print';
@@ -37757,16 +37890,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingArticle => 'Article reference';
 
   @override
+  String get stockMappingDescription => 'Purchase description';
+
+  @override
+  String get stockMappingLeadDays => 'Lead time in days';
+
+  @override
+  String get stockMappingMinimum => 'Minimum order quantity';
+
+  @override
+  String get stockMappingMultiple => 'Order multiple';
+
+  @override
   String get stockMappingNoVariant => 'No variant';
 
   @override
   String get stockMappingNone => 'No supplier article is mapped yet.';
 
   @override
+  String get stockMappingPrice => 'Net price per purchase unit';
+
+  @override
+  String get stockMappingPriceCurrency => 'Currency of the price';
+
+  @override
   String get stockMappingSupplier => 'Supplier of the article';
 
   @override
   String get stockMappingUnit => 'Purchase unit';
+
+  @override
+  String get stockMappingUnitFollowsHelp =>
+      'This article follows its item\'s group: when the group changes its purchase unit, the article changes with it.';
+
+  @override
+  String stockMappingUnitFromGroup(String unit) {
+    return 'From the item\'s group: $unit';
+  }
+
+  @override
+  String get stockMappingUnitOwnHelp =>
+      'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.';
 
   @override
   String get stockMappingVariant => 'Variant';
@@ -38100,6 +38264,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'An order in another currency needs its rate.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'This currency is not in the currency list.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Only one unit can be the default for purchases.';
 
@@ -38252,6 +38420,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockReasonNameMalformed => 'A name has 1 to 60 characters.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'The minimum must be a multiple of the order multiple.';
+
+  @override
   String get stockReasonOneSource => 'One transfer has one place to take from.';
 
   @override
@@ -38290,6 +38462,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'A price is zero or more.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'A price needs a currency.';
 
   @override
   String get stockReasonQuantityAndTarget =>
@@ -42486,6 +42661,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillFailed => 'The till could not do that. Try again.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity in stock';
+  }
 
   @override
   String get tillKeysEmpty =>
