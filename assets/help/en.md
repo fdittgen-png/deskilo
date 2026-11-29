@@ -3092,7 +3092,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
-- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group.
 
 **Good to know**
 

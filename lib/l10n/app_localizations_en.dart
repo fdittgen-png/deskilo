@@ -37640,6 +37640,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockMappingUnit => 'Purchase unit';
 
   @override
+  String get stockMappingUnitFollowsHelp =>
+      'This article follows its item\'s group: when the group changes its purchase unit, the article changes with it.';
+
+  @override
+  String stockMappingUnitFromGroup(String unit) {
+    return 'From the item\'s group: $unit';
+  }
+
+  @override
+  String get stockMappingUnitOwnHelp =>
+      'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.';
+
+  @override
   String get stockMappingVariant => 'Variant';
 
   @override

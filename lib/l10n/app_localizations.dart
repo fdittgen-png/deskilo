@@ -60377,6 +60377,24 @@ abstract class AppLocalizations {
   /// **'Purchase unit'**
   String get stockMappingUnit;
 
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)
+  ///
+  /// In en, this message translates to:
+  /// **'This article follows its item\'s group: when the group changes its purchase unit, the article changes with it.'**
+  String get stockMappingUnitFollowsHelp;
+
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)
+  ///
+  /// In en, this message translates to:
+  /// **'From the item\'s group: {unit}'**
+  String stockMappingUnitFromGroup(String unit);
+
+  /// #4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)
+  ///
+  /// In en, this message translates to:
+  /// **'This article has a unit of its own. Choose \"From the item\'s group\" to follow the group again.'**
+  String get stockMappingUnitOwnHelp;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:

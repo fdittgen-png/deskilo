@@ -22068,6 +22068,23 @@
   "@stockMappingUnit": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingUnitFollowsHelp": "Cet article suit le groupe de son article : quand le groupe change d'unité d'achat, l'article change avec lui.",
+  "@stockMappingUnitFollowsHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)"
+  },
+  "stockMappingUnitFromGroup": "Du groupe de l'article : {unit}",
+  "@stockMappingUnitFromGroup": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingUnitOwnHelp": "Cet article a une unité propre. Choisissez « Du groupe de l'article » pour suivre de nouveau le groupe.",
+  "@stockMappingUnitOwnHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
+  },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
     "description": "#4169 the stock editors: a label or message"
