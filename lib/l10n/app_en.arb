@@ -55253,7 +55253,7 @@
   "@tillDayPast": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDayRateLine": "{rate}%: net {net}, tax {tax}, gross {gross}",
+  "tillDayRateLine": "{rate}: net {net}, tax {tax}, gross {gross}",
   "@tillDayRateLine": {
     "description": "#4367 till sessions: the cash drawer",
     "placeholders": {

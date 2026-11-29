@@ -25115,7 +25115,7 @@
   "tillDayPaidIn": "Efectivo entrado: {amount}",
   "tillDayPaidOut": "Efectivo salido: {amount}",
   "tillDayPast": "Días cerrados",
-  "tillDayRateLine": "{rate} %: neto {net}, impuesto {tax}, bruto {gross}",
+  "tillDayRateLine": "{rate}: neto {net}, impuesto {tax}, bruto {gross}",
   "tillDayReceiptRange": "Tickets {first} a {last}",
   "tillDayRefunds": "Reembolsos: {amount}",
   "tillDayRefusalClosed": "Este día ya está cerrado.",

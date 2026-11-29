@@ -42771,7 +42771,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tillDayRateLine(String rate, String net, String tax, String gross) {
-    return '$rate %: neto $net, impuesto $tax, bruto $gross';
+    return '$rate: neto $net, impuesto $tax, bruto $gross';
   }
 
   @override

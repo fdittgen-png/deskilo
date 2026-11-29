@@ -68273,7 +68273,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'{rate}%: net {net}, tax {tax}, gross {gross}'**
+  /// **'{rate}: net {net}, tax {tax}, gross {gross}'**
   String tillDayRateLine(String rate, String net, String tax, String gross);
 
   /// #4367 till sessions: the cash drawer

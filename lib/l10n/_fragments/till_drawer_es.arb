@@ -90,7 +90,7 @@
   "tillDayTenderOther": "Otro",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Ventas por tipo de impuesto",
-  "tillDayRateLine": "{rate} %: neto {net}, impuesto {tax}, bruto {gross}",
+  "tillDayRateLine": "{rate}: neto {net}, impuesto {tax}, bruto {gross}",
   "tillDayPaidIn": "Efectivo entrado: {amount}",
   "tillDayPaidOut": "Efectivo salido: {amount}",
   "tillDayRefunds": "Reembolsos: {amount}",
