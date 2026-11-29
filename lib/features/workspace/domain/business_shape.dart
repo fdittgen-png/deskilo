@@ -3,6 +3,7 @@
 // #4407 -- what a business is, read once: whether it has places to book, whether it sells services and whether it is a shop.
 // Every screen that words or lays itself out differently for a business without places, for a shop or for a freelancer reads
 // this one value (`businessShapeProvider`), never a feature, a kind or a stored flag of its own. Pure Dart.
+import 'known_business_kind.dart';
 import 'workspace_feature.dart';
 
 /// The shape of the selected business.
@@ -27,7 +28,7 @@ class BusinessShape {
   }) => BusinessShape(
     places: features.contains(WorkspaceFeature.placeBooking) && !kindKeepsPlacesOff,
     services: features.contains(WorkspaceFeature.services),
-    shop: kinds.contains('shop'),
+    shop: kinds.any((code) => KnownBusinessKind.fromCode(code)?.asksShopType ?? false),
     kindKeepsPlacesOff: kindKeepsPlacesOff,
   );
 
