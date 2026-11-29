@@ -31,13 +31,15 @@ import 'workspace_overview_sheets.dart';
 ///
 /// Money lands as MAJOR units (a `cents / 100` double) so Excel can sum
 /// a column without every consumer re-deriving the currency's scale.
+/// The members, their accounts' profiles by user id, and (#4522) member id -> the code of the payment-term profile it names.
+typedef WorkspaceExportPeople = ({List<Member> members, Map<String, Profile> profilesByUserId, Map<String, String> paymentTermProfiles});
+
 List<XlsxSheet> buildWorkspaceExcelExport({
   required Workspace workspace,
   required Set<String> enabledFeatures,
   required List<Level> levels,
   required Map<String, FloorPlan> plansByLevel,
-  required List<Member> members,
-  required Map<String, Profile> profilesByUserId,
+  required WorkspaceExportPeople people,
   required List<Reservation> reservations,
   required List<LedgerEntry> ledger,
   required List<WorkspaceEvent> pendingEvents,
@@ -45,15 +47,14 @@ List<XlsxSheet> buildWorkspaceExcelExport({
   required List<ServiceItem> services,
   required List<Invoice> invoices,
   required Map<String, DateTime> transmissionsByInvoice,
-  Map<String, String> memberPaymentTermProfiles = const {},
 }) {
   return _ExcelExport(
     workspace: workspace,
     enabledFeatures: enabledFeatures,
     levels: levels,
     plansByLevel: plansByLevel,
-    members: members,
-    profilesByUserId: profilesByUserId,
+    members: people.members,
+    profilesByUserId: people.profilesByUserId,
     reservations: reservations,
     ledger: ledger,
     pendingEvents: pendingEvents,
@@ -61,7 +62,7 @@ List<XlsxSheet> buildWorkspaceExcelExport({
     services: services,
     invoices: invoices,
     transmissionsByInvoice: transmissionsByInvoice,
-    memberPaymentTermProfiles: memberPaymentTermProfiles,
+    memberPaymentTermProfiles: people.paymentTermProfiles,
   ).sheets();
 }
 

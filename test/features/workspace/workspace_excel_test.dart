@@ -56,8 +56,7 @@ void main() {
       enabledFeatures: const {'moneyTab', 'dataExport'},
       levels: levels,
       plansByLevel: {levels.first.id: plan},
-      members: [workspaceRepo.myMember],
-      profilesByUserId: const {},
+      people: (members: [workspaceRepo.myMember], profilesByUserId: const {}, paymentTermProfiles: const {}),
       reservations: [
         Reservation(
           id: 'res-1',
@@ -236,8 +235,7 @@ void main() {
       enabledFeatures: const {},
       levels: const [],
       plansByLevel: const {},
-      members: const [],
-      profilesByUserId: const {},
+      people: (members: const [], profilesByUserId: const {}, paymentTermProfiles: const {}),
       reservations: const [],
       ledger: const [],
       pendingEvents: const [],
@@ -276,8 +274,7 @@ void main() {
         enabledFeatures: const {},
         levels: const [],
         plansByLevel: const {},
-        members: [member],
-        profilesByUserId: const {},
+        people: (members: [member], profilesByUserId: const {}, paymentTermProfiles: profiles),
         reservations: const [],
         ledger: const [],
         pendingEvents: const [],
@@ -285,7 +282,6 @@ void main() {
         services: const [],
         invoices: const [],
         transmissionsByInvoice: const {},
-        memberPaymentTermProfiles: profiles,
       ).singleWhere((s) => s.name == 'Users').rows;
       final row = Map.fromIterables(rows.first.cast<String>(), rows[1]);
       return [rows.first.contains('payment_term_profile').toString(), '${row['payment_term_profile']}'];

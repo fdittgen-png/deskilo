@@ -51,12 +51,6 @@ Future<void> exportWorkspaceExcel(
           level.id: await ref.read(floorPlanProvider(level.id).future),
       };
       final members = await ref.read(workspaceMembersProvider.future);
-      // #4522 -- the payment-term profile each member names, by its code: the profile's identity in any installation
-      final termProfiles = ref.read(paymentTermProfileRepositoryProvider);
-      final profileCodes = {for (final p in await termProfiles.profiles(workspace.id)) p.id: p.code};
-      final memberTerms = {
-        for (final e in (await termProfiles.memberProfiles(workspace.id)).entries) e.key: ?profileCodes[e.value],
-      };
       final profiles = await ref
           .read(memberProfileRepositoryProvider)
           .fetchProfiles(workspace.id, accountIdsOf(members));
@@ -87,8 +81,7 @@ Future<void> exportWorkspaceExcel(
         enabledFeatures: {for (final f in features) f.dbKey},
         levels: levels,
         plansByLevel: plans,
-        members: members,
-        profilesByUserId: profilesByUserId,
+        people: (members: members, profilesByUserId: profilesByUserId, paymentTermProfiles: await _memberTermProfiles(ref, workspace.id)),
         reservations: bookings.rows,
         ledger: ledger,
         pendingEvents: [
@@ -103,7 +96,6 @@ Future<void> exportWorkspaceExcel(
           for (final entry in transmissions.entries)
             entry.key: entry.value.sentAt,
         },
-        memberPaymentTermProfiles: memberTerms,
       ),
         ...buildWorkspaceExcelDetailSheets(WorkspaceExportDetails(
           workspace: workspace,
@@ -242,4 +234,11 @@ Future<({WorkspaceExportDetails details, int unreadable})>
     reservations: bookings.rows,
     invoiceMatches: await invoices.fetchInvoiceMatches(workspace.id),
   ));
+}
+
+/// #4522 -- the payment-term profile each member names, by its code: the profile's identity in any installation.
+Future<Map<String, String>> _memberTermProfiles(WidgetRef ref, String workspaceId) async {
+  final repository = ref.read(paymentTermProfileRepositoryProvider);
+  final codes = {for (final p in await repository.profiles(workspaceId)) p.id: p.code};
+  return {for (final e in (await repository.memberProfiles(workspaceId)).entries) e.key: ?codes[e.value]};
 }
