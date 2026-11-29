@@ -36,6 +36,9 @@ const groupParamSaleFactorNum = 'default_sale_factor_num';
 const groupParamSaleFactorDen = 'default_sale_factor_den';
 const groupParamSalePrice = 'default_sale_price_cents';
 
+/// The name of the label format a group or an item prints with (#4523).
+const groupParamLabelTemplate = 'label_template';
+
 /// The units a group carries (#4479): followed live by every item of the group that keeps no unit of its own, as the till category is.
 const itemGroupUnits = [
   groupParamPurchaseUnit,

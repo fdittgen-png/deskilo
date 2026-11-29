@@ -39,11 +39,8 @@ class PortStockLabels implements StockLabels {
           saleUnit: saleUnit,
           saleFactorNum: factor(groupParamSaleFactorNum),
           saleFactorDen: factor(groupParamSaleFactorDen),
-          format: effective['label_template']?.value as String?,
-          codes: [
-            for (final c in item.codes.where((c) => c.kind == 'gtin')) ItemLabelCode(kind: c.kind, code: c.code),
-            for (final c in item.codes.where((c) => c.kind == 'own' && c.unit == null)) ItemLabelCode(kind: c.kind, code: c.code),
-          ],
+          format: effective[groupParamLabelTemplate]?.value as String?,
+          codes: itemLabelCodesOf(item.codes),
         ),
       );
     }

@@ -14,7 +14,6 @@ const groupParamCategory = 'till_category';
 const groupParamColour = 'quick_key_colour';
 const groupParamDepositItem = 'deposit_item_id';
 const groupParamDepositMinor = 'deposit_minor';
-const groupParamLabelTemplate = 'label_template';
 
 String itemGroupParamLabel(AppLocalizations l10n, String param) => switch (param) {
   'tracking' => l10n.stockEditTracking,

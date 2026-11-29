@@ -13,6 +13,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'label_formats.dart';
+import 'stock_config.dart' show StockCodeDraft;
 
 /// One code of an item, as `item_codes` keeps it.
 class ItemLabelCode {
@@ -22,6 +23,12 @@ class ItemLabelCode {
   final String kind;
   final String code;
 }
+
+/// The codes a label may print, in the server's order: the GTINs first, then the own codes of the inventory unit.
+List<ItemLabelCode> itemLabelCodesOf(Iterable<StockCodeDraft> codes) => [
+  for (final c in codes.where((c) => c.kind == 'gtin')) ItemLabelCode(kind: c.kind, code: c.code),
+  for (final c in codes.where((c) => c.kind == 'own' && c.unit == null)) ItemLabelCode(kind: c.kind, code: c.code),
+];
 
 /// One item as the label read returns it.
 class ItemLabelFacts {
