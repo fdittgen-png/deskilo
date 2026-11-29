@@ -1,0 +1,182 @@
+{
+  "featurePaymentTermProfilesTitle": "Perfiles de condiciones de pago",
+  "@featurePaymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesTitle"
+  },
+  "featurePaymentTermProfilesDesc": "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse.",
+  "@featurePaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: featurePaymentTermProfilesDesc"
+  },
+  "paymentTermProfilesTitle": "Perfiles de pago",
+  "@paymentTermProfilesTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
+  },
+  "paymentTermProfilesSubtitle": "Cuándo vence una factura o una factura de proveedor: un perfil es el predeterminado de la empresa, un miembro o un proveedor puede tener el suyo.",
+  "@paymentTermProfilesSubtitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesSubtitle"
+  },
+  "masterDataPaymentTermProfilesDesc": "Cuándo vencen las facturas: sus perfiles, uno de ellos el predeterminado.",
+  "@masterDataPaymentTermProfilesDesc": {
+    "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
+  },
+  "paymentTermProfilesEmpty": "Todavía no hay perfiles.",
+  "@paymentTermProfilesEmpty": {
+    "description": "#4522 payment-term profiles: paymentTermProfilesEmpty"
+  },
+  "paymentTermProfileAdd": "Nuevo perfil",
+  "@paymentTermProfileAdd": {
+    "description": "#4522 payment-term profiles: paymentTermProfileAdd"
+  },
+  "paymentTermProfileNewTitle": "Nuevo perfil de pago",
+  "@paymentTermProfileNewTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
+  },
+  "paymentTermProfileEditTitle": "Editar el perfil",
+  "@paymentTermProfileEditTitle": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEditTitle"
+  },
+  "paymentTermProfileNameHint": "Cómo se leen las condiciones, por ejemplo 30 días fin de mes",
+  "@paymentTermProfileNameHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameHint"
+  },
+  "paymentTermProfileDueDays": "Días hasta el vencimiento",
+  "@paymentTermProfileDueDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDays"
+  },
+  "paymentTermProfileDueDaysHint": "Tras la fecha del documento, de 0 a 365",
+  "@paymentTermProfileDueDaysHint": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueDaysHint"
+  },
+  "paymentTermProfileEndOfMonth": "Luego hasta el final de ese mes",
+  "@paymentTermProfileEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileEndOfMonth"
+  },
+  "paymentTermProfileDiscountPercent": "Descuento por pronto pago (%)",
+  "@paymentTermProfileDiscountPercent": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountPercent"
+  },
+  "paymentTermProfileDiscountDays": "Descuento en (días)",
+  "@paymentTermProfileDiscountDays": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountDays"
+  },
+  "paymentTermProfileLatePenalty": "Penalización por demora (% anual)",
+  "@paymentTermProfileLatePenalty": {
+    "description": "#4522 payment-term profiles: paymentTermProfileLatePenalty"
+  },
+  "paymentTermProfileIsDefault": "Predeterminado de la empresa",
+  "@paymentTermProfileIsDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileIsDefault"
+  },
+  "paymentTermProfileDefaultMark": "Perfil predeterminado",
+  "@paymentTermProfileDefaultMark": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultMark"
+  },
+  "paymentTermProfileMakeDefault": "Convertir en predeterminado",
+  "@paymentTermProfileMakeDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileMakeDefault"
+  },
+  "paymentTermProfileDue": "{days, plural, one{Vence {days} día tras la fecha} other{Vence {days} días tras la fecha}}",
+  "@paymentTermProfileDue": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDue",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDueEndOfMonth": "{days, plural, one{Vence {days} día tras la fecha, a fin de mes} other{Vence {days} días tras la fecha, a fin de mes}}",
+  "@paymentTermProfileDueEndOfMonth": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDueEndOfMonth",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileDiscount": "{days, plural, one{{percent} de descuento si se paga en {days} día} other{{percent} de descuento si se paga en {days} días}}",
+  "@paymentTermProfileDiscount": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscount (the percent arrives formatted by AppFormat.ratePercent)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTermProfileWorkspaceDefault": "Las condiciones de la empresa",
+  "@paymentTermProfileWorkspaceDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileWorkspaceDefault"
+  },
+  "paymentTermProfileKeepsClauses": "Imprime: {text}",
+  "@paymentTermProfileKeepsClauses": {
+    "description": "#4522 payment-term profiles: paymentTermProfileKeepsClauses",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileRetiredSection": "Perfiles retirados",
+  "@paymentTermProfileRetiredSection": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRetiredSection"
+  },
+  "paymentTermProfileNameTaken": "Otro perfil activo ya tiene este nombre.",
+  "@paymentTermProfileNameTaken": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
+  },
+  "paymentTermProfileNameRequired": "Dé un nombre al perfil.",
+  "@paymentTermProfileNameRequired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNameRequired"
+  },
+  "paymentTermProfileDaysInvalid": "Un plazo va de 0 a 365 días.",
+  "@paymentTermProfileDaysInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDaysInvalid"
+  },
+  "paymentTermProfileDiscountInvalid": "Un descuento necesita su porcentaje y sus días, o ninguno.",
+  "@paymentTermProfileDiscountInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDiscountInvalid"
+  },
+  "paymentTermProfilePenaltyInvalid": "Introduzca un número que no sea negativo.",
+  "@paymentTermProfilePenaltyInvalid": {
+    "description": "#4522 payment-term profiles: paymentTermProfilePenaltyInvalid"
+  },
+  "paymentTermProfileDefaultRetired": "El perfil predeterminado no se retira: convierta antes otro en predeterminado.",
+  "@paymentTermProfileDefaultRetired": {
+    "description": "#4522 payment-term profiles: paymentTermProfileDefaultRetired"
+  },
+  "paymentTermProfileSaveFailed": "El perfil no se guardó. Inténtelo de nuevo.",
+  "@paymentTermProfileSaveFailed": {
+    "description": "#4522 payment-term profiles: paymentTermProfileSaveFailed"
+  },
+  "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",
+  "@refusalPaymentTermProfile": {
+    "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
+  },
+  "paymentTermProfileField": "Perfil de pago",
+  "@paymentTermProfileField": {
+    "description": "#4522 payment-term profiles: paymentTermProfileField"
+  },
+  "paymentTermProfileFollowDefault": "El perfil predeterminado de la empresa",
+  "@paymentTermProfileFollowDefault": {
+    "description": "#4522 payment-term profiles: paymentTermProfileFollowDefault"
+  },
+  "paymentTermProfileRequest": "Solicitar este perfil",
+  "@paymentTermProfileRequest": {
+    "description": "#4522 payment-term profiles: paymentTermProfileRequest"
+  },
+  "paymentTermProfileOfMember": "Vence según: {name}",
+  "@paymentTermProfileOfMember": {
+    "description": "#4522 payment-term profiles: paymentTermProfileOfMember",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTermProfileNone": "Ninguno: los días de abajo",
+  "@paymentTermProfileNone": {
+    "description": "#4522 payment-term profiles: paymentTermProfileNone"
+  }
+}

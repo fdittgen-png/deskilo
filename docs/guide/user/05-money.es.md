@@ -629,6 +629,28 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Perfiles de pago
+
+**Público:** Administrador/a · Propietario
+
+Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los días tras su fecha, luego hasta el final de ese mes o no. También lleva un descuento por pronto pago (un porcentaje y sus días), la penalización por demora como tipo anual y la indemnización de cobro. Un perfil es el predeterminado de la empresa; un miembro o un proveedor puede tener el suyo.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de pago**.
+2. Pulse **Nuevo perfil**, indique **Nombre** y **Días hasta el vencimiento**, active **Luego hasta el final de ese mes** si procede, y rellene **Descuento por pronto pago (%)** con **Descuento en (días)**, **Penalización por demora (% anual)** e **Indemnización de cobro** si la empresa los indica. Active **Predeterminado de la empresa** para el perfil que sigue un miembro o un proveedor sin perfil propio.
+3. En un perfil, pulse la estrella para hacerlo predeterminado, o **Retirar** para dejar de ofrecerlo; un perfil retirado vuelve con **Recuperar**.
+4. Para un miembro, abra su página: la tarjeta **Condiciones de pago** nombra el perfil según el que vencen sus facturas. Un administrador que puede cambiar las condiciones de pago elige otro **Perfil de pago** y pulsa **Solicitar este perfil**; el cambio pasa a validación como un cambio del texto de las condiciones.
+5. Para un proveedor, abra sus **Contactos** y elija su **Perfil de pago** en las condiciones acordadas con él.
+
+**Conviene saber**
+
+- Una factura vence según el perfil de su miembro, si no según el perfil predeterminado, si no según los días de los ajustes de recordatorio. La fecha se fija al emitirla: cambiar un perfil después no mueve ninguna factura emitida.
+- Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
+- El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
+- Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Contactos y condiciones de proveedores
 
@@ -872,6 +894,7 @@ Abra **Stock → Grupos de artículos** (requiere la función *Grupos de artícu
 - **Un artículo sigue a su grupo mientras no tenga un valor propio.** Rige el valor del propio artículo si lo tiene, si no el de su subgrupo, si no el de su grupo. Abra un artículo en **Stock → Artículos** y elija **Cambiar de grupo** para ver de dónde viene cada ajuste (*Del grupo Bebidas desde el 3 dic.* o *Valor propio*), moverlo a otro grupo y devolver un valor propio con **Usar el valor del grupo**. En los **ajustes de stock** del artículo, *Valor propio* aparece junto a un ajuste en el que el artículo conserva su propio valor frente a su grupo (seguimiento, caducidad, unidad de inventario).
 - **Cada cambio se previsualiza.** Al guardar un grupo se muestra primero lo que el cambio alcanza: *se aplica a 1, 1 conservan su propio valor, 0 no se pueden alcanzar*. No se aplica nada hasta guardar por segunda vez; cualquier edición intermedia pide una nueva vista previa. Un artículo que el cambio no puede alcanzar (por ejemplo una unidad en un artículo que ya tiene movimientos) se lista, y el cambio del grupo se guarda para los demás.
 - **Propuestas y precios.** Un grupo puede proponer a un artículo nuevo una **unidad de compra por defecto** con su factor (un número o una fracción como 1/3), un **punto y una cantidad de pedido** y una **zona de almacén**: se copian en un artículo nuevo como punto de partida y no alcanzan a ningún artículo existente. El **tipo de IVA**, la **clase de operación**, el **redondeo del precio** y el **margen objetivo sobre el coste** solo los muestra y fija quien puede gestionar servicios y ver las finanzas; para los demás ni se muestran ni los cambia un guardado.
+- **Impuesto y unidad de recepción.** Un grupo nombra también el **IVA en la venta**, el **IVA en la compra** (cada uno elegido entre los tipos de la empresa) y la **Unidad de recepción de mercancías** con su factor. Como las unidades del grupo, se siguen en directo: un artículo sin valor propio lee el actual de su grupo y lo dice, un cambio del grupo lo alcanza al instante, y un artículo puede tomar uno propio y devolverlo al del grupo. Una nueva línea de pedido o de factura del artículo empieza con ese tipo, y una recepción de mercancías ofrece la unidad de recepción además de las unidades de la línea. Solo las muestra y cambia quien puede gestionar los servicios y ver las finanzas.
 - **Historial.** La hoja del grupo lista cada cambio con cuántos artículos alcanzó; la línea de origen de un artículo dice desde cuándo.
 - Un subgrupo no puede tener subgrupos; las etiquetas por pieza necesitan seguimiento por pieza; un grupo que aún usan artículos no se elimina (muévalos primero). Lo ya registrado — facturas, recepciones, movimientos — nunca cambia.
 - Cambiar los grupos requiere el derecho de gestionar el stock; leerlos, el de verlo.

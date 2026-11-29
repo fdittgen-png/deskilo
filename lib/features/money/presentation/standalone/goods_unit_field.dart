@@ -18,6 +18,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
+import '../../providers/item_rates_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/pickable_units_provider.dart';
 import 'goods_conversion_dialog.dart';
@@ -38,6 +39,10 @@ Future<void> startGoodsLine(
   required VoidCallback done,
 }) async {
   final (:workspaceId, :locale, :labelOf) = words;
+  // the line is under the sale rate its item is under (its own, else its group's), unless one was picked
+  final rate = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.sale;
+  if (form.itemId != itemId) return;
+  if (rate != null && form.rateId == null) form.rateId = rate;
   final units = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: null)).future);
   if (form.itemId != itemId) return;
   final chosen = unit ?? units?.saleUnit;

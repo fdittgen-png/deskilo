@@ -263,6 +263,7 @@ void main() {
         await _tap(tester, 'item-group-add');
         await tester.enterText(find.byKey(const ValueKey('item-group-name')), 'Fresh');
         await _choose(tester, 'item-group-vat', 'Reduced 5.5 %');
+        await _choose(tester, 'item-group-purchase-vat', 'Standard 20 %');
         await _choose(tester, 'item-group-supply', _en.itemGroupSupplyGeneral);
         await _choose(tester, 'item-group-rounding', '0.05');
         await tester.enterText(find.byKey(const ValueKey('item-group-margin')), '35,5');
@@ -271,6 +272,7 @@ void main() {
         await _tap(tester, 'item-group-save');
         final saved = (await w.groups('ws-1')).firstWhere((g) => g.name == 'Fresh');
         expect(saved.params['vat_rate_id'], 'vat-red');
+        expect(saved.params[groupParamPurchaseVat], 'vat-std', reason: 'the group names the VAT its items are bought under, apart from the one they are sold under');
         expect(saved.params['supply_class'], 'general');
         expect(saved.params['price_rounding'], '0.05');
         expect(saved.params['target_margin_bps'], 3550);
@@ -505,5 +507,42 @@ void main() {
 
     await own('demo-item-milk', 'inherit', null, 'r-4');
     expect((await sale('demo-item-milk'), await source('demo-item-milk')), ('carton', 'group'), reason: 'back to the group\'s');
+  });
+
+  // #4479 -- a group's sale VAT, purchase VAT and receive unit are followed live by the items without their own
+  test('an item without its own tax and receive unit reads its group\'s as they are now; one with its own keeps it; one that gave it back follows again', () async {
+    final config = DemoStockConfigCommands('ws-1');
+    final w = DemoItemGroups('ws-1', config, () => DateTime(2026, 11, 28));
+    Future<void> group(Map<String, Object?> parameters, String request) async {
+      final drinks = (await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks');
+      await w.save('ws-1', requestId: request, groupId: drinks.id, expectedRevision: drinks.revision, body: ItemGroupDraft(name: drinks.name, parentId: drinks.parentId, parameters: parameters));
+    }
+
+    Future<(Object?, String)> read(String item, String param) async {
+      final p = (await w.effective('ws-1', item)).params[param]!;
+      return (p.value, p.source);
+    }
+
+    Future<void> own(String item, String param, String mode, Object? value, String request) async => w.setOverride('ws-1', request, (
+      itemId: item,
+      expectedRevision: (await config.item('ws-1', item))!.revision,
+      parameter: param,
+      mode: mode,
+      value: value,
+    ));
+
+    await group({'vat_rate_id': 'vat-red', groupParamPurchaseVat: 'vat-std', groupParamReceiveUnit: 'box', groupParamReceiveFactorNum: 6, groupParamReceiveFactorDen: 1}, 'r-1');
+    expect(await read('demo-item-milk', 'vat_rate_id'), ('vat-red', 'group'), reason: 'nothing was copied: the item reads the group');
+    expect(await read('demo-item-milk', groupParamPurchaseVat), ('vat-std', 'group'));
+    expect(await read('demo-item-milk', groupParamReceiveUnit), ('box', 'group'));
+
+    await own('demo-item-milk', groupParamPurchaseVat, 'set', 'vat-red', 'r-2');
+    await group({'vat_rate_id': 'vat-red', groupParamPurchaseVat: 'vat-zero', groupParamReceiveUnit: 'box', groupParamReceiveFactorNum: 6, groupParamReceiveFactorDen: 1}, 'r-3');
+    expect(await read('demo-item-syrup', groupParamPurchaseVat), ('vat-zero', 'group'), reason: 'the group changed: the item without its own follows at once');
+    expect(await read('demo-item-milk', groupParamPurchaseVat), ('vat-red', 'item'), reason: 'the one with its own keeps it');
+
+    await own('demo-item-milk', groupParamPurchaseVat, 'inherit', null, 'r-4');
+    expect(await read('demo-item-milk', groupParamPurchaseVat), ('vat-zero', 'group'), reason: 'back to the group\'s');
+    expect((await w.ratesInForce('ws-1'))['demo-item-milk'], (sale: 'vat-red', purchase: 'vat-zero'), reason: 'the rates in force are read in one call');
   });
 }

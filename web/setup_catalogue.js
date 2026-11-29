@@ -754,6 +754,10 @@ window.SETUP_REGISTRY={
   [
    "counterStockOnKeys",
    false
+  ],
+  [
+   "paymentTermProfiles",
+   false
   ]
  ],
  "requires": {
@@ -889,7 +893,8 @@ window.SETUP_REGISTRY={
   "counterCashReasons": "counterTillSessions",
   "supplierContacts": "supplyExpenses",
   "stockLabels": "stockManagement",
-  "counterStockOnKeys": "counterTillSessions"
+  "counterStockOnKeys": "counterTillSessions",
+  "paymentTermProfiles": "invoicing"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1611,6 +1616,7 @@ window.SETUP_PROCESSES=[
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
+     "paymentTermProfiles",
      "carnets",
      "counterReceipts",
      "counterTillSessions",
@@ -2050,7 +2056,8 @@ window.SETUP_LEVELS={
       "standaloneInvoicing",
       "billingCustomers",
       "customerQuotes",
-      "serviceFulfilment"
+      "serviceFulfilment",
+      "paymentTermProfiles"
      ],
      "needs": {}
     }

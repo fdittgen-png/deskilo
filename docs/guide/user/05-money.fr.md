@@ -629,6 +629,28 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Profils de paiement
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un profil de paiement dit quand une facture ou une facture fournisseur est due : les jours après sa date, puis jusqu’à la fin de ce mois ou non. Il porte aussi un escompte (un pourcentage et ses jours), la pénalité de retard en taux annuel et l’indemnité de recouvrement. Un profil est celui de l’entreprise par défaut ; un membre ou un fournisseur peut avoir le sien.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de paiement**.
+2. Touchez **Nouveau profil**, indiquez **Nom** et **Jours avant échéance**, activez **Puis jusqu'à la fin de ce mois** s’il y a lieu, et remplissez **Escompte (%)** avec **Escompte sous (jours)**, **Pénalité de retard (% par an)** et **Indemnité de recouvrement** si l’entreprise les indique. Activez **Par défaut pour l'entreprise** pour le profil que suit un membre ou un fournisseur qui n’a pas le sien.
+3. Sur un profil, touchez l’étoile pour en faire le profil par défaut, ou **Retirer** pour ne plus le proposer ; un profil retiré revient avec **Rétablir**.
+4. Pour un membre, ouvrez sa page : la carte **Conditions de paiement** nomme le profil selon lequel ses factures sont dues. Un administrateur qui peut changer les conditions de paiement choisit un autre **Profil de paiement** et touche **Demander ce profil** ; le changement passe en validation comme un changement du texte des conditions.
+5. Pour un fournisseur, ouvrez ses **Contacts** et choisissez son **Profil de paiement** sous les conditions convenues avec lui.
+
+**Bon à savoir**
+
+- Une facture est due selon le profil de son membre, sinon le profil par défaut, sinon les jours des réglages de relance. La date est fixée à l’émission : changer un profil ensuite ne déplace aucune facture émise.
+- Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
+- Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
+- Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Contacts et conditions des fournisseurs
 
@@ -872,6 +894,7 @@ Ouvrez **Stock → Groupes d’articles** (il faut la fonction *Groupes d’arti
 - **Un article suit son groupe tant qu’il n’a pas sa propre valeur.** La valeur en vigueur est celle de l’article s’il en a une, sinon celle de son sous-groupe, sinon celle de son groupe. Ouvrez un article dans **Stock → Articles** et choisissez **Changer de groupe** pour voir d’où vient chaque réglage (*Du groupe Boissons depuis le 3 déc.* ou *Valeur propre*), le déplacer dans un autre groupe et rendre une valeur propre avec **Utiliser la valeur du groupe**. Dans les **réglages de stock** de l’article, *Valeur propre* s’affiche à côté d’un réglage pour lequel l’article garde sa propre valeur face à son groupe (suivi, durée de conservation, unité de stock).
 - **Chaque changement est prévisualisé.** En enregistrant un groupe, vous voyez d’abord ce que le changement atteint : *s’applique à 1, 1 gardent leur propre valeur, 0 ne peuvent pas être atteints*. Rien n’est appliqué avant un deuxième enregistrement ; toute modification entre-temps demande un nouvel aperçu. Un article que le changement ne peut pas atteindre (par exemple une unité sur un article qui a déjà des mouvements) est listé, et le changement du groupe est enregistré pour les autres.
 - **Propositions et prix.** Un groupe peut proposer à un nouvel article une **unité d'achat par défaut** avec son facteur (un nombre ou une fraction comme 1/3), un **seuil et une quantité de réapprovisionnement** et une **zone de rangement** : ils sont copiés dans un nouvel article comme point de départ et n'atteignent aucun article existant. Le **taux de TVA**, la **nature de la prestation**, l'**arrondi du prix** et la **marge cible sur le coût** ne sont montrés et réglés que par qui peut gérer les services et voir les finances ; pour tous les autres, ils ne sont ni montrés ni modifiés par un enregistrement.
+- **Taxe et unité de réception.** Un groupe nomme aussi la **TVA à la vente**, la **TVA à l'achat** (chacune choisie parmi les taux de l'entreprise) et l'**Unité de réception des marchandises** avec son facteur. Comme les unités du groupe, elles sont suivies en direct : un article sans valeur propre lit la valeur actuelle de son groupe et le dit, une modification du groupe l'atteint aussitôt, et un article peut prendre la sienne et la rendre au groupe. Une nouvelle ligne de commande ou de facture pour l'article démarre sous ce taux, et une réception de marchandises propose l'unité de réception en plus des unités de la ligne. Elles ne sont montrées et modifiées que par qui peut gérer les services et voir les finances.
 - **Historique.** La feuille du groupe liste chaque changement avec le nombre d’articles atteints ; la ligne d’origine d’un article dit depuis quand.
 - Un sous-groupe ne peut pas avoir de sous-groupes ; les puces par pièce demandent un suivi à la pièce ; un groupe encore utilisé par des articles ne se supprime pas (déplacez-les d’abord). Ce qui est déjà enregistré — factures, réceptions, mouvements — ne change jamais.
 - Modifier les groupes demande le droit de gérer le stock ; les lire, celui de le voir.

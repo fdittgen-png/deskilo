@@ -32,3 +32,5 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 "$out/layout_keys_test"
 "$out/basket_test"
 "$out/text_copy_test"
+# #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
+python3 "$here/../../../../tools/till_flash_test.py"

@@ -65,6 +65,9 @@ const Map<WorkspaceFeature, String> platformDefaultReasons = {
       'Off hides the terms card; on changes no terms until an authorised '
       'request is validated, and absent overrides inherit workspace terms '
       '(#881).',
+  WorkspaceFeature.paymentTermProfiles:
+      'Off, an invoice is due after the days of the dunning settings and a bill after its supplier\'s days, as before; no profile '
+      'is read or offered (#4522).',
   WorkspaceFeature.memberReports:
       'Off hides member report actions; on offers agreement and payments '
       'documents for a person to generate on request (#494).',

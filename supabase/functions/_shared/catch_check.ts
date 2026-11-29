@@ -9,6 +9,9 @@
 // The same check holds the other half of the rule at zero: a function logs only through the
 // structured logger, so `console.*` appears in _shared/log.ts (and this tool) and nowhere else.
 //
+// #4423 -- and a third at zero: the environment is read through _shared/config.ts, so `Deno.env.get(`
+// appears under _shared/ and nowhere else, in a function or in its tests.
+//
 //   deno run -A supabase/functions/_shared/catch_check.ts            # check the tree
 //   deno run -A supabase/functions/_shared/catch_check.ts --write    # write the baseline
 
@@ -133,6 +136,35 @@ export function consoleCalls(source: string): number[] {
   return lines;
 }
 
+/** The `Deno.env.get(` calls of [source] outside its strings and comments, as their line numbers. */
+export function envReads(source: string): number[] {
+  const masked = mask(source);
+  const lines: number[] = [];
+  const call = /\bDeno\s*\.\s*env\s*\.\s*get\s*\(/g;
+  let m: RegExpExecArray | null;
+  while ((m = call.exec(masked)) !== null) {
+    lines.push(masked.slice(0, m.index).split("\n").length);
+  }
+  return lines;
+}
+
+/** Every .ts file under [root], a function's tests included (the environment rule reads them too). */
+export function allFiles(root: string): string[] {
+  const out: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of Deno.readDirSync(dir)) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory) {
+        if (entry.name !== "node_modules") walk(path);
+      } else if (entry.name.endsWith(".ts")) {
+        out.push(path);
+      }
+    }
+  };
+  walk(root);
+  return out.sort();
+}
+
 /** The files that may write to the console: the logger itself, and this tool's own report. */
 export const CONSOLE_OWNERS = new Set(["_shared/log.ts", "_shared/catch_check.ts"]);
 
@@ -169,6 +201,14 @@ export function checkTree(
       for (const line of consoleCalls(source)) {
         problems.push(`${name}:${line}: console.* -- log through logLine (_shared/log.ts) instead`);
       }
+    }
+  }
+  // #4423 -- the environment only through _shared/config.ts
+  for (const file of allFiles(root)) {
+    const name = file.slice(root.length + 1);
+    if (name.startsWith("_shared/")) continue;
+    for (const line of envReads(Deno.readTextFileSync(file))) {
+      problems.push(`${name}:${line}: Deno.env.get -- read the environment through env(KEYS.x) (_shared/config.ts) instead`);
     }
   }
   for (const [file, n] of Object.entries(counts)) {

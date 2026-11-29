@@ -134,9 +134,10 @@ select is((select shelf_life_days from public.services where id = pg_temp.u(301)
 -- ── an item's own value, written by the service editor, survives a change of the group ──
 insert into public.vat_rates (id, workspace_id, label, percent) values (pg_temp.u(404), pg_temp.u(101), 'Intermediate', 10);
 update public.services set vat_rate_id = pg_temp.u(401) where id = pg_temp.u(302);
-select is((select group_overrides from public.services where id = pg_temp.u(302)), array['vat_rate_id']::text[], 'an item''s own VAT, written directly, is marked as its own');
+-- #4479: an own sale VAT is the item's non-null column, read as its own; the group's VAT is read live, so no mark is kept
+select is(pg_temp.eff(302, 'vat_rate_id'), pg_temp.u(401)::text || '|item', 'an item''s own VAT, written directly, is its own');
 select pg_temp.sv(1, 994, 501, 3, format('{"parameters": {"vat_rate_id": "%s"}}', pg_temp.u(404)));
-select is((select (vat_rate_id = pg_temp.u(404))::text || '|' || (select (vat_rate_id = pg_temp.u(401))::text from public.services where id = pg_temp.u(302)) from public.services where id = pg_temp.u(301)),
+select is((pg_temp.eff(301, 'vat_rate_id') = pg_temp.u(404)::text || '|group')::text || '|' || (pg_temp.eff(302, 'vat_rate_id') = pg_temp.u(401)::text || '|item')::text,
   'true|true', 'a change of the group''s VAT reaches the inheriting item and leaves the one with its own');
 
 -- ── the finance values an item is proposed a price with ──

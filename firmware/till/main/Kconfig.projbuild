@@ -9,5 +9,7 @@ menu "DesKilo board"
             bool "LCDWiki E32R40T: 4 in ST7796S 480x320, XPT2046 touch"
         config DESKILO_BOARD_IDEASPARK
             bool "ideaspark ESP32: 1.9 in ST7789 170x320, no touch, BOOT button"
+        config DESKILO_BOARD_E32R28T
+            bool "LCDWiki E32R28T (ESP32-32E, 2.8 in): ILI9341 320x240, XPT2046 touch"
     endchoice
 endmenu

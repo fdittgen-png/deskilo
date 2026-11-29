@@ -115,6 +115,7 @@ import 'package:deskilo/features/money/domain/credit_product.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
 import 'package:deskilo/features/money/domain/money_repository.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart'
     show RecordedPaymentsRepository;
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
@@ -127,6 +128,7 @@ import 'package:deskilo/features/money/providers/expense_category_providers.dart
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart'
     show recordedPaymentsRepositoryProvider;
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
@@ -266,6 +268,7 @@ List<Override> standardTestOverrides({
   // #3853 — a test of the stored originals brings its own store.
   InvoiceOriginalRepository? invoiceOriginals,
   ExpenseCategoryRepository? expenseCategories,
+  PaymentTermProfileRepository? paymentTermProfiles,
   SupplierContactRepository? supplierContacts,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
@@ -388,6 +391,8 @@ List<Override> standardTestOverrides({
     recorderLogBackendProvider.overrideWithValue(MemoryRecorderLogBackend()),
     // #4512 — the business's expense categories, in memory: the five a business starts with.
     expenseCategoryRepositoryProvider.overrideWith((ref) => expenseCategories ?? InMemoryExpenseCategories()),
+    // #4522 — the business's payment-term profiles, in memory: none until a test gives some.
+    paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
     // #3853 — the stored originals of the invoices, in memory.
     invoiceOriginalRepositoryProvider.overrideWithValue(

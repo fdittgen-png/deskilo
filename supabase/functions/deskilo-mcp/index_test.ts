@@ -12,6 +12,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import { exportJWK, generateKeyPair, type KeyLike, SignJWT } from "npm:jose@5.9.6";
 import { handle, projectData, LIMITS, REFUSAL_TEXT, SDK_VERSION, summarize } from "./index.ts";
+import { env, KEYS } from "../_shared/config.ts";
 import { MCP_TOOLS } from "../_shared/mcp_contract.ts";
 
 /** #2393 — valid availability arguments, so a test reaches the facade. */
@@ -707,7 +708,7 @@ Deno.test("#2393 tools/list matches the reviewed golden: names, titles, annotati
                     input: await digest(t.inputSchema), output: await digest(t.outputSchema) };
   }
   const goldenUrl = new URL("./tools_list.golden.json", import.meta.url);
-  if (Deno.env.get("UPDATE_GOLDEN") === "1") {
+  if (env(KEYS.updateGolden) === "1") {
     await Deno.writeTextFile(goldenUrl, JSON.stringify(current, null, 2) + "\n");
   }
   const golden = JSON.parse(await Deno.readTextFile(goldenUrl));

@@ -3040,6 +3040,28 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+<!-- anchor: user.money.payment.term.profiles -->
+### Profili di pagamento
+
+**Destinatari:** Amministratore · Proprietario
+
+Un profilo di pagamento dice quando scade una fattura o una fattura del fornitore: i giorni dopo la data, poi fino alla fine di quel mese oppure no. Porta anche uno sconto per pagamento anticipato (una percentuale e i suoi giorni), la penale di mora come tasso annuo e l’indennità di recupero. Un profilo è quello predefinito dell’azienda; un membro o un fornitore può averne uno proprio.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di pagamento**.
+2. Toccare **Nuovo profilo**, indicare **Nome** e **Giorni alla scadenza**, attivare **Poi fino alla fine di quel mese** dove vale, e compilare **Sconto per pagamento anticipato (%)** con **Sconto entro (giorni)**, **Penale di mora (% annuo)** e **Indennità di recupero** dove l’azienda li indica. Attivare **Predefinito dell'azienda** per il profilo che segue un membro o un fornitore senza un profilo proprio.
+3. Su un profilo, toccare la stella per renderlo predefinito, o **Ritirare** per non offrirlo più; un profilo ritirato torna con **Ripristinare**.
+4. Per un membro, aprire la sua pagina: la scheda **Condizioni di pagamento** nomina il profilo secondo cui scadono le sue fatture. Un amministratore che può cambiare le condizioni di pagamento sceglie un altro **Profilo di pagamento** e tocca **Richiedere questo profilo**; la modifica passa in convalida come una modifica del testo delle condizioni.
+5. Per un fornitore, aprire i suoi **Contatti** e scegliere il suo **Profilo di pagamento** tra le condizioni concordate con lui.
+
+**Da sapere**
+
+- Una fattura scade secondo il profilo del suo membro, altrimenti secondo il profilo predefinito, altrimenti secondo i giorni delle impostazioni dei solleciti. La data si fissa all’emissione: cambiare un profilo in seguito non sposta nessuna fattura emessa.
+- Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
+- Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
+- I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
+
 <!-- anchor: user.money.supplier.contacts -->
 ### Contatti e condizioni dei fornitori
 
@@ -3283,6 +3305,7 @@ Apra **Magazzino → Gruppi di articoli** (serve la funzione *Gruppi di articoli
 - **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per vedere da dove viene ogni impostazione (*Dal gruppo Bevande dal 3 dic.* o *Valore proprio*), spostarlo in un altro gruppo e restituire un valore proprio con **Usa il valore del gruppo**. Nelle **impostazioni di magazzino** dell’articolo, *Valore proprio* compare accanto a un’impostazione per cui l’articolo mantiene un valore proprio rispetto al suo gruppo (tracciamento, scadenza, unità di inventario).
 - **Ogni modifica è mostrata in anteprima.** Salvando un gruppo vede prima cosa raggiunge la modifica: *si applica a 1, 1 mantengono il proprio valore, 0 non sono raggiungibili*. Nulla viene applicato finché non salva una seconda volta; ogni modifica intermedia chiede una nuova anteprima. Un articolo che la modifica non può raggiungere (ad esempio un’unità su un articolo che ha già movimenti) viene elencato, e la modifica del gruppo viene salvata per gli altri.
 - **Proposte e prezzi.** Un gruppo può proporre a un nuovo articolo un'**unità di acquisto predefinita** con il suo fattore (un numero o una frazione come 1/3), un **punto e una quantità di riordino** e una **zona di giacenza**: vengono copiati in un nuovo articolo come punto di partenza e non raggiungono nessun articolo esistente. L'**aliquota IVA**, il **tipo di operazione**, l'**arrotondamento del prezzo** e il **margine obiettivo sul costo** li mostra e li imposta solo chi può gestire i servizi e vedere le finanze; per tutti gli altri non sono né mostrati né modificati da un salvataggio.
+- **Imposta e unità di ricezione.** Un gruppo indica anche l'**IVA alla vendita**, l'**IVA all'acquisto** (ognuna scelta tra le aliquote dell'azienda) e l'**Unità di ricezione delle merci** con il suo fattore. Come le unità del gruppo, sono seguite in diretta: un articolo senza valore proprio legge quello attuale del suo gruppo e lo dice, una modifica del gruppo lo raggiunge subito, e un articolo può prendere il proprio e restituirlo al gruppo. Una nuova riga d'ordine o di fattura per l'articolo parte con quell'aliquota, e una ricezione di merci propone l'unità di ricezione oltre alle unità della riga. Sono mostrate e modificate solo da chi può gestire i servizi e vedere le finanze.
 - **Cronologia.** Il foglio del gruppo elenca ogni modifica con quanti articoli ha raggiunto; la riga di origine di un articolo dice da quando.
 - Un sottogruppo non può avere sottogruppi; i tag per pezzo richiedono il tracciamento per pezzo; un gruppo ancora usato da articoli non si elimina (li sposti prima). Ciò che è già registrato — fatture, ricezioni, movimenti — non cambia mai.
 - Modificare i gruppi richiede il diritto di gestire il magazzino; leggerli, quello di vederlo.
