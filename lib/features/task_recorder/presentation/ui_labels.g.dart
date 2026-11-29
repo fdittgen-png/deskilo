@@ -7600,7 +7600,6 @@ Map<String, _Getter> _part16() => {
   'shortcutViewMonth': (l) => l.shortcutViewMonth,
   'spaceCodesDesc': (l) => l.spaceCodesDesc,
   'standaloneFieldBasis': (l) => l.standaloneFieldBasis,
-  'standaloneInvoiceLineVariant': (l) => l.standaloneInvoiceLineVariant,
   'standaloneInvoicePreviewTax': (l) => l.standaloneInvoicePreviewTax,
   'statusPaymentsMatched': (l) => l.statusPaymentsMatched,
   'stockBulkReadHint': (l) => l.stockBulkReadHint,

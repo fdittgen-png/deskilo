@@ -21811,10 +21811,6 @@
       }
     }
   },
-  "standaloneInvoiceLineVariant": "Variante",
-  "@standaloneInvoiceLineVariant": {
-    "description": "#4544 goods line variants: standaloneInvoiceLineVariant"
-  },
   "standaloneInvoiceLineVariantHint": "Elija la variante (obligatorio)",
   "@standaloneInvoiceLineVariantHint": {
     "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"

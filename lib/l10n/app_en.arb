@@ -48170,10 +48170,6 @@
       }
     }
   },
-  "standaloneInvoiceLineVariant": "Variant",
-  "@standaloneInvoiceLineVariant": {
-    "description": "#4544 goods line variants: standaloneInvoiceLineVariant"
-  },
   "standaloneInvoiceLineVariantHint": "Pick the variant (required)",
   "@standaloneInvoiceLineVariantHint": {
     "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"

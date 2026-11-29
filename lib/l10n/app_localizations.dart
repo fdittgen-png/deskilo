@@ -59307,12 +59307,6 @@ abstract class AppLocalizations {
   /// **'{unit} (set a conversion)'**
   String standaloneInvoiceLineUnitDefine(String unit);
 
-  /// #4544 goods line variants: standaloneInvoiceLineVariant
-  ///
-  /// In en, this message translates to:
-  /// **'Variant'**
-  String get standaloneInvoiceLineVariant;
-
   /// #4544 goods line variants: standaloneInvoiceLineVariantHint
   ///
   /// In en, this message translates to:

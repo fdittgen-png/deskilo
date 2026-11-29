@@ -15803,7 +15803,6 @@ const Set<String> uiLabelKeys = {
   'standaloneInvoiceLineRateDefault',
   'standaloneInvoiceLineService',
   'standaloneInvoiceLineUnit',
-  'standaloneInvoiceLineVariant',
   'standaloneInvoiceLineVariantHint',
   'standaloneInvoiceLines',
   'standaloneInvoiceLookAgain',

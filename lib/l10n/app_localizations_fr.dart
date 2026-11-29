@@ -37493,9 +37493,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get standaloneInvoiceLineVariant => 'Variante';
-
-  @override
   String get standaloneInvoiceLineVariantHint =>
       'Choisissez la variante (obligatoire)';
 

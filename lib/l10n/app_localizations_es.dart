@@ -37340,9 +37340,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get standaloneInvoiceLineVariant => 'Variante';
-
-  @override
   String get standaloneInvoiceLineVariantHint =>
       'Elija la variante (obligatorio)';
 

@@ -35,7 +35,7 @@ class LineVariantField extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 16),
       child: AppDropdownField<String>(
         key: ValueKey('standalone-line-$index-variant'),
-        label: l.standaloneInvoiceLineVariant,
+        label: l.standaloneFieldVariant,
         hint: l.standaloneInvoiceLineVariantHint,
         value: variants.any((v) => v.id == held) ? held : null,
         items: [for (final v in variants) (v.id, v.label)],
