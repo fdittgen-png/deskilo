@@ -266,4 +266,26 @@ $a$, 'the receive unit');
 end
 $factor$;
 
+-- the two readers of an item's sale VAT that took the column alone read the rate in force: an item that inherits its group's rate
+-- keeps no column of its own, and its service charge and its goods line are taxed under the group's
+do $readers$
+declare
+  v_def text := pg_get_functiondef('public.record_service_charge(uuid, uuid, uuid, integer, text)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_once(v_def, $a$public.vat_rate_percent_at(v_service.vat_rate_id, current_date),$a$,
+    $a$public.vat_rate_percent_at(coalesce(v_service.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_service.id, 'vat_rate_id')), current_date),$a$,
+    'the service charge rate');
+  execute v_def;
+
+  v_def := pg_get_functiondef(to_regprocedure('public.standalone_invoice_goods_input(uuid, jsonb, integer, text, text, text)'));
+  v_def := pg_temp.anchor_once(v_def, $a$if nullif(p_line ->> 'vat_rate_id', '') is null and v_item.vat_rate_id is not null then
+    v_in := v_in || jsonb_build_object('vat_rate_id', v_item.vat_rate_id);$a$,
+    $a$if nullif(p_line ->> 'vat_rate_id', '') is null
+     and coalesce(v_item.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_item.id, 'vat_rate_id')) is not null then
+    v_in := v_in || jsonb_build_object('vat_rate_id', coalesce(v_item.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_item.id, 'vat_rate_id')));$a$,
+    'the goods line rate');
+  execute v_def;
+end
+$readers$;
+
 select public.set_deskilo_schema_version(1015);

@@ -5,7 +5,7 @@
 -- before its group's; a rate that is not the business's active one is refused; the stock manager without the finances changes none of
 -- them; the till's receipt line takes the sale rate in force. Nothing is written into the item by the group. Rolled back.
 begin;
-select plan(23);
+select plan(24);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -93,6 +93,8 @@ select is(pg_temp.sv(905, 501, 1, format('{"parameters": {"vat_rate_id": "%s"}}'
   'the change reaches the one item without its own value');
 select is(pg_temp.eff(301, 'vat_rate_id'), pg_temp.u(601)::text || '|group', 'the inheriting item reads the new rate at once');
 select is(pg_temp.eff(302, 'vat_rate_id'), pg_temp.u(603)::text || '|item', 'the item with its own rate keeps it');
+select is(public.standalone_invoice_goods_input(pg_temp.u(101), jsonb_build_object('item_id', pg_temp.u(301)), 0, 'FR', 'FR', 'auto') -> 'input' ->> 'vat_rate_id', pg_temp.u(601)::text,
+  'a goods line of the inheriting item is taxed under its group''s rate');
 
 -- back to the group's
 select is(pg_temp.ovr(906, 302, pg_temp.rev(302), 'vat_rate_id', 'inherit')::jsonb -> 'effective' ->> 'source', 'group', 'an item goes back to the group''s rate');

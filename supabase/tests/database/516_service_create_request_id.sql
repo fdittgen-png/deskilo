@@ -74,7 +74,7 @@ create or replace function pg_temp.sqlstate_of(p_sql text) returns text language
 begin execute p_sql; return 'none'; exception when others then return sqlstate; end
 $f$;
 select is(pg_temp.sqlstate_of(format('insert into public.services (workspace_id, name, price_cents, vat_rate_id) values (%L, %L, 100, %L)', pg_temp.u(101), 'Direct foreign rate', pg_temp.u(802))),
-  '23503', 'and so is a direct insert naming it');
+  'DKG11', 'and so is a direct insert naming it, by the same named refusal (#4479: the guard answers before the key)');
 
 select * from finish();
 rollback;
