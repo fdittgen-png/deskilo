@@ -7,7 +7,7 @@
 -- A file of its own: restated beside anything else it outgrows the installer's argument limit. It carries every feature the
 -- generator knows. The feature, its registry row, the builtin template and the setup levels are 1010.
 --
--- restates 1006
+-- restates 1009
 create or replace function public.template_field_registry()
 returns jsonb
 language sql
