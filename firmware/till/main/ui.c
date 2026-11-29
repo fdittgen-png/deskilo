@@ -328,7 +328,7 @@ static void cal_show(void) {
 
 static void cal_finish(void) {
     touch_cal_t c;
-    if (!touch_cal_fit(480, 320, s_cal_rx, s_cal_ry, &c)) {   // a cross the mapping does not put back: nothing is kept
+    if (!touch_cal_fit(lv_disp_get_hor_res(NULL), lv_disp_get_ver_res(NULL), s_cal_rx, s_cal_ry, &c)) {   // a cross the mapping does not put back: nothing is kept
         s_cal_step = 0;
         lv_label_set_text(s_cal_text, T(S_CAL_RETRY));
         lv_obj_set_pos(s_cal_cross, CAL_X[0] - 20, CAL_Y[0] - 20);
@@ -363,9 +363,9 @@ static void cal_poll(lv_timer_t *t) {
 
 void ui_calibrate(void) {
     if (s_cal) return;
-    touch_cal_targets(480, 320, CAL_X, CAL_Y);
+    touch_cal_targets(lv_disp_get_hor_res(NULL), lv_disp_get_ver_res(NULL), CAL_X, CAL_Y);
     s_cal = lv_obj_create(lv_layer_top());
-    lv_obj_set_size(s_cal, 480, 320);
+    lv_obj_set_size(s_cal, lv_disp_get_hor_res(NULL), lv_disp_get_ver_res(NULL));
     lv_obj_set_pos(s_cal, 0, 0);
     lv_obj_set_style_bg_color(s_cal, lv_color_white(), 0);
     lv_obj_set_style_radius(s_cal, 0, 0);
