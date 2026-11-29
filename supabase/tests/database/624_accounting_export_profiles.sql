@@ -5,7 +5,7 @@
 -- its issuer or format; an export is logged with the profile it started from, and one that names another business's profile is refused
 -- (DKX05); two issuers keep their own settings. Rolled back.
 begin;
-select plan(22);
+select plan(19);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004532' || lpad(n::text, 4, '0'))::uuid;
