@@ -140,16 +140,18 @@ begin
   execute v_def;
 
   v_def := pg_get_functiondef('public.item_group_save_core(uuid, uuid, uuid, uuid, integer, jsonb, jsonb, boolean)'::regprocedure);
-  v_def := pg_temp.anchor_once(v_def, $a$        default_sale_price_cents)
-      values ($a$, $a$        default_sale_price_cents, default_purchase_vat_rate_id, default_receive_unit, default_receive_factor_num,
-        default_receive_factor_den)
+  v_def := pg_temp.anchor_once(v_def, $a$        default_sale_price_cents, till_shows_stock)
+      values ($a$, $a$        default_sale_price_cents, till_shows_stock, default_purchase_vat_rate_id, default_receive_unit,
+        default_receive_factor_num, default_receive_factor_den)
       values ($a$, 'the insert columns');
-  v_def := pg_temp.anchor_once(v_def, $a$        v_new.default_sale_price_cents);$a$,
-    $a$        v_new.default_sale_price_cents, v_new.default_purchase_vat_rate_id, v_new.default_receive_unit, v_new.default_receive_factor_num,
-        v_new.default_receive_factor_den);$a$, 'the insert values');
-  v_def := pg_temp.anchor_once(v_def, $a$default_sale_price_cents = v_new.default_sale_price_cents
+  v_def := pg_temp.anchor_once(v_def, $a$        v_new.default_sale_price_cents, v_new.till_shows_stock);$a$,
+    $a$        v_new.default_sale_price_cents, v_new.till_shows_stock, v_new.default_purchase_vat_rate_id, v_new.default_receive_unit,
+        v_new.default_receive_factor_num, v_new.default_receive_factor_den);$a$, 'the insert values');
+  v_def := pg_temp.anchor_once(v_def, $a$default_sale_price_cents = v_new.default_sale_price_cents,
+        till_shows_stock = v_new.till_shows_stock
        where id = v_new.id;$a$,
     $a$default_sale_price_cents = v_new.default_sale_price_cents,
+        till_shows_stock = v_new.till_shows_stock,
         default_purchase_vat_rate_id = v_new.default_purchase_vat_rate_id, default_receive_unit = v_new.default_receive_unit,
         default_receive_factor_num = v_new.default_receive_factor_num, default_receive_factor_den = v_new.default_receive_factor_den
        where id = v_new.id;$a$, 'the update');
