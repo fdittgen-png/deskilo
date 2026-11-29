@@ -125,9 +125,7 @@ class _GroupDraft {
   String? unit;
   bool? sold;
   bool? showsStock;
-  String? tillCategory; // #4530 -- a category's code from the business's list
-  String? depositItem;
-  String? zone;
+  String? tillCategory, depositItem, zone; // #4530 -- tillCategory is a category's code from the business's list
   String? vat, purchaseVat;
   String? supply;
   String? rounding;
