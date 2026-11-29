@@ -19,7 +19,7 @@ String supplierContactRoleName(AppLocalizations l10n, SupplierContactRole role) 
     BuiltInContactRole.orders => l10n.supplierContactRoleOrders,
     BuiltInContactRole.invoices => l10n.supplierContactRoleInvoices,
     BuiltInContactRole.delivery => l10n.supplierContactRoleDelivery,
-    BuiltInContactRole.accounting => l10n.supplierContactRoleAccounting,
+    BuiltInContactRole.accounting => l10n.purchaseBillSectionAccounting,
     _ => l10n.supplierContactRoleOther,
   };
 }

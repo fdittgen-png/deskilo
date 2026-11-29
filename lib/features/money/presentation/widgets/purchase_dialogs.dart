@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_error_summary.dart';
@@ -221,7 +222,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     final DateTime? due;
     try {
       due = await SupplierOrderDefaults.dueOn(ref, widget.workspaceId, supplier, from: _invoiceDate.date);
-    } on Object {
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the due date was not proposed', error: e, stackTrace: st);
       return; // the person enters it as before
     }
     if (!mounted || due == null || _supplierId != supplier || _dueDate.date != null) return;

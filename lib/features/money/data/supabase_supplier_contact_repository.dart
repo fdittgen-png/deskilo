@@ -63,30 +63,19 @@ class SupabaseSupplierContactRepository implements SupplierContactRepository {
   }
 
   @override
-  Future<void> saveContact(
-    String workspaceId, {
-    String? id,
-    required String supplierId,
-    required String name,
-    required String roleId,
-    required String email,
-    required String phone,
-    required String note,
-    required bool preferred,
-    required String requestId,
-  }) async {
+  Future<void> saveContact(String workspaceId, SupplierContactDraft draft, {required String requestId}) async {
     await _client.rpc<Object?>('supplier_contact_save_v1', params: {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,
       'p_contact': <String, Object?>{
-        'id': ?id,
-        'supplier_id': supplierId,
-        'name': name,
-        'role_id': roleId,
-        'email': email,
-        'phone': phone,
-        'note': note,
-        'preferred': preferred,
+        'id': ?draft.id,
+        'supplier_id': draft.supplierId,
+        'name': draft.name,
+        'role_id': draft.roleId,
+        'email': draft.email,
+        'phone': draft.phone,
+        'note': draft.note,
+        'preferred': draft.preferred,
       },
     });
   }

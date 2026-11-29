@@ -39758,9 +39758,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierContactNote => 'Nota';
 
   @override
-  String get supplierContactPhone => 'Teléfono';
-
-  @override
   String get supplierContactPreferred => 'Contacto de compras preferido';
 
   @override
@@ -39781,9 +39778,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supplierContactRole => 'Rol';
-
-  @override
-  String get supplierContactRoleAccounting => 'Contabilidad';
 
   @override
   String get supplierContactRoleAdd => 'Nuevo rol';

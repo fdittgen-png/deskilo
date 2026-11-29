@@ -73,18 +73,10 @@ class InMemorySupplierContacts implements SupplierContactRepository {
   }
 
   @override
-  Future<void> saveContact(
-    String workspaceId, {
-    String? id,
-    required String supplierId,
-    required String name,
-    required String roleId,
-    required String email,
-    required String phone,
-    required String note,
-    required bool preferred,
-    required String requestId,
-  }) async {
+  Future<void> saveContact(String workspaceId, SupplierContactDraft draft, {required String requestId}) async {
+    final (:id, :supplierId, :name, :roleId, :email, :phone, :note, :preferred) = (
+      id: draft.id, supplierId: draft.supplierId, name: draft.name, roleId: draft.roleId, email: draft.email, phone: draft.phone, note: draft.note, preferred: draft.preferred,
+    );
     final list = _contacts.putIfAbsent('$workspaceId|$supplierId', () => []);
     SupplierContact? held;
     for (final c in list) {

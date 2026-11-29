@@ -25,7 +25,7 @@ void main() {
   });
 
   Future<SupplierContactProblem?> add(String name, String email, {bool preferred = false, String? role}) =>
-      commands.saveContact(_ws, supplierId: _supplier, name: name, roleId: role ?? orders, email: email, preferred: preferred);
+      commands.saveContact(_ws, SupplierContactDraft(supplierId: _supplier, name: name, roleId: role ?? orders, email: email, preferred: preferred));
 
   test('a business starts with five roles in order', () async {
     final roles = await repo.roles(_ws);
@@ -76,7 +76,7 @@ void main() {
     final c = (await repo.contacts(_ws, _supplier)).single;
     expect(await add('Ana', 'ana2@acme.test', role: delivery), SupplierContactProblem.failed);
     expect(
-      await commands.saveContact(_ws, id: c.id, supplierId: _supplier, name: 'Ana', roleId: delivery, email: 'ana2@acme.test'),
+      await commands.saveContact(_ws, SupplierContactDraft(id: c.id, supplierId: _supplier, name: 'Ana', roleId: delivery, email: 'ana2@acme.test')),
       isNull,
     );
   });

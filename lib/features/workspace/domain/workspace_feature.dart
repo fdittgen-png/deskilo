@@ -9,7 +9,6 @@ export 'feature_countries.dart';
 export 'feature_manifest_entry.dart';
 export 'feature_resolution.dart';
 
-
 /// Per-workspace toggleable features (#146). The owner switches them
 /// on/off for the whole workspace; every member's client applies the
 /// flags on connect. The enum name is the jsonb key stored in
@@ -450,7 +449,7 @@ enum WorkspaceFeature {
   counterReceiptPrinter,
   counterEmbeddedTerminal,
   counterCashReasons,
-  supplierContacts; // #4518
+  supplierContacts;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

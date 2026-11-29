@@ -3,21 +3,25 @@
 // #4518 -- what a new purchase order starts from when its supplier is chosen: the e-mail of the supplier's preferred purchasing contact as its
 // recipient, and the day its goods are expected, the supplier's lead time after today. Each fills only an entry that is still empty, so
 // what the person typed stays; and a read that fails leaves the draft as it was.
+import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/time/clock.dart';
+import '../../../workspace/providers/business_date_provider.dart';
 import '../../providers/supplier_contact_providers.dart';
 
 /// What the supplier gave the order.
 typedef SupplierOrderStart = ({String? email, String? contactName, DateTime? expectedOn});
 
 abstract final class SupplierOrderDefaults {
+  /// Today on the business's calendar (not the device's).
+  static DateTime _today(WidgetRef ref) => ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+
   /// The day a bill from [supplierId] is due: [from] (the bill's date, or today) plus the days the supplier agreed; null where it agreed none.
   static Future<DateTime?> dueOn(WidgetRef ref, String workspaceId, String supplierId, {DateTime? from}) async {
     final days = (await ref.read(supplierTermsProvider((workspaceId: workspaceId, supplierId: supplierId)).future)).paymentTermDays;
     if (days == null) return null;
-    final base = from ?? ref.read(clockProvider).now();
-    return DateTime(base.year, base.month, base.day + days);
+    return DateUtils.addDaysToDate(from ?? _today(ref), days);
   }
 
   /// The recipient and the expected day of a new order to [supplierId]; null parts where the supplier states none.
@@ -27,11 +31,10 @@ abstract final class SupplierOrderDefaults {
     final terms = await ref.read(supplierTermsProvider(key).future);
     final preferred = contacts.where((c) => c.preferred && !c.retired && c.email.isNotEmpty).firstOrNull;
     final lead = terms.orderLeadDays;
-    final today = ref.read(clockProvider).now();
     return (
       email: preferred?.email,
       contactName: preferred?.name,
-      expectedOn: lead == null ? null : DateTime(today.year, today.month, today.day + lead),
+      expectedOn: lead == null ? null : DateUtils.addDaysToDate(_today(ref), lead),
     );
   }
 }

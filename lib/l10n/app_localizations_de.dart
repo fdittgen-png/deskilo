@@ -39862,9 +39862,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierContactNote => 'Notiz';
 
   @override
-  String get supplierContactPhone => 'Telefon';
-
-  @override
   String get supplierContactPreferred => 'Bevorzugter Einkaufskontakt';
 
   @override
@@ -39885,9 +39882,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supplierContactRole => 'Rolle';
-
-  @override
-  String get supplierContactRoleAccounting => 'Buchhaltung';
 
   @override
   String get supplierContactRoleAdd => 'Neue Rolle';

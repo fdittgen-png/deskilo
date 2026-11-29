@@ -63272,12 +63272,6 @@ abstract class AppLocalizations {
   /// **'Note'**
   String get supplierContactNote;
 
-  /// #4518 supplier contacts: supplierContactPhone
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get supplierContactPhone;
-
   /// #4518 supplier contacts: supplierContactPreferred
   ///
   /// In en, this message translates to:
@@ -63319,12 +63313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Role'**
   String get supplierContactRole;
-
-  /// #4518 supplier contacts: supplierContactRoleAccounting
-  ///
-  /// In en, this message translates to:
-  /// **'Accounting'**
-  String get supplierContactRoleAccounting;
 
   /// #4518 supplier contacts: supplierContactRoleAdd
   ///

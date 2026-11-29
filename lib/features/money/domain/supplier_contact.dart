@@ -50,6 +50,29 @@ class SupplierContactRole {
   );
 }
 
+/// What is written of a contact: a new one ([id] null) or the changes of [id].
+class SupplierContactDraft {
+  const SupplierContactDraft({
+    this.id,
+    required this.supplierId,
+    required this.name,
+    required this.roleId,
+    required this.email,
+    this.phone = '',
+    this.note = '',
+    this.preferred = false,
+  });
+
+  final String? id;
+  final String supplierId;
+  final String name;
+  final String roleId;
+  final String email;
+  final String phone;
+  final String note;
+  final bool preferred;
+}
+
 /// One contact of one supplier.
 class SupplierContact {
   const SupplierContact({
@@ -130,18 +153,7 @@ abstract interface class SupplierContactRepository {
   Future<void> setRoleRetired(String workspaceId, String id, {required bool retired, required String requestId});
 
   /// A new contact (no [id]) or the changes of [id]; making it [preferred] frees the supplier's other preferred contact.
-  Future<void> saveContact(
-    String workspaceId, {
-    String? id,
-    required String supplierId,
-    required String name,
-    required String roleId,
-    required String email,
-    required String phone,
-    required String note,
-    required bool preferred,
-    required String requestId,
-  });
+  Future<void> saveContact(String workspaceId, SupplierContactDraft draft, {required String requestId});
 
   /// Retires the contact [id], or brings it back.
   Future<void> setContactRetired(String workspaceId, String id, {required bool retired, required String requestId});

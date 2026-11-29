@@ -141,20 +141,17 @@ grant execute on function public.supplier_payment_term_days(uuid) to authenticat
 
 -- ── writing ─────────────────────────────────────────────────────────────────────────────────────────────
 -- Who may: whoever manages suppliers (manageBilling) while the suppliers and the contacts are on; the refusal of a right or of a
--- switched-off feature is the permission code DKN01, the refusal of the data DKX02.
-create or replace function public.supplier_contacts_actor(p_workspace_id uuid)
-returns uuid language plpgsql stable security definer set search_path = public as $fn$
-declare
-  v_me uuid;
+-- switched-off feature is the permission code DKN01, the refusal of the data DKX02. Each command asks command_actor itself (the
+-- caller check stays in the definer's own body) and then this: the contacts hang on the suppliers.
+create or replace function public.supplier_contacts_need_suppliers(p_workspace_id uuid)
+returns void language plpgsql stable security definer set search_path = public as $fn$
 begin
-  v_me := public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
   if not public.feature_effective(p_workspace_id, 'supplyExpenses') then
     raise exception 'supplier management is switched off in this space' using errcode = 'DKN01';
   end if;
-  return v_me;
 end;
 $fn$;
-revoke execute on function public.supplier_contacts_actor(uuid) from public, anon, authenticated;
+revoke execute on function public.supplier_contacts_need_suppliers(uuid) from public, anon, authenticated;
 
 create or replace function public.supplier_contact_role_save_v1(p_workspace_id uuid, p_request_id uuid, p_role jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -166,7 +163,8 @@ declare
   v_order int;
   v_out jsonb;
 begin
-  perform public.supplier_contacts_actor(p_workspace_id);
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
+  perform public.supplier_contacts_need_suppliers(p_workspace_id);
   if p_role is null or jsonb_typeof(p_role) <> 'object' then
     raise exception 'a contact role is an object' using errcode = 'DKX02', detail = 'role_malformed';
   end if;
@@ -218,7 +216,8 @@ declare
   v_row public.supplier_contact_roles;
   v_out jsonb;
 begin
-  perform public.supplier_contacts_actor(p_workspace_id);
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
+  perform public.supplier_contacts_need_suppliers(p_workspace_id);
   v_digest := md5(p_workspace_id::text || '|' || coalesce(p_id::text, '') || '|' || coalesce(p_retired::text, ''));
   v_done := public.request_begin(p_workspace_id, p_request_id, 'supplier_contact_role_retire', v_digest);
   if v_done is not null then
@@ -259,7 +258,8 @@ declare
   v_preferred boolean;
   v_out jsonb;
 begin
-  perform public.supplier_contacts_actor(p_workspace_id);
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
+  perform public.supplier_contacts_need_suppliers(p_workspace_id);
   if p_contact is null or jsonb_typeof(p_contact) <> 'object' then
     raise exception 'a supplier contact is an object' using errcode = 'DKX02', detail = 'contact_malformed';
   end if;
@@ -338,7 +338,8 @@ declare
   v_row public.supplier_contacts;
   v_out jsonb;
 begin
-  perform public.supplier_contacts_actor(p_workspace_id);
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
+  perform public.supplier_contacts_need_suppliers(p_workspace_id);
   v_digest := md5(p_workspace_id::text || '|' || coalesce(p_id::text, '') || '|' || coalesce(p_retired::text, ''));
   v_done := public.request_begin(p_workspace_id, p_request_id, 'supplier_contact_retire', v_digest);
   if v_done is not null then
@@ -372,7 +373,8 @@ declare
   v_lead int;
   v_out jsonb;
 begin
-  perform public.supplier_contacts_actor(p_workspace_id);
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'supplierContacts', 'not allowed to maintain the supplier contacts', 'the supplier contacts are off');
+  perform public.supplier_contacts_need_suppliers(p_workspace_id);
   if p_terms is null or jsonb_typeof(p_terms) <> 'object' then
     raise exception 'the terms of a supplier are an object' using errcode = 'DKX02', detail = 'terms_malformed';
   end if;

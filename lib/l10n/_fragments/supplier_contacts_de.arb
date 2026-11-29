@@ -63,10 +63,6 @@
   "@supplierContactRoleDelivery": {
     "description": "#4518 supplier contacts: supplierContactRoleDelivery"
   },
-  "supplierContactRoleAccounting": "Buchhaltung",
-  "@supplierContactRoleAccounting": {
-    "description": "#4518 supplier contacts: supplierContactRoleAccounting"
-  },
   "supplierContactRoleOther": "Sonstiges",
   "@supplierContactRoleOther": {
     "description": "#4518 supplier contacts: supplierContactRoleOther"
@@ -107,10 +103,6 @@
   "supplierContactEmail": "E-Mail",
   "@supplierContactEmail": {
     "description": "#4518 supplier contacts: supplierContactEmail"
-  },
-  "supplierContactPhone": "Telefon",
-  "@supplierContactPhone": {
-    "description": "#4518 supplier contacts: supplierContactPhone"
   },
   "supplierContactNote": "Notiz",
   "@supplierContactNote": {

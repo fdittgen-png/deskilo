@@ -70,30 +70,9 @@ class SupplierContactCommands {
     },
   );
 
-  Future<SupplierContactProblem?> saveContact(
-    String workspaceId, {
-    String? id,
-    required String supplierId,
-    required String name,
-    required String roleId,
-    required String email,
-    String phone = '',
-    String note = '',
-    bool preferred = false,
-  }) => _do(
+  Future<SupplierContactProblem?> saveContact(String workspaceId, SupplierContactDraft draft) => _do(
     'save supplier contact failed',
-    () => _repository.saveContact(
-      workspaceId,
-      id: id,
-      supplierId: supplierId,
-      name: name,
-      roleId: roleId,
-      email: email,
-      phone: phone,
-      note: note,
-      preferred: preferred,
-      requestId: newRequestId(),
-    ),
+    () => _repository.saveContact(workspaceId, draft, requestId: newRequestId()),
   );
 
   Future<SupplierContactProblem?> setContactRetired(String workspaceId, String id, {required bool retired}) => _do(

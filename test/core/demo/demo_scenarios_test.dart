@@ -79,6 +79,7 @@ import 'package:deskilo/features/money/domain/lease_commitment.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
@@ -1591,7 +1592,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final roles = await repo.roles(demoFirstSpaceId);
       final orders = roles.firstWhere((r) => r.code == 'orders').id;
       Future<void> add(String name, String email, {bool preferred = false}) => repo.saveContact(
-        demoFirstSpaceId, supplierId: 's1', name: name, roleId: orders, email: email, phone: '', note: '', preferred: preferred, requestId: 'r-$name');
+        demoFirstSpaceId, SupplierContactDraft(supplierId: 's1', name: name, roleId: orders, email: email, preferred: preferred), requestId: 'r-$name');
       await add('Ana', 'ana@acme.test', preferred: true);
       await add('Bob', 'bob@acme.test', preferred: true);
       final contacts = await repo.contacts(demoFirstSpaceId, 's1');

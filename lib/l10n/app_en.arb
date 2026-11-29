@@ -51383,10 +51383,6 @@
   "@supplierContactNote": {
     "description": "#4518 supplier contacts: supplierContactNote"
   },
-  "supplierContactPhone": "Phone",
-  "@supplierContactPhone": {
-    "description": "#4518 supplier contacts: supplierContactPhone"
-  },
   "supplierContactPreferred": "Preferred purchasing contact",
   "@supplierContactPreferred": {
     "description": "#4518 supplier contacts: supplierContactPreferred"
@@ -51414,10 +51410,6 @@
   "supplierContactRole": "Role",
   "@supplierContactRole": {
     "description": "#4518 supplier contacts: supplierContactRole"
-  },
-  "supplierContactRoleAccounting": "Accounting",
-  "@supplierContactRoleAccounting": {
-    "description": "#4518 supplier contacts: supplierContactRoleAccounting"
   },
   "supplierContactRoleAdd": "New role",
   "@supplierContactRoleAdd": {

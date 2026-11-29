@@ -20,6 +20,7 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
@@ -30,6 +31,9 @@ import '../../providers/pickable_units_provider.dart';
 import '../screens/money_view_data.dart';
 import 'master_data_pickers.dart';
 import 'supplier_order_defaults.dart';
+
+/// The recipient field's name inside the form's controllers.
+const _recipientField = 'email';
 
 /// The form's state: its controllers, the chosen supplier, date and items,
 /// and the request id the current entries go under.
@@ -125,13 +129,15 @@ class PurchaseOrderForm {
     final SupplierOrderStart start;
     try {
       start = await SupplierOrderDefaults.of(ref, workspaceId, supplier);
-    } on Object {
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
       return; // the person types them as before
     }
     if (supplierId != supplier) return;
     final email = start.email;
-    if (email != null && fields['email'].text.trim().isEmpty) {
-      fields['email'].text = email;
+    final recipient = fields[_recipientField];
+    if (email != null && recipient.text.trim().isEmpty) {
+      recipient.text = email;
       recipientFrom = start.contactName;
     }
     if (expectedOn == null && start.expectedOn != null) expectedOn = start.expectedOn;

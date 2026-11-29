@@ -23149,10 +23149,6 @@
   "@supplierContactNote": {
     "description": "#4518 supplier contacts: supplierContactNote"
   },
-  "supplierContactPhone": "Telefon",
-  "@supplierContactPhone": {
-    "description": "#4518 supplier contacts: supplierContactPhone"
-  },
   "supplierContactPreferred": "Bevorzugter Einkaufskontakt",
   "@supplierContactPreferred": {
     "description": "#4518 supplier contacts: supplierContactPreferred"
@@ -23180,10 +23176,6 @@
   "supplierContactRole": "Rolle",
   "@supplierContactRole": {
     "description": "#4518 supplier contacts: supplierContactRole"
-  },
-  "supplierContactRoleAccounting": "Buchhaltung",
-  "@supplierContactRoleAccounting": {
-    "description": "#4518 supplier contacts: supplierContactRoleAccounting"
   },
   "supplierContactRoleAdd": "Neue Rolle",
   "@supplierContactRoleAdd": {

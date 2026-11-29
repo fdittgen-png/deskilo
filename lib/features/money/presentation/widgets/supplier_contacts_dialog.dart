@@ -14,6 +14,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/supplier_contact_commands.dart';
@@ -22,7 +24,7 @@ import '../../providers/supplier_contact_providers.dart';
 import '../supplier_contact_names.dart';
 
 /// What a refusal says.
-String supplierContactProblemText(AppLocalizations l10n, SupplierContactProblem problem) => switch (problem) {
+String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => switch (problem) {
   SupplierContactProblem.nameTaken => l10n.supplierContactRoleNameTaken,
   SupplierContactProblem.nameRequired => l10n.supplierContactNameRequired,
   SupplierContactProblem.emailInvalid => l10n.supplierContactEmailInvalid,
@@ -49,7 +51,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
     ref
       ..invalidate(supplierContactsProvider(_key))
       ..invalidate(supplierTermsProvider(_key));
-    if (problem != null && context.mounted) AppSnack.error(context, supplierContactProblemText(context.l10n, problem));
+    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context.l10n, problem));
   }
 
   Future<void> _edit(BuildContext context, WidgetRef ref, SupplierContact? contact, List<SupplierContactRole> roles) async {
@@ -79,17 +81,19 @@ class _SupplierContactsDialog extends ConsumerWidget {
           if (role == null) return l10n.supplierContactSaveFailed;
           final problem = await commands.saveContact(
             workspaceId,
-            id: contact?.id,
-            supplierId: supplier.id,
-            name: fields.text('contactName'),
-            roleId: role,
-            email: fields.text('contactEmail'),
-            phone: fields.text('contactPhone'),
-            note: fields.text('contactNote'),
-            preferred: preferred,
+            SupplierContactDraft(
+              id: contact?.id,
+              supplierId: supplier.id,
+              name: fields.text('contactName'),
+              roleId: role,
+              email: fields.text('contactEmail'),
+              phone: fields.text('contactPhone'),
+              note: fields.text('contactNote'),
+              preferred: preferred,
+            ),
           );
           ref.invalidate(supplierContactsProvider(_key));
-          return problem == null ? null : supplierContactProblemText(l10n, problem);
+          return problem == null ? null : _problemText(l10n, problem);
         },
         builder: (context, refresh) => [
           AppTextField(
@@ -100,14 +104,13 @@ class _SupplierContactsDialog extends ConsumerWidget {
             autofocus: true,
           ),
           const FormGap(),
-          DropdownButtonFormField<String>(
+          AppDropdownField<String>(
             key: const ValueKey('supplier-contact-role'),
-            isExpanded: true,
-            initialValue: roleId,
-            decoration: InputDecoration(labelText: l10n.supplierContactRole),
+            label: l10n.supplierContactRole,
+            value: roleId,
             items: [
               for (final r in roles)
-                if (!r.retired || r.id == contact?.roleId) DropdownMenuItem(value: r.id, child: Text(supplierContactRoleName(l10n, r))),
+                if (!r.retired || r.id == contact?.roleId) (r.id, supplierContactRoleName(l10n, r)),
             ],
             onChanged: (v) {
               roleId = v ?? roleId;
@@ -128,26 +131,87 @@ class _SupplierContactsDialog extends ConsumerWidget {
             key: const ValueKey('supplier-contact-phone'),
             controller: fields['contactPhone'],
             fieldKey: 'contactPhone',
-            label: l10n.supplierContactPhone,
+            label: l10n.billingCustomerPhone,
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumber],
           ),
           const FormGap(),
           AppTextField(key: const ValueKey('supplier-contact-note'), controller: fields['contactNote'], fieldKey: 'contactNote', label: l10n.supplierContactNote),
-          SwitchListTile(
-            key: const ValueKey('supplier-contact-preferred'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.supplierContactPreferred),
-            value: preferred,
-            onChanged: contact?.retired ?? false
-                ? null
-                : (v) {
-                    preferred = v;
-                    refresh();
-                  },
-          ),
+          if (!(contact?.retired ?? false))
+            AppSwitchRow(
+              key: const ValueKey('supplier-contact-preferred'),
+              title: l10n.supplierContactPreferred,
+              value: preferred,
+              onChanged: (v) {
+                preferred = v;
+                refresh();
+              },
+            ),
         ],
       ),
+    );
+  }
+
+  /// The contacts of the supplier, what to do with each, how to add one.
+  Widget _list(BuildContext context, WidgetRef ref, List<SupplierContact> contacts, List<SupplierContactRole> roles) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (contacts.isEmpty) Text(l10n.supplierContactsNone, key: const ValueKey('supplier-contacts-none')),
+        for (final c in contacts) _tile(context, ref, c, roles),
+        if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty) _fromText(context, ref, roles),
+        TextButton.icon(
+          key: const ValueKey('supplier-contact-add'),
+          onPressed: roles.isEmpty ? null : () => _edit(context, ref, null, roles),
+          icon: const Icon(Icons.add),
+          label: Text(l10n.supplierContactAdd),
+        ),
+      ],
+    );
+  }
+
+  Widget _tile(BuildContext context, WidgetRef ref, SupplierContact c, List<SupplierContactRole> roles) {
+    final l10n = context.l10n;
+    final role = roles.where((r) => r.id == c.roleId).map((r) => supplierContactRoleName(l10n, r)).firstOrNull ?? '';
+    return ListTile(
+      key: ValueKey('supplier-contact-${c.id}'),
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(c.preferred ? Icons.star : Icons.person_outline),
+      title: Text(c.name),
+      subtitle: Text([
+        role,
+        if (c.email.isNotEmpty) c.email,
+        if (c.phone.isNotEmpty) c.phone,
+        if (c.preferred) l10n.supplierContactPreferredMark,
+        if (c.retired) l10n.supplierContactRetiredMark,
+      ].where((p) => p.isNotEmpty).join(' · ')),
+      onTap: () => _edit(context, ref, c, roles),
+      trailing: TextButton(
+        key: ValueKey('supplier-contact-retire-${c.id}'),
+        onPressed: () async {
+          final problem = await ref.read(supplierContactCommandsProvider).setContactRetired(workspaceId, c.id, retired: !c.retired);
+          if (context.mounted) await _done(context, ref, problem);
+        },
+        child: Text(c.retired ? l10n.supplierContactRestore : l10n.supplierContactRetire),
+      ),
+    );
+  }
+
+  /// The old contact text of the supplier, made its first contact.
+  Widget _fromText(BuildContext context, WidgetRef ref, List<SupplierContactRole> roles) {
+    return TextButton(
+      key: const ValueKey('supplier-contact-from-text'),
+      onPressed: () async {
+        final role = roles.where((r) => r.code == BuiltInContactRole.other).firstOrNull ?? activeSupplierContactRoles(roles).first;
+        final text = supplier.contact.trim();
+        final problem = await ref.read(supplierContactCommandsProvider).saveContact(
+          workspaceId,
+          SupplierContactDraft(supplierId: supplier.id, name: text.length > 120 ? text.substring(0, 120) : text, roleId: role.id, email: '', note: text),
+        );
+        if (context.mounted) await _done(context, ref, problem);
+      },
+      child: Text(context.l10n.supplierContactFromText),
     );
   }
 
@@ -156,7 +220,6 @@ class _SupplierContactsDialog extends ConsumerWidget {
     final l10n = context.l10n;
     final commands = ref.read(supplierContactCommandsProvider);
     final roles = ref.watch(supplierContactRolesProvider(workspaceId)).value ?? const <SupplierContactRole>[]; // empty-ok: the roles only name a contact; none leaves a contact unnamed
-    String roleName(String id) => roles.where((r) => r.id == id).map((r) => supplierContactRoleName(l10n, r)).firstOrNull ?? '';
     return AlertDialog(
       key: const ValueKey('supplier-contacts-dialog'),
       title: Row(
@@ -175,59 +238,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
               AsyncReadBody<List<SupplierContact>>.part(
                 value: ref.watch(supplierContactsProvider(_key)),
                 onRetry: () => ref.invalidate(supplierContactsProvider(_key)),
-                data: (contacts) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (contacts.isEmpty) Text(l10n.supplierContactsNone, key: const ValueKey('supplier-contacts-none')),
-                    for (final c in contacts)
-                      ListTile(
-                        key: ValueKey('supplier-contact-${c.id}'),
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(c.preferred ? Icons.star : Icons.person_outline),
-                        title: Text(c.name),
-                        subtitle: Text([
-                          roleName(c.roleId),
-                          if (c.email.isNotEmpty) c.email,
-                          if (c.phone.isNotEmpty) c.phone,
-                          if (c.preferred) l10n.supplierContactPreferredMark,
-                          if (c.retired) l10n.supplierContactRetiredMark,
-                        ].where((p) => p.isNotEmpty).join(' · ')),
-                        onTap: () => _edit(context, ref, c, roles),
-                        trailing: TextButton(
-                          key: ValueKey('supplier-contact-retire-${c.id}'),
-                          onPressed: () async {
-                            final problem = await commands.setContactRetired(workspaceId, c.id, retired: !c.retired);
-                            if (context.mounted) await _done(context, ref, problem);
-                          },
-                          child: Text(c.retired ? l10n.supplierContactRestore : l10n.supplierContactRetire),
-                        ),
-                      ),
-                    if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty)
-                      TextButton(
-                        key: const ValueKey('supplier-contact-from-text'),
-                        onPressed: () async {
-                          final role = roles.where((r) => r.code == BuiltInContactRole.other).firstOrNull ?? activeSupplierContactRoles(roles).first;
-                          final text = supplier.contact.trim();
-                          final problem = await commands.saveContact(
-                            workspaceId,
-                            supplierId: supplier.id,
-                            name: text.length > 120 ? text.substring(0, 120) : text,
-                            roleId: role.id,
-                            email: '',
-                            note: text,
-                          );
-                          if (context.mounted) await _done(context, ref, problem);
-                        },
-                        child: Text(l10n.supplierContactFromText),
-                      ),
-                    TextButton.icon(
-                      key: const ValueKey('supplier-contact-add'),
-                      onPressed: roles.isEmpty ? null : () => _edit(context, ref, null, roles),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.supplierContactAdd),
-                    ),
-                  ],
-                ),
+                data: (contacts) => _list(context, ref, contacts, roles),
               ),
               const FormGap.large(),
               Text(l10n.supplierTermsTitle, style: Theme.of(context).textTheme.titleSmall),
@@ -244,7 +255,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
           ),
         ),
       ),
-      actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).closeButtonLabel))],
+      actions: [TextButton(key: const ValueKey('supplier-contacts-close'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).closeButtonLabel))],
     );
   }
 }

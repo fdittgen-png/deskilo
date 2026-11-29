@@ -14,6 +14,7 @@ import 'package:intl/intl.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/invoice_report.dart';
 import '../domain/purchase_order.dart';
@@ -41,7 +42,8 @@ class PurchaseOrderPrint {
     try {
       final all = await ref.read(supplierContactsProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
       return all.where((c) => c.preferred && !c.retired).firstOrNull;
-    } on Object {
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the preferred contact was not read', error: e, stackTrace: st);
       return null; // the order is written without a contact, as before
     }
   }
@@ -75,8 +77,7 @@ class PurchaseOrderPrint {
         date: day.format,
         quantity: quantity.format,
       ),
-      issued: ref.read(clockProvider).now(),
-      issuedBy: letterhead.name,
+      issued: (on: ref.read(clockProvider).now(), by: letterhead.name),
       contactName: contact?.name ?? '',
       letterhead: {
         'workspace': letterhead.name,

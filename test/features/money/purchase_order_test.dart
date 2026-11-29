@@ -224,8 +224,7 @@ void main() {
       o,
       supplier: _alpha,
       format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
-      issued: DateTime(2026, 11, 4),
-      issuedBy: 'Atelier',
+      issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
       contactName: contact,
     );
     expect((data('Ana Martin')['client_address']! as String).split('\n').first, 'Ana Martin');
@@ -245,8 +244,7 @@ void main() {
           date: (d) => '${d.day}/${d.month}/${d.year}',
           quantity: (q) => q.toStringAsFixed(0),
         ),
-        issued: DateTime(2026, 11, 4),
-        issuedBy: 'Atelier',
+        issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
         letterhead: const {'workspace': 'Atelier'},
       );
       expect(data['workspace'], 'Atelier');

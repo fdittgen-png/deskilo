@@ -290,12 +290,8 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money')),
       builder: (context, state) => const ExpenseCategoriesScreen(),
     ),
-    // #4518 — the roles of a supplier's contacts (Master data).
-    GoRoute(
-      path: Routes.moneySupplierContactRoles,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.supplyExpenses, WorkspaceFeature.supplierContacts], to: '/money')),
-      builder: (context, state) => const SupplierContactRolesScreen(),
-    ),
+    GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.supplyExpenses, WorkspaceFeature.supplierContacts], to: '/money'))),
     // #3070 — the suppliers as a screen: list, search, a deep link.
     GoRoute(
       path: '/money/suppliers',
