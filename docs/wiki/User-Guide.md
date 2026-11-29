@@ -3040,6 +3040,28 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+<!-- anchor: user.money.supplier.contacts -->
+### Supplier contacts and terms
+
+**Audience:** Administrator · Owner
+
+A supplier has contacts, each with a role, and one of them is its preferred purchasing contact. It also carries what was agreed once: the currency of its orders, the days its bills are due and the days its orders take.
+
+**Steps**
+
+1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
+2. Tap **New contact**, give its **Name**, **Role**, **E-mail** and **Phone**, and switch on **Preferred purchasing contact** for the person a new order is addressed to. Another contact that was preferred stops being so.
+3. Under **Terms agreed with this supplier** enter the **Currency of its orders**, the **Days a bill is due after its date** and the **Days an order expects its goods after it is sent**, and save.
+4. Open **Settings**, then **Master data**, then **Contact roles** to add, rename, order or retire the roles.
+
+**Good to know**
+
+- The preferred purchasing contact has an e-mail address. A new purchase order to the supplier starts with that address as its recipient and with the lead time as its expected day; what you type over them stays.
+- A retired contact is no longer preferred and can be brought back. A contact is never deleted.
+- A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
+- The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
+- A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
+
 <!-- anchor: user.money.suppliers.balance -->
 ### Supplier balances
 
@@ -3092,6 +3114,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
+- A line sold from stock is in the item's own unit until you change it: the **Unit** picker lists the units the item already converts from first, then every other unit of the business. Choosing one of those asks how many of the item's unit it holds (1 box = 12 pieces); once saved, the line takes the unit at its converted price and the stock moves in the item's unit. **New unit…** opens the units editor and brings you back to the draft.
 
 **See also:** [Billing customers](#billing-customers) · [Paying invoices without a month](#paying-invoices-without-a-month)
 
@@ -4340,6 +4363,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- **Sell on a till board.** In **Till drawer**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
 
 <!-- anchor: user.workspace.settings.organisation -->

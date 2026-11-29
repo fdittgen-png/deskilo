@@ -18,26 +18,31 @@ typedef PurchaseOrderFormats = ({
   String Function(double quantity) quantity,
 });
 
+/// When an order is issued and by whom (the space's name).
+typedef PurchaseOrderIssue = ({DateTime on, String by});
+
 /// The data of [order] to [supplier] for the `purchase_order` kind, under
 /// [letterhead] (the space's name, address and legal mentions).
 Map<String, Object?> purchaseOrderReportData(
   PurchaseOrder order, {
   required Supplier? supplier,
   required PurchaseOrderFormats format,
-  required DateTime issued,
-  required String issuedBy,
+  required PurchaseOrderIssue issued,
   Map<String, Object?> letterhead = const {},
+  String contactName = '',
 }) => {
   ...letterhead,
   'number': order.reference,
-  'issued': format.date(order.sentAt ?? issued),
-  'issued_by': issuedBy,
+  'issued': format.date(order.sentAt ?? issued.on),
+  'issued_by': issued.by,
   'expected_on': switch (order.expectedOn) {
     final d? => format.date(d),
     null => '',
   },
   'client_name': supplier?.name ?? order.supplierName,
   'client_address': [
+    // #4518 -- the preferred purchasing contact, named first, where the supplier has one.
+    contactName,
     if (supplier != null) ...[
       supplier.street,
       // #3649 -- in the order of the supplier's country.

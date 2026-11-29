@@ -629,6 +629,28 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
 
+<!-- anchor: user.money.supplier.contacts -->
+### Contactos y condiciones de proveedores
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido. También lleva lo acordado una vez: la moneda de sus pedidos, los días de vencimiento de sus facturas y los días de entrega de sus pedidos.
+
+**Pasos**
+
+1. Abra **Compras**, luego **Proveedores**, y pulse **Contactos** en un proveedor.
+2. Pulse **Nuevo contacto**, indique **Nombre**, **Rol**, **Correo electrónico** y **Teléfono**, y active **Contacto de compras preferido** para la persona a quien se dirige un pedido nuevo. Otro contacto que fuera preferido deja de serlo.
+3. En **Condiciones acordadas con este proveedor** introduzca **Moneda de sus pedidos**, **Días de vencimiento de una factura desde su fecha** y **Días que un pedido espera su mercancía desde su envío**, y guarde.
+4. Abra **Ajustes**, luego **Datos maestros**, luego **Roles de contacto** para añadir, renombrar, ordenar o retirar los roles.
+
+**Conviene saber**
+
+- El contacto de compras preferido tiene correo electrónico. Un pedido nuevo al proveedor empieza con esa dirección como destinatario y con el plazo como día esperado; lo que escriba encima se mantiene.
+- Un contacto retirado deja de ser preferido y se puede recuperar. Un contacto nunca se elimina.
+- El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
+- Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
+- Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
+
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldos de proveedores
 
@@ -681,6 +703,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
+- Una línea vendida de las existencias está en la unidad propia del artículo hasta que la cambie: el selector **Unidad** lista primero las unidades a las que el artículo ya se convierte y después todas las demás unidades del negocio. Elegir una de estas pregunta cuántas unidades del artículo contiene (1 caja = 12 piezas); una vez guardada, la línea toma la unidad a su precio convertido y las existencias se mueven en la unidad del artículo. **Nueva unidad…** abre el editor de unidades y vuelve al borrador.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
