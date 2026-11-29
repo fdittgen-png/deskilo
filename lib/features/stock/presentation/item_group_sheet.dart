@@ -16,6 +16,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -474,9 +475,9 @@ class _PreviewCard extends StatelessWidget {
     final l10n = context.l10n;
     return Card(
       key: const ValueKey('item-group-preview'),
-      margin: const EdgeInsets.only(top: 12),
+      margin: const EdgeInsets.only(top: AppSpacing.md),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: AppSpacing.mdAll,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

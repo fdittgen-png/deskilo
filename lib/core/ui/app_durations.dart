@@ -12,4 +12,10 @@ abstract final class AppDurations {
 
   /// Editing a setup step: its draft is saved once the person pauses.
   static const Duration draftAutosave = Duration(milliseconds: 800);
+
+  /// #4421 -- a camera sees the same label in many frames: the same text within this is one read.
+  static const Duration scanRepeat = Duration(milliseconds: 1500);
+
+  /// #4421 -- a bulk reader types a burst of tags: the tally is asked once this long after the last one.
+  static const Duration bulkReadQuiet = Duration(milliseconds: 600);
 }

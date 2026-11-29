@@ -27,6 +27,12 @@ const double kReadingColumnWidth = 720;
 /// The widest a form is drawn.
 const double kFormColumnWidth = 640;
 
+/// #4421 -- the widest a one-message page is drawn (an empty state, a first-run invitation): a paragraph and its action.
+const double kMessageColumnWidth = 480;
+
+/// #4421 -- the widest a filter's picker is drawn in a row of filters.
+const double kFilterFieldMaxWidth = 320;
+
 /// The widest a work page is drawn, however wide the window.
 const double kWorkAreaMaxWidth = 1760;
 
