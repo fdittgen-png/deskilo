@@ -826,7 +826,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
-- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo.
+- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras.
 
 **Conviene saber**
 
