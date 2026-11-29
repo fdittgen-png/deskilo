@@ -80,8 +80,7 @@ class _GroupDraft {
       sold = group?.params['sold_by_weight'] as bool?,
       depositItem = group?.params[groupParamDepositItem] as String?,
       zone = group?.params['home_zone_id'] as String?,
-      vat = group?.params['vat_rate_id'] as String?,
-      purchaseVat = group?.params[groupParamPurchaseVat] as String?,
+      vat = group?.params['vat_rate_id'] as String?, purchaseVat = group?.params[groupParamPurchaseVat] as String?,
       supply = group?.params['supply_class'] as String?,
       rounding = group?.params['price_rounding'] as String?,
       fields = FormControllers({
@@ -124,8 +123,7 @@ class _GroupDraft {
   bool? sold;
   String? depositItem;
   String? zone;
-  String? vat;
-  String? purchaseVat;
+  String? vat, purchaseVat;
   String? supply;
   String? rounding;
 
@@ -402,15 +400,10 @@ class _GroupDraft {
             items: [(null, l10n.itemGroupNotSet), for (final v in vatChoices) (v.id, v.label)],
             onChanged: (v) => edit(() => vat = v),
           ),
-        if (vatChoices.isNotEmpty) const FormGap(),
-        if (vatChoices.isNotEmpty)
-          AppDropdownField<String?>(
-            key: const ValueKey('item-group-purchase-vat'),
-            label: l10n.itemGroupPurchaseVat,
-            value: purchaseVat,
-            items: [(null, l10n.itemGroupNotSet), for (final v in vatChoices) (v.id, v.label)],
-            onChanged: (v) => edit(() => purchaseVat = v),
-          ),
+        if (vatChoices.isNotEmpty) ...[
+          const FormGap(),
+          AppDropdownField<String?>(key: const ValueKey('item-group-purchase-vat'), label: l10n.itemGroupPurchaseVat, value: purchaseVat, items: [(null, l10n.itemGroupNotSet), for (final v in vatChoices) (v.id, v.label)], onChanged: (v) => edit(() => purchaseVat = v)),
+        ],
         const FormGap(),
         AppDropdownField<String?>(
           key: const ValueKey('item-group-supply'),
