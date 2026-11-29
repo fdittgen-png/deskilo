@@ -242,7 +242,7 @@ Future<bool> _showTillCategorySheet(
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('till-category-name'),
-          controller: fields['name'],
+          controller: fields[TillCategoryField.name.name],
           fieldKey: 'name',
           label: l10n.tillCategoriesName,
           maxLength: kTillCategoryNameMaxLength,

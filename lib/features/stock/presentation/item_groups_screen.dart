@@ -79,7 +79,7 @@ class _GroupList extends ConsumerWidget {
       domain: 'stock',
       message: 'the till categories could not be read for a group',
       read: () => ref.read(tillCategoriesProvider(workspaceId).future),
-      fallback: (_) => const <TillCategory>[],
+      fallback: (_) => const <TillCategory>[], // empty-ok: the sheet still offers the group's own category, as stored
     );
     if (!context.mounted) return;
     final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units,

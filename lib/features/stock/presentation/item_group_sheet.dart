@@ -334,7 +334,8 @@ class _GroupDraft {
   /// #4366 -- what the till reads: the quick key's category and colour, the deposit; and the label format (#4523).
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
       const FormGap(), AppDropdownField<String?>(key: const ValueKey('item-group-till-category'), label: l10n.itemGroupTillCategory, value: tillCategory, // #4530 -- from the business's list
-        items: [(null, l10n.itemGroupNotSet), for (final c in tillCategoriesOffered(choices.tillCategories, held: tillCategory)) (c.code, c.name)], onChanged: (v) => edit(() { tillCategory = v; _preview = null; })),
+        items: [(null, l10n.itemGroupNotSet), for (final c in tillCategoriesOffered(choices.tillCategories, held: tillCategory)) (c.code, c.name),
+          if (tillCategory != null && !choices.tillCategories.any((c) => c.code == tillCategory)) (tillCategory, tillCategory!)], onChanged: (v) => edit(() { tillCategory = v; _preview = null; })),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
       // #4520 -- how many are in stock, on the item's till key, where the business asked for it (counterStockOnKeys)
       if (choices.stockOnKeys) ...[const FormGap(), AppDropdownField<bool?>(key: const ValueKey('item-group-shows-stock'), label: l10n.itemGroupTillShowsStock, value: showsStock,

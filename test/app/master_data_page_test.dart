@@ -67,6 +67,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   sitesProvider.overrideWith((ref) async => const []),
   connectedTillBoardsProvider(_ws).overrideWith((ref) async => const []),
   cashReasonsProvider(_ws).overrideWith((ref) async => const []),
+  tillCategoriesProvider(_ws).overrideWith((ref) async => const []), // #4530
 ];
 
 Future<GoRouter> _open(

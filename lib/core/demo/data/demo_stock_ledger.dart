@@ -25,7 +25,7 @@ import 'demo_stock_config_commands.dart';
 import 'demo_unit_conversions.dart';
 import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
 
-// #4366 -- the beans are weighed at the counter and sit under their own key colour; the till categories are the shop's shelves, named by their codes (kDemoTillCategories).
+// #4366 -- the beans are weighed at the counter and sit under their own key colour; the till categories are the shop's shelves, named by their codes (the Demo drawer keeps them).
 const _beans = StockItem(id: 'demo-item-beans', name: 'Coffee beans', unit: 'kg', tillCategory: 'coffee', quickKeyColour: '#6d4c41', soldByWeight: true);
 const _milk = StockItem(id: 'demo-item-milk', name: 'Oat milk', unit: 'l', tillCategory: 'fresh');
 const _mugs = StockItem(id: 'demo-item-mugs', name: 'Mugs', unit: 'piece', tillCategory: 'gifts', tillShowsStock: true); // #4520

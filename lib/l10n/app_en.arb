@@ -55190,7 +55190,7 @@
   },
   "tillCategoriesNameTooLong": "At most {max} characters.",
   "@tillCategoriesNameTooLong": {
-    "description": "#4530 a till category's name is too long",
+    "description": "#4530 a till category's name is too long [not a count: max]",
     "placeholders": {
       "max": {
         "type": "int"

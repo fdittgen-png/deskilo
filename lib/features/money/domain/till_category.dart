@@ -5,6 +5,8 @@
 // and items that hold it and is not offered again; the server takes only an active one, whatever door writes it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/text/collation.dart';
+
 /// The longest name of a till category (`till_categories.name`, 1019).
 const int kTillCategoryNameMaxLength = 40;
 
@@ -38,7 +40,7 @@ List<TillCategory> tillCategoriesInOrder(Iterable<TillCategory> categories) =>
     [...categories]..sort(
       (a, b) => a.position != b.position
           ? a.position.compareTo(b.position)
-          : a.name.compareTo(b.name),
+          : compareNames(a.name, b.name),
     );
 
 /// The categories a group or an item may be given now, in order, and the one it holds ([held]) even when archived, so
@@ -50,6 +52,9 @@ List<TillCategory> tillCategoriesOffered(
   for (final c in tillCategoriesInOrder(categories))
     if (!c.archived || c.code == held) c,
 ];
+
+/// The fields of a category's sheet, as its errors are keyed.
+enum TillCategoryField { name }
 
 /// What a category is refused for, before the server sees it.
 enum TillCategoryProblem { nameMissing, nameTooLong, nameTaken }

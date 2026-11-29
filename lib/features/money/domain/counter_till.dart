@@ -15,8 +15,7 @@ export 'till_returns.dart';
 export 'till_stock.dart';
 
 /// One operation of the counter in the business's country, under the case the owner declared, with the evidence the
-/// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether
-/// a tax professional confirmed it.
+/// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether a tax professional confirmed it.
 class TillOperation {
   const TillOperation({
     required this.operation,
@@ -147,8 +146,7 @@ class TillLine {
   /// exactly these pieces, and the server refuses a quantity that is not their number.
   final List<String> pieces;
 
-  /// The age the operator confirmed the customer has for this line (the item's minimum), kept on the line; null when
-  /// the item has no age limit.
+  /// The age the operator confirmed the customer has for this line (the item's minimum), kept on the line; null when the item has no age limit.
   final int? ageConfirmed;
 
   /// The item whose deposit this line is: it follows that line's quantity and goes with it. Null for an ordinary line.
@@ -337,8 +335,7 @@ class TillDraft {
   }
 }
 
-/// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale,
-/// named by its [tenderId] (the server knows its amount).
+/// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale, named by its [tenderId] (the server knows its amount).
 class TillTender {
   const TillTender({required this.kind, required this.amountMinor, this.tenderId});
 
@@ -365,8 +362,7 @@ class TillCardAsked {
   }
 }
 
-/// #4436 -- a track ID a goods line took: a lot (its code as received, the quantity taken from it, in the item's
-/// inventory unit) or a piece (its tag).
+/// #4436 -- a track ID a goods line took: a lot (its code as received, the quantity taken from it, in the item's inventory unit) or a piece (its tag).
 class TillTrack {
   const TillTrack({required this.kind, required this.code, this.quantity});
 

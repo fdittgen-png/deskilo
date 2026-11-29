@@ -17,7 +17,7 @@ import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
 /// #4530 -- the Demo shop's till categories, the shelves its items sit on (demo_stock_ledger.dart names them by code).
-const List<TillCategory> kDemoTillCategories = [
+const List<TillCategory> _demoTillCategories = [
   TillCategory(code: 'coffee', name: 'Coffee', position: 10),
   TillCategory(code: 'fresh', name: 'Fresh', position: 20),
   TillCategory(code: 'gifts', name: 'Gifts', position: 30),
@@ -228,7 +228,7 @@ class DemoTillDrawer implements TillDrawerPort {
   }
 
   /// #4530 (1019) -- the business's till categories: the ones the Demo's items carry.
-  final DemoTable<TillCategory> _categories = DemoTable((c) => c.code, kDemoTillCategories);
+  final DemoTable<TillCategory> _categories = DemoTable((c) => c.code, _demoTillCategories);
 
   @override
   Future<List<TillCategory>> tillCategories(String workspaceId) async => tillCategoriesInOrder(_categories);
