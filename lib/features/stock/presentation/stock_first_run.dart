@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -40,7 +41,7 @@ class StockFirstRun extends ConsumerWidget {
     return Center(
       key: const ValueKey('stock-first-run'),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480),
+        constraints: const BoxConstraints(maxWidth: kMessageColumnWidth),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(

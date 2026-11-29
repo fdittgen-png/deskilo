@@ -1,0 +1,6 @@
+{
+  "tillLayoutCalcPrice": "Usar como precio",
+  "@tillLayoutCalcPrice": {
+    "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
+  }
+}

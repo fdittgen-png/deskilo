@@ -122,26 +122,14 @@ rawInsets lib/features/money/presentation/standalone/standalone_invoice_screen.d
 rawInsets lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/till_drawer/cash_entry_sheet.dart // #4421 owned by the till lane while its v2.2 work is open
 rawInsets lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
-rawInsets lib/features/stock/presentation/item_group_sheet.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawInsets lib/features/stock/presentation/item_groups_screen.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawInsets lib/features/stock/presentation/purchase_order_putaway.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawInsets lib/features/stock/presentation/stock_item_add.dart // #4421 owned by the stock lane while its v2.2 work is open
 rawInsets lib/features/workspace/presentation/widgets/member_note_composer.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
-rawGap lib/features/stock/presentation/stock_item_editor.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawGap lib/features/stock/presentation/stock_nfc_button.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawDurationMs lib/features/stock/presentation/stock_bulk_read_sheet.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawDurationMs lib/features/stock/presentation/stock_camera_scan.dart // #4421 owned by the stock lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/day_report_view.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/till_drawer_screen.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_screen.dart // #4421 owned by the till lane while its v2.2 work is open
-rawMaxWidth lib/features/stock/presentation/stock_bulk_read_sheet.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawMaxWidth lib/features/stock/presentation/stock_first_run.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawMaxWidth lib/features/stock/presentation/stock_screen.dart // #4421 owned by the stock lane while its v2.2 work is open
-rawMaxWidth lib/features/stock/presentation/stock_where_is_screen.dart // #4421 owned by the stock lane while its v2.2 work is open
 demoFeatureImports auth // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports calendar // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls

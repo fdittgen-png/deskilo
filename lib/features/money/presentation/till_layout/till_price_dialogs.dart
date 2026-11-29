@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../domain/counter_till.dart';
+import '../till_keypad_pad.dart';
 
 /// The price and reason for [line], or null when the cashier went back; [typed] is what the keypad held.
 Future<({String price, String reason})?> showTillPriceDialog(BuildContext context, TillLine line, {String? typed}) =>
@@ -70,6 +71,7 @@ class _PriceDialogState extends State<_PriceDialog> {
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
             autofocus: true,
           ),
+          TillKeypadPad(target: TillKeypadTarget(_amount)),
           if (!d) ...[
             const FormGap(),
             AppTextField(

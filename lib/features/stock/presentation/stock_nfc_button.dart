@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/nfc/nfc_uid_reader.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../providers/stock_providers.dart';
 
@@ -71,7 +72,7 @@ class _StockNfcButtonState extends ConsumerState<StockNfcButton> {
               onPressed: _reading ? null : _read,
             ),
             if (_reading) ...[
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.md),
               Flexible(child: Text(l10n.stockScanNfcReading, key: const ValueKey('stock-scan-nfc-reading'))),
             ],
           ],

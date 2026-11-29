@@ -20,6 +20,7 @@ import '../../../core/ui/kit/copy_value.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/server_label.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/domain/known_business_kind.dart';
 import '../domain/public_workspace.dart';
 import '../providers/admission_requests_provider.dart';
 import '../providers/directory_providers.dart';
@@ -316,7 +317,7 @@ class PublicWorkspaceView extends ConsumerWidget {
   /// A coworking space, or a business whose installation publishes no kind
   /// (the page's words before kinds existed).
   bool _coworking(PublicWorkspace workspace) =>
-      workspace.kinds.isEmpty || workspace.kinds.first == 'coworking';
+      workspace.kinds.isEmpty || KnownBusinessKind.fromCode(workspace.kinds.first) == KnownBusinessKind.coworking;
 
   /// ONE filled action, the inquiry and what asking shares.
   List<Widget> _actions(
