@@ -272,8 +272,8 @@ do $readers$
 declare
   v_def text := pg_get_functiondef('public.record_service_charge(uuid, uuid, uuid, integer, text)'::regprocedure);
 begin
-  v_def := pg_temp.anchor_once(v_def, $a$public.vat_rate_percent_at(v_service.vat_rate_id, current_date),$a$,
-    $a$public.vat_rate_percent_at(coalesce(v_service.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_service.id, 'vat_rate_id')), current_date),$a$,
+  v_def := pg_temp.anchor_once(v_def, $a$public.vat_rate_percent_at(v_service.vat_rate_id, $a$,
+    $a$public.vat_rate_percent_at(coalesce(v_service.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_service.id, 'vat_rate_id')), $a$,
     'the service charge rate');
   execute v_def;
 
