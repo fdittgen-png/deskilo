@@ -5,6 +5,8 @@
 // articles, where it stands in its group, the variants a sheet offers, whether its pieces carry a tag each, and the
 // stock side of a put-away. The screens ask for what they show; the ports (Supabase or the Demo) are called here.
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/trace_logger.dart';
+import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -21,6 +23,8 @@ typedef StockMappingsRead = ({
   List<SupplierItemMapping> mappings,
   List<StockSupplierRef> suppliers,
   List<StockVariant> variants,
+  // #4479 -- the unit the item's group buys it in (null: no groups, or none named): what an article without a unit of its own follows.
+  String? inheritedUnit,
 });
 
 /// Where an item stands in its group: the groups to choose from, what it takes from its group, and its revision.
@@ -95,7 +99,20 @@ class StockReads {
       mappings: [for (final m in await _config.mappings(workspaceId)) if (m.itemId == itemId) m],
       suppliers: await _config.suppliers(workspaceId),
       variants: await _config.variants(workspaceId, itemId),
+      inheritedUnit: await _groupPurchaseUnit(workspaceId, itemId),
     );
+  }
+
+  /// The purchase unit the item's group gives it; none where there are no groups or the read fails (the article then shows the item's own).
+  Future<String?> _groupPurchaseUnit(String workspaceId, String itemId) async {
+    final groups = _groups;
+    if (groups == null) return null;
+    try {
+      return GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)).purchaseUnit;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('stock', 'the unit of the item group could not be read', error: e, stackTrace: st);
+      return null;
+    }
   }
 
   /// Needs the item groups.

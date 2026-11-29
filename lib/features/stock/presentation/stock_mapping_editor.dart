@@ -17,7 +17,6 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
-import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -77,20 +76,8 @@ class _MappingsSheetState extends State<_MappingsSheet> {
   late Future<_Loaded> _loaded = _read();
 
   Future<_Loaded> _read() async {
-    final read = await StockReads(widget.commands).mappingsOf(widget.workspaceId, widget.itemId);
-    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, await _inheritedUnit());
-  }
-
-  /// The unit the item's group buys it in; none where there are no groups, or the read fails (the article then shows its own or the item's).
-  Future<String?> _inheritedUnit() async {
-    final groups = widget.groups;
-    if (groups == null) return null;
-    try {
-      return GroupUnitDefaults.of(await groups.effective(widget.workspaceId, widget.itemId)).purchaseUnit;
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('stock', 'the unit of the item group could not be read', error: e, stackTrace: st);
-      return null;
-    }
+    final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
+    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
