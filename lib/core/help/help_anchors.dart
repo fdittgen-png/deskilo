@@ -21,10 +21,8 @@ abstract final class HelpAnchor {
   /// #4496 -- Master data › Bank accounts.
   static const moneyBankAccounts = 'user.money.bank.accounts';
 
-  /// #4512 — the categories an expense is filed under, kept on the Master data page.
+  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles: both kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
-
-  /// #4522 — the payment-term profiles, kept on the Master data page.
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
