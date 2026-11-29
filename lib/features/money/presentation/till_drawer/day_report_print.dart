@@ -21,7 +21,7 @@ import 'day_report_view.dart' show dayTenderName;
 
 /// One line of the day's sales by rate: the rate as the locale writes a percentage, then the three amounts.
 String dayRateLine(AppLocalizations l10n, AppFormat fmt, String Function(int) m, DayRate r) =>
-    l10n.tillDayRateLine(fmt.ratePercent(num.tryParse(r.percent) ?? 0), m(r.netMinor), m(r.taxMinor), m(r.grossMinor));
+    l10n.tillDayRateLine(fmt.ratePercent(r.percentValue), m(r.netMinor), m(r.taxMinor), m(r.grossMinor));
 
 /// What the day report [report] prints, in [currency].
 @visibleForTesting

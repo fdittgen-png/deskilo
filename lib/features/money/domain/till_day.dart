@@ -58,6 +58,9 @@ class DayRate {
 
   /// The rate as the server wrote it (`20`, `5.5`).
   final String percent;
+
+  /// The rate as a number (the server writes it as text), 0 where it is not one.
+  num get percentValue => num.tryParse(percent) ?? 0;
   final String category;
   final int grossMinor;
   final int netMinor;
