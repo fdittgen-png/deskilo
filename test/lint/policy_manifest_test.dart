@@ -40,6 +40,25 @@ final _dropTable = RegExp(
   caseSensitive: false,
 );
 
+/// #4399 -- `select public.ensure_table_guards('public.t'[, reads[, writes]])` (1017) creates a business table's policies:
+/// `t_select`, `mcp_delegated_deny` and, where write permissions are named, `t_insert`, `t_update` and `t_delete`.
+final _guards = RegExp(
+  r"ensure_table_guards\(\s*'(?:public\.)?([a-z0-9_]+)'\s*(?:,\s*([^,)]+?)\s*(?:,\s*([^)]+?)\s*)?)?\)",
+  caseSensitive: false,
+);
+
+/// The policies one `ensure_table_guards` call [m] leaves on its table.
+List<String> _guardPolicies(RegExpMatch m) {
+  final t = m.group(1)!.toLowerCase();
+  final writes = m.group(3);
+  final writing = writes != null && writes.trim().toLowerCase() != 'null' && !RegExp(r'^array\[\s*\]').hasMatch(writes.trim());
+  return [
+    'public.$t.${t}_select',
+    'public.$t.mcp_delegated_deny',
+    if (writing) ...['public.$t.${t}_insert', 'public.$t.${t}_update', 'public.$t.${t}_delete'],
+  ];
+}
+
 String _bare(String s) => s.trim().toLowerCase().replaceAll('"', '');
 
 String _qualified(String table, String policy) {
@@ -72,6 +91,8 @@ Set<String> policiesCreatedBy(Iterable<String> sql) {
         (at: m.start, kind: 'drop', name: _qualified(m.group(2)!, m.group(1)!)),
       for (final m in _dropTable.allMatches(text))
         (at: m.start, kind: 'table', name: table(m.group(1)!)),
+      for (final m in _guards.allMatches(text.replaceAll(RegExp(r'--[^\n]*'), '')))
+        for (final p in _guardPolicies(m)) (at: m.start, kind: 'create', name: p),
     ]..sort((a, b) => a.at.compareTo(b.at));
     for (final e in events) {
       switch (e.kind) {
@@ -151,6 +172,15 @@ void main() {
         policiesCreatedBy(['create policy p_read on things for select']),
         {'public.things.p_read'},
       );
+    });
+
+    test('#4399 ensure_table_guards gives a business table its read policy and the deny, and one per verb where writes are named', () {
+      expect(policiesCreatedBy(["select public.ensure_table_guards('public.notes');"]), {'public.notes.notes_select', 'public.notes.mcp_delegated_deny'});
+      expect(policiesCreatedBy(["select public.ensure_table_guards('public.books', array['viewFinances'], array['manageBilling']);"]), {
+        'public.books.books_select', 'public.books.mcp_delegated_deny', 'public.books.books_insert', 'public.books.books_update',
+        'public.books.books_delete',
+      });
+      expect(policiesCreatedBy(["-- select public.ensure_table_guards('public.ghosts');"]), isEmpty, reason: 'a comment creates nothing');
     });
 
     test('drop-then-create leaves the policy, which is the house idiom', () {

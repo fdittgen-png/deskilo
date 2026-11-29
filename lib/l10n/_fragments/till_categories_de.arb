@@ -5,7 +5,7 @@
   "tillCategoriesSubtitle": "Die Chips, unter denen die Kasse ihre Tasten gruppiert, in der hier gezeigten Reihenfolge.",
   "tillCategoriesAdd": "Kategorie hinzufügen",
   "tillCategoriesEdit": "Kategorie bearbeiten",
-  "tillCategoriesName": "Name",
+  "tillCategoriesName": "Bezeichnung",
   "tillCategoriesNameMissing": "Geben Sie der Kategorie einen Namen.",
   "tillCategoriesNameTooLong": "Höchstens {max} Zeichen.",
   "tillCategoriesNameTaken": "Eine andere Kategorie trägt diesen Namen bereits.",

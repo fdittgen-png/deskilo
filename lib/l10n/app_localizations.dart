@@ -68360,7 +68360,7 @@ abstract class AppLocalizations {
   /// **'Another category already has this name.'**
   String get tillCategoriesNameTaken;
 
-  /// #4530 a till category's name is too long
+  /// #4530 a till category's name is too long [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'At most {max} characters.'**

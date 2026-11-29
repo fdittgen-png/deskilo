@@ -25189,7 +25189,7 @@
   "tillCategoriesArchivedHelp": "Eine archivierte Kategorie bleibt an den Gruppen und Artikeln, die sie tragen, und an ihren Kassentasten; sie wird nicht mehr angeboten.",
   "tillCategoriesArchivedName": "{name} (archiviert)",
   "tillCategoriesEdit": "Kategorie bearbeiten",
-  "tillCategoriesName": "Name",
+  "tillCategoriesName": "Bezeichnung",
   "tillCategoriesNameMissing": "Geben Sie der Kategorie einen Namen.",
   "tillCategoriesNameTaken": "Eine andere Kategorie trägt diesen Namen bereits.",
   "tillCategoriesNameTooLong": "Höchstens {max} Zeichen.",

@@ -10,8 +10,10 @@ import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_code_resolver.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -110,6 +112,8 @@ Future<void> _open(WidgetTester tester, TillPort till, Size size, {Future<List<S
       ...standardTestOverrides(),
       stockQueriesProvider.overrideWithValue(items == null ? DemoStockQueries(ledger) : _Items(ledger, items)),
       tillPortProvider.overrideWithValue(till),
+      // #4530 -- the business's till categories: the chips are named and ordered by them
+      tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()),
       textSharerProvider.overrideWithValue((text) async => _shared.add(text)),
       stockCodeResolverProvider.overrideWithValue(_Codes()),
       stockScanningProvider.overrideWithValue(true),

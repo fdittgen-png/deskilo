@@ -42934,7 +42934,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillCategoriesEdit => 'Kategorie bearbeiten';
 
   @override
-  String get tillCategoriesName => 'Name';
+  String get tillCategoriesName => 'Bezeichnung';
 
   @override
   String get tillCategoriesNameMissing =>

@@ -117,7 +117,8 @@ void main() {
     (tester) async {
       await pumpApp(
         tester,
-        TillKeys(
+        Scaffold(
+        body: TillKeys(
           items: const AsyncValue.data([
             TillKey(
               id: 'a',
@@ -149,7 +150,8 @@ void main() {
           ]),
           onTap: (_) {},
         ),
-        size: const Size(1280, 900),
+      ),
+      size: const Size(1280, 900),
       );
       await _settle(tester);
       final chips = [

@@ -2,8 +2,7 @@
 
 import 'help_anchor_index.dart';
 
-/// #1016 — the identity a help symbol, a guide heading, a screenshot and
-/// its crops all share.
+/// #1016 — the identity a help symbol, a guide heading, a screenshot and its crops all share.
 ///
 /// Each dotted id names a guide heading comment and its screenshot.
 /// `tool/build_help.dart` compiles the comments into the help anchor map.
