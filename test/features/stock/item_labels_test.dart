@@ -166,17 +166,19 @@ void main() {
         final saved = <String>[];
         await pumpApp(
           tester,
-          Builder(
-            builder: (context) => Center(
-              child: TextButton(
-                key: const ValueKey('open'),
-                onPressed: () => showPrintLabels(
-                  context,
-                  workspaceId: 'ws-1',
-                  items: const [(id: 'milk', name: 'Oat milk'), (id: 'wine', name: 'Red wine'), (id: 'mug', name: 'Mug')],
-                  selected: const {'milk'},
+          Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  key: const ValueKey('open'),
+                  onPressed: () => showPrintLabels(
+                    context,
+                    workspaceId: 'ws-1',
+                    items: const [(id: 'milk', name: 'Oat milk'), (id: 'wine', name: 'Red wine'), (id: 'mug', name: 'Mug')],
+                    selected: const {'milk'},
+                  ),
+                  child: const Text('open'),
                 ),
-                child: const Text('open'),
               ),
             ),
           ),

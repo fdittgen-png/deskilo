@@ -27647,7 +27647,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count exemplaires',
-      one: '1 exemplaire',
+      one: '$count exemplaire',
     );
     return '$_temp0';
   }
@@ -27703,7 +27703,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count de ces articles ont un autre format qui leur est propre : cette impression utilise celui choisi ici.',
-      one: '1 de ces articles a un autre format qui lui est propre : cette impression utilise celui choisi ici.',
+      one:
+          '$count de ces articles a un autre format qui lui est propre : cette impression utilise celui choisi ici.',
     );
     return '$_temp0';
   }
@@ -27714,7 +27715,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count feuilles',
-      one: '1 feuille',
+      one: '$count feuille',
     );
     return '$_temp0';
   }
@@ -27723,9 +27724,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String printLabelsPerUnit(String price, String unit) {
     return '$price / $unit';
   }
-
-  @override
-  String get printLabelsPreview => 'Aperçu';
 
   @override
   String get printLabelsPrint => 'Imprimer';
@@ -27740,7 +27738,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count étiquettes de prix envoyées à l\'imprimante.',
-      one: '1 étiquette de prix envoyée à l\'imprimante.',
+      one: '$count étiquette de prix envoyée à l\'imprimante.',
     );
     return '$_temp0';
   }

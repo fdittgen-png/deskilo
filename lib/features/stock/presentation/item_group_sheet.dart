@@ -35,12 +35,9 @@ import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the
-/// person may see and set what an item costs or sells for (manageServices and viewFinances).
-typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units});
-
-/// #4523 -- whether the business prints labels (stockLabels): only then the sheet offers the label format; off, the
-/// format a group holds is kept as it is.
-typedef GroupLabels = ({bool on});
+/// person may see and set what an item costs or sells for (manageServices and viewFinances); #4523: whether the business
+/// prints labels (stockLabels), only then the label format is offered, else the group's is kept as it is.
+typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool labels});
 
 /// Opens the sheet of [group] (null: a new group); true when something was saved or deleted.
 Future<bool> showItemGroupSheet(
@@ -49,11 +46,10 @@ Future<bool> showItemGroupSheet(
   required String workspaceId,
   required ItemGroup? group,
   required List<ItemGroup> groups,
-  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[]),
-  GroupLabels labels = const (on: false),
+  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], labels: false),
 }) {
   final l10n = context.l10n;
-  final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context), labelsOn: labels.on);
+  final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context));
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -77,7 +73,7 @@ String _shownQuantity(AppFormat format, Object? held) {
 }
 
 class _GroupDraft {
-  _GroupDraft(this.port, this.workspaceId, this.group, this.groups, this.choices, this.format, {required this.labelsOn})
+  _GroupDraft(this.port, this.workspaceId, this.group, this.groups, this.choices, this.format)
     : _id = group?.id ?? newRequestId(),
       labelFormat = group?.params[groupParamLabelTemplate] as String?,
       parentId = group?.parentId,
@@ -110,7 +106,6 @@ class _GroupDraft {
   final List<ItemGroup> groups;
   final GroupChoices choices;
   final AppFormat format;
-  final bool labelsOn;
   String get locale => format.locale;
 
   List<StockPlaceConfig> get places => choices.places;
@@ -134,7 +129,6 @@ class _GroupDraft {
   String? supply;
   String? rounding;
 
-  /// #4523 -- the label format: one of the formats, or none.
   String? labelFormat;
 
   GroupSaved? _preview;
@@ -356,15 +350,8 @@ class _GroupDraft {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         onChanged: (_) => _preview = null,
       ),
-      if (labelsOn) ...[
-        const FormGap(),
-        LabelFormatField(
-          fieldKey: const ValueKey('item-group-label-template'),
-          value: labelFormat,
-          lost: labelFormat == null ? group?.labelLost : null,
-          onChanged: (v) => edit(() => labelFormat = v),
-        ),
-      ],
+      if (choices.labels) ...[const FormGap(), LabelFormatField(fieldKey: const ValueKey('item-group-label-template'), value: labelFormat,
+        lost: labelFormat == null ? group?.labelLost : null, onChanged: (v) => edit(() => labelFormat = v))],
   ];
 
   List<Widget> _proposalFields(BuildContext context, AppLocalizations l10n, void Function(void Function()) edit) => [

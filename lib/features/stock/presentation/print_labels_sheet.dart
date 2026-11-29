@@ -22,7 +22,6 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -35,6 +34,7 @@ import '../domain/item_labels.dart';
 import '../domain/label_formats.dart';
 import '../providers/stock_providers.dart';
 import 'label_format_field.dart';
+import 'stock_read_failed.dart';
 
 /// Opens Print labels for [items] (the items the list shows, by id and name), [selected] ticked to begin with.
 Future<void> showPrintLabels(
@@ -70,7 +70,10 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
   bool _preview = false;
   bool _printing = false;
 
-  late final Future<_Read> _read = _load();
+  late Future<_Read> _read = _load();
+
+  /// Every change of the dialog's choices goes through here: one rebuild.
+  void _edit(VoidCallback change) => setState(change);
 
   Future<_Read> _load() async {
     final ids = [for (final i in widget.items.take(_maxItems)) i.id];
@@ -132,7 +135,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
 
   Future<void> _print(List<PrintedLabel> labels, LabelFormat format, TillPrinterSettings printer) async {
     final l10n = context.l10n;
-    setState(() => _printing = true);
+    _edit(() => _printing = true);
     try {
       if (format.medium == LabelMedium.a4Sheet) {
         await runGuarded(
@@ -156,16 +159,18 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
         for (final l in labels)
           TagPrint(name: l.name, price: l.price, unitPrice: l.unitPrice, barcode: l.barcode?.data ?? '', ean13: l.barcode?.symbology == LabelSymbology.ean13),
       ];
-      try {
-        await ref.read(receiptSenderProvider(printer)).send(encodeTags(tags, printer.profile));
-        if (mounted) AppSnack.success(context, l10n.printLabelsTagsSent(tags.length));
-      } on Object catch (e, st) {
-        // the printer is out of reach or refused the job: nothing is lost, the tags can be printed again
-        TraceLogger.instance.warn('stock', 'the price tags were not printed', error: e, stackTrace: st);
-        if (mounted) AppSnack.error(context, l10n.printLabelsFailed);
-      }
+      await runGuarded(
+        context,
+        domain: 'stock',
+        message: 'the price tags were not printed',
+        errorText: l10n.printLabelsFailed,
+        action: () async {
+          await ref.read(receiptSenderProvider(printer)).send(encodeTags(tags, printer.profile));
+          if (mounted) AppSnack.success(context, l10n.printLabelsTagsSent(tags.length));
+        },
+      );
     } finally {
-      if (mounted) setState(() => _printing = false);
+      if (mounted) _edit(() => _printing = false);
     }
   }
 
@@ -185,7 +190,9 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
         child: FutureBuilder<_Read>(
           future: _read,
           builder: (context, snapshot) {
-            if (snapshot.hasError) return Text(l10n.printLabelsReadFailed, key: const ValueKey('print-labels-read-failed'));
+            if (snapshot.hasError) {
+              return StockReadFailed(keyName: 'print-labels', error: snapshot.error!, onRetry: () => _edit(() => _read = _load()));
+            }
             final read = snapshot.data;
             if (read == null) return const LoadingView();
             return SingleChildScrollView(child: _body(context, l10n, read));
@@ -238,7 +245,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
           contentPadding: EdgeInsets.zero,
           value: all,
           title: Text(l10n.printLabelsAllShown),
-          onChanged: (on) => setState(() {
+          onChanged: (on) => _edit(() {
             if (on ?? false) {
               for (final f in read.facts) {
                 _copies.putIfAbsent(f.itemId, () => 1);
@@ -256,7 +263,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
           value: format.id,
           formats: offered,
           allowNone: false,
-          onChanged: (v) => setState(() => _format = v),
+          onChanged: (v) => _edit(() => _format = v),
         ),
         if (device.rollMm == null)
           Padding(
@@ -276,11 +283,11 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
             alignment: Alignment.centerLeft,
             child: OutlinedButton(
               key: const ValueKey('print-labels-preview'),
-              onPressed: () => setState(() => _preview = !_preview),
-              child: Text(l10n.printLabelsPreview),
+              onPressed: () => _edit(() => _preview = !_preview),
+              child: Text(l10n.reportDesignerPreview),
             ),
           ),
-          if (_preview) ...[const SizedBox(height: AppSpacing.sm), LabelPreview(format: format, labels: _labels(l10n, ticked, format))],
+          if (_preview) ...[const SizedBox(height: AppSpacing.sm), _LabelPreview(format: format, labels: _labels(l10n, ticked, format))],
         ],
       ],
     );
@@ -304,7 +311,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
           value: copies != null,
           title: Text(f.name),
           subtitle: subtitle == null ? null : Text(subtitle),
-          onChanged: (on) => setState(() => (on ?? false) ? _copies[f.itemId] = 1 : _copies.remove(f.itemId)),
+          onChanged: (on) => _edit(() => (on ?? false) ? _copies[f.itemId] = 1 : _copies.remove(f.itemId)),
         ),
         if (copies != null)
           Row(
@@ -312,14 +319,14 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
               IconButton(
                 key: ValueKey('print-labels-less-${f.itemId}'),
                 tooltip: l10n.printLabelsCopyLess,
-                onPressed: copies > 1 ? () => setState(() => _copies[f.itemId] = copies - 1) : null,
+                onPressed: copies > 1 ? () => _edit(() => _copies[f.itemId] = copies - 1) : null,
                 icon: const Icon(Icons.remove),
               ),
               Text(l10n.printLabelsCopies(copies), key: ValueKey('print-labels-copies-${f.itemId}')),
               IconButton(
                 key: ValueKey('print-labels-more-${f.itemId}'),
                 tooltip: l10n.printLabelsCopyMore,
-                onPressed: copies < 99 ? () => setState(() => _copies[f.itemId] = copies + 1) : null,
+                onPressed: copies < 99 ? () => _edit(() => _copies[f.itemId] = copies + 1) : null,
                 icon: const Icon(Icons.add),
               ),
             ],
@@ -330,8 +337,8 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
 }
 
 /// The labels as they will print: the A4 pages in the format's grid, or the tags at the roll's width.
-class LabelPreview extends StatelessWidget {
-  const LabelPreview({super.key, required this.format, required this.labels});
+class _LabelPreview extends StatelessWidget {
+  const _LabelPreview({required this.format, required this.labels});
 
   final LabelFormat format;
   final List<PrintedLabel> labels;
@@ -339,6 +346,8 @@ class LabelPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    TextStyle? ink(TextStyle? s) => s?.copyWith(color: Colors.black);
     if (format.medium == LabelMedium.thermalRoll) {
       // a roll of 58 mm shown 58 * 3 logical pixels wide, and so on
       return Column(
@@ -355,14 +364,14 @@ class LabelPreview extends StatelessWidget {
                 border: Border.all(color: Colors.black26),
               ),
               child: DefaultTextStyle(
-                style: const TextStyle(color: Colors.black, fontFamily: 'monospace'),
+                style: ink(text.bodyMedium)!.copyWith(fontFamily: 'monospace'),
                 textAlign: TextAlign.center,
                 child: Column(
                   children: [
-                    Text(l.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    if (l.price.isNotEmpty) Text(l.price, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+                    Text(l.name, style: ink(text.titleSmall)),
+                    if (l.price.isNotEmpty) Text(l.price, style: ink(text.headlineSmall)),
                     if (l.unitPrice.isNotEmpty) Text(l.unitPrice),
-                    if (l.barcode != null) Text(l.barcode!.data, style: const TextStyle(fontSize: 11)),
+                    if (l.barcode != null) Text(l.barcode!.data, style: ink(text.labelSmall)),
                   ],
                 ),
               ),
@@ -395,7 +404,7 @@ class LabelPreview extends StatelessWidget {
                           Container(
                             width: format.widthMm * mm,
                             height: format.heightMm * mm,
-                            padding: EdgeInsets.all(mm * 2),
+                            padding: AppSpacing.xsAll,
                             decoration: BoxDecoration(border: Border.all(color: Colors.black26, width: 0.5)),
                             child: FittedBox(
                               alignment: Alignment.topLeft,
@@ -403,17 +412,10 @@ class LabelPreview extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    l.name,
-                                    style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-                                  ),
-                                  if (l.price.isNotEmpty)
-                                    Text(
-                                      l.price,
-                                      style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
-                                    ),
-                                  if (l.unitPrice.isNotEmpty) Text(l.unitPrice, style: const TextStyle(color: Colors.black, fontSize: 10)),
-                                  if (l.barcode != null) Text(l.barcode!.data, style: const TextStyle(color: Colors.black, fontSize: 9)),
+                                  Text(l.name, style: ink(text.titleSmall)),
+                                  if (l.price.isNotEmpty) Text(l.price, style: ink(text.titleLarge)),
+                                  if (l.unitPrice.isNotEmpty) Text(l.unitPrice, style: ink(text.labelSmall)),
+                                  if (l.barcode != null) Text(l.barcode!.data, style: ink(text.labelSmall)),
                                 ],
                               ),
                             ),

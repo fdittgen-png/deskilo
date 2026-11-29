@@ -8,6 +8,7 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -128,6 +129,7 @@ class LabelBarcode {
 
 /// [gtin] as the 13 digits of an EAN-13 (a 12-digit UPC-A with its leading zero), when its check digit is right;
 /// null otherwise.
+@visibleForTesting
 String? ean13Of(String gtin) {
   final digits = gtin.length == 12 ? '0$gtin' : gtin;
   if (!RegExp(r'^[0-9]{13}$').hasMatch(digits)) return null;
@@ -171,8 +173,29 @@ Future<Uint8List> buildShelfLabelsPdf({
   // the grid centred on the page: what is left over is the margin
   final marginX = (page.width - w * format.columns) / 2;
   final marginY = (page.height - h * format.rows) / 2;
+  for (var p = 0; p < shelfPagesOf(format, labels.length); p++) {
+    final chunk = labels.skip(p * format.perPage).take(format.perPage).toList();
+    document.addPage(
+      pw.Page(
+        pageFormat: page,
+        margin: pw.EdgeInsets.symmetric(horizontal: marginX, vertical: marginY),
+        build: (context) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            for (var r = 0; r * format.columns < chunk.length; r++)
+              pw.Row(children: [for (final l in chunk.skip(r * format.columns).take(format.columns)) _shelfLabel(format, l, w, h)]),
+          ],
+        ),
+      ),
+    );
+  }
+  return document.save();
+}
+
+/// One label of a sheet, [w] by [h] points, in its hairline frame (the cut line).
+pw.Widget _shelfLabel(LabelFormat format, PrintedLabel l, double w, double h) {
   final small = format.heightMm < 36;
-  pw.Widget label(PrintedLabel l) => pw.Container(
+  return pw.Container(
     width: w,
     height: h,
     decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey600, width: 0.5)),
@@ -214,23 +237,6 @@ Future<Uint8List> buildShelfLabelsPdf({
       ],
     ),
   );
-  for (var p = 0; p < shelfPagesOf(format, labels.length); p++) {
-    final chunk = labels.skip(p * format.perPage).take(format.perPage).toList();
-    document.addPage(
-      pw.Page(
-        pageFormat: page,
-        margin: pw.EdgeInsets.symmetric(horizontal: marginX, vertical: marginY),
-        build: (context) => pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            for (var r = 0; r * format.columns < chunk.length; r++)
-              pw.Row(children: [for (final l in chunk.skip(r * format.columns).take(format.columns)) label(l)]),
-          ],
-        ),
-      ),
-    );
-  }
-  return document.save();
 }
 
 /// The number of A4 pages [count] labels take in [format].

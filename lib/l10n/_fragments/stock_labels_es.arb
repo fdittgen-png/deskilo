@@ -17,7 +17,6 @@
   "printLabelsFormatOfPrint": "Formato de esta impresión",
   "printLabelsOtherFormats": "{count, plural, one{1 de estos artículos tiene otro formato propio: esta impresión usa el elegido aquí.} other{{count} de estos artículos tienen otro formato propio: esta impresión usa el elegido aquí.}}",
   "printLabelsNoPrinter": "No hay ninguna impresora de caja definida en este dispositivo: no se ofrecen etiquetas de precio.",
-  "printLabelsPreview": "Vista previa",
   "printLabelsPrint": "Imprimir",
   "printLabelsNothing": "Elija los artículos que imprimir.",
   "printLabelsPages": "{count, plural, one{1 página} other{{count} páginas}}",

@@ -27602,9 +27602,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get printLabelsPreview => 'Vista previa';
-
-  @override
   String get printLabelsPrint => 'Imprimir';
 
   @override

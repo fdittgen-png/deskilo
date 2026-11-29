@@ -33,7 +33,7 @@
   },
   "printLabelsChooseAgain": "Format to choose again (it was “{text}”)",
   "@printLabelsChooseAgain": {
-    "description": "#4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: text]",
+    "description": "#4523 shelf labels and price tags",
     "placeholders": {
       "text": {
         "type": "String"
@@ -86,10 +86,6 @@
   "@printLabelsNoPrinter": {
     "description": "#4523 shelf labels and price tags"
   },
-  "printLabelsPreview": "Preview",
-  "@printLabelsPreview": {
-    "description": "#4523 shelf labels and price tags"
-  },
   "printLabelsPrint": "Print",
   "@printLabelsPrint": {
     "description": "#4523 shelf labels and price tags"
@@ -126,7 +122,7 @@
   },
   "printLabelsPerUnit": "{price} / {unit}",
   "@printLabelsPerUnit": {
-    "description": "#4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: price, unit]",
+    "description": "#4523 shelf labels and price tags",
     "placeholders": {
       "price": {
         "type": "String"

@@ -72,7 +72,7 @@ class LabelDevice {
 
 /// Whether [format] prints on [device]: a sheet always (the system print or share); a tag only on a printer whose
 /// roll is at least as wide as the format.
-bool labelFormatFits(LabelFormat format, LabelDevice device) => switch (format.medium) {
+bool _labelFormatFits(LabelFormat format, LabelDevice device) => switch (format.medium) {
   LabelMedium.a4Sheet => true,
   LabelMedium.thermalRoll => device.rollMm != null && device.rollMm! >= format.minRollMm,
 };
@@ -80,5 +80,5 @@ bool labelFormatFits(LabelFormat format, LabelDevice device) => switch (format.m
 /// The formats [device] can print, in the picker's order.
 List<LabelFormat> labelFormatsFor(LabelDevice device) => [
   for (final f in labelFormats)
-    if (labelFormatFits(f, device)) f,
+    if (_labelFormatFits(f, device)) f,
 ];

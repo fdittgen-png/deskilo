@@ -27680,9 +27680,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printLabelsPreview => 'Vorschau';
-
-  @override
   String get printLabelsPrint => 'Drucken';
 
   @override

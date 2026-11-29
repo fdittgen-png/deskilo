@@ -430,13 +430,12 @@ enum WorkspaceFeature {
   stockReceiving,
   stockTakeOut,
   serviceFulfilment,
-  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts (feature_manifest_stock.dart).
+  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts; #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockReorder,
   stockReturns,
   stockCounts,
   stockCycleCounts,
   stockItemGroups,
-  /// #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockTags,
   stockScanning,
   counterReceipts,

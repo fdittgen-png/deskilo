@@ -320,19 +320,7 @@ class _ItemsState extends ConsumerState<_Items> {
       child: Text(l10n.stockItemsIntro, style: Theme.of(context).textTheme.bodyMedium),
     );
     final add = mayAdd ? () => unawaited(_add()) : null;
-    // #4523 -- the labels of the items shown, the selected one ticked
-    final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels)
-        ? () => unawaited(
-            showPrintLabels(
-              context,
-              workspaceId: widget.workspaceId,
-              items: [
-                for (final r in {for (final r in shown) r.itemId: r}.values) (id: r.itemId, name: r.itemName),
-              ],
-              selected: {?selected?.itemId},
-            ),
-          )
-        : null;
+    final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels) ? () => _printLabels(shown, selected) : null;
     if (!widget.desk) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -391,6 +379,16 @@ class _ItemsState extends ConsumerState<_Items> {
       ],
     );
   }
+
+  /// #4523 -- Print labels of the items [shown], the [selected] one ticked.
+  void _printLabels(List<StockRegistryRow> shown, StockRegistryRow? selected) => unawaited(
+    showPrintLabels(
+      context,
+      workspaceId: widget.workspaceId,
+      items: [for (final r in {for (final r in shown) r.itemId: r}.values) (id: r.itemId, name: r.itemName)],
+      selected: {?selected?.itemId},
+    ),
+  );
 
   /// The phone's cards, with "Show more" after the last while the registry has more.
   Widget _cards(

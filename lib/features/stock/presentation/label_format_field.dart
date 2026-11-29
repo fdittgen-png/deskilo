@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/label_formats.dart';
@@ -19,13 +20,13 @@ String labelFormatName(AppLocalizations l10n, LabelFormat format) => switch (for
 };
 
 /// Where [format] prints.
-String labelFormatMedium(AppLocalizations l10n, LabelFormat format) => switch (format.medium) {
+String _labelFormatMedium(AppLocalizations l10n, LabelFormat format) => switch (format.medium) {
   LabelMedium.a4Sheet => l10n.printLabelsMediumSheet,
   LabelMedium.thermalRoll => l10n.printLabelsMediumRoll,
 };
 
 /// One line for [format]: its name and where it prints.
-String labelFormatLine(AppLocalizations l10n, LabelFormat format) => l10n.labelWithValue(labelFormatName(l10n, format), labelFormatMedium(l10n, format));
+String _labelFormatLine(AppLocalizations l10n, LabelFormat format) => l10n.labelWithValue(labelFormatName(l10n, format), _labelFormatMedium(l10n, format));
 
 /// The stored [id] as a person reads it: the format's name, or the id itself when no format has it.
 String labelFormatText(AppLocalizations l10n, Object? id) {
@@ -68,12 +69,12 @@ class LabelFormatField extends StatelessWidget {
           key: fieldKey,
           label: label ?? l10n.itemGroupLabelTemplate,
           value: shown,
-          items: [if (allowNone) (null, l10n.itemGroupNotSet), for (final f in formats) (f.id, labelFormatLine(l10n, f))],
+          items: [if (allowNone) (null, l10n.itemGroupNotSet), for (final f in formats) (f.id, _labelFormatLine(l10n, f))],
           onChanged: onChanged,
         ),
         if (lost != null)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(
               l10n.printLabelsChooseAgain(lost!),
               key: const ValueKey('label-format-lost'),

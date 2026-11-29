@@ -17,7 +17,6 @@
   "printLabelsFormatOfPrint": "Formato di questa stampa",
   "printLabelsOtherFormats": "{count, plural, one{1 di questi articoli ha un altro formato proprio: questa stampa usa quello scelto qui.} other{{count} di questi articoli hanno un altro formato proprio: questa stampa usa quello scelto qui.}}",
   "printLabelsNoPrinter": "Su questo dispositivo non è impostata alcuna stampante di cassa: i cartellini prezzo non sono proposti.",
-  "printLabelsPreview": "Anteprima",
   "printLabelsPrint": "Stampare",
   "printLabelsNothing": "Scelga gli articoli da stampare.",
   "printLabelsPages": "{count, plural, one{1 pagina} other{{count} pagine}}",

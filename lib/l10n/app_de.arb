@@ -15632,7 +15632,6 @@
   "printLabelsOtherFormats": "{count, plural, one{1 dieser Artikel hat ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.} other{{count} dieser Artikel haben ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.}}",
   "printLabelsPages": "{count, plural, one{1 Seite} other{{count} Seiten}}",
   "printLabelsPerUnit": "{price} / {unit}",
-  "printLabelsPreview": "Vorschau",
   "printLabelsPrint": "Drucken",
   "printLabelsReadFailed": "Die Etiketten dieser Artikel konnten nicht gelesen werden.",
   "printLabelsTagsSent": "{count, plural, one{1 Preisschild an den Drucker gesendet.} other{{count} Preisschilder an den Drucker gesendet.}}",

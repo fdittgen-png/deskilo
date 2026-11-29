@@ -17,7 +17,6 @@
   "printLabelsFormatOfPrint": "Format dieses Drucks",
   "printLabelsOtherFormats": "{count, plural, one{1 dieser Artikel hat ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.} other{{count} dieser Artikel haben ein eigenes anderes Format: Dieser Druck verwendet das hier gewählte.}}",
   "printLabelsNoPrinter": "Auf diesem Gerät ist kein Kassendrucker eingerichtet: Preisschilder werden nicht angeboten.",
-  "printLabelsPreview": "Vorschau",
   "printLabelsPrint": "Drucken",
   "printLabelsNothing": "Wählen Sie die zu druckenden Artikel.",
   "printLabelsPages": "{count, plural, one{1 Seite} other{{count} Seiten}}",

@@ -15632,7 +15632,6 @@
   "printLabelsOtherFormats": "{count, plural, one{1 de estos artículos tiene otro formato propio: esta impresión usa el elegido aquí.} other{{count} de estos artículos tienen otro formato propio: esta impresión usa el elegido aquí.}}",
   "printLabelsPages": "{count, plural, one{1 página} other{{count} páginas}}",
   "printLabelsPerUnit": "{price} / {unit}",
-  "printLabelsPreview": "Vista previa",
   "printLabelsPrint": "Imprimir",
   "printLabelsReadFailed": "No se pudieron leer las etiquetas de estos artículos.",
   "printLabelsTagsSent": "{count, plural, one{1 etiqueta de precio enviada a la impresora.} other{{count} etiquetas de precio enviadas a la impresora.}}",

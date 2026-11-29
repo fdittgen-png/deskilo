@@ -73,8 +73,8 @@ class _GroupList extends ConsumerWidget {
     );
     final units = await pickableUnitsOf(ref, workspaceId, keep: group?.params['inventory_unit'] as String?);
     if (!context.mounted) return;
-    final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units),
-        labels: (on: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels)));
+    final saved = await showItemGroupSheet(context, ref.read(itemGroupsProvider), workspaceId: workspaceId, group: group, groups: groups, choices: (places: places, vat: vat, finance: finance, items: items, units: units,
+        labels: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels)));
     if (saved) ref.invalidate(itemGroupListProvider(workspaceId));
   }
 

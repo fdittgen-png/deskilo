@@ -43760,7 +43760,7 @@ abstract class AppLocalizations {
   /// **'All shown'**
   String get printLabelsAllShown;
 
-  /// #4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: text]
+  /// #4523 shelf labels and price tags
   ///
   /// In en, this message translates to:
   /// **'Format to choose again (it was “{text}”)'**
@@ -43868,17 +43868,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 page} other{{count} pages}}'**
   String printLabelsPages(int count);
 
-  /// #4523 shelf labels and price tags; the placeholders are words and an amount. [not a count: price, unit]
+  /// #4523 shelf labels and price tags
   ///
   /// In en, this message translates to:
   /// **'{price} / {unit}'**
   String printLabelsPerUnit(String price, String unit);
-
-  /// #4523 shelf labels and price tags
-  ///
-  /// In en, this message translates to:
-  /// **'Preview'**
-  String get printLabelsPreview;
 
   /// #4523 shelf labels and price tags
   ///
