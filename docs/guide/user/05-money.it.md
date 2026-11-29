@@ -650,6 +650,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldi dei fornitori

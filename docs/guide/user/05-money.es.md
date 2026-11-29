@@ -650,6 +650,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
+- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio neto por unidad de compra** con la **Moneda del precio**, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldos de proveedores
