@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4547 (1027): the public page carries the business's public services, never its products: an item whose stock is
+-- #4547 (1022): the public page carries the business's public services, never its products: an item whose stock is
 -- managed stays off the page whatever its public switch says, and comes on when its stock is no longer managed. Rolled
 -- back.
 begin;
