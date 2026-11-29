@@ -41,7 +41,7 @@ LineProposal proposeLine({
 }) {
   if (terms == null) return LineProposal.none;
   final price = terms.netPriceCents;
-  final currency = proposalCurrency(article: terms.priceCurrency, supplier: supplier?.orderCurrency, business: orderCurrency);
+  final currency = _proposalCurrency(article: terms.priceCurrency, supplier: supplier?.orderCurrency, business: orderCurrency);
   final sameCurrency = currency == orderCurrency;
   return LineProposal(
     description: entry.description.trim().isEmpty ? terms.description : null,
@@ -95,12 +95,12 @@ OrderProposal proposeOrder({
   return OrderProposal(
     email: entry.recipient.trim().isEmpty ? defaults.email : null,
     contactName: entry.recipient.trim().isEmpty && defaults.email != null ? defaults.contactName : null,
-    expectedOn: mayMove && lead != null ? addDays(today, lead) : null,
+    expectedOn: mayMove && lead != null ? _addDays(today, lead) : null,
   );
 }
 
 /// The currency a proposal is made in: the article's, else the one the supplier's orders are placed in, else the business's.
-String proposalCurrency({String? article, String? supplier, required String business}) => article ?? supplier ?? business;
+String _proposalCurrency({String? article, String? supplier, required String business}) => article ?? supplier ?? business;
 
 /// [day] plus [days] calendar days.
-DateTime addDays(DateTime day, int days) => DateTime(day.year, day.month, day.day + days);
+DateTime _addDays(DateTime day, int days) => DateTime(day.year, day.month, day.day + days);

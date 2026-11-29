@@ -27,6 +27,7 @@ import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
 import 'stock_config_text.dart';
+import 'stock_quantity_field.dart';
 
 /// The supplier articles of [itemId], each opening its editor; one is added
 /// from the button.
@@ -346,22 +347,18 @@ class _MappingDraft {
           allowNegative: false,
         ),
       if (_priceCurrencyKnown) const FormGap(),
-      AppTextField(
+      StockQuantityField(
         key: const ValueKey('stock-mapping-minimum'),
         controller: minimum,
         fieldKey: 'min_order_quantity',
         label: l10n.stockMappingMinimum,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
       ),
       const FormGap(),
-      AppTextField(
+      StockQuantityField(
         key: const ValueKey('stock-mapping-multiple'),
         controller: multiple,
         fieldKey: 'order_multiple',
         label: l10n.stockMappingMultiple,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
       ),
       const FormGap(),
       AppTextField(

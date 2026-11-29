@@ -4,6 +4,7 @@
 // of the server's rules, so a mistake is shown under its field at once. The
 // server decides; a refusal it gives is shown under the same field.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 
 import 'stock_config.dart';
 import 'stock_variants.dart';
@@ -222,6 +223,7 @@ StockConfigRefused? supplierMappingRefusal({
 /// #4521 -- what the server refuses of an article's purchasing terms (1007): a description of at most 200 characters, a price that
 /// is not negative and has a currency of the reference, a minimum and a multiple above zero with the minimum a multiple of the
 /// multiple, and a lead time of 0 to 365 days. Null: none.
+@visibleForTesting
 StockConfigRefused? mappingTermsRefusal(MappingTerms t) {
   final price = t.netPriceCents;
   final currency = t.priceCurrency;

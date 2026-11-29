@@ -111,10 +111,4 @@ void main() {
       expect((p.email, p.expectedOn), (null, null));
     });
   });
-
-  test('the currency of a proposal: the article\'s, then the supplier\'s, then the business\'s', () {
-    expect(proposalCurrency(article: 'CHF', supplier: 'USD', business: 'EUR'), 'CHF');
-    expect(proposalCurrency(supplier: 'USD', business: 'EUR'), 'USD');
-    expect(proposalCurrency(business: 'EUR'), 'EUR');
-  });
 }

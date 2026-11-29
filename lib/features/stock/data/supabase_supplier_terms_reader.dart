@@ -5,7 +5,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/stock_variants.dart';
-import '../domain/supplier_terms_reader.dart';
 import 'stock_rpc.dart';
 
 class SupabaseSupplierTermsReader implements SupplierTermsReader {

@@ -11,11 +11,12 @@
 --     currency_unknown, not_a_multiple, out_of_range.
 --   * supplier_item_terms_v1(workspace, supplier, item, variant) is the ONE reader: the terms of the active mapping of that supplier
 --     for the item and variant -- the variant's own mapping first, else the item's mapping without a variant, the preferred one first.
---     Order lines read only through it (managePurchases, manageStock or viewStock, with stockManagement on); nothing else reads the
+--     Order lines read only through it (managePurchases, with stockManagement on); nothing else reads the
 --     columns, so an order stores what was entered and a later change to a mapping never rewrites one.
 --   * No new flag: the columns, the editor and the reader are stockManagement's. The table is exported with every column
 --     (workspace_export_sources); a mapping holds no personal data.
 
+-- audience: all row readers (an article's terms are read with the article; the one reader of them is supplier_item_terms_v1)
 alter table public.supplier_item_mappings
   add column purchase_description text,
   add column net_price_cents bigint,
@@ -42,7 +43,7 @@ begin
   if not (p_obj ? p_key) then return p_default; end if;
   if p_obj -> p_key = 'null'::jsonb or p_obj ->> p_key = '' then return null; end if;
   return (p_obj ->> p_key)::numeric;
-exception when others then
+exception when invalid_text_representation or numeric_value_out_of_range then
   perform public.stock_config_refuse(p_field, 'malformed');
   return null;
 end;
@@ -56,6 +57,9 @@ declare
 begin
   if v is not null and v <> trunc(v) then perform public.stock_config_refuse(p_field, 'malformed'); end if;
   return v::bigint;
+exception when numeric_value_out_of_range then
+  perform public.stock_config_refuse(p_field, 'malformed');
+  return null;
 end;
 $fn$;
 revoke execute on function public.stock_config_whole(jsonb, text, text, bigint) from public, anon, authenticated;
@@ -143,13 +147,7 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_row public.supplier_item_mappings;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
-     or not (public.has_permission(p_workspace_id, 'managePurchases')
-             or public.has_permission(p_workspace_id, 'manageStock')
-             or public.has_permission(p_workspace_id, 'viewStock')) then
-    raise exception 'not allowed to read what a supplier sells' using errcode = 'DKN01';
-  end if;
+  perform public.command_actor(p_workspace_id, 'managePurchases', null, 'not allowed to read what a supplier sells');
   if not public.feature_effective(p_workspace_id, 'stockManagement') then return null; end if;
   select * into v_row from public.supplier_item_mappings m
    where m.workspace_id = p_workspace_id and m.supplier_id = p_supplier_id and m.item_id = p_item_id and m.active

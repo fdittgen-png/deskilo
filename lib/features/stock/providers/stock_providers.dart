@@ -47,8 +47,8 @@ import '../domain/stock_tags.dart';
 import '../domain/stock_trace.dart';
 import '../domain/stock_trace_chain.dart';
 import '../domain/stock_track_find.dart';
+import '../domain/stock_variants.dart' show SupplierTermsReader;
 import '../domain/stock_where_is.dart';
-import '../domain/supplier_terms_reader.dart';
 import '../presentation/stock_expiry_printer.dart';
 
 /// #4161 -- the stock reads of the selected business. The Demo and the tests

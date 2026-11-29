@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/supplier_item_terms.dart';
 
 /// One item of one supplier of one business.
-typedef SupplierItemKey = ({String workspaceId, String supplierId, String itemId});
+typedef _Key = ({String workspaceId, String supplierId, String itemId});
 
-/// The active mapping's terms for [SupplierItemKey]; null where the supplier has none, the stock is off, or nothing is wired.
-final supplierItemTermsProvider = FutureProvider.autoDispose.family<SupplierItemTerms?, SupplierItemKey>((ref, key) async => null);
+/// The active mapping's terms for one item of one supplier; null where the supplier has none, the stock is off, or nothing is wired.
+final supplierItemTermsProvider = FutureProvider.autoDispose.family<SupplierItemTerms?, _Key>((ref, key) async => null);

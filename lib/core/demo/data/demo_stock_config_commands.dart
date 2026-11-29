@@ -12,7 +12,6 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
-import 'package:deskilo/features/stock/domain/supplier_terms_reader.dart';
 
 import 'demo_stock_candidates.dart';
 
