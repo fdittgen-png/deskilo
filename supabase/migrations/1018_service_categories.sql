@@ -392,6 +392,8 @@ begin
 end;
 $function$;
 
+revoke execute on function public.export_workspace_records(uuid) from public, anon;
+
 -- ── the builtin association template writes the feature flags: it names every feature of the tree, serviceCategories (#4529) among them (dart run tool/build_builtin_templates.dart) ──
 -- restates 1013
 insert into public.workspace_templates
