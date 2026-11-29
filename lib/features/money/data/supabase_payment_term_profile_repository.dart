@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4522 -- the payment-term profiles of a business, read from the table and kept through the two commands (1011); a member's own
+// #4522 -- the payment-term profiles of a business, read from the table and kept through the two commands (1013); a member's own
 // profile is read from its row and asked for through the validated request.
 import 'package:supabase_flutter/supabase_flutter.dart';
 

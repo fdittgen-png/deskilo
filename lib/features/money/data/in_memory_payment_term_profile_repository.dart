@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4522 -- the payment-term profiles kept in memory (the Demo's, and the tests'), under the rules the server applies (1011): a name
+// #4522 -- the payment-term profiles kept in memory (the Demo's, and the tests'), under the rules the server applies (1013): a name
 // for one that is not built in, an active name kept once (case-folded), a term of 0..365 days, a discount with its days or
 // neither, one default and never a retired one, nothing deleted. A member's profile is asked for and written when the request is
 // confirmed ([confirm]).
@@ -176,7 +176,7 @@ class InMemoryPaymentTermProfiles implements PaymentTermProfileRepository {
     _memberProfiles[r.memberId] = r.profileId;
   }
 
-  /// The server's reason for the first wrong part of a draft (1011).
+  /// The server's reason for the first wrong part of a draft (1013).
   static String _detailOf(PaymentTermField field, String name) =>
       switch (field) {
         PaymentTermField.name =>

@@ -93,7 +93,7 @@ class PaymentTermProfileCommands {
   }
 }
 
-// the reasons the server names in the detail of its refusal (DKX03, 1011)
+// the reasons the server names in the detail of its refusal (DKX03, 1013)
 const _taken = 'label_taken';
 const _required = 'label_required';
 const _days = 'days_invalid';

@@ -2,7 +2,7 @@
 //
 // #4522 (FIN-15) -- the payment terms as the business keeps them: profiles with the days a document is due after its date
 // (to the end of that month or not), an early-payment discount, the late penalty and the recovery indemnity. One of them is
-// the business's default; a member or a supplier may name its own. The server keeps them (`payment_term_profiles`, 1011) and
+// the business's default; a member or a supplier may name its own. The server keeps them (`payment_term_profiles`, 1013) and
 // reads a profile through one function (`payment_term_profile`); the day a document falls due follows one rule, the same here
 // as `payment_term_due_on` there.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -174,7 +174,7 @@ class PaymentTermProfileDraft {
 /// A part of a draft a person sets, and that [paymentTermDraftCheck] can refuse.
 enum PaymentTermField { name, dueDays, discount, penalty }
 
-/// The parts of [draft] the server would refuse (1011): a name for one that is not [builtIn], a term of 0..365 days, a
+/// The parts of [draft] the server would refuse (1013): a name for one that is not [builtIn], a term of 0..365 days, a
 /// discount with a percent below 100 and its days or neither, a penalty and an indemnity that are not negative.
 Set<PaymentTermField> paymentTermDraftCheck(
   PaymentTermProfileDraft draft, {

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4522 (1011): the payment terms are the business's own profiles, and the due dates read them. The owner keeps the profiles with
+-- #4522 (1013): the payment terms are the business's own profiles, and the due dates read them. The owner keeps the profiles with
 -- the right and the feature (a plain member cannot, nor anyone while it is off); a name is kept once, a discount has a percent and
 -- its days or neither, a term is 0..365 days; one profile is the default and the default is not retired; a profile is never
 -- deleted. A document is due its days after its date, to the end of that month where the profile says so. An invoice is due after

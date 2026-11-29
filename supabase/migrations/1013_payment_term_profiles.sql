@@ -405,7 +405,7 @@ language plpgsql
 as $f$
 begin
   if (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then
-    raise exception '1011: % is not found exactly once', p_what using errcode = 'P0001';
+    raise exception '1013: % is not found exactly once', p_what using errcode = 'P0001';
   end if;
   return replace(p_def, p_old, p_new);
 end
@@ -490,4 +490,4 @@ returns jsonb language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1011);
+select public.set_deskilo_schema_version(1013);
