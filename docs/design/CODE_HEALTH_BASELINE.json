@@ -57,7 +57,7 @@
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
-      "lib/features/stock/presentation/item_group_sheet.dart": 544,
+      "lib/features/stock/presentation/item_group_sheet.dart": 540,
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 

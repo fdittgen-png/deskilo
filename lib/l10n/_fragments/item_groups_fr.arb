@@ -126,7 +126,7 @@
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Modèle d'étiquette",
+  "itemGroupLabelTemplate": "Format d'étiquette",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   }

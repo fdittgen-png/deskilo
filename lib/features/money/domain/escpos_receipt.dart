@@ -145,6 +145,40 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
   return out.take();
 }
 
+/// #4523 -- a price tag of an item, as it prints on the roll: its name, its price large, the price per stock unit and
+/// its barcode; every word and amount already formatted by the caller.
+class TagPrint {
+  const TagPrint({required this.name, this.price = '', this.unitPrice = '', this.barcode = '', this.ean13 = false});
+
+  final String name;
+  final String price;
+  final String unitPrice;
+
+  /// What the barcode carries; empty for none.
+  final String barcode;
+
+  /// Whether [barcode] is the 13 digits of an EAN-13 (else it prints as Code 128).
+  final bool ean13;
+}
+
+/// The bytes of [tags] one after the other for a printer set up as [profile], each ending with a cut.
+Uint8List encodeTags(List<TagPrint> tags, EscposProfile profile) {
+  final out = _Bytes(profile)
+    ..raw([_esc, 0x40])
+    ..raw([_esc, 0x74, profile.codePage.select]);
+  for (final t in tags) {
+    out
+      ..align(1)
+      ..line(t.name, bold: true);
+    if (t.price.isNotEmpty) out.line(t.price, bold: true, double: true);
+    if (t.unitPrice.isNotEmpty) out.line(t.unitPrice);
+    if (t.barcode.isNotEmpty) out.barcode(t.barcode, ean13: t.ean13);
+    out.feed(profile.cutAfter ? 3 : 4);
+    if (profile.cutAfter) out.raw([_gs, 0x56, 0x42, 0x03]);
+  }
+  return out.take();
+}
+
 /// The drawer-kick command (`ESC p`): pin 2 (0) or pin 5 (1), a pulse of [onMs] then [offMs] (2 ms units on the wire).
 Uint8List drawerKick({int pin = 0, int onMs = 50, int offMs = 500}) =>
     Uint8List.fromList([_esc, 0x70, pin.clamp(0, 1), (onMs ~/ 2).clamp(0, 255), (offMs ~/ 2).clamp(0, 255)]);
@@ -227,6 +261,21 @@ class _Bytes {
     }
     out.add(String.fromCharCodes(rest));
     return out;
+  }
+
+  /// A native barcode (`GS k`), its digits printed beneath: EAN-13 of 13 digits, else Code 128 (code set B) of [data].
+  void barcode(String data, {required bool ean13}) {
+    raw([_gs, 0x68, 60]); // height in dots
+    raw([_gs, 0x77, if (profile.paperMm >= 80) 3 else 2]); // module width
+    raw([_gs, 0x48, 0x02]); // the text below
+    if (ean13) {
+      final body = text(data);
+      raw([_gs, 0x6B, 0x43, body.length, ...body]);
+    } else {
+      final body = [0x7B, 0x42, ...text(data)];
+      raw([_gs, 0x6B, 0x49, body.length, ...body]);
+    }
+    raw([_lf]);
   }
 
   /// A native QR code: model 2, module size 4, error correction M (the printer draws it).

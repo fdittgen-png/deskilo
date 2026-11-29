@@ -7,7 +7,7 @@
 -- A file of its own: restated beside anything else it outgrows the installer's argument limit. It carries every feature the
 -- generator knows. The feature, its registry row, the builtin template and the setup levels are 1013.
 --
--- restates 1006
+-- restates 1011
 create or replace function public.template_field_registry()
 returns jsonb
 language sql
@@ -245,6 +245,7 @@ as $registry$
     {"id":"workspace.feature_flags.counterOfflineCash","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.counterReceiptPrinter","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.counterReceipts","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.standaloneInvoicing"],"process":"membershipCommerce"},
+    {"id":"workspace.feature_flags.counterStockOnKeys","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.counterTillLayout","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.counterTillSessions","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterReceipts"],"process":"membershipCommerce"},
     {"id":"workspace.feature_flags.customFields","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"workspaceAccess"},
@@ -363,6 +364,7 @@ as $registry$
     {"id":"workspace.feature_flags.stockExpiryReport","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockHandlingUnits","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockItemGroups","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
+    {"id":"workspace.feature_flags.stockLabels","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockLots","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockManagement","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.services"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockReceiving","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},

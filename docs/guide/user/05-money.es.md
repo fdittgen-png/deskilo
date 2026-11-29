@@ -672,6 +672,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
+- La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio neto por unidad de compra** con la **Moneda del precio**, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
 
 <!-- anchor: user.money.suppliers.balance -->
 ### Saldos de proveedores
@@ -871,7 +872,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
-- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro.
+- **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras.
 
 **Conviene saber**
 
@@ -896,6 +897,28 @@ Abra **Stock → Grupos de artículos** (requiere la función *Grupos de artícu
 - **Historial.** La hoja del grupo lista cada cambio con cuántos artículos alcanzó; la línea de origen de un artículo dice desde cuándo.
 - Un subgrupo no puede tener subgrupos; las etiquetas por pieza necesitan seguimiento por pieza; un grupo que aún usan artículos no se elimina (muévalos primero). Lo ya registrado — facturas, recepciones, movimientos — nunca cambia.
 - Cambiar los grupos requiere el derecho de gestionar el stock; leerlos, el de verlo.
+<!-- anchor: user.money.stock.labels -->
+### Etiquetas de estante y de precio
+
+**Público:** Administrador/a · Propietario
+
+Quiere que los estantes muestren el nombre, el precio y el código de barras de cada artículo, impresos a partir de lo que DesKilo ya sabe.
+
+Necesita la función *Etiquetas de estante y de precio* bajo la gestión de stock. Un grupo de artículos, o un artículo que conserva el suyo, indica un **formato de etiqueta** elegido de una lista:
+
+- **Etiquetas de estante, A4, 2 × 7** y **Etiquetas de estante, A4, 3 × 8**: una hoja de etiquetas, hecha en PDF y enviada a la impresión o al compartir del sistema.
+- **Etiqueta de precio, rollo de 58 mm** y **Etiqueta de precio, rollo de 80 mm**: etiquetas impresas una tras otra en la impresora de caja de este dispositivo.
+
+Elija el formato en la ficha del grupo (**Formato de etiqueta**), o para un artículo en **Cambiar de grupo** (**Formato de etiqueta de este artículo**). Un artículo sigue el formato de su grupo salvo que conserve el suyo.
+
+Para imprimir, abra **Stock → Artículos** y elija **Imprimir etiquetas**. Marque los artículos (o **Todos los mostrados**), indique las copias de cada uno (una por defecto) y compruebe el **Formato de esta impresión**: parte del formato que tienen la mayoría de los artículos marcados. **Vista previa** muestra las etiquetas tal como se imprimirán — las páginas A4 en la cuadrícula del formato, o las etiquetas al ancho del rollo — e **Imprimir** las imprime.
+
+- **Qué dice una etiqueta.** El nombre del artículo; su precio tal como lo vende la caja, en la moneda de la empresa; cuando se vende en otra unidad que su unidad de stock (una botella de 0,75 l), el precio por unidad de stock (por l, kg o pieza); y su código de barras: su GTIN como EAN-13, si no su propio código como Code 128.
+- **Solo se ofrece lo que este dispositivo puede imprimir.** Sin impresora de caja definida en este dispositivo no se ofrecen etiquetas de precio; en una impresora de 58 mm, solo la de 58 mm.
+- **Artículos de otro formato.** Los artículos cuyo formato propio difiere se imprimen en el elegido para esta impresión, y el diálogo dice cuántos son.
+- **Formato que elegir de nuevo.** Un formato de etiqueta escrito como texto libre antes de que los formatos fueran una lista conserva su formato cuando su texto nombra uno; cualquier otro se borra, y el grupo o el artículo muestra *Formato que elegir de nuevo* con el texto que tenía, hasta que se elija un formato.
+- Imprimir etiquetas requiere el derecho a ver el stock. Con la función desactivada no se ofrece ningún formato y no se imprime nada; un formato ya definido se conserva.
+
 <!-- anchor: user.money.stock.scanning -->
 ### Trabajar con un escáner
 
@@ -943,6 +966,8 @@ Donde su país aún no permite la caja, esta nombra la operación que falta y no
 Un artículo trazado indica de dónde se tomó. Cuando vende un artículo seguido por lote sin elegir un lote, la venta lo toma de los lotes en existencia, primero el que caduca antes y nunca uno caducado; bajo la línea vendida, la caja muestra el código de cada lote tal como se recibió, con la cantidad tomada, por ejemplo **Lote SUP-A × 2 · Lote SUP-B × 1**, y cada pieza por su etiqueta. Si la empresa usa un lector, escanee la etiqueta de una pieza para añadirla: la venta toma exactamente las piezas escaneadas, y la misma pieza dos veces se rechaza. Estos identificadores de trazabilidad quedan fijados con el ticket: cambiar más tarde un lote o una etiqueta nunca altera un ticket ya emitido. En las existencias, la trazabilidad de un lote o de una pieza indica el ticket que lo vendió.
 
 Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lotes en existencia aparecen con su fecha y lo que queda, el primero en caducar primero. Un lote caducado se muestra y no se puede elegir. **El primero en caducar (elegido por el stock)** devuelve la elección al stock. Un artículo que no se sigue por lote dice que no tiene lote que elegir.
+
+**Existencias en las teclas.** Un artículo cuyo ajuste de caja **Mostrar las existencias en la caja** está activado, en su grupo de artículos o en el propio artículo, muestra en su tecla cuántos hay en existencias, en su unidad de existencias (**12 en existencias**). El número cuenta los lugares del negocio que tienen existencias, ni pérdidas ni mercancía en camino, y se vuelve a leer tras cada venta. Es solo información: la caja sigue vendiendo un artículo a 0. Es una función que se solicita: active primero **Existencias en las teclas de caja** en la pantalla **Funciones**.
 
 <!-- anchor: user.money.till-printer -->
 ### Imprimir el tique y abrir el cajón

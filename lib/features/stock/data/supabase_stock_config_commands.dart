@@ -213,7 +213,7 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
   Future<List<SupplierItemMapping>> mappings(String workspaceId) async {
     final rows = await StockRpc(_client).rows('supplier_item_mappings', () => _client
         .from('supplier_item_mappings')
-        .select('id, revision, supplier_id, item_id, variant_id, article_ref, purchase_unit, active')
+        .select('id, revision, supplier_id, item_id, variant_id, article_ref, purchase_unit, active, purchase_description, net_price_cents, price_currency, min_order_quantity, order_multiple, lead_days')
         .eq('workspace_id', workspaceId)
         .order('article_ref', ascending: true)
         .order('id', ascending: true));

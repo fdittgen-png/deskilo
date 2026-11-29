@@ -144,6 +144,7 @@
   "user.money.stock.actions": "Actuar sobre un artículo desde la lista",
   "user.money.stock.item": "La página de un artículo",
   "user.money.stock.groups": "Grupos de artículos",
+  "user.money.stock.labels": "Etiquetas de estante y de precio",
   "user.money.stock.scanning": "Trabajar con un escáner",
   "user.money.stock.nfc": "Etiquetas con el NFC del teléfono",
   "user.money.till": "Caja",

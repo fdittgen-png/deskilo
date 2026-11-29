@@ -7522,6 +7522,8 @@
   "featureCounterReceiptPrinterTitle": "Stampante di scontrini",
   "featureCounterReceiptsDesc": "Una vendita al banco dà uno scontrino immutabile, numerato una sola volta, con il pagamento ricevuto. È offerto solo dove l'operazione del paese è supportata e dice chiaramente quando non lo è.",
   "featureCounterReceiptsTitle": "Scontrini di cassa",
+  "featureCounterStockOnKeysDesc": "Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un'informazione.",
+  "featureCounterStockOnKeysTitle": "Giacenza sui tasti di cassa",
   "featureCounterTillLayoutDesc": "Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.",
   "featureCounterTillLayoutTitle": "Layout di cassa",
   "featureCounterTillSessionsDesc": "Apra una cassa con il suo fondo, conti il cassetto alla chiusura e chiuda la giornata con il suo rapporto. Una vendita richiede una cassa aperta; il contante atteso si ricava da quanto incassato, mai digitato.",
@@ -8167,6 +8169,8 @@
   },
   "featureStockItemGroupsDesc": "Raggruppi gli articoli per condividerne le impostazioni: tracciabilità, scadenza, modalità etichetta, unità, IVA, cassa e altro. Un articolo eredita il valore del suo gruppo salvo che mantenga il proprio; una modifica al gruppo mostra quanti articoli raggiunge prima di essere salvata.",
   "featureStockItemGroupsTitle": "Gruppi di articoli",
+  "featureStockLabelsDesc": "Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato.",
+  "featureStockLabelsTitle": "Etichette da scaffale e cartellini prezzo",
   "featureStockLotsDesc": "Seguire le merci per lotto o per data di scadenza, con una durata di conservazione. Disattivato: nessun articolo è seguito per lotto e ciò che è stato registrato resta invariato.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -11662,7 +11666,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Modello di etichetta",
+  "itemGroupLabelTemplate": "Formato di etichetta",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -11765,6 +11769,7 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Mostrare la giacenza alla cassa",
   "itemGroupTrackingSerial": "Per pezzo (seriale)",
   "itemGroupUnitsFollowHint": "La seguono tutti gli articoli di questo gruppo senza unità propria",
   "@itemGroupUnitsFollowHint": {
@@ -15814,6 +15819,30 @@
       }
     }
   },
+  "printLabelsAction": "Stampare etichette",
+  "printLabelsAllShown": "Tutti quelli mostrati",
+  "printLabelsChooseAgain": "Formato da scegliere di nuovo (era «{text}»)",
+  "printLabelsCopies": "{count, plural, one{1 copia} other{{count} copie}}",
+  "printLabelsCopyLess": "Una copia in meno",
+  "printLabelsCopyMore": "Una copia in più",
+  "printLabelsFailed": "Non è stato possibile stampare le etichette.",
+  "printLabelsFormatOfPrint": "Formato di questa stampa",
+  "printLabelsFormatShelf2x7": "Etichette da scaffale, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Etichette da scaffale, A4, 3 × 8",
+  "printLabelsFormatTag58": "Cartellino prezzo, rotolo da 58 mm",
+  "printLabelsFormatTag80": "Cartellino prezzo, rotolo da 80 mm",
+  "printLabelsItemFormat": "Formato di etichetta di questo articolo",
+  "printLabelsItems": "Articoli da stampare",
+  "printLabelsMediumRoll": "la stampante della cassa",
+  "printLabelsMediumSheet": "un foglio A4 (PDF)",
+  "printLabelsNoPrinter": "Su questo dispositivo non è impostata alcuna stampante di cassa: i cartellini prezzo non sono proposti.",
+  "printLabelsNothing": "Scelga gli articoli da stampare.",
+  "printLabelsOtherFormats": "{count, plural, one{1 di questi articoli ha un altro formato proprio: questa stampa usa quello scelto qui.} other{{count} di questi articoli hanno un altro formato proprio: questa stampa usa quello scelto qui.}}",
+  "printLabelsPages": "{count, plural, one{1 pagina} other{{count} pagine}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPrint": "Stampare",
+  "printLabelsReadFailed": "Non è stato possibile leggere le etichette di questi articoli.",
+  "printLabelsTagsSent": "{count, plural, one{1 cartellino prezzo inviato alla stampante.} other{{count} cartellini prezzo inviati alla stampante.}}",
   "privacyAdminActionFailed": "Il server ha rifiutato: {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {
@@ -16356,6 +16385,18 @@
   "purchaseOrderNew": "Nuovo ordine",
   "purchaseOrderNote": "Nota per il fornitore",
   "purchaseOrderPickDate": "Scegli la data di consegna prevista",
+  "purchaseOrderPriceElsewhere": "Il prezzo del fornitore è {price}. Questo ordine è in {currency}: il prezzo non viene convertito.",
+  "@purchaseOrderPriceElsewhere": {
+    "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPrint": "Stampa",
   "purchaseOrderReceive": "Registra una consegna",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
@@ -22352,6 +22393,22 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingDescription": "Descrizione di acquisto",
+  "@stockMappingDescription": {
+    "description": "#4521 supplier item purchasing terms: stockMappingDescription"
+  },
+  "stockMappingLeadDays": "Tempi di consegna in giorni",
+  "@stockMappingLeadDays": {
+    "description": "#4521 supplier item purchasing terms: stockMappingLeadDays"
+  },
+  "stockMappingMinimum": "Quantità minima d'ordine",
+  "@stockMappingMinimum": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMinimum"
+  },
+  "stockMappingMultiple": "Multiplo d'ordine",
+  "@stockMappingMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
+  },
   "stockMappingNoVariant": "Senza variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -22360,6 +22417,14 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingPrice": "Prezzo netto per unità di acquisto",
+  "@stockMappingPrice": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+  },
+  "stockMappingPriceCurrency": "Valuta del prezzo",
+  "@stockMappingPriceCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
   "stockMappingSupplier": "Fornitore dell’articolo",
   "@stockMappingSupplier": {
     "description": "#4169 the stock editors: a label or message"
@@ -22367,6 +22432,23 @@
   "stockMappingUnit": "Unità di acquisto",
   "@stockMappingUnit": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockMappingUnitFollowsHelp": "Questo articolo segue il gruppo del suo articolo: se il gruppo cambia unità di acquisto, l'articolo cambia con esso.",
+  "@stockMappingUnitFollowsHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)"
+  },
+  "stockMappingUnitFromGroup": "Dal gruppo dell'articolo: {unit}",
+  "@stockMappingUnitFromGroup": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingUnitOwnHelp": "Questo articolo ha un'unità propria. Scelga «Dal gruppo dell'articolo» per seguire di nuovo il gruppo.",
+  "@stockMappingUnitOwnHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
@@ -22653,6 +22735,10 @@
   "@stockReasonCostRateMissing": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
+  "stockReasonCurrencyUnknown": "Questa valuta non è nell'elenco delle valute.",
+  "@stockReasonCurrencyUnknown": {
+    "description": "#4521 supplier item purchasing terms: stockReasonCurrencyUnknown"
+  },
   "stockReasonDefaultPurchaseTwice": "Una sola unità può essere quella predefinita per gli acquisti.",
   "@stockReasonDefaultPurchaseTwice": {
     "description": "#4169 the stock editors: a text under a field the server refused"
@@ -22775,6 +22861,10 @@
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonNotAMultiple": "Il minimo deve essere un multiplo del multiplo d'ordine.",
+  "@stockReasonNotAMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"
+  },
   "stockReasonOneSource": "Un trasferimento ha un solo luogo di prelievo.",
   "@stockReasonOneSource": {
     "description": "#4170 transfers and take-out: a label or message"
@@ -22809,6 +22899,10 @@
   "stockReasonPriceInvalid": "Un prezzo è zero o più.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonPriceNeedsCurrency": "Un prezzo richiede una valuta.",
+  "@stockReasonPriceNeedsCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency"
   },
   "stockReasonQuantityAndTarget": "Indichi una quantità da ordinare o un livello fino a cui ordinare, non entrambi.",
   "stockReasonQuantityInvalid": "Una quantità è un numero maggiore di zero con al massimo sei decimali.",
@@ -25124,6 +25218,7 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Articoli da battere",
   "tillLayoutAdd": "Aggiungere un elemento",

@@ -282,8 +282,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.stockCounts,
         // #4295 — scheduled cycle counts.
         WorkspaceFeature.stockCycleCounts,
-        // #4361
-        WorkspaceFeature.stockItemGroups,
+        // #4361 item groups; #4523 shelf labels and price tags.
+        WorkspaceFeature.stockItemGroups, WorkspaceFeature.stockLabels,
         // #4362 — RFID tags.
         WorkspaceFeature.stockTags,
         // #4359 — scanning.
@@ -302,7 +302,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.counterOfflineCash,
         // #4442
         WorkspaceFeature.unitsOfMeasure,
-        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, // #4448, #4368, #4466, #4514
+        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, // #4448, #4368, #4466, #4514, #4520
       },
     ),
   ],

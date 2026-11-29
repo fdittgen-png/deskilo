@@ -137,8 +137,7 @@ enum WorkspaceFeature {
   /// #821 — the Messages tab reworked: one inbox bar with All / Unread /
   /// Archived and search, pin / mute / archive / mark unread on a
   /// thread, the thread as a full-screen page with date separators, the
-  /// composer's attach menu and draft. OFF keeps the two-bar inbox and
-  /// the sheet thread.
+  /// composer's attach menu and draft. OFF keeps the two-bar inbox and the sheet thread.
   messagesHub,
 
   /// #822 — the report editor as a full-screen designer: direct
@@ -428,13 +427,12 @@ enum WorkspaceFeature {
   stockReceiving,
   stockTakeOut,
   serviceFulfilment,
-  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts (feature_manifest_stock.dart).
+  /// #4294 reorder points; #4172 returns, corrections, counts; #4295 cycle counts; #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockReorder,
   stockReturns,
   stockCounts,
   stockCycleCounts,
   stockItemGroups,
-  /// #4362 tags, #4359 scanning (feature_manifest_stock.dart).
   stockTags,
   stockScanning,
   counterReceipts,
@@ -449,6 +447,8 @@ enum WorkspaceFeature {
   counterEmbeddedTerminal,
   counterCashReasons,
   supplierContacts,
+  stockLabels,
+  counterStockOnKeys,
   paymentTermProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.

@@ -28,7 +28,7 @@ import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
 // #4366 -- the beans are weighed at the counter and sit under their own key colour; the till categories are the shop's shelves.
 const _beans = StockItem(id: 'demo-item-beans', name: 'Coffee beans', unit: 'kg', tillCategory: 'Coffee', quickKeyColour: '#6d4c41', soldByWeight: true);
 const _milk = StockItem(id: 'demo-item-milk', name: 'Oat milk', unit: 'l', tillCategory: 'Fresh');
-const _mugs = StockItem(id: 'demo-item-mugs', name: 'Mugs', unit: 'piece', tillCategory: 'Gifts');
+const _mugs = StockItem(id: 'demo-item-mugs', name: 'Mugs', unit: 'piece', tillCategory: 'Gifts', tillShowsStock: true); // #4520
 // #4487 -- the syrup comes in a glass bottle: its deposit goes with it at the till, and is taken back there (#4478).
 const _syrup = StockItem(id: 'demo-item-syrup', name: 'Syrup', unit: 'l', tillCategory: 'Coffee', depositItemId: _bottleDeposit);
 const _bottle = StockItem(id: _bottleDeposit, name: 'Bottle deposit', unit: 'piece', tillCategory: 'Coffee');

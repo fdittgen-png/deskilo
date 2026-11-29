@@ -286,7 +286,7 @@ class _LaidOutState extends State<_LaidOut> {
         if (item == null) {
           return OutlinedButton(key: key, onPressed: null, child: Text('${c.label}\n${l10n.tillLayoutGone}', textAlign: TextAlign.center));
         }
-        return FilledButton.tonal(key: key, onPressed: () => _item(item), child: Text(item.name, textAlign: TextAlign.center));
+        return FilledButton.tonal(key: key, onPressed: () => _item(item), child: tillKeyLabel(context, item));
       case TillWidgetKind.categoryKey:
         final target = c.targetPage;
         final opens = target != null && target >= 0 && target < widget.layout.pages.length;

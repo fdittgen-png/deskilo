@@ -1,0 +1,6 @@
+{
+  "featureCounterStockOnKeysTitle": "Bestand auf den Kassentasten",
+  "featureCounterStockOnKeysDesc": "Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information.",
+  "itemGroupTillShowsStock": "Bestand an der Kasse anzeigen",
+  "tillKeyInStock": "{quantity} auf Lager"
+}

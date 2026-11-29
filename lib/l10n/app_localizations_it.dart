@@ -12551,6 +12551,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterReceiptsTitle => 'Scontrini di cassa';
 
   @override
+  String get featureCounterStockOnKeysDesc =>
+      'Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un\'informazione.';
+
+  @override
+  String get featureCounterStockOnKeysTitle => 'Giacenza sui tasti di cassa';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.';
 
@@ -13519,6 +13526,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureStockItemGroupsTitle => 'Gruppi di articoli';
+
+  @override
+  String get featureStockLabelsDesc =>
+      'Stampare dagli articoli etichette da scaffale su un foglio A4 e cartellini prezzo sulla stampante della cassa, nel formato di etichetta indicato dall\'articolo o dal suo gruppo. Disattivato: non si sceglie alcun formato e non si stampa nulla; un formato già impostato viene conservato.';
+
+  @override
+  String get featureStockLabelsTitle =>
+      'Etichette da scaffale e cartellini prezzo';
 
   @override
   String get featureStockLotsDesc =>
@@ -19659,7 +19674,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupKeyColour => 'Colore del tasto rapido (#rrggbb)';
 
   @override
-  String get itemGroupLabelTemplate => 'Modello di etichetta';
+  String get itemGroupLabelTemplate => 'Formato di etichetta';
 
   @override
   String get itemGroupMargin => 'Margine obiettivo sul costo (%)';
@@ -19837,6 +19852,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itemGroupTillCategory => 'Categoria in cassa';
+
+  @override
+  String get itemGroupTillShowsStock => 'Mostrare la giacenza alla cassa';
 
   @override
   String get itemGroupTrackingSerial => 'Per pezzo (seriale)';
@@ -27771,6 +27789,118 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get printLabelsAction => 'Stampare etichette';
+
+  @override
+  String get printLabelsAllShown => 'Tutti quelli mostrati';
+
+  @override
+  String printLabelsChooseAgain(String text) {
+    return 'Formato da scegliere di nuovo (era «$text»)';
+  }
+
+  @override
+  String printLabelsCopies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copie',
+      one: '1 copia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printLabelsCopyLess => 'Una copia in meno';
+
+  @override
+  String get printLabelsCopyMore => 'Una copia in più';
+
+  @override
+  String get printLabelsFailed =>
+      'Non è stato possibile stampare le etichette.';
+
+  @override
+  String get printLabelsFormatOfPrint => 'Formato di questa stampa';
+
+  @override
+  String get printLabelsFormatShelf2x7 => 'Etichette da scaffale, A4, 2 × 7';
+
+  @override
+  String get printLabelsFormatShelf3x8 => 'Etichette da scaffale, A4, 3 × 8';
+
+  @override
+  String get printLabelsFormatTag58 => 'Cartellino prezzo, rotolo da 58 mm';
+
+  @override
+  String get printLabelsFormatTag80 => 'Cartellino prezzo, rotolo da 80 mm';
+
+  @override
+  String get printLabelsItemFormat => 'Formato di etichetta di questo articolo';
+
+  @override
+  String get printLabelsItems => 'Articoli da stampare';
+
+  @override
+  String get printLabelsMediumRoll => 'la stampante della cassa';
+
+  @override
+  String get printLabelsMediumSheet => 'un foglio A4 (PDF)';
+
+  @override
+  String get printLabelsNoPrinter =>
+      'Su questo dispositivo non è impostata alcuna stampante di cassa: i cartellini prezzo non sono proposti.';
+
+  @override
+  String get printLabelsNothing => 'Scelga gli articoli da stampare.';
+
+  @override
+  String printLabelsOtherFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count di questi articoli hanno un altro formato proprio: questa stampa usa quello scelto qui.',
+      one: '1 di questi articoli ha un altro formato proprio: questa stampa usa quello scelto qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagine',
+      one: '1 pagina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printLabelsPerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get printLabelsPrint => 'Stampare';
+
+  @override
+  String get printLabelsReadFailed =>
+      'Non è stato possibile leggere le etichette di questi articoli.';
+
+  @override
+  String printLabelsTagsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cartellini prezzo inviati alla stampante.',
+      one: '1 cartellino prezzo inviato alla stampante.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String privacyAdminActionFailed(String reason) {
     return 'Il server ha rifiutato: $reason';
   }
@@ -28818,6 +28948,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderPickDate => 'Scegli la data di consegna prevista';
+
+  @override
+  String purchaseOrderPriceElsewhere(String price, String currency) {
+    return 'Il prezzo del fornitore è $price. Questo ordine è in $currency: il prezzo non viene convertito.';
+  }
 
   @override
   String get purchaseOrderPrint => 'Stampa';
@@ -38261,6 +38396,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockMappingArticle => 'Riferimento dell’articolo';
 
   @override
+  String get stockMappingDescription => 'Descrizione di acquisto';
+
+  @override
+  String get stockMappingLeadDays => 'Tempi di consegna in giorni';
+
+  @override
+  String get stockMappingMinimum => 'Quantità minima d\'ordine';
+
+  @override
+  String get stockMappingMultiple => 'Multiplo d\'ordine';
+
+  @override
   String get stockMappingNoVariant => 'Senza variante';
 
   @override
@@ -38268,10 +38415,29 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun articolo del fornitore è ancora associato.';
 
   @override
+  String get stockMappingPrice => 'Prezzo netto per unità di acquisto';
+
+  @override
+  String get stockMappingPriceCurrency => 'Valuta del prezzo';
+
+  @override
   String get stockMappingSupplier => 'Fornitore dell’articolo';
 
   @override
   String get stockMappingUnit => 'Unità di acquisto';
+
+  @override
+  String get stockMappingUnitFollowsHelp =>
+      'Questo articolo segue il gruppo del suo articolo: se il gruppo cambia unità di acquisto, l\'articolo cambia con esso.';
+
+  @override
+  String stockMappingUnitFromGroup(String unit) {
+    return 'Dal gruppo dell\'articolo: $unit';
+  }
+
+  @override
+  String get stockMappingUnitOwnHelp =>
+      'Questo articolo ha un\'unità propria. Scelga «Dal gruppo dell\'articolo» per seguire di nuovo il gruppo.';
 
   @override
   String get stockMappingVariant => 'Variante';
@@ -38609,6 +38775,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un ordine in un’altra valuta richiede il suo tasso.';
 
   @override
+  String get stockReasonCurrencyUnknown =>
+      'Questa valuta non è nell\'elenco delle valute.';
+
+  @override
   String get stockReasonDefaultPurchaseTwice =>
       'Una sola unità può essere quella predefinita per gli acquisti.';
 
@@ -38768,6 +38938,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReasonNameMalformed => 'Un nome ha da 1 a 60 caratteri.';
 
   @override
+  String get stockReasonNotAMultiple =>
+      'Il minimo deve essere un multiplo del multiplo d\'ordine.';
+
+  @override
   String get stockReasonOneSource =>
       'Un trasferimento ha un solo luogo di prelievo.';
 
@@ -38807,6 +38981,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReasonPriceInvalid => 'Un prezzo è zero o più.';
+
+  @override
+  String get stockReasonPriceNeedsCurrency => 'Un prezzo richiede una valuta.';
 
   @override
   String get stockReasonQuantityAndTarget =>
@@ -43044,6 +43221,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
+
+  @override
+  String tillKeyInStock(String quantity) {
+    return '$quantity in giacenza';
+  }
 
   @override
   String get tillKeysEmpty =>

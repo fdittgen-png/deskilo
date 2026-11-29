@@ -219,4 +219,25 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 999,
   ),
+  // #4523 — shelf labels and price tags printed from the items, in a governed label format an item or its group names.
+  // Under the goods ledger, off until a business asks for it. Off: no format picker and no printing; a format already
+  // stored is kept.
+  WorkspaceFeature.stockLabels: FeatureManifestEntry(
+    feature: WorkspaceFeature.stockLabels,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.stockManagement,
+    defaultOn: false,
+    since: 1008,
+  ),
+  // #4520 — the till key of an item that shows its stock says how many are in stock. Asked for, under till sessions; the
+  // quantities come from stock management. Off: the keys show what they showed.
+  WorkspaceFeature.counterStockOnKeys: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterStockOnKeys,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    defaultOn: false,
+    since: 1010,
+  ),
 };
