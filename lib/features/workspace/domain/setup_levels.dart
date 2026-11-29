@@ -236,7 +236,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
       features: {
         WorkspaceFeature.accountingBook,
         WorkspaceFeature.accountingPeriods,
-        WorkspaceFeature.accountingConnectors,
+        WorkspaceFeature.accountingConnectors, WorkspaceFeature.accountingExportProfiles, // #4532
         WorkspaceFeature.bankImport,
         WorkspaceFeature.einvoiceCustomerDelivery,
         WorkspaceFeature.mtdSubmission,

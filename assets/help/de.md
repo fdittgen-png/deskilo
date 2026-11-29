@@ -2906,6 +2906,25 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
 
+### Exportprofile der Buchhaltung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Nummern, die die Datei eines Steuerberaters braucht, werden einmal je Aussteller festgehalten, statt bei jedem Export eingetippt zu werden. Für DATEV sind das die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt das verwendete Profil.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Exportprofile der Buchhaltung**.
+2. Tippen Sie auf **Neues Profil**, wählen Sie den **Aussteller** (einen Standort oder das ganze Unternehmen), tragen Sie die Nummern ein und speichern Sie. Tippen Sie auf ein Profil, um seine Nummern zu ändern.
+3. Tippen Sie bei einem nicht mehr gebrauchten Profil auf **Stilllegen**: Kein Export geht mehr von ihm aus. **Stillgelegte Profile** führt sie mit **Wieder aktivieren** auf.
+4. Wählen Sie beim DATEV-Export das **Profil**, und die Nummern sind ausgefüllt. Schalten Sie **Diese Nummern festhalten** ein, um das Eingetippte für den nächsten Export zu behalten.
+
+**Gut zu wissen**
+
+- Jeder Aussteller hat ein aktives DATEV-Profil.
+- Ein Export, der von einem Profil ausging, zeigt es im Exportprotokoll, was auch später mit dem Profil geschieht.
+- Die Beraternummer hat 1 bis 7 Ziffern, die Mandantennummer 1 bis 5; die Kontenlänge liegt zwischen 4 und 8.
+
 ### Zahlungsprofile
 
 **Zielgruppe:** Administrator:in · Inhaber

@@ -56,6 +56,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.foreignCurrencyPurchases,
   // #2370 — the systems the books go to are asked for.
   WorkspaceFeature.accountingConnectors,
+  // #4532 — keeping the numbers of an accountant's file per issuer is asked for.
+  WorkspaceFeature.accountingExportProfiles,
   // #2380 — reading the bank's statements is asked for.
   WorkspaceFeature.bankImport,
   // #2470 — filing a VAT return with the tax authority is asked for.

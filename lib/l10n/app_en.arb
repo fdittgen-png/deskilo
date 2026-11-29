@@ -305,6 +305,82 @@
   "@accountingExportDevelopment": {
     "description": "#936 accounting exports: accountingExportDevelopment"
   },
+  "accountingExportProfileAccountBaseInvalid": "The first debtor and creditor accounts are numbers.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "The account length is 4 to 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAdd": "New profile",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileClientInvalid": "The client number is 1 to 5 digits.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileConsultantInvalid": "The consultant number is 1 to 7 digits.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "The cost centre is at most 40 characters.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileEditTitle": "Edit the export profile",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Issuer",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileNewTitle": "New export profile",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileRetiredSection": "Retired profiles",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfileSaveFailed": "The profile was not saved. Try again.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileSummary": "Consultant {consultant}, client {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileTaken": "This issuer already has a DATEV profile.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "accountingExportProfileWholeBusiness": "The whole business",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfilesEmpty": "No profile yet. An export asks for the numbers and can keep them here.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfilesSubtitle": "The numbers an accountant's file needs, kept for each issuer",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "accountingExportProfilesTitle": "Accounting export profiles",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
   "accountingExportsAgain": "Export this period again",
   "@accountingExportsAgain": {
     "description": "#3616 export history row action: a NEW export of the same period, with its own log entry; the original file is not kept"
@@ -11147,6 +11223,14 @@
   "@datevDebtorBase": {
     "description": "DATEV export dialog (#2375): the Debitor account of member counter 0"
   },
+  "datevKeepProfile": "Keep these numbers",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Saved for the profile, so the next export needs no number typed again.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
   "datevProblemAccountLength": "account {account} does not have {length} digits",
   "@datevProblemAccountLength": {
     "description": "DATEV export (#2375): an account does not have the declared length",
@@ -11291,6 +11375,18 @@
         "type": "String"
       }
     }
+  },
+  "datevProfileLabel": "Profile",
+  "@datevProfileLabel": {
+    "description": "#4532 accounting export profiles: datevProfileLabel"
+  },
+  "datevProfileNone": "Type the numbers",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Include the invoice PDFs and link them from each row (Beleglink)",
   "@datevVoucherLinks": {
@@ -16344,6 +16440,14 @@
   "featureAccountingConnectorsTitle": "Accounting systems",
   "@featureAccountingConnectorsTitle": {
     "description": "#2370 Features screen: the accounting systems the books are handed to, a platform flag."
+  },
+  "featureAccountingExportProfilesDesc": "The business keeps, for each issuer and export format, the settings an accountant's file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "featureAccountingExportProfilesTitle": "Accounting export profiles",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
   },
   "featureAccountingPeriodsDesc": "Close a period of the books so that no invoice dated inside it can be voided and no payment matched inside it, and keep a log of every accounting export. Off: nothing is locked and exports are not logged.",
   "@featureAccountingPeriodsDesc": {
@@ -28584,6 +28688,10 @@
   "@managedProfileTitle": {
     "description": "#887 managed profiles: managedProfileTitle"
   },
+  "masterDataAccountingExportProfilesDesc": "The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
+  },
   "masterDataCount": "{count, plural, =0{No records} one{{count} record} other{{count} records}}",
   "@masterDataCount": {
     "description": "#4485 how many records a kind of master data holds, on its card",
@@ -39810,6 +39918,10 @@
   "refusalAccountingClosed": "This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.",
   "@refusalAccountingClosed": {
     "description": "#2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change."
+  },
+  "refusalAccountingExportProfile": "This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
   },
   "refusalAccountingValue": "The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.",
   "@refusalAccountingValue": {

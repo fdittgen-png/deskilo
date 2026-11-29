@@ -3040,6 +3040,26 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
 
+<!-- anchor: user.money.accounting.export.profiles -->
+### Profils d’export comptable
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les numéros dont le fichier d’un comptable a besoin sont conservés une fois pour chaque émetteur au lieu d’être saisis à chaque export. Pour DATEV : les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil, et le journal des exports nomme le profil utilisé.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils d’export comptable**.
+2. Touchez **Nouveau profil**, choisissez l’**Émetteur** (un site, ou l’ensemble de l’entreprise), remplissez les numéros et enregistrez. Touchez un profil pour changer ses numéros.
+3. Touchez **Retirer** sur un profil qui ne sert plus : aucun export n’en part. **Profils retirés** les liste, avec **Rétablir**.
+4. À l’export DATEV, choisissez le **Profil** : les numéros sont remplis. Activez **Conserver ces numéros** pour garder ce que vous avez saisi pour l’export suivant.
+
+**Bon à savoir**
+
+- Chaque émetteur a un profil DATEV actif.
+- Un export parti d’un profil le montre dans le journal des exports, quoi qu’il arrive ensuite au profil.
+- Le numéro de conseiller compte de 1 à 7 chiffres et le numéro de client de 1 à 5 ; la longueur des comptes va de 4 à 8.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profils de paiement
 

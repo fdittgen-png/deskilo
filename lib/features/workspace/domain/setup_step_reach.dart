@@ -108,7 +108,7 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
     // #3673 — the document sent by e-mail, in the customer's language.
     _F.invoiceEmail,
   },
-  'accounting': {_F.accountingPeriods, _F.accountingConnectors, _F.bankImport},
+  'accounting': {_F.accountingPeriods, _F.accountingConnectors, _F.accountingExportProfiles, _F.bankImport},
   // The reminder rules and the payment conditions they recall.
   'reminders': {_F.paymentReminders, _F.memberPaymentTerms, _F.paymentTermProfiles, _F.reminderEmail},
   // A copy of the space: its data and its configuration.

@@ -3040,6 +3040,26 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+<!-- anchor: user.money.accounting.export.profiles -->
+### Profili di esportazione contabile
+
+**Destinatari:** Amministratore · Proprietario
+
+I numeri che servono al file di un commercialista sono conservati una volta per ogni emittente invece di essere digitati a ogni esportazione. Per DATEV sono i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo, e il registro delle esportazioni nomina il profilo usato.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di esportazione contabile**.
+2. Toccare **Nuovo profilo**, scegliere l’**Emittente** (una sede, o l’intera attività), compilare i numeri e salvare. Toccare un profilo per cambiare i suoi numeri.
+3. Toccare **Ritirare** su un profilo non più usato: nessuna esportazione parte da esso. **Profili ritirati** li elenca, con **Ripristinare**.
+4. Nell’esportazione DATEV, scegliere il **Profilo** e i numeri sono compilati. Attivare **Conservare questi numeri** per tenere quanto digitato per la prossima esportazione.
+
+**Da sapere**
+
+- Ogni emittente ha un profilo DATEV attivo.
+- Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
+- Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profili di pagamento
 

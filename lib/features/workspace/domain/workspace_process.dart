@@ -249,6 +249,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.accountingBook,
       WorkspaceFeature.accountingPeriods,
       WorkspaceFeature.accountingConnectors,
+      WorkspaceFeature.accountingExportProfiles, // #4532
       WorkspaceFeature.bankImport,
       WorkspaceFeature.vatManagement,
       WorkspaceFeature.vatDeclarations,

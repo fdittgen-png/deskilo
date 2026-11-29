@@ -71,6 +71,7 @@ class BookPeriodCommands {
     required List<int> bytes,
     required int rows,
     required int documents,
+    String? profileId,
   }) => _record(
     workspaceId,
     bytes,
@@ -82,6 +83,7 @@ class BookPeriodCommands {
       bytes: 0,
       rows: rows,
       documents: documents,
+      profileId: profileId,
     ),
   );
 
@@ -102,6 +104,7 @@ class BookPeriodCommands {
           bytes: bytes.length,
           rows: what.rows,
           documents: what.documents,
+          profileId: what.profileId,
         ),
       );
     } on Exception catch (e, st) {

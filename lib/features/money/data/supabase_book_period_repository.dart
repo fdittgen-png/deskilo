@@ -71,6 +71,7 @@ class SupabaseBookPeriodRepository implements BookPeriodRepository {
         'p_bytes': record.bytes,
         'p_rows': record.rows,
         'p_documents': record.documents,
+        'p_profile_id': ?record.profileId,
         // #3336 — declared, never proof: the server keeps it apart
         'p_declared': RendererDeclaration(
           renderer: record.formatId,

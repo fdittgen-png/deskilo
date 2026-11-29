@@ -99,7 +99,8 @@ void main() {
     // #4514 — counterCashReasons: editing the cash reasons is asked for.
     // #4523 — stockLabels: printing labels is asked for.
     // #4520 — counterStockOnKeys: the stock on the till keys is asked for.
-    expect(onCount, featureManifest.length - 83);
+    // #4532 — accountingExportProfiles: keeping the export numbers per issuer is asked for.
+    expect(onCount, featureManifest.length - 84);
   });
 
   testWidgets(

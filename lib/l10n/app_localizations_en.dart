@@ -234,6 +234,68 @@ class AppLocalizationsEn extends AppLocalizations {
       'Development workspace: the file is marked DEV and is not the real books.';
 
   @override
+  String get accountingExportProfileAccountBaseInvalid =>
+      'The first debtor and creditor accounts are numbers.';
+
+  @override
+  String get accountingExportProfileAccountLengthInvalid =>
+      'The account length is 4 to 8.';
+
+  @override
+  String get accountingExportProfileAdd => 'New profile';
+
+  @override
+  String get accountingExportProfileClientInvalid =>
+      'The client number is 1 to 5 digits.';
+
+  @override
+  String get accountingExportProfileConsultantInvalid =>
+      'The consultant number is 1 to 7 digits.';
+
+  @override
+  String get accountingExportProfileCostCentreInvalid =>
+      'The cost centre is at most 40 characters.';
+
+  @override
+  String get accountingExportProfileEditTitle => 'Edit the export profile';
+
+  @override
+  String get accountingExportProfileIssuer => 'Issuer';
+
+  @override
+  String get accountingExportProfileNewTitle => 'New export profile';
+
+  @override
+  String get accountingExportProfileRetiredSection => 'Retired profiles';
+
+  @override
+  String get accountingExportProfileSaveFailed =>
+      'The profile was not saved. Try again.';
+
+  @override
+  String accountingExportProfileSummary(String consultant, String client) {
+    return 'Consultant $consultant, client $client';
+  }
+
+  @override
+  String get accountingExportProfileTaken =>
+      'This issuer already has a DATEV profile.';
+
+  @override
+  String get accountingExportProfileWholeBusiness => 'The whole business';
+
+  @override
+  String get accountingExportProfilesEmpty =>
+      'No profile yet. An export asks for the numbers and can keep them here.';
+
+  @override
+  String get accountingExportProfilesSubtitle =>
+      'The numbers an accountant\'s file needs, kept for each issuer';
+
+  @override
+  String get accountingExportProfilesTitle => 'Accounting export profiles';
+
+  @override
   String get accountingExportsAgain => 'Export this period again';
 
   @override
@@ -8421,6 +8483,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datevDebtorBase => 'Debitor of member number 0';
 
   @override
+  String get datevKeepProfile => 'Keep these numbers';
+
+  @override
+  String get datevKeepProfileHint =>
+      'Saved for the profile, so the next export needs no number typed again.';
+
+  @override
   String datevProblemAccountLength(String account, String length) {
     return 'account $account does not have $length digits';
   }
@@ -8488,6 +8557,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String datevProblemTaxKey(String percent, String account) {
     return 'no BU-Schlüssel is recorded for $percent on account $account';
   }
+
+  @override
+  String get datevProfileLabel => 'Profile';
+
+  @override
+  String get datevProfileNone => 'Type the numbers';
+
+  @override
+  String get datevProfileNotKept =>
+      'The numbers were used for this export but not kept.';
 
   @override
   String get datevVoucherLinks =>
@@ -12231,6 +12310,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureAccountingConnectorsTitle => 'Accounting systems';
+
+  @override
+  String get featureAccountingExportProfilesDesc =>
+      'The business keeps, for each issuer and export format, the settings an accountant\'s file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it.';
+
+  @override
+  String get featureAccountingExportProfilesTitle =>
+      'Accounting export profiles';
 
   @override
   String get featureAccountingPeriodsDesc =>
@@ -21636,6 +21723,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get managedProfileTitle => 'Managed profile';
 
   @override
+  String get masterDataAccountingExportProfilesDesc =>
+      'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -30235,6 +30326,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalAccountingClosed =>
       'This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.';
+
+  @override
+  String get refusalAccountingExportProfile =>
+      'This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.';
 
   @override
   String get refusalAccountingValue =>

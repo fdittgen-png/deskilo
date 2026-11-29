@@ -758,6 +758,10 @@ window.SETUP_REGISTRY={
   [
    "paymentTermProfiles",
    false
+  ],
+  [
+   "accountingExportProfiles",
+   false
   ]
  ],
  "requires": {
@@ -894,7 +898,8 @@ window.SETUP_REGISTRY={
   "supplierContacts": "supplyExpenses",
   "stockLabels": "stockManagement",
   "counterStockOnKeys": "counterTillSessions",
-  "paymentTermProfiles": "invoicing"
+  "paymentTermProfiles": "invoicing",
+  "accountingExportProfiles": "accountingConnectors"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1733,6 +1738,7 @@ window.SETUP_PROCESSES=[
      "accountingBook",
      "accountingPeriods",
      "accountingConnectors",
+     "accountingExportProfiles",
      "bankImport",
      "vatManagement",
      "vatDeclarations",
@@ -2117,7 +2123,8 @@ window.SETUP_LEVELS={
       "accountingPeriods",
       "accountingConnectors",
       "bankImport",
-      "mtdSubmission"
+      "mtdSubmission",
+      "accountingExportProfiles"
      ],
      "needs": {
       "money": "invoices"
