@@ -3115,7 +3115,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
-- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre.
+- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières.
 
 **Bon à savoir**
 

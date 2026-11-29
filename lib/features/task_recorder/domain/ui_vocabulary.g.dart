@@ -15979,6 +15979,8 @@ const Set<String> uiLabelKeys = {
   'stockMappingPriceCurrency',
   'stockMappingSupplier',
   'stockMappingUnit',
+  'stockMappingUnitFollowsHelp',
+  'stockMappingUnitOwnHelp',
   'stockMappingVariant',
   'stockMappingsEdit',
   'stockMoveFrom',

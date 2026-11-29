@@ -22,6 +22,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
+import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
@@ -31,25 +32,31 @@ import 'stock_quantity_field.dart';
 
 /// The supplier articles of [itemId], each opening its editor; one is added
 /// from the button.
+///
+/// [groups]: where the business has item groups, so an article without a unit of its own can show the one its item's group buys it in (#4479).
 Future<void> showStockMappings(
   BuildContext context,
   StockConfigCommands commands, {
   required String workspaceId,
   required String itemId,
   required String itemName,
+  ItemGroups? groups,
 }) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName),
+  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups),
 );
 
 class _Loaded {
-  const _Loaded(this.item, this.mappings, this.suppliers, this.variants);
+  const _Loaded(this.item, this.mappings, this.suppliers, this.variants, this.inheritedUnit);
 
   final StockItemConfig item;
   final List<SupplierItemMapping> mappings;
   final List<StockSupplierRef> suppliers;
   final List<StockVariant> variants;
+
+  /// #4479 -- the unit the item's group buys it in, as in force for the item: what an article without a unit of its own follows.
+  final String? inheritedUnit;
 }
 
 class _MappingsSheet extends StatefulWidget {
@@ -58,8 +65,10 @@ class _MappingsSheet extends StatefulWidget {
     required this.workspaceId,
     required this.itemId,
     required this.itemName,
+    required this.groups,
   });
 
+  final ItemGroups? groups;
   final StockConfigCommands commands;
   final String workspaceId;
   final String itemId;
@@ -73,8 +82,8 @@ class _MappingsSheetState extends State<_MappingsSheet> {
   late Future<_Loaded> _loaded = _read();
 
   Future<_Loaded> _read() async {
-    final read = await StockReads(widget.commands).mappingsOf(widget.workspaceId, widget.itemId);
-    return _Loaded(read.item, read.mappings, read.suppliers, read.variants);
+    final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
+    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
@@ -268,6 +277,18 @@ class _MappingDraft {
     );
   }
 
+  /// What an article without a unit of its own is bought in: its item's group's unit, else the item's own.
+  String _followsText(AppLocalizations l10n) {
+    final inherited = data.inheritedUnit;
+    return inherited == null ? data.item.inventoryUnit : l10n.stockMappingUnitFromGroup(inherited);
+  }
+
+  /// The three states of the unit, in words: following the group, the article's own, and the way back.
+  String? _unitHelp(AppLocalizations l10n) {
+    if (data.inheritedUnit == null) return null;
+    return unit == null ? l10n.stockMappingUnitFollowsHelp : l10n.stockMappingUnitOwnHelp;
+  }
+
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     return [
@@ -311,9 +332,13 @@ class _MappingDraft {
         key: const ValueKey('stock-mapping-unit'),
         initialValue: data.item.units.any((u) => u.unit == unit) ? unit : null,
         isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockMappingUnit),
+        decoration: InputDecoration(
+          labelText: l10n.stockMappingUnit,
+          helperText: _unitHelp(l10n),
+          helperMaxLines: 3,
+        ),
         items: [
-          DropdownMenuItem<String?>(child: Text(data.item.inventoryUnit)),
+          DropdownMenuItem<String?>(child: Text(_followsText(l10n))),
           for (final u in data.item.units) DropdownMenuItem<String?>(value: u.unit, child: Text(u.unit)),
         ],
         onChanged: (v) {
