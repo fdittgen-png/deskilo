@@ -16163,6 +16163,18 @@
   "purchaseOrderNew": "Neue Bestellung",
   "purchaseOrderNote": "Hinweis an den Lieferanten",
   "purchaseOrderPickDate": "Erwartetes Lieferdatum wählen",
+  "purchaseOrderPriceElsewhere": "Der Preis des Lieferanten ist {price}. Diese Bestellung lautet auf {currency}: Der Preis wird nicht umgerechnet.",
+  "@purchaseOrderPriceElsewhere": {
+    "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPrint": "Drucken",
   "purchaseOrderReceive": "Wareneingang erfassen",
   "purchaseOrderReceiveLine": "{description} (noch {left} offen)",

@@ -28644,6 +28644,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderPickDate => 'Erwartetes Lieferdatum wählen';
 
   @override
+  String purchaseOrderPriceElsewhere(String price, String currency) {
+    return 'Der Preis des Lieferanten ist $price. Diese Bestellung lautet auf $currency: Der Preis wird nicht umgerechnet.';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Drucken';
 
   @override

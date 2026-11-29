@@ -45406,6 +45406,12 @@ abstract class AppLocalizations {
   /// **'Pick the expected delivery date'**
   String get purchaseOrderPickDate;
 
+  /// #4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s price is {price}. This order is in {currency}: the price is not converted.'**
+  String purchaseOrderPriceElsewhere(String price, String currency);
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:

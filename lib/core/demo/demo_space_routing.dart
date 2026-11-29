@@ -318,6 +318,7 @@ List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, 
   stockQueriesProvider.overrideWith((ref) => DemoStockQueries(stocks.of(ref).ledger)),
   // #4169 — and edits its units, codes and places in memory.
   stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
+  supplierTermsReaderProvider.overrideWith((ref) => stocks.of(ref).config), // #4521
   // #4294 — and keeps reorder points: two shop items are below theirs, read from that same stock.
   stockReorderProvider.overrideWith((ref) => stocks.of(ref).reorder),
   // #4293 — and keeps a registry of those items: barcode, price, cost, a home address.

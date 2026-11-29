@@ -12,11 +12,12 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
+import 'package:deskilo/features/stock/domain/supplier_terms_reader.dart';
 
 import 'demo_stock_candidates.dart';
 
 /// The in-memory configuration of the reference business.
-class DemoStockConfigCommands implements StockConfigCommands {
+class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
 
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
@@ -379,6 +380,17 @@ class DemoStockConfigCommands implements StockConfigCommands {
           (d.name, d.values.where((v) => v.id == valueId).map((v) => v.label).firstOrNull ?? ''),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     return parts.map((p) => '${p.$1}: ${p.$2}').join(' · ');
+  }
+
+  /// #4521 -- as the server's reader: the variant's own active mapping before the item's.
+  @override
+  Future<MappedTerms?> termsFor(String workspaceId, {required String supplierId, required String itemId, String? variantId}) async {
+    if (!_mine(workspaceId)) return null;
+    final own = _mappings.values.where((m) => m.active && m.supplierId == supplierId && m.itemId == itemId);
+    final found = own.where((m) => variantId != null && m.variantId == variantId).firstOrNull ?? own.where((m) => m.variantId == null).firstOrNull;
+    return found == null
+        ? null
+        : MappedTerms(mappingId: found.id, articleRef: found.articleRef, purchaseUnit: found.purchaseUnit, terms: found.terms);
   }
 
   @override

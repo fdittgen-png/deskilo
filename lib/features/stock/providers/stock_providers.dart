@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:async' show FutureRecord2, ParallelWaitError;
 import 'dart:async' as async show AsyncError;
+import 'dart:async' show FutureRecord2, ParallelWaitError;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,6 +27,7 @@ import '../data/supabase_stock_trace.dart';
 import '../data/supabase_stock_trace_chain.dart';
 import '../data/supabase_stock_track_find.dart';
 import '../data/supabase_stock_where_is.dart';
+import '../data/supabase_supplier_terms_reader.dart';
 import '../domain/handling_units.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_code_resolver.dart';
@@ -47,6 +48,7 @@ import '../domain/stock_trace.dart';
 import '../domain/stock_trace_chain.dart';
 import '../domain/stock_track_find.dart';
 import '../domain/stock_where_is.dart';
+import '../domain/supplier_terms_reader.dart';
 import '../presentation/stock_expiry_printer.dart';
 
 /// #4161 -- the stock reads of the selected business. The Demo and the tests
@@ -130,6 +132,12 @@ final stockMovementProvider = FutureProvider.autoDispose
 /// edit, and the guarded saves. The Demo and the tests replace it.
 final stockConfigCommandsProvider = Provider<StockConfigCommands>(
   (ref) => SupabaseStockConfigCommands(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #4521 -- the reader of what a supplier's article says for a purchase: the one door an order line reads the terms through. The Demo and
+/// the tests replace it.
+final supplierTermsReaderProvider = Provider<SupplierTermsReader>(
+  (ref) => SupabaseSupplierTermsReader(ref.watch(selectedWorkspaceClientProvider)),
 );
 
 /// #4293 -- the product and place registry of the selected business. The Demo and the tests
