@@ -360,6 +360,7 @@ class _TillState extends ConsumerState<_Till> {
     if (draft == null) return;
     final given = await showTillCashDialog(context, totalMinor: draft.totals.grossMinor, currency: draft.totals.currency);
     if (given != null) await _session.payCash(given);
+    if (mounted) ref.invalidate(tillStockProvider(widget.workspaceId)); // #4520 a sale took goods out: the keys read the stock again
   }
 
   /// A tap on a key: a weighed item asks the weight first, an age-restricted one the customer's age, an item with a
@@ -470,7 +471,7 @@ class _TillState extends ConsumerState<_Till> {
               offline: offline,
               onSendOffline: () => unawaited(_session.reconnect(force: true)),
               onDiscardOffline: () => unawaited(_discardOffline()),
-              onCard: () => unawaited(_session.payCard()),
+              onCard: () => unawaited(_session.payCard().then((_) => mounted ? ref.invalidate(tillStockProvider(widget.workspaceId)) : null)),
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
               onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)),
             ),

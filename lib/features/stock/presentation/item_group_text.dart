@@ -7,13 +7,13 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/item_groups.dart';
 import '../domain/purchase_factor.dart';
 import 'item_group_units.dart';
+import 'label_format_field.dart';
 
 /// The names of the till's parameters of an item group, as the server keeps them.
 const groupParamCategory = 'till_category';
 const groupParamColour = 'quick_key_colour';
 const groupParamDepositItem = 'deposit_item_id';
 const groupParamDepositMinor = 'deposit_minor';
-const groupParamLabelTemplate = 'label_template';
 
 String itemGroupParamLabel(AppLocalizations l10n, String param) => switch (param) {
   'tracking' => l10n.stockEditTracking,
@@ -23,6 +23,7 @@ String itemGroupParamLabel(AppLocalizations l10n, String param) => switch (param
   'count_every_days' => l10n.itemGroupCountEvery,
   'min_age' => l10n.itemGroupMinAge,
   'sold_by_weight' => l10n.itemGroupSoldByWeight,
+  groupParamTillShowsStock => l10n.itemGroupTillShowsStock,
   groupParamCategory => l10n.itemGroupTillCategory,
   groupParamColour => l10n.itemGroupKeyColour,
   groupParamDepositItem => l10n.itemGroupDepositItem,
@@ -53,11 +54,12 @@ String itemGroupValueText(AppLocalizations l10n, String param, Object? value) {
       'per_unit' => l10n.itemGroupTagUnit,
       _ => l10n.itemGroupTagNone,
     },
-    'sold_by_weight' => value == true ? l10n.itemGroupYes : l10n.itemGroupNo,
+    'sold_by_weight' || groupParamTillShowsStock => value == true ? l10n.itemGroupYes : l10n.itemGroupNo,
     'supply_class' => value == 'property' ? l10n.itemGroupSupplyProperty : l10n.itemGroupSupplyGeneral,
     'price_rounding' => value == 'none' ? l10n.itemGroupRoundingNone : '$value',
     'target_margin_bps' => ratePercentText((value as num) / 100, locale: l10n.localeName),
     'vat_rate_id' || 'home_zone_id' || groupParamDepositItem => l10n.itemGroupSet,
+    groupParamLabelTemplate => labelFormatText(l10n, value),
     _ => '$value',
   };
 }

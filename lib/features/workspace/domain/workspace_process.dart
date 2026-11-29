@@ -152,6 +152,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.counterEmbeddedTerminal,
       // #4514
       WorkspaceFeature.counterCashReasons,
+      // #4520
+      WorkspaceFeature.counterStockOnKeys,
     ]),
   ]),
   // #4449 — the goods the business keeps, moves, counts and traces: out of pricing, into a process of their own.
@@ -161,6 +163,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.stockManagement,
       // #4361
       WorkspaceFeature.stockItemGroups,
+      // #4523
+      WorkspaceFeature.stockLabels,
       // #4442
       WorkspaceFeature.unitsOfMeasure,
       // #4435

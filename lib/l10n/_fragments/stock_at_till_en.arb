@@ -1,0 +1,23 @@
+{
+  "featureCounterStockOnKeysTitle": "Stock on the till keys",
+  "@featureCounterStockOnKeysTitle": {
+    "description": "#4520 stock at the till: featureCounterStockOnKeysTitle"
+  },
+  "featureCounterStockOnKeysDesc": "The till key of an item that shows its stock says how many are in stock, summed over the places that hold stock. An item shows it by its own setting or its group's. The till still sells at zero: the quantity is information.",
+  "@featureCounterStockOnKeysDesc": {
+    "description": "#4520 stock at the till: featureCounterStockOnKeysDesc"
+  },
+  "itemGroupTillShowsStock": "Show the stock at the till",
+  "@itemGroupTillShowsStock": {
+    "description": "#4520 an item setting: its till key shows how many are in stock"
+  },
+  "tillKeyInStock": "{quantity} in stock",
+  "@tillKeyInStock": {
+    "description": "#4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  }
+}

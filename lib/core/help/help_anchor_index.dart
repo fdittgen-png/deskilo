@@ -33,6 +33,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.moneyStockItem,
   HelpAnchor.moneyStockActions,
   HelpAnchor.moneyStockGroups,
+  HelpAnchor.moneyStockLabels,
   HelpAnchor.moneyStockReversals,
   HelpAnchor.moneyStockCycleCounts,
   HelpAnchor.moneyStockScanning,

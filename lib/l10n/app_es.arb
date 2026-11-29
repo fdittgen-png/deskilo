@@ -7522,6 +7522,8 @@
   "featureCounterReceiptPrinterTitle": "Impresora de tiques",
   "featureCounterReceiptsDesc": "Una venta en el mostrador da un ticket inmutable, numerado una sola vez, con el cobro recibido. Solo se ofrece donde la operación del país está soportada, y dice claramente cuándo no lo está.",
   "featureCounterReceiptsTitle": "Tickets de caja",
+  "featureCounterStockOnKeysDesc": "La tecla de caja de un artículo que muestra sus existencias dice cuántas hay, sumadas en los lugares que guardan existencias. Un artículo las muestra por su propio ajuste o el de su grupo. La caja sigue vendiendo a cero: la cantidad es información.",
+  "featureCounterStockOnKeysTitle": "Existencias en las teclas de caja",
   "featureCounterTillLayoutDesc": "Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.",
   "featureCounterTillLayoutTitle": "Diseños de caja",
   "featureCounterTillSessionsDesc": "Abra una caja con su fondo, cuente el cajón al cierre y cierre el día con su informe. Una venta necesita una caja abierta; el efectivo esperado se deriva de lo cobrado, nunca se escribe.",
@@ -8159,6 +8161,8 @@
   },
   "featureStockItemGroupsDesc": "Agrupe artículos para compartir sus ajustes: seguimiento, caducidad, modo de etiqueta, unidades, IVA, caja y más. Un artículo hereda el valor de su grupo salvo que conserve el suyo; un cambio de grupo muestra a cuántos artículos llega antes de guardarse.",
   "featureStockItemGroupsTitle": "Grupos de artículos",
+  "featureStockLabelsDesc": "Imprimir desde los artículos etiquetas de estante en una hoja A4 y etiquetas de precio en la impresora de la caja, en el formato de etiqueta que indica el artículo o su grupo. Desactivado: no se elige ningún formato y no se imprime nada; un formato ya definido se conserva.",
+  "featureStockLabelsTitle": "Etiquetas de estante y de precio",
   "featureStockLotsDesc": "Seguir las mercancías por lote o por fecha de caducidad, con una vida útil. Desactivado: ningún artículo se sigue por lote y lo registrado se conserva tal cual.",
   "@featureStockLotsDesc": {
     "description": "#4169 what the lots and expiry feature does, and what off means"
@@ -11654,7 +11658,7 @@
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupLabelTemplate": "Plantilla de etiqueta",
+  "itemGroupLabelTemplate": "Formato de etiqueta",
   "@itemGroupLabelTemplate": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -11757,6 +11761,7 @@
   "@itemGroupTillCategory": {
     "description": "#4366 item groups: the till parameters"
   },
+  "itemGroupTillShowsStock": "Mostrar las existencias en la caja",
   "itemGroupTrackingSerial": "Por pieza (serie)",
   "itemGroupUnitsFollowHint": "La siguen todos los artículos de este grupo que no tienen unidad propia",
   "@itemGroupUnitsFollowHint": {
@@ -15638,6 +15643,30 @@
       }
     }
   },
+  "printLabelsAction": "Imprimir etiquetas",
+  "printLabelsAllShown": "Todos los mostrados",
+  "printLabelsChooseAgain": "Formato que elegir de nuevo (era «{text}»)",
+  "printLabelsCopies": "{count, plural, one{1 copia} other{{count} copias}}",
+  "printLabelsCopyLess": "Una copia menos",
+  "printLabelsCopyMore": "Una copia más",
+  "printLabelsFailed": "No se pudieron imprimir las etiquetas.",
+  "printLabelsFormatOfPrint": "Formato de esta impresión",
+  "printLabelsFormatShelf2x7": "Etiquetas de estante, A4, 2 × 7",
+  "printLabelsFormatShelf3x8": "Etiquetas de estante, A4, 3 × 8",
+  "printLabelsFormatTag58": "Etiqueta de precio, rollo de 58 mm",
+  "printLabelsFormatTag80": "Etiqueta de precio, rollo de 80 mm",
+  "printLabelsItemFormat": "Formato de etiqueta de este artículo",
+  "printLabelsItems": "Artículos que imprimir",
+  "printLabelsMediumRoll": "la impresora de la caja",
+  "printLabelsMediumSheet": "una hoja A4 (PDF)",
+  "printLabelsNoPrinter": "No hay ninguna impresora de caja definida en este dispositivo: no se ofrecen etiquetas de precio.",
+  "printLabelsNothing": "Elija los artículos que imprimir.",
+  "printLabelsOtherFormats": "{count, plural, one{1 de estos artículos tiene otro formato propio: esta impresión usa el elegido aquí.} other{{count} de estos artículos tienen otro formato propio: esta impresión usa el elegido aquí.}}",
+  "printLabelsPages": "{count, plural, one{1 página} other{{count} páginas}}",
+  "printLabelsPerUnit": "{price} / {unit}",
+  "printLabelsPrint": "Imprimir",
+  "printLabelsReadFailed": "No se pudieron leer las etiquetas de estos artículos.",
+  "printLabelsTagsSent": "{count, plural, one{1 etiqueta de precio enviada a la impresora.} other{{count} etiquetas de precio enviadas a la impresora.}}",
   "privacyAdminActionFailed": "El servidor lo rechazó: {reason}",
   "@privacyAdminActionFailed": {
     "placeholders": {
@@ -16180,6 +16209,18 @@
   "purchaseOrderNew": "Nuevo pedido",
   "purchaseOrderNote": "Nota para el proveedor",
   "purchaseOrderPickDate": "Elegir la fecha de entrega prevista",
+  "purchaseOrderPriceElsewhere": "El precio del proveedor es {price}. Este pedido está en {currency}: el precio no se convierte.",
+  "@purchaseOrderPriceElsewhere": {
+    "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPrint": "Imprimir",
   "purchaseOrderReceive": "Registrar una entrega",
   "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
@@ -22172,6 +22213,22 @@
   "@stockMappingArticle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingDescription": "Descripción de compra",
+  "@stockMappingDescription": {
+    "description": "#4521 supplier item purchasing terms: stockMappingDescription"
+  },
+  "stockMappingLeadDays": "Plazo en días",
+  "@stockMappingLeadDays": {
+    "description": "#4521 supplier item purchasing terms: stockMappingLeadDays"
+  },
+  "stockMappingMinimum": "Cantidad mínima de pedido",
+  "@stockMappingMinimum": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMinimum"
+  },
+  "stockMappingMultiple": "Múltiplo de pedido",
+  "@stockMappingMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockMappingMultiple"
+  },
   "stockMappingNoVariant": "Sin variante",
   "@stockMappingNoVariant": {
     "description": "#4169 the stock editors: a label or message"
@@ -22180,6 +22237,14 @@
   "@stockMappingNone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockMappingPrice": "Precio neto por unidad de compra",
+  "@stockMappingPrice": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPrice"
+  },
+  "stockMappingPriceCurrency": "Moneda del precio",
+  "@stockMappingPriceCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockMappingPriceCurrency"
+  },
   "stockMappingSupplier": "Proveedor del artículo",
   "@stockMappingSupplier": {
     "description": "#4169 the stock editors: a label or message"
@@ -22187,6 +22252,23 @@
   "stockMappingUnit": "Unidad de compra",
   "@stockMappingUnit": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockMappingUnitFollowsHelp": "Este artículo sigue al grupo de su artículo: si el grupo cambia su unidad de compra, el artículo cambia con él.",
+  "@stockMappingUnitFollowsHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFollowsHelp)"
+  },
+  "stockMappingUnitFromGroup": "Del grupo del artículo: {unit}",
+  "@stockMappingUnitFromGroup": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitFromGroup)",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingUnitOwnHelp": "Este artículo tiene una unidad propia. Elija «Del grupo del artículo» para volver a seguir al grupo.",
+  "@stockMappingUnitOwnHelp": {
+    "description": "#4479 the supplier article sheet: the unit it follows or owns (stockMappingUnitOwnHelp)"
   },
   "stockMappingVariant": "Variante",
   "@stockMappingVariant": {
@@ -22473,6 +22555,10 @@
   "@stockReasonCostRateMissing": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
+  "stockReasonCurrencyUnknown": "Esta moneda no está en la lista de monedas.",
+  "@stockReasonCurrencyUnknown": {
+    "description": "#4521 supplier item purchasing terms: stockReasonCurrencyUnknown"
+  },
   "stockReasonDefaultPurchaseTwice": "Solo una unidad puede ser la predeterminada para compras.",
   "@stockReasonDefaultPurchaseTwice": {
     "description": "#4169 the stock editors: a text under a field the server refused"
@@ -22595,6 +22681,10 @@
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonNotAMultiple": "El mínimo debe ser múltiplo del múltiplo de pedido.",
+  "@stockReasonNotAMultiple": {
+    "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"
+  },
   "stockReasonOneSource": "Un traslado tiene un solo lugar de origen.",
   "@stockReasonOneSource": {
     "description": "#4170 transfers and take-out: a label or message"
@@ -22629,6 +22719,10 @@
   "stockReasonPriceInvalid": "Un precio es cero o más.",
   "@stockReasonPriceInvalid": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonPriceNeedsCurrency": "Un precio necesita una moneda.",
+  "@stockReasonPriceNeedsCurrency": {
+    "description": "#4521 supplier item purchasing terms: stockReasonPriceNeedsCurrency"
   },
   "stockReasonQuantityAndTarget": "Indique una cantidad a pedir o un nivel hasta el que pedir, no ambos.",
   "stockReasonQuantityInvalid": "Una cantidad es un número mayor que cero con seis decimales como máximo.",
@@ -24944,6 +25038,7 @@
   "tillDrawerTillSave": "Guardar la caja",
   "tillDrawerTitle": "Cajón de caja",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
+  "tillKeyInStock": "{quantity} en existencias",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Artículos para cobrar",
   "tillLayoutAdd": "Añadir un elemento",

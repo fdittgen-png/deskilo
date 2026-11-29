@@ -21,6 +21,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
@@ -29,6 +30,7 @@ import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'item_group_text.dart';
 import 'item_group_unit_rows.dart';
+import 'label_format_field.dart';
 import 'stock_config_text.dart';
 
 /// Opens the group and inherited settings of the item [itemId].
@@ -189,6 +191,20 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
     if (problem != null && mounted) _view.value = _view.value.said(problem);
   }
 
+  /// #4523 -- whether the business prints labels (stockLabels): only then the item's label format is chosen here.
+  bool get _labelsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels);
+
+  /// #4523 -- the text the item's label format held before the upgrade cleared it; read once, null when there is none
+  /// or it cannot be read (the picker still works).
+  late final Future<String?> _labelLost = _labelsOn
+      ? guardRead(
+          domain: 'stock',
+          message: 'the label of an item could not be read',
+          read: () async => (await ref.read(stockLabelsProvider).items(widget.workspaceId, [widget.itemId])).firstOrNull?.formatLost,
+          fallback: (_) => null,
+        )
+      : Future.value();
+
   /// The units are what an item costs or sells for: changed only by someone who may manage services AND see the finances.
   bool get _mayChangeUnits {
     final held = ref.read(myPermissionsProvider);
@@ -242,7 +258,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
         if (view.reaches != null) Text(l10n.itemGroupMoveReaches(view.reaches!), key: const ValueKey('item-group-move-reaches')),
         const Divider(),
         for (final p in itemGroupEditable)
-          if (data.effective.params[p] != null) _param(context, l10n, p, data.effective.params[p]!, canGiveBack: current != null, revision: data.revision),
+          if (data.effective.params[p] != null && (p != groupParamTillShowsStock || _stockOnKeys)) _param(context, l10n, p, data.effective.params[p]!, canGiveBack: current != null, revision: data.revision),
         // #4479 -- the units follow the group live: from it, or the item's own
         if (current != null)
           for (final block in ItemUnitBlock.values)
@@ -257,6 +273,9 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       ],
     );
   }
+
+  /// #4520 -- the stock on the till keys is asked for (counterStockOnKeys): only then is the item's setting offered.
+  bool get _stockOnKeys => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterStockOnKeys);
 
   Widget _param(BuildContext context, AppLocalizations l10n, String p, EffectiveParam param, {required bool canGiveBack, required int revision}) => Padding(
     key: ValueKey('item-group-param-$p'),
@@ -282,6 +301,21 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
               ),
               HelpDot(l10n.itemGroupTagModeOwn, anchor: HelpAnchor.moneyStockRfid),
             ],
+          ),
+        // #4523 -- the item's own label format, offered where the business prints labels
+        if (p == groupParamLabelTemplate && _labelsOn)
+          FutureBuilder<String?>(
+            future: _labelLost,
+            builder: (context, lost) => LabelFormatField(
+              fieldKey: const ValueKey('item-group-label-format'),
+              label: l10n.printLabelsItemFormat,
+              value: param.value as String?,
+              lost: param.value == null ? lost.data : null,
+              allowNone: false,
+              onChanged: (v) {
+                if (v != null && v != param.value) unawaited(_setOwn(revision, p, v));
+              },
+            ),
           ),
         if (param.own && canGiveBack)
           TextButton(key: ValueKey('item-group-use-$p'), onPressed: () => _useGroup(revision, p), child: Text(l10n.itemGroupUseGroup)),
