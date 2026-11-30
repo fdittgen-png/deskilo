@@ -17,12 +17,12 @@ class TillLayoutHold {
 typedef TillLayoutShown = ({TillLayout? layout, bool offerNew});
 
 /// Whether [a] and [b] are the same published layout (both none, or the same version of the same name).
-bool sameTillLayout(TillLayout? a, TillLayout? b) =>
+bool _sameLayout(TillLayout? a, TillLayout? b) =>
     a == null ? b == null : b != null && a.version == b.version && a.name == b.name;
 
 /// The layout [hold] shows against [published], the newest published one, while a sale is open or not ([saleOpen]).
 TillLayoutShown tillLayoutShown(TillLayoutHold hold, TillLayout? published, {required bool saleOpen}) {
   if (!hold.taken) return (layout: published, offerNew: false);
-  if (sameTillLayout(hold.layout, published)) return (layout: hold.layout, offerNew: false);
+  if (_sameLayout(hold.layout, published)) return (layout: hold.layout, offerNew: false);
   return (layout: hold.layout, offerNew: !saleOpen);
 }
