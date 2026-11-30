@@ -9,6 +9,9 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'postal_geography_seed.g.dart';
 
+/// The language a name falls back to.
+const _fallbackLanguage = 'en';
+
 /// A country an address may name, with its name by language code.
 class PostalCountry {
   const PostalCountry(this.code, this.names);
@@ -18,7 +21,7 @@ class PostalCountry {
 
   /// Its name in [language] (`fr`, `fr_CH`), else in English, else its code.
   String nameIn(String language) =>
-      names[language.split(RegExp('[-_]')).first] ?? names['en'] ?? code;
+      names[language.split(RegExp('[-_]')).first] ?? names[_fallbackLanguage] ?? code;
 }
 
 /// The countries and subdivisions an address may name.
