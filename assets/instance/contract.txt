@@ -3977,6 +3977,8 @@ routine public.mark_payment_reversed(p_provider text, p_order_id text, p_reason 
 routine public.mark_purchase_order_sent_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ebd56218d67
 routine public.mark_settlement_review_handled_v1(p_review_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c126f2bf0a11
 routine public.mark_vat_declaration_submitted(p_declaration_id uuid, p_channel text, p_receipt text) -> void | function | definer | volatile | exec:authenticated,service_role | body:97151b4a926c
+routine public.master_reference_known(p_kind text, p_value text) -> boolean | function | invoker | stable | exec:service_role | body:a04a78924b98
+routine public.master_references_known() -> trigger | function | definer | volatile | exec:service_role | body:003c1087f8f3
 routine public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fc175d03524e
 routine public.match_einvoice(p_inbox_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:6ac76b36f56c
 routine public.match_invoice(p_invoice_id uuid, p_payment_ledger_id uuid, p_resolution text, p_note text, p_amount_cents integer) -> void | function | definer | volatile | exec:authenticated,service_role | body:f8a8056a6729
@@ -5278,6 +5280,7 @@ trigger analytics_history.zz_system_columns_stamp CREATE TRIGGER zz_system_colum
 trigger asset_valuation_batches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.asset_valuation_batches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger asset_valuation_rows.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.asset_valuation_rows FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger badge_auth_attempts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.badge_auth_attempts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger bank_accounts.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF currency ON public.bank_accounts FOR EACH ROW EXECUTE FUNCTION master_references_known('currency', 'currency')
 trigger bank_accounts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bank_accounts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger bank_line_unmatches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bank_line_unmatches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger bank_line_unreconciliations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bank_line_unreconciliations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5290,6 +5293,7 @@ trigger bi_export_evidence.bi_export_evidence_append_only CREATE TRIGGER bi_expo
 trigger bi_export_evidence.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bi_export_evidence FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger bi_views.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bi_views FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_access_grants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_access_grants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger billing_parties.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger billing_parties.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger book_accounts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.book_accounts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger book_exports.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.book_exports FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5763,6 +5767,7 @@ trigger setup_step_drafts.setup_step_drafts_step_known CREATE TRIGGER setup_step
 trigger setup_step_drafts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setup_step_drafts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setup_step_timings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setup_step_timings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setup_step_timings.zzz_setup_step_timings_no_person CREATE TRIGGER zzz_setup_step_timings_no_person BEFORE INSERT OR UPDATE ON public.setup_step_timings FOR EACH ROW EXECUTE FUNCTION setup_step_timings_no_person()
+trigger sites.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.sites FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger sites.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sites FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger space_inquiries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.space_inquiries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger space_inquiry_messages.inquiry_messages_refs_guard CREATE TRIGGER inquiry_messages_refs_guard BEFORE INSERT OR UPDATE OF body ON public.space_inquiry_messages FOR EACH ROW EXECUTE FUNCTION inquiry_messages_refs_guard()
@@ -5824,8 +5829,10 @@ trigger supplier_bank_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system
 trigger supplier_contact_roles.supplier_contact_roles_rules CREATE TRIGGER supplier_contact_roles_rules BEFORE DELETE OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION supplier_contact_roles_guard()
 trigger supplier_contact_roles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contacts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger supplier_item_mappings.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF price_currency ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION master_references_known('price_currency', 'currency')
 trigger supplier_item_mappings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_review_candidates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_review_candidates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger suppliers.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, order_currency ON public.suppliers FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?', 'order_currency', 'currency')
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5891,6 +5898,7 @@ trigger workspace_units.workspace_units_rules CREATE TRIGGER workspace_units_rul
 trigger workspace_units.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.workspace_units FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger workspaces.analytics_opening_hours CREATE TRIGGER analytics_opening_hours AFTER INSERT OR UPDATE OF booking_rules ON public.workspaces FOR EACH ROW EXECUTE FUNCTION analytics_workspace_changed()
 trigger workspaces.dunning_rules_sync_setting CREATE TRIGGER dunning_rules_sync_setting AFTER INSERT OR UPDATE OF dunning_rules ON public.workspaces FOR EACH ROW EXECUTE FUNCTION dunning_rules_sync_setting()
+trigger workspaces.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, currency_code, default_locale ON public.workspaces FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'country', 'currency_code', 'currency', 'default_locale', 'language?')
 trigger workspaces.membership_fact_directory_changed CREATE TRIGGER membership_fact_directory_changed AFTER UPDATE OF feature_flags ON public.workspaces FOR EACH ROW WHEN ((old.feature_flags IS DISTINCT FROM new.feature_flags)) EXECUTE FUNCTION membership_fact_directory_changed()
 trigger workspaces.refresh_public_workspace CREATE TRIGGER refresh_public_workspace AFTER UPDATE OF name, feature_flags, booking_rules, currency_code, address, street, postal_code, city, invoice_legal, visibility, visibility_set_at, vat_regime, country_code, timezone ON public.workspaces FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger workspaces.retire_invite_code CREATE TRIGGER retire_invite_code AFTER UPDATE OF invite_code ON public.workspaces FOR EACH ROW EXECUTE FUNCTION retire_invite_code()
