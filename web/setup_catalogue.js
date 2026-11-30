@@ -2623,8 +2623,7 @@ window.SETUP_LEVELS={
       "setupGuide",
       "dataReport",
       "quickSearch",
-      "organisation",
-      "privacyRecords"
+      "organisation"
      ],
      "needs": {}
     },

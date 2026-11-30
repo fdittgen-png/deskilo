@@ -360,8 +360,7 @@ const List<RouteCoverage> routeCoverage = [
     CoverageStatus.planned,
     owner: '#1884',
   ),
-  RouteCoverage('/settings/sites', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/settings/retention-policies', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/data-stores', CoverageStatus.planned, owner: '#1884'), // #4534
+  RouteCoverage('/settings/sites', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/retention-policies', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/data-stores', CoverageStatus.planned, owner: '#1884'), // #4534
   RouteCoverage(
     '/money/status',
     CoverageStatus.excluded,

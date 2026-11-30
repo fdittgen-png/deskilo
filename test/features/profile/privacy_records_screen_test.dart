@@ -2,23 +2,12 @@
 // #4534 — Master data › Retention policies and › Data stores on a phone and on a desk: a business starts with none; a policy is added
 // through its sheet with its period and basis, retired and brought back; a period that is no period is said, never silent; a store names
 // an active policy, and keeps the one it named after that policy is retired.
-import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo/features/workspace/presentation/screens/privacy_records_screen.dart';
-import 'package:deskilo/features/workspace/providers/privacy_record_providers.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/features/profile/presentation/screens/privacy_records_screen.dart';
+import 'package:deskilo/features/profile/providers/profile_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
-
-const _workspace = Workspace(
-  id: 'ws-1',
-  name: 'Atelier',
-  countryCode: 'FR',
-  currencyCode: 'EUR',
-  timezone: 'Europe/Paris',
-  inviteCode: 'x',
-);
 
 Future<InMemoryPrivacyRecords> _pump(
   WidgetTester tester,
@@ -29,10 +18,9 @@ Future<InMemoryPrivacyRecords> _pump(
   final repo = records ?? InMemoryPrivacyRecords();
   await pumpApp(
     tester,
-    PrivacyRecordsScreen(kind: kind),
+    PrivacyRecordsScreen(kind: kind, workspaceId: 'ws-1'),
     size: size,
     overrides: [
-      currentWorkspaceProvider.overrideWith((ref) async => _workspace),
       privacyRecordRepositoryProvider.overrideWithValue(repo),
     ],
   );

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/context_client_providers.dart';
@@ -14,12 +14,17 @@ import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/my_profile_edits.dart';
+import '../application/privacy_record_commands.dart';
+import '../data/supabase_privacy_record_repository.dart';
 import '../data/supabase_profile_repository.dart';
 import '../domain/member_monogram.dart';
 import '../domain/privacy_notice.dart';
+import '../domain/privacy_records.dart';
 import '../domain/profile.dart';
 import '../domain/profile_repository.dart';
 import '../domain/rights_request.dart';
+
+export '../data/in_memory_privacy_record_repository.dart' show InMemoryPrivacyRecords;
 
 part 'profile_providers.g.dart';
 
@@ -173,3 +178,25 @@ final privacyAdminSpaceProvider =
     members: [for (final m in members) (id: m.id, name: names[m.id] ?? m.id)],
   );
 });
+
+/// #4534 -- the repository of the retention policies and data stores of the current business. The Demo overrides it.
+final privacyRecordRepositoryProvider = Provider<PrivacyRecordRepository>(
+  (ref) => SupabasePrivacyRecordRepository(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #4534 -- every retention policy of [workspaceId], active and retired.
+final retentionPoliciesProvider = FutureProvider.autoDispose.family<List<RetentionPolicy>, String>(
+  (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).policies(workspaceId),
+  retry: (_, _) => null,
+);
+
+/// #4534 -- every data store of [workspaceId], active and retired.
+final privacyDataStoresProvider = FutureProvider.autoDispose.family<List<PrivacyDataStore>, String>(
+  (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).stores(workspaceId),
+  retry: (_, _) => null,
+);
+
+/// #4534 -- what the owner does to the records.
+final privacyRecordCommandsProvider = Provider<PrivacyRecordCommands>(
+  (ref) => PrivacyRecordCommands(ref.watch(privacyRecordRepositoryProvider)),
+);

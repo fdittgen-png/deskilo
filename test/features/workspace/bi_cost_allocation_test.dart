@@ -2,7 +2,10 @@
 //
 // #2582 C2 — a shared cost spread over resources by largest remainder: the
 // issue's own figures, never an even split invented for a missing weight.
+import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/domain/expense_category.dart';
+import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
@@ -17,13 +20,76 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/cost_allocation_editor.dart';
+import 'package:deskilo/features/workspace/providers/allocation_categories_provider.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/cost_allocation_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+
+/// The business's categories as the editor reads them: the built-in ones,
+/// a category of its own (Cleaning), Supplies retired.
+Future<InMemoryExpenseCategories> _categories() async {
+  final repo = InMemoryExpenseCategories();
+  await repo.save('ws-1', label: 'Cleaning', requestId: 'r1');
+  final supplies = (await repo.categories('ws-1'))
+      .firstWhere((c) => c.code == BuiltInExpenseCategory.supplies);
+  await repo.setRetired('ws-1', supplies.id, retired: true, requestId: 'r2');
+  return repo;
+}
+
+Future<void> _pumpRules(
+  WidgetTester tester,
+  _Rules rules,
+  InMemoryExpenseCategories categories,
+) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(
+          workspace: FakeWorkspaceRepository.withWorkspace(),
+          expenseCategories: categories,
+        ),
+        costAllocationRepositoryProvider.overrideWithValue(rules),
+        levelsProvider.overrideWith(
+          (ref) async => const [
+            Level(
+              id: 'lv-1',
+              workspaceId: 'ws-1',
+              name: 'Ground',
+              sortOrder: 0,
+            ),
+          ],
+        ),
+        floorPlanProvider('lv-1').overrideWith(
+          (ref) async => const FloorPlan(
+            levelId: 'lv-1',
+            offices: [
+              Office(
+                id: 'of-1',
+                workspaceId: 'ws-1',
+                levelId: 'lv-1',
+                name: 'Office 1',
+                color: 0,
+                bookableAsWhole: false,
+                rect: GridRect(x: 0, y: 0, w: 1, h: 1),
+              ),
+            ],
+            desks: [],
+            seats: [],
+          ),
+        ),
+      ],
+      child: const MaterialApp(
+        home: Scaffold(body: CostAllocationRulesDialog()),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
 
 AllocationWeight _w(String id, int weight, {String kind = 'office'}) =>
     AllocationWeight(resourceKind: kind, resourceId: id, weight: weight);
@@ -138,65 +204,79 @@ void main() {
     expect(result.groups.map((g) => g.current.numerator), [3334, 3334, 3333]);
   });
 
-  testWidgets('a new rule: category, basis and weights become one revision; '
-      'nothing is saved without a weight', (tester) async {
-    final rules = _Rules();
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          ...standardTestOverrides(
-            workspace: FakeWorkspaceRepository.withWorkspace(),
-          ),
-          costAllocationRepositoryProvider.overrideWithValue(rules),
-          levelsProvider.overrideWith(
-            (ref) async => const [
-              Level(
-                id: 'lv-1',
-                workspaceId: 'ws-1',
-                name: 'Ground',
-                sortOrder: 0,
-              ),
-            ],
-          ),
-          floorPlanProvider('lv-1').overrideWith(
-            (ref) async => const FloorPlan(
-              levelId: 'lv-1',
-              offices: [
-                Office(
-                  id: 'of-1',
-                  workspaceId: 'ws-1',
-                  levelId: 'lv-1',
-                  name: 'Office 1',
-                  color: 0,
-                  bookableAsWhole: false,
-                  rect: GridRect(x: 0, y: 0, w: 1, h: 1),
-                ),
-              ],
-              desks: [],
-              seats: [],
-            ),
-          ),
-        ],
-        child: const MaterialApp(
-          home: Scaffold(body: CostAllocationRulesDialog()),
-        ),
-      ),
+  test('the choices: the active categories by the text a purchase holds, '
+      'one per text, and the text the rule already names', () async {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final repo = await _categories();
+    // a category of its own named as a built-in one's code files under the same text
+    await repo.save('ws-1', label: 'coffee', requestId: 'r3');
+    final container = ProviderContainer(
+      overrides: [
+        ...featureSheetsFromApp,
+        expenseCategoryRepositoryProvider.overrideWith((ref) => repo),
+      ],
     );
-    await tester.pumpAndSettle();
+    addTearDown(container.dispose);
+    final provider = allocationCategoriesProvider('ws-1');
+    final sub = container.listen(provider, (_, _) {});
+    addTearDown(sub.close);
+    final all = await container.read(provider.future);
+    final choices = allocationCategoryChoices(l10n, all, null);
+    expect(
+      choices.map((c) => c.$1),
+      ['coffee', 'equipment', 'other', 'Cleaning'],
+      reason:
+          'a built-in one never renamed files under its code, one choice '
+          'per text, a retired one not offered',
+    );
+    expect(choices.first.$2, 'Coffee & kitchen');
+    expect(allocationCategoryChoices(l10n, all, 'supplies').last, (
+      'supplies',
+      'Supplies',
+    ), reason: 'a retired category the rule names stays offered');
+    expect(allocationCategoryChoices(l10n, all, 'Rent').last, (
+      'Rent',
+      'Rent',
+    ), reason: 'a text no category files under any more reads as it is');
+  });
+
+  testWidgets('a new rule: the category is picked from the business\'s, '
+      'basis and weights become one revision; nothing is saved without a '
+      'category or a weight', (tester) async {
+    final rules = _Rules();
+    await _pumpRules(tester, rules, await _categories());
     expect(
       find.byKey(const ValueKey('allocation-rules-empty')),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('allocation-new')));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('allocation-category')),
-      'Cleaning',
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('allocation-category')),
+        matching: find.byType(EditableText),
+      ),
+      findsNothing,
+      reason: 'the category is never typed',
     );
     await tester.enterText(
       find.byKey(const ValueKey('allocation-basis')),
       'Floor area',
     );
+    await tester.tap(find.byKey(const ValueKey('allocation-save')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('allocation-error')), findsOneWidget);
+    expect(rules.saved, isEmpty, reason: 'no category, no rule');
+
+    await tester.tap(find.byKey(const ValueKey('allocation-category')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Supplies'),
+      findsNothing,
+      reason: 'a retired category is not offered',
+    );
+    await tester.tap(find.text('Cleaning').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('allocation-save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('allocation-error')), findsOneWidget);
@@ -214,12 +294,55 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('allocation-save')));
     await tester.pumpAndSettle();
     expect(rules.saved, hasLength(1));
+    expect(find.byKey(const ValueKey('allocation-save')), findsNothing);
     final draft = rules.saved.single;
     expect(draft.category, 'Cleaning');
     expect(draft.basis, 'Floor area');
     expect(draft.toJson()['weights'], [
       {'resource_kind': 'office', 'resource_id': 'of-1', 'weight': 3},
     ]);
+  });
+
+  testWidgets('a rule naming a retired category reads its name and keeps it '
+      'on an edit', (tester) async {
+    final rules = _Rules(
+      existing: [
+        AllocationRule(
+          ruleId: 'rule-9',
+          revision: 2,
+          category: BuiltInExpenseCategory.supplies,
+          purchaseLineId: null,
+          effectiveFrom: DateTime(2026, 2),
+          effectiveTo: null,
+          basis: 'Floor area',
+          weights: [_w('of-1', 2)],
+          retired: false,
+        ),
+      ],
+    );
+    await _pumpRules(tester, rules, await _categories());
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('allocation-rule-rule-9')),
+        matching: find.text('Supplies'),
+      ),
+      findsOneWidget,
+      reason: 'the list reads the category\'s name, not its code',
+    );
+    await tester.tap(find.byKey(const ValueKey('allocation-edit-rule-9')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('allocation-save')));
+    await tester.pumpAndSettle();
+    expect(
+      rules.saved.single.category,
+      'supplies',
+      reason: 'the held category stays',
+    );
+    expect(
+      find.byKey(const ValueKey('allocation-save')),
+      findsNothing,
+      reason: 'a saved rule closes its form, with no refusal said',
+    );
   });
 }
 
@@ -260,6 +383,9 @@ Map<String, Object?> _march({String shared = '10001'}) => {
 
 /// March 2026 as pgTAP 246 reads it; the rules saved, kept.
 class _Rules implements CostAllocationRepository {
+  _Rules({this.existing = const []});
+
+  final List<AllocationRule> existing;
   final saved = <AllocationRuleDraft>[];
 
   @override
@@ -270,7 +396,7 @@ class _Rules implements CostAllocationRepository {
   }) async => costAllocationFromJson(_march());
 
   @override
-  Future<List<AllocationRule>> rules(String workspaceId) async => const [];
+  Future<List<AllocationRule>> rules(String workspaceId) async => existing;
 
   @override
   Future<AllocationRule> save(

@@ -185,7 +185,6 @@ import 'package:deskilo/features/workspace/providers/kiosk_device_providers.dart
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
-import 'package:deskilo/features/workspace/providers/privacy_record_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
