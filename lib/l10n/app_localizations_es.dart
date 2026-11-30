@@ -30985,6 +30985,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.';
 
   @override
+  String get refusalVatReturn =>
+      'Esta declaración del IVA no se puede cambiar así: su periodo está presentado o se solapa con una declaración presentada, el periodo no es válido, o la empresa no está dada de alta en el IVA. Prepárela de nuevo, o declare el cambio en el periodo siguiente.';
+
+  @override
   String get regionalClock => 'Reloj';
 
   @override

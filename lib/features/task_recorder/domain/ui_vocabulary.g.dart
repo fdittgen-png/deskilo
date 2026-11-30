@@ -14406,6 +14406,7 @@ const Set<String> uiLabelKeys = {
   'refusalStockVariant',
   'refusalSupplierContact',
   'refusalVatRateVersioned',
+  'refusalVatReturn',
   'regionalClock',
   'regionalClock12h',
   'regionalClock24h',

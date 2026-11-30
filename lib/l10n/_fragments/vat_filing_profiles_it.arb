@@ -70,5 +70,9 @@
   "vatFilingFactsNotRecorded": "Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "refusalVatReturn": "Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
   }
 }

@@ -49300,6 +49300,12 @@ abstract class AppLocalizations {
   /// **'This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.'**
   String get refusalVatRateVersioned;
 
+  /// #4533 VAT filing profiles: refusalVatReturn
+  ///
+  /// In en, this message translates to:
+  /// **'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.'**
+  String get refusalVatReturn;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:

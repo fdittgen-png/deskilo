@@ -70,5 +70,9 @@
   "vatFilingFactsNotRecorded": "Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "refusalVatReturn": "Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
   }
 }

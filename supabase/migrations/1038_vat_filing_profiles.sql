@@ -238,10 +238,10 @@ declare
 begin
   if tg_op = 'INSERT' then
     if new.status = 'filed' then
-      raise exception 'a VAT return is filed only through mark_vat_declaration_submitted';
+      perform public.refuse('DKV04', '{"reason": "return_guarded"}'::jsonb, 'a VAT return is filed only through mark_vat_declaration_submitted');
     end if;
     if new.status = 'prepared' and v_writer <> 'compute:' || new.id then
-      raise exception 'the figures of a VAT return come only from compute_vat_return';
+      perform public.refuse('DKV04', '{"reason": "return_guarded"}'::jsonb, 'the figures of a VAT return come only from compute_vat_return');
     end if;
     return new;
   end if;
@@ -255,7 +255,7 @@ begin
           old.lines, old.total_net_cents, old.total_vat_cents, old.currency,
           old.invoice_count, old.number, old.submitted_at,
           old.submitted_channel, old.submitted_receipt, old.filer) then
-    raise exception 'a filed VAT return is immutable';
+    perform public.refuse('DKV04', '{"reason": "return_guarded"}'::jsonb, 'a filed VAT return is immutable');
   end if;
   if (new.number, new.submitted_at, new.submitted_channel, new.submitted_receipt)
      is distinct from
@@ -268,7 +268,7 @@ begin
                     is not distinct from
                     (old.number, old.submitted_at, old.submitted_channel,
                      old.submitted_receipt)) then
-      raise exception 'a VAT return is filed only through mark_vat_declaration_submitted';
+      perform public.refuse('DKV04', '{"reason": "return_guarded"}'::jsonb, 'a VAT return is filed only through mark_vat_declaration_submitted');
     end if;
   end if;
   if (new.workspace_id, new.period_start, new.period_end, new.lines,
@@ -277,7 +277,7 @@ begin
      (old.workspace_id, old.period_start, old.period_end, old.lines,
       old.total_net_cents, old.total_vat_cents, old.currency, old.invoice_count, old.filer)
      and v_writer <> 'compute:' || old.id then
-    raise exception 'the figures of a VAT return come only from compute_vat_return';
+    perform public.refuse('DKV04', '{"reason": "return_guarded"}'::jsonb, 'the figures of a VAT return come only from compute_vat_return');
   end if;
   return new;
 end;
@@ -304,14 +304,14 @@ begin
     where workspace_id = p_workspace_id
       and user_id = auth.uid() and status = 'active';
   if v_actor.id is null or not (v_actor.is_owner or coalesce(v_actor.co_owner, 'none') = 'active') then
-    raise exception 'only the owner files VAT declarations';
+    perform public.refuse('DKN01', '{"reason": "owner_only"}'::jsonb, 'only the owner files VAT declarations');
   end if;
   if not public.workspace_charges_vat(p_workspace_id) then
-    raise exception 'the workspace is not VAT registered';
+    perform public.refuse('DKV04', '{"reason": "not_vat_registered"}'::jsonb, 'the workspace is not VAT registered');
   end if;
   if p_period_start is null or p_period_end is null
      or p_period_end < p_period_start then
-    raise exception 'invalid period';
+    perform public.refuse('DKV04', '{"reason": "period_invalid"}'::jsonb, 'invalid period');
   end if;
 
   select * into v_existing from public.vat_declarations
@@ -319,10 +319,10 @@ begin
       and period_start = p_period_start and period_end = p_period_end
     for update;
   if v_existing.status = 'filed' then
-    raise exception 'declaration already filed for this period';
+    perform public.refuse('DKV04', '{"reason": "already_filed"}'::jsonb, 'declaration already filed for this period');
   end if;
   if public.vat_period_overlaps_filed(p_workspace_id, p_period_start, p_period_end) then
-    raise exception 'this period overlaps a filed return: its changes are declared as corrections of the next period';
+    perform public.refuse('DKV04', '{"reason": "overlaps_filed"}'::jsonb, 'this period overlaps a filed return: its changes are declared as corrections of the next period');
   end if;
 
   select * into v_sum

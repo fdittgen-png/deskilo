@@ -17832,6 +17832,10 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
+  "refusalVatReturn": "Esta declaración del IVA no se puede cambiar así: su periodo está presentado o se solapa con una declaración presentada, el periodo no es válido, o la empresa no está dada de alta en el IVA. Prepárela de nuevo, o declare el cambio en el periodo siguiente.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
+  },
   "regionalClock": "Reloj",
   "@regionalClock": {
     "description": "#711 - globalization"

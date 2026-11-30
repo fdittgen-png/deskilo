@@ -86,7 +86,7 @@ update public.workspaces set name = 'Atelier Filer SAS' where id = pg_temp.u(632
 select is(pg_temp.filer(pg_temp.u(6320), '2026-01-01')::text, current_setting('t.filed'),
   'a filed return keeps its filer byte-identical: a later profile, one dated inside its period and a new name move nothing');
 select is(pg_temp.refusal($$ update public.vat_declarations set filer = '{}' where workspace_id = '00000000-0000-4000-8000-000000006320' and period_start = '2026-01-01' $$),
-  'P0001 ', 'the filer of a filed return is not changed directly');
+  'DKV04 {"reason": "return_guarded"}', 'the filer of a filed return is not changed directly');
 
 -- the second quarter takes the profile in force on its own last day, and again when prepared again
 select public.save_vat_declaration(pg_temp.u(6320), '2026-04-01', '2026-06-30');
@@ -96,7 +96,7 @@ select pg_temp.save(pg_temp.u(6320), '{"country_code": "FR", "valid_from": "2026
 select public.save_vat_declaration(pg_temp.u(6320), '2026-04-01', '2026-06-30');
 select is(pg_temp.office(pg_temp.u(6320), '2026-04-01'), 'SIE Nice', 'a return prepared again takes the newer profile');
 select is(pg_temp.refusal($$ update public.vat_declarations set filer = '{}' where workspace_id = '00000000-0000-4000-8000-000000006320' and period_start = '2026-04-01' $$),
-  'P0001 ', 'the filer of a prepared return comes only from its preparation');
+  'DKV04 {"reason": "return_guarded"}', 'the filer of a prepared return comes only from its preparation');
 
 -- two countries keep their own; the Italian declarant is kept once
 select pg_temp.save(pg_temp.u(6320), '{"country_code": "IT", "valid_from": "2026-01-01", "tax_office": "Milano 1", "facts": {"declarant_fiscal_code": "RSSMRA80A01F205X", "declarant_role": "1"}}');

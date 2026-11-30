@@ -17832,6 +17832,10 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
+  "refusalVatReturn": "Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
+  },
   "regionalClock": "Orologio",
   "@regionalClock": {
     "description": "#711 - globalization"

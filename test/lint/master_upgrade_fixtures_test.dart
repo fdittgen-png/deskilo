@@ -43,6 +43,7 @@ const Map<String, List<String>> _masterTables = {
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'accountingExportProfiles': ['accounting_export_profiles'],
+  'vatFilingProfiles': ['vat_filing_profiles'],
   'paymentTermProfiles': ['payment_term_profiles'],
   'bankAccounts': ['bank_accounts'],
   'sites': ['sites'],

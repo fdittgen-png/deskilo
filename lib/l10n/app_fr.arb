@@ -17832,6 +17832,10 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
+  "refusalVatReturn": "Cette déclaration de TVA ne peut pas être modifiée ainsi : sa période est déposée ou chevauche une déclaration déposée, la période n’est pas valide, ou l’entreprise n’est pas assujettie à la TVA. Préparez-la de nouveau, ou déclarez le changement dans la période suivante.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
+  },
   "regionalClock": "Horloge",
   "@regionalClock": {
     "description": "#711 - globalization"

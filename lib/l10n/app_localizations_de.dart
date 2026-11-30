@@ -31066,6 +31066,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalVatReturn =>
+      'Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.';
+
+  @override
   String get regionalClock => 'Uhr';
 
   @override

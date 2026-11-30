@@ -31018,6 +31018,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.';
 
   @override
+  String get refusalVatReturn =>
+      'Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.';
+
+  @override
   String get regionalClock => 'Orologio';
 
   @override

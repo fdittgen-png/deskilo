@@ -3972,6 +3972,7 @@ Map<String, _Getter> _part8() => {
   'refFilterAmount': (l) => l.refFilterAmount,
   'refusalStockOff': (l) => l.refusalStockOff,
   'refusalStockPage': (l) => l.refusalStockPage,
+  'refusalVatReturn': (l) => l.refusalVatReturn,
   'regionalClock24h': (l) => l.regionalClock24h,
   'registerPaymentMember': (l) => l.registerPaymentMember,
   'reminderQueueIntro': (l) => l.reminderQueueIntro,

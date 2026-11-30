@@ -17832,6 +17832,10 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
+  "refusalVatReturn": "Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
+  },
   "regionalClock": "Uhr",
   "@regionalClock": {
     "description": "#711 - globalization"

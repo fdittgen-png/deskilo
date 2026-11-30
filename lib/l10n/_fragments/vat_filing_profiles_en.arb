@@ -70,5 +70,9 @@
   "vatFilingFactsNotRecorded": "This return was filed before its facts were recorded: confirm them for this file.",
   "@vatFilingFactsNotRecorded": {
     "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "refusalVatReturn": "This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
   }
 }

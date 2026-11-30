@@ -40418,6 +40418,10 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
+  "refusalVatReturn": "This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
+  },
   "regionalClock": "Clock",
   "@regionalClock": {
     "description": "#711 - globalization"

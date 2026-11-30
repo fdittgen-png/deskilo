@@ -31107,6 +31107,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.';
 
   @override
+  String get refusalVatReturn =>
+      'Cette déclaration de TVA ne peut pas être modifiée ainsi : sa période est déposée ou chevauche une déclaration déposée, la période n’est pas valide, ou l’entreprise n’est pas assujettie à la TVA. Préparez-la de nouveau, ou déclarez le changement dans la période suivante.';
+
+  @override
   String get regionalClock => 'Horloge';
 
   @override
