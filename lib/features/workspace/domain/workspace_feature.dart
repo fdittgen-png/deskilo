@@ -451,7 +451,8 @@ enum WorkspaceFeature {
   counterStockOnKeys,
   paymentTermProfiles,
   serviceCategories,
-  tillCategories, stockCountReasons;
+  tillCategories,
+  stockCountReasons;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
@@ -460,8 +461,7 @@ enum WorkspaceFeature {
 /// The declarative feature registry, in DISPLAY order: children follow their parent.
 const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest};
 
-/// #2566 — a flag nobody has chosen is what a NEW workspace stores for it:
-/// a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
+/// #2566 — a flag nobody has chosen is what a NEW workspace stores for it: a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>
     entry.tier == FeatureTier.core && entry.defaultOn;
 
