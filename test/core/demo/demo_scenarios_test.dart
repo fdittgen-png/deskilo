@@ -1950,7 +1950,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   WorkspaceFeature.counterReceiptPrinter: _action(
     _owner,
     'a cash sale prints its receipt and opens the drawer; a second print is the copy the server counted, COPY 1, never a '
-    'new receipt; a printer that cannot be reached is refused and the sale stays made',
+    'new receipt; a printer that cannot be reached is refused and the sale stays made; in a browser the next print is '
+    'COPY 2, on the 58 mm roll the setting names',
     (_) => receiptPrinterJourney(),
   ),
   // #4514 — a reason of the business's own for paid-outs, offered for them only, and refused once archived.

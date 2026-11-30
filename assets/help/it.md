@@ -3240,6 +3240,8 @@ Attivi **Stampante di scontrini** (servono le sessioni di cassa). Il dispositivo
 
 Dopo una vendita in contanti il cassetto si apre. **Stampa lo scontrino** stampa lo scontrino; **Stampa una copia** lo stampa di nuovo contrassegnato **COPIA 1**, **COPIA 2** e così via: una copia è contata e non prende mai un nuovo numero di scontrino. Il tasto **Aprire il cassetto** di un layout di cassa apre il cassetto fuori da una vendita. Quando la stampante non risponde, la cassa dice **Scontrino non stampato — la vendita è completa. Stampi di nuovo, o mostri lo scontrino per condividerlo.**: la vendita è comunque completa, e lo scontrino può essere mostrato e condiviso. In un browser non si stampa nulla: stampare richiede l'app.
 
+In un browser la cassa non ha una stampante propria: **Stampa lo scontrino** apre la finestra di stampa del browser con lo scontrino su una pagina larga quanto il rotolo della cassa (80 o 58 mm, da **Stampante di scontrini**), e **Stampa una copia** lo stampa di nuovo segnato come copia, contata allo stesso modo. Uno scontrino aperto in seguito, e il rapporto giornaliero, offrono lo stesso. Il cassetto non si apre da un browser.
+
 Provato finora: i byte rispetto ai file di riferimento e un ricevitore locale. Nessun modello di stampante è stato ancora provato.
 
 ### Aprire la cassa, contare e chiudere

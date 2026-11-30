@@ -2,17 +2,23 @@
 //
 // #4368 -- the receipt printer journey through the Demo's own till and printer: a cash sale is made, its receipt is
 // printed with the drawer opened, a second print is the copy the server counted (COPY 1) and never a new receipt, and
-// a printer that cannot be reached is refused while the sale stays made. Shared by the scenario checklist.
+// a printer that cannot be reached is refused while the sale stays made. #4481 -- in a browser a further print is the
+// next counted copy (COPY 2), as the print dialog's PDF on the 58 mm roll the setting names. Shared by the scenario
+// checklist.
 import 'dart:typed_data';
 
 import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/receipt_sender.dart';
+import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/till_print_job.dart';
 import 'package:deskilo/features/money/domain/till_printer_settings.dart';
+import 'package:deskilo/features/money/domain/till_report_data.dart';
 import 'package:deskilo/features/money/presentation/till_receipt.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
+import 'package:deskilo/features/money/presentation/till_web_print.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 
 /// True when every step of the journey answered as the till and the printer should.
@@ -51,6 +57,19 @@ Future<bool> receiptPrinterJourney() async {
   } on ReceiptNotPrinted {
     refused = true;
   }
-  return n == 1 && kicks && !original.contains('COPY') && copied.contains('COPY 1') && copied.contains(sold.number) && refused &&
+  // in a browser: the next print is the next copy, on the roll of a 58 mm setting
+  final n2 = await till.copy(ws, requestId: 'demo-copy-2', receiptId: sold.receiptId);
+  final roll = tillRollOf(const TillPrinterSettings(paperMm: 58));
+  final page = resolveLayoutXml(template: InvoicePdfTemplate.empty, kindId: 'till_receipt', letterStandard: false, roll: roll) ?? '';
+  final data = tillReportData(
+    tillReceiptOf(
+      l10n: l10n,
+      fmt: format,
+      sale: (business: 'Demo', sold: sold, draft: s.draft!, lines: s.lines, at: DateTime(2026, 11, 25, 9), givenMinor: 500, changeMinor: s.change ?? 0),
+      copy: n2,
+    ),
+  );
+  final web = n2 == 2 && page.contains('page="Roll58"') && '${data['receipt_copy']}'.startsWith('COPY 2');
+  return web && n == 1 && kicks && !original.contains('COPY') && copied.contains('COPY 1') && copied.contains(sold.number) && refused &&
       session.state.value.sold?.number == sold.number;
 }

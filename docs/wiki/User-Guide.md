@@ -3392,6 +3392,8 @@ Turn on **Receipt printer** (it needs till sessions). Each till's device sets it
 
 After a cash sale the drawer opens. **Print the receipt** prints the receipt; **Print a copy** prints it again marked **COPY 1**, **COPY 2**, and so on: a copy is counted and never takes a new receipt number. The **Open the drawer** key of a till layout opens the drawer outside a sale. When the printer cannot be reached the till says **Receipt not printed — the sale is complete. Print again, or show the receipt to share it.**: the sale is complete either way, and the receipt can be shown and shared. In a browser nothing prints: printing needs the app.
 
+In a browser the till has no printer of its own: **Print the receipt** opens the browser's print dialog with the receipt as a page as wide as the till's roll (80 or 58 mm, from **Receipt printer**), and **Print a copy** prints it again marked as a copy, counted the same way. A receipt opened later, and the day report, offer the same. The drawer does not open from a browser.
+
 Tested so far: the bytes against goldens and a local listener. No printer model has been tried yet.
 
 <!-- anchor: user.money.till-drawer -->
