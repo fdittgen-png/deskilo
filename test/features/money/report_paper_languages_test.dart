@@ -208,7 +208,7 @@ void main() {
   for (final language in _long.keys) {
     final l10n = lookupAppLocalizations(Locale(language));
     for (final positioned in const [false, true]) {
-      for (final paper in Paper.values) {
+      for (final paper in Paper.sheets) {
         final engine = positioned ? 'positioned' : 'banded';
         final name =
             'invoice_ink_${engine}_${paper.wire.toLowerCase()}_$language';

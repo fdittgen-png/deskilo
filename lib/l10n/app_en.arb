@@ -41164,6 +41164,14 @@
   "@reportDocStockExpiry": {
     "description": "#4431 the expiry report"
   },
+  "reportDocTillDayReport": "Till day report",
+  "@reportDocTillDayReport": {
+    "description": "#4481 the till day report as a report kind"
+  },
+  "reportDocTillReceipt": "Till receipt",
+  "@reportDocTillReceipt": {
+    "description": "#4481 the till receipt as a report kind"
+  },
   "reportDocTrialBalance": "Trial balance",
   "@reportDocTrialBalance": {
     "description": "Report kind (#2376): the trial balance with its auxiliary balance"
@@ -41440,6 +41448,42 @@
   "reportFieldMeaningPurchaseOrder": "The buyer's purchase-order reference",
   "@reportFieldMeaningPurchaseOrder": {
     "description": "#966 report guide: meaning of purchase_order"
+  },
+  "reportFieldMeaningReceiptChange": "The change given back; empty when there was none",
+  "@reportFieldMeaningReceiptChange": {
+    "description": "#4481 report guide: meaning of receipt_change"
+  },
+  "reportFieldMeaningReceiptChangeLabel": "The words before the change given back",
+  "@reportFieldMeaningReceiptChangeLabel": {
+    "description": "#4481 report guide: meaning of receipt_change_label"
+  },
+  "reportFieldMeaningReceiptCopy": "The mark of a reprint with its number; empty on the original",
+  "@reportFieldMeaningReceiptCopy": {
+    "description": "#4481 report guide: meaning of receipt_copy"
+  },
+  "reportFieldMeaningReceiptFooter": "The words at the foot of a till receipt",
+  "@reportFieldMeaningReceiptFooter": {
+    "description": "#4481 report guide: meaning of receipt_footer"
+  },
+  "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
+  "@reportFieldMeaningReceiptTax": {
+    "description": "#4481 report guide: meaning of receipt_tax"
+  },
+  "reportFieldMeaningReceiptTaxLabel": "The words before the tax on a till document",
+  "@reportFieldMeaningReceiptTaxLabel": {
+    "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTenders": "How it was paid: each tender with its amount",
+  "@reportFieldMeaningReceiptTenders": {
+    "description": "#4481 report guide: meaning of receipt_tenders"
+  },
+  "reportFieldMeaningReceiptTitle": "The receipt's or day report's title with its number",
+  "@reportFieldMeaningReceiptTitle": {
+    "description": "#4481 report guide: meaning of receipt_title"
+  },
+  "reportFieldMeaningReceiptTotalLabel": "The words before the total on a till document",
+  "@reportFieldMeaningReceiptTotalLabel": {
+    "description": "#4481 report guide: meaning of receipt_total_label"
   },
   "reportFieldMeaningRecoveryIndemnity": "The recovery indemnity mention",
   "@reportFieldMeaningRecoveryIndemnity": {

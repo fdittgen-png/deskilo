@@ -271,6 +271,8 @@ void main() {
   test('every kind is printed on A4; a kind the letter standard draws on '
       'Letter too, and its default layout stays on the Letter sheet', () async {
     for (final kind in reportKinds(reminderLevels: 1)) {
+      // #4481 -- the till's documents are printed on a roll, never a sheet (till_report_test)
+      if (kind.papers.every((p) => p.roll)) continue;
       expect(kind.papers, contains(Paper.a4), reason: kind.id);
       if (!isPersonFacingKind(kind.id)) continue;
       expect(kind.papers, contains(Paper.letter), reason: kind.id);
@@ -335,7 +337,7 @@ void main() {
   });
 
   test('golden: one invoice on A4 and on Letter, banded and positioned', () async {
-    for (final paper in Paper.values) {
+    for (final paper in Paper.sheets) {
       final name = paper.wire.toLowerCase();
       _golden('invoice_ink_banded_$name', _inkGolden(await _banded(_recipient, paper), paper));
       _golden('invoice_ink_positioned_$name', _inkGolden(await _positioned(_recipient, paper), paper));

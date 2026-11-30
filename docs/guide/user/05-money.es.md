@@ -1022,6 +1022,8 @@ Active **Impresora de tiques** (requiere las sesiones de caja). El dispositivo d
 
 Tras una venta en efectivo se abre el cajón. **Imprimir el ticket** imprime el tique; **Imprimir una copia** lo imprime de nuevo marcado **COPIA 1**, **COPIA 2**, etc.: una copia se cuenta y nunca toma un nuevo número de tique. La tecla **Abrir el cajón** de un diseño de caja abre el cajón fuera de una venta. Cuando la impresora no responde, la caja dice **Tique no impreso — la venta está completa. Imprima de nuevo, o muestre el tique para compartirlo.**: la venta está completa en todo caso, y el tique puede mostrarse y compartirse. En un navegador no se imprime nada: imprimir necesita la aplicación.
 
+En un navegador la caja no tiene impresora propia: **Imprimir el ticket** abre el diálogo de impresión del navegador con el ticket en una página del ancho del rollo de la caja (80 o 58 mm, según **Impresora de tiques**), e **Imprimir una copia** lo imprime de nuevo marcado como copia, contada del mismo modo. Un ticket abierto más tarde, y el informe del día, ofrecen lo mismo. El cajón no se abre desde un navegador.
+
 Probado hasta ahora: los bytes frente a archivos de referencia y un receptor local. Aún no se ha probado ningún modelo de impresora.
 
 <!-- anchor: user.money.till-drawer -->

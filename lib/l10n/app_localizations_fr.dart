@@ -31740,6 +31740,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportDocStockExpiry => 'Rapport de péremption';
 
   @override
+  String get reportDocTillDayReport => 'Rapport de journée de caisse';
+
+  @override
+  String get reportDocTillReceipt => 'Ticket de caisse';
+
+  @override
   String get reportDocTrialBalance => 'Balance générale et auxiliaire';
 
   @override
@@ -31964,6 +31970,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'La référence du bon de commande de l\'acheteur';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'La monnaie rendue ; vide quand il n\'y en a pas';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Les mots avant la monnaie rendue';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'La mention d\'une réimpression avec son numéro ; vide sur l\'original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Les mots au bas d\'un ticket de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'La taxe comprise dans le total d\'un document de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Les mots avant la taxe sur un document de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Comment il a été payé : chaque moyen avec son montant';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'Le titre du ticket ou du rapport de journée, avec son numéro';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Les mots avant le total sur un document de caisse';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

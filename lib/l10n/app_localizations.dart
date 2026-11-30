@@ -50290,6 +50290,18 @@ abstract class AppLocalizations {
   /// **'Expiry report'**
   String get reportDocStockExpiry;
 
+  /// #4481 the till day report as a report kind
+  ///
+  /// In en, this message translates to:
+  /// **'Till day report'**
+  String get reportDocTillDayReport;
+
+  /// #4481 the till receipt as a report kind
+  ///
+  /// In en, this message translates to:
+  /// **'Till receipt'**
+  String get reportDocTillReceipt;
+
   /// Report kind (#2376): the trial balance with its auxiliary balance
   ///
   /// In en, this message translates to:
@@ -50697,6 +50709,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The buyer\'s purchase-order reference'**
   String get reportFieldMeaningPurchaseOrder;
+
+  /// #4481 report guide: meaning of receipt_change
+  ///
+  /// In en, this message translates to:
+  /// **'The change given back; empty when there was none'**
+  String get reportFieldMeaningReceiptChange;
+
+  /// #4481 report guide: meaning of receipt_change_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the change given back'**
+  String get reportFieldMeaningReceiptChangeLabel;
+
+  /// #4481 report guide: meaning of receipt_copy
+  ///
+  /// In en, this message translates to:
+  /// **'The mark of a reprint with its number; empty on the original'**
+  String get reportFieldMeaningReceiptCopy;
+
+  /// #4481 report guide: meaning of receipt_footer
+  ///
+  /// In en, this message translates to:
+  /// **'The words at the foot of a till receipt'**
+  String get reportFieldMeaningReceiptFooter;
+
+  /// #4481 report guide: meaning of receipt_tax
+  ///
+  /// In en, this message translates to:
+  /// **'The tax included in a till document\'s total'**
+  String get reportFieldMeaningReceiptTax;
+
+  /// #4481 report guide: meaning of receipt_tax_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the tax on a till document'**
+  String get reportFieldMeaningReceiptTaxLabel;
+
+  /// #4481 report guide: meaning of receipt_tenders
+  ///
+  /// In en, this message translates to:
+  /// **'How it was paid: each tender with its amount'**
+  String get reportFieldMeaningReceiptTenders;
+
+  /// #4481 report guide: meaning of receipt_title
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt\'s or day report\'s title with its number'**
+  String get reportFieldMeaningReceiptTitle;
+
+  /// #4481 report guide: meaning of receipt_total_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the total on a till document'**
+  String get reportFieldMeaningReceiptTotalLabel;
 
   /// #966 report guide: meaning of recovery_indemnity
   ///

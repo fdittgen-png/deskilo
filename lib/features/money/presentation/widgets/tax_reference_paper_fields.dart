@@ -10,7 +10,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The papers the form offers as the usual one.
-final List<String> paperWires = [for (final p in Paper.values) p.wire];
+final List<String> paperWires = [for (final p in Paper.sheets) p.wire];
 
 List<String> _papersOf(FormControllers fields) => [
   for (final p in fields.text('papers').split(','))

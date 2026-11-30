@@ -3433,6 +3433,8 @@ Activez **Imprimante de tickets** (il faut les sessions de caisse). L'appareil d
 
 Après une vente en espèces, le tiroir s'ouvre. **Imprimer le ticket** imprime le ticket ; **Imprimer une copie** l'imprime de nouveau marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. : un duplicata est compté et ne prend jamais un nouveau numéro de ticket. La touche **Ouvrir le tiroir** d'une disposition de caisse ouvre le tiroir hors vente. Quand l'imprimante est injoignable, la caisse affiche **Ticket non imprimé — la vente est terminée. Imprimez à nouveau, ou affichez le ticket pour le partager.** : la vente est terminée dans tous les cas, et le ticket peut être affiché et partagé. Dans un navigateur rien ne s'imprime : l'impression demande l'application.
 
+Dans un navigateur, la caisse n'a pas d'imprimante à elle : **Imprimer le ticket** ouvre la fenêtre d'impression du navigateur avec le ticket sur une page de la largeur du rouleau de la caisse (80 ou 58 mm, d'après **Imprimante de tickets**), et **Imprimer une copie** l'imprime de nouveau marqué comme copie, comptée de la même façon. Un ticket ouvert plus tard, et le rapport de journée, offrent la même chose. Le tiroir ne s'ouvre pas depuis un navigateur.
+
 Testé à ce jour : les octets par rapport aux fichiers de référence et un récepteur local. Aucun modèle d'imprimante n'a encore été essayé.
 
 <!-- anchor: user.money.till-drawer -->

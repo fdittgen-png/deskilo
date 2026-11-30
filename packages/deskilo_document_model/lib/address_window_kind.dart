@@ -120,6 +120,16 @@ extension AddressWindowMillimetres on AddressWindow {
             flowResumeMm: addressWindowFlowResumeMm,
             fontSizePt: 11,
           ),
+        // #4481 -- a till roll goes in no envelope: the recipient, if any, is at the top of the flow
+        Paper.roll80 || Paper.roll58 => const AddressField(
+            leftMm: 0,
+            topMm: 0,
+            widthMm: 0,
+            heightMm: 0,
+            senderLimitMm: 0,
+            flowResumeMm: 0,
+            fontSizePt: 9,
+          ),
         Paper.letter => AddressField(
             leftMm: this == AddressWindow.off ? 0 : 25.4,
             topMm: 56,

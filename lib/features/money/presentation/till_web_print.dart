@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4481 -- the till's documents through the browser's print dialog: the receipt or the day report as a PDF on the roll
+// the till printer setting names (80 or 58 mm), in the business's design when it made one, else the roll's default.
+// The words and amounts are the receipt printer's own (ReceiptPrint), so the page says what the roll says. A frozen
+// receipt read back prints from its document, never recomputed.
+import 'package:deskilo_document_model/paper.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart';
+import 'package:pdf/widgets.dart' as pw;
+
+import '../../../core/files/pdf_print.dart';
+import '../../../core/format/decimal_input.dart';
+import '../../../core/i18n/app_format.dart';
+import '../../../core/state/policy_read.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/counter_receipt_document.dart';
+import '../domain/escpos_receipt.dart';
+import '../domain/invoice_pdf_template.dart';
+import '../domain/report_letter_layouts.dart';
+import '../domain/till_printer_settings.dart';
+import '../domain/till_report_data.dart';
+import '../providers/money_providers.dart';
+import 'invoice_documents.dart';
+import 'report_layout_actions.dart';
+
+/// The roll the till printer setting names: 58 mm below 80.
+@visibleForTesting
+Paper tillRollOf(TillPrinterSettings settings) =>
+    settings.paperMm >= 80 ? Paper.roll80 : Paper.roll58;
+
+/// Opens the print dialog on the till's document [kindId] (`till_receipt` or `till_day_report`) saying [receipt], on
+/// the roll [settings] names. Throws when the document could not be made, so the caller says it was not printed.
+Future<void> printTillDocument(
+  WidgetRef ref, {
+  required String kindId,
+  required ReceiptPrint receipt,
+  required TillPrinterSettings settings,
+}) async {
+  final xml = resolveTillLayoutXml(
+    await _designOf(ref),
+    kindId,
+    roll: tillRollOf(settings),
+  )!;
+  final bytes = await tryLayoutPdf(
+    layoutXml: xml,
+    data: tillReportData(receipt),
+    what: kindId,
+    print: LayoutPrint(documentTitle: receipt.title, pageLabel: ''),
+    font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
+  );
+  if (bytes == null) throw StateError('the $kindId PDF could not be made');
+  await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
+}
+
+/// The business's design: the till never watched it, so it is read before the document is made (#3742: a failed read
+/// is asked again, a running one awaited), then taken as every document takes it ([invoicePdfTemplateFor]: none where
+/// the business does not design its documents).
+Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
+  await readPolicy(
+    ref,
+    invoicePdfTemplateProvider,
+    invoicePdfTemplateProvider.future,
+  );
+  return invoicePdfTemplateFor(ref);
+}
+
+/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted.
+ReceiptPrint counterReceiptPrint(
+  AppLocalizations l10n,
+  AppFormat fmt,
+  CounterReceiptDocument doc, {
+  required String business,
+  required int copy,
+}) {
+  final money = fmt.moneyIn(doc.currency);
+  final separator = decimalSeparatorOf(fmt.locale);
+  return ReceiptPrint(
+    business: business,
+    title: l10n.tillReceiptNumber(doc.number),
+    issuedAt: doc.issuedAt == null ? '' : fmt.dateTime(doc.issuedAt!),
+    lines: [
+      for (final l in doc.lines)
+        ReceiptPrintLine(
+          label: l.returned ? l10n.tillReturnedLabel(l.label) : l.label,
+          amount: money.formatMinor(l.grossMinor),
+          detail: l.quantity == '1'
+              ? ''
+              : '${l.quantity.replaceAll('.', separator)} ${l.unit}'.trim(),
+        ),
+    ],
+    taxLabel: l10n.tillReceiptTax,
+    tax: money.formatMinor(doc.totals.taxMinor),
+    totalLabel: l10n.tillPrintTotal,
+    total: money.formatMinor(doc.totals.grossMinor),
+    tenders: const [],
+    copyMark: l10n.tillReceiptCopy('$copy'),
+    footer: l10n.tillReceiptThanks,
+  );
+}

@@ -33,7 +33,7 @@ class Country {
     this.defaultTimezone, {
     this.scheme = BankingScheme.sepa,
     this.paper = Paper.a4,
-    this.papers = Paper.values,
+    this.papers = Paper.sheets,
   });
 
   /// ISO 3166-1 alpha-2.
