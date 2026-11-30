@@ -49,8 +49,7 @@ extension BcAccountingExports on AccountingExportRun {
               formatId: format.id,
               year: year,
               bytes: bytes,
-              rows: exported.length,
-              documents: exported.length,
+              counts: (rows: exported.length, documents: exported.length),
             );
       },
     );

@@ -4,6 +4,7 @@
 // every export. The owner adds one for an issuer (a site, or the business as a whole), changes its numbers, retires one and brings it back.
 // Nothing is deleted; an export names the profile it started from.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -14,15 +15,15 @@ import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/site.dart';
-import '../../../workspace/providers/workspace_providers.dart' show sitesProvider;
 import '../../application/accounting_export_profile_commands.dart';
 import '../../domain/accounting_export_profile.dart';
 import '../../providers/accounting_export_profile_providers.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
+import '../../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
 
 /// What the refusal of a change says.
 String _problemText(AppLocalizations l10n, AccountingExportProfileProblem problem) => switch (problem) {
@@ -84,9 +85,15 @@ class AccountingExportProfilesScreen extends ConsumerWidget {
 /// The issuer of a profile as the owner reads it: its site, or the business as a whole.
 Map<String?, String> _issuerNames(WidgetRef ref, AppLocalizations l10n) => {
   null: l10n.accountingExportProfileWholeBusiness,
-  for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) // empty-ok: only names; an unread list names the whole business
-    s.id: s.name,
+  ...ref.watch(accountingSystemsScopeProvider).issuers,
 };
+
+const _fConsultant = 'consultant';
+const _fClient = 'client';
+const _fLength = 'length';
+const _fDebtor = 'debtor';
+const _fCreditor = 'creditor';
+const _fCost = 'cost';
 
 /// What the page does: the sheet of a profile, and the changes the cards make.
 abstract final class _Editor {
@@ -101,22 +108,22 @@ abstract final class _Editor {
     final names = _issuerNames(ref, l10n);
     final settings = profile?.settings ?? const DatevProfileSettings();
     final fields = FormControllers({
-      'consultant': settings.consultantNumber,
-      'client': settings.clientNumber,
-      'length': '${settings.accountLength}',
-      'debtor': '${settings.debtorBase}',
-      'creditor': '${settings.creditorBase}',
-      'cost': settings.costCentre,
+      _fConsultant: settings.consultantNumber,
+      _fClient: settings.clientNumber,
+      _fLength: '${settings.accountLength}',
+      _fDebtor: '${settings.debtorBase}',
+      _fCreditor: '${settings.creditorBase}',
+      _fCost: settings.costCentre,
     });
     var issuer = profile?.siteId;
     var links = settings.voucherLinks;
     DatevProfileSettings read() => DatevProfileSettings(
-      consultantNumber: fields.text('consultant').trim(),
-      clientNumber: fields.text('client').trim(),
-      accountLength: int.tryParse(fields.text('length').trim()) ?? 0,
-      debtorBase: int.tryParse(fields.text('debtor').trim()) ?? -1,
-      creditorBase: int.tryParse(fields.text('creditor').trim()) ?? -1,
-      costCentre: fields.text('cost').trim(),
+      consultantNumber: fields.text(_fConsultant).trim(),
+      clientNumber: fields.text(_fClient).trim(),
+      accountLength: int.tryParse(fields.text(_fLength).trim()) ?? 0,
+      debtorBase: int.tryParse(fields.text(_fDebtor).trim()) ?? -1,
+      creditorBase: int.tryParse(fields.text(_fCreditor).trim()) ?? -1,
+      costCentre: fields.text(_fCost).trim(),
       voucherLinks: links,
     );
     await showAppFormSheet(
@@ -144,18 +151,17 @@ abstract final class _Editor {
               },
             )
           else
-            Text('${l10n.accountingExportProfileIssuer}: ${names[profile.siteId] ?? l10n.accountingExportProfileWholeBusiness}'),
+            Text(l10n.labelWithValue(l10n.accountingExportProfileIssuer, names[profile.siteId] ?? l10n.accountingExportProfileWholeBusiness)),
           const FormGap(),
-          AppTextField(key: const ValueKey('export-profile-consultant'), controller: fields['consultant'], label: l10n.datevConsultantNumber, keyboardType: TextInputType.number),
-          AppTextField(key: const ValueKey('export-profile-client'), controller: fields['client'], label: l10n.datevClientNumber, keyboardType: TextInputType.number),
-          AppTextField(key: const ValueKey('export-profile-length'), controller: fields['length'], label: l10n.datevAccountLength, keyboardType: TextInputType.number),
-          AppTextField(key: const ValueKey('export-profile-debtor'), controller: fields['debtor'], label: l10n.datevDebtorBase, keyboardType: TextInputType.number),
-          AppTextField(key: const ValueKey('export-profile-creditor'), controller: fields['creditor'], label: l10n.datevCreditorBase, keyboardType: TextInputType.number),
-          AppTextField(key: const ValueKey('export-profile-cost'), controller: fields['cost'], label: l10n.datevCostCentre),
-          SwitchListTile(
+          AppTextField(key: const ValueKey('export-profile-consultant'), controller: fields[_fConsultant], label: l10n.datevConsultantNumber, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          AppTextField(key: const ValueKey('export-profile-client'), controller: fields[_fClient], label: l10n.datevClientNumber, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          AppTextField(key: const ValueKey('export-profile-length'), controller: fields[_fLength], label: l10n.datevAccountLength, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          AppTextField(key: const ValueKey('export-profile-debtor'), controller: fields[_fDebtor], label: l10n.datevDebtorBase, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          AppTextField(key: const ValueKey('export-profile-creditor'), controller: fields[_fCreditor], label: l10n.datevCreditorBase, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          AppTextField(key: const ValueKey('export-profile-cost'), controller: fields[_fCost], label: l10n.datevCostCentre),
+          AppSwitchRow(
             key: const ValueKey('export-profile-links'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.datevVoucherLinks),
+            title: l10n.datevVoucherLinks,
             value: links,
             onChanged: (v) {
               links = v;

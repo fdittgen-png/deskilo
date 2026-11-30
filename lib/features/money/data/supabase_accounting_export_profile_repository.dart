@@ -29,8 +29,6 @@ class SupabaseAccountingExportProfileRepository implements AccountingExportProfi
     String workspaceId, {
     String? id,
     String? siteId,
-    String target = 'datev',
-    String formatId = datevProfileFormat,
     required DatevProfileSettings settings,
     required String requestId,
   }) async {
@@ -39,7 +37,7 @@ class SupabaseAccountingExportProfileRepository implements AccountingExportProfi
       'p_request_id': requestId,
       'p_profile': <String, Object?>{
         'id': ?id,
-        if (id == null) ...{'site_id': siteId, 'target': target, 'format_id': formatId},
+        if (id == null) ...{'issuer_site_id': siteId, 'target': 'datev', 'format_id': datevProfileFormat},
         'settings': settings.toJson(),
       },
     });

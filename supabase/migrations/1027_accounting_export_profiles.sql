@@ -141,7 +141,7 @@ begin
   end if;
   v_settings := coalesce(p_profile -> 'settings', v_row.settings, '{}'::jsonb);
   if v_row.id is null then
-    v_site := nullif(p_profile ->> 'site_id', '')::uuid;
+    v_site := nullif(p_profile ->> 'issuer_site_id', '')::uuid;
     v_target := btrim(coalesce(p_profile ->> 'target', ''));
     v_format := btrim(coalesce(p_profile ->> 'format_id', ''));
     if v_target !~ '^[a-z][a-z0-9_]{0,59}$' or v_format = '' or char_length(v_format) > 60 then
@@ -165,7 +165,7 @@ begin
   else
     update public.accounting_export_profiles set settings = v_settings where id = v_row.id returning * into v_row;
   end if;
-  v_out := jsonb_build_object('id', v_row.id, 'site_id', v_row.issuer_site_id, 'target', v_row.target, 'format_id', v_row.format_id,
+  v_out := jsonb_build_object('id', v_row.id, 'issuer_site_id', v_row.issuer_site_id, 'target', v_row.target, 'format_id', v_row.format_id,
                               'settings', v_row.settings, 'retired', v_row.retired_at is not null);
   return public.request_finish(p_workspace_id, p_request_id, 'accounting_export_profile_save', v_digest, v_out);
 end;
@@ -227,10 +227,10 @@ declare
   e public.book_exports;
   v_closed boolean;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
+  if v_me is null then raise exception 'not an active member' using errcode = 'DKN01'; end if;
   -- The client logs every accounting export it makes; a space that keeps
   -- neither accounting periods nor accounting transfers logs nothing.
   if not (public.feature_effective(p_workspace_id, 'accountingPeriods')
@@ -238,9 +238,9 @@ begin
     return jsonb_build_object('logged', false);
   end if;
   if not public.has_permission(p_workspace_id, 'exportData') then
-    raise exception 'you may not export the books';
+    raise exception 'you may not export the books' using errcode = 'DKN01';
   end if;
-  if p_to < p_from then raise exception 'the period ends before it starts'; end if;
+  if p_to < p_from then raise exception 'the period ends before it starts' using errcode = 'DKG07', detail = 'period_order'; end if;
   -- a profile of the business, active or retired since
   if p_profile_id is not null and not exists (
        select 1 from public.accounting_export_profiles x where x.id = p_profile_id and x.workspace_id = p_workspace_id) then
@@ -248,7 +248,7 @@ begin
   end if;
   -- closed when every day of the export lies inside closed periods
   select not exists (
-      select 1 from generate_series(p_from, p_to, interval '1 day') d
+      select 1 from generate_series(p_from, p_to, make_interval(days => 1)) d
        where not public.book_period_closed(p_workspace_id, d::date)) into v_closed;
   insert into public.book_exports
     (workspace_id, format_id, period_from, period_to, sha256, byte_count, row_count, document_count,

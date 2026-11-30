@@ -67,7 +67,7 @@ class AccountingExportProfile {
     final r = JsonReader.of(json, context: 'accounting_export_profiles');
     return AccountingExportProfile(
       id: r.string('id'),
-      siteId: r.stringOrNull('site_id') ?? r.stringOrNull('issuer_site_id'),
+      siteId: r.stringOrNull('issuer_site_id'),
       target: r.string('target'),
       formatId: r.string('format_id'),
       settings: DatevProfileSettings.fromJson(r.objectOrEmpty('settings')),
@@ -101,13 +101,11 @@ abstract interface class AccountingExportProfileRepository {
   /// Every profile, active and retired.
   Future<List<AccountingExportProfile>> profiles(String workspaceId);
 
-  /// A new profile ([id] null: [siteId], [target], [formatId]) or the new settings of [id].
+  /// A new profile ([id] null: [siteId], the DATEV format) or the new settings of [id].
   Future<AccountingExportProfile> save(
     String workspaceId, {
     String? id,
     String? siteId,
-    String target = 'datev',
-    String formatId = datevProfileFormat,
     required DatevProfileSettings settings,
     required String requestId,
   });

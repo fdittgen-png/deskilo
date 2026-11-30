@@ -305,6 +305,7 @@ void main() {
       'counterStockOnKeys': true,
       'tillCategories': true,
       'stockCountReasons': true,
+      'accountingExportProfiles': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

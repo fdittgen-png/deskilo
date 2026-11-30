@@ -8644,9 +8644,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get datevProfileLabel => 'Profil';
-
-  @override
   String get datevProfileNone => 'Saisir les numéros';
 
   @override

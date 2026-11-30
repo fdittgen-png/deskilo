@@ -8628,9 +8628,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get datevProfileLabel => 'Profil';
-
-  @override
   String get datevProfileNone => 'Nummern eintippen';
 
   @override

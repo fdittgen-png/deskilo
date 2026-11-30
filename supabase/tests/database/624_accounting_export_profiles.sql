@@ -60,13 +60,13 @@ insert into public.sites (id, workspace_id, name) values
   (pg_temp.u(301), pg_temp.u(101), 'Berlin'), (pg_temp.u(302), pg_temp.u(101), 'Hamburg'), (pg_temp.u(303), pg_temp.u(102), 'Munich');
 
 -- ── the owner keeps the profiles ──
-select set_config('p.a', pg_temp.save(1, 101, format('{"site_id": "%s", "target": "datev", "format_id": "datev", "settings": {"consultant_number": "1234567", "client_number": "12345", "account_length": 4, "debtor_base": 10000, "creditor_base": 70000, "cost_centre": "BER", "voucher_links": true}}', pg_temp.u(301))::jsonb), false);
+select set_config('p.a', pg_temp.save(1, 101, format('{"issuer_site_id": "%s", "target": "datev", "format_id": "datev", "settings": {"consultant_number": "1234567", "client_number": "12345", "account_length": 4, "debtor_base": 10000, "creditor_base": 70000, "cost_centre": "BER", "voucher_links": true}}', pg_temp.u(301))::jsonb), false);
 select ok(current_setting('p.a') like '{%', 'the owner keeps a DATEV profile for an issuer: ' || current_setting('p.a'));
 select is(current_setting('p.a')::jsonb #>> '{settings,consultant_number}', '1234567', 'with the numbers it was given');
 select is(pg_temp.save(2, 101, '{"target": "datev", "format_id": "datev", "settings": {}}'), 'ERR DKN01', 'a plain member cannot');
 select is(pg_temp.save(1, 103, '{"target": "datev", "format_id": "datev", "settings": {}}'), 'ERR DKN01', 'nor can anyone while the feature is off');
-select is(pg_temp.save(1, 101, format('{"site_id": "%s", "target": "datev", "format_id": "datev", "settings": {}}', pg_temp.u(301))::jsonb), 'ERR DKX05 profile_taken', 'one active profile per issuer, target and format');
-select is(pg_temp.save(1, 101, format('{"site_id": "%s", "target": "datev", "format_id": "datev", "settings": {}}', pg_temp.u(303))::jsonb), 'ERR DKX05 site_unknown', 'an issuer site that is not the business''s is refused');
+select is(pg_temp.save(1, 101, format('{"issuer_site_id": "%s", "target": "datev", "format_id": "datev", "settings": {}}', pg_temp.u(301))::jsonb), 'ERR DKX05 profile_taken', 'one active profile per issuer, target and format');
+select is(pg_temp.save(1, 101, format('{"issuer_site_id": "%s", "target": "datev", "format_id": "datev", "settings": {}}', pg_temp.u(303))::jsonb), 'ERR DKX05 site_unknown', 'an issuer site that is not the business''s is refused');
 select is(pg_temp.save(1, 101, '{"target": "datev", "format_id": "datev", "settings": {"consultant_number": "12345678"}}'), 'ERR DKX05 consultant_number', 'a consultant number is 1 to 7 digits');
 select is(pg_temp.save(1, 101, '{"target": "datev", "format_id": "datev", "settings": {"client_number": "abc"}}'), 'ERR DKX05 client_number', 'a client number is digits');
 select is(pg_temp.save(1, 101, '{"target": "datev", "format_id": "datev", "settings": {"account_length": 9}}'), 'ERR DKX05 account_length', 'an account length is 4 to 8');
@@ -74,7 +74,7 @@ select is(pg_temp.save(1, 101, '{"target": "datev", "format_id": "datev", "setti
 select is(pg_temp.save(1, 101, '{"target": "sage", "format_id": "sage50", "settings": {"x": 1}}'), 'ERR DKX05 settings_unknown', 'a format that keeps no settings keeps none');
 
 -- ── two issuers keep their own ──
-select set_config('p.b', pg_temp.save(1, 101, format('{"site_id": "%s", "target": "datev", "format_id": "datev", "settings": {"consultant_number": "7654321", "client_number": "54321", "account_length": 5}}', pg_temp.u(302))::jsonb), false);
+select set_config('p.b', pg_temp.save(1, 101, format('{"issuer_site_id": "%s", "target": "datev", "format_id": "datev", "settings": {"consultant_number": "7654321", "client_number": "54321", "account_length": 5}}', pg_temp.u(302))::jsonb), false);
 select is((select string_agg(issuer_site_id::text || ':' || (settings ->> 'consultant_number'), ',' order by settings ->> 'consultant_number') from public.accounting_export_profiles where workspace_id = pg_temp.u(101)),
   pg_temp.u(301)::text || ':1234567,' || pg_temp.u(302)::text || ':7654321', 'two issuers keep their own numbers');
 

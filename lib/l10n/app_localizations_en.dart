@@ -8559,9 +8559,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get datevProfileLabel => 'Profile';
-
-  @override
   String get datevProfileNone => 'Type the numbers';
 
   @override

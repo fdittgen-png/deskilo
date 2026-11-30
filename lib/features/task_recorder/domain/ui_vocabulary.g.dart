@@ -9295,7 +9295,6 @@ const Set<String> uiLabelKeys = {
   'datevKeepProfile',
   'datevKeepProfileHint',
   'datevProblemFiscalYearStarts',
-  'datevProfileLabel',
   'datevProfileNone',
   'datevProfileNotKept',
   'datevVoucherLinks',

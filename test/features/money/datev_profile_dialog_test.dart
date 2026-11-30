@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4532 — the DATEV dialog starts from the profile the issuer keeps: the numbers are filled in, so a second export needs none typed
 // again; the export names the profile it took; and what is typed can be kept for the profile.
+import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/presentation/widgets/export_accounts_dialogs.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,7 +31,7 @@ Future<DatevExportSettings?> _open(WidgetTester tester, {required List<DatevProf
         onPressed: () async => result = await showDatevAccountsDialog(
           context,
           costCentre: 'Atelier',
-          initial: const DatevAccounts(reference: TaxReferenceSet([]), chartCountry: 'DE'),
+          initial: DatevAccounts(reference: ActiveTaxReference.current, chartCountry: 'DE'),
           profiles: profiles,
           mayKeep: mayKeep,
         ),
@@ -57,7 +57,7 @@ void main() {
           onPressed: () async => answer = await showDatevAccountsDialog(
             context,
             costCentre: 'Atelier',
-            initial: const DatevAccounts(reference: TaxReferenceSet([]), chartCountry: 'DE'),
+            initial: DatevAccounts(reference: ActiveTaxReference.current, chartCountry: 'DE'),
             profiles: const [_berlin],
             mayKeep: true,
           ),
