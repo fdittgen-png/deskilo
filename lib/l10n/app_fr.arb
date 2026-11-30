@@ -18254,6 +18254,14 @@
   "@reportDocStockExpiry": {
     "description": "#4431 the expiry report"
   },
+  "reportDocTillDayReport": "Rapport de journée de caisse",
+  "@reportDocTillDayReport": {
+    "description": "#4481 the till day report as a report kind"
+  },
+  "reportDocTillReceipt": "Ticket de caisse",
+  "@reportDocTillReceipt": {
+    "description": "#4481 the till receipt as a report kind"
+  },
   "reportDocTrialBalance": "Balance générale et auxiliaire",
   "reportDocUsage": "Rapport de consommation",
   "@reportDocUsage": {
@@ -18483,6 +18491,42 @@
   "reportFieldMeaningPurchaseOrder": "La référence du bon de commande de l'acheteur",
   "@reportFieldMeaningPurchaseOrder": {
     "description": "#966 report guide: meaning of purchase_order"
+  },
+  "reportFieldMeaningReceiptChange": "La monnaie rendue ; vide quand il n'y en a pas",
+  "@reportFieldMeaningReceiptChange": {
+    "description": "#4481 report guide: meaning of receipt_change"
+  },
+  "reportFieldMeaningReceiptChangeLabel": "Les mots avant la monnaie rendue",
+  "@reportFieldMeaningReceiptChangeLabel": {
+    "description": "#4481 report guide: meaning of receipt_change_label"
+  },
+  "reportFieldMeaningReceiptCopy": "La mention d'une réimpression avec son numéro ; vide sur l'original",
+  "@reportFieldMeaningReceiptCopy": {
+    "description": "#4481 report guide: meaning of receipt_copy"
+  },
+  "reportFieldMeaningReceiptFooter": "Les mots au bas d'un ticket de caisse",
+  "@reportFieldMeaningReceiptFooter": {
+    "description": "#4481 report guide: meaning of receipt_footer"
+  },
+  "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
+  "@reportFieldMeaningReceiptTax": {
+    "description": "#4481 report guide: meaning of receipt_tax"
+  },
+  "reportFieldMeaningReceiptTaxLabel": "Les mots avant la taxe sur un document de caisse",
+  "@reportFieldMeaningReceiptTaxLabel": {
+    "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTenders": "Comment il a été payé : chaque moyen avec son montant",
+  "@reportFieldMeaningReceiptTenders": {
+    "description": "#4481 report guide: meaning of receipt_tenders"
+  },
+  "reportFieldMeaningReceiptTitle": "Le titre du ticket ou du rapport de journée, avec son numéro",
+  "@reportFieldMeaningReceiptTitle": {
+    "description": "#4481 report guide: meaning of receipt_title"
+  },
+  "reportFieldMeaningReceiptTotalLabel": "Les mots avant le total sur un document de caisse",
+  "@reportFieldMeaningReceiptTotalLabel": {
+    "description": "#4481 report guide: meaning of receipt_total_label"
   },
   "reportFieldMeaningRecoveryIndemnity": "La mention de l'indemnité de recouvrement",
   "@reportFieldMeaningRecoveryIndemnity": {

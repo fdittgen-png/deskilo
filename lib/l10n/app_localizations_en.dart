@@ -31390,6 +31390,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDocStockExpiry => 'Expiry report';
 
   @override
+  String get reportDocTillDayReport => 'Till day report';
+
+  @override
+  String get reportDocTillReceipt => 'Till receipt';
+
+  @override
   String get reportDocTrialBalance => 'Trial balance';
 
   @override
@@ -31612,6 +31618,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'The buyer\'s purchase-order reference';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'The change given back; empty when there was none';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'The words before the change given back';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'The mark of a reprint with its number; empty on the original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'The words at the foot of a till receipt';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'The tax included in a till document\'s total';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'The words before the tax on a till document';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'How it was paid: each tender with its amount';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'The receipt\'s or day report\'s title with its number';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'The words before the total on a till document';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

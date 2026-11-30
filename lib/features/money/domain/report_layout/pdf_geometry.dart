@@ -24,6 +24,12 @@ const double _a4HeightPt = 841.88976;
 double _heightPt(Paper paper) =>
     paper == Paper.a4 ? _a4HeightPt : paper.heightMm * _mmPt;
 
+/// #4481 -- the height of each page of [bytes], in points, from its MediaBox: a roll's page is as long as its content.
+List<double> _pageHeightsPt(Uint8List bytes) => [
+  for (final m in RegExp(r'/MediaBox\s*\[\s*[-\d.]+\s+[-\d.]+\s+[-\d.]+\s+([-\d.]+)\s*\]').allMatches(String.fromCharCodes(bytes)))
+    double.parse(m.group(1)!),
+];
+
 /// One piece of ink, positioned from the TOP-LEFT of the sheet in mm —
 /// the way a spec is written and a ruler is used, not the way PDF
 /// stores it.
@@ -67,10 +73,12 @@ List<String> pageStreams(Uint8List bytes) {
 /// Text is glyph-encoded by the embedded font, so the CONTENT cannot be
 /// read back — only the position, which is the thing under test.
 List<InkAt> textPositions(Uint8List bytes, {Paper paper = Paper.a4}) {
-  final heightPt = _heightPt(paper);
+  final rollHeights = paper.roll ? _pageHeightsPt(bytes) : const <double>[];
   final found = <InkAt>[];
   final streams = pageStreams(bytes);
   for (var page = 0; page < streams.length; page++) {
+    // a roll is measured from the top of its own page, as long as its content
+    final heightPt = page < rollHeights.length ? rollHeights[page] : _heightPt(paper);
     final stack = <List<double>>[];
     var tx = 0.0, ty = 0.0;
     final token = RegExp(

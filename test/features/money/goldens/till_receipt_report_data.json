@@ -1,0 +1,39 @@
+{
+  "workspace": "Épicerie du Marché",
+  "receipt_title": "Receipt R-00001",
+  "issued": "2026-11-22 09:41",
+  "lines": [
+    {
+      "label": "Oat milk",
+      "amount": "4,20 €",
+      "detail": "2 l",
+      "negative": false
+    },
+    {
+      "label": "Coffee beans, a very long name that has to wrap",
+      "amount": "8,40 €",
+      "detail": "0,35 kg",
+      "negative": false
+    },
+    {
+      "label": "Käse ñandú à ß",
+      "amount": "12,00 €",
+      "detail": "",
+      "negative": false
+    }
+  ],
+  "receipt_tax_label": "of which tax",
+  "receipt_tax": "4,10 €",
+  "receipt_total_label": "Total",
+  "total": "24,60 €",
+  "receipt_tenders": [
+    {
+      "label": "Cash",
+      "amount": "30,00 €"
+    }
+  ],
+  "receipt_change_label": "Change",
+  "receipt_change": "5,40 €",
+  "receipt_copy": "COPY 1",
+  "receipt_footer": "Thank you"
+}
