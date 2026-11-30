@@ -138,6 +138,7 @@
   "user.money.customers.access": "Accesso con account per un cliente fatturato",
   "user.money.invoices.standalone": "Una fattura cliente senza mese",
   "user.money.invoices.goods": "Beni su una fattura",
+  "user.money.invoices.credit-note": "Note di credito",
   "user.money.quotes": "Preventivi",
   "user.money.lines.service": "Scegliere una riga tra i propri servizi",
   "user.money.engagements": "Servizi in corso",

@@ -125,6 +125,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_assistant_journeys.dart';
 import '../../helpers/demo_cash_reasons_journey.dart';
+import '../../helpers/demo_credit_note_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_outbox_journeys.dart';
@@ -2009,6 +2010,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'request never issues twice, and its customer declares it paid in one '
     'declaration apart from the monthly ones',
     (_) => standaloneInvoiceJourney(),
+  ),
+  // #4558 — a credit note of a goods invoice: one of three mugs credited and back in the store.
+  WorkspaceFeature.invoiceCreditNotes: _action(
+    _owner,
+    'Ada sells three mugs on an invoice and credits one: the credit note cites the invoice and the line, the mug is back '
+    'in the main store, the same request answers the same credit note, more than is left is refused, and the credited '
+    'invoice can no longer be marked erroneous',
+    (_) => creditNoteJourney(),
   ),
   // #4184 — a sale at the counter: rung up, priced by the server, paid in cash and numbered.
   WorkspaceFeature.counterReceipts: _action(

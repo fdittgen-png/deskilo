@@ -263,6 +263,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         issuerName: 'Flo',
         signature: 'f' * 64,
         keepsOriginal: true,
+        source: 'standalone',
       ),
     );
     _m.nextInvoiceNumber =
@@ -273,6 +274,121 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     _drafts[draftId] = (draft: d.draft, revision: d.revision, invoiceId: id);
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(invoiceId: id, number: number, replayed: false);
+  }
+
+  @override
+  Future<StandaloneIssued> issueCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required String requestId,
+    required List<({String lineId, String quantity})> lines,
+  }) async {
+    final key = '$workspaceId|$requestId';
+    if (_m.invoiceReceipts[key] case final known?) {
+      final number = _m.invoices.firstWhere((i) => i.id == known).number;
+      return StandaloneIssued(invoiceId: known, number: number, replayed: true);
+    }
+    final invoice = _m.invoices.where((i) => i.id == invoiceId && i.workspaceId == workspaceId).firstOrNull;
+    if (invoice == null || invoice.source != 'standalone' || invoice.totalCents <= 0 || invoice.creditOfInvoiceId != null) {
+      throw _refused('not_creditable');
+    }
+    if (invoice.isVoided) {
+      throw const PostgrestException(message: 'invoice already voided', code: DkCode.dki03, details: '{"reason": "voided"}');
+    }
+    final left = {for (final c in creditableLines(invoice, _m.invoices)) c.lineId: c};
+    final credited = <InvoiceLine>[];
+    final missing = <String>[];
+    for (final (i, l) in lines.indexed) {
+      final line = left[l.lineId];
+      final problem = line == null ? 'unknown' : _creditProblem(line, l.quantity);
+      if (problem != null) {
+        missing.add('line_${i + 1}_$problem');
+      } else {
+        credited.add(_creditLine(line!, ExactQuantity.parse(l.quantity), requestId));
+      }
+    }
+    if (lines.isEmpty) missing.add('lines');
+    if (missing.isNotEmpty) throw _refused(missing.join(','));
+    final series = demoSeriesOf(_m, 'credit_note');
+    final counter = series.nextValue;
+    final id = 'inv-${_m.nextInvoiceNumber++}';
+    final total = credited.fold<int>(0, (s, l) => s + l.amountCents);
+    _m.invoices.insert(0, invoice.copyWith(
+      id: id,
+      number: series.format(counter, _m.clock()),
+      issuedAt: _m.clock(),
+      lines: credited,
+      lineTracks: const {},
+      totalCents: total,
+      vatTotals: const [],
+      creditOfInvoiceId: invoiceId,
+      settledByInvoiceId: null,
+    ));
+    _m.numberSequences['credit_note'] = series.copyWith(nextValue: counter + 1);
+    await _returnGoods(id, invoiceId, credited);
+    _m.invoiceReceipts[key] = id;
+    return StandaloneIssued(invoiceId: id, number: _m.invoices.first.number, replayed: false);
+  }
+
+  /// What a requested quantity lacks for [line]: `quantity` (not a positive decimal), `quantity_over`, or null.
+  String? _creditProblem(CreditableLine line, String quantity) => switch (creditQuantityProblem(line, quantity)) {
+    CreditQuantityProblem.overLeft => 'quantity_over',
+    null when quantity.trim().isNotEmpty => null,
+    _ => 'quantity',
+  };
+
+  /// The credit line: the invoice line at [quantity], negated; the last of a line takes exactly what is left of it.
+  InvoiceLine _creditLine(CreditableLine line, ExactQuantity quantity, String requestId) {
+    final c = line.line.commercial! as CommercialLineV1;
+    final whole = ExactQuantity.parse(c.quantity.text);
+    final gross = quantity == line.left
+        ? c.amounts.grossMinor - _creditedGross(line, whole)
+        : (c.amounts.grossMinor * quantity.micro.toInt() / whole.micro.toInt()).round();
+    final net = (gross * c.amounts.netMinor / (c.amounts.grossMinor == 0 ? 1 : c.amounts.grossMinor)).round();
+    return line.line.copyWith(
+      amountCents: -gross,
+      commercial: CommercialLineV1(
+        lineId: 'demo-credit-$requestId-${c.lineId}',
+        creditsLineId: c.lineId,
+        quantity: parseCommercialDecimal(quantity.text).value!,
+        unit: c.unit,
+        unitPrice: c.unitPrice,
+        supply: c.supply,
+        amounts: CommercialAmounts(currency: c.amounts.currency, netMinor: -net, taxMinor: net - gross, grossMinor: -gross, rule: c.amounts.rule),
+        itemId: c.itemId,
+      ),
+    );
+  }
+
+  /// The gross the live credit notes already took from [line] (positive), at the line's quantity [whole] less what is left.
+  int _creditedGross(CreditableLine line, ExactQuantity whole) {
+    final c = line.line.commercial! as CommercialLineV1;
+    var taken = 0;
+    for (final credit in _m.invoices.where((i) => i.creditOfInvoiceId != null && !i.isVoided)) {
+      for (final l in credit.lines) {
+        if (l.commercial case final CommercialLineV1 cl when cl.creditsLineId == c.lineId) taken -= l.amountCents;
+      }
+    }
+    return taken;
+  }
+
+  /// #4558 -- the goods the credited lines sold come back to the main store, linked to the credit note.
+  Future<void> _returnGoods(String creditId, String invoiceId, List<InvoiceLine> credited) async {
+    final sold = {
+      for (final d in _drafts.values)
+        if (d.invoiceId == invoiceId)
+          for (final l in d.draft.lines)
+            if (l.supply == 'goods' && l.itemId != null && l.lineId != null) l.lineId!: l,
+    };
+    final back = <({String itemId, ExactQuantity quantity})>[];
+    for (final line in credited) {
+      final c = line.commercial! as CommercialLineV1;
+      final l = sold[c.creditsLineId];
+      if (l == null) continue;
+      final q = ExactQuantity.parse(c.quantity.text);
+      back.add((itemId: l.itemId!, quantity: goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q));
+    }
+    if (back.isNotEmpty) await goods?.returnOnCredit(creditId, back);
   }
 
   /// The goods lines of [lines]: their number on the invoice, the item and the exact quantity.
@@ -299,4 +415,7 @@ abstract interface class DemoInvoiceGoods {
   /// (by the line's number on the invoice): the lots it was taken from, as received. A line that took nothing traced has
   /// none.
   Future<Map<int, List<LineTrack>>> sellOnInvoice(String invoiceId, List<({int n, String itemId, ExactQuantity quantity})> lines);
+
+  /// #4558 -- the goods a credit note gives back return from the customer to the main store, linked to [creditId].
+  Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines);
 }

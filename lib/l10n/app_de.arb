@@ -10124,6 +10124,93 @@
     }
   },
   "invoiceCreate": "Neue Rechnung",
+  "invoiceCreditNoteAction": "Gutschrift ausstellen",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAll": "Alles Verbleibende gutschreiben",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "Höchstens {left} kann noch gutgeschrieben werden.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteIssued": "Gutschrift {number} ausgestellt.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note issued; number is its reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "Die Gutschrift ist ausgestellt.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line}: bis {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteNothing": "Geben Sie für mindestens eine Position eine Menge an.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Geben Sie eine Menge über null an, zum Beispiel 2 oder 1,5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Gutschriften sind für dieses Unternehmen ausgeschaltet.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "Diese Rechnung kann nicht mehr gutgeschrieben werden.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Ein Teil einer Position wurde inzwischen gutgeschrieben. Schließen und öffnen Sie dies erneut, um den Rest zu sehen.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "Diese Rechnung wurde inzwischen als fehlerhaft markiert und kann nicht mehr gutgeschrieben werden.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Gutschrift ausstellen",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Gutschrift zu {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteUnknown": "Die Antwort ist nicht angekommen, daher ist unbekannt, ob die Gutschrift ausgestellt wurde. Suchen Sie sie zuerst. Dieselben Positionen erneut zu senden, schreibt nie doppelt gut.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
   "invoiceDetailedToggle": "Detaillierten Anhang aufnehmen (Check-ins, Services, Zahlungen)",
   "invoiceDownload": "PDF herunterladen",
   "invoiceEInvoiceAction": "E-Rechnung (XML)",
@@ -11339,6 +11426,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidCredited": "Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoided": "Rechnung als fehlerhaft markiert.",
   "invoiceVoidedChip": "Fehlerhaft",

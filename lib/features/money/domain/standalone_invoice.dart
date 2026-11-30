@@ -314,4 +314,13 @@ abstract interface class StandaloneInvoiceCommands {
     required int revision,
     required String requestId,
   });
+
+  /// #4558 -- issues a credit note of the issued invoice [invoiceId] for [lines] (each a line of it and the quantity
+  /// credited) under [requestId]; the same id never acts twice. Answers the credit note.
+  Future<StandaloneIssued> issueCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required String requestId,
+    required List<({String lineId, String quantity})> lines,
+  });
 }

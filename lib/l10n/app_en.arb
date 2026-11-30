@@ -23162,6 +23162,93 @@
   "@invoiceCreate": {
     "description": "FAB + sheet title issuing an invoice"
   },
+  "invoiceCreditNoteAction": "Issue a credit note",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAll": "Credit everything left",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "At most {left} can still be credited.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteIssued": "Credit note {number} issued.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note issued; number is its reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "The credit note is issued.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line}: up to {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteNothing": "Enter a quantity on at least one line.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Enter a quantity above zero, such as 2 or 1.5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Credit notes are turned off for this business.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Part of a line was credited meanwhile. Close this and open it again to see what is left.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "This invoice was marked erroneous meanwhile, so it can no longer be credited.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Issue the credit note",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Credit note for {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteUnknown": "The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
   "invoiceDetailedToggle": "Include the detailed annex (check-ins, services, payments)",
   "@invoiceDetailedToggle": {
     "description": "Issue form switch (0064): snapshot the annex into the invoice"
@@ -25249,6 +25336,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidCredited": "This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoided": "Invoice marked as erroneous.",
   "@invoiceVoided": {
