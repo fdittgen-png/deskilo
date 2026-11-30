@@ -4233,7 +4233,7 @@ routine public.my_database_capabilities() -> jsonb | function | definer | stable
 routine public.my_directory_person() -> uuid | function | definer | stable | exec:authenticated,service_role | body:48d6f565f410
 routine public.my_favorites(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:deb7553efe4e
 routine public.my_finance_overview() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9c807012ab89
-routine public.my_finance_overview_v2() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6aa7111fef64
+routine public.my_finance_overview_v2() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bcb1d83ebd38
 routine public.my_finance_subjects() -> SETOF uuid | function | definer | stable | exec:service_role | body:0b89785b26e9
 routine public.my_financial_activity(p_kind text, p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:84d21820a6ea
 routine public.my_financial_activity_v2(p_kind text, p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:334f396e0f67

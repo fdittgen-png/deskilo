@@ -6,10 +6,8 @@
 // below me in the feature graph.
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../core/backend/connected_installation_providers.dart';
-import '../core/backend/connected_installations.dart' show ConnectedInstallations;
 import '../core/backend/connected_pool_host_resolver.dart';
 import '../core/backend/connection_outcome.dart' show ConnectionFailure;
 import '../core/backend/context_client_providers.dart';
@@ -61,12 +59,13 @@ final Override financeHomeFromMe = financeHomeInstallationProvider.overrideWith(
 final Override financeWorkspaceEntryFromApp = financeWorkspaceEntryProvider
     .overrideWith((ref) {
       final principal = ref.watch(sessionStateProvider).value;
-      final root = ref.watch(personalClientProvider);
-      final identity = ref.watch(installationIdReaderProvider);
-      final pool = ref.watch(connectedInstallationsProvider);
+      ref
+        ..watch(personalClientProvider)
+        ..watch(installationIdReaderProvider)
+        ..watch(connectedInstallationsProvider);
       return (target) async {
         if (!ref.mounted || principal == null || ref.read(sessionStateProvider).value != principal) return null;
-        final host = await _financeHost(ref, target, root: root, identity: identity, pool: pool);
+        final host = await _financeHost(ref, target);
         if (host == null) return null;
         var retained = false;
         try {
@@ -127,11 +126,13 @@ final Override financeWorkspaceEntryFromApp = financeWorkspaceEntryProvider
 /// #4218 — the verified host of [target]'s business, or null when it cannot
 /// be reached or verified: never an error thrown past the page; the callers
 /// say so in words and offer to try again.
-Future<ResolvedWorkspaceHost?> _financeHost(Ref ref, WorkspaceTarget target, {
-  required SupabaseClient root,
-  required InstallationIdReader identity,
-  required ConnectedInstallations pool,
-}) async {
+///
+/// It reads the personal client, the installation reader and the connected
+/// pool the calling entry watches, so the entry rebuilds when they change.
+Future<ResolvedWorkspaceHost?> _financeHost(Ref ref, WorkspaceTarget target) async {
+  final root = ref.read(personalClientProvider);
+  final identity = ref.read(installationIdReaderProvider);
+  final pool = ref.read(connectedInstallationsProvider);
   try {
     final home = await identity(root);
     return await resolveFinanceHost(
@@ -159,12 +160,13 @@ Future<ResolvedWorkspaceHost?> _financeHost(Ref ref, WorkspaceTarget target, {
 final Override financeBilledEntryFromApp = financeBilledEntryProvider
     .overrideWith((ref) {
       final principal = ref.watch(sessionStateProvider).value;
-      final root = ref.watch(personalClientProvider);
-      final identity = ref.watch(installationIdReaderProvider);
-      final pool = ref.watch(connectedInstallationsProvider);
+      ref
+        ..watch(personalClientProvider)
+        ..watch(installationIdReaderProvider)
+        ..watch(connectedInstallationsProvider);
       return (target, {required subjectId, required businessName, required currency}) async {
         if (!ref.mounted || principal == null || ref.read(sessionStateProvider).value != principal) return null;
-        final host = await _financeHost(ref, target, root: root, identity: identity, pool: pool);
+        final host = await _financeHost(ref, target);
         if (host == null) return null;
         bool current() => ref.mounted &&
             ref.read(sessionStateProvider).value == principal &&

@@ -28,6 +28,7 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.billing_grant_live(uuid, uuid) from public, anon, authenticated;
 
+-- restates 0901
 CREATE OR REPLACE FUNCTION public.open_standalone_payment_intent_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_provider text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[])
  RETURNS TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean)
  LANGUAGE plpgsql
@@ -114,6 +115,7 @@ $fn$;
 revoke execute on function public.open_standalone_payment_intent_v1(uuid, uuid, text, integer, text, uuid, uuid[]) from public, anon;
 grant execute on function public.open_standalone_payment_intent_v1(uuid, uuid, text, integer, text, uuid, uuid[]) to authenticated;
 
+-- restates 0901
 CREATE OR REPLACE FUNCTION public.record_standalone_payment_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_amount_cents integer, p_note text, p_method text, p_paid_on date, p_invoice_ids uuid[], p_request_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -223,6 +225,7 @@ $fn$;
 revoke execute on function public.record_standalone_payment_v1(uuid, uuid, integer, text, text, date, uuid[], uuid) from public, anon;
 grant execute on function public.record_standalone_payment_v1(uuid, uuid, integer, text, text, date, uuid[], uuid) to authenticated;
 
+-- restates 0810
 CREATE OR REPLACE FUNCTION public.resume_payment_claim(p_workspace uuid, p_intent uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -256,6 +259,7 @@ $fn$;
 revoke execute on function public.resume_payment_claim(uuid, uuid) from public, anon;
 grant execute on function public.resume_payment_claim(uuid, uuid) to authenticated;
 
+-- restates 0911
 CREATE OR REPLACE FUNCTION public.my_finance_overview_v2()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -267,7 +271,7 @@ declare
   v_cut boolean;
 begin
   perform public.mcp_require_native();
-  if auth.uid() is null then raise exception 'not authenticated' using errcode = '42501'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   with claimed as (
     -- #3556 — the open claims of each of the person's businesses, read once.
     select o.invoice_id
