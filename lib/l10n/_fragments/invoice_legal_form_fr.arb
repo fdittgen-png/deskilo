@@ -1,0 +1,9 @@
+{
+  "invoiceLegalFormPick": "Forme juridique",
+  "invoiceLegalFormOther": "Autre : garder mon texte",
+  "invoiceLegalFormCapital": "Capital social ({currency})",
+  "invoiceLegalFormCapitalPhrase": "{form} au capital de {amount}",
+  "invoiceLegalFormPrinted": "Imprimé sur les factures : {mention}",
+  "invoiceLegalFormSuggest": "Ce texte se lit comme {form}. Utiliser l'entrée de la liste ?",
+  "invoiceLegalFormSuggestUse": "L'utiliser"
+}

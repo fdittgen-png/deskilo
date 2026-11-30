@@ -3,8 +3,6 @@
 // #3649 -- how an address in Canada is written below its street: the municipality, the province code and the postal code on one line, in capitals (Canada Post).
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
-import 'ca_regions.dart';
-
 /// Bumped in the same commit as any change of how this layout writes an address.
 const caPostalLayoutImplementationVersion = '2';
 
@@ -32,7 +30,6 @@ class CaPostalLayout extends PostalLayoutContribution {
       kind: RegionKind.province,
       requiredInForm: true,
       requiredOnInvoice: RegionOnInvoice.seller,
-      names: caRegions,
     ),
   );
 }

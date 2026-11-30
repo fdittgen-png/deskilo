@@ -422,6 +422,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               helper: _helper(l10n, 'countryCode'),
               error: _step.value.countryError,
               enabled: !_step.value.busy,
+              list: CountryList.postal, // #4536: a supplier anywhere
             ),
             ValueListenableBuilder(
               valueListenable: _fields['countryCode'],

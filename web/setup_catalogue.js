@@ -1486,6 +1486,353 @@ window.SETUP_REGISTRY={
  "paymentSlipCountries": [
   "CH"
  ],
+ "legalForms": {
+  "DE": [
+   [
+    "ek",
+    "e.K.",
+    "Eingetragener Kaufmann",
+    false,
+    false
+   ],
+   [
+    "gmbh",
+    "GmbH",
+    "Gesellschaft mit beschränkter Haftung",
+    true,
+    false
+   ],
+   [
+    "ug",
+    "UG (haftungsbeschränkt)",
+    "Unternehmergesellschaft (haftungsbeschränkt)",
+    true,
+    false
+   ],
+   [
+    "ag",
+    "AG",
+    "Aktiengesellschaft",
+    false,
+    false
+   ],
+   [
+    "gbr",
+    "GbR",
+    "Gesellschaft bürgerlichen Rechts",
+    false,
+    false
+   ],
+   [
+    "ohg",
+    "OHG",
+    "Offene Handelsgesellschaft",
+    false,
+    false
+   ],
+   [
+    "kg",
+    "KG",
+    "Kommanditgesellschaft",
+    false,
+    false
+   ],
+   [
+    "ev",
+    "e.V.",
+    "Eingetragener Verein",
+    false,
+    true
+   ]
+  ],
+  "ES": [
+   [
+    "autonomo",
+    "Autónomo",
+    "Empresario individual (trabajador autónomo)",
+    false,
+    false
+   ],
+   [
+    "sl",
+    "S.L.",
+    "Sociedad de responsabilidad limitada",
+    true,
+    false
+   ],
+   [
+    "sa",
+    "S.A.",
+    "Sociedad anónima",
+    true,
+    false
+   ],
+   [
+    "association",
+    "Asociación",
+    "Asociación sin ánimo de lucro",
+    false,
+    true
+   ]
+  ],
+  "FR": [
+   [
+    "ei",
+    "EI",
+    "Entreprise individuelle",
+    false,
+    false
+   ],
+   [
+    "eurl",
+    "EURL",
+    "Entreprise unipersonnelle à responsabilité limitée",
+    true,
+    false
+   ],
+   [
+    "sarl",
+    "SARL",
+    "Société à responsabilité limitée",
+    true,
+    false
+   ],
+   [
+    "sas",
+    "SAS",
+    "Société par actions simplifiée",
+    true,
+    false
+   ],
+   [
+    "sasu",
+    "SASU",
+    "Société par actions simplifiée unipersonnelle",
+    true,
+    false
+   ],
+   [
+    "sa",
+    "SA",
+    "Société anonyme",
+    true,
+    false
+   ],
+   [
+    "snc",
+    "SNC",
+    "Société en nom collectif",
+    true,
+    false
+   ],
+   [
+    "sci",
+    "SCI",
+    "Société civile immobilière",
+    true,
+    false
+   ],
+   [
+    "association",
+    "Association loi 1901",
+    "Association déclarée (loi du 1er juillet 1901)",
+    false,
+    true
+   ]
+  ],
+  "IT": [
+   [
+    "ditta",
+    "Ditta individuale",
+    "Impresa individuale",
+    false,
+    false
+   ],
+   [
+    "srl",
+    "S.r.l.",
+    "Società a responsabilità limitata",
+    true,
+    false
+   ],
+   [
+    "srls",
+    "S.r.l.s.",
+    "Società a responsabilità limitata semplificata",
+    true,
+    false
+   ],
+   [
+    "spa",
+    "S.p.A.",
+    "Società per azioni",
+    true,
+    false
+   ],
+   [
+    "snc",
+    "S.n.c.",
+    "Società in nome collettivo",
+    false,
+    false
+   ],
+   [
+    "sas",
+    "S.a.s.",
+    "Società in accomandita semplice",
+    false,
+    false
+   ],
+   [
+    "association",
+    "Associazione",
+    "Associazione senza scopo di lucro",
+    false,
+    true
+   ]
+  ],
+  "CH": [
+   [
+    "sole",
+    "Einzelunternehmen",
+    "Einzelunternehmen",
+    false,
+    false
+   ],
+   [
+    "gmbh",
+    "GmbH",
+    "Gesellschaft mit beschränkter Haftung",
+    true,
+    false
+   ],
+   [
+    "ag",
+    "AG",
+    "Aktiengesellschaft",
+    false,
+    false
+   ],
+   [
+    "verein",
+    "Verein",
+    "Verein",
+    false,
+    true
+   ]
+  ],
+  "GB": [
+   [
+    "sole",
+    "Sole trader",
+    "Sole trader",
+    false,
+    false
+   ],
+   [
+    "ltd",
+    "Ltd",
+    "Private company limited by shares",
+    true,
+    false
+   ],
+   [
+    "plc",
+    "PLC",
+    "Public limited company",
+    true,
+    false
+   ],
+   [
+    "llp",
+    "LLP",
+    "Limited liability partnership",
+    false,
+    false
+   ],
+   [
+    "partnership",
+    "Partnership",
+    "General partnership",
+    false,
+    false
+   ]
+  ],
+  "US": [
+   [
+    "sole",
+    "Sole proprietorship",
+    "Sole proprietorship",
+    false,
+    false
+   ],
+   [
+    "llc",
+    "LLC",
+    "Limited liability company",
+    true,
+    false
+   ],
+   [
+    "inc",
+    "Inc.",
+    "Corporation",
+    true,
+    false
+   ],
+   [
+    "partnership",
+    "Partnership",
+    "General partnership",
+    false,
+    false
+   ],
+   [
+    "nonprofit",
+    "Nonprofit",
+    "Nonprofit corporation",
+    false,
+    true
+   ]
+  ],
+  "CA": [
+   [
+    "sole",
+    "Sole proprietorship",
+    "Sole proprietorship",
+    false,
+    false
+   ],
+   [
+    "inc",
+    "Inc.",
+    "Corporation",
+    true,
+    false
+   ],
+   [
+    "partnership",
+    "Partnership",
+    "General partnership",
+    false,
+    false
+   ],
+   [
+    "npo",
+    "NPO",
+    "Not-for-profit corporation",
+    false,
+    true
+   ]
+  ]
+ },
+ "legalFormPhrases": {
+  "en": "{form} with a share capital of {amount}",
+  "fr": "{form} au capital de {amount}",
+  "de": "{form}, Stammkapital {amount}",
+  "es": "{form} con capital social de {amount}",
+  "it": "{form} con capitale sociale di {amount}"
+ },
  "reminders": {
   "levels": 3,
   "firstDays": 14,

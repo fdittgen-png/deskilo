@@ -3002,7 +3002,7 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
 
-Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le code pays, le numéro de TVA et une adresse e-mail pour la facture. Le numéro de TVA n'est contrôlé que dans sa forme, jamais vérifié. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour le modifier. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Le numéro de TVA n'est contrôlé que dans sa forme, jamais vérifié. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour le modifier. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
 
 ### Accès par compte d'un client facturé
 
@@ -5597,12 +5597,16 @@ Vos factures indiquent la forme juridique de votre entreprise et, le cas échéa
 **Étapes**
 
 1. Dans **Mentions de facturation**, touchez **Forme juridique et capital**.
-2. Saisissez la ligne telle qu'elle doit s'imprimer, par exemple « SARL au capital de 7 500 € » (une association écrira peut-être « Association loi 1901 »).
-3. Touchez **Enregistrer**.
+2. Sous **Forme juridique**, choisissez la forme de votre entreprise dans la liste de votre pays, par exemple SARL ou SAS.
+3. Si la forme a un capital social, saisissez-le sous **Capital social**. La ligne en dessous montre la mention telle que les factures l'impriment, par exemple « SARL au capital de 7 500 € ».
+4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Le texte est imprimé tel que vous le saisissez, jusqu'à 300 caractères. Vérifiez avec votre comptable la formulation exacte exigée pour votre forme juridique.
+- Si votre forme n'est pas dans la liste, choisissez **Autre : garder mon texte** et saisissez la ligne telle qu'elle doit s'imprimer, jusqu'à 300 caractères (une association écrira peut-être « Association loi 1901 »).
+- Dans un pays sans liste, vous saisissez la ligne vous-même.
+- Si vous aviez saisi la ligne avant que la liste existe et qu'elle se lit comme une forme de la liste, l'écran propose cette entrée ; touchez **L'utiliser** pour la reprendre, ou gardez votre texte.
+- Vérifiez avec votre comptable la formulation exacte exigée pour votre forme juridique.
 
 **Voir aussi:** [Registre du commerce](help:user.money.legal.registration)
 

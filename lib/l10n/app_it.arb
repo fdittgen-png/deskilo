@@ -10452,6 +10452,8 @@
   "@invoiceLegalEscompteField": {
     "description": "Legal invoice mentions (#480)"
   },
+  "invoiceLegalFormCapital": "Capitale sociale ({currency})",
+  "invoiceLegalFormCapitalPhrase": "{form} con capitale sociale di {amount}",
   "invoiceLegalFormField": "Forma giuridica e capitale",
   "@invoiceLegalFormField": {
     "description": "Legal invoice mentions (#480)"
@@ -10464,6 +10466,11 @@
   "@invoiceLegalFormHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalFormOther": "Altra: mantenere il mio testo",
+  "invoiceLegalFormPick": "Forma giuridica",
+  "invoiceLegalFormPrinted": "Stampato sulle fatture: {mention}",
+  "invoiceLegalFormSuggest": "Questo testo si legge come {form}. Usare la voce dell'elenco?",
+  "invoiceLegalFormSuggestUse": "Usala",
   "invoiceLegalInsuranceField": "Assicurazione professionale",
   "@invoiceLegalInsuranceField": {
     "description": "Legal invoice mentions (#480)"
@@ -25065,6 +25072,7 @@
   "@taxRefDomainMandate": {
     "description": "#2479 tax reference: Domain filter: e-invoicing mandate calendar."
   },
+  "taxRefDomainPostalCountry": "Paesi degli indirizzi",
   "taxRefDomainRate": "Aliquote",
   "@taxRefDomainRate": {
     "description": "#2477 tax reference: Domain filter: rates."
@@ -25081,6 +25089,7 @@
   "@taxRefDomainSalesTax": {
     "description": "#2362 sales tax: taxRefDomainSalesTax"
   },
+  "taxRefDomainSubdivision": "Suddivisioni degli indirizzi",
   "taxRefDomainTaxPoint": "Esigibilità",
   "@taxRefDomainTaxPoint": {
     "description": "#2479 tax reference: Domain filter: the tax point policy of a country."
@@ -25186,6 +25195,7 @@
   "@taxRefMemberEmpty": {
     "description": "#2477 tax reference: Hint in the form of an EU member."
   },
+  "taxRefNameInLanguage": "Nome in {language}",
   "taxRefNationalChannel": "Canale nazionale obbligatorio",
   "@taxRefNationalChannel": {
     "description": "#2479 tax reference: Switch: the law routes every invoice through a national channel the app does not speak yet."
@@ -25270,6 +25280,7 @@
   "@taxRefStatus": {
     "description": "#2362 sales tax: taxRefStatus"
   },
+  "taxRefSubdivisionName": "Nome stampato dalla posta",
   "taxRefSupported": "Emissione supportata",
   "@taxRefSupported": {
     "description": "#2479 tax reference: Switch: DesKilo issues invoices for sellers of this country."
