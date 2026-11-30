@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/loading_view.dart';
 import 'screens/help_screen.dart' deferred as screen;
 
 bool _loaded = false;
@@ -69,11 +70,7 @@ class _HelpGateState extends ConsumerState<HelpGate> {
     future: _load,
     builder: (context, snapshot) {
       if (snapshot.connectionState != ConnectionState.done) {
-        return const Scaffold(
-          body: Center(
-            child: CircularProgressIndicator(key: HelpGate.loadingKey),
-          ),
-        );
+        return const Scaffold(body: LoadingView(key: HelpGate.loadingKey));
       }
       if (snapshot.hasError) {
         return Scaffold(
