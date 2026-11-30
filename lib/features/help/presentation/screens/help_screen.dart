@@ -8,27 +8,11 @@ import 'package:markdown_widget/markdown_widget.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
-import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../providers/help_providers.dart';
-import 'support_bundle_screen.dart';
-
-/// Locales the bundled help exists in; anything else falls back to English.
-@visibleForTesting
-const helpLocales = {'en', 'fr', 'de', 'es', 'it'};
-
-/// The asset holding the compiled help for [languageCode]. The files are
-/// generated from the wiki user guides by `tool/build_help.dart` — the
-/// wiki is the single source of truth, the app ships an offline copy.
-String helpAssetFor(String languageCode) =>
-    'assets/help/${helpLocales.contains(languageCode) ? languageCode : 'en'}.md';
-
-/// #1016 — the anchor map beside that guide.
-String helpAnchorAssetFor(String languageCode) =>
-    'assets/help/${helpLocales.contains(languageCode) ? languageCode : 'en'}'
-    '.anchors.json';
+import '../help_assets.dart';
 
 /// In-app help: the wiki user guide, bundled at build time and rendered
 /// natively — fully offline, identical on Android, iOS, and F-Droid.
@@ -191,10 +175,3 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
     );
   }
 }
-
-/// #2388 — the support bundle as a page with a path.
-final supportBundlePage = PageSpec<Null>(
-  '/help/support-bundle',
-  (_) => const SupportBundleScreen(),
-  fallback: '/help',
-);

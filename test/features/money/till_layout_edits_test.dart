@@ -46,4 +46,32 @@ void main() {
     expect(g.cells, isEmpty);
     expect(addCell(g, TillWidgetKind.itemKey), isNotNull);
   });
+
+  test('a drop and a resize handle answer null exactly where a step button would be disabled (#4448 C)', () {
+    var g = addCell(const TillGrid(cols: 4, rows: 4), TillWidgetKind.basket)!; // 0,0 2x2
+    g = addCell(g, TillWidgetKind.itemKey, params: const {'item_id': 'i1'})!; // 2,0 1x1
+    expect(moveCellTo(g, 0, 2, 2)?.cells[0].col, 2, reason: 'a free place');
+    expect(moveCellTo(g, 0, 1, 0), isNull, reason: 'onto the item key');
+    expect(moveCellTo(g, 0, 3, 0), isNull, reason: 'past the right edge');
+    expect(moveCellTo(g, 0, -1, 0), isNull, reason: 'off the left edge');
+    expect(resizeCellTo(g, 0, 2, 4)?.cells[0].rowSpan, 4);
+    expect(resizeCellTo(g, 0, 1, 2), isNull, reason: 'below the basket span');
+    expect(resizeCellTo(g, 0, 3, 2), isNull, reason: 'onto the item key');
+    expect(resizeCellTo(g, 0, 2, 5), isNull, reason: 'past the bottom edge');
+    for (final step in TillCellStep.values) {
+      final viaStep = stepCell(g, 0, step);
+      final c = g.cells[0];
+      final viaDrop = switch (step) {
+        TillCellStep.left => moveCellTo(g, 0, c.col - 1, c.row),
+        TillCellStep.right => moveCellTo(g, 0, c.col + 1, c.row),
+        TillCellStep.up => moveCellTo(g, 0, c.col, c.row - 1),
+        TillCellStep.down => moveCellTo(g, 0, c.col, c.row + 1),
+        TillCellStep.wider => resizeCellTo(g, 0, c.colSpan + 1, c.rowSpan),
+        TillCellStep.narrower => resizeCellTo(g, 0, c.colSpan - 1, c.rowSpan),
+        TillCellStep.taller => resizeCellTo(g, 0, c.colSpan, c.rowSpan + 1),
+        TillCellStep.shorter => resizeCellTo(g, 0, c.colSpan, c.rowSpan - 1),
+      };
+      expect(viaDrop?.cells.map((x) => x.toJson()).toList(), viaStep?.cells.map((x) => x.toJson()).toList(), reason: step.name);
+    }
+  });
 }

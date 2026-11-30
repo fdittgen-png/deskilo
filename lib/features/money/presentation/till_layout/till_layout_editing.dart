@@ -16,6 +16,14 @@ class TillLayoutEditing extends ChangeNotifier {
   bool busy = false;
   int page = 0;
   int? selected;
+
+  /// Whether the preview shows on a narrow window (#4448 C); a wide one always shows it beside the canvas.
+  bool preview = false;
+
+  void togglePreview() {
+    preview = !preview;
+    notifyListeners();
+  }
   TillLayoutSize size = TillLayoutSize.phone;
 
   /// The draft read (or, with none, the published layout as a new draft's start); null asks for a template.
@@ -48,6 +56,18 @@ class TillLayoutEditing extends ChangeNotifier {
   void step(TillCellStep s) {
     final next = stepCell(grid!, selected!, s);
     if (next != null) replaceGrid(next, select: selected);
+  }
+
+  /// A drag's drop: cell [index] at [col], [row]; nothing changes where it would not fit.
+  void moveTo(int index, int col, int row) {
+    final next = moveCellTo(grid!, index, col, row);
+    if (next != null) replaceGrid(next, select: index);
+  }
+
+  /// A resize handle's release: cell [index] at [colSpan] by [rowSpan]; nothing changes where it would not fit.
+  void resizeTo(int index, int colSpan, int rowSpan) {
+    final next = resizeCellTo(grid!, index, colSpan, rowSpan);
+    if (next != null) replaceGrid(next, select: index);
   }
 
   void remove() => replaceGrid(removeCell(grid!, selected!));
