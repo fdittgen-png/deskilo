@@ -81,7 +81,11 @@ lots_on_hand() {
        left join (select lot_id, sum(quantity) qty from public.stock_balances where item_id = '$item' and location_id = '$main' group by lot_id) s on s.lot_id = l.id
       where l.item_id = '$item'"
 }
-below_zero() { q "select count(*) from public.stock_balances where item_id = '$item' and quantity < 0"; }
+# the supplier's side of a receipt is negative by design: only the business's own places count
+below_zero() {
+  q "select count(*) from public.stock_balances b join public.stock_locations l on l.id = b.location_id
+      where b.item_id = '$item' and l.kind <> 'supplier' and b.quantity < 0"
+}
 # what a receipt's sale took, lot by lot, in the order of the lots
 took() {
   q "select coalesce(string_agg(l.lot_code || 'x' || abs(m.quantity)::int, ' ' order by l.lot_code), '') from public.stock_movements m
