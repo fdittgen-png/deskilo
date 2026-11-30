@@ -21,6 +21,7 @@ import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
+import '../widgets/line_unit_picker.dart';
 import 'goods_unit_field.dart';
 import 'line_unit_text.dart';
 
@@ -76,13 +77,6 @@ class StandaloneLineForm {
     for (final u in offered)
       if (u.code != 'piece' && u.code != 'h') u,
   ];
-
-  /// A unit the composer does not list, shown by the label it was stored with and saved unchanged; null when listed.
-  ({String code, String label})? get unlistedUnit {
-    final from = _from;
-    if (from == null || standaloneUnits.any((u) => u.code == from.unitCode) || extraUnits.any((u) => u.code == from.unitCode)) return null;
-    return (code: from.unitCode, label: from.unitLabel);
-  }
 
   String? lineId;
   String unit;
@@ -226,21 +220,19 @@ class StandaloneLineEditor extends StatelessWidget {
     final l = context.l10n;
     return switch (form.goodsUnit) {
       _? => GoodsUnitField(key: ValueKey('standalone-line-$index-goods-unit-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged, locale: appFormatOf(context).locale),
-      null => DropdownButtonFormField<String>(
+      null => LineUnitPicker(
         key: ValueKey('standalone-line-$index-unit'),
-        initialValue: form.unit,
-        decoration: InputDecoration(labelText: l.standaloneInvoiceLineUnit),
-        items: [
-          if (form.unlistedUnit case final u?) DropdownMenuItem(value: u.code, child: Text(u.label)),
-          for (final u in standaloneUnits) DropdownMenuItem(value: u.code, child: Text(_unitLabel(context, u.code))),
-          for (final u in form.extraUnits) DropdownMenuItem(value: u.code, child: Text(lineUnitName(l, code: u.code, label: u.label))),
-        ],
-        onChanged: enabled
-            ? (v) {
-                form.unit = v ?? form.unit;
-                onChanged();
-              }
-            : null,
+        workspaceId: workspaceId,
+        label: l.standaloneInvoiceLineUnit,
+        value: form.unit,
+        required: true,
+        enabled: enabled,
+        builtIn: [for (final u in standaloneUnits) LineUnit(code: u.code, unEceCode: u.un), ...form.extraUnits],
+        wordOf: (u) => u.label == null && standaloneUnits.any((b) => b.code == u.code) ? _unitLabel(context, u.code) : lineUnitName(l, code: u.code, label: u.label),
+        onChanged: (code) {
+          form.unit = code.isEmpty ? form.unit : code;
+          onChanged();
+        },
       ),
     };
   }

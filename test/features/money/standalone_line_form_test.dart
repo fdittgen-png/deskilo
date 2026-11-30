@@ -5,6 +5,7 @@
 // a price typed with a decimal comma is read by the shared decimal input.
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
+import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -81,7 +82,7 @@ void main() {
     expect(saved.unitLabel, 'Stunde', reason: 'opened under en, saved as written');
     expect(saved.unEceCode, 'HUR');
     // Only a unit the person changes is read from the table.
-    tester.widget<DropdownButtonFormField<String>>(find.byKey(const ValueKey('standalone-line-0-unit'))).onChanged!('day');
+    tester.widget<LineUnitPicker>(find.byKey(const ValueKey('standalone-line-0-unit'))).onChanged('day');
     final changed = form.toLine(tester.element(find.byType(StandaloneLineEditor)));
     expect(changed.unitCode, 'day');
     expect(changed.unitLabel, 'day');

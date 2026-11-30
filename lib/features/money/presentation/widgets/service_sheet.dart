@@ -27,7 +27,7 @@ import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_category_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
-import 'master_data_pickers.dart' show UnitPickerField;
+import 'line_unit_picker.dart' show LineUnitPicker;
 import 'vat_rate_field.dart';
 
 /// Opens and saves the service editor.
@@ -367,7 +367,7 @@ class _SaleUnitField extends ConsumerWidget {
     final held = ref.watch(serviceSaleUnitProvider((workspaceId: workspaceId, serviceId: serviceId))).value ?? ''; // empty-ok: only the start of a picker; an unread unit shows none
     return ValueListenableBuilder<String?>(
       valueListenable: picked,
-      builder: (context, value, _) => UnitPickerField(
+      builder: (context, value, _) => LineUnitPicker(
         key: const ValueKey('services-sale-unit'),
         workspaceId: workspaceId,
         value: value ?? held,

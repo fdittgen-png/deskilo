@@ -3,7 +3,6 @@
 // #4471 -- the units a form of the money feature offers to PICK from for [workspaceId]: the business's units of measure that are
 // not archived while the units feature is on, the six of before while it is off. The composition root (lib/app) wires them
 // behind it (the money feature never imports the stock); with nothing wired none is offered.
-import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/line_unit.dart';
@@ -38,20 +37,3 @@ typedef _ItemUnitKey = ({String workspaceId, String itemId, String unit});
 /// #4479 -- the price of ONE [unit] of an item, in minor units (its own price, else the item's price times its factor), or null when none is
 /// defined. The composition root wires it from the stock's rule (`unitPriceCents`); with nothing wired no price is offered.
 final itemUnitPriceProvider = FutureProvider.autoDispose.family<int?, _ItemUnitKey>((ref, key) async => null);
-
-/// #4516 -- makes the conversion "1 [unit] = [factorNum]/[factorDen] of the item's own unit" an authored conversion of [itemId] (the stock's
-/// own save of an item's units), so a line may be sold in [unit]. True when it was saved. The composition root wires it (the money feature
-/// never imports the stock); with nothing wired a unit the item cannot convert to is not offered.
-typedef ItemConversionSaver = Future<bool> Function({
-  required String workspaceId,
-  required String itemId,
-  required String unit,
-  required int factorNum,
-  required int factorDen,
-});
-
-final itemConversionSaverProvider = Provider<ItemConversionSaver?>((ref) => null);
-
-/// #4516 -- opens the Master data units editor and answers when the person comes back to the draft, so a unit made there is on offer. Null
-/// where the person may not edit the units, or nothing is wired.
-final newUnitOpenerProvider = Provider<Future<void> Function(BuildContext context, String workspaceId)?>((ref) => null);
