@@ -19889,6 +19889,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupsTitle => 'Grupos de artículos';
 
   @override
+  String get itemKindProduct => 'Un producto: se gestiona su stock';
+
+  @override
+  String get itemKindService => 'Un servicio: no se gestiona stock';
+
+  @override
   String journalBlocked(String roles) {
     return 'Asigne primero estos roles en el plan de cuentas: $roles';
   }
@@ -37419,6 +37425,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get standaloneInvoiceLineVariantHint =>
+      'Elija la variante (obligatorio)';
+
+  @override
   String get standaloneInvoiceLines => 'Líneas';
 
   @override
@@ -43418,6 +43428,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'No hay sitio libre para este elemento en esta cuadrícula.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?';
 
   @override
   String get tillLayoutPageDesk => 'Mostrador';

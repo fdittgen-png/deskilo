@@ -19974,6 +19974,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemGroupsTitle => 'Groupes d’articles';
 
   @override
+  String get itemKindProduct => 'Un produit : son stock est géré';
+
+  @override
+  String get itemKindService => 'Un service : aucun stock n\'est géré';
+
+  @override
   String journalBlocked(String roles) {
     return 'Associez d\'abord ces rôles dans le plan de comptes : $roles';
   }
@@ -37572,6 +37578,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get standaloneInvoiceLineVariantHint =>
+      'Choisissez la variante (obligatoire)';
+
+  @override
   String get standaloneInvoiceLines => 'Lignes';
 
   @override
@@ -43600,6 +43610,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Il n\'y a pas de place libre pour cet élément sur cette grille.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'Cette disposition n\'a aucune touche d\'article ni de catégorie : la caisse et son boîtier gardent les touches qu\'ils font de vos articles. La publier quand même ?';
 
   @override
   String get tillLayoutPageDesk => 'Accueil';

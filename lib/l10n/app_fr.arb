@@ -11806,6 +11806,8 @@
   "itemGroupsAdd": "Ajouter un groupe",
   "itemGroupsEmpty": "Aucun groupe pour l’instant. Un groupe porte des réglages que ses articles partagent.",
   "itemGroupsTitle": "Groupes d’articles",
+  "itemKindProduct": "Un produit : son stock est géré",
+  "itemKindService": "Un service : aucun stock n'est géré",
   "journalBlocked": "Associez d'abord ces rôles dans le plan de comptes : {roles}",
   "journalFecMissingRate": "Ces documents sont dans une autre devise que celle de la comptabilité et aucun taux de change n'est enregistré pour eux ; le FEC n'a pas été écrit : {documents}",
   "journalFecPartyCode": "Le FEC exige un code client pour chaque tiers, jusqu'à 13 lettres et chiffres : attribuez d'abord un numéro de membre ou de fournisseur à : {names}",
@@ -21902,6 +21904,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Choisissez la variante (obligatoire)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Lignes",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"
@@ -25375,6 +25381,7 @@
   "tillLayoutKindTotal": "Total et monnaie",
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
+  "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
   "tillLayoutPageDesk": "Accueil",
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",
