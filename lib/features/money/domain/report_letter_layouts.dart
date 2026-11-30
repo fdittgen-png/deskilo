@@ -69,7 +69,7 @@ bool isPersonFacingKind(String kindId) =>
 /// for the kind wins; a kind the owner designed as BANDS keeps them;
 /// otherwise — with the letter standard on and a person-facing kind —
 /// the default positioned layout; a till document (#4481) resolves as
-/// [_resolveTillLayoutXml] on the 80 mm roll; null keeps the built-in
+/// [resolveTillLayoutXml] on the 80 mm roll; null keeps the built-in
 /// bands.
 String? resolveLayoutXml({
   required InvoicePdfTemplate template,
@@ -79,7 +79,7 @@ String? resolveLayoutXml({
   LetterStrings strings = const LetterStrings(),
   String countryCode = 'FR',
 }) {
-  if (isTillReportKind(kindId)) return _resolveTillLayoutXml(template, kindId, bandsDesigned: bandsDesigned);
+  if (isTillReportKind(kindId)) return resolveTillLayoutXml(template, kindId, bandsDesigned: bandsDesigned);
   final designed = template.layoutFor(kindId);
   if (designed != null) return designed;
   if (letterStandard && !bandsDesigned && isPersonFacingKind(kindId)) {
@@ -91,7 +91,7 @@ String? resolveLayoutXml({
 
 /// #4481 -- the layout of the till's document [kindId]: the owner's positioned design wins; a kind the owner designed
 /// as BANDS keeps them (null); otherwise the default layout of [roll].
-String? _resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
+String? resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
         {Paper roll = Paper.roll80, bool bandsDesigned = false}) =>
     template.layoutFor(kindId) ?? (bandsDesigned ? null : defaultTillLayoutXml(kindId, paper: roll));
 
