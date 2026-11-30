@@ -31608,6 +31608,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDocStockExpiry => 'Informe de caducidad';
 
   @override
+  String get reportDocTillDayReport => 'Informe diario de caja';
+
+  @override
+  String get reportDocTillReceipt => 'Ticket de caja';
+
+  @override
   String get reportDocTrialBalance => 'Balance de sumas y saldos';
 
   @override
@@ -31831,6 +31837,42 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'La referencia del pedido del comprador';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'El cambio devuelto; vacío cuando no lo hubo';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Las palabras antes del cambio devuelto';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'La marca de una reimpresión con su número; vacía en el original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Las palabras al pie de un ticket de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'El impuesto incluido en el total de un documento de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Las palabras antes del impuesto en un documento de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Cómo se pagó: cada medio con su importe';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'El título del ticket o del informe diario, con su número';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Las palabras antes del total en un documento de caja';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

@@ -23,6 +23,7 @@ import 'package:deskilo/features/money/domain/report_conformance.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
+import 'package:deskilo/features/money/domain/report_till_layouts.dart';
 import 'package:deskilo_document_model/layout_model.dart';
 import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_document_model/layout_xml.dart';
@@ -62,6 +63,7 @@ usage: dart run tool/report.dart <command> [options]
   sample   [--kind invoice] [--out d.json]     the data a design renders against
   describe                                     units, elements, attributes, placeholders
   default  --kind invoice|proforma|statement|agreement|payments|usage|r1…   the letter standard's default layout (#874)
+  default  --kind till_receipt|till_day_report [--paper Roll80|Roll58]   a till document on its roll (#4481)
 ''');
   return 64;
 }
@@ -399,6 +401,11 @@ class _Args {
 // ─── default ─────────────────────────────────────────────────────────
 int _default(_Args args) {
   final kind = args.option('kind') ?? 'invoice';
+  // #4481 — a till document's default is its roll's: --paper Roll80 (the default) or Roll58
+  if (isTillReportKind(kind)) {
+    stdout.write(defaultTillLayoutXml(kind, paper: Paper.fromWire(args.option('paper') ?? 'Roll80') ?? Paper.roll80));
+    return 0;
+  }
   if (!isPersonFacingKind(kind)) {
     stderr.writeln('no default layout for "$kind" — not a document sent to a person');
     return 2;

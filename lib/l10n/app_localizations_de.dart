@@ -31694,6 +31694,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportDocStockExpiry => 'Verfallsbericht';
 
   @override
+  String get reportDocTillDayReport => 'Kassen-Tagesbericht';
+
+  @override
+  String get reportDocTillReceipt => 'Kassenbon';
+
+  @override
   String get reportDocTrialBalance => 'Summen- und Saldenliste';
 
   @override
@@ -31914,6 +31920,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPurchaseOrder => 'Die Bestellnummer des Käufers';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'Das Rückgeld; leer, wenn es keines gab';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Die Worte vor dem Rückgeld';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'Der Vermerk eines Nachdrucks mit seiner Nummer; leer auf dem Original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Die Worte am Fuß eines Kassenbons';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Die Worte vor der Steuer auf einem Kassenbeleg';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Wie bezahlt wurde: jedes Zahlungsmittel mit seinem Betrag';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'Der Titel des Bons oder Tagesberichts mit seiner Nummer';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Die Worte vor dem Gesamtbetrag auf einem Kassenbeleg';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

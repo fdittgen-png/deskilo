@@ -35,6 +35,8 @@ String reportKindLabel(AppLocalizations l10n, ReportKind kind) {
     ReportDocument.bankReconciliation => l10n.bankReconTitle,
     ReportDocument.badges => l10n.reportDocBadges,
     ReportDocument.spaceCodes => l10n.reportDocSpaceCodes,
+    ReportDocument.tillReceipt => l10n.reportDocTillReceipt,
+    ReportDocument.tillDayReport => l10n.reportDocTillDayReport,
     // The documents a business sends in trading.
     ReportDocument.purchaseOrder ||
     ReportDocument.quote ||

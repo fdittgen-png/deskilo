@@ -16,6 +16,8 @@ import '../../../../l10n/app_localizations.dart';
 String _paperName(AppLocalizations l10n, Paper paper) => switch (paper) {
   Paper.a4 => l10n.workspacePaperA4,
   Paper.letter => l10n.workspacePaperLetter,
+  // #4481 -- a till roll is never a business's paper (Paper.sheets); named by its wire where a stored value says one
+  Paper.roll80 || Paper.roll58 => paper.wire,
 };
 
 /// Why a business of [country] has no choice of paper, or null when it has.
