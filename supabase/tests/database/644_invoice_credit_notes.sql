@@ -5,7 +5,7 @@
 -- credited share of the sale is not back yet, by whichever door (the stock's own return, the void, a credit note), so
 -- nothing comes back twice. Each scenario has an item of its own, ten received. Rolled back.
 begin;
-select plan(29);
+select plan(31);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -191,11 +191,20 @@ do $d$ begin perform set_config('i.d', pg_temp.invoice(731, 404, '2'), false); e
 select is(pg_temp.void(pg_temp.inv('i.d')) || '|' || pg_temp.credit(732, pg_temp.inv('i.d'), '1') || '|' || pg_temp.on_hand(404),
   '|ERR DKI03 {"reason": "voided"}|10', 'D the void brought the bowls back, and a credit of it is refused: ' || current_setting('i.d'));
 
--- ── E: a credited invoice marked erroneous brings back what is still at the customer, once ──
+-- ── E: a credited invoice is not marked erroneous ──
 do $d$ begin perform set_config('i.e', pg_temp.invoice(735, 404, '4'), false); end $d$;
-select is(pg_temp.total(pg_temp.cn(pg_temp.credit(736, pg_temp.inv('i.e'), '1'))) || '|' || pg_temp.on_hand(404), '-1200|7',
+do $d$ begin perform set_config('c.e', pg_temp.credit(736, pg_temp.inv('i.e'), '1'), false); end $d$;
+select is(pg_temp.total(pg_temp.cn(current_setting('c.e'))) || '|' || pg_temp.on_hand(404), '-1200|7',
   'E one bowl of four is credited and comes back: ' || current_setting('i.e'));
-select is(pg_temp.void(pg_temp.inv('i.e')) || '|' || pg_temp.on_hand(404), '|10', 'E the void brings back the three still out, not four');
+select is(pg_temp.void(pg_temp.inv('i.e')) || '|' || pg_temp.on_hand(404) || '|'
+          || (select (voided_at is null)::text from public.invoices where id = pg_temp.inv('i.e')),
+  'ERR DKI04 {"reason": "credited"}|7|true', 'E a credited invoice is not marked erroneous, and nothing moves');
+
+-- ── V: a credit note marked erroneous gives its quantity back; its goods stay back ──
+select is(pg_temp.void(pg_temp.cn(current_setting('c.e'))) || '|' || pg_temp.on_hand(404), '|7',
+  'V the credit note is marked erroneous: the bowl it brought back stays at MAIN');
+select is(pg_temp.total(pg_temp.cn(pg_temp.credit(737, pg_temp.inv('i.e'), '4'))) || '|' || pg_temp.on_hand(404), '-4800|10',
+  'V all four can be credited again, and only the three still out come back');
 
 -- ── G: what cannot be credited ──
 select is(pg_temp.run_as(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.inv('i.b'),

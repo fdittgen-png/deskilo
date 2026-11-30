@@ -45,9 +45,6 @@ const String privacyRecordsKey = 'privacyRecords';
 /// #4533 -- who files a VAT return, dated per country, and frozen on each return.
 const String vatFilingProfilesKey = 'vatFilingProfiles';
 
-/// #4558 -- a credit note of an issued invoice without a month, which brings the credited goods back.
-const String invoiceCreditNotesKey = 'invoiceCreditNotes';
-
 /// #2377 — the book periods and the export log: with the accounting
 /// systems, what makes the server log a file handed out.
 const String accountingPeriodsKey = 'accountingPeriods';
