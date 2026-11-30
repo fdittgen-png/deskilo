@@ -30667,6 +30667,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Exportprofil kann nicht verwendet werden: Wählen Sie eines, das das Unternehmen führt, oder bitten Sie den Inhaber, es wieder zu aktivieren.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Diese Zuordnung kann nicht gespeichert werden: Hinter ihrer Rolle steht kein Konto des Kontenplans. Ordnen Sie eine Rolle zu, die der Kontenplan führt.';
+
+  @override
   String get refusalAccountingValue =>
       'Der Server hat diesen Wert abgelehnt: Prüfen Sie Token, Schlüssel oder Aussteller und versuchen Sie es erneut. Nichts wurde gespeichert.';
 

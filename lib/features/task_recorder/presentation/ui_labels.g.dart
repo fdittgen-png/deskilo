@@ -3485,6 +3485,7 @@ Map<String, _Getter> _part7() => {
   'readinessStateUnverified': (l) => l.readinessStateUnverified,
   'recordedPaymentsMore': (l) => l.recordedPaymentsMore,
   'recordsFilter': (l) => l.recordsFilter,
+  'refusalAccountingMapAccount': (l) => l.refusalAccountingMapAccount,
   'refusalStockUnitChanged': (l) => l.refusalStockUnitChanged,
   'regionalWeekStartAuto': (l) => l.regionalWeekStartAuto,
   'reminderEmailNoSender': (l) => l.reminderEmailNoSender,

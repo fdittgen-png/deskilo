@@ -17543,6 +17543,10 @@
   "@refusalAccountingExportProfile": {
     "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
   },
+  "refusalAccountingMapAccount": "Questa corrispondenza non può essere salvata: nessun conto del piano si trova dietro il suo ruolo. Associare un ruolo che il piano contiene.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "Il server ha rifiutato questo valore: verifichi il token, la chiave o l'emittente e riprovi. Non è stato salvato nulla.",
   "refusalAlreadyDecided": "Qualcuno ha già deciso. L'elenco mostra l'esito.",
   "refusalBankFileRefused": "Il server ha rifiutato l'estratto per intero (troppo grande, troppi movimenti o più valute). Non è stato importato nulla.",

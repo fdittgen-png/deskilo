@@ -17543,6 +17543,10 @@
   "@refusalAccountingExportProfile": {
     "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
   },
+  "refusalAccountingMapAccount": "Ce rapprochement ne peut pas être enregistré : aucun compte du plan ne se trouve derrière son rôle. Rapprochez un rôle que le plan comporte.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "Le serveur a refusé cette valeur : vérifiez le jeton, la clé ou l'émetteur et réessayez. Rien n'a été enregistré.",
   "refusalAlreadyDecided": "Quelqu'un a déjà décidé. La liste affiche le résultat.",
   "refusalBankFileRefused": "Le serveur a refusé le relevé en entier (trop grand, trop de mouvements ou plusieurs devises). Rien n'a été importé.",

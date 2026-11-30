@@ -30621,6 +30621,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo profilo di esportazione non può essere usato: scegliere uno che l’attività conserva, oppure chiedere al titolare di ripristinarlo.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Questa corrispondenza non può essere salvata: nessun conto del piano si trova dietro il suo ruolo. Associare un ruolo che il piano contiene.';
+
+  @override
   String get refusalAccountingValue =>
       'Il server ha rifiutato questo valore: verifichi il token, la chiave o l\'emittente e riprovi. Non è stato salvato nulla.';
 

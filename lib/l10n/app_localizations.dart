@@ -48694,6 +48694,12 @@ abstract class AppLocalizations {
   /// **'This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.'**
   String get refusalAccountingExportProfile;
 
+  /// #4531 accounting maps: refusalAccountingMapAccount
+  ///
+  /// In en, this message translates to:
+  /// **'This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.'**
+  String get refusalAccountingMapAccount;
+
   /// #2370 Refusal (DKA03): the server refused a value of an accounting connection (token, key, issuer, file).
   ///
   /// In en, this message translates to:

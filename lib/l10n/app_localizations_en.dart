@@ -30363,6 +30363,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.';
+
+  @override
   String get refusalAccountingValue =>
       'The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.';
 

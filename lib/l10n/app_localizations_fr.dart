@@ -30709,6 +30709,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.';
 
   @override
+  String get refusalAccountingMapAccount =>
+      'Ce rapprochement ne peut pas être enregistré : aucun compte du plan ne se trouve derrière son rôle. Rapprochez un rôle que le plan comporte.';
+
+  @override
   String get refusalAccountingValue =>
       'Le serveur a refusé cette valeur : vérifiez le jeton, la clé ou l\'émetteur et réessayez. Rien n\'a été enregistré.';
 
