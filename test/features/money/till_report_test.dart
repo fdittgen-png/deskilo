@@ -182,12 +182,7 @@ void main() {
       contains('page="Roll80"'),
     );
     expect(
-      resolveLayoutXml(
-        template: t,
-        kindId: 'till_day_report',
-        letterStandard: true,
-        roll: Paper.roll58,
-      ),
+      resolveTillLayoutXml(t, 'till_day_report', roll: Paper.roll58),
       contains('page="Roll58"'),
     );
     expect(
