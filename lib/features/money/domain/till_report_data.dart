@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4481 -- what the till's receipt and its day report print as a document: the same [ReceiptPrint] the receipt printer
+// encodes (escpos_receipt.dart), its words already in the reader's language and its amounts in the business's
+// currency, laid out as a report's data. Pure: nothing is computed or translated on the way, so the PDF says what the
+// printed roll says.
+library;
+
+import 'escpos_receipt.dart';
+
+/// The two kinds the till prints: a sale's receipt and the day report.
+const tillReportKindIds = {'till_receipt', 'till_day_report'};
+
+/// The data fields only the till's documents fill; `workspace`, `issued`, `lines` and `total` are the shared ones.
+/// `receipt_tenders` iterates `{label, amount}`.
+const tillReportPlaceholders = [
+  'receipt_title',
+  'receipt_tax_label',
+  'receipt_tax',
+  'receipt_total_label',
+  'receipt_tenders',
+  'receipt_change_label',
+  'receipt_change',
+  'receipt_copy',
+  'receipt_footer',
+];
+
+/// The data of a `till_receipt` or `till_day_report` from [receipt]: each line keeps its words, its amount (empty for
+/// a line that says something without one, as a day report's do) and its detail.
+Map<String, Object?> tillReportData(ReceiptPrint receipt) => {
+  'workspace': receipt.business,
+  'receipt_title': receipt.title,
+  'issued': receipt.issuedAt,
+  'lines': [
+    for (final l in receipt.lines)
+      {
+        'label': l.label,
+        'amount': l.amount,
+        'detail': l.detail,
+        'negative': false,
+      },
+  ],
+  'receipt_tax_label': receipt.taxLabel,
+  'receipt_tax': receipt.tax,
+  'receipt_total_label': receipt.totalLabel,
+  'total': receipt.total,
+  'receipt_tenders': [
+    for (final t in receipt.tenders) {'label': t.label, 'amount': t.amount},
+  ],
+  'receipt_change_label': receipt.changeLabel,
+  'receipt_change': receipt.change,
+  'receipt_copy': receipt.copyMark,
+  'receipt_footer': receipt.footer,
+};

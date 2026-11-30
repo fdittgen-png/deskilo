@@ -4,23 +4,31 @@
 // a correction cites, and the country operation it was issued under. Amounts are spelled in the receipt's currency
 // with its own decimals (0, 2 or 3); nothing is priced here. The same words are the text a receipt is shared as, so
 // what is shown and what leaves the counter are one document. A document whose amounts disagree is shown as frozen
-// and said to disagree; a version this app does not read is said, never guessed.
+// and said to disagree; a version this app does not read is said, never guessed. #4481 -- in a browser a receipt the
+// business prints is printed again through the print dialog: a copy the server counts and the page marks.
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/pdf_print.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/share/text_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_receipt_document.dart';
+import '../providers/till_printer_providers.dart';
 import '../providers/till_providers.dart';
+import 'till_web_print.dart';
 
 /// The frozen rate as a person reads it in the language (`20 %`, `5,5 %`); a rate that is not a number is shown as written.
 String _rate(AppFormat format, CounterReceiptTax tax) {
@@ -84,7 +92,12 @@ class _CounterReceiptSheet extends ConsumerWidget {
               retryKey: const ValueKey('counter-receipt-retry'),
               refusal: e is CounterReceiptUnreadable ? l10n.tillReceiptUnreadable : knownRefusalText(l10n, e),
             ),
-            data: (doc) => _CounterReceiptView(document: doc, channel: _channel(ref), copy: copy),
+            data: (doc) => _CounterReceiptView(
+              document: doc,
+              channel: _channel(ref),
+              copy: copy,
+              reprint: (workspaceId: workspaceId, receiptId: receiptId),
+            ),
           ),
     );
   }
@@ -95,9 +108,12 @@ class _CounterReceiptSheet extends ConsumerWidget {
 
 /// The document itself.
 class _CounterReceiptView extends ConsumerWidget {
-  const _CounterReceiptView({required this.document, this.channel = 'share', this.copy});
+  const _CounterReceiptView({required this.document, required this.reprint, this.channel = 'share', this.copy});
 
   final CounterReceiptDocument document;
+
+  /// The receipt a copy is counted for.
+  final ({String workspaceId, String receiptId}) reprint;
 
   /// #4476 -- the copy this is (1, 2, ...), or null for the receipt as issued.
   final int? copy;
@@ -136,10 +152,54 @@ class _CounterReceiptView extends ConsumerWidget {
           if (channel != 'share')
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: Text(l10n.tillReceiptPrintNote, key: const ValueKey('counter-receipt-print-note')),
+              child: ref.watch(pdfPrintAvailableProvider) && ref.watch(tillCopyPortProvider) != null
+                  ? _PrintCopyButton(document: document, reprint: reprint)
+                  : Text(l10n.tillReceiptPrintNote, key: const ValueKey('counter-receipt-print-note')),
             ),
         ],
       ),
     );
   }
+}
+
+/// #4481 -- a copy of [document] through the print dialog: counted by the server first, then marked with its number.
+class _PrintCopyButton extends ConsumerStatefulWidget {
+  const _PrintCopyButton({required this.document, required this.reprint});
+
+  final CounterReceiptDocument document;
+  final ({String workspaceId, String receiptId}) reprint;
+
+  @override
+  ConsumerState<_PrintCopyButton> createState() => _PrintCopyButtonState();
+}
+
+class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
+  bool _busy = false;
+
+  Future<void> _print() async {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    setState(() => _busy = true);
+    try {
+      final settings = await ref.read(tillPrinterSettingsProvider.future);
+      final (:workspaceId, :receiptId) = widget.reprint;
+      final copy = await ref.read(tillCopyPortProvider)!.copy(workspaceId, requestId: newRequestId(), receiptId: receiptId);
+      final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy);
+      await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'a receipt copy was not printed', error: e, stackTrace: st);
+      if (mounted) AppSnack.error(context, l10n.tillNotPrinted);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    key: const ValueKey('counter-receipt-print'),
+    icon: const Icon(Icons.print_outlined),
+    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+    onPressed: _busy ? null : _print,
+    label: Text(context.l10n.tillPrintCopy),
+  );
 }

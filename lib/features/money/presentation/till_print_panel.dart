@@ -3,12 +3,14 @@
 // #4368 (CS6) -- the receipt of the sale just made, on the till's own receipt printer. The sale is final before anything
 // is printed: a printer that cannot be reached says so, in words, and the receipt can be printed again (a reprint, marked
 // as a copy) -- it never touches the sale. A cash drawer attached to the printer is kicked open once, with the first
-// print or, when nothing prints by itself, on its own.
+// print or, when nothing prints by itself, on its own. #4481 -- in a browser the receipt goes to the print dialog as a
+// PDF on the roll the setting names: the first print is the original, a later one a copy the server counts.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/pdf_print.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -24,6 +26,7 @@ import '../providers/till_printer_providers.dart';
 import '../providers/till_providers.dart';
 import 'till_printer_dialog.dart';
 import 'till_receipt.dart';
+import 'till_web_print.dart';
 
 enum _Print { idle, printing, printed, failed }
 
@@ -57,7 +60,8 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
 
   /// A sale was just made: print it if the till is set to, and open the drawer if one is attached.
   Future<void> _onSale() async {
-    if (!ref.read(tillPrinterOnProvider)) return;
+    // a browser's print dialog is the cashier's to open: nothing prints there by itself
+    if (!ref.read(tillPrinterOnProvider) || ref.read(pdfPrintAvailableProvider)) return;
     final settings = await ref.read(tillPrinterSettingsProvider.future);
     if (!mounted || !settings.configured) return;
     if (settings.mode == TillPrintMode.always) {
@@ -79,7 +83,8 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
   Future<void> _print() async {
     final settings = await ref.read(tillPrinterSettingsProvider.future);
     if (!mounted) return;
-    if (!settings.configured) {
+    final web = ref.read(pdfPrintAvailableProvider);
+    if (!web && !settings.configured) {
       await showTillPrinterDialog(context);
       return;
     }
@@ -115,7 +120,11 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
       copy: copy,
     );
     try {
-      await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings, kickDrawer: widget.cash && !_drawerKicked));
+      if (web) {
+        await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
+      } else {
+        await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings, kickDrawer: widget.cash && !_drawerKicked));
+      }
       _drawerKicked = true;
       _sent++;
       if (mounted) setState(() => _state = _Print.printed);
@@ -138,7 +147,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           switch (_state) {
-            _Print.idle => settings.configured
+            _Print.idle => settings.configured || ref.watch(pdfPrintAvailableProvider)
                 ? OutlinedButton.icon(key: const ValueKey('till-print'), icon: const Icon(Icons.print_outlined), label: Text(l10n.tillPrintReceipt), onPressed: _print)
                 : TextButton.icon(key: const ValueKey('till-printer-setup'), icon: const Icon(Icons.print_disabled_outlined), label: Text(l10n.tillPrinterSet), onPressed: () => showTillPrinterDialog(context)),
             _Print.printing => Text(l10n.tillPrinting, key: const ValueKey('till-printing')),
