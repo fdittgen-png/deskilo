@@ -349,7 +349,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.pdfExport,
         WorkspaceFeature.dataExport,
         WorkspaceFeature.dataReport,
-        WorkspaceFeature.memberDataExport,
+        WorkspaceFeature.memberDataExport, WorkspaceFeature.privacyRecords, // #4534
       },
     ),
     SetupLevel(

@@ -4213,7 +4213,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Ein Unternehmen kann seine Datenschutzverzeichnisse führen (#4534): seine **Aufbewahrungsrichtlinien**, wie lange es aufbewahrt, was jede umfasst, und auf welcher Grundlage, und seine **Datenspeicher**, wo es personenbezogene Daten speichert, zu welchem Zweck und nach welcher Richtlinie. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen dann eine Richtlinie, statt sie in Worten zu beschreiben. Ein Unternehmen ohne Verzeichnis schreibt seine Aufbewahrung wie bisher in Worten. Die Funktion **Datenschutzverzeichnisse** schaltet dies ein.
+Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrungsrichtlinien**, wie lange es aufbewahrt, was jede umfasst, und auf welcher Grundlage, und seine **Datenspeicher**, wo es personenbezogene Daten speichert, zu welchem Zweck und nach welcher Richtlinie. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen dann eine Richtlinie, statt sie in Worten zu beschreiben. Ein Unternehmen ohne Verzeichnis schreibt seine Aufbewahrung wie bisher in Worten. Die Funktion **Datenschutzverzeichnisse** schaltet dies ein.
 
 **Schritte**
 

@@ -155,7 +155,7 @@ abstract final class _Editor {
   static Future<void> store(BuildContext context, WidgetRef ref, String workspaceId, PrivacyDataStore? store) async {
     final l10n = context.l10n;
     final commands = ref.read(privacyRecordCommandsProvider);
-    final all = ref.read(retentionPoliciesProvider(workspaceId)).value ?? const <RetentionPolicy>[];
+    final all = ref.read(retentionPoliciesProvider(workspaceId)).value ?? const <RetentionPolicy>[]; // empty-ok: the list on screen read them; unread, none is offered and a store keeps its own
     final fields = FormControllers({_fName: store?.name ?? '', _fText: store?.purpose ?? ''});
     var policyId = store?.policyId;
     // the active policies, and the one the store already names even when it was retired since

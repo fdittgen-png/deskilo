@@ -11,6 +11,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/vat/retention.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -183,15 +184,15 @@ class RetentionHoldsSection extends ConsumerWidget {
           ),
           const FormGap(),
           if (policies.isNotEmpty) ...[
-            DropdownButtonFormField<String?>(
+            AppDropdownField<String>(
               key: const ValueKey('retention-hold-policy'),
-              initialValue: policyId,
-              decoration: InputDecoration(labelText: l10n.privacyRetentionPolicyField),
-              items: [
-                DropdownMenuItem(child: Text(l10n.privacyRetentionPolicyNone)),
-                for (final p in policies) DropdownMenuItem(value: p.id, child: Text(p.name)),
-              ],
-              onChanged: (v) => policyId = v,
+              label: l10n.privacyRetentionPolicyField,
+              value: policyId ?? '',
+              items: [('', l10n.privacyRetentionPolicyNone), for (final p in policies) (p.id, p.name)],
+              onChanged: (v) {
+                policyId = (v == null || v.isEmpty) ? null : v;
+                refresh();
+              },
             ),
             const FormGap(),
           ],

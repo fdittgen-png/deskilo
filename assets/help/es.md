@@ -4213,7 +4213,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Una empresa puede llevar sus registros de privacidad (#4534): sus **Políticas de conservación**, cuánto tiempo conserva lo que cubre cada una y con qué fundamento, y sus **Almacenes de datos**, dónde conserva datos personales, con qué finalidad y según qué política. Un aviso de privacidad y una retención indican entonces una política en lugar de describirla con palabras. Una empresa que no lleva ninguno escribe su conservación con palabras, como antes. La función **Registros de privacidad** lo activa.
+Una empresa puede llevar sus registros de privacidad: sus **Políticas de conservación**, cuánto tiempo conserva lo que cubre cada una y con qué fundamento, y sus **Almacenes de datos**, dónde conserva datos personales, con qué finalidad y según qué política. Un aviso de privacidad y una retención indican entonces una política en lugar de describirla con palabras. Una empresa que no lleva ninguno escribe su conservación con palabras, como antes. La función **Registros de privacidad** lo activa.
 
 **Pasos**
 

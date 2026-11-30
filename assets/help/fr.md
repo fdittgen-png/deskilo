@@ -4213,7 +4213,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Une entreprise peut tenir ses registres de confidentialité (#4534) : ses **Politiques de conservation**, combien de temps elle conserve ce que chacune couvre et sur quelle base, et ses **Stockages de données**, où elle conserve des données personnelles, dans quel but et selon quelle politique. Un avis de confidentialité et un gel de conservation désignent alors une politique au lieu de la décrire en mots. Une entreprise qui n’en tient pas écrit sa conservation en mots, comme avant. La fonction **Registres de confidentialité** l’active.
+Une entreprise peut tenir ses registres de confidentialité : ses **Politiques de conservation**, combien de temps elle conserve ce que chacune couvre et sur quelle base, et ses **Stockages de données**, où elle conserve des données personnelles, dans quel but et selon quelle politique. Un avis de confidentialité et un gel de conservation désignent alors une politique au lieu de la décrire en mots. Une entreprise qui n’en tient pas écrit sa conservation en mots, comme avant. La fonction **Registres de confidentialité** l’active.
 
 **Étapes**
 
