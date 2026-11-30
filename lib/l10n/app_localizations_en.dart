@@ -30608,6 +30608,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'This country, currency or language is not one the app knows: pick it from the list.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'A member who left comes back as a new member: set them active to welcome them back.';
 

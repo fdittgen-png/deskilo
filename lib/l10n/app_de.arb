@@ -17746,6 +17746,7 @@
       }
     }
   },
+  "refusalMasterReference": "Dieses Land, diese Währung oder diese Sprache kennt die App nicht: Wählen Sie sie aus der Liste.",
   "refusalMemberReturnsAsNew": "Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen.",
   "refusalMoneyLocaleLocked": "Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.",
   "@refusalMoneyLocaleLocked": {

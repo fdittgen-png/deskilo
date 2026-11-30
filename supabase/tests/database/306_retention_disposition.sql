@@ -54,10 +54,13 @@ values (pg_temp.ws('Keep'), pg_temp.u(1), true, true),
        (pg_temp.ws('Other'), pg_temp.u(3), true, true),
        (pg_temp.ws('Nowhere'), pg_temp.u(3), true, true);
 -- Keep has two issuers under different rules; Other has one.
+-- sites in the synthetic countries ZZ and ZY, which no reference holds (1041 refuses them at every door)
+alter table public.sites disable trigger master_references_known;
 insert into public.sites (workspace_id, name, country_code, is_default)
 values (pg_temp.ws('Keep'), 'North', 'ZZ', true),
        (pg_temp.ws('Keep'), 'South', 'ZY', false),
        (pg_temp.ws('Other'), 'Elsewhere', 'ZZ', true);
+alter table public.sites enable trigger master_references_known;
 select set_config('t.site.' || name, id::text, true) from public.sites
  where workspace_id in (pg_temp.ws('Keep'), pg_temp.ws('Other'));
 -- ZZ books: 5 years from the fiscal-year end until 2025, then 3 (a later
@@ -110,7 +113,10 @@ select is(pg_temp.assess('North', array['correspondence'], date '2001-01-01') ->
 select ok((pg_temp.assess('North', array['correspondence'], date '2001-01-01') -> 'reasons') ? 'unconfirmed', 'named unconfirmed');
 select is(public.retention_assess(pg_temp.ws('Nowhere'), null, array['books'], date '2001-01-01') ->> 'disposition',
   'review_required', 'the GB rows are unconfirmed: an old document of a real country is still reviewed');
+-- a business held in a country the app does not offer (written before 1041, which refuses it at every door)
+alter table public.workspaces disable trigger master_references_known;
 update public.workspaces set country_code = 'BQ' where id = pg_temp.ws('Nowhere');
+alter table public.workspaces enable trigger master_references_known;
 select ok((public.retention_assess(pg_temp.ws('Nowhere'), null, array['books'], date '2001-01-01') -> 'reasons') ? 'default_rule',
   'a country without rows falls to the shared default, which never authorises');
 

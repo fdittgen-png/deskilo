@@ -4,7 +4,7 @@
 -- such writes each refuses with the code of the field, the code the commands give (636); a table no client writes refuses them all.
 -- A write that lands, or a refusal under another code, fails the matrix. Rolled back.
 begin;
-select plan(63);
+select plan(72);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -67,7 +67,8 @@ insert into public.item_groups (id, workspace_id, name) values (pg_temp.u(601), 
 -- the code each field refuses with, at every door; a table no client writes is 'closed'
 create temp table field_code (field text primary key, code text not null);
 insert into field_code values
-  ('category', 'DKX04'), ('till category', 'DKG04'), ('unit', 'DKG11'), ('VAT rate', 'DKG11'), ('time zone', 'P0001');
+  ('category', 'DKX04'), ('till category', 'DKG04'), ('unit', 'DKG11'), ('VAT rate', 'DKG11'), ('time zone', 'P0001'),
+  ('country', 'DKX08'), ('currency', 'DKX08'), ('language', 'DKX08');
 
 -- the bad values: [case] -> the value of each reference
 create temp table bad (kase text, n int, category uuid, label text, till text, unit text, vat uuid);
@@ -135,6 +136,28 @@ select 'VAT rate', 'update workspaces.subscription_vat_rate_id', b.kase, pg_temp
 insert into matrix (field, door, kase, got)
 values ('time zone', 'update workspaces.timezone', 'unknown',
   pg_temp.door(1, format('update public.workspaces set timezone = ''Mars/Olympus'' where id = %L', pg_temp.u(101))));
+
+-- country, currency and language (1041): a value of the right shape that its reference does not hold
+insert into public.sites (id, workspace_id, name, country_code) values (pg_temp.u(801), pg_temp.u(101), 'Main site', 'FR');
+insert into public.suppliers (id, workspace_id, supplier_number, name, country_code, order_currency) values (pg_temp.u(802), pg_temp.u(101), 'S-1', 'Mills', 'FR', 'EUR');
+insert into public.members (id, workspace_id, status) values (pg_temp.u(803), pg_temp.u(101), 'customer');
+insert into public.billing_parties (member_id, workspace_id, company, country_code) values (pg_temp.u(803), pg_temp.u(101), 'Client SA', 'FR');
+insert into public.bank_accounts (id, workspace_id, name, currency) values (pg_temp.u(804), pg_temp.u(101), 'Main account', 'EUR');
+insert into public.supplier_item_mappings (id, workspace_id, supplier_id, item_id, article_ref) values (pg_temp.u(805), pg_temp.u(101), pg_temp.u(802), pg_temp.u(301), 'A-1');
+-- the business's own row takes a direct write; a site, a supplier, a billing customer, a bank account and a supplier's article do not
+-- (their doors are the commands, 636, and the import, 638)
+insert into matrix (field, door, kase, got, closed)
+select m.field, m.door, 'unknown', pg_temp.door(1, m.sql), m.o > 3 from (values
+  (1, 'country', 'update workspaces.country_code', format('update public.workspaces set country_code = ''QQ'' where id = %L', pg_temp.u(101))),
+  (2, 'currency', 'update workspaces.currency_code', format('update public.workspaces set currency_code = ''QQQ'' where id = %L', pg_temp.u(101))),
+  (3, 'language', 'update workspaces.default_locale', format('update public.workspaces set default_locale = ''pt'' where id = %L', pg_temp.u(101))),
+  (4, 'country', 'update sites.country_code', format('update public.sites set country_code = ''QQ'' where id = %L', pg_temp.u(801))),
+  (5, 'country', 'update suppliers.country_code', format('update public.suppliers set country_code = ''QQ'' where id = %L', pg_temp.u(802))),
+  (6, 'currency', 'update suppliers.order_currency', format('update public.suppliers set order_currency = ''QQQ'' where id = %L', pg_temp.u(802))),
+  (7, 'country', 'update billing_parties.country_code', format('update public.billing_parties set country_code = ''QQ'' where member_id = %L', pg_temp.u(803))),
+  (8, 'currency', 'update bank_accounts.currency', format('update public.bank_accounts set currency = ''QQQ'' where id = %L', pg_temp.u(804))),
+  (9, 'currency', 'update supplier_item_mappings.price_currency', format('update public.supplier_item_mappings set price_currency = ''QQQ'' where id = %L', pg_temp.u(805)))
+) m(o, field, door, sql) order by m.o;
 
 -- the tables no client writes: an item's units, a group, and the references themselves
 insert into matrix (field, door, kase, got, closed)

@@ -13,8 +13,11 @@ declare u uuid := '00000000-0000-4000-8000-000000003658'; ws uuid; m uuid;
 begin
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
   values (u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'owner@currency.test', '', now(), now(), now());
+  -- a business held in a country the app does not offer (written before 1041, which refuses it at every door)
+  alter table public.workspaces disable trigger master_references_known;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
   values ('Yen space', 'JP', 'JPY', 'Asia/Tokyo', u) returning id into ws;
+  alter table public.workspaces enable trigger master_references_known;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
   values (ws, u, true, true, 'active') returning id into m;
   perform set_config('t.ws', ws::text, false);
