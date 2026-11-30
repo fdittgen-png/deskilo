@@ -26,6 +26,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
+import '../../money/presentation/widgets/line_unit_picker.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_page.dart';
@@ -35,7 +36,6 @@ import '../domain/stock_scan_session.dart';
 import '../providers/stock_providers.dart';
 import 'put_away_context.dart';
 import 'put_away_tags.dart';
-import 'put_away_unit_field.dart';
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 import 'stock_scan_bar.dart';
@@ -341,9 +341,13 @@ class PutAwayDraft {
         helper: followsDelivery ? l10n.stockPutAwayAll : null,
       ),
       if (!this.context.perUnit.contains(n) && putAwayUnits(item, p.line.unit, receive: this.context.receive[n]).length > 1)
-        PutAwayUnitField(
-          fieldKey: 'putaway-$n-unit',
-          units: putAwayUnits(item, p.line.unit, receive: this.context.receive[n]),
+        LineUnitPicker(
+          key: ValueKey('putaway-$n-unit'),
+          workspaceId: this.context.workspaceId,
+          itemId: item.itemId,
+          use: LineUnitUse.receive,
+          required: true,
+          label: l10n.purchaseOrderUnit,
           value: p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit),
           onChanged: (u) {
             p.unit = u == (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit) ? null : u;

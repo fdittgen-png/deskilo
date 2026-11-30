@@ -64,7 +64,7 @@ final lineUnitOfferProvider = Provider.autoDispose.family<LineUnitOffer, _OfferK
 });
 
 /// The offer of a line of [itemId], once the stock has answered: for code that starts a line (`startGoodsLine`) and cannot watch.
-Future<LineUnitOffer> readLineUnitOffer(ProviderContainer container, {required String workspaceId, required String itemId, required LineUnitUse use}) async {
-  final item = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: null)).future);
+Future<LineUnitOffer> readLineUnitOffer(ProviderContainer container, {required String workspaceId, required String itemId, required LineUnitUse use, String? supplierId}) async {
+  final item = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)).future);
   return offerLineUnits(business: container.read(pickableUnitsProvider(workspaceId)), item: item, use: use);
 }
