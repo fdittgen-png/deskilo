@@ -790,6 +790,22 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
+<!-- anchor: user.money.invoices.goods -->
+### Goods on an invoice
+
+**Audience:** Administrator · Owner
+
+A line marked **Sold from stock** on an invoice without a month (or on an accepted quote you invoice) sells an item you keep in stock. The stock follows the invoice.
+
+**Good to know**
+
+- Issuing takes the goods out. When you choose **Issue the invoice**, the goods leave the place named in **Stock settings** → **Stock rules** → **Place goods sold on an invoice leave from**, in the same step as the invoice is numbered. An item kept by lot leaves from the lot the line names, else from the earliest expiry first; an item kept piece by piece leaves as the pieces the line names.
+- A shortage is told before the issue. **Check the invoice** names the line whose goods are not on hand. Issuing it is refused, and nothing is numbered, unless the business allows **Stock may go below zero**. Even then, an item kept by lot or piece by piece never goes below zero.
+- Marking the invoice erroneous brings the goods back. **Mark erroneous** returns them to the place they left, with their lot and their pieces, recorded as a customer return of that invoice. Goods the customer already returned through the stock are not brought back a second time.
+- A monthly invoice carries no stock items, and its stock is not touched.
+
+**See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Picking a line from your services](help:user.money.lines.service)
+
 <!-- anchor: user.money.quotes -->
 ### Quotes
 
