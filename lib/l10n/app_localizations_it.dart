@@ -7095,6 +7095,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga le fatture che questo pagamento salda.';
 
   @override
+  String get claimRefusedInput =>
+      'L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.';
+
+  @override
   String get claimRefusedMonthlyInStandalone =>
       'Le fatture mensili si pagano con il loro mese, separatamente dalle fatture senza mese. Non è stato addebitato nulla.';
 

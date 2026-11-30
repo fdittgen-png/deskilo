@@ -7110,6 +7110,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie die Rechnungen, die diese Zahlung begleicht.';
 
   @override
+  String get claimRefusedInput =>
+      'Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.';
+
+  @override
   String get claimRefusedMonthlyInStandalone =>
       'Monatsrechnungen werden mit ihrem Monat bezahlt, getrennt von Rechnungen ohne Monat. Es wurde nichts belastet.';
 

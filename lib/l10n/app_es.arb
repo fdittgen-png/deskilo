@@ -4094,6 +4094,7 @@
   "claimRefusedCurrency": "Una de estas facturas está en otra moneda que la de los pagos del negocio. No se ha cobrado nada.",
   "claimRefusedDecided": "La empresa ya ha decidido sobre este pago.",
   "claimRefusedEmpty": "Elija las facturas que paga este pago.",
+  "claimRefusedInput": "El negocio no pudo registrar este pago tal como se introdujo. Compruebe la fecha y la forma de pago, y vuelva a intentarlo.",
   "claimRefusedMonthlyInStandalone": "Las facturas mensuales se pagan con su mes, aparte de las facturas sin mes. No se ha cobrado nada.",
   "claimRefusedMonths": "Un pago es para las facturas de un mes. No se ha cobrado nada.",
   "claimRefusedNotMyPayment": "Este pago no le corresponde retirarlo.",

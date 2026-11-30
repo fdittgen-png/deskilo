@@ -7094,6 +7094,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get claimRefusedEmpty => 'Elija las facturas que paga este pago.';
 
   @override
+  String get claimRefusedInput =>
+      'El negocio no pudo registrar este pago tal como se introdujo. Compruebe la fecha y la forma de pago, y vuelva a intentarlo.';
+
+  @override
   String get claimRefusedMonthlyInStandalone =>
       'Las facturas mensuales se pagan con su mes, aparte de las facturas sin mes. No se ha cobrado nada.';
 

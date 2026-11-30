@@ -4094,6 +4094,7 @@
   "claimRefusedCurrency": "L’une de ces factures est dans une autre devise que celle des paiements de l’entreprise. Rien n’a été débité.",
   "claimRefusedDecided": "L’entreprise a déjà décidé de ce paiement.",
   "claimRefusedEmpty": "Choisissez les factures que ce paiement règle.",
+  "claimRefusedInput": "L’entreprise n’a pas pu enregistrer ce paiement tel qu’il a été saisi. Vérifiez la date et le moyen de paiement, puis réessayez.",
   "claimRefusedMonthlyInStandalone": "Les factures mensuelles se règlent avec leur mois, séparément des factures sans mois. Rien n'a été débité.",
   "claimRefusedMonths": "Un paiement règle les factures d’un seul mois. Rien n’a été débité.",
   "claimRefusedNotMyPayment": "Ce paiement n’est pas à vous de le retirer.",

@@ -11105,6 +11105,12 @@ abstract class AppLocalizations {
   /// **'Choose the invoices this payment is for.'**
   String get claimRefusedEmpty;
 
+  /// #4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id).
+  ///
+  /// In en, this message translates to:
+  /// **'The business could not take this payment as it was entered. Check the date and the way you paid, then try again.'**
+  String get claimRefusedInput;
+
   /// #4165 a payment of invoices without a month named one that has a month (DKC16)
   ///
   /// In en, this message translates to:

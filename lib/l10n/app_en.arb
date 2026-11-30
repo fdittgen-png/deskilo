@@ -9271,6 +9271,10 @@
   "@claimRefusedEmpty": {
     "description": "#3556 Refusal: the payment named no invoice"
   },
+  "claimRefusedInput": "The business could not take this payment as it was entered. Check the date and the way you paid, then try again.",
+  "@claimRefusedInput": {
+    "description": "#4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id)."
+  },
   "claimRefusedMonthlyInStandalone": "Monthly invoices are paid with their month, apart from invoices without one. Nothing was charged.",
   "@claimRefusedMonthlyInStandalone": {
     "description": "#4165 a payment of invoices without a month named one that has a month (DKC16)"

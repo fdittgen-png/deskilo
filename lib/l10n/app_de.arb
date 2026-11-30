@@ -4094,6 +4094,7 @@
   "claimRefusedCurrency": "Eine dieser Rechnungen ist in einer anderen Währung, als der Betrieb Zahlungen annimmt. Es wurde nichts belastet.",
   "claimRefusedDecided": "Das Unternehmen hat über diese Zahlung bereits entschieden.",
   "claimRefusedEmpty": "Wählen Sie die Rechnungen, die diese Zahlung begleicht.",
+  "claimRefusedInput": "Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.",
   "claimRefusedMonthlyInStandalone": "Monatsrechnungen werden mit ihrem Monat bezahlt, getrennt von Rechnungen ohne Monat. Es wurde nichts belastet.",
   "claimRefusedMonths": "Eine Zahlung begleicht die Rechnungen eines Monats. Es wurde nichts belastet.",
   "claimRefusedNotMyPayment": "Diese Zahlung können Sie nicht zurückziehen.",

@@ -7051,6 +7051,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get claimRefusedEmpty => 'Choose the invoices this payment is for.';
 
   @override
+  String get claimRefusedInput =>
+      'The business could not take this payment as it was entered. Check the date and the way you paid, then try again.';
+
+  @override
   String get claimRefusedMonthlyInStandalone =>
       'Monthly invoices are paid with their month, apart from invoices without one. Nothing was charged.';
 

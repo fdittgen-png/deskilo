@@ -7124,6 +7124,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez les factures que ce paiement règle.';
 
   @override
+  String get claimRefusedInput =>
+      'L’entreprise n’a pas pu enregistrer ce paiement tel qu’il a été saisi. Vérifiez la date et le moyen de paiement, puis réessayez.';
+
+  @override
   String get claimRefusedMonthlyInStandalone =>
       'Les factures mensuelles se règlent avec leur mois, séparément des factures sans mois. Rien n\'a été débité.';
 

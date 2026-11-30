@@ -4094,6 +4094,7 @@
   "claimRefusedCurrency": "Una di queste fatture è in una valuta diversa da quella dei pagamenti dell’attività. Non è stato addebitato nulla.",
   "claimRefusedDecided": "L’azienda ha già deciso su questo pagamento.",
   "claimRefusedEmpty": "Scelga le fatture che questo pagamento salda.",
+  "claimRefusedInput": "L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.",
   "claimRefusedMonthlyInStandalone": "Le fatture mensili si pagano con il loro mese, separatamente dalle fatture senza mese. Non è stato addebitato nulla.",
   "claimRefusedMonths": "Un pagamento salda le fatture di un solo mese. Non è stato addebitato nulla.",
   "claimRefusedNotMyPayment": "Questo pagamento non spetta a Lei ritirarlo.",
