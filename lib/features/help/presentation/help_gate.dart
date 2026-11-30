@@ -10,9 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/deferred_gate.dart';
 import 'screens/help_screen.dart' deferred as screen;
 
 bool _loaded = false;
@@ -41,7 +39,7 @@ final helpLibraryLoaderProvider = Provider<Future<void> Function()>(
 );
 
 /// The help screen for [topic] and [anchor], once its library is there.
-class HelpGate extends ConsumerStatefulWidget {
+class HelpGate extends ConsumerWidget {
   const HelpGate({this.topic, this.anchor, super.key});
 
   static const Key loadingKey = Key('help-gate-loading');
@@ -52,44 +50,11 @@ class HelpGate extends ConsumerStatefulWidget {
   final String? anchor;
 
   @override
-  ConsumerState<HelpGate> createState() => _HelpGateState();
-}
-
-class _HelpGateState extends ConsumerState<HelpGate> {
-  late Future<void> _load = ref.read(helpLibraryLoaderProvider)();
-
-  void _retry() {
-    final again = ref.read(helpLibraryLoaderProvider)();
-    setState(() {
-      _load = again;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder<void>(
-    future: _load,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
-        return const Scaffold(body: LoadingView(key: HelpGate.loadingKey));
-      }
-      if (snapshot.hasError) {
-        final failed = ReadFailureBanner(
-          error: snapshot.error!,
-          onRetry: _retry,
-          retryKey: HelpGate.retryKey,
-        );
-        return Scaffold(
-          appBar: AppBar(),
-          body: Center(
-            key: HelpGate.failedKey,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: failed,
-            ),
-          ),
-        );
-      }
-      return screen.HelpScreen(topic: widget.topic, anchor: widget.anchor);
-    },
+  Widget build(BuildContext context, WidgetRef ref) => DeferredGate(
+    load: ref.watch(helpLibraryLoaderProvider),
+    loadingKey: loadingKey,
+    failedKey: failedKey,
+    retryKey: retryKey,
+    builder: (context) => screen.HelpScreen(topic: topic, anchor: anchor),
   );
 }
