@@ -7,7 +7,7 @@
 -- An Italian profile keeps its declarant beside the French one. Facts a country does not file, a malformed fiscal code, a row changed or
 -- deleted directly, another business, a plain member and the feature off are refused. Rolled back.
 begin;
-select plan(23);
+select plan(26);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -126,6 +126,14 @@ select ok(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000
   'a member without the settings right keeps no profile');
 select is(pg_temp.seen(pg_temp.u(6322)), 0, 'a member without the settings right reads no profile row');
 select ok(pg_temp.seen(pg_temp.u(6321)) > 0, 'the owner reads them');
+-- the business's export: the profiles go with it only for whoever reads them (workspaceSettings), not for exportData alone
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["exportData"]}' where id = pg_temp.u(6320);
+select pg_temp.as_user(pg_temp.u(6322));
+select ok(not exists (select 1 from jsonb_array_elements(public.export_workspace_records(pg_temp.u(6320))) t where t ->> 'table' = 'vat_filing_profiles'),
+  'a member who may export the business but not read its settings gets no filing profile');
+select pg_temp.as_user(pg_temp.u(6321));
+select ok(exists (select 1 from jsonb_array_elements(public.export_workspace_records(pg_temp.u(6320))) t where t ->> 'table' = 'vat_filing_profiles'),
+  'the owner''s export carries them');
 select pg_temp.as_user(pg_temp.u(6321));
 update public.workspaces set feature_flags = feature_flags || '{"vatFilingProfiles": false}' where id = pg_temp.u(6320);
 select ok(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "FR", "valid_from": "2026-07-01"}') $$) <> 'ok',

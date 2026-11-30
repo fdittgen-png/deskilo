@@ -20,7 +20,7 @@
 --     fiscal code) stay readable only under the profiles' own right, workspaceSettings, while a return is read under viewFinances. A prepared return
 --     takes it again each time it is prepared again; a filed return never changes (vat_declarations_guard keeps the filer with the
 --     figures). A return prepared before this migration keeps an empty filer: the app says its facts were not recorded.
---   * The table joins the business's export.
+--   * The table joins the business's export for whoever also holds workspaceSettings, the right its rows are read under.
 -- A refusal carries DKV03 (checked free in lib/core/codes/dk_code.dart; its words are the app's), its detail naming the reason.
 
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
@@ -458,6 +458,10 @@ begin
   foreach v_table in array v_tables loop
     -- the sessions, their entries and the day closes carry the expected cash and the differences: the finances' to export
     if v_table in ('counter_till_sessions', 'counter_cash_entries', 'counter_day_closes', 'counter_offline_sales', 'invoice_line_tracks') and not public.has_permission(p_workspace_id, 'viewFinances') then
+      continue;
+    end if;
+    -- #4533: the filing profiles hold the tax number and the declarant's fiscal code, read only under workspaceSettings
+    if v_table = 'vat_filing_profiles' and not public.has_permission(p_workspace_id, 'workspaceSettings') then
       continue;
     end if;
     select array_agg(c.column_name::text order by c.ordinal_position) into v_columns
