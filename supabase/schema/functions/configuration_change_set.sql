@@ -1,0 +1,143 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_dst jsonb;
+  v_src_ws jsonb := coalesce(p_snapshot->'workspace', '{}'::jsonb);
+  v_src_t jsonb := coalesce(p_snapshot->'tables', '{}'::jsonb);
+  v_e jsonb;
+  v_k text;
+  v_items jsonb;
+  v_out jsonb := '[]'::jsonb;
+  v_row jsonb;
+  v_other jsonb;
+  v_cmp jsonb;
+  v_after jsonb;
+  v_key text;
+  v_r record;
+  v_has_default boolean;
+begin
+  if p_mode not in ('mirror', 'merge') then
+    raise exception 'unknown change-set mode %', p_mode;
+  end if;
+  v_dst := public.export_entities(p_to, p_entities);
+  v_has_default := exists (select 1 from jsonb_array_elements(coalesce(v_dst->'tables'->'vat_rates', '[]'::jsonb)) d
+                            where coalesce((d.value->>'is_default')::boolean, false));
+
+  for v_e in select value from jsonb_array_elements(public.deployable_entities()) loop
+    if not ((v_e->>'key') = any (p_entities)) then continue; end if;
+    v_items := '[]'::jsonb;
+
+    for v_k in select jsonb_array_elements_text(v_e->'workspace_keys') loop
+      -- A merge writes only the keys the snapshot carries.
+      if p_mode = 'merge' and not v_src_ws ? v_k then continue; end if;
+      v_after := v_src_ws->v_k;
+      if p_mode = 'merge' and v_k = 'feature_flags' then
+        v_after := public.imported_feature_flags(v_after);
+      end if;
+      if v_k = 'lexicon' then
+        v_after := public.imported_lexicon(v_dst->'workspace'->'lexicon', v_after, p_mode);
+      end if;
+      if v_k = 'branding' then
+        v_after := public.imported_branding(v_dst->'workspace'->'branding', v_after, p_mode);
+      end if;
+      if v_after is distinct from (v_dst->'workspace'->v_k) then
+        v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
+          'before', v_dst->'workspace'->v_k, 'after', v_after, 'attention', false);
+      end if;
+    end loop;
+
+    if (v_e->>'key') = 'floor_plan' then
+      for v_r in select s.key, s.data, d.data as other
+                   from public.floor_plan_rows(v_src_t->'floor_plan') s
+                   left join public.floor_plan_rows(v_dst->'tables'->'floor_plan') d on d.key = s.key loop
+        if v_r.other is null then
+          v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'add', 'key', v_r.key,
+            'before', null, 'after', v_r.data, 'attention', false);
+        elsif p_mode = 'mirror' then
+          if v_r.other <> v_r.data then
+            v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'change', 'key', v_r.key,
+              'before', v_r.other, 'after', v_r.data, 'attention', false);
+          end if;
+        else
+          -- A blank background and an absent key leave the target's alone.
+          v_cmp := v_r.data;
+          if coalesce(v_cmp->>'background', '') = '' then v_cmp := v_cmp - 'background'; end if;
+          if not (v_r.other @> v_cmp) then
+            v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'change', 'key', v_r.key,
+              'before', v_r.other, 'after', v_r.data, 'attention', false);
+          end if;
+        end if;
+      end loop;
+      if p_mode = 'mirror' then
+        for v_r in select d.key, d.data from public.floor_plan_rows(v_dst->'tables'->'floor_plan') d
+                   where not exists (select 1 from public.floor_plan_rows(v_src_t->'floor_plan') s where s.key = d.key) loop
+          v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'remove', 'key', v_r.key,
+            'before', v_r.data, 'after', null, 'attention', false);
+        end loop;
+      end if;
+    else
+      for v_k in select jsonb_array_elements_text(v_e->'tables') loop
+        if p_mode = 'merge' and not v_src_t ? v_k then continue; end if;
+
+        -- A fee schedule is one setting: compared and replaced whole.
+        if p_mode = 'merge' and v_k = 'fee_bands' then
+          if jsonb_array_length(coalesce(v_src_t->'fee_bands', '[]'::jsonb)) > 0
+             and (select jsonb_agg(b.value order by (b.value->>'from_pct')::int) from jsonb_array_elements(v_src_t->'fee_bands') b)
+                 is distinct from
+                 (select jsonb_agg(b.value order by (b.value->>'from_pct')::int) from jsonb_array_elements(coalesce(v_dst->'tables'->'fee_bands', '[]'::jsonb)) b) then
+            v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'replace', 'key', 'fee_bands',
+              'before', v_dst->'tables'->'fee_bands', 'after', v_src_t->'fee_bands',
+              'attention', jsonb_array_length(coalesce(v_dst->'tables'->'fee_bands', '[]'::jsonb)) > 0,
+              'reason', 'fee_schedule_replaced_whole');
+          end if;
+          continue;
+        end if;
+
+        for v_row in select value from jsonb_array_elements(coalesce(v_src_t->v_k, '[]'::jsonb)) loop
+          v_key := public.entity_row_key(v_k, v_row);
+          v_other := null;
+          select value into v_other from jsonb_array_elements(coalesce(v_dst->'tables'->v_k, '[]'::jsonb)) o
+           where public.entity_row_key(v_k, o.value) = v_key limit 1;
+          if v_other is null then
+            v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'add', 'key', v_key,
+              'before', null, 'after', v_row, 'attention', false);
+          elsif p_mode = 'mirror' then
+            if v_other <> v_row then
+              v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'change', 'key', v_key,
+                'before', v_other, 'after', v_row, 'attention', false);
+            end if;
+          elsif (v_e->>'merge_policy') <> 'additive' then
+            v_cmp := v_row;
+            if v_k = 'vat_rates' and v_has_default then v_cmp := v_cmp - 'is_default'; end if;
+            if not (v_other @> v_cmp) then
+              v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'change', 'key', v_key,
+                'before', v_other, 'after', v_row, 'attention', false);
+            end if;
+          end if;
+        end loop;
+
+        if p_mode = 'mirror' then
+          for v_row in select value from jsonb_array_elements(coalesce(v_dst->'tables'->v_k, '[]'::jsonb)) loop
+            v_key := public.entity_row_key(v_k, v_row);
+            if not exists (select 1 from jsonb_array_elements(coalesce(v_src_t->v_k, '[]'::jsonb)) s
+                            where public.entity_row_key(v_k, s.value) = v_key) then
+              v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'remove', 'key', v_key,
+                'before', v_row, 'after', null, 'attention', false);
+            end if;
+          end loop;
+        end if;
+      end loop;
+    end if;
+
+    v_out := v_out || jsonb_build_object('key', v_e->>'key', 'kind', v_e->>'kind',
+      'group', v_e->>'group', 'merge_policy', v_e->>'merge_policy', 'items', v_items);
+  end loop;
+  return jsonb_build_object('mode', p_mode, 'entities', v_out);
+end;
+$function$

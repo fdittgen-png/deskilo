@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# #4397 -- a lane's migration that creates, restates or drops a function updates its file under supabase/schema/functions/
+# in the same branch, or the database job's comparison fails. This predicts those files on the dev project in ONE
+# rolled-back transaction: the migrations given (in order: every one not yet on dev), then pg_get_functiondef of each
+# function they name, smuggled out in the aborting RAISE. Nothing is applied.
+#
+#   tool/function_snapshot_predict.sh [--also name,name] supabase/migrations/NNNN_x.sql [more.sql ...]
+#
+# The names are every `create [or replace] function public.<name>` and `drop function [if exists] public.<name>` of the
+# files; --also adds a function the files change another way (an anchored patch through execute). A name with no
+# function left after the migrations loses its file. A body restated whole equals the replay's byte for byte; one
+# patched by anchor is dev's long-patched text and may differ: the database job's diff is then the proof, and its
+# report/functions/<name>.sql is the file to commit.
+set -euo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+project=${DESKILO_DEV_PROJECT:-zwzbynivewivvjmripeb}
+also=''
+if [[ "${1:-}" == --also ]]; then also=${2:?--also needs names}; shift 2; fi
+(($# > 0)) || { echo "usage: tool/function_snapshot_predict.sh [--also name,name] <migration.sql>..." >&2; exit 64; }
+for f in "$@"; do [[ -f "$f" ]] || { echo "function_snapshot_predict: no file $f" >&2; exit 66; }; done
+
+names=$( { grep -hoiE '(create[[:space:]]+(or[[:space:]]+replace[[:space:]]+)?function|drop[[:space:]]+function([[:space:]]+if[[:space:]]+exists)?)[[:space:]]+public\.[a-z_][a-z0-9_]*' "$@" \
+  | sed -E 's/.*public\.//' | tr 'A-Z' 'a-z'; tr ',' '\n' <<<"$also"; } | grep -E '^[a-z_][a-z0-9_]*$' | sort -u | paste -sd, -)
+[[ -n "$names" ]] || { echo "function_snapshot_predict: the files name no function; nothing to predict"; exit 0; }
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+query=$(python3 "$here/scripts/function_snapshot.py" sql --only "$names")
+[[ "$query" != *'$q$'* ]] || { echo "function_snapshot_predict: the query holds the quote tag" >&2; exit 70; }
+{
+  echo 'begin;'
+  for f in "$@"; do cat "$f"; echo; done
+  printf 'do $predict$ declare j text; begin execute $q$%s$q$ into j; raise exception %s, j; end $predict$;\nrollback;\n' \
+    "$query" "'PREDICT%'"
+} > "$work/predict.sql"
+supabase db query --linked --project-ref "$project" -f "$work/predict.sql" > "$work/out" 2>&1 || true
+
+python3 -I - "$work/out" "$work/answer.json" <<'PY'
+import json, sys
+raw = open(sys.argv[1], encoding='utf-8').read()
+i = raw.find('PREDICT')
+if i < 0:
+    sys.stderr.write('function_snapshot_predict: the migrations did not reach the prediction:\n' + raw[-3000:] + '\n')
+    sys.exit(1)
+# the CLI answers {"error": {"message": "unexpected status 400: {\"message\": \"...PREDICT{...}...\"}"}}
+outer = json.loads(raw[raw.index('{'):])
+msg = outer['error']['message']
+text = json.loads(msg[msg.index('{'):])['message']
+body, _ = json.JSONDecoder().raw_decode(text[text.index('PREDICT') + 7:])
+json.dump(body, open(sys.argv[2], 'w', encoding='utf-8'))
+PY
+
+snapshot="$here/supabase/schema/functions"
+python3 "$here/scripts/function_snapshot.py" write "$work/answer.json" "$snapshot" --partial
+IFS=, read -r -a wanted <<<"$names"
+for n in "${wanted[@]}"; do
+  if ! python3 -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$work/answer.json" "$n"; then
+    if [[ -f "$snapshot/$n.sql" ]]; then rm "$snapshot/$n.sql"; echo "function_snapshot_predict: $n is gone after the migrations: its file is removed"; fi
+  fi
+done
+echo "function_snapshot_predict: $names"
