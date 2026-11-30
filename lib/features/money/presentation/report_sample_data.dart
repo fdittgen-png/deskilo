@@ -10,6 +10,25 @@
 // name and balance would leak one member's money to whoever is editing
 // the template.
 import '../../../l10n/app_localizations.dart';
+import '../domain/escpos_receipt.dart';
+import '../domain/till_report_data.dart';
+
+/// #4481 — a sale as the till prints it: its words arrive written, as on the roll. Only its own fields join the sample;
+/// the business, the day, the lines and the total are the invoice's.
+const _sampleTillReceipt = ReceiptPrint(
+  business: 'Coworking Demo',
+  title: 'Receipt R-00042',
+  issuedAt: '2026-07-31',
+  lines: [],
+  taxLabel: 'Of which VAT',
+  tax: '24,17 €',
+  totalLabel: 'Total',
+  total: '145,00 €',
+  tenders: [ReceiptPrintTender(label: 'Cash', amount: '150,00 €')],
+  changeLabel: 'Change',
+  change: '5,00 €',
+  footer: 'Thank you',
+);
 
 /// Simulated-execution data (#474): a plausible invoice with lines and
 /// VAT, plus the reminder and legal-mention fields (#480) — the quick
@@ -154,21 +173,18 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'escompte': l10n.invoiceLegalEscompteDefault,
       'insurance': '',
       'special_mentions': '',
-      'book_period': '1 oct. 2025 – 30 sept. 2026', 'book_total_debit': '600,00 €', 'book_total_credit': '600,00 €',
-      'book_rows': [
-        {'heading': true, 'strong': false, 'label': '411000 Clients', 'detail': '', 'debit': '', 'credit': '', 'balance': ''},
-        {'heading': false, 'strong': true, 'label': 'Total 411000', 'detail': '', 'debit': '600,00 €', 'credit': '0,00 €', 'balance': '600,00 € D'},
-      ],
-      // #4481 — the till's receipt: its words arrive written, as on the roll.
-      'receipt_title': 'Receipt R-00042',
-      'receipt_tax_label': 'Of which VAT',
-      'receipt_tax': '24,17 €',
-      'receipt_total_label': 'Total',
-      'receipt_tenders': [
-        {'label': 'Cash', 'amount': '150,00 €'},
-      ],
-      'receipt_change_label': 'Change',
-      'receipt_change': '5,00 €',
-      'receipt_copy': '',
-      'receipt_footer': 'Thank you',
+      ..._sampleBook,
+      ..._sampleTill,
     };
+
+/// The general ledger's sample: one account, its heading and its total.
+const _sampleBook = <String, Object?>{
+  'book_period': '1 oct. 2025 – 30 sept. 2026', 'book_total_debit': '600,00 €', 'book_total_credit': '600,00 €',
+  'book_rows': [
+    {'heading': true, 'strong': false, 'label': '411000 Clients', 'detail': '', 'debit': '', 'credit': '', 'balance': ''},
+    {'heading': false, 'strong': true, 'label': 'Total 411000', 'detail': '', 'debit': '600,00 €', 'credit': '0,00 €', 'balance': '600,00 € D'},
+  ],
+};
+
+/// The till's own fields of [_sampleTillReceipt].
+final _sampleTill = {for (final k in tillReportPlaceholders) k: tillReportData(_sampleTillReceipt)[k]};

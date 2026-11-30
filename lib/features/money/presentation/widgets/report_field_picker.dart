@@ -280,18 +280,19 @@ String _bookFieldMeaning(String field, AppLocalizations l10n) =>
 
 /// #4481 — the till's receipt and day report's fields; any other field reads as itself.
 String _tillFieldMeaning(String field, AppLocalizations l10n) =>
-    switch (field) {
-      'receipt_title' => l10n.reportFieldMeaningReceiptTitle,
-      'receipt_tax_label' => l10n.reportFieldMeaningReceiptTaxLabel,
-      'receipt_tax' => l10n.reportFieldMeaningReceiptTax,
-      'receipt_total_label' => l10n.reportFieldMeaningReceiptTotalLabel,
-      'receipt_tenders' => l10n.reportFieldMeaningReceiptTenders,
-      'receipt_change_label' => l10n.reportFieldMeaningReceiptChangeLabel,
-      'receipt_change' => l10n.reportFieldMeaningReceiptChange,
-      'receipt_copy' => l10n.reportFieldMeaningReceiptCopy,
-      'receipt_footer' => l10n.reportFieldMeaningReceiptFooter,
-      _ => field,
-    };
+    _tillFieldMeanings[field]?.call(l10n) ?? field;
+
+final _tillFieldMeanings = <String, String Function(AppLocalizations)>{
+  'receipt_title': (l) => l.reportFieldMeaningReceiptTitle,
+  'receipt_tax_label': (l) => l.reportFieldMeaningReceiptTaxLabel,
+  'receipt_tax': (l) => l.reportFieldMeaningReceiptTax,
+  'receipt_total_label': (l) => l.reportFieldMeaningReceiptTotalLabel,
+  'receipt_tenders': (l) => l.reportFieldMeaningReceiptTenders,
+  'receipt_change_label': (l) => l.reportFieldMeaningReceiptChangeLabel,
+  'receipt_change': (l) => l.reportFieldMeaningReceiptChange,
+  'receipt_copy': (l) => l.reportFieldMeaningReceiptCopy,
+  'receipt_footer': (l) => l.reportFieldMeaningReceiptFooter,
+};
 
 /// What a field inserts: a token, or for the two loops the scaffold
 /// that iterates them — one table row per item, ready to edit.
@@ -315,9 +316,13 @@ String reportFieldMarkup(String field) => switch (field) {
         '{% for t in vat_rate_totals %}{{ t.rate }} | {{ t.net }} | {{ t.vat }} | {{ t.gross }}{% endfor %}',
       'book_rows' =>
         '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
-      'receipt_tenders' => '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
-      _ => '{{ $field }}',
+      _ => _tillLoopMarkup[field] ?? '{{ $field }}',
     };
+
+/// #4481 — the till's loop: each tender with its amount.
+const _tillLoopMarkup = {
+  'receipt_tenders': '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
+};
 
 class _FieldPickerSheet extends StatefulWidget {
   const _FieldPickerSheet({this.textKeys = const []});
