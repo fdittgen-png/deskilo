@@ -1,0 +1,318 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4540 — a migration that changes the shape of a master and carries its rows has a kept upgrade fixture.
+//
+// A master (the units, the expense categories, the cash reasons, the label formats, the payment-term
+// profiles, every card of the Master data page) changes shape when a migration creates or alters its table
+// and writes its rows: a typed text becomes a record, a setting's words become reasons, a free value becomes
+// a governed id. A rolled-back probe proves such an upgrade once; a kept fixture proves it on every run:
+// rows in the shape before (the odd ones too: a word typed twice, a blank, a value no record matches), the
+// upgrade, and assertions that nothing an owner entered is lost.
+//
+// This lint names each master's tables and, for every migration from 0961 on that creates or alters one of
+// them and writes master rows, what proves the upgrade:
+//   * a fixture: a pgTAP file whose `-- BEGIN UPGRADE <migration>` … `-- END UPGRADE` blocks are that
+//     migration's own text, verbatim (so the fixture runs the real upgrade, not a copy that drifted), or an
+//     archive seed that scripts/upgrade_equivalence_check.sh stages before the migration runs;
+//   * no owner rows: the table is new and its writes are its commands or built-in rows (why, in words);
+//   * owed: the fixture is still to be written. The owed ones only fall.
+// A new migration that changes a master's shape is refused until it is named here. 0961 is the first with a
+// kept fixture (#4499, supabase/restore/archive_seed_0960.sql); the history before it is not reopened.
+import 'dart:io';
+
+import 'package:deskilo/app/master_data/master_data_kinds.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
+
+/// The tables that hold each master's records, by [MasterDataKind] name.
+const Map<String, List<String>> _masterTables = {
+  'units': ['workspace_units', 'item_units', 'unit_conversions'],
+  'vatRates': ['vat_rates'],
+  'items': ['services'],
+  'itemGroups': ['item_groups'],
+  'services': ['services'],
+  'places': ['stock_locations'],
+  'tills': ['counter_tills', 'till_layouts'],
+  'cashReasons': ['counter_cash_reasons'],
+  'tillCategories': ['till_categories'],
+  'devices': ['till_terminals'],
+  'suppliers': ['suppliers'],
+  'supplierContactRoles': ['supplier_contact_roles'],
+  'customers': ['members'],
+  'expenseCategories': ['expense_categories'],
+  'serviceCategories': ['service_categories'],
+  'accountingExportProfiles': ['accounting_export_profiles'],
+  'paymentTermProfiles': ['payment_term_profiles'],
+  'bankAccounts': ['bank_accounts'],
+  'sites': ['sites'],
+  // #4523 — not a card (no business edits it): the governed ids an item's or a group's label format names
+  'labelFormats': ['label_formats'],
+};
+
+/// The masters above that have no card of their own.
+const Set<String> _withoutCard = {'labelFormats'};
+
+const int _floor = 961;
+
+sealed class _Proof {
+  const _Proof();
+}
+
+final class _Fixture extends _Proof {
+  const _Fixture(this.path);
+  final String path;
+}
+
+final class _NoOwnerRows extends _Proof {
+  const _NoOwnerRows(this.why);
+  final String why;
+}
+
+final class _Owed extends _Proof {
+  const _Owed(this.what);
+  final String what;
+}
+
+/// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
+const Map<String, _Proof> _shapeChanges = {
+  '0961_item_units_from_master_data.sql': _Fixture(
+    'supabase/restore/archive_seed_0960.sql',
+  ),
+  '0963_package_units.sql': _Owed(
+    '#4479 typed packaging names become the package dimension',
+  ),
+  '0968_unit_conversions.sql': _Owed(
+    '#4479 the item units\' factors become defined conversions',
+  ),
+  '0984_till_terminal_enrollment.sql': _NoOwnerRows(
+    '#4454 a new table; its writes are the enrolment commands',
+  ),
+  '0987_bank_accounts.sql': _Owed(
+    '#4496 the names on the bank statements become accounts',
+  ),
+  '0990_conversion_provenance_and_unece_list.sql': _Owed(
+    '#4479 conversions marked authored, units given their official codes',
+  ),
+  '0991_item_unit_children_follow_rename.sql': _Fixture(
+    'supabase/restore/archive_seed_0960.sql',
+  ),
+  '0997_cash_denominations.sql': _NoOwnerRows(
+    '#4511 a new column on the tills, empty; its write is the denominations command',
+  ),
+  '0998_expense_categories.sql': _Fixture(
+    'supabase/tests/database/634_upgrade_expense_categories.sql',
+  ),
+  '0999_counter_cash_reasons.sql': _Fixture(
+    'supabase/tests/database/635_upgrade_counter_cash_reasons.sql',
+  ),
+  '1003_supplier_contacts.sql': _NoOwnerRows(
+    '#4518 new tables with built-in roles, three new empty columns on the suppliers; the writes are commands',
+  ),
+  '1008_label_formats.sql': _Fixture(
+    'supabase/tests/database/636_upgrade_label_formats.sql',
+  ),
+  '1013_payment_term_profiles.sql': _Fixture(
+    'supabase/tests/database/637_upgrade_payment_term_profiles.sql',
+  ),
+  '1015_group_tax_defaults_and_receive_unit.sql': _Owed(
+    '#4479 an item that only mirrored its group\'s sale VAT follows the group',
+  ),
+  '1018_service_categories.sql': _Owed(
+    '#4529 the services\' category texts become records',
+  ),
+  '1019_till_categories.sql': _Owed(
+    '#4530 the groups\' and items\' till category words become codes',
+  ),
+  '1025_reason_codes.sql': _Owed(
+    '#4537 the built-in reasons gain the price and stock-count uses',
+  ),
+  '1027_accounting_export_profiles.sql': _NoOwnerRows(
+    '#4532 a new table; its writes are the save and retire commands',
+  ),
+};
+
+/// The owed fixtures: lower it in the same commit that adds one.
+const int _owedBudget = 8;
+
+final _comment = RegExp(r'^\s*--.*$', multiLine: true);
+final _shapeDdl = RegExp(
+  r'\b(?:create table (?:if not exists )?public\.(\w+)\b|alter table (?:only )?(?:if exists )?public\.(\w+)\s+(?:add|drop|alter|rename)\b)',
+  caseSensitive: false,
+);
+final _rowWrite = RegExp(
+  r'\b(?:insert into public\.(\w+)\b[^;]*?\bselect\b|update public\.(\w+)\b)',
+  caseSensitive: false,
+);
+final _upgradeBlock = RegExp(
+  r'^-- BEGIN UPGRADE (\S+)\n(.*?)\n-- END UPGRADE$',
+  multiLine: true,
+  dotAll: true,
+);
+
+int _number(String name) => int.parse(name.substring(0, 4));
+
+String _name(File f) => f.uri.pathSegments.last;
+
+void main() {
+  final tables = {for (final t in _masterTables.values) ...t};
+  final migrations = {
+    for (final f in sqlFiles('supabase/migrations'))
+      _name(f): f.readAsStringSync(),
+  };
+
+  /// The migrations from [_floor] on that create or alter a master's table and write master rows.
+  Set<String> detected() => {
+    for (final e in migrations.entries)
+      if (_number(e.key) >= _floor &&
+          _changesShape(e.value.replaceAll(_comment, ''), tables))
+        e.key,
+  };
+
+  test('every card of the Master data page names its tables', () {
+    final kinds = {for (final k in MasterDataKind.values) k.name};
+    expect(
+      kinds.difference(_masterTables.keys.toSet()),
+      isEmpty,
+      reason: 'name the tables that hold its records in _masterTables',
+    );
+    expect(
+      _masterTables.keys.toSet().difference(kinds).difference(_withoutCard),
+      isEmpty,
+      reason:
+          'a master here that is no MasterDataKind is listed in _withoutCard',
+    );
+  });
+
+  test('every migration that changes a master\'s shape and writes its rows is named with its proof', () {
+    final unnamed = detected().difference(_shapeChanges.keys.toSet()).toList()
+      ..sort();
+    expect(
+      unnamed,
+      isEmpty,
+      reason:
+          'give each a kept upgrade fixture (rows in the old shape, the odd ones included, the upgrade, '
+          'assertions that nothing an owner entered is lost) and name it in _shapeChanges',
+    );
+  });
+
+  test('every migration named here exists, and one without a fixture still changes a master\'s shape', () {
+    final found = detected();
+    for (final e in _shapeChanges.entries) {
+      expect(
+        migrations.containsKey(e.key),
+        isTrue,
+        reason: '${e.key} is not in supabase/migrations',
+      );
+      if (e.value is! _Fixture) {
+        expect(
+          found,
+          contains(e.key),
+          reason:
+              '${e.key} no longer reads as a shape change: take it out of _shapeChanges',
+        );
+      }
+      switch (e.value) {
+        case _NoOwnerRows(:final why):
+          expect(
+            why.trim(),
+            isNotEmpty,
+            reason: '${e.key}: say why no owner row is carried',
+          );
+        case _Owed(:final what):
+          expect(
+            what.trim(),
+            isNotEmpty,
+            reason: '${e.key}: say what the owed fixture carries',
+          );
+        case _Fixture():
+          break;
+      }
+    }
+  });
+
+  test('a fixture runs its migration\'s own upgrade, verbatim', () {
+    for (final e in _shapeChanges.entries) {
+      final proof = e.value;
+      if (proof is! _Fixture) continue;
+      final file = File(proof.path);
+      expect(
+        file.existsSync(),
+        isTrue,
+        reason: '${proof.path} (fixture of ${e.key}) does not exist',
+      );
+      if (proof.path.startsWith('supabase/restore/')) {
+        expect(
+          File('scripts/upgrade_equivalence_check.sh').readAsStringSync(),
+          contains(proof.path),
+          reason:
+              '${proof.path} is an archive seed the upgrade equivalence check does not stage',
+        );
+        continue;
+      }
+      final blocks = _upgradeBlock.allMatches(file.readAsStringSync()).toList();
+      expect(
+        blocks.where((b) => b.group(1) == e.key),
+        isNotEmpty,
+        reason: '${proof.path} holds no "-- BEGIN UPGRADE ${e.key}" block',
+      );
+      for (final b in blocks) {
+        expect(
+          b.group(1),
+          e.key,
+          reason:
+              '${proof.path} replays ${b.group(1)}, not the migration it is named for',
+        );
+        expect(
+          migrations[e.key]!.contains(b.group(2)!),
+          isTrue,
+          reason:
+              'a block of ${proof.path} is not ${e.key}\'s text verbatim: copy it from the migration',
+        );
+      }
+    }
+  });
+
+  test('every upgrade block of a database test is a fixture named here', () {
+    final named = {
+      for (final p in _shapeChanges.values)
+        if (p is _Fixture) p.path,
+    };
+    final orphans = [
+      for (final f in sqlFiles('supabase/tests/database'))
+        if (_upgradeBlock.hasMatch(f.readAsStringSync()) &&
+            !named.contains('supabase/tests/database/${_name(f)}'))
+          _name(f),
+    ];
+    expect(
+      orphans,
+      isEmpty,
+      reason: 'name each in _shapeChanges with the migration it replays',
+    );
+  });
+
+  test('the owed fixtures only fall', () {
+    final owed = _shapeChanges.values.whereType<_Owed>().length;
+    expect(
+      owed,
+      lessThanOrEqualTo(_owedBudget),
+      reason: 'a shape change is not owed: write its fixture',
+    );
+    expect(
+      owed,
+      greaterThanOrEqualTo(_owedBudget),
+      reason:
+          'a fixture was written: lower _owedBudget to $owed in the same commit',
+    );
+  });
+}
+
+bool _changesShape(String sql, Set<String> tables) {
+  String? table(Match m) => m.group(1) ?? m.group(2);
+  return _shapeDdl
+          .allMatches(sql)
+          .any((m) => tables.contains(table(m)!.toLowerCase())) &&
+      _rowWrite
+          .allMatches(sql)
+          .any((m) => tables.contains(table(m)!.toLowerCase()));
+}
