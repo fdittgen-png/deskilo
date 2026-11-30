@@ -169,3 +169,36 @@ grep -q "DKG17" "$scratch/door" || { echo "::error::the stock door was not refus
 expect "the mug came back once" "$(balance)" "1"
 expect "one reversal of the sale" "$(q "select count(*) from public.stock_reversals where source_movement_id = '$sale'")" "1"
 echo "invoice goods race: a credit note and a stock return of the same sale: one brings the mug back, the other waits and is refused"
+
+# #4558 -- a credit note and the void of the same invoice, at once. The second draft is issued now (the mug is back);
+# the holder credits its mug and keeps its transaction open; the contender asks to mark the invoice erroneous and
+# WAITS on the invoice's row, then sees the credit note and is refused (DKI04 credited): the invoice stands, credited.
+other=$(q "$(issue "$two" "$(uid)")" | tail -1)
+[[ "$other" == "issued false" ]] || { echo "::error::the second invoice was not issued: $other" >&2; exit 1; }
+inv2=$(q "select id from public.invoices where workspace_id = '$ws' and id <> '$sold' and credit_of_invoice_id is null")
+line2=$(q "select lines -> 0 #>> '{commercial,line_id}' from public.invoices where id = '$inv2'")
+psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/credit2" 2>&1 <<SQL &
+begin;
+$as_owner select 'credited ' || (public.issue_invoice_credit_note_v1('$ws', '$inv2', '$(uid)',
+  jsonb_build_array(jsonb_build_object('line_id', '$line2', 'quantity', '1'))) ->> 'replayed');
+reset role;
+\! touch '$scratch/credit2_ready'
+select pg_sleep(5);
+commit;
+SQL
+holder=$!
+wait_marker "$scratch/credit2_ready"
+PGAPPNAME="invoice-void-race" psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/void" 2>&1 <<SQL &
+begin;
+$as_owner select public.void_invoice('$inv2');
+commit;
+SQL
+contender=$!
+wait_lock "invoice-void-race"
+wait "$holder"
+wait "$contender" || true
+grep -qx "credited false" "$scratch/credit2" || { echo "::error::the second credit note was not issued" >&2; cat "$scratch/credit2" >&2; exit 1; }
+grep -q "DKI04" "$scratch/void" || { echo "::error::the void was not refused with DKI04" >&2; cat "$scratch/void" >&2; exit 1; }
+expect "the credited invoice stands" "$(q "select (voided_at is null)::text from public.invoices where id = '$inv2'")" "true"
+expect "its mug is back once" "$(balance)" "1"
+echo "invoice goods race: a credit note and a void of the same invoice: the credit note is issued, the void waits and is refused"
