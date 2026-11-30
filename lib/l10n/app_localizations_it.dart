@@ -38206,6 +38206,25 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Pagato $amount il $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount pagato il $date, stornato dal fornitore';
+  }
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Ancora dovuto: $amount';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Altri pagamenti sono registrati sulla fattura.';
+
+  @override
   String get stockChainSaleTitle => 'Ciò che questa vendita ha preso';
 
   @override

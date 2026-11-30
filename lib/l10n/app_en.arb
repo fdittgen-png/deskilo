@@ -49179,6 +49179,43 @@
       }
     }
   },
+  "stockChainPaid": "Paid {amount} on {date}",
+  "@stockChainPaid": {
+    "description": "#4173 G6 trace chain: an invoice's payments",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainPaymentReversed": "{amount} paid on {date}, taken back by the provider",
+  "@stockChainPaymentReversed": {
+    "description": "#4173 G6 trace chain: an invoice's payments",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainStillDue": "Still owed: {amount}",
+  "@stockChainStillDue": {
+    "description": "#4173 G6 trace chain: an invoice's payments",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainPaymentsMore": "More payments are recorded on the invoice.",
+  "@stockChainPaymentsMore": {
+    "description": "#4173 G6 trace chain: an invoice's payments"
+  },
   "stockChainSaleTitle": "What this sale took",
   "@stockChainSaleTitle": {
     "description": "#4436 G21 find by track ID"

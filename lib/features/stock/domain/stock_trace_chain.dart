@@ -9,9 +9,34 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 /// What a step's document is.
 enum TraceDocumentKind { delivery, counterReceipt, invoice, event, other }
 
+/// #4173 -- a payment matched to an invoice, as recorded: its amount (minor units of the invoice's currency), the day it
+/// was paid, and whether the provider took it back.
+class TracePayment {
+  const TracePayment({required this.amountMinor, required this.paidOn, required this.reversed});
+
+  final int amountMinor;
+  final DateTime paidOn;
+  final bool reversed;
+
+  factory TracePayment.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'stock_trace_chain.document.payments');
+    return TracePayment(amountMinor: r.integer('amount_cents'), paidOn: r.dateTime('paid_on'), reversed: r.stringOr('state') == 'reversed');
+  }
+}
+
 /// The document that caused a step.
 class TraceDocument {
-  const TraceDocument({required this.kind, this.id, this.label, this.supplier, this.available = true});
+  const TraceDocument({
+    required this.kind,
+    this.id,
+    this.label,
+    this.supplier,
+    this.available = true,
+    this.currency,
+    this.stillDueMinor,
+    this.payments = const [],
+    this.paymentsTruncated = false,
+  });
 
   final TraceDocumentKind kind;
   final String? id;
@@ -22,6 +47,13 @@ class TraceDocument {
 
   /// False when the reader may not see the document: only its kind is known.
   final bool available;
+
+  /// #4173 -- an invoice's currency, what it still owes and the payments matched to it (the first 20 by date; a
+  /// server before 1045 sends none of them).
+  final String? currency;
+  final int? stillDueMinor;
+  final List<TracePayment> payments;
+  final bool paymentsTruncated;
 
   static TraceDocument? fromJson(Object? json) {
     if (json is! Map) return null;
@@ -38,6 +70,10 @@ class TraceDocument {
       label: r.textOrAbsent('label') ?? r.intOrNull('label')?.toString(),
       supplier: r.stringOrNull('supplier'),
       available: r.stringOr('state') != 'unavailable',
+      currency: r.stringOrNull('currency'),
+      stillDueMinor: r.intOrNull('still_due_cents'),
+      payments: [for (final p in r.listOrAbsent('payments')) TracePayment.fromJson(p)],
+      paymentsTruncated: r.isTrue('payments_truncated'),
     );
   }
 }
