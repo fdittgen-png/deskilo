@@ -28831,6 +28831,18 @@ abstract class AppLocalizations {
   /// **'Early-payment discount'**
   String get invoiceLegalEscompteField;
 
+  /// #4535 Legal identity field: the share capital of the legal form, in the business currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Share capital ({currency})'**
+  String invoiceLegalFormCapital(String currency);
+
+  /// #4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language. amount arrives formatted in the business's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{form} with a share capital of {amount}'**
+  String invoiceLegalFormCapitalPhrase(String form, String amount);
+
   /// Legal invoice mentions (#480)
   ///
   /// In en, this message translates to:
@@ -28848,6 +28860,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Association loi 1901'**
   String get invoiceLegalFormHintAssociation;
+
+  /// #4535 Legal form list entry: keep the free text mention as typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Other: keep my own text'**
+  String get invoiceLegalFormOther;
+
+  /// #4535 Legal identity field: the legal form picked from the country's list.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal form'**
+  String get invoiceLegalFormPick;
+
+  /// #4535 Legal identity preview: the mention as invoices print it.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on invoices as: {mention}'**
+  String invoiceLegalFormPrinted(String mention);
+
+  /// #4535 Legal identity suggestion: the free text reads as a form of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'This text reads as {form}. Use the entry from the list?'**
+  String invoiceLegalFormSuggest(String form);
+
+  /// #4535 Legal identity button: take the suggested form of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get invoiceLegalFormSuggestUse;
 
   /// Legal invoice mentions (#480)
   ///

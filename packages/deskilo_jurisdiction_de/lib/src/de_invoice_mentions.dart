@@ -6,7 +6,7 @@
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
 /// Bumped in the same commit as any change of what this add-on states.
-const deInvoiceMentionsImplementationVersion = '1';
+const deInvoiceMentionsImplementationVersion = '2';
 
 /// The German invoice mentions.
 class DeInvoiceMentions extends InvoiceMentionsContribution {
@@ -23,6 +23,21 @@ class DeInvoiceMentions extends InvoiceMentionsContribution {
 
   @override
   String get profileFamily => 'de';
+
+  @override
+  String get legalFormsSource => 'Handelsgesetzbuch (e.K., OHG, KG), GmbH-Gesetz (GmbH, UG (haftungsbeschränkt)), Aktiengesetz (AG), Bürgerliches Gesetzbuch (GbR, e.V.)';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'ek', abbreviation: 'e.K.', name: 'Eingetragener Kaufmann'),
+    LegalFormEntry(code: 'gmbh', abbreviation: 'GmbH', name: 'Gesellschaft mit beschränkter Haftung', takesCapital: true),
+    LegalFormEntry(code: 'ug', abbreviation: 'UG (haftungsbeschränkt)', name: 'Unternehmergesellschaft (haftungsbeschränkt)', takesCapital: true),
+    LegalFormEntry(code: 'ag', abbreviation: 'AG', name: 'Aktiengesellschaft'),
+    LegalFormEntry(code: 'gbr', abbreviation: 'GbR', name: 'Gesellschaft bürgerlichen Rechts'),
+    LegalFormEntry(code: 'ohg', abbreviation: 'OHG', name: 'Offene Handelsgesellschaft'),
+    LegalFormEntry(code: 'kg', abbreviation: 'KG', name: 'Kommanditgesellschaft'),
+    LegalFormEntry(code: 'ev', abbreviation: 'e.V.', name: 'Eingetragener Verein', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => const [];
