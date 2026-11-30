@@ -3,9 +3,9 @@
 -- feature, a plain member and a business with the feature off cannot; a period is 1 to 1200 months or none; a name is kept once
 -- among the active records of a kind; a store, a notice and a hold name an active policy of their business, else DKX06; a notice
 -- naming a policy shows its period from the record, and a policy retired later stays on it; a store keeps the policy it named; a
--- record is never deleted. Rolled back.
+-- record is never deleted; the business's export carries them only to whoever reads them. Rolled back.
 begin;
-select plan(20);
+select plan(22);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004534' || lpad(n::text, 4, '0'))::uuid;
@@ -39,16 +39,18 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'records' || n || '@example.test', '', now(), now(), now()
-  from generate_series(1, 2) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
-  (pg_temp.u(101), 'Records 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": true, "accountingBook": true}'),
-  (pg_temp.u(102), 'Other 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": true}'),
-  (pg_temp.u(103), 'Off 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": false}');
+  from generate_series(1, 3) n;
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
+  (pg_temp.u(101), 'Records 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": true, "accountingBook": true}',
+   '{"admin": ["exportData"]}'),
+  (pg_temp.u(102), 'Other 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": true}', default),
+  (pg_temp.u(103), 'Off 4534', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"memberDataExport": true, "privacyRecords": false}', default);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
   (pg_temp.u(203), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01'),
-  (pg_temp.u(204), pg_temp.u(103), pg_temp.u(1), true, true, 'active', '2026-01-01');
+  (pg_temp.u(204), pg_temp.u(103), pg_temp.u(1), true, true, 'active', '2026-01-01'),
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(3), false, true, 'active', '2026-01-01');
 
 create temp table ids (k text primary key, id text);
 grant all on ids to authenticated;
@@ -98,6 +100,16 @@ select is(pg_temp.run_as(1, format('select public.place_retention_hold(%L, null,
 select is(pg_temp.run_as(1, format('select public.place_retention_hold(%L, null, null, ''Audit'', %L)::text',
             pg_temp.u(101), (select id from ids where k = 'marketing'))),
           'ERR DKX06 policy', 'a hold does not name a retired policy');
+
+-- ── the business's export carries the records to whoever reads them ──
+create function pg_temp.exported(p_user int) returns text language sql as $f$
+  select pg_temp.run_as(p_user, format($q$select string_agg(e ->> 'table', ',' order by e ->> 'table')
+                                          from jsonb_array_elements(public.export_workspace_records(%L)) e
+                                         where e ->> 'table' in ('retention_policies', 'privacy_data_stores')$q$, pg_temp.u(101)))
+$f$;
+grant execute on function pg_temp.exported(int) to authenticated;
+select is(pg_temp.exported(1), 'privacy_data_stores,retention_policies', 'the owner''s export carries the policies and the data stores');
+select is(pg_temp.exported(3), 'null', 'an export by someone who may export but not keep the records carries neither');
 
 -- ── never deleted ──
 select is((select count(*)::int from public.retention_policies where workspace_id = pg_temp.u(101)), 3, 'every policy kept is there, retired or not');
