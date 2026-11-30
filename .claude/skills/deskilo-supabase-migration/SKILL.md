@@ -95,6 +95,9 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
    (`supabase_migrations.schema_migrations`) agree with the files? One line when it does; else each
    file, its first differing statement and the routines it defines. Whitespace, comments and the
    version marker never count. A difference only in a body's comments is listed apart.
+   A file applied by a query (`supabase db query --file`, the post-merge apply) writes no ledger
+   entry: the ledger ends where that began, and every file after it is checked against
+   `supabase/APPLIED.sha256` instead. So the apply step always ends with `record_applied_migrations`.
 5. After an RPC change, run the rolled-back live harness against the applied
    function too — the fake answers what the test says, the database what the text means.
 

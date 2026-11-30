@@ -150,6 +150,34 @@ void main() {
     );
   });
 
+  test('after the ledger\'s last numbered entry, each file is checked against the digest recorded when it was applied', () {
+    final ledger = [
+      _entry([_file], name: '0871_stock'),
+      _entry([_file], name: '9999_grants'),
+      _entry([_file], name: 'early_named'),
+    ];
+    final gap = afterLedger(
+      ledger,
+      {
+        '0871_stock.sql': 'a',
+        '0872_kept.sql': 'b',
+        '0873_edited.sql': 'c',
+        '0874_draft.sql': 'd',
+        'readme.sql': 'e',
+      },
+      {'0871_stock.sql': 'a', '0872_kept.sql': 'b', '0873_edited.sql': 'x'},
+    );
+    expect(gap.lastEntry, '0871_stock');
+    expect(gap.recorded, ['0872_kept.sql']);
+    expect(gap.changed, ['0873_edited.sql']);
+    expect(gap.unrecorded, ['0874_draft.sql']);
+    expect(
+      gap.describe(),
+      'the ledger ends at 0871_stock; of the 3 files after it, 1 recorded in supabase/APPLIED.sha256 with the digest they have '
+      'now; 1 recorded with another digest: 0873_edited.sql; 1 not recorded (0874_draft.sql)',
+    );
+  });
+
   test(
     'the ledger reads as `supabase db query` prints it, or as a plain list',
     () {

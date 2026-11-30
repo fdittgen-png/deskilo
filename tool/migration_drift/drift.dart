@@ -303,3 +303,82 @@ String report(List<DriftFinding> findings) {
     for (final f in off) f.describe(),
   ].join('\n');
 }
+
+final _numbered = RegExp(r'^(\d{4})_');
+
+/// Where the ledger ends, and how the files after it stand against `supabase/APPLIED.sha256`: a project records nothing in
+/// its ledger for a file applied by a query, so a later file is checked against the digest recorded when it was applied.
+class AfterLedger {
+  const AfterLedger({
+    required this.lastEntry,
+    required this.recorded,
+    required this.changed,
+    required this.unrecorded,
+  });
+
+  /// The ledger's last numbered entry (a name such as `0871_stock_goods_trace`); null when it holds none.
+  final String? lastEntry;
+
+  /// Files after it recorded with the digest they have now.
+  final List<String> recorded;
+
+  /// Files after it recorded with another digest: changed since they were applied.
+  final List<String> changed;
+
+  /// Files after it not recorded: not applied yet, or applied without being recorded.
+  final List<String> unrecorded;
+
+  String describe() {
+    if (lastEntry == null) return 'the ledger holds no numbered entry';
+    final total = recorded.length + changed.length + unrecorded.length;
+    final parts = [
+      '${recorded.length} recorded in supabase/APPLIED.sha256 with the digest they have now',
+      if (changed.isNotEmpty)
+        '${changed.length} recorded with another digest: ${changed.join(', ')}',
+      if (unrecorded.isNotEmpty)
+        '${unrecorded.length} not recorded (${unrecorded.first}${unrecorded.length > 1 ? ' .. ${unrecorded.last}' : ''})',
+    ];
+    return 'the ledger ends at $lastEntry; of the $total files after it, ${parts.join('; ')}';
+  }
+}
+
+/// The files of [fileDigests] (name -> digest, `NNNN_x.sql`) after [ledger]'s last numbered entry, against [applied]
+/// (the same shape, read from `supabase/APPLIED.sha256`).
+AfterLedger afterLedger(
+  List<LedgerEntry> ledger,
+  Map<String, String> fileDigests,
+  Map<String, String> applied,
+) {
+  int? numberOf(String name) => switch (_numbered.firstMatch(name)) {
+    final m? => int.parse(m.group(1)!),
+    null => null,
+  };
+  String? last;
+  var lastNumber = -1;
+  for (final e in ledger) {
+    final n = numberOf(e.name);
+    if (n != null && n < 9000 && n > lastNumber) {
+      lastNumber = n;
+      last = e.name;
+    }
+  }
+  final after = [
+    for (final f in fileDigests.keys)
+      if ((numberOf(f) ?? -1) > lastNumber && (numberOf(f) ?? 0) < 9000) f,
+  ]..sort();
+  return AfterLedger(
+    lastEntry: last,
+    recorded: [
+      for (final f in after)
+        if (applied[f] == fileDigests[f]) f,
+    ],
+    changed: [
+      for (final f in after)
+        if (applied.containsKey(f) && applied[f] != fileDigests[f]) f,
+    ],
+    unrecorded: [
+      for (final f in after)
+        if (!applied.containsKey(f)) f,
+    ],
+  );
+}

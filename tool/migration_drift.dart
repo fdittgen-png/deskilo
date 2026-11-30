@@ -8,10 +8,13 @@
 //   dart run tool/migration_drift.dart check <ledger.json> [--dir supabase/migrations]
 //
 // <ledger.json> is the query's answer as `supabase db query` prints it ({"rows": [...]}) or a plain list of rows.
-// Exit 0 when every entry agrees, 1 when one does not, 64 on a usage error.
+// Then the files after the ledger's last numbered entry, against supabase/APPLIED.sha256: a file applied by a query
+// writes no ledger entry. Exit 0 when every entry agrees and no recorded file changed, 1 otherwise, 64 on a usage error.
 import 'dart:convert';
 import 'dart:io';
 
+import 'applied_migrations/applied.dart'
+    show baselinePath, digestOf, parseBaseline;
 import 'migration_drift/drift.dart';
 
 const ledgerQuery =
@@ -65,5 +68,22 @@ Future<void> main(List<String> args) async {
     return f.existsSync() ? f.readAsStringSync() : null;
   });
   stdout.writeln(report(findings));
-  exit(findings.every((f) => f.kind == DriftKind.agrees) ? 0 : 1);
+  // the files a project applied by a query are in no ledger: they are checked against the digest recorded when applied
+  final files = {
+    for (final f in Directory(dir).listSync().whereType<File>())
+      if (f.path.endsWith('.sql')) f.uri.pathSegments.last: digestOf(f),
+  };
+  final baseline = File(baselinePath);
+  final gap = afterLedger(
+    ledger,
+    files,
+    baseline.existsSync()
+        ? parseBaseline(baseline.readAsStringSync())
+        : const {},
+  );
+  stdout.writeln(gap.describe());
+  final agrees = findings.every(
+    (f) => f.kind == DriftKind.agrees || f.kind == DriftKind.commentsOnly,
+  );
+  exit(agrees && gap.changed.isEmpty ? 0 : 1);
 }
