@@ -14,15 +14,13 @@ import '../../../core/files/pdf_print.dart';
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_letter_layouts.dart';
 import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
-import '../providers/money_providers.dart';
+import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
 
 /// The roll the till printer setting names: 58 mm below 80.
@@ -39,7 +37,7 @@ Future<void> printTillDocument(
   required TillPrinterSettings settings,
 }) async {
   final xml = resolveLayoutXml(
-    template: await _designOf(ref),
+    template: await invoicePdfTemplateRead(ref),
     kindId: kindId,
     letterStandard: false,
     roll: tillRollOf(settings),
@@ -54,15 +52,6 @@ Future<void> printTillDocument(
   if (bytes == null) throw StateError('the $kindId PDF could not be made');
   await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
 }
-
-/// The business's design, read before the document is made (the till never watched it); none where the business does
-/// not design its documents.
-Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async =>
-    ref
-        .read(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.invoicePdfTemplate)
-    ? await ref.read(invoicePdfTemplateProvider.future)
-    : InvoicePdfTemplate.empty;
 
 /// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted.
 ReceiptPrint counterReceiptPrint(

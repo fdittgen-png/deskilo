@@ -74,6 +74,13 @@ InvoicePdfTemplate invoicePdfTemplateFor(WidgetRef ref) =>
     ? ref.read(invoicePdfTemplateProvider).requireValue
     : InvoicePdfTemplate.empty;
 
+/// #4481 — [invoicePdfTemplateFor] where nothing watched the template before the document is made (the till): the
+/// read is awaited.
+Future<InvoicePdfTemplate> invoicePdfTemplateRead(WidgetRef ref) async =>
+    ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicePdfTemplate)
+        ? await ref.read(invoicePdfTemplateProvider.future)
+        : InvoicePdfTemplate.empty;
+
 /// #910 — the day the invoice falls due: the issue date plus the delay
 /// the workspace's reminder rules define, which is the same delay the
 /// journey counts down (`invoice_journey.dart`). One source, so the

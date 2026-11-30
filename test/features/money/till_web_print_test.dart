@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/real_async.dart';
 
 final _en = AppLocalizationsEn();
 const _mmPt = 72 / 25.4;
@@ -38,8 +39,10 @@ class _Dialog {
 
   final bool fails;
   final pages = <({Uint8List bytes, String name})>[];
+  var asked = 0;
 
   Future<void> call(Uint8List bytes, {required String name}) async {
+    asked++;
     if (fails) throw StateError('no dialog');
     pages.add((bytes: bytes, name: name));
   }
@@ -60,14 +63,15 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-/// Lets the PDF be made (fonts read, pages laid out) until the dialog holds [n] pages.
-Future<void> _printed(WidgetTester tester, _Dialog dialog, int n) async {
-  for (var i = 0; i < 80 && dialog.pages.length < n; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+/// Taps [key] where time is real (the PDF reads its fonts and is laid out) until the dialog was asked [n] times.
+Future<void> _print(WidgetTester tester, Key key, _Dialog dialog, int n) async {
+  await tester.runAsync(() async {
+    await tester.tap(find.byKey(key));
+    await untilReal(
+      () => dialog.asked >= n,
+      what: 'the PDF handed to the dialog',
     );
-    await tester.pump();
-  }
+  });
   await _settle(tester);
 }
 
@@ -168,8 +172,7 @@ void main() {
           isEmpty,
           reason: 'a browser prints nothing by itself',
         );
-        await tester.tap(find.byKey(const ValueKey('till-print')));
-        await _printed(tester, dialog, 1);
+        await _print(tester, const ValueKey('till-print'), dialog, 1);
         expect(dialog.pages, hasLength(1));
         expect(
           _widthMm(dialog.pages.single.bytes),
@@ -181,8 +184,7 @@ void main() {
           _en.tillReceiptNumber(session.state.value.sold!.number),
         );
         expect(find.text(_en.tillPrinted), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('till-print-copy')));
-        await _printed(tester, dialog, 2);
+        await _print(tester, const ValueKey('till-print-copy'), dialog, 2);
         expect(dialog.pages, hasLength(2));
         expect(
           await till.copy(
@@ -234,8 +236,12 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const ValueKey('counter-receipt-print')),
         );
-        await tester.tap(find.byKey(const ValueKey('counter-receipt-print')));
-        await _printed(tester, dialog, 1);
+        await _print(
+          tester,
+          const ValueKey('counter-receipt-print'),
+          dialog,
+          1,
+        );
         expect(dialog.pages, hasLength(1));
         expect(_widthMm(dialog.pages.single.bytes), closeTo(80, 0.1));
         expect(
@@ -261,8 +267,7 @@ void main() {
         );
         host.value = const DayReportPrintButton(report: _day, currency: 'EUR');
         await _settle(tester);
-        await tester.tap(find.byKey(const ValueKey('day-report-print')));
-        await _printed(tester, dialog, 1);
+        await _print(tester, const ValueKey('day-report-print'), dialog, 1);
         expect(dialog.pages, hasLength(1));
         expect(_widthMm(dialog.pages.single.bytes), closeTo(58, 0.1));
         expect(find.text(_en.tillPrinted), findsOneWidget);
@@ -281,17 +286,7 @@ void main() {
         _web(till, dialog, DemoReceiptPrinter()),
       );
       final session = await _sale(tester, till, host);
-      await tester.tap(find.byKey(const ValueKey('till-print')));
-      for (
-        var i = 0;
-        i < 40 && find.text(_en.tillNotPrinted).evaluate().isEmpty;
-        i++
-      ) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump();
-      }
+      await _print(tester, const ValueKey('till-print'), dialog, 1);
       expect(find.text(_en.tillNotPrinted), findsOneWidget);
       expect(session.state.value.sold, isNotNull);
     },

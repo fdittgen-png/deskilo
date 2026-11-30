@@ -9,6 +9,8 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
+import 'pdf_print_constants.dart';
+
 const pdfPrintAvailable = true;
 
 Future<void> printPdf(Uint8List bytes, {required String name}) async {
@@ -35,7 +37,7 @@ Future<void> printPdf(Uint8List bytes, {required String name}) async {
   web.document.body!.appendChild(frame);
   await loaded.future;
   frame.contentWindow!.print();
-  Timer(const Duration(minutes: 1), () {
+  Timer(pdfPrintFrameKept, () {
     frame.remove();
     web.URL.revokeObjectURL(url);
   });
