@@ -66,6 +66,8 @@ abstract final class Routes {
   static const moneyExpenseCategories = '/money/expense-categories';
   /// #4522 -- the payment-term profiles.
   static const moneyPaymentTermProfiles = '/money/payment-term-profiles';
+  /// #4529 -- the categories a service is listed under.
+  static const moneyServiceCategories = '/money/service-categories';
   /// #4532 -- the numbers an accountant's file needs, kept per issuer.
   static const moneyAccountingExportProfiles = '/money/accounting-export-profiles';
   /// #4518 -- the roles of a supplier's contacts.
@@ -115,6 +117,7 @@ abstract final class Routes {
 
   /// #4514 -- the business's cash reasons, from the Master data page.
   static const tillCashReasons = '/till/reasons';
+  static const tillCategories = '/till/categories'; // #4530
 
   /// #4448 -- the layout editor of one till (`?name=` its name); [tillLayoutOf] fills in the till.
   static const tillLayout = '/till/layout/:tillId';

@@ -22,6 +22,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/till_category.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart' show StockItem;
@@ -36,8 +37,8 @@ import 'stock_quantity_field.dart';
 
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the person may see and set what an
 /// item costs or sells for (manageServices and viewFinances); #4523: whether the business prints labels (stockLabels), only then the label format is
-/// offered, else the group's is kept as it is; #4520: whether the till keys may show the stock (counterStockOnKeys).
-typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool labels, bool stockOnKeys});
+/// offered, else the group's is kept as it is; #4520: whether the till keys may show the stock (counterStockOnKeys); #4530: the till categories.
+typedef GroupChoices = ({List<StockPlaceConfig> places, List<StockVatChoice> vat, bool finance, List<StockItem> items, List<WorkspaceUnit> units, bool labels, bool stockOnKeys, List<TillCategory> tillCategories});
 
 /// Opens the sheet of [group] (null: a new group); true when something was saved or deleted.
 Future<bool> showItemGroupSheet(
@@ -46,7 +47,7 @@ Future<bool> showItemGroupSheet(
   required String workspaceId,
   required ItemGroup? group,
   required List<ItemGroup> groups,
-  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], labels: false, stockOnKeys: false),
+  GroupChoices choices = const (places: <StockPlaceConfig>[], vat: <StockVatChoice>[], finance: false, items: <StockItem>[], units: <WorkspaceUnit>[], labels: false, stockOnKeys: false, tillCategories: <TillCategory>[]),
 }) {
   final l10n = context.l10n;
   final draft = _GroupDraft(port, workspaceId, group, groups, choices, appFormatOf(context));
@@ -81,7 +82,7 @@ class _GroupDraft {
       tagMode = group?.params['tag_mode'] as String?,
       unit = group?.params['inventory_unit'] as String?,
       sold = group?.params['sold_by_weight'] as bool?,
-      showsStock = group?.params[groupParamTillShowsStock] as bool?,
+      showsStock = group?.params[groupParamTillShowsStock] as bool?, tillCategory = group?.params[groupParamCategory] as String?,
       depositItem = group?.params[groupParamDepositItem] as String?,
       zone = group?.params['home_zone_id'] as String?,
       vat = group?.params['vat_rate_id'] as String?, purchaseVat = group?.params[groupParamPurchaseVat] as String?,
@@ -92,7 +93,6 @@ class _GroupDraft {
         'shelf': '${group?.params['shelf_life_days'] ?? ''}',
         'count': '${group?.params['count_every_days'] ?? ''}',
         'age': '${group?.params['min_age'] ?? ''}',
-        'tillCategory': '${group?.params[groupParamCategory] ?? ''}',
         'keyColour': '${group?.params[groupParamColour] ?? ''}',
         'depositMinor': '${group?.params[groupParamDepositMinor] ?? ''}',
         ...GroupUnitProposals.initial(group?.params ?? const {}, format),
@@ -125,8 +125,7 @@ class _GroupDraft {
   String? unit;
   bool? sold;
   bool? showsStock;
-  String? depositItem;
-  String? zone;
+  String? tillCategory, depositItem, zone; // #4530 -- tillCategory is a category's code from the business's list
   String? vat, purchaseVat;
   String? supply;
   String? rounding;
@@ -165,7 +164,7 @@ class _GroupDraft {
       'count_every_days': _int('count'),
       'min_age': _int('age'),
       'sold_by_weight': sold,
-      groupParamCategory: _text('tillCategory'),
+      groupParamCategory: tillCategory,
       groupParamColour: _text('keyColour'),
       groupParamTillShowsStock: showsStock,
       groupParamDepositItem: depositItem,
@@ -187,11 +186,10 @@ class _GroupDraft {
     },
   );
 
-  /// The till's own settings: a category is words, a colour is #rrggbb, a deposit an amount.
+  /// The till's own settings: a colour is #rrggbb, a deposit an amount (a category is picked from the list).
   FieldErrors _tillErrors(AppLocalizations l10n) => {
     if (fields.text('keyColour').isNotEmpty && !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(fields.text('keyColour'))) 'keyColour': l10n.stockReasonOutOfRange,
     if (fields.text('depositMinor').isNotEmpty && _int('depositMinor') == null) 'depositMinor': l10n.stockReasonOutOfRange,
-    if (fields.text('tillCategory').trim().length > 40) 'tillCategory': l10n.stockReasonOutOfRange,
   };
 
   FieldErrors validate(AppLocalizations l10n) => {
@@ -334,7 +332,9 @@ class _GroupDraft {
 
   /// #4366 -- what the till reads: the quick key's category and colour, the deposit; and the label format (#4523).
   List<Widget> _tillFields(AppLocalizations l10n, void Function(void Function()) edit) => [
-      const FormGap(), AppTextField(key: const ValueKey('item-group-till-category'), controller: fields['tillCategory'], fieldKey: 'tillCategory', label: l10n.itemGroupTillCategory, onChanged: (_) => _preview = null),
+      const FormGap(), AppDropdownField<String?>(key: const ValueKey('item-group-till-category'), label: l10n.itemGroupTillCategory, value: tillCategory, // #4530 -- from the business's list
+        items: [(null, l10n.itemGroupNotSet), for (final c in tillCategoriesOffered(choices.tillCategories, held: tillCategory)) (c.code, c.name),
+          if (tillCategory != null && !choices.tillCategories.any((c) => c.code == tillCategory)) (tillCategory, tillCategory!)], onChanged: (v) => edit(() { tillCategory = v; _preview = null; })),
       const FormGap(), AppTextField(key: const ValueKey('item-group-key-colour'), controller: fields['keyColour'], fieldKey: 'keyColour', label: l10n.itemGroupKeyColour, onChanged: (_) => _preview = null),
       // #4520 -- how many are in stock, on the item's till key, where the business asked for it (counterStockOnKeys)
       if (choices.stockOnKeys) ...[const FormGap(), AppDropdownField<bool?>(key: const ValueKey('item-group-shows-stock'), label: l10n.itemGroupTillShowsStock, value: showsStock,

@@ -55,6 +55,9 @@ const _mirrors = <Mirror>[
   // #4514 -- a business's own cash reason is a name of at most this many characters; a difference names a reason.
   Mirror('kCashReasonNameMaxLength (0999)', 'lib/features/money/domain/cash_reason.dart', 'kCashReasonNameMaxLength',
       r'name text check \(name is null or char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '0999'),
+  // #4530 -- a till category's name is at most this many characters, checked before the save.
+  Mirror('kTillCategoryNameMaxLength (1019)', 'lib/features/money/domain/till_category.dart', 'kTillCategoryNameMaxLength',
+      r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '1019'),
   // #3556 -- the app refuses a selection over the payment function's limit before anything is sent.
   Mirror('maxClaimedInvoices (create-payment-order)', 'lib/features/money/domain/payment_claims.dart',
       'maxClaimedInvoices', r'export const MAX_CLAIMED_INVOICES = (\d+);',

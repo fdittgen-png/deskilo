@@ -192,7 +192,6 @@ class StockItemActions {
       ref,
       workspaceId: workspaceId,
       service: service,
-      categories: [for (final s in services) s.category],
     );
     if (context.mounted) _reloadStockRegistry(ref);
   }

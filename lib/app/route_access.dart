@@ -82,6 +82,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/till/drawer': {_P.issueInvoices, _P.viewFinances},
   '/till/day': {_P.viewFinances},
   '/till/reasons': {_P.configureTill}, // #4514
+  '/till/categories': {_P.configureTill}, // #4530
   '/till/layout/:tillId': {_P.configureTill}, // #4448
   // #4185 — the counter's receipts: the counter corrects, the finances settle a card answer.
   '/till/receipts': {_P.issueInvoices, _P.viewFinances},
@@ -101,6 +102,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/cash': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
   '/money/bank-accounts': {_P.viewFinances, _P.issueInvoices}, // #4496
   '/money/expense-categories': {_P.workspaceSettings}, // #4512
+  '/money/service-categories': {_P.workspaceSettings}, // #4529
   '/money/accounting-export-profiles': {_P.workspaceSettings}, // #4532
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522
   '/money/supplier-contact-roles': {_P.manageBilling}, // #4518

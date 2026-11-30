@@ -44,10 +44,6 @@ class ServicesScreen extends ConsumerWidget {
       ref,
       workspaceId: workspace.id,
       service: service,
-      categories: [
-        for (final s in ref.read(allServicesProvider).value ?? const <ServiceItem>[]) // empty-ok: only suggestions; an unread list proposes none
-          s.category,
-      ],
     );
   }
 

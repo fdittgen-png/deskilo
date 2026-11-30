@@ -68,6 +68,9 @@ const Map<WorkspaceFeature, String> platformDefaultReasons = {
   WorkspaceFeature.paymentTermProfiles:
       'Off, an invoice is due after the days of the dunning settings and a bill after its supplier\'s days, as before; no profile '
       'is read or offered (#4522).',
+  WorkspaceFeature.serviceCategories:
+      'Off, the business keeps the categories its services hold and the Master data page offers no editor for them; the service editor '
+      'and the services page read the list either way (#4529).',
   WorkspaceFeature.accountingExportProfiles:
       'Off, the DATEV export asks for the consultant and client numbers and the account structure on every run, as before; no profile is read or '
       'offered (#4532).',

@@ -2906,6 +2906,25 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+### Service categories
+
+**Audience:** Administrator · Owner
+
+The categories the services are listed under, on the services page and on the public page, are the business's own list, in its own words. A business starts with the texts its services already carried.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Service categories**.
+2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in order.
+3. Tap **Retire** on a category that is no longer used: it is no longer offered to another service. **Retired categories** lists them, with **Bring back**.
+4. In a service's sheet, pick its **Category** from this list, or **No category**.
+
+**Good to know**
+
+- A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- Two active categories cannot share a name. A category is never deleted, only retired.
+- The service sheet offers only the categories on this list.
+
 ### Accounting export profiles
 
 **Audience:** Administrator · Owner
@@ -3278,6 +3297,16 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited.
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
+
+### Group the till's keys in categories
+
+**Audience:** Administrator · Owner
+
+You sell many items at a counter and want the till to show them under a few chips — coffee, fresh, gifts — in the order you choose.
+
+The till groups its keys under chips, one per **Till category**, in the order of your business's list; **All** shows every key. A group picks its category in its sheet (**Till category**), and an item without one of its own shows its group's. Only a category from the list can be picked, never a typed word: two spellings of the same word are always one chip.
+
+Turn on **Till categories** (it needs till sessions) and open **Master data** › **Till categories**, where someone who may configure the tills edits them. **Add a category** gives one with its **Name**; another active category of the same name is refused. The arrows move a category up or down, which is the order of the chips at the till. A category marked **Archived** is no longer offered; the groups and items that hold it keep it, and its chip stays while a key carries it. The categories a business typed on its groups and items before became its list once: spellings that differ only in capitals or spaces became one category, named as they were written most often. With the feature off, the till and the group sheet still use the list as it is, and none is edited.
 
 ### Lay out your till
 

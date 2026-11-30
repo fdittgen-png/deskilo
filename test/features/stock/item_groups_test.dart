@@ -8,8 +8,10 @@
 // an item previews how many settings change.
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/item_group_assign_dialog.dart';
@@ -65,6 +67,7 @@ Future<DemoItemGroups> _open(
     overrides: [
       ...standardTestOverrides(),
       itemGroupsProvider.overrideWithValue(groups),
+      tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()), // #4530 the till categories the sheet offers
       currentWorkspaceProvider.overrideWith(
         (ref) async => const Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x'),
       ),
@@ -159,7 +162,7 @@ void main() {
         final w = await _open(tester, size);
         await _tap(tester, 'item-group-add');
         await tester.enterText(find.byKey(const ValueKey('item-group-name')), 'Beverages');
-        await tester.enterText(find.byKey(const ValueKey('item-group-till-category')), 'Cold drinks');
+        await _choose(tester, 'item-group-till-category', 'Fresh'); // #4530 from the business's list, never typed
         await tester.enterText(find.byKey(const ValueKey('item-group-key-colour')), 'blue');
         await _tap(tester, 'item-group-save');
         expect(find.text(_en.stockReasonOutOfRange), findsOneWidget);
@@ -172,7 +175,7 @@ void main() {
         // the settings are previewed first; a second save applies them
         await _tap(tester, 'item-group-save');
         final saved = (await w.groups('ws-1')).firstWhere((g) => g.name == 'Beverages');
-        expect(saved.params['till_category'], 'Cold drinks');
+        expect(saved.params['till_category'], 'fresh', reason: 'the group names the category by its code');
         expect(saved.params['quick_key_colour'], '#1E88E5');
         expect(saved.params['deposit_minor'], 25);
         expect(saved.params['label_template'], 'shelf_a4_2x7');

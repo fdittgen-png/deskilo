@@ -2287,6 +2287,12 @@
       ]
     },
     {
+      "key": "serviceCategories",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "serviceFulfilment",
       "maturity": "beta",
       "lifecycle": "active",
@@ -2463,6 +2469,12 @@
     },
     {
       "key": "taskRecorder",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "tillCategories",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

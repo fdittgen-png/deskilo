@@ -13,6 +13,7 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
@@ -68,6 +69,8 @@ List<Override> _reads({Exception? unitsFail}) => [
   sitesProvider.overrideWith((ref) async => const []),
   connectedTillBoardsProvider(_ws).overrideWith((ref) async => const []),
   cashReasonsProvider(_ws).overrideWith((ref) async => const []),
+  serviceCategoriesProvider(_ws).overrideWith((ref) async => const []),
+  tillCategoriesProvider(_ws).overrideWith((ref) async => const []), // #4530
   accountingExportProfilesProvider(_ws).overrideWith((ref) async => const []),
 ];
 

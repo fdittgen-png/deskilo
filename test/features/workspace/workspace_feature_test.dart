@@ -100,6 +100,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.stockLabels,
   // #4520 — the stock on the till keys is asked for.
   WorkspaceFeature.counterStockOnKeys,
+  // #4530 — editing the till categories is asked for; the till reads them anyway.
+  WorkspaceFeature.tillCategories,
   // #4165 — a customer invoice without a member-month is asked for.
   WorkspaceFeature.standaloneInvoicing,
   // #1598 — renaming the gear a member sees is asked for, never
@@ -299,6 +301,7 @@ void main() {
       'counterCashReasons': true,
       'stockLabels': true,
       'counterStockOnKeys': true,
+      'tillCategories': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

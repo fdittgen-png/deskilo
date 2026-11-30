@@ -2,8 +2,7 @@
 
 import 'help_anchor_index.dart';
 
-/// #1016 — the identity a help symbol, a guide heading, a screenshot and
-/// its crops all share.
+/// #1016 — the identity a help symbol, a guide heading, a screenshot and its crops all share.
 ///
 /// Each dotted id names a guide heading comment and its screenshot.
 /// `tool/build_help.dart` compiles the comments into the help anchor map.
@@ -17,13 +16,13 @@ abstract final class HelpAnchor {
   /// #3549/#3550 — the kind of business and what it proposes.
   static const workspaceBusinessKind = 'user.workspace.settings.business-kind';
 
-  /// The supplier balance and its scoped payable list.
   /// #4496 -- Master data › Bank accounts.
   static const moneyBankAccounts = 'user.money.bank.accounts';
 
-  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles: both kept on the Master data page.
+  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
+  static const moneyServiceCategories = 'user.money.service.categories';
   static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
@@ -74,6 +73,7 @@ abstract final class HelpAnchor {
   static const moneyTill = 'user.money.till';
   static const moneyTillDrawer = 'user.money.till-drawer';
   static const moneyTillLayout = 'user.money.till-layout';
+  static const moneyTillCategories = 'user.money.till-categories'; // #4530
   static const moneyTillOffline = 'user.money.till-offline';
   static const moneyTillPrinter = 'user.money.till-printer';
   static const moneyTillReceipts = 'user.money.till.receipts';

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4366 -- the till's quick keys: the items as a grid of keys, each in the colour its item settings give it, under the
-// category chips the items' till categories make. The keys without a category are under "All" only.
+// category chips the items' till categories make, in the order of the business's list (#4530). The keys without a
+// category are under "All" only.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,9 +23,21 @@ Color? _tillKeyColour(String? hex) {
   return Color.fromARGB(255, (rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF);
 }
 
-/// The categories of [keys], in the order of their names, each once.
-List<String> _tillCategories(List<TillKey> keys) =>
-    ({for (final k in keys) if (k.category != null && k.category!.trim().isNotEmpty) k.category!.trim()}.toList()..sort());
+/// The categories of [keys], each once: in the order of the business's list, then the ones it does not order by name.
+List<String> _tillCategories(List<TillKey> keys) {
+  final order = <String, int?>{};
+  for (final k in keys) {
+    final c = k.category?.trim();
+    if (c != null && c.isNotEmpty) order[c] ??= k.categoryOrder;
+  }
+  return order.keys.toList()
+    ..sort((a, b) {
+      final (x, y) = (order[a], order[b]);
+      if (x != null && y != null && x != y) return x.compareTo(y);
+      if ((x == null) != (y == null)) return x == null ? 1 : -1;
+      return a.compareTo(b);
+    });
+}
 
 class TillKeys extends StatefulWidget {
   const TillKeys({super.key, required this.items, required this.onTap});

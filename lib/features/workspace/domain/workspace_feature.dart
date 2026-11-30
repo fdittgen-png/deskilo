@@ -450,6 +450,8 @@ enum WorkspaceFeature {
   stockLabels,
   counterStockOnKeys,
   paymentTermProfiles,
+  serviceCategories,
+  tillCategories,
   accountingExportProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
@@ -464,8 +466,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFea
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>
     entry.tier == FeatureTier.core && entry.defaultOn;
 
-/// #2566 — the platform flags registered on by default (what an absent key
-/// used to resolve to); the demo and the server choice state them.
+/// #2566 — the platform flags registered on by default (what an absent key used to resolve to); the demo and the server choice state them.
 Map<String, bool> get platformFeaturesOnByDefault => {
       for (final e in featureManifest.values)
         if (e.tier == FeatureTier.platform && e.defaultOn) e.feature.dbKey: true,
@@ -495,8 +496,7 @@ Set<WorkspaceFeature> resolveEnabledFeatures(
 ///
 /// The registry has always expressed the hierarchy downwards — a child
 /// is ineffective while its parent is off. Read upwards it answers the
-/// question an owner actually asks at the switch: "what does this one
-/// need?"
+/// question an owner actually asks at the switch: "what does this one need?"
 List<WorkspaceFeature> requirementChain(WorkspaceFeature feature) {
   final chain = <WorkspaceFeature>[];
   var current = featureManifest[feature]?.requires;
