@@ -3057,6 +3057,7 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 **Da sapere**
 
 - Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 <!-- anchor: user.money.accounting.export.profiles -->
@@ -3327,6 +3328,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 **Da sapere**
 
 - **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
+- **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
 - I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 

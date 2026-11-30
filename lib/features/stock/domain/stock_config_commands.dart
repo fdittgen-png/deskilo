@@ -22,6 +22,16 @@ abstract interface class StockConfigCommands {
     String requestId,
   );
 
+  /// #4546 -- states, changes or gives back the sale, purchase and receive units of an item in one write ([change]: a unit left out stays, a
+  /// unit stated null goes back to the group's), read at [expectedRevision]. Works with or without item groups.
+  Future<StockSaved> saveItemUnits(
+    String workspaceId, {
+    required String itemId,
+    required int expectedRevision,
+    required String requestId,
+    required ItemUnitsChange change,
+  });
+
   /// #4402 -- makes a NEW item in one command: its service, its stock settings and its home place, all or none.
   /// [requestId] makes a retry answer the item it first made. The answer names the item and its stock revision.
   Future<StockSaved> createItem(

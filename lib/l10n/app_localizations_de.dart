@@ -33848,6 +33848,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Verkaufseinheit';
+
+  @override
   String get servicesSaveFailed =>
       'Die Leistung konnte nicht gespeichert werden. Versuchen Sie es erneut.';
 
@@ -38382,6 +38385,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
+  String get stockEditInventoryUnitFixed =>
+      'Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.';
+
+  @override
   String stockEditItemTitle(String item) {
     return 'Lagereinstellungen von $item';
   }
@@ -38398,7 +38405,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditPurchasable => 'Kann eingekauft werden';
 
   @override
+  String get stockEditPurchaseUnit => 'Einkaufseinheit';
+
+  @override
   String get stockEditRemove => 'Entfernen';
+
+  @override
+  String get stockEditSaleUnit => 'Verkaufseinheit';
 
   @override
   String get stockEditSave => 'Speichern';
@@ -38429,7 +38442,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditTrackingNone => 'Nicht verfolgt';
 
   @override
+  String stockEditUnitGroup(String unit) {
+    return 'Gruppe: $unit';
+  }
+
+  @override
   String get stockEditUnitName => 'Verpackungseinheit';
+
+  @override
+  String get stockEditUnitNone => 'Keine: die Einheit des Bestands';
 
   @override
   String get stockEditUnitPrice => 'Preis von einem';
@@ -38444,6 +38465,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockEditUnitsTitle => 'Verpackungseinheiten';
+
+  @override
+  String get stockEditUseGroupUnit => 'Die der Gruppe übernehmen';
 
   @override
   String get stockEmpty => 'Es ist noch nichts auf Lager.';

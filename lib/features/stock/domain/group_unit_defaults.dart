@@ -54,11 +54,11 @@ class GroupUnitDefaults {
       StockUnitDraft(unit: receiveUnit!, factorNum: receiveFactor!.num, factorDen: receiveFactor!.den),
   ];
 
-  /// The unit a line that BUYS the item starts in: the item's own default purchase unit, else its group's.
-  String? purchaseStart(List<StockUnitDraft> own) => own.where((u) => u.defaultPurchase).map((u) => u.unit).firstOrNull ?? purchaseUnit;
+  /// The unit a line that BUYS the item starts in: the purchase unit the item states itself (#4546), else its group's.
+  String? purchaseStart(OwnUnit? own) => own?.unit ?? purchaseUnit;
 
-  /// The unit a line that SELLS the item starts in: the item's own default sale unit, else its group's.
-  String? saleStart(List<StockUnitDraft> own) => own.where((u) => u.defaultSale).map((u) => u.unit).firstOrNull ?? saleUnit;
+  /// The unit a line that SELLS the item starts in: the sale unit the item states itself (#4546), else its group's.
+  String? saleStart(OwnUnit? own) => own?.unit ?? saleUnit;
 
   /// The price of one [unit] the group states: the price of its sale unit, unless the item lists that unit with a price of its own.
   int? priceOf(String? unit, List<StockUnitDraft> own) =>
