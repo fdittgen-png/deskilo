@@ -147,5 +147,13 @@
         "type": "String"
       }
     }
+  },
+  "refusalPrivacyRecord": "Nichts wurde gespeichert: Die Aufbewahrungsrichtlinie oder der Datenspeicher ist kein aktiver Eintrag dieses Unternehmens, oder einer seiner Werte wurde abgelehnt.",
+  "@refusalPrivacyRecord": {
+    "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalRetentionHold": "Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.",
+  "@refusalRetentionHold": {
+    "description": "#4534 privacy records: refusalRetentionHold"
   }
 }

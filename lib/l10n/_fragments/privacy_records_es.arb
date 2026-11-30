@@ -147,5 +147,13 @@
         "type": "String"
       }
     }
+  },
+  "refusalPrivacyRecord": "No se guardó nada: la política de conservación o el almacén de datos no es un registro activo de esta empresa, o uno de sus valores fue rechazado.",
+  "@refusalPrivacyRecord": {
+    "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalRetentionHold": "Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.",
+  "@refusalRetentionHold": {
+    "description": "#4534 privacy records: refusalRetentionHold"
   }
 }

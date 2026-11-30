@@ -30631,6 +30631,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
+
+  @override
+  String get refusalRetentionHold =>
+      'This hold was not placed: its issuer, its class of record or its reason was refused.';
+
+  @override
   String get refusalServiceCategory =>
       'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 
