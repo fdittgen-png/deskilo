@@ -60,6 +60,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.accountingExportProfiles,
   // #4534 — keeping the retention policies and data stores on record is asked for.
   WorkspaceFeature.privacyRecords,
+  // #4533 — keeping who files the VAT returns, dated per country, is asked for.
+  WorkspaceFeature.vatFilingProfiles,
   // #2380 — reading the bank's statements is asked for.
   WorkspaceFeature.bankImport,
   // #2470 — filing a VAT return with the tax authority is asked for.
@@ -309,6 +311,7 @@ void main() {
       'stockCountReasons': true,
       'accountingExportProfiles': true,
       'privacyRecords': true,
+      'vatFilingProfiles': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

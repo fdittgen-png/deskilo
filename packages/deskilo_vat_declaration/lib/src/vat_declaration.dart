@@ -226,7 +226,7 @@ class VatDeclaration implements SystemStamped {
         submittedChannel: row['submitted_channel'] as String? ?? '',
         submittedReceipt: row['submitted_receipt'] as String? ?? '',
         number: row['number'] as String? ?? '',
-        filer: VatReturnFiler.fromJson(row['filer']),
+        filer: VatReturnFiler.fromJson(JsonReader.of(row, context: 'vat_declarations').objectOrEmpty('filer')),
       );
 }
 
