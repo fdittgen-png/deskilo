@@ -31451,6 +31451,18 @@ abstract class AppLocalizations {
   /// **'Item groups'**
   String get itemGroupsTitle;
 
+  /// #4547 under the stock switch of an item: its stock is managed, so it is a product
+  ///
+  /// In en, this message translates to:
+  /// **'A product: its stock is managed'**
+  String get itemKindProduct;
+
+  /// #4547 under the stock switch of an item: its stock is not managed, so it is a service
+  ///
+  /// In en, this message translates to:
+  /// **'A service: no stock is managed'**
+  String get itemKindService;
+
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
@@ -59451,6 +59463,12 @@ abstract class AppLocalizations {
   /// **'{unit} (set a conversion)'**
   String standaloneInvoiceLineUnitDefine(String unit);
 
+  /// #4544 goods line variants: standaloneInvoiceLineVariantHint
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the variant (required)'**
+  String get standaloneInvoiceLineVariantHint;
+
   /// #4165 standalone invoice composer: standaloneInvoiceLines
   ///
   /// In en, this message translates to:
@@ -69389,6 +69407,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no free place for this widget on this grid.'**
   String get tillLayoutNoRoom;
+
+  /// #4543 before publishing a till layout that has nothing to sell
+  ///
+  /// In en, this message translates to:
+  /// **'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?'**
+  String get tillLayoutNothingToSell;
 
   /// #4448 the till layout editor
   ///

@@ -23,6 +23,7 @@ import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import 'goods_unit_field.dart';
 import 'line_unit_text.dart';
+import 'line_variant_field.dart';
 
 /// The units the composer offers, by the UN/ECE code the structured invoice
 /// needs: the registry of billing units belongs to the goods work (#4169).
@@ -57,6 +58,7 @@ class StandaloneLineForm {
       gross = (from ?? _newLine).grossPrice,
       rateId = from?.vatRateId,
       itemId = from?.itemId,
+      variantId = from?.variantId,
       serviceId = from?.serviceId,
       serviceSupply = from?.serviceId == null ? null : from?.supply,
       goodsUnit = from != null && from.isGoods ? (code: from.unitCode, label: from.unitLabel, un: from.unEceCode) : null,
@@ -117,6 +119,9 @@ class StandaloneLineForm {
 
   /// #4433 -- the stock item the line sells, and the unit it is then counted in (the item's own); null for a service.
   String? itemId;
+
+  /// #4544 -- the variant of [itemId] the line sells; reset when the item changes.
+  String? variantId;
   ({String code, String label, String un})? goodsUnit;
   final TextEditingController description;
   final TextEditingController quantityField;
@@ -132,6 +137,7 @@ class StandaloneLineForm {
   /// takes the item's name. The unit is first the item's code alone; its label and UN/ECE code are the workspace unit's, set once the
   /// units of the business are read (`startGoodsLine`), never a table of this file.
   void sell(InvoiceGoodsItem? item) {
+    if (item?.id != itemId) variantId = null;
     itemId = item?.id;
     if (item != null) serviceId = null;
     goodsUnit = item == null ? null : (code: item.unit, label: item.unit, un: '');
@@ -167,7 +173,7 @@ class StandaloneLineForm {
       unitPrice: decimalTextFromInput(price.text, locale: locale) ?? price.text.trim(),
       grossPrice: gross,
       vatRateId: () => rateId,
-    ).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withService(serviceId, supply: serviceSupply).withLineId(lineId);
+    ).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId);
   }
 }
 
@@ -321,6 +327,7 @@ class StandaloneLineEditor extends StatelessWidget {
                     : null,
               ),
             ],
+            LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged),
             if ((services.isNotEmpty || form.serviceId != null) && form.itemId == null) ...[
               const FormGap(),
               _serviceField(context),
