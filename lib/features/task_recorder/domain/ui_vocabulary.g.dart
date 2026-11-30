@@ -6478,6 +6478,7 @@ const List<String> uiKeyPatterns = [
   'standalone-line-{}-service',
   'standalone-line-{}-unit',
   'standalone-line-{}-variant',
+  'standalone-line-{}-variant-field',
   'starred-{}',
   'status-member-{}',
   'stock-bulk-apart-{}',
