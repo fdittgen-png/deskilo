@@ -14,6 +14,7 @@ import '../../features/task_recorder/presentation/route_classification.dart'
 import '../../features/task_recorder/presentation/screens/task_recorder_screen.dart';
 import '../../features/task_recorder/presentation/screens/task_wizard_screen.dart';
 import '../../features/task_recorder/presentation/screens/task_workbench_screen.dart';
+import '../../features/task_recorder/presentation/ui_label_words.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
@@ -24,7 +25,8 @@ List<RouteBase> taskRecorderRoutes(RouteEnv env) {
     // The task wizard: guides, recordings and tools, one screen.
     GoRoute(
       path: taskWizardRoute,
-      builder: (context, state) => const TaskWizardScreen(),
+      builder: (context, state) =>
+          const RecorderLabelsGate(child: TaskWizardScreen()),
     ),
     // #4057 — the same screen from a business's sidebar, inside its shell.
     GoRoute(
@@ -35,19 +37,22 @@ List<RouteBase> taskRecorderRoutes(RouteEnv env) {
           to: '/settings',
         ),
       ),
-      builder: (context, state) => const TaskWizardScreen(),
+      builder: (context, state) =>
+          const RecorderLabelsGate(child: TaskWizardScreen()),
     ),
     // #1865 — this account's own recordings on this device. Account-
     // level: reading, exporting and deleting them never needs a flag;
     // Start is gated by taskRecorder inside the screen.
     GoRoute(
       path: taskRecorderRoute,
-      builder: (context, state) => const TaskRecorderScreen(),
+      builder: (context, state) =>
+          const RecorderLabelsGate(child: TaskRecorderScreen()),
     ),
     // #1872 — the local task workbench: no account, no workspace.
     GoRoute(
       path: taskWorkbenchRoute,
-      builder: (context, state) => const TaskWorkbenchScreen(),
+      builder: (context, state) =>
+          const RecorderLabelsGate(child: TaskWorkbenchScreen()),
     ),
   ];
 }

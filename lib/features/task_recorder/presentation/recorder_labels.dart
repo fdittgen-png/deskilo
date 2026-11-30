@@ -18,7 +18,7 @@ import '../../workspace/presentation/screens/roles_screen_labels.dart'
     show permissionLabel;
 import '../domain/action_registry.dart';
 import 'recorder_target_vocabulary.dart';
-import 'ui_labels.g.dart';
+import 'ui_label_words.dart';
 
 /// The sentence for a registered action; null for one this build does
 /// not describe.
