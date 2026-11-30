@@ -2945,6 +2945,25 @@ I numeri che servono al file di un commercialista sono conservati una volta per 
 - Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
 - Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
 
+### Profili di dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Chi presenta le dichiarazioni IVA viene conservato per Paese, con il giorno da cui si applica ciascun insieme di dati: l’ufficio delle entrate, il numero fiscale tedesco (Steuernummer), la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata: il file di una dichiarazione presentata non cambia quando l’impresa o i suoi dati cambiano in seguito.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di dichiarazione IVA**.
+2. Toccare **Aggiunga dati di dichiarazione**, scegliere il **Paese** e il giorno da cui si applicano i dati, compilare ciò che il Paese richiede e salvare.
+3. Per cambiare i dati, toccare una riga: una nuova riga parte dai suoi dati con un giorno proprio. La riga precedente resta per le dichiarazioni preparate con essa.
+4. Toccare **Ritirare** su una riga che non si applica più. **Profili ritirati** le elenca, con **Ripristinare**.
+
+**Da sapere**
+
+- Una dichiarazione registra, quando viene preparata, l’impresa così com’è e la riga in vigore l’ultimo giorno del periodo. Preparata di nuovo, li riprende; presentata, li conserva.
+- La prima volta che un file IVA chiede i dati del Paese (il dichiarante italiano, gli indicatori spagnoli, la Steuernummer), le risposte vengono conservate qui dal primo giorno del periodo: il file successivo non chiede più nulla.
+- Una dichiarazione presentata prima di questa funzione non ha dati registrati: il suo file li chiede di nuovo e lo indica.
+
 ### Profili di pagamento
 
 **Destinatari:** Amministratore · Proprietario

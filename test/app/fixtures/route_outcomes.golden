@@ -106,6 +106,7 @@ signed-out on  /money/status -> /auth
 signed-out on  /money/supplier-contact-roles -> /auth
 signed-out on  /money/suppliers -> /auth
 signed-out on  /money/suppliers/:id -> /auth
+signed-out on  /money/vat-filing-profiles -> /auth
 signed-out on  /nfc-config -> /auth
 signed-out on  /oauth/consent -> /auth
 signed-out on  /onboarding -> /auth
@@ -300,6 +301,7 @@ signed-out off /money/status -> /auth
 signed-out off /money/supplier-contact-roles -> /auth
 signed-out off /money/suppliers -> /auth
 signed-out off /money/suppliers/:id -> /auth
+signed-out off /money/vat-filing-profiles -> /auth
 signed-out off /nfc-config -> /auth
 signed-out off /oauth/consent -> /auth
 signed-out off /onboarding -> /auth
@@ -494,6 +496,7 @@ no-space on  /money/status -> /me
 no-space on  /money/supplier-contact-roles -> /me
 no-space on  /money/suppliers -> /me
 no-space on  /money/suppliers/:id -> /me
+no-space on  /money/vat-filing-profiles -> /me
 no-space on  /nfc-config -> /me
 no-space on  /oauth/consent -> (open)
 no-space on  /onboarding -> (open)
@@ -688,6 +691,7 @@ no-space off /money/status -> /me
 no-space off /money/supplier-contact-roles -> /me
 no-space off /money/suppliers -> /me
 no-space off /money/suppliers/:id -> /me
+no-space off /money/vat-filing-profiles -> /me
 no-space off /nfc-config -> /me
 no-space off /oauth/consent -> (open)
 no-space off /onboarding -> (open)
@@ -882,6 +886,7 @@ member on  /money/status -> /calendar
 member on  /money/supplier-contact-roles -> /calendar
 member on  /money/suppliers -> /calendar
 member on  /money/suppliers/:id -> /calendar
+member on  /money/vat-filing-profiles -> /calendar
 member on  /nfc-config -> /calendar
 member on  /oauth/consent -> (open)
 member on  /onboarding -> (open)
@@ -1076,6 +1081,7 @@ member off /money/status -> /messages
 member off /money/supplier-contact-roles -> /messages
 member off /money/suppliers -> /messages
 member off /money/suppliers/:id -> /messages
+member off /money/vat-filing-profiles -> /messages
 member off /nfc-config -> /messages
 member off /oauth/consent -> (open)
 member off /onboarding -> (open)
@@ -1270,6 +1276,7 @@ admin on  /money/status -> /money
 admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)
 admin on  /money/suppliers/:id -> (open)
+admin on  /money/vat-filing-profiles -> /calendar
 admin on  /nfc-config -> (open)
 admin on  /oauth/consent -> (open)
 admin on  /onboarding -> (open)
@@ -1465,6 +1472,7 @@ admin off /money/status -> /messages
 admin off /money/supplier-contact-roles -> /messages
 admin off /money/suppliers -> /messages
 admin off /money/suppliers/:id -> /messages
+admin off /money/vat-filing-profiles -> /messages
 admin off /nfc-config -> /messages
 admin off /oauth/consent -> (open)
 admin off /onboarding -> (open)
@@ -1659,6 +1667,7 @@ owner on  /money/status -> /money
 owner on  /money/supplier-contact-roles -> (open)
 owner on  /money/suppliers -> (open)
 owner on  /money/suppliers/:id -> (open)
+owner on  /money/vat-filing-profiles -> /money
 owner on  /nfc-config -> (open)
 owner on  /oauth/consent -> (open)
 owner on  /onboarding -> (open)
@@ -1854,6 +1863,7 @@ owner off /money/status -> /messages
 owner off /money/supplier-contact-roles -> /messages
 owner off /money/suppliers -> /messages
 owner off /money/suppliers/:id -> /messages
+owner off /money/vat-filing-profiles -> /messages
 owner off /nfc-config -> /messages
 owner off /oauth/consent -> (open)
 owner off /onboarding -> (open)

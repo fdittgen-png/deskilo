@@ -653,6 +653,8 @@ public.validation_policies.validation_policies_select
 public.validation_policies.validation_policies_write
 public.vat_declarations.mcp_delegated_deny
 public.vat_declarations.vat_declarations_select
+public.vat_filing_profiles.mcp_delegated_deny
+public.vat_filing_profiles.vat_filing_profiles_select
 public.vat_rates.mcp_delegated_deny
 public.vat_rates.vat_rates_select
 public.vat_return_entries.mcp_delegated_deny

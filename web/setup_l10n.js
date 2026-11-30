@@ -1719,6 +1719,10 @@ window.SETUP_L10N={
    "privacyRecords": [
     "Privacy records",
     "The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words."
+   ],
+   "vatFilingProfiles": [
+    "VAT filing profiles",
+    "The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country's tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return."
    ]
   },
   "process": {
@@ -3857,6 +3861,10 @@ window.SETUP_L10N={
    "privacyRecords": [
     "Registres de confidentialité",
     "L'entreprise tient ses politiques de conservation et ses stockages de données dans un registre. Un avis de confidentialité et un gel de conservation désignent une politique au lieu de la décrire en mots ; une entreprise sans registre garde ses mots."
+   ],
+   "vatFilingProfiles": [
+    "Profils de déclaration de TVA",
+    "L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée."
    ]
   },
   "process": {
@@ -5995,6 +6003,10 @@ window.SETUP_L10N={
    "privacyRecords": [
     "Datenschutzverzeichnisse",
     "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte."
+   ],
+   "vatFilingProfiles": [
+    "Profile für die Umsatzsteuer-Voranmeldung",
+    "Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung."
    ]
   },
   "process": {
@@ -8133,6 +8145,10 @@ window.SETUP_L10N={
    "privacyRecords": [
     "Registros de privacidad",
     "La empresa lleva en un registro sus políticas de conservación y sus almacenes de datos. Un aviso de privacidad y una retención indican una política en lugar de describirla con palabras; una empresa sin registros conserva sus palabras."
+   ],
+   "vatFilingProfiles": [
+    "Perfiles de declaración del IVA",
+    "La empresa guarda, por país, quién presenta sus declaraciones del IVA, con la fecha desde la que se aplica cada dato: la oficina tributaria, el número fiscal del país, el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó; un cambio posterior nunca modifica una declaración presentada."
    ]
   },
   "process": {
@@ -10271,6 +10287,10 @@ window.SETUP_L10N={
    "privacyRecords": [
     "Registri della privacy",
     "L'azienda tiene a registro le proprie politiche di conservazione e i propri archivi di dati. Un'informativa sulla privacy e un blocco di conservazione indicano una politica invece di descriverla a parole; un'azienda senza registri mantiene le proprie parole."
+   ],
+   "vatFilingProfiles": [
+    "Profili di dichiarazione IVA",
+    "L’impresa conserva, per Paese, chi presenta le sue dichiarazioni IVA, con la data da cui si applica ogni dato: l’ufficio delle entrate, il numero fiscale del Paese, la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata; una modifica successiva non cambia mai una dichiarazione presentata."
    ]
   },
   "process": {

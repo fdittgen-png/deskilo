@@ -70,6 +70,9 @@ abstract final class Routes {
   static const moneyServiceCategories = '/money/service-categories';
   /// #4532 -- the numbers an accountant's file needs, kept per issuer.
   static const moneyAccountingExportProfiles = '/money/accounting-export-profiles';
+
+  /// #4533 -- who files the VAT returns, dated per country.
+  static const moneyVatFilingProfiles = '/money/vat-filing-profiles';
   /// #4518 -- the roles of a supplier's contacts.
   static const moneySupplierContactRoles = '/money/supplier-contact-roles';
   static const nfcConfig = '/nfc-config';

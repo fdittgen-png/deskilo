@@ -149,6 +149,12 @@ enum MasterDataKind {
     Icons.storage_outlined,
     [WorkspaceFeature.privacyRecords],
   ),
+  vatFilingProfiles(
+    MasterDataGroup.organisation,
+    Routes.moneyVatFilingProfiles,
+    Icons.assignment_ind_outlined,
+    [WorkspaceFeature.vatFilingProfiles],
+  ),
   paymentTermProfiles(
     MasterDataGroup.organisation,
     Routes.moneyPaymentTermProfiles,
@@ -201,6 +207,7 @@ enum MasterDataKind {
     accountingExportProfiles => l10n.accountingExportProfilesTitle,
     retentionPolicies => l10n.retentionPoliciesTitle,
     dataStores => l10n.dataStoresTitle,
+    vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -226,6 +233,7 @@ enum MasterDataKind {
     accountingExportProfiles => l10n.masterDataAccountingExportProfilesDesc,
     retentionPolicies => l10n.masterDataRetentionPoliciesDesc,
     dataStores => l10n.masterDataDataStoresDesc,
+    vatFilingProfiles => l10n.vatFilingProfilesSubtitle,
     sites => l10n.masterDataSitesDesc,
   };
 

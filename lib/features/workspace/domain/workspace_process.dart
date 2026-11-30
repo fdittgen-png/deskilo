@@ -258,6 +258,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.bankImport,
       WorkspaceFeature.vatManagement,
       WorkspaceFeature.vatDeclarations,
+      WorkspaceFeature.vatFilingProfiles, // #4533
       WorkspaceFeature.mtdSubmission,
       WorkspaceFeature.vatGroups,
       WorkspaceFeature.vatRateHistory,

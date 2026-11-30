@@ -2560,6 +2560,12 @@
       ]
     },
     {
+      "key": "vatFilingProfiles",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "vatGroups",
       "maturity": "beta",
       "lifecycle": "active",

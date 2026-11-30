@@ -13912,6 +13912,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'USt-Voranmeldungen';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung.';
+
+  @override
+  String get featureVatFilingProfilesTitle =>
+      'Profile für die Umsatzsteuer-Voranmeldung';
+
+  @override
   String get featureVatGroups => 'USt-Gruppen';
 
   @override
@@ -31066,6 +31074,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalVatReturn =>
+      'Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.';
+
+  @override
   String get regionalClock => 'Uhr';
 
   @override
@@ -46152,6 +46164,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatExigibilityTitle => 'Entstehung der Umsatzsteuer';
+
+  @override
+  String get vatFilingFactsNotRecorded =>
+      'Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.';
+
+  @override
+  String get vatFilingProfileAdd => 'Erklärungsangaben hinzufügen';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Diese Angaben passen nicht zum Land: Ein italienischer Steuercode hat 16 Buchstaben und Ziffern oder 11 Ziffern.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Geben Sie das Land und den Tag an, ab dem die Angaben gelten; ein Finanzamt hat höchstens 120 Zeichen.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Neue Erklärungsangaben';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Kein Finanzamt angegeben';
+
+  @override
+  String get vatFilingProfilePeriodBusiness =>
+      'Wie für das Unternehmen eingestellt';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Die Erklärungsangaben konnten nicht gespeichert werden.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · ab $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Für dieses Land gibt es ab diesem Tag bereits Angaben.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Finanzamt';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Finanzamtsnummer';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Noch keine Erklärungsangaben gespeichert. Die Umsatzsteuerdatei fragt die Angaben des Landes ab und behält Ihre ersten Antworten hier.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Wer die Umsatzsteuererklärungen in jedem Land abgibt, ab dem Tag, an dem die Angaben gelten. Eine Erklärung behält die Angaben, mit denen sie erstellt wurde.';
 
   @override
   String get vatGroupDeposit => 'Pfand (außerhalb der USt)';

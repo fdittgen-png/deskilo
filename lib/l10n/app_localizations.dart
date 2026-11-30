@@ -22444,6 +22444,18 @@ abstract class AppLocalizations {
   /// **'VAT declarations'**
   String get featureVatDeclarationsTitle;
 
+  /// #4533 VAT filing profiles: featureVatFilingProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country\'s tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return.'**
+  String get featureVatFilingProfilesDesc;
+
+  /// #4533 VAT filing profiles: featureVatFilingProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'VAT filing profiles'**
+  String get featureVatFilingProfilesTitle;
+
   /// #947 VAT groups: featureVatGroups
   ///
   /// In en, this message translates to:
@@ -49300,6 +49312,12 @@ abstract class AppLocalizations {
   /// **'This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.'**
   String get refusalVatRateVersioned;
 
+  /// #4533 VAT filing profiles: refusalVatReturn
+  ///
+  /// In en, this message translates to:
+  /// **'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.'**
+  String get refusalVatReturn;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -73448,6 +73466,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT falls due'**
   String get vatExigibilityTitle;
+
+  /// #4533 VAT filing profiles: vatFilingFactsNotRecorded
+  ///
+  /// In en, this message translates to:
+  /// **'This return was filed before its facts were recorded: confirm them for this file.'**
+  String get vatFilingFactsNotRecorded;
+
+  /// #4533 VAT filing profiles: vatFilingProfileAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add filing facts'**
+  String get vatFilingProfileAdd;
+
+  /// #4533 VAT filing profiles: vatFilingProfileFactsInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'These facts do not fit the country: an Italian tax code has 16 letters and digits, or 11 digits.'**
+  String get vatFilingProfileFactsInvalid;
+
+  /// #4533 VAT filing profiles: vatFilingProfileMalformed
+  ///
+  /// In en, this message translates to:
+  /// **'Name the country and the day the facts apply from; a tax office has at most 120 characters.'**
+  String get vatFilingProfileMalformed;
+
+  /// #4533 VAT filing profiles: vatFilingProfileNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New filing facts'**
+  String get vatFilingProfileNewTitle;
+
+  /// #4533 VAT filing profiles: vatFilingProfileNoOffice
+  ///
+  /// In en, this message translates to:
+  /// **'No tax office named'**
+  String get vatFilingProfileNoOffice;
+
+  /// #4533 VAT filing profiles: vatFilingProfilePeriodBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'As set for the business'**
+  String get vatFilingProfilePeriodBusiness;
+
+  /// #4533 VAT filing profiles: vatFilingProfileSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The filing facts could not be saved.'**
+  String get vatFilingProfileSaveFailed;
+
+  /// #4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{country} · from {date}'**
+  String vatFilingProfileSummary(String country, String date);
+
+  /// #4533 VAT filing profiles: vatFilingProfileTaken
+  ///
+  /// In en, this message translates to:
+  /// **'This country already has facts from that day.'**
+  String get vatFilingProfileTaken;
+
+  /// #4533 VAT filing profiles: vatFilingProfileTaxOffice
+  ///
+  /// In en, this message translates to:
+  /// **'Tax office'**
+  String get vatFilingProfileTaxOffice;
+
+  /// #4533 VAT filing profiles: vatFilingProfileTaxOfficeCode
+  ///
+  /// In en, this message translates to:
+  /// **'Tax office code'**
+  String get vatFilingProfileTaxOfficeCode;
+
+  /// #4533 VAT filing profiles: vatFilingProfilesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No filing facts kept yet. The VAT file asks the country\'s facts and keeps your first answers here.'**
+  String get vatFilingProfilesEmpty;
+
+  /// #4533 VAT filing profiles: vatFilingProfilesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Who files the VAT returns in each country, from the day each set of facts applies. A return keeps the facts it was prepared with.'**
+  String get vatFilingProfilesSubtitle;
 
   /// #947 VAT groups: vatGroupDeposit
   ///

@@ -64,6 +64,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.serviceCategories => l10n.featureServiceCategoriesTitle,
       WorkspaceFeature.accountingExportProfiles => l10n.featureAccountingExportProfilesTitle,
       WorkspaceFeature.privacyRecords => l10n.featurePrivacyRecordsTitle,
+      WorkspaceFeature.vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesTitle,
       WorkspaceFeature.validationChain => l10n.featureValidationChainTitle,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsTitle,

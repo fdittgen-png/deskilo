@@ -8447,6 +8447,14 @@
   "@featureVatDeclarationsTitle": {
     "description": "Feature toggle title (#534)"
   },
+  "featureVatFilingProfilesDesc": "Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung.",
+  "@featureVatFilingProfilesDesc": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "featureVatFilingProfilesTitle": "Profile für die Umsatzsteuer-Voranmeldung",
+  "@featureVatFilingProfilesTitle": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesTitle"
+  },
   "featureVatGroups": "USt-Gruppen",
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
@@ -17831,6 +17839,10 @@
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
+  },
+  "refusalVatReturn": "Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
   "regionalClock": "Uhr",
   "@regionalClock": {
@@ -27315,6 +27327,70 @@
   "vatExigibilityTitle": "Entstehung der Umsatzsteuer",
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
+  },
+  "vatFilingFactsNotRecorded": "Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.",
+  "@vatFilingFactsNotRecorded": {
+    "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "vatFilingProfileAdd": "Erklärungsangaben hinzufügen",
+  "@vatFilingProfileAdd": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileAdd"
+  },
+  "vatFilingProfileFactsInvalid": "Diese Angaben passen nicht zum Land: Ein italienischer Steuercode hat 16 Buchstaben und Ziffern oder 11 Ziffern.",
+  "@vatFilingProfileFactsInvalid": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileFactsInvalid"
+  },
+  "vatFilingProfileMalformed": "Geben Sie das Land und den Tag an, ab dem die Angaben gelten; ein Finanzamt hat höchstens 120 Zeichen.",
+  "@vatFilingProfileMalformed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileMalformed"
+  },
+  "vatFilingProfileNewTitle": "Neue Erklärungsangaben",
+  "@vatFilingProfileNewTitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNewTitle"
+  },
+  "vatFilingProfileNoOffice": "Kein Finanzamt angegeben",
+  "@vatFilingProfileNoOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNoOffice"
+  },
+  "vatFilingProfilePeriodBusiness": "Wie für das Unternehmen eingestellt",
+  "@vatFilingProfilePeriodBusiness": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilePeriodBusiness"
+  },
+  "vatFilingProfileSaveFailed": "Die Erklärungsangaben konnten nicht gespeichert werden.",
+  "@vatFilingProfileSaveFailed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSaveFailed"
+  },
+  "vatFilingProfileSummary": "{country} · ab {date}",
+  "@vatFilingProfileSummary": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vatFilingProfileTaken": "Für dieses Land gibt es ab diesem Tag bereits Angaben.",
+  "@vatFilingProfileTaken": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaken"
+  },
+  "vatFilingProfileTaxOffice": "Finanzamt",
+  "@vatFilingProfileTaxOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOffice"
+  },
+  "vatFilingProfileTaxOfficeCode": "Finanzamtsnummer",
+  "@vatFilingProfileTaxOfficeCode": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOfficeCode"
+  },
+  "vatFilingProfilesEmpty": "Noch keine Erklärungsangaben gespeichert. Die Umsatzsteuerdatei fragt die Angaben des Landes ab und behält Ihre ersten Antworten hier.",
+  "@vatFilingProfilesEmpty": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesEmpty"
+  },
+  "vatFilingProfilesSubtitle": "Wer die Umsatzsteuererklärungen in jedem Land abgibt, ab dem Tag, an dem die Angaben gelten. Eine Erklärung behält die Angaben, mit denen sie erstellt wurde.",
+  "@vatFilingProfilesSubtitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesSubtitle"
   },
   "vatGroupDeposit": "Pfand (außerhalb der USt)",
   "@vatGroupDeposit": {

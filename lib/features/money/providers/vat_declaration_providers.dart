@@ -15,6 +15,8 @@ import '../domain/vat_filing_files.dart';
 import '../domain/vat_return_documents.dart';
 import 'money_providers.dart';
 
+export 'vat_filing_profile_providers.dart' show vatFilerSourcesProvider;
+
 part 'vat_declaration_providers.g.dart';
 
 /// The workspace's VAT declarations (0107), newest period first. Own

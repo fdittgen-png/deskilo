@@ -11,6 +11,7 @@ export 'accounting_export_profile_providers.dart';
 export 'expense_category_providers.dart';
 export 'payment_term_profile_providers.dart';
 export 'service_category_providers.dart';
+export 'vat_filing_profile_providers.dart';
 
 final purchaseRepositoryProvider = Provider<PurchaseRepository>(
   (ref) => SupabasePurchaseRepository(ref.watch(moneyClientProvider)),

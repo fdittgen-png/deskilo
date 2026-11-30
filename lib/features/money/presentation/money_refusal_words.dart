@@ -42,5 +42,8 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       // #4534 (1036): a privacy record or notice refused (DKX06), a retention hold refused (DKX07): the reason is in the detail.
       DkCode.dkx06 => l10n.refusalPrivacyRecord,
       DkCode.dkx07 => l10n.refusalRetentionHold,
+      // #4533 (1038): a VAT return refused for its state (filed, overlapping a filed one, a period that is no period, a business not VAT
+      // registered) or changed outside its commands; the detail names which.
+      DkCode.dkv04 => l10n.refusalVatReturn,
       _ => null,
     };

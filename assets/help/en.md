@@ -2945,6 +2945,25 @@ The numbers an accountant's file needs are kept once for each issuer instead of 
 - An export that started from a profile shows it in the export log, whatever happens to the profile later.
 - The consultant number is 1 to 7 digits and the client number 1 to 5; the account length is 4 to 8.
 
+### VAT filing profiles
+
+**Audience:** Administrator · Owner
+
+Who files the VAT returns is kept per country, with the day each set of facts applies from: the tax office, the German tax number (Steuernummer), the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with, so a filed return's file never changes when the business or its facts change later.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **VAT filing profiles**.
+2. Tap **Add filing facts**, pick the **Country** and the day the facts apply from, fill in what the country files and save.
+3. To change the facts, tap a row: a new row starts from its facts with a day of its own. The earlier row stays for the returns prepared under it.
+4. Tap **Retire** on a row that no longer applies. **Retired profiles** lists them, with **Bring back**.
+
+**Good to know**
+
+- A return records, when it is prepared, the business as it stands and the row in force on the period's last day. Prepared again, it takes them again; filed, it keeps them.
+- The first time a VAT file asks the country's facts (the Italian declarant, the Spanish flags, the Steuernummer), the answers are kept here from the period's first day: the next file asks nothing.
+- A return filed before this feature existed has no recorded facts: its file asks them again and says so.
+
 ### Payment-term profiles
 
 **Audience:** Administrator · Owner

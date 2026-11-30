@@ -3080,6 +3080,26 @@ Die Nummern, die die Datei eines Steuerberaters braucht, werden einmal je Ausste
 - Ein Export, der von einem Profil ausging, zeigt es im Exportprotokoll, was auch später mit dem Profil geschieht.
 - Die Beraternummer hat 1 bis 7 Ziffern, die Mandantennummer 1 bis 5; die Kontenlänge liegt zwischen 4 und 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Profile für die Umsatzsteuer-Voranmeldung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Wer die Umsatzsteuererklärungen abgibt, wird je Land festgehalten, mit dem Tag, ab dem die Angaben gelten: Finanzamt, Steuernummer, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; die Datei einer abgegebenen Erklärung ändert sich nicht, wenn sich das Unternehmen oder die Angaben später ändern.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Profile für die Umsatzsteuer-Voranmeldung**.
+2. Tippen Sie auf **Erklärungsangaben hinzufügen**, wählen Sie das **Land** und den Tag, ab dem die Angaben gelten, füllen Sie aus, was das Land verlangt, und speichern Sie.
+3. Um die Angaben zu ändern, tippen Sie auf eine Zeile: Eine neue Zeile beginnt mit ihren Angaben und einem eigenen Tag. Die frühere Zeile bleibt für die Erklärungen, die mit ihr erstellt wurden.
+4. Tippen Sie bei einer Zeile, die nicht mehr gilt, auf **Stilllegen**. **Stillgelegte Profile** listet sie, mit **Wieder aktivieren**.
+
+**Gut zu wissen**
+
+- Eine Erklärung hält beim Erstellen das Unternehmen fest, wie es ist, und die Zeile, die am letzten Tag des Zeitraums gilt. Erneut erstellt, übernimmt sie beides neu; abgegeben, behält sie es.
+- Fragt eine Umsatzsteuerdatei zum ersten Mal die Angaben des Landes ab (die italienische erklärende Person, die spanischen Kennzeichen, die Steuernummer), werden die Antworten hier ab dem ersten Tag des Zeitraums festgehalten: Die nächste Datei fragt nichts mehr.
+- Eine Erklärung, die vor dieser Funktion abgegeben wurde, hat keine festgehaltenen Angaben: Ihre Datei fragt sie erneut ab und sagt es.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Zahlungsprofile
 

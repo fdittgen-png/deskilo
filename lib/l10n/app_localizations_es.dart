@@ -13884,6 +13884,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'Declaraciones de IVA';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'La empresa guarda, por país, quién presenta sus declaraciones del IVA, con la fecha desde la que se aplica cada dato: la oficina tributaria, el número fiscal del país, el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó; un cambio posterior nunca modifica una declaración presentada.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'Perfiles de declaración del IVA';
+
+  @override
   String get featureVatGroups => 'Grupos de IVA';
 
   @override
@@ -30986,6 +30993,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.';
 
   @override
+  String get refusalVatReturn =>
+      'Esta declaración del IVA no se puede cambiar así: su periodo está presentado o se solapa con una declaración presentada, el periodo no es válido, o la empresa no está dada de alta en el IVA. Prepárela de nuevo, o declare el cambio en el periodo siguiente.';
+
+  @override
   String get regionalClock => 'Reloj';
 
   @override
@@ -46016,6 +46027,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vatExigibilityTitle => 'Devengo del IVA';
+
+  @override
+  String get vatFilingFactsNotRecorded =>
+      'Esta declaración se presentó antes de que se guardaran sus datos: confírmelos para este fichero.';
+
+  @override
+  String get vatFilingProfileAdd => 'Añadir datos de declaración';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Estos datos no corresponden al país: un código fiscal italiano tiene 16 letras y dígitos, u 11 dígitos.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Indique el país y el día desde el que se aplican los datos; una oficina tributaria tiene como máximo 120 caracteres.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Nuevos datos de declaración';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Ninguna oficina tributaria indicada';
+
+  @override
+  String get vatFilingProfilePeriodBusiness =>
+      'Como está configurado para la empresa';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'No se pudieron guardar los datos de declaración.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · desde el $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken => 'Este país ya tiene datos desde ese día.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Oficina tributaria';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Código de la oficina tributaria';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Aún no se guarda ningún dato de declaración. El fichero del IVA pide los datos del país y guarda aquí sus primeras respuestas.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Quién presenta las declaraciones del IVA en cada país, desde el día en que se aplica cada conjunto de datos. Una declaración conserva los datos con los que se preparó.';
 
   @override
   String get vatGroupDeposit => 'Envase retornable (fuera del IVA)';

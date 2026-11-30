@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4539: a controlled field holds a value of its reference whatever writes it. This file is the direct door: the owner writes the
+-- #4539: a controlled field holds a value of its reference whatever writes it (an item's inventory unit and VAT rate among them, 1040). This file is the direct door: the owner writes the
 -- table with the client's rights, past every command, an unknown value, a retired one and another business's; where the table takes
 -- such writes each refuses with the code of the field, the code the commands give (636); a table no client writes refuses them all.
 -- A write that lands, or a refusal under another code, fails the matrix. Rolled back.
 begin;
-select plan(54);
+select plan(63);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -98,13 +98,21 @@ insert into matrix (field, door, kase, got)
 select 'till category', 'update services.till_category', b.kase, pg_temp.door(1, format('update public.services set till_category = %L where id = %L',
   b.till, pg_temp.u(301))) from bad b order by b.n;
 
--- VAT rate: a new item, an item's, where the rate is unknown or another business's
+-- VAT rate: a new item, an item's, where the rate is unknown, retired or another business's
 insert into matrix (field, door, kase, got)
 select 'VAT rate', 'insert services.vat_rate_id', b.kase, pg_temp.door(1, format('insert into public.services (workspace_id, name, vat_rate_id) values (%L, %L, %L)',
-  pg_temp.u(101), 'Taxed ' || b.n, b.vat)) from bad b where b.kase <> 'retired' order by b.n;
+  pg_temp.u(101), 'Taxed ' || b.n, b.vat)) from bad b order by b.n;
 insert into matrix (field, door, kase, got)
 select 'VAT rate', 'update services.vat_rate_id', b.kase, pg_temp.door(1, format('update public.services set vat_rate_id = %L where id = %L',
-  b.vat, pg_temp.u(301))) from bad b where b.kase <> 'retired' order by b.n;
+  b.vat, pg_temp.u(301))) from bad b order by b.n;
+
+-- unit: a new item's inventory unit, an item's
+insert into matrix (field, door, kase, got)
+select 'unit', 'insert services.inventory_unit', b.kase, pg_temp.door(1, format('insert into public.services (workspace_id, name, inventory_unit) values (%L, %L, %L)',
+  pg_temp.u(101), 'Counted ' || b.n, b.unit)) from bad b order by b.n;
+insert into matrix (field, door, kase, got)
+select 'unit', 'update services.inventory_unit', b.kase, pg_temp.door(1, format('update public.services set inventory_unit = %L where id = %L',
+  b.unit, pg_temp.u(301))) from bad b order by b.n;
 
 -- unit: an item's sale, purchase and receive unit
 insert into matrix (field, door, kase, got)
@@ -157,13 +165,15 @@ select is((select count(*)::int from public.packages where workspace_id = pg_tem
 
 -- what a row already holds stays when its rate is retired or its unit archived later
 insert into public.packages (id, workspace_id, name, days, price_cents, vat_rate_id) values (pg_temp.u(701), pg_temp.u(101), 'Month', 20, 30000, pg_temp.u(501));
-update public.services set default_sale_unit = 'crate' where id = pg_temp.u(301);
+update public.services set default_sale_unit = 'crate', vat_rate_id = pg_temp.u(501) where id = pg_temp.u(301);
 update public.vat_rates set active = false where id = pg_temp.u(501);
 update public.workspace_units set archived = true where workspace_id = pg_temp.u(101) and code = 'crate';
 select is(pg_temp.door(1, format('update public.packages set price_cents = 32000 where id = %L', pg_temp.u(701))), 'written',
   'a package keeps the rate it holds once the rate is retired');
 select is(pg_temp.door(1, format('update public.services set name = ''Big mugs'' where id = %L', pg_temp.u(301))), 'written',
-  'an item keeps the sale unit it holds once the unit is archived');
+  'an item keeps the sale unit and the VAT rate it holds once the unit is archived and the rate retired');
+select is((select default_sale_unit || '|' || vat_rate_id::text from public.services where id = pg_temp.u(301)), 'crate|' || pg_temp.u(501)::text,
+  'and holds them still');
 
 select * from finish();
 rollback;
