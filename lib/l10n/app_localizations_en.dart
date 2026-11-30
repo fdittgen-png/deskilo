@@ -5188,6 +5188,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This code cannot be used. It may be wrong, expired, withdrawn or already taken by another account. Ask the business for a new one.';
 
   @override
+  String get billingAccessDeclare => 'Declare as paid';
+
+  @override
   String get billingAccessEnter => 'Use a billing code';
 
   @override
@@ -5248,7 +5251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Paying these invoices from here comes with a later update.';
+      'Pay these invoices online, or declare a payment you already made: the business confirms it.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7049,6 +7052,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get claimRefusedEmpty => 'Choose the invoices this payment is for.';
+
+  @override
+  String get claimRefusedInput =>
+      'The business could not take this payment as it was entered. Check the date and the way you paid, then try again.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>
@@ -30608,6 +30615,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'This country, currency or language is not one the app knows: pick it from the list.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'A member who left comes back as a new member: set them active to welcome them back.';
 
@@ -43361,6 +43372,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutCalcPush => 'Onto the selected line';
 
   @override
+  String get tillLayoutCanvasHelp => 'The grid of the layout';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'The widgets you can add';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Long press and drag to move it, or use the buttons below the grid';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, column $col, row $row, $cols by $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Which function?';
 
   @override
@@ -43446,6 +43478,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutKindUnknown => 'A widget this app does not know';
 
   @override
+  String get tillLayoutLoadNew => 'Load the new layout';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'A new layout is published for this till.';
+
+  @override
   String get tillLayoutNoRoom =>
       'There is no free place for this widget on this grid.';
 
@@ -43464,6 +43503,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Sale';
+
+  @override
+  String get tillLayoutPreviewHelp => 'The preview of the layout';
+
+  @override
+  String get tillLayoutPreviewShow => 'Show the preview';
 
   @override
   String get tillLayoutPublish => 'Publish to the till';
@@ -43487,6 +43532,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillLayoutResetDone => 'This till uses its generated keys again.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Drag to resize';
 
   @override
   String get tillLayoutSizeDesk => 'Desk width';

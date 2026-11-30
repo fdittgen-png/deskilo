@@ -84,5 +84,7 @@
   "tillReturnNotAllowed": "Vous ne pouvez pas reprendre une consigne à la caisse.",
   "tillReturnTracked": "Cette consigne est suivie par lot ou étiquette : elle n'est pas reprise à la caisse.",
   "tillReturnNotDeposit": "Cet article n'est la consigne d'aucun article vendu.",
-  "tillReturnedLabel": "Consigne reprise : {item}"
+  "tillReturnedLabel": "Consigne reprise : {item}",
+  "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
+  "tillLayoutLoadNew": "Charger la nouvelle disposition"
 }

@@ -3059,6 +3059,21 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
 
+### Des biens sur une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur un devis accepté que vous facturez) vend un article que vous gardez en stock. Le stock suit la facture.
+
+**Bon à savoir**
+
+- L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
+- Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
+- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
+
+**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Choisir une ligne parmi vos services](help:user.money.lines.service)
+
 ### Devis
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3341,7 +3356,7 @@ Activez **Dispositions de caisse** (il faut les sessions de caisse). Dans **Tiro
 
 La disposition a une grille pour chaque largeur où la caisse est utilisée : **Largeur téléphone**, **Largeur tablette** et **Largeur bureau**. **Ajouter un élément** place une touche article, une touche de fonction (comme **Encaisser en espèces** ou **Client suivant**), un pavé numérique, une calculatrice, le panier, le total et la monnaie ou un autre outil à la première place libre où il tient. Touchez un élément pour le sélectionner ; les boutons sous la grille le déplacent et l'élargissent, le rétrécissent, l'allongent ou le raccourcissent d'un pas à la fois. Un pas qui sortirait de la grille, chevaucherait un autre élément ou rendrait un outil trop petit n'est pas proposé.
 
-**Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une caisse déjà ouverte garde sa disposition jusqu'à sa prochaine session : la caisse ne change jamais pendant une vente. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles. Une disposition sans touche d'article ni de catégorie ne vend rien : la caisse et son boîtier gardent les touches qu'ils font de vos articles, et l'éditeur le dit avant que vous la publiiez.
+**Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une disposition publiée pendant une vente ne change pas cette vente : dès que le panier est vide, la caisse propose **Charger la nouvelle disposition** et affiche la nouvelle disposition quand vous appuyez dessus. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles. Une disposition sans touche d'article ni de catégorie ne vend rien : la caisse et son boîtier gardent les touches qu'ils font de vos articles, et l'éditeur le dit avant que vous la publiiez.
 
 À la caisse, les touches agissent comme vous les avez placées. Le **pavé numérique** saisit une quantité avec le séparateur décimal de votre langue (1,5) ; la touche d'article suivante vend cette quantité, et un article pesé la prend comme poids au lieu de la demander. **Quantité ×** place plutôt la quantité saisie sur la dernière ligne. La **calculatrice** compte exactement, et **Sur la ligne choisie** fait de son résultat la quantité de cette ligne : celle que vous avez touchée dans le panier, sinon la dernière. Pour un membre qui a le droit de modifier un prix, **Prendre comme prix** propose le résultat comme prix de la ligne et en demande la raison. Le pavé saisit dans le champ qui a le focus (un code-barres dans le champ de lecture), et un poids, un prix ou l'espèces remises reprennent le même pavé dans leur fenêtre. Une **touche de catégorie** ouvre la page qu'elle nomme.
 
@@ -3352,6 +3367,18 @@ La disposition a une grille pour chaque largeur où la caisse est utilisée : **
 **Réimprimer le dernier ticket** affiche de nouveau le ticket de la dernière vente, marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. Un duplicata ne prend jamais un nouveau numéro de ticket, et chaque duplicata imprimé est compté.
 
 **Retour de consigne** reprend la consigne du dernier article enregistré (les bouteilles d'un pack d'eau, par exemple) : saisissez d'abord le nombre sur le pavé, sinon une seule est reprise. La consigne est déduite de la vente et figure comme **Consigne reprise** sur le ticket ; elle revient en stock quand la vente est faite. Il faut le droit **Modifier un prix à la caisse**, ce n'est pas possible hors ligne, une consigne suivie par lot ou étiquette n'est pas reprise à la caisse, et une vente dont le total ne serait pas supérieur à zéro n'est pas faite (remboursez alors les consignes depuis le tiroir).
+
+#### La grille
+
+Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faites un appui long sur un élément puis faites-le glisser ailleurs (avec une souris, appuyez et faites glisser) : un contour montre où il arrive, en rouge là où il ne peut pas aller, et il revient à sa place si vous le lâchez là. La poignée au coin de l'élément sélectionné l'agrandit ou le réduit. Les boutons sous la grille font la même chose pas à pas, et au clavier les flèches déplacent l'élément sélectionné et Maj avec une flèche le redimensionne. Un élément ne sort jamais de la grille, ne recouvre jamais un autre élément et ne devient jamais plus petit que ce que son outil demande.
+
+#### Les éléments à ajouter
+
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, note client et les autres outils. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+
+#### Aperçu
+
+L'aperçu montre la page à la largeur choisie telle que la caisse la dispose, aux proportions de la caisse, et ne réagit à aucun toucher. Sur un grand écran il est à côté de la grille ; sur un téléphone, **Afficher l'aperçu** l'ouvre sous la grille.
 
 ### Quand la caisse est hors ligne
 
@@ -3542,7 +3569,8 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 - Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
-- Payer ces factures d'ici n'est pas encore proposé.
+- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 

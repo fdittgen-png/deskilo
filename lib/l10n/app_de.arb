@@ -3042,6 +3042,7 @@
   "billingAccessCodeOnce": "Geben Sie diesen Code jetzt an den Kunden weiter. Er wird nur einmal angezeigt und kann nicht erneut gelesen werden. Er gilt bis {date}.",
   "billingAccessCodeTitle": "Einladungscode",
   "billingAccessCodeUnusable": "Dieser Code kann nicht verwendet werden. Er ist vielleicht falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen. Fragen Sie den Betrieb nach einem neuen.",
+  "billingAccessDeclare": "Als bezahlt melden",
   "billingAccessEnter": "Rechnungscode verwenden",
   "billingAccessEnterIntro": "Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben. Damit lesen Sie in Ihrem Konto die auf Sie ausgestellten Rechnungen. Sie werden kein Mitglied.",
   "billingAccessEnterTitle": "Rechnungen eines Betriebs lesen",
@@ -3057,7 +3058,7 @@
   "billingAccessNone": "Noch keine Einladung.",
   "billingAccessNotACustomer": "Nur ein Rechnungskunde kann eingeladen werden. Nichts wurde geändert.",
   "billingAccessNotAllowed": "Sie dürfen hier keine Kunden zu einem Konto einladen. Nichts wurde geändert.",
-  "billingAccessPaymentSoon": "Diese Rechnungen von hier aus zu bezahlen, folgt mit einem späteren Update.",
+  "billingAccessPaymentSoon": "Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.",
   "billingAccessPreviewLine": "{business} lädt Sie ein, die auf {name} ausgestellten Rechnungen zu lesen.",
   "billingAccessPreviewUnnamed": "{business} lädt Sie ein, die auf Sie ausgestellten Rechnungen zu lesen.",
   "billingAccessReasonTooLong": "Der Grund ist zu lang. Kürzen Sie ihn; nichts wurde geändert.",
@@ -4094,6 +4095,7 @@
   "claimRefusedCurrency": "Eine dieser Rechnungen ist in einer anderen Währung, als der Betrieb Zahlungen annimmt. Es wurde nichts belastet.",
   "claimRefusedDecided": "Das Unternehmen hat über diese Zahlung bereits entschieden.",
   "claimRefusedEmpty": "Wählen Sie die Rechnungen, die diese Zahlung begleicht.",
+  "claimRefusedInput": "Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.",
   "claimRefusedMonthlyInStandalone": "Monatsrechnungen werden mit ihrem Monat bezahlt, getrennt von Rechnungen ohne Monat. Es wurde nichts belastet.",
   "claimRefusedMonths": "Eine Zahlung begleicht die Rechnungen eines Monats. Es wurde nichts belastet.",
   "claimRefusedNotMyPayment": "Diese Zahlung können Sie nicht zurückziehen.",
@@ -17746,6 +17748,7 @@
       }
     }
   },
+  "refusalMasterReference": "Dieses Land, diese Währung oder diese Sprache kennt die App nicht: Wählen Sie sie aus der Liste.",
   "refusalMemberReturnsAsNew": "Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen.",
   "refusalMoneyLocaleLocked": "Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.",
   "@refusalMoneyLocaleLocked": {
@@ -25738,6 +25741,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Auf die gewählte Zeile",
+  "tillLayoutCanvasHelp": "Das Raster des Layouts",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Die Elemente zum Hinzufügen",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Lange drücken und ziehen, um es zu verschieben, oder die Schaltflächen unter dem Raster verwenden",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, Spalte {col}, Zeile {row}, {cols} mal {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Welche Funktion?",
   "tillLayoutChooseItem": "Welcher Artikel?",
   "tillLayoutChoosePage": "Welche Seite öffnet sie?",
@@ -25765,12 +25801,22 @@
   "tillLayoutKindPasses": "Studiokarten",
   "tillLayoutKindTotal": "Summe und Rückgeld",
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
+  "tillLayoutLoadNew": "Neues Layout laden",
+  "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNothingToSell": "Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?",
   "tillLayoutPageDesk": "Theke",
   "tillLayoutPageDrinks": "Getränke",
   "tillLayoutPageFood": "Speisen",
   "tillLayoutPageSale": "Verkauf",
+  "tillLayoutPreviewHelp": "Die Vorschau des Layouts",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Vorschau anzeigen",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "An die Kasse veröffentlichen",
   "tillLayoutPublished": "Veröffentlicht. Die Kasse übernimmt es mit der nächsten Sitzung.",
   "tillLayoutReload": "Neu laden",
@@ -25778,6 +25824,10 @@
   "tillLayoutReset": "Auf die erzeugten Tasten zurücksetzen",
   "tillLayoutResetConfirm": "Diese Kasse kehrt zu den Tasten zurück, die sie aus Ihren Artikeln erzeugt. Ihr Layout und ihr Entwurf werden entfernt.",
   "tillLayoutResetDone": "Diese Kasse nutzt wieder ihre erzeugten Tasten.",
+  "tillLayoutResizeHandle": "Zum Ändern der Größe ziehen",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Desktopbreite",
   "tillLayoutSizePhone": "Telefonbreite",
   "tillLayoutSizeTablet": "Tabletbreite",

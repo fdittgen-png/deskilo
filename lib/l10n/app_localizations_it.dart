@@ -5219,6 +5219,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo codice non può essere usato. Può essere errato, scaduto, ritirato o già preso da un altro account. Ne chieda uno nuovo all\'azienda.';
 
   @override
+  String get billingAccessDeclare => 'Dichiari come pagato';
+
+  @override
   String get billingAccessEnter => 'Usare un codice di fatturazione';
 
   @override
@@ -5279,7 +5282,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Pagare queste fatture da qui arriverà con un aggiornamento successivo.';
+      'Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l\'attività lo conferma.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7093,6 +7096,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get claimRefusedEmpty =>
       'Scelga le fatture che questo pagamento salda.';
+
+  @override
+  String get claimRefusedInput =>
+      'L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>
@@ -30867,6 +30874,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'L’app non conosce questo Paese, questa valuta o questa lingua: lo scelga dall’elenco.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.';
 
@@ -43775,6 +43786,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutCalcPush => 'Sulla riga scelta';
 
   @override
+  String get tillLayoutCanvasHelp => 'La griglia del layout';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Gli elementi che può aggiungere';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Tieni premuto e trascina per spostarlo, oppure usa i pulsanti sotto la griglia';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, colonna $col, riga $row, $cols per $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Quale funzione?';
 
   @override
@@ -43860,6 +43892,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutKindUnknown => 'Un elemento che questa app non conosce';
 
   @override
+  String get tillLayoutLoadNew => 'Carichi il nuovo layout';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'È pubblicato un nuovo layout per questa cassa.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Non c\'è posto libero per questo elemento su questa griglia.';
 
@@ -43878,6 +43917,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Vendita';
+
+  @override
+  String get tillLayoutPreviewHelp => 'L\'anteprima del layout';
+
+  @override
+  String get tillLayoutPreviewShow => 'Mostra l\'anteprima';
 
   @override
   String get tillLayoutPublish => 'Pubblicare sulla cassa';
@@ -43902,6 +43947,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Questa cassa usa di nuovo i tasti generati.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Trascina per ridimensionare';
 
   @override
   String get tillLayoutSizeDesk => 'Larghezza desktop';

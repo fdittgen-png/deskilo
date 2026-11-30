@@ -37,5 +37,6 @@
   "billingAccessGroupTitle": "{business} · compte {ref}",
   "billingAccessGroupOpen": "Reste dû : {amounts}",
   "billingAccessGroupSettled": "Rien d'ouvert",
-  "billingAccessPaymentSoon": "Payer ces factures d'ici viendra avec une prochaine mise à jour."
+  "billingAccessPaymentSoon": "Payez ces factures en ligne, ou déclarez un paiement déjà effectué : l'entreprise le confirme.",
+  "billingAccessDeclare": "Déclarer comme payé"
 }

@@ -35,6 +35,7 @@
   "financesDeclareFailed": "Die Meldung konnte nicht erfasst werden. Versuchen Sie es erneut.",
   "financesWithdrawFailed": "Die Zahlung konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
   "claimRefusedOther": "Der Betrieb hat diese Rechnungen für diese Zahlung abgelehnt. Aktualisieren Sie und versuchen Sie es erneut.",
+  "claimRefusedInput": "Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.",
   "payOnlineStartAgain": "Diese Zahlung kann nicht mehr fortgesetzt werden. Starten Sie die Zahlung erneut.",
   "payOnlineClaimsUnsupported": "Der Zahlungsdienst dieses Betriebs muss aktualisiert werden, bevor ausgewählte Rechnungen online bezahlt werden können.",
   "payOnlineClaimNotTaken": "Der Zahlungsdienst hat diese Rechnungen nicht übernommen, die Zahlung wurde nicht geöffnet. Es wurde nichts belastet.",

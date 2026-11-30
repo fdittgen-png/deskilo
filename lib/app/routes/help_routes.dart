@@ -5,7 +5,7 @@
 // the lists.
 import 'package:go_router/go_router.dart';
 
-import '../../features/help/presentation/screens/help_screen.dart';
+import '../../features/help/presentation/help_gate.dart';
 import '../route_env.dart';
 
 /// Routes of the help feature.
@@ -14,9 +14,10 @@ List<RouteBase> helpRoutes(RouteEnv env) {
     GoRoute(
       // In-app help: the bundled wiki user guide — every member,
       // fully offline, no guard. `?topic=` (#606) jumps to the first
-      // section whose heading contains the fragment.
+      // section whose heading contains the fragment. #3828: on the web the
+      // screen is a separate download, fetched here (a cold deep link too).
       path: '/help',
-      builder: (context, state) => HelpScreen(
+      builder: (context, state) => HelpGate(
         topic: state.uri.queryParameters['topic'],
         anchor: state.uri.queryParameters['anchor'],
       ),

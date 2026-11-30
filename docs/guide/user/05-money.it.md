@@ -790,6 +790,22 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Pagare fatture senza mese](help:user.money.finances.standalone)
 
+<!-- anchor: user.money.invoices.goods -->
+### Beni su una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un preventivo accettato che Lei fattura) vende un articolo che tiene a scorta. Le scorte seguono la fattura.
+
+**Da sapere**
+
+- L'emissione fa uscire i beni. Quando sceglie **Emettere la fattura**, i beni escono dal luogo indicato in **Impostazioni del magazzino** → **Regole del magazzino** → **Luogo da cui escono i beni venduti in fattura**, nello stesso passo in cui la fattura riceve il suo numero. Un articolo gestito a lotti esce dal lotto che la riga indica, altrimenti prima da quello con la scadenza più vicina; un articolo gestito pezzo per pezzo esce con i pezzi che la riga indica.
+- Una mancanza è segnalata prima dell'emissione. **Verificare la fattura** nomina la riga i cui beni non sono disponibili. La sua emissione è rifiutata, e nulla viene numerato, a meno che l'attività consenta **Le scorte possono scendere sotto zero**. Anche allora, un articolo gestito a lotti o pezzo per pezzo non scende mai sotto zero.
+- Segnare la fattura come errata fa rientrare i beni. **Segna come errata** li riporta al luogo da cui sono usciti, con il loro lotto e i loro pezzi, registrati come reso del cliente di quella fattura. I beni che il cliente ha già reso tramite le scorte non rientrano una seconda volta.
+- Una fattura mensile non porta articoli a scorta, e le sue scorte non sono toccate.
+
+**Vedere anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Scegliere una riga tra i propri servizi](help:user.money.lines.service)
+
 <!-- anchor: user.money.quotes -->
 ### Preventivi
 
@@ -1087,7 +1103,7 @@ Attivi **Layout di cassa** (richiede le sessioni di cassa). In **Cassetto di cas
 
 Il layout ha una griglia per ogni larghezza in cui la cassa è usata: **Larghezza telefono**, **Larghezza tablet** e **Larghezza desktop**. **Aggiungere un elemento** colloca un tasto articolo, un tasto funzione (come **Incassare in contanti** o **Cliente successivo**), un tastierino numerico, una calcolatrice, il carrello, il totale e il resto o un altro strumento nel primo posto libero in cui entra. Tocchi un elemento per selezionarlo; i pulsanti sotto la griglia lo spostano e lo rendono più largo, più stretto, più alto o più basso un passo alla volta. Un passo che uscirebbe dalla griglia, si sovrapporrebbe a un altro elemento o renderebbe uno strumento troppo piccolo non viene offerto.
 
-**Salvare** conserva una bozza; **Pubblicare sulla cassa** la rende il layout usato dalla cassa. Una cassa già aperta conserva il suo layout fino alla sessione successiva: la cassa non cambia mai durante una vendita. Se qualcun altro ha modificato il layout da quando lo ha aperto, il salvataggio viene rifiutato con **Qualcuno ha modificato questo layout; lo ricarichi.** Un layout che il server non può accettare viene rifiutato con il suo primo problema. Una cassa senza layout pubblicato mantiene i tasti che genera dai Suoi articoli. Un layout senza tasti di articolo né di categoria non vende nulla: la cassa e il suo terminale mantengono i tasti generati dagli articoli, e l'editor lo dice prima della pubblicazione.
+**Salvare** conserva una bozza; **Pubblicare sulla cassa** la rende il layout usato dalla cassa. Un layout pubblicato durante una vendita non cambia quella vendita: appena il carrello è vuoto, la cassa propone **Carichi il nuovo layout** e mostra il nuovo layout quando lo si tocca. Se qualcun altro ha modificato il layout da quando lo ha aperto, il salvataggio viene rifiutato con **Qualcuno ha modificato questo layout; lo ricarichi.** Un layout che il server non può accettare viene rifiutato con il suo primo problema. Una cassa senza layout pubblicato mantiene i tasti che genera dai Suoi articoli. Un layout senza tasti di articolo né di categoria non vende nulla: la cassa e il suo terminale mantengono i tasti generati dagli articoli, e l'editor lo dice prima della pubblicazione.
 
 Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** digita una quantità con il separatore decimale della Sua lingua (1,5); il tasto articolo successivo vende quella quantità, e un articolo pesato la prende come peso invece di chiederlo. **Quantità ×** mette invece la quantità digitata sull'ultima riga. La **calcolatrice** calcola in modo esatto, e **Sulla riga scelta** rende il suo risultato la quantità di quella riga: quella che ha toccato nel carrello, altrimenti l'ultima. Per chi può modificare un prezzo, **Usa come prezzo** propone il risultato come prezzo della riga e ne chiede il motivo. Il tastierino digita nel campo che ha il focus (un codice a barre nel campo di lettura), e un peso, un prezzo o il contante consegnato ricevono lo stesso tastierino nella loro finestra. Un **tasto categoria** apre la pagina che indica.
 
@@ -1098,6 +1114,21 @@ Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** 
 **Ristampare l'ultimo scontrino** mostra di nuovo lo scontrino dell'ultima vendita, contrassegnato **COPIA 1**, **COPIA 2** e così via. Una copia non prende mai un nuovo numero di scontrino, e ogni copia stampata viene contata.
 
 **Reso cauzione** riprende il vuoto dell'ultimo articolo registrato (le bottiglie di una cassa d'acqua, ad esempio): digiti prima il numero sul tastierino, altrimenti se ne riprende uno. Il vuoto è tolto dalla vendita e compare come **Vuoto reso** sullo scontrino; torna in magazzino quando la vendita è fatta. Serve il diritto **Modificare un prezzo alla cassa**, non si fa offline, un vuoto tracciato per lotto o etichetta non viene ripreso alla cassa, e una vendita il cui totale non sarebbe sopra lo zero non viene fatta (paghi allora i vuoti dal cassetto).
+
+<!-- anchor: user.money.till-layout.canvas -->
+#### La griglia
+
+Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto un elemento e lo trascini in un altro punto (con un mouse, prema e trascini): un contorno mostra dove arriva, in rosso dove non può andare, e torna al suo posto se lo rilascia lì. La maniglia nell'angolo dell'elemento selezionato lo ingrandisce o lo rimpicciolisce. I pulsanti sotto la griglia fanno lo stesso un passo alla volta, e con una tastiera le frecce spostano l'elemento selezionato e Maiusc con una freccia lo ridimensiona. Un elemento non esce mai dalla griglia, non si sovrappone mai a un altro e non diventa mai più piccolo di quanto il suo strumento richiede.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Gli elementi che può aggiungere
+
+**Aggiungere un elemento** elenca tutto ciò che una cassa può mostrare: tasti articolo, tasti categoria, tasti funzione, tastierino numerico, calcolatrice, campo di scansione, carrello, totale e resto, nota del cliente e gli altri strumenti. Un tasto articolo chiede quale articolo vende; un tasto funzione chiede quale funzione esegue.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Anteprima
+
+L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con le proporzioni della cassa, e non reagisce a nessun tocco. Su uno schermo largo sta accanto alla griglia; su un telefono, **Mostra l'anteprima** la apre sotto la griglia.
 
 <!-- anchor: user.money.till-offline -->
 ### Quando la cassa è offline
@@ -1300,7 +1331,8 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 - Queste fatture non sono conteggiate con ciò che deve come membro e non compaiono nei Suoi elenchi di membro né nelle esportazioni.
 - Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
 - Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
-- Pagare queste fatture da qui non è ancora previsto.
+- Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
+- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
 
 **Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 

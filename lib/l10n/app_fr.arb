@@ -3042,6 +3042,7 @@
   "billingAccessCodeOnce": "Remettez ce code au client maintenant. Il n'est affiché qu'une fois et ne peut plus être relu. Il est valable jusqu'au {date}.",
   "billingAccessCodeTitle": "Code d'invitation",
   "billingAccessCodeUnusable": "Ce code est inutilisable. Il peut être erroné, expiré, retiré ou déjà pris par un autre compte. Demandez-en un nouveau à l'entreprise.",
+  "billingAccessDeclare": "Déclarer comme payé",
   "billingAccessEnter": "Utiliser un code de facturation",
   "billingAccessEnterIntro": "Une entreprise qui vous facture peut vous remettre un code. Il vous permet de lire, depuis votre compte, les factures établies à votre nom. Vous ne devenez pas membre.",
   "billingAccessEnterTitle": "Lire les factures d'une entreprise",
@@ -3057,7 +3058,7 @@
   "billingAccessNone": "Aucune invitation pour l'instant.",
   "billingAccessNotACustomer": "Seul un client facturé peut être invité. Rien n'a été modifié.",
   "billingAccessNotAllowed": "Vous ne pouvez pas inviter de clients à un compte ici. Rien n'a été modifié.",
-  "billingAccessPaymentSoon": "Payer ces factures d'ici viendra avec une prochaine mise à jour.",
+  "billingAccessPaymentSoon": "Payez ces factures en ligne, ou déclarez un paiement déjà effectué : l'entreprise le confirme.",
   "billingAccessPreviewLine": "{business} vous invite à lire les factures établies à l'ordre de {name}.",
   "billingAccessPreviewUnnamed": "{business} vous invite à lire les factures qu'elle a établies à votre nom.",
   "billingAccessReasonTooLong": "Le motif est trop long. Raccourcissez-le ; rien n'a été modifié.",
@@ -4094,6 +4095,7 @@
   "claimRefusedCurrency": "L’une de ces factures est dans une autre devise que celle des paiements de l’entreprise. Rien n’a été débité.",
   "claimRefusedDecided": "L’entreprise a déjà décidé de ce paiement.",
   "claimRefusedEmpty": "Choisissez les factures que ce paiement règle.",
+  "claimRefusedInput": "L’entreprise n’a pas pu enregistrer ce paiement tel qu’il a été saisi. Vérifiez la date et le moyen de paiement, puis réessayez.",
   "claimRefusedMonthlyInStandalone": "Les factures mensuelles se règlent avec leur mois, séparément des factures sans mois. Rien n'a été débité.",
   "claimRefusedMonths": "Un paiement règle les factures d’un seul mois. Rien n’a été débité.",
   "claimRefusedNotMyPayment": "Ce paiement n’est pas à vous de le retirer.",
@@ -17746,6 +17748,7 @@
       }
     }
   },
+  "refusalMasterReference": "Ce pays, cette devise ou cette langue n’est pas connu de l’application : choisissez-le dans la liste.",
   "refusalMemberReturnsAsNew": "Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.",
   "refusalMoneyLocaleLocked": "La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré.",
   "@refusalMoneyLocaleLocked": {
@@ -25738,6 +25741,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Sur la ligne choisie",
+  "tillLayoutCanvasHelp": "La grille de la disposition",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Les éléments à ajouter",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Appui long puis glisser pour le déplacer, ou utiliser les boutons sous la grille",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, colonne {col}, ligne {row}, {cols} sur {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Quelle fonction ?",
   "tillLayoutChooseItem": "Quel article ?",
   "tillLayoutChoosePage": "Quelle page ouvre-t-elle ?",
@@ -25765,12 +25801,22 @@
   "tillLayoutKindPasses": "Abonnements du studio",
   "tillLayoutKindTotal": "Total et monnaie",
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
+  "tillLayoutLoadNew": "Charger la nouvelle disposition",
+  "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
   "tillLayoutPageDesk": "Accueil",
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",
   "tillLayoutPageSale": "Vente",
+  "tillLayoutPreviewHelp": "L'aperçu de la disposition",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Afficher l'aperçu",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Publier sur la caisse",
   "tillLayoutPublished": "Publiée. La caisse la prend à sa prochaine session.",
   "tillLayoutReload": "Recharger",
@@ -25778,6 +25824,10 @@
   "tillLayoutReset": "Revenir aux touches générées",
   "tillLayoutResetConfirm": "Cette caisse revient aux touches qu'elle crée à partir de vos articles. Sa disposition et son brouillon sont supprimés.",
   "tillLayoutResetDone": "Cette caisse utilise de nouveau ses touches générées.",
+  "tillLayoutResizeHandle": "Faire glisser pour redimensionner",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Largeur bureau",
   "tillLayoutSizePhone": "Largeur téléphone",
   "tillLayoutSizeTablet": "Largeur tablette",

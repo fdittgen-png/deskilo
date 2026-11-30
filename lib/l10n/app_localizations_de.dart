@@ -5229,6 +5229,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Code kann nicht verwendet werden. Er ist vielleicht falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen. Fragen Sie den Betrieb nach einem neuen.';
 
   @override
+  String get billingAccessDeclare => 'Als bezahlt melden';
+
+  @override
   String get billingAccessEnter => 'Rechnungscode verwenden';
 
   @override
@@ -5289,7 +5292,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Diese Rechnungen von hier aus zu bezahlen, folgt mit einem späteren Update.';
+      'Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7108,6 +7111,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get claimRefusedEmpty =>
       'Wählen Sie die Rechnungen, die diese Zahlung begleicht.';
+
+  @override
+  String get claimRefusedInput =>
+      'Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>
@@ -30915,6 +30922,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'Dieses Land, diese Währung oder diese Sprache kennt die App nicht: Wählen Sie sie aus der Liste.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Ein ausgetretenes Mitglied kommt als neues Mitglied zurück: Setzen Sie es auf aktiv, um es wieder aufzunehmen.';
 
@@ -43858,6 +43869,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutCalcPush => 'Auf die gewählte Zeile';
 
   @override
+  String get tillLayoutCanvasHelp => 'Das Raster des Layouts';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Die Elemente zum Hinzufügen';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Lange drücken und ziehen, um es zu verschieben, oder die Schaltflächen unter dem Raster verwenden';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, Spalte $col, Zeile $row, $cols mal $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Welche Funktion?';
 
   @override
@@ -43943,6 +43975,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutKindUnknown => 'Ein Element, das diese App nicht kennt';
 
   @override
+  String get tillLayoutLoadNew => 'Neues Layout laden';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Für diese Kasse ist ein neues Layout veröffentlicht.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
 
@@ -43961,6 +44000,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Verkauf';
+
+  @override
+  String get tillLayoutPreviewHelp => 'Die Vorschau des Layouts';
+
+  @override
+  String get tillLayoutPreviewShow => 'Vorschau anzeigen';
 
   @override
   String get tillLayoutPublish => 'An die Kasse veröffentlichen';
@@ -43985,6 +44030,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Diese Kasse nutzt wieder ihre erzeugten Tasten.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Zum Ändern der Größe ziehen';
 
   @override
   String get tillLayoutSizeDesk => 'Desktopbreite';

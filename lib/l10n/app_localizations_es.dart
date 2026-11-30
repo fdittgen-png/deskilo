@@ -5221,6 +5221,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este código no se puede usar. Puede ser erróneo, haber caducado, haberse retirado o estar ya tomado por otra cuenta. Pida uno nuevo a la empresa.';
 
   @override
+  String get billingAccessDeclare => 'Declarar como pagado';
+
+  @override
   String get billingAccessEnter => 'Usar un código de facturación';
 
   @override
@@ -5281,7 +5284,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Pagar estas facturas desde aquí llegará con una actualización posterior.';
+      'Pague estas facturas en línea, o declare un pago que ya hizo: el negocio lo confirma.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7092,6 +7095,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get claimRefusedEmpty => 'Elija las facturas que paga este pago.';
+
+  @override
+  String get claimRefusedInput =>
+      'El negocio no pudo registrar este pago tal como se introdujo. Compruebe la fecha y la forma de pago, y vuelva a intentarlo.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>
@@ -30834,6 +30841,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'La aplicación no conoce este país, esta moneda o este idioma: elíjalo de la lista.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.';
 
@@ -43720,6 +43731,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillLayoutCalcPush => 'A la línea elegida';
 
   @override
+  String get tillLayoutCanvasHelp => 'La cuadrícula de la disposición';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Los elementos que puede añadir';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Mantener pulsado y arrastrar para moverlo, o usar los botones bajo la cuadrícula';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, columna $col, fila $row, $cols por $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => '¿Qué función?';
 
   @override
@@ -43806,6 +43838,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un elemento que esta aplicación no conoce';
 
   @override
+  String get tillLayoutLoadNew => 'Cargar el nuevo diseño';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Hay un nuevo diseño publicado para esta caja.';
+
+  @override
   String get tillLayoutNoRoom =>
       'No hay sitio libre para este elemento en esta cuadrícula.';
 
@@ -43824,6 +43863,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Venta';
+
+  @override
+  String get tillLayoutPreviewHelp => 'La vista previa de la disposición';
+
+  @override
+  String get tillLayoutPreviewShow => 'Mostrar la vista previa';
 
   @override
   String get tillLayoutPublish => 'Publicar en la caja';
@@ -43848,6 +43893,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Esta caja vuelve a usar sus teclas generadas.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Arrastrar para cambiar el tamaño';
 
   @override
   String get tillLayoutSizeDesk => 'Ancho de escritorio';

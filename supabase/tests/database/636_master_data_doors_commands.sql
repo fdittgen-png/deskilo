@@ -4,7 +4,7 @@
 -- business's, and each refuses with the code of the field, the code the other doors give (637 the direct writes). A command that
 -- takes the value without refusing, or refuses with another code, fails the matrix. Rolled back.
 begin;
-select plan(47);
+select plan(56);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -35,7 +35,7 @@ values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', '
 -- the owner of A also owns B: even who may read B's records cannot give them to A
 insert into public.workspaces (id, name, country_code, currency_code, timezone, default_locale, created_by, feature_flags) values
   (pg_temp.u(101), 'Doors 4539 A', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1),
-   '{"services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true}'),
+   '{"services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true, "supplyExpenses": true, "bankImport": true}'),
   (pg_temp.u(102), 'Doors 4539 B', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1),
    '{"services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
@@ -65,11 +65,16 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(301), pg_temp.u(101), 'Mugs', 500, true, 'piece', true, 'none'),
   (pg_temp.u(302), pg_temp.u(101), 'Coaching', 5000, true, 'piece', false, 'none');
 insert into public.item_groups (id, workspace_id, name) values (pg_temp.u(601), pg_temp.u(101), 'Drinks');
+-- a supplier and a billing customer, for the country and currency cells (1041)
+insert into public.suppliers (id, workspace_id, supplier_number, name, country_code) values (pg_temp.u(802), pg_temp.u(101), 'S-1', 'Mills', 'FR');
+insert into public.members (id, workspace_id, status) values (pg_temp.u(803), pg_temp.u(101), 'customer');
+insert into public.billing_parties (member_id, workspace_id, company, country_code) values (pg_temp.u(803), pg_temp.u(101), 'Client SA', 'FR');
 
 -- the code each field refuses with, at every door
 create temp table field_code (field text primary key, code text not null);
 insert into field_code values
-  ('category', 'DKX04'), ('till category', 'DKG04'), ('unit', 'DKG11'), ('VAT rate', 'DKG11'), ('time zone', 'P0001');
+  ('category', 'DKX04'), ('till category', 'DKG04'), ('unit', 'DKG11'), ('VAT rate', 'DKG11'), ('time zone', 'P0001'),
+  ('country', 'DKX08'), ('currency', 'DKX08'), ('language', 'DKX08'), ('price currency', 'DKG11');
 
 -- the bad values: [case] -> the value of each reference
 create temp table bad (kase text, n int, category uuid, till text, unit text, vat uuid);
@@ -80,6 +85,21 @@ insert into bad values
 
 -- the matrix: field, command, case, and what the command answered
 create temp table matrix (n serial, field text, door text, kase text, got text);
+
+-- country, currency and language (1041): a value of the right shape that its reference does not hold, through each command that writes it
+insert into matrix (field, door, kase, got)
+select m.field, m.door, 'unknown', pg_temp.door(1, m.sql) from (values
+  (1, 'country', 'save_workspace_settings country_code', format('select public.save_workspace_settings(%L, (select modified_datetime from public.workspaces where id = %L), %L::jsonb)', pg_temp.u(101), pg_temp.u(101), '{"country_code": "QQ"}')),
+  (2, 'currency', 'save_workspace_settings currency_code', format('select public.save_workspace_settings(%L, (select modified_datetime from public.workspaces where id = %L), %L::jsonb)', pg_temp.u(101), pg_temp.u(101), '{"currency_code": "QQQ"}')),
+  (3, 'language', 'save_workspace_settings default_locale', format('select public.save_workspace_settings(%L, (select modified_datetime from public.workspaces where id = %L), %L::jsonb)', pg_temp.u(101), pg_temp.u(101), '{"default_locale": "pt"}')),
+  (4, 'country', 'upsert_site', format('select public.upsert_site(%L, null, ''Annex'', '''', '''', '''', ''QQ'', '''')', pg_temp.u(101))),
+  (5, 'country', 'save_supplier', format('select public.save_supplier(%L, null, ''Mills two'', '''', '''', '''', '''', '''', ''QQ'', '''', ''S-9'')', pg_temp.u(101))),
+  (6, 'country', 'billing_customer_create_v1', format('select public.billing_customer_create_v1(%L, %L::jsonb)', pg_temp.u(101), '{"company": "New client", "country_code": "QQ"}')),
+  (7, 'country', 'billing_party_save_v1', format('select public.billing_party_save_v1(%L, %L, %L::jsonb)', pg_temp.u(101), pg_temp.u(803), '{"company": "Client SA", "country_code": "QQ"}')),
+  (8, 'currency', 'save_bank_account_v1', format('select public.save_bank_account_v1(%L, null, ''Second account'', null, ''{}'', ''{}'', ''QQQ'', null)', pg_temp.u(101))),
+  (9, 'price currency', 'save_supplier_item_mapping_v1', format('select public.save_supplier_item_mapping_v1(%L, null, null, gen_random_uuid(), %L::jsonb)', pg_temp.u(101),
+     json_build_object('supplier_id', pg_temp.u(802), 'item_id', pg_temp.u(301), 'article_ref', 'A-9', 'price_currency', 'QQQ', 'net_price_cents', 100)::text))
+) m(o, field, door, sql) order by m.o;
 
 -- category: create_service_v1
 insert into matrix (field, door, kase, got)

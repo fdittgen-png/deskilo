@@ -790,6 +790,22 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Rechnungen ohne Monat bezahlen](help:user.money.finances.standalone)
 
+<!-- anchor: user.money.invoices.goods -->
+### Waren auf einer Rechnung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder auf einem angenommenen Angebot, das Sie in Rechnung stellen) verkauft einen Artikel, den Sie auf Lager führen. Der Bestand folgt der Rechnung.
+
+**Gut zu wissen**
+
+- Das Ausstellen nimmt die Waren heraus. Wenn Sie **Rechnung ausstellen** wählen, gehen die Waren von dem Ort ab, der unter **Lagereinstellungen** → **Lagerregeln** → **Ort, von dem auf Rechnung verkaufte Waren abgehen** steht, im selben Schritt, in dem die Rechnung ihre Nummer erhält. Ein Artikel mit Losen geht aus dem Los ab, das die Zeile nennt, sonst zuerst aus dem mit dem frühesten Ablaufdatum; ein Artikel, der Stück für Stück geführt wird, geht mit den Stücken ab, die die Zeile nennt.
+- Ein Fehlbestand wird vor dem Ausstellen gemeldet. **Rechnung prüfen** nennt die Zeile, deren Waren nicht vorrätig sind. Das Ausstellen wird abgelehnt, und nichts wird nummeriert, es sei denn, das Unternehmen erlaubt **Bestand darf unter null fallen**. Auch dann fällt ein Artikel mit Losen oder Stück für Stück nie unter null.
+- Die Rechnung als fehlerhaft markieren bringt die Waren zurück. **Als fehlerhaft markieren** bringt sie an den Ort zurück, von dem sie abgingen, mit ihrem Los und ihren Stücken, erfasst als Kundenrückgabe dieser Rechnung. Waren, die der Kunde schon über den Bestand zurückgegeben hat, kommen nicht ein zweites Mal zurück.
+- Eine Monatsrechnung trägt keine Lagerartikel, und ihr Bestand bleibt unberührt.
+
+**Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Zeile aus Ihren Leistungen wählen](help:user.money.lines.service)
+
 <!-- anchor: user.money.quotes -->
 ### Angebote
 
@@ -1087,7 +1103,7 @@ Schalten Sie **Kassenlayouts** ein (setzt Kassensitzungen voraus). In **Kassensc
 
 Das Layout hat ein Raster für jede Breite, in der die Kasse benutzt wird: **Telefonbreite**, **Tabletbreite** und **Desktopbreite**. **Element hinzufügen** setzt eine Artikeltaste, eine Funktionstaste (etwa **Bar kassieren** oder **Nächster Kunde**), einen Ziffernblock, einen Rechner, den Warenkorb, Summe und Rückgeld oder ein anderes Werkzeug an den ersten freien Platz, an den es passt. Tippen Sie ein Element an, um es auszuwählen; die Schaltflächen unter dem Raster verschieben es und machen es Schritt für Schritt breiter, schmaler, höher oder niedriger. Ein Schritt, der das Raster verlassen, auf einem anderen Element liegen oder ein Werkzeug zu klein machen würde, wird nicht angeboten.
 
-**Speichern** behält einen Entwurf; **An die Kasse veröffentlichen** macht ihn zum Layout der Kasse. Eine bereits geöffnete Kasse behält ihr Layout bis zur nächsten Sitzung: Die Kasse ändert sich nie während eines laufenden Verkaufs. Hat jemand anderes das Layout geändert, seit Sie es geöffnet haben, wird das Speichern mit **Jemand hat dieses Layout geändert; laden Sie es neu.** abgelehnt. Ein Layout, das der Server nicht annehmen kann, wird mit seinem ersten Problem abgelehnt. Eine Kasse ohne veröffentlichtes Layout behält die Tasten, die sie aus Ihren Artikeln erzeugt. Ein Layout ohne Artikel- und ohne Kategorietaste verkauft nichts: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden, und der Editor sagt es, bevor Sie es veröffentlichen.
+**Speichern** behält einen Entwurf; **An die Kasse veröffentlichen** macht ihn zum Layout der Kasse. Ein Layout, das während eines offenen Verkaufs veröffentlicht wird, ändert diesen Verkauf nicht: Sobald der Warenkorb leer ist, bietet die Kasse **Neues Layout laden** an und zeigt das neue Layout, wenn Sie darauf tippen. Hat jemand anderes das Layout geändert, seit Sie es geöffnet haben, wird das Speichern mit **Jemand hat dieses Layout geändert; laden Sie es neu.** abgelehnt. Ein Layout, das der Server nicht annehmen kann, wird mit seinem ersten Problem abgelehnt. Eine Kasse ohne veröffentlichtes Layout behält die Tasten, die sie aus Ihren Artikeln erzeugt. Ein Layout ohne Artikel- und ohne Kategorietaste verkauft nichts: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden, und der Editor sagt es, bevor Sie es veröffentlichen.
 
 An der Kasse wirken die Tasten so, wie Sie sie platziert haben. Der **Ziffernblock** tippt eine Menge im Dezimalzeichen Ihrer Sprache (1,5); die nächste Artikeltaste verkauft diese Menge, und ein gewogener Artikel nimmt sie als Gewicht, statt danach zu fragen. **Menge ×** setzt die getippte Menge stattdessen auf die letzte Zeile. Der **Rechner** rechnet genau, und **Auf die gewählte Zeile** macht sein Ergebnis zur Menge dieser Zeile: der Zeile, die Sie im Warenkorb berührt haben, sonst der letzten. Wer einen Preis ändern darf, bekommt mit **Als Preis übernehmen** das Ergebnis als Preis der Zeile angeboten und wird nach dem Grund gefragt. Der Block tippt in das Feld mit dem Fokus (einen Barcode in das Scanfeld), und ein Gewicht, ein Preis oder das übergebene Bargeld bekommen denselben Block in ihrem Fenster. Eine **Kategorietaste** öffnet die Seite, die sie nennt.
 
@@ -1098,6 +1114,21 @@ An der Kasse wirken die Tasten so, wie Sie sie platziert haben. Der **Ziffernblo
 **Letzten Beleg nachdrucken** zeigt den Beleg des letzten Verkaufs erneut, gekennzeichnet als **KOPIE 1**, **KOPIE 2** usw. Eine Kopie erhält nie eine neue Belegnummer, und jede gedruckte Kopie wird gezählt.
 
 **Pfandrückgabe** nimmt das Pfand des zuletzt erfassten Artikels zurück (etwa die Flaschen eines Wasserkastens): Geben Sie vorher die Anzahl auf dem Ziffernblock ein, sonst wird eines genommen. Das Pfand wird vom Verkauf abgezogen und steht als **Pfand zurückgenommen** auf dem Beleg; es kommt mit dem Verkauf zurück in den Bestand. Dafür braucht es das Recht **Preis an der Kasse ändern**, offline geht es nicht, ein nach Charge oder Etikett verfolgtes Pfand wird nicht an der Kasse zurückgenommen, und ein Verkauf, dessen Summe nicht über null läge, wird nicht abgeschlossen (zahlen Sie das Pfand dann aus der Kassenlade aus).
+
+<!-- anchor: user.money.till-layout.canvas -->
+#### Das Raster
+
+Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie lange auf ein Element und ziehen Sie es an eine andere Stelle (mit der Maus: drücken und ziehen): Ein Umriss zeigt, wo es landet, rot dort, wo es nicht hin kann, und lassen Sie es dort los, kehrt es an seinen Platz zurück. Der Griff an der Ecke des ausgewählten Elements macht es größer oder kleiner. Die Schaltflächen unter dem Raster tun dasselbe Schritt für Schritt, und mit der Tastatur verschieben die Pfeiltasten das ausgewählte Element, Umschalt mit einer Pfeiltaste ändert seine Größe. Ein Element verlässt nie das Raster, liegt nie auf einem anderen und wird nie kleiner, als sein Werkzeug braucht.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Die Elemente zum Hinzufügen
+
+**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld, Kundennotiz und die übrigen Werkzeuge. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Vorschau
+
+Die Vorschau zeigt die Seite in der gewählten Breite so, wie die Kasse sie anordnet, in den Proportionen der Kasse, und reagiert auf kein Tippen. Auf einem breiten Bildschirm steht sie neben dem Raster; auf einem Telefon öffnet **Vorschau anzeigen** sie unter dem Raster.
 
 <!-- anchor: user.money.till-offline -->
 ### Wenn die Kasse offline ist
@@ -1300,7 +1331,8 @@ Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben, damit Sie
 - Diese Rechnungen zählen nicht zu dem, was Sie als Mitglied schulden, und stehen weder in Ihren Mitgliederlisten noch in Ihren Exporten.
 - Ein Code, der nicht verwendet werden kann (falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen), bekommt immer dieselbe Antwort: Fragen Sie den Betrieb nach einem neuen.
 - Annehmen macht Sie nicht zum Mitglied des Betriebs. Der Betrieb kann den Zugang beenden, und Sie auch; beim Beenden wird nichts gelöscht.
-- Diese Rechnungen von hier aus zu bezahlen, wird noch nicht angeboten.
+- Wenn Sie bezahlt haben, wählen Sie auf der Karte **Als bezahlt melden** und bestätigen Sie: Ihre offenen Rechnungen werden für diesen Schuldner als bezahlt gemeldet, und der Betrieb bestätigt die Zahlung. Lehnt der Betrieb ab, wird der Grund angezeigt und nichts gespeichert; geht die Antwort verloren, melden Sie erneut.
+- Um online zu bezahlen, wählen Sie auf der Karte **Bezahlen** und bestätigen Sie: Die Zahlung öffnet sich für diesen Schuldner über den Betrag, den seine offenen Rechnungen noch schulden, beim Zahlungsanbieter des Betriebs. Nimmt der Betrieb keine Online-Zahlungen an, wird Ihnen das gesagt; eine unterbrochene Zahlung kann von denselben Rechnungen aus fortgesetzt werden.
 
 **Siehe auch:** [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 

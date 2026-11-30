@@ -209,7 +209,9 @@
   "@billingAccessGroupSettled": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
-  "billingAccessPaymentSoon": "Paying these invoices from here comes with a later update.",
+  "billingAccessPaymentSoon": "Pay these invoices online, or declare a payment you already made: the business confirms it.",
+  "billingAccessDeclare": "Declare as paid",
+  "@billingAccessDeclare": {"description": "#4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid."},
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   }

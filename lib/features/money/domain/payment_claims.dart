@@ -2,7 +2,7 @@
 //
 // #3556 (1b) — a payment that names the invoices it pays (its claim, 0797)
 // can be refused by the business's server before anything is charged or
-// recorded: each refusal has its code (DKC01–DKC16) and the app answers
+// recorded: each refusal has its code (DKC01–DKC17) and the app answers
 // each by its own sentence, never as a failure of the app.
 
 import '../../../core/codes/dk_code.dart';
@@ -59,6 +59,10 @@ enum ClaimRefusal {
   /// DKC16 — a payment of invoices without a month naming an invoice that
   /// has one (#4165): monthly invoices are paid with their month.
   monthlyInStandalone(DkCode.dkc16),
+
+  /// DKC17 — a payment's input was refused (1042): online payments off, no
+  /// request id, a date in the future, a method too long; detail `reason`.
+  input(DkCode.dkc17),
 
   /// A claim's code this version does not know (a newer server's).
   other('');

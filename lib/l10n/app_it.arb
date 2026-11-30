@@ -3042,6 +3042,7 @@
   "billingAccessCodeOnce": "Consegni subito questo codice al cliente. Viene mostrato una sola volta e non può essere riletto. È valido fino al {date}.",
   "billingAccessCodeTitle": "Codice d'invito",
   "billingAccessCodeUnusable": "Questo codice non può essere usato. Può essere errato, scaduto, ritirato o già preso da un altro account. Ne chieda uno nuovo all'azienda.",
+  "billingAccessDeclare": "Dichiari come pagato",
   "billingAccessEnter": "Usare un codice di fatturazione",
   "billingAccessEnterIntro": "Un'azienda che Le fattura può darLe un codice. Con esso legge, dal Suo account, le fatture emesse a Suo nome. Non diventa un membro.",
   "billingAccessEnterTitle": "Leggere le fatture di un'azienda",
@@ -3057,7 +3058,7 @@
   "billingAccessNone": "Nessun invito per ora.",
   "billingAccessNotACustomer": "Si può invitare solo un cliente fatturato. Non è stato modificato nulla.",
   "billingAccessNotAllowed": "Qui non è consentito invitare clienti a un account. Non è stato modificato nulla.",
-  "billingAccessPaymentSoon": "Pagare queste fatture da qui arriverà con un aggiornamento successivo.",
+  "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",
   "billingAccessPreviewLine": "{business} La invita a leggere le fatture intestate a {name}.",
   "billingAccessPreviewUnnamed": "{business} La invita a leggere le fatture che ha emesso a Suo nome.",
   "billingAccessReasonTooLong": "Il motivo è troppo lungo. Lo accorci; non è stato modificato nulla.",
@@ -4094,6 +4095,7 @@
   "claimRefusedCurrency": "Una di queste fatture è in una valuta diversa da quella dei pagamenti dell’attività. Non è stato addebitato nulla.",
   "claimRefusedDecided": "L’azienda ha già deciso su questo pagamento.",
   "claimRefusedEmpty": "Scelga le fatture che questo pagamento salda.",
+  "claimRefusedInput": "L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.",
   "claimRefusedMonthlyInStandalone": "Le fatture mensili si pagano con il loro mese, separatamente dalle fatture senza mese. Non è stato addebitato nulla.",
   "claimRefusedMonths": "Un pagamento salda le fatture di un solo mese. Non è stato addebitato nulla.",
   "claimRefusedNotMyPayment": "Questo pagamento non spetta a Lei ritirarlo.",
@@ -17746,6 +17748,7 @@
       }
     }
   },
+  "refusalMasterReference": "L’app non conosce questo Paese, questa valuta o questa lingua: lo scelga dall’elenco.",
   "refusalMemberReturnsAsNew": "Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.",
   "refusalMoneyLocaleLocked": "La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.",
   "@refusalMoneyLocaleLocked": {
@@ -25738,6 +25741,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Sulla riga scelta",
+  "tillLayoutCanvasHelp": "La griglia del layout",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Gli elementi che può aggiungere",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Tieni premuto e trascina per spostarlo, oppure usa i pulsanti sotto la griglia",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, colonna {col}, riga {row}, {cols} per {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Quale funzione?",
   "tillLayoutChooseItem": "Quale articolo?",
   "tillLayoutChoosePage": "Quale pagina apre?",
@@ -25765,12 +25801,22 @@
   "tillLayoutKindPasses": "Abbonamenti dello studio",
   "tillLayoutKindTotal": "Totale e resto",
   "tillLayoutKindUnknown": "Un elemento che questa app non conosce",
+  "tillLayoutLoadNew": "Carichi il nuovo layout",
+  "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
   "tillLayoutPageDesk": "Banco",
   "tillLayoutPageDrinks": "Bevande",
   "tillLayoutPageFood": "Cibo",
   "tillLayoutPageSale": "Vendita",
+  "tillLayoutPreviewHelp": "L'anteprima del layout",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Mostra l'anteprima",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Pubblicare sulla cassa",
   "tillLayoutPublished": "Pubblicato. La cassa lo adotta alla sessione successiva.",
   "tillLayoutReload": "Ricaricare",
@@ -25778,6 +25824,10 @@
   "tillLayoutReset": "Tornare ai tasti generati",
   "tillLayoutResetConfirm": "Questa cassa torna ai tasti che crea dai Suoi articoli. Il suo layout e la sua bozza vengono rimossi.",
   "tillLayoutResetDone": "Questa cassa usa di nuovo i tasti generati.",
+  "tillLayoutResizeHandle": "Trascina per ridimensionare",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Larghezza desktop",
   "tillLayoutSizePhone": "Larghezza telefono",
   "tillLayoutSizeTablet": "Larghezza tablet",

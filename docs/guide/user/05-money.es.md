@@ -790,6 +790,22 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
+<!-- anchor: user.money.invoices.goods -->
+### Bienes en una factura
+
+**Público:** Administrador/a · Propietario
+
+Una línea marcada **Vendido de las existencias** en una factura sin mes (o en un presupuesto aceptado que usted factura) vende un artículo que guarda en existencias. Las existencias siguen a la factura.
+
+**Conviene saber**
+
+- Emitir saca los bienes. Cuando elige **Emitir la factura**, los bienes salen del lugar indicado en **Ajustes de existencias** → **Reglas de existencias** → **Lugar del que salen los bienes vendidos en factura**, en el mismo paso en que la factura recibe su número. Un artículo llevado por lotes sale del lote que la línea indica, si no, primero del de caducidad más próxima; un artículo llevado pieza a pieza sale con las piezas que la línea indica.
+- Una falta se avisa antes de emitir. **Revisar la factura** nombra la línea cuyos bienes no están disponibles. Su emisión se rechaza, y no se numera nada, salvo que el negocio permita **Las existencias pueden bajar de cero**. Aun así, un artículo llevado por lotes o pieza a pieza nunca baja de cero.
+- Marcar la factura como errónea devuelve los bienes. **Marcar como errónea** los lleva de vuelta al lugar del que salieron, con su lote y sus piezas, registrados como una devolución del cliente de esa factura. Los bienes que el cliente ya devolvió por las existencias no vuelven una segunda vez.
+- Una factura mensual no lleva artículos de existencias, y sus existencias no se tocan.
+
+**Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Elegir una línea entre sus servicios](help:user.money.lines.service)
+
 <!-- anchor: user.money.quotes -->
 ### Presupuestos
 
@@ -1087,7 +1103,7 @@ Active **Diseños de caja** (requiere las sesiones de caja). En **Cajón de caja
 
 El diseño tiene una cuadrícula para cada ancho en que se usa la caja: **Ancho de teléfono**, **Ancho de tableta** y **Ancho de escritorio**. **Añadir un elemento** coloca una tecla de artículo, una tecla de función (como **Cobrar en efectivo** o **Siguiente cliente**), un teclado numérico, una calculadora, la cesta, el total y el cambio u otra herramienta en el primer sitio libre donde cabe. Toque un elemento para seleccionarlo; los botones bajo la cuadrícula lo mueven y lo hacen más ancho, más estrecho, más alto o más bajo paso a paso. No se ofrece un paso que saldría de la cuadrícula, se superpondría a otro elemento o dejaría una herramienta demasiado pequeña.
 
-**Guardar** conserva un borrador; **Publicar en la caja** lo convierte en el diseño que usa la caja. Una caja ya abierta conserva su diseño hasta su próxima sesión: la caja nunca cambia durante una venta. Si otra persona cambió el diseño desde que lo abrió, se rechaza el guardado con **Alguien ha cambiado este diseño; vuelva a cargarlo.** Un diseño que el servidor no puede aceptar se rechaza con su primer problema. Una caja sin diseño publicado conserva las teclas que genera a partir de sus artículos. Un diseño sin teclas de artículo ni de categoría no vende nada: la caja y su terminal conservan las teclas que crean a partir de sus artículos, y el editor lo dice antes de que lo publique.
+**Guardar** conserva un borrador; **Publicar en la caja** lo convierte en el diseño que usa la caja. Un diseño publicado durante una venta no cambia esa venta: en cuanto la cesta está vacía, la caja ofrece **Cargar el nuevo diseño** y muestra el nuevo diseño cuando lo pulsa. Si otra persona cambió el diseño desde que lo abrió, se rechaza el guardado con **Alguien ha cambiado este diseño; vuelva a cargarlo.** Un diseño que el servidor no puede aceptar se rechaza con su primer problema. Una caja sin diseño publicado conserva las teclas que genera a partir de sus artículos. Un diseño sin teclas de artículo ni de categoría no vende nada: la caja y su terminal conservan las teclas que crean a partir de sus artículos, y el editor lo dice antes de que lo publique.
 
 En la caja, las teclas funcionan como las colocó. El **teclado numérico** escribe una cantidad con el separador decimal de su idioma (1,5); la siguiente tecla de artículo vende esa cantidad, y un artículo pesado la toma como su peso en lugar de preguntarlo. **Cantidad ×** pone la cantidad escrita en la última línea. La **calculadora** cuenta con exactitud, y **A la línea elegida** hace de su resultado la cantidad de esa línea: la que tocó en la cesta, si no la última. A quien puede cambiar un precio, **Usar como precio** le ofrece el resultado como precio de la línea y le pide el motivo. El teclado escribe en el campo que tiene el foco (un código de barras en el campo de lectura), y un peso, un precio o el efectivo entregado reciben el mismo teclado en su ventana. Una **tecla de categoría** abre la página que nombra.
 
@@ -1098,6 +1114,21 @@ En la caja, las teclas funcionan como las colocó. El **teclado numérico** escr
 **Reimprimir el último ticket** muestra de nuevo el tique de la última venta, marcado **COPIA 1**, **COPIA 2**, etc. Una copia nunca toma un nuevo número de tique, y cada copia impresa se cuenta.
 
 **Devolución de envase** devuelve el envase del último artículo registrado (las botellas de un pack de agua, por ejemplo): escriba antes la cantidad en el teclado, o se toma uno. El envase se descuenta de la venta y aparece como **Envase devuelto** en el tique; vuelve al stock cuando se hace la venta. Requiere el derecho **Cambiar un precio en la caja**, no se hace sin conexión, un envase seguido por lote o etiqueta no se devuelve en la caja, y una venta cuyo total no sería superior a cero no se hace (pague entonces los envases desde el cajón).
+
+<!-- anchor: user.money.till-layout.canvas -->
+#### La cuadrícula
+
+Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado un elemento y arrástrelo a otro lugar (con un ratón, pulse y arrastre): un contorno muestra dónde quedará, en rojo donde no puede ir, y vuelve a su sitio si lo suelta allí. El tirador en la esquina del elemento seleccionado lo agranda o lo reduce. Los botones bajo la cuadrícula hacen lo mismo paso a paso, y con un teclado las flechas mueven el elemento seleccionado y Mayús con una flecha cambia su tamaño. Un elemento nunca sale de la cuadrícula, nunca queda sobre otro y nunca es más pequeño de lo que su herramienta necesita.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Los elementos que puede añadir
+
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, nota del cliente y las demás herramientas. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Vista previa
+
+La vista previa muestra la página en el ancho elegido tal como la caja la dispone, con las proporciones de la caja, y no responde a ningún toque. En una pantalla ancha está junto a la cuadrícula; en un teléfono, **Mostrar la vista previa** la abre bajo la cuadrícula.
 
 <!-- anchor: user.money.till-offline -->
 ### Cuando la caja está sin conexión
@@ -1300,7 +1331,8 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Pagar estas facturas desde aquí aún no se ofrece.
+- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 

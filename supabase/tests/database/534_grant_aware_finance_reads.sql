@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4164 B1: the customer's own reads recognise a billing-access grant. The v2 overview and activity list the granted
 -- subjects' invoices, each with its subject and the way it is reached, two subjects of one seller apart; the v1
--- readers (an older app) list none of them; a granted subject is not an acting member, so its payment state is
--- unavailable; a member keeps reading their own rows only; discovery lists the granted seller as a billing source;
+-- readers (an older app) list none of them; a granted subject's payment state is read as a member's (1042: the
+-- payment commands accept the grant); a member keeps reading their own rows only; discovery lists the granted seller as a billing source;
 -- a revoked grant is read nowhere. Rolled back.
 begin;
 select plan(11);
@@ -71,8 +71,8 @@ select is((select string_agg(distinct x ->> 'access', ',')
              from jsonb_array_elements(public.my_finance_overview_v2() -> 'invoices') x), 'billing_grant',
   'reached through the grant');
 select is((select string_agg(distinct x ->> 'claim_payment_state', ',')
-             from jsonb_array_elements(public.my_finance_overview_v2() -> 'invoices') x), 'unavailable',
-  'not an acting member: its payment is unavailable until the commands accept the grant');
+             from jsonb_array_elements(public.my_finance_overview_v2() -> 'invoices') x), null::text,
+  'its payment state is read as a member''s (1042): no payment yet, so none');
 select is(jsonb_array_length(public.my_finance_overview() -> 'invoices'), 0,
   'the v1 overview (an older app) lists none of them');
 select is(jsonb_array_length(public.my_financial_activity_v2('invoices')), 2, 'the v2 activity lists both');

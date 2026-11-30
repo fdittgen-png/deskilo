@@ -8141,6 +8141,12 @@ abstract class AppLocalizations {
   /// **'This code cannot be used. It may be wrong, expired, withdrawn or already taken by another account. Ask the business for a new one.'**
   String get billingAccessCodeUnusable;
 
+  /// #4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare as paid'**
+  String get billingAccessDeclare;
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -8234,7 +8240,7 @@ abstract class AppLocalizations {
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Paying these invoices from here comes with a later update.'**
+  /// **'Pay these invoices online, or declare a payment you already made: the business confirms it.'**
   String get billingAccessPaymentSoon;
 
   /// the billing access of a customer to their own invoices (#4164)
@@ -11104,6 +11110,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the invoices this payment is for.'**
   String get claimRefusedEmpty;
+
+  /// #4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id).
+  ///
+  /// In en, this message translates to:
+  /// **'The business could not take this payment as it was entered. Check the date and the way you paid, then try again.'**
+  String get claimRefusedInput;
 
   /// #4165 a payment of invoices without a month named one that has a month (DKC16)
   ///
@@ -49072,6 +49084,12 @@ abstract class AppLocalizations {
   /// **'The main store holds {held} of the {asked} this sale asks for. Nothing was taken and the sale was not confirmed.'**
   String refusalMainStoreShort(String held, String asked);
 
+  /// #4539 DKX08: a country, a currency or a language that its reference does not hold, refused at any door.
+  ///
+  /// In en, this message translates to:
+  /// **'This country, currency or language is not one the app knows: pick it from the list.'**
+  String get refusalMasterReference;
+
   /// #4008 Refusal DKM01: a member who left cannot be paused or otherwise changed back; setting them active brings them back as a new member
   ///
   /// In en, this message translates to:
@@ -69810,6 +69828,36 @@ abstract class AppLocalizations {
   /// **'Onto the selected line'**
   String get tillLayoutCalcPush;
 
+  /// #4448 till layout canvas: tillLayoutCanvasHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The grid of the layout'**
+  String get tillLayoutCanvasHelp;
+
+  /// #4448 till layout canvas: tillLayoutCatalogueHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The widgets you can add'**
+  String get tillLayoutCatalogueHelp;
+
+  /// #4448 till layout canvas: tillLayoutCellDragHint
+  ///
+  /// In en, this message translates to:
+  /// **'Long press and drag to move it, or use the buttons below the grid'**
+  String get tillLayoutCellDragHint;
+
+  /// #4448 till layout canvas: tillLayoutCellSemantics. The numbers are not counts: a column and a row are a place on the grid, and the last two are its size, read as a dimension; the sentence has no noun to agree with. [not a count: col, row, cols, rows]
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, column {col}, row {row}, {cols} by {rows}'**
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  );
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -69972,6 +70020,18 @@ abstract class AppLocalizations {
   /// **'A widget this app does not know'**
   String get tillLayoutKindUnknown;
 
+  /// #4448 part B: tillLayoutLoadNew — shown above the till keys once the sale is closed, when a newer layout is published.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the new layout'**
+  String get tillLayoutLoadNew;
+
+  /// #4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published.
+  ///
+  /// In en, this message translates to:
+  /// **'A new layout is published for this till.'**
+  String get tillLayoutNewPublished;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -70007,6 +70067,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale'**
   String get tillLayoutPageSale;
+
+  /// #4448 till layout canvas: tillLayoutPreviewHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The preview of the layout'**
+  String get tillLayoutPreviewHelp;
+
+  /// #4448 till layout canvas: tillLayoutPreviewShow
+  ///
+  /// In en, this message translates to:
+  /// **'Show the preview'**
+  String get tillLayoutPreviewShow;
 
   /// #4448 the till layout editor
   ///
@@ -70049,6 +70121,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This till uses its generated keys again.'**
   String get tillLayoutResetDone;
+
+  /// #4448 till layout canvas: tillLayoutResizeHandle
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to resize'**
+  String get tillLayoutResizeHandle;
 
   /// #4448 the till layout editor
   ///
