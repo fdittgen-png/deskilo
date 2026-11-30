@@ -261,7 +261,7 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
           f.readAsStringSync(),
           helpers,
         ),
-      for (final f in Directory('web').listSync().whereType<File>())
+      for (final f in filesWithExtension('web', '.js'))
         if (RegExp(r'setup\w*\.js$').hasMatch(f.path))
           ...scanSetupJs(
             'web/${f.uri.pathSegments.last}',
