@@ -2945,6 +2945,25 @@ Los números que necesita el archivo de un asesor se guardan una vez por emisor 
 - Una exportación que partió de un perfil lo muestra en el registro de exportaciones, pase lo que pase después con el perfil.
 - El número de asesor tiene de 1 a 7 dígitos y el de cliente de 1 a 5; la longitud de las cuentas va de 4 a 8.
 
+### Perfiles de declaración del IVA
+
+**Público:** Administrador/a · Propietario
+
+Quién presenta las declaraciones del IVA se guarda por país, con el día desde el que se aplica cada conjunto de datos: la oficina tributaria, el número fiscal alemán (Steuernummer), el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó: el fichero de una declaración presentada no cambia cuando la empresa o sus datos cambian después.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de declaración del IVA**.
+2. Pulse **Añadir datos de declaración**, elija el **País** y el día desde el que se aplican los datos, rellene lo que el país pide y guarde.
+3. Para cambiar los datos, pulse una fila: una fila nueva parte de sus datos con un día propio. La fila anterior se mantiene para las declaraciones preparadas con ella.
+4. Pulse **Retirar** en una fila que ya no se aplica. **Perfiles retirados** las lista, con **Recuperar**.
+
+**Conviene saber**
+
+- Una declaración registra, al prepararse, la empresa tal como está y la fila vigente el último día del periodo. Preparada de nuevo, los vuelve a tomar; presentada, los conserva.
+- La primera vez que un fichero del IVA pide los datos del país (el declarante italiano, los indicadores españoles, la Steuernummer), las respuestas se guardan aquí desde el primer día del periodo: el fichero siguiente no pide nada.
+- Una declaración presentada antes de esta función no tiene datos registrados: su fichero los vuelve a pedir y lo indica.
+
 ### Perfiles de pago
 
 **Público:** Administrador/a · Propietario

@@ -130,6 +130,7 @@
   "user.money.expense.categories": "Categorías de gastos",
   "user.money.service.categories": "Categorías de servicios",
   "user.money.accounting.export.profiles": "Perfiles de exportación contable",
+  "user.money.vat.filing.profiles": "Perfiles de declaración del IVA",
   "user.money.payment.term.profiles": "Perfiles de pago",
   "user.money.supplier.contacts": "Contactos y condiciones de proveedores",
   "user.money.suppliers.balance": "Saldos de proveedores",

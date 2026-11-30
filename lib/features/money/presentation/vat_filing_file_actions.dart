@@ -74,22 +74,15 @@ Future<void> exportVatFilingFile(
   VatFilerSource? filer,
 }) async {
   final l10n = context.l10n;
-  final recorded = declaration.filer;
-  final reference = save.reference;
-  final party = filer != null && recorded != null && reference != null ? vatFilingPartyOf(recorded, reference: reference) : null;
   final country = save.country;
   final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
-  final notRecorded = filer != null && declaration.isFiled && recorded == null;
-  final row = filer == null || country == null
-      ? null
-      : (recorded?.profileId == null
-            ? vatFilingProfileAt(filer.profiles, country, declaration.periodEnd)
-            : filer.profiles.where((p) => p.id == recorded!.profileId).firstOrNull);
-  if (notRecorded) AppSnack.info(context, l10n.vatFilingFactsNotRecorded);
-  final kept = filer != null && !notRecorded && vatFilingFactsKept(asked, row?.facts);
-  final facts = kept ? vatFilingFactsOf(row?.facts) : await _askFacts(context, l10n, save, initial: vatFilingFactsOf(row?.facts));
+  final plan = vatFilePlan(declaration, profiles: filer?.profiles, country: country, asked: asked, reference: save.reference);
+  final party = plan.party;
+  if (plan.notRecorded) AppSnack.info(context, l10n.vatFilingFactsNotRecorded);
+  final initial = vatFilingFactsOf(plan.row?.facts);
+  final facts = plan.askNothing ? initial : await _askFacts(context, l10n, save, initial: initial);
   if (facts == null || !context.mounted) return;
-  if (filer != null && !notRecorded && row == null && country != null && asked.isNotEmpty) {
+  if (plan.keepAnswers && filer != null && country != null) {
     await filer.keep(country, vatFilerProfileOf(facts, asked, validFrom: declaration.periodStart));
     if (!context.mounted) return;
   }

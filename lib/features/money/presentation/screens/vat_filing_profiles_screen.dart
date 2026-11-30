@@ -89,6 +89,133 @@ const _fFiscalCode = 'fiscalCode';
 /// The countries a VAT file exists for: the installed add-ons'.
 List<String> _filingCountries() => [for (final f in installedVatFilings) f.descriptor.country];
 
+/// What the sheet of a new row holds while it is open: from [from]'s facts when given, from [today].
+class _Draft {
+  _Draft({required String businessCountry, required DateTime today, VatFilerProfile? from, String? fromCountry})
+    : country = fromCountry ?? (_filingCountries().contains(businessCountry) ? businessCountry : _filingCountries().first),
+      validFrom = today,
+      period = from?.period ?? '',
+      role = from?.text(VatFilingFactKeys.declarantRole) ?? '',
+      redeme = from?.flag(VatFilingFactKeys.monthlyRefund) ?? false,
+      sii = from?.flag(VatFilingFactKeys.immediateSupply) ?? false,
+      cash = from?.flag(VatFilingFactKeys.cashCriterionRecipient) ?? false,
+      fields = FormControllers({
+        _fOffice: from?.taxOffice ?? '',
+        _fOfficeCode: from?.taxOfficeCode ?? '',
+        _fTaxNumber: from?.taxNumber ?? '',
+        _fFiscalCode: from?.text(VatFilingFactKeys.declarantFiscalCode) ?? '',
+      });
+
+  String country;
+  DateTime validFrom;
+  String period;
+  String role;
+  bool redeme;
+  bool sii;
+  bool cash;
+  final FormControllers fields;
+
+  /// What the country's file asks beyond the tax office and the period.
+  Set<String> get asked => vatFilingOf(country)?.factsAsked ?? const <String>{};
+
+  VatFilerProfile read() {
+    final asked = this.asked;
+    return VatFilerProfile(
+      validFrom: DateTime(validFrom.year, validFrom.month, validFrom.day),
+      taxOffice: fields.text(_fOffice).trim(),
+      taxOfficeCode: fields.text(_fOfficeCode).trim(),
+      taxNumber: asked.contains('taxNumber') ? fields.text(_fTaxNumber).trim() : '',
+      period: period,
+      facts: {
+        if (asked.contains('italianDeclarant')) ...{
+          VatFilingFactKeys.declarantFiscalCode: fields.text(_fFiscalCode).trim().toUpperCase(),
+          VatFilingFactKeys.declarantRole: role,
+        },
+        if (asked.contains('spanishFacts')) ...{
+          VatFilingFactKeys.monthlyRefund: redeme,
+          VatFilingFactKeys.immediateSupply: sii,
+          VatFilingFactKeys.cashCriterionRecipient: cash,
+        },
+      },
+    );
+  }
+}
+
+/// A switch of the sheet: [set] stores the answer, the sheet draws again.
+Widget _switch(String key, String title, {required bool value, required ValueChanged<bool> set, required VoidCallback refresh}) => AppSwitchRow(
+  key: ValueKey(key),
+  title: title,
+  value: value,
+  onChanged: (v) {
+    set(v);
+    refresh();
+  },
+);
+
+/// The fields of the sheet for [d]'s country: the tax office and the period always, the country's own facts beside them.
+List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh) {
+  final asked = d.asked;
+  final roles = vatFilingOf(d.country)?.factChoices['declarantRole'] ?? const <String>[];
+  return [
+    AppDropdownField<String>(
+      key: const ValueKey('vat-filer-country'),
+      label: l10n.workspaceCountryLabel,
+      value: d.country,
+      items: [for (final c in _filingCountries()) (c, c)],
+      onChanged: (v) {
+        d.country = v ?? d.country;
+        refresh();
+      },
+    ),
+    AppDateField(
+      key: const ValueKey('vat-filer-from'),
+      label: l10n.taxRefValidFrom,
+      value: d.validFrom,
+      onChanged: (r) {
+        d.validFrom = r.date ?? d.validFrom;
+        refresh();
+      },
+    ),
+    AppTextField(key: const ValueKey('vat-filer-office'), controller: d.fields[_fOffice], label: l10n.vatFilingProfileTaxOffice),
+    AppTextField(key: const ValueKey('vat-filer-office-code'), controller: d.fields[_fOfficeCode], label: l10n.vatFilingProfileTaxOfficeCode),
+    AppDropdownField<String>(
+      key: const ValueKey('vat-filer-period'),
+      label: l10n.vatDeclPeriodField,
+      value: d.period,
+      items: [
+        ('', l10n.vatFilingProfilePeriodBusiness),
+        ('month', l10n.vatDeclPeriodMonth),
+        ('quarter', l10n.vatDeclPeriodQuarter),
+        ('annual', l10n.vatDeclPeriodAnnual),
+      ],
+      onChanged: (v) {
+        d.period = v ?? '';
+        refresh();
+      },
+    ),
+    if (asked.contains('taxNumber'))
+      AppTextField(key: const ValueKey('vat-filer-tax-number'), controller: d.fields[_fTaxNumber], label: l10n.vatDeclFilingTaxNumberField),
+    if (asked.contains('italianDeclarant')) ...[
+      AppTextField(key: const ValueKey('vat-filer-it-cf'), controller: d.fields[_fFiscalCode], label: l10n.vatDeclFilingItDeclarantCf),
+      AppDropdownField<String>(
+        key: const ValueKey('vat-filer-it-role'),
+        label: l10n.vatDeclFilingItDeclarantRole,
+        value: roles.contains(d.role) ? d.role : null,
+        items: [for (final r in roles) (r, r)],
+        onChanged: (v) {
+          d.role = v ?? '';
+          refresh();
+        },
+      ),
+    ],
+    if (asked.contains('spanishFacts')) ...[
+      _switch('vat-filer-es-redeme', l10n.vatDeclFilingEsMonthlyRefund, value: d.redeme, set: (v) => d.redeme = v, refresh: refresh),
+      _switch('vat-filer-es-sii', l10n.vatDeclFilingEsSii, value: d.sii, set: (v) => d.sii = v, refresh: refresh),
+      _switch('vat-filer-es-cash', l10n.vatDeclFilingEsCashRecipient, value: d.cash, set: (v) => d.cash = v, refresh: refresh),
+    ],
+  ];
+}
+
 /// What the page does: the sheet of a new row, and the changes the cards make.
 abstract final class _Editor {
   static Future<void> done(BuildContext context, WidgetRef ref, String workspaceId, VatFilingProfileProblem? problem) async {
@@ -100,142 +227,20 @@ abstract final class _Editor {
   static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, String businessCountry, VatFilingProfile? from) async {
     final l10n = context.l10n;
     final commands = ref.read(vatFilingProfileCommandsProvider);
-    final countries = _filingCountries();
-    final start = from?.facts;
-    var country = from?.countryCode ?? (countries.contains(businessCountry) ? businessCountry : countries.first);
-    var validFrom = ref.read(clockProvider).now();
-    var period = start?.period ?? '';
-    var role = start?.text(VatFilingFactKeys.declarantRole) ?? '';
-    var redeme = start?.flag(VatFilingFactKeys.monthlyRefund) ?? false;
-    var sii = start?.flag(VatFilingFactKeys.immediateSupply) ?? false;
-    var cash = start?.flag(VatFilingFactKeys.cashCriterionRecipient) ?? false;
-    final fields = FormControllers({
-      _fOffice: start?.taxOffice ?? '',
-      _fOfficeCode: start?.taxOfficeCode ?? '',
-      _fTaxNumber: start?.taxNumber ?? '',
-      _fFiscalCode: start?.text(VatFilingFactKeys.declarantFiscalCode) ?? '',
-    });
-    VatFilerProfile read() {
-      final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
-      return VatFilerProfile(
-        validFrom: DateTime(validFrom.year, validFrom.month, validFrom.day),
-        taxOffice: fields.text(_fOffice).trim(),
-        taxOfficeCode: fields.text(_fOfficeCode).trim(),
-        taxNumber: asked.contains('taxNumber') ? fields.text(_fTaxNumber).trim() : '',
-        period: period,
-        facts: {
-          if (asked.contains('italianDeclarant')) ...{
-            VatFilingFactKeys.declarantFiscalCode: fields.text(_fFiscalCode).trim().toUpperCase(),
-            VatFilingFactKeys.declarantRole: role,
-          },
-          if (asked.contains('spanishFacts')) ...{
-            VatFilingFactKeys.monthlyRefund: redeme,
-            VatFilingFactKeys.immediateSupply: sii,
-            VatFilingFactKeys.cashCriterionRecipient: cash,
-          },
-        },
-      );
-    }
-
+    final draft = _Draft(businessCountry: businessCountry, today: ref.read(clockProvider).now(), from: from?.facts, fromCountry: from?.countryCode);
     await showAppFormSheet(
       context,
       AppFormSheet(
         title: l10n.vatFilingProfileNewTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('vat-filer-save'),
-        onDispose: fields.dispose,
+        onDispose: draft.fields.dispose,
         onSubmit: () async {
-          final problem = await commands.save(workspaceId, countryCode: country, facts: read());
+          final problem = await commands.save(workspaceId, countryCode: draft.country, facts: draft.read());
           ref.invalidate(vatFilingProfilesProvider(workspaceId));
           return problem == null ? null : _problemText(l10n, problem);
         },
-        builder: (context, refresh) {
-          final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
-          final roles = vatFilingOf(country)?.factChoices['declarantRole'] ?? const <String>[];
-          return [
-            AppDropdownField<String>(
-              key: const ValueKey('vat-filer-country'),
-              label: l10n.workspaceCountryLabel,
-              value: country,
-              items: [for (final c in countries) (c, c)],
-              onChanged: (v) {
-                if (v == null) return;
-                country = v;
-                refresh();
-              },
-            ),
-            AppDateField(
-              key: const ValueKey('vat-filer-from'),
-              label: l10n.taxRefValidFrom,
-              value: validFrom,
-              onChanged: (d) {
-                validFrom = d.date ?? validFrom;
-                refresh();
-              },
-            ),
-            AppTextField(key: const ValueKey('vat-filer-office'), controller: fields[_fOffice], label: l10n.vatFilingProfileTaxOffice),
-            AppTextField(key: const ValueKey('vat-filer-office-code'), controller: fields[_fOfficeCode], label: l10n.vatFilingProfileTaxOfficeCode),
-            AppDropdownField<String>(
-              key: const ValueKey('vat-filer-period'),
-              label: l10n.vatDeclPeriodField,
-              value: period,
-              items: [
-                ('', l10n.vatFilingProfilePeriodBusiness),
-                ('month', l10n.vatDeclPeriodMonth),
-                ('quarter', l10n.vatDeclPeriodQuarter),
-                ('annual', l10n.vatDeclPeriodAnnual),
-              ],
-              onChanged: (v) {
-                period = v ?? '';
-                refresh();
-              },
-            ),
-            if (asked.contains('taxNumber'))
-              AppTextField(key: const ValueKey('vat-filer-tax-number'), controller: fields[_fTaxNumber], label: l10n.vatDeclFilingTaxNumberField),
-            if (asked.contains('italianDeclarant')) ...[
-              AppTextField(key: const ValueKey('vat-filer-it-cf'), controller: fields[_fFiscalCode], label: l10n.vatDeclFilingItDeclarantCf),
-              AppDropdownField<String>(
-                key: const ValueKey('vat-filer-it-role'),
-                label: l10n.vatDeclFilingItDeclarantRole,
-                value: roles.contains(role) ? role : null,
-                items: [for (final r in roles) (r, r)],
-                onChanged: (v) {
-                  role = v ?? '';
-                  refresh();
-                },
-              ),
-            ],
-            if (asked.contains('spanishFacts')) ...[
-              AppSwitchRow(
-                key: const ValueKey('vat-filer-es-redeme'),
-                title: l10n.vatDeclFilingEsMonthlyRefund,
-                value: redeme,
-                onChanged: (v) {
-                  redeme = v;
-                  refresh();
-                },
-              ),
-              AppSwitchRow(
-                key: const ValueKey('vat-filer-es-sii'),
-                title: l10n.vatDeclFilingEsSii,
-                value: sii,
-                onChanged: (v) {
-                  sii = v;
-                  refresh();
-                },
-              ),
-              AppSwitchRow(
-                key: const ValueKey('vat-filer-es-cash'),
-                title: l10n.vatDeclFilingEsCashRecipient,
-                value: cash,
-                onChanged: (v) {
-                  cash = v;
-                  refresh();
-                },
-              ),
-            ],
-          ];
-        },
+        builder: (context, refresh) => _draftFields(draft, l10n, refresh),
       ),
     );
   }

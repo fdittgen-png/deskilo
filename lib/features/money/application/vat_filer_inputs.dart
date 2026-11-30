@@ -4,7 +4,7 @@
 // prepared for, and the facts of the filing profile row it names. Pure: the screen reads the rows and asks what is missing.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
-import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show VatReturnFiler;
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show VatDeclaration, VatReturnFiler;
 
 import '../domain/vat_filing_files.dart';
 import '../domain/vat_filing_profile.dart';
@@ -65,3 +65,31 @@ VatFilerProfile vatFilerProfileOf(VatFilingFacts facts, Set<String> asked, {requ
     },
   },
 );
+
+/// How the file of [declaration] is made: the party it is stated for (null: the business as it stands), the profile row whose facts it
+/// takes, whether its facts were never recorded (a return filed before 1038), whether nothing needs asking, and whether the answers are
+/// kept as the country's first row. [profiles] is null while the feature is off.
+typedef VatFilePlan = ({VatFilingParty? party, VatFilingProfile? row, bool notRecorded, bool askNothing, bool keepAnswers});
+
+VatFilePlan vatFilePlan(
+  VatDeclaration declaration, {
+  required List<VatFilingProfile>? profiles,
+  required String? country,
+  required Set<String> asked,
+  required TaxReferenceSet? reference,
+}) {
+  final recorded = declaration.filer;
+  if (profiles == null || country == null) {
+    return (party: null, row: null, notRecorded: false, askNothing: false, keepAnswers: false);
+  }
+  final notRecorded = declaration.isFiled && recorded == null;
+  final id = recorded?.profileId;
+  final row = id == null ? vatFilingProfileAt(profiles, country, declaration.periodEnd) : profiles.where((p) => p.id == id).firstOrNull;
+  return (
+    party: recorded != null && reference != null ? vatFilingPartyOf(recorded, reference: reference) : null,
+    row: row,
+    notRecorded: notRecorded,
+    askNothing: !notRecorded && vatFilingFactsKept(asked, row?.facts),
+    keepAnswers: !notRecorded && row == null && asked.isNotEmpty,
+  );
+}
