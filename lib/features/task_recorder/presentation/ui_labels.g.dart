@@ -9303,6 +9303,7 @@ Map<String, _Getter> _part20() => {
   'invitationEnvironmentProduction': (l) => l.invitationEnvironmentProduction,
   'inviteRolesHint': (l) => l.inviteRolesHint,
   'invoiceActionUnknownBody': (l) => l.invoiceActionUnknownBody,
+  'invoiceCreditNoteCitedUnknown': (l) => l.invoiceCreditNoteCitedUnknown,
   'invoiceEmailUnconfirmed': (l) => l.invoiceEmailUnconfirmed,
   'invoiceExportSafTPt': (l) => l.invoiceExportSafTPt,
   'invoiceHoldExplain': (l) => l.invoiceHoldExplain,

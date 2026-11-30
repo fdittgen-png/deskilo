@@ -10141,6 +10141,10 @@
       }
     }
   },
+  "invoiceCreditNoteCitedUnknown": "Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
   "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"

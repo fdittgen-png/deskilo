@@ -2346,6 +2346,7 @@
 <li>A credit note or marking erroneous. <strong>Mark erroneous</strong> says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and <strong>Cancel this invoice, issued by mistake</strong> is no longer offered.</li>
 <li>Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.</li>
 <li>Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.</li>
+<li>The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.</li>
 <li>If the answer to <strong>Issue the credit note</strong> does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.invoices.standalone">A customer invoice without a month</a> · <a href="#user.money.invoices.goods">Goods on an invoice</a></p>

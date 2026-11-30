@@ -11464,6 +11464,7 @@ const Set<String> uiLabelKeys = {
   'invoiceCreate',
   'invoiceCreditNoteAction',
   'invoiceCreditNoteAll',
+  'invoiceCreditNoteCitedUnknown',
   'invoiceCreditNoteIntro',
   'invoiceCreditNoteIssuedFound',
   'invoiceCreditNoteNothing',

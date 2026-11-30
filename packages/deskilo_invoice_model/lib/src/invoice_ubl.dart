@@ -61,6 +61,7 @@ String buildInvoiceUbl(
         'a credit note that nets payments has no EN 16931 credit-note form');
   }
   _refuseQrIbanWithoutReference(input);
+  refuseCreditNoteWithoutPreceding(input);
   return writer.write();
 }
 
@@ -188,13 +189,24 @@ class _UblWriter {
         cbc('ID', buyer.orderReference);
       });
     }
-    if (invoice.replacesNumber.isNotEmpty) {
-      builder.element('cac:BillingReference', nest: () {
-        builder.element('cac:InvoiceDocumentReference', nest: () {
-          cbc('ID', invoice.replacesNumber);
-        });
+    billingReference();
+  }
+
+  /// BG-3 -- the invoice a credit note credits, with its date (#4558); a
+  /// replacement names the invoice it replaces.
+  void billingReference() {
+    final preceding = input.preceding;
+    final number = preceding?.number ?? invoice.replacesNumber;
+    if (number.isEmpty) return;
+    builder.element('cac:BillingReference', nest: () {
+      builder.element('cac:InvoiceDocumentReference', nest: () {
+        cbc('ID', number);
+        if (preceding != null) {
+          cbc('IssueDate',
+              preceding.issuedAt.toIso8601String().split('T').first);
+        }
       });
-    }
+    });
   }
 
   void party(String aggregate, InvoiceParty p, {required bool isSeller}) {

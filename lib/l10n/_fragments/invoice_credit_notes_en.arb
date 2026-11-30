@@ -97,5 +97,9 @@
   "invoiceVoidCredited": "This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteCitedUnknown": "The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   }
 }

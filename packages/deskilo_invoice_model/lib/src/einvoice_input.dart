@@ -20,6 +20,7 @@ class EInvoiceInput {
     required this.reference,
     required this.paymentReferenceRules,
     required this.nationalRules,
+    this.preceding,
   });
 
   final Invoice invoice;
@@ -48,4 +49,29 @@ class EInvoiceInput {
   /// #3429 -- the national decisions (exemption code, buyer legal id), from
   /// the installed invoice mentions add-ons.
   final NationalInvoiceRules nationalRules;
+
+  /// #4558 -- BG-3, the invoice a credit note credits: its number (BT-25)
+  /// and issue date (BT-26). A credit note of an issued invoice
+  /// (`creditOfInvoiceId`) is never built without it.
+  final PrecedingInvoice? preceding;
+}
+
+/// #4558 -- the invoice a document refers to, as BG-3 states it.
+class PrecedingInvoice {
+  const PrecedingInvoice({required this.number, required this.issuedAt});
+
+  /// BT-25, the preceding invoice's number.
+  final String number;
+
+  /// BT-26, the preceding invoice's issue date.
+  final DateTime issuedAt;
+}
+
+/// #4558 -- a credit note of an issued invoice cites it (BG-3): built
+/// without [EInvoiceInput.preceding] it fails loudly; the app refuses it in
+/// words before it gets here.
+void refuseCreditNoteWithoutPreceding(EInvoiceInput input) {
+  if (input.invoice.creditOfInvoiceId != null && input.preceding == null) {
+    throw ArgumentError('a credit note cites the invoice it credits (BG-3)');
+  }
 }
