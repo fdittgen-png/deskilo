@@ -54890,6 +54890,10 @@
   "@taxRefDomainMandate": {
     "description": "#2479 tax reference: Domain filter: e-invoicing mandate calendar."
   },
+  "taxRefDomainPostalCountry": "Countries of addresses",
+  "@taxRefDomainPostalCountry": {
+    "description": "#4536 reference editor: the name of the postal_country domain (the countries an address may name)"
+  },
   "taxRefDomainRate": "Rates",
   "@taxRefDomainRate": {
     "description": "#2477 tax reference: Domain filter: rates."
@@ -54905,6 +54909,10 @@
   "taxRefDomainSalesTax": "Sales tax by ZIP code",
   "@taxRefDomainSalesTax": {
     "description": "#2362 sales tax: taxRefDomainSalesTax"
+  },
+  "taxRefDomainSubdivision": "Subdivisions of addresses",
+  "@taxRefDomainSubdivision": {
+    "description": "#4536 reference editor: the name of the subdivision domain (a country's regions, ISO 3166-2)"
   },
   "taxRefDomainTaxPoint": "Tax point",
   "@taxRefDomainTaxPoint": {
@@ -55026,6 +55034,15 @@
   "@taxRefMemberEmpty": {
     "description": "#2477 tax reference: Hint in the form of an EU member."
   },
+  "taxRefNameInLanguage": "Name in {language}",
+  "@taxRefNameInLanguage": {
+    "description": "#4536 reference editor: a country's name in one language; language is an ISO 639-1 code such as en or fr",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "taxRefNationalChannel": "National channel required",
   "@taxRefNationalChannel": {
     "description": "#2479 tax reference: Switch: the law routes every invoice through a national channel the app does not speak yet."
@@ -55121,6 +55138,10 @@
   "taxRefStatus": "Status",
   "@taxRefStatus": {
     "description": "#2362 sales tax: taxRefStatus"
+  },
+  "taxRefSubdivisionName": "Name the post prints",
+  "@taxRefSubdivisionName": {
+    "description": "#4536 reference editor: the name of a subdivision as the country's post prints it"
   },
   "taxRefSupported": "Issuing supported",
   "@taxRefSupported": {

@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/country_field.dart' show isKnownOrEmptyCountry;
+import '../../../../core/ui/country_field.dart' show CountryList, isKnownOrEmptyCountry;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -72,7 +72,7 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
     final now = value;
     final similar = supplierWithSimilarName(existing, draft);
     final nameError = draft.name.trim().isEmpty ? now.nameError : null;
-    final countryError = isKnownOrEmptyCountry(draft.countryCode)
+    final countryError = isKnownOrEmptyCountry(draft.countryCode, list: CountryList.postal)
         ? null
         : now.countryError;
     if (similar?.id == now.similar?.id &&
@@ -121,7 +121,7 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
       show(nameError: l10n.supplierNameMissing);
       return null;
     }
-    if (!isKnownOrEmptyCountry(draft.countryCode)) {
+    if (!isKnownOrEmptyCountry(draft.countryCode, list: CountryList.postal)) {
       show(countryError: l10n.masterDataUnknownCode);
       return null;
     }

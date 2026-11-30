@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../l10n/app_localizations.dart';
+import '../country/postal_geography.dart';
 
 /// Localized display name for a [CountryCatalog] code (#153 — shared by
 /// the onboarding form and the workspace settings screen; the catalog
@@ -41,9 +42,13 @@ String localizedCountryName(AppLocalizations l10n, String code) {
     'LU' => l10n.countryNameLU,
     'GB' => l10n.countryNameGB,
     'US' => l10n.countryNameUS,
-    _ => code,
+    _ => _postalName(l10n, code),
   };
 }
+
+/// #4536 -- [code]'s name in the reference, else the code itself.
+String _postalName(AppLocalizations l10n, String code) =>
+    PostalGeography.nameOf(code, l10n.localeName) ?? code;
 
 /// The language half of a format-locale label (#713): `fr` → « Français »
 /// in the reader's own UI language. The 17 languages `kFormatLocales`
