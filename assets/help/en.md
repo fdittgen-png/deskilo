@@ -3036,7 +3036,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
-- A line sold from stock is in the item's own unit until you change it: the **Unit** picker lists the units the item already converts from first, then every other unit of the business. Choosing one of those asks how many of the item's unit it holds (1 box = 12 pieces); once saved, the line takes the unit at its converted price and the stock moves in the item's unit. **New unit…** opens the units editor and brings you back to the draft.
+- A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
@@ -6776,6 +6776,28 @@ You keep your VAT records in another accounting system, and you need to show how
 - An empty list says "Nothing was handed out or delivered in this period."
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Where the records are kept](help:user.invoicing.records-location)
+
+### Mapping your records to the accounting system
+
+**Audience:** Owner · Billing administrator
+
+You deliver documents to Pennylane or Business Central, and the other system needs to know which of its accounts, tax codes and customers stands for each of your records.
+
+**Steps**
+
+1. Open [Accounting & VAT](app:/money/accounting), tap **Accounting systems**, then the mappings of the connection.
+2. Tap **Add a mapping** and choose **What is mapped**: an account, a tax code, a customer or an item.
+3. Pick the record from your own books: the **Role in the books** of your chart of accounts, the **VAT rate**, or the **Member, site or supplier**.
+4. Give the **Code in the system** (or its identifier) the other system uses, then save.
+
+**Good to know**
+
+- You never type a key. The app derives it from the record you picked, so a renamed record keeps its mapping.
+- A VAT rate keeps its mapping when its percentage changes; a document is delivered with the code of the rate in force on its date.
+- A role is offered only if your chart of accounts has an account behind it.
+- A mapping whose record was switched off, deleted or never matched is listed with **Retired — map it again**, **No longer there — map it again** or **Not linked to a record — pick one**. It is still read when documents are delivered; open it and pick a record to map it again.
+
+**See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
 ### Where the records are kept
 

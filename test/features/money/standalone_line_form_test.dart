@@ -3,10 +3,14 @@
 // #4394 -- opening a saved line and saving it again changes only what the person changed: the supply kind and the base
 // quantity stay, a unit the composer does not list is shown by its stored label and saved unchanged, and a quantity or
 // a price typed with a decimal comma is read by the shared decimal input.
+import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
+import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
+import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _property = StandaloneLine(
@@ -25,7 +29,10 @@ const _property = StandaloneLine(
 Future<StandaloneLine> _save(WidgetTester tester, StandaloneLineForm form, {Locale locale = const Locale('en')}) async {
   late BuildContext context;
   await tester.pumpWidget(
-    MaterialApp(
+    ProviderScope(
+      // the unit picker of the line reads the business's units: this business has none beyond the built-in ones
+      overrides: [pickableUnitsProvider.overrideWith((ref, ws) => const <LineUnit>[])],
+      child: MaterialApp(
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -39,6 +46,7 @@ Future<StandaloneLine> _save(WidgetTester tester, StandaloneLineForm form, {Loca
           ),
         ),
       ),
+    ),
     ),
   );
   return form.toLine(context);
@@ -81,7 +89,7 @@ void main() {
     expect(saved.unitLabel, 'Stunde', reason: 'opened under en, saved as written');
     expect(saved.unEceCode, 'HUR');
     // Only a unit the person changes is read from the table.
-    tester.widget<DropdownButtonFormField<String>>(find.byKey(const ValueKey('standalone-line-0-unit'))).onChanged!('day');
+    tester.widget<LineUnitPicker>(find.byKey(const ValueKey('standalone-line-0-unit'))).onChanged('day');
     final changed = form.toLine(tester.element(find.byType(StandaloneLineEditor)));
     expect(changed.unitCode, 'day');
     expect(changed.unitLabel, 'day');

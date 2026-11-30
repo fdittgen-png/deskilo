@@ -3177,7 +3177,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
-- Eine Zeile aus dem Bestand steht in der eigenen Einheit des Artikels, bis Sie sie ändern: Die Auswahl **Einheit** führt zuerst die Einheiten auf, in die der Artikel schon umrechnet, dann jede andere Einheit des Unternehmens. Wählen Sie eine davon, wird gefragt, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück); nach dem Speichern nimmt die Zeile die Einheit zu ihrem umgerechneten Preis, und der Bestand bewegt sich in der Einheit des Artikels. **Neue Einheit…** öffnet den Einheiteneditor und führt zum Entwurf zurück.
+- Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl **Einheit** bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste **Umrechnung hinzufügen…**: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Rechnungen ohne Monat bezahlen](#rechnungen-ohne-monat-bezahlen)
 
@@ -7170,6 +7170,29 @@ Sie führen Ihre Umsatzsteueraufzeichnungen in einem anderen Buchhaltungssystem 
 - Eine leere Liste sagt: „In diesem Zeitraum wurde nichts übergeben oder übermittelt.“
 
 **Siehe auch:** [Buchhaltungsexporte](#buchhaltungsexporte) · [Wo die Aufzeichnungen aufbewahrt werden](#wo-die-aufzeichnungen-aufbewahrt-werden)
+
+<!-- anchor: user.invoicing.accounting-maps -->
+### Ihre Einträge dem Buchhaltungssystem zuordnen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie liefern Belege an Pennylane oder Business Central, und das andere System muss wissen, welches seiner Konten, Steuercodes und Kunden für welchen Ihrer Einträge steht.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung & USt](https://fdittgen-png.github.io/deskilo/#/money/accounting), tippen Sie auf **Buchhaltungssysteme** und dann bei der Verbindung auf die Zuordnungen.
+2. Tippen Sie auf **Zuordnung hinzufügen** und wählen Sie **Was zugeordnet wird**: ein Konto, einen Steuerschlüssel, einen Kunden oder einen Artikel.
+3. Wählen Sie den Eintrag aus Ihren eigenen Büchern: die **Rolle in den Büchern** Ihres Kontenplans, den **Steuersatz** oder das **Mitglied, den Standort oder Lieferanten**.
+4. Geben Sie den **Code im System** (oder dessen Kennung) an, den das andere System verwendet, und speichern Sie.
+
+**Gut zu wissen**
+
+- Einen Schlüssel tippen Sie nie. Die App leitet ihn aus dem gewählten Eintrag ab: Ein umbenannter Eintrag behält seine Zuordnung.
+- Ein Steuersatz behält seine Zuordnung, wenn sich sein Prozentsatz ändert; ein Beleg wird mit dem Code des Satzes geliefert, der an seinem Datum galt.
+- Eine Rolle wird nur angeboten, wenn Ihr Kontenplan ein Konto dafür hat.
+- Eine Zuordnung, deren Eintrag stillgelegt, gelöscht oder nie gefunden wurde, steht mit **Stillgelegt — neu zuordnen**, **Nicht mehr vorhanden — neu zuordnen** oder **Mit keinem Eintrag verknüpft — wählen Sie einen** in der Liste. Sie wird bei Lieferungen weiter gelesen; öffnen Sie sie und wählen Sie einen Eintrag, um sie neu zuzuordnen.
+
+**Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](#übertragungen-die-digitale-verbindung-zu-ihrem-buchhaltungssystem)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden

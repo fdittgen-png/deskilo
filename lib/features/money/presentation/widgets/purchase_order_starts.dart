@@ -16,8 +16,8 @@ import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/supplier_item_terms.dart';
 import '../../providers/item_rates_provider.dart';
+import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
-import '../../providers/pickable_units_provider.dart' show itemOrderUnitsProvider;
 import '../../providers/supplier_item_terms_provider.dart';
 import '../screens/money_view_data.dart';
 import 'supplier_order_defaults.dart';
@@ -157,10 +157,10 @@ Future<({String? unit, VatRate? rate})> lineStartOf(
   required String itemId,
   required String Function() unitNow,
 }) async {
-  final found = await container.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)).future);
+  final found = await readLineUnitOffer(container, workspaceId: workspaceId, itemId: itemId, supplierId: supplierId, use: LineUnitUse.buy);
   final rateId = (await container.read(itemRatesInForceProvider(workspaceId).future))[itemId]?.purchase;
-  final start = found?.defaultUnit;
+  final start = found.startUnit;
   final chosen = unitNow();
-  final keeps = start == null || (chosen.isNotEmpty && found!.units.any((u) => u.code == chosen));
+  final keeps = start == null || (chosen.isNotEmpty && found.units.any((u) => u.code == chosen));
   return (unit: keeps ? null : start, rate: container.read(vatRatesProvider).value?.where((r) => r.id == rateId && r.active).firstOrNull);
 }

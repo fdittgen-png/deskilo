@@ -152,7 +152,7 @@
 1 lib/features/money/presentation/till_drawer/open_sheet.dart
 1 lib/features/money/presentation/till_drawer/till_edit_sheet.dart
 1 lib/features/money/presentation/vat_register_actions.dart
-11 lib/features/money/presentation/widgets/accounting_connection_dialogs.dart
+6 lib/features/money/presentation/widgets/accounting_connection_dialogs.dart
 10 lib/features/money/presentation/widgets/accounting_token_dialog.dart
 1 lib/features/money/presentation/widgets/asset_valuation_dialogs.dart
 11 lib/features/money/presentation/widgets/bank_csv_mapping_sheet.dart

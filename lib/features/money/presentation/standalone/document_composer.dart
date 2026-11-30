@@ -13,8 +13,9 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
+import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../providers/line_units_provider.dart';
+import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import 'standalone_line_form.dart';
@@ -156,7 +157,7 @@ class DocumentComposer extends ConsumerWidget {
         ? ref.watch(invoiceServicesProvider(workspaceId)).value ?? const <InvoiceService>[] // empty-ok: the catalogue only offers a choice; none leaves every line free
         : const <InvoiceService>[];
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
-    final units = ref.watch(lineUnitsProvider(workspaceId));
+    final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -45,7 +45,7 @@ void main() {
     expect(typedUnitOrRate('a.dart', "AppTextField(controller: c, label: l10n.purchaseOrderUnit)"), {'a.dart#purchaseOrderUnit'});
     expect(typedUnitOrRate('a.dart', "TextField(decoration: InputDecoration(labelText: l.purchaseOrderVatRate))"), {'a.dart#purchaseOrderVatRate'});
     expect(typedUnitOrRate('a.dart', "AppTextField(label: l10n.legalIdentityVatId)"), isEmpty);
-    expect(typedUnitOrRate('a.dart', "UnitPickerField(label: l10n.purchaseOrderUnit)"), isEmpty);
+    expect(typedUnitOrRate('a.dart', "LineUnitPicker(label: l10n.purchaseOrderUnit)"), isEmpty);
   });
 
   test('no new free unit or VAT rate text input; the ones still typed only fall', () {
@@ -55,7 +55,7 @@ void main() {
       if (_editors.contains(path)) continue;
       typed.addAll(typedUnitOrRate(path, f.readAsStringSync()));
     }
-    expect(typed.difference(_stillTyped), isEmpty, reason: 'a unit or a VAT rate is picked from the master data (UnitPickerField, VatRatePicker, VatRateField)');
+    expect(typed.difference(_stillTyped), isEmpty, reason: 'a unit or a VAT rate is picked from the master data (LineUnitPicker, VatRatePicker, VatRateField)');
     expect(_stillTyped.difference(typed), isEmpty, reason: 'picked now: take it off _stillTyped, the ceiling only falls');
   });
 }

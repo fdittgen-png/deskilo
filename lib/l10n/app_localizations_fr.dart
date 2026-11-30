@@ -705,7 +705,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctMapDelete => 'Supprimer la correspondance';
 
   @override
-  String get acctMapKeyInvalid => 'Ce n\'est pas une clé de ce type.';
+  String get acctMapGroupMembers => 'Membres';
+
+  @override
+  String get acctMapGroupSites => 'Sites';
+
+  @override
+  String get acctMapGroupSuppliers => 'Fournisseurs';
 
   @override
   String get acctMapKind => 'Ce qui est mis en correspondance';
@@ -728,10 +734,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Membre';
+  String get acctMapParty => 'Membre, site ou fournisseur';
 
   @override
-  String get acctMapQualifier => 'Groupe de taux (facultatif)';
+  String get acctMapPickMissing => 'Choisissez l\'élément que cela représente.';
+
+  @override
+  String get acctMapRate => 'Taux de TVA';
 
   @override
   String get acctMapRemoteCode => 'Code dans le système';
@@ -750,11 +759,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctMapRole => 'Rôle dans la comptabilité';
 
   @override
-  String get acctMapTaxKey => 'Composante de taxe';
+  String get acctMapStateGone => 'Disparu — à relier de nouveau';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'régime|autorité|traitement|taux|version, comme le rapport de TVA les regroupe : VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Retiré — à relier de nouveau';
+
+  @override
+  String get acctMapStateUnlinked =>
+      'Non relié à un élément — choisissez-en un';
 
   @override
   String acctMapsButton(int count) {
@@ -21829,6 +21841,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get libraryYours => 'Vos modèles';
+
+  @override
+  String get lineUnitAddConversion => 'Ajouter une conversion…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Quelle unité ?';
 
   @override
   String get linkedAccountsIntro =>

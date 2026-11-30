@@ -3036,7 +3036,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
-- Una línea vendida de las existencias está en la unidad propia del artículo hasta que la cambie: el selector **Unidad** lista primero las unidades a las que el artículo ya se convierte y después todas las demás unidades del negocio. Elegir una de estas pregunta cuántas unidades del artículo contiene (1 caja = 12 piezas); una vez guardada, la línea toma la unidad a su precio convertido y las existencias se mueven en la unidad del artículo. **Nueva unidad…** abre el editor de unidades y vuelve al borrador.
+- Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector **Unidad** ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene **Añadir una conversión…** al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
@@ -6776,6 +6776,28 @@ Lleva sus registros de IVA en otro sistema contable y debe mostrar cómo llegaro
 - Una lista vacía dice «No se entregó ni envió nada en este periodo.»
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Dónde se conservan los registros](help:user.invoicing.records-location)
+
+### Asignar sus registros al sistema contable
+
+**Público:** Propietario · Administrador/a de facturación
+
+Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita saber qué cuenta, qué código de impuesto y qué cliente suyos representan cada uno de sus registros.
+
+**Pasos**
+
+1. Abra [Contabilidad e IVA](app:/money/accounting), toque **Sistemas contables** y luego las correspondencias de la conexión.
+2. Toque **Añadir una correspondencia** y elija **Lo que se hace corresponder**: una cuenta, un código de impuesto, un cliente o un artículo.
+3. Elija el registro de su propia contabilidad: la **Función en la contabilidad** de su plan de cuentas, el **Tipo de IVA** o el **Miembro, sede o proveedor**.
+4. Indique el **Código en el sistema** (o su identificador) que usa el otro sistema y guarde.
+
+**Conviene saber**
+
+- Nunca escribe una clave. La aplicación la deduce del registro elegido: un registro renombrado conserva su asignación.
+- Un tipo de IVA conserva su asignación cuando cambia su porcentaje; un documento se entrega con el código del tipo vigente en su fecha.
+- Una función solo se ofrece si su plan de cuentas tiene una cuenta detrás.
+- Una asignación cuyo registro se desactivó, se eliminó o nunca se encontró aparece con **Dado de baja — vuelva a asignarlo**, **Ya no existe — vuelva a asignarlo** o **Sin vincular a un registro — elija uno**. Se sigue leyendo al entregar documentos; ábrala y elija un registro para asignarla de nuevo.
+
+**Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
 
 ### Dónde se conservan los registros
 
