@@ -3057,9 +3057,28 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 **Gut zu wissen**
 
 - Eine Leistung behält ihre Kategorie: Umbenennen ändert den Namen an allen Leistungen, die sie tragen, und Stilllegen lässt sie an ihnen.
-- Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück (#4546).
+- Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Exportprofile der Buchhaltung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Nummern, die die Datei eines Steuerberaters braucht, werden einmal je Aussteller festgehalten, statt bei jedem Export eingetippt zu werden. Für DATEV sind das die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt das verwendete Profil.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Exportprofile der Buchhaltung**.
+2. Tippen Sie auf **Neues Profil**, wählen Sie den **Aussteller** (einen Standort oder das ganze Unternehmen), tragen Sie die Nummern ein und speichern Sie. Tippen Sie auf ein Profil, um seine Nummern zu ändern.
+3. Tippen Sie bei einem nicht mehr gebrauchten Profil auf **Stilllegen**: Kein Export geht mehr von ihm aus. **Stillgelegte Profile** führt sie mit **Wieder aktivieren** auf.
+4. Wählen Sie beim DATEV-Export das **Profil**, und die Nummern sind ausgefüllt. Schalten Sie **Diese Nummern festhalten** ein, um das Eingetippte für den nächsten Export zu behalten.
+
+**Gut zu wissen**
+
+- Jeder Aussteller hat ein aktives DATEV-Profil.
+- Ein Export, der von einem Profil ausging, zeigt es im Exportprotokoll, was auch später mit dem Profil geschieht.
+- Die Beraternummer hat 1 bis 7 Ziffern, die Mandantennummer 1 bis 5; die Kontenlänge liegt zwischen 4 und 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Zahlungsprofile
@@ -3309,7 +3328,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 **Gut zu wissen**
 
 - **Name, Preis und MwSt. bearbeiten** braucht das Recht, Leistungen zu verwalten; jede andere Aktion das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest Übersicht, Bestand und Varianten ohne Aktion.
-- **Verkaufseinheit** und **Einkaufseinheit** im Editor des Artikels sind die Einheiten, in denen eine Zeile beginnt. Leer folgen sie live der Gruppe des Artikels: das Feld zeigt *Gruppe: <Einheit>*. Eine gewählte Einheit gehört dem Artikel, und **Die der Gruppe übernehmen** gibt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat (#4546).
+- **Verkaufseinheit** und **Einkaufseinheit** im Editor des Artikels sind die Einheiten, in denen eine Zeile beginnt. Leer folgen sie live der Gruppe des Artikels: das Feld zeigt *Gruppe: <Einheit>*. Eine gewählte Einheit gehört dem Artikel, und **Die der Gruppe übernehmen** gibt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat.
 - Die Abzeichen oben auf der Seite nennen, was dem Artikel noch fehlt.
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
@@ -3431,7 +3450,7 @@ Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade**
 
 **Zählen und schließen** fragt nach dem **Im Fach gezählten Bargeld** und dem, was **Zur Bank gebracht** wird. Zählt der Betrieb blind, wird das erwartete Bargeld vor dem Zählen nicht angezeigt; wer die Finanzen sehen darf, sieht es und beim Eintippen die Differenz. Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund geschlossen, den die Kasse erfragt: einem der Gründe des Betriebs für eine **Zähldifferenz**. Nach dem Schließen nennt die Kasse das Erwartete, das Gezählte und die Differenz. Unbeantwortete Kartenzahlungen stehen getrennt und zählen nie als Bargeld.
 
-**Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet.
+**Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
 
@@ -3457,13 +3476,13 @@ Schalten Sie **Kassenlayouts** ein (setzt Kassensitzungen voraus). In **Kassensc
 
 Das Layout hat ein Raster für jede Breite, in der die Kasse benutzt wird: **Telefonbreite**, **Tabletbreite** und **Desktopbreite**. **Element hinzufügen** setzt eine Artikeltaste, eine Funktionstaste (etwa **Bar kassieren** oder **Nächster Kunde**), einen Ziffernblock, einen Rechner, den Warenkorb, Summe und Rückgeld oder ein anderes Werkzeug an den ersten freien Platz, an den es passt. Tippen Sie ein Element an, um es auszuwählen; die Schaltflächen unter dem Raster verschieben es und machen es Schritt für Schritt breiter, schmaler, höher oder niedriger. Ein Schritt, der das Raster verlassen, auf einem anderen Element liegen oder ein Werkzeug zu klein machen würde, wird nicht angeboten.
 
-**Speichern** behält einen Entwurf; **An die Kasse veröffentlichen** macht ihn zum Layout der Kasse. Eine bereits geöffnete Kasse behält ihr Layout bis zur nächsten Sitzung: Die Kasse ändert sich nie während eines laufenden Verkaufs. Hat jemand anderes das Layout geändert, seit Sie es geöffnet haben, wird das Speichern mit **Jemand hat dieses Layout geändert; laden Sie es neu.** abgelehnt. Ein Layout, das der Server nicht annehmen kann, wird mit seinem ersten Problem abgelehnt. Eine Kasse ohne veröffentlichtes Layout behält die Tasten, die sie aus Ihren Artikeln erzeugt.
+**Speichern** behält einen Entwurf; **An die Kasse veröffentlichen** macht ihn zum Layout der Kasse. Eine bereits geöffnete Kasse behält ihr Layout bis zur nächsten Sitzung: Die Kasse ändert sich nie während eines laufenden Verkaufs. Hat jemand anderes das Layout geändert, seit Sie es geöffnet haben, wird das Speichern mit **Jemand hat dieses Layout geändert; laden Sie es neu.** abgelehnt. Ein Layout, das der Server nicht annehmen kann, wird mit seinem ersten Problem abgelehnt. Eine Kasse ohne veröffentlichtes Layout behält die Tasten, die sie aus Ihren Artikeln erzeugt. Ein Layout ohne Artikel- und ohne Kategorietaste verkauft nichts: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden, und der Editor sagt es, bevor Sie es veröffentlichen.
 
 An der Kasse wirken die Tasten so, wie Sie sie platziert haben. Der **Ziffernblock** tippt eine Menge im Dezimalzeichen Ihrer Sprache (1,5); die nächste Artikeltaste verkauft diese Menge, und ein gewogener Artikel nimmt sie als Gewicht, statt danach zu fragen. **Menge ×** setzt die getippte Menge stattdessen auf die letzte Zeile. Der **Rechner** rechnet genau, und **Auf die gewählte Zeile** macht sein Ergebnis zur Menge dieser Zeile: der Zeile, die Sie im Warenkorb berührt haben, sonst der letzten. Wer einen Preis ändern darf, bekommt mit **Als Preis übernehmen** das Ergebnis als Preis der Zeile angeboten und wird nach dem Grund gefragt. Der Block tippt in das Feld mit dem Fokus (einen Barcode in das Scanfeld), und ein Gewicht, ein Preis oder das übergebene Bargeld bekommen denselben Block in ihrem Fenster. Eine **Kategorietaste** öffnet die Seite, die sie nennt.
 
 **Auf eine andere Kasse kopieren** speichert das Layout als Entwurf einer anderen Kasse, um es dort zu veröffentlichen. **Auf die erzeugten Tasten zurücksetzen** entfernt nach Ihrer Bestätigung Layout und Entwurf dieser Kasse: Die Kasse nutzt wieder die Tasten, die sie aus Ihren Artikeln erzeugt. In der Demo zeigt die **Bakery counter** die Bäckerei-Vorlage mit Ziffernblock und Rechner.
 
-**Preis ändern** ändert den Preis der letzten Zeile: Geben Sie den neuen Preis (oder vorher auf dem Ziffernblock) und einen **Grund** ein, den der Beleg neben dem Preis des Artikels festhält. Dafür braucht es das Recht **Preis an der Kasse ändern** (standardmäßig Inhaber und Administratoren); ohne es sagt die Kasse das, und die Zeile bleibt beim Preis des Artikels. **Rabatt auf eine Zeile** zieht einen Prozentsatz vom Artikelpreis der letzten Zeile ab, höchstens **Größter Rabatt an der Kasse** (standardmäßig 0, also kein Rabatt an der Kasse); ein größerer Rabatt wird mit der Grenze abgelehnt. Eine Zeile nimmt einen Rabatt oder einen geänderten Preis, nicht beides. Ein Verkauf, den die Kasse nach dem Offline-Verkauf sendet, behält seinen Preis innerhalb der Offline-Preistoleranz.
+**Preis ändern** ändert den Preis der letzten Zeile: Geben Sie den neuen Preis (oder vorher auf dem Ziffernblock) und einen **Grund** ein, den der Beleg neben dem Preis des Artikels festhält. Dafür braucht es das Recht **Preis an der Kasse ändern** (standardmäßig Inhaber und Administratoren); ohne es sagt die Kasse das, und die Zeile bleibt beim Preis des Artikels. **Rabatt auf eine Zeile** zieht einen Prozentsatz vom Artikelpreis der letzten Zeile ab, höchstens **Größter Rabatt an der Kasse** (standardmäßig 0, also kein Rabatt an der Kasse); ein größerer Rabatt wird mit der Grenze abgelehnt. Eine Zeile nimmt einen Rabatt oder einen geänderten Preis, nicht beides. Ein Verkauf, den die Kasse nach dem Offline-Verkauf sendet, behält seinen Preis innerhalb der Offline-Preistoleranz. Die Gründe Ihres Betriebs für einen geänderten Preis werden über dem Grund angeboten: Tippen Sie einen an, wird sein Name zu den Worten, die Sie noch ändern können; der Beleg behält beides.
 
 **Letzten Beleg nachdrucken** zeigt den Beleg des letzten Verkaufs erneut, gekennzeichnet als **KOPIE 1**, **KOPIE 2** usw. Eine Kopie erhält nie eine neue Belegnummer, und jede gedruckte Kopie wird gezählt.
 

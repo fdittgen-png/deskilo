@@ -127,7 +127,7 @@ void main() {
 
   test('a count and a decision carry their request id and identity', () async {
     final h = _with((r) => _json(200, {'state': 'recorded'}));
-    await h.port.recordCount(_ws, (countId: 'c-1', itemId: 'i-1', locationId: 'p-1', observed: '8', requestId: 'req-2', variantId: null, lotId: 'lot-1', reason: ''));
+    await h.port.recordCount(_ws, (countId: 'c-1', itemId: 'i-1', locationId: 'p-1', observed: '8', requestId: 'req-2', variantId: null, lotId: 'lot-1', reason: '', reasonCode: null));
     await h.port.decideCount(_ws, 'c-1', StockCountDecision.apply, 'req-3', note: 'ok');
     expect(h.sent, hasLength(2));
     final record = _body(h.sent.first);
@@ -138,6 +138,14 @@ void main() {
     final decide = _body(h.sent.last);
     expect(decide['p_decision'], 'apply');
     expect(decide['p_request_id'], 'req-3');
+  });
+
+  test('#4537 a count with a coded reason goes through the command that keeps it, its words beside', () async {
+    final h = _with((r) => _json(200, {'state': 'recorded', 'reason_code': 'counting_error'}));
+    await h.port.recordCount(_ws, (countId: 'c-2', itemId: 'i-1', locationId: 'p-1', observed: '8', requestId: 'req-4', variantId: null, lotId: null, reason: 'shelf', reasonCode: 'counting_error'));
+    expect(h.sent.single.url.path, endsWith('/rpc/stock_count_record_with_reason_v1'));
+    expect(_body(h.sent.single)['p_reason_code'], 'counting_error');
+    expect(_body(h.sent.single)['p_reason'], 'shelf');
   });
 
   test('a refusal of the server reaches the screen with its code', () async {

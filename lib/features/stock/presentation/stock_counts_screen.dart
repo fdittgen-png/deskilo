@@ -19,9 +19,14 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/cash_reason.dart';
+import '../../money/presentation/till_drawer/cash_reason_text.dart';
+import '../../money/providers/till_drawer_providers.dart' show cashReasonsProvider;
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_config.dart';
@@ -77,19 +82,33 @@ class StockCountsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _count(BuildContext context, WidgetRef ref, String workspaceId) => StockSheetOpener(ref).open(
-    context,
-    workspaceId,
-    what: 'count',
-    sheet: (choices) => _showCountSheet(
+  Future<void> _count(BuildContext context, WidgetRef ref, String workspaceId) async {
+    // #4537 -- the business's reasons of a stock count's difference, where count reasons are on: a failed read opens the
+    // sheet with the words alone
+    final reasons = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockCountReasons)
+        ? await guardRead(
+            domain: 'stock',
+            message: 'the count reasons could not be read',
+            read: () => ref.read(cashReasonsProvider(workspaceId).future),
+            fallback: (_) => const <CashReason>[], // empty-ok: unread, the count takes its words alone
+          )
+        : const <CashReason>[];
+    if (!context.mounted) return;
+    await StockSheetOpener(ref).open(
       context,
-      ref.read(stockReversalsProvider),
-      workspaceId: workspaceId,
-      items: choices.items,
-      places: choices.places,
-    ),
-    reads: [stockCountsProvider(workspaceId)],
-  );
+      workspaceId,
+      what: 'count',
+      sheet: (choices) => _showCountSheet(
+        context,
+        ref.read(stockReversalsProvider),
+        workspaceId: workspaceId,
+        items: choices.items,
+        places: choices.places,
+        reasons: cashReasonsFor(reasons, CashReasonProcess.stockCountDifference),
+      ),
+      reads: [stockCountsProvider(workspaceId)],
+    );
+  }
 }
 
 class _Counts extends ConsumerWidget {
@@ -251,9 +270,10 @@ Future<bool> _showCountSheet(
   required String workspaceId,
   required List<StockItem> items,
   required List<StockPlaceConfig> places,
+  List<CashReason> reasons = const [],
 }) {
   final l10n = context.l10n;
-  final draft = _CountDraft(items, stockRealPlaces(places), appFormatOf(context).locale);
+  final draft = _CountDraft(items, stockRealPlaces(places), appFormatOf(context).locale, reasons);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -269,11 +289,15 @@ Future<bool> _showCountSheet(
 }
 
 class _CountDraft {
-  _CountDraft(this.items, this.places, this.locale) : fields = FormControllers({'observed': '', 'reason': ''});
+  _CountDraft(this.items, this.places, this.locale, this.reasons) : fields = FormControllers({'observed': '', 'reason': ''});
 
   final List<StockItem> items;
   final List<StockPlaceConfig> places;
   final String locale;
+
+  /// #4537 -- the reasons a count's difference may name; empty where count reasons are off.
+  final List<CashReason> reasons;
+  String? reasonCode;
   final FormControllers fields;
 
   /// One identity per form: the count and the request, so a retry answers once.
@@ -306,6 +330,7 @@ class _CountDraft {
           variantId: null,
           lotId: null,
           reason: fields.text('reason').trim(),
+          reasonCode: reasonCode,
         ));
       },
       problem: (e) => stockProblemText(l10n, e),
@@ -343,6 +368,19 @@ class _CountDraft {
         fieldKey: 'observed',
         label: l10n.stockCountsObserved(chosen?.unit ?? ''),
       ),
+      if (reasons.isNotEmpty) ...[
+        const FormGap(),
+        AppDropdownField<String?>(
+          key: const ValueKey('stock-count-reason-code'),
+          label: l10n.stockCountsReasonCode,
+          value: reasonCode,
+          items: [(null, l10n.itemGroupNotSet), for (final r in reasons) (r.code, cashReasonLabel(l10n, r))],
+          onChanged: (v) {
+            reasonCode = v;
+            refresh();
+          },
+        ),
+      ],
       const FormGap(),
       AppTextField(
         key: const ValueKey('stock-count-reason'),

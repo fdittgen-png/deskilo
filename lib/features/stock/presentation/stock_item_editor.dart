@@ -53,7 +53,7 @@ Future<bool> showStockItemEditor(
   if (config == null || !context.mounted) return false;
   final own = await _ownValues(StockReads(commands, groups: options.groups), workspaceId, itemId);
   if (!context.mounted) return false;
-  final groupUnits = await _groupUnits(options.groups, workspaceId, itemId);
+  final groupUnits = await _groupUnits(StockReads(commands, groups: options.groups), workspaceId, itemId);
   if (!context.mounted) return false;
   final unitCodes = await stockUnitCodes(context, workspaceId);
   if (!context.mounted) return false;
@@ -130,10 +130,10 @@ class _CodeRow {
 }
 
 /// What the item's group gives it as sale and purchase unit; nothing without groups, or when the read fails.
-Future<GroupUnitDefaults> _groupUnits(ItemGroups? groups, String workspaceId, String itemId) => guardRead(
+Future<GroupUnitDefaults> _groupUnits(StockReads reads, String workspaceId, String itemId) => guardRead(
   domain: 'stock',
   message: 'the group units of an item were not read for its editor',
-  read: () async => groups == null ? GroupUnitDefaults.none : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)),
+  read: () => reads.groupUnits(workspaceId, itemId),
   fallback: (_) => GroupUnitDefaults.none,
 );
 
@@ -233,9 +233,9 @@ class _ItemDraft {
       message: 'the stock settings of an item were not saved',
       action: () async {
         final saved = await commands.saveItem(workspaceId, current, requestId);
-        final blocks = unitsDraft.blocks;
-        if (blocks.isNotEmpty) {
-          await commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', blocks: blocks);
+        final change = unitsDraft.change;
+        if (!change.isEmpty) {
+          await commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', change: change);
         }
       },
       problem: (e) => stockProblemText(l10n, e),
@@ -250,6 +250,7 @@ class _ItemDraft {
         key: const ValueKey('stock-item-stockable'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockEditStockable),
+        subtitle: Text(stockable ? l10n.itemKindProduct : l10n.itemKindService, key: const ValueKey('stock-item-kind')), // #4547
         value: stockable,
         onChanged: (v) {
           stockable = v;

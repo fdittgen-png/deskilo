@@ -190,3 +190,5 @@ counterStockOnKeys | everywhere | y y y y y y y y y y
 paymentTermProfiles | everywhere | y y y y y y y y y y
 serviceCategories | everywhere | y y y y y y y y y y
 tillCategories | everywhere | y y y y y y y y y y
+stockCountReasons | everywhere | y y y y y y y y y y
+accountingExportProfiles | everywhere | y y y y y y y y y y

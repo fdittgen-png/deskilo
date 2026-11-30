@@ -79,6 +79,32 @@ class OwnUnit {
   }
 }
 
+/// #4546 -- what a save does to one of an item's own units: leaves it ([keep]), states it, or (a null unit) gives it back to its group's.
+class UnitChange {
+  const UnitChange.keep() : changed = false, unit = null;
+  const UnitChange.to(this.unit) : changed = true;
+
+  final bool changed;
+  final OwnUnit? unit;
+}
+
+/// #4546 -- the change to the sale, purchase and receive units of an item, as `item_units_save_v1` takes it: a unit not changed is not sent.
+class ItemUnitsChange {
+  const ItemUnitsChange({this.sale = const UnitChange.keep(), this.purchase = const UnitChange.keep(), this.receive = const UnitChange.keep()});
+
+  final UnitChange sale;
+  final UnitChange purchase;
+  final UnitChange receive;
+
+  bool get isEmpty => !sale.changed && !purchase.changed && !receive.changed;
+
+  Map<String, Object?> toJson() => {
+    if (sale.changed) 'sale': sale.unit?.toJson(),
+    if (purchase.changed) 'purchase': purchase.unit?.toJson(),
+    if (receive.changed) 'receive': receive.unit?.toJson(),
+  };
+}
+
 /// A code of one item: a GTIN (with its check digit) or the business's own.
 class StockCodeDraft {
   const StockCodeDraft({required this.code, required this.kind, this.unit});

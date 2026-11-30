@@ -32,18 +32,20 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
             'default_purchase_unit, default_purchase_factor_num, default_purchase_factor_den, '
             'default_receive_unit, default_receive_factor_num, default_receive_factor_den, '
             'item_units!item_units_workspace_id_item_id_fkey(unit, factor_num, factor_den, default_purchase, default_sale, price_cents), '
-            'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit)',
+            'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit), '
+            'stock_movements!stock_movements_workspace_id_item_id_fkey(id)',
           )
           .eq('workspace_id', workspaceId)
           .eq('id', itemId)
           .order('unit', referencedTable: 'item_units', ascending: true)
           .order('code', referencedTable: 'item_codes', ascending: true)
+          .limit(1, referencedTable: 'stock_movements')
           .maybeSingle(),
     );
     if (row == null) return null;
     final r = JsonReader.of(row, context: 'services');
-    // #4546 -- whether the stock has moved (the inventory unit is then fixed on the item)
-    final moved = await StockRpc(_client).rows('stock_movements', () => _client.from('stock_movements').select('id').eq('item_id', itemId).limit(1));
+    // #4546 -- whether the stock has moved (the inventory unit is then fixed on the item): the one movement the read embeds
+    final moved = r.objects('stock_movements', (m) => m.json);
     return StockItemConfig(
       hasMovements: moved.isNotEmpty,
       ownSale: OwnUnit.read(r, 'default_sale'),
@@ -106,13 +108,13 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
     required String itemId,
     required int expectedRevision,
     required String requestId,
-    required Map<String, OwnUnit?> blocks,
+    required ItemUnitsChange change,
   }) => _save('item_units_save_v1', {
     'p_workspace_id': workspaceId,
     'p_request_id': requestId,
     'p_item_id': itemId,
     'p_expected_revision': expectedRevision,
-    'p_units': {for (final e in blocks.entries) e.key: e.value?.toJson()},
+    'p_units': change.toJson(),
   }, 'item_id');
 
   @override

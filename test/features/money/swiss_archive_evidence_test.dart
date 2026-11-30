@@ -104,8 +104,7 @@ void main() {
       formatId: 'bundle',
       year: 2026,
       bytes: zip,
-      rows: _members.length,
-      documents: 1,
+      counts: (rows: _members.length, documents: 1),
     );
     final logged = (await BookPeriodCommands(log).exportLog('ws', 2026)).single;
     expect(logged.sha256, sha256.convert(zip).toString());
@@ -151,8 +150,7 @@ void main() {
       formatId: 'bundle',
       year: 2026,
       bytes: [1, 2, 3],
-      rows: 3,
-      documents: 3,
+      counts: (rows: 3, documents: 3),
     );
     final events = buildAuditEvents(
       invoices: const [],

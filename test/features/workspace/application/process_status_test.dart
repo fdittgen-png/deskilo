@@ -45,6 +45,7 @@ void main() {
       'memberPaymentTerms': false,
       'paymentTermProfiles': false,
       'serviceCategories': false,
+      'accountingExportProfiles': false,
     }, 'membershipCommerce');
 
     expect(status.state, ProcessState.available);

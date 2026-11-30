@@ -6,11 +6,14 @@
 // process, whatever door writes it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
-/// What a reason serves: cash paid in, cash paid out, a count's difference.
+/// What a reason serves: cash paid in, cash paid out, a count's difference; #4537: a changed price at the till and a
+/// stock count's difference.
 enum CashReasonProcess {
   paidIn('paid_in'),
   paidOut('paid_out'),
-  countDifference('count_difference');
+  countDifference('count_difference'),
+  priceOverride('price_override'),
+  stockCountDifference('stock_count_difference');
 
   const CashReasonProcess(this.wire);
 
@@ -28,8 +31,8 @@ enum CashReasonProcess {
   }
 }
 
-/// The reasons every business has (`counter_cash_reasons_builtin()`, 0999), named by the app: their codes, processes and
-/// order.
+/// The reasons every business has (`counter_cash_reasons_builtin()`, 0999, 1025), named by the app: their codes, processes
+/// and order.
 const List<CashReason> kBuiltinCashReasons = [
   CashReason(
     code: 'change',
@@ -46,18 +49,26 @@ const List<CashReason> kBuiltinCashReasons = [
   CashReason(
     code: 'counting_error',
     builtin: true,
-    processes: {CashReasonProcess.countDifference},
+    processes: {CashReasonProcess.countDifference, CashReasonProcess.stockCountDifference},
     position: 30,
   ),
   CashReason(
     code: 'other',
     builtin: true,
-    processes: {
-      CashReasonProcess.paidIn,
-      CashReasonProcess.paidOut,
-      CashReasonProcess.countDifference,
-    },
+    processes: {...CashReasonProcess.values},
     position: 40,
+  ),
+  CashReason(
+    code: 'goodwill',
+    builtin: true,
+    processes: {CashReasonProcess.priceOverride},
+    position: 50,
+  ),
+  CashReason(
+    code: 'damaged',
+    builtin: true,
+    processes: {CashReasonProcess.priceOverride},
+    position: 60,
   ),
 ];
 
@@ -67,6 +78,8 @@ enum BuiltinCashReason {
   expense('expense'),
   countingError('counting_error'),
   other('other'),
+  goodwill('goodwill'),
+  damaged('damaged'),
   unknown('');
 
   const BuiltinCashReason(this.code);

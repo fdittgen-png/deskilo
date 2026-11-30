@@ -646,9 +646,28 @@ The categories the services are listed under, on the services page and on the pu
 **Good to know**
 
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
-- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group (#4546).
+- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Accounting export profiles
+
+**Audience:** Administrator · Owner
+
+The numbers an accountant's file needs are kept once for each issuer instead of typed on every export. For DATEV they are the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile, and the export log names the profile it used.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Accounting export profiles**.
+2. Tap **New profile**, pick the **Issuer** (a site, or the whole business), fill in the numbers and save. Tap a profile to change its numbers.
+3. Tap **Retire** on a profile that is no longer used: no export starts from it. **Retired profiles** lists them, with **Bring back**.
+4. When you export DATEV, pick the **Profile** and the numbers are filled in. Turn on **Keep these numbers** to keep what you typed for the next export.
+
+**Good to know**
+
+- Each issuer has one active DATEV profile.
+- An export that started from a profile shows it in the export log, whatever happens to the profile later.
+- The consultant number is 1 to 7 digits and the client number 1 to 5; the account length is 4 to 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Payment-term profiles
@@ -898,7 +917,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 **Good to know**
 
 - **Edit name, price and VAT** needs the right to manage services; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
-- **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it (#4546).
+- **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
 - The badges at the top of the page name what the item still needs.
 - After a save the page shows the new value at once, and so does the list.
 
@@ -1020,7 +1039,7 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 **Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type. A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash.
 
-**Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited.
+**Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
@@ -1046,13 +1065,13 @@ Turn on **Till layouts** (it needs till sessions). In **Till drawer**, someone w
 
 The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
 
-**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A till already open keeps its layout until its next session: the till never changes under a running sale. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items.
+**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A till already open keeps its layout until its next session: the till never changes under a running sale. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
 
 At the till, the layout's keys work as you placed them. The **numeric keypad** types a quantity in your language's decimal mark (1,5 in French, 1.5 in English); the next item key you press sells that quantity, and a weighed item takes it as its weight instead of asking. **Quantity ×** puts the typed quantity on the last line instead. The **calculator** counts exactly, and **Onto the selected line** makes its result that line's quantity: the line you touched in the basket, else the last one. For a member with the right to override a price, **Use as price** offers the result as the line's price and asks the reason. The keypad types into the field that has the focus (a barcode in the scan field), and a weight, a price or the cash handed over takes the same pad in its window. A **category key** opens the page it names.
 
 **Copy to another till** saves the layout as another till's draft, to publish there. **Reset to the generated keys** removes this till's layout and draft after you confirm: the till uses the keys it generates from your items again. In the Demo, the **Bakery counter** shows the Bakery template with its keypad and calculator.
 
-**Change a price** changes the price of the last line: type the new price (or type it on the keypad first) and a **Reason**, which the receipt keeps beside the item's own price. It needs the right **Change a price at the till** (owners and administrators by default); without it the till says so, and the line stays at the item's price. **Discount on a line** takes a percentage off the item's price of the last line, at most **Largest discount at the till** (0 by default, which means no discount at the till); a larger discount is refused with the limit named. A line takes a discount or a changed price, not both. A sale the till sends after selling offline keeps the price it held, within the offline price tolerance.
+**Change a price** changes the price of the last line: type the new price (or type it on the keypad first) and a **Reason**, which the receipt keeps beside the item's own price. It needs the right **Change a price at the till** (owners and administrators by default); without it the till says so, and the line stays at the item's price. **Discount on a line** takes a percentage off the item's price of the last line, at most **Largest discount at the till** (0 by default, which means no discount at the till); a larger discount is refused with the limit named. A line takes a discount or a changed price, not both. A sale the till sends after selling offline keeps the price it held, within the offline price tolerance. The reasons of your business used for a changed price are offered above the **Reason**: tap one and its name becomes the words, which you may still change; the receipt keeps both.
 
 **Reprint the last receipt** shows the last sale's receipt again, marked **COPY 1**, **COPY 2** and so on. A copy never takes a new receipt number, and every copy printed is counted.
 

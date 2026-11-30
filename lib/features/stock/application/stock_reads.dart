@@ -69,6 +69,13 @@ class StockReads {
     return {for (final e in effective.params.entries) if (e.value.own) e.key};
   }
 
+  /// #4546 -- what the item's group gives it as sale and purchase unit; nothing without groups.
+  Future<GroupUnitDefaults> groupUnits(String workspaceId, String itemId) async {
+    final groups = _groups;
+    if (groups == null) return GroupUnitDefaults.none;
+    return GroupUnitDefaults.of(await groups.effective(workspaceId, itemId));
+  }
+
   /// Whether the item's effective tag mode (its own, its group's, the business's) is one tag per piece.
   Future<bool> tagsEachPiece(String workspaceId, String itemId) async {
     final groups = _groups;

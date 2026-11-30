@@ -44,25 +44,19 @@ declare
   v_result jsonb;
   v_p text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'not allowed to configure the units of an item' using errcode = 'DKN01';
-  end if;
   if p_request_id is null or p_item_id is null or p_expected_revision is null or coalesce(jsonb_typeof(p_units), '') <> 'object' then
     perform public.stock_config_refuse('request', 'malformed');
   end if;
   -- who may: the stock's configurers for an item, the service managers for a service
   select * into i from public.services where id = p_item_id and workspace_id = p_workspace_id;
   if i.id is null then
-    raise exception 'not an item of this business' using errcode = 'DKG04';
+    -- the same refusal as a caller who may not: whether an id is an item of the business is not told to a stranger
+    raise exception 'not allowed to configure the units of an item' using errcode = 'DKN01';
   end if;
   if i.stockable then
     v_me := public.stock_config_actor(p_workspace_id);
   else
-    select m.id into v_me from public.members m
-     where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-    if v_me is null or not public.has_permission(p_workspace_id, 'manageServices') then
-      raise exception 'not allowed to configure the units of an item' using errcode = 'DKN01';
-    end if;
+    v_me := public.command_actor(p_workspace_id, 'manageServices', null, 'not allowed to configure the units of an item');
   end if;
   foreach v_block in array array['sale', 'purchase', 'receive'] loop
     if p_units ? v_block then
@@ -101,15 +95,17 @@ begin
       perform public.stock_config_refuse(v_block || '.unit', 'unit_unknown');
     end if;
     v_num := null; v_den := null; v_price := null;
-    begin
-      if nullif(e ->> 'factor_num', '') is not null or nullif(e ->> 'factor_den', '') is not null then
-        v_num := (e ->> 'factor_num')::bigint;
-        v_den := (e ->> 'factor_den')::bigint;
-      end if;
-      if nullif(e ->> 'price_cents', '') is not null then v_price := (e ->> 'price_cents')::bigint; end if;
-    exception when others then
+    -- a number is digits only and fits (checked before the cast: no exception is swallowed)
+    if (nullif(e ->> 'factor_num', '') is not null and (e ->> 'factor_num') !~ '^[0-9]{1,10}$')
+       or (nullif(e ->> 'factor_den', '') is not null and (e ->> 'factor_den') !~ '^[0-9]{1,10}$')
+       or (nullif(e ->> 'price_cents', '') is not null and (e ->> 'price_cents') !~ '^[0-9]{1,10}$') then
       perform public.stock_config_refuse(v_block, 'malformed');
-    end;
+    end if;
+    if nullif(e ->> 'factor_num', '') is not null or nullif(e ->> 'factor_den', '') is not null then
+      v_num := (e ->> 'factor_num')::bigint;
+      v_den := (e ->> 'factor_den')::bigint;
+    end if;
+    if nullif(e ->> 'price_cents', '') is not null then v_price := (e ->> 'price_cents')::bigint; end if;
     if (v_num is null) <> (v_den is null) or v_num <= 0 or v_den <= 0 or v_num > 1000000000 or v_den > 1000000000 then
       perform public.stock_config_refuse(v_block || '.factor', 'factor_invalid');
     end if;

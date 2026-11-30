@@ -30,9 +30,12 @@ final _observed = RegExp(r'^[0-9]{1,12}(\.[0-9]{1,6})?$');
 
 /// The returns and the counts of one business, on its [StockLedger].
 class StockReversalBook {
-  StockReversalBook(this._ledger);
+  StockReversalBook(this._ledger, {this.countReasonCodes = const {'counting_error', 'other'}});
 
   final StockLedger _ledger;
+
+  /// #4537 -- the codes of the reasons a count's difference may name: the built-in ones of that use (1025).
+  final Set<String> countReasonCodes;
 
 
   /// What was reversed on each movement, in the order it was done.
@@ -182,6 +185,10 @@ class StockReversalBook {
     }
     if (_ledger.itemOf(draft.itemId) == null) throw const StockCodeRefused(DkCode.dkg04, 'not a stock item of this business');
     if (!_ledger.isReal(draft.locationId)) throw const StockCodeRefused(DkCode.dkg05, 'a count is taken at a real place of this business');
+    // #4537 -- a coded reason is one of the business's reasons of a stock count's difference (1025): the built-in ones
+    if (draft.reasonCode != null && !countReasonCodes.contains(draft.reasonCode)) {
+      throw const StockCodeRefused(DkCode.dkl13, 'this reason is not on the business\'s list');
+    }
     _counts.add(
       _Count(
         countId: draft.countId,
@@ -191,6 +198,7 @@ class StockReversalBook {
         baseline: _ledger.balance(draft.itemId, draft.locationId, lotId: draft.lotId),
         baselineMoves: _moves(draft.itemId, draft.locationId),
         reason: draft.reason,
+        reasonCode: draft.reasonCode,
         author: author,
       ),
     );
@@ -240,8 +248,11 @@ class _Count {
     required this.baseline,
     required this.baselineMoves,
     required this.reason,
+    this.reasonCode,
     required this.author,
   });
+
+  final String? reasonCode;
 
   final String countId;
   final String itemId;

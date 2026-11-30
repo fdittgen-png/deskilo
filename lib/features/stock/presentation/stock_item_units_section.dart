@@ -11,7 +11,7 @@ import '../domain/group_unit_defaults.dart';
 import '../domain/stock_config.dart';
 import 'stock_unit_picker.dart';
 
-/// What the editor holds of the sale and purchase unit while it is open; [blocks] says what a save has to write.
+/// What the editor holds of the sale and purchase unit while it is open; [change] says what a save has to write.
 class ItemUnitsDraft {
   ItemUnitsDraft(this.config, this.group)
     : sale = config.ownSale?.unit ?? '',
@@ -24,11 +24,11 @@ class ItemUnitsDraft {
   String sale;
   String purchase;
 
-  /// The blocks changed since the editor opened (`sale`, `purchase`); a block that is null goes back to the group's.
-  Map<String, OwnUnit?> get blocks => {
-    if (sale != (config.ownSale?.unit ?? '')) 'sale': sale.isEmpty ? null : OwnUnit(unit: sale),
-    if (purchase != (config.ownPurchase?.unit ?? '')) 'purchase': purchase.isEmpty ? null : OwnUnit(unit: purchase),
-  };
+  /// What a save has to write: the units changed since the editor opened; one emptied goes back to the group's.
+  ItemUnitsChange get change => ItemUnitsChange(
+    sale: sale == (config.ownSale?.unit ?? '') ? const UnitChange.keep() : UnitChange.to(sale.isEmpty ? null : OwnUnit(unit: sale)),
+    purchase: purchase == (config.ownPurchase?.unit ?? '') ? const UnitChange.keep() : UnitChange.to(purchase.isEmpty ? null : OwnUnit(unit: purchase)),
+  );
 
   List<Widget> fields(BuildContext context, VoidCallback refresh, String workspaceId) {
     final l10n = context.l10n;

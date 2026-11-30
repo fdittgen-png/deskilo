@@ -766,6 +766,14 @@ window.SETUP_REGISTRY={
   [
    "tillCategories",
    false
+  ],
+  [
+   "stockCountReasons",
+   false
+  ],
+  [
+   "accountingExportProfiles",
+   false
   ]
  ],
  "requires": {
@@ -904,7 +912,9 @@ window.SETUP_REGISTRY={
   "counterStockOnKeys": "counterTillSessions",
   "paymentTermProfiles": "invoicing",
   "serviceCategories": "services",
-  "tillCategories": "counterTillSessions"
+  "tillCategories": "counterTillSessions",
+  "stockCountReasons": "stockCounts",
+  "accountingExportProfiles": "accountingConnectors"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1668,6 +1678,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "stockCounts",
      "stockCycleCounts",
+     "stockCountReasons",
      "stockReorder"
     ]
    },
@@ -1745,6 +1756,7 @@ window.SETUP_PROCESSES=[
      "accountingBook",
      "accountingPeriods",
      "accountingConnectors",
+     "accountingExportProfiles",
      "bankImport",
      "vatManagement",
      "vatDeclarations",
@@ -2130,7 +2142,8 @@ window.SETUP_LEVELS={
       "accountingPeriods",
       "accountingConnectors",
       "bankImport",
-      "mtdSubmission"
+      "mtdSubmission",
+      "accountingExportProfiles"
      ],
      "needs": {
       "money": "invoices"
@@ -2193,7 +2206,8 @@ window.SETUP_LEVELS={
       "counterCashReasons",
       "stockLabels",
       "counterStockOnKeys",
-      "tillCategories"
+      "tillCategories",
+      "stockCountReasons"
      ],
      "needs": {
       "money": "invoices"

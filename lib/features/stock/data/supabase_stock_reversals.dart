@@ -111,7 +111,8 @@ class SupabaseStockReversals implements StockReversals {
 
   @override
   Future<void> recordCount(String workspaceId, StockCountDraft draft) async {
-    await _call('stock_count_record_v1', {
+    // #4537 -- a count with a coded reason goes through the command that keeps it
+    await _call(draft.reasonCode == null ? 'stock_count_record_v1' : 'stock_count_record_with_reason_v1', {
       'p_workspace_id': workspaceId,
       'p_request_id': draft.requestId,
       'p_count_id': draft.countId,
@@ -123,6 +124,7 @@ class SupabaseStockReversals implements StockReversals {
       },
       'p_observed': draft.observed,
       'p_reason': draft.reason,
+      'p_reason_code': ?draft.reasonCode,
     });
   }
 

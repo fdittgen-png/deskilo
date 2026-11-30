@@ -180,6 +180,82 @@
   "@accountingExportDevelopment": {
     "description": "#936 accounting exports: accountingExportDevelopment"
   },
+  "accountingExportProfileAccountBaseInvalid": "Les premiers comptes de débiteurs et de créanciers sont des nombres.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "La longueur des comptes va de 4 à 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAdd": "Nouveau profil",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileClientInvalid": "Le numéro de client compte de 1 à 5 chiffres.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileConsultantInvalid": "Le numéro de conseiller compte de 1 à 7 chiffres.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "Le centre de coûts compte au plus 40 caractères.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileEditTitle": "Modifier le profil d’export",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Émetteur",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileNewTitle": "Nouveau profil d’export",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileRetiredSection": "Profils retirés",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfileSaveFailed": "Le profil n’a pas été enregistré. Réessayez.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileSummary": "Conseiller {consultant}, client {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileTaken": "Cet émetteur a déjà un profil DATEV.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "accountingExportProfileWholeBusiness": "L’ensemble de l’entreprise",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfilesEmpty": "Aucun profil pour l’instant. Un export demande les numéros et peut les conserver ici.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfilesSubtitle": "Les numéros dont le fichier d’un comptable a besoin, conservés pour chaque émetteur",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "accountingExportProfilesTitle": "Profils d’export comptable",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
   "accountingExportsAgain": "Exporter de nouveau cette période",
   "accountingExportsBy": "Fait par",
   "accountingExportsFingerprint": "Empreinte",
@@ -4806,6 +4882,14 @@
     "description": "DATEV export dialog (#2375): the Kreditor account of supplier counter 0"
   },
   "datevDebtorBase": "Compte Debitor du membre n° 0",
+  "datevKeepProfile": "Conserver ces numéros",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Enregistrés dans le profil : le prochain export n’a plus aucun numéro à saisir.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
   "datevProblemAccountLength": "le compte {account} n'a pas {length} chiffres",
   "datevProblemAutomatic": "{percent} serait comptabilisé sur {account}, le compte automatique d'un autre taux",
   "datevProblemBooksBlocked": "Les écritures n'ont pas pu comptabiliser les achats : {subjects}",
@@ -4850,6 +4934,14 @@
     }
   },
   "datevProblemTaxKey": "aucun BU-Schlüssel n'est enregistré pour {percent} sur le compte {account}",
+  "datevProfileNone": "Saisir les numéros",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
+  },
   "datevVoucherLinks": "Joindre les PDF des factures et les lier depuis chaque ligne (Beleglink)",
   "decisionSurfaceEmpty": "Rien ne vous attend",
   "@decisionSurfaceEmpty": {
@@ -7385,6 +7477,14 @@
   "featureAccountingBookTitle": "Livre comptable",
   "featureAccountingConnectorsDesc": "Relie la comptabilité de chaque émetteur au système comptable où elle est tenue (Pennylane et bexio par leur API, les autres par fichier), nomme chaque compte, code de TVA et client comme ce système les connaît, et liste chaque fichier et chaque envoi qui a porté une pièce, avec son SHA-256 : le lien numérique qu'un contrôle fiscal demande à voir.",
   "featureAccountingConnectorsTitle": "Systèmes comptables",
+  "featureAccountingExportProfilesDesc": "L’entreprise conserve, pour chaque émetteur et chaque format d’export, les réglages dont le fichier d’un comptable a besoin : pour DATEV, les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil et le journal des exports le nomme.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "featureAccountingExportProfilesTitle": "Profils d’export comptable",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
+  },
   "featureAccountingPeriodsDesc": "Clôturer une période des livres : aucune facture datée dans cette période ne peut être annulée, aucun règlement rapproché dans cette période, et chaque export comptable est consigné. Désactivé : rien n'est verrouillé et les exports ne sont pas consignés.",
   "@featureAccountingPeriodsDesc": {
     "description": "#2365 accounting periods"
@@ -8143,6 +8243,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Un comptage de stock qui diffère du stock nomme un des motifs de l'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d'espèces. Désactivé, un comptage prend ses mots comme avant.",
+  "featureStockCountReasonsTitle": "Motifs de comptage de stock",
   "featureStockCountsDesc": "Comptez un article à un endroit. Le comptage attend quelqu’un qui peut approuver les ajustements, et il n’est appliqué que si le stock n’a pas bougé depuis. Désactivé : aucun comptage n’est enregistré ; le registre n’est pas touché.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -11806,6 +11908,8 @@
   "itemGroupsAdd": "Ajouter un groupe",
   "itemGroupsEmpty": "Aucun groupe pour l’instant. Un groupe porte des réglages que ses articles partagent.",
   "itemGroupsTitle": "Groupes d’articles",
+  "itemKindProduct": "Un produit : son stock est géré",
+  "itemKindService": "Un service : aucun stock n'est géré",
   "journalBlocked": "Associez d'abord ces rôles dans le plan de comptes : {roles}",
   "journalFecMissingRate": "Ces documents sont dans une autre devise que celle de la comptabilité et aucun taux de change n'est enregistré pour eux ; le FEC n'a pas été écrit : {documents}",
   "journalFecPartyCode": "Le FEC exige un code client pour chaque tiers, jusqu'à 13 lettres et chiffres : attribuez d'abord un numéro de membre ou de fournisseur à : {names}",
@@ -13168,6 +13272,10 @@
   "managedProfileTitle": "Profil géré",
   "@managedProfileTitle": {
     "description": "#887 managed profiles: managedProfileTitle"
+  },
+  "masterDataAccountingExportProfilesDesc": "Les numéros de conseiller et de client DATEV et la structure des comptes, conservés une fois pour chaque émetteur au lieu d’être saisis à chaque export.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
   "masterDataCount": "{count, plural, =0{Aucun enregistrement} one{{count} enregistrement} other{{count} enregistrements}}",
   "masterDataCustomersDesc": "Ceux que vous facturez",
@@ -17435,6 +17543,14 @@
   "refStatusRefunded": "Remboursée",
   "refTypeCreditNote": "Avoir",
   "refusalAccountingClosed": "Cette connexion n'accepte plus cela : elle a été révoquée, ou elle a déjà envoyé des pièces. Révoquez-la et connectez-vous de nouveau. Rien n'a été enregistré.",
+  "refusalAccountingExportProfile": "Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
+  },
+  "refusalAccountingMapAccount": "Ce rapprochement ne peut pas être enregistré : aucun compte du plan ne se trouve derrière son rôle. Rapprochez un rôle que le plan comporte.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "Le serveur a refusé cette valeur : vérifiez le jeton, la clé ou l'émetteur et réessayez. Rien n'a été enregistré.",
   "refusalAlreadyDecided": "Quelqu'un a déjà décidé. La liste affiche le résultat.",
   "refusalBankFileRefused": "Le serveur a refusé le relevé en entier (trop grand, trop de mouvements ou plusieurs devises). Rien n'a été importé.",
@@ -21914,6 +22030,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Choisissez la variante (obligatoire)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Lignes",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"
@@ -22123,6 +22243,7 @@
   "stockCountsOpen": "Compter",
   "stockCountsPlace": "Lieu",
   "stockCountsReason": "Motif (facultatif)",
+  "stockCountsReasonCode": "Motif",
   "stockCountsReject": "Rejeter",
   "stockCountsStale": "Le stock a bougé depuis ce comptage : comptez à nouveau.",
   "stockCountsStateApplied": "Appliqué",
@@ -22273,7 +22394,7 @@
   },
   "stockEditInventoryUnitFixed": "Figée : le stock a déjà bougé dans cette unité.",
   "@stockEditInventoryUnitFixed": {
-    "description": "#4546 stockEditInventoryUnitFixed"
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
   },
   "stockEditItemTitle": "Réglages du stock de {item}",
   "@stockEditItemTitle": {
@@ -22298,7 +22419,7 @@
   },
   "stockEditPurchaseUnit": "Unité d'achat",
   "@stockEditPurchaseUnit": {
-    "description": "#4546 stockEditPurchaseUnit"
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
   },
   "stockEditRemove": "Retirer",
   "@stockEditRemove": {
@@ -22306,7 +22427,7 @@
   },
   "stockEditSaleUnit": "Unité de vente",
   "@stockEditSaleUnit": {
-    "description": "#4546 stockEditSaleUnit"
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditSave": "Enregistrer",
   "@stockEditSave": {
@@ -22359,7 +22480,7 @@
   },
   "stockEditUnitNone": "Aucune : l'unité du stock",
   "@stockEditUnitNone": {
-    "description": "#4546 stockEditUnitNone"
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prix d'un",
   "@stockEditUnitPrice": {
@@ -22379,7 +22500,7 @@
   },
   "stockEditUseGroupUnit": "Reprendre celle du groupe",
   "@stockEditUseGroupUnit": {
-    "description": "#4546 stockEditUseGroupUnit"
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Rien n’est encore en stock.",
   "stockEmptyFiltered": "Rien ne correspond à ces filtres.",
@@ -25222,8 +25343,12 @@
   "tillCashReasonChange": "Monnaie",
   "tillCashReasonCountDifference": "Écart de comptage",
   "tillCashReasonCountingError": "Erreur de comptage",
+  "tillCashReasonDamaged": "Abîmé",
   "tillCashReasonExpense": "Dépense",
+  "tillCashReasonGoodwill": "Geste commercial",
   "tillCashReasonOther": "Autre",
+  "tillCashReasonPriceOverride": "Prix modifié",
+  "tillCashReasonStockCountDifference": "Écart de comptage de stock",
   "tillCashShort": "Les espèces remises sont inférieures au total.",
   "tillCategoriesAdd": "Ajouter une catégorie",
   "tillCategoriesArchived": "Archivée",
@@ -25416,6 +25541,7 @@
   "tillLayoutKindTotal": "Total et monnaie",
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
+  "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
   "tillLayoutPageDesk": "Accueil",
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",

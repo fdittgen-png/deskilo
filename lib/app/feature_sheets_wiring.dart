@@ -14,17 +14,19 @@ import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
 import '../features/money/domain/line_unit.dart';
+import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/providers/item_rates_provider.dart';
+import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
-import '../features/stock/domain/stock_config.dart' show OwnUnit, StockItemConfig, StockUnitDraft, stockAddressJoint;
+import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
@@ -100,10 +102,15 @@ final List<Override> featureSheetsFromApp = [
         itemId: serviceId,
         expectedRevision: config.revision,
         requestId: newRequestId(),
-        blocks: {'sale': unit.isEmpty ? null : OwnUnit(unit: unit)},
+        change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
       );
     },
   ),
+  // #4544 — the active variants of a stocked item, for the goods line that sells it (money never imports the stock).
+  itemVariantsProvider.overrideWith((ref, key) async => [
+    for (final v in await ref.watch(stockConfigCommandsProvider).variants(key.workspaceId, key.itemId))
+      if (v.active && v.id != null) LineVariant(id: v.id!, label: v.label, priceCents: v.priceCents),
+  ]),
   // #4516 — a unit the item cannot convert to yet is made one of its authored conversions, on the line (money never imports the stock).
   itemConversionSaverProvider.overrideWith((ref) {
     // only for whoever may edit the stock of an item: without the right the line has no way to add one
