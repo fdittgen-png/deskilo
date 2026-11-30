@@ -59,8 +59,6 @@ const _counted = <String, ({String why, int count})>{
     why: 'legacy XML key: the text a country without a legal form list types, and the exports stay byte-identical',
     count: 1,
   ),
-  "lib/features/workspace/presentation/widgets/cost_allocation_editor.dart: 'allocation-category'":
-      (why: '#4551', count: 1),
 };
 
 final _widget = RegExp(r'\b(?:AppTextField|TextFormField|TextField)\(');
