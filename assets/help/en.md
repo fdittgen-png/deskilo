@@ -3091,6 +3091,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
+- The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
 - If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
 
 **See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Goods on an invoice](help:user.money.invoices.goods)

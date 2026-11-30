@@ -17786,6 +17786,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'Die Rechnung, die diese Gutschrift gutschreibt, konnte nicht gelesen werden; ihre E-Rechnung wurde nicht erstellt. Öffnen Sie die Rechnungen erneut und versuchen Sie es noch einmal.';
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.';
 

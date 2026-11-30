@@ -97,5 +97,9 @@
   "invoiceVoidCredited": "Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteCitedUnknown": "Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   }
 }

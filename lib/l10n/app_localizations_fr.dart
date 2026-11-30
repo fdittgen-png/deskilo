@@ -17815,6 +17815,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'La facture que cet avoir crédite n\'a pas pu être lue : sa facture électronique n\'a pas été produite. Rouvrez les factures puis réessayez.';
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.';
 

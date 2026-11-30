@@ -10141,6 +10141,10 @@
       }
     }
   },
+  "invoiceCreditNoteCitedUnknown": "Die Rechnung, die diese Gutschrift gutschreibt, konnte nicht gelesen werden; ihre E-Rechnung wurde nicht erstellt. Öffnen Sie die Rechnungen erneut und versuchen Sie es noch einmal.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
   "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
