@@ -71,6 +71,7 @@
         "accessorySupplements": false,
         "accountingBook": false,
         "accountingConnectors": false,
+        "accountingExportProfiles": false,
         "accountingPeriods": false,
         "adminInvoicing": false,
         "adminLevelAssign": false,

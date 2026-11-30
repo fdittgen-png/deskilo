@@ -35,5 +35,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkx03 => l10n.refusalPaymentTermProfile,
       // #4529 (1018): a service category that is unknown, retired or not the business's own.
       DkCode.dkx04 => l10n.refusalServiceCategory,
+      // #4532 (1027): an accounting export profile that is unknown or not the business's own, or a value of it refused.
+      DkCode.dkx05 => l10n.refusalAccountingExportProfile,
       _ => null,
     };

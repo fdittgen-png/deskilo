@@ -3059,6 +3059,25 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Perfiles de exportación contable
+
+**Público:** Administrador/a · Propietario
+
+Los números que necesita el archivo de un asesor se guardan una vez por emisor en lugar de escribirse en cada exportación. Para DATEV son los números de asesor y de cliente, la longitud de las cuentas y las primeras cuentas de deudores y acreedores. Una exportación parte de su perfil, y el registro de exportaciones nombra el perfil usado.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de exportación contable**.
+2. Toque **Nuevo perfil**, elija el **Emisor** (una sede, o todo el negocio), rellene los números y guarde. Toque un perfil para cambiar sus números.
+3. Toque **Retirar** en un perfil que ya no se usa: ninguna exportación parte de él. **Perfiles retirados** los lista, con **Recuperar**.
+4. En la exportación DATEV, elija el **Perfil** y los números se rellenan. Active **Guardar estos números** para conservar lo escrito para la próxima exportación.
+
+**Conviene saber**
+
+- Cada emisor tiene un perfil DATEV activo.
+- Una exportación que partió de un perfil lo muestra en el registro de exportaciones, pase lo que pase después con el perfil.
+- El número de asesor tiene de 1 a 7 dígitos y el de cliente de 1 a 5; la longitud de las cuentas va de 4 a 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Perfiles de pago

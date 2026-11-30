@@ -648,6 +648,25 @@ The categories the services are listed under, on the services page and on the pu
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Accounting export profiles
+
+**Audience:** Administrator · Owner
+
+The numbers an accountant's file needs are kept once for each issuer instead of typed on every export. For DATEV they are the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile, and the export log names the profile it used.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Accounting export profiles**.
+2. Tap **New profile**, pick the **Issuer** (a site, or the whole business), fill in the numbers and save. Tap a profile to change its numbers.
+3. Tap **Retire** on a profile that is no longer used: no export starts from it. **Retired profiles** lists them, with **Bring back**.
+4. When you export DATEV, pick the **Profile** and the numbers are filled in. Turn on **Keep these numbers** to keep what you typed for the next export.
+
+**Good to know**
+
+- Each issuer has one active DATEV profile.
+- An export that started from a profile shows it in the export log, whatever happens to the profile later.
+- The consultant number is 1 to 7 digits and the client number 1 to 5; the account length is 4 to 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Payment-term profiles

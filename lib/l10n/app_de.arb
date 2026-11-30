@@ -180,6 +180,82 @@
   "@accountingExportDevelopment": {
     "description": "#936 accounting exports: accountingExportDevelopment"
   },
+  "accountingExportProfileAccountBaseInvalid": "Das erste Debitoren- und Kreditorenkonto sind Zahlen.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "Die Kontenlänge liegt zwischen 4 und 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAdd": "Neues Profil",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileClientInvalid": "Die Mandantennummer hat 1 bis 5 Ziffern.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileConsultantInvalid": "Die Beraternummer hat 1 bis 7 Ziffern.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "Die Kostenstelle hat höchstens 40 Zeichen.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileEditTitle": "Exportprofil bearbeiten",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Aussteller",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileNewTitle": "Neues Exportprofil",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileRetiredSection": "Stillgelegte Profile",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfileSaveFailed": "Das Profil wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileSummary": "Berater {consultant}, Mandant {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileTaken": "Dieser Aussteller hat bereits ein DATEV-Profil.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "accountingExportProfileWholeBusiness": "Das ganze Unternehmen",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfilesEmpty": "Noch kein Profil. Ein Export fragt nach den Nummern und kann sie hier festhalten.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfilesSubtitle": "Die Nummern, die die Datei eines Steuerberaters braucht, je Aussteller festgehalten",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "accountingExportProfilesTitle": "Exportprofile der Buchhaltung",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
   "accountingExportsAgain": "Diesen Zeitraum erneut exportieren",
   "accountingExportsBy": "Erstellt von",
   "accountingExportsFingerprint": "Prüfsumme",
@@ -4806,6 +4882,14 @@
     "description": "DATEV export dialog (#2375): the Kreditor account of supplier counter 0"
   },
   "datevDebtorBase": "Debitor zu Mitgliedsnummer 0",
+  "datevKeepProfile": "Diese Nummern festhalten",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Im Profil gespeichert, damit beim nächsten Export keine Nummer mehr eingetippt werden muss.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
   "datevProblemAccountLength": "Konto {account} hat nicht {length} Stellen",
   "datevProblemAutomatic": "{percent} würde auf {account} gebucht, das Automatikkonto eines anderen Satzes",
   "datevProblemBooksBlocked": "Die Buchführung konnte die Einkäufe nicht buchen: {subjects}",
@@ -4850,6 +4934,18 @@
     }
   },
   "datevProblemTaxKey": "für {percent} auf Konto {account} ist kein BU-Schlüssel hinterlegt",
+  "datevProfileLabel": "Profil",
+  "@datevProfileLabel": {
+    "description": "#4532 accounting export profiles: datevProfileLabel"
+  },
+  "datevProfileNone": "Nummern eintippen",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevProfileNotKept": "Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
+  },
   "datevVoucherLinks": "Rechnungs-PDFs beilegen und aus jeder Buchung verlinken (Beleglink)",
   "decisionSurfaceEmpty": "Nichts wartet auf Sie",
   "@decisionSurfaceEmpty": {
@@ -7385,6 +7481,14 @@
   "featureAccountingBookTitle": "Buchführung",
   "featureAccountingConnectorsDesc": "Verbindet die Bücher jedes Ausstellers mit dem Buchhaltungssystem, in dem sie geführt werden (Pennylane und bexio über ihre API, die anderen per Datei), benennt jedes Konto, jeden Steuerschlüssel und jeden Kunden so, wie dieses System sie kennt, und listet jede Datei und jede Übermittlung, die einen Beleg getragen hat, mit ihrem SHA-256: die digitale Verbindung, die eine Steuerprüfung sehen will.",
   "featureAccountingConnectorsTitle": "Buchhaltungssysteme",
+  "featureAccountingExportProfilesDesc": "Das Unternehmen hält für jeden Aussteller und jedes Exportformat fest, was die Datei eines Steuerberaters braucht: für DATEV die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt es.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "featureAccountingExportProfilesTitle": "Exportprofile der Buchhaltung",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
+  },
   "featureAccountingPeriodsDesc": "Eine Periode der Bücher abschließen: Keine Rechnung mit Datum darin kann storniert, keine Zahlung darin zugeordnet werden, und jeder Buchhaltungsexport wird protokolliert. Aus: Nichts wird gesperrt und Exporte werden nicht protokolliert.",
   "@featureAccountingPeriodsDesc": {
     "description": "#2365 accounting periods"
@@ -13165,6 +13269,10 @@
   "@managedProfileTitle": {
     "description": "#887 managed profiles: managedProfileTitle"
   },
+  "masterDataAccountingExportProfilesDesc": "Die DATEV-Berater- und Mandantennummer und die Kontenstruktur, einmal je Aussteller festgehalten statt bei jedem Export eingetippt.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
+  },
   "masterDataCount": "{count, plural, =0{Keine Einträge} one{{count} Eintrag} other{{count} Einträge}}",
   "masterDataCustomersDesc": "Wem Sie Rechnungen stellen",
   "masterDataExpenseCategoriesDesc": "Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.",
@@ -17431,6 +17539,10 @@
   "refStatusRefunded": "Erstattet",
   "refTypeCreditNote": "Gutschrift",
   "refusalAccountingClosed": "Diese Verbindung lässt das nicht mehr zu: Sie wurde widerrufen oder hat bereits übermittelt. Widerrufen Sie sie und verbinden Sie neu. Nichts wurde gespeichert.",
+  "refusalAccountingExportProfile": "Dieses Exportprofil kann nicht verwendet werden: Wählen Sie eines, das das Unternehmen führt, oder bitten Sie den Inhaber, es wieder zu aktivieren.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
+  },
   "refusalAccountingValue": "Der Server hat diesen Wert abgelehnt: Prüfen Sie Token, Schlüssel oder Aussteller und versuchen Sie es erneut. Nichts wurde gespeichert.",
   "refusalAlreadyDecided": "Jemand hat bereits darüber entschieden. Die Liste zeigt das Ergebnis.",
   "refusalBankFileRefused": "Der Server hat den Auszug vollständig abgelehnt (zu groß, zu viele Bewegungen oder mehrere Währungen). Nichts wurde importiert.",

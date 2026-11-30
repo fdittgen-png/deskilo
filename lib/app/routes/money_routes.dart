@@ -13,6 +13,7 @@ import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
 import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
+import '../../features/money/presentation/screens/accounting_export_profiles_screen.dart';
 import '../../features/money/presentation/screens/accounting_exports_screen.dart';
 import '../../features/money/presentation/screens/accounting_sign_in_return_screen.dart';
 import '../../features/money/presentation/screens/bank_accounts_screen.dart';
@@ -288,6 +289,9 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money'))),
     GoRoute(path: Routes.moneyServiceCategories, builder: (context, state) => const ServiceCategoriesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.serviceCategories], to: '/money'))),
+    // #4532 — the accounting export profiles (Master data).
+    GoRoute(path: Routes.moneyAccountingExportProfiles, builder: (context, state) => const AccountingExportProfilesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.accountingExportProfiles], to: '/money'))),
     GoRoute(path: Routes.moneyPaymentTermProfiles, builder: (context, state) => const PaymentTermProfilesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.paymentTermProfiles], to: '/money'))),
     GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),

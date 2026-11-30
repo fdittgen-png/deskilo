@@ -70,6 +70,7 @@ import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
+import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -86,6 +87,7 @@ import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
+import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart' show InMemoryAccountingExportProfiles;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
 import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
@@ -1609,6 +1611,24 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'label_taken';
       }
       return offered.contains(massages.id) && !offered.contains(rooms.id) && refused;
+    },
+  ),
+  // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
+  WorkspaceFeature.accountingExportProfiles: _action(
+    _owner,
+    'Ada keeps the DATEV numbers of the business: they are read again for the next export, and a second profile of the same issuer is refused',
+    (w) async {
+      final repo = InMemoryAccountingExportProfiles();
+      const numbers = DatevProfileSettings(consultantNumber: '1234567', clientNumber: '12345');
+      final made = await repo.save(demoFirstSpaceId, settings: numbers, requestId: 'req-1');
+      final again = (await repo.profiles(demoFirstSpaceId)).single;
+      var refused = false;
+      try {
+        await repo.save(demoFirstSpaceId, settings: numbers, requestId: 'req-2');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'profile_taken';
+      }
+      return again.id == made.id && again.settings.clientNumber == '12345' && refused;
     },
   ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.

@@ -23,6 +23,7 @@ abstract final class HelpAnchor {
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
   static const moneyServiceCategories = 'user.money.service.categories';
+  static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
   static const moneySupplierBalance = 'user.money.suppliers.balance';

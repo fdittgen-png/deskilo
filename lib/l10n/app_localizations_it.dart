@@ -235,6 +235,70 @@ class AppLocalizationsIt extends AppLocalizations {
       'Spazio di sviluppo: il file è contrassegnato DEV e non è la contabilità reale.';
 
   @override
+  String get accountingExportProfileAccountBaseInvalid =>
+      'I primi conti di debitori e creditori sono numeri.';
+
+  @override
+  String get accountingExportProfileAccountLengthInvalid =>
+      'La lunghezza dei conti va da 4 a 8.';
+
+  @override
+  String get accountingExportProfileAdd => 'Nuovo profilo';
+
+  @override
+  String get accountingExportProfileClientInvalid =>
+      'Il numero di cliente ha da 1 a 5 cifre.';
+
+  @override
+  String get accountingExportProfileConsultantInvalid =>
+      'Il numero di consulente ha da 1 a 7 cifre.';
+
+  @override
+  String get accountingExportProfileCostCentreInvalid =>
+      'Il centro di costo ha al massimo 40 caratteri.';
+
+  @override
+  String get accountingExportProfileEditTitle =>
+      'Modificare il profilo di esportazione';
+
+  @override
+  String get accountingExportProfileIssuer => 'Emittente';
+
+  @override
+  String get accountingExportProfileNewTitle => 'Nuovo profilo di esportazione';
+
+  @override
+  String get accountingExportProfileRetiredSection => 'Profili ritirati';
+
+  @override
+  String get accountingExportProfileSaveFailed =>
+      'Il profilo non è stato salvato. Riprovare.';
+
+  @override
+  String accountingExportProfileSummary(String consultant, String client) {
+    return 'Consulente $consultant, cliente $client';
+  }
+
+  @override
+  String get accountingExportProfileTaken =>
+      'Questo emittente ha già un profilo DATEV.';
+
+  @override
+  String get accountingExportProfileWholeBusiness => 'L’intera attività';
+
+  @override
+  String get accountingExportProfilesEmpty =>
+      'Ancora nessun profilo. Un’esportazione chiede i numeri e può conservarli qui.';
+
+  @override
+  String get accountingExportProfilesSubtitle =>
+      'I numeri che servono al file di un commercialista, conservati per ogni emittente';
+
+  @override
+  String get accountingExportProfilesTitle =>
+      'Profili di esportazione contabile';
+
+  @override
   String get accountingExportsAgain => 'Esporta di nuovo questo periodo';
 
   @override
@@ -8471,6 +8535,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get datevDebtorBase => 'Conto Debitor del membro n. 0';
 
   @override
+  String get datevKeepProfile => 'Conservare questi numeri';
+
+  @override
+  String get datevKeepProfileHint =>
+      'Salvati nel profilo: la prossima esportazione non richiede più alcun numero.';
+
+  @override
   String datevProblemAccountLength(String account, String length) {
     return 'il conto $account non ha $length cifre';
   }
@@ -8538,6 +8609,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String datevProblemTaxKey(String percent, String account) {
     return 'nessun BU-Schlüssel è registrato per il $percent sul conto $account';
   }
+
+  @override
+  String get datevProfileLabel => 'Profilo';
+
+  @override
+  String get datevProfileNone => 'Digitare i numeri';
+
+  @override
+  String get datevProfileNotKept =>
+      'I numeri sono stati usati per questa esportazione ma non conservati.';
 
   @override
   String get datevVoucherLinks =>
@@ -12319,6 +12400,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureAccountingConnectorsTitle => 'Sistemi contabili';
+
+  @override
+  String get featureAccountingExportProfilesDesc =>
+      'L’attività conserva, per ogni emittente e ogni formato di esportazione, le impostazioni che servono al file di un commercialista: per DATEV i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo e il registro delle esportazioni lo nomina.';
+
+  @override
+  String get featureAccountingExportProfilesTitle =>
+      'Profili di esportazione contabile';
 
   @override
   String get featureAccountingPeriodsDesc =>
@@ -21835,6 +21924,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get managedProfileTitle => 'Profilo gestito';
 
   @override
+  String get masterDataAccountingExportProfilesDesc =>
+      'I numeri di consulente e di cliente DATEV e la struttura dei conti, conservati una volta per ogni emittente invece di essere digitati a ogni esportazione.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -30522,6 +30615,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalAccountingClosed =>
       'Questo collegamento non lo consente più: è stato revocato o ha già inviato documenti. Lo revochi e si colleghi di nuovo. Non è stato salvato nulla.';
+
+  @override
+  String get refusalAccountingExportProfile =>
+      'Questo profilo di esportazione non può essere usato: scegliere uno che l’attività conserva, oppure chiedere al titolare di ripristinarlo.';
 
   @override
   String get refusalAccountingValue =>

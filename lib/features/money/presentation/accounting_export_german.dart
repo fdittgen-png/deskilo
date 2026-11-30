@@ -10,15 +10,19 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../core/backend/schema_version.dart';
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/jurisdiction/installed_accounting_formats.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../workspace/providers/workspace_providers.dart' show sitesProvider;
 import '../application/generic_journal_export.dart';
 import '../application/originals_summary.dart';
+import '../domain/accounting_export_profile.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/audit_trail.dart';
 import '../domain/gobd_package.dart';
+import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_run.dart';
@@ -40,6 +44,10 @@ extension GermanAccountingExports on AccountingExportRun {
     // DATEV refuses an import whose numbers do not match the target
     // client, and that is a GOOD refusal: it stops a file landing in
     // the wrong company's books.
+    // #4532 -- with the profiles on, the numbers the issuer keeps are offered, and kept again when asked.
+    final profilesOn = featureOn(ref.read(enabledFeatureKeysProvider), accountingExportProfilesKey, byDefault: false);
+    final kept = profilesOn ? await _datevProfiles() : const <DatevProfileChoice>[];
+    if (!context.mounted) return;
     final datev = await showDatevAccountsDialog(
       context,
       costCentre: workspace.name,
@@ -47,8 +55,12 @@ extension GermanAccountingExports on AccountingExportRun {
         reference: taxReference,
         chartCountry: accountingFormatOf(format.id).chartCountry,
       ),
+      profiles: kept,
+      mayKeep: profilesOn,
     );
     if (datev == null || !context.mounted) return;
+    final profileId = datev.keep ? await _keepProfile(datev) : datev.profileId;
+    if (!context.mounted) return;
     await runGuarded(
       context,
       domain: 'money',
@@ -92,7 +104,7 @@ extension GermanAccountingExports on AccountingExportRun {
             'belege/${i.id}.pdf': filed[i.id]!.bytes,
           // #4120 — the invoices filed without their stored original, named.
           ...originalsSummaryFiles(withoutOriginal(package.vouchers, filed)),
-        }, rows: package.rows);
+        }, rows: package.rows, profileId: profileId);
       },
     );
   }
@@ -266,9 +278,49 @@ extension GermanAccountingExports on AccountingExportRun {
   }
 
   /// Saves [files] as one zip and logs it with its digest.
+  /// #4532 -- the active DATEV profiles of the business, each named by its issuer; none where they cannot be read (the numbers are then typed).
+  Future<List<DatevProfileChoice>> _datevProfiles() async {
+    try {
+      final all = await ref.read(accountingExportProfilesProvider(workspace.id).future);
+      final sites = {for (final s in await ref.read(sitesProvider.future)) s.id: s.name};
+      return [
+        for (final p in all)
+          if (!p.retired && p.formatId == datevProfileFormat)
+            (id: p.id, label: p.siteId == null ? workspace.name : sites[p.siteId] ?? workspace.name, settings: p.settings),
+      ];
+    } on Exception catch (e, st) {
+      TraceLogger.instance.warn('money', 'accounting export profiles unreadable', error: e, stackTrace: st);
+      return const [];
+    }
+  }
+
+  /// #4532 -- keeps the numbers of [datev] for its profile (a new one for the business as a whole when it took none); null when not kept.
+  Future<String?> _keepProfile(DatevExportSettings datev) async {
+    final settings = DatevProfileSettings(
+      consultantNumber: datev.consultantNumber,
+      clientNumber: datev.clientNumber,
+      accountLength: datev.accountLength,
+      debtorBase: datev.debtorBase,
+      creditorBase: datev.creditorBase,
+      costCentre: datev.costCentre,
+      voucherLinks: datev.voucherLinks,
+    );
+    final commands = ref.read(accountingExportProfileCommandsProvider);
+    final problem = await commands.save(workspace.id, id: datev.profileId, settings: settings);
+    ref.invalidate(accountingExportProfilesProvider(workspace.id));
+    if (problem != null) {
+      if (context.mounted) AppSnack.error(context, l10n.datevProfileNotKept);
+      return datev.profileId;
+    }
+    if (datev.profileId != null) return datev.profileId;
+    final saved = await ref.read(accountingExportProfilesProvider(workspace.id).future);
+    return saved.where((p) => !p.retired && p.siteId == null && p.formatId == datevProfileFormat).map((p) => p.id).firstOrNull;
+  }
+
   Future<void> _saveZip(
     Map<String, List<int>> files, {
     required int rows,
+    String? profileId,
   }) async {
     final bytes = zipBundle(files);
     if (!context.mounted) return;
@@ -287,6 +339,7 @@ extension GermanAccountingExports on AccountingExportRun {
           bytes: bytes,
           rows: rows,
           documents: exported.length,
+          profileId: profileId,
         );
   }
 }
