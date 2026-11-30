@@ -4954,6 +4954,7 @@ Map<String, _Getter> _part10() => {
   'readinessNeededInvoicing': (l) => l.readinessNeededInvoicing,
   'readinessReasonNoPolicies': (l) => l.readinessReasonNoPolicies,
   'refStatusPaid': (l) => l.refStatusPaid,
+  'refusalMasterReference': (l) => l.refusalMasterReference,
   'refusalPaymentTermProfile': (l) => l.refusalPaymentTermProfile,
   'refusalStockPieceWhere': (l) => l.refusalStockPieceWhere,
   'repartitionBooked': (l) => l.repartitionBooked,
