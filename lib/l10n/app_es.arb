@@ -8095,6 +8095,14 @@
   },
   "featureSeriesBooking": "Reserva en serie",
   "featureSeriesBookingDesc": "Repetir una reserva a diario, semanalmente o en días laborables.",
+  "featureServiceCategoriesDesc": "El negocio lleva su propia lista de las categorías bajo las que se presenta un servicio: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un servicio conserva su categoría, y una retirada se queda en los servicios que la tienen.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "featureServiceCategoriesTitle": "Categorías de servicios",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
   "featureServiceFulfilmentDesc": "Siga un servicio pedido como un compromiso propio: pedido, iniciado, terminado o cancelado con un motivo, conservando cada paso. El presupuesto, la factura y los pagos quedan como están. Nada se factura ni se paga con él. A petición, bajo los clientes facturados.",
   "@featureServiceFulfilmentDesc": {
     "description": "a feature in the Features list (#4178)"
@@ -8254,6 +8262,8 @@
     "description": "#1865 task recorder: the feature's name"
   },
   "featureTierPlatform": "Plataforma",
+  "featureTillCategoriesDesc": "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos.",
+  "featureTillCategoriesTitle": "Categorías de caja",
   "featureUiAnimationsDesc": "Transiciones suaves y animaciones de estado en toda la aplicación. Desactivado, cada cambio es instantáneo; el ajuste de reducción de movimiento del dispositivo siempre prevalece.",
   "featureUiAnimationsTitle": "Animaciones de la interfaz",
   "featureUniqueMonogramsDesc": "Un avatar sin foto muestra iniciales que pertenecen a un solo miembro: inicial del nombre y del apellido, una letra más si dos coinciden, y números solo como último recurso. Desactivado: solo la primera letra, repetida en todos los que la comparten.",
@@ -11796,6 +11806,8 @@
   "itemGroupsAdd": "Añadir un grupo",
   "itemGroupsEmpty": "Aún no hay ningún grupo. Un grupo reúne ajustes que sus artículos comparten.",
   "itemGroupsTitle": "Grupos de artículos",
+  "itemKindProduct": "Un producto: se gestiona su stock",
+  "itemKindService": "Un servicio: no se gestiona stock",
   "journalBlocked": "Asigne primero estos roles en el plan de cuentas: {roles}",
   "journalFecMissingRate": "Estos documentos están en otra moneda que la contabilidad y no tienen un tipo de cambio registrado; el FEC no se ha generado: {documents}",
   "journalFecPartyCode": "El FEC necesita un código de cliente para cada tercero, de hasta 13 letras y cifras: asigne primero un número de miembro o de proveedor a: {names}",
@@ -13179,6 +13191,10 @@
   },
   "masterDataPlacesDesc": "Dónde se guardan sus mercancías",
   "masterDataSearchHint": "Escriba un nombre o un código, o elija de la lista",
+  "masterDataServiceCategoriesDesc": "Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública: su propia lista, con sus propias palabras.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
+  },
   "masterDataServicesDesc": "Los servicios que vende",
   "masterDataSitesDesc": "Sus direcciones y las plantas de cada una",
   "masterDataSupplierContactRolesDesc": "Los roles de los contactos de un proveedor: pedidos, facturas, entrega, contabilidad, los suyos.",
@@ -17510,6 +17526,10 @@
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
   },
+  "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
   "refusalSession": "Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.",
   "refusalStockConfig": "Esta configuración de existencias no es válida: el campo indicado explica el motivo.",
   "refusalStockCountDecided": "Este recuento ya está decidido y es definitivo. Cuente de nuevo si la cifra sigue siendo incorrecta.",
@@ -19783,6 +19803,66 @@
   "serverConnectReference": "Servidor de referencia",
   "serverConnectUseHere": "Usar en este dispositivo",
   "serverReferenceLabel": "servidor de referencia ({host})",
+  "serviceCategoriesEmpty": "Aún no hay categorías.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesSubtitle": "Las categorías bajo las que se presentan los servicios",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "serviceCategoriesTitle": "Categorías de servicios",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoryAdd": "Nueva categoría",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryEditTitle": "Editar la categoría",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryMoveDown": "Bajar",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "serviceCategoryMoveUp": "Subir",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryNameHint": "Cómo se lee la categoría en la página de servicios, por ejemplo Masajes",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Ponga un nombre a la categoría.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Otra categoría activa ya tiene este nombre.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryNewTitle": "Nueva categoría de servicios",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetire": "Retirar",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRetiredMark": "Retirada",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryRetiredSection": "Categorías retiradas",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategorySaveFailed": "No se guardó la categoría. Inténtelo de nuevo.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
   "serviceChargeSettlementOf": "Liquidación de gastos — {supplier}",
   "@serviceChargeSettlementOf": {
     "description": "#3813 the expense schedule of a service charge settlement, named after its supplier",
@@ -19796,6 +19876,19 @@
   "serviceStockCount": "{count} en stock",
   "servicesActive": "Activo",
   "servicesCategory": "Categoría",
+  "servicesCategoryNone": "Sin categoría",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retirada)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "servicesDescription": "Descripción",
   "servicesDuration": "Duración (minutos)",
   "servicesDurationHint": "Déjelo vacío si no se mide en tiempo.",
@@ -21810,6 +21903,10 @@
         "type": "String"
       }
     }
+  },
+  "standaloneInvoiceLineVariantHint": "Elija la variante (obligatorio)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
   },
   "standaloneInvoiceLines": "Líneas",
   "@standaloneInvoiceLines": {
@@ -25093,6 +25190,19 @@
   "tillCashReasonExpense": "Gasto",
   "tillCashReasonOther": "Otro",
   "tillCashShort": "El efectivo entregado es inferior al total.",
+  "tillCategoriesAdd": "Añadir una categoría",
+  "tillCategoriesArchived": "Archivada",
+  "tillCategoriesArchivedHelp": "Una categoría archivada se queda en los grupos y artículos que la llevan y en sus teclas de caja; ya no se ofrece.",
+  "tillCategoriesArchivedName": "{name} (archivada)",
+  "tillCategoriesEdit": "Editar la categoría",
+  "tillCategoriesName": "Nombre",
+  "tillCategoriesNameMissing": "Dé un nombre a la categoría.",
+  "tillCategoriesNameTaken": "Otra categoría ya tiene este nombre.",
+  "tillCategoriesNameTooLong": "Como máximo {max} caracteres.",
+  "tillCategoriesSaved": "La categoría está guardada.",
+  "tillCategoriesSubtitle": "Los chips bajo los que la caja agrupa sus teclas, en el orden que se muestra aquí.",
+  "tillCategoriesTitle": "Categorías de caja",
+  "tillCategoriesUnknown": "Esta categoría no es de este negocio.",
   "tillCategoryAll": "Todos",
   "@tillCategoryAll": {
     "description": "#4366 the till"
@@ -25271,6 +25381,7 @@
   "tillLayoutKindTotal": "Total y cambio",
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
+  "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutPageDesk": "Mostrador",
   "tillLayoutPageDrinks": "Bebidas",
   "tillLayoutPageFood": "Comida",

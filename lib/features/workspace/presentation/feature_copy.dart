@@ -67,6 +67,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.expenseCategories => l10n.featureExpenseCategoriesDesc,
       WorkspaceFeature.supplierContacts => l10n.featureSupplierContactsDesc,
       WorkspaceFeature.paymentTermProfiles => l10n.featurePaymentTermProfilesDesc,
+      WorkspaceFeature.serviceCategories => l10n.featureServiceCategoriesDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsDesc,
@@ -201,6 +202,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.counterCashReasons => l10n.featureCounterCashReasonsDesc,
       WorkspaceFeature.stockLabels => l10n.featureStockLabelsDesc,
       WorkspaceFeature.counterStockOnKeys => l10n.featureCounterStockOnKeysDesc,
+      WorkspaceFeature.tillCategories => l10n.featureTillCategoriesDesc,
 };
 
 /// #2454 — "Available in the European Union, Norway": the countries a

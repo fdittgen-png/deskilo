@@ -72,7 +72,9 @@ void main() {
         final kinds = {for (final c in draft!.pages.first.grids[TillLayoutSize.desk]!.cells) c.kind};
         expect(kinds, containsAll([TillWidgetKind.keypad, TillWidgetKind.calculator]));
 
+        // a layout of templates holds no item key yet: publishing it asks first
         await _tap(tester, const ValueKey('till-layout-publish'));
+        await _tap(tester, const ValueKey('till-layout-publish-confirm'));
         await tester.pump(const Duration(milliseconds: 300));
         expect((await store.published('ws-1', _till))?.version, 1);
       });
@@ -118,6 +120,31 @@ void main() {
     expect(copied?.name, 'Bakery counter');
     expect(copied?.pages.first.grids[TillLayoutSize.desk]?.cells.any((c) => c.kind == TillWidgetKind.keypad), isTrue);
     expect(find.text(_en.tillLayoutCopied('Bakery counter')), findsOneWidget);
+  });
+
+  testWidgets('#4543 a layout with nothing to sell says so before it is published, and is published once confirmed', (tester) async {
+    final store = DemoTillLayouts();
+    final grid = TillGrid(cols: 4, rows: 6, cells: [
+      TillCell(kindWire: TillWidgetKind.basket.wire, col: 0, row: 0, colSpan: 2, rowSpan: 2),
+      TillCell(kindWire: TillWidgetKind.functionKey.wire, col: 2, row: 0, params: const {tillCellFunctionParam: 'pay_cash'}),
+    ]);
+    await tester.runAsync(() => store.save('ws-1', requestId: 'r1', tillId: _till, expectedVersion: 0,
+        layout: TillLayout(name: 'Pay only', pages: [TillPage(name: 'Sale', grids: {for (final s in TillLayoutSize.values) s: grid})])));
+    await pumpApp(
+      tester,
+      const TillLayoutScreen(workspaceId: 'ws-1', tillId: _till, tillName: 'Front counter'),
+      overrides: [...standardTestOverrides(), tillLayoutPortProvider.overrideWithValue(store)],
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await _tap(tester, const ValueKey('till-layout-publish'));
+    expect(find.text(_en.tillLayoutNothingToSell), findsOneWidget);
+    await _tap(tester, const ValueKey('till-layout-publish-cancel'));
+    expect(await store.published('ws-1', _till), isNull, reason: 'cancelled: nothing is published');
+    await _tap(tester, const ValueKey('till-layout-publish'));
+    await _tap(tester, const ValueKey('till-layout-publish-confirm'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect((await store.published('ws-1', _till))?.version, 1);
   });
 
   testWidgets('a reset, once confirmed, takes the till back to its generated keys', (tester) async {

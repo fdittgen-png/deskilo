@@ -392,7 +392,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/expense-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/supplier-contact-roles', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/money/payment-term-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/master-data', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/service-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/payment-term-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/master-data', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/stock/items', CoverageStatus.planned, owner: '#1884'),
   // #4480 -- one item at its own address, beside the list on a wide window.
   RouteCoverage('/stock/items/:itemId', CoverageStatus.planned, owner: '#1884'),
@@ -403,7 +403,7 @@ const List<RouteCoverage> routeCoverage = [
   // #4448 -- the till layout editor, opened from the drawer.
   RouteCoverage('/till/layout/:tillId', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/till/day', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/till/reasons', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/till/reasons', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/till/categories', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/till/receipts', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes/:id', CoverageStatus.planned, owner: '#1884'),

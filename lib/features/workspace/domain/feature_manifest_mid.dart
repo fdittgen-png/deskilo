@@ -311,6 +311,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.invoicing,
   ),
+  // #4529 — the categories a service is listed under are the business's own list (add, rename, order, retire), kept on the Master data
+  // page. On by default: a business's existing categories are rows of that list. Off: the page offers no editor; the service
+  // editor and the services page still read the list.
+  WorkspaceFeature.serviceCategories: FeatureManifestEntry(
+    feature: WorkspaceFeature.serviceCategories,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.services,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

@@ -13436,6 +13436,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ripeta una prenotazione ogni giorno, ogni settimana o nei giorni feriali.';
 
   @override
+  String get featureServiceCategoriesDesc =>
+      'L’attività tiene un proprio elenco delle categorie sotto cui si presenta un servizio: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Un servizio conserva la sua categoria, e una ritirata resta sui servizi che la portano.';
+
+  @override
+  String get featureServiceCategoriesTitle => 'Categorie di servizi';
+
+  @override
   String get featureServiceFulfilmentDesc =>
       'Seguite un servizio ordinato come un impegno a sé: ordinato, avviato, concluso o annullato con un motivo, conservando ogni passaggio. Il preventivo, la fattura e i pagamenti restano invariati accanto. Nulla viene fatturato o pagato da questo. Su richiesta, sotto i clienti fatturati.';
 
@@ -13683,6 +13690,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureTierPlatform => 'Piattaforma';
+
+  @override
+  String get featureTillCategoriesDesc =>
+      'I chip della cassa raggruppano i tasti secondo queste categorie, in quest\'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov\'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli.';
+
+  @override
+  String get featureTillCategoriesTitle => 'Categorie di cassa';
 
   @override
   String get featureUiAnimationsDesc =>
@@ -19893,6 +19907,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupsTitle => 'Gruppi di articoli';
 
   @override
+  String get itemKindProduct => 'Un prodotto: la sua giacenza è gestita';
+
+  @override
+  String get itemKindService => 'Un servizio: nessuna giacenza è gestita';
+
+  @override
   String journalBlocked(String roles) {
     return 'Associa prima questi ruoli nel piano dei conti: $roles';
   }
@@ -21868,6 +21888,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get masterDataSearchHint =>
       'Digiti un nome o un codice, oppure scelga dall\'elenco';
+
+  @override
+  String get masterDataServiceCategoriesDesc =>
+      'Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica: il proprio elenco, con parole proprie.';
 
   @override
   String get masterDataServicesDesc => 'I servizi in vendita';
@@ -30637,6 +30661,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa installazione è uno spazio personale: non ospita alcuno spazio di lavoro. Crei lo spazio di lavoro su un\'installazione che ne ospita.';
 
   @override
+  String get refusalServiceCategory =>
+      'Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
+
+  @override
   String get refusalSession =>
       'La sua sessione è scaduta. Acceda di nuovo, poi riprovi.';
 
@@ -33467,6 +33495,55 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get serviceCategoriesEmpty => 'Ancora nessuna categoria.';
+
+  @override
+  String get serviceCategoriesSubtitle =>
+      'Le categorie sotto cui sono presentati i servizi';
+
+  @override
+  String get serviceCategoriesTitle => 'Categorie di servizi';
+
+  @override
+  String get serviceCategoryAdd => 'Nuova categoria';
+
+  @override
+  String get serviceCategoryEditTitle => 'Modificare la categoria';
+
+  @override
+  String get serviceCategoryMoveDown => 'Sposta giù';
+
+  @override
+  String get serviceCategoryMoveUp => 'Sposta su';
+
+  @override
+  String get serviceCategoryNameHint =>
+      'Come si legge la categoria nella pagina dei servizi, ad esempio Massaggi';
+
+  @override
+  String get serviceCategoryNameRequired => 'Dare un nome alla categoria.';
+
+  @override
+  String get serviceCategoryNameTaken =>
+      'Un’altra categoria attiva ha già questo nome.';
+
+  @override
+  String get serviceCategoryNewTitle => 'Nuova categoria di servizi';
+
+  @override
+  String get serviceCategoryRetire => 'Ritirare';
+
+  @override
+  String get serviceCategoryRetiredMark => 'Ritirata';
+
+  @override
+  String get serviceCategoryRetiredSection => 'Categorie ritirate';
+
+  @override
+  String get serviceCategorySaveFailed =>
+      'La categoria non è stata salvata. Riprovare.';
+
+  @override
   String serviceChargeSettlementOf(String supplier) {
     return 'Conguaglio spese — $supplier';
   }
@@ -33484,6 +33561,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Categoria';
+
+  @override
+  String get servicesCategoryNone => 'Nessuna categoria';
+
+  @override
+  String servicesCategoryRetired(String name) {
+    return '$name (ritirata)';
+  }
 
   @override
   String get servicesDescription => 'Descrizione';
@@ -37373,6 +37458,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String standaloneInvoiceLineUnitDefine(String unit) {
     return '$unit (definire una conversione)';
   }
+
+  @override
+  String get standaloneInvoiceLineVariantHint =>
+      'Scegliere la variante (obbligatorio)';
 
   @override
   String get standaloneInvoiceLines => 'Righe';
@@ -42755,6 +42844,53 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillCashShort => 'I contanti dati sono inferiori al totale.';
 
   @override
+  String get tillCategoriesAdd => 'Aggiungi una categoria';
+
+  @override
+  String get tillCategoriesArchived => 'Archiviata';
+
+  @override
+  String get tillCategoriesArchivedHelp =>
+      'Una categoria archiviata resta sui gruppi e sugli articoli che la portano e sui loro tasti di cassa; non viene più proposta.';
+
+  @override
+  String tillCategoriesArchivedName(String name) {
+    return '$name (archiviata)';
+  }
+
+  @override
+  String get tillCategoriesEdit => 'Modifica la categoria';
+
+  @override
+  String get tillCategoriesName => 'Nome';
+
+  @override
+  String get tillCategoriesNameMissing => 'Dia un nome alla categoria.';
+
+  @override
+  String get tillCategoriesNameTaken =>
+      'Un\'altra categoria ha già questo nome.';
+
+  @override
+  String tillCategoriesNameTooLong(int max) {
+    return 'Al massimo $max caratteri.';
+  }
+
+  @override
+  String get tillCategoriesSaved => 'La categoria è salvata.';
+
+  @override
+  String get tillCategoriesSubtitle =>
+      'I chip sotto cui la cassa raggruppa i tasti, nell\'ordine mostrato qui.';
+
+  @override
+  String get tillCategoriesTitle => 'Categorie di cassa';
+
+  @override
+  String get tillCategoriesUnknown =>
+      'Questa categoria non appartiene a questa attività.';
+
+  @override
   String get tillCategoryAll => 'Tutti';
 
   @override
@@ -43344,6 +43480,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Non c\'è posto libero per questo elemento su questa griglia.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?';
 
   @override
   String get tillLayoutPageDesk => 'Banco';
