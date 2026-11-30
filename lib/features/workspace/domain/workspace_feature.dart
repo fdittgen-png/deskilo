@@ -9,9 +9,8 @@ export 'feature_countries.dart';
 export 'feature_manifest_entry.dart';
 export 'feature_resolution.dart';
 
-/// Per-workspace toggleable features (#146). The owner switches them
-/// on/off for the whole workspace; every member's client applies the
-/// flags on connect. The enum name is the jsonb key stored in
+/// Per-workspace toggleable features (#146). The owner switches them on/off for the whole workspace;
+/// every member's client applies the flags on connect. The enum name is the jsonb key stored in
 /// `workspaces.feature_flags` — an absent key means the feature's
 /// registry default (ON).
 enum WorkspaceFeature {
@@ -451,7 +450,9 @@ enum WorkspaceFeature {
   serviceCategories,
   tillCategories,
   stockCountReasons,
-  accountingExportProfiles;
+  accountingExportProfiles,
+  privacyRecords,
+  vatFilingProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

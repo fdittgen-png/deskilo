@@ -106,6 +106,7 @@ signed-out on  /money/status -> /auth
 signed-out on  /money/supplier-contact-roles -> /auth
 signed-out on  /money/suppliers -> /auth
 signed-out on  /money/suppliers/:id -> /auth
+signed-out on  /money/vat-filing-profiles -> /auth
 signed-out on  /nfc-config -> /auth
 signed-out on  /oauth/consent -> /auth
 signed-out on  /onboarding -> /auth
@@ -133,6 +134,7 @@ signed-out on  /settings -> /auth
 signed-out on  /settings/assistant-setup -> /auth
 signed-out on  /settings/assistants -> /auth
 signed-out on  /settings/colours -> /auth
+signed-out on  /settings/data-stores -> /auth
 signed-out on  /settings/devices -> /auth
 signed-out on  /settings/master-data -> /auth
 signed-out on  /settings/number-sequences -> /auth
@@ -140,6 +142,7 @@ signed-out on  /settings/payment-terms -> /auth
 signed-out on  /settings/personal-info -> /auth
 signed-out on  /settings/public-page -> /auth
 signed-out on  /settings/questions -> /auth
+signed-out on  /settings/retention-policies -> /auth
 signed-out on  /settings/roles-of-this-space -> /auth
 signed-out on  /settings/sites -> /auth
 signed-out on  /settings/units -> /auth
@@ -298,6 +301,7 @@ signed-out off /money/status -> /auth
 signed-out off /money/supplier-contact-roles -> /auth
 signed-out off /money/suppliers -> /auth
 signed-out off /money/suppliers/:id -> /auth
+signed-out off /money/vat-filing-profiles -> /auth
 signed-out off /nfc-config -> /auth
 signed-out off /oauth/consent -> /auth
 signed-out off /onboarding -> /auth
@@ -325,6 +329,7 @@ signed-out off /settings -> /auth
 signed-out off /settings/assistant-setup -> /auth
 signed-out off /settings/assistants -> /auth
 signed-out off /settings/colours -> /auth
+signed-out off /settings/data-stores -> /auth
 signed-out off /settings/devices -> /auth
 signed-out off /settings/master-data -> /auth
 signed-out off /settings/number-sequences -> /auth
@@ -332,6 +337,7 @@ signed-out off /settings/payment-terms -> /auth
 signed-out off /settings/personal-info -> /auth
 signed-out off /settings/public-page -> /auth
 signed-out off /settings/questions -> /auth
+signed-out off /settings/retention-policies -> /auth
 signed-out off /settings/roles-of-this-space -> /auth
 signed-out off /settings/sites -> /auth
 signed-out off /settings/units -> /auth
@@ -490,6 +496,7 @@ no-space on  /money/status -> /me
 no-space on  /money/supplier-contact-roles -> /me
 no-space on  /money/suppliers -> /me
 no-space on  /money/suppliers/:id -> /me
+no-space on  /money/vat-filing-profiles -> /me
 no-space on  /nfc-config -> /me
 no-space on  /oauth/consent -> (open)
 no-space on  /onboarding -> (open)
@@ -517,6 +524,7 @@ no-space on  /settings -> (open)
 no-space on  /settings/assistant-setup -> /me
 no-space on  /settings/assistants -> /me
 no-space on  /settings/colours -> /me
+no-space on  /settings/data-stores -> /me
 no-space on  /settings/devices -> /me
 no-space on  /settings/master-data -> /me
 no-space on  /settings/number-sequences -> /me
@@ -524,6 +532,7 @@ no-space on  /settings/payment-terms -> /me
 no-space on  /settings/personal-info -> /me
 no-space on  /settings/public-page -> /me
 no-space on  /settings/questions -> /me
+no-space on  /settings/retention-policies -> /me
 no-space on  /settings/roles-of-this-space -> /me
 no-space on  /settings/sites -> /me
 no-space on  /settings/units -> /me
@@ -682,6 +691,7 @@ no-space off /money/status -> /me
 no-space off /money/supplier-contact-roles -> /me
 no-space off /money/suppliers -> /me
 no-space off /money/suppliers/:id -> /me
+no-space off /money/vat-filing-profiles -> /me
 no-space off /nfc-config -> /me
 no-space off /oauth/consent -> (open)
 no-space off /onboarding -> (open)
@@ -709,6 +719,7 @@ no-space off /settings -> (open)
 no-space off /settings/assistant-setup -> /me
 no-space off /settings/assistants -> /me
 no-space off /settings/colours -> /me
+no-space off /settings/data-stores -> /me
 no-space off /settings/devices -> /me
 no-space off /settings/master-data -> /me
 no-space off /settings/number-sequences -> /me
@@ -716,6 +727,7 @@ no-space off /settings/payment-terms -> /me
 no-space off /settings/personal-info -> /me
 no-space off /settings/public-page -> /me
 no-space off /settings/questions -> /me
+no-space off /settings/retention-policies -> /me
 no-space off /settings/roles-of-this-space -> /me
 no-space off /settings/sites -> /me
 no-space off /settings/units -> /me
@@ -874,6 +886,7 @@ member on  /money/status -> /calendar
 member on  /money/supplier-contact-roles -> /calendar
 member on  /money/suppliers -> /calendar
 member on  /money/suppliers/:id -> /calendar
+member on  /money/vat-filing-profiles -> /calendar
 member on  /nfc-config -> /calendar
 member on  /oauth/consent -> (open)
 member on  /onboarding -> (open)
@@ -901,6 +914,7 @@ member on  /settings -> (open)
 member on  /settings/assistant-setup -> /calendar
 member on  /settings/assistants -> /calendar
 member on  /settings/colours -> /calendar
+member on  /settings/data-stores -> /calendar
 member on  /settings/devices -> /calendar
 member on  /settings/master-data -> /calendar
 member on  /settings/number-sequences -> /calendar
@@ -908,6 +922,7 @@ member on  /settings/payment-terms -> (open)
 member on  /settings/personal-info -> (open)
 member on  /settings/public-page -> /calendar
 member on  /settings/questions -> /calendar
+member on  /settings/retention-policies -> /calendar
 member on  /settings/roles-of-this-space -> /calendar
 member on  /settings/sites -> /calendar
 member on  /settings/units -> /calendar
@@ -1066,6 +1081,7 @@ member off /money/status -> /messages
 member off /money/supplier-contact-roles -> /messages
 member off /money/suppliers -> /messages
 member off /money/suppliers/:id -> /messages
+member off /money/vat-filing-profiles -> /messages
 member off /nfc-config -> /messages
 member off /oauth/consent -> (open)
 member off /onboarding -> (open)
@@ -1093,6 +1109,7 @@ member off /settings -> (open)
 member off /settings/assistant-setup -> /messages
 member off /settings/assistants -> /messages
 member off /settings/colours -> /messages
+member off /settings/data-stores -> /messages
 member off /settings/devices -> /messages
 member off /settings/master-data -> /messages
 member off /settings/number-sequences -> /messages
@@ -1100,6 +1117,7 @@ member off /settings/payment-terms -> /settings
 member off /settings/personal-info -> /settings
 member off /settings/public-page -> /messages
 member off /settings/questions -> /messages
+member off /settings/retention-policies -> /messages
 member off /settings/roles-of-this-space -> /messages
 member off /settings/sites -> /messages
 member off /settings/units -> /messages
@@ -1258,6 +1276,7 @@ admin on  /money/status -> /money
 admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)
 admin on  /money/suppliers/:id -> (open)
+admin on  /money/vat-filing-profiles -> /calendar
 admin on  /nfc-config -> (open)
 admin on  /oauth/consent -> (open)
 admin on  /onboarding -> (open)
@@ -1285,6 +1304,7 @@ admin on  /settings -> (open)
 admin on  /settings/assistant-setup -> /calendar
 admin on  /settings/assistants -> /calendar
 admin on  /settings/colours -> /calendar
+admin on  /settings/data-stores -> /calendar
 admin on  /settings/devices -> /calendar
 admin on  /settings/master-data -> (open)
 admin on  /settings/number-sequences -> /calendar
@@ -1292,6 +1312,7 @@ admin on  /settings/payment-terms -> (open)
 admin on  /settings/personal-info -> (open)
 admin on  /settings/public-page -> /calendar
 admin on  /settings/questions -> /calendar
+admin on  /settings/retention-policies -> /calendar
 admin on  /settings/roles-of-this-space -> /calendar
 admin on  /settings/sites -> /settings
 admin on  /settings/units -> /calendar
@@ -1451,6 +1472,7 @@ admin off /money/status -> /messages
 admin off /money/supplier-contact-roles -> /messages
 admin off /money/suppliers -> /messages
 admin off /money/suppliers/:id -> /messages
+admin off /money/vat-filing-profiles -> /messages
 admin off /nfc-config -> /messages
 admin off /oauth/consent -> (open)
 admin off /onboarding -> (open)
@@ -1478,6 +1500,7 @@ admin off /settings -> (open)
 admin off /settings/assistant-setup -> /messages
 admin off /settings/assistants -> /messages
 admin off /settings/colours -> /messages
+admin off /settings/data-stores -> /messages
 admin off /settings/devices -> /messages
 admin off /settings/master-data -> /settings
 admin off /settings/number-sequences -> /messages
@@ -1485,6 +1508,7 @@ admin off /settings/payment-terms -> /settings
 admin off /settings/personal-info -> /settings
 admin off /settings/public-page -> /messages
 admin off /settings/questions -> /messages
+admin off /settings/retention-policies -> /messages
 admin off /settings/roles-of-this-space -> /messages
 admin off /settings/sites -> /settings
 admin off /settings/units -> /messages
@@ -1643,6 +1667,7 @@ owner on  /money/status -> /money
 owner on  /money/supplier-contact-roles -> (open)
 owner on  /money/suppliers -> (open)
 owner on  /money/suppliers/:id -> (open)
+owner on  /money/vat-filing-profiles -> /money
 owner on  /nfc-config -> (open)
 owner on  /oauth/consent -> (open)
 owner on  /onboarding -> (open)
@@ -1670,6 +1695,7 @@ owner on  /settings -> (open)
 owner on  /settings/assistant-setup -> (open)
 owner on  /settings/assistants -> (open)
 owner on  /settings/colours -> /settings
+owner on  /settings/data-stores -> /settings/master-data
 owner on  /settings/devices -> /settings
 owner on  /settings/master-data -> (open)
 owner on  /settings/number-sequences -> /settings
@@ -1677,6 +1703,7 @@ owner on  /settings/payment-terms -> (open)
 owner on  /settings/personal-info -> (open)
 owner on  /settings/public-page -> (open)
 owner on  /settings/questions -> /settings
+owner on  /settings/retention-policies -> /settings/master-data
 owner on  /settings/roles-of-this-space -> /settings
 owner on  /settings/sites -> /settings
 owner on  /settings/units -> (open)
@@ -1836,6 +1863,7 @@ owner off /money/status -> /messages
 owner off /money/supplier-contact-roles -> /messages
 owner off /money/suppliers -> /messages
 owner off /money/suppliers/:id -> /messages
+owner off /money/vat-filing-profiles -> /messages
 owner off /nfc-config -> /messages
 owner off /oauth/consent -> (open)
 owner off /onboarding -> (open)
@@ -1863,6 +1891,7 @@ owner off /settings -> (open)
 owner off /settings/assistant-setup -> (open)
 owner off /settings/assistants -> (open)
 owner off /settings/colours -> /settings
+owner off /settings/data-stores -> /settings/master-data
 owner off /settings/devices -> /settings
 owner off /settings/master-data -> (open)
 owner off /settings/number-sequences -> /settings
@@ -1870,6 +1899,7 @@ owner off /settings/payment-terms -> /settings
 owner off /settings/personal-info -> /settings
 owner off /settings/public-page -> (open)
 owner off /settings/questions -> /settings
+owner off /settings/retention-policies -> /settings/master-data
 owner off /settings/roles-of-this-space -> /settings
 owner off /settings/sites -> /settings
 owner off /settings/units -> (open)

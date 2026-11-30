@@ -54,11 +54,13 @@ class SaveVatFilingFile {
 
   /// Writes and saves the file; answers where it landed. Throws
   /// [VatFilingFileException] when the period or one of [facts] does not fit.
+  /// #4533 -- [as] is the party the return recorded when it was prepared; the space as it is when null.
   Future<String?> call(
     VatDeclaration declaration, {
     VatFilingFacts facts = const VatFilingFacts(),
+    VatFilingParty? as,
   }) {
-    final party = this.party;
+    final party = as ?? this.party;
     final reference = this.reference;
     if (party == null || reference == null) {
       throw StateError('no workspace loaded');

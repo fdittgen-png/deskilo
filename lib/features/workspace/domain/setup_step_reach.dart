@@ -90,6 +90,7 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
     _F.vatGroups,
     _F.vatCounterparty,
     _F.vatDeclarations,
+    _F.vatFilingProfiles,
     _F.mtdSubmission,
     _F.inputVat,
     _F.viesVerification,

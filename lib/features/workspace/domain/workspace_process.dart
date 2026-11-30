@@ -258,6 +258,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.bankImport,
       WorkspaceFeature.vatManagement,
       WorkspaceFeature.vatDeclarations,
+      WorkspaceFeature.vatFilingProfiles, // #4533
       WorkspaceFeature.mtdSubmission,
       WorkspaceFeature.vatGroups,
       WorkspaceFeature.vatRateHistory,
@@ -289,6 +290,7 @@ const workspaceProcesses = <WorkspaceProcess>[
     WorkspaceSubprocess('privacy', [
       WorkspaceFeature.dataAccessLog,
       WorkspaceFeature.memberDataExport,
+      WorkspaceFeature.privacyRecords, // #4534
       WorkspaceFeature.dataExport,
       // #2862 — the same data as a readable report, beside the workbook.
       WorkspaceFeature.dataReport,

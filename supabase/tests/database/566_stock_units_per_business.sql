@@ -76,7 +76,7 @@ update public.workspaces set feature_flags = '{"stockManagement": true, "unitsOf
 update public.workspaces set feature_flags = '{"stockManagement": true}' where id = pg_temp.u(102);
 
 -- ── a unit is the business's own ──
-select is(pg_temp.try(format($q$update public.services set inventory_unit = 'ghost' where id = %L$q$, pg_temp.u(301))), 'ERR 23503',
+select is(pg_temp.try(format($q$update public.services set inventory_unit = 'ghost' where id = %L$q$, pg_temp.u(301))), 'ERR DKG11',
   'an item cannot be counted in a unit its business does not have');
 select is(pg_temp.try(format($q$update public.services set inventory_unit = 'kg' where id = %L$q$, pg_temp.u(303))), 'done',
   'a built-in is every business''s own');

@@ -27,6 +27,7 @@ class SupabaseRetentionHoldRepository implements RetentionHoldRepository {
     String? issuerSiteId,
     String? docClass,
     required String reason,
+    String? policyId,
   }) async => RetentionHold.fromJson(
     await _client.rpc<Object?>(
       'place_retention_hold',
@@ -35,6 +36,7 @@ class SupabaseRetentionHoldRepository implements RetentionHoldRepository {
         'p_issuer_site_id': issuerSiteId,
         'p_doc_class': docClass,
         'p_reason': reason,
+        'p_retention_policy_id': policyId,
       },
     ),
   );

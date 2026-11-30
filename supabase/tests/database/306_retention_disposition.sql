@@ -134,11 +134,11 @@ select throws_ok(format('select public.place_retention_hold(%L, null, null, ''au
 reset role;
 select pg_temp.act_as(pg_temp.u(1));
 select throws_ok(format('select public.place_retention_hold(%L, %L, null, ''audit'')', pg_temp.ws('Keep'), pg_temp.site('Elsewhere')),
-  '22023', 'the issuer is not a site of this workspace', 'a hold names an issuer of this space');
+  'DKX07', 'the issuer is not a site of this workspace', 'a hold names an issuer of this space');
 select throws_ok(format('select public.place_retention_hold(%L, null, ''nope'', ''audit'')', pg_temp.ws('Keep')),
-  '22023', 'no retention rule knows this class of record', 'and a class a rule knows');
+  'DKX07', 'no retention rule knows this class of record', 'and a class a rule knows');
 select throws_ok(format('select public.place_retention_hold(%L, null, null, ''  '')', pg_temp.ws('Keep')),
-  '22023', 'a hold names its reason', 'and its reason');
+  'DKX07', 'a hold names its reason', 'and its reason');
 select set_config('t.hold', public.place_retention_hold(pg_temp.ws('Keep'), pg_temp.site('South'), 'books', 'tax audit 2026') ->> 'id', true);
 select is(jsonb_array_length(public.retention_holds(pg_temp.ws('Keep'))), 1, 'the owner reads the hold');
 select throws_ok(format('select public.place_retention_hold(%L, %L, ''books'', ''again'')', pg_temp.ws('Keep'), pg_temp.site('South')),

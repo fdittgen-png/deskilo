@@ -39,6 +39,12 @@ const String accountingConnectorsKey = 'accountingConnectors';
 /// #4532 -- the export profiles that keep the DATEV numbers between runs.
 const String accountingExportProfilesKey = 'accountingExportProfiles';
 
+/// #4534 -- the data stores and retention policies a business keeps on record.
+const String privacyRecordsKey = 'privacyRecords';
+
+/// #4533 -- who files a VAT return, dated per country, and frozen on each return.
+const String vatFilingProfilesKey = 'vatFilingProfiles';
+
 /// #2377 — the book periods and the export log: with the accounting
 /// systems, what makes the server log a file handed out.
 const String accountingPeriodsKey = 'accountingPeriods';

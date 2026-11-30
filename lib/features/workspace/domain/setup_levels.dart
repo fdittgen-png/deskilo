@@ -222,7 +222,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.vatGroups,
         WorkspaceFeature.vatCounterparty,
         WorkspaceFeature.supplyClassification,
-        WorkspaceFeature.vatDeclarations,
+        WorkspaceFeature.vatDeclarations, WorkspaceFeature.vatFilingProfiles, // #4533
         WorkspaceFeature.inputVat,
         WorkspaceFeature.viesVerification,
         WorkspaceFeature.recapitulativeStatement,
@@ -349,7 +349,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.pdfExport,
         WorkspaceFeature.dataExport,
         WorkspaceFeature.dataReport,
-        WorkspaceFeature.memberDataExport,
+        WorkspaceFeature.memberDataExport, WorkspaceFeature.privacyRecords, // #4534
       },
     ),
     SetupLevel(

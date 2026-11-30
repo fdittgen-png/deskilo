@@ -85,6 +85,7 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
+import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart' show InMemoryAccountingExportProfiles;
@@ -92,7 +93,9 @@ import 'package:deskilo/features/money/providers/expense_category_providers.dart
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
 import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
+import 'package:deskilo/features/money/providers/vat_filing_profile_providers.dart' show InMemoryVatFilingProfiles;
 import 'package:deskilo/features/plan/domain/seat.dart';
+import 'package:deskilo/features/profile/data/in_memory_privacy_record_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -1629,6 +1632,47 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'profile_taken';
       }
       return again.id == made.id && again.settings.clientNumber == '12345' && refused;
+    },
+  ),
+  // #4534 — privacy records: the business's retention policies and data stores; a policy retired later stays on the store that names it.
+  WorkspaceFeature.privacyRecords: _action(
+    _owner,
+    'Ada retires the policy her member files follow: the store keeps naming it, and a new store cannot name a retired policy',
+    (w) async {
+      final repo = InMemoryPrivacyRecords.starter();
+      final members = (await repo.policies(demoFirstSpaceId)).firstWhere((p) => p.periodMonths == null);
+      await repo.setPolicyRetired(demoFirstSpaceId, members.id, retired: true, requestId: 'req-1');
+      final files = (await repo.stores(demoFirstSpaceId)).firstWhere((s) => s.policyId == members.id);
+      var refused = false;
+      try {
+        await repo.saveStore(demoFirstSpaceId, name: 'Mailing list', purpose: 'News', policyId: members.id, requestId: 'req-2');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'policy';
+      }
+      return files.policyId == members.id && refused;
+    },
+  ),
+  // #4533 — VAT filing profiles: who files the returns of a country, dated; a newer row applies from its own day, the earlier one stays
+  // for the quarter before, and a fiscal code that is no code is refused.
+  WorkspaceFeature.vatFilingProfiles: _action(
+    _owner,
+    'Ada keeps who files the Italian returns from January, then a new declarant from April: each quarter files with its own, and a fiscal code that is no code is refused',
+    (w) async {
+      final repo = InMemoryVatFilingProfiles();
+      VatFilerProfile from(DateTime day, String code) =>
+          VatFilerProfile(validFrom: day, taxOffice: 'Milano 1', facts: {VatFilingFactKeys.declarantFiscalCode: code, VatFilingFactKeys.declarantRole: '1'});
+      await repo.save(demoFirstSpaceId, countryCode: 'IT', facts: from(DateTime(2026), 'RSSMRA80A01H501U'), requestId: 'req-1');
+      await repo.save(demoFirstSpaceId, countryCode: 'IT', facts: from(DateTime(2026, 4), 'VRDLGI70B02F205Z'), requestId: 'req-2');
+      final rows = await repo.profiles(demoFirstSpaceId);
+      final first = vatFilingProfileAt(rows, 'IT', DateTime(2026, 3, 31))?.facts.text(VatFilingFactKeys.declarantFiscalCode);
+      final second = vatFilingProfileAt(rows, 'IT', DateTime(2026, 6, 30))?.facts.text(VatFilingFactKeys.declarantFiscalCode);
+      var refused = false;
+      try {
+        await repo.save(demoFirstSpaceId, countryCode: 'IT', facts: from(DateTime(2026, 7), 'ABC'), requestId: 'req-3');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'facts_malformed';
+      }
+      return first == 'RSSMRA80A01H501U' && second == 'VRDLGI70B02F205Z' && refused;
     },
   ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.

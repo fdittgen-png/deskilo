@@ -192,3 +192,5 @@ serviceCategories | everywhere | y y y y y y y y y y
 tillCategories | everywhere | y y y y y y y y y y
 stockCountReasons | everywhere | y y y y y y y y y y
 accountingExportProfiles | everywhere | y y y y y y y y y y
+privacyRecords | everywhere | y y y y y y y y y y
+vatFilingProfiles | everywhere | y y y y y y y y y y

@@ -8502,6 +8502,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dataReportTitle => 'Datenbericht des Spaces';
 
   @override
+  String get dataStoreAdd => 'Datenspeicher hinzufügen';
+
+  @override
+  String get dataStoreEditTitle => 'Datenspeicher bearbeiten';
+
+  @override
+  String get dataStoreNewTitle => 'Neuer Datenspeicher';
+
+  @override
+  String get dataStorePurpose => 'Zweck der Verarbeitung';
+
+  @override
+  String get dataStoresEmpty => 'Noch kein Datenspeicher.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Wo das Unternehmen personenbezogene Daten speichert, zu welchem Zweck, nach welcher Aufbewahrungsrichtlinie';
+
+  @override
+  String get dataStoresTitle => 'Datenspeicher';
+
+  @override
   String get dateFieldImpossible => 'Dieses Datum gibt es nicht.';
 
   @override
@@ -13378,6 +13400,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featurePriceNegotiationsTitle => 'Preisverhandlungen';
 
   @override
+  String get featurePrivacyRecordsDesc =>
+      'Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'Der Inhaber wählt ein Jahr, sieht die Feiertage, die zu Schließtagen würden, und bestätigt. Ein erneuter Lauf fügt nichts hinzu, und ein Monat mit bereits erstellter Rechnung wird übersprungen und benannt — erzeugte Feiertage ändern nie eine bereits gestellte Rechnung.';
 
@@ -13881,6 +13910,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureVatDeclarationsTitle => 'USt-Voranmeldungen';
+
+  @override
+  String get featureVatFilingProfilesDesc =>
+      'Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung.';
+
+  @override
+  String get featureVatFilingProfilesTitle =>
+      'Profile für die Umsatzsteuer-Voranmeldung';
 
   @override
   String get featureVatGroups => 'USt-Gruppen';
@@ -22011,6 +22048,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataCustomersDesc => 'Wem Sie Rechnungen stellen';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.';
 
@@ -22052,6 +22093,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Wo Ihre Waren lagern';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'Die Fristen, für die das Unternehmen personenbezogene Daten aufbewahrt, jede mit ihrer Grundlage. Ein Datenschutzhinweis, ein Datenspeicher und eine Aufbewahrungssperre nennen eine davon.';
 
   @override
   String get masterDataSearchHint =>
@@ -28292,6 +28337,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Aufbewahrung: $name. $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Aufbewahrung: $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'Ihre Rechte: $contact';
   }
@@ -28340,6 +28399,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Optional. Ein: Die Adresse dieses Geräts und jede Benachrichtigung gehen an den Push-Dienst; aus: Die App funktioniert weiter und an dieses Gerät wird nichts gesendet.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Geben Sie einen Namen mit 1 bis 120 Zeichen an, den kein anderer aktiver Eintrag dieser Art verwendet.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200 oder leer.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Wählen Sie eine aktive Aufbewahrungsrichtlinie des Unternehmens.';
+
+  @override
+  String get privacyRecordSaveFailed =>
+      'Der Eintrag wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Schreiben Sie 1 bis 500 Zeichen.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Zurückgezogene Einträge';
+
+  @override
   String get privacyRequestsAnswered => 'Beantwortet';
 
   @override
@@ -28356,6 +28437,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'Wartet auf Antwort';
+
+  @override
+  String get privacyRetentionPolicyField => 'Aufbewahrungsrichtlinie';
+
+  @override
+  String get privacyRetentionPolicyNone => 'Keine erfasst';
 
   @override
   String get privacySelfServiceOff =>
@@ -30851,6 +30938,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Installation ist ein persönliches Zuhause und beherbergt keinen Arbeitsbereich. Legen Sie den Arbeitsbereich auf einer Installation an, die Arbeitsbereiche beherbergt.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'Nichts wurde gespeichert: Die Aufbewahrungsrichtlinie oder der Datenspeicher ist kein aktiver Eintrag dieses Unternehmens, oder einer seiner Werte wurde abgelehnt.';
+
+  @override
+  String get refusalRetentionHold =>
+      'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
+
+  @override
   String get refusalServiceCategory =>
       'Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
@@ -30977,6 +31072,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalVatRateVersioned =>
       'Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.';
+
+  @override
+  String get refusalVatReturn =>
+      'Diese Umsatzsteuererklärung kann so nicht geändert werden: Ihr Zeitraum ist abgegeben oder überschneidet sich mit einer abgegebenen Erklärung, der Zeitraum ist ungültig, oder das Unternehmen ist nicht umsatzsteuerpflichtig. Erstellen Sie sie erneut, oder melden Sie die Änderung im nächsten Zeitraum.';
 
   @override
   String get regionalClock => 'Uhr';
@@ -32797,6 +32896,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'Die Aufbewahrungsfrist ist abgelaufen: der Space kann die Löschung prüfen';
+
+  @override
+  String get retentionPoliciesEmpty => 'Noch keine Aufbewahrungsrichtlinie.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'Wie lange das Unternehmen aufbewahrt, was jede Richtlinie umfasst, und auf welcher Grundlage';
+
+  @override
+  String get retentionPoliciesTitle => 'Aufbewahrungsrichtlinien';
+
+  @override
+  String get retentionPolicyAdd => 'Richtlinie hinzufügen';
+
+  @override
+  String get retentionPolicyBasis => 'Rechtsgrundlage oder Grund';
+
+  @override
+  String get retentionPolicyEditTitle => 'Aufbewahrungsrichtlinie bearbeiten';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months Monate',
+      one: '$months Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'Neue Aufbewahrungsrichtlinie';
+
+  @override
+  String get retentionPolicyNoPeriod =>
+      'So lange, wie die Grundlage es verlangt';
+
+  @override
+  String get retentionPolicyPeriod => 'Frist in Monaten';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Leer lassen, wenn die Grundlage die Frist bestimmt';
 
   @override
   String retentionResetRefused(String why) {
@@ -46021,6 +46164,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatExigibilityTitle => 'Entstehung der Umsatzsteuer';
+
+  @override
+  String get vatFilingFactsNotRecorded =>
+      'Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.';
+
+  @override
+  String get vatFilingProfileAdd => 'Erklärungsangaben hinzufügen';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Diese Angaben passen nicht zum Land: Ein italienischer Steuercode hat 16 Buchstaben und Ziffern oder 11 Ziffern.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Geben Sie das Land und den Tag an, ab dem die Angaben gelten; ein Finanzamt hat höchstens 120 Zeichen.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Neue Erklärungsangaben';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Kein Finanzamt angegeben';
+
+  @override
+  String get vatFilingProfilePeriodBusiness =>
+      'Wie für das Unternehmen eingestellt';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Die Erklärungsangaben konnten nicht gespeichert werden.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · ab $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Für dieses Land gibt es ab diesem Tag bereits Angaben.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Finanzamt';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Finanzamtsnummer';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Noch keine Erklärungsangaben gespeichert. Die Umsatzsteuerdatei fragt die Angaben des Landes ab und behält Ihre ersten Antworten hier.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Wer die Umsatzsteuererklärungen in jedem Land abgibt, ab dem Tag, an dem die Angaben gelten. Eine Erklärung behält die Angaben, mit denen sie erstellt wurde.';
 
   @override
   String get vatGroupDeposit => 'Pfand (außerhalb der USt)';
