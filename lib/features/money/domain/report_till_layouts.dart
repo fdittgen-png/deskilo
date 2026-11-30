@@ -2,7 +2,7 @@
 //
 // #4481 -- the DEFAULT positioned layouts of the till's receipt and its day report, on a roll of 80 or 58 mm: one page
 // as long as what it carries, the business and the title centred, the lines with their amounts on the right, the tax
-// and the total, the tenders and the change, the copy's mark above it all and the thanks below. The words arrive in the
+// and the total (#4436: a traced line names the track IDs it took), the tenders and the change, the copy's mark above it all and the thanks below. The words arrive in the
 // data (tillReportData), as they do on the receipt printer, so the layout carries none of its own. Pure Dart: the CLI
 // prints them too.
 library;
@@ -34,7 +34,7 @@ String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
       <col w="68%"/>
       <col w="32%" align="right"/>
       {% for line in lines %}
-      <row><cell>{{ line.label }}{% if line.detail != "" %} · {{ line.detail }}{% endif %}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{{ line.label }}{% if line.detail != "" %} · {{ line.detail }}{% endif %}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>
     <rule/>

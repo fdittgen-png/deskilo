@@ -28,6 +28,7 @@ ReceiptPrint tillReceiptOf({required AppLocalizations l10n, required AppFormat f
           label: l.name,
           amount: i < draft.lines.length ? money.formatMinor(draft.lines[i].grossMinor) : '',
           detail: l.quantity == '1' ? '' : '${l.quantity.replaceAll('.', separator)} ${l.unit}'.trim(),
+          tracks: lineTracksOfSale(sold.tracksOf(i + 1)),
         ),
     ],
     taxLabel: l10n.tillReceiptTax,

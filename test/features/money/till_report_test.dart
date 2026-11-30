@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_document_model/deskilo_document_model.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -52,6 +53,38 @@ ReceiptPrint _receipt({bool copy = false}) => ReceiptPrint(
   changeLabel: 'Change',
   change: '5,40 €',
   copyMark: copy ? 'COPY 1' : '',
+  footer: 'Thank you',
+);
+
+/// #4436 -- a sale of traced goods: the honey took two lots, the knife one piece, the milk nothing traced.
+const _traced = ReceiptPrint(
+  business: 'Épicerie du Marché',
+  title: 'Receipt R-00002',
+  issuedAt: '2026-11-22 10:05',
+  lines: [
+    ReceiptPrintLine(
+      label: 'Honey',
+      amount: '18,00 €',
+      detail: '3 jar',
+      tracks: [
+        LineTrack(kind: LineTrackKind.lot, code: 'LOT-7', quantity: '2'),
+        LineTrack(kind: LineTrackKind.lot, code: 'LOT-9', quantity: '1'),
+      ],
+    ),
+    ReceiptPrintLine(
+      label: 'Knife',
+      amount: '24,00 €',
+      tracks: [LineTrack(kind: LineTrackKind.piece, code: 'TAG-0042')],
+    ),
+    ReceiptPrintLine(label: 'Oat milk', amount: '2,10 €'),
+  ],
+  taxLabel: 'of which tax',
+  tax: '7,35 €',
+  totalLabel: 'Total',
+  total: '44,10 €',
+  tenders: [ReceiptPrintTender(label: 'Cash', amount: '50,00 €')],
+  changeLabel: 'Change',
+  change: '5,90 €',
   footer: 'Thank you',
 );
 
@@ -271,6 +304,23 @@ void main() {
         }
       },
     );
+  }
+
+  test('#4436: a traced line names the track IDs it took; an untraced line carries none', () {
+    final lines = tillReportData(_traced)['lines']! as List;
+    expect((lines[0] as Map)['track_ids'], 'LOT-7 ×2, LOT-9 ×1');
+    expect((lines[1] as Map)['track_ids'], 'TAG-0042');
+    expect((lines[2] as Map).containsKey('track_ids'), isFalse, reason: 'an untraced line is as it was');
+    _golden('till_receipt_tracks_data.json', const JsonEncoder.withIndent('  ').convert(tillReportData(_traced)));
+    expect(defaultTillLayoutXml('till_receipt'), contains('{{ line.track_ids }}'), reason: 'an editable placeholder of the layout');
+  });
+
+  for (final paper in const [Paper.roll80, Paper.roll58]) {
+    test('#4436: on ${paper.wire.toLowerCase()} a traced receipt is one page, byte-identical in ink to its golden', () async {
+      final bytes = await _pdf('till_receipt', _traced, paper);
+      expect(_sheets(bytes), hasLength(1));
+      _golden('till_receipt_tracks_ink_${paper.wire.toLowerCase()}.txt', _ink(bytes, paper));
+    });
   }
 
   test(
