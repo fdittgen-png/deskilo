@@ -6,7 +6,6 @@
 // the invoice a credit note credits.
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
-import 'package:deskilo/features/money/domain/invoice_credit_note.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/workspace/domain/workspace_excel_invoices.dart';

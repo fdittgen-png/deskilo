@@ -465,7 +465,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     voidedByName: row['voided_by_name'] as String? ?? '',
     replacesInvoiceId: row['replaces_invoice_id'] as String?,
     replacesNumber: row['replaces_number'] as String? ?? '',
-    source: _sourceOf(row),
+    source: row['source'] as String? ?? 'monthly',
     creditOfInvoiceId: row['credit_of_invoice_id'] as String?,
     detailed: row['details'] != null,
     detailLedger: _detailLedgerOf(row),
@@ -511,12 +511,7 @@ List<InvoiceVatTotal> vatBreakdownOf(
           (amountCents: l.amountCents, vatPercent: l.vatPercent),
       ], zeroCategory: zeroCategory, reference: reference);
 
-/// #4558 -- the invoice's source; a row from before the column is a month's.
-String _sourceOf(Map<String, dynamic> row) =>
-    row['source'] as String? ?? 'monthly';
-
-/// The annex's ledger rows (0064), none on a compact invoice.
-List<InvoiceDetailEntry> _detailLedgerOf(Map<String, dynamic> row) => [
+List<InvoiceDetailEntry> _detailLedgerOf(Map<String, Object?> row) => [
   for (final entry
       in ((row['details'] as Map?)?['ledger'] as List? ?? const []))
     invoiceDetailFromSnapshot(entry as Map),

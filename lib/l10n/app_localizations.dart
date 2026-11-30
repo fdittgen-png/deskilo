@@ -28219,7 +28219,7 @@ abstract class AppLocalizations {
   /// **'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.'**
   String get invoiceCreditNoteIntro;
 
-  /// #4558 the credit note of an issued invoice
+  /// #4558 the credit note issued; number is its reference
   ///
   /// In en, this message translates to:
   /// **'Credit note {number} issued.'**
@@ -28279,7 +28279,7 @@ abstract class AppLocalizations {
   /// **'Issue the credit note'**
   String get invoiceCreditNoteSubmit;
 
-  /// #4558 the credit note of an issued invoice
+  /// #4558 the credit note of an issued invoice; number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'Credit note for {number}'**

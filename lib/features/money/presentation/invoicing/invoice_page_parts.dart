@@ -15,11 +15,10 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/status_chip.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../application/receivables.dart';
-import '../../domain/invoice_credit_note.dart';
 import '../../domain/invoice_line_text.dart';
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';

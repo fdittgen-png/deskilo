@@ -13,7 +13,7 @@
   },
   "invoiceCreditNoteTitle": "Gutschrift zu {number}",
   "@invoiceCreditNoteTitle": {
-    "description": "#4558 the credit note of an issued invoice",
+    "description": "#4558 the credit note of an issued invoice; number is the invoice reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -63,7 +63,7 @@
   },
   "invoiceCreditNoteIssued": "Gutschrift {number} ausgestellt.",
   "@invoiceCreditNoteIssued": {
-    "description": "#4558 the credit note of an issued invoice",
+    "description": "#4558 the credit note issued; number is its reference",
     "placeholders": {
       "number": {
         "type": "String"

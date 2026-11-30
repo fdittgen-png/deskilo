@@ -4,8 +4,10 @@
 // take. The server decides (`issue_invoice_credit_note_v1`, 1043): this only
 // offers what it would accept, from the invoice's lines less what the live
 // credit notes of it already took. Quantities only; no amount is computed.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import 'commercial_line_snapshot.dart';
+import 'invoice.dart';
 
 /// One line of the invoice that can still be credited.
 final class CreditableLine {

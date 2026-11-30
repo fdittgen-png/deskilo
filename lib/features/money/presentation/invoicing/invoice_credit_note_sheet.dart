@@ -21,7 +21,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_credit_note.dart';
-import '../../domain/invoice_credit_note.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart';
