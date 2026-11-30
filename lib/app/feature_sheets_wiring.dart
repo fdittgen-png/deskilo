@@ -26,9 +26,10 @@ import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
-import '../features/stock/domain/stock_config.dart' show StockItemConfig, StockUnitDraft, stockAddressJoint;
+import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
@@ -82,7 +83,7 @@ final List<Override> featureSheetsFromApp = [
     final general = await ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future);
     // #4479 -- the units its group sells and buys it in count as the item's, as they do on the server (`unit_factor`, 0992)
     final group = await _groupUnits(ref, key.workspaceId, key.itemId);
-    final codes = convertibleUnitCodes(inventoryUnit: config.inventoryUnit, itemUnits: group.unitsWith(config.units), units: units, general: general);
+    final codes = convertibleUnitCodes(inventoryUnit: config.inventoryUnit, itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]), units: units, general: general);
     final offered = [
       for (final u in units)
         if (codes.contains(u.code)) LineUnit(code: u.code, label: u.label, unEceCode: u.unEceCode),
@@ -93,12 +94,28 @@ final List<Override> featureSheetsFromApp = [
               .where((m) => m.active && m.supplierId == key.supplierId && m.itemId == key.itemId && (m.purchaseUnit ?? '').isNotEmpty)
               .map((m) => m.purchaseUnit!)
               .firstOrNull;
-    final own = group.purchaseStart(config.units);
+    final own = group.purchaseStart(config.ownPurchase);
     final start = [supplied, own, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
-    final sold = group.saleStart(config.units);
+    final sold = group.saleStart(config.ownSale);
     final sale = [sold, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
     return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit);
   }),
+  // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
+  serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),
+  serviceSaleUnitSaverProvider.overrideWith(
+    (ref) => ({required workspaceId, required serviceId, required unit}) async {
+      final commands = ref.read(stockConfigCommandsProvider);
+      final config = await commands.item(workspaceId, serviceId);
+      if (config == null) return;
+      await commands.saveItemUnits(
+        workspaceId,
+        itemId: serviceId,
+        expectedRevision: config.revision,
+        requestId: newRequestId(),
+        change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
+      );
+    },
+  ),
   // #4544 — the active variants of a stocked item, for the goods line that sells it (money never imports the stock).
   itemVariantsProvider.overrideWith((ref, key) async => [
     for (final v in await ref.watch(stockConfigCommandsProvider).variants(key.workspaceId, key.itemId))
@@ -149,7 +166,7 @@ final List<Override> featureSheetsFromApp = [
           itemPriceCents: item.priceCents,
           unit: key.unit,
           inventoryUnit: config.inventoryUnit,
-          itemUnits: group.unitsWith(config.units),
+          itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]),
           general: general,
         );
   }),

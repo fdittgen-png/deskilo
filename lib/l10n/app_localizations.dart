@@ -53716,6 +53716,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} service is public} other{{count} services are public}}. The public page shows {limit, plural, one{the first {limit}} other{the first {limit}}}, in the order of this list.'**
   String servicesPublicPageNotice(int count, int limit);
 
+  /// #4546 the unit a service is sold in, in its editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sale unit'**
+  String get servicesSaleUnit;
+
   /// #3552 the service editor: saving a service failed.
   ///
   /// In en, this message translates to:
@@ -60783,6 +60789,12 @@ abstract class AppLocalizations {
   /// **'Inventory unit'**
   String get stockEditInventoryUnitChoice;
 
+  /// The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed: the stock has already moved in this unit.'**
+  String get stockEditInventoryUnitFixed;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -60807,11 +60819,23 @@ abstract class AppLocalizations {
   /// **'Can be bought'**
   String get stockEditPurchasable;
 
+  /// The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase unit'**
+  String get stockEditPurchaseUnit;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Remove'**
   String get stockEditRemove;
+
+  /// The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in
+  ///
+  /// In en, this message translates to:
+  /// **'Sale unit'**
+  String get stockEditSaleUnit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -60867,11 +60891,23 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
+  /// #4546 the empty unit picker of an item of a group: the group's unit
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {unit}'**
+  String stockEditUnitGroup(String unit);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
+
+  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
+  ///
+  /// In en, this message translates to:
+  /// **'None: the unit of the stock'**
+  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -60896,6 +60932,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
+
+  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
+  ///
+  /// In en, this message translates to:
+  /// **'Use the group\'s'**
+  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///

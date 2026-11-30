@@ -646,6 +646,7 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 **Bon à savoir**
 
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
 <!-- anchor: user.money.accounting.export.profiles -->
@@ -916,6 +917,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 **Bon à savoir**
 
 - **Modifier le nom, le prix et la TVA** demande le droit de gérer les services ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
+- **Unité de vente** et **Unité d'achat**, dans l'éditeur de l'article, sont les unités dans lesquelles une ligne démarre. Laissées vides, elles suivent le groupe de l'article en direct : le champ indique *Groupe : <unité>*. Celle que vous choisissez est celle de l'article, et **Reprendre celle du groupe** la rend. L'unité de stock est figée dès que le stock a bougé dans cette unité.
 - Les badges en haut de la page disent ce que l’article attend encore.
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 

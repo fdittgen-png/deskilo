@@ -192,6 +192,16 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a service already kept offers its sale unit (#4546)', (tester) async {
+    final money = FakeMoneyRepository();
+    money.services
+      ..clear()
+      ..add(const ServiceItem(id: 'a', workspaceId: 'ws-1', name: 'Coffee', priceCents: 150, active: true));
+    await _pump(tester, money: money);
+    await _tap(tester, find.text('Coffee'));
+    expect(_key('services-sale-unit'), findsOneWidget);
+  });
+
   test('the duration bounds are the domain\'s: 5 and 1440 minutes are '
       'accepted, 4 and 1441 are a duration problem', () {
     Set<ServiceProblem> of(int minutes) => serviceProblems(
