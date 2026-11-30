@@ -23,5 +23,6 @@ String claimRefusalText(AppLocalizations l10n, ClaimRefusal r) => switch (r) {
   ClaimRefusal.requestChanged => l10n.claimRefusedRequestChanged,
   ClaimRefusal.standaloneInMonthly => l10n.claimRefusedStandaloneInMonthly,
   ClaimRefusal.monthlyInStandalone => l10n.claimRefusedMonthlyInStandalone,
+  ClaimRefusal.input => l10n.claimRefusedInput,
   ClaimRefusal.other => l10n.claimRefusedOther,
 };

@@ -147,6 +147,7 @@ Future<void> main() async {
         financeHostsFromMe, // #2557
         financeHomeFromMe, // #3556
         financeWorkspaceEntryFromApp, // #3556 1b
+        financeBilledEntryFromApp, // #4165
         businessWorkspacesFromApp, // #4167
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, // #4367

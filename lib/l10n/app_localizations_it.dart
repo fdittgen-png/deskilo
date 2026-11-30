@@ -5219,6 +5219,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo codice non può essere usato. Può essere errato, scaduto, ritirato o già preso da un altro account. Ne chieda uno nuovo all\'azienda.';
 
   @override
+  String get billingAccessDeclare => 'Dichiari come pagato';
+
+  @override
   String get billingAccessEnter => 'Usare un codice di fatturazione';
 
   @override
@@ -5279,7 +5282,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Pagare queste fatture da qui arriverà con un aggiornamento successivo.';
+      'Pagare queste fatture online da qui arriverà con un aggiornamento successivo. Se ha già pagato, lo dichiari: l\'attività lo conferma.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7093,6 +7096,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get claimRefusedEmpty =>
       'Scelga le fatture che questo pagamento salda.';
+
+  @override
+  String get claimRefusedInput =>
+      'L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>

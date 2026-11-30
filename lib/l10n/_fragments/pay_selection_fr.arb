@@ -35,6 +35,7 @@
   "financesDeclareFailed": "La déclaration n’a pas pu être enregistrée. Réessayez.",
   "financesWithdrawFailed": "Le paiement n’a pas pu être retiré. Réessayez.",
   "claimRefusedOther": "L’entreprise a refusé ces factures pour ce paiement. Actualisez et réessayez.",
+  "claimRefusedInput": "L’entreprise n’a pas pu enregistrer ce paiement tel qu’il a été saisi. Vérifiez la date et le moyen de paiement, puis réessayez.",
   "payOnlineStartAgain": "Ce paiement ne peut plus être poursuivi. Relancez le paiement.",
   "payOnlineClaimsUnsupported": "Le service de paiement de cette entreprise doit être mis à jour avant de pouvoir payer en ligne des factures sélectionnées.",
   "payOnlineClaimNotTaken": "Le service de paiement n’a pas pris ces factures en compte : le paiement n’a pas été ouvert. Rien n’a été débité.",

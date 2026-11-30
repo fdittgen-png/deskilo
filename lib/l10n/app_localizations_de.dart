@@ -5229,6 +5229,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Code kann nicht verwendet werden. Er ist vielleicht falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen. Fragen Sie den Betrieb nach einem neuen.';
 
   @override
+  String get billingAccessDeclare => 'Als bezahlt melden';
+
+  @override
   String get billingAccessEnter => 'Rechnungscode verwenden';
 
   @override
@@ -5289,7 +5292,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Diese Rechnungen von hier aus zu bezahlen, folgt mit einem späteren Update.';
+      'Diese Rechnungen von hier aus online zu bezahlen, folgt mit einem späteren Update. Wenn Sie bereits bezahlt haben, melden Sie es: Der Betrieb bestätigt es.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {
@@ -7108,6 +7111,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get claimRefusedEmpty =>
       'Wählen Sie die Rechnungen, die diese Zahlung begleicht.';
+
+  @override
+  String get claimRefusedInput =>
+      'Der Betrieb konnte diese Zahlung so nicht annehmen. Prüfen Sie das Datum und die Zahlungsart und versuchen Sie es erneut.';
 
   @override
   String get claimRefusedMonthlyInStandalone =>

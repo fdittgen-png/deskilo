@@ -3569,7 +3569,8 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Pagar estas facturas desde aquí aún no se ofrece.
+- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Pagar estas facturas en línea desde aquí aún no se ofrece.
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 

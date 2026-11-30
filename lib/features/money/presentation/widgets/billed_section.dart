@@ -4,8 +4,9 @@
 // a CUSTOMER, read through a billing-access grant (`access: billing_grant`).
 // One card per business and financial subject: two debtors of one seller and
 // one currency stay two cards, each with its own open amount per currency.
-// None of it is counted with what the account owes as a member, and nothing
-// here pays: the payment commands accept the grant later (#4165).
+// None of it is counted with what the account owes as a member. #4165 (1042):
+// a card declares its open invoices paid for its subject, through the access;
+// paying online from here follows (#4557).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,12 +16,20 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../domain/finance_overview.dart';
+import '../../domain/finance_selection.dart';
+import '../../domain/payment_claims.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/finance_overview_provider.dart';
+import '../../providers/finance_selection_provider.dart';
+import '../claim_refusal_text.dart';
 import 'billing_access_accept_dialog.dart';
 import 'finance_document_views.dart'
     show financeDueText, financePaymentStateText;
+import 'finance_selection_confirm.dart';
 
 /// What closes the Outstanding tab: the documents read through a grant, when
 /// there are any, and the door to a code a business handed out.
@@ -98,11 +107,71 @@ class BilledSection extends StatelessWidget {
   }
 }
 
-class _BilledCard extends StatelessWidget {
+class _BilledCard extends ConsumerStatefulWidget {
   const _BilledCard({super.key, required this.group, required this.now});
 
   final BilledSubject group;
   final DateTime now;
+
+  @override
+  ConsumerState<_BilledCard> createState() => _BilledCardState();
+}
+
+class _BilledCardState extends ConsumerState<_BilledCard> {
+  bool _busy = false;
+
+  BilledSubject get group => widget.group;
+  DateTime get now => widget.now;
+
+  /// #4165 — the card's open invoices a declaration may name: of the
+  /// business's currency, in no payment, at most one payment's worth.
+  FinanceSelection get _declarable {
+    var s = FinanceSelection.none;
+    for (final i in group.invoices) {
+      if (s.count < maxClaimedInvoices && s.accepts(i)) s = s.toggled(i);
+    }
+    return s;
+  }
+
+  /// Declares [selection] paid for this card's subject, after its one
+  /// confirmation; a refusal is said in its own words.
+  Future<void> _declare(FinanceSelection selection) async {
+    if (_busy) return;
+    final l10n = context.l10n;
+    final commands = ref.read(financeSelectionCommandsProvider);
+    final confirmed = await confirmFinanceSelection(context, selection, declare: true);
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    ClaimRefusal? refused;
+    bool? done;
+    try {
+      await runGuarded(
+        context,
+        domain: 'money',
+        message: 'declare billed invoices failed',
+        errorText: l10n.financesDeclareFailed,
+        action: () async {
+          try {
+            done = await commands.declare(selection);
+          } on ClaimRefused catch (r, st) {
+            TraceLogger.instance.warn('money', 'billed claim refused: ${r.reason.code}', error: r, stackTrace: st);
+            refused = r.reason;
+          }
+        },
+      );
+      await refreshMyFinances(ref);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (!mounted) return;
+    if (refused case final r?) {
+      AppSnack.error(context, claimRefusalText(l10n, r));
+    } else if (done == false) {
+      AppSnack.error(context, l10n.financesDeclareFailed);
+    } else if (done == true) {
+      AppSnack.success(context, l10n.financesDeclaredSent(group.workspaceName));
+    }
+  }
 
   /// A short reference of the subject, so two accounts of one business differ.
   String get _ref {
@@ -115,6 +184,7 @@ class _BilledCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final money = personalFormatOf(context);
+    final declarable = _declarable;
     final dates = money.dates(DateShape.date);
     final open = group.openByCurrency;
     return Card(
@@ -159,6 +229,16 @@ class _BilledCard extends StatelessWidget {
                       .formatMinor(
                         i.state.owed ? i.remainingCents : i.totalCents,
                       ),
+                ),
+              ),
+            if (!declarable.isEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: ValueKey('billed-declare-${group.networkId}-${group.subjectId}'),
+                  icon: const Icon(Icons.task_alt_outlined),
+                  label: Text(l10n.billingAccessDeclare),
+                  onPressed: _busy ? null : () => _declare(declarable),
                 ),
               ),
           ],
