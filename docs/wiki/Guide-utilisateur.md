@@ -3217,6 +3217,28 @@ Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur u
 
 **Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Choisir une ligne parmi vos services](#choisir-une-ligne-parmi-vos-services)
 
+<!-- anchor: user.money.invoices.credit-note -->
+### Avoirs
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un avoir corrige une facture sans mois émise à bon droit : le client rend deux articles sur trois, ou une prestation s'est révélée plus petite. C'est un document numéroté à part entière qui cite la facture et les lignes et quantités qu'il crédite, aux prix et à la TVA facturés. Il vous faut le droit d'émettre des factures et la fonctionnalité **Avoirs sur factures** (#4558).
+
+**Étapes**
+
+1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
+2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
+3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+
+**Bon à savoir**
+
+- Un avoir ou marquer comme erronée. **Marquer comme erronée** dit que la facture n'aurait jamais dû être émise, et une facture de remplacement suit. Un avoir garde la facture telle quelle et en corrige une partie ou la totalité. Dès qu'une facture a un avoir, ce sont ses avoirs qui la corrigent : elle ne peut plus être marquée comme erronée, et **Annuler cette facture, émise par erreur** n'est plus proposé.
+- Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
+- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+
+**Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Des biens sur une facture](#des-biens-sur-une-facture)
+
 <!-- anchor: user.money.quotes -->
 ### Devis
 

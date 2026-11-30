@@ -306,6 +306,9 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     @Default('') String voidedByName,
     String? replacesInvoiceId,
     @Default('') String replacesNumber,
+    /// #4558 -- `standalone` for an invoice issued line by line, `monthly` for the month's; and on a credit note, the invoice it credits.
+    @Default('monthly') String source,
+    String? creditOfInvoiceId,
     // 0064 — the optional SNAPSHOTTED annex; compact invoices carry
     // neither.
     @Default(false) bool detailed,
@@ -462,12 +465,10 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     voidedByName: row['voided_by_name'] as String? ?? '',
     replacesInvoiceId: row['replaces_invoice_id'] as String?,
     replacesNumber: row['replaces_number'] as String? ?? '',
+    source: _sourceOf(row),
+    creditOfInvoiceId: row['credit_of_invoice_id'] as String?,
     detailed: row['details'] != null,
-    detailLedger: [
-      for (final entry
-          in ((row['details'] as Map?)?['ledger'] as List? ?? const []))
-        invoiceDetailFromSnapshot(entry as Map),
-    ],
+    detailLedger: _detailLedgerOf(row),
     vatTotals: [
       for (final total in (row['vat_totals'] as List? ?? const []))
         InvoiceVatTotal.fromJson(total as Map),
@@ -509,3 +510,14 @@ List<InvoiceVatTotal> vatBreakdownOf(
         for (final l in invoice.lines)
           (amountCents: l.amountCents, vatPercent: l.vatPercent),
       ], zeroCategory: zeroCategory, reference: reference);
+
+/// #4558 -- the invoice's source; a row from before the column is a month's.
+String _sourceOf(Map<String, dynamic> row) =>
+    row['source'] as String? ?? 'monthly';
+
+/// The annex's ledger rows (0064), none on a compact invoice.
+List<InvoiceDetailEntry> _detailLedgerOf(Map<String, dynamic> row) => [
+  for (final entry
+      in ((row['details'] as Map?)?['ledger'] as List? ?? const []))
+    invoiceDetailFromSnapshot(entry as Map),
+];

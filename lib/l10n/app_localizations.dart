@@ -28195,6 +28195,102 @@ abstract class AppLocalizations {
   /// **'New invoice'**
   String get invoiceCreate;
 
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Issue a credit note'**
+  String get invoiceCreditNoteAction;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit everything left'**
+  String get invoiceCreditNoteAll;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'At most {left} can still be credited.'**
+  String invoiceCreditNoteAtMost(String left);
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.'**
+  String get invoiceCreditNoteIntro;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} issued.'**
+  String invoiceCreditNoteIssued(String number);
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note is issued.'**
+  String get invoiceCreditNoteIssuedFound;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: up to {left}'**
+  String invoiceCreditNoteLineLabel(String line, String left);
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity on at least one line.'**
+  String get invoiceCreditNoteNothing;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity above zero, such as 2 or 1.5.'**
+  String get invoiceCreditNoteQuantityInvalid;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes are turned off for this business.'**
+  String get invoiceCreditNoteRefusedOff;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice can no longer be credited.'**
+  String get invoiceCreditNoteRefusedOther;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Part of a line was credited meanwhile. Close this and open it again to see what is left.'**
+  String get invoiceCreditNoteRefusedOver;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice was marked erroneous meanwhile, so it can no longer be credited.'**
+  String get invoiceCreditNoteRefusedVoided;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the credit note'**
+  String get invoiceCreditNoteSubmit;
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note for {number}'**
+  String invoiceCreditNoteTitle(String number);
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.'**
+  String get invoiceCreditNoteUnknown;
+
   /// Issue form switch (0064): snapshot the annex into the invoice
   ///
   /// In en, this message translates to:
@@ -30660,6 +30756,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark invoice {number} as erroneous? This cannot be undone.'**
   String invoiceVoidConfirm(String number);
+
+  /// #4558 the credit note of an issued invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.'**
+  String get invoiceVoidCredited;
 
   /// Snackbar after an invoice was tagged erroneous
   ///

@@ -182,6 +182,10 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw const PostgrestException(message: 'invoice is matched', code: DkCode.dki04);
     }
     if (_m.invoices[i].isVoided) throw StateError('invoice already voided');
+    // #4558 (1043) -- an invoice its credit notes correct is never also marked erroneous.
+    if (_m.invoices.any((c) => c.creditOfInvoiceId == invoiceId && !c.isVoided)) {
+      throw const PostgrestException(message: 'invoice is credited', code: DkCode.dki04, details: '{"reason": "credited"}');
+    }
     _m.invoices[i] = _m.invoices[i].copyWith(
       voidedAt: _m.clock(),
       voidedByName: 'Flo',

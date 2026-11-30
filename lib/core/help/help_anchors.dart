@@ -39,6 +39,9 @@ abstract final class HelpAnchor {
   static const moneyStandaloneInvoice = 'user.money.invoices.standalone';
   static const moneyStandalonePayment = 'user.money.finances.standalone';
 
+  /// #4558 — the credit note of an issued invoice without a month, and how it differs from marking it erroneous.
+  static const moneyInvoiceCreditNote = 'user.money.invoices.credit-note';
+
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
 

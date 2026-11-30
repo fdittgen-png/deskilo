@@ -10124,6 +10124,93 @@
     }
   },
   "invoiceCreate": "Nuova fattura",
+  "invoiceCreditNoteAction": "Emetta una nota di credito",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAll": "Accrediti tutto il residuo",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "Si può ancora accreditare al massimo {left}.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteIssued": "Nota di credito {number} emessa.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "La nota di credito è emessa.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line}: fino a {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteNothing": "Indichi una quantità su almeno una riga.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Indichi una quantità maggiore di zero, ad esempio 2 o 1,5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Le note di credito sono disattivate per questa attività.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "Questa fattura non si può più accreditare.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Parte di una riga è stata accreditata nel frattempo. Chiuda e riapra per vedere il residuo.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "Questa fattura è stata segnata come errata nel frattempo, quindi non si può più accreditare.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Emetta la nota di credito",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Nota di credito per {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteUnknown": "La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
   "invoiceDetailedToggle": "Includi l'allegato dettagliato (presenze, servizi, pagamenti)",
   "invoiceDownload": "Scarica PDF",
   "invoiceEInvoiceAction": "Fattura elettronica (XML)",
@@ -11339,6 +11426,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidCredited": "Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoided": "Fattura contrassegnata come errata.",
   "invoiceVoidedChip": "Errata",

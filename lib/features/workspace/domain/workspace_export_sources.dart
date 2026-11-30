@@ -342,6 +342,7 @@ const List<ExportSource> workspaceExportSources = [
       'vat_totals': 'vat_by_rate',
       'lines': 'line',
       'issuer_name': 'issued_by',
+      'credit_of_invoice_id': 'credits',
     },
     sheets: ['Invoices', 'Invoice lines'],
     columns: {
@@ -365,6 +366,8 @@ const List<ExportSource> workspaceExportSources = [
       'vat_totals',
       'lines',
       'issuer_name',
+      // #4558 — the invoice a credit note credits, by its number.
+      'credit_of_invoice_id',
     },
   ),
   ExportSource(

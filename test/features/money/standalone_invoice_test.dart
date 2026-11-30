@@ -35,6 +35,14 @@ class _Commands implements StandaloneInvoiceCommands {
       throw UnimplementedError();
 
   @override
+  Future<StandaloneIssued> issueCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required String requestId,
+    required List<({String lineId, String quantity})> lines,
+  }) => throw UnimplementedError();
+
+  @override
   Future<PreviewedDocument> preview({
     required String workspaceId,
     required String draftId,

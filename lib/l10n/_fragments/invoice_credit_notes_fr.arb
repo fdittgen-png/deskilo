@@ -6,5 +6,96 @@
   "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "invoiceCreditNoteAction": "Émettre un avoir",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Avoir sur {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line} : jusqu’à {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteAll": "Tout créditer",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Émettre l’avoir",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteNothing": "Indiquez une quantité sur au moins une ligne.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Indiquez une quantité supérieure à zéro, par exemple 2 ou 1,5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "Au plus {left} peut encore être crédité.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssued": "Avoir {number} émis.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "L’avoir est émis.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteUnknown": "La réponse n’est pas arrivée : on ne sait pas si l’avoir a été émis. Cherchez-le d’abord. Renvoyer les mêmes lignes ne crédite jamais deux fois.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Une partie d’une ligne a été créditée entre-temps. Fermez puis rouvrez pour voir ce qui reste.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "Cette facture a été marquée comme erronée entre-temps : elle ne peut plus être créditée.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Les avoirs sont désactivés pour cette entreprise.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "Cette facture ne peut plus être créditée.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceVoidCredited": "Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
   }
 }

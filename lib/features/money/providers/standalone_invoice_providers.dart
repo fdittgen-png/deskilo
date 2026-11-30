@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyCla
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/settings/setting_defaults.g.dart';
+import '../application/issue_credit_note.dart';
 import '../application/issue_standalone_invoice.dart';
 import '../data/supabase_invoice_goods_catalogue.dart';
 import '../data/supabase_invoice_service_catalogue.dart';
@@ -65,6 +66,14 @@ final invoiceServicesProvider = FutureProvider.autoDispose.family<List<InvoiceSe
 /// #4165 -- issuing once and looking for the answer by the attempt's request id.
 final standaloneIssuanceProvider = Provider<StandaloneIssuance>(
   (ref) => StandaloneIssuance(
+    ref.watch(standaloneInvoiceCommandsProvider),
+    ref.watch(invoiceQueriesProvider),
+  ),
+);
+
+/// #4558 -- a credit note of an issued invoice, sent once and looked for by the attempt's request id.
+final creditNoteIssuanceProvider = Provider<CreditNoteIssuance>(
+  (ref) => CreditNoteIssuance(
     ref.watch(standaloneInvoiceCommandsProvider),
     ref.watch(invoiceQueriesProvider),
   ),
