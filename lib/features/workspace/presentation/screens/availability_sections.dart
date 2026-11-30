@@ -39,7 +39,7 @@ class AvailabilityWeekdays extends StatelessWidget {
             Flexible(child: SectionHeader(l10n.availabilityOpenWeekdays)),
             HelpDot(
               l10n.availabilityTitle,
-              anchor: HelpAnchor.availabilityOpenWeekdays,
+              anchor: AvailabilityHelpAnchor.availabilityOpenWeekdays,
             ),
           ],
         ),
@@ -93,7 +93,7 @@ class AvailabilityGranularity extends StatelessWidget {
             Flexible(child: SectionHeader(l10n.availabilityGranularityTitle)),
             HelpDot(
               l10n.availabilityTitle,
-              anchor: HelpAnchor.availabilityGranularity,
+              anchor: AvailabilityHelpAnchor.availabilityGranularity,
             ),
           ],
         ),
@@ -174,7 +174,7 @@ class AvailabilityWorkHours extends StatelessWidget {
             Flexible(child: SectionHeader(l10n.availabilityWorkHoursTitle)),
             HelpDot(
               l10n.helpTopicWorkingHours,
-              anchor: HelpAnchor.availabilityWorkingHours,
+              anchor: AvailabilityHelpAnchor.availabilityWorkingHours,
             ),
           ],
         ),
@@ -269,7 +269,7 @@ class AvailabilityClosures extends StatelessWidget {
             Flexible(child: SectionHeader(l10n.availabilityClosureDays)),
             HelpDot(
               l10n.helpTopicWorkingHours,
-              anchor: HelpAnchor.availabilityClosureDays,
+              anchor: AvailabilityHelpAnchor.availabilityClosureDays,
             ),
           ],
         ),

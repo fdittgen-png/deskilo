@@ -674,9 +674,6 @@ const Map<String, Set<String>> _notExportedColumns = {
     'source',
     'service_date',
     'due_on',
-    // #4558 — the invoice a credit note credits: read by the invoice reader with the credit note's screens (A2); the
-    // credit note is exported as an invoice, its lines naming the lines they credit.
-    'credit_of_invoice_id',
   },
   'invoice_transmissions': {
     // #3335 — the dispatch bookkeeping of an e-invoice submission (its

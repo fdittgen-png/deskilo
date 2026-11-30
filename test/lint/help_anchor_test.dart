@@ -8,6 +8,8 @@ import 'dart:io';
 import 'package:deskilo/core/help/help_anchors.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// Guide family -> the five files that carry it. A family may be
 /// mid-translation: the files that exist must agree, and a help symbol
 /// may only point into a family that is complete.
@@ -120,7 +122,13 @@ void main() {
 
   test('every declared anchor is in HelpAnchor.all — the lint sees them all',
       () {
-    final source = File('lib/core/help/help_anchors.dart').readAsStringSync();
+    // #4558 — the anchors live in help_anchors.dart and the files beside it
+    // that it re-exports (help_anchors_<topic>.dart).
+    final source = [
+      for (final f in handWrittenDartFiles('lib/core/help'))
+        if (RegExp(r'help_anchors(_\w+)?\.dart$').hasMatch(f.path))
+          f.readAsStringSync(),
+    ].join('\n');
     // #1019 — `\s*` after the `=`: a long anchor wraps onto the next
     // line, and a wrapped declaration is still a declaration. Matching
     // only the one-line form silently under-counted, so a constant

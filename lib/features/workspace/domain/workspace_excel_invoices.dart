@@ -7,7 +7,7 @@ import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 /// paper, empty for an invoice issued before they were recorded (#3989).
 /// [major] writes an amount in the workspace currency's major units, [at] an
 /// instant at the workspace's wall clock and [day] a calendar day, as every
-/// sheet of the workbook does.
+/// sheet of the workbook does. A credit note names the invoice it credits.
 XlsxSheet workspaceInvoicesSheet({
   required List<Invoice> invoices,
   required Map<String, String> memberName,
@@ -16,6 +16,8 @@ XlsxSheet workspaceInvoicesSheet({
   required DateTime? Function(DateTime? instant) at,
   required XlsxDate? Function(DateTime? day) day,
 }) {
+  // #4558 -- a credit note names the invoice it credits by its number.
+  final numberOf = {for (final i in invoices) i.id: i.number};
   return XlsxSheet(
     name: 'Invoices',
     totals: 'total',
@@ -25,6 +27,7 @@ XlsxSheet workspaceInvoicesSheet({
         'voided_at', 'replaces', 'detailed', 'last_sent_at', 'kind', 'title',
         'net', 'vat', 'vat_by_rate', 'due_on', 'issued_by',
         'document_language', 'format_locale', 'paper',
+        'credits',
       ],
       for (final i in invoices)
         [
@@ -39,6 +42,7 @@ XlsxSheet workspaceInvoicesSheet({
           ].join('; '),
           day(i.dueOn), i.issuerName,
           i.documentLanguage, i.formatLocale, i.paper,
+          numberOf[i.creditOfInvoiceId],
         ],
     ],
   );

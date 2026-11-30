@@ -806,6 +806,28 @@ Una línea marcada **Vendido de las existencias** en una factura sin mes (o en u
 
 **Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Elegir una línea entre sus servicios](help:user.money.lines.service)
 
+<!-- anchor: user.money.invoices.credit-note -->
+### Facturas rectificativas
+
+**Público:** Administrador/a · Propietario
+
+Una factura rectificativa corrige una factura sin mes emitida con razón: el cliente devuelve dos de tres artículos, o un servicio resultó menor. Es un documento numerado propio que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Necesita el derecho a emitir facturas y la función **Facturas rectificativas**.
+
+**Pasos**
+
+1. Abra la factura y elija **Más** → **Correcciones** → **Emitir una factura rectificativa**.
+2. Indique, línea por línea, cuánto abonar. Cada línea dice cuánto queda por abonar; **Abonar todo lo que queda** las rellena todas.
+3. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
+
+**Conviene saber**
+
+- Una rectificativa o marcar como errónea. **Marcar como errónea** dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y **Anular esta factura, emitida por error** deja de ofrecerse.
+- Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
+- Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
+
+**Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Bienes en una factura](help:user.money.invoices.goods)
+
 <!-- anchor: user.money.quotes -->
 ### Presupuestos
 

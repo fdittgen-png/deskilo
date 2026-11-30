@@ -17738,6 +17738,70 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceCreate => 'Nuova fattura';
 
   @override
+  String get invoiceCreditNoteAction => 'Emetta una nota di credito';
+
+  @override
+  String get invoiceCreditNoteAll => 'Accrediti tutto il residuo';
+
+  @override
+  String invoiceCreditNoteAtMost(String left) {
+    return 'Si può ancora accreditare al massimo $left.';
+  }
+
+  @override
+  String get invoiceCreditNoteIntro =>
+      'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.';
+
+  @override
+  String invoiceCreditNoteIssued(String number) {
+    return 'Nota di credito $number emessa.';
+  }
+
+  @override
+  String get invoiceCreditNoteIssuedFound => 'La nota di credito è emessa.';
+
+  @override
+  String invoiceCreditNoteLineLabel(String line, String left) {
+    return '$line: fino a $left';
+  }
+
+  @override
+  String get invoiceCreditNoteNothing =>
+      'Indichi una quantità su almeno una riga.';
+
+  @override
+  String get invoiceCreditNoteQuantityInvalid =>
+      'Indichi una quantità maggiore di zero, ad esempio 2 o 1,5.';
+
+  @override
+  String get invoiceCreditNoteRefusedOff =>
+      'Le note di credito sono disattivate per questa attività.';
+
+  @override
+  String get invoiceCreditNoteRefusedOther =>
+      'Questa fattura non si può più accreditare.';
+
+  @override
+  String get invoiceCreditNoteRefusedOver =>
+      'Parte di una riga è stata accreditata nel frattempo. Chiuda e riapra per vedere il residuo.';
+
+  @override
+  String get invoiceCreditNoteRefusedVoided =>
+      'Questa fattura è stata segnata come errata nel frattempo, quindi non si può più accreditare.';
+
+  @override
+  String get invoiceCreditNoteSubmit => 'Emetta la nota di credito';
+
+  @override
+  String invoiceCreditNoteTitle(String number) {
+    return 'Nota di credito per $number';
+  }
+
+  @override
+  String get invoiceCreditNoteUnknown =>
+      'La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.';
+
+  @override
   String get invoiceDetailedToggle =>
       'Includi l\'allegato dettagliato (presenze, servizi, pagamenti)';
 
@@ -19363,6 +19427,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String invoiceVoidConfirm(String number) {
     return 'Segnare la fattura $number come errata? L\'operazione è irreversibile.';
   }
+
+  @override
+  String get invoiceVoidCredited =>
+      'Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.';
 
   @override
   String get invoiceVoided => 'Fattura contrassegnata come errata.';

@@ -17,6 +17,8 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_line_text.dart';
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
@@ -24,6 +26,7 @@ import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
 import 'invoicing_words.dart';
 
@@ -360,7 +363,15 @@ class InvoiceMoreMenu extends ConsumerWidget {
         match == null &&
         invoiceLifecycleOf(invoice, match) == InvoiceLifecycle.open;
     final partly = r?.stage == ReceivableStage.partlyPaid;
-    if (!(open || partly || awaitsReplacement)) return const [];
+    // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
+    // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
+    // and Cancel stays as before: the server refuses a credited invoice in words.
+    final all = ref.watch(invoicesProvider).value;
+    final credit = all != null &&
+        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
+        creditableLines(invoice, all).isNotEmpty;
+    final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
+    if (!(open || partly || awaitsReplacement || credit)) return const [];
     return [
       ('invoice-more-corrections', l.invoicePageMoreCorrections, null),
       if (awaitsReplacement)
@@ -369,7 +380,13 @@ class InvoiceMoreMenu extends ConsumerWidget {
           l.invoicePageMoreIssueReplacement,
           _run(context, ref, sheet.InvoiceAction.replace),
         ),
-      if (open) ...[
+      if (credit)
+        (
+          'invoice-more-credit-note',
+          l.invoiceCreditNoteAction,
+          () => InvoiceCreditNoteSheet(context, ref, invoice, all).show(),
+        ),
+      if (cancel) ...[
         (
           'invoice-more-replace',
           l.invoicePageMoreReplace,

@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4558 — the invoices' sources of the workspace workbook, kept apart from
+// `workspace_export_sources.dart` so neither file outgrows its length budget.
+// [workspaceExportSources] spreads them in place: the order is unchanged.
+import 'workspace_export_sources.dart';
+
+/// The invoices, their maturities and their last sending.
+const List<ExportSource> workspaceMoneyExportSources = [
+  ExportSource(
+    'invoices',
+    headers: {
+      'id': 'number',
+      'member_id': 'member',
+      'total_cents': 'total',
+      'replaces_number': 'replaces',
+      'details': 'detailed',
+      'vat_totals': 'vat_by_rate',
+      'lines': 'line',
+      'issuer_name': 'issued_by',
+      'credit_of_invoice_id': 'credits',
+    },
+    sheets: ['Invoices', 'Invoice lines'],
+    columns: {
+      'id',
+      'number',
+      // #3850 — the language and conventions frozen at issue.
+      'document_language',
+      'format_locale',
+      // #3852 — the paper set at issue.
+      'paper',
+      'member_id',
+      'period',
+      'issued_at',
+      'total_cents',
+      'currency',
+      'voided_at',
+      'replaces_number',
+      'details',
+      'kind',
+      'title',
+      'vat_totals',
+      'lines',
+      'issuer_name',
+      // #4558 — the invoice a credit note credits, by its number.
+      'credit_of_invoice_id',
+    },
+  ),
+  ExportSource(
+    'invoice_maturities',
+    headers: {'invoice_id': 'number'},
+    sheets: ['Invoices'],
+    columns: {'invoice_id', 'due_on'},
+  ),
+  ExportSource(
+    'invoice_transmissions',
+    headers: {'invoice_id': 'number', 'sent_at': 'last_sent_at'},
+    sheets: ['Invoices'],
+    columns: {'invoice_id', 'sent_at'},
+    partial: 'the last sending time of each invoice only',
+  ),
+];

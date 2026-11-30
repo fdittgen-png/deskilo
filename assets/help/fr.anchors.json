@@ -138,6 +138,7 @@
   "user.money.customers.access": "Accès par compte d'un client facturé",
   "user.money.invoices.standalone": "Une facture client sans mois",
   "user.money.invoices.goods": "Des biens sur une facture",
+  "user.money.invoices.credit-note": "Avoirs",
   "user.money.quotes": "Devis",
   "user.money.lines.service": "Choisir une ligne parmi vos services",
   "user.money.engagements": "Prestations suivies",
