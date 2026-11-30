@@ -6,7 +6,12 @@
 # rolled-back transaction: the migrations given (in order: every one not yet on dev), then pg_get_functiondef of each
 # function they name, smuggled out in the aborting RAISE. Nothing is applied.
 #
-#   tool/function_snapshot_predict.sh [--also name,name] supabase/migrations/NNNN_x.sql [more.sql ...]
+#   tool/function_snapshot_predict.sh [--also name,name] [supabase/migrations/NNNN_x.sql ...]
+#
+# Every repository migration above dev's schema version is applied first, in order, and named (a lane need not know
+# what dev lacks); the files given are added after them unless they are among them. Dev at a version whose file is not
+# in this branch is refused: the branch is behind dev (merge the int branch), and a prediction would mix in changes it
+# does not have. Without supabase/schema/functions/ the branch predates the snapshot: merge the int branch first.
 #
 # The names are every `create [or replace] function public.<name>` and `drop function [if exists] public.<name>` of the
 # files; --also adds a function the files change another way (an anchored patch through execute). A name with no
@@ -18,8 +23,34 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 project=${DESKILO_DEV_PROJECT:-zwzbynivewivvjmripeb}
 also=''
 if [[ "${1:-}" == --also ]]; then also=${2:?--also needs names}; shift 2; fi
-(($# > 0)) || { echo "usage: tool/function_snapshot_predict.sh [--also name,name] <migration.sql>..." >&2; exit 64; }
 for f in "$@"; do [[ -f "$f" ]] || { echo "function_snapshot_predict: no file $f" >&2; exit 66; }; done
+[[ -d "$here/supabase/schema/functions" && -f "$here/scripts/function_snapshot.py" ]] || {
+  echo "function_snapshot_predict: this branch has no supabase/schema/functions/ (it predates the snapshot): merge the int branch first" >&2
+  exit 69
+}
+
+# what dev lacks: every repository migration above its schema version, in order
+dev_version=$(supabase db query --linked --project-ref "$project" -o json "select version from public.deskilo_schema_version" 2>/dev/null \
+  | python3 -I -c 'import json,sys; d=json.load(sys.stdin); rows=d if isinstance(d,list) else d.get("rows",[]); print(rows[0]["version"] if rows else "")' 2>/dev/null || true)
+[[ "$dev_version" =~ ^[0-9]+$ ]] || { echo "function_snapshot_predict: could not read dev's schema version" >&2; exit 69; }
+if ! compgen -G "$here/supabase/migrations/$(printf '%04d' "$dev_version")_*.sql" >/dev/null; then
+  echo "function_snapshot_predict: dev is at $dev_version, and this branch has no migration $dev_version: it is behind dev; merge the int branch first" >&2
+  exit 65
+fi
+pending=()
+for f in "$here"/supabase/migrations/[0-9]*_*.sql; do
+  n=$(basename "$f"); n=${n%%_*}
+  ((10#$n > dev_version)) && pending+=("supabase/migrations/$(basename "$f")")
+done
+given=()
+for f in "$@"; do
+  rel=supabase/migrations/$(basename "$f")
+  [[ " ${pending[*]-} " == *" $rel "* ]] || given+=("$f")
+done
+set -- ${pending[@]+"${pending[@]}"} ${given[@]+"${given[@]}"}
+(($# > 0)) || { echo "function_snapshot_predict: dev is at $dev_version and nothing in this branch is above it; name a migration" >&2; exit 64; }
+echo "function_snapshot_predict: dev is at $dev_version; applying in order: $*"
+cd "$here"
 
 names=$( { grep -hoiE '(create[[:space:]]+(or[[:space:]]+replace[[:space:]]+)?function|drop[[:space:]]+function([[:space:]]+if[[:space:]]+exists)?)[[:space:]]+public\.[a-z_][a-z0-9_]*' "$@" \
   | sed -E 's/.*public\.//' | tr 'A-Z' 'a-z'; tr ',' '\n' <<<"$also"; } | grep -E '^[a-z_][a-z0-9_]*$' | sort -u | paste -sd, -)
