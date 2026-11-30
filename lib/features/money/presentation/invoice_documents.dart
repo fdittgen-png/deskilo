@@ -20,8 +20,6 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
 import '../../../core/i18n/money_format.dart';
-import '../../../core/jurisdiction/installed_invoice_rules.dart';
-import '../../../core/jurisdiction/installed_payment_slips.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/locale/report_language.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -42,6 +40,7 @@ import '../providers/money_providers.dart';
 import '../providers/usage_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
+import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_file_parts.dart';
 import 'invoice_status.dart';
 import 'period_label.dart';
@@ -404,34 +403,6 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
 /// the syntax the format mandates). A human opens it and sees the invoice;
 /// a platform opens it and finds `factur-x.xml`. This is what French and
 /// German small businesses actually hand to their platform.
-/// The structured e-invoice (CII) of [invoice], the XML a Factur-X PDF
-/// embeds: the same positions, due date and terms the PDF prints.
-String facturXmlOf(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice, {
-  required InvoiceParty seller,
-  required InvoiceParty buyer,
-  required String iban,
-  required TaxReferenceSet reference,
-}) {
-  final association = ref.read(sellerIsAssociationProvider);
-  final words = documentStringsOf(invoiceDocumentLocale(ref, invoice)); // #3850 the PDF's own
-  return buildInvoiceCii(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: invoice,
-    seller: seller,
-    buyer: buyer,
-    iban: iban,
-    lineText: (line) => invoiceLineTextFor(words, invoice, line,
-        liveAssociation: association),
-    // #941 — the same due date and terms the PDF prints.
-    dueDate: invoiceDueAt(ref, invoice),
-    // #1916 — an issued invoice states the terms frozen with it.
-    paymentTerms: invoice.legalClauses?.clauses.paymentTerms ??
-        memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
-        '',
-    reference: reference));
-}
-
 Future<({List<int> bytes, String fileName})> buildFacturXFile(
   BuildContext context,
   WidgetRef ref,
@@ -443,7 +414,7 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
   // Read once: the XML and the PDF both state this reference, whatever
   // happens to the context while the PDF is built.
   final reference = requireWorkspaceTaxReference(ref);
-  final xml = facturXmlOf(context, ref, invoice,
+  final xml = facturXmlOf(ref, invoice,
       seller: seller, buyer: buyer, iban: iban, reference: reference);
   // PDF/A-3 cannot exist without an embedded output intent.
   final icc = await rootBundle.load('assets/pdf/sRGB2014.icc');

@@ -824,6 +824,7 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 - Una rectificativa o marcar como errónea. **Marcar como errónea** dice que la factura nunca debió emitirse, y le sigue una factura de sustitución. Una rectificativa mantiene la factura tal como estaba y corrige una parte o el total. En cuanto una factura tiene una rectificativa, la corrigen sus rectificativas: ya no puede marcarse también como errónea, y **Anular esta factura, emitida por error** deja de ofrecerse.
 - Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
 - Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
 - Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
 
 **Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Bienes en una factura](help:user.money.invoices.goods)

@@ -31,6 +31,7 @@ import '../providers/money_providers.dart';
 import 'e_invoice_identity.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
+import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_actions.dart' show invoiceShareOptions, savePdfToDownloads;
 import 'report_layout_actions.dart';
 import 'widgets/report_image_picker.dart' show showReportImagePicker;
@@ -294,7 +295,6 @@ class InvoiceDocumentFlow {
     Uint8List? icc;
     if (!copy && workspace != null && context.mounted) {
       xml = facturXmlOf(
-        context,
         ref,
         invoice,
         seller: sellerOf(invoice, workspace),

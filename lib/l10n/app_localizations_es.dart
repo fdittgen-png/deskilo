@@ -17740,6 +17740,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'No se pudo leer la factura que rectifica esta factura rectificativa, así que no se generó su factura electrónica. Vuelva a abrir las facturas e inténtelo de nuevo.';
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.';
 

@@ -31,6 +31,7 @@ import 'vat_regime.dart';
 /// read. The order below follows the norm's own mapping table.
 String buildInvoiceCii(EInvoiceInput input) {
   _refuseQrIbanWithoutReference(input);
+  refuseCreditNoteWithoutPreceding(input);
   return _CiiWriter(input).write();
 }
 
@@ -328,12 +329,34 @@ class _CiiWriter {
       billingPeriod();
       paymentTerms();
       monetarySummation();
-      if (invoice.replacesNumber.isNotEmpty) {
-        builder.element('ram:InvoiceReferencedDocument', nest: () {
-          ram('IssuerAssignedID', invoice.replacesNumber);
-        });
-      }
+      precedingInvoice();
     });
+  }
+
+  /// BG-3 -- the invoice a credit note credits, with its date (#4558); a
+  /// replacement names the invoice it replaces.
+  void precedingInvoice() {
+    final preceding = input.preceding;
+    if (preceding != null) {
+      builder.element('ram:InvoiceReferencedDocument', nest: () {
+        ram('IssuerAssignedID', preceding.number);
+        builder.element('ram:FormattedIssueDateTime', nest: () {
+          builder
+            ..namespace(
+                'urn:un:unece:uncefact:data:standard:QualifiedDataType:100',
+                'qdt')
+            ..element('qdt:DateTimeString', nest: () {
+              builder
+                ..attribute('format', '102')
+                ..text(ymd(preceding.issuedAt));
+            });
+        });
+      });
+    } else if (invoice.replacesNumber.isNotEmpty) {
+      builder.element('ram:InvoiceReferencedDocument', nest: () {
+        ram('IssuerAssignedID', invoice.replacesNumber);
+      });
+    }
   }
 
   void paymentMeans() {

@@ -36,6 +36,7 @@ import '../domain/einvoice_validation.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/money_providers.dart';
 import 'e_invoice_identity.dart';
+import 'einvoice_submission_announce.dart';
 import 'invoice_actions.dart'
     show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
@@ -82,34 +83,7 @@ Future<void> sendEInvoice(
         final flow = InvoiceDocumentFlow(context, ref);
         file = await flow.facturXFile(invoice, seller: seller, buyer: buyer, iban: iban);
       } else {
-        // #2358 — the network's own syntax, from the inputs the
-        // download uses; #3850 — in the invoice's own language.
-        final words = documentStringsOf(invoiceDocumentLocale(ref, invoice));
-        final association = ref.read(sellerIsAssociationProvider);
-        // Every input is read BEFORE the first await.
-        final input = EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
-          invoice: invoice, seller: seller, buyer: buyer, iban: iban,
-          lineText: (line) => invoiceLineTextFor(words, invoice, line,
-              liveAssociation: association),
-          dueDate: invoiceDueAt(ref, invoice),
-          paymentTerms: invoice.legalClauses?.clauses.paymentTerms ??
-              memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
-              '',
-          reference: requireWorkspaceTaxReference(ref),
-        );
-        final xml = buildChannelEInvoiceXml(
-          format,
-          input,
-          correctedIssuedAt: await correctedIssuedAtForSend(
-            format,
-            invoice,
-            () => ref.read(invoicesProvider.future),
-          ),
-        );
-        file = (
-          bytes: utf8.encode(xml),
-          fileName: '${safeFileSlug('${format.name} ${invoice.number}')}.xml',
-        );
+        file = await _channelXmlFile(ref, format, invoice, seller: seller, buyer: buyer, iban: iban);
       }
       if (file.fileName.isEmpty) return;
       result = await ref
@@ -134,49 +108,57 @@ Future<void> sendEInvoice(
   if (!context.mounted) return;
   final submission = result;
   if (submission == null) return;
-  _announce(context, submission, environment, destination);
+  announceEInvoiceSubmission(context, submission, environment, destination);
 }
 
-/// What the owner is told about a submission (#3335: an unsettled one sends
-/// nothing again and points at the platform's record).
-void _announce(
-  BuildContext context,
-  EInvoiceSubmission submission,
-  String environment,
-  String destination,
-) {
-  final l10n = context.l10n;
-  // Another content than the one already submitted: nothing was sent again,
-  // and the first submission stands as it is.
-  if (submission.conflict) {
-    AppSnack.error(context, l10n.invoiceSendBindingChanged);
-    return;
-  }
-  if (submission.accepted) {
-    AppSnack.success(
-      context,
-      environment != 'prod'
-          ? (l10n.invoiceSendAcceptedTest(environment.toUpperCase()))
-          : destination == 'customer'
-          ? (l10n.invoiceSendCustomerAccepted)
-          : (l10n.invoiceSendAccepted),
-    );
-    return;
-  }
-  if (submission.status.isUnresolved) {
-    AppSnack.error(context, l10n.invoiceSendUnresolved);
-    return;
-  }
-  // The platform's own words beat a generic failure: they are what the
-  // owner has to act on.
-  AppSnack.error(
-    context,
-    submission.detail.isEmpty
-        ? (l10n.invoiceSendRejected)
-        : l10n.invoiceSendRejectedDetail(submission.detail),
+/// #2358 — the network's own syntax, from the inputs the download uses;
+/// #3850 — in the invoice's own language; #4558 — a credit note cites the
+/// invoice it credits. Every input is read BEFORE the first await; only a
+/// credit note (or a KSeF correction) waits for the archive.
+Future<({List<int> bytes, String fileName})> _channelXmlFile(
+  WidgetRef ref,
+  EInvoiceFormat format,
+  Invoice invoice, {
+  required InvoiceParty seller,
+  required InvoiceParty buyer,
+  required String iban,
+}) async {
+  final words = documentStringsOf(invoiceDocumentLocale(ref, invoice));
+  final association = ref.read(sellerIsAssociationProvider);
+  final archive = ref.read(invoicesProvider.future)..ignore();
+  final dueDate = invoiceDueAt(ref, invoice);
+  final terms = invoice.legalClauses?.clauses.paymentTerms ??
+      memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
+      '';
+  final reference = requireWorkspaceTaxReference(ref);
+  final input = EInvoiceInput(
+    paymentReferenceRules: installedPaymentReferenceRules,
+    nationalRules: installedNationalInvoiceRules,
+    invoice: invoice,
+    seller: seller,
+    buyer: buyer,
+    iban: iban,
+    lineText: (line) =>
+        invoiceLineTextFor(words, invoice, line, liveAssociation: association),
+    dueDate: dueDate,
+    paymentTerms: terms,
+    reference: reference,
+    preceding: await precedingInvoiceForSend(invoice, () => archive),
+  );
+  final xml = buildChannelEInvoiceXml(
+    format,
+    input,
+    correctedIssuedAt: await correctedIssuedAtForSend(
+      format,
+      invoice,
+      () => archive,
+    ),
+  );
+  return (
+    bytes: utf8.encode(xml),
+    fileName: '${safeFileSlug('${format.name} ${invoice.number}')}.xml',
   );
 }
-
 
 /// EN 16931 e-invoice (0066/0069): the sheet first — WHERE the file has to
 /// go in this country, and whether it would be ACCEPTED at all — then the
@@ -467,14 +449,19 @@ class _EInvoiceExportRun {
       message: 'e-invoice export failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
+        // read before the archive a credit note cites is awaited (#4558)
+        final reference = requireWorkspaceTaxReference(ref);
+        final archive = ref.read(invoicesProvider.future)..ignore();
+        final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
+          preceding: preceding,
           invoice: s.invoice,
           seller: s.seller,
           buyer: s.buyer,
           iban: s.iban,
           lineText: (line) => invoiceLineTextFor(words, s.invoice, line,
               liveAssociation: association),
-          reference: requireWorkspaceTaxReference(ref),
+          reference: reference,
         ));
         final bytes = Uint8List.fromList(utf8.encode(xml));
         final fileName = '${safeFileSlug(s.invoice.number)}.xml';

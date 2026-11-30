@@ -97,5 +97,9 @@
   "invoiceVoidCredited": "Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteCitedUnknown": "La facture que cet avoir crédite n'a pas pu être lue : sa facture électronique n'a pas été produite. Rouvrez les factures puis réessayez.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   }
 }

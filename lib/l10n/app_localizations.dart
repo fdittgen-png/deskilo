@@ -28213,6 +28213,12 @@ abstract class AppLocalizations {
   /// **'At most {left} can still be credited.'**
   String invoiceCreditNoteAtMost(String left);
 
+  /// #4558 a credit note e-invoice refused: the credited invoice it must cite could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.'**
+  String get invoiceCreditNoteCitedUnknown;
+
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
