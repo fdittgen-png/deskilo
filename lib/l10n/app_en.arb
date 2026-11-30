@@ -56535,7 +56535,7 @@
   },
   "tillLayoutCellSemantics": "{name}, column {col}, row {row}, {cols} by {rows}",
   "@tillLayoutCellSemantics": {
-    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics. The numbers are not counts: a column and a row are a place on the grid, and the last two are its size, read as a dimension; the sentence has no noun to agree with. [not a count: col, row, cols, rows]",
     "placeholders": {
       "name": {
         "type": "String"

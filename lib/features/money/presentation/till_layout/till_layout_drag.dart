@@ -9,9 +9,14 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_radius.dart';
+import '../../domain/till_layout_edits.dart';
 
 /// The touch target of the resize handle.
 const double tillResizeHandleSize = 48;
+
+/// The key of a step button under the grid: the visible twin of every drag here.
+ValueKey<String> tillStepKey(TillCellStep step) =>
+    ValueKey('till-layout-step-${step.name}');
 
 /// A drag of a cell: [onStart] when it begins, [onMove] with the whole offset since then, [onEnd] when released.
 class TillCellGestures extends StatefulWidget {
@@ -38,6 +43,7 @@ class _TillCellGesturesState extends State<TillCellGestures> {
   @override
   Widget build(BuildContext context) => GestureDetector(
     // touch, pen and mouse: a long press lifts the cell, so a phone's page still scrolls under a plain swipe
+    // parity: till-layout-step-
     onLongPressStart: (_) => widget.onStart(),
     onLongPressMoveUpdate: (d) => widget.onMove(d.offsetFromOrigin),
     onLongPressEnd: (_) => widget.onEnd(),

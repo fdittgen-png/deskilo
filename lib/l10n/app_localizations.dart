@@ -69828,7 +69828,7 @@ abstract class AppLocalizations {
   /// **'Long press and drag to move it, or use the buttons below the grid'**
   String get tillLayoutCellDragHint;
 
-  /// #4448 till layout canvas: tillLayoutCellSemantics
+  /// #4448 till layout canvas: tillLayoutCellSemantics. The numbers are not counts: a column and a row are a place on the grid, and the last two are its size, read as a dimension; the sentence has no noun to agree with. [not a count: col, row, cols, rows]
   ///
   /// In en, this message translates to:
   /// **'{name}, column {col}, row {row}, {cols} by {rows}'**

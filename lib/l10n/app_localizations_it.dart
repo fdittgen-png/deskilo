@@ -43778,7 +43778,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutCanvasHelp => 'La griglia del layout';
 
   @override
-  String get tillLayoutCatalogueHelp => 'Gli elementi che puoi aggiungere';
+  String get tillLayoutCatalogueHelp => 'Gli elementi che può aggiungere';
 
   @override
   String get tillLayoutCellDragHint =>

@@ -221,7 +221,7 @@ class TillCellToolbar extends StatelessWidget {
       children: [
         for (final (step, words, icon) in tillSteps(l10n))
           IconButton.outlined(
-            key: ValueKey('till-layout-step-${step.name}'),
+            key: tillStepKey(step),
             tooltip: words,
             icon: Icon(icon),
             onPressed: stepCell(grid, index, step) == null ? null : () => onStep(step),
