@@ -19907,6 +19907,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupsTitle => 'Gruppi di articoli';
 
   @override
+  String get itemKindProduct => 'Un prodotto: la sua giacenza è gestita';
+
+  @override
+  String get itemKindService => 'Un servizio: nessuna giacenza è gestita';
+
+  @override
   String journalBlocked(String roles) {
     return 'Associa prima questi ruoli nel piano dei conti: $roles';
   }

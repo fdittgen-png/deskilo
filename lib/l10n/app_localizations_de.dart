@@ -19943,6 +19943,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupsTitle => 'Artikelgruppen';
 
   @override
+  String get itemKindProduct => 'Ein Produkt: sein Bestand wird geführt';
+
+  @override
+  String get itemKindService => 'Eine Leistung: kein Bestand wird geführt';
+
+  @override
   String journalBlocked(String roles) {
     return 'Ordnen Sie zuerst diese Rollen im Kontenplan zu: $roles';
   }
