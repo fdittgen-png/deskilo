@@ -1,0 +1,61 @@
+{
+  "workspace": "Épicerie du Marché",
+  "receipt_title": "Day report Z-0007",
+  "issued": "Business day 2026-11-22",
+  "lines": [
+    {
+      "label": "Sessions",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    },
+    {
+      "label": "Front: expected 230,00 € · counted 229,50 € · difference -0,50 €",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    },
+    {
+      "label": "Differences -0,50 €",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    },
+    {
+      "label": "Receipts R-00001 to R-00042",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    },
+    {
+      "label": "Paid in 0,00 €",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    },
+    {
+      "label": "Paid out 12,00 €",
+      "amount": "",
+      "detail": "",
+      "negative": false
+    }
+  ],
+  "receipt_tax_label": "of which tax",
+  "receipt_tax": "31,40 €",
+  "receipt_total_label": "Total",
+  "total": "342,10 €",
+  "receipt_tenders": [
+    {
+      "label": "Cash",
+      "amount": "212,10 €"
+    },
+    {
+      "label": "Card",
+      "amount": "130,00 €"
+    }
+  ],
+  "receipt_change_label": "",
+  "receipt_change": "",
+  "receipt_copy": "",
+  "receipt_footer": ""
+}
