@@ -40266,6 +40266,10 @@
       }
     }
   },
+  "refusalMasterReference": "This country, currency or language is not one the app knows: pick it from the list.",
+  "@refusalMasterReference": {
+    "description": "#4539 DKX08: a country, a currency or a language that its reference does not hold, refused at any door."
+  },
   "refusalMemberReturnsAsNew": "A member who left comes back as a new member: set them active to welcome them back.",
   "@refusalMemberReturnsAsNew": {
     "description": "#4008 Refusal DKM01: a member who left cannot be paused or otherwise changed back; setting them active brings them back as a new member"

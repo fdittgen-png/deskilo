@@ -49072,6 +49072,12 @@ abstract class AppLocalizations {
   /// **'The main store holds {held} of the {asked} this sale asks for. Nothing was taken and the sale was not confirmed.'**
   String refusalMainStoreShort(String held, String asked);
 
+  /// #4539 DKX08: a country, a currency or a language that its reference does not hold, refused at any door.
+  ///
+  /// In en, this message translates to:
+  /// **'This country, currency or language is not one the app knows: pick it from the list.'**
+  String get refusalMasterReference;
+
   /// #4008 Refusal DKM01: a member who left cannot be paused or otherwise changed back; setting them active brings them back as a new member
   ///
   /// In en, this message translates to:

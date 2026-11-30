@@ -30956,6 +30956,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'Ce pays, cette devise ou cette langue n’est pas connu de l’application : choisissez-le dans la liste.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.';
 

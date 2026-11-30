@@ -30867,6 +30867,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'L’app non conosce questo Paese, questa valuta o questa lingua: lo scelga dall’elenco.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.';
 

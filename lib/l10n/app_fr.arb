@@ -17746,6 +17746,7 @@
       }
     }
   },
+  "refusalMasterReference": "Ce pays, cette devise ou cette langue n’est pas connu de l’application : choisissez-le dans la liste.",
   "refusalMemberReturnsAsNew": "Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.",
   "refusalMoneyLocaleLocked": "La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré.",
   "@refusalMoneyLocaleLocked": {
