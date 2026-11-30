@@ -7167,6 +7167,29 @@ You keep your VAT records in another accounting system, and you need to show how
 
 **See also:** [Accounting exports](#accounting-exports) · [Where the records are kept](#where-the-records-are-kept)
 
+<!-- anchor: user.invoicing.accounting-maps -->
+### Mapping your records to the accounting system
+
+**Audience:** Owner · Billing administrator
+
+You deliver documents to Pennylane or Business Central, and the other system needs to know which of its accounts, tax codes and customers stands for each of your records.
+
+**Steps**
+
+1. Open [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), tap **Accounting systems**, then the mappings of the connection.
+2. Tap **Add a mapping** and choose **What is mapped**: an account, a tax code, a customer or an item.
+3. Pick the record from your own books: the **Role in the books** of your chart of accounts, the **VAT rate**, or the **Member, site or supplier**.
+4. Give the **Code in the system** (or its identifier) the other system uses, then save.
+
+**Good to know**
+
+- You never type a key. The app derives it from the record you picked, so a renamed record keeps its mapping.
+- A VAT rate keeps its mapping when its percentage changes; a document is delivered with the code of the rate in force on its date.
+- A role is offered only if your chart of accounts has an account behind it.
+- A mapping whose record was switched off, deleted or never matched is listed with **Retired — map it again**, **No longer there — map it again** or **Not linked to a record — pick one**. It is still read when documents are delivered; open it and pick a record to map it again.
+
+**See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
+
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept
 

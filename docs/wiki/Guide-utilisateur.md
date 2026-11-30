@@ -7167,6 +7167,29 @@ Vous tenez vos registres de TVA dans un autre système comptable, et vous devez 
 
 **Voir aussi:** [Exports comptables](#exports-comptables) · [Où les registres sont conservés](#où-les-registres-sont-conservés)
 
+<!-- anchor: user.invoicing.accounting-maps -->
+### Relier vos éléments au système comptable
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous remettez des documents à Pennylane ou à Business Central, et l'autre système doit savoir quel compte, quel code de taxe et quel client représente chacun de vos éléments.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), touchez **Systèmes comptables**, puis les correspondances de la connexion.
+2. Touchez **Ajouter une correspondance** et choisissez **Ce qui est mis en correspondance** : un compte, un code de TVA, un client ou un article.
+3. Choisissez l'élément dans votre propre comptabilité : le **Rôle dans la comptabilité** de votre plan comptable, le **Taux de TVA**, ou le **Membre, site ou fournisseur**.
+4. Indiquez le **Code dans le système** (ou son identifiant) que l'autre système utilise, puis enregistrez.
+
+**Bon à savoir**
+
+- Vous ne saisissez jamais de clé. L'application la déduit de l'élément choisi : un élément renommé garde sa correspondance.
+- Un taux de TVA garde sa correspondance quand son pourcentage change ; un document est remis avec le code du taux en vigueur à sa date.
+- Un rôle n'est proposé que si votre plan comptable a un compte derrière lui.
+- Une correspondance dont l'élément a été désactivé, supprimé ou jamais retrouvé est listée avec **Retiré — à relier de nouveau**, **Disparu — à relier de nouveau** ou **Non relié à un élément — choisissez-en un**. Elle reste lue lors des remises ; ouvrez-la et choisissez un élément pour la relier de nouveau.
+
+**Voir aussi:** [Transferts : le lien numérique vers votre système comptable](#transferts--le-lien-numérique-vers-votre-système-comptable)
+
 <!-- anchor: user.invoicing.records-location -->
 ### Où les registres sont conservés
 

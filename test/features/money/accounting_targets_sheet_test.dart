@@ -47,6 +47,8 @@ const _workspace = Workspace(
   inviteCode: 'x',
 );
 
+const _supplierId = '00000000-0000-4000-8000-00000000000a';
+
 const _studio = Site(id: 'demo-site-studio', workspaceId: 'ws-1', name: 'Atelier du Marché');
 
 Future<void> _open(
@@ -71,7 +73,7 @@ Future<void> _open(
       // the records a map can stand for (#4531): the studio's chart, one rate, one supplier
       bookChartProvider.overrideWith((ref) async => (accounts: _accounts, mappings: _chartMappings)),
       vatRatesProvider.overrideWith((ref) async => _rates),
-      suppliersProvider('ws-1').overrideWith((ref) async => const [Supplier(id: 'p-1', number: '1', name: 'Papeterie Lemaire')]),
+      suppliersProvider('ws-1').overrideWith((ref) async => const [Supplier(id: _supplierId, number: '1', name: 'Papeterie Lemaire')]),
       clockProvider.overrideWithValue(FixedClock(_today)),
       testReadyWorkspaceContext(),
     ],
@@ -433,7 +435,7 @@ void main() {
     );
     await _open(tester, repo, permissions: {WorkspacePermission.manageBilling});
     await _tap(tester, 'acct-maps-$_card');
-    expect(find.text('Retired — map it again'), findsOneWidget, reason: 'the flag is on the list');
+    expect(find.textContaining('Retired — map it again'), findsOneWidget, reason: 'the flag is on the list');
     expect(find.text('VAT|FR|taxed|19|1900 → FR_190'), findsOneWidget, reason: 'the map stays readable');
     await tester.tap(find.byKey(const ValueKey('acct-map-m-old')));
     await _frames(tester);
@@ -444,7 +446,7 @@ void main() {
     final maps = repo.connections.single.maps;
     expect(maps.single.localId, 'rate-20', reason: 'mapped again: the flagged one is replaced, not kept beside');
     expect(maps.single.localState, AccountingMapLocalState.ok);
-    expect(find.text('Retired — map it again'), findsNothing);
+    expect(find.textContaining('Retired — map it again'), findsNothing);
   });
 
   for (final (name, size) in [('a phone', const Size(390, 844)), ('a desktop window', const Size(1440, 900))]) {
@@ -472,7 +474,7 @@ void main() {
       await _frames(tester);
       await tester.enterText(find.byKey(const ValueKey('acct-map-code')), 'C-77');
       await _tap(tester, 'acct-map-save');
-      expect(repo.connections.single.maps.single.key, 'supplier:p-1');
+      expect(repo.connections.single.maps.single.key, 'supplier:$_supplierId');
       expect(tester.takeException(), isNull, reason: 'nothing overflows at ${size.width.toInt()}');
     });
   }

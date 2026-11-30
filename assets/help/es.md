@@ -6773,6 +6773,28 @@ Lleva sus registros de IVA en otro sistema contable y debe mostrar cómo llegaro
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Dónde se conservan los registros](help:user.invoicing.records-location)
 
+### Asignar sus registros al sistema contable
+
+**Público:** Propietario · Administrador/a de facturación
+
+Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita saber qué cuenta, qué código de impuesto y qué cliente suyos representan cada uno de sus registros.
+
+**Pasos**
+
+1. Abra [Contabilidad e IVA](app:/money/accounting), toque **Sistemas contables** y luego las correspondencias de la conexión.
+2. Toque **Añadir una correspondencia** y elija **Lo que se hace corresponder**: una cuenta, un código de impuesto, un cliente o un artículo.
+3. Elija el registro de su propia contabilidad: la **Función en la contabilidad** de su plan de cuentas, el **Tipo de IVA** o el **Miembro, sede o proveedor**.
+4. Indique el **Código en el sistema** (o su identificador) que usa el otro sistema y guarde.
+
+**Conviene saber**
+
+- Nunca escribe una clave. La aplicación la deduce del registro elegido: un registro renombrado conserva su asignación.
+- Un tipo de IVA conserva su asignación cuando cambia su porcentaje; un documento se entrega con el código del tipo vigente en su fecha.
+- Una función solo se ofrece si su plan de cuentas tiene una cuenta detrás.
+- Una asignación cuyo registro se desactivó, se eliminó o nunca se encontró aparece con **Dado de baja — vuelva a asignarlo**, **Ya no existe — vuelva a asignarlo** o **Sin vincular a un registro — elija uno**. Se sigue leyendo al entregar documentos; ábrala y elija un registro para asignarla de nuevo.
+
+**Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
+
 ### Dónde se conservan los registros
 
 **Público:** Propietario · Administrador/a de facturación · Operador/a
