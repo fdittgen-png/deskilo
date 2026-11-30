@@ -125,10 +125,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               city: _city.text,
               postalCode: _postalCode.text,
               vatAccount: _vatAccount.text,
-              invoiceLegal: _landTax.applyTo(_einvoice.applyTo(InvoiceLegal(
+              invoiceLegal: _landTax.applyTo(_einvoice.applyTo(_mentions.form.applyTo(InvoiceLegal(
                 sellerKind: _sellerKind,
                 customerCapacity: _customerCapacity,
-                legalForm: _mentions.legalForm.text,
                 registration: _mentions.registration.text,
                 paymentTerms: _mentions.paymentTerms.text,
                 latePenalty: _mentions.latePenalty.text,
@@ -139,7 +138,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                 reverseChargeOptIn: _reverseCharge,
                 vatTaxPoint: _taxPoint,
                 declarationPeriod: _declarationPeriod,
-              ))).toJson(),
+              ), workspace.currencyCode))).toJson(),
               addressWindow: _addressWindow,
             ),
             currentTemplate: ref.read(invoicePdfTemplateProvider).value ??

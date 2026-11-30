@@ -18258,6 +18258,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoiceLegalEscompteField => 'Escompte';
 
   @override
+  String invoiceLegalFormCapital(String currency) {
+    return 'Capital social ($currency)';
+  }
+
+  @override
+  String invoiceLegalFormCapitalPhrase(String form, String amount) {
+    return '$form au capital de $amount';
+  }
+
+  @override
   String get invoiceLegalFormField => 'Forme juridique et capital';
 
   @override
@@ -18265,6 +18275,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceLegalFormHintAssociation => 'ex. Association loi 1901';
+
+  @override
+  String get invoiceLegalFormOther => 'Autre : garder mon texte';
+
+  @override
+  String get invoiceLegalFormPick => 'Forme juridique';
+
+  @override
+  String invoiceLegalFormPrinted(String mention) {
+    return 'Imprimé sur les factures : $mention';
+  }
+
+  @override
+  String invoiceLegalFormSuggest(String form) {
+    return 'Ce texte se lit comme $form. Utiliser l\'entrée de la liste ?';
+  }
+
+  @override
+  String get invoiceLegalFormSuggestUse => 'L\'utiliser';
 
   @override
   String get invoiceLegalInsuranceField => 'Assurance professionnelle';
@@ -42831,6 +42860,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefDomainMandate => 'Obligations de facturation électronique';
 
   @override
+  String get taxRefDomainPostalCountry => 'Pays des adresses';
+
+  @override
   String get taxRefDomainRate => 'Taux';
 
   @override
@@ -42841,6 +42873,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefDomainSalesTax => 'Taxe de vente par code postal';
+
+  @override
+  String get taxRefDomainSubdivision => 'Subdivisions des adresses';
 
   @override
   String get taxRefDomainTaxPoint => 'Exigibilité';
@@ -42946,6 +42981,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefMemberEmpty => 'Un État membre n\'a pas d\'autres champs.';
 
   @override
+  String taxRefNameInLanguage(String language) {
+    return 'Nom en $language';
+  }
+
+  @override
   String get taxRefNationalChannel => 'Canal national obligatoire';
 
   @override
@@ -43023,6 +43063,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefStatus => 'Statut';
+
+  @override
+  String get taxRefSubdivisionName => 'Nom imprimé par la poste';
 
   @override
   String get taxRefSupported => 'Émission prise en charge';

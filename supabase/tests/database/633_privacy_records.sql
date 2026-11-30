@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4534 (1033): the retention policies and data stores a business keeps on record. The owner keeps them with the right and the
+-- #4534 (1036): the retention policies and data stores a business keeps on record. The owner keeps them with the right and the
 -- feature, a plain member and a business with the feature off cannot; a period is 1 to 1200 months or none; a name is kept once
 -- among the active records of a kind; a store, a notice and a hold name an active policy of their business, else DKX06; a notice
 -- naming a policy shows its period from the record, and a policy retired later stays on it; a store keeps the policy it named; a

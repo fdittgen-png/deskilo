@@ -306,8 +306,10 @@ for (const locale of LOCALES) {
   const text = renderedText();
   if (!text.includes(resource[locale].feature.calendarTab[0])) fail(`[${locale}] the features step does not show the ${locale} feature names`);
   if (locale !== 'fr') {
-    // Each language's own name is the one thing every page shows as-is.
-    const shown = ['Français', 'Español'].reduce((t, n) => t.split(n).join(''), text);
+    // Each language's own name is the one thing every page shows as-is, and so is a national legal form
+    // (#4535: "SARL — Société à responsabilité limitée" is the register's term in every language, as invoices print it).
+    const legalForms = Object.values(globalThis.window.SETUP_REGISTRY.legalForms || {}).flat().map(e => `${e[1]} — ${e[2]}`);
+    const shown = ['Français', 'Español', ...legalForms].reduce((t, n) => t.split(n).join(''), text);
     const fr = resource.fr;
     const leaks = [];
     // French text is the French value where it differs from English (a

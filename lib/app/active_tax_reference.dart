@@ -9,10 +9,12 @@
 // rows (money's store) only while no workspace is selected at all. While a
 // capture is under way, or was refused, it keeps what it holds: the readers
 // that must not see the previous workspace's rows read the context instead.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/country/country_catalog.dart';
 import '../core/country/country_rows.dart';
+import '../core/country/postal_geography.dart';
 import '../core/vat/tax_reference_active.dart';
 import '../features/money/providers/tax_reference_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -25,6 +27,7 @@ void activeTaxReference(Ref ref) {
   if (captured != null) {
     ActiveTaxReference.install(captured.taxReference.set);
     CountryCatalog.install(countriesOfReference(captured.taxReference.set));
+    _installPostalGeography(captured.taxReference.set);
     return;
   }
   final context = ref.watch(workspaceContextProvider);
@@ -34,5 +37,12 @@ void activeTaxReference(Ref ref) {
   if (set != null && !set.isEmpty) {
     ActiveTaxReference.install(set);
     CountryCatalog.install(countriesOfReference(set));
+    _installPostalGeography(set);
   }
 }
+
+/// #4536 -- the countries and subdivisions an address may name, from the same snapshot.
+void _installPostalGeography(TaxReferenceSet set) => PostalGeography.install(
+  countries: postalCountriesOfReference(set),
+  regions: subdivisionsOfReference(set),
+);

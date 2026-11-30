@@ -28885,6 +28885,18 @@ abstract class AppLocalizations {
   /// **'Early-payment discount'**
   String get invoiceLegalEscompteField;
 
+  /// #4535 Legal identity field: the share capital of the legal form, in the business currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Share capital ({currency})'**
+  String invoiceLegalFormCapital(String currency);
+
+  /// #4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language. amount arrives formatted in the business's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{form} with a share capital of {amount}'**
+  String invoiceLegalFormCapitalPhrase(String form, String amount);
+
   /// Legal invoice mentions (#480)
   ///
   /// In en, this message translates to:
@@ -28902,6 +28914,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Association loi 1901'**
   String get invoiceLegalFormHintAssociation;
+
+  /// #4535 Legal form list entry: keep the free text mention as typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Other: keep my own text'**
+  String get invoiceLegalFormOther;
+
+  /// #4535 Legal identity field: the legal form picked from the country's list.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal form'**
+  String get invoiceLegalFormPick;
+
+  /// #4535 Legal identity preview: the mention as invoices print it.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on invoices as: {mention}'**
+  String invoiceLegalFormPrinted(String mention);
+
+  /// #4535 Legal identity suggestion: the free text reads as a form of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'This text reads as {form}. Use the entry from the list?'**
+  String invoiceLegalFormSuggest(String form);
+
+  /// #4535 Legal identity button: take the suggested form of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get invoiceLegalFormSuggestUse;
 
   /// Legal invoice mentions (#480)
   ///
@@ -68096,6 +68138,12 @@ abstract class AppLocalizations {
   /// **'E-invoicing mandates'**
   String get taxRefDomainMandate;
 
+  /// #4536 reference editor: the name of the postal_country domain (the countries an address may name)
+  ///
+  /// In en, this message translates to:
+  /// **'Countries of addresses'**
+  String get taxRefDomainPostalCountry;
+
   /// #2477 tax reference: Domain filter: rates.
   ///
   /// In en, this message translates to:
@@ -68119,6 +68167,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales tax by ZIP code'**
   String get taxRefDomainSalesTax;
+
+  /// #4536 reference editor: the name of the subdivision domain (a country's regions, ISO 3166-2)
+  ///
+  /// In en, this message translates to:
+  /// **'Subdivisions of addresses'**
+  String get taxRefDomainSubdivision;
 
   /// #2479 tax reference: Domain filter: the tax point policy of a country.
   ///
@@ -68300,6 +68354,12 @@ abstract class AppLocalizations {
   /// **'A member state has no further fields.'**
   String get taxRefMemberEmpty;
 
+  /// #4536 reference editor: a country's name in one language; language is an ISO 639-1 code such as en or fr
+  ///
+  /// In en, this message translates to:
+  /// **'Name in {language}'**
+  String taxRefNameInLanguage(String language);
+
   /// #2479 tax reference: Switch: the law routes every invoice through a national channel the app does not speak yet.
   ///
   /// In en, this message translates to:
@@ -68443,6 +68503,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get taxRefStatus;
+
+  /// #4536 reference editor: the name of a subdivision as the country's post prints it
+  ///
+  /// In en, this message translates to:
+  /// **'Name the post prints'**
+  String get taxRefSubdivisionName;
 
   /// #2479 tax reference: Switch: DesKilo issues invoices for sellers of this country.
   ///

@@ -7,7 +7,7 @@
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
 /// Bumped in the same commit as any change of the lines this add-on states.
-const itInvoiceMentionsImplementationVersion = '1';
+const itInvoiceMentionsImplementationVersion = '2';
 
 /// The amount not subject to VAT above which the stamp duty is due, in euro
 /// cents (EUR 77.47, D.P.R. 642/1972, tariff art. 13).
@@ -29,6 +29,20 @@ class ItInvoiceMentions extends InvoiceMentionsContribution {
     formatVersion: 'dpr-642-1972',
     capabilityId: 'invoice_mentions.IT',
   );
+
+  @override
+  String get legalFormsSource => 'Codice civile, libro V (S.r.l., S.r.l.s., S.p.A., S.n.c., S.a.s.) and the Registro delle imprese; Codice del Terzo settore for associations';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'ditta', abbreviation: 'Ditta individuale', name: 'Impresa individuale'),
+    LegalFormEntry(code: 'srl', abbreviation: 'S.r.l.', name: 'Società a responsabilità limitata', takesCapital: true),
+    LegalFormEntry(code: 'srls', abbreviation: 'S.r.l.s.', name: 'Società a responsabilità limitata semplificata', takesCapital: true),
+    LegalFormEntry(code: 'spa', abbreviation: 'S.p.A.', name: 'Società per azioni', takesCapital: true),
+    LegalFormEntry(code: 'snc', abbreviation: 'S.n.c.', name: 'Società in nome collettivo'),
+    LegalFormEntry(code: 'sas', abbreviation: 'S.a.s.', name: 'Società in accomandita semplice'),
+    LegalFormEntry(code: 'association', abbreviation: 'Associazione', name: 'Associazione senza scopo di lucro', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => [

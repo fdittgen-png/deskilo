@@ -5,7 +5,7 @@
 --
 -- #4534 -- the privacyRecords feature in the template field registry (dart run tool/build_template_field_registry_sql.dart).
 -- A file of its own: restated beside anything else it outgrows the installer's argument limit. It carries every feature the
--- generator knows. The feature, its registry row, the builtin template and the setup levels are 1033.
+-- generator knows. The feature, its registry row, the builtin template and the setup levels are 1036.
 --
 -- restates 1028
 create or replace function public.template_field_registry()
@@ -487,4 +487,4 @@ as $registry$
 $registry$;
 revoke execute on function public.template_field_registry() from public, anon;
 
-select public.set_deskilo_schema_version(1035);
+select public.set_deskilo_schema_version(1037);

@@ -3002,7 +3002,7 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las personas y empresas a las que factura, con o sin cuenta. No son miembros: no tienen cuenta, no ven nada de su negocio y no cuentan entre sus miembros.
 
-Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el código de país, el número de IVA y un correo para la factura. El número de IVA solo se comprueba en su forma, nunca se verifica. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para editarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
+Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. El número de IVA solo se comprueba en su forma, nunca se verifica. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para editarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
 
 ### Acceso por cuenta de un cliente facturado
 
@@ -5618,12 +5618,16 @@ Sus facturas indican la forma jurídica de su empresa y, si procede, su capital 
 **Pasos**
 
 1. En **Menciones de facturación**, pulse **Forma jurídica y capital**.
-2. Escriba la línea tal como debe imprimirse, por ejemplo «SARL au capital de 7 500 €» (una asociación podría escribir «Association loi 1901»).
-3. Pulse **Guardar**.
+2. En **Forma jurídica**, elija la forma de su empresa de la lista de su país, por ejemplo S.L. o S.A.
+3. Si la forma tiene capital social, introdúzcalo en **Capital social**. La línea de abajo muestra la mención tal como la imprimen las facturas, por ejemplo «S.L. con capital social de 3.000 €».
+4. Pulse **Guardar**.
 
 **Conviene saber**
 
-- El texto se imprime tal como lo escribe, hasta 300 caracteres. Consulte con su gestor la redacción exacta que exige su forma jurídica.
+- Si su forma no está en la lista, elija **Otra: conservar mi texto** y escriba la línea tal como debe imprimirse, hasta 300 caracteres (una asociación podría escribir «Asociación sin ánimo de lucro»).
+- En un país sin lista, escribe usted mismo la línea.
+- Si escribió la línea antes de que existiera la lista y se lee como una forma de la lista, la pantalla le propone esa entrada; pulse **Usarla** para adoptarla, o conserve su texto.
+- Consulte con su gestor la redacción exacta que exige su forma jurídica.
 
 **Véase también:** [Registro mercantil](help:user.money.legal.registration)
 
