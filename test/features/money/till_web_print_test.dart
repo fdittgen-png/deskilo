@@ -28,7 +28,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-import '../../helpers/real_async.dart';
 
 final _en = AppLocalizationsEn();
 const _mmPt = 72 / 25.4;
@@ -63,15 +62,20 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-/// Taps [key] where time is real (the PDF reads its fonts and is laid out) until the dialog was asked [n] times.
+/// Taps [key], then lets the PDF be made (its fonts are read for real, its pages laid out under pump) until the
+/// dialog was asked [n] times. The sale lives on the test's clock, so the tap stays there; each round yields to the
+/// real event loop without waiting.
 Future<void> _print(WidgetTester tester, Key key, _Dialog dialog, int n) async {
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(key));
-    await untilReal(
-      () => dialog.asked >= n,
-      what: 'the PDF handed to the dialog',
-    );
-  });
+  await tester.tap(find.byKey(key));
+  for (var i = 0; i < 4000 && dialog.asked < n; i++) {
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+  }
+  expect(
+    dialog.asked,
+    greaterThanOrEqualTo(n),
+    reason: 'the PDF reached the dialog',
+  );
   await _settle(tester);
 }
 

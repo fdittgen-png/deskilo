@@ -16,9 +16,11 @@ import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
+import '../domain/invoice_pdf_template.dart';
 import '../domain/report_letter_layouts.dart';
 import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
+import '../providers/money_providers.dart';
 import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
 
@@ -36,7 +38,7 @@ Future<void> printTillDocument(
   required TillPrinterSettings settings,
 }) async {
   final xml = resolveTillLayoutXml(
-    await invoicePdfTemplateRead(ref),
+    await _designOf(ref),
     kindId,
     roll: tillRollOf(settings),
   )!;
@@ -49,6 +51,13 @@ Future<void> printTillDocument(
   );
   if (bytes == null) throw StateError('the $kindId PDF could not be made');
   await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
+}
+
+/// The business's design: the till never watched it, so it is read before the document is made, then taken as every
+/// document takes it ([invoicePdfTemplateFor]: none where the business does not design its documents).
+Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
+  await ref.read(invoicePdfTemplateProvider.future);
+  return invoicePdfTemplateFor(ref);
 }
 
 /// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted.
