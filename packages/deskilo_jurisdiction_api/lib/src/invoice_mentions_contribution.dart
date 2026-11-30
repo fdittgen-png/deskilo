@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'capability_descriptor.dart';
+import 'legal_form.dart';
 
 /// What a country's own law needs to know about an invoice to say what it adds
 /// to it. Neutral: no invoice model, no tax reference, no clock.
@@ -58,6 +59,14 @@ abstract class InvoiceMentionsContribution {
   /// to carry, in the order they are offered (Spain: R1-R5); empty when it
   /// asks none. Additive: the contract stays at version 1.
   List<String> get correctionReasonCodes => const [];
+
+  /// The legal forms of the country a business is picked from, in the order they are offered; empty when the
+  /// country lists none (the free text stays). Additive: the contract stays at version 1.
+  List<LegalFormEntry> get legalForms => const [];
+
+  /// Where [legalForms] comes from: the register or the law that names the forms. Required for a country
+  /// that lists forms, so a wrong abbreviation (a legal mention) can be traced to its source.
+  String get legalFormsSource => '';
 
   /// The family of the payment-clause rules the country's law gives an
   /// invoice (`fr`, `de`, `gb`, `ch`, `ca`, `us`: the name the host's legal

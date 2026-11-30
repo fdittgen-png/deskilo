@@ -18197,6 +18197,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceLegalEscompteField => 'Skonto';
 
   @override
+  String invoiceLegalFormCapital(String currency) {
+    return 'Kapital ($currency)';
+  }
+
+  @override
+  String invoiceLegalFormCapitalPhrase(String form, String amount) {
+    return '$form, Stammkapital $amount';
+  }
+
+  @override
   String get invoiceLegalFormField => 'Rechtsform & Kapital';
 
   @override
@@ -18205,6 +18215,25 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceLegalFormHintAssociation =>
       'z. B. Association loi 1901 / e. V.';
+
+  @override
+  String get invoiceLegalFormOther => 'Andere: eigenen Text behalten';
+
+  @override
+  String get invoiceLegalFormPick => 'Rechtsform';
+
+  @override
+  String invoiceLegalFormPrinted(String mention) {
+    return 'Auf Rechnungen gedruckt: $mention';
+  }
+
+  @override
+  String invoiceLegalFormSuggest(String form) {
+    return 'Dieser Text liest sich als $form. Eintrag aus der Liste übernehmen?';
+  }
+
+  @override
+  String get invoiceLegalFormSuggestUse => 'Übernehmen';
 
   @override
   String get invoiceLegalInsuranceField => 'Berufshaftpflicht';

@@ -664,6 +664,15 @@ a card is shown exactly to whom its screen opens. The list a picker reads is
 always reachable — never hide its editor behind the flag of an advanced use
 (the units, #4485).
 
+A migration that changes a master's shape and carries its rows (a typed
+text becomes a record, a setting's words become reasons) has a kept upgrade
+fixture in the same PR (#4540): a pgTAP file with rows in the old shape, the
+odd ones included (a word typed twice, a blank, a value no record matches),
+the migration's own upgrade text between `-- BEGIN UPGRADE <file>` and
+`-- END UPGRADE`, and assertions that nothing an owner entered is lost. A new
+kind names its tables, and the migration its fixture, in
+`test/lint/master_upgrade_fixtures_test.dart`.
+
 ## Validation domains grow in FOUR places (#767/#769)
 
 A new server-side validation domain (`events_type_check` +

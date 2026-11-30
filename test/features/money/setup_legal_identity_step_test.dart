@@ -78,7 +78,7 @@ void main() {
     final repo = _repo();
     await _pump(tester, repo);
     expect(_field(tester, 'setup-legal-vat-id'), 'DE123456789');
-    expect(_field(tester, 'setup-legal-form'), 'GmbH');
+    expect(_field(tester, 'setup-legal-form-own'), 'GmbH');
     expect(
       _field(tester, 'setup-legal-registration'),
       'Amtsgericht Berlin HRB 4711',
@@ -100,7 +100,7 @@ void main() {
     );
 
     await tester.enterText(
-      find.byKey(const ValueKey('setup-legal-form')),
+      find.byKey(const ValueKey('setup-legal-form-own')),
       'GmbH, Stammkapital 25.000 €',
     );
     await tester.pump();

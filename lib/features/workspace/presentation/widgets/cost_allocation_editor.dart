@@ -5,6 +5,11 @@
 // offices by whole weights. Saving appends a revision (0531); retiring is a
 // revision too, so a past month keeps the rule it was spread by. Only
 // manageBilling may edit; the server checks it again.
+//
+// #4551 — the category is picked from the business's expense categories
+// (allocationCategoriesProvider, wired by the composition root), by the text a
+// purchase filed under it holds, never typed: the rule matches the purchases
+// by that text.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,16 +22,52 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_allocation_rule.dart';
 import '../../domain/cost_allocation.dart';
 import '../../domain/cost_allocation_rules.dart';
 import '../../domain/workspace_permission.dart';
+import '../../providers/allocation_categories_provider.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/cost_allocation_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'bi_module_section.dart';
+
+/// The categories a rule may spread, each as the text the purchases filed
+/// under it hold and how it reads: the active ones in the business's order,
+/// one per text, and [held] (the text the edited rule already names) even
+/// when no active category files under it any more.
+@visibleForTesting
+List<(String, String)> allocationCategoryChoices(
+  AppLocalizations l10n,
+  List<AllocationCategory> all,
+  String? held,
+) {
+  final out = <(String, String)>[];
+  final seen = <String>{};
+  for (final c in all) {
+    if (c.active && seen.add(c.filed)) out.add((c.filed, c.name(l10n)));
+  }
+  if (held != null && held.isNotEmpty && seen.add(held)) {
+    out.add((held, _categoryName(l10n, all, held)));
+  }
+  return out;
+}
+
+/// How the category a rule names by [filed] reads: the name of the category
+/// that files under that text, or the text itself.
+String _categoryName(
+  AppLocalizations l10n,
+  List<AllocationCategory> all,
+  String filed,
+) {
+  for (final c in all) {
+    if (c.filed == filed) return c.name(l10n);
+  }
+  return filed;
+}
 
 /// The card's way into the rules, for who may change them.
 class CostAllocationRulesButton extends ConsumerWidget {
@@ -60,6 +101,9 @@ class CostAllocationRulesDialog extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     if (workspace == null) return const SizedBox.shrink();
     final rules = ref.watch(allocationRulesProvider(workspace.id));
+    final categories =
+        ref.watch(allocationCategoriesProvider(workspace.id)).value ??
+        const <AllocationCategory>[];
     Future<void> edit(AllocationRule? rule, {bool retire = false}) =>
         showDialog<void>(
           context: context,
@@ -86,7 +130,11 @@ class CostAllocationRulesDialog extends ConsumerWidget {
                   title: Text(
                     rule.category.isEmpty
                         ? l10n.allocationRuleOneLine
-                        : rule.category,
+                        : _categoryName(
+                            l10n,
+                            categories,
+                            rule.category,
+                          ),
                   ),
                   subtitle: Text(
                     [
@@ -169,6 +217,8 @@ class _RetireDialog extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Watched, so the command lives until the save it runs has finished.
+    final save = ref.watch(saveAllocationRuleProvider);
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     return AlertDialog(
@@ -184,7 +234,6 @@ class _RetireDialog extends ConsumerWidget {
           key: const ValueKey('allocation-retire-confirm'),
           onPressed: () async {
             final today = ref.read(clockProvider).now();
-            final save = ref.read(saveAllocationRuleProvider);
             final saved = await _saved(
               context,
               () => save(
@@ -222,9 +271,10 @@ class _RuleForm extends ConsumerStatefulWidget {
 }
 
 class _RuleFormState extends ConsumerState<_RuleForm> {
-  late final _category = TextEditingController(
-    text: widget.rule?.category ?? '',
-  );
+  late String? _category = switch (widget.rule?.category) {
+    final held? when held.isNotEmpty => held,
+    _ => null,
+  };
   late final _basis = TextEditingController(text: widget.rule?.basis ?? '');
   late DateTime _from = widget.rule?.effectiveFrom ?? _monthStart();
   final _weights = <String, TextEditingController>{};
@@ -258,7 +308,6 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
 
   @override
   void dispose() {
-    _category.dispose();
     _basis.dispose();
     for (final c in _weights.values) {
       c.dispose();
@@ -280,7 +329,7 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
     final weights = _entered();
     final lineScoped = widget.rule?.purchaseLineId != null;
     final String? error;
-    if (!lineScoped && _category.text.trim().isEmpty) {
+    if (!lineScoped && _category == null) {
       error = l10n.allocationRuleNeedsCategory;
     } else if (_basis.text.trim().isEmpty) {
       error = l10n.allocationRuleNeedsBasis;
@@ -299,7 +348,7 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
         widget.workspaceId,
         widget.rule,
         AllocationRuleDraft(
-          category: _category.text.trim(),
+          category: lineScoped ? '' : _category!,
           purchaseLineId: widget.rule?.purchaseLineId,
           effectiveFrom: _from,
           basis: _basis.text.trim(),
@@ -317,6 +366,8 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
     final material = MaterialLocalizations.of(context);
+    // Watched, so the command lives until the save it runs has finished.
+    ref.watch(saveAllocationRuleProvider);
     final currency = ref.watch(currentWorkspaceProvider).value?.currencyCode;
     final preview = allocateByLargestRemainder(10000, _entered());
     return AlertDialog(
@@ -331,11 +382,25 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (widget.rule?.purchaseLineId == null)
-                AppTextField(
-                  key: const ValueKey('allocation-category'),
-                  controller: _category,
-                  maxLength: 80,
-                  label: l10n.allocationRuleCategory,
+                AsyncReadBody<List<AllocationCategory>>.part(
+                  value: ref.watch(
+                    allocationCategoriesProvider(widget.workspaceId),
+                  ),
+                  onRetry: () => ref.invalidate(
+                    allocationCategoriesProvider(widget.workspaceId),
+                  ),
+                  data: (all) => AppDropdownField<String>(
+                    key: const ValueKey('allocation-category'),
+                    label: l10n.allocationRuleCategory,
+                    value: _category,
+                    items: allocationCategoryChoices(
+                      l10n,
+                      all,
+                      widget.rule?.category,
+                    ),
+                    // the field shows the pick; the form reads it on save
+                    onChanged: (v) => _category = v,
+                  ),
                 )
               else
                 Text(l10n.allocationRuleOneLine),

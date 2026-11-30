@@ -198,10 +198,16 @@ void main() {
       space: space,
       step: 'legal_identity',
       edit: () async {
-        await tester.enterText(_field('setup-legal-form'), 'SARL');
+        // #4535 — a form is picked from the list; "Other" keeps the text as typed
+        await tester.ensureVisible(find.byKey(const ValueKey('legal-identity-form-pick')));
+        await tester.tap(find.byKey(const ValueKey('legal-identity-form-pick')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('legal-form-other')).last);
+        await tester.pumpAndSettle();
+        await tester.enterText(_field('setup-legal-form-own'), 'SARL');
         await tester.pump();
       },
-      expectEdited: () => expect(_text(tester, 'setup-legal-form'), 'SARL'),
+      expectEdited: () => expect(_text(tester, 'setup-legal-form-own'), 'SARL'),
       save: 'setup-legal-save',
     );
     expect(space.workspace.workspaces.first.invoiceLegal['legal_form'], 'SARL');
@@ -239,17 +245,17 @@ void main() {
     await space.server.saveStepDraft(
       'ws-1',
       'legal_identity',
-      payload: {'vat_regime': 'not_subject', 'legalForm': 'SAS'},
+      payload: {'vat_regime': 'not_subject', 'legalFormOwn': 'SAS'},
       expectedVersion: null,
       requestId: 'seed',
     );
     await _open(tester, space, 'legal_identity');
-    expect(_text(tester, 'setup-legal-form'), 'SAS');
+    expect(_text(tester, 'setup-legal-form-own'), 'SAS');
 
     await tester.tap(find.byKey(const ValueKey('setup-draft-discard')));
     await tester.pump();
     await tester.pump();
     expect(await space.draft('legal_identity'), isNull);
-    expect(_text(tester, 'setup-legal-form'), isNot('SAS'));
+    expect(_text(tester, 'setup-legal-form-own'), isNot('SAS'));
   });
 }

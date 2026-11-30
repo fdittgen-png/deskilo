@@ -135,11 +135,14 @@ function bookingRules(){const w=workHours(),policies=on('bookingPolicies');
 // The invoice_legal column: the mentions, the seller, the tax point and
 // what a registered seller's country adds.
 function legalConfig(){const m=S.mentions,lt=S.landTax,reg=registered();
- const out={legal_form:m.legalForm||'',registration:m.register||'',payment_terms:m.terms||'',late_penalty:m.penalty||'',
+ const out={legal_form:legalMention(),registration:m.register||'',payment_terms:m.terms||'',late_penalty:m.penalty||'',
   recovery_indemnity:m.recovery||'',escompte:m.escompte||'',insurance:m.insurance||'',special_mentions:m.special||'',
   seller_kind:S.org==='company'?'':'association',customer_capacity:S.customerCapacity||'',vat_tax_point:S.vatExigibility,
   // #3649 — the region of the space's address, as its code.
   subdivision:String(S.subdivision||'').trim().toUpperCase()};
+ // #4535 — a form picked from the country's list is stored with its code and capital beside the composed mention
+ if(m.legalFormCode&&legalFormList().some(e=>e[0]===m.legalFormCode)){out.legal_form_code=m.legalFormCode;
+  if(m.shareCapital!==''&&m.shareCapital!=null&&parseInt(m.shareCapital,10)>=0){out.share_capital_cents=parseInt(m.shareCapital,10)*100;out.share_capital_currency=S.currency||''}}
  if(S.vatExigibility==='invoice')out.vat_exigibility='invoice';
  if(S.vatExigibility==='cash')out.vat_exigibility='payment';
  // #2357 — how often the return is filed: a stored parameter now.

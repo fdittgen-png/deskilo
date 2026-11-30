@@ -8,7 +8,7 @@ import 'package:deskilo_jurisdiction_standards/deskilo_jurisdiction_standards.da
     show formatSwissUid, isValidSwissUid;
 
 /// Bumped in the same commit as any change of what this add-on states.
-const chInvoiceMentionsImplementationVersion = '1';
+const chInvoiceMentionsImplementationVersion = '2';
 
 /// The Swiss invoice mentions.
 class ChInvoiceMentions extends InvoiceMentionsContribution {
@@ -30,6 +30,17 @@ class ChInvoiceMentions extends InvoiceMentionsContribution {
   @override
   String formatSellerVatId(String id) =>
       isValidSwissUid(id, requireSuffix: false) ? formatSwissUid(id) : id;
+
+  @override
+  String get legalFormsSource => 'Obligationenrecht (OR): Einzelunternehmen Art. 934, GmbH Art. 772 ff., AG Art. 620 ff.; Zivilgesetzbuch (ZGB) Art. 60 ff. for the Verein';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'sole', abbreviation: 'Einzelunternehmen', name: 'Einzelunternehmen'),
+    LegalFormEntry(code: 'gmbh', abbreviation: 'GmbH', name: 'Gesellschaft mit beschränkter Haftung', takesCapital: true),
+    LegalFormEntry(code: 'ag', abbreviation: 'AG', name: 'Aktiengesellschaft'),
+    LegalFormEntry(code: 'verein', abbreviation: 'Verein', name: 'Verein', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => const [];

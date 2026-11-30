@@ -1,0 +1,53 @@
+{
+  "invoiceLegalFormPick": "Legal form",
+  "@invoiceLegalFormPick": {
+    "description": "#4535 Legal identity field: the legal form picked from the country's list."
+  },
+  "invoiceLegalFormOther": "Other: keep my own text",
+  "@invoiceLegalFormOther": {
+    "description": "#4535 Legal form list entry: keep the free text mention as typed."
+  },
+  "invoiceLegalFormCapital": "Share capital ({currency})",
+  "@invoiceLegalFormCapital": {
+    "description": "#4535 Legal identity field: the share capital of the legal form, in the business currency.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLegalFormCapitalPhrase": "{form} with a share capital of {amount}",
+  "@invoiceLegalFormCapitalPhrase": {
+    "description": "#4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language. amount arrives formatted in the business's currency.",
+    "placeholders": {
+      "form": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLegalFormPrinted": "Printed on invoices as: {mention}",
+  "@invoiceLegalFormPrinted": {
+    "description": "#4535 Legal identity preview: the mention as invoices print it.",
+    "placeholders": {
+      "mention": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLegalFormSuggest": "This text reads as {form}. Use the entry from the list?",
+  "@invoiceLegalFormSuggest": {
+    "description": "#4535 Legal identity suggestion: the free text reads as a form of the list.",
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLegalFormSuggestUse": "Use it",
+  "@invoiceLegalFormSuggestUse": {
+    "description": "#4535 Legal identity button: take the suggested form of the list."
+  }
+}

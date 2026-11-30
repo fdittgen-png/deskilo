@@ -10444,6 +10444,8 @@
   "@invoiceLegalEscompteField": {
     "description": "Legal invoice mentions (#480)"
   },
+  "invoiceLegalFormCapital": "Kapital ({currency})",
+  "invoiceLegalFormCapitalPhrase": "{form}, Stammkapital {amount}",
   "invoiceLegalFormField": "Rechtsform & Kapital",
   "@invoiceLegalFormField": {
     "description": "Legal invoice mentions (#480)"
@@ -10456,6 +10458,11 @@
   "@invoiceLegalFormHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalFormOther": "Andere: eigenen Text behalten",
+  "invoiceLegalFormPick": "Rechtsform",
+  "invoiceLegalFormPrinted": "Auf Rechnungen gedruckt: {mention}",
+  "invoiceLegalFormSuggest": "Dieser Text liest sich als {form}. Eintrag aus der Liste übernehmen?",
+  "invoiceLegalFormSuggestUse": "Übernehmen",
   "invoiceLegalInsuranceField": "Berufshaftpflicht",
   "@invoiceLegalInsuranceField": {
     "description": "Legal invoice mentions (#480)"
