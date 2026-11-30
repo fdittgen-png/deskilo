@@ -5130,6 +5130,7 @@ const Set<String> uiKeys = {
   'write-to-hosts',
   'ws-1',
   'ws-1-dev',
+  'ws-1-mapping-revenue',
   'ws-10',
   'ws-11',
   'ws-2',
