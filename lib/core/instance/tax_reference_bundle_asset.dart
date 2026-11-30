@@ -5,6 +5,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../country/postal_geography.dart';
 import '../trace/traced_compute.dart';
 import '../vat/tax_reference_active.dart';
 
@@ -35,11 +36,16 @@ Future<TaxReferenceSet> Function() taxReferenceBundleLoader(Ref ref) =>
 /// #3102 (PERF-8) — about 194 KB of JSON: decoded off the UI isolate
 /// (`compute`; on the web it stays on the one thread there is), while the
 /// rest of start-up runs.
-Future<void> installBundledTaxReference() async => ActiveTaxReference.install(
-      await tracedCompute(
-        _parseTaxReferenceBundle,
-        await rootBundle.loadString(_taxReferenceAssetPath),
-        area: 'instance',
-        what: 'the tax reference parsing',
-      ),
-    );
+///
+/// #4536 -- the countries and subdivisions an address may name are rows of the same copy: installed here, so no compiled
+/// copy of them is part of the first load.
+Future<void> installBundledTaxReference() async {
+  final set = await tracedCompute(
+    _parseTaxReferenceBundle,
+    await rootBundle.loadString(_taxReferenceAssetPath),
+    area: 'instance',
+    what: 'the tax reference parsing',
+  );
+  ActiveTaxReference.install(set);
+  PostalGeography.install(countries: postalCountriesOfReference(set), regions: subdivisionsOfReference(set));
+}
