@@ -22,6 +22,7 @@ Future<void>? _loading;
 bool get uiLabelsLoaded => _loaded;
 
 /// Fetches the table (once; a failed fetch is asked for again).
+@visibleForTesting
 Future<void> loadUiLabels() async {
   // A flag, not the finished future: a future keeps the zone it completed in, and a test's zone is gone by the next
   // test.
