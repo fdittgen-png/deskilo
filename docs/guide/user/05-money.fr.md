@@ -646,6 +646,7 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 **Bon à savoir**
 
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe (#4546).
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
 

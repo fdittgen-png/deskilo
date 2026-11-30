@@ -3057,6 +3057,7 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 **Gut zu wissen**
 
 - Eine Leistung behält ihre Kategorie: Umbenennen ändert den Namen an allen Leistungen, die sie tragen, und Stilllegen lässt sie an ihnen.
+- Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück (#4546).
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
 

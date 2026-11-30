@@ -646,6 +646,7 @@ The categories the services are listed under, on the services page and on the pu
 **Good to know**
 
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group (#4546).
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
 

@@ -646,6 +646,7 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 **Da sapere**
 
 - Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo (#4546).
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 

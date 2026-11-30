@@ -33697,6 +33697,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Verkaufseinheit';
+
+  @override
   String get servicesSaveFailed =>
       'Die Leistung konnte nicht gespeichert werden. Versuchen Sie es erneut.';
 

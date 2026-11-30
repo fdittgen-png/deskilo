@@ -24,9 +24,10 @@ import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
-import '../features/stock/domain/stock_config.dart' show StockItemConfig, StockUnitDraft, stockAddressJoint;
+import '../features/stock/domain/stock_config.dart' show OwnUnit, StockItemConfig, StockUnitDraft, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
@@ -97,6 +98,22 @@ final List<Override> featureSheetsFromApp = [
     final sale = [sold, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
     return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit);
   }),
+  // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
+  serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),
+  serviceSaleUnitSaverProvider.overrideWith(
+    (ref) => ({required workspaceId, required serviceId, required unit}) async {
+      final commands = ref.read(stockConfigCommandsProvider);
+      final config = await commands.item(workspaceId, serviceId);
+      if (config == null) return;
+      await commands.saveItemUnits(
+        workspaceId,
+        itemId: serviceId,
+        expectedRevision: config.revision,
+        requestId: newRequestId(),
+        blocks: {'sale': unit.isEmpty ? null : OwnUnit(unit: unit)},
+      );
+    },
+  ),
   // #4516 — a unit the item cannot convert to yet is made one of its authored conversions, on the line (money never imports the stock).
   itemConversionSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {

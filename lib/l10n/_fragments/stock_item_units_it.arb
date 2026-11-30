@@ -27,5 +27,9 @@
   "stockEditInventoryUnitFixed": "Fissa: la giacenza si è già mossa in questa unità.",
   "@stockEditInventoryUnitFixed": {
     "description": "#4546 stockEditInventoryUnitFixed"
+  },
+  "servicesSaleUnit": "Unità di vendita",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
   }
 }

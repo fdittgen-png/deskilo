@@ -3984,6 +3984,7 @@ Map<String, _Getter> _part8() => {
   'serverChoiceReferenceTitle': (l) => l.serverChoiceReferenceTitle,
   'serviceCategoryRetiredMark': (l) => l.serviceCategoryRetiredMark,
   'serviceCategorySaveFailed': (l) => l.serviceCategorySaveFailed,
+  'servicesSaleUnit': (l) => l.servicesSaleUnit,
   'settingGroupKpi': (l) => l.settingGroupKpi,
   'settingHintDirectoryTileUrlTemplate': (l) => l.settingHintDirectoryTileUrlTemplate,
   'settingHintDirectoryUpcomingWindowDays': (l) => l.settingHintDirectoryUpcomingWindowDays,

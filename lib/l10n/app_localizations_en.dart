@@ -33357,6 +33357,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Sale unit';
+
+  @override
   String get servicesSaveFailed => 'The service could not be saved. Try again.';
 
   @override

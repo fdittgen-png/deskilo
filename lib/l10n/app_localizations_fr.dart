@@ -33747,6 +33747,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Unité de vente';
+
+  @override
   String get servicesSaveFailed =>
       'La prestation n\'a pas pu être enregistrée. Réessayez.';
 

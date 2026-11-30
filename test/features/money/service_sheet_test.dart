@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/money/providers/service_sale_unit_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -190,6 +191,24 @@ void main() {
     );
     expect(find.textContaining('50 min'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a service already kept offers its sale unit, and the unit picked is handed to the saver (#4546)', (tester) async {
+    final money = FakeMoneyRepository();
+    money.services
+      ..clear()
+      ..add(const ServiceItem(id: 'a', workspaceId: 'ws-1', name: 'Coffee', priceCents: 150, active: true));
+    final saved = <String>[];
+    await _pump(
+      tester,
+      money: money,
+      extra: [
+        serviceSaleUnitSaverProvider.overrideWithValue(({required workspaceId, required serviceId, required unit}) async => saved.add('$serviceId:$unit')),
+      ],
+    );
+    await _tap(tester, _key('services-tile-a'));
+    expect(_key('services-sale-unit'), findsOneWidget);
+    expect(saved, isEmpty, reason: 'nothing is sent while the unit is left as read');
   });
 
   test('the duration bounds are the domain\'s: 5 and 1440 minutes are '

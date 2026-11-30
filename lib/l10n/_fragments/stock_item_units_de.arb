@@ -27,5 +27,9 @@
   "stockEditInventoryUnitFixed": "Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.",
   "@stockEditInventoryUnitFixed": {
     "description": "#4546 stockEditInventoryUnitFixed"
+  },
+  "servicesSaleUnit": "Verkaufseinheit",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
   }
 }

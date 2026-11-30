@@ -27,5 +27,9 @@
   "stockEditInventoryUnitFixed": "Figée : le stock a déjà bougé dans cette unité.",
   "@stockEditInventoryUnitFixed": {
     "description": "#4546 stockEditInventoryUnitFixed"
+  },
+  "servicesSaleUnit": "Unité de vente",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
   }
 }

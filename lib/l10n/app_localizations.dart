@@ -53470,6 +53470,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} service is public} other{{count} services are public}}. The public page shows {limit, plural, one{the first {limit}} other{the first {limit}}}, in the order of this list.'**
   String servicesPublicPageNotice(int count, int limit);
 
+  /// #4546 the unit a service is sold in, in its editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sale unit'**
+  String get servicesSaleUnit;
+
   /// #3552 the service editor: saving a service failed.
   ///
   /// In en, this message translates to:

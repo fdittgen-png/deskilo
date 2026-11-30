@@ -43649,6 +43649,10 @@
       }
     }
   },
+  "servicesSaleUnit": "Sale unit",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
+  },
   "servicesSaveFailed": "The service could not be saved. Try again.",
   "@servicesSaveFailed": {
     "description": "#3552 the service editor: saving a service failed."

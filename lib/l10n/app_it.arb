@@ -19903,6 +19903,10 @@
   "servicesPublic": "Mostra sulla nostra pagina pubblica",
   "servicesPublicPageHidden": "{count, plural, one{{count} servizio pubblico non vi è mostrato.} other{{count} servizi pubblici non vi sono mostrati.}}",
   "servicesPublicPageNotice": "{count, plural, one{{count} servizio è pubblico} other{{count} servizi sono pubblici}}. La pagina pubblica mostra {limit, plural, one{il primo ({limit})} other{i primi {limit}}}, nell’ordine di questo elenco.",
+  "servicesSaleUnit": "Unità di vendita",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
+  },
   "servicesSaveFailed": "Non è stato possibile salvare il servizio. Riprovi.",
   "servicesTitle": "Servizi",
   "settingCouldNotSave": "Impossibile salvare l'impostazione",

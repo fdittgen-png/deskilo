@@ -33608,6 +33608,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Unidad de venta';
+
+  @override
   String get servicesSaveFailed =>
       'No se pudo guardar el servicio. Inténtelo de nuevo.';
 
