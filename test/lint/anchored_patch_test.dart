@@ -239,6 +239,9 @@ const _reviewed = {
   // reproduced the refusal ("function ... is not unique") before the
   // drop was added.
   'create_workspace@0202',
+  // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
+  // pgTAP 475 and 640 prove the body.
+  'who_can_access_me@1034',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`
@@ -264,11 +267,105 @@ const _foundWhenWidened = {
   'set_seat_block@0809',
   'upsert_site@0789',
   'void_invoice@0942',
+  // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
+  // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
+  'customer_quote_line_clean@0996',
+  'mcp_execute_v1@0739',
+  'mcp_execute_v1@0742',
+  'mcp_execute_v1@0745',
+  'mcp_read_v1@0739',
+  'mcp_read_v1@0742',
+  'mcp_read_v1@0745',
+  'mcp_read_v1@0803',
+  'mcp_target@0804',
+  'mcp_target@0809',
+  'open_payment_intent@0797',
+  'record_accounting_delivery@0693',
+  'record_accounting_delivery@0695',
+  'settle_online_payment@0797',
 };
 
 /// A function whose generator restates it whole every time it changes (`tool/build_template_field_registry_sql.dart`):
 /// its history is restatements by design, and #4396 turns it into rows. Exempt until then.
 const _generatedWhole = {'template_field_registry'};
+/// A whole definition of a public function, in any case (a body restated from `pg_get_functiondef` reads `CREATE OR REPLACE FUNCTION`).
+final _definition = RegExp(r'create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)\s*\(', caseSensitive: false);
+
+/// #4397 -- in-place patches a function may take since its last whole definition; the next change past it restates the function.
+const _patchCeiling = 2;
+
+/// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
+/// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
+const _overPatchCeiling = <String, int>{
+  'admin_create_reservation_for': 6,
+  'apply_validated_decision_0181': 5,
+  'apply_workspace_template': 4,
+  'calendar_items': 8,
+  'cancel_reservation': 3,
+  'compute_postings': 5,
+  'create_invoice': 33,
+  'create_reservation': 5,
+  'create_sample_data': 3,
+  'create_series': 5,
+  'create_workspace_twin': 3,
+  'delete_plan_object': 3,
+  'deployable_entities': 7,
+  'erase_my_membership': 4,
+  'event_type_view_permissions': 3,
+  'event_type_waits_for_decision': 3,
+  'export_my_data': 27,
+  'export_my_personal_data_v1': 3,
+  'export_workspace_configuration': 15,
+  'import_floor_plan_v3': 3,
+  'import_workspace_configuration': 21,
+  'invoice_lines_for': 5,
+  'item_group_check_value': 5,
+  'item_group_params': 3,
+  'item_group_save_core': 3,
+  'join_by_invitation': 3,
+  'join_workspace': 4,
+  'kiosk_act': 5,
+  'member_statement': 8,
+  'preview_my_erasure': 4,
+  'respond_to_event': 10,
+  'save_purchase_order_v1': 3,
+  'save_stock_item_v1': 8,
+  'set_role_permissions': 3,
+  'settle_invoices': 3,
+  'standalone_invoice_issue_core': 3,
+  'stock_apply_lines': 7,
+  'stock_put_away_apply': 4,
+  'stock_record': 3,
+  'sweep_billing_invoices': 3,
+  'tax_reference_valid': 4,
+  'template_publication_rules': 5,
+  'update_reservation': 3,
+};
+
+/// For each patched function, the in-place patches it has taken since its last whole definition. [sources] maps a migration's
+/// four-digit number to its text, in any order.
+Map<String, int> patchesSinceDefinition(Map<String, String> sources) {
+  final out = <String, int>{};
+  for (final number in sources.keys.toList()..sort()) {
+    final source = sources[number]!;
+    final defined = {for (final m in _definition.allMatches(source)) m.group(1)!};
+    for (final name in defined) {
+      out[name] = 0;
+    }
+    for (final name in patchedFunctions(source)) {
+      if (!defined.contains(name)) out[name] = (out[name] ?? 0) + 1;
+    }
+  }
+  out.removeWhere((name, count) => count == 0 || _generatedWhole.contains(name));
+  return out;
+}
+
+/// `function: count` for each function past the ceiling that is not recorded, or past its recorded count.
+List<String> overPatchCeiling(Map<String, int> counts, {Map<String, int> recorded = _overPatchCeiling}) => [
+  for (final e in counts.entries)
+    if (e.value > (recorded[e.key] ?? _patchCeiling)) '${e.key}: ${e.value} (allowed ${recorded[e.key] ?? _patchCeiling})',
+]..sort();
+
 
 /// #2392 — from the facade's restatement on, an MCP function changes by
 /// a whole new definition (a new `mcp_op_<id>` for a new operation), never
@@ -298,7 +395,7 @@ List<String> recreatedAfterPatch(Map<String, String> sources, {bool withBaseline
     for (final name in patchedFunctions(source)) {
       (patchedIn[name] ??= []).add(number);
     }
-    for (final m in RegExp(r'create or replace function public\.(\w+)').allMatches(source)) {
+    for (final m in _definition.allMatches(source)) {
       (recreatedIn[m.group(1)!] ??= []).add(number);
     }
   }
@@ -387,5 +484,27 @@ begin execute pg_temp.anchor_replace(v_def, 'a', 'b'); end \$p\$;''';
       expect(numbers, contains(key.split('@').last),
           reason: '$key names a migration that no longer exists');
     }
+  });
+
+  test('#4397 a function takes at most two patches since its last whole definition (the recorded ones only fall)', () {
+    final counts = patchesSinceDefinition({
+      for (final f in sqlFiles('supabase/migrations')) f.uri.pathSegments.last.substring(0, 4): f.readAsStringSync(),
+    });
+    expect(overPatchCeiling(counts), isEmpty,
+        reason: 'restate the function whole from its live definition (pg_get_functiondef on dev), with "-- restates NNNN"');
+    final stale = [
+      for (final e in _overPatchCeiling.entries)
+        if ((counts[e.key] ?? 0) <= _patchCeiling || (counts[e.key] ?? 0) < e.value) '${e.key}: now ${counts[e.key] ?? 0}',
+    ];
+    expect(stale, isEmpty, reason: 'lower these in _overPatchCeiling, or remove them once at the ceiling or under it');
+  });
+
+  test('#4397 the patch ceiling can fail, and a whole definition in any case resets it', () {
+    const patch = "select pg_get_functiondef('public.f(uuid)'::regprocedure)";
+    expect(patchesSinceDefinition({'0100': 'create or replace function public.f(p uuid)', '0101': patch, '0102': patch, '0103': patch}), {'f': 3});
+    expect(overPatchCeiling({'f': 3}, recorded: const {}), ['f: 3 (allowed 2)']);
+    expect(patchesSinceDefinition({'0100': patch, '0101': patch, '0102': 'CREATE OR REPLACE FUNCTION public.f(p_x uuid)', '0103': patch}), {'f': 1});
+    expect(recreatedAfterPatch({'0100': patch, '0200': 'CREATE OR REPLACE FUNCTION public.f(p uuid)'}), ['f@0200'],
+        reason: 'a restatement copied from pg_get_functiondef is a re-creation too');
   });
 }
