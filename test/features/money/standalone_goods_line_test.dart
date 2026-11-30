@@ -74,7 +74,7 @@ void main() {
 
         await _choose(tester, 'Coffee beans');
         expect(tester.takeException(), isNull);
-        expect(find.byKey(const ValueKey('standalone-line-0-goods-unit')), findsOneWidget);
+        expect(find.byKey(const ValueKey('standalone-line-0-goods-unit-field')), findsOneWidget);
         expect(find.byKey(const ValueKey('standalone-line-0-unit')), findsNothing, reason: 'the item fixes the unit');
         expect(find.byKey(const ValueKey('standalone-line-0-pieces')), findsNothing, reason: 'a bulk item names no pieces');
 
