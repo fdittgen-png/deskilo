@@ -43,7 +43,7 @@ final _dropTable = RegExp(
 /// #4399 -- `select public.ensure_table_guards('public.t'[, reads[, writes]])` (1017) creates a business table's policies:
 /// `t_select`, `mcp_delegated_deny` and, where write permissions are named, `t_insert`, `t_update` and `t_delete`.
 final _guards = RegExp(
-  r"ensure_table_guards\(\s*'(?:public\.)?([a-z0-9_]+)'\s*(?:,\s*([^,)]+?)\s*(?:,\s*([^)]+?)\s*)?)?\)",
+  r"ensure_table_guards\(\s*'(?:public\.)?([a-z0-9_]+)'\s*(?:,\s*(array\[[^\]]*\]|[^,)]+?)\s*(?:,\s*(array\[[^\]]*\]|[^,)]+?)\s*)?)?\)",
   caseSensitive: false,
 );
 
@@ -180,6 +180,9 @@ void main() {
         'public.books.books_select', 'public.books.mcp_delegated_deny', 'public.books.books_insert', 'public.books.books_update',
         'public.books.books_delete',
       });
+      expect(policiesCreatedBy(["select public.ensure_table_guards('public.maps', array['exportData', 'workspaceSettings']);"]), {
+        'public.maps.maps_select', 'public.maps.mcp_delegated_deny',
+      }, reason: 'a comma inside the reads array names no writes');
       expect(policiesCreatedBy(["-- select public.ensure_table_guards('public.ghosts');"]), isEmpty, reason: 'a comment creates nothing');
     });
 
