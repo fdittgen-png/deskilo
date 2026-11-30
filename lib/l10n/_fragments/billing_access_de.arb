@@ -37,5 +37,6 @@
   "billingAccessGroupTitle": "{business} · Konto {ref}",
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
-  "billingAccessPaymentSoon": "Diese Rechnungen von hier aus zu bezahlen, folgt mit einem späteren Update."
+  "billingAccessPaymentSoon": "Diese Rechnungen von hier aus online zu bezahlen, folgt mit einem späteren Update. Wenn Sie bereits bezahlt haben, melden Sie es: Der Betrieb bestätigt es.",
+  "billingAccessDeclare": "Als bezahlt melden"
 }

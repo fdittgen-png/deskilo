@@ -6816,6 +6816,10 @@
   "@billingAccessCodeUnusable": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessDeclare": "Declare as paid",
+  "@billingAccessDeclare": {
+    "description": "#4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid."
+  },
   "billingAccessEnter": "Use a billing code",
   "@billingAccessEnter": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -6899,7 +6903,7 @@
   "@billingAccessNotAllowed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
-  "billingAccessPaymentSoon": "Paying these invoices from here comes with a later update.",
+  "billingAccessPaymentSoon": "Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.",
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },

@@ -5242,6 +5242,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce code est inutilisable. Il peut être erroné, expiré, retiré ou déjà pris par un autre compte. Demandez-en un nouveau à l\'entreprise.';
 
   @override
+  String get billingAccessDeclare => 'Déclarer comme payé';
+
+  @override
   String get billingAccessEnter => 'Utiliser un code de facturation';
 
   @override
@@ -5302,7 +5305,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Payer ces factures d\'ici viendra avec une prochaine mise à jour.';
+      'Payer ces factures en ligne d\'ici viendra avec une prochaine mise à jour. Si vous avez déjà payé, déclarez-le : l\'entreprise le confirme.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {

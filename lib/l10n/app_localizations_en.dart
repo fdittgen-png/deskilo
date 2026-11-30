@@ -5188,6 +5188,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This code cannot be used. It may be wrong, expired, withdrawn or already taken by another account. Ask the business for a new one.';
 
   @override
+  String get billingAccessDeclare => 'Declare as paid';
+
+  @override
   String get billingAccessEnter => 'Use a billing code';
 
   @override
@@ -5248,7 +5251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Paying these invoices from here comes with a later update.';
+      'Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {

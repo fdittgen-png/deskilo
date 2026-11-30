@@ -8141,6 +8141,12 @@ abstract class AppLocalizations {
   /// **'This code cannot be used. It may be wrong, expired, withdrawn or already taken by another account. Ask the business for a new one.'**
   String get billingAccessCodeUnusable;
 
+  /// #4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare as paid'**
+  String get billingAccessDeclare;
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -8234,7 +8240,7 @@ abstract class AppLocalizations {
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Paying these invoices from here comes with a later update.'**
+  /// **'Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.'**
   String get billingAccessPaymentSoon;
 
   /// the billing access of a customer to their own invoices (#4164)

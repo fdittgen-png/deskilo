@@ -46,3 +46,31 @@ Override demoFinanceCommands(DemoFixture fixture) =>
         );
       };
     });
+
+/// #4165 — a billing subject the Demo account reaches through a billing
+/// access (the Demo seed's grants, read by the overview): the Demo store's
+/// commands for that subject, never a membership. The store refuses
+/// invoices that are not the subject's (DKC02), as the server does.
+Override demoBilledFinanceCommands(DemoFixture fixture) =>
+    financeBilledEntryProvider.overrideWith((ref) {
+      final principal = ref.watch(sessionStateProvider).value;
+      return (target, {required subjectId, required businessName, required currency}) async {
+        if (target.installationId != kDemoInstallationId) return null;
+        final key = DemoSpaceKey.values.where((k) => k.id == target.workspaceId).singleOrNull;
+        if (key == null) return null;
+        final space = fixture.space(key);
+        bool current() => ref.mounted && ref.read(sessionStateProvider).value == principal;
+        if (!current()) return null;
+        return FinanceCommandTarget(
+          target: target,
+          memberId: subjectId,
+          businessName: businessName,
+          currency: currency,
+          commands: space.money.accountCommands,
+          gateway: space.money.paymentGateway,
+          isCurrent: current,
+          release: () {},
+          open: () async => false,
+        );
+      };
+    });

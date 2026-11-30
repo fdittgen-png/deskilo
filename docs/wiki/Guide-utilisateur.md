@@ -3711,7 +3711,8 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 - Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
-- Payer ces factures d'ici n'est pas encore proposé.
+- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Payer ces factures en ligne d'ici n'est pas encore proposé.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](#vos-finances-dans-tous-vos-espaces)
 

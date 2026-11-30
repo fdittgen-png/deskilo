@@ -4,13 +4,17 @@
 // names (#2563), grouped by installation exactly as My reservations reads
 // them (#2553 C2). Composed here, where both features are: money sits
 // below me in the feature graph.
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../core/backend/connected_installation_providers.dart';
+import '../core/backend/connected_installations.dart' show ConnectedInstallations;
 import '../core/backend/connected_pool_host_resolver.dart';
 import '../core/backend/connection_outcome.dart' show ConnectionFailure;
 import '../core/backend/context_client_providers.dart';
 import '../core/backend/context_clients.dart';
+import '../core/backend/operation_context.dart' show WorkspaceTarget;
 import '../core/session/session_source.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/me/application/my_reservation_sources.dart';
@@ -62,27 +66,8 @@ final Override financeWorkspaceEntryFromApp = financeWorkspaceEntryProvider
       final pool = ref.watch(connectedInstallationsProvider);
       return (target) async {
         if (!ref.mounted || principal == null || ref.read(sessionStateProvider).value != principal) return null;
-        // #4218 — a host that cannot be reached or verified is no entry, never
-        // an error thrown past the page: the callers say so in words and offer
-        // to try again.
-        final ResolvedWorkspaceHost host;
-        try {
-          final home = await identity(root);
-          host = await resolveFinanceHost(
-            FinanceHost(installationId: target.installationId,
-              workspaceIds: [target.workspaceId], hostedHere: home == target.installationId),
-            connected: () => ref.read(connectedSourcesProvider.future),
-            resolverFor: (origin) => ConnectedPoolHostResolver(
-              active: ActiveInstallationHostResolver(root, identity), root: root,
-              pool: () => pool, sourceOf: (_) => origin),
-          );
-        } on Object catch (e, st) {
-          if (!_isUnreached(e)) rethrow;
-          TraceLogger.instance.warn('money',
-              'finance host not reached or not verified: ${target.financeKey}',
-              error: e, stackTrace: st);
-          return null;
-        }
+        final host = await _financeHost(ref, target, root: root, identity: identity, pool: pool);
+        if (host == null) return null;
         var retained = false;
         try {
           bool current() => ref.mounted &&
@@ -136,6 +121,66 @@ final Override financeWorkspaceEntryFromApp = financeWorkspaceEntryProvider
         } finally {
           if (!retained) host.lease?.release();
         }
+      };
+    });
+
+/// #4218 — the verified host of [target]'s business, or null when it cannot
+/// be reached or verified: never an error thrown past the page; the callers
+/// say so in words and offer to try again.
+Future<ResolvedWorkspaceHost?> _financeHost(Ref ref, WorkspaceTarget target, {
+  required SupabaseClient root,
+  required InstallationIdReader identity,
+  required ConnectedInstallations pool,
+}) async {
+  try {
+    final home = await identity(root);
+    return await resolveFinanceHost(
+      FinanceHost(installationId: target.installationId,
+        workspaceIds: [target.workspaceId], hostedHere: home == target.installationId),
+      connected: () => ref.read(connectedSourcesProvider.future),
+      resolverFor: (origin) => ConnectedPoolHostResolver(
+        active: ActiveInstallationHostResolver(root, identity), root: root,
+        pool: () => pool, sourceOf: (_) => origin),
+    );
+  } on Object catch (e, st) {
+    if (!_isUnreached(e)) rethrow;
+    TraceLogger.instance.warn('money',
+        'finance host not reached or not verified: ${target.financeKey}',
+        error: e, stackTrace: st);
+    return null;
+  }
+}
+
+/// #4165 — enters a business for a billing subject this account reaches
+/// through a billing access: the same verified host as Open, no membership
+/// read (the account has none there); the commands act for the subject and
+/// the business's server checks the access. Nothing is opened: the account
+/// does not enter the business's own screens.
+final Override financeBilledEntryFromApp = financeBilledEntryProvider
+    .overrideWith((ref) {
+      final principal = ref.watch(sessionStateProvider).value;
+      final root = ref.watch(personalClientProvider);
+      final identity = ref.watch(installationIdReaderProvider);
+      final pool = ref.watch(connectedInstallationsProvider);
+      return (target, {required subjectId, required businessName, required currency}) async {
+        if (!ref.mounted || principal == null || ref.read(sessionStateProvider).value != principal) return null;
+        final host = await _financeHost(ref, target, root: root, identity: identity, pool: pool);
+        if (host == null) return null;
+        bool current() => ref.mounted &&
+            ref.read(sessionStateProvider).value == principal &&
+            host.installationId == target.installationId &&
+            host.client.auth.currentUser?.id == host.localUserId &&
+            (host.lease?.isLive ?? true);
+        if (!current()) {
+          host.lease?.release();
+          return null;
+        }
+        return FinanceCommandTarget(target: target, memberId: subjectId,
+          businessName: businessName, currency: currency,
+          commands: SupabaseMemberAccountCommands(host.client),
+          gateway: SupabasePaymentGatewayRepository(host.client),
+          isCurrent: current, release: () => host.lease?.release(),
+          open: () async => false);
       };
     });
 

@@ -3711,7 +3711,8 @@ A business that invoices you can give you a code, so you read what it invoices y
 - These invoices are not counted with what you owe as a member, and they are not in your member lists or exports.
 - A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
 - Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
-- Paying these invoices from here is not offered yet.
+- If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
+- Paying these invoices online from here is not offered yet.
 
 **See also:** [Your finances across spaces](#your-finances-across-spaces)
 
