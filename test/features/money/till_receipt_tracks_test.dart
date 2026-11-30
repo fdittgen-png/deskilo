@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/presentation/till_web_print.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 final _en = AppLocalizationsEn();
 const _format = AppFormat(locale: 'en', currencyCode: 'EUR');
@@ -57,6 +58,8 @@ Map<String, Object?> _frozenLine(String label, {List<Map<String, Object?>> track
 };
 
 void main() {
+  setUpAll(() => initializeDateFormatting('en'));
+
   group('the receipt printer', () {
     test('on the usual page the line is followed by its track IDs, with their quantities', () {
       final roll = _roll(_print([_honey]), EscposCodePage.cp858);
