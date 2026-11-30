@@ -138,6 +138,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.paymentTermProfiles: _ownerBeta,
   WorkspaceFeature.serviceCategories: _ownerBeta,
   WorkspaceFeature.accountingExportProfiles: _ownerBeta,
+  WorkspaceFeature.privacyRecords: _ownerBeta,
   WorkspaceFeature.validationScopes: approvalsAssessment,
   WorkspaceFeature.validationChain: approvalsAssessment,
   WorkspaceFeature.richMessageRefs: _ownerBeta,

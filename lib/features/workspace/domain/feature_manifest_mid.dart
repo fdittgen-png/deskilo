@@ -78,6 +78,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
       surface: FeatureSurface.members,
       tier: FeatureTier.core,
     ),
+  // #4534 — the data stores and retention policies a business keeps on record: a privacy notice and a retention hold name a
+  // policy by its record. Off until an owner asks for it; a notice and a hold keep their words as before.
+  WorkspaceFeature.privacyRecords: FeatureManifestEntry(
+    feature: WorkspaceFeature.privacyRecords,
+    surface: FeatureSurface.settings,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.memberDataExport,
+    defaultOn: false,
+  ),
   // #720 — Finances as three faces (Payments · Consumption · Invoices)
   // under one period chooser. OFF keeps the single column.
   WorkspaceFeature.financeFaces: FeatureManifestEntry(

@@ -13385,6 +13385,48 @@ abstract class AppLocalizations {
   /// **'Workspace data report'**
   String get dataReportTitle;
 
+  /// #4534 privacy records: dataStoreAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a data store'**
+  String get dataStoreAdd;
+
+  /// #4534 privacy records: dataStoreEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit data store'**
+  String get dataStoreEditTitle;
+
+  /// #4534 privacy records: dataStoreNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New data store'**
+  String get dataStoreNewTitle;
+
+  /// #4534 privacy records: dataStorePurpose
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose of the processing'**
+  String get dataStorePurpose;
+
+  /// #4534 privacy records: dataStoresEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No data store yet.'**
+  String get dataStoresEmpty;
+
+  /// #4534 privacy records: dataStoresSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Where the business keeps personal data, for what purpose, under which retention policy'**
+  String get dataStoresSubtitle;
+
+  /// #4534 privacy records: dataStoresTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Data stores'**
+  String get dataStoresTitle;
+
   /// #3612 desk entry: the typed date and amount fields of the form kit
   ///
   /// In en, this message translates to:
@@ -21537,6 +21579,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price negotiations'**
   String get featurePriceNegotiationsTitle;
+
+  /// #4534 privacy records: featurePrivacyRecordsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words.'**
+  String get featurePrivacyRecordsDesc;
+
+  /// #4534 privacy records: featurePrivacyRecordsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy records'**
+  String get featurePrivacyRecordsTitle;
 
   /// #1274 public holidays: the feature switch description
   ///
@@ -34630,6 +34684,12 @@ abstract class AppLocalizations {
   /// **'Who you invoice'**
   String get masterDataCustomersDesc;
 
+  /// #4534 privacy records: masterDataDataStoresDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The places the business keeps personal data in, with their purpose and the retention policy they follow.'**
+  String get masterDataDataStoresDesc;
+
   /// #4512 expense categories: masterDataExpenseCategoriesDesc
   ///
   /// In en, this message translates to:
@@ -34707,6 +34767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where your goods are kept'**
   String get masterDataPlacesDesc;
+
+  /// #4534 privacy records: masterDataRetentionPoliciesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The periods the business keeps personal data for, each with its basis. A privacy notice, a data store and a retention hold name one.'**
+  String get masterDataRetentionPoliciesDesc;
 
   /// #3563 Helper under a field that names master data (a country, a currency): what can be typed.
   ///
@@ -44780,6 +44846,18 @@ abstract class AppLocalizations {
   /// **'Region: {region}'**
   String privacyNoticeRegion(String region);
 
+  /// #4534 privacy records: privacyNoticeRetentionPolicy
+  ///
+  /// In en, this message translates to:
+  /// **'Retention: {name}, {period}. {basis}'**
+  String privacyNoticeRetentionPolicy(String name, String period, String basis);
+
+  /// #4534 privacy records: privacyNoticeRetentionText
+  ///
+  /// In en, this message translates to:
+  /// **'Retention: {text}'**
+  String privacyNoticeRetentionText(String text);
+
   /// #1914 privacy notice: privacyNoticeRights
   ///
   /// In en, this message translates to:
@@ -44864,6 +44942,42 @@ abstract class AppLocalizations {
   /// **'Optional. On, this device\'s address and each notification go to the push service; off, the app keeps working and nothing is sent to this device.'**
   String get privacyPushOnDeviceHint;
 
+  /// #4534 privacy records: privacyRecordNameInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Give a name of 1 to 120 characters that no other active record of this kind uses.'**
+  String get privacyRecordNameInvalid;
+
+  /// #4534 privacy records: privacyRecordPeriodInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'A period is a whole number of months from 1 to 1200, or empty.'**
+  String get privacyRecordPeriodInvalid;
+
+  /// #4534 privacy records: privacyRecordPolicyInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an active retention policy of the business.'**
+  String get privacyRecordPolicyInvalid;
+
+  /// #4534 privacy records: privacyRecordSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The record was not saved. Try again.'**
+  String get privacyRecordSaveFailed;
+
+  /// #4534 privacy records: privacyRecordTextInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Write 1 to 500 characters.'**
+  String get privacyRecordTextInvalid;
+
+  /// #4534 privacy records: privacyRecordsRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired records'**
+  String get privacyRecordsRetiredSection;
+
   /// #3628 privacy requests at the desk: chip: requests answered (completed or refused)
   ///
   /// In en, this message translates to:
@@ -44899,6 +45013,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for an answer'**
   String get privacyRequestsOpen;
+
+  /// #4534 privacy records: privacyRetentionPolicyField
+  ///
+  /// In en, this message translates to:
+  /// **'Retention policy'**
+  String get privacyRetentionPolicyField;
+
+  /// #4534 privacy records: privacyRetentionPolicyNone
+  ///
+  /// In en, this message translates to:
+  /// **'None recorded'**
+  String get privacyRetentionPolicyNone;
 
   /// Shown as the text in refusal text (core), and 3 other places.
   ///
@@ -52107,6 +52233,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The retention period has ended: the space may review the erasure'**
   String get retentionPeriodEnded;
+
+  /// #4534 privacy records: retentionPoliciesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No retention policy yet.'**
+  String get retentionPoliciesEmpty;
+
+  /// #4534 privacy records: retentionPoliciesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'How long the business keeps what each policy covers, and on what basis'**
+  String get retentionPoliciesSubtitle;
+
+  /// #4534 privacy records: retentionPoliciesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Retention policies'**
+  String get retentionPoliciesTitle;
+
+  /// #4534 privacy records: retentionPolicyAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a policy'**
+  String get retentionPolicyAdd;
+
+  /// #4534 privacy records: retentionPolicyBasis
+  ///
+  /// In en, this message translates to:
+  /// **'Legal basis or reason'**
+  String get retentionPolicyBasis;
+
+  /// #4534 privacy records: retentionPolicyEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit retention policy'**
+  String get retentionPolicyEditTitle;
+
+  /// #4534 privacy records: retentionPolicyMonths
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{{months} month} other{{months} months}}'**
+  String retentionPolicyMonths(int months);
+
+  /// #4534 privacy records: retentionPolicyNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New retention policy'**
+  String get retentionPolicyNewTitle;
+
+  /// #4534 privacy records: retentionPolicyNoPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'As long as the basis requires'**
+  String get retentionPolicyNoPeriod;
+
+  /// #4534 privacy records: retentionPolicyPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'Period in months'**
+  String get retentionPolicyPeriod;
+
+  /// #4534 privacy records: retentionPolicyPeriodHint
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty when the basis sets the term'**
+  String get retentionPolicyPeriodHint;
 
   /// #2571 retention holds and dispositions
   ///

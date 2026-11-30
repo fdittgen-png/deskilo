@@ -368,6 +368,9 @@ abstract final class HelpAnchor {
   static const settingsDevices = 'user.workspace.settings.devices';
   /// #4485 — the Master data page and its groups.
   static const masterData = 'user.workspace.settings.master-data';
+
+  /// #4534 -- the retention policies and data stores kept on record.
+  static const settingsPrivacyRecords = 'user.workspace.settings.privacy-records';
   static const masterDataMeasures = 'user.workspace.master-data.measures';
   static const masterDataCatalogue = 'user.workspace.master-data.catalogue';
   static const masterDataPlaces = 'user.workspace.master-data.places';

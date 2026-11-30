@@ -8502,6 +8502,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dataReportTitle => 'Datenbericht des Spaces';
 
   @override
+  String get dataStoreAdd => 'Datenspeicher hinzufügen';
+
+  @override
+  String get dataStoreEditTitle => 'Datenspeicher bearbeiten';
+
+  @override
+  String get dataStoreNewTitle => 'Neuer Datenspeicher';
+
+  @override
+  String get dataStorePurpose => 'Zweck der Verarbeitung';
+
+  @override
+  String get dataStoresEmpty => 'Noch kein Datenspeicher.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Wo das Unternehmen personenbezogene Daten speichert, zu welchem Zweck, nach welcher Aufbewahrungsrichtlinie';
+
+  @override
+  String get dataStoresTitle => 'Datenspeicher';
+
+  @override
   String get dateFieldImpossible => 'Dieses Datum gibt es nicht.';
 
   @override
@@ -13376,6 +13398,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsTitle => 'Preisverhandlungen';
+
+  @override
+  String get featurePrivacyRecordsDesc =>
+      'Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
 
   @override
   String get featurePublicHolidaysDesc =>
@@ -21982,6 +22011,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataCustomersDesc => 'Wem Sie Rechnungen stellen';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.';
 
@@ -22023,6 +22056,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Wo Ihre Waren lagern';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'Die Fristen, für die das Unternehmen personenbezogene Daten aufbewahrt, jede mit ihrer Grundlage. Ein Datenschutzhinweis, ein Datenspeicher und eine Aufbewahrungssperre nennen eine davon.';
 
   @override
   String get masterDataSearchHint =>
@@ -28263,6 +28300,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Aufbewahrung: $name, $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Aufbewahrung: $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'Ihre Rechte: $contact';
   }
@@ -28311,6 +28362,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Optional. Ein: Die Adresse dieses Geräts und jede Benachrichtigung gehen an den Push-Dienst; aus: Die App funktioniert weiter und an dieses Gerät wird nichts gesendet.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Geben Sie einen Namen mit 1 bis 120 Zeichen an, den kein anderer aktiver Eintrag dieser Art verwendet.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200 oder leer.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Wählen Sie eine aktive Aufbewahrungsrichtlinie des Unternehmens.';
+
+  @override
+  String get privacyRecordSaveFailed =>
+      'Der Eintrag wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Schreiben Sie 1 bis 500 Zeichen.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Zurückgezogene Einträge';
+
+  @override
   String get privacyRequestsAnswered => 'Beantwortet';
 
   @override
@@ -28327,6 +28400,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'Wartet auf Antwort';
+
+  @override
+  String get privacyRetentionPolicyField => 'Aufbewahrungsrichtlinie';
+
+  @override
+  String get privacyRetentionPolicyNone => 'Keine erfasst';
 
   @override
   String get privacySelfServiceOff =>
@@ -32768,6 +32847,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'Die Aufbewahrungsfrist ist abgelaufen: der Space kann die Löschung prüfen';
+
+  @override
+  String get retentionPoliciesEmpty => 'Noch keine Aufbewahrungsrichtlinie.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'Wie lange das Unternehmen aufbewahrt, was jede Richtlinie umfasst, und auf welcher Grundlage';
+
+  @override
+  String get retentionPoliciesTitle => 'Aufbewahrungsrichtlinien';
+
+  @override
+  String get retentionPolicyAdd => 'Richtlinie hinzufügen';
+
+  @override
+  String get retentionPolicyBasis => 'Rechtsgrundlage oder Grund';
+
+  @override
+  String get retentionPolicyEditTitle => 'Aufbewahrungsrichtlinie bearbeiten';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months Monate',
+      one: '$months Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'Neue Aufbewahrungsrichtlinie';
+
+  @override
+  String get retentionPolicyNoPeriod =>
+      'So lange, wie die Grundlage es verlangt';
+
+  @override
+  String get retentionPolicyPeriod => 'Frist in Monaten';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Leer lassen, wenn die Grundlage die Frist bestimmt';
 
   @override
   String retentionResetRefused(String why) {

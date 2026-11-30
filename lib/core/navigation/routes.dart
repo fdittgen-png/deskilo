@@ -94,6 +94,9 @@ abstract final class Routes {
   static const settingsColours = '/settings/colours';
   static const settingsDevices = '/settings/devices';
   static const settingsMasterData = '/settings/master-data';
+  /// #4534 -- the retention policies and data stores the business keeps on record.
+  static const settingsRetentionPolicies = '/settings/retention-policies';
+  static const settingsDataStores = '/settings/data-stores';
   static const settingsNumberSequences = '/settings/number-sequences';
   static const settingsPaymentTerms = '/settings/payment-terms';
   static const settingsPersonalInfo = '/settings/personal-info';

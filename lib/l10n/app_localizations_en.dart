@@ -8432,6 +8432,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataReportTitle => 'Workspace data report';
 
   @override
+  String get dataStoreAdd => 'Add a data store';
+
+  @override
+  String get dataStoreEditTitle => 'Edit data store';
+
+  @override
+  String get dataStoreNewTitle => 'New data store';
+
+  @override
+  String get dataStorePurpose => 'Purpose of the processing';
+
+  @override
+  String get dataStoresEmpty => 'No data store yet.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Where the business keeps personal data, for what purpose, under which retention policy';
+
+  @override
+  String get dataStoresTitle => 'Data stores';
+
+  @override
   String get dateFieldImpossible => 'This date does not exist.';
 
   @override
@@ -13253,6 +13275,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsTitle => 'Price negotiations';
+
+  @override
+  String get featurePrivacyRecordsDesc =>
+      'The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Privacy records';
 
   @override
   String get featurePublicHolidaysDesc =>
@@ -21774,6 +21803,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataCustomersDesc => 'Who you invoice';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'The places the business keeps personal data in, with their purpose and the retention policy they follow.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'The categories an expense or a receipt is filed under: your own list, in your own words.';
 
@@ -21814,6 +21847,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Where your goods are kept';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'The periods the business keeps personal data for, each with its basis. A privacy notice, a data store and a retention hold name one.';
 
   @override
   String get masterDataSearchHint =>
@@ -27985,6 +28022,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Retention: $name, $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Retention: $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'Your rights: $contact';
   }
@@ -28033,6 +28084,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Optional. On, this device\'s address and each notification go to the push service; off, the app keeps working and nothing is sent to this device.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Give a name of 1 to 120 characters that no other active record of this kind uses.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'A period is a whole number of months from 1 to 1200, or empty.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Choose an active retention policy of the business.';
+
+  @override
+  String get privacyRecordSaveFailed => 'The record was not saved. Try again.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Write 1 to 500 characters.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Retired records';
+
+  @override
   String get privacyRequestsAnswered => 'Answered';
 
   @override
@@ -28049,6 +28121,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'Waiting for an answer';
+
+  @override
+  String get privacyRetentionPolicyField => 'Retention policy';
+
+  @override
+  String get privacyRetentionPolicyNone => 'None recorded';
 
   @override
   String get privacySelfServiceOff =>
@@ -32441,6 +32519,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'The retention period has ended: the space may review the erasure';
+
+  @override
+  String get retentionPoliciesEmpty => 'No retention policy yet.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'How long the business keeps what each policy covers, and on what basis';
+
+  @override
+  String get retentionPoliciesTitle => 'Retention policies';
+
+  @override
+  String get retentionPolicyAdd => 'Add a policy';
+
+  @override
+  String get retentionPolicyBasis => 'Legal basis or reason';
+
+  @override
+  String get retentionPolicyEditTitle => 'Edit retention policy';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '$months month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'New retention policy';
+
+  @override
+  String get retentionPolicyNoPeriod => 'As long as the basis requires';
+
+  @override
+  String get retentionPolicyPeriod => 'Period in months';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Leave empty when the basis sets the term';
 
   @override
   String retentionResetRefused(String why) {

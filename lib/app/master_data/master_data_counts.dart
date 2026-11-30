@@ -20,6 +20,7 @@ import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
+import '../../features/workspace/providers/privacy_record_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'master_data_kinds.dart';
 
@@ -46,5 +47,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),
   MasterDataKind.accountingExportProfiles => accountingExportProfilesProvider(workspaceId),
+  MasterDataKind.retentionPolicies => retentionPoliciesProvider(workspaceId),
+  MasterDataKind.dataStores => privacyDataStoresProvider(workspaceId),
   MasterDataKind.sites => sitesProvider,
 };
