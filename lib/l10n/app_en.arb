@@ -56525,6 +56525,39 @@
   "@tillLayoutCalcPush": {
     "description": "#4448 the calculator's result becomes the last basket line's quantity"
   },
+  "tillLayoutCanvasHelp": "The grid of the layout",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "The widgets you can add",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Long press and drag to move it, or use the buttons below the grid",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, column {col}, row {row}, {cols} by {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics. The numbers are not counts: a column and a row are a place on the grid, and the last two are its size, read as a dimension; the sentence has no noun to agree with. [not a count: col, row, cols, rows]",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Which function?",
   "@tillLayoutChooseFunction": {
     "description": "#4448 the till layout editor"
@@ -56643,6 +56676,14 @@
   "@tillLayoutKindUnknown": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutLoadNew": "Load the new layout",
+  "@tillLayoutLoadNew": {
+    "description": "#4448 part B: tillLayoutLoadNew — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
+  "tillLayoutNewPublished": "A new layout is published for this till.",
+  "@tillLayoutNewPublished": {
+    "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
@@ -56666,6 +56707,14 @@
   "tillLayoutPageSale": "Sale",
   "@tillLayoutPageSale": {
     "description": "#4448 the till layout editor"
+  },
+  "tillLayoutPreviewHelp": "The preview of the layout",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Show the preview",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
   },
   "tillLayoutPublish": "Publish to the till",
   "@tillLayoutPublish": {
@@ -56694,6 +56743,10 @@
   "tillLayoutResetDone": "This till uses its generated keys again.",
   "@tillLayoutResetDone": {
     "description": "#4448 resetting a till to the keys it generates"
+  },
+  "tillLayoutResizeHandle": "Drag to resize",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
   },
   "tillLayoutSizeDesk": "Desk width",
   "@tillLayoutSizeDesk": {

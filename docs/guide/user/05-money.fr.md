@@ -1103,7 +1103,7 @@ Activez **Dispositions de caisse** (il faut les sessions de caisse). Dans **Tiro
 
 La disposition a une grille pour chaque largeur où la caisse est utilisée : **Largeur téléphone**, **Largeur tablette** et **Largeur bureau**. **Ajouter un élément** place une touche article, une touche de fonction (comme **Encaisser en espèces** ou **Client suivant**), un pavé numérique, une calculatrice, le panier, le total et la monnaie ou un autre outil à la première place libre où il tient. Touchez un élément pour le sélectionner ; les boutons sous la grille le déplacent et l'élargissent, le rétrécissent, l'allongent ou le raccourcissent d'un pas à la fois. Un pas qui sortirait de la grille, chevaucherait un autre élément ou rendrait un outil trop petit n'est pas proposé.
 
-**Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une caisse déjà ouverte garde sa disposition jusqu'à sa prochaine session : la caisse ne change jamais pendant une vente. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles. Une disposition sans touche d'article ni de catégorie ne vend rien : la caisse et son boîtier gardent les touches qu'ils font de vos articles, et l'éditeur le dit avant que vous la publiiez.
+**Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une disposition publiée pendant une vente ne change pas cette vente : dès que le panier est vide, la caisse propose **Charger la nouvelle disposition** et affiche la nouvelle disposition quand vous appuyez dessus. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles. Une disposition sans touche d'article ni de catégorie ne vend rien : la caisse et son boîtier gardent les touches qu'ils font de vos articles, et l'éditeur le dit avant que vous la publiiez.
 
 À la caisse, les touches agissent comme vous les avez placées. Le **pavé numérique** saisit une quantité avec le séparateur décimal de votre langue (1,5) ; la touche d'article suivante vend cette quantité, et un article pesé la prend comme poids au lieu de la demander. **Quantité ×** place plutôt la quantité saisie sur la dernière ligne. La **calculatrice** compte exactement, et **Sur la ligne choisie** fait de son résultat la quantité de cette ligne : celle que vous avez touchée dans le panier, sinon la dernière. Pour un membre qui a le droit de modifier un prix, **Prendre comme prix** propose le résultat comme prix de la ligne et en demande la raison. Le pavé saisit dans le champ qui a le focus (un code-barres dans le champ de lecture), et un poids, un prix ou l'espèces remises reprennent le même pavé dans leur fenêtre. Une **touche de catégorie** ouvre la page qu'elle nomme.
 
@@ -1114,6 +1114,21 @@ La disposition a une grille pour chaque largeur où la caisse est utilisée : **
 **Réimprimer le dernier ticket** affiche de nouveau le ticket de la dernière vente, marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. Un duplicata ne prend jamais un nouveau numéro de ticket, et chaque duplicata imprimé est compté.
 
 **Retour de consigne** reprend la consigne du dernier article enregistré (les bouteilles d'un pack d'eau, par exemple) : saisissez d'abord le nombre sur le pavé, sinon une seule est reprise. La consigne est déduite de la vente et figure comme **Consigne reprise** sur le ticket ; elle revient en stock quand la vente est faite. Il faut le droit **Modifier un prix à la caisse**, ce n'est pas possible hors ligne, une consigne suivie par lot ou étiquette n'est pas reprise à la caisse, et une vente dont le total ne serait pas supérieur à zéro n'est pas faite (remboursez alors les consignes depuis le tiroir).
+
+<!-- anchor: user.money.till-layout.canvas -->
+#### La grille
+
+Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faites un appui long sur un élément puis faites-le glisser ailleurs (avec une souris, appuyez et faites glisser) : un contour montre où il arrive, en rouge là où il ne peut pas aller, et il revient à sa place si vous le lâchez là. La poignée au coin de l'élément sélectionné l'agrandit ou le réduit. Les boutons sous la grille font la même chose pas à pas, et au clavier les flèches déplacent l'élément sélectionné et Maj avec une flèche le redimensionne. Un élément ne sort jamais de la grille, ne recouvre jamais un autre élément et ne devient jamais plus petit que ce que son outil demande.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Les éléments à ajouter
+
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, note client et les autres outils. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Aperçu
+
+L'aperçu montre la page à la largeur choisie telle que la caisse la dispose, aux proportions de la caisse, et ne réagit à aucun toucher. Sur un grand écran il est à côté de la grille ; sur un téléphone, **Afficher l'aperçu** l'ouvre sous la grille.
 
 <!-- anchor: user.money.till-offline -->
 ### Quand la caisse est hors ligne

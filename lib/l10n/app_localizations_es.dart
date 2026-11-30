@@ -43724,6 +43724,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillLayoutCalcPush => 'A la línea elegida';
 
   @override
+  String get tillLayoutCanvasHelp => 'La cuadrícula de la disposición';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Los elementos que puede añadir';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Mantener pulsado y arrastrar para moverlo, o usar los botones bajo la cuadrícula';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, columna $col, fila $row, $cols por $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => '¿Qué función?';
 
   @override
@@ -43810,6 +43831,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un elemento que esta aplicación no conoce';
 
   @override
+  String get tillLayoutLoadNew => 'Cargar el nuevo diseño';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Hay un nuevo diseño publicado para esta caja.';
+
+  @override
   String get tillLayoutNoRoom =>
       'No hay sitio libre para este elemento en esta cuadrícula.';
 
@@ -43828,6 +43856,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Venta';
+
+  @override
+  String get tillLayoutPreviewHelp => 'La vista previa de la disposición';
+
+  @override
+  String get tillLayoutPreviewShow => 'Mostrar la vista previa';
 
   @override
   String get tillLayoutPublish => 'Publicar en la caja';
@@ -43852,6 +43886,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Esta caja vuelve a usar sus teclas generadas.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Arrastrar para cambiar el tamaño';
 
   @override
   String get tillLayoutSizeDesk => 'Ancho de escritorio';

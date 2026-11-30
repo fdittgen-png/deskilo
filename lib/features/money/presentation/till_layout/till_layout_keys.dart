@@ -2,8 +2,9 @@
 //
 // #4448 -- the till's keys as its published layout places them. A till without a published layout, or a business
 // without till layouts, keeps the generated keys of #4366 unchanged. An item key whose item is no longer sold is shown
-// "No longer for sale" and disabled: never a crash, and the rest of the sale goes on. The layout is read once per till
-// screen, so a layout published during a sale reaches the till at its next session.
+// "No longer for sale" and disabled: never a crash, and the rest of the sale goes on. #4448 part B -- a layout change never
+// reaches an open sale: the device holds the layout it shows (tillLayoutShown); the published layout is read again each time a sale
+// closes, and a newer one is offered ("Load the new layout") only while the basket is empty.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../domain/counter_till.dart';
 import '../../domain/till_keypad.dart';
 import '../../domain/till_layout.dart';
+import '../../domain/till_layout_hold.dart';
 import '../../domain/till_print_job.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_printer_providers.dart';
@@ -36,7 +38,7 @@ import 'till_price_dialogs.dart';
 /// The height of one row of a laid-out till.
 const double _rowHeight = 72;
 
-class TillKeysOrLayout extends ConsumerWidget {
+class TillKeysOrLayout extends ConsumerStatefulWidget {
   const TillKeysOrLayout({
     super.key,
     required this.workspaceId,
@@ -59,23 +61,81 @@ class TillKeysOrLayout extends ConsumerWidget {
   final VoidCallback onPayCash;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final generated = TillKeys(key: const ValueKey('till-keys'), items: items, onTap: (k) => onTap(k, null));
-    final till = tillId;
+  ConsumerState<TillKeysOrLayout> createState() => _TillKeysOrLayoutState();
+}
+
+class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
+  late bool _saleOpen = !widget.session.state.value.empty;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.session.state.addListener(_onSale);
+  }
+
+  @override
+  void dispose() {
+    widget.session.state.removeListener(_onSale);
+    super.dispose();
+  }
+
+  /// A sale that closes reads the published layout again: a newer one is then offered, never pushed into a sale.
+  void _onSale() {
+    final open = !widget.session.state.value.empty;
+    if (open == _saleOpen) return;
+    final till = widget.tillId;
+    if (!open && till != null) ref.invalidate(tillPublishedLayoutProvider((workspaceId: widget.workspaceId, tillId: till)));
+    setState(() => _saleOpen = open);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final generated = TillKeys(key: const ValueKey('till-keys'), items: widget.items, onTap: (k) => widget.onTap(k, null));
+    final till = widget.tillId;
     if (till == null || !ref.watch(tillLayoutsOnProvider)) return generated;
-    final layout = ref.watch(tillPublishedLayoutProvider((workspaceId: workspaceId, tillId: till))).value;
-    final sold = items.value;
+    final read = ref.watch(tillPublishedLayoutProvider((workspaceId: widget.workspaceId, tillId: till)));
+    final hold = ref.watch(tillLayoutHoldsProvider.select((m) => m[till] ?? const TillLayoutHold()));
+    // the first layout this device meets is the one it shows, once it is read
+    if (!hold.taken && read.hasValue) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !(ref.read(tillLayoutHoldsProvider)[till]?.taken ?? false)) ref.read(tillLayoutHoldsProvider.notifier).take(till, read.value);
+      });
+    }
+    final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
+    final keys = _keysOf(shown.layout, generated);
+    if (!shown.offerNew) return keys;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MaterialBanner(
+          key: const ValueKey('till-layout-new'),
+          content: Text(context.l10n.tillLayoutNewPublished),
+          actions: [
+            TextButton(
+              key: const ValueKey('till-layout-load-new'),
+              onPressed: () => ref.read(tillLayoutHoldsProvider.notifier).take(till, read.value),
+              child: Text(context.l10n.tillLayoutLoadNew),
+            ),
+          ],
+        ),
+        Expanded(child: keys),
+      ],
+    );
+  }
+
+  Widget _keysOf(TillLayout? layout, Widget generated) {
+    final sold = widget.items.value;
     // no layout, one with nothing to sell (#4543), or the items not read yet (or not readable): the generated keys stand
     if (layout == null || layout.pages.isEmpty || !layout.sells || sold == null) return generated;
     return _LaidOut(
       key: const ValueKey('till-layout-laid-out'),
       layout: layout,
       items: sold,
-      session: session,
+      session: widget.session,
       copies: ref.watch(tillCopyPortProvider),
       onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
-      onTap: onTap,
-      onPayCash: onPayCash,
+      onTap: widget.onTap,
+      onPayCash: widget.onPayCash,
     );
   }
 

@@ -43862,6 +43862,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutCalcPush => 'Auf die gewählte Zeile';
 
   @override
+  String get tillLayoutCanvasHelp => 'Das Raster des Layouts';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Die Elemente zum Hinzufügen';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Lange drücken und ziehen, um es zu verschieben, oder die Schaltflächen unter dem Raster verwenden';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, Spalte $col, Zeile $row, $cols mal $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Welche Funktion?';
 
   @override
@@ -43947,6 +43968,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutKindUnknown => 'Ein Element, das diese App nicht kennt';
 
   @override
+  String get tillLayoutLoadNew => 'Neues Layout laden';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Für diese Kasse ist ein neues Layout veröffentlicht.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
 
@@ -43965,6 +43993,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillLayoutPageSale => 'Verkauf';
+
+  @override
+  String get tillLayoutPreviewHelp => 'Die Vorschau des Layouts';
+
+  @override
+  String get tillLayoutPreviewShow => 'Vorschau anzeigen';
 
   @override
   String get tillLayoutPublish => 'An die Kasse veröffentlichen';
@@ -43989,6 +44023,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Diese Kasse nutzt wieder ihre erzeugten Tasten.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Zum Ändern der Größe ziehen';
 
   @override
   String get tillLayoutSizeDesk => 'Desktopbreite';

@@ -3356,7 +3356,7 @@ Turn on **Till layouts** (it needs till sessions). In **Till drawer**, someone w
 
 The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
 
-**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A till already open keeps its layout until its next session: the till never changes under a running sale. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
+**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A layout published while a sale is open does not change that sale: once the basket is empty, the till offers **Load the new layout** and shows the new layout when you press it. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
 
 At the till, the layout's keys work as you placed them. The **numeric keypad** types a quantity in your language's decimal mark (1,5 in French, 1.5 in English); the next item key you press sells that quantity, and a weighed item takes it as its weight instead of asking. **Quantity ×** puts the typed quantity on the last line instead. The **calculator** counts exactly, and **Onto the selected line** makes its result that line's quantity: the line you touched in the basket, else the last one. For a member with the right to override a price, **Use as price** offers the result as the line's price and asks the reason. The keypad types into the field that has the focus (a barcode in the scan field), and a weight, a price or the cash handed over takes the same pad in its window. A **category key** opens the page it names.
 
@@ -3367,6 +3367,18 @@ At the till, the layout's keys work as you placed them. The **numeric keypad** t
 **Reprint the last receipt** shows the last sale's receipt again, marked **COPY 1**, **COPY 2** and so on. A copy never takes a new receipt number, and every copy printed is counted.
 
 **Deposit return** takes back the deposit of the last item rung up (the bottles of a crate of water, say): type how many on the keypad first, or one is taken. The deposit is taken off the sale and shows as **Deposit returned** on the receipt; it comes back into stock when the sale is made. It needs the right **Change a price at the till**, it is not done offline, a deposit tracked by lot or tag is not taken back at the till, and a sale whose total would not be above zero is not made (pay the deposits out from the drawer instead).
+
+#### The grid
+
+Each widget sits on the grid of the width chosen above it. Long press a widget and drag it to another place (with a mouse, press and drag): an outline shows where it lands, in red where it cannot go, and it goes back if you let go there. The handle at the corner of the selected widget makes it larger or smaller. The buttons under the grid do the same one step at a time, and on a keyboard the arrow keys move the selected widget and Shift with an arrow key resizes it. A widget never leaves the grid, never lies on another and never gets smaller than its tool needs.
+
+#### Widgets you can add
+
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the customer note and the other tools. An item key asks which item it sells; a function key asks which function it runs.
+
+#### Preview
+
+The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, **Show the preview** opens it under the grid.
 
 ### When the till is offline
 

@@ -39,6 +39,9 @@ if [[ "$q" == *current_database* ]]; then
   n=$(cat "$STUB/count.$tag" 2>/dev/null || echo 0)
   echo $((n + 1)) > "$STUB/count.$tag"
   if [ "$n" -ge 1 ] && [ -f "$STUB/$tag.identity.2" ]; then cat "$STUB/$tag.identity.2"; else cat "$STUB/$tag.identity"; fi
+elif [[ "$q" == *json_object_agg* ]]; then
+  # #4397: the function snapshot query (scripts/function_snapshot.py) -- no function bodies in this fixture
+  echo '{}'
 else
   cat "$STUB/$tag.lines"
 fi

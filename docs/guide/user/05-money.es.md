@@ -1103,7 +1103,7 @@ Active **Diseños de caja** (requiere las sesiones de caja). En **Cajón de caja
 
 El diseño tiene una cuadrícula para cada ancho en que se usa la caja: **Ancho de teléfono**, **Ancho de tableta** y **Ancho de escritorio**. **Añadir un elemento** coloca una tecla de artículo, una tecla de función (como **Cobrar en efectivo** o **Siguiente cliente**), un teclado numérico, una calculadora, la cesta, el total y el cambio u otra herramienta en el primer sitio libre donde cabe. Toque un elemento para seleccionarlo; los botones bajo la cuadrícula lo mueven y lo hacen más ancho, más estrecho, más alto o más bajo paso a paso. No se ofrece un paso que saldría de la cuadrícula, se superpondría a otro elemento o dejaría una herramienta demasiado pequeña.
 
-**Guardar** conserva un borrador; **Publicar en la caja** lo convierte en el diseño que usa la caja. Una caja ya abierta conserva su diseño hasta su próxima sesión: la caja nunca cambia durante una venta. Si otra persona cambió el diseño desde que lo abrió, se rechaza el guardado con **Alguien ha cambiado este diseño; vuelva a cargarlo.** Un diseño que el servidor no puede aceptar se rechaza con su primer problema. Una caja sin diseño publicado conserva las teclas que genera a partir de sus artículos. Un diseño sin teclas de artículo ni de categoría no vende nada: la caja y su terminal conservan las teclas que crean a partir de sus artículos, y el editor lo dice antes de que lo publique.
+**Guardar** conserva un borrador; **Publicar en la caja** lo convierte en el diseño que usa la caja. Un diseño publicado durante una venta no cambia esa venta: en cuanto la cesta está vacía, la caja ofrece **Cargar el nuevo diseño** y muestra el nuevo diseño cuando lo pulsa. Si otra persona cambió el diseño desde que lo abrió, se rechaza el guardado con **Alguien ha cambiado este diseño; vuelva a cargarlo.** Un diseño que el servidor no puede aceptar se rechaza con su primer problema. Una caja sin diseño publicado conserva las teclas que genera a partir de sus artículos. Un diseño sin teclas de artículo ni de categoría no vende nada: la caja y su terminal conservan las teclas que crean a partir de sus artículos, y el editor lo dice antes de que lo publique.
 
 En la caja, las teclas funcionan como las colocó. El **teclado numérico** escribe una cantidad con el separador decimal de su idioma (1,5); la siguiente tecla de artículo vende esa cantidad, y un artículo pesado la toma como su peso en lugar de preguntarlo. **Cantidad ×** pone la cantidad escrita en la última línea. La **calculadora** cuenta con exactitud, y **A la línea elegida** hace de su resultado la cantidad de esa línea: la que tocó en la cesta, si no la última. A quien puede cambiar un precio, **Usar como precio** le ofrece el resultado como precio de la línea y le pide el motivo. El teclado escribe en el campo que tiene el foco (un código de barras en el campo de lectura), y un peso, un precio o el efectivo entregado reciben el mismo teclado en su ventana. Una **tecla de categoría** abre la página que nombra.
 
@@ -1114,6 +1114,21 @@ En la caja, las teclas funcionan como las colocó. El **teclado numérico** escr
 **Reimprimir el último ticket** muestra de nuevo el tique de la última venta, marcado **COPIA 1**, **COPIA 2**, etc. Una copia nunca toma un nuevo número de tique, y cada copia impresa se cuenta.
 
 **Devolución de envase** devuelve el envase del último artículo registrado (las botellas de un pack de agua, por ejemplo): escriba antes la cantidad en el teclado, o se toma uno. El envase se descuenta de la venta y aparece como **Envase devuelto** en el tique; vuelve al stock cuando se hace la venta. Requiere el derecho **Cambiar un precio en la caja**, no se hace sin conexión, un envase seguido por lote o etiqueta no se devuelve en la caja, y una venta cuyo total no sería superior a cero no se hace (pague entonces los envases desde el cajón).
+
+<!-- anchor: user.money.till-layout.canvas -->
+#### La cuadrícula
+
+Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado un elemento y arrástrelo a otro lugar (con un ratón, pulse y arrastre): un contorno muestra dónde quedará, en rojo donde no puede ir, y vuelve a su sitio si lo suelta allí. El tirador en la esquina del elemento seleccionado lo agranda o lo reduce. Los botones bajo la cuadrícula hacen lo mismo paso a paso, y con un teclado las flechas mueven el elemento seleccionado y Mayús con una flecha cambia su tamaño. Un elemento nunca sale de la cuadrícula, nunca queda sobre otro y nunca es más pequeño de lo que su herramienta necesita.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Los elementos que puede añadir
+
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, nota del cliente y las demás herramientas. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Vista previa
+
+La vista previa muestra la página en el ancho elegido tal como la caja la dispone, con las proporciones de la caja, y no responde a ningún toque. En una pantalla ancha está junto a la cuadrícula; en un teléfono, **Mostrar la vista previa** la abre bajo la cuadrícula.
 
 <!-- anchor: user.money.till-offline -->
 ### Cuando la caja está sin conexión

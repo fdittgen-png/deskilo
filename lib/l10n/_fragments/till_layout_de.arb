@@ -84,5 +84,7 @@
   "tillReturnNotAllowed": "Sie dürfen an der Kasse kein Pfand zurücknehmen.",
   "tillReturnTracked": "Dieses Pfand wird nach Charge oder Etikett verfolgt: Es wird nicht an der Kasse zurückgenommen.",
   "tillReturnNotDeposit": "Dieser Artikel ist kein Pfand eines verkauften Artikels.",
-  "tillReturnedLabel": "Pfand zurück: {item}"
+  "tillReturnedLabel": "Pfand zurück: {item}",
+  "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
+  "tillLayoutLoadNew": "Neues Layout laden"
 }
