@@ -34,6 +34,7 @@ import '../../domain/recording_reference.dart';
 import '../../guide/guide_runner.dart';
 import '../../guide/guide_session.dart';
 import '../ui_capture.dart';
+import '../ui_label_words.dart' show uiLabelsReadyProvider;
 import 'guide_attention.dart';
 import 'guide_bubble.dart';
 import 'guide_bubble_menu.dart';

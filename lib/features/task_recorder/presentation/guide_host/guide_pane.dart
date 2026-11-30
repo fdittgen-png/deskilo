@@ -170,6 +170,8 @@ class _Pane extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // #3828 -- a guide's steps read in the app's words: fetch them (once), and build again when they are there.
+    ref.watch(uiLabelsReadyProvider);
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final notifier = ref.read(guideSessionProvider.notifier);

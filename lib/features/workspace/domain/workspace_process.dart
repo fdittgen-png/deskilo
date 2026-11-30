@@ -222,6 +222,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.settlementFold,
       WorkspaceFeature.numberSequences,
       WorkspaceFeature.standaloneInvoicing,
+      WorkspaceFeature.invoiceCreditNotes, // #4558
       // #4164 — beside the invoices: whom they are made out to.
       WorkspaceFeature.billingCustomers,
             // #4166 — before the invoices: the offer that becomes the first one.

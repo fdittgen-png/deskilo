@@ -12996,6 +12996,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Place le destinataire à l\'endroit qu\'une enveloppe à fenêtre laisse voir, pour qu\'une facture imprimée puisse être pliée et postée. Le côté suit le pays et reste modifiable.';
 
   @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Avoirs sur factures';
+
+  @override
   String get featureInvoiceEmailDesc =>
       'Une facture émise peut être envoyée par e-mail depuis le serveur, avec l\'expéditeur de l\'entreprise, à l\'adresse de contact du client, dans la langue de ses documents. Chaque facture est envoyée une fois ; la renvoyer est un acte délibéré, gardé avec sa propre trace. Désactivé : les factures se partagent ou se téléchargent comme avant.';
 

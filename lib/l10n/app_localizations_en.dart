@@ -12850,6 +12850,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Place the recipient where a window envelope shows it, so a printed invoice can be folded and posted. The side follows the country and can be overridden.';
 
   @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Credit notes for invoices';
+
+  @override
   String get featureInvoiceEmailDesc =>
       'An issued invoice can be sent by e-mail from the server, with the business\'s own sender, to the customer\'s contact address, in the customer\'s document language. Each invoice is e-mailed once; sending it again is a deliberate act, kept with its own record. Off: invoices are shared or downloaded as before.';
 
