@@ -6,7 +6,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/text/collation.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/accounting_map_choices.dart';
 import 'book_profile_providers.dart';
 import 'money_providers.dart';
@@ -23,9 +22,7 @@ final accountingMapChoicesProvider = FutureProvider.autoDispose
       final chart = await ref.watch(bookChartProvider.future);
       final rates = await ref.watch(vatRatesProvider.future);
       final suppliers = await ref.watch(suppliersProvider(scope.workspaceId).future);
-      final sites = await ref.watch(sitesProvider.future);
-      final members = await ref.watch(memberNamesProvider.future);
-      final country = ref.watch(currentWorkspaceProvider).value?.countryCode ?? '';
+      final space = ref.watch(accountingSystemsScopeProvider);
       List<AccountingMapChoice> byName(MapChoiceGroup g, Map<String, String> names) =>
           partyChoices(g, names)..sort((a, b) => compareNames(a.name, b.name));
       return AccountingMapChoices(
@@ -34,9 +31,9 @@ final accountingMapChoicesProvider = FutureProvider.autoDispose
           accounts: chart.accounts,
           issuerSiteId: scope.issuerSiteId,
         ),
-        rates: rateChoices(rates, country),
-        members: byName(MapChoiceGroup.member, members),
-        sites: byName(MapChoiceGroup.site, {for (final s in sites) s.id: s.name}),
+        rates: rateChoices(rates, space.countryCode),
+        members: byName(MapChoiceGroup.member, space.memberNames),
+        sites: byName(MapChoiceGroup.site, space.issuers),
         suppliers: byName(MapChoiceGroup.supplier, activeSupplierNames(suppliers)),
       );
     });

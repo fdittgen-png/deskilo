@@ -115,7 +115,7 @@ void main() {
     expect(ok(AccountingMapKind.account, 'revenue:standard'), isTrue);
     expect(ok(AccountingMapKind.account, 'Revenue'), isFalse);
     expect(ok(AccountingMapKind.item, 'revenue'), isTrue);
-    expect(ok(AccountingMapKind.party, memberMapKey(_member)), isTrue);
+    expect(ok(AccountingMapKind.party, 'member:$_member'), isTrue);
     expect(ok(AccountingMapKind.party, 'member:42'), isFalse);
   });
 

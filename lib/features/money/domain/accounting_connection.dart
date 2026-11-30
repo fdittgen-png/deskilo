@@ -87,9 +87,6 @@ bool accountingMapKeyValid(AccountingMapKind kind, String key) =>
       AccountingMapKind.party => _party.hasMatch(key),
     };
 
-/// The key of the party mapping of the member [memberId].
-String memberMapKey(String memberId) => 'member:$memberId';
-
 /// The shortest and the longest API token the server keeps
 /// (`set_accounting_token_v1`); accounting_connection_test pins the pair to
 /// the migration.

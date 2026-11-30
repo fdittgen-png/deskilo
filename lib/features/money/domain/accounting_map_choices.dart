@@ -12,6 +12,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
     show Supplier, SupplierStatus;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookRole;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'accounting_connection.dart' show AccountingMapKind;
 import 'book_chart.dart' show BookAccount, BookMapping;
@@ -101,6 +102,7 @@ class AccountingMapChoices {
 /// derives it (`accounting_tax_key_at`): the scheme, the country, the
 /// treatment of the rate's category, its percent without trailing zeros and
 /// the year its row starts in.
+@visibleForTesting
 String taxMapKey(VatRate rate, String countryCode) {
   final treatment = switch (rate.category) {
     'S' => rate.percent > 0 ? 'taxed' : 'zeroRated',

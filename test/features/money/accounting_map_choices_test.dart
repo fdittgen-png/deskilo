@@ -113,7 +113,10 @@ void main() {
     expect(read({'local_id': 'r1', 'local_state': 'retired'}).localState.needsRemap, isTrue);
     expect(read({'local_id': 'r1', 'local_state': 'gone'}).localState, AccountingMapLocalState.gone);
     expect(read({'local_state': 'unlinked'}).localId, isNull);
-    expect(read({}).localState, AccountingMapLocalState.unlinked, reason: 'a map the server did not link is shown as such');
+    expect(read({}).localState, AccountingMapLocalState.unlinked, reason: 'a server that says nothing links no map');
+    final future = read({'local_id': 'r1', 'local_state': 'archived'}).localState;
+    expect(future, AccountingMapLocalState.unknown, reason: 'a state this build does not know is not read as a known one');
+    expect(future.needsRemap, isFalse, reason: 'and it allows no action');
     expect(AccountingMapLocalState.ok.needsRemap, isFalse);
   });
 }

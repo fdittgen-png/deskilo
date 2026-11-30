@@ -75,7 +75,7 @@ String _keyText(AppLocalizations l10n, AccountingMap m, AccountingMapChoices cho
 
 /// The flag a map carries until it is mapped again.
 String? _stateText(AppLocalizations l10n, AccountingMapLocalState s) => switch (s) {
-  AccountingMapLocalState.ok => null,
+  AccountingMapLocalState.ok || AccountingMapLocalState.unknown => null,
   AccountingMapLocalState.retired => l10n.acctMapStateRetired,
   AccountingMapLocalState.gone => l10n.acctMapStateGone,
   AccountingMapLocalState.unlinked => l10n.acctMapStateUnlinked,
@@ -211,9 +211,9 @@ class _MapDialog extends ConsumerStatefulWidget {
 
 class _MapDialogState extends ConsumerState<_MapDialog> {
   late var _kind = widget.map?.kind ?? AccountingMapKind.account;
-  late String? _localId = widget.map?.localState == AccountingMapLocalState.ok
-      ? widget.map?.localId
-      : null;
+  late String? _localId = widget.map == null || widget.map!.localState.needsRemap
+      ? null
+      : widget.map!.localId;
   late final _fields = FormControllers({
     'code': widget.map?.remoteCode ?? '',
     'id': widget.map?.remoteId ?? '',
@@ -223,8 +223,7 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
 
   /// The record of a map that is in order is fixed; a flagged one is mapped
   /// again by picking a record.
-  bool get _recordFixed =>
-      widget.map != null && widget.map!.localState == AccountingMapLocalState.ok;
+  bool get _recordFixed => widget.map != null && !widget.map!.localState.needsRemap;
 
   @override
   void dispose() {

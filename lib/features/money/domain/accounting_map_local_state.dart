@@ -19,14 +19,20 @@ enum AccountingMapLocalState {
 
   /// A map made before maps pointed at records, or by a typed key no record
   /// could be matched to.
-  unlinked('unlinked');
+  unlinked('unlinked'),
+
+  /// A state this build does not know: the map is neither flagged nor taken
+  /// for in order, and nothing is offered on it.
+  unknown('unknown');
 
   const AccountingMapLocalState(this.wire);
   final String wire;
 
   /// Whether the map needs to be mapped again.
-  bool get needsRemap => this != ok;
+  bool get needsRemap => this == retired || this == gone || this == unlinked;
 
-  static AccountingMapLocalState of(String? wire) =>
-      values.firstWhere((v) => v.wire == wire, orElse: () => unlinked);
+  /// A server that does not say (before the column existed) links no map.
+  static AccountingMapLocalState of(String? wire) => wire == null
+      ? unlinked
+      : values.firstWhere((v) => v.wire == wire, orElse: () => unknown);
 }
