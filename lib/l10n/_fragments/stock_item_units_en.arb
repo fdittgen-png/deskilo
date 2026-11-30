@@ -1,15 +1,15 @@
 {
   "stockEditSaleUnit": "Sale unit",
   "@stockEditSaleUnit": {
-    "description": "#4546 stockEditSaleUnit"
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditPurchaseUnit": "Purchase unit",
   "@stockEditPurchaseUnit": {
-    "description": "#4546 stockEditPurchaseUnit"
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
   },
   "stockEditUnitNone": "None: the unit of the stock",
   "@stockEditUnitNone": {
-    "description": "#4546 stockEditUnitNone"
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitGroup": "Group: {unit}",
   "@stockEditUnitGroup": {
@@ -22,11 +22,11 @@
   },
   "stockEditUseGroupUnit": "Use the group's",
   "@stockEditUseGroupUnit": {
-    "description": "#4546 stockEditUseGroupUnit"
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEditInventoryUnitFixed": "Fixed: the stock has already moved in this unit.",
   "@stockEditInventoryUnitFixed": {
-    "description": "#4546 stockEditInventoryUnitFixed"
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
   },
   "servicesSaleUnit": "Sale unit",
   "@servicesSaleUnit": {

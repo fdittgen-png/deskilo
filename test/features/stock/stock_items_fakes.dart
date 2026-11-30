@@ -196,7 +196,7 @@ class FakeItemConfig implements StockConfigCommands {
   final savedItems = <(StockItemConfig, String)>[];
 
   /// #4546 -- the unit blocks saved, by request.
-  final savedUnits = <(Map<String, OwnUnit?>, String)>[];
+  final savedUnits = <(ItemUnitsChange, String)>[];
   final savedPlaces = <({Map<String, Object?> place, String? id, int? rev})>[];
 
   static const wine = StockItemConfig(
@@ -322,10 +322,10 @@ class FakeItemConfig implements StockConfigCommands {
     required String itemId,
     required int expectedRevision,
     required String requestId,
-    required Map<String, OwnUnit?> blocks,
+    required ItemUnitsChange change,
   }) async {
     if (failWith case final StockConfigFailure e) throw e;
-    savedUnits.add((blocks, requestId));
+    savedUnits.add((change, requestId));
     return (id: itemId, revision: expectedRevision + 1, replayed: false);
   }
 

@@ -22265,7 +22265,7 @@
   },
   "stockEditInventoryUnitFixed": "Fissa: la giacenza si è già mossa in questa unità.",
   "@stockEditInventoryUnitFixed": {
-    "description": "#4546 stockEditInventoryUnitFixed"
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
   },
   "stockEditItemTitle": "Impostazioni di magazzino di {item}",
   "@stockEditItemTitle": {
@@ -22290,7 +22290,7 @@
   },
   "stockEditPurchaseUnit": "Unità di acquisto",
   "@stockEditPurchaseUnit": {
-    "description": "#4546 stockEditPurchaseUnit"
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
   },
   "stockEditRemove": "Rimuovere",
   "@stockEditRemove": {
@@ -22298,7 +22298,7 @@
   },
   "stockEditSaleUnit": "Unità di vendita",
   "@stockEditSaleUnit": {
-    "description": "#4546 stockEditSaleUnit"
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditSave": "Salvare",
   "@stockEditSave": {
@@ -22351,7 +22351,7 @@
   },
   "stockEditUnitNone": "Nessuna: l'unità della giacenza",
   "@stockEditUnitNone": {
-    "description": "#4546 stockEditUnitNone"
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prezzo di uno",
   "@stockEditUnitPrice": {
@@ -22371,7 +22371,7 @@
   },
   "stockEditUseGroupUnit": "Usi quella del gruppo",
   "@stockEditUseGroupUnit": {
-    "description": "#4546 stockEditUseGroupUnit"
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",

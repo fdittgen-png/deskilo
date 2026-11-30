@@ -27,7 +27,7 @@ import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
-import '../features/stock/domain/stock_config.dart' show OwnUnit, StockItemConfig, StockUnitDraft, stockAddressJoint;
+import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
@@ -110,7 +110,7 @@ final List<Override> featureSheetsFromApp = [
         itemId: serviceId,
         expectedRevision: config.revision,
         requestId: newRequestId(),
-        blocks: {'sale': unit.isEmpty ? null : OwnUnit(unit: unit)},
+        change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
       );
     },
   ),

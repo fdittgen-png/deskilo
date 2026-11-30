@@ -3057,7 +3057,7 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 **Conviene saber**
 
 - Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
-- En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo (#4546).
+- En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
 
@@ -3309,7 +3309,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 **Conviene saber**
 
 - **Editar nombre, precio e IVA** necesita el derecho de gestionar los servicios; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
-- **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella (#4546).
+- **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 

@@ -60531,7 +60531,7 @@ abstract class AppLocalizations {
   /// **'Inventory unit'**
   String get stockEditInventoryUnitChoice;
 
-  /// #4546 stockEditInventoryUnitFixed
+  /// The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change
   ///
   /// In en, this message translates to:
   /// **'Fixed: the stock has already moved in this unit.'**
@@ -60561,7 +60561,7 @@ abstract class AppLocalizations {
   /// **'Can be bought'**
   String get stockEditPurchasable;
 
-  /// #4546 stockEditPurchaseUnit
+  /// The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in
   ///
   /// In en, this message translates to:
   /// **'Purchase unit'**
@@ -60573,7 +60573,7 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get stockEditRemove;
 
-  /// #4546 stockEditSaleUnit
+  /// The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in
   ///
   /// In en, this message translates to:
   /// **'Sale unit'**
@@ -60645,7 +60645,7 @@ abstract class AppLocalizations {
   /// **'Package unit'**
   String get stockEditUnitName;
 
-  /// #4546 stockEditUnitNone
+  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
   ///
   /// In en, this message translates to:
   /// **'None: the unit of the stock'**
@@ -60675,7 +60675,7 @@ abstract class AppLocalizations {
   /// **'Package units'**
   String get stockEditUnitsTitle;
 
-  /// #4546 stockEditUseGroupUnit
+  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
   ///
   /// In en, this message translates to:
   /// **'Use the group\'s'**
