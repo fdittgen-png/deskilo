@@ -7,7 +7,7 @@
 -- A file of its own: restated beside anything else it outgrows the installer's argument limit. It carries every feature the
 -- generator knows. The feature, its registry row, the builtin template and the setup levels are 1027.
 --
--- restates 1021
+-- restates 1026
 create or replace function public.template_field_registry()
 returns jsonb
 language sql
@@ -361,6 +361,7 @@ as $registry$
     {"id":"workspace.feature_flags.spaceInquiries","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"coordination"},
     {"id":"workspace.feature_flags.spaceQrCodes","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.placeBooking"],"process":"workspaceAccess"},
     {"id":"workspace.feature_flags.standaloneInvoicing","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.invoicing"],"process":"billingPayments"},
+    {"id":"workspace.feature_flags.stockCountReasons","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockCounts"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockCounts","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockCycleCounts","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockCounts"],"process":"goodsStock"},
     {"id":"workspace.feature_flags.stockExpiryReport","entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.stockManagement"],"process":"goodsStock"},

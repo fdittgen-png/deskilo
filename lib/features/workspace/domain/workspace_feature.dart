@@ -101,8 +101,7 @@ enum WorkspaceFeature {
   /// letter, which drew three identical `M` circles in a workspace of three Mathieus.
   uniqueMonograms,
 
-  /// #798 — the two swipes on a message everyone already knows from
-  /// their phone: RIGHT quotes it into the reply, LEFT takes an unread
+  /// #798 — the two swipes on a message everyone already knows from their phone: RIGHT quotes it into the reply, LEFT takes an unread
   /// message back after confirming. OFF leaves the long-press delete.
   messageGestures,
 
