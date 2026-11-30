@@ -6,7 +6,7 @@
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
 /// Bumped in the same commit as any change of what this add-on states.
-const usInvoiceMentionsImplementationVersion = '1';
+const usInvoiceMentionsImplementationVersion = '2';
 
 /// The American invoice mentions.
 class UsInvoiceMentions extends InvoiceMentionsContribution {
@@ -23,6 +23,18 @@ class UsInvoiceMentions extends InvoiceMentionsContribution {
 
   @override
   String get profileFamily => 'us';
+
+  @override
+  String get legalFormsSource => 'The business-entity statutes of the states, as the IRS lists the business structures (sole proprietorship, partnership, corporation, LLC, nonprofit)';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'sole', abbreviation: 'Sole proprietorship', name: 'Sole proprietorship'),
+    LegalFormEntry(code: 'llc', abbreviation: 'LLC', name: 'Limited liability company', takesCapital: true),
+    LegalFormEntry(code: 'inc', abbreviation: 'Inc.', name: 'Corporation', takesCapital: true),
+    LegalFormEntry(code: 'partnership', abbreviation: 'Partnership', name: 'General partnership'),
+    LegalFormEntry(code: 'nonprofit', abbreviation: 'Nonprofit', name: 'Nonprofit corporation', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => const [];

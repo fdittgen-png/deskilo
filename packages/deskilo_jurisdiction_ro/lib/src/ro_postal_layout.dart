@@ -5,8 +5,6 @@
 // the address form and on the invoice: CIUS-RO names it (BT-39, BT-54).
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
-import 'ro_regions.dart';
-
 /// Bumped in the same commit as any change of how this layout writes an address.
 const roPostalLayoutImplementationVersion = '1';
 
@@ -33,7 +31,6 @@ class RoPostalLayout extends PostalLayoutContribution {
       kind: RegionKind.county,
       requiredInForm: true,
       requiredOnInvoice: RegionOnInvoice.everyParty,
-      names: roRegions,
       printsName: true,
     ),
   );

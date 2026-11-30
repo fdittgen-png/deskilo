@@ -32,6 +32,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
+import 'legal_form_field.dart';
 import 'legal_identity_sections.dart';
 import 'setup_sample_invoice.dart';
 
@@ -66,7 +67,9 @@ class _SetupLegalIdentityStepState
   late final _initial = {
     'vatId': _stored?.vatId ?? '',
     'legalId': _stored?.legalId ?? '',
-    'legalForm': _legal.legalForm,
+    'legalFormOwn': _legal.legalForm,
+    'legalFormCode': _legal.legalFormCode,
+    'shareCapital': _legal.shareCapitalCents == null ? '' : '${_legal.shareCapitalCents! ~/ 100}',
     'registration': _legal.registration,
     // The structured street starts from the free-text address, as on the
     // legal identity screen, so the owner completes rather than retypes.
@@ -77,9 +80,10 @@ class _SetupLegalIdentityStepState
     'city': _stored?.city ?? '',
   };
   late final _fields = FormControllers(_initial);
+  late final _form = LegalFormState.over(_fields['legalFormOwn'], _fields['shareCapital'], _fields['legalFormCode']);
   late final _changes = Listenable.merge([
     _regime,
-    for (final key in const ['vatId', 'legalId', 'legalForm', 'registration'])
+    for (final key in const ['vatId', 'legalId', 'legalFormOwn', 'legalFormCode', 'shareCapital', 'registration'])
       _fields[key],
   ]);
   final _busy = ValueNotifier<bool>(false);
@@ -113,7 +117,7 @@ class _SetupLegalIdentityStepState
     vatRegime: vatRegimeWire(_regime.value),
     vatId: _fields.text('vatId'),
     legalId: _fields.text('legalId'),
-    legalForm: _fields.text('legalForm'),
+    legalForm: _fields.text('legalFormOwn'),
     registration: _fields.text('registration'),
   );
 
@@ -163,6 +167,9 @@ class _SetupLegalIdentityStepState
           stored.invoiceLegal,
           legalForm: _draft.legalForm,
           registration: _draft.registration,
+          legalFormCode: _form.code,
+          shareCapitalCents: _form.capitalCents,
+          shareCapitalCurrency: stored.currencyCode,
         ),
         addressWindow: template.addressWindow,
       ), currentTemplate: template),
@@ -246,11 +253,17 @@ class _SetupLegalIdentityStepState
               ),
             ),
             const FormGap(),
-            AppTextField(
-              key: const ValueKey('setup-legal-form'),
-              controller: _fields['legalForm'],
-              label: l10n.invoiceLegalFormField,
-              helper: l10n.invoiceLegalFormHint,
+            LegalFormField(
+              state: _form,
+              country: _stored?.countryCode ?? '',
+              currency: _stored?.currencyCode ?? '',
+              association: _legal.isAssociation,
+              textField: AppTextField(
+                key: const ValueKey('setup-legal-form-own'),
+                controller: _fields['legalFormOwn'],
+                label: l10n.invoiceLegalFormField,
+                helper: l10n.invoiceLegalFormHint,
+              ),
             ),
             const FormGap(),
             AppTextField(

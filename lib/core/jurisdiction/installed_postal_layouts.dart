@@ -19,6 +19,7 @@ import 'package:deskilo_jurisdiction_ro/deskilo_jurisdiction_ro.dart';
 import 'package:deskilo_jurisdiction_us/deskilo_jurisdiction_us.dart';
 import 'package:meta/meta.dart';
 
+import '../country/postal_geography.dart';
 import 'jurisdiction_resolver.dart';
 
 /// Every installed postal layout.
@@ -37,13 +38,32 @@ const List<PostalLayoutContribution> installedPostalLayouts = [
   UsPostalLayout(),
 ];
 
-/// How an address in [country] is written below its street.
-PostalLayout postalLayoutOf(String country) =>
-    resolvePostalLayout(
-      LegalContext(countryCode: country),
-      installedPostalLayouts,
-    )?.layout ??
-    defaultPostalLayout;
+/// How an address in [country] is written below its street. #4536: the
+/// region's list is the country's subdivisions of the reference
+/// ([PostalGeography]); a country without rows keeps a free-text region.
+PostalLayout postalLayoutOf(String country) {
+  final layout =
+      resolvePostalLayout(
+        LegalContext(countryCode: country),
+        installedPostalLayouts,
+      )?.layout ??
+      defaultPostalLayout;
+  final region = layout.region;
+  final names = PostalGeography.regionsOf(country);
+  if (region == null || names.isEmpty) return layout;
+  return PostalLayout(
+    lines: layout.lines,
+    cityInCapitals: layout.cityInCapitals,
+    postalCodeInCapitals: layout.postalCodeInCapitals,
+    region: RegionField(
+      kind: region.kind,
+      requiredInForm: region.requiredInForm,
+      requiredOnInvoice: region.requiredOnInvoice,
+      names: names,
+      printsName: region.printsName,
+    ),
+  );
+}
 
 /// How the host writes a [PostalLayout]: the contract is data, the writing is
 /// the application's.

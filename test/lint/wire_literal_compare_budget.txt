@@ -78,7 +78,7 @@
 1 lib/features/money/presentation/widgets/einvoice_resolve_dialog.dart
 3 lib/features/money/presentation/widgets/expense_repartition_sheet.dart
 3 lib/features/money/presentation/widgets/invoice_integrity_chip.dart
-2 lib/features/money/presentation/widgets/legal_identity_sections.dart
+1 lib/features/money/presentation/widgets/legal_identity_sections.dart
 3 lib/features/money/presentation/widgets/member_tax_certificates.dart
 2 lib/features/money/presentation/widgets/purchase_dialogs.dart
 3 lib/features/money/presentation/widgets/purchase_exchange_rate.dart

@@ -50,6 +50,10 @@ class ExpenseCategory {
   /// Retired: not offered for a new expense, kept on what was filed under it.
   final bool retired;
 
+  /// The text a purchase filed under this category holds (`expense_category_resolve`): its own label, or its code for a
+  /// built-in one never renamed. A cost allocation rule names the category it spreads by this text.
+  String get filedText => label.trim().isEmpty ? code : label.trim();
+
   ExpenseCategory copyWith({String? label, int? sortOrder, bool? retired}) => ExpenseCategory(
     id: id,
     code: code,
