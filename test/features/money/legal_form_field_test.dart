@@ -30,7 +30,7 @@ Future<LegalFormState> _open(
   String country = 'FR',
   String currency = 'EUR',
   String locale = 'fr',
-  String sellerKind = '',
+  bool association = false,
   String text = '',
   Size size = const Size(390, 900),
 }) async {
@@ -55,7 +55,7 @@ Future<LegalFormState> _open(
               state: state,
               country: country,
               currency: currency,
-              sellerKind: sellerKind,
+              association: association,
               textField: TextField(key: const ValueKey('legal-identity-legal-form-own'), controller: state.text),
             ),
           ),
@@ -158,7 +158,7 @@ void main() {
   });
 
   testWidgets('an association seller sees the association forms first', (tester) async {
-    await _open(tester, sellerKind: 'association');
+    await _open(tester, association: true);
     await tester.tap(find.byKey(const ValueKey('legal-identity-form-pick')));
     await tester.pumpAndSettle();
     final first = tester.widgetList<Text>(find.descendant(of: find.byType(ListView), matching: find.byType(Text))).first;

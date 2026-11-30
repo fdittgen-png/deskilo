@@ -264,9 +264,9 @@ const PARAM_META=[
  ['validation.required','rolesRequired','int',{min:1}],['validation.ownerSignOff','rolesOwnerAlways','bool'],
  ['autoValidate.owner','rolesAutoOwner','bool'],['autoValidate.admin','rolesAutoAdmin','bool'],
 ];
-// #4535 — the legal forms of the country, the same list the app offers (SETUP_REGISTRY.legalForms, generated from the
+// #4535 — the legal forms of the country, the same list the app offers (window.SETUP_REGISTRY.legalForms, generated from the
 // jurisdiction add-ons): [code, abbreviation, national name, takes a share capital, association]. A country without a list keeps the free text.
-function legalFormList(s=S){return (SETUP_REGISTRY.legalForms||{})[s.country]||[]}
+function legalFormList(s=S){return (window.SETUP_REGISTRY.legalForms||{})[s.country]||[]}
 // The mention an invoice prints, composed as the app composes it: the abbreviation, then the share capital in the seller's language
 // (the page's own: a legal form is a national term, SARL stays SARL). With no form picked it is the text typed.
 function legalMention(s=S){
@@ -276,7 +276,7 @@ function legalMention(s=S){
  if(!e[3]||!(units>=0))return e[1];
  let amount=String(units);
  try{amount=new Intl.NumberFormat(LANG,{style:'currency',currency:s.currency||'EUR',maximumFractionDigits:0}).format(units)}catch(x){}
- return (SETUP_REGISTRY.legalFormPhrases[LANG]||SETUP_REGISTRY.legalFormPhrases.en).replace('{form}',e[1]).replace('{amount}',amount)}
+ return (window.SETUP_REGISTRY.legalFormPhrases[LANG]||window.SETUP_REGISTRY.legalFormPhrases.en).replace('{form}',e[1]).replace('{amount}',amount)}
 // #4535 — the legal form: picked from the country's list, the capital beside it and the mention as an invoice prints it; the text
 // is typed only for a form the list lacks ("Other") or in a country with no list.
 function legalFormInputs(){

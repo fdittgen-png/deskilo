@@ -23705,7 +23705,7 @@
   },
   "invoiceLegalFormCapitalPhrase": "{form} with a share capital of {amount}",
   "@invoiceLegalFormCapitalPhrase": {
-    "description": "#4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language.",
+    "description": "#4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language. amount arrives formatted in the business's currency.",
     "placeholders": {
       "form": {
         "type": "String"

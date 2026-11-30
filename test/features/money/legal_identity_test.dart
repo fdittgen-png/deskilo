@@ -151,7 +151,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('legal-form-gmbh')).last);
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('legal-identity-capital')), '7500');
-    await tester.pumpAndSettle();
+    await tester.pump();
     await reveal(tester, const ValueKey('legal-identity-registration'));
     await tester.enterText(
       find.byKey(const ValueKey('legal-identity-registration')),

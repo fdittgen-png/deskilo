@@ -12,8 +12,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/jurisdiction/installed_legal_forms.dart';
+import '../../../../core/jurisdiction/legal_mention.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../invoice_documents.dart' show l10nForLanguage, resolveMemberReportLanguage;
 
@@ -71,7 +73,7 @@ class LegalFormField extends ConsumerStatefulWidget {
     required this.state,
     required this.country,
     required this.currency,
-    required this.sellerKind,
+    required this.association,
     required this.textField,
     this.onChanged,
   });
@@ -79,7 +81,9 @@ class LegalFormField extends ConsumerStatefulWidget {
   final LegalFormState state;
   final String country;
   final String currency;
-  final String sellerKind;
+
+  /// Whether the seller is an association: its forms are listed first.
+  final bool association;
 
   /// The free text field the screen already draws, shown for "Other" and for a country with no list.
   final Widget textField;
@@ -95,7 +99,7 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
 
   List<LegalFormEntry> get _entries {
     final all = installedLegalForms(widget.country);
-    final first = widget.sellerKind == 'association';
+    final first = widget.association;
     return [...all.where((e) => e.association == first), ...all.where((e) => e.association != first)];
   }
 
@@ -179,12 +183,12 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
         if (picked != null && picked.takesCapital)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: TextField(
+            child: AppTextField(
               key: const ValueKey('legal-identity-capital'),
               controller: s.capital,
+              label: l10n.invoiceLegalFormCapital(widget.currency),
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: InputDecoration(labelText: l10n.invoiceLegalFormCapital(widget.currency)),
               onChanged: (_) => _recompose(),
             ),
           ),

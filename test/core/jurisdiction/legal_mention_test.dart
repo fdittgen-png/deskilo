@@ -2,8 +2,9 @@
 //
 // #4535 -- the mention an invoice prints for a legal form and its capital, and what today's free text says read
 // against a country's list. A legal form is a national term: the abbreviation is printed as listed.
+import 'package:deskilo/core/jurisdiction/legal_mention.dart';
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 const _sarl = LegalFormEntry(code: 'sarl', abbreviation: 'SARL', name: 'Société à responsabilité limitée', takesCapital: true);
 const _sas = LegalFormEntry(code: 'sas', abbreviation: 'SAS', name: 'Société par actions simplifiée', takesCapital: true);

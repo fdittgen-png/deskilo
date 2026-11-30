@@ -127,6 +127,7 @@ class LegalMentionFields extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final business = ref.watch(invoicingBusinessProvider);
+    final association = sellerKind == 'association';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -134,13 +135,13 @@ class LegalMentionFields extends ConsumerWidget {
           state: controllers.form,
           country: business.country,
           currency: business.currency,
-          sellerKind: sellerKind,
+          association: association,
           textField: _mentionField(
             context,
             'legal-identity-legal-form-own',
             controllers.form.text,
             l10n.invoiceLegalFormField,
-            hint: sellerKind == 'association'
+            hint: association
                 ? (l10n.invoiceLegalFormHintAssociation)
                 : l10n.invoiceLegalFormHint,
             anchor: HelpAnchor.legalForm,
@@ -151,7 +152,7 @@ class LegalMentionFields extends ConsumerWidget {
           'legal-identity-registration',
           controllers.registration,
           l10n.invoiceLegalRegistrationField,
-          hint: sellerKind == 'association'
+          hint: association
               ? (l10n.invoiceLegalRegistrationHintAssociation)
               : l10n.invoiceLegalRegistrationHint,
           anchor: HelpAnchor.legalRegistration,

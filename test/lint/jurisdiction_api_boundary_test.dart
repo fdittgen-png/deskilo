@@ -232,6 +232,8 @@ void main() {
         'src/invoice_document_context.dart',
         'src/invoice_mentions_contribution.dart',
         'src/invoice_profile_contribution.dart',
+        // #4535: the legal forms a mentions add-on lists (a type only; the mention is composed by the application)
+        'src/legal_form.dart',
         'src/payment_slip_contribution.dart',
         'src/postal_layout_contribution.dart',
         'src/register_contribution.dart',

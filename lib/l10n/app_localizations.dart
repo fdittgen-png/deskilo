@@ -28837,7 +28837,7 @@ abstract class AppLocalizations {
   /// **'Share capital ({currency})'**
   String invoiceLegalFormCapital(String currency);
 
-  /// #4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language.
+  /// #4535 Invoice mention phrase: the legal form followed by its share capital, in the seller's language. amount arrives formatted in the business's currency.
   ///
   /// In en, this message translates to:
   /// **'{form} with a share capital of {amount}'**

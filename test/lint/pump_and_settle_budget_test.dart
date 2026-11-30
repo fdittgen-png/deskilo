@@ -29,7 +29,14 @@ class _ReviewedGrowth {
 // not a measured zero. Never add a blanket allowance. Remove an entry
 // after recording the new baseline: the writer preserves its rationale in the
 // baseline file as a retained, validated audit comment.
-const _reviewedGrowth = <String, _ReviewedGrowth>{};
+const _reviewedGrowth = <String, _ReviewedGrowth>{
+  'test/features/money/legal_identity_test.dart': _ReviewedGrowth(
+    29,
+    31,
+    'the legal form is picked from a dropdown: the menu opens and closes with an animation before the capital is typed',
+    'two settles of a dropdown menu, under 100 ms each',
+  ),
+};
 
 List<String> _growthFailures(
   Map<String, int> actual,
