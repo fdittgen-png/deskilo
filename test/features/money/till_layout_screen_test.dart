@@ -72,7 +72,9 @@ void main() {
         final kinds = {for (final c in draft!.pages.first.grids[TillLayoutSize.desk]!.cells) c.kind};
         expect(kinds, containsAll([TillWidgetKind.keypad, TillWidgetKind.calculator]));
 
+        // a layout of templates holds no item key yet: publishing it asks first
         await _tap(tester, const ValueKey('till-layout-publish'));
+        await _tap(tester, const ValueKey('till-layout-publish-confirm'));
         await tester.pump(const Duration(milliseconds: 300));
         expect((await store.published('ws-1', _till))?.version, 1);
       });
@@ -136,15 +138,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     await _tap(tester, const ValueKey('till-layout-publish'));
-    await tester.pumpAndSettle();
     expect(find.text(_en.tillLayoutNothingToSell), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('till-layout-publish-cancel')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('till-layout-publish-cancel'));
     expect(await store.published('ws-1', _till), isNull, reason: 'cancelled: nothing is published');
     await _tap(tester, const ValueKey('till-layout-publish'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('till-layout-publish-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('till-layout-publish-confirm'));
+    await tester.pump(const Duration(milliseconds: 300));
     expect((await store.published('ws-1', _till))?.version, 1);
   });
 
