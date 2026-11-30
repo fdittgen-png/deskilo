@@ -59457,6 +59457,12 @@ abstract class AppLocalizations {
   /// **'{unit} (set a conversion)'**
   String standaloneInvoiceLineUnitDefine(String unit);
 
+  /// #4544 goods line variants: standaloneInvoiceLineVariantHint
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the variant (required)'**
+  String get standaloneInvoiceLineVariantHint;
+
   /// #4165 standalone invoice composer: standaloneInvoiceLines
   ///
   /// In en, this message translates to:

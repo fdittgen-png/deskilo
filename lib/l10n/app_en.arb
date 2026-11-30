@@ -48275,6 +48275,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Pick the variant (required)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Lines",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"

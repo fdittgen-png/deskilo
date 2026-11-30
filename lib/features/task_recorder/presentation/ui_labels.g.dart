@@ -858,6 +858,7 @@ Map<String, _Getter> _part1() => {
   'shortcutClose': (l) => l.shortcutClose,
   'spaceBlockedByYou': (l) => l.spaceBlockedByYou,
   'standaloneFieldGoodsAbroad': (l) => l.standaloneFieldGoodsAbroad,
+  'standaloneInvoiceLineVariantHint': (l) => l.standaloneInvoiceLineVariantHint,
   'standaloneInvoiceOpen': (l) => l.standaloneInvoiceOpen,
   'standaloneInvoiceUnavailable': (l) => l.standaloneInvoiceUnavailable,
   'statusAwaiting': (l) => l.statusAwaiting,

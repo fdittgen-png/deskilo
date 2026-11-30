@@ -59,6 +59,8 @@ StandaloneLine frozenQuoteLine(InvoiceLine line) {
     supply: facts.supply.wire,
     // #4433 -- a goods line keeps the item it sells beside the frozen facts
     itemId: facts.itemId.isEmpty ? null : facts.itemId,
+    // #4544 -- and the variant it sells
+    variantId: facts.variantId.isEmpty ? null : facts.variantId,
   );
 }
 

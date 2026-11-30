@@ -1,0 +1,6 @@
+{
+  "standaloneInvoiceLineVariantHint": "Elija la variante (obligatorio)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  }
+}
