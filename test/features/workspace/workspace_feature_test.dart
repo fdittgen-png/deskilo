@@ -58,6 +58,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.accountingConnectors,
   // #4532 — keeping the numbers of an accountant's file per issuer is asked for.
   WorkspaceFeature.accountingExportProfiles,
+  // #4534 — keeping the retention policies and data stores on record is asked for.
+  WorkspaceFeature.privacyRecords,
   // #2380 — reading the bank's statements is asked for.
   WorkspaceFeature.bankImport,
   // #2470 — filing a VAT return with the tax authority is asked for.
@@ -306,6 +308,7 @@ void main() {
       'tillCategories': true,
       'stockCountReasons': true,
       'accountingExportProfiles': true,
+      'privacyRecords': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

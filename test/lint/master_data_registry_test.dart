@@ -32,6 +32,8 @@ const Map<String, String> _masterDataEditors = {
   '/money/payment-term-profiles': '#4522 when invoices and bills fall due',
   '/money/service-categories': '#4529 the categories the services are listed under',
   '/money/accounting-export-profiles': '#4532 the numbers an accountant\'s file needs, kept per issuer',
+  '/settings/retention-policies': '#4534 the periods personal data is kept for, each with its basis',
+  '/settings/data-stores': '#4534 where personal data is kept, for what purpose, under which policy',
   '/money/supplier-contact-roles': '#4518 the roles of a supplier\'s contacts',
   '/settings/sites': '#945 the sites',
 };

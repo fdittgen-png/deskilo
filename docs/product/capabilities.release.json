@@ -2142,6 +2142,12 @@
       "capabilities": []
     },
     {
+      "key": "privacyRecords",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "publicHolidays",
       "maturity": "beta",
       "lifecycle": "active",

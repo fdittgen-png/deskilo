@@ -421,6 +421,8 @@ public.presence.mcp_delegated_deny
 public.presence.personal_native_session
 public.price_negotiations.mcp_delegated_deny
 public.price_negotiations.price_negotiations_select
+public.privacy_data_stores.mcp_delegated_deny
+public.privacy_data_stores.privacy_data_stores_select
 public.privacy_notice_acknowledgments.mcp_delegated_deny
 public.privacy_notice_acknowledgments.personal_native_session
 public.privacy_notice_acknowledgments.privacy_notice_acknowledgments_select
@@ -511,6 +513,8 @@ public.resource_favorites.resource_favorites_own
 public.resource_ratings.mcp_delegated_deny
 public.resource_ratings.resource_ratings_own
 public.retention_holds.mcp_delegated_deny
+public.retention_policies.mcp_delegated_deny
+public.retention_policies.retention_policies_select
 public.retired_invite_codes.mcp_delegated_deny
 public.rights_requests.mcp_delegated_deny
 public.rights_requests.rights_requests_select

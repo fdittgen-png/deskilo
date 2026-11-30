@@ -1711,6 +1711,10 @@ window.SETUP_L10N={
    "accountingExportProfiles": [
     "Accounting export profiles",
     "The business keeps, for each issuer and export format, the settings an accountant's file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it."
+   ],
+   "privacyRecords": [
+    "Privacy records",
+    "The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words."
    ]
   },
   "process": {
@@ -3841,6 +3845,10 @@ window.SETUP_L10N={
    "accountingExportProfiles": [
     "Profils d’export comptable",
     "L’entreprise conserve, pour chaque émetteur et chaque format d’export, les réglages dont le fichier d’un comptable a besoin : pour DATEV, les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil et le journal des exports le nomme."
+   ],
+   "privacyRecords": [
+    "Registres de confidentialité",
+    "L'entreprise tient ses politiques de conservation et ses stockages de données dans un registre. Un avis de confidentialité et un gel de conservation désignent une politique au lieu de la décrire en mots ; une entreprise sans registre garde ses mots."
    ]
   },
   "process": {
@@ -5971,6 +5979,10 @@ window.SETUP_L10N={
    "accountingExportProfiles": [
     "Exportprofile der Buchhaltung",
     "Das Unternehmen hält für jeden Aussteller und jedes Exportformat fest, was die Datei eines Steuerberaters braucht: für DATEV die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt es."
+   ],
+   "privacyRecords": [
+    "Datenschutzverzeichnisse",
+    "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte."
    ]
   },
   "process": {
@@ -8101,6 +8113,10 @@ window.SETUP_L10N={
    "accountingExportProfiles": [
     "Perfiles de exportación contable",
     "El negocio guarda, para cada emisor y cada formato de exportación, los ajustes que necesita el archivo de un asesor: para DATEV, los números de asesor y de cliente, la longitud de las cuentas y las primeras cuentas de deudores y acreedores. Una exportación parte de su perfil y el registro de exportaciones lo nombra."
+   ],
+   "privacyRecords": [
+    "Registros de privacidad",
+    "La empresa lleva en un registro sus políticas de conservación y sus almacenes de datos. Un aviso de privacidad y una retención indican una política en lugar de describirla con palabras; una empresa sin registros conserva sus palabras."
    ]
   },
   "process": {
@@ -10231,6 +10247,10 @@ window.SETUP_L10N={
    "accountingExportProfiles": [
     "Profili di esportazione contabile",
     "L’attività conserva, per ogni emittente e ogni formato di esportazione, le impostazioni che servono al file di un commercialista: per DATEV i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo e il registro delle esportazioni lo nomina."
+   ],
+   "privacyRecords": [
+    "Registri della privacy",
+    "L'azienda tiene a registro le proprie politiche di conservazione e i propri archivi di dati. Un'informativa sulla privacy e un blocco di conservazione indicano una politica invece di descriverla a parole; un'azienda senza registri mantiene le proprie parole."
    ]
   },
   "process": {

@@ -774,6 +774,10 @@ window.SETUP_REGISTRY={
   [
    "accountingExportProfiles",
    false
+  ],
+  [
+   "privacyRecords",
+   false
   ]
  ],
  "requires": {
@@ -914,7 +918,8 @@ window.SETUP_REGISTRY={
   "serviceCategories": "services",
   "tillCategories": "counterTillSessions",
   "stockCountReasons": "stockCounts",
-  "accountingExportProfiles": "accountingConnectors"
+  "accountingExportProfiles": "accountingConnectors",
+  "privacyRecords": "memberDataExport"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1803,6 +1808,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "dataAccessLog",
      "memberDataExport",
+     "privacyRecords",
      "dataExport",
      "dataReport",
      "recordingPrivacy"
@@ -2263,7 +2269,8 @@ window.SETUP_LEVELS={
       "setupGuide",
       "dataReport",
       "quickSearch",
-      "organisation"
+      "organisation",
+      "privacyRecords"
      ],
      "needs": {}
     },

@@ -102,7 +102,7 @@ void main() {
     // #4530 — tillCategories: editing the till categories is asked for.
     // #4537 — stockCountReasons: a count's coded reason is asked for.
     // #4532 — accountingExportProfiles: keeping the export numbers per issuer is asked for.
-    expect(onCount, featureManifest.length - 86);
+    expect(onCount, featureManifest.length - 87);
   });
 
   testWidgets(

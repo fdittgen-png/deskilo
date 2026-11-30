@@ -4417,6 +4417,28 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Sites**: the business's addresses and the levels at each.
 
+**Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Privacy records
+
+**Audience:** Owner · Administrator with the permission
+
+A business may keep its privacy records (#4534): its **Retention policies**, how long it keeps what each covers and on what basis, and its **Data stores**, where it keeps personal data, for what purpose and under which policy. A privacy notice and a retention hold then name a policy instead of describing it in words. A business that keeps none writes its retention in words, as before. The **Privacy records** feature turns this on.
+
+**Steps**
+
+1. Open **Master data**, then **Retention policies**, and tap **Add a policy**. Fill in a name, the **Period in months** (empty when the basis sets the term, such as a contract's duration) and the **Legal basis or reason**, then save.
+2. Open **Data stores** and tap **Add a data store**. Fill in a name and the **Purpose of the processing**, pick its **Retention policy**, and save.
+3. Tap **Retire** on a record no longer in use; **Retired records** lists it, with **Bring back**.
+4. When you place a retention hold, pick the **Retention policy** it follows beside its reason.
+
+**Good to know**
+
+- A privacy notice that names a policy shows its period and basis from the record. A policy retired later stays on the notices, stores and holds that name it; a new one names an active policy only.
+- Two active records of one kind cannot share a name. A record is never deleted, only retired.
+- A period is a whole number of months from 1 to 1200.
+
 <!-- anchor: user.workspace.settings.units -->
 ### Units of measure
 
