@@ -131,3 +131,41 @@ replayed=$(q "$(issue "$one" "$win")" | tail -1)
 expect "the winner replayed under its request id answers the same invoice" "$replayed" "issued true"
 expect "and moves nothing again" "$(sales)" "$before"
 echo "invoice goods race: two invoices taking the last mug: one sells it, the other waits and is refused"
+
+# #4558 -- a credit note of the invoice and a return of its sale by the stock door, at once. The holder credits the mug
+# and keeps its transaction open; the contender asks the stock door to take the same mug back and WAITS (both lock the
+# item, then the sale), then is refused: nothing of that sale is left at the customer. The mug comes back once.
+psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null <<SQL
+update public.workspaces set feature_flags = feature_flags || '{"invoiceCreditNotes": true, "stockReturns": true}' where id = '$ws';
+SQL
+sold=$(q "select id from public.invoices where workspace_id = '$ws'")
+line=$(q "select lines -> 0 #>> '{commercial,line_id}' from public.invoices where id = '$sold'")
+sale=$(q "select id from public.stock_movements where invoice_id = '$sold' and reason = 'sale'")
+credit_req=$(uid)
+psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/credit" 2>&1 <<SQL &
+begin;
+$as_owner select 'credited ' || (public.issue_invoice_credit_note_v1('$ws', '$sold', '$credit_req',
+  jsonb_build_array(jsonb_build_object('line_id', '$line', 'quantity', '1'))) ->> 'replayed');
+reset role;
+\! touch '$scratch/credit_ready'
+select pg_sleep(5);
+commit;
+SQL
+holder=$!
+wait_marker "$scratch/credit_ready"
+PGAPPNAME="invoice-credit-race" psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/door" 2>&1 <<SQL &
+begin;
+$as_owner select 'returned ' || (public.stock_return_v1('$ws', gen_random_uuid(), gen_random_uuid(), 'customer',
+  jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', '$sale', 'quantity', '1',
+                                       'location', '$main'))) ->> 'kind');
+commit;
+SQL
+contender=$!
+wait_lock "invoice-credit-race"
+wait "$holder"
+wait "$contender" || true
+grep -qx "credited false" "$scratch/credit" || { echo "::error::the credit note was not issued" >&2; cat "$scratch/credit" >&2; exit 1; }
+grep -q "DKG17" "$scratch/door" || { echo "::error::the stock door was not refused with DKG17" >&2; cat "$scratch/door" >&2; exit 1; }
+expect "the mug came back once" "$(balance)" "1"
+expect "one reversal of the sale" "$(q "select count(*) from public.stock_reversals where source_movement_id = '$sale'")" "1"
+echo "invoice goods race: a credit note and a stock return of the same sale: one brings the mug back, the other waits and is refused"
