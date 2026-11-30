@@ -80,6 +80,13 @@ class StandaloneLineForm {
       if (u.code != 'piece' && u.code != 'h') u,
   ];
 
+  /// The unit the opened line was saved with, under the label it was stored with: it stays offered although the composer no
+  /// longer lists it, and is saved unchanged.
+  LineUnit? get storedUnit {
+    final from = _from;
+    return from == null || from.unitCode.isEmpty ? null : LineUnit(code: from.unitCode, label: from.unitLabel, unEceCode: from.unEceCode);
+  }
+
   String? lineId;
   String unit;
   bool gross;
@@ -233,7 +240,7 @@ class StandaloneLineEditor extends StatelessWidget {
         value: form.unit,
         required: true,
         enabled: enabled,
-        builtIn: [for (final u in standaloneUnits) LineUnit(code: u.code, unEceCode: u.un), ...form.extraUnits],
+        builtIn: [for (final u in standaloneUnits) LineUnit(code: u.code, unEceCode: u.un), ...form.extraUnits, ?form.storedUnit],
         wordOf: (u) => u.label == null && standaloneUnits.any((b) => b.code == u.code) ? _unitLabel(context, u.code) : lineUnitName(l, code: u.code, label: u.label),
         onChanged: (code) {
           form.unit = code.isEmpty ? form.unit : code;
