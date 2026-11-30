@@ -131,6 +131,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1027_accounting_export_profiles.sql': _NoOwnerRows(
     '#4532 a new table; its writes are the save and retire commands',
   ),
+  '1038_vat_filing_profiles.sql': _NoOwnerRows(
+    '#4533 a new table; its writes are the save and retire commands',
+  ),
 };
 
 /// The owed fixtures: lower it in the same commit that adds one.
