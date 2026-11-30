@@ -28,6 +28,8 @@ String? _builtinName(AppLocalizations l10n, String code) => switch (BuiltinCashR
   BuiltinCashReason.expense => l10n.tillCashReasonExpense,
   BuiltinCashReason.countingError => l10n.tillCashReasonCountingError,
   BuiltinCashReason.other => l10n.tillCashReasonOther,
+  BuiltinCashReason.goodwill => l10n.tillCashReasonGoodwill,
+  BuiltinCashReason.damaged => l10n.tillCashReasonDamaged,
   BuiltinCashReason.unknown => null,
 };
 
@@ -39,4 +41,6 @@ String cashReasonProcessLabel(
   CashReasonProcess.paidIn => l10n.tillDrawerEntryPaidIn,
   CashReasonProcess.paidOut => l10n.tillDrawerEntryPaidOut,
   CashReasonProcess.countDifference => l10n.tillCashReasonCountDifference,
+  CashReasonProcess.priceOverride => l10n.tillCashReasonPriceOverride,
+  CashReasonProcess.stockCountDifference => l10n.tillCashReasonStockCountDifference,
 };

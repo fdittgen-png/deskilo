@@ -109,6 +109,7 @@ import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
+import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/domain/accounting_source_queries.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
@@ -122,6 +123,7 @@ import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
+import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
@@ -271,6 +273,7 @@ List<Override> standardTestOverrides({
   InvoiceOriginalRepository? invoiceOriginals,
   ExpenseCategoryRepository? expenseCategories,
   ServiceCategoryRepository? serviceCategories,
+  AccountingExportProfileRepository? accountingExportProfiles,
   PaymentTermProfileRepository? paymentTermProfiles,
   SupplierContactRepository? supplierContacts,
   // #3587 — a test of the payments read brings its own; else the Demo's
@@ -395,6 +398,7 @@ List<Override> standardTestOverrides({
     // #4512 — the business's expense categories, in memory: the five a business starts with.
     expenseCategoryRepositoryProvider.overrideWith((ref) => expenseCategories ?? InMemoryExpenseCategories()),
     serviceCategoryRepositoryProvider.overrideWith((ref) => serviceCategories ?? InMemoryServiceCategories()),
+    accountingExportProfileRepositoryProvider.overrideWith((ref) => accountingExportProfiles ?? InMemoryAccountingExportProfiles()),
     // #4522 — the business's payment-term profiles, in memory: none until a test gives some.
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),

@@ -1,0 +1,6 @@
+{
+  "refusalAccountingMapAccount": "Diese Zuordnung kann nicht gespeichert werden: Hinter ihrer Rolle steht kein Konto des Kontenplans. Ordnen Sie eine Rolle zu, die der Kontenplan führt.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  }
+}

@@ -10,6 +10,7 @@ import 'package:deskilo/app/master_data/master_data_page.dart';
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
@@ -70,6 +71,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   cashReasonsProvider(_ws).overrideWith((ref) async => const []),
   serviceCategoriesProvider(_ws).overrideWith((ref) async => const []),
   tillCategoriesProvider(_ws).overrideWith((ref) async => const []), // #4530
+  accountingExportProfilesProvider(_ws).overrideWith((ref) async => const []),
 ];
 
 Future<GoRouter> _open(

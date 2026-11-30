@@ -236,7 +236,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
       features: {
         WorkspaceFeature.accountingBook,
         WorkspaceFeature.accountingPeriods,
-        WorkspaceFeature.accountingConnectors,
+        WorkspaceFeature.accountingConnectors, WorkspaceFeature.accountingExportProfiles, // #4532
         WorkspaceFeature.bankImport,
         WorkspaceFeature.einvoiceCustomerDelivery,
         WorkspaceFeature.mtdSubmission,
@@ -280,8 +280,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.stockReturns,
         // #4172 — counts of stock, approved before they move it.
         WorkspaceFeature.stockCounts,
-        // #4295 — scheduled cycle counts.
-        WorkspaceFeature.stockCycleCounts,
+        // #4295 — scheduled cycle counts; #4537 — a count's coded reasons.
+        WorkspaceFeature.stockCycleCounts, WorkspaceFeature.stockCountReasons,
         // #4361 item groups; #4523 shelf labels and price tags.
         WorkspaceFeature.stockItemGroups, WorkspaceFeature.stockLabels,
         // #4362 — RFID tags.

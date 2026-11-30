@@ -190,7 +190,7 @@ class StockScenarioWorld {
           (lineId: 'line-${s.id}', sourceMovementId: _first[source]!, quantity: t[0], locationId: t.length > 1 ? t[1] : null, note: ''),
         ]);
       case 'count':
-        book.recordCount((countId: 'count-${s.id}', itemId: t[0], locationId: t[1], observed: t[2], requestId: s.id, variantId: null, lotId: null, reason: ''),
+        book.recordCount((countId: 'count-${s.id}', itemId: t[0], locationId: t[1], observed: t[2], requestId: s.id, variantId: null, lotId: null, reason: '', reasonCode: null),
             author: 'me');
         if (s.arg.isNotEmpty) ledger.transferInSite(_lines(s.arg));
         book.decideCount('count-${s.id}', StockCountDecision.apply, decider: 'me');

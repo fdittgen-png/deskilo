@@ -488,6 +488,108 @@ abstract class AppLocalizations {
   /// **'Development workspace: the file is marked DEV and is not the real books.'**
   String get accountingExportDevelopment;
 
+  /// #4532 accounting export profiles: accountingExportProfileAccountBaseInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'The first debtor and creditor accounts are numbers.'**
+  String get accountingExportProfileAccountBaseInvalid;
+
+  /// #4532 accounting export profiles: accountingExportProfileAccountLengthInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'The account length is 4 to 8.'**
+  String get accountingExportProfileAccountLengthInvalid;
+
+  /// #4532 accounting export profiles: accountingExportProfileAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New profile'**
+  String get accountingExportProfileAdd;
+
+  /// #4532 accounting export profiles: accountingExportProfileClientInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'The client number is 1 to 5 digits.'**
+  String get accountingExportProfileClientInvalid;
+
+  /// #4532 accounting export profiles: accountingExportProfileConsultantInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'The consultant number is 1 to 7 digits.'**
+  String get accountingExportProfileConsultantInvalid;
+
+  /// #4532 accounting export profiles: accountingExportProfileCostCentreInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'The cost centre is at most 40 characters.'**
+  String get accountingExportProfileCostCentreInvalid;
+
+  /// #4532 accounting export profiles: accountingExportProfileEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the export profile'**
+  String get accountingExportProfileEditTitle;
+
+  /// #4532 accounting export profiles: accountingExportProfileIssuer
+  ///
+  /// In en, this message translates to:
+  /// **'Issuer'**
+  String get accountingExportProfileIssuer;
+
+  /// #4532 accounting export profiles: accountingExportProfileNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New export profile'**
+  String get accountingExportProfileNewTitle;
+
+  /// #4532 accounting export profiles: accountingExportProfileRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired profiles'**
+  String get accountingExportProfileRetiredSection;
+
+  /// #4532 accounting export profiles: accountingExportProfileSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The profile was not saved. Try again.'**
+  String get accountingExportProfileSaveFailed;
+
+  /// #4532 accounting export profiles: accountingExportProfileSummary
+  ///
+  /// In en, this message translates to:
+  /// **'Consultant {consultant}, client {client}'**
+  String accountingExportProfileSummary(String consultant, String client);
+
+  /// #4532 accounting export profiles: accountingExportProfileTaken
+  ///
+  /// In en, this message translates to:
+  /// **'This issuer already has a DATEV profile.'**
+  String get accountingExportProfileTaken;
+
+  /// #4532 accounting export profiles: accountingExportProfileWholeBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'The whole business'**
+  String get accountingExportProfileWholeBusiness;
+
+  /// #4532 accounting export profiles: accountingExportProfilesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No profile yet. An export asks for the numbers and can keep them here.'**
+  String get accountingExportProfilesEmpty;
+
+  /// #4532 accounting export profiles: accountingExportProfilesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers an accountant\'s file needs, kept for each issuer'**
+  String get accountingExportProfilesSubtitle;
+
+  /// #4532 accounting export profiles: accountingExportProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting export profiles'**
+  String get accountingExportProfilesTitle;
+
   /// #3616 export history row action: a NEW export of the same period, with its own log entry; the original file is not kept
   ///
   /// In en, this message translates to:
@@ -13367,6 +13469,18 @@ abstract class AppLocalizations {
   /// **'Debitor of member number 0'**
   String get datevDebtorBase;
 
+  /// #4532 accounting export profiles: datevKeepProfile
+  ///
+  /// In en, this message translates to:
+  /// **'Keep these numbers'**
+  String get datevKeepProfile;
+
+  /// #4532 accounting export profiles: datevKeepProfileHint
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for the profile, so the next export needs no number typed again.'**
+  String get datevKeepProfileHint;
+
   /// DATEV export (#2375): an account does not have the declared length
   ///
   /// In en, this message translates to:
@@ -13450,6 +13564,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no BU-Schlüssel is recorded for {percent} on account {account}'**
   String datevProblemTaxKey(String percent, String account);
+
+  /// #4532 accounting export profiles: datevProfileNone
+  ///
+  /// In en, this message translates to:
+  /// **'Type the numbers'**
+  String get datevProfileNone;
+
+  /// #4532 accounting export profiles: datevProfileNotKept
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers were used for this export but not kept.'**
+  String get datevProfileNotKept;
 
   /// DATEV export dialog (#2375): include the invoice PDFs, linked from each row
   ///
@@ -19816,6 +19942,18 @@ abstract class AppLocalizations {
   /// **'Accounting systems'**
   String get featureAccountingConnectorsTitle;
 
+  /// #4532 accounting export profiles: featureAccountingExportProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps, for each issuer and export format, the settings an accountant\'s file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it.'**
+  String get featureAccountingExportProfilesDesc;
+
+  /// #4532 accounting export profiles: featureAccountingExportProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting export profiles'**
+  String get featureAccountingExportProfilesTitle;
+
   /// #2365 accounting periods
   ///
   /// In en, this message translates to:
@@ -21783,6 +21921,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Standalone invoices'**
   String get featureStandaloneInvoicingTitle;
+
+  /// #4537 the stock count reasons feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'A stock count that differs from the stock names one of the business\'s reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.'**
+  String get featureStockCountReasonsDesc;
+
+  /// #4537 the stock count reasons feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count reasons'**
+  String get featureStockCountReasonsTitle;
 
   /// #4172 feature description
   ///
@@ -34443,6 +34593,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Managed profile'**
   String get managedProfileTitle;
+
+  /// #4532 accounting export profiles: masterDataAccountingExportProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.'**
+  String get masterDataAccountingExportProfilesDesc;
 
   /// #4485 how many records a kind of master data holds, on its card
   ///
@@ -48526,6 +48682,18 @@ abstract class AppLocalizations {
   /// **'This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.'**
   String get refusalAccountingClosed;
 
+  /// #4532 accounting export profiles: refusalAccountingExportProfile
+  ///
+  /// In en, this message translates to:
+  /// **'This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.'**
+  String get refusalAccountingExportProfile;
+
+  /// #4531 accounting maps: refusalAccountingMapAccount
+  ///
+  /// In en, this message translates to:
+  /// **'This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.'**
+  String get refusalAccountingMapAccount;
+
   /// #2370 Refusal (DKA03): the server refused a value of an accounting connection (token, key, issuer, file).
   ///
   /// In en, this message translates to:
@@ -60099,6 +60267,12 @@ abstract class AppLocalizations {
   /// **'Reason (optional)'**
   String get stockCountsReason;
 
+  /// #4537 the field of a stock count: the business's coded reason of its difference
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get stockCountsReasonCode;
+
   /// #4172 stock returns and counts screens
   ///
   /// In en, this message translates to:
@@ -68378,17 +68552,41 @@ abstract class AppLocalizations {
   /// **'Counting error'**
   String get tillCashReasonCountingError;
 
+  /// #4537 a built-in reason of a changed price: the goods are damaged
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get tillCashReasonDamaged;
+
   /// #4514 the built-in reason: a small expense paid from the drawer
   ///
   /// In en, this message translates to:
   /// **'Expense'**
   String get tillCashReasonExpense;
 
+  /// #4537 a built-in reason of a changed price: a gesture to the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Goodwill'**
+  String get tillCashReasonGoodwill;
+
   /// #4514 the built-in reason: other
   ///
   /// In en, this message translates to:
   /// **'Other'**
   String get tillCashReasonOther;
+
+  /// #4537 a use of a reason: a changed price at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Changed price'**
+  String get tillCashReasonPriceOverride;
+
+  /// #4537 a use of a reason: a stock count that differs from the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock count difference'**
+  String get tillCashReasonStockCountDifference;
 
   /// #4366 the till
   ///
