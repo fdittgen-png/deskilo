@@ -928,14 +928,6 @@
   "@acctMapGroupMembers": {
     "description": "#4531 Mapping dialog list heading: the members a party map can stand for."
   },
-  "acctMapGroupSites": "Sites",
-  "@acctMapGroupSites": {
-    "description": "#4531 Mapping dialog list heading: the sites a party map can stand for."
-  },
-  "acctMapGroupSuppliers": "Suppliers",
-  "@acctMapGroupSuppliers": {
-    "description": "#4531 Mapping dialog list heading: the suppliers a party map can stand for."
-  },
   "acctMapKind": "What is mapped",
   "@acctMapKind": {
     "description": "#2370 Mapping dialog field: what is mapped."
@@ -975,10 +967,6 @@
   "acctMapPickMissing": "Pick the record this stands for.",
   "@acctMapPickMissing": {
     "description": "#4531 Mapping dialog error: no record picked for the map."
-  },
-  "acctMapRate": "VAT rate",
-  "@acctMapRate": {
-    "description": "#4531 Mapping dialog field: the VAT rate a tax map stands for."
   },
   "acctMapRemoteCode": "Code in the system",
   "@acctMapRemoteCode": {

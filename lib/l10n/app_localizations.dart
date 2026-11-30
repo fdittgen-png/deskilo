@@ -1232,18 +1232,6 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get acctMapGroupMembers;
 
-  /// #4531 Mapping dialog list heading: the sites a party map can stand for.
-  ///
-  /// In en, this message translates to:
-  /// **'Sites'**
-  String get acctMapGroupSites;
-
-  /// #4531 Mapping dialog list heading: the suppliers a party map can stand for.
-  ///
-  /// In en, this message translates to:
-  /// **'Suppliers'**
-  String get acctMapGroupSuppliers;
-
   /// #2370 Mapping dialog field: what is mapped.
   ///
   /// In en, this message translates to:
@@ -1291,12 +1279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick the record this stands for.'**
   String get acctMapPickMissing;
-
-  /// #4531 Mapping dialog field: the VAT rate a tax map stands for.
-  ///
-  /// In en, this message translates to:
-  /// **'VAT rate'**
-  String get acctMapRate;
 
   /// #2370 Mapping dialog field: the code in the system.
   ///
