@@ -105,7 +105,7 @@ select throws_ok($$select public.open_payment_intent(current_setting('deskilo.pi
   'P0001', 'online payments are off in this workspace', 'no payment is collected online (0393)');
 select throws_ok($$select public.save_vat_declaration(current_setting('deskilo.pilot.ws')::uuid,
     '2026-09-01', '2026-09-30', '[]'::jsonb, 0, 0, 'EUR', 0)$$,
-  'P0001', 'the workspace is not VAT registered', 'and no VAT return is filed from the app');
+  'DKV04', 'the workspace is not VAT registered', 'and no VAT return is filed from the app');
 
 reset role;
 select * from finish();
