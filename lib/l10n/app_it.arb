@@ -9362,6 +9362,7 @@
   "helpHintValidationTopic": "conferme",
   "helpHintWorkspace": "Paese, valuta, lingua e dati di fatturazione: documenti e imposte seguono queste impostazioni.",
   "helpHintWorkspaceTopic": "Impostazioni dello spazio",
+  "helpLoadFailed": "Non è stato possibile caricare la guida. Controlli la connessione e riprovi.",
   "helpTitle": "Aiuto",
   "helpTopicAccounting": "Esportazioni contabili",
   "helpTopicBilling": "Fatturazione",

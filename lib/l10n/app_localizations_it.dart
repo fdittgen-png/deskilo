@@ -15732,6 +15732,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Impostazioni dello spazio';
 
   @override
+  String get helpLoadFailed =>
+      'Non è stato possibile caricare la guida. Controlli la connessione e riprovi.';
+
+  @override
   String get helpTitle => 'Aiuto';
 
   @override

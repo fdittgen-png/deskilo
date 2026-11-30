@@ -5,7 +5,7 @@
 // route registry could not see). The router registers them from here.
 import '../core/navigation/page_spec.dart';
 import '../features/directory/presentation/directory_pages.dart';
-import '../features/help/presentation/screens/help_screen.dart'
+import '../features/help/presentation/help_assets.dart'
     show supportBundlePage;
 import '../features/money/presentation/screens/my_finances_screen.dart'
     show accountActivityPage;

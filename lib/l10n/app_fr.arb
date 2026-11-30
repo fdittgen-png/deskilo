@@ -9362,6 +9362,7 @@
   "helpHintValidationTopic": "confirmations",
   "helpHintWorkspace": "Pays, devise, langue et coordonnées de facturation — documents et taxes suivent ces réglages.",
   "helpHintWorkspaceTopic": "Réglages de l'espace",
+  "helpLoadFailed": "L’aide n’a pas pu être chargée. Vérifiez la connexion et réessayez.",
   "helpTitle": "Aide",
   "helpTopicAccounting": "Exports comptables",
   "helpTopicBilling": "Facturation",

@@ -1,0 +1,6 @@
+{
+  "helpLoadFailed": "The help could not be loaded. Check the connection and try again.",
+  "@helpLoadFailed": {
+    "description": "#3828 the in-app help could not be fetched (web: a separate download); a Try again button follows"
+  }
+}
