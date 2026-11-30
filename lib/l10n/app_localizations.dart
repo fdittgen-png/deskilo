@@ -25226,12 +25226,6 @@ abstract class AppLocalizations {
   /// **'Workspace settings'**
   String get helpHintWorkspaceTopic;
 
-  /// #3828 the in-app help could not be fetched (web: a separate download); a Try again button follows
-  ///
-  /// In en, this message translates to:
-  /// **'The help could not be loaded. Check the connection and try again.'**
-  String get helpLoadFailed;
-
   /// Shown as a tooltip in settings screen (profile), and 3 other places.
   ///
   /// In en, this message translates to:

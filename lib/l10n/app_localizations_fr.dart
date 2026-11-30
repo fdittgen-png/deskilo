@@ -15792,10 +15792,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Réglages de l\'espace';
 
   @override
-  String get helpLoadFailed =>
-      'L’aide n’a pas pu être chargée. Vérifiez la connexion et réessayez.';
-
-  @override
   String get helpTitle => 'Aide';
 
   @override

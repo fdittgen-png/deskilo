@@ -20638,10 +20638,6 @@
   "@helpHintWorkspaceTopic": {
     "description": "Shown as a text in help tips (core), and 1 other place."
   },
-  "helpLoadFailed": "The help could not be loaded. Check the connection and try again.",
-  "@helpLoadFailed": {
-    "description": "#3828 the in-app help could not be fetched (web: a separate download); a Try again button follows"
-  },
   "helpTitle": "Help",
   "@helpTitle": {
     "description": "Shown as a tooltip in settings screen (profile), and 3 other places."

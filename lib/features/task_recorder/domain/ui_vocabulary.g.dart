@@ -11046,7 +11046,6 @@ const Set<String> uiLabelKeys = {
   'helpHintValidationTopic',
   'helpHintWorkspace',
   'helpHintWorkspaceTopic',
-  'helpLoadFailed',
   'helpTitle',
   'helpTopicAccounting',
   'helpTopicBilling',

@@ -15614,10 +15614,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Workspace settings';
 
   @override
-  String get helpLoadFailed =>
-      'The help could not be loaded. Check the connection and try again.';
-
-  @override
   String get helpTitle => 'Help';
 
   @override

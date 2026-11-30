@@ -10,8 +10,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import 'screens/help_screen.dart' deferred as screen;
 
@@ -79,20 +79,10 @@ class _HelpGateState extends ConsumerState<HelpGate> {
             key: HelpGate.failedKey,
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    context.l10n.helpLoadFailed,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  FilledButton(
-                    key: HelpGate.retryKey,
-                    onPressed: _retry,
-                    child: Text(context.l10n.commonRetry),
-                  ),
-                ],
+              child: ReadFailureBanner(
+                error: snapshot.error!,
+                onRetry: _retry,
+                retryKey: HelpGate.retryKey,
               ),
             ),
           ),
