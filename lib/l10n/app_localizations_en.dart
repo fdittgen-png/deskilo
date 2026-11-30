@@ -43306,6 +43306,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutKindUnknown => 'A widget this app does not know';
 
   @override
+  String get tillLayoutLoadNew => 'Load the new layout';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'A new layout is published for this till.';
+
+  @override
   String get tillLayoutNoRoom =>
       'There is no free place for this widget on this grid.';
 

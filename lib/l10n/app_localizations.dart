@@ -69750,6 +69750,18 @@ abstract class AppLocalizations {
   /// **'A widget this app does not know'**
   String get tillLayoutKindUnknown;
 
+  /// #4448 part B: tillLayoutLoadNew — shown above the till keys once the sale is closed, when a newer layout is published.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the new layout'**
+  String get tillLayoutLoadNew;
+
+  /// #4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published.
+  ///
+  /// In en, this message translates to:
+  /// **'A new layout is published for this till.'**
+  String get tillLayoutNewPublished;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:

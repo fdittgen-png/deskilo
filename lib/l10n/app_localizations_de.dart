@@ -43800,6 +43800,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLayoutKindUnknown => 'Ein Element, das diese App nicht kennt';
 
   @override
+  String get tillLayoutLoadNew => 'Neues Layout laden';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Für diese Kasse ist ein neues Layout veröffentlicht.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
 

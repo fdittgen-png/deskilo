@@ -25596,6 +25596,8 @@
   "tillLayoutKindPasses": "Studiokarten",
   "tillLayoutKindTotal": "Summe und Rückgeld",
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
+  "tillLayoutLoadNew": "Neues Layout laden",
+  "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNothingToSell": "Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?",
   "tillLayoutPageDesk": "Theke",

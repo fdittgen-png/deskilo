@@ -43664,6 +43664,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un elemento que esta aplicación no conoce';
 
   @override
+  String get tillLayoutLoadNew => 'Cargar el nuevo diseño';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Hay un nuevo diseño publicado para esta caja.';
+
+  @override
   String get tillLayoutNoRoom =>
       'No hay sitio libre para este elemento en esta cuadrícula.';
 
