@@ -159,6 +159,7 @@ class _VersionForm {
         TaxDomain.country => countryValueOf(fields, choice),
         TaxDomain.documentLanguage => documentLanguageValueOf(fields, flag),
         TaxDomain.documentPaper => documentPaperValueOf(fields, choice),
+        TaxDomain.postalCountry || TaxDomain.subdivision => postalValueOf(domain, fields), // #4536
         _ => RetentionValue(years: int.tryParse(fields.text('years')) ?? 0, from: choice['start']!),
       };
 
@@ -183,8 +184,8 @@ class _VersionForm {
             cashOption: flag['cash_option']!,
             cashBackstop: choice['cash_backstop']!,
           ),
-        TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper => _pairedValue(),
-        TaxDomain.postalCountry || TaxDomain.subdivision => postalValueOf(domain, fields), // #4536
+        TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper ||
+            TaxDomain.postalCountry || TaxDomain.subdivision => _pairedValue(),
         TaxDomain.issuingGate => IssuingGateValue(
             supported: flag['supported']!,
             requiresTaxNumber: flag['requires_tax_number']!,

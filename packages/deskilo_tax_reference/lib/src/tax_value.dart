@@ -108,10 +108,8 @@ sealed class TaxValue {
           bankingScheme: r.string('banking_scheme'),
           position: r.intOrNull('position') ?? 0,
         ),
-      TaxDomain.documentLanguage => DocumentLanguageValue.read(r),
-      TaxDomain.documentPaper => DocumentPaperValue.read(r),
-      TaxDomain.postalCountry => PostalCountryValue.read(r),
-      TaxDomain.subdivision => SubdivisionValue(name: r.string('name')),
+      TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision =>
+        _documentOrAddressValue(domain, r),
     };
   }
 }
