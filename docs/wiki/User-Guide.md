@@ -5890,12 +5890,16 @@ Your invoices state the legal form of your business and, where it applies, its s
 **Steps**
 
 1. In **Invoice mentions**, tap **Legal form & capital**.
-2. Type the line as it should print, for example "SARL au capital de 7 500 €" (an association might write "Association loi 1901").
-3. Tap **Save**.
+2. Under **Legal form**, pick your business's form from your country's list, for example SARL or GmbH.
+3. If the form has a share capital, enter it under **Share capital**. The line below shows the mention as invoices print it, in your invoice language, for example "SARL au capital de 7 500 €" on French invoices.
+4. Tap **Save**.
 
 **Good to know**
 
-- The text is printed as you type it, up to 300 characters. Check the exact wording required for your legal form with your accountant.
+- If your form is not in the list, pick **Other: keep my own text** and type the line as it should print, up to 300 characters (an association might write "Association loi 1901").
+- In a country without a list, you type the line yourself.
+- If you typed the line before the list existed and it reads as a form from the list, the screen offers that entry; tap **Use it** to take it, or keep your text.
+- Check the exact wording required for your legal form with your accountant.
 
 **See also:** [Trade register](#trade-register)
 

@@ -5597,12 +5597,16 @@ Le Sue fatture indicano la forma giuridica della Sua impresa e, se previsto, il 
 **Passaggi**
 
 1. In **Menzioni di fatturazione**, tocchi **Forma giuridica e capitale**.
-2. Digiti la riga così come deve essere stampata, ad esempio «SARL au capital de 7 500 €» (un'associazione potrebbe scrivere «Association loi 1901»).
-3. Tocchi **Salva**.
+2. In **Forma giuridica**, scelga la forma della Sua impresa dall'elenco del Suo Paese, ad esempio S.r.l. o S.p.A.
+3. Se la forma ha un capitale sociale, lo inserisca in **Capitale sociale**. La riga sottostante mostra la menzione come la stampano le fatture, ad esempio «S.r.l. con capitale sociale di 10.000 €».
+4. Tocchi **Salva**.
 
 **Da sapere**
 
-- Il testo viene stampato come lo digita, fino a 300 caratteri. Verifichi con il Suo commercialista la dicitura esatta richiesta per la Sua forma giuridica.
+- Se la Sua forma non è nell'elenco, scelga **Altra: mantenere il mio testo** e digiti la riga così come deve essere stampata, fino a 300 caratteri (un'associazione potrebbe scrivere «Associazione non riconosciuta»).
+- In un Paese senza elenco digita Lei stesso la riga.
+- Se aveva digitato la riga prima che esistesse l'elenco e si legge come una forma dell'elenco, lo schermo propone quella voce; tocchi **Usala** per adottarla, oppure mantenga il Suo testo.
+- Verifichi con il Suo commercialista la dicitura esatta richiesta per la Sua forma giuridica.
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)
 

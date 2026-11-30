@@ -5890,12 +5890,16 @@ Ihre Rechnungen nennen die Rechtsform Ihres Unternehmens und, wo es zutrifft, se
 **Schritte**
 
 1. Tippen Sie bei den **Rechnungsangaben** auf **Rechtsform & Kapital**.
-2. Geben Sie die Zeile so ein, wie sie gedruckt werden soll, zum Beispiel „GmbH, Stammkapital 25.000 €“ (ein Verein könnte „Eingetragener Verein“ schreiben).
-3. Tippen Sie auf **Speichern**.
+2. Wählen Sie unter **Rechtsform** die Form Ihres Unternehmens aus der Liste Ihres Landes, zum Beispiel GmbH oder UG.
+3. Hat die Form ein Stammkapital, geben Sie es unter **Kapital** ein. Die Zeile darunter zeigt die Angabe so, wie Rechnungen sie drucken, zum Beispiel „GmbH, Stammkapital 25.000 €“.
+4. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Der Text wird so gedruckt, wie Sie ihn eingeben, bis zu 300 Zeichen. Klären Sie den genauen Wortlaut, der für Ihre Rechtsform vorgeschrieben ist, mit Ihrer Buchhaltung.
+- Steht Ihre Form nicht in der Liste, wählen Sie **Andere: eigenen Text behalten** und geben die Zeile so ein, wie sie gedruckt werden soll, bis zu 300 Zeichen (ein Verein könnte „Eingetragener Verein“ schreiben).
+- In einem Land ohne Liste geben Sie die Zeile selbst ein.
+- Haben Sie die Zeile eingegeben, bevor es die Liste gab, und liest sie sich als eine Form der Liste, bietet der Bildschirm diesen Eintrag an; tippen Sie auf **Übernehmen** oder behalten Sie Ihren Text.
+- Klären Sie den genauen Wortlaut, der für Ihre Rechtsform vorgeschrieben ist, mit Ihrer Buchhaltung.
 
 **Siehe auch:** [Handelsregister](#handelsregister)
 
