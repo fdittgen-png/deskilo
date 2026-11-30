@@ -1099,6 +1099,21 @@ An der Kasse wirken die Tasten so, wie Sie sie platziert haben. Der **Ziffernblo
 
 **Pfandrückgabe** nimmt das Pfand des zuletzt erfassten Artikels zurück (etwa die Flaschen eines Wasserkastens): Geben Sie vorher die Anzahl auf dem Ziffernblock ein, sonst wird eines genommen. Das Pfand wird vom Verkauf abgezogen und steht als **Pfand zurückgenommen** auf dem Beleg; es kommt mit dem Verkauf zurück in den Bestand. Dafür braucht es das Recht **Preis an der Kasse ändern**, offline geht es nicht, ein nach Charge oder Etikett verfolgtes Pfand wird nicht an der Kasse zurückgenommen, und ein Verkauf, dessen Summe nicht über null läge, wird nicht abgeschlossen (zahlen Sie das Pfand dann aus der Kassenlade aus).
 
+<!-- anchor: user.money.till-layout.canvas -->
+#### Das Raster
+
+Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie lange auf ein Element und ziehen Sie es an eine andere Stelle (mit der Maus: drücken und ziehen): Ein Umriss zeigt, wo es landet, rot dort, wo es nicht hin kann, und lassen Sie es dort los, kehrt es an seinen Platz zurück. Der Griff an der Ecke des ausgewählten Elements macht es größer oder kleiner. Die Schaltflächen unter dem Raster tun dasselbe Schritt für Schritt, und mit der Tastatur verschieben die Pfeiltasten das ausgewählte Element, Umschalt mit einer Pfeiltaste ändert seine Größe. Ein Element verlässt nie das Raster, liegt nie auf einem anderen und wird nie kleiner, als sein Werkzeug braucht.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Die Elemente zum Hinzufügen
+
+**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld, Kundennotiz und die übrigen Werkzeuge. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Vorschau
+
+Die Vorschau zeigt die Seite in der gewählten Breite so, wie die Kasse sie anordnet, in den Proportionen der Kasse, und reagiert auf kein Tippen. Auf einem breiten Bildschirm steht sie neben dem Raster; auf einem Telefon öffnet **Vorschau anzeigen** sie unter dem Raster.
+
 <!-- anchor: user.money.till-offline -->
 ### Wenn die Kasse offline ist
 

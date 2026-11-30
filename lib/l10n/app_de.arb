@@ -25741,6 +25741,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Auf die gewählte Zeile",
+  "tillLayoutCanvasHelp": "Das Raster des Layouts",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Die Elemente zum Hinzufügen",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Lange drücken und ziehen, um es zu verschieben, oder die Schaltflächen unter dem Raster verwenden",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, Spalte {col}, Zeile {row}, {cols} mal {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Welche Funktion?",
   "tillLayoutChooseItem": "Welcher Artikel?",
   "tillLayoutChoosePage": "Welche Seite öffnet sie?",
@@ -25776,6 +25809,14 @@
   "tillLayoutPageDrinks": "Getränke",
   "tillLayoutPageFood": "Speisen",
   "tillLayoutPageSale": "Verkauf",
+  "tillLayoutPreviewHelp": "Die Vorschau des Layouts",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Vorschau anzeigen",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "An die Kasse veröffentlichen",
   "tillLayoutPublished": "Veröffentlicht. Die Kasse übernimmt es mit der nächsten Sitzung.",
   "tillLayoutReload": "Neu laden",
@@ -25783,6 +25824,10 @@
   "tillLayoutReset": "Auf die erzeugten Tasten zurücksetzen",
   "tillLayoutResetConfirm": "Diese Kasse kehrt zu den Tasten zurück, die sie aus Ihren Artikeln erzeugt. Ihr Layout und ihr Entwurf werden entfernt.",
   "tillLayoutResetDone": "Diese Kasse nutzt wieder ihre erzeugten Tasten.",
+  "tillLayoutResizeHandle": "Zum Ändern der Größe ziehen",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Desktopbreite",
   "tillLayoutSizePhone": "Telefonbreite",
   "tillLayoutSizeTablet": "Tabletbreite",

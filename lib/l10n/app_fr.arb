@@ -25741,6 +25741,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Sur la ligne choisie",
+  "tillLayoutCanvasHelp": "La grille de la disposition",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Les éléments à ajouter",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Appui long puis glisser pour le déplacer, ou utiliser les boutons sous la grille",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, colonne {col}, ligne {row}, {cols} sur {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Quelle fonction ?",
   "tillLayoutChooseItem": "Quel article ?",
   "tillLayoutChoosePage": "Quelle page ouvre-t-elle ?",
@@ -25776,6 +25809,14 @@
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",
   "tillLayoutPageSale": "Vente",
+  "tillLayoutPreviewHelp": "L'aperçu de la disposition",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Afficher l'aperçu",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Publier sur la caisse",
   "tillLayoutPublished": "Publiée. La caisse la prend à sa prochaine session.",
   "tillLayoutReload": "Recharger",
@@ -25783,6 +25824,10 @@
   "tillLayoutReset": "Revenir aux touches générées",
   "tillLayoutResetConfirm": "Cette caisse revient aux touches qu'elle crée à partir de vos articles. Sa disposition et son brouillon sont supprimés.",
   "tillLayoutResetDone": "Cette caisse utilise de nouveau ses touches générées.",
+  "tillLayoutResizeHandle": "Faire glisser pour redimensionner",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Largeur bureau",
   "tillLayoutSizePhone": "Largeur téléphone",
   "tillLayoutSizeTablet": "Largeur tablette",

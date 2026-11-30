@@ -43372,6 +43372,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutCalcPush => 'Onto the selected line';
 
   @override
+  String get tillLayoutCanvasHelp => 'The grid of the layout';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'The widgets you can add';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Long press and drag to move it, or use the buttons below the grid';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, column $col, row $row, $cols by $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Which function?';
 
   @override
@@ -43484,6 +43505,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutPageSale => 'Sale';
 
   @override
+  String get tillLayoutPreviewHelp => 'The preview of the layout';
+
+  @override
+  String get tillLayoutPreviewShow => 'Show the preview';
+
+  @override
   String get tillLayoutPublish => 'Publish to the till';
 
   @override
@@ -43505,6 +43532,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillLayoutResetDone => 'This till uses its generated keys again.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Drag to resize';
 
   @override
   String get tillLayoutSizeDesk => 'Desk width';

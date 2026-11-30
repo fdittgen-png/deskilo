@@ -69,3 +69,11 @@ List<(TillCellStep, String, IconData)> tillSteps(AppLocalizations l10n) => [
   (TillCellStep.taller, l10n.tillLayoutStepTaller, Icons.expand),
   (TillCellStep.shorter, l10n.tillLayoutStepShorter, Icons.compress),
 ];
+
+/// What a cell reads as on the canvas and in the preview: its function, its label, or its kind.
+String tillCellLabel(AppLocalizations l10n, TillCell c) {
+  final f = c.function;
+  if (f != null) return tillFunctionName(l10n, f);
+  if ((c.kind == TillWidgetKind.itemKey || c.kind == TillWidgetKind.categoryKey) && c.label.isNotEmpty) return c.label;
+  return tillWidgetName(l10n, c.kind);
+}
