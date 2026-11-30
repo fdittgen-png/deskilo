@@ -82,7 +82,7 @@ class VatReturnFiler {
 
   /// The filer of [json] (`vat_declarations.filer`); null for the empty object a return prepared before 1038 holds.
   static VatReturnFiler? fromJson(Object? json) {
-    if (json is! Map || json['recorded_at'] == null) return null;
+    if (json is! Map || !json.containsKey('recorded_at')) return null;
     final r = JsonReader.of(json, context: 'vat_declarations.filer');
     final profile = r.objectOrEmpty('profile');
     final p = JsonReader.of(profile, context: 'vat_declarations.filer.profile');
