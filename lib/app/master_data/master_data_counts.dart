@@ -18,6 +18,7 @@ import '../../features/money/providers/service_catalogue_providers.dart';
 import '../../features/money/providers/service_category_providers.dart';
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
+import '../../features/money/providers/vat_filing_profile_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -46,5 +47,6 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),
   MasterDataKind.accountingExportProfiles => accountingExportProfilesProvider(workspaceId),
+  MasterDataKind.vatFilingProfiles => vatFilingProfilesProvider(workspaceId),
   MasterDataKind.sites => sitesProvider,
 };

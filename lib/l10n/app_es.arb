@@ -27167,6 +27167,70 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFilingFactsNotRecorded": "Esta declaración se presentó antes de que se guardaran sus datos: confírmelos para este fichero.",
+  "@vatFilingFactsNotRecorded": {
+    "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "vatFilingProfileAdd": "Añadir datos de declaración",
+  "@vatFilingProfileAdd": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileAdd"
+  },
+  "vatFilingProfileFactsInvalid": "Estos datos no corresponden al país: un código fiscal italiano tiene 16 letras y dígitos, u 11 dígitos.",
+  "@vatFilingProfileFactsInvalid": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileFactsInvalid"
+  },
+  "vatFilingProfileMalformed": "Indique el país y el día desde el que se aplican los datos; una oficina tributaria tiene como máximo 120 caracteres.",
+  "@vatFilingProfileMalformed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileMalformed"
+  },
+  "vatFilingProfileNewTitle": "Nuevos datos de declaración",
+  "@vatFilingProfileNewTitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNewTitle"
+  },
+  "vatFilingProfileNoOffice": "Ninguna oficina tributaria indicada",
+  "@vatFilingProfileNoOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNoOffice"
+  },
+  "vatFilingProfilePeriodBusiness": "Como está configurado para la empresa",
+  "@vatFilingProfilePeriodBusiness": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilePeriodBusiness"
+  },
+  "vatFilingProfileSaveFailed": "No se pudieron guardar los datos de declaración.",
+  "@vatFilingProfileSaveFailed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSaveFailed"
+  },
+  "vatFilingProfileSummary": "{country} · desde el {date}",
+  "@vatFilingProfileSummary": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vatFilingProfileTaken": "Este país ya tiene datos desde ese día.",
+  "@vatFilingProfileTaken": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaken"
+  },
+  "vatFilingProfileTaxOffice": "Oficina tributaria",
+  "@vatFilingProfileTaxOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOffice"
+  },
+  "vatFilingProfileTaxOfficeCode": "Código de la oficina tributaria",
+  "@vatFilingProfileTaxOfficeCode": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOfficeCode"
+  },
+  "vatFilingProfilesEmpty": "Aún no se guarda ningún dato de declaración. El fichero del IVA pide los datos del país y guarda aquí sus primeras respuestas.",
+  "@vatFilingProfilesEmpty": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesEmpty"
+  },
+  "vatFilingProfilesSubtitle": "Quién presenta las declaraciones del IVA en cada país, desde el día en que se aplica cada conjunto de datos. Una declaración conserva los datos con los que se preparó.",
+  "@vatFilingProfilesSubtitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesSubtitle"
+  },
   "vatGroupDeposit": "Envase retornable (fuera del IVA)",
   "@vatGroupDeposit": {
     "description": "#947 VAT groups: vatGroupDeposit"

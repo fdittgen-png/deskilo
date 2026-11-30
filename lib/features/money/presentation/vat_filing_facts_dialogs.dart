@@ -12,12 +12,14 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/vat_filing_files.dart';
 
 /// Asks the registers the Modelo 303 file declares; null when cancelled.
+/// #4533 -- [initial] prefills the flags (a filing profile's).
 Future<VatFilingFacts?> askSpanishFilingFacts(
   BuildContext context,
-  AppLocalizations l10n,
-) => showDialog<VatFilingFacts>(
+  AppLocalizations l10n, {
+  VatFilingFacts initial = const VatFilingFacts(),
+}) => showDialog<VatFilingFacts>(
   context: context,
-  builder: (context) => _SpanishFactsDialog(l10n: l10n),
+  builder: (context) => _SpanishFactsDialog(l10n: l10n, initial: initial),
 );
 
 /// Asks the declarant the LIPE names; null when cancelled.
@@ -26,22 +28,24 @@ Future<VatFilingFacts?> askItalianDeclarant(
   BuildContext context,
   AppLocalizations l10n, {
   required List<String> roles,
+  VatFilingFacts initial = const VatFilingFacts(),
 }) => showDialog<VatFilingFacts>(
   context: context,
-  builder: (context) => _ItalianDeclarantDialog(l10n: l10n, roles: roles),
+  builder: (context) => _ItalianDeclarantDialog(l10n: l10n, roles: roles, initial: initial),
 );
 
 class _SpanishFactsDialog extends StatefulWidget {
-  const _SpanishFactsDialog({required this.l10n});
+  const _SpanishFactsDialog({required this.l10n, required this.initial});
 
   final AppLocalizations l10n;
+  final VatFilingFacts initial;
 
   @override
   State<_SpanishFactsDialog> createState() => _SpanishFactsDialogState();
 }
 
 class _SpanishFactsDialogState extends State<_SpanishFactsDialog> {
-  var _facts = const VatFilingFacts();
+  late var _facts = widget.initial;
 
   @override
   Widget build(BuildContext context) {
@@ -122,10 +126,11 @@ class _SpanishFactsDialogState extends State<_SpanishFactsDialog> {
 }
 
 class _ItalianDeclarantDialog extends StatefulWidget {
-  const _ItalianDeclarantDialog({required this.l10n, required this.roles});
+  const _ItalianDeclarantDialog({required this.l10n, required this.roles, required this.initial});
 
   final AppLocalizations l10n;
   final List<String> roles;
+  final VatFilingFacts initial;
 
   @override
   State<_ItalianDeclarantDialog> createState() =>
@@ -133,8 +138,8 @@ class _ItalianDeclarantDialog extends StatefulWidget {
 }
 
 class _ItalianDeclarantDialogState extends State<_ItalianDeclarantDialog> {
-  final _fields = FormControllers({'fiscalCode': ''});
-  String? _role;
+  late final _fields = FormControllers({'fiscalCode': widget.initial.declarantFiscalCode});
+  late String? _role = widget.roles.contains(widget.initial.declarantRole) ? widget.initial.declarantRole : null;
 
   @override
   void dispose() {

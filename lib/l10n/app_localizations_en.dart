@@ -45517,6 +45517,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatExigibilityTitle => 'VAT falls due';
 
   @override
+  String get vatFilingFactsNotRecorded =>
+      'This return was filed before its facts were recorded: confirm them for this file.';
+
+  @override
+  String get vatFilingProfileAdd => 'Add filing facts';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'These facts do not fit the country: an Italian tax code has 16 letters and digits, or 11 digits.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Name the country and the day the facts apply from; a tax office has at most 120 characters.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'New filing facts';
+
+  @override
+  String get vatFilingProfileNoOffice => 'No tax office named';
+
+  @override
+  String get vatFilingProfilePeriodBusiness => 'As set for the business';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'The filing facts could not be saved.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · from $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'This country already has facts from that day.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Tax office';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Tax office code';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'No filing facts kept yet. The VAT file asks the country\'s facts and keeps your first answers here.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Who files the VAT returns in each country, from the day each set of facts applies. A return keeps the facts it was prepared with.';
+
+  @override
   String get vatGroupDeposit => 'Deposit (outside VAT)';
 
   @override

@@ -46031,6 +46031,58 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatExigibilityTitle => 'Entstehung der Umsatzsteuer';
 
   @override
+  String get vatFilingFactsNotRecorded =>
+      'Diese Erklärung wurde abgegeben, bevor ihre Angaben gespeichert wurden: Bestätigen Sie sie für diese Datei.';
+
+  @override
+  String get vatFilingProfileAdd => 'Erklärungsangaben hinzufügen';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Diese Angaben passen nicht zum Land: Ein italienischer Steuercode hat 16 Buchstaben und Ziffern oder 11 Ziffern.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Geben Sie das Land und den Tag an, ab dem die Angaben gelten; ein Finanzamt hat höchstens 120 Zeichen.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Neue Erklärungsangaben';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Kein Finanzamt angegeben';
+
+  @override
+  String get vatFilingProfilePeriodBusiness =>
+      'Wie für das Unternehmen eingestellt';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Die Erklärungsangaben konnten nicht gespeichert werden.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · ab $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Für dieses Land gibt es ab diesem Tag bereits Angaben.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Finanzamt';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Finanzamtsnummer';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Noch keine Erklärungsangaben gespeichert. Die Umsatzsteuerdatei fragt die Angaben des Landes ab und behält Ihre ersten Antworten hier.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Wer die Umsatzsteuererklärungen in jedem Land abgibt, ab dem Tag, an dem die Angaben gelten. Eine Erklärung behält die Angaben, mit denen sie erstellt wurde.';
+
+  @override
   String get vatGroupDeposit => 'Pfand (außerhalb der USt)';
 
   @override

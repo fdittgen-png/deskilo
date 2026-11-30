@@ -59289,6 +59289,70 @@
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
   },
+  "vatFilingFactsNotRecorded": "This return was filed before its facts were recorded: confirm them for this file.",
+  "@vatFilingFactsNotRecorded": {
+    "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "vatFilingProfileAdd": "Add filing facts",
+  "@vatFilingProfileAdd": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileAdd"
+  },
+  "vatFilingProfileFactsInvalid": "These facts do not fit the country: an Italian tax code has 16 letters and digits, or 11 digits.",
+  "@vatFilingProfileFactsInvalid": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileFactsInvalid"
+  },
+  "vatFilingProfileMalformed": "Name the country and the day the facts apply from; a tax office has at most 120 characters.",
+  "@vatFilingProfileMalformed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileMalformed"
+  },
+  "vatFilingProfileNewTitle": "New filing facts",
+  "@vatFilingProfileNewTitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNewTitle"
+  },
+  "vatFilingProfileNoOffice": "No tax office named",
+  "@vatFilingProfileNoOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNoOffice"
+  },
+  "vatFilingProfilePeriodBusiness": "As set for the business",
+  "@vatFilingProfilePeriodBusiness": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilePeriodBusiness"
+  },
+  "vatFilingProfileSaveFailed": "The filing facts could not be saved.",
+  "@vatFilingProfileSaveFailed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSaveFailed"
+  },
+  "vatFilingProfileSummary": "{country} · from {date}",
+  "@vatFilingProfileSummary": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vatFilingProfileTaken": "This country already has facts from that day.",
+  "@vatFilingProfileTaken": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaken"
+  },
+  "vatFilingProfileTaxOffice": "Tax office",
+  "@vatFilingProfileTaxOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOffice"
+  },
+  "vatFilingProfileTaxOfficeCode": "Tax office code",
+  "@vatFilingProfileTaxOfficeCode": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOfficeCode"
+  },
+  "vatFilingProfilesEmpty": "No filing facts kept yet. The VAT file asks the country's facts and keeps your first answers here.",
+  "@vatFilingProfilesEmpty": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesEmpty"
+  },
+  "vatFilingProfilesSubtitle": "Who files the VAT returns in each country, from the day each set of facts applies. A return keeps the facts it was prepared with.",
+  "@vatFilingProfilesSubtitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesSubtitle"
+  },
   "vatGroupDeposit": "Deposit (outside VAT)",
   "@vatGroupDeposit": {
     "description": "#947 VAT groups: vatGroupDeposit"

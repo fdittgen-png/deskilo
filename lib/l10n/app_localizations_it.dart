@@ -45951,6 +45951,59 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatExigibilityTitle => 'Esigibilità dell’IVA';
 
   @override
+  String get vatFilingFactsNotRecorded =>
+      'Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.';
+
+  @override
+  String get vatFilingProfileAdd => 'Aggiunga dati di dichiarazione';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Questi dati non corrispondono al Paese: un codice fiscale italiano ha 16 lettere e cifre, oppure 11 cifre.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Indichi il Paese e il giorno da cui si applicano i dati; un ufficio delle entrate ha al massimo 120 caratteri.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Nuovi dati di dichiarazione';
+
+  @override
+  String get vatFilingProfileNoOffice =>
+      'Nessun ufficio delle entrate indicato';
+
+  @override
+  String get vatFilingProfilePeriodBusiness => 'Come impostato per l’impresa';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Non è stato possibile salvare i dati di dichiarazione.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · dal $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Questo Paese ha già dati da quel giorno.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Ufficio delle entrate';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode =>
+      'Codice dell’ufficio delle entrate';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Nessun dato di dichiarazione conservato. Il file IVA chiede i dati del Paese e conserva qui le Sue prime risposte.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Chi presenta le dichiarazioni IVA in ogni Paese, dal giorno in cui si applica ciascun insieme di dati. Una dichiarazione conserva i dati con cui è stata preparata.';
+
+  @override
   String get vatGroupDeposit => 'Cauzione (fuori IVA)';
 
   @override

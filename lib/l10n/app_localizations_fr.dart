@@ -46086,6 +46086,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatExigibilityTitle => 'Exigibilité de la TVA';
 
   @override
+  String get vatFilingFactsNotRecorded =>
+      'Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.';
+
+  @override
+  String get vatFilingProfileAdd => 'Ajouter des informations de déclaration';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Ces informations ne correspondent pas au pays : un code fiscal italien a 16 lettres et chiffres, ou 11 chiffres.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Indiquez le pays et le jour à partir duquel les informations s’appliquent ; un service des impôts a au plus 120 caractères.';
+
+  @override
+  String get vatFilingProfileNewTitle =>
+      'Nouvelles informations de déclaration';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Aucun service des impôts indiqué';
+
+  @override
+  String get vatFilingProfilePeriodBusiness => 'Comme réglé pour l’entreprise';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Les informations de déclaration n’ont pas pu être enregistrées.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · à partir du $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Ce pays a déjà des informations à partir de ce jour.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Service des impôts';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Code du service des impôts';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Aucune information de déclaration conservée. Le fichier de TVA demande les informations du pays et conserve ici vos premières réponses.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Qui dépose les déclarations de TVA dans chaque pays, à partir du jour où chaque ensemble d’informations s’applique. Une déclaration garde les informations avec lesquelles elle a été préparée.';
+
+  @override
   String get vatGroupDeposit => 'Consigne (hors TVA)';
 
   @override

@@ -45894,6 +45894,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatExigibilityTitle => 'Devengo del IVA';
 
   @override
+  String get vatFilingFactsNotRecorded =>
+      'Esta declaración se presentó antes de que se guardaran sus datos: confírmelos para este fichero.';
+
+  @override
+  String get vatFilingProfileAdd => 'Añadir datos de declaración';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Estos datos no corresponden al país: un código fiscal italiano tiene 16 letras y dígitos, u 11 dígitos.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Indique el país y el día desde el que se aplican los datos; una oficina tributaria tiene como máximo 120 caracteres.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Nuevos datos de declaración';
+
+  @override
+  String get vatFilingProfileNoOffice => 'Ninguna oficina tributaria indicada';
+
+  @override
+  String get vatFilingProfilePeriodBusiness =>
+      'Como está configurado para la empresa';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'No se pudieron guardar los datos de declaración.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · desde el $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken => 'Este país ya tiene datos desde ese día.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Oficina tributaria';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Código de la oficina tributaria';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Aún no se guarda ningún dato de declaración. El fichero del IVA pide los datos del país y guarda aquí sus primeras respuestas.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Quién presenta las declaraciones del IVA en cada país, desde el día en que se aplica cada conjunto de datos. Una declaración conserva los datos con los que se preparó.';
+
+  @override
   String get vatGroupDeposit => 'Envase retornable (fuera del IVA)';
 
   @override

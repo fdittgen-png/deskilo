@@ -41,6 +41,7 @@ import 'routes/reservations_routes.dart';
 import 'routes/service_fulfilment_routes.dart';
 import 'routes/stock_routes.dart';
 import 'routes/task_recorder_routes.dart';
+import 'routes/vat_filing_profile_routes.dart';
 import 'routes/workspace_routes.dart';
 import 'shell/desk_frame.dart' show deskModalObserverProvider;
 import 'shell/shell_routes.dart';
@@ -132,6 +133,7 @@ GoRouter router(Ref ref) {
       ...moneyRoutes(env),
       ...billingCustomerRoutes(env),
       ...accountingExportProfileRoutes(env),
+      ...vatFilingProfileRoutes(env),
       ...stockRoutes(env),
       ...customerQuoteRoutes(env),
       ...serviceFulfilmentRoutes(env),

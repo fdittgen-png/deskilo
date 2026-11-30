@@ -5,6 +5,7 @@
 // channel that files it; nothing here transmits.
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
@@ -12,9 +13,14 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../application/save_vat_filing_file.dart';
+import '../application/vat_filer_inputs.dart';
 import '../domain/vat_filing_files.dart';
+import '../domain/vat_filing_profile.dart';
+import '../providers/vat_filing_profile_providers.dart';
 import 'vat_filing_facts_dialogs.dart';
 
 /// The words of each file button, by the id the add-on declares
@@ -36,15 +42,57 @@ String? vatFilingFileLabel(AppLocalizations l10n, String? country) {
   return _fileButtonLabels[id]?.call(l10n);
 }
 
+/// #4533 -- the filing profiles of the business when the feature is on: every row (a return names its row even once retired), and how
+/// the facts answered for a file are kept so the next file asks them no more.
+typedef VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Function(String country, VatFilerProfile facts) keep});
+
+/// The filing profiles of the current business while the feature is on; null when it is off (the file is stated for the business as
+/// it stands and the facts are asked, as before). Kept answers refresh the list.
+Future<VatFilerSource?> vatFilerSourceOf(WidgetRef ref) async {
+  final ws = ref.read(currentWorkspaceProvider).value;
+  if (ws == null || !ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.vatFilingProfiles)) return null;
+  final profiles = await ref.read(vatFilingProfilesProvider(ws.id).future);
+  final commands = ref.read(vatFilingProfileCommandsProvider);
+  return (
+    profiles: profiles,
+    keep: (String country, VatFilerProfile facts) async {
+      // a refusal only means the next file asks again: the file itself is still saved
+      await commands.save(ws.id, countryCode: country, facts: facts);
+      ref.invalidate(vatFilingProfilesProvider(ws.id));
+    },
+  );
+}
+
 /// Asks what the file still needs, then lets [save] write it.
+/// #4533 -- with [filer], the file is stated for the party the return recorded and with the facts of the profile row it names; only
+/// what that row lacks is asked, and a business with no row for its country keeps the answers from the period's first day. A filed return
+/// that recorded no filer says so, and its facts are asked.
 Future<void> exportVatFilingFile(
   BuildContext context,
   SaveVatFilingFile save,
-  VatDeclaration declaration,
-) async {
+  VatDeclaration declaration, {
+  VatFilerSource? filer,
+}) async {
   final l10n = context.l10n;
-  final facts = await _askFacts(context, l10n, save);
+  final recorded = declaration.filer;
+  final reference = save.reference;
+  final party = filer != null && recorded != null && reference != null ? vatFilingPartyOf(recorded, reference: reference) : null;
+  final country = save.country;
+  final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
+  final notRecorded = filer != null && declaration.isFiled && recorded == null;
+  final row = filer == null || country == null
+      ? null
+      : (recorded?.profileId == null
+            ? vatFilingProfileAt(filer.profiles, country, declaration.periodEnd)
+            : filer.profiles.where((p) => p.id == recorded!.profileId).firstOrNull);
+  if (notRecorded) AppSnack.info(context, l10n.vatFilingFactsNotRecorded);
+  final kept = filer != null && !notRecorded && vatFilingFactsKept(asked, row?.facts);
+  final facts = kept ? vatFilingFactsOf(row?.facts) : await _askFacts(context, l10n, save, initial: vatFilingFactsOf(row?.facts));
   if (facts == null || !context.mounted) return;
+  if (filer != null && !notRecorded && row == null && country != null && asked.isNotEmpty) {
+    await filer.keep(country, vatFilerProfileOf(facts, asked, validFrom: declaration.periodStart));
+    if (!context.mounted) return;
+  }
   await runGuarded(
     context,
     domain: 'money',
@@ -53,7 +101,7 @@ Future<void> exportVatFilingFile(
     action: () async {
       final String? path;
       try {
-        path = await save(declaration, facts: facts);
+        path = await save(declaration, facts: facts, as: party);
       } on VatFilingFileException catch (e, st) {
         TraceLogger.instance.warn(
           'money',
@@ -91,23 +139,25 @@ String vatFilingProblemText(AppLocalizations l10n, VatFilingFileProblem p) =>
 Future<VatFilingFacts?> _askFacts(
   BuildContext context,
   AppLocalizations l10n,
-  SaveVatFilingFile save,
-) {
+  SaveVatFilingFile save, {
+  VatFilingFacts initial = const VatFilingFacts(),
+}) {
   final asked = vatFilingOf(save.country)?.factsAsked ?? const <String>{};
   if (asked.contains('taxNumber')) {
     // The Steuernummer is not the VAT id a registered space keeps.
-    return _askTaxNumber(context, l10n, save.party?.legalId ?? '').then(
+    return _askTaxNumber(context, l10n, initial.taxNumber.isNotEmpty ? initial.taxNumber : save.party?.legalId ?? '').then(
       (number) => number == null ? null : VatFilingFacts(taxNumber: number),
     );
   }
   if (asked.contains('spanishFacts')) {
-    return askSpanishFilingFacts(context, l10n);
+    return askSpanishFilingFacts(context, l10n, initial: initial);
   }
   if (asked.contains('italianDeclarant')) {
     return askItalianDeclarant(
       context,
       l10n,
       roles: vatFilingOf(save.country)?.factChoices['declarantRole'] ?? const [],
+      initial: initial,
     );
   }
   return Future.value(const VatFilingFacts());

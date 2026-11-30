@@ -6,5 +6,69 @@
   "featureVatFilingProfilesDesc": "L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée.",
   "@featureVatFilingProfilesDesc": {
     "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "vatFilingProfilesSubtitle": "Qui dépose les déclarations de TVA dans chaque pays, à partir du jour où chaque ensemble d’informations s’applique. Une déclaration garde les informations avec lesquelles elle a été préparée.",
+  "@vatFilingProfilesSubtitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesSubtitle"
+  },
+  "vatFilingProfileAdd": "Ajouter des informations de déclaration",
+  "@vatFilingProfileAdd": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileAdd"
+  },
+  "vatFilingProfileNewTitle": "Nouvelles informations de déclaration",
+  "@vatFilingProfileNewTitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNewTitle"
+  },
+  "vatFilingProfileTaxOffice": "Service des impôts",
+  "@vatFilingProfileTaxOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOffice"
+  },
+  "vatFilingProfileTaxOfficeCode": "Code du service des impôts",
+  "@vatFilingProfileTaxOfficeCode": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOfficeCode"
+  },
+  "vatFilingProfilePeriodBusiness": "Comme réglé pour l’entreprise",
+  "@vatFilingProfilePeriodBusiness": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilePeriodBusiness"
+  },
+  "vatFilingProfileSummary": "{country} · à partir du {date}",
+  "@vatFilingProfileSummary": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vatFilingProfileNoOffice": "Aucun service des impôts indiqué",
+  "@vatFilingProfileNoOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNoOffice"
+  },
+  "vatFilingProfilesEmpty": "Aucune information de déclaration conservée. Le fichier de TVA demande les informations du pays et conserve ici vos premières réponses.",
+  "@vatFilingProfilesEmpty": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesEmpty"
+  },
+  "vatFilingProfileMalformed": "Indiquez le pays et le jour à partir duquel les informations s’appliquent ; un service des impôts a au plus 120 caractères.",
+  "@vatFilingProfileMalformed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileMalformed"
+  },
+  "vatFilingProfileFactsInvalid": "Ces informations ne correspondent pas au pays : un code fiscal italien a 16 lettres et chiffres, ou 11 chiffres.",
+  "@vatFilingProfileFactsInvalid": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileFactsInvalid"
+  },
+  "vatFilingProfileTaken": "Ce pays a déjà des informations à partir de ce jour.",
+  "@vatFilingProfileTaken": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaken"
+  },
+  "vatFilingProfileSaveFailed": "Les informations de déclaration n’ont pas pu être enregistrées.",
+  "@vatFilingProfileSaveFailed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSaveFailed"
+  },
+  "vatFilingFactsNotRecorded": "Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.",
+  "@vatFilingFactsNotRecorded": {
+    "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
   }
 }
