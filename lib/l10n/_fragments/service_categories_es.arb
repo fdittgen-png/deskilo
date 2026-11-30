@@ -1,0 +1,91 @@
+{
+  "featureServiceCategoriesTitle": "Categorías de servicios",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
+  "featureServiceCategoriesDesc": "El negocio lleva su propia lista de las categorías bajo las que se presenta un servicio: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un servicio conserva su categoría, y una retirada se queda en los servicios que la tienen.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "serviceCategoriesTitle": "Categorías de servicios",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoriesSubtitle": "Las categorías bajo las que se presentan los servicios",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "masterDataServiceCategoriesDesc": "Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública: su propia lista, con sus propias palabras.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
+  },
+  "serviceCategoryAdd": "Nueva categoría",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryNameHint": "Cómo se lee la categoría en la página de servicios, por ejemplo Masajes",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Ponga un nombre a la categoría.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Otra categoría activa ya tiene este nombre.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryRetire": "Retirar",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRetiredMark": "Retirada",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryEditTitle": "Editar la categoría",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryNewTitle": "Nueva categoría de servicios",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetiredSection": "Categorías retiradas",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategoriesEmpty": "Aún no hay categorías.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
+  "serviceCategorySaveFailed": "No se guardó la categoría. Inténtelo de nuevo.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
+  "serviceCategoryMoveUp": "Subir",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryMoveDown": "Bajar",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "servicesCategoryNone": "Sin categoría",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retirada)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

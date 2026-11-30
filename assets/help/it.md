@@ -2906,6 +2906,25 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+### Categorie di servizi
+
+**Destinatari:** Amministratore · Proprietario
+
+Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica, sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con i testi che i suoi servizi portavano già.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**.
+2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle.
+3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta a un altro servizio. **Categorie ritirate** le elenca, con **Ripristinare**.
+4. Nella scheda di un servizio, scegliere la sua **Categoria** da questo elenco, oppure **Nessuna categoria**.
+
+**Da sapere**
+
+- Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
+- La scheda di un servizio propone solo le categorie di questo elenco.
+
 ### Profili di pagamento
 
 **Destinatari:** Amministratore · Proprietario
@@ -3259,6 +3278,16 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato.
 
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
+
+### Raggruppare i tasti della cassa in categorie
+
+**Destinatari:** Amministratore · Proprietario
+
+Si vendono molti articoli al banco e si vuole che la cassa li mostri sotto pochi chip — caffè, freschi, regali — nell'ordine scelto.
+
+La cassa raggruppa i tasti sotto chip, uno per categoria di cassa, nell'ordine dell'elenco dell'attività; **Tutti** mostra ogni tasto. Un gruppo sceglie la sua categoria nella sua scheda (**Categoria in cassa**), e un articolo senza una propria mostra quella del gruppo. Si può scegliere solo una categoria dell'elenco, mai una parola digitata: due grafie della stessa parola sono sempre un solo chip.
+
+Attivare **Categorie di cassa** (richiede le sessioni di cassa) e aprire **Dati anagrafici** › **Categorie di cassa**, dove le modifica chi può configurare le casse. **Aggiungi una categoria** ne crea una con il suo **Nome**; un'altra categoria attiva con lo stesso nome viene rifiutata. Le frecce spostano una categoria in alto o in basso: è l'ordine dei chip in cassa. Una categoria **Archiviata** non viene più proposta; i gruppi e gli articoli che la portano la conservano, e il suo chip resta finché un tasto la porta. Le categorie che un'attività digitava su gruppi e articoli sono diventate una volta il suo elenco: le grafie diverse solo per maiuscole o spazi sono diventate una categoria, chiamata come era scritta più spesso. Con la funzione disattivata, la cassa e la scheda del gruppo usano l'elenco così com'è, e nessuna viene modificata.
 
 ### Organizzare la Sua cassa
 

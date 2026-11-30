@@ -12,8 +12,10 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_money_seed.dart';
 import 'package:deskilo/features/money/application/save_service.dart';
+import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -28,6 +30,7 @@ Future<FakeMoneyRepository> _pump(
   FakeMoneyRepository? money,
   Size size = const Size(800, 1600),
   List<Override> extra = const [],
+  ServiceCategoryRepository? categories,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -36,7 +39,7 @@ Future<FakeMoneyRepository> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money),
+        ...standardTestOverrides(money: money, serviceCategories: categories),
         ...extra,
       ],
       child: const DeskiloApp(),
@@ -81,13 +84,16 @@ void main() {
 
   testWidgets('what a service says about itself is saved with it, the public '
       'page only when switched on', (tester) async {
-    final money = await _pump(tester);
+    final categories = InMemoryServiceCategories();
+    await categories.save('ws-1', label: 'Sessions', requestId: 'r1');
+    final money = await _pump(tester, categories: categories);
     await _openNew(tester);
     await tester.enterText(_key('services-name'), 'Coaching');
     await tester.enterText(_key('services-price'), '80');
     await tester.enterText(_key('services-description'), 'One hour, one goal.');
     await tester.enterText(_key('services-duration'), '50');
-    await tester.enterText(_key('services-category'), 'Sessions');
+    await _tap(tester, _key('services-category'));
+    await _tap(tester, find.text('Sessions').last);
     expect(
       tester.widget<SwitchListTile>(_key('services-public')).value,
       isFalse,

@@ -269,6 +269,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     description: row['description'] as String? ?? '',
     durationMinutes: row['duration_minutes'] as int?,
     category: row['category'] as String? ?? '',
+    categoryId: row['category_id'] as String? ?? '',
     isPublic: row['is_public'] as bool? ?? false,
     sortOrder: row['sort_order'] as int? ?? 0,
   );

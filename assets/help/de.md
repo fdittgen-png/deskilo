@@ -2906,6 +2906,25 @@ Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird, sind die e
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Ausgabenformular und das Belegformular bieten nur die Kategorien dieser Liste an.
 
+### Leistungskategorien
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der öffentlichen Seite geführt werden, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit den Texten, die seine Leistungen schon trugen.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**.
+2. Tippen Sie auf **Neue Kategorie**, geben Sie den **Name** ein und speichern Sie. Tippen Sie auf eine Kategorie, um sie umzubenennen, oder ordnen Sie sie mit **Nach oben** und **Nach unten**.
+3. Tippen Sie bei einer nicht mehr gebrauchten Kategorie auf **Stilllegen**: Sie wird für weitere Leistungen nicht mehr angeboten. **Stillgelegte Kategorien** führt sie mit **Wieder aktivieren** auf.
+4. Wählen Sie im Blatt einer Leistung ihre **Kategorie** aus dieser Liste, oder **Keine Kategorie**.
+
+**Gut zu wissen**
+
+- Eine Leistung behält ihre Kategorie: Umbenennen ändert den Namen an allen Leistungen, die sie tragen, und Stilllegen lässt sie an ihnen.
+- Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
+- Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+
 ### Zahlungsprofile
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3259,6 +3278,16 @@ Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade**
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet.
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
+
+### Die Tasten der Kasse in Kategorien gruppieren
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie verkaufen viele Artikel an der Theke und möchten, dass die Kasse sie unter wenigen Chips zeigt — Kaffee, Frisch, Geschenke — in der Reihenfolge, die Sie wählen.
+
+Die Kasse gruppiert ihre Tasten unter Chips, einem je **Kassenkategorie**, in der Reihenfolge der Liste Ihres Betriebs; **Alle** zeigt jede Taste. Eine Gruppe wählt ihre Kategorie in ihrem Blatt (**Kassenkategorie**), und ein Artikel ohne eigene zeigt die seiner Gruppe. Gewählt werden kann nur eine Kategorie der Liste, nie ein getipptes Wort: zwei Schreibweisen desselben Worts sind immer ein Chip.
+
+Schalten Sie **Kassenkategorien** ein (das braucht Kassensitzungen) und öffnen Sie **Stammdaten** › **Kassenkategorien**, wo bearbeitet, wer die Kassen einrichten darf. **Kategorie hinzufügen** legt eine mit ihrem **Name** an; eine andere aktive Kategorie gleichen Namens wird abgelehnt. Die Pfeile schieben eine Kategorie nach oben oder unten: das ist die Reihenfolge der Chips an der Kasse. Eine **Archiviert** markierte Kategorie wird nicht mehr angeboten; die Gruppen und Artikel, die sie tragen, behalten sie, und ihr Chip bleibt, solange eine Taste sie trägt. Die Kategorien, die ein Betrieb bisher an Gruppen und Artikeln tippte, wurden einmal zu seiner Liste: Schreibweisen, die sich nur in Groß- und Kleinschreibung oder Leerzeichen unterschieden, wurden eine Kategorie, benannt wie am häufigsten geschrieben. Ist die Funktion aus, nutzen die Kasse und das Gruppenblatt die Liste, wie sie ist, und keine wird bearbeitet.
 
 ### Ihre Kasse gestalten
 

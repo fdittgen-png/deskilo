@@ -13430,6 +13430,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Repetir una reserva a diario, semanalmente o en días laborables.';
 
   @override
+  String get featureServiceCategoriesDesc =>
+      'El negocio lleva su propia lista de las categorías bajo las que se presenta un servicio: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un servicio conserva su categoría, y una retirada se queda en los servicios que la tienen.';
+
+  @override
+  String get featureServiceCategoriesTitle => 'Categorías de servicios';
+
+  @override
   String get featureServiceFulfilmentDesc =>
       'Siga un servicio pedido como un compromiso propio: pedido, iniciado, terminado o cancelado con un motivo, conservando cada paso. El presupuesto, la factura y los pagos quedan como están. Nada se factura ni se paga con él. A petición, bajo los clientes facturados.';
 
@@ -13674,6 +13681,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureTierPlatform => 'Plataforma';
+
+  @override
+  String get featureTillCategoriesDesc =>
+      'Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos.';
+
+  @override
+  String get featureTillCategoriesTitle => 'Categorías de caja';
 
   @override
   String get featureUiAnimationsDesc =>
@@ -21849,6 +21863,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get masterDataSearchHint =>
       'Escriba un nombre o un código, o elija de la lista';
+
+  @override
+  String get masterDataServiceCategoriesDesc =>
+      'Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública: su propia lista, con sus propias palabras.';
 
   @override
   String get masterDataServicesDesc => 'Los servicios que vende';
@@ -30605,6 +30623,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta instalación es un espacio personal: no aloja ningún espacio de trabajo. Cree el espacio de trabajo en una instalación que los aloje.';
 
   @override
+  String get refusalServiceCategory =>
+      'Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.';
+
+  @override
   String get refusalSession =>
       'Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.';
 
@@ -33430,6 +33452,55 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get serviceCategoriesEmpty => 'Aún no hay categorías.';
+
+  @override
+  String get serviceCategoriesSubtitle =>
+      'Las categorías bajo las que se presentan los servicios';
+
+  @override
+  String get serviceCategoriesTitle => 'Categorías de servicios';
+
+  @override
+  String get serviceCategoryAdd => 'Nueva categoría';
+
+  @override
+  String get serviceCategoryEditTitle => 'Editar la categoría';
+
+  @override
+  String get serviceCategoryMoveDown => 'Bajar';
+
+  @override
+  String get serviceCategoryMoveUp => 'Subir';
+
+  @override
+  String get serviceCategoryNameHint =>
+      'Cómo se lee la categoría en la página de servicios, por ejemplo Masajes';
+
+  @override
+  String get serviceCategoryNameRequired => 'Ponga un nombre a la categoría.';
+
+  @override
+  String get serviceCategoryNameTaken =>
+      'Otra categoría activa ya tiene este nombre.';
+
+  @override
+  String get serviceCategoryNewTitle => 'Nueva categoría de servicios';
+
+  @override
+  String get serviceCategoryRetire => 'Retirar';
+
+  @override
+  String get serviceCategoryRetiredMark => 'Retirada';
+
+  @override
+  String get serviceCategoryRetiredSection => 'Categorías retiradas';
+
+  @override
+  String get serviceCategorySaveFailed =>
+      'No se guardó la categoría. Inténtelo de nuevo.';
+
+  @override
   String serviceChargeSettlementOf(String supplier) {
     return 'Liquidación de gastos — $supplier';
   }
@@ -33447,6 +33518,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Categoría';
+
+  @override
+  String get servicesCategoryNone => 'Sin categoría';
+
+  @override
+  String servicesCategoryRetired(String name) {
+    return '$name (retirada)';
+  }
 
   @override
   String get servicesDescription => 'Descripción';
@@ -42703,6 +42782,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillCashShort => 'El efectivo entregado es inferior al total.';
+
+  @override
+  String get tillCategoriesAdd => 'Añadir una categoría';
+
+  @override
+  String get tillCategoriesArchived => 'Archivada';
+
+  @override
+  String get tillCategoriesArchivedHelp =>
+      'Una categoría archivada se queda en los grupos y artículos que la llevan y en sus teclas de caja; ya no se ofrece.';
+
+  @override
+  String tillCategoriesArchivedName(String name) {
+    return '$name (archivada)';
+  }
+
+  @override
+  String get tillCategoriesEdit => 'Editar la categoría';
+
+  @override
+  String get tillCategoriesName => 'Nombre';
+
+  @override
+  String get tillCategoriesNameMissing => 'Dé un nombre a la categoría.';
+
+  @override
+  String get tillCategoriesNameTaken => 'Otra categoría ya tiene este nombre.';
+
+  @override
+  String tillCategoriesNameTooLong(int max) {
+    return 'Como máximo $max caracteres.';
+  }
+
+  @override
+  String get tillCategoriesSaved => 'La categoría está guardada.';
+
+  @override
+  String get tillCategoriesSubtitle =>
+      'Los chips bajo los que la caja agrupa sus teclas, en el orden que se muestra aquí.';
+
+  @override
+  String get tillCategoriesTitle => 'Categorías de caja';
+
+  @override
+  String get tillCategoriesUnknown => 'Esta categoría no es de este negocio.';
 
   @override
   String get tillCategoryAll => 'Todos';

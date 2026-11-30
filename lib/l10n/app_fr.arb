@@ -8095,6 +8095,14 @@
   },
   "featureSeriesBooking": "Réservation en série",
   "featureSeriesBookingDesc": "Répéter une réservation chaque jour, chaque semaine ou en semaine.",
+  "featureServiceCategoriesDesc": "L’entreprise tient sa propre liste des catégories sous lesquelles un service est présenté : en ajouter une, la renommer, les ordonner, retirer celle qui ne sert plus. Un service garde sa catégorie, et une catégorie retirée reste sur les services qui la portent.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "featureServiceCategoriesTitle": "Catégories de services",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
   "featureServiceFulfilmentDesc": "Suivez une prestation commandée comme un engagement à part : commandée, commencée, terminée ou annulée avec un motif, chaque étape étant conservée. Le devis, la facture et les paiements restent tels quels à côté. Rien n'est facturé ni payé par ce suivi. Sur demande, sous les clients facturés.",
   "@featureServiceFulfilmentDesc": {
     "description": "a feature in the Features list (#4178)"
@@ -8254,6 +8262,8 @@
     "description": "#1865 task recorder: the feature's name"
   },
   "featureTierPlatform": "Plateforme",
+  "featureTillCategoriesDesc": "Les puces de la caisse regroupent ses touches selon ces catégories, dans cet ordre. Un groupe ou un article en choisit une ; une catégorie archivée reste là où elle est et n'est plus proposée. Désactivée, la caisse regroupe toujours ses touches selon les catégories de ses articles.",
+  "featureTillCategoriesTitle": "Catégories de caisse",
   "featureUiAnimationsDesc": "Transitions fluides et animations d'état dans toute l'application. Désactivé, chaque changement est instantané ; le réglage « réduire les animations » de l'appareil prime toujours.",
   "featureUiAnimationsTitle": "Animations de l'interface",
   "featureUniqueMonogramsDesc": "Un avatar sans photo affiche des initiales propres à un seul membre : initiale du prénom et du nom, une lettre de plus en cas de collision, des chiffres seulement en dernier recours. Désactivé : la première lettre seule, identique pour tous ceux qui la partagent.",
@@ -13179,6 +13189,10 @@
   },
   "masterDataPlacesDesc": "Où vos marchandises sont rangées",
   "masterDataSearchHint": "Saisissez un nom ou un code, ou choisissez dans la liste",
+  "masterDataServiceCategoriesDesc": "Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique : votre propre liste, avec vos propres mots.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
+  },
   "masterDataServicesDesc": "Les services que vous vendez",
   "masterDataSitesDesc": "Vos adresses et les niveaux de chacune",
   "masterDataSupplierContactRolesDesc": "Les rôles des contacts d’un fournisseur : commandes, factures, livraison, comptabilité, les vôtres.",
@@ -17510,6 +17524,10 @@
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
   },
+  "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
   "refusalSession": "Votre session a expiré. Reconnectez-vous, puis réessayez.",
   "refusalStockConfig": "Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.",
   "refusalStockCountDecided": "Ce comptage est déjà décidé et reste définitif. Comptez à nouveau si le chiffre est toujours faux.",
@@ -19783,6 +19801,66 @@
   "serverConnectReference": "Serveur de référence",
   "serverConnectUseHere": "Utiliser sur cet appareil",
   "serverReferenceLabel": "serveur de référence ({host})",
+  "serviceCategoriesEmpty": "Aucune catégorie pour l’instant.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesSubtitle": "Les catégories sous lesquelles les services sont présentés",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "serviceCategoriesTitle": "Catégories de services",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoryAdd": "Nouvelle catégorie",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryEditTitle": "Modifier la catégorie",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryMoveDown": "Descendre",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "serviceCategoryMoveUp": "Monter",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryNameHint": "Comment la catégorie se lit sur la page des services, par exemple Massages",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Donnez un nom à la catégorie.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Une autre catégorie active porte déjà ce nom.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryNewTitle": "Nouvelle catégorie de services",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetire": "Retirer",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRetiredMark": "Retirée",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryRetiredSection": "Catégories retirées",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategorySaveFailed": "La catégorie n’a pas été enregistrée. Réessayez.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
   "serviceChargeSettlementOf": "Régularisation des charges — {supplier}",
   "@serviceChargeSettlementOf": {
     "description": "#3813 the expense schedule of a service charge settlement, named after its supplier",
@@ -19796,6 +19874,19 @@
   "serviceStockCount": "{count} en stock",
   "servicesActive": "Actif",
   "servicesCategory": "Catégorie",
+  "servicesCategoryNone": "Aucune catégorie",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retirée)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "servicesDescription": "Description",
   "servicesDuration": "Durée (minutes)",
   "servicesDurationHint": "Laissez vide si elle ne se compte pas en temps.",
@@ -25093,6 +25184,19 @@
   "tillCashReasonExpense": "Dépense",
   "tillCashReasonOther": "Autre",
   "tillCashShort": "Les espèces remises sont inférieures au total.",
+  "tillCategoriesAdd": "Ajouter une catégorie",
+  "tillCategoriesArchived": "Archivée",
+  "tillCategoriesArchivedHelp": "Une catégorie archivée reste sur les groupes et les articles qui la portent et sur leurs touches de caisse ; elle n'est plus proposée.",
+  "tillCategoriesArchivedName": "{name} (archivée)",
+  "tillCategoriesEdit": "Modifier la catégorie",
+  "tillCategoriesName": "Nom",
+  "tillCategoriesNameMissing": "Donnez un nom à la catégorie.",
+  "tillCategoriesNameTaken": "Une autre catégorie porte déjà ce nom.",
+  "tillCategoriesNameTooLong": "{max} caractères au plus.",
+  "tillCategoriesSaved": "La catégorie est enregistrée.",
+  "tillCategoriesSubtitle": "Les puces sous lesquelles la caisse regroupe ses touches, dans l'ordre affiché ici.",
+  "tillCategoriesTitle": "Catégories de caisse",
+  "tillCategoriesUnknown": "Cette catégorie n'appartient pas à cette entreprise.",
   "tillCategoryAll": "Tous",
   "@tillCategoryAll": {
     "description": "#4366 the till"
