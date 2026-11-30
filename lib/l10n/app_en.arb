@@ -924,9 +924,17 @@
   "@acctMapDelete": {
     "description": "#2370 Mappings sheet tooltip: remove a mapping."
   },
-  "acctMapKeyInvalid": "This is not a key of this kind.",
-  "@acctMapKeyInvalid": {
-    "description": "#2370 Mapping dialog error: the key is not of this kind."
+  "acctMapGroupMembers": "Members",
+  "@acctMapGroupMembers": {
+    "description": "#4531 Mapping dialog list heading: the members a party map can stand for."
+  },
+  "acctMapGroupSites": "Sites",
+  "@acctMapGroupSites": {
+    "description": "#4531 Mapping dialog list heading: the sites a party map can stand for."
+  },
+  "acctMapGroupSuppliers": "Suppliers",
+  "@acctMapGroupSuppliers": {
+    "description": "#4531 Mapping dialog list heading: the suppliers a party map can stand for."
   },
   "acctMapKind": "What is mapped",
   "@acctMapKind": {
@@ -960,13 +968,17 @@
       }
     }
   },
-  "acctMapParty": "Member",
+  "acctMapParty": "Member, site or supplier",
   "@acctMapParty": {
     "description": "#2370 Mapping dialog field: the member mapped."
   },
-  "acctMapQualifier": "Rate group (optional)",
-  "@acctMapQualifier": {
-    "description": "#2370 Mapping dialog field: the rate group or provider of a qualified role, optional."
+  "acctMapPickMissing": "Pick the record this stands for.",
+  "@acctMapPickMissing": {
+    "description": "#4531 Mapping dialog error: no record picked for the map."
+  },
+  "acctMapRate": "VAT rate",
+  "@acctMapRate": {
+    "description": "#4531 Mapping dialog field: the VAT rate a tax map stands for."
   },
   "acctMapRemoteCode": "Code in the system",
   "@acctMapRemoteCode": {
@@ -988,13 +1000,17 @@
   "@acctMapRole": {
     "description": "#2370 Mapping dialog field: the role of the books."
   },
-  "acctMapTaxKey": "Tax component",
-  "@acctMapTaxKey": {
-    "description": "#2370 Mapping dialog field: the tax component key."
+  "acctMapStateGone": "No longer there — map it again",
+  "@acctMapStateGone": {
+    "description": "#4531 Mappings sheet flag: the record was deleted, so the map is shown flagged."
   },
-  "acctMapTaxKeyHelper": "scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014",
-  "@acctMapTaxKeyHelper": {
-    "description": "#2370 Mapping dialog helper: the shape of a tax component key; keep the example unchanged."
+  "acctMapStateRetired": "Retired — map it again",
+  "@acctMapStateRetired": {
+    "description": "#4531 Mappings sheet flag: the record is out of use, so the map is shown flagged."
+  },
+  "acctMapStateUnlinked": "Not linked to a record — pick one",
+  "@acctMapStateUnlinked": {
+    "description": "#4531 Mappings sheet flag: the map points at no record of the business."
   },
   "acctMapsButton": "{count, plural, =0{Mappings} one{One mapping} other{{count} mappings}}",
   "@acctMapsButton": {

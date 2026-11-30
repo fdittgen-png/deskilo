@@ -14,6 +14,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'accounting_delivery_run.dart';
+import 'accounting_map_local_state.dart';
 import 'accounting_sign_in_return.dart';
 import 'accounting_target.dart';
 import 'capability_state.dart';
@@ -24,6 +25,7 @@ import 'remote_revocation.dart';
 export 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show FileDocument;
 
+export 'accounting_map_local_state.dart';
 export 'accounting_sign_in_return.dart';
 export 'accounting_systems_scope.dart';
 export 'capability_state.dart';
@@ -85,9 +87,6 @@ bool accountingMapKeyValid(AccountingMapKind kind, String key) =>
       AccountingMapKind.party => _party.hasMatch(key),
     };
 
-/// The key of the party mapping of the member [memberId].
-String memberMapKey(String memberId) => 'member:$memberId';
-
 /// The shortest and the longest API token the server keeps
 /// (`set_accounting_token_v1`); accounting_connection_test pins the pair to
 /// the migration.
@@ -101,6 +100,8 @@ class AccountingMap {
     this.remoteId = '',
     this.remoteCode = '',
     this.remoteName = '',
+    this.localId,
+    this.localState = AccountingMapLocalState.ok,
   });
 
   factory AccountingMap.fromJson(Object? raw) {
@@ -112,6 +113,8 @@ class AccountingMap {
       remoteId: r.stringOr('remote_id'),
       remoteCode: r.stringOr('remote_code'),
       remoteName: r.stringOr('remote_name'),
+      localId: r.stringOrNull('local_id'),
+      localState: AccountingMapLocalState.of(r.stringOrNull('local_state')),
     );
   }
 
@@ -121,6 +124,12 @@ class AccountingMap {
   final String remoteId;
   final String remoteCode;
   final String remoteName;
+
+  /// The record of the business this map stands for, and what became of it:
+  /// a map whose record is retired, gone or never matched is flagged until it
+  /// is mapped again.
+  final String? localId;
+  final AccountingMapLocalState localState;
 
   /// What the target calls it: its code, else its id.
   String get remote => remoteCode.isNotEmpty ? remoteCode : remoteId;
@@ -134,13 +143,19 @@ class AccountingMapDraft {
     this.remoteId = '',
     this.remoteCode = '',
     this.remoteName = '',
+    this.localId,
   });
 
   final AccountingMapKind kind;
+
+  /// The key derived from [localId]; the server derives it again from the id.
   final String key;
   final String remoteId;
   final String remoteCode;
   final String remoteName;
+
+  /// The record picked: a map is never saved without one.
+  final String? localId;
 }
 
 class AccountingConnection {

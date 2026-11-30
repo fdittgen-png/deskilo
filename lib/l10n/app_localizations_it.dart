@@ -705,7 +705,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctMapDelete => 'Rimuovi la corrispondenza';
 
   @override
-  String get acctMapKeyInvalid => 'Non è una chiave di questo tipo.';
+  String get acctMapGroupMembers => 'Membri';
+
+  @override
+  String get acctMapGroupSites => 'Sedi';
+
+  @override
+  String get acctMapGroupSuppliers => 'Fornitori';
 
   @override
   String get acctMapKind => 'Che cosa si associa';
@@ -728,10 +734,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Membro';
+  String get acctMapParty => 'Membro, sede o fornitore';
 
   @override
-  String get acctMapQualifier => 'Gruppo di aliquote (facoltativo)';
+  String get acctMapPickMissing => 'Scegli il record che rappresenta.';
+
+  @override
+  String get acctMapRate => 'Aliquota IVA';
 
   @override
   String get acctMapRemoteCode => 'Codice nel sistema';
@@ -750,11 +759,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctMapRole => 'Ruolo nella contabilità';
 
   @override
-  String get acctMapTaxKey => 'Componente dell\'imposta';
+  String get acctMapStateGone => 'Non esiste più — da collegare di nuovo';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'imposta|autorità|trattamento|aliquota|versione, come il rapporto IVA li raggruppa: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Dismesso — da collegare di nuovo';
+
+  @override
+  String get acctMapStateUnlinked => 'Non collegato a un record — scegline uno';
 
   @override
   String acctMapsButton(int count) {

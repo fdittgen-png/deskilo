@@ -14,11 +14,14 @@ import '../domain/accounting_connection.dart';
 import '../domain/accounting_delivery_run.dart';
 
 
-/// Why a mapping cannot be saved as typed.
-enum MapDraftProblem { key, remote }
+/// Why a mapping cannot be saved as picked.
+enum MapDraftProblem { key, remote, local }
 
 /// The problem of [draft], or null when it can be sent.
 MapDraftProblem? mapDraftProblem(AccountingMapDraft draft) {
+  if (draft.localId == null || draft.localId!.isEmpty) {
+    return MapDraftProblem.local;
+  }
   if (!accountingMapKeyValid(draft.kind, draft.key.trim())) {
     return MapDraftProblem.key;
   }
@@ -155,6 +158,7 @@ class AccountingConnectionCommands {
         remoteId: draft.remoteId.trim(),
         remoteCode: draft.remoteCode.trim(),
         remoteName: draft.remoteName.trim(),
+        localId: draft.localId,
       ),
     );
   }

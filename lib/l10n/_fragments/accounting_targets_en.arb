@@ -251,10 +251,6 @@
   "@acctMapAdd": {
     "description": "#2370 Mappings sheet button and dialog title: add a mapping."
   },
-  "acctMapKeyInvalid": "This is not a key of this kind.",
-  "@acctMapKeyInvalid": {
-    "description": "#2370 Mapping dialog error: the key is not of this kind."
-  },
   "acctMapKind": "What is mapped",
   "@acctMapKind": {
     "description": "#2370 Mapping dialog field: what is mapped."
@@ -263,19 +259,7 @@
   "@acctMapRole": {
     "description": "#2370 Mapping dialog field: the role of the books."
   },
-  "acctMapQualifier": "Rate group (optional)",
-  "@acctMapQualifier": {
-    "description": "#2370 Mapping dialog field: the rate group or provider of a qualified role, optional."
-  },
-  "acctMapTaxKey": "Tax component",
-  "@acctMapTaxKey": {
-    "description": "#2370 Mapping dialog field: the tax component key."
-  },
-  "acctMapTaxKeyHelper": "scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014",
-  "@acctMapTaxKeyHelper": {
-    "description": "#2370 Mapping dialog helper: the shape of a tax component key; keep the example unchanged."
-  },
-  "acctMapParty": "Member",
+  "acctMapParty": "Member, site or supplier",
   "@acctMapParty": {
     "description": "#2370 Mapping dialog field: the member mapped."
   },
@@ -565,5 +549,37 @@
   "accountingSignInNotYours": "This sign-in was started by someone else. Start again from Accounting.",
   "@accountingSignInNotYours": {
     "description": "#3906 The accounting sign-in was started by another person; only they complete it."
+  },
+  "acctMapRate": "VAT rate",
+  "@acctMapRate": {
+    "description": "#4531 Mapping dialog field: the VAT rate a tax map stands for."
+  },
+  "acctMapGroupMembers": "Members",
+  "@acctMapGroupMembers": {
+    "description": "#4531 Mapping dialog list heading: the members a party map can stand for."
+  },
+  "acctMapGroupSites": "Sites",
+  "@acctMapGroupSites": {
+    "description": "#4531 Mapping dialog list heading: the sites a party map can stand for."
+  },
+  "acctMapGroupSuppliers": "Suppliers",
+  "@acctMapGroupSuppliers": {
+    "description": "#4531 Mapping dialog list heading: the suppliers a party map can stand for."
+  },
+  "acctMapPickMissing": "Pick the record this stands for.",
+  "@acctMapPickMissing": {
+    "description": "#4531 Mapping dialog error: no record picked for the map."
+  },
+  "acctMapStateRetired": "Retired — map it again",
+  "@acctMapStateRetired": {
+    "description": "#4531 Mappings sheet flag: the record is out of use, so the map is shown flagged."
+  },
+  "acctMapStateGone": "No longer there — map it again",
+  "@acctMapStateGone": {
+    "description": "#4531 Mappings sheet flag: the record was deleted, so the map is shown flagged."
+  },
+  "acctMapStateUnlinked": "Not linked to a record — pick one",
+  "@acctMapStateUnlinked": {
+    "description": "#4531 Mappings sheet flag: the map points at no record of the business."
   }
 }

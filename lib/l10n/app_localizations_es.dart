@@ -704,7 +704,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctMapDelete => 'Quitar la correspondencia';
 
   @override
-  String get acctMapKeyInvalid => 'No es una clave de este tipo.';
+  String get acctMapGroupMembers => 'Miembros';
+
+  @override
+  String get acctMapGroupSites => 'Sedes';
+
+  @override
+  String get acctMapGroupSuppliers => 'Proveedores';
 
   @override
   String get acctMapKind => 'Lo que se hace corresponder';
@@ -727,10 +733,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Miembro';
+  String get acctMapParty => 'Miembro, sede o proveedor';
 
   @override
-  String get acctMapQualifier => 'Grupo de tipos (opcional)';
+  String get acctMapPickMissing => 'Elija el registro que representa.';
+
+  @override
+  String get acctMapRate => 'Tipo de IVA';
 
   @override
   String get acctMapRemoteCode => 'Código en el sistema';
@@ -749,11 +758,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctMapRole => 'Función en la contabilidad';
 
   @override
-  String get acctMapTaxKey => 'Componente del impuesto';
+  String get acctMapStateGone => 'Ya no existe — vuelva a asignarlo';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'impuesto|autoridad|tratamiento|tipo|versión, como el informe de impuestos los agrupa: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Dado de baja — vuelva a asignarlo';
+
+  @override
+  String get acctMapStateUnlinked => 'Sin vincular a un registro — elija uno';
 
   @override
   String acctMapsButton(int count) {
