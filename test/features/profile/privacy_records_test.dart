@@ -48,7 +48,7 @@ void main() {
   });
 
   test('the Demo starts with two policies and the stores that follow them', () async {
-    final repo = InMemoryPrivacyRecords.starter('demo');
+    final repo = InMemoryPrivacyRecords.starter();
     final policies = await repo.policies('demo');
     expect(policies.map((p) => p.periodMonths), [120, null]);
     expect((await repo.stores('demo')).map((s) => s.policyId).toSet(), policies.map((p) => p.id).toSet());

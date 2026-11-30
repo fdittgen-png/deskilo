@@ -14,8 +14,6 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/vat/retention.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../profile/domain/privacy_records.dart';
-import '../../../workspace/providers/privacy_record_providers.dart';
 import '../../application/retention_holds.dart';
 import '../../domain/retention_hold.dart';
 import '../../providers/book_profile_providers.dart';
@@ -44,7 +42,7 @@ class RetentionHoldsSection extends ConsumerWidget {
     final day = appFormatOf(context).dates(DateShape.date);
     // #4534 -- the policies a new hold may name are read while the section shows, so the sheet offers them at once
     if (canManage && featureOn(ref.watch(enabledFeatureKeysProvider), privacyRecordsKey, byDefault: false)) {
-      ref.watch(retentionPoliciesProvider(workspaceId));
+      ref.watch(holdRetentionPoliciesProvider(workspaceId));
     }
     return Column(
       key: const ValueKey('retention-holds'),
@@ -120,11 +118,8 @@ class RetentionHoldsSection extends ConsumerWidget {
     String? policyId;
     // #4534 -- with the privacy records on, a hold may name an active retention policy of the business
     final policies = featureOn(ref.read(enabledFeatureKeysProvider), privacyRecordsKey, byDefault: false)
-        ? <RetentionPolicy>[
-            for (final p in ref.read(retentionPoliciesProvider(workspaceId)).value ?? const <RetentionPolicy>[]) // empty-ok: no policy offered, the hold keeps its reason
-              if (!p.retired) p,
-          ]
-        : const <RetentionPolicy>[];
+        ? ref.read(holdRetentionPoliciesProvider(workspaceId)).value ?? const <({String id, String name})>[] // empty-ok: no policy offered, the hold keeps its reason
+        : const <({String id, String name})>[];
     final placed = await showAppFormSheet(
       context,
       AppFormSheet(

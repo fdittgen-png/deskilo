@@ -18,10 +18,9 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../profile/domain/privacy_records.dart';
-import '../../../profile/presentation/widgets/privacy_notice_view.dart' show retentionPeriodText;
-import '../../providers/privacy_record_providers.dart';
-import '../../providers/workspace_providers.dart';
+import '../../domain/privacy_records.dart';
+import '../../providers/profile_providers.dart';
+import '../widgets/privacy_notice_view.dart' show retentionPeriodText;
 
 /// The two records the page keeps.
 enum PrivacyRecordKind { policies, stores }
@@ -36,14 +35,17 @@ String _problemText(AppLocalizations l10n, PrivacyRecordProblem problem) => swit
 };
 
 class PrivacyRecordsScreen extends ConsumerWidget {
-  const PrivacyRecordsScreen({super.key, required this.kind});
+  const PrivacyRecordsScreen({super.key, required this.kind, required this.workspaceId});
 
   final PrivacyRecordKind kind;
+
+  /// The current business; null until it is known (the route reads it).
+  final String? workspaceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final ws = workspaceId;
     final policies = kind == PrivacyRecordKind.policies;
     final title = policies ? l10n.retentionPoliciesTitle : l10n.dataStoresTitle;
     return Scaffold(
@@ -51,17 +53,17 @@ class PrivacyRecordsScreen extends ConsumerWidget {
         title: PageTitle(title),
         actions: [HelpDot(title, anchor: HelpAnchor.settingsPrivacyRecords)],
       ),
-      floatingActionButton: workspace == null
+      floatingActionButton: ws == null
           ? null
           : FloatingActionButton.extended(
               key: ValueKey('privacy-${kind.name}-add'),
               onPressed: () => policies
-                  ? _Editor.policy(context, ref, workspace.id, null)
-                  : _Editor.store(context, ref, workspace.id, null),
+                  ? _Editor.policy(context, ref, ws, null)
+                  : _Editor.store(context, ref, ws, null),
               icon: const Icon(Icons.add),
               label: Text(policies ? l10n.retentionPolicyAdd : l10n.dataStoreAdd),
             ),
-      body: workspace == null
+      body: ws == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
@@ -74,14 +76,14 @@ class PrivacyRecordsScreen extends ConsumerWidget {
                       Text(policies ? l10n.retentionPoliciesSubtitle : l10n.dataStoresSubtitle),
                       const FormGap(),
                       AsyncReadBody<List<RetentionPolicy>>.part(
-                        value: ref.watch(retentionPoliciesProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(retentionPoliciesProvider(workspace.id)),
+                        value: ref.watch(retentionPoliciesProvider(ws)),
+                        onRetry: () => ref.invalidate(retentionPoliciesProvider(ws)),
                         data: (all) => policies
-                            ? _PolicyList(workspaceId: workspace.id, all: all)
+                            ? _PolicyList(workspaceId: ws, all: all)
                             : AsyncReadBody<List<PrivacyDataStore>>.part(
-                                value: ref.watch(privacyDataStoresProvider(workspace.id)),
-                                onRetry: () => ref.invalidate(privacyDataStoresProvider(workspace.id)),
-                                data: (stores) => _StoreList(workspaceId: workspace.id, all: stores, policies: all),
+                                value: ref.watch(privacyDataStoresProvider(ws)),
+                                onRetry: () => ref.invalidate(privacyDataStoresProvider(ws)),
+                                data: (stores) => _StoreList(workspaceId: ws, all: stores, policies: all),
                               ),
                       ),
                     ],

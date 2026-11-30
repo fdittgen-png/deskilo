@@ -7,7 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 /// The longest period a policy names, in months (100 years).
-const maxRetentionMonths = 1200;
+const _maxRetentionMonths = 1200;
 
 /// The longest name of a policy or a store.
 const maxPrivacyRecordName = 120;
@@ -86,7 +86,7 @@ enum PrivacyRecordProblem {
   /// A name is 1 to [maxPrivacyRecordName] characters.
   name,
 
-  /// A period is a whole number of months, 1 to [maxRetentionMonths].
+  /// A period is a whole number of months, 1 to [_maxRetentionMonths].
   period,
 
   /// A basis or a purpose is 1 to [maxPrivacyRecordText] characters.
@@ -105,7 +105,7 @@ PrivacyRecordProblem? retentionPolicyProblem(String name, String periodText, Str
   final months = int.tryParse(period);
   return switch (()) {
     _ when _blankOrLong(name, maxPrivacyRecordName) => PrivacyRecordProblem.name,
-    _ when period.isNotEmpty && (months == null || months < 1 || months > maxRetentionMonths) => PrivacyRecordProblem.period,
+    _ when period.isNotEmpty && (months == null || months < 1 || months > _maxRetentionMonths) => PrivacyRecordProblem.period,
     _ when _blankOrLong(basis, maxPrivacyRecordText) => PrivacyRecordProblem.text,
     _ => null,
   };

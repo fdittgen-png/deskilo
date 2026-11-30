@@ -8,10 +8,14 @@ import '../../../core/codes/dk_code.dart';
 import '../domain/privacy_records.dart';
 
 class InMemoryPrivacyRecords implements PrivacyRecordRepository {
-  InMemoryPrivacyRecords();
+  InMemoryPrivacyRecords() : _seeded = false;
 
-  /// The Demo's business: what it keeps invoices and member files for, and where the member files live.
-  InMemoryPrivacyRecords.starter(String workspaceId) {
+  /// The Demo's: every business starts with what it keeps invoices and member files for, and where the member files live.
+  InMemoryPrivacyRecords.starter() : _seeded = true;
+
+  final bool _seeded;
+
+  void _seed(String workspaceId) {
     final books = RetentionPolicy(
       id: '$workspaceId-policy-${_next++}',
       name: 'Invoices and receipts',
@@ -35,8 +39,15 @@ class InMemoryPrivacyRecords implements PrivacyRecordRepository {
   final Map<String, List<PrivacyDataStore>> _stores = {};
   int _next = 0;
 
-  List<RetentionPolicy> _policiesOf(String workspaceId) => _policies.putIfAbsent(workspaceId, () => []);
-  List<PrivacyDataStore> _storesOf(String workspaceId) => _stores.putIfAbsent(workspaceId, () => []);
+  List<RetentionPolicy> _policiesOf(String workspaceId) {
+    if (_seeded && !_policies.containsKey(workspaceId)) _seed(workspaceId);
+    return _policies.putIfAbsent(workspaceId, () => []);
+  }
+
+  List<PrivacyDataStore> _storesOf(String workspaceId) {
+    if (_seeded && !_policies.containsKey(workspaceId)) _seed(workspaceId);
+    return _stores.putIfAbsent(workspaceId, () => []);
+  }
 
   PostgrestException _refused(String detail) =>
       PostgrestException(message: 'privacy record: $detail', code: DkCode.dkx06, details: detail);

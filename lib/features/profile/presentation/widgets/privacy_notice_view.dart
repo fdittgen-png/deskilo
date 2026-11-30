@@ -16,7 +16,7 @@ String retentionPeriodText(AppLocalizations l10n, int? months) =>
     months == null ? l10n.retentionPolicyNoPeriod : l10n.retentionPolicyMonths(months);
 
 /// #4534 -- the retention a notice states: the period and basis of the policy it names, else its words; null when it states none.
-String? noticeRetentionText(AppLocalizations l10n, PrivacyNotice notice) => switch (notice.retentionPolicy) {
+String? _noticeRetentionText(AppLocalizations l10n, PrivacyNotice notice) => switch (notice.retentionPolicy) {
   final p? => l10n.privacyNoticeRetentionPolicy(p.name, retentionPeriodText(l10n, p.periodMonths), p.basis),
   null when notice.retention.trim().isNotEmpty => l10n.privacyNoticeRetentionText(notice.retention.trim()),
   null => null,
@@ -64,7 +64,7 @@ class PrivacyNoticeView extends StatelessWidget {
               ),
           style: theme.textTheme.bodyMedium,
         ),
-        if (noticeRetentionText(l10n, notice) case final retention?) ...[
+        if (_noticeRetentionText(l10n, notice) case final retention?) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(retention, key: const ValueKey('privacy-notice-retention'), style: theme.textTheme.bodyMedium),
         ],

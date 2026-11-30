@@ -18,6 +18,7 @@ import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
+import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
@@ -25,6 +26,7 @@ import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
+import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
@@ -57,6 +59,11 @@ final List<Override> featureSheetsFromApp = [
   stockServiceCreatorProvider.overrideWith(MoneyStockServiceCreator.new),
   // #4431 — the expiry report is printed by the report engine (the stock never imports it).
   stockExpiryPrinterProvider.overrideWithValue(const MoneyStockExpiryPrinter()),
+  // #4534 — the retention policies a new hold may name: the business's active records (money never imports the profile feature).
+  holdRetentionPoliciesProvider.overrideWith((ref, workspaceId) async => [
+    for (final p in await ref.watch(retentionPoliciesProvider(workspaceId).future))
+      if (!p.retired) (id: p.id, name: p.name),
+  ]),
   // #4471 — the units a form picks from: the business's own, or the six of before (money never imports the stock).
   pickableUnitsProvider.overrideWith((ref, workspaceId) {
     final on = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.unitsOfMeasure);

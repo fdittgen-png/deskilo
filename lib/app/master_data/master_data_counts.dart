@@ -18,9 +18,9 @@ import '../../features/money/providers/service_catalogue_providers.dart';
 import '../../features/money/providers/service_category_providers.dart';
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
+import '../../features/profile/providers/profile_providers.dart' show privacyDataStoresProvider, retentionPoliciesProvider;
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
-import '../../features/workspace/providers/privacy_record_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'master_data_kinds.dart';
 
