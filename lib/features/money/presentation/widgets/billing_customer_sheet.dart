@@ -211,6 +211,7 @@ class _BillingCustomerForm {
       fieldKey: 'country',
       textKey: const ValueKey('billing-customer-country'),
       label: l10n.billingCustomerCountry,
+      list: CountryList.postal, // #4536: a customer anywhere
       // the region is asked again for the country now chosen: one that country has no place for is dropped
       onChanged: (code) {
         if (postalLayoutOf(code.trim().toUpperCase()).regionRefusal(_subdivision) != null) _subdivision = '';
