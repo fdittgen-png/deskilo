@@ -16182,7 +16182,7 @@
       }
     }
   },
-  "privacyNoticeRetentionPolicy": "Conservación: {name}, {period}. {basis}",
+  "privacyNoticeRetentionPolicy": "Conservación: {name}. {period}. {basis}",
   "@privacyNoticeRetentionPolicy": {
     "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
     "placeholders": {

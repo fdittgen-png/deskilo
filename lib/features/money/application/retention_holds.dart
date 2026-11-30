@@ -21,6 +21,7 @@ class RetentionHolds {
     String? issuerSiteId,
     String? docClass,
     required String reason,
+    String? policyId,
   }) async {
     if (!retentionHoldReasonValid(reason)) {
       return RetentionHoldOutcome.reasonInvalid;
@@ -30,6 +31,7 @@ class RetentionHolds {
       issuerSiteId: issuerSiteId,
       docClass: docClass,
       reason: reason.trim(),
+      policyId: policyId,
     );
     return RetentionHoldOutcome.done;
   }

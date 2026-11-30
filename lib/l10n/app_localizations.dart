@@ -44849,7 +44849,7 @@ abstract class AppLocalizations {
   /// #4534 privacy records: privacyNoticeRetentionPolicy
   ///
   /// In en, this message translates to:
-  /// **'Retention: {name}, {period}. {basis}'**
+  /// **'Retention: {name}. {period}. {basis}'**
   String privacyNoticeRetentionPolicy(String name, String period, String basis);
 
   /// #4534 privacy records: privacyNoticeRetentionText

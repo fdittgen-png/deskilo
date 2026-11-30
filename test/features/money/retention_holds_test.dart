@@ -46,9 +46,10 @@ class _Refusing extends FakeRetentionHoldRepository {
     String? issuerSiteId,
     String? docClass,
     required String reason,
+    String? policyId,
   }) async {
     if (placeCode != null) throw PostgrestException(message: 'refused', code: placeCode);
-    return super.placeHold(workspaceId: workspaceId, reason: reason);
+    return super.placeHold(workspaceId: workspaceId, reason: reason, policyId: policyId);
   }
 }
 

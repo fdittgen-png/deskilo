@@ -25,8 +25,10 @@ class RetentionPolicy {
     this.retired = false,
   });
 
-  factory RetentionPolicy.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'retention_policies');
+  factory RetentionPolicy.fromJson(Object? json) => RetentionPolicy.read(JsonReader.of(json, context: 'retention_policies'));
+
+  /// Read through [r]: a row of the table, or the policy a notice names.
+  factory RetentionPolicy.read(JsonReader r) {
     return RetentionPolicy(
       id: r.string('id'),
       name: r.stringOr('name'),

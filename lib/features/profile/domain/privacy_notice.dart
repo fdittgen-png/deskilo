@@ -6,6 +6,8 @@
 // rather than filling it in.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'privacy_records.dart';
+
 /// One recipient of personal data named by a notice.
 class PrivacyRecipient {
   const PrivacyRecipient({
@@ -48,6 +50,7 @@ class PrivacyNotice {
     required this.rightsContact,
     required this.retention,
     required this.recipients,
+    this.retentionPolicy,
   });
 
   /// #2387 — read through [JsonReader]; [context] names the RPC.
@@ -67,6 +70,10 @@ class PrivacyNotice {
       rightsContact: manifest.stringOr('rights_contact'),
       retention: manifest.stringOr('retention'),
       recipients: manifest.objects('recipients', PrivacyRecipient._read),
+      retentionPolicy: switch (r.objectOrNull('retention_policy')) {
+        final p? => RetentionPolicy.read(p),
+        null => null,
+      },
     );
   }
 
@@ -76,6 +83,10 @@ class PrivacyNotice {
   final String rightsContact;
   final String retention;
   final List<PrivacyRecipient> recipients;
+
+  /// #4534 -- the retention policy the business's notice names, as the record holds it now (retired since or not); null when the
+  /// notice states its retention in words.
+  final RetentionPolicy? retentionPolicy;
 }
 
 /// What applies to the signed-in person: the installation's notice, the

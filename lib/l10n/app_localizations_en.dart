@@ -28027,7 +28027,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String period,
     String basis,
   ) {
-    return 'Retention: $name, $period. $basis';
+    return 'Retention: $name. $period. $basis';
   }
 
   @override

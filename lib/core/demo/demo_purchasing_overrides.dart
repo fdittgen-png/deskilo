@@ -5,6 +5,7 @@ import 'package:deskilo/features/money/providers/purchase_approval_provider.dart
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/workspace/providers/privacy_record_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
@@ -39,6 +40,8 @@ List<Override> demoPurchasingOverrides(
     serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
     // #4532 -- the business's accounting export profiles, kept in memory
     accountingExportProfileRepositoryProvider.overrideWith((ref) => InMemoryAccountingExportProfiles.starter(demoOpenSpace(ref).id)),
+    // #4534 -- the business's retention policies and data stores, kept in memory
+    privacyRecordRepositoryProvider.overrideWith((ref) => InMemoryPrivacyRecords.starter(demoOpenSpace(ref).id)),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
     // #4522 -- the business's payment-term profiles, kept in memory
     paymentTermProfileRepositoryProvider.overrideWith((ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id)),

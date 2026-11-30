@@ -10,6 +10,27 @@ import '../domain/privacy_records.dart';
 class InMemoryPrivacyRecords implements PrivacyRecordRepository {
   InMemoryPrivacyRecords();
 
+  /// The Demo's business: what it keeps invoices and member files for, and where the member files live.
+  InMemoryPrivacyRecords.starter(String workspaceId) {
+    final books = RetentionPolicy(
+      id: '$workspaceId-policy-${_next++}',
+      name: 'Invoices and receipts',
+      periodMonths: 120,
+      basis: 'Commercial and tax law: ten years after the end of the year',
+    );
+    final members = RetentionPolicy(
+      id: '$workspaceId-policy-${_next++}',
+      name: 'Member accounts',
+      periodMonths: null,
+      basis: 'The membership, then the limitation period of its claims',
+    );
+    _policies[workspaceId] = [books, members];
+    _stores[workspaceId] = [
+      PrivacyDataStore(id: '$workspaceId-store-${_next++}', name: 'Member files', purpose: 'Running the memberships', policyId: members.id),
+      PrivacyDataStore(id: '$workspaceId-store-${_next++}', name: 'Invoice archive', purpose: 'Keeping the invoices the law asks for', policyId: books.id),
+    ];
+  }
+
   final Map<String, List<RetentionPolicy>> _policies = {};
   final Map<String, List<PrivacyDataStore>> _stores = {};
   int _next = 0;

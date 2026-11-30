@@ -28265,7 +28265,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String period,
     String basis,
   ) {
-    return 'Conservazione: $name, $period. $basis';
+    return 'Conservazione: $name. $period. $basis';
   }
 
   @override

@@ -19,6 +19,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/domain/privacy_records.dart';
+import '../../../profile/presentation/widgets/privacy_notice_view.dart' show retentionPeriodText;
 import '../../providers/privacy_record_providers.dart';
 import '../../providers/workspace_providers.dart';
 
@@ -33,10 +34,6 @@ String _problemText(AppLocalizations l10n, PrivacyRecordProblem problem) => swit
   PrivacyRecordProblem.policy => l10n.privacyRecordPolicyInvalid,
   PrivacyRecordProblem.failed => l10n.privacyRecordSaveFailed,
 };
-
-/// How a policy's period reads: its months, or the basis's own term.
-String retentionPeriodText(AppLocalizations l10n, int? months) =>
-    months == null ? l10n.retentionPolicyNoPeriod : l10n.retentionPolicyMonths(months);
 
 class PrivacyRecordsScreen extends ConsumerWidget {
   const PrivacyRecordsScreen({super.key, required this.kind});
