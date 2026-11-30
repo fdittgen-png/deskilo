@@ -4444,7 +4444,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Audience:** Owner · Administrator with the permission
 
-A business may keep its privacy records (#4534): its **Retention policies**, how long it keeps what each covers and on what basis, and its **Data stores**, where it keeps personal data, for what purpose and under which policy. A privacy notice and a retention hold then name a policy instead of describing it in words. A business that keeps none writes its retention in words, as before. The **Privacy records** feature turns this on.
+A business may keep its privacy records: its **Retention policies**, how long it keeps what each covers and on what basis, and its **Data stores**, where it keeps personal data, for what purpose and under which policy. A privacy notice and a retention hold then name a policy instead of describing it in words. A business that keeps none writes its retention in words, as before. The **Privacy records** feature turns this on.
 
 **Steps**
 
