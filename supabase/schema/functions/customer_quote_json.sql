@@ -1,0 +1,31 @@
+CREATE OR REPLACE FUNCTION public.customer_quote_json(q customer_quotes)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'quote_id', q.id, 'subject_id', q.subject_member_id, 'reference', q.reference, 'status', q.status,
+    -- derived, never stored: an unaccepted offer past its validity on the business clock
+    'expired', q.status = 'sent' and not exists (
+      select 1 from public.customer_quote_revisions r
+       where r.quote_id = q.id and r.status = 'sent' and r.superseded_at is null
+         and r.valid_until >= public.workspace_today(q.workspace_id)),
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'issued_on', r.issued_on, 'valid_until', r.valid_until,
+        'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
+        'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
+        'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_quote_revisions r where r.quote_id = q.id), '[]'::jsonb),
+    'decision', (select jsonb_build_object(
+        'decision', d.decision, 'revision', r.revision, 'decided_on', d.decided_on,
+        'source', d.source, 'evidence', d.evidence, 'recorded_at', d.recorded_at,
+        'recorded_by_issuer', true)
+      from public.customer_quote_decisions d
+      join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
+    'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
+      from public.customer_quote_conversions c where c.quote_id = q.id));
+$function$

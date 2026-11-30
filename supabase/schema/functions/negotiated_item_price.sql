@@ -1,0 +1,13 @@
+CREATE OR REPLACE FUNCTION public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid)
+ RETURNS integer
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select (n.items -> p_kind ->> p_item_id::text)::int
+    from public.price_negotiations n
+    join public.members m on m.id = n.member_id
+   where n.member_id = p_member_id and n.status = 'active' and n.valid_from <= current_date
+     and public.is_member_of(m.workspace_id)
+   limit 1;
+$function$

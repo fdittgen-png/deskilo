@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.invoice_email_send_json(p_send uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object('id', s.id, 'invoice_id', s.invoice_id, 'kind', s.kind,
+    'state', s.state, 'recipient', s.recipient, 'language', s.language,
+    'provider_id', s.provider_id, 'reason', s.reason,
+    'created_at', s.created_datetime, 'finished_at', s.finished_at)
+    from public.invoice_email_sends s where s.id = p_send;
+$function$

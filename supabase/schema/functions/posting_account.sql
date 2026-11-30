@@ -1,0 +1,24 @@
+CREATE OR REPLACE FUNCTION public.posting_account(p_issuer_site_id uuid, p_role text, p_qualifier text, p_day date)
+ RETURNS TABLE(code text, problem text)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with pick as (
+    select m.account_id
+      from public.book_mappings m
+     where m.issuer_site_id = p_issuer_site_id
+       and m.effective_from <= p_day
+       and (m.role = p_role || ':' || coalesce(nullif(p_qualifier, ''), '-') or m.role = p_role)
+     order by (m.role = p_role) asc, m.effective_from desc
+     limit 1
+  )
+  select a.code,
+         case when (select account_id from pick) is null then 'unmappedRole'
+              when a.id is null or a.issuer_site_id <> p_issuer_site_id or not a.is_posting
+                   or a.account_type <> public.book_role_account_type(p_role) then 'badAccount'
+         end
+    from (select 1) one
+    left join pick on true
+    left join public.book_accounts a on a.id = pick.account_id;
+$function$

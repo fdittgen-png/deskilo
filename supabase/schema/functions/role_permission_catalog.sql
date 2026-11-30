@@ -1,0 +1,17 @@
+CREATE OR REPLACE FUNCTION public.role_permission_catalog()
+ RETURNS text[]
+ LANGUAGE sql
+ IMMUTABLE
+AS $function$
+  select array[
+    'manageRoles','manageMembers','manageValidation','workspaceSettings',
+    'issueInvoices','viewFinances','manageDocuments','manageServices',
+    'approveExpenses','viewNegotiations','manageNegotiations','paymentTermsEdit',
+    'manageSites','manageBilling','manageReservations','operateKiosk','exportData',
+    'designDocuments','viewPersonalData','manageIntegrations','manageConfiguration',
+    'deployToProd','deployToDev','accessProd','viewAnalytics',
+    'useMessages','makeReservations','viewCalendar','viewDirectory',
+    'viewMyMoney','viewDocuments','managePurchases','recordOutgoingPayments',
+    'manageLease','managePrivacy','viewStock','manageStock','approveStockAdjustments',
+    'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice'];
+$function$

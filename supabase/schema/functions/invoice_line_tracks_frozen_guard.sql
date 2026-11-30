@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.invoice_line_tracks_frozen_guard()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+begin
+  if tg_op = 'DELETE' and pg_trigger_depth() > 1 and not exists (select 1 from public.workspaces w where w.id = old.workspace_id) then
+    return old;
+  end if;
+  raise exception 'the track IDs of an issued invoice are never edited or deleted' using errcode = 'P0001';
+end;
+$function$

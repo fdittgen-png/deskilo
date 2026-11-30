@@ -1,0 +1,17 @@
+CREATE OR REPLACE FUNCTION public.reject_customer_subject()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_member uuid := (to_jsonb(new) ->> tg_argv[0])::uuid;
+begin
+  if v_member is not null and exists (
+       select 1 from public.members m where m.id = v_member and m.status = 'customer') then
+    raise exception 'a billing customer holds no booking, badge, role or community place'
+      using errcode = 'DKU01';
+  end if;
+  return new;
+end
+$function$

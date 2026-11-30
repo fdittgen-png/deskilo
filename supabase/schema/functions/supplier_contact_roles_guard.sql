@@ -1,0 +1,18 @@
+CREATE OR REPLACE FUNCTION public.supplier_contact_roles_guard()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+begin
+  if tg_op = 'DELETE' then
+    if pg_trigger_depth() > 1 and not exists (select 1 from public.workspaces w where w.id = old.workspace_id) then
+      return old;
+    end if;
+    raise exception 'a contact role is retired, never deleted' using errcode = 'DKX02', detail = 'role_fixed';
+  end if;
+  if new.workspace_id <> old.workspace_id or new.code <> old.code or new.built_in <> old.built_in then
+    raise exception 'the code of a contact role never changes' using errcode = 'DKX02', detail = 'role_fixed';
+  end if;
+  return new;
+end;
+$function$

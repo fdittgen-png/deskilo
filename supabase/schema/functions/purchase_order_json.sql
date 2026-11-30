@@ -1,0 +1,21 @@
+CREATE OR REPLACE FUNCTION public.purchase_order_json(p_order uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'id', o.id, 'reference', o.reference, 'year', o.year, 'number', o.number,
+    'supplier_id', o.supplier_id, 'supplier_name', s.name, 'state', o.state,
+    'currency', o.currency, 'expected_on', o.expected_on, 'note', o.note,
+    'recipient_email', o.recipient_email, 'revision', o.revision,
+    'sent_at', o.sent_at, 'sent_via', o.sent_via, 'cancelled_at', o.cancelled_at,
+    'cancel_reason', o.cancel_reason, 'created_at', o.created_datetime,
+    'lines', coalesce((select jsonb_agg(jsonb_build_object(
+               'line_no', l.line_no, 'service_id', l.service_id, 'description', l.description,
+               'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents,
+               'vat_rate_percent', l.vat_rate_percent, 'received_quantity', l.received_quantity)
+             order by l.line_no) from public.purchase_order_lines l where l.order_id = o.id), '[]'::jsonb))
+    from public.purchase_orders o join public.suppliers s on s.id = o.supplier_id
+   where o.id = p_order;
+$function$

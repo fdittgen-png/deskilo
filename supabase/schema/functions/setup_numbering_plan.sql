@@ -1,0 +1,50 @@
+CREATE OR REPLACE FUNCTION public.setup_numbering_plan(p_workspace_id uuid, p_args jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_seq public.number_sequences;
+  v_now jsonb;
+  v_new jsonb;
+  v_changes jsonb := '[]'::jsonb;
+  k text;
+begin
+  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment'])) then
+    raise exception 'unknown journal' using errcode = '22023';
+  end if;
+  select * into v_seq from public.number_sequences
+   where workspace_id = p_workspace_id and journal = p_args->>'journal';
+  if v_seq.journal is null then
+    select p_workspace_id, p_args->>'journal', d.prefix, '', d.date_part, 4, d.reset, true, '', 1
+      into v_seq.workspace_id, v_seq.journal, v_seq.prefix, v_seq.suffix, v_seq.date_part, v_seq.digits,
+           v_seq.reset, v_seq.gapless, v_seq.period_key, v_seq.next_value
+      from public.number_sequence_defaults(p_args->>'journal') d;
+  end if;
+  v_now := jsonb_build_object('prefix', v_seq.prefix, 'suffix', v_seq.suffix, 'date_part', v_seq.date_part,
+    'digits', v_seq.digits, 'reset', v_seq.reset, 'next_value', v_seq.next_value);
+  v_new := v_now;
+  foreach k in array array['prefix', 'suffix', 'date_part', 'digits', 'reset', 'next_value'] loop
+    if p_args ? k then v_new := jsonb_set(v_new, array[k], p_args->k); end if;
+  end loop;
+  if (v_new->>'next_value')::bigint < v_seq.next_value then
+    raise exception 'a sequence never goes backwards' using errcode = '22023';
+  end if;
+  if not public.number_sequence_pair_valid(v_new->>'date_part', v_new->>'reset') then
+    raise exception 'a number series cannot restart more often than it prints its date' using errcode = '22023';
+  end if;
+  if public.number_sequence_date_rank(v_new->>'date_part') < public.number_sequence_date_rank(v_seq.date_part)
+     and v_seq.next_value > 1 and v_new->>'prefix' = v_seq.prefix and v_new->>'suffix' = v_seq.suffix then
+    raise exception 'removing the date from a series that issued numbers needs a new prefix or suffix'
+      using errcode = '22023';
+  end if;
+  foreach k in array array['prefix', 'suffix', 'date_part', 'digits', 'reset', 'next_value'] loop
+    if v_new->k <> v_now->k then
+      v_changes := v_changes || jsonb_build_object('field', k, 'from', v_now->k, 'to', v_new->k);
+    end if;
+  end loop;
+  return jsonb_build_object('journal', v_seq.journal, 'changes', v_changes, 'values', v_new,
+    'revision', md5(coalesce(to_jsonb(v_seq)::text, '')));
+end;
+$function$

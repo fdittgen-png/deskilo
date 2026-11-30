@@ -1,0 +1,25 @@
+CREATE OR REPLACE FUNCTION public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_word text;
+  v_code text;
+  v_position integer := 100;
+begin
+  insert into public.counter_cash_reasons (workspace_id, code, builtin, processes, sort_order)
+  select p_workspace_id, b.code, true, b.processes, b.sort_order from public.counter_cash_reasons_builtin() b
+  on conflict (workspace_id, code) do nothing;
+  foreach v_word in array coalesce(string_to_array(p_words, ','), '{}') loop
+    v_word := btrim(v_word);
+    continue when v_word = '' or char_length(v_word) > 60;
+    v_code := left(coalesce(nullif(btrim(regexp_replace(lower(v_word), '[^a-z0-9]+', '_', 'g'), '_'), ''), 'reason_' || v_position), 36);
+    continue when exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and r.code = v_code);
+    insert into public.counter_cash_reasons (workspace_id, code, builtin, name, processes, sort_order)
+    values (p_workspace_id, v_code, false, v_word, array['paid_in', 'paid_out'], v_position);
+    v_position := v_position + 10;
+  end loop;
+end;
+$function$

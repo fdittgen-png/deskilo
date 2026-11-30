@@ -1,0 +1,19 @@
+CREATE OR REPLACE FUNCTION public.member_employment_status(p_member uuid, p_employed boolean DEFAULT NULL::boolean)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_member public.members;
+begin
+ perform public.mcp_require_native(); if auth.uid() is null then raise exception 'not authenticated'; end if;
+ select * into v_member from public.members where id=p_member;
+ if v_member.id is null or not (coalesce(v_member.user_id=auth.uid(),false) or public.is_owner_of(v_member.workspace_id)) then raise exception 'employment unavailable'; end if;
+ if p_employed is not null then
+  if not public.is_owner_of(v_member.workspace_id) then raise exception 'owner required'; end if;
+  insert into public.member_employment(member_id,employed) values(p_member,p_employed)
+  on conflict(member_id) do update set employed=excluded.employed;
+ end if;
+ return coalesce((select employed from public.member_employment where member_id=p_member),false);
+end;
+$function$

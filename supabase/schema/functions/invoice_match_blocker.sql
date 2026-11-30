@@ -1,0 +1,19 @@
+CREATE OR REPLACE FUNCTION public.invoice_match_blocker(p_invoice uuid)
+ RETURNS text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select case
+           when i.id is null then 'unknown'
+           when i.voided_at is not null then 'voided'
+           when i.settled_by_invoice_id is not null then 'settled'
+           when m.invoice_id is not null
+                and (m.status <> 'confirmed' or m.resolution <> 'under_accepted'
+                     or m.writeoff_at is not null) then 'matched'
+           when public.invoice_still_due_cents(i.id) <= 0 then 'nothing_due'
+         end
+    from (select p_invoice as id) x
+    left join public.invoices i on i.id = x.id
+    left join public.invoice_matches m on m.invoice_id = x.id;
+$function$

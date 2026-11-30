@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION public.number_sequence_format(p_workspace_id uuid, p_seq number_sequences, p_value bigint, p_at timestamp with time zone DEFAULT now())
+ RETURNS text
+ LANGUAGE sql
+ STABLE
+AS $function$
+  select p_seq.prefix
+      || case p_seq.date_part
+           when 'year'       then to_char(p_at at time zone coalesce(w.timezone,'UTC'), 'YYYY') || '-'
+           when 'year_month' then to_char(p_at at time zone coalesce(w.timezone,'UTC'), 'YYYY-MM') || '-'
+           else '' end
+      || lpad(p_value::text, p_seq.digits, '0')
+      || p_seq.suffix
+  from public.workspaces w where w.id = p_workspace_id;
+$function$

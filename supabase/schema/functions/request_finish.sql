@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.request_finish(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text, p_result jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
+  values (p_workspace_id, p_request_id, p_operation, p_digest, p_result);
+  return p_result;
+end;
+$function$

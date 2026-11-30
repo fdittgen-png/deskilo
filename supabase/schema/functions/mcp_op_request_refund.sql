@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION public.mcp_op_request_refund(c mcp_call_context, p_args jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_result jsonb := public.request_refund(public.mcp_uuid_arg(p_args, 'invoice_id'),
+    left(coalesce(p_args->>'note', ''), 500));
+begin
+  return public.mcp_invoice_outcome(v_result, jsonb_strip_nulls(jsonb_build_object('event_id', v_result->'event_id')),
+    public.mcp_uuid_arg(p_args, 'invoice_id', false), false);
+end;
+$function$

@@ -1,0 +1,11 @@
+CREATE OR REPLACE FUNCTION public.billing_customers_readable(p_workspace uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select auth.uid() is not null and not public.mcp_is_delegated()
+     and (public.has_permission(p_workspace, 'manageBillingCustomers')
+          or public.has_permission(p_workspace, 'issueInvoices')
+          or public.has_permission(p_workspace, 'viewFinances'));
+$function$

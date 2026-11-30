@@ -1,0 +1,11 @@
+CREATE OR REPLACE FUNCTION public.stock_loss_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_occurred_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  perform public.stock_ops_actor(p_workspace_id);
+  return public.stock_take_out(p_workspace_id, p_request_id, p_lines, 'loss', p_occurred_at);
+end;
+$function$

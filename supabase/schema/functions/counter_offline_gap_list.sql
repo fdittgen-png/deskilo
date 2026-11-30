@@ -1,0 +1,11 @@
+CREATE OR REPLACE FUNCTION public.counter_offline_gap_list(p_session_id uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select coalesce(jsonb_agg(jsonb_build_object('device_id', g.device_id, 'seq', g.n) order by g.device_id, g.n), '[]'::jsonb)
+    from (select m.device_id, generate_series(1, m.top) as n
+            from (select o.device_id, max(o.seq) as top from public.counter_offline_sales o where o.till_session_id = p_session_id group by o.device_id) m) g
+   where not exists (select 1 from public.counter_offline_sales o where o.till_session_id = p_session_id and o.device_id = g.device_id and o.seq = g.n)
+$function$

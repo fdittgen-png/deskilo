@@ -1,0 +1,70 @@
+CREATE OR REPLACE FUNCTION public.record_purchase_order_receipt_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_received_on date, p_lines jsonb, p_note text, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me uuid;
+  v_digest text;
+  v_done jsonb;
+  v_order public.purchase_orders;
+  v_receipt uuid;
+  e jsonb;
+  v_line public.purchase_order_lines;
+  v_qty numeric;
+  v_complete boolean;
+begin
+  v_me := public.purchase_order_actor(p_workspace_id);
+  if p_request_id is null or p_received_on is null then
+    raise exception 'a delivery has its day and a request id' using errcode = '22023';
+  end if;
+  if coalesce(jsonb_typeof(p_lines), '') <> 'array' or jsonb_array_length(p_lines) not between 1 and 200 then
+    raise exception 'a delivery brings at least one line' using errcode = '22023';
+  end if;
+  v_digest := md5(p_order_id::text || coalesce(p_revision, 0)::text || p_received_on::text
+                  || p_lines::text || coalesce(p_note, ''));
+  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'order_receipt', v_digest);
+  if v_done is not null then return v_done; end if;
+  select * into v_order from public.purchase_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+  if v_order.state not in ('sent', 'partly_received') then
+    raise exception 'only a sent order receives its goods' using errcode = '22023';
+  end if;
+  if v_order.revision <> coalesce(p_revision, -1) then
+    raise exception 'stale revision' using errcode = '40001';
+  end if;
+  if p_received_on > (now() at time zone coalesce(
+       (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date then
+    raise exception 'a delivery is not dated in the future' using errcode = '22023';
+  end if;
+  insert into public.purchase_order_receipts (workspace_id, order_id, received_on, note, actor_member_id)
+  values (p_workspace_id, v_order.id, p_received_on, left(btrim(coalesce(p_note, '')), 500), v_me)
+  returning id into v_receipt;
+  for e in select value from jsonb_array_elements(p_lines) loop
+    select * into v_line from public.purchase_order_lines
+     where order_id = v_order.id and line_no = (e ->> 'line_no')::int for update;
+    if v_line.id is null then raise exception 'unknown order line' using errcode = '22023'; end if;
+    v_qty := nullif(e ->> 'quantity', '')::numeric;
+    if v_qty is null or v_qty <= 0 then
+      raise exception 'a line is received in a quantity above zero' using errcode = '22023';
+    end if;
+    if v_line.received_quantity + v_qty > v_line.quantity then
+      raise exception 'line % would receive more than was ordered', v_line.line_no using errcode = '22023';
+    end if;
+    insert into public.purchase_order_receipt_lines (workspace_id, receipt_id, order_line_id, quantity)
+    values (p_workspace_id, v_receipt, v_line.id, v_qty);
+    update public.purchase_order_lines set received_quantity = received_quantity + v_qty
+     where id = v_line.id;
+  end loop;
+  select bool_and(l.received_quantity >= l.quantity) into v_complete
+    from public.purchase_order_lines l where l.order_id = v_order.id;
+  update public.purchase_orders
+     set state = case when v_complete then 'received' else 'partly_received' end,
+         revision = revision + 1
+   where id = v_order.id;
+  return public.purchase_request_end(p_workspace_id, p_request_id, 'order_receipt', v_digest,
+    public.purchase_order_json(v_order.id) || jsonb_build_object('receipt_id', v_receipt));
+end;
+$function$

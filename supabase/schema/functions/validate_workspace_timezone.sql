@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.validate_workspace_timezone()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+begin
+  if not exists (select 1 from pg_timezone_names where name = new.timezone) then
+    raise exception 'unknown time zone: %', new.timezone
+      using hint = 'use an IANA name such as Europe/Paris';
+  end if;
+  return new;
+end;
+$function$

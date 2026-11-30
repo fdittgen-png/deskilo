@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.counter_offline_frozen_guard()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+begin
+  if tg_op = 'DELETE' and pg_trigger_depth() > 1 and not exists (select 1 from public.workspaces w where w.id = old.workspace_id) then
+    return old;
+  end if;
+  raise exception 'a received offline sale is never edited or deleted' using errcode = 'DKL03';
+end;
+$function$

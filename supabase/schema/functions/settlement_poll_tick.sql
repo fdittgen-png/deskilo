@@ -1,0 +1,27 @@
+CREATE OR REPLACE FUNCTION public.settlement_poll_tick()
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_cfg public.push_config;
+  v_secret text;
+begin
+  select * into v_cfg from public.push_config where id;
+  select decrypted_secret into v_secret from vault.decrypted_secrets
+   where name = 'deskilo_settlement_poll_secret';
+  if v_cfg.functions_url is null or nullif(v_secret, '') is null then
+    raise notice 'settlement poll not configured: the functions URL or the Vault secret deskilo_settlement_poll_secret is missing';
+    return 'not_configured';
+  end if;
+  perform net.http_post(
+    url := v_cfg.functions_url || '/settlement-poll',
+    headers := jsonb_build_object(
+      'Authorization', 'Bearer ' || v_cfg.anon_key,
+      'Content-Type', 'application/json',
+      'x-deskilo-poll-secret', v_secret),
+    body := '{}'::jsonb);
+  return 'posted';
+end;
+$function$

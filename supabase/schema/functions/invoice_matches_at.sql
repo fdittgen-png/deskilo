@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION public.invoice_matches_at(p_workspace_id uuid, p_cutoff timestamp with time zone)
+ RETURNS SETOF invoice_matches
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select (jsonb_populate_record(null::public.invoice_matches, h.image)).*
+    from (select distinct on (x.invoice_id) x.*
+            from (select distinct on (s.subject_id) s.*
+                    from public.invoice_match_history s
+                   where s.workspace_id = p_workspace_id and s.subject = 'match' and s.at < p_cutoff
+                   order by s.subject_id, s.at desc, s.seq desc) x
+           where x.op <> 'delete'
+           order by x.invoice_id, x.at desc, x.seq desc) h;
+$function$

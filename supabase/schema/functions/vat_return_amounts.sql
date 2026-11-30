@@ -1,0 +1,310 @@
+CREATE OR REPLACE FUNCTION public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date)
+ RETURNS TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+#variable_conflict use_column
+declare
+  v_tz text;
+  v_country text;
+  v_legal jsonb;
+  v_zero text;
+  v_option text;
+  v_ws_rule text;
+  v_ws_backstop text;
+  v_rule text;
+  v_backstop text;
+  v_policy record;
+  inv record;
+  ins record;
+  v_rates numeric[];
+  v_gross bigint[];
+  v_net bigint[];
+  v_total bigint;
+  v_mag bigint;
+  v_issued date;
+  v_pay_on date[];
+  v_pay_cents bigint[];
+  v_want_on date[];
+  v_want_cents bigint[];
+  v_on date[];
+  v_cents bigint[];
+  v_left bigint;
+  v_take bigint;
+  v_stop date;
+  v_day date;
+  v_month text[];
+  v_widest int;
+  v_received bigint;
+  v_complete boolean;
+  v_cum bigint[];
+  v_prev_g bigint[];
+  v_prev_n bigint[];
+  v_placed bigint;
+  v_target bigint;
+  v_cnet bigint;
+  v_g bigint;
+  v_n bigint;
+  v_frozen text;
+  i int;
+  k int;
+begin
+  select coalesce(nullif(w.timezone, ''), 'UTC'),
+         upper(btrim(coalesce(w.country_code, ''))),
+         coalesce(w.invoice_legal, '{}'::jsonb),
+         case w.vat_regime when 'vat_registered' then 'S'
+                           when 'exempt' then 'E' else 'O' end
+    into v_tz, v_country, v_legal, v_zero
+    from public.workspaces w where w.id = p_workspace_id;
+  if not found then return; end if;
+  -- InvoiceLegal.fromJson: the stored option, else the #896 key.
+  v_option := case
+    when v_legal ->> 'vat_tax_point' in ('standard', 'invoice', 'cash')
+      then v_legal ->> 'vat_tax_point'
+    when v_legal ->> 'vat_exigibility' = 'invoice' then 'invoice'
+    when v_legal ->> 'vat_exigibility' = 'payment' then 'cash'
+  end;
+  select b.rule, b.backstop into v_ws_rule, v_ws_backstop
+    from public.vat_tax_point_basis(v_country, v_option) b;
+
+  for inv in
+    with settled as (
+      -- allocateSettlementPayment: a confirmed settlement payment pays
+      -- its sources in the snapshot's order, each up to what it owes.
+      select s.id as sid, s.issued_at as s_issued, m.matched_at, e.n,
+             nullif(e.v ->> 'invoice_id', '')::uuid as src,
+             coalesce((e.v ->> 'total_cents')::numeric::bigint, 0) as owed,
+             m.paid_cents
+        from public.invoices s
+        join public.invoice_matches m on m.invoice_id = s.id
+             and m.status <> 'pending'
+        cross join lateral jsonb_array_elements(
+             case when jsonb_typeof(s.settles) = 'array' then s.settles
+                  else '[]'::jsonb end) with ordinality e(v, n)
+       where s.workspace_id = p_workspace_id and s.kind = 'settlement'
+         and s.voided_at is null
+    ), allocated as (
+      select st.*,
+             least(st.owed, st.paid_cents - coalesce(sum(greatest(st.owed, 0))
+               over (partition by st.sid order by st.n
+                     rows between unbounded preceding and 1 preceding), 0)) as take
+        from settled st
+    ), alloc as (
+      -- The oldest settlement wins a source two of them name, as the
+      -- view's newest-first walk leaves it.
+      select distinct on (a.src) a.src, a.take, a.matched_at
+        from allocated a
+       where a.src is not null and a.owed > 0 and a.take > 0
+       order by a.src, a.s_issued asc, a.sid desc
+    )
+    select i.id, i.issued_at, i.period, i.lines, i.total_cents,
+           case when jsonb_typeof(i.vat_totals) = 'array' then i.vat_totals
+                else '[]'::jsonb end as vat_totals,
+           i.legal_snapshot,
+           coalesce(al.take, m.paid_cents) as paid,
+           coalesce(al.matched_at, m.matched_at) as matched_at,
+           (al.src is not null or (m.id is not null and m.status <> 'pending'))
+             as has_payment
+      from public.invoices i
+      left join public.invoice_matches m on m.invoice_id = i.id
+      left join alloc al on al.src = i.id
+     where i.workspace_id = p_workspace_id
+       and i.kind <> 'settlement'
+       and i.voided_at is null
+     order by i.issued_at, i.id
+  loop
+    -- Gross and per-line net per rate, the rates highest first.
+    select array_agg(x.r order by x.r desc), array_agg(x.g order by x.r desc),
+           array_agg(x.n order by x.r desc)
+      into v_rates, v_gross, v_net
+      from (select coalesce((l ->> 'vat_percent')::numeric, 0) as r,
+                   sum((l ->> 'amount_cents')::numeric::bigint)::bigint as g,
+                   sum(public.invoice_line_net_cents(l))::bigint as n
+              from jsonb_array_elements(
+                     case when jsonb_typeof(inv.lines) = 'array' then inv.lines
+                          else '[]'::jsonb end) l
+             group by 1) x;
+    continue when v_rates is null;
+
+    v_total := 0;
+    for k in 1 .. array_length(v_rates, 1) loop v_total := v_total + v_gross[k]; end loop;
+    v_mag := abs(v_total);
+    v_issued := (inv.issued_at at time zone v_tz)::date;
+
+    -- The basis the invoice froze (frozenTaxPointBasis): the printed
+    -- exigibility wins over the workspace's current choice.
+    v_rule := v_ws_rule;
+    v_backstop := v_ws_backstop;
+    v_frozen := inv.legal_snapshot ->> 'vat_exigibility';
+    select * into v_policy
+      from public.vat_tax_point_policy(coalesce(inv.legal_snapshot ->> 'seller_country', ''));
+    if v_frozen = 'payment' and v_rule <> 'receipt' then
+      v_rule := 'receipt';
+      v_backstop := v_policy.cash_backstop;
+    elsif v_frozen = 'invoice' and v_rule = 'receipt' then
+      v_rule := case when v_policy.standard = 'receipt' then 'invoice'
+                     else v_policy.standard end;
+      v_backstop := 'none';
+    end if;
+
+    -- paymentsOf: the instalments recorded one by one, capped at the
+    -- confirmed aggregate; the aggregate alone when there are none.
+    v_pay_on := '{}';
+    v_pay_cents := '{}';
+    if inv.has_payment then
+      v_left := inv.paid;
+      i := 0;
+      for ins in
+        select p.matched_at, p.amount_cents::bigint as cents
+          from public.invoice_match_payments p
+         where p.invoice_id = inv.id
+         order by p.matched_at, p.id
+      loop
+        i := i + 1;
+        exit when v_left <= 0;
+        v_take := least(ins.cents, v_left);
+        if v_take > 0 then
+          v_pay_on := v_pay_on || (ins.matched_at at time zone v_tz)::date;
+          v_pay_cents := v_pay_cents || v_take;
+        end if;
+        v_left := v_left - v_take;
+      end loop;
+      if i = 0 and inv.paid > 0 then
+        v_pay_on := array[(inv.matched_at at time zone v_tz)::date];
+        v_pay_cents := array[inv.paid::bigint];
+      end if;
+      -- The payments in day order.
+      select coalesce(array_agg(d order by d, o), '{}'),
+             coalesce(array_agg(c order by d, o), '{}')
+        into v_pay_on, v_pay_cents
+        from unnest(v_pay_on, v_pay_cents) with ordinality u(d, c, o);
+    end if;
+
+    -- _portions: what each rule asks for, then put() over it.
+    v_want_on := '{}';
+    v_want_cents := '{}';   -- null = whatever is left
+    if inv.total_cents < 0 and v_rule <> 'receipt' then
+      v_rule := 'invoice';  -- a credit note is due when issued
+    end if;
+    if v_mag = 0 then
+      v_on := array[v_issued];
+      v_cents := array[0::bigint];
+    else
+      if v_rule = 'invoice' then
+        v_want_on := array[v_issued];
+        v_want_cents := array[null::bigint];
+      elsif v_rule = 'receipt' then
+        v_stop := null;
+        if inv.total_cents >= 0 and v_backstop = 'end_of_following_year' then
+          v_month := regexp_match(coalesce(inv.period, ''), '^(\d{4})-(\d{2})');
+          v_day := case when v_month is not null
+                         and v_month[2]::int between 1 and 12
+                        then (make_date(v_month[1]::int, v_month[2]::int, 1)
+                              + interval '1 month' - interval '1 day')::date
+                        else v_issued end;
+          v_stop := make_date(extract(year from v_day)::int + 1, 12, 31);
+        elsif inv.total_cents >= 0 and v_backstop = 'one_year_after_issue' then
+          v_stop := make_date(extract(year from v_issued)::int + 1,
+                              extract(month from v_issued)::int, 1)
+                    + (extract(day from v_issued)::int - 1);
+        end if;
+        for k in 1 .. coalesce(array_length(v_pay_on, 1), 0) loop
+          v_want_on := v_want_on || case when v_stop is not null and v_pay_on[k] > v_stop
+                                          then v_stop else v_pay_on[k] end;
+          v_want_cents := v_want_cents || v_pay_cents[k];
+        end loop;
+        if v_stop is not null then
+          v_want_on := v_want_on || v_stop;
+          v_want_cents := v_want_cents || null::bigint;
+        end if;
+      elsif v_rule = 'service_period' then
+        v_month := regexp_match(coalesce(inv.period, ''), '^(\d{4})-(\d{2})');
+        v_stop := case when v_month is not null and v_month[2]::int between 1 and 12
+                       then (make_date(v_month[1]::int, v_month[2]::int, 1)
+                             + interval '1 month' - interval '1 day')::date
+                       else v_issued end;
+        for k in 1 .. coalesce(array_length(v_pay_on, 1), 0) loop
+          exit when v_pay_on[k] >= v_stop;
+          v_want_on := v_want_on || v_pay_on[k];
+          v_want_cents := v_want_cents || v_pay_cents[k];
+        end loop;
+        v_want_on := v_want_on || v_stop;
+        v_want_cents := v_want_cents || null::bigint;
+      else -- earlier_of
+        for k in 1 .. coalesce(array_length(v_pay_on, 1), 0) loop
+          exit when v_pay_on[k] >= v_issued;
+          v_want_on := v_want_on || v_pay_on[k];
+          v_want_cents := v_want_cents || v_pay_cents[k];
+        end loop;
+        v_want_on := v_want_on || v_issued;
+        v_want_cents := v_want_cents || null::bigint;
+      end if;
+      v_on := '{}';
+      v_cents := '{}';
+      v_left := v_mag;
+      for k in 1 .. coalesce(array_length(v_want_on, 1), 0) loop
+        v_take := case when v_want_cents[k] is null then v_left
+                       else least(v_want_cents[k], v_left) end;
+        continue when v_take <= 0;
+        i := coalesce(array_length(v_on, 1), 0);
+        if i > 0 and v_on[i] = v_want_on[k] then
+          v_cents[i] := v_cents[i] + v_take;
+        else
+          v_on := v_on || v_want_on[k];
+          v_cents := v_cents || v_take;
+        end if;
+        v_left := v_left - v_take;
+      end loop;
+    end if;
+
+    -- _slices: each portion over the rates, cumulatively; the rounding
+    -- remainder of a step goes to the widest rate.
+    v_widest := 1;
+    for k in 2 .. array_length(v_rates, 1) loop
+      if abs(v_gross[k]) > abs(v_gross[v_widest]) then v_widest := k; end if;
+    end loop;
+    v_prev_g := array_fill(0::bigint, array[array_length(v_rates, 1)]);
+    v_prev_n := v_prev_g;
+    v_received := 0;
+    for i in 1 .. coalesce(array_length(v_on, 1), 0) loop
+      v_received := v_received + v_cents[i];
+      v_complete := v_mag = 0 or v_received >= v_mag;
+      if v_complete then
+        v_cum := v_gross;
+      else
+        v_cum := v_gross;
+        v_placed := 0;
+        for k in 1 .. array_length(v_rates, 1) loop
+          v_cum[k] := round(v_gross[k]::numeric * v_received / v_mag)::bigint;
+          v_placed := v_placed + v_cum[k];
+        end loop;
+        v_target := round(v_total::numeric * v_received / v_mag)::bigint;
+        v_cum[v_widest] := v_cum[v_widest] + (v_target - v_placed);
+      end if;
+      for k in 1 .. array_length(v_rates, 1) loop
+        v_cnet := case when v_complete then v_net[k]
+                       else public.vat_split_net(v_cum[k], v_rates[k]) end;
+        v_g := v_cum[k] - v_prev_g[k];
+        v_n := v_cnet - v_prev_n[k];
+        v_prev_g[k] := v_cum[k];
+        v_prev_n[k] := v_cnet;
+        continue when v_g = 0 and v_n = 0;
+        continue when v_on[i] < p_start or v_on[i] > p_end;
+        invoice_id := inv.id;
+        tax_point := v_on[i];
+        percent := trim_scale(v_rates[k]);
+        category := coalesce(
+          (select t ->> 'category' from jsonb_array_elements(inv.vat_totals) t
+            where (t ->> 'percent')::numeric = v_rates[k]
+              and coalesce(t ->> 'category', '') <> '' limit 1),
+          case when v_rates[k] > 0 then 'S' else v_zero end);
+        credit_note := inv.total_cents < 0;
+        gross_cents := v_g;
+        net_cents := v_n;
+        return next;
+      end loop;
+    end loop;
+  end loop;
+end;
+$function$

@@ -1,0 +1,51 @@
+CREATE OR REPLACE FUNCTION public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text DEFAULT 'dev'::text, p_with_twin boolean DEFAULT true, p_feature_flags jsonb DEFAULT NULL::jsonb)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  ws_id uuid;
+  twin_id uuid;
+  v_pair uuid;
+  v_other text;
+  -- Only an object is accepted. A client that sends an array or a
+  -- string does not get to decide the shape of this column.
+  v_flags jsonb := case
+    when p_feature_flags is null then '{}'::jsonb
+    when jsonb_typeof(p_feature_flags) = 'object' then p_feature_flags
+    else '{}'::jsonb
+  end;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.user_has_email(auth.uid()) then raise exception 'an owner must have an e-mail address'; end if;
+  if coalesce(p_environment, 'dev') not in ('dev', 'prod') then
+    raise exception 'unknown environment %', p_environment;
+  end if;
+  v_pair := case when p_with_twin then gen_random_uuid() else null end;
+  insert into public.workspaces
+    (name, country_code, currency_code, timezone, created_by, environment,
+     pair_id, feature_flags)
+  values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
+          auth.uid(), coalesce(p_environment, 'dev'), v_pair, v_flags)
+  returning id into ws_id;
+  insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
+  values (ws_id, auth.uid(), true, true, 'founder');
+  update public.members set member_number = public.next_document_number(ws_id, 'member')
+    where workspace_id = ws_id and user_id = auth.uid();
+  if p_with_twin then
+    v_other := case when coalesce(p_environment, 'dev') = 'dev' then 'prod' else 'dev' end;
+    insert into public.workspaces
+      (name, country_code, currency_code, timezone, created_by, environment,
+       pair_id, feature_flags)
+    values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
+            auth.uid(), v_other, v_pair, v_flags)
+    returning id into twin_id;
+    insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
+    values (twin_id, auth.uid(), true, true, 'founder');
+    update public.members set member_number = public.next_document_number(twin_id, 'member')
+      where workspace_id = twin_id and user_id = auth.uid();
+  end if;
+  return ws_id;
+end;
+$function$

@@ -1,0 +1,8 @@
+CREATE OR REPLACE FUNCTION public.book_local_day(p_workspace_id uuid, p_at timestamp with time zone)
+ RETURNS date
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select (p_at at time zone coalesce((select w.timezone from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date;
+$function$

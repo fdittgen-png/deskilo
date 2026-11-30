@@ -1,0 +1,35 @@
+CREATE OR REPLACE FUNCTION public.members_term_history()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_today date := public.workspace_today(new.workspace_id);
+  v_month date := date_trunc('month', v_today)::date;
+begin
+  if new.status = 'exited' and old.status is distinct from 'exited' then
+    update public.member_term_changes
+       set state = 'cancelled', reason = 'the member left'
+     where member_id = new.id and state in ('pending', 'scheduled');
+  end if;
+  -- the job and an erasure record (or leave out) the change themselves
+  if coalesce(current_setting('deskilo.term_change_applying', true), '') = 'on' then
+    return new;
+  end if;
+  if new.subscription_pct is distinct from old.subscription_pct then
+    insert into public.member_term_changes (workspace_id, member_id, kind, to_pct, from_pct,
+      due_on, applied_on, state, source)
+    values (new.workspace_id, new.id, 'share', coalesce(new.subscription_pct, 100),
+      coalesce(old.subscription_pct, 100), public.member_first_open_period(new.id, v_today),
+      v_today, 'applied', 'immediate');
+  end if;
+  if new.status is distinct from old.status then
+    insert into public.member_term_changes (workspace_id, member_id, kind, to_status, from_status,
+      due_on, applied_on, state, source)
+    values (new.workspace_id, new.id, 'status', new.status, old.status, v_today, v_today,
+      'applied', 'immediate');
+  end if;
+  return new;
+end;
+$function$

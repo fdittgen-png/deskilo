@@ -1,0 +1,24 @@
+CREATE OR REPLACE FUNCTION public.invoice_legal_language_freeze()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_country text;
+  v_subdivision text;
+  v_day date;
+begin
+  -- The rules in force on the invoice's own day of issue, in its business's
+  -- zone: a replay decides what the issue decided.
+  select upper(coalesce(nullif(new.legal_snapshot ->> 'seller_country', ''), w.country_code)),
+         coalesce(nullif(new.parties #>> '{seller,subdivision}', ''), w.invoice_legal ->> 'subdivision', ''),
+         (coalesce(new.issued_at, now()) at time zone w.timezone)::date
+    into v_country, v_subdivision, v_day
+    from public.workspaces w where w.id = new.workspace_id;
+  new.document_language := public.invoice_document_language(
+    new.workspace_id, new.member_id, v_country, v_subdivision, v_day);
+  new.format_locale := new.document_language || '_' || v_country;
+  return new;
+end;
+$function$

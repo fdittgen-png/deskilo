@@ -1,0 +1,69 @@
+CREATE OR REPLACE FUNCTION public.customer_quote_line_clean(p_line jsonb, p_index integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_missing text[] := '{}';
+  v_pre text := 'line_' || p_index || '_';
+  v_dec constant text := '^[0-9]{1,12}(\.[0-9]{1,6})?$';
+  v_desc text := btrim(coalesce(p_line ->> 'description', ''));
+  v_qty text := btrim(coalesce(p_line ->> 'quantity', ''));
+  v_price text := btrim(coalesce(p_line ->> 'unit_price', ''));
+  v_base text := btrim(coalesce(nullif(p_line ->> 'base_quantity', ''), '1'));
+  v_basis text := coalesce(nullif(p_line ->> 'basis', ''), 'net');
+  v_supply text := coalesce(p_line ->> 'supply', '');
+  v_unit jsonb := coalesce(p_line -> 'unit', '{}'::jsonb);
+  v_line_id uuid;
+  v_rate uuid;
+  v_service uuid;
+begin
+  if p_line is null or jsonb_typeof(p_line) <> 'object' then
+    return jsonb_build_object('line', null, 'missing', to_jsonb(array[v_pre || 'shape']));
+  end if;
+  if v_desc = '' or char_length(v_desc) > 300 then v_missing := v_missing || (v_pre || 'description'); end if;
+  if v_qty !~ v_dec or v_qty::numeric <= 0 then v_missing := v_missing || (v_pre || 'quantity'); end if;
+  if v_price !~ v_dec then v_missing := v_missing || (v_pre || 'unit_price'); end if;
+  if v_base !~ v_dec or v_base::numeric <= 0 then v_missing := v_missing || (v_pre || 'base_quantity'); end if;
+  if v_basis not in ('net', 'gross') then v_missing := v_missing || (v_pre || 'basis'); end if;
+  if v_supply not in ('general', 'property', 'goods') then v_missing := v_missing || (v_pre || 'supply'); end if;
+  -- #4433: a goods line names its stock item (and its variant); what is on hand is read when it is invoiced
+  if v_supply = 'goods' and coalesce(p_line ->> 'item_id', '') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then
+    v_missing := v_missing || (v_pre || 'item');
+  end if;
+  if v_supply = 'goods' and nullif(p_line ->> 'variant_id', '') is not null
+     and (p_line ->> 'variant_id') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then
+    v_missing := v_missing || (v_pre || 'variant');
+  end if;
+  if btrim(coalesce(v_unit ->> 'code', '')) = '' or char_length(v_unit ->> 'code') > 20
+     or btrim(coalesce(v_unit ->> 'label', '')) = '' or char_length(v_unit ->> 'label') > 20
+     or (coalesce(v_unit ->> 'un_ece_code', '') <> '' and (v_unit ->> 'un_ece_code') !~ '^[A-Z0-9]{2,3}$') then
+    v_missing := v_missing || (v_pre || 'unit');
+  end if;
+  if p_line ->> 'line_id' is null then v_line_id := gen_random_uuid();
+  elsif (p_line ->> 'line_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_line_id := (p_line ->> 'line_id')::uuid;
+  else v_line_id := null; v_missing := v_missing || (v_pre || 'line_id'); end if;
+  if nullif(p_line ->> 'vat_rate_id', '') is null then v_rate := null;
+  elsif (p_line ->> 'vat_rate_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_rate := (p_line ->> 'vat_rate_id')::uuid;
+  else v_missing := v_missing || (v_pre || 'vat_rate'); end if;
+  -- #4510: a line may name the catalogue service it was picked from (its own, never goods); the business's catalogue is read when the draft is saved
+  if nullif(p_line ->> 'service_id', '') is null then v_service := null;
+  elsif (p_line ->> 'service_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_service := (p_line ->> 'service_id')::uuid;
+  else v_missing := v_missing || (v_pre || 'service'); end if;
+  if v_service is not null and v_supply = 'goods' then v_missing := v_missing || (v_pre || 'service'); end if;
+  if cardinality(v_missing) > 0 then
+    return jsonb_build_object('line', null, 'missing', to_jsonb(v_missing));
+  end if;
+  return jsonb_build_object('missing', '[]'::jsonb, 'line', jsonb_strip_nulls(jsonb_build_object(
+    'line_id', v_line_id, 'description', v_desc, 'quantity', trim_scale(v_qty::numeric)::text,
+    'unit_price', trim_scale(v_price::numeric)::text, 'base_quantity', trim_scale(v_base::numeric)::text,
+    'basis', v_basis, 'supply', v_supply,
+    'unit', jsonb_build_object('code', btrim(v_unit ->> 'code'), 'label', btrim(v_unit ->> 'label'),
+                               'un_ece_code', coalesce(v_unit ->> 'un_ece_code', '')),
+    'vat_rate_id', v_rate,
+    'service_id', v_service,
+    'item_id', case when v_supply = 'goods' then p_line ->> 'item_id' end,
+    'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end)));
+end
+$function$

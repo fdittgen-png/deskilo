@@ -1,0 +1,18 @@
+CREATE OR REPLACE FUNCTION public.stock_count_actor(p_workspace_id uuid)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me uuid;
+begin
+  if auth.uid() is null then return null; end if;
+  select id into v_me from public.members
+   where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
+  if v_me is null or not public.has_permission(p_workspace_id, 'manageStock') then
+    raise exception 'not allowed to change the stock' using errcode = 'DKN01';
+  end if;
+  return v_me;
+end;
+$function$
