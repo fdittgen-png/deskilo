@@ -4699,7 +4699,7 @@ routine public.services_keep_stock_history() -> trigger | function | invoker | v
 routine public.services_stock_ledger_after() -> trigger | function | definer | volatile | exec:service_role | body:ffa2212c4d72
 routine public.services_stock_ledger_before() -> trigger | function | definer | volatile | exec:service_role | body:e64d5a57f1b8
 routine public.services_tax_guard() -> trigger | function | definer | volatile | exec:service_role | body:893d3579e57c
-routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:b7015408c436
+routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.set_account_group_admin(p_group uuid, p_user uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:05f3d09fb508
 routine public.set_account_group_meta(p_group uuid, p_title text, p_description text, p_announce_only boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:39e68f6fc324
 routine public.set_accounting_credentials(p_connection_id uuid, p_secrets jsonb, p_patch jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:be713559c0be
@@ -5707,8 +5707,9 @@ trigger services.services_stock_ledger_after CREATE TRIGGER services_stock_ledge
 trigger services.services_stock_ledger_before CREATE TRIGGER services_stock_ledger_before BEFORE INSERT OR UPDATE OF stock, inventory_unit, tracking ON public.services FOR EACH ROW EXECUTE FUNCTION services_stock_ledger_before()
 trigger services.services_tax_guard CREATE TRIGGER services_tax_guard BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_tax_guard()
 trigger services.services_till_category_known CREATE TRIGGER services_till_category_known BEFORE INSERT OR UPDATE OF till_category ON public.services FOR EACH ROW EXECUTE FUNCTION till_category_known()
-trigger services.services_units_known CREATE TRIGGER services_units_known BEFORE INSERT OR UPDATE OF default_sale_unit, default_purchase_unit, default_receive_unit, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION services_units_known()
+trigger services.services_units_known CREATE TRIGGER services_units_known BEFORE INSERT OR UPDATE OF inventory_unit, default_sale_unit, default_purchase_unit, default_receive_unit, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION services_units_known()
 trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.services FOR EACH ROW EXECUTE FUNCTION stock_home_check()
+trigger services.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_definitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setting_definitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_values.business_kind_setting_check CREATE TRIGGER business_kind_setting_check BEFORE INSERT OR UPDATE OF value ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION business_kind_setting_check()
