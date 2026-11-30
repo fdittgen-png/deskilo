@@ -57,7 +57,11 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('till-layout-add-calculator')));
         await tester.pumpAndSettle();
-        expect(find.text(_en.tillLayoutKindCalculator), findsOneWidget);
+        // on the canvas (a wide window also shows it in the preview beside it)
+        expect(
+          find.descendant(of: find.byKey(const ValueKey('till-layout-canvas')), matching: find.text(_en.tillLayoutKindCalculator)),
+          findsOneWidget,
+        );
 
         // the new calculator is selected: a step off the grid is disabled, a free step moves it
         final up = tester.widget<IconButton>(find.byKey(const ValueKey('till-layout-step-up')));

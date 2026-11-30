@@ -1,0 +1,47 @@
+{
+  "tillLayoutResizeHandle": "Trascina per ridimensionare",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
+  "tillLayoutCellSemantics": "{name}, colonna {col}, riga {row}, {cols} per {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
+  "tillLayoutCellDragHint": "Tieni premuto e trascina per spostarlo, oppure usa i pulsanti sotto la griglia",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutPreviewShow": "Mostra l'anteprima",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
+  "tillLayoutCanvasHelp": "La griglia del layout",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Gli elementi che puoi aggiungere",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutPreviewHelp": "L'anteprima del layout",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  }
+}

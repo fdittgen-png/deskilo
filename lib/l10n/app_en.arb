@@ -56521,6 +56521,39 @@
   "@tillLayoutCalcPush": {
     "description": "#4448 the calculator's result becomes the last basket line's quantity"
   },
+  "tillLayoutCanvasHelp": "The grid of the layout",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "The widgets you can add",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Long press and drag to move it, or use the buttons below the grid",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, column {col}, row {row}, {cols} by {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Which function?",
   "@tillLayoutChooseFunction": {
     "description": "#4448 the till layout editor"
@@ -56663,6 +56696,14 @@
   "@tillLayoutPageSale": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutPreviewHelp": "The preview of the layout",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Show the preview",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Publish to the till",
   "@tillLayoutPublish": {
     "description": "#4448 the till layout editor"
@@ -56690,6 +56731,10 @@
   "tillLayoutResetDone": "This till uses its generated keys again.",
   "@tillLayoutResetDone": {
     "description": "#4448 resetting a till to the keys it generates"
+  },
+  "tillLayoutResizeHandle": "Drag to resize",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
   },
   "tillLayoutSizeDesk": "Desk width",
   "@tillLayoutSizeDesk": {

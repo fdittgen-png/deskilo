@@ -15,6 +15,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -29,6 +30,7 @@ import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import 'till_layout_canvas.dart';
 import 'till_layout_editing.dart';
+import 'till_layout_preview.dart';
 import 'till_layout_words.dart';
 
 class TillLayoutScreen extends ConsumerStatefulWidget {
@@ -259,6 +261,10 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
               onSelect: _edit.select,
               onStep: _edit.step,
               onRemove: _edit.remove,
+              onMove: _edit.moveTo,
+              onResize: _edit.resizeTo,
+              preview: _edit.preview,
+              onPreview: _edit.togglePreview,
             ),
     );
   }
@@ -302,6 +308,10 @@ class _Editor extends StatelessWidget {
     required this.onSelect,
     required this.onStep,
     required this.onRemove,
+    required this.onMove,
+    required this.onResize,
+    required this.preview,
+    required this.onPreview,
   });
 
   final TillLayout layout;
@@ -313,6 +323,10 @@ class _Editor extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final ValueChanged<TillCellStep> onStep;
   final VoidCallback onRemove;
+  final void Function(int index, int col, int row) onMove;
+  final void Function(int index, int colSpan, int rowSpan) onResize;
+  final bool preview;
+  final VoidCallback onPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -322,11 +336,18 @@ class _Editor extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, kFabSafeBottom),
       children: [
-        SegmentedButton<TillLayoutSize>(
-          key: const ValueKey('till-layout-size'),
-          segments: [for (final s in TillLayoutSize.values) ButtonSegment(value: s, label: Text(tillSizeName(l10n, s)))],
-          selected: {size},
-          onSelectionChanged: (s) => onSize(s.single),
+        Row(
+          children: [
+            Expanded(
+              child: SegmentedButton<TillLayoutSize>(
+                key: const ValueKey('till-layout-size'),
+                segments: [for (final s in TillLayoutSize.values) ButtonSegment(value: s, label: Text(tillSizeName(l10n, s)))],
+                selected: {size},
+                onSelectionChanged: (s) => onSize(s.single),
+              ),
+            ),
+            HelpDot(l10n.tillLayoutCanvasHelp, anchor: HelpAnchor.moneyTillLayoutCanvas),
+          ],
         ),
         if (layout.pages.length > 1) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -344,11 +365,49 @@ class _Editor extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        if (grid != null) TillLayoutCanvas(grid: grid, selected: sel, onSelect: onSelect),
+        if (grid != null) _canvasAndPreview(context, grid, sel),
         if (grid != null && sel != null && sel < grid.cells.length) ...[
           const SizedBox(height: AppSpacing.md),
           TillCellToolbar(grid: grid, index: sel, onStep: onStep, onRemove: onRemove),
         ],
+      ],
+    );
+  }
+
+  /// The canvas, and the preview beside it on a wide window or under a toggle on a narrow one (#4448 C).
+  Widget _canvasAndPreview(BuildContext context, TillGrid grid, int? sel) {
+    final canvas = TillLayoutCanvas(
+      grid: grid,
+      selected: sel,
+      onSelect: onSelect,
+      onMove: onMove,
+      onResize: onResize,
+      onStep: onStep,
+    );
+    if (MediaQuery.sizeOf(context).width >= WindowClass.expandedMinWidth) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 3, child: canvas),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(flex: 2, child: TillLayoutPreview(grid: grid)),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        canvas,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const ValueKey('till-layout-preview-toggle'),
+            icon: Icon(preview ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+            label: Text(context.l10n.tillLayoutPreviewShow),
+            onPressed: onPreview,
+          ),
+        ),
+        if (preview) TillLayoutPreview(grid: grid),
       ],
     );
   }

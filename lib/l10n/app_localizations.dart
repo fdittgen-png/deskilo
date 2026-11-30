@@ -69810,6 +69810,36 @@ abstract class AppLocalizations {
   /// **'Onto the selected line'**
   String get tillLayoutCalcPush;
 
+  /// #4448 till layout canvas: tillLayoutCanvasHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The grid of the layout'**
+  String get tillLayoutCanvasHelp;
+
+  /// #4448 till layout canvas: tillLayoutCatalogueHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The widgets you can add'**
+  String get tillLayoutCatalogueHelp;
+
+  /// #4448 till layout canvas: tillLayoutCellDragHint
+  ///
+  /// In en, this message translates to:
+  /// **'Long press and drag to move it, or use the buttons below the grid'**
+  String get tillLayoutCellDragHint;
+
+  /// #4448 till layout canvas: tillLayoutCellSemantics
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, column {col}, row {row}, {cols} by {rows}'**
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  );
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -70008,6 +70038,18 @@ abstract class AppLocalizations {
   /// **'Sale'**
   String get tillLayoutPageSale;
 
+  /// #4448 till layout canvas: tillLayoutPreviewHelp
+  ///
+  /// In en, this message translates to:
+  /// **'The preview of the layout'**
+  String get tillLayoutPreviewHelp;
+
+  /// #4448 till layout canvas: tillLayoutPreviewShow
+  ///
+  /// In en, this message translates to:
+  /// **'Show the preview'**
+  String get tillLayoutPreviewShow;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -70049,6 +70091,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This till uses its generated keys again.'**
   String get tillLayoutResetDone;
+
+  /// #4448 till layout canvas: tillLayoutResizeHandle
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to resize'**
+  String get tillLayoutResizeHandle;
 
   /// #4448 the till layout editor
   ///

@@ -25738,6 +25738,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "A la línea elegida",
+  "tillLayoutCanvasHelp": "La cuadrícula de la disposición",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Los elementos que puede añadir",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Mantener pulsado y arrastrar para moverlo, o usar los botones bajo la cuadrícula",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, columna {col}, fila {row}, {cols} por {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "¿Qué función?",
   "tillLayoutChooseItem": "¿Qué artículo?",
   "tillLayoutChoosePage": "¿Qué página abre?",
@@ -25771,6 +25804,14 @@
   "tillLayoutPageDrinks": "Bebidas",
   "tillLayoutPageFood": "Comida",
   "tillLayoutPageSale": "Venta",
+  "tillLayoutPreviewHelp": "La vista previa de la disposición",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Mostrar la vista previa",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Publicar en la caja",
   "tillLayoutPublished": "Publicado. La caja lo adopta en su próxima sesión.",
   "tillLayoutReload": "Volver a cargar",
@@ -25778,6 +25819,10 @@
   "tillLayoutReset": "Volver a las teclas generadas",
   "tillLayoutResetConfirm": "Esta caja vuelve a las teclas que crea a partir de sus artículos. Su diseño y su borrador se eliminan.",
   "tillLayoutResetDone": "Esta caja vuelve a usar sus teclas generadas.",
+  "tillLayoutResizeHandle": "Arrastrar para cambiar el tamaño",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Ancho de escritorio",
   "tillLayoutSizePhone": "Ancho de teléfono",
   "tillLayoutSizeTablet": "Ancho de tableta",
