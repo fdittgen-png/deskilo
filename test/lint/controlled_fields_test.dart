@@ -53,13 +53,12 @@ RegExp _last(String names) =>
 /// [id] without its interpolated parts (`stock-unit-\$i` -> `stock-unit`).
 String _plain(String id) => id.replaceAll(RegExp(r'[-_.]?\$\{?\w+\}?'), '');
 
-/// Free-text fields of the registry that are allowed for now, each with the issue that removes it and the count.
-const _counted = <String, ({String issue, int count})>{
-  "web/setup_params.js: 'mentions.legalForm'": (issue: '#4535', count: 1),
-  "lib/features/money/presentation/widgets/legal_identity_sections.dart: 'legal-identity-legal-form'":
-      (issue: '#4535', count: 1),
-  "lib/features/money/presentation/widgets/setup_legal_identity_step.dart: 'setup-legal-form'":
-      (issue: '#4535', count: 1),
+/// Free-text fields of the registry that are allowed, each with why (the issue that removes it, or the reason it stays) and the count.
+const _counted = <String, ({String why, int count})>{
+  "web/setup_params.js: 'mentions.legalForm'": (
+    why: 'legacy XML key: the text a country without a legal form list types, and the exports stay byte-identical',
+    count: 1,
+  ),
 };
 
 final _widget = RegExp(r'\b(?:AppTextField|TextFormField|TextField)\(');
@@ -278,7 +277,7 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
     final fallen = [
       for (final e in _counted.entries)
         if ((counts[e.key] ?? 0) < e.value.count)
-          '${e.key}: ${counts[e.key] ?? 0} < ${e.value.count} (${e.value.issue})',
+          '${e.key}: ${counts[e.key] ?? 0} < ${e.value.count} (${e.value.why})',
     ];
     expect(
       over,

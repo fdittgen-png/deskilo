@@ -258,12 +258,35 @@ const PARAM_META=[
  ['numbering.reset','numReset','enum',(s=S)=>resetsFor(s)],
  ['memberNumbering.prefix','fieldPrefix','text'],['memberNumbering.digits','fieldDigits','int',{min:1}],
  ['regNumber','legalRegNumber','text'],['vatId','legalVatId','text'],['exemption','legalExemption','text'],['street','fieldStreet','text'],['postal','fieldPostal','text'],['city','fieldCity','text'],['subdivision','fieldRegion','text'],
- ['mentions.legalForm','mentionLegalForm','text'],['mentions.terms','mentionTerms','text'],['mentions.penalty','mentionPenalty','text'],['mentions.recovery','mentionRecovery','text'],['mentions.escompte','mentionEscompte','text'],['mentions.insurance','mentionInsurance','text'],['mentions.special','mentionSpecial','text'],
+ ['mentions.legalForm','mentionLegalForm','text'],['mentions.legalFormCode','mentionLegalFormCode','enum',(s=S)=>['',...legalFormList(s).map(e=>e[0])]],['mentions.shareCapital','mentionShareCapital','int',{min:0}],['mentions.terms','mentionTerms','text'],['mentions.penalty','mentionPenalty','text'],['mentions.recovery','mentionRecovery','text'],['mentions.escompte','mentionEscompte','text'],['mentions.insurance','mentionInsurance','text'],['mentions.special','mentionSpecial','text'],
  ['reminders.levels','dunningLevels','int',{min:0},{needs:'dunning'}],['reminders.firstDays','dunningFirstDays','int',{min:0},{needs:'dunning'}],['reminders.betweenDays','dunningBetweenDays','int',{min:0},{needs:'dunning'}],
  ['reminders.automatic','dunningAutomatic','bool',null,{needs:'paymentReminders'}],
  ['validation.required','rolesRequired','int',{min:1}],['validation.ownerSignOff','rolesOwnerAlways','bool'],
  ['autoValidate.owner','rolesAutoOwner','bool'],['autoValidate.admin','rolesAutoAdmin','bool'],
 ];
+// #4535 — the legal forms of the country, the same list the app offers (window.SETUP_REGISTRY.legalForms, generated from the
+// jurisdiction add-ons): [code, abbreviation, national name, takes a share capital, association]. A country without a list keeps the free text.
+function legalFormList(s=S){return (window.SETUP_REGISTRY.legalForms||{})[s.country]||[]}
+// The mention an invoice prints, composed as the app composes it: the abbreviation, then the share capital in the seller's language
+// (the page's own: a legal form is a national term, SARL stays SARL). With no form picked it is the text typed.
+function legalMention(s=S){
+ const m=s.mentions,e=legalFormList(s).find(x=>x[0]===m.legalFormCode);
+ if(!e)return m.legalForm||'';
+ const units=m.shareCapital===''||m.shareCapital==null?NaN:parseInt(m.shareCapital,10);
+ if(!e[3]||!(units>=0))return e[1];
+ let amount=String(units);
+ try{amount=new Intl.NumberFormat(LANG,{style:'currency',currency:s.currency||'EUR',maximumFractionDigits:0}).format(units)}catch(x){}
+ return (window.SETUP_REGISTRY.legalFormPhrases[LANG]||window.SETUP_REGISTRY.legalFormPhrases.en).replace('{form}',e[1]).replace('{amount}',amount)}
+// #4535 — the legal form: picked from the country's list, the capital beside it and the mention as an invoice prints it; the text
+// is typed only for a form the list lacks ("Other") or in a country with no list.
+function legalFormInputs(){
+ const list=legalFormList();
+ if(!list.length)return [input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint'))];
+ const e=list.find(x=>x[0]===S.mentions.legalFormCode);
+ const out=[selectEl(T('mentionLegalFormCode'),'mentions.legalFormCode',[['',T('mentionLegalFormOther')],...list.map(x=>[x[0],x[1]+' — '+x[2]])],'',v=>{if(!list.some(x=>x[0]===v&&x[3]))set('mentions.shareCapital','')},'legal')];
+ if(e&&e[3])out.push(input(T('mentionShareCapital',{currency:S.currency}),'mentions.shareCapital','','number','','legal'));
+ out.push(e?h('p',{class:'hint'},T('mentionLegalFormPrinted',{mention:legalMention()})):input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint')));
+ return out}
 // #3904 — the answers marked secret (the e-invoice tokens) stay in this tab:
 // what the page keeps in the browser's storage carries them empty, so after a
 // reload they are not set until typed again or imported from the file.

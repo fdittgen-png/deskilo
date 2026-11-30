@@ -3141,7 +3141,7 @@ Choose **View supplier payables** to see that supplier's bills and their remaini
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country code, the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to edit it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to edit it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
@@ -5890,12 +5890,16 @@ Your invoices state the legal form of your business and, where it applies, its s
 **Steps**
 
 1. In **Invoice mentions**, tap **Legal form & capital**.
-2. Type the line as it should print, for example "SARL au capital de 7 500 €" (an association might write "Association loi 1901").
-3. Tap **Save**.
+2. Under **Legal form**, pick your business's form from your country's list, for example SARL or GmbH.
+3. If the form has a share capital, enter it under **Share capital**. The line below shows the mention as invoices print it, in your invoice language, for example "SARL au capital de 7 500 €" on French invoices.
+4. Tap **Save**.
 
 **Good to know**
 
-- The text is printed as you type it, up to 300 characters. Check the exact wording required for your legal form with your accountant.
+- If your form is not in the list, pick **Other: keep my own text** and type the line as it should print, up to 300 characters (an association might write "Association loi 1901").
+- In a country without a list, you type the line yourself.
+- If you typed the line before the list existed and it reads as a form from the list, the screen offers that entry; tap **Use it** to take it, or keep your text.
+- Check the exact wording required for your legal form with your accountant.
 
 **See also:** [Trade register](#trade-register)
 

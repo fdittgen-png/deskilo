@@ -70,7 +70,18 @@ enum TaxDomain {
   /// #3852 -- the papers a document of a country is printed on: the usual
   /// one, and the ones it may use. A country with no row prints on A4 and may
   /// choose Letter.
-  documentPaper('document_paper');
+  documentPaper('document_paper'),
+
+  /// #4536 -- a country an address may name (ISO 3166-1 alpha-2), with its
+  /// name in each language the app speaks. Wider than `country`, the
+  /// countries a workspace can be created in: a customer or a supplier abroad
+  /// names any of these.
+  postalCountry('postal_country'),
+
+  /// #4536 -- a subdivision of a country's addresses (ISO 3166-2, the key is
+  /// the part after the country) with the name its post prints. A country
+  /// with rows offers its list; one without keeps a free-text region.
+  subdivision('subdivision');
 
   const TaxDomain(this.wire);
   final String wire;

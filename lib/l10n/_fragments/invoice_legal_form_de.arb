@@ -1,0 +1,9 @@
+{
+  "invoiceLegalFormPick": "Rechtsform",
+  "invoiceLegalFormOther": "Andere: eigenen Text behalten",
+  "invoiceLegalFormCapital": "Kapital ({currency})",
+  "invoiceLegalFormCapitalPhrase": "{form}, Stammkapital {amount}",
+  "invoiceLegalFormPrinted": "Auf Rechnungen gedruckt: {mention}",
+  "invoiceLegalFormSuggest": "Dieser Text liest sich als {form}. Eintrag aus der Liste übernehmen?",
+  "invoiceLegalFormSuggestUse": "Übernehmen"
+}
