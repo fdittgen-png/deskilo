@@ -15,14 +15,20 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_delivery_run.dart';
 import 'package:deskilo/features/money/domain/accounting_target.dart';
+import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/remote_revocation.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_targets_sheet.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
+import 'package:deskilo/features/money/providers/book_profile_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,10 +53,13 @@ Future<void> _open(
   WidgetTester tester,
   FakeAccountingConnectionRepository repo, {
   required Set<WorkspacePermission> permissions,
+  Size size = const Size(1200, 6900),
 }) async {
   // Tall enough for every API target France is offered (Pennylane, Xero)
   // and the state card above them (#3336).
-  tester.view.physicalSize = const Size(1200, 6900);
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.view.resetPhysicalSize);
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -59,6 +68,10 @@ Future<void> _open(
       myPermissionsProvider.overrideWithValue(permissions),
       sitesProvider.overrideWith((ref) async => const [_studio]),
       memberNamesProvider.overrideWith((ref) async => const {'m-e': 'Eve Exporter'}),
+      // the records a map can stand for (#4531): the studio's chart, one rate, one supplier
+      bookChartProvider.overrideWith((ref) async => (accounts: _accounts, mappings: _chartMappings)),
+      vatRatesProvider.overrideWith((ref) async => _rates),
+      suppliersProvider('ws-1').overrideWith((ref) async => const [Supplier(id: 'p-1', number: '1', name: 'Papeterie Lemaire')]),
       clockProvider.overrideWithValue(FixedClock(_today)),
       testReadyWorkspaceContext(),
     ],
@@ -70,6 +83,38 @@ Future<void> _open(
   ));
   await tester.pumpAndSettle();
 }
+
+final _accounts = [
+  const BookAccount(
+    id: 'a-706',
+    workspaceId: 'ws-1',
+    issuerSiteId: 'demo-site-studio',
+    code: '706000',
+    name: 'Prestations',
+    type: AccountType.income,
+    isPosting: true,
+    origin: AccountOrigin.manual,
+    revision: 1,
+  ),
+];
+
+final _chartMappings = [
+  BookMapping(
+    id: 'map-revenue',
+    workspaceId: 'ws-1',
+    issuerSiteId: 'demo-site-studio',
+    role: BookRole.revenue,
+    accountId: 'a-706',
+    effectiveFrom: DateTime.utc(2024),
+    revision: 1,
+  ),
+];
+
+const _rates = [
+  VatRate(id: 'rate-20', label: 'Standard', percent: 20),
+  VatRate(id: 'rate-55', label: 'Reduced', percent: 5.5, validFrom: '2014-01-01'),
+  VatRate(id: 'rate-old', label: 'Retired rate', percent: 19, active: false),
+];
 
 FakeAccountingConnectionRepository _empty() =>
     FakeAccountingConnectionRepository(books: FakeBookPeriodRepository(today: _today), today: _today);
@@ -121,14 +166,19 @@ void main() {
     await _tap(tester, 'acct-map-kind');
     await tester.tap(find.text('Tax code').last);
     await _frames(tester);
-    await tester.enterText(find.byKey(const ValueKey('acct-map-tax')), 'VAT|FR|5.5');
     await tester.enterText(find.byKey(const ValueKey('acct-map-code')), 'FR_55');
     await _tap(tester, 'acct-map-save');
-    expect(find.text('This is not a key of this kind.'), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('acct-map-tax')), 'VAT|FR|taxed|5.5|2014');
+    expect(find.text('Pick the record this stands for.'), findsOneWidget);
+    expect(repo.connections.single.maps, isEmpty, reason: 'nothing was sent without a record');
+    await _tap(tester, 'acct-map-record-tax');
+    expect(find.text('Retired rate'), findsNothing, reason: 'a retired rate is not offered');
+    await tester.tap(find.text('Reduced').last);
+    await _frames(tester);
     await _tap(tester, 'acct-map-save');
-    expect(repo.connections.single.maps.single.key, 'VAT|FR|taxed|5.5|2014');
-    expect(find.text('VAT|FR|taxed|5.5|2014 → FR_55'), findsOneWidget);
+    final saved = repo.connections.single.maps.single;
+    expect(saved.key, 'VAT|FR|taxed|5.5|2014', reason: 'the key is derived from the rate, never typed');
+    expect(saved.localId, 'rate-55');
+    expect(find.text('Reduced → FR_55'), findsOneWidget);
     await tester.tapAt(const Offset(10, 10));
     await _frames(tester);
 
@@ -356,6 +406,76 @@ void main() {
     await _tap(tester, 'acct-transfers-previous');
     expect(find.text('Year 2025'), findsOneWidget);
   });
+
+  testWidgets('#4531 — a map whose record is retired is flagged and mapped again to another rate', (tester) async {
+    final repo = FakeAccountingConnectionRepository(
+      books: FakeBookPeriodRepository(today: _today),
+      today: _today,
+      connections: [
+        AccountingConnection(
+          id: 'c-1',
+          issuerSiteId: _studio.id,
+          targetId: 'pennylane_api',
+          authKind: AccountingAuthKind.token,
+          status: ConnectionStatus.connected,
+          maps: const [
+            AccountingMap(
+              id: 'm-old',
+              kind: AccountingMapKind.tax,
+              key: 'VAT|FR|taxed|19|1900',
+              remoteCode: 'FR_190',
+              localId: 'rate-old',
+              localState: AccountingMapLocalState.retired,
+            ),
+          ],
+        ),
+      ],
+    );
+    await _open(tester, repo, permissions: {WorkspacePermission.manageBilling});
+    await _tap(tester, 'acct-maps-$_card');
+    expect(find.text('Retired — map it again'), findsOneWidget, reason: 'the flag is on the list');
+    expect(find.text('VAT|FR|taxed|19|1900 → FR_190'), findsOneWidget, reason: 'the map stays readable');
+    await tester.tap(find.byKey(const ValueKey('acct-map-m-old')));
+    await _frames(tester);
+    await _tap(tester, 'acct-map-record-tax');
+    await tester.tap(find.text('Standard').last);
+    await _frames(tester);
+    await _tap(tester, 'acct-map-save');
+    final maps = repo.connections.single.maps;
+    expect(maps.single.localId, 'rate-20', reason: 'mapped again: the flagged one is replaced, not kept beside');
+    expect(maps.single.localState, AccountingMapLocalState.ok);
+    expect(find.text('Retired — map it again'), findsNothing);
+  });
+
+  for (final (name, size) in [('a phone', const Size(390, 844)), ('a desktop window', const Size(1440, 900))]) {
+    testWidgets('#4531 — a party map is picked from members, sites and suppliers on $name', (tester) async {
+      final repo = _empty();
+      await _open(tester, repo, permissions: {WorkspacePermission.manageBilling}, size: size);
+      await tester.ensureVisible(find.byKey(const ValueKey('acct-connect-token-$_card')));
+      await _tap(tester, 'acct-connect-token-$_card');
+      await tester.enterText(find.byKey(const ValueKey('acct-token-value')), 'tok-secret-2370-abcdef');
+      await _tap(tester, 'acct-token-save');
+      await tester.ensureVisible(find.byKey(const ValueKey('acct-maps-$_card')));
+      await _tap(tester, 'acct-maps-$_card');
+      await _tap(tester, 'acct-map-add');
+      await _tap(tester, 'acct-map-kind');
+      await tester.tap(find.text('Customer').last);
+      await _frames(tester);
+      await _tap(tester, 'acct-map-record-party');
+      for (final heading in ['Members', 'Sites', 'Suppliers']) {
+        expect(find.text(heading), findsOneWidget);
+      }
+      expect(find.text('Eve Exporter'), findsOneWidget);
+      expect(find.text('Atelier du Marché'), findsOneWidget);
+      expect(find.text('Papeterie Lemaire'), findsOneWidget);
+      await tester.tap(find.text('Papeterie Lemaire').last);
+      await _frames(tester);
+      await tester.enterText(find.byKey(const ValueKey('acct-map-code')), 'C-77');
+      await _tap(tester, 'acct-map-save');
+      expect(repo.connections.single.maps.single.key, 'supplier:p-1');
+      expect(tester.takeException(), isNull, reason: 'nothing overflows at ${size.width.toInt()}');
+    });
+  }
 }
 
 /// A generic journal file of 2026, as the export logs it.
