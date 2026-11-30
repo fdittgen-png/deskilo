@@ -120,7 +120,13 @@ void main() {
 
   test('every declared anchor is in HelpAnchor.all — the lint sees them all',
       () {
-    final source = File('lib/core/help/help_anchors.dart').readAsStringSync();
+    // #4558 — the anchors live in help_anchors.dart and the files beside it
+    // that it re-exports (help_anchors_<topic>.dart).
+    final source = [
+      for (final f in Directory('lib/core/help').listSync())
+        if (f is File && RegExp(r'help_anchors(_\w+)?\.dart$').hasMatch(f.path))
+          f.readAsStringSync(),
+    ].join('\n');
     // #1019 — `\s*` after the `=`: a long anchor wraps onto the next
     // line, and a wrapped declaration is still a declaration. Matching
     // only the one-line form silently under-counted, so a constant
