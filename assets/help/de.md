@@ -3059,6 +3059,21 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Rechnungen ohne Monat bezahlen](help:user.money.finances.standalone)
 
+### Waren auf einer Rechnung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder auf einem angenommenen Angebot, das Sie in Rechnung stellen) verkauft einen Artikel, den Sie auf Lager führen. Der Bestand folgt der Rechnung.
+
+**Gut zu wissen**
+
+- Das Ausstellen nimmt die Waren heraus. Wenn Sie **Rechnung ausstellen** wählen, gehen die Waren von dem Ort ab, der unter **Lagereinstellungen** → **Lagerregeln** → **Ort, von dem auf Rechnung verkaufte Waren abgehen** steht, im selben Schritt, in dem die Rechnung ihre Nummer erhält. Ein Artikel mit Losen geht aus dem Los ab, das die Zeile nennt, sonst zuerst aus dem mit dem frühesten Ablaufdatum; ein Artikel, der Stück für Stück geführt wird, geht mit den Stücken ab, die die Zeile nennt.
+- Ein Fehlbestand wird vor dem Ausstellen gemeldet. **Rechnung prüfen** nennt die Zeile, deren Waren nicht vorrätig sind. Das Ausstellen wird abgelehnt, und nichts wird nummeriert, es sei denn, das Unternehmen erlaubt **Bestand darf unter null fallen**. Auch dann fällt ein Artikel mit Losen oder Stück für Stück nie unter null.
+- Die Rechnung als fehlerhaft markieren bringt die Waren zurück. **Als fehlerhaft markieren** bringt sie an den Ort zurück, von dem sie abgingen, mit ihrem Los und ihren Stücken, erfasst als Kundenrückgabe dieser Rechnung. Waren, die der Kunde schon über den Bestand zurückgegeben hat, kommen nicht ein zweites Mal zurück.
+- Eine Monatsrechnung trägt keine Lagerartikel, und ihr Bestand bleibt unberührt.
+
+**Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Zeile aus Ihren Leistungen wählen](help:user.money.lines.service)
+
 ### Angebote
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3555,7 +3570,7 @@ Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben, damit Sie
 - Ein Code, der nicht verwendet werden kann (falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen), bekommt immer dieselbe Antwort: Fragen Sie den Betrieb nach einem neuen.
 - Annehmen macht Sie nicht zum Mitglied des Betriebs. Der Betrieb kann den Zugang beenden, und Sie auch; beim Beenden wird nichts gelöscht.
 - Wenn Sie bezahlt haben, wählen Sie auf der Karte **Als bezahlt melden** und bestätigen Sie: Ihre offenen Rechnungen werden für diesen Schuldner als bezahlt gemeldet, und der Betrieb bestätigt die Zahlung. Lehnt der Betrieb ab, wird der Grund angezeigt und nichts gespeichert; geht die Antwort verloren, melden Sie erneut.
-- Diese Rechnungen von hier aus online zu bezahlen, wird noch nicht angeboten.
+- Um online zu bezahlen, wählen Sie auf der Karte **Bezahlen** und bestätigen Sie: Die Zahlung öffnet sich für diesen Schuldner über den Betrag, den seine offenen Rechnungen noch schulden, beim Zahlungsanbieter des Betriebs. Nimmt der Betrieb keine Online-Zahlungen an, wird Ihnen das gesagt; eine unterbrochene Zahlung kann von denselben Rechnungen aus fortgesetzt werden.
 
 **Siehe auch:** [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 

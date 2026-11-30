@@ -27,6 +27,8 @@ class DemoStockRegistry implements StockRegistry {
     'demo-item-mugs': ('4006381333931', 890, null),
     'demo-item-syrup': ('5000112548167', 780, '410'),
     'demo-item-bottle': ('2000000000251', 25, '10'),
+    // #4442 -- the installation cable, priced and costed per metre
+    'demo-item-cable': ('2000000000268', 135, '62'),
   };
 
   /// Item id -> the place it belongs at: the eye-level shelf of the sales floor, the back room,

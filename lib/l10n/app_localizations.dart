@@ -8240,7 +8240,7 @@ abstract class AppLocalizations {
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
-  /// **'Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.'**
+  /// **'Pay these invoices online, or declare a payment you already made: the business confirms it.'**
   String get billingAccessPaymentSoon;
 
   /// the billing access of a customer to their own invoices (#4164)

@@ -6,7 +6,7 @@
 // one currency stay two cards, each with its own open amount per currency.
 // None of it is counted with what the account owes as a member. #4165 (1042):
 // a card declares its open invoices paid for its subject, through the access;
-// paying online from here follows (#4557).
+// #4557: or pays them online, through the same flow as a member's own.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,6 +26,8 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/finance_overview_provider.dart';
 import '../../providers/finance_selection_provider.dart';
 import '../claim_refusal_text.dart';
+import '../finance_host_unavailable.dart';
+import '../screens/money_online_payment.dart';
 import 'billing_access_accept_dialog.dart';
 import 'finance_document_views.dart'
     show financeDueText, financePaymentStateText;
@@ -133,6 +135,41 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
     return s;
   }
 
+  /// #4557 — pays [selection] online for this card's subject, after its one
+  /// confirmation, through the same payment flow as a member's own invoices;
+  /// the business's payment service checks the access. The rows are read
+  /// again whatever happened.
+  Future<void> _pay(FinanceSelection selection) async {
+    if (_busy) return;
+    final commands = ref.read(financeSelectionCommandsProvider);
+    final confirmed = await confirmFinanceSelection(context, selection, declare: false);
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final captured = await commands.capture(selection);
+      if (captured == null) {
+        if (mounted) {
+          showFinanceHostUnavailable(context, group.workspaceName, retry: () => _pay(selection));
+        }
+        return;
+      }
+      try {
+        if (!mounted) return;
+        await MoneyOnlinePayment(this, ref).pay(
+          selection.cents, '',
+          invoiceIds: [for (final i in selection.standaloneInvoices) i.id],
+          captured: captured,
+          standalone: true,
+        );
+      } finally {
+        captured.release();
+      }
+      await refreshMyFinances(ref);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   /// Declares [selection] paid for this card's subject, after its one
   /// confirmation; a refusal is said in its own words.
   Future<void> _declare(FinanceSelection selection) async {
@@ -234,11 +271,25 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
             if (!declarable.isEmpty)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  key: ValueKey('billed-declare-${group.networkId}-${group.subjectId}'),
-                  icon: const Icon(Icons.task_alt_outlined),
-                  label: Text(l10n.billingAccessDeclare),
-                  onPressed: _busy ? null : () => _declare(declarable),
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  alignment: WrapAlignment.end,
+                  children: [
+                    TextButton.icon(
+                      key: ValueKey('billed-declare-${group.networkId}-${group.subjectId}'),
+                      icon: const Icon(Icons.task_alt_outlined),
+                      label: Text(l10n.billingAccessDeclare),
+                      onPressed: _busy ? null : () => _declare(declarable),
+                    ),
+                    FilledButton(
+                      key: ValueKey('billed-pay-${group.networkId}-${group.subjectId}'),
+                      onPressed: _busy ? null : () => _pay(declarable),
+                      child: Text(l10n.financesPayAmount(
+                        money.moneyNamed(declarable.currency ?? '').formatMinor(declarable.cents),
+                      )),
+                    ),
+                  ],
                 ),
               ),
           ],

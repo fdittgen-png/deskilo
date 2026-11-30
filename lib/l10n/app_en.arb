@@ -6903,7 +6903,7 @@
   "@billingAccessNotAllowed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
-  "billingAccessPaymentSoon": "Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.",
+  "billingAccessPaymentSoon": "Pay these invoices online, or declare a payment you already made: the business confirms it.",
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },

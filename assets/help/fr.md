@@ -3059,6 +3059,21 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
 
+### Des biens sur une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur un devis accepté que vous facturez) vend un article que vous gardez en stock. Le stock suit la facture.
+
+**Bon à savoir**
+
+- L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
+- Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
+- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
+
+**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Choisir une ligne parmi vos services](help:user.money.lines.service)
+
 ### Devis
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3555,7 +3570,7 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
 - Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
-- Payer ces factures en ligne d'ici n'est pas encore proposé.
+- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 

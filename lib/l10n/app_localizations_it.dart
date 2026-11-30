@@ -5282,7 +5282,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Pagare queste fatture online da qui arriverà con un aggiornamento successivo. Se ha già pagato, lo dichiari: l\'attività lo conferma.';
+      'Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l\'attività lo conferma.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {

@@ -30,6 +30,7 @@ import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { failureOutcome, idempotencyKey, ProviderRefusal, reuseVerdict } from "./outcome.ts";
 import { parsePaymentOrderRequest } from "./request.ts";
 import { continuationOf } from "./continuation.ts";
+import { holdsBillingAccess } from "./billing_access.ts";
 import { runtimeDeps } from "./types.ts";
 import type { Provider } from "./types.ts";
 import { describeError, logLine } from "../_shared/log.ts";
@@ -152,12 +153,26 @@ export async function handleWith(
     .select("id, user_id, workspace_id, status")
     .eq("id", rawMemberId)
     .maybeSingle();
-  if (
-    !member || member.user_id !== userData.user.id ||
-    member.workspace_id !== workspaceId || member.status !== "active"
-  ) {
+  if (!member) {
     logLine("error", FN, "payment_member_mismatch", { workspaceId });
     return refuse("not_your_bill", 403);
+  }
+  const isMember = member.user_id === userData.user.id &&
+    member.workspace_id === workspaceId && member.status === "active";
+  // #4557 — a billing customer's standalone invoices are paid by an account holding a live billing access of that
+  // customer (a new standalone order, or one the database let this account continue). The database checks the same
+  // access again when the intent opens or resumes as the caller.
+  const billedPath = !isMember && member.workspace_id === workspaceId &&
+    (body.standalone === true || !!continued);
+  if (!isMember) {
+    if (billedPath && await holdsBillingAccess(admin, workspaceId, member.id, userData.user.id)) {
+      // the order proceeds for the customer
+    } else {
+      logLine("error", FN, "payment_member_mismatch", { workspaceId });
+      return billedPath
+        ? Response.json({ error: "claim_refused", code: "DKC02" }, { status: 403, headers: CORS })
+        : refuse("not_your_bill", 403);
+    }
   }
 
   // #917 — a DEVELOPMENT workspace never opens a payment order: the

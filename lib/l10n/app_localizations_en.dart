@@ -5251,7 +5251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingAccessPaymentSoon =>
-      'Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.';
+      'Pay these invoices online, or declare a payment you already made: the business confirms it.';
 
   @override
   String billingAccessPreviewLine(String business, String name) {

@@ -3201,6 +3201,22 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 **Véase también:** [Clientes facturados](#clientes-facturados) · [Pagar facturas sin mes](#pagar-facturas-sin-mes)
 
+<!-- anchor: user.money.invoices.goods -->
+### Bienes en una factura
+
+**Público:** Administrador/a · Propietario
+
+Una línea marcada **Vendido de las existencias** en una factura sin mes (o en un presupuesto aceptado que usted factura) vende un artículo que guarda en existencias. Las existencias siguen a la factura.
+
+**Conviene saber**
+
+- Emitir saca los bienes. Cuando elige **Emitir la factura**, los bienes salen del lugar indicado en **Ajustes de existencias** → **Reglas de existencias** → **Lugar del que salen los bienes vendidos en factura**, en el mismo paso en que la factura recibe su número. Un artículo llevado por lotes sale del lote que la línea indica, si no, primero del de caducidad más próxima; un artículo llevado pieza a pieza sale con las piezas que la línea indica.
+- Una falta se avisa antes de emitir. **Revisar la factura** nombra la línea cuyos bienes no están disponibles. Su emisión se rechaza, y no se numera nada, salvo que el negocio permita **Las existencias pueden bajar de cero**. Aun así, un artículo llevado por lotes o pieza a pieza nunca baja de cero.
+- Marcar la factura como errónea devuelve los bienes. **Marcar como errónea** los lleva de vuelta al lugar del que salieron, con su lote y sus piezas, registrados como una devolución del cliente de esa factura. Los bienes que el cliente ya devolvió por las existencias no vuelven una segunda vez.
+- Una factura mensual no lleva artículos de existencias, y sus existencias no se tocan.
+
+**Véase también:** [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Elegir una línea entre sus servicios](#elegir-una-línea-entre-sus-servicios)
+
 <!-- anchor: user.money.quotes -->
 ### Presupuestos
 
@@ -3727,7 +3743,7 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
 - Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
-- Pagar estas facturas en línea desde aquí aún no se ofrece.
+- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](#sus-finanzas-en-todos-sus-espacios)
 

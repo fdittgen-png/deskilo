@@ -3058,7 +3058,7 @@
   "billingAccessNone": "Aucune invitation pour l'instant.",
   "billingAccessNotACustomer": "Seul un client facturé peut être invité. Rien n'a été modifié.",
   "billingAccessNotAllowed": "Vous ne pouvez pas inviter de clients à un compte ici. Rien n'a été modifié.",
-  "billingAccessPaymentSoon": "Payer ces factures en ligne d'ici viendra avec une prochaine mise à jour. Si vous avez déjà payé, déclarez-le : l'entreprise le confirme.",
+  "billingAccessPaymentSoon": "Payez ces factures en ligne, ou déclarez un paiement déjà effectué : l'entreprise le confirme.",
   "billingAccessPreviewLine": "{business} vous invite à lire les factures établies à l'ordre de {name}.",
   "billingAccessPreviewUnnamed": "{business} vous invite à lire les factures qu'elle a établies à votre nom.",
   "billingAccessReasonTooLong": "Le motif est trop long. Raccourcissez-le ; rien n'a été modifié.",
