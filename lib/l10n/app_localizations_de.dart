@@ -12968,6 +12968,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Platziert den Empfänger dort, wo ihn ein Fensterumschlag zeigt, damit eine gedruckte Rechnung gefaltet und versandt werden kann. Die Seite folgt dem Land und ist überschreibbar.';
 
   @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Gutschriften zu Rechnungen';
+
+  @override
   String get featureInvoiceEmailDesc =>
       'Eine ausgestellte Rechnung kann vom Server per E-Mail mit dem eigenen Absender des Unternehmens an die Kontaktadresse des Kunden gesendet werden, in der Dokumentsprache des Kunden. Jede Rechnung wird einmal versandt; ein erneuter Versand ist eine bewusste Handlung mit eigenem Nachweis. Aus: Rechnungen werden wie bisher geteilt oder heruntergeladen.';
 

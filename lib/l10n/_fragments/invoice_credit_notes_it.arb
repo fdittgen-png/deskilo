@@ -1,0 +1,10 @@
+{
+  "featureInvoiceCreditNotesTitle": "Note di credito sulle fatture",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
+  "featureInvoiceCreditNotesDesc": "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  }
+}

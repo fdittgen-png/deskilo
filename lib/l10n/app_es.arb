@@ -7848,6 +7848,14 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
+  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "featureInvoiceCreditNotesTitle": "Facturas rectificativas",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
   "featureInvoiceEmailDesc": "Una factura emitida puede enviarse por correo desde el servidor, con el remitente de la empresa, a la dirección de contacto del cliente, en el idioma de sus documentos. Cada factura se envía una vez; volver a enviarla es un acto deliberado, con su propio registro. Desactivado: las facturas se comparten o descargan como antes.",
   "featureInvoiceEmailTitle": "Facturas por correo",
   "featureInvoiceJourneyDesc": "Cada factura muestra dónde está — Emitida, Pago, Confirmación, Cerrada — y a quién le toca: el miembro paga, un admin confirma el pago declarado, el emisor lo concilia, los validadores deciden. El hub de emisores añade una banda de etapas con contadores y una explicación «Cómo funciona».",

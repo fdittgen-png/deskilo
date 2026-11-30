@@ -469,4 +469,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     requires: WorkspaceFeature.vatDeclarations,
     defaultOn: false,
   ),
+  // #4558 — an issued invoice without a month is corrected by a credit note that cites it and the lines it credits, and
+  // brings the credited goods back to stock. Off until an owner asks for it; the invoice can be marked erroneous as before.
+  WorkspaceFeature.invoiceCreditNotes: FeatureManifestEntry(
+    feature: WorkspaceFeature.invoiceCreditNotes,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.standaloneInvoicing,
+    defaultOn: false,
+  ),
 };

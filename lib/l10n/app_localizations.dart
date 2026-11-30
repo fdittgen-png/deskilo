@@ -20860,6 +20860,18 @@ abstract class AppLocalizations {
   /// **'Place the recipient where a window envelope shows it, so a printed invoice can be folded and posted. The side follows the country and can be overridden.'**
   String get featureInvoiceAddressWindowDesc;
 
+  /// #4558 feature switch: featureInvoiceCreditNotesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.'**
+  String get featureInvoiceCreditNotesDesc;
+
+  /// #4558 feature switch: featureInvoiceCreditNotesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes for invoices'**
+  String get featureInvoiceCreditNotesTitle;
+
   /// #3673 feature switch: featureInvoiceEmailDesc
   ///
   /// In en, this message translates to:

@@ -10444,6 +10444,8 @@ const Set<String> uiLabelKeys = {
   'featureIntakeUnconfirmedNote',
   'featureInvoiceAddressWindow',
   'featureInvoiceAddressWindowDesc',
+  'featureInvoiceCreditNotesDesc',
+  'featureInvoiceCreditNotesTitle',
   'featureInvoiceEmailDesc',
   'featureInvoiceEmailTitle',
   'featureInvoiceJourneyDesc',
