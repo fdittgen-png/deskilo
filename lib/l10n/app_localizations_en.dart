@@ -21493,6 +21493,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryYours => 'Your templates';
 
   @override
+  String get lineUnitAddConversion => 'Add a conversion…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Which unit?';
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 

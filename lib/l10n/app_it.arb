@@ -13043,6 +13043,14 @@
   "libraryVisibilityPublic": "Tutti (la biblioteca)",
   "libraryVisibilityShared": "Le persone che invito",
   "libraryYours": "I suoi modelli",
+  "lineUnitAddConversion": "Aggiungi una conversione…",
+  "@lineUnitAddConversion": {
+    "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
+  },
+  "lineUnitAddConversionTitle": "Quale unità?",
+  "@lineUnitAddConversionTitle": {
+    "description": "#4545 the title of the choice of the unit to add a conversion for"
+  },
   "linkedAccountsIntro": "Acceda a questo account con un’identità collegata. I provider disponibili dipendono dal suo server.",
   "linkedAccountsLink": "Collega",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",

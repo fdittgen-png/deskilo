@@ -14,7 +14,8 @@ import 'pickable_units_provider.dart';
 enum LineUnitUse { sell, buy, receive }
 
 /// What a line offers for its item.
-typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inventoryUnit, bool restricted, bool loading});
+/// [addable]: the business's units the item does not convert from yet (a conversion may be added for one of them).
+typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inventoryUnit, bool restricted, bool loading, List<LineUnit> addable});
 
 /// The rule, over what was read: [item] is what the stock answers for the item (null: no item, or one without stock management),
 /// [business] the business's units and [builtIn] the units a free line always offers.
@@ -34,6 +35,10 @@ LineUnitOffer offerLineUnits({
       inventoryUnit: item.inventoryUnit,
       restricted: true,
       loading: false,
+      addable: [
+        for (final u in business)
+          if (!item.units.any((o) => o.code == u.code)) u,
+      ],
     );
   }
   final seen = <String>{};
@@ -46,6 +51,7 @@ LineUnitOffer offerLineUnits({
     inventoryUnit: null,
     restricted: false,
     loading: false,
+    addable: const <LineUnit>[],
   );
 }
 
@@ -58,7 +64,7 @@ final lineUnitOfferProvider = Provider.autoDispose.family<LineUnitOffer, _OfferK
   if (id == null) return offerLineUnits(business: business, builtIn: key.builtIn, use: key.use);
   final read = ref.watch(itemOrderUnitsProvider((workspaceId: key.workspaceId, itemId: id, supplierId: key.supplierId)));
   if (read.isLoading && !read.hasValue) {
-    return (units: const <LineUnit>[], startUnit: null, inventoryUnit: null, restricted: true, loading: true);
+    return (units: const <LineUnit>[], startUnit: null, inventoryUnit: null, restricted: true, loading: true, addable: const <LineUnit>[]);
   }
   return offerLineUnits(business: business, builtIn: key.builtIn, item: read.value, use: key.use);
 });

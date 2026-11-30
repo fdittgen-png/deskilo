@@ -6,12 +6,10 @@
 // or members feature.
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:go_router/go_router.dart';
 
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, featureSheetsProvider, memberProfileOpenerProvider;
-import '../core/navigation/routes.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -36,9 +34,9 @@ import '../features/stock/providers/workspace_units_providers.dart' as stock_uni
 import '../features/workspace/domain/setting_place.dart';
 import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
+import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
-import 'route_access.dart' show mayOpen;
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
@@ -107,8 +105,10 @@ final List<Override> featureSheetsFromApp = [
     },
   ),
   // #4516 — a unit the item cannot convert to yet is made one of its authored conversions, on the line (money never imports the stock).
-  itemConversionSaverProvider.overrideWith(
-    (ref) => ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {
+  itemConversionSaverProvider.overrideWith((ref) {
+    // only for whoever may edit the stock of an item: without the right the line has no way to add one
+    if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock)) return null;
+    return ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {
       final commands = ref.read(stockConfigCommandsProvider);
       final config = await commands.item(workspaceId, itemId);
       if (config == null || !config.stockable || config.units.any((u) => u.unit == unit)) return false;
@@ -129,14 +129,6 @@ final List<Override> featureSheetsFromApp = [
         newRequestId(),
       );
       return true;
-    },
-  ),
-  // #4516 — "New unit…" on a line opens the Master data units editor and comes back to the draft, for whoever may edit the units.
-  newUnitOpenerProvider.overrideWith((ref) {
-    if (!mayOpen(Routes.settingsUnits, ref.watch(myPermissionsProvider))) return null;
-    return (context, workspaceId) async {
-      await context.push<void>(Routes.settingsUnits);
-      ref.invalidate(stock_units.workspaceUnitListProvider(workspaceId));
     };
   }),
   // #4479 — the price of one unit of an item sold on a quote or an invoice: its own, else the item's price times its factor.
