@@ -1553,10 +1553,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     },
   ),
   // #4442 — units of measure: a business that sells cable by the metre and buys it by the km keeps a unit of its own (a drum of 50 m),
-  // converts exactly through the metre, and a built-in unit keeps its factor.
+  // converts exactly through the metre, and a built-in unit keeps its factor; the installation cable received as 2 km is 2000 m in
+  // stock, and the 25 m sold leave 1975 m.
   WorkspaceFeature.unitsOfMeasure: _action(
     _owner,
-    'Ada adds a cable drum of 50 m, reads 2.5 km as 2500 m and 2 drums as 0.1 km, and the km keeps its factor when she tries another',
+    'Ada adds a cable drum of 50 m, reads 2.5 km as 2500 m and 2 drums as 0.1 km, and the km keeps its factor when she tries another; '
+    'the 2 km of installation cable received are 2000 m, and 1975 m are left after 25 m sold',
     (w) async {
       final units = DemoWorkspaceUnits();
       final drum = await units.save(
@@ -1575,7 +1577,11 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       } on StockConfigRefused catch (e) {
         refused = e.reason == StockRefusal.registryUnit;
       }
-      return metres && kilometres && refused && all.length == 18; // the 13 built-ins, the 4 packaging units of the Demo, the drum
+      final ledger = DemoStockLedger(demoFirstSpaceId, DemoStockConfigCommands(demoFirstSpaceId));
+      final received = ledger.movements.firstWhere((m) => m.itemId == 'demo-item-cable' && m.reason == 'receipt');
+      final cable = received.enteredQuantity.text == '2' && received.enteredUnit == 'km' && received.quantity.text == '2000' &&
+          ledger.balance('demo-item-cable', 'demo-place-main').text == '1975';
+      return metres && kilometres && refused && cable && all.length == 18; // the 13 built-ins, the 4 packaging units of the Demo, the drum
     },
   ),
   // #4512 — expense categories: the business keeps its own list; one added is offered, one retired is not, a name is kept once.
