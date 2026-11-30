@@ -147,7 +147,6 @@ class _InvoicePayments extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final fmt = appFormatOf(context);
-    String money(int minor) => fmt.money(minor, currency: document.currency);
     final due = document.stillDueMinor;
     return Padding(
       key: ValueKey('stock-chain-payments-$movementId'),
@@ -158,12 +157,12 @@ class _InvoicePayments extends StatelessWidget {
           for (final (i, p) in document.payments.indexed)
             Text(
               p.reversed
-                  ? l10n.stockChainPaymentReversed(money(p.amountMinor), fmt.date(p.paidOn))
-                  : l10n.stockChainPaid(money(p.amountMinor), fmt.date(p.paidOn)),
+                  ? l10n.stockChainPaymentReversed(fmt.money(p.amountMinor, currency: document.currency), fmt.date(p.paidOn))
+                  : l10n.stockChainPaid(fmt.money(p.amountMinor, currency: document.currency), fmt.date(p.paidOn)),
               key: ValueKey('stock-chain-payment-$movementId-$i'),
             ),
           if (document.paymentsTruncated) Text(l10n.stockChainPaymentsMore, key: ValueKey('stock-chain-payments-more-$movementId')),
-          if (due != null && due > 0) Text(l10n.stockChainStillDue(money(due)), key: ValueKey('stock-chain-due-$movementId')),
+          if (due != null && due > 0) Text(l10n.stockChainStillDue(fmt.money(due, currency: document.currency)), key: ValueKey('stock-chain-due-$movementId')),
         ],
       ),
     );

@@ -9,8 +9,7 @@
 -- `reversed` when the provider took it back), the first 20 by date with `payments_truncated` beyond, and what it still
 -- owes (`still_due_cents`, in its `currency`). Nothing is inferred from names, dates or amounts: a payment is listed
 -- only when it is matched to that invoice. As before, a reader without viewFinances is told an invoice exists and
--- nothing else; the payments ride on the same check. The step stays internal (revoked from every role in 0923;
--- CREATE OR REPLACE keeps that).
+-- nothing else; the payments ride on the same check. The step stays internal: revoked from every role, as 0923 did.
 
 -- restates 0923 (stock_trace_step)
 CREATE OR REPLACE FUNCTION public.stock_trace_step(p_workspace_id uuid, m stock_movements)
@@ -69,5 +68,7 @@ AS $function$
       case when m.event_id is not null then jsonb_build_object('kind', 'event', 'id', m.event_id) end)
   ));
 $function$;
+
+revoke execute on function public.stock_trace_step(uuid, public.stock_movements) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1045);

@@ -49181,7 +49181,7 @@
   },
   "stockChainPaid": "Paid {amount} on {date}",
   "@stockChainPaid": {
-    "description": "#4173 G6 trace chain: an invoice's payments",
+    "description": "#4173 G6 trace chain: a payment of a sold line's invoice; amount arrives formatted in the invoice's currency, date arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -49193,7 +49193,7 @@
   },
   "stockChainPaymentReversed": "{amount} paid on {date}, taken back by the provider",
   "@stockChainPaymentReversed": {
-    "description": "#4173 G6 trace chain: an invoice's payments",
+    "description": "#4173 G6 trace chain: a payment the provider took back; amount arrives formatted in the invoice's currency, date arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -49205,7 +49205,7 @@
   },
   "stockChainStillDue": "Still owed: {amount}",
   "@stockChainStillDue": {
-    "description": "#4173 G6 trace chain: an invoice's payments",
+    "description": "#4173 G6 trace chain: what the invoice still owes; amount arrives formatted in the invoice's currency",
     "placeholders": {
       "amount": {
         "type": "String"
