@@ -129,8 +129,9 @@ select ok(pg_temp.seen(pg_temp.u(6321)) > 0, 'the owner reads them');
 -- the business's export: the profiles go with it only for whoever reads them (workspaceSettings), not for exportData alone
 update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["exportData"]}' where id = pg_temp.u(6320);
 select pg_temp.as_user(pg_temp.u(6322));
-select ok(not exists (select 1 from jsonb_array_elements(public.export_workspace_records(pg_temp.u(6320))) t where t ->> 'table' = 'vat_filing_profiles'),
-  'a member who may export the business but not read its settings gets no filing profile');
+select ok(not exists (select 1 from jsonb_array_elements(public.export_workspace_records(pg_temp.u(6320))) t
+                     where t ->> 'table' in ('vat_filing_profiles', 'retention_policies', 'privacy_data_stores')),
+  'a member who may export the business but not read its settings gets no filing profile, retention policy or data store');
 select pg_temp.as_user(pg_temp.u(6321));
 select ok(exists (select 1 from jsonb_array_elements(public.export_workspace_records(pg_temp.u(6320))) t where t ->> 'table' = 'vat_filing_profiles'),
   'the owner''s export carries them');
