@@ -3,7 +3,7 @@
 // #4479 -- the unit picker of an order line of a stocked item offers only the units it converts from (the stock wires the answer); a
 // row with no item, or an item that is not restricted, keeps the business's units.
 import 'package:deskilo/features/money/domain/line_unit.dart';
-import 'package:deskilo/features/money/presentation/widgets/master_data_pickers.dart';
+import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +16,7 @@ Future<void> _open(WidgetTester tester, {String? itemId, List<LineUnit>? only}) 
   await pumpApp(
     tester,
     Scaffold(
-      body: UnitPickerField(key: const ValueKey('picker'), workspaceId: 'ws-1', itemId: itemId, value: 'piece', label: 'Unit', onChanged: (_) {}),
+      body: LineUnitPicker(key: const ValueKey('picker'), workspaceId: 'ws-1', itemId: itemId, value: 'piece', label: 'Unit', onChanged: (_) {}),
     ),
     overrides: [
       pickableUnitsProvider.overrideWith((ref, ws) => _all),

@@ -264,6 +264,7 @@ class FakeAccountingConnectionRepository
           remoteId: draft.remoteId,
           remoteCode: draft.remoteCode,
           remoteName: draft.remoteName,
+          localId: draft.localId,
         ),
       ]..sort((a, b) => '${a.kind.index}${a.key}'.compareTo('${b.kind.index}${b.key}')),
     );

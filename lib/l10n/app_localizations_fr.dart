@@ -705,7 +705,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctMapDelete => 'Supprimer la correspondance';
 
   @override
-  String get acctMapKeyInvalid => 'Ce n\'est pas une clé de ce type.';
+  String get acctMapGroupMembers => 'Membres';
 
   @override
   String get acctMapKind => 'Ce qui est mis en correspondance';
@@ -728,10 +728,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Membre';
+  String get acctMapParty => 'Membre, site ou fournisseur';
 
   @override
-  String get acctMapQualifier => 'Groupe de taux (facultatif)';
+  String get acctMapPickMissing => 'Choisissez l\'élément que cela représente.';
 
   @override
   String get acctMapRemoteCode => 'Code dans le système';
@@ -750,11 +750,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctMapRole => 'Rôle dans la comptabilité';
 
   @override
-  String get acctMapTaxKey => 'Composante de taxe';
+  String get acctMapStateGone => 'Disparu — à relier de nouveau';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'régime|autorité|traitement|taux|version, comme le rapport de TVA les regroupe : VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Retiré — à relier de nouveau';
+
+  @override
+  String get acctMapStateUnlinked =>
+      'Non relié à un élément — choisissez-en un';
 
   @override
   String acctMapsButton(int count) {
@@ -21831,6 +21834,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryYours => 'Vos modèles';
 
   @override
+  String get lineUnitAddConversion => 'Ajouter une conversion…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Quelle unité ?';
+
+  @override
   String get linkedAccountsIntro =>
       'Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.';
 
@@ -31734,6 +31743,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportDocStockExpiry => 'Rapport de péremption';
 
   @override
+  String get reportDocTillDayReport => 'Rapport de journée de caisse';
+
+  @override
+  String get reportDocTillReceipt => 'Ticket de caisse';
+
+  @override
   String get reportDocTrialBalance => 'Balance générale et auxiliaire';
 
   @override
@@ -31958,6 +31973,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'La référence du bon de commande de l\'acheteur';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'La monnaie rendue ; vide quand il n\'y en a pas';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Les mots avant la monnaie rendue';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'La mention d\'une réimpression avec son numéro ; vide sur l\'original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Les mots au bas d\'un ticket de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'La taxe comprise dans le total d\'un document de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Les mots avant la taxe sur un document de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Comment il a été payé : chaque moyen avec son montant';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'Le titre du ticket ou du rapport de journée, avec son numéro';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Les mots avant le total sur un document de caisse';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>
@@ -33855,6 +33906,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0. La page publique affiche $_temp1, dans l’ordre de cette liste.';
   }
+
+  @override
+  String get servicesSaleUnit => 'Unité de vente';
 
   @override
   String get servicesSaveFailed =>
@@ -38405,6 +38459,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Unité de stock';
 
   @override
+  String get stockEditInventoryUnitFixed =>
+      'Figée : le stock a déjà bougé dans cette unité.';
+
+  @override
   String stockEditItemTitle(String item) {
     return 'Réglages du stock de $item';
   }
@@ -38420,7 +38478,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditPurchasable => 'Peut être acheté';
 
   @override
+  String get stockEditPurchaseUnit => 'Unité d\'achat';
+
+  @override
   String get stockEditRemove => 'Retirer';
+
+  @override
+  String get stockEditSaleUnit => 'Unité de vente';
 
   @override
   String get stockEditSave => 'Enregistrer';
@@ -38451,7 +38515,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditTrackingNone => 'Sans suivi';
 
   @override
+  String stockEditUnitGroup(String unit) {
+    return 'Groupe : $unit';
+  }
+
+  @override
   String get stockEditUnitName => 'Unité de conditionnement';
+
+  @override
+  String get stockEditUnitNone => 'Aucune : l\'unité du stock';
 
   @override
   String get stockEditUnitPrice => 'Prix d\'un';
@@ -38466,6 +38538,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockEditUnitsTitle => 'Unités de conditionnement';
+
+  @override
+  String get stockEditUseGroupUnit => 'Reprendre celle du groupe';
 
   @override
   String get stockEmpty => 'Rien n’est encore en stock.';

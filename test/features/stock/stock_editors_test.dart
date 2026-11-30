@@ -253,6 +253,20 @@ void main() {
         expect(find.byKey(const ValueKey('stock-item-save')), findsOneWidget, reason: 'nothing was saved: the sheet stays');
       });
 
+      testWidgets('the sale unit is picked, saved as the item\'s own, and an unchanged unit sends no block (#4546)', (tester) async {
+        final config = FakeItemConfig();
+        await _open(tester, config, size, held: _manage);
+        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        expect(find.byKey(const ValueKey('stock-item-sale-unit')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-item-purchase-unit')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-item-sale-unit-group')), findsNothing, reason: 'nothing of its own yet: no way back to show');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _settle(tester);
+        expect(config.savedItems, hasLength(1));
+        expect(config.savedUnits, isEmpty, reason: 'no unit was changed: no block is sent');
+      });
+
       testWidgets('a package unit and a code are added to the lists the save sends', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage);

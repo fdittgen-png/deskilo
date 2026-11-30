@@ -335,6 +335,7 @@
   "user.money.accounting-journals": "Vos journaux comptables",
   "user.invoicing.accounting-export": "Exports comptables",
   "user.invoicing.transfers": "Transferts : le lien numérique vers votre système comptable",
+  "user.invoicing.accounting-maps": "Relier vos éléments au système comptable",
   "user.invoicing.records-location": "Où les registres sont conservés",
   "user.invoicing.accounting-state": "Arrêter le nouveau travail comptable",
   "user.invoicing.bi": "Analyse d'activité",

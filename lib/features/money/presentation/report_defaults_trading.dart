@@ -12,6 +12,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_kind.dart';
 import 'report_defaults_stock_expiry.dart';
+import 'report_defaults_till.dart';
 
 @visibleForTesting
 ReportBands purchaseOrderBands(AppLocalizations l10n) {
@@ -65,5 +66,6 @@ ReportBands tradingDocumentBands(String docId, AppLocalizations l10n) =>
     switch (ReportDocument.fromId(docId)) {
       ReportDocument.quote => _quoteBands(l10n),
       ReportDocument.stockExpiry => stockExpiryBands(l10n),
+      ReportDocument.tillReceipt || ReportDocument.tillDayReport => tillReportBands(), // #4481
       _ => purchaseOrderBands(l10n),
     };

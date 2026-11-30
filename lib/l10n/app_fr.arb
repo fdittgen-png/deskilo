@@ -365,22 +365,23 @@
   "acctKindWriteOff": "Passage en perte",
   "acctMapAdd": "Ajouter une correspondance",
   "acctMapDelete": "Supprimer la correspondance",
-  "acctMapKeyInvalid": "Ce n'est pas une clé de ce type.",
+  "acctMapGroupMembers": "Membres",
   "acctMapKind": "Ce qui est mis en correspondance",
   "acctMapKindAccount": "Compte",
   "acctMapKindItem": "Article",
   "acctMapKindParty": "Client",
   "acctMapKindTax": "Code de TVA",
   "acctMapLine": "{key} → {remote}",
-  "acctMapParty": "Membre",
-  "acctMapQualifier": "Groupe de taux (facultatif)",
+  "acctMapParty": "Membre, site ou fournisseur",
+  "acctMapPickMissing": "Choisissez l'élément que cela représente.",
   "acctMapRemoteCode": "Code dans le système",
   "acctMapRemoteId": "Identifiant dans le système (facultatif)",
   "acctMapRemoteMissing": "Indiquez le code ou l'identifiant qu'utilise le système.",
   "acctMapRemoteName": "Nom dans le système (facultatif)",
   "acctMapRole": "Rôle dans la comptabilité",
-  "acctMapTaxKey": "Composante de taxe",
-  "acctMapTaxKeyHelper": "régime|autorité|traitement|taux|version, comme le rapport de TVA les regroupe : VAT|FR|taxed|20|2014",
+  "acctMapStateGone": "Disparu — à relier de nouveau",
+  "acctMapStateRetired": "Retiré — à relier de nouveau",
+  "acctMapStateUnlinked": "Non relié à un élément — choisissez-en un",
   "acctMapsButton": "{count, plural, =0{Correspondances} one{Une correspondance} other{{count} correspondances}}",
   "acctMapsEmpty": "Rien n'est encore mis en correspondance.",
   "acctMapsIntro": "Comment chaque compte, code de TVA, client et article de cette comptabilité s'appelle dans le système. Un envoi qui en demande un absent d'ici s'arrête et le nomme ; rien n'est remplacé par une valeur par défaut.",
@@ -13147,6 +13148,14 @@
   "libraryVisibilityPublic": "Tout le monde (la bibliothèque)",
   "libraryVisibilityShared": "Les personnes que j'invite",
   "libraryYours": "Vos modèles",
+  "lineUnitAddConversion": "Ajouter une conversion…",
+  "@lineUnitAddConversion": {
+    "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
+  },
+  "lineUnitAddConversionTitle": "Quelle unité ?",
+  "@lineUnitAddConversionTitle": {
+    "description": "#4545 the title of the choice of the unit to add a conversion for"
+  },
   "linkedAccountsIntro": "Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.",
   "linkedAccountsLink": "Lier",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",
@@ -18250,6 +18259,14 @@
   "@reportDocStockExpiry": {
     "description": "#4431 the expiry report"
   },
+  "reportDocTillDayReport": "Rapport de journée de caisse",
+  "@reportDocTillDayReport": {
+    "description": "#4481 the till day report as a report kind"
+  },
+  "reportDocTillReceipt": "Ticket de caisse",
+  "@reportDocTillReceipt": {
+    "description": "#4481 the till receipt as a report kind"
+  },
   "reportDocTrialBalance": "Balance générale et auxiliaire",
   "reportDocUsage": "Rapport de consommation",
   "@reportDocUsage": {
@@ -18479,6 +18496,42 @@
   "reportFieldMeaningPurchaseOrder": "La référence du bon de commande de l'acheteur",
   "@reportFieldMeaningPurchaseOrder": {
     "description": "#966 report guide: meaning of purchase_order"
+  },
+  "reportFieldMeaningReceiptChange": "La monnaie rendue ; vide quand il n'y en a pas",
+  "@reportFieldMeaningReceiptChange": {
+    "description": "#4481 report guide: meaning of receipt_change"
+  },
+  "reportFieldMeaningReceiptChangeLabel": "Les mots avant la monnaie rendue",
+  "@reportFieldMeaningReceiptChangeLabel": {
+    "description": "#4481 report guide: meaning of receipt_change_label"
+  },
+  "reportFieldMeaningReceiptCopy": "La mention d'une réimpression avec son numéro ; vide sur l'original",
+  "@reportFieldMeaningReceiptCopy": {
+    "description": "#4481 report guide: meaning of receipt_copy"
+  },
+  "reportFieldMeaningReceiptFooter": "Les mots au bas d'un ticket de caisse",
+  "@reportFieldMeaningReceiptFooter": {
+    "description": "#4481 report guide: meaning of receipt_footer"
+  },
+  "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
+  "@reportFieldMeaningReceiptTax": {
+    "description": "#4481 report guide: meaning of receipt_tax"
+  },
+  "reportFieldMeaningReceiptTaxLabel": "Les mots avant la taxe sur un document de caisse",
+  "@reportFieldMeaningReceiptTaxLabel": {
+    "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTenders": "Comment il a été payé : chaque moyen avec son montant",
+  "@reportFieldMeaningReceiptTenders": {
+    "description": "#4481 report guide: meaning of receipt_tenders"
+  },
+  "reportFieldMeaningReceiptTitle": "Le titre du ticket ou du rapport de journée, avec son numéro",
+  "@reportFieldMeaningReceiptTitle": {
+    "description": "#4481 report guide: meaning of receipt_title"
+  },
+  "reportFieldMeaningReceiptTotalLabel": "Les mots avant le total sur un document de caisse",
+  "@reportFieldMeaningReceiptTotalLabel": {
+    "description": "#4481 report guide: meaning of receipt_total_label"
   },
   "reportFieldMeaningRecoveryIndemnity": "La mention de l'indemnité de recouvrement",
   "@reportFieldMeaningRecoveryIndemnity": {
@@ -20019,6 +20072,10 @@
   "servicesPublic": "Afficher sur notre page publique",
   "servicesPublicPageHidden": "{count, plural, one{{count} service public n’y est pas affiché.} other{{count} services publics n’y sont pas affichés.}}",
   "servicesPublicPageNotice": "{count, plural, one{{count} service est public} other{{count} services sont publics}}. La page publique affiche {limit, plural, one{le premier ({limit})} other{les {limit} premiers}}, dans l’ordre de cette liste.",
+  "servicesSaleUnit": "Unité de vente",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
+  },
   "servicesSaveFailed": "La prestation n'a pas pu être enregistrée. Réessayez.",
   "servicesTitle": "Services",
   "settingCouldNotSave": "Le réglage n'a pas pu être enregistré",
@@ -22380,6 +22437,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Figée : le stock a déjà bougé dans cette unité.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
+  },
   "stockEditItemTitle": "Réglages du stock de {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -22401,9 +22462,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Unité d'achat",
+  "@stockEditPurchaseUnit": {
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
+  },
   "stockEditRemove": "Retirer",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Unité de vente",
+  "@stockEditSaleUnit": {
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditSave": "Enregistrer",
   "@stockEditSave": {
@@ -22441,9 +22510,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Groupe : {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Unité de conditionnement",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "Aucune : l'unité du stock",
+  "@stockEditUnitNone": {
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prix d'un",
   "@stockEditUnitPrice": {
@@ -22460,6 +22542,10 @@
   "stockEditUnitsTitle": "Unités de conditionnement",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Reprendre celle du groupe",
+  "@stockEditUseGroupUnit": {
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Rien n’est encore en stock.",
   "stockEmptyFiltered": "Rien ne correspond à ces filtres.",

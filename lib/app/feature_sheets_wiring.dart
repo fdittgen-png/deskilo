@@ -6,12 +6,10 @@
 // or members feature.
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:go_router/go_router.dart';
 
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, featureSheetsProvider, memberProfileOpenerProvider;
-import '../core/navigation/routes.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -23,12 +21,12 @@ import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/providers/item_rates_provider.dart';
 import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
-import '../features/money/providers/line_units_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
-import '../features/stock/domain/stock_config.dart' show StockItemConfig, StockUnitDraft, stockAddressJoint;
+import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
@@ -38,9 +36,9 @@ import '../features/stock/providers/workspace_units_providers.dart' as stock_uni
 import '../features/workspace/domain/setting_place.dart';
 import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
+import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
-import 'route_access.dart' show mayOpen;
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
@@ -59,13 +57,6 @@ final List<Override> featureSheetsFromApp = [
   stockServiceCreatorProvider.overrideWith(MoneyStockServiceCreator.new),
   // #4431 — the expiry report is printed by the report engine (the stock never imports it).
   stockExpiryPrinterProvider.overrideWithValue(const MoneyStockExpiryPrinter()),
-  // #4442 — the units of the business a free line may be sold in (money never imports the stock).
-  lineUnitsProvider.overrideWith(
-    (ref, workspaceId) => [
-      for (final u in ref.watch(stock_units.lineUnitsProvider(workspaceId)).value ?? const <WorkspaceUnit>[]) // empty-ok: the units only offer a choice
-        LineUnit(code: u.code, label: u.label, unEceCode: u.unEceCode),
-    ],
-  ),
   // #4471 — the units a form picks from: the business's own, or the six of before (money never imports the stock).
   pickableUnitsProvider.overrideWith((ref, workspaceId) {
     final on = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.unitsOfMeasure);
@@ -82,7 +73,7 @@ final List<Override> featureSheetsFromApp = [
     final general = await ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future);
     // #4479 -- the units its group sells and buys it in count as the item's, as they do on the server (`unit_factor`, 0992)
     final group = await _groupUnits(ref, key.workspaceId, key.itemId);
-    final codes = convertibleUnitCodes(inventoryUnit: config.inventoryUnit, itemUnits: group.unitsWith(config.units), units: units, general: general);
+    final codes = convertibleUnitCodes(inventoryUnit: config.inventoryUnit, itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]), units: units, general: general);
     final offered = [
       for (final u in units)
         if (codes.contains(u.code)) LineUnit(code: u.code, label: u.label, unEceCode: u.unEceCode),
@@ -93,20 +84,38 @@ final List<Override> featureSheetsFromApp = [
               .where((m) => m.active && m.supplierId == key.supplierId && m.itemId == key.itemId && (m.purchaseUnit ?? '').isNotEmpty)
               .map((m) => m.purchaseUnit!)
               .firstOrNull;
-    final own = group.purchaseStart(config.units);
+    final own = group.purchaseStart(config.ownPurchase);
     final start = [supplied, own, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
-    final sold = group.saleStart(config.units);
+    final sold = group.saleStart(config.ownSale);
     final sale = [sold, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
     return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit);
   }),
+  // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
+  serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),
+  serviceSaleUnitSaverProvider.overrideWith(
+    (ref) => ({required workspaceId, required serviceId, required unit}) async {
+      final commands = ref.read(stockConfigCommandsProvider);
+      final config = await commands.item(workspaceId, serviceId);
+      if (config == null) return;
+      await commands.saveItemUnits(
+        workspaceId,
+        itemId: serviceId,
+        expectedRevision: config.revision,
+        requestId: newRequestId(),
+        change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
+      );
+    },
+  ),
   // #4544 — the active variants of a stocked item, for the goods line that sells it (money never imports the stock).
   itemVariantsProvider.overrideWith((ref, key) async => [
     for (final v in await ref.watch(stockConfigCommandsProvider).variants(key.workspaceId, key.itemId))
       if (v.active && v.id != null) LineVariant(id: v.id!, label: v.label, priceCents: v.priceCents),
   ]),
   // #4516 — a unit the item cannot convert to yet is made one of its authored conversions, on the line (money never imports the stock).
-  itemConversionSaverProvider.overrideWith(
-    (ref) => ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {
+  itemConversionSaverProvider.overrideWith((ref) {
+    // only for whoever may edit the stock of an item: without the right the line has no way to add one
+    if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock)) return null;
+    return ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {
       final commands = ref.read(stockConfigCommandsProvider);
       final config = await commands.item(workspaceId, itemId);
       if (config == null || !config.stockable || config.units.any((u) => u.unit == unit)) return false;
@@ -127,14 +136,6 @@ final List<Override> featureSheetsFromApp = [
         newRequestId(),
       );
       return true;
-    },
-  ),
-  // #4516 — "New unit…" on a line opens the Master data units editor and comes back to the draft, for whoever may edit the units.
-  newUnitOpenerProvider.overrideWith((ref) {
-    if (!mayOpen(Routes.settingsUnits, ref.watch(myPermissionsProvider))) return null;
-    return (context, workspaceId) async {
-      await context.push<void>(Routes.settingsUnits);
-      ref.invalidate(stock_units.workspaceUnitListProvider(workspaceId));
     };
   }),
   // #4479 — the price of one unit of an item sold on a quote or an invoice: its own, else the item's price times its factor.
@@ -149,7 +150,7 @@ final List<Override> featureSheetsFromApp = [
           itemPriceCents: item.priceCents,
           unit: key.unit,
           inventoryUnit: config.inventoryUnit,
-          itemUnits: group.unitsWith(config.units),
+          itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]),
           general: general,
         );
   }),

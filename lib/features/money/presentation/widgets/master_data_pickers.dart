@@ -11,68 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../domain/line_unit.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
-import '../../providers/pickable_units_provider.dart';
-import '../standalone/line_unit_text.dart';
-
-/// Whether [code] (the empty one is "none yet") is a unit [units] offers.
-bool unitIsListed(List<LineUnit> units, String code) => code.isEmpty || units.any((u) => u.code == code);
-
-/// What a unit is: its code, an optional unit chosen from the master data.
-class UnitPickerField extends ConsumerWidget {
-  const UnitPickerField({
-    super.key,
-    required this.workspaceId,
-    required this.value,
-    required this.onChanged,
-    required this.label,
-    this.enabled = true,
-    this.errorText,
-    this.required = false,
-    this.itemId,
-    this.supplierId,
-  });
-
-  final String workspaceId;
-
-  /// #4479 -- the stocked item the row is for: only the units it converts from are offered.
-  final String? itemId;
-  final String? supplierId;
-
-  /// The unit code the row holds; '' while none is chosen.
-  final String value;
-  final ValueChanged<String> onChanged;
-  final String label;
-  final bool enabled;
-  final String? errorText;
-
-  /// Whether a unit must be chosen: otherwise "no unit" is offered.
-  final bool required;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    final all = ref.watch(pickableUnitsProvider(workspaceId));
-    final item = itemId;
-    final only = item == null ? null : ref.watch(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: item, supplierId: supplierId))).value?.units;
-    final units = only == null ? all : [for (final u in all) if (only.any((o) => o.code == u.code)) u];
-    final listed = unitIsListed(units, value);
-    return AppDropdownField<String>(
-      // a value that changes from outside (a line removed above) is drawn again
-      key: ValueKey('unit-$value'),
-      label: label,
-      value: value.isEmpty && required ? null : value,
-      error: listed ? errorText : l.masterDataUnlisted,
-      items: [
-        if (!listed) (value, value),
-        if (!required) ('', l.masterDataNoUnit),
-        for (final u in units) (u.code, lineUnitName(l, code: u.code, label: u.label)),
-      ],
-      onChanged: enabled ? (v) => onChanged(v ?? '') : null,
-    );
-  }
-}
 
 /// Whether [percent] (null: none) is the rate of one of [rates].
 bool _vatPercentIsListed(List<VatRate> rates, double? percent) => percent == null || rates.any((r) => r.percent == percent);

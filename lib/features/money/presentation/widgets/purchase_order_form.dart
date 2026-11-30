@@ -25,8 +25,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/service_item.dart';
+import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
-import '../../providers/pickable_units_provider.dart';
+import 'line_unit_picker.dart';
 import 'master_data_pickers.dart';
 import 'purchase_order_starts.dart';
 
@@ -96,7 +97,8 @@ class PurchaseOrderForm {
   final List<String?> vatRateIds;
 
   /// What the pickers offered the last time the form was drawn: a unit or a percent outside them cannot be saved (#4471).
-  List<LineUnit> _unitsOffered = const [];
+  /// What each line offers as its unit (#4545), read where the form is built.
+  List<LineUnitOffer> _unitOffers = const [];
   List<VatRate>? _ratesOffered;
 
   /// The last check's problems, for the fields that are not text fields
@@ -221,7 +223,7 @@ class PurchaseOrderForm {
       } else if (_ratesOffered case final rates? when !vatRateIsListed(rates, l.vatRateId, l.vatRatePercent)) {
         out['vat-$i'] = l10n.masterDataUnlisted;
       }
-      if (!unitIsListed(_unitsOffered, l.unit)) out['unit-$i'] = l10n.masterDataUnlisted;
+      if (i < _unitOffers.length && !_unitOffers[i].loading && !unitIsListed(_unitOffers[i].units, l.unit)) out['unit-$i'] = l10n.masterDataUnlisted;
     }
     shown = out;
     return out;
@@ -279,7 +281,10 @@ class PurchaseOrderForm {
     VoidCallback refresh,
   ) {
     _watchLines();
-    _unitsOffered = ref.watch(pickableUnitsProvider(workspaceId));
+    _unitOffers = [
+      for (final id in itemIds)
+        ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: id, supplierId: supplierId, use: LineUnitUse.buy, builtIn: const <LineUnit>[]))),
+    ];
     _ratesOffered = switch (ref.watch(vatRatesProvider)) {
       AsyncData(:final value) => [
         for (final r in value) if (r.active) r,
@@ -449,7 +454,7 @@ class PurchaseOrderForm {
       label: l10n.purchasesQuantity,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
     ),
-    UnitPickerField(
+    LineUnitPicker(use: LineUnitUse.buy, 
       key: ValueKey('purchase-order-unit-$i'),
       workspaceId: workspaceId,
       itemId: itemIds[i],

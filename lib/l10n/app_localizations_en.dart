@@ -699,7 +699,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctMapDelete => 'Remove the mapping';
 
   @override
-  String get acctMapKeyInvalid => 'This is not a key of this kind.';
+  String get acctMapGroupMembers => 'Members';
 
   @override
   String get acctMapKind => 'What is mapped';
@@ -722,10 +722,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Member';
+  String get acctMapParty => 'Member, site or supplier';
 
   @override
-  String get acctMapQualifier => 'Rate group (optional)';
+  String get acctMapPickMissing => 'Pick the record this stands for.';
 
   @override
   String get acctMapRemoteCode => 'Code in the system';
@@ -744,11 +744,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctMapRole => 'Role in the books';
 
   @override
-  String get acctMapTaxKey => 'Tax component';
+  String get acctMapStateGone => 'No longer there — map it again';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Retired — map it again';
+
+  @override
+  String get acctMapStateUnlinked => 'Not linked to a record — pick one';
 
   @override
   String acctMapsButton(int count) {
@@ -21590,6 +21592,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryYours => 'Your templates';
 
   @override
+  String get lineUnitAddConversion => 'Add a conversion…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Which unit?';
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 
@@ -31379,6 +31387,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDocStockExpiry => 'Expiry report';
 
   @override
+  String get reportDocTillDayReport => 'Till day report';
+
+  @override
+  String get reportDocTillReceipt => 'Till receipt';
+
+  @override
   String get reportDocTrialBalance => 'Trial balance';
 
   @override
@@ -31601,6 +31615,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'The buyer\'s purchase-order reference';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'The change given back; empty when there was none';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'The words before the change given back';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'The mark of a reprint with its number; empty on the original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'The words at the foot of a till receipt';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'The tax included in a till document\'s total';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'The words before the tax on a till document';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'How it was paid: each tender with its amount';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'The receipt\'s or day report\'s title with its number';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'The words before the total on a till document';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>
@@ -33464,6 +33514,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0. The public page shows $_temp1, in the order of this list.';
   }
+
+  @override
+  String get servicesSaleUnit => 'Sale unit';
 
   @override
   String get servicesSaveFailed => 'The service could not be saved. Try again.';
@@ -37931,6 +37984,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Inventory unit';
 
   @override
+  String get stockEditInventoryUnitFixed =>
+      'Fixed: the stock has already moved in this unit.';
+
+  @override
   String stockEditItemTitle(String item) {
     return 'Stock settings of $item';
   }
@@ -37946,7 +38003,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditPurchasable => 'Can be bought';
 
   @override
+  String get stockEditPurchaseUnit => 'Purchase unit';
+
+  @override
   String get stockEditRemove => 'Remove';
+
+  @override
+  String get stockEditSaleUnit => 'Sale unit';
 
   @override
   String get stockEditSave => 'Save';
@@ -37977,7 +38040,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditTrackingNone => 'Not tracked';
 
   @override
+  String stockEditUnitGroup(String unit) {
+    return 'Group: $unit';
+  }
+
+  @override
   String get stockEditUnitName => 'Package unit';
+
+  @override
+  String get stockEditUnitNone => 'None: the unit of the stock';
 
   @override
   String get stockEditUnitPrice => 'Price of one';
@@ -37992,6 +38063,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockEditUnitsTitle => 'Package units';
+
+  @override
+  String get stockEditUseGroupUnit => 'Use the group\'s';
 
   @override
   String get stockEmpty => 'Nothing is in stock yet.';

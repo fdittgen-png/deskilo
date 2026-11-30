@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/text/collation.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -16,8 +15,10 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_connection_commands.dart';
 import '../../domain/accounting_connection.dart';
+import '../../domain/accounting_map_choices.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/accounting_connection_providers.dart';
+import '../../providers/accounting_map_choice_providers.dart';
 import 'accounting_targets_sheet.dart';
 import 'book_chart_sheet.dart';
 
@@ -28,7 +29,6 @@ Future<void> showMappingsSheet(
   required String workspaceId,
   required AccountingConnection connection,
   required bool manage,
-  required Map<String, String> memberNames,
 }) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -36,7 +36,6 @@ Future<void> showMappingsSheet(
     workspaceId: workspaceId,
     connectionId: connection.id,
     manage: manage,
-    memberNames: memberNames,
   ),
 );
 
@@ -51,13 +50,22 @@ String _mapKindLabel(BuildContext context, AccountingMapKind kind) {
   };
 }
 
-/// What a mapping's key reads as: a member's name, a role's label with
-/// its qualifier, else the key itself.
-String _keyText(AppLocalizations l10n, AccountingMap m, Map<String, String> names) {
-  if (m.kind == AccountingMapKind.party) {
-    return names[m.key.substring(m.key.indexOf(':') + 1)] ?? m.key;
-  }
-  if (m.kind == AccountingMapKind.tax) return m.key;
+/// What a choice reads as: a role's label with its qualifier, else the name
+/// of the rate, member, site or supplier.
+String _choiceText(AppLocalizations l10n, AccountingMapChoice c) {
+  final role = c.role;
+  if (role == null) return c.name;
+  final label = bookRoleLabel(l10n, role);
+  final base = c.qualifier == null ? label : '$label · ${c.qualifier}';
+  return c.detail.isEmpty ? base : '$base — ${c.detail}';
+}
+
+/// What a mapping's local side reads as: the record it stands for, else its
+/// key with the role's label.
+String _keyText(AppLocalizations l10n, AccountingMap m, AccountingMapChoices choices) {
+  final named = choices.named(m.localId);
+  if (named != null) return _choiceText(l10n, named);
+  if (m.kind == AccountingMapKind.party || m.kind == AccountingMapKind.tax) return m.key;
   final role = m.key.split(':').first;
   final known = BookRole.values.where((r) => r.wire == role).firstOrNull;
   return known == null
@@ -65,20 +73,24 @@ String _keyText(AppLocalizations l10n, AccountingMap m, Map<String, String> name
       : '${bookRoleLabel(l10n, known)}${m.key.substring(role.length)}';
 }
 
+/// The flag a map carries until it is mapped again.
+String? _stateText(AppLocalizations l10n, AccountingMapLocalState s) => switch (s) {
+  AccountingMapLocalState.ok || AccountingMapLocalState.unknown => null,
+  AccountingMapLocalState.retired => l10n.acctMapStateRetired,
+  AccountingMapLocalState.gone => l10n.acctMapStateGone,
+  AccountingMapLocalState.unlinked => l10n.acctMapStateUnlinked,
+};
+
 class _MappingsView extends ConsumerWidget {
   const _MappingsView({
     required this.workspaceId,
     required this.connectionId,
     required this.manage,
-    required this.memberNames,
   });
 
   final String workspaceId;
   final String connectionId;
   final bool manage;
-
-  /// Member id → name, for the party mappings.
-  final Map<String, String> memberNames;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -99,14 +111,23 @@ class _MappingsView extends ConsumerWidget {
     }
     final c = loaded.value?.where((x) => x.id == connectionId).firstOrNull;
     if (c == null) return const LoadingView();
-    final names = memberNames;
+    final choices = ref
+            .watch(
+              accountingMapChoicesProvider((
+                workspaceId: workspaceId,
+                issuerSiteId: c.issuerSiteId,
+              )),
+            )
+            .value ??
+        const AccountingMapChoices(); // empty-ok: a record not read is named by its key, never offered
     Future<void> edit([AccountingMap? map]) async {
       final saved = await showDialog<bool>(
         context: context,
         builder: (_) => _MapDialog(
           connectionId: c.id,
+          workspaceId: workspaceId,
+          issuerSiteId: c.issuerSiteId,
           map: map,
-          memberNames: names,
         ),
       );
       if (saved == true) ref.invalidate(accountingConnectionsProvider(workspaceId));
@@ -133,11 +154,18 @@ class _MappingsView extends ConsumerWidget {
           ListTile(
             key: ValueKey('acct-map-${m.id}'),
             contentPadding: EdgeInsets.zero,
-            title: Text(l10n.acctMapLine(_keyText(l10n, m, names), m.remote)),
+            title: Text(l10n.acctMapLine(_keyText(l10n, m, choices), m.remote)),
             subtitle: Text(
-              m.remoteName.isEmpty
-                  ? _mapKindLabel(context, m.kind)
-                  : '${_mapKindLabel(context, m.kind)} · ${m.remoteName}',
+              [
+                if (m.remoteName.isEmpty)
+                  _mapKindLabel(context, m.kind)
+                else
+                  '${_mapKindLabel(context, m.kind)} · ${m.remoteName}',
+                ?_stateText(l10n, m.localState),
+              ].join('\n'),
+              style: m.localState.needsRemap
+                  ? TextStyle(color: Theme.of(context).colorScheme.error)
+                  : null,
             ),
             onTap: manage && c.live ? () => edit(m) : null,
             trailing: manage && c.live
@@ -167,13 +195,15 @@ class _MappingsView extends ConsumerWidget {
 class _MapDialog extends ConsumerStatefulWidget {
   const _MapDialog({
     required this.connectionId,
+    required this.workspaceId,
+    required this.issuerSiteId,
     required this.map,
-    required this.memberNames,
   });
 
   final String connectionId;
+  final String workspaceId;
+  final String issuerSiteId;
   final AccountingMap? map;
-  final Map<String, String> memberNames;
 
   @override
   ConsumerState<_MapDialog> createState() => _MapDialogState();
@@ -181,37 +211,19 @@ class _MapDialog extends ConsumerStatefulWidget {
 
 class _MapDialogState extends ConsumerState<_MapDialog> {
   late var _kind = widget.map?.kind ?? AccountingMapKind.account;
-  late var _role = _roleOf(widget.map);
-  late String? _member = _memberOf(widget.map);
+  late String? _localId = widget.map == null || widget.map!.localState.needsRemap
+      ? null
+      : widget.map!.localId;
   late final _fields = FormControllers({
-    'qualifier': _qualifierOf(widget.map),
-    'tax': widget.map?.kind == AccountingMapKind.tax ? widget.map!.key : '',
     'code': widget.map?.remoteCode ?? '',
     'id': widget.map?.remoteId ?? '',
     'name': widget.map?.remoteName ?? '',
   });
   MapDraftProblem? _problem;
 
-  static BookRole _roleOf(AccountingMap? m) {
-    if (m == null || m.kind == AccountingMapKind.tax || m.kind == AccountingMapKind.party) {
-      return BookRole.revenue;
-    }
-    final wire = m.key.split(':').first;
-    return BookRole.values.where((r) => r.wire == wire).firstOrNull ?? BookRole.revenue;
-  }
-
-  static String _qualifierOf(AccountingMap? m) {
-    if (m == null || m.kind == AccountingMapKind.tax || m.kind == AccountingMapKind.party) {
-      return '';
-    }
-    final at = m.key.indexOf(':');
-    return at < 0 ? '' : m.key.substring(at + 1);
-  }
-
-  static String? _memberOf(AccountingMap? m) =>
-      m != null && m.kind == AccountingMapKind.party && m.key.startsWith('member:')
-          ? m.key.substring('member:'.length)
-          : null;
+  /// The record of a map that is in order is fixed; a flagged one is mapped
+  /// again by picking a record.
+  bool get _recordFixed => widget.map != null && !widget.map!.localState.needsRemap;
 
   @override
   void dispose() {
@@ -219,19 +231,21 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
     super.dispose();
   }
 
-  String get _key => switch (_kind) {
-    AccountingMapKind.account || AccountingMapKind.item =>
-      _fields['qualifier'].text.trim().isEmpty
-          ? _role.wire
-          : '${_role.wire}:${_fields['qualifier'].text.trim()}',
-    AccountingMapKind.tax => _fields['tax'].text.trim(),
-    AccountingMapKind.party =>
-      _member == null ? '' : memberMapKey(_member!),
-  };
+  AccountingMapChoices get _choices =>
+      ref
+          .read(
+            accountingMapChoicesProvider((
+              workspaceId: widget.workspaceId,
+              issuerSiteId: widget.issuerSiteId,
+            )),
+          )
+          .value ??
+      const AccountingMapChoices(); // empty-ok: nothing is offered until the records are read
 
   AccountingMapDraft get _draft => AccountingMapDraft(
     kind: _kind,
-    key: _key,
+    key: _choices.find(_kind, _localId)?.key ?? '',
+    localId: _localId,
     remoteId: _fields['id'].text,
     remoteCode: _fields['code'].text,
     remoteName: _fields['name'].text,
@@ -244,24 +258,71 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
       return;
     }
     final navigator = Navigator.of(context);
+    final old = widget.map;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'accounting mapping failed',
       errorText: context.l10n.acctConnRefused,
-      action: () => ref
-          .read(accountingConnectionCommandProvider)
-          .saveMap(widget.connectionId, _draft),
+      action: () async {
+        final commands = ref.read(accountingConnectionCommandProvider);
+        await commands.saveMap(widget.connectionId, _draft);
+        // a map mapped again to another record replaces the flagged one
+        if (old != null && old.key != _draft.key) await commands.deleteMap(old.id);
+      },
     );
     if (ok && mounted) navigator.pop(true);
   }
 
+  List<DropdownMenuItem<String>> _items(AppLocalizations l10n, AccountingMapChoices choices) {
+    final items = <DropdownMenuItem<String>>[];
+    void group(String? heading, List<AccountingMapChoice> list) {
+      if (list.isEmpty) return;
+      if (heading != null) {
+        items.add(
+          DropdownMenuItem(
+            enabled: false,
+            value: '#$heading',
+            child: Text(heading, style: Theme.of(context).textTheme.labelLarge),
+          ),
+        );
+      }
+      for (final c in list) {
+        items.add(DropdownMenuItem(value: c.localId, child: Text(_choiceText(l10n, c))));
+      }
+    }
+
+    if (_kind == AccountingMapKind.party) {
+      group(l10n.acctMapGroupMembers, choices.members);
+      group(l10n.featureMultiSite, choices.sites);
+      group(l10n.myBusinessSuppliers, choices.suppliers);
+    } else {
+      group(null, choices.forKind(_kind));
+    }
+    return items;
+  }
+
+  String _recordLabel(AppLocalizations l10n) => switch (_kind) {
+    AccountingMapKind.tax => l10n.vatServiceRate,
+    AccountingMapKind.party => l10n.acctMapParty,
+    _ => l10n.acctMapRole,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final names = widget.memberNames;
-    final keyError = _problem == MapDraftProblem.key ? l10n.acctMapKeyInvalid : null;
+    final choices = ref
+            .watch(
+              accountingMapChoicesProvider((
+                workspaceId: widget.workspaceId,
+                issuerSiteId: widget.issuerSiteId,
+              )),
+            )
+            .value ??
+        const AccountingMapChoices(); // empty-ok: nothing is offered until the records are read
     final editing = widget.map != null;
+    final picked = choices.find(_kind, _localId)?.localId;
+    final flag = editing ? _stateText(l10n, widget.map!.localState) : null;
     return AlertDialog(
       title: Text(editing ? _mapKindLabel(context, _kind) : l10n.acctMapAdd),
       content: SingleChildScrollView(
@@ -282,60 +343,28 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
                   ? null
                   : (k) => setState(() {
                       _kind = k ?? _kind;
+                      _localId = null;
                       _problem = null;
                     }),
             ),
             const FormGap(),
-            ...switch (_kind) {
-              AccountingMapKind.account || AccountingMapKind.item => [
-                DropdownButtonFormField<BookRole>(
-                  key: const ValueKey('acct-map-role'),
-                  isExpanded: true,
-                  initialValue: _role,
-                  decoration: InputDecoration(labelText: l10n.acctMapRole),
-                  items: [
-                    for (final r in BookRole.values)
-                      DropdownMenuItem(value: r, child: Text(bookRoleLabel(l10n, r))),
-                  ],
-                  onChanged: editing ? null : (r) => setState(() => _role = r ?? _role),
-                ),
-                const FormGap(),
-                AppTextField(
-                  key: const ValueKey('acct-map-qualifier'),
-                  controller: _fields['qualifier'],
-                  label: l10n.acctMapQualifier,
-                  enabled: !editing,
-                  error: keyError,
-                ),
-              ],
-              AccountingMapKind.tax => [
-                AppTextField(
-                  key: const ValueKey('acct-map-tax'),
-                  controller: _fields['tax'],
-                  label: l10n.acctMapTaxKey,
-                  helper: l10n.acctMapTaxKeyHelper,
-                  enabled: !editing,
-                  error: keyError,
-                ),
-              ],
-              AccountingMapKind.party => [
-                DropdownButtonFormField<String>(
-                  key: const ValueKey('acct-map-member'),
-                  isExpanded: true,
-                  initialValue: _member,
-                  decoration: InputDecoration(
-                    labelText: l10n.acctMapParty,
-                    errorText: keyError,
-                  ),
-                  items: [
-                    for (final e in (names.entries.toList()
-                      ..sort((a, b) => compareNames(a.value, b.value))))
-                      DropdownMenuItem(value: e.key, child: Text(e.value)),
-                  ],
-                  onChanged: editing ? null : (id) => setState(() => _member = id),
-                ),
-              ],
-            },
+            DropdownButtonFormField<String>(
+              key: ValueKey('acct-map-record-${_kind.wire}'),
+              isExpanded: true,
+              initialValue: picked,
+              decoration: InputDecoration(
+                labelText: _recordLabel(l10n),
+                helperText: flag,
+                errorText: _problem == MapDraftProblem.local ? l10n.acctMapPickMissing : null,
+              ),
+              items: _items(l10n, choices),
+              onChanged: _recordFixed
+                  ? null
+                  : (id) => setState(() {
+                      _localId = id;
+                      _problem = null;
+                    }),
+            ),
             const FormGap(),
             AppTextField(
               key: const ValueKey('acct-map-code'),

@@ -7,9 +7,12 @@
 // identification block resuming at 90 mm, a footer on every page, a
 // continuation strip on pages 2+. Pure Dart: the CLI prints them too;
 // the app passes its localized [LetterStrings].
+import 'package:deskilo_document_model/paper.dart';
+
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
 import 'report_kind.dart';
+import 'report_till_layouts.dart';
 
 /// The words a default layout needs, in the reader's language.
 class LetterStrings {
@@ -65,7 +68,9 @@ bool isPersonFacingKind(String kindId) =>
 /// The layout a document renders with: the owner's positioned design
 /// for the kind wins; a kind the owner designed as BANDS keeps them;
 /// otherwise — with the letter standard on and a person-facing kind —
-/// the default positioned layout; null keeps the built-in bands.
+/// the default positioned layout; a till document (#4481) resolves as
+/// [resolveTillLayoutXml] on the 80 mm roll; null keeps the built-in
+/// bands.
 String? resolveLayoutXml({
   required InvoicePdfTemplate template,
   required String kindId,
@@ -74,6 +79,7 @@ String? resolveLayoutXml({
   LetterStrings strings = const LetterStrings(),
   String countryCode = 'FR',
 }) {
+  if (isTillReportKind(kindId)) return resolveTillLayoutXml(template, kindId, bandsDesigned: bandsDesigned);
   final designed = template.layoutFor(kindId);
   if (designed != null) return designed;
   if (letterStandard && !bandsDesigned && isPersonFacingKind(kindId)) {
@@ -82,6 +88,12 @@ String? resolveLayoutXml({
   }
   return null;
 }
+
+/// #4481 -- the layout of the till's document [kindId]: the owner's positioned design wins; a kind the owner designed
+/// as BANDS keeps them (null); otherwise the default layout of [roll].
+String? resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
+        {Paper roll = Paper.roll80, bool bandsDesigned = false}) =>
+    template.layoutFor(kindId) ?? (bandsDesigned ? null : defaultTillLayoutXml(kindId, paper: roll));
 
 /// #3851 -- the ISO code beside the total, unless the total already spells it
 /// (a symbol another currency shares is printed as the code).

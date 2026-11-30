@@ -81,6 +81,8 @@ enum ReportDocument {
   stockExpiry('stock_expiry'),
   badges('badges'),
   spaceCodes('space_codes'),
+  tillReceipt('till_receipt'),
+  tillDayReport('till_day_report'),
 
   /// A dunning reminder, at any level (`r1`, `r2`, ...).
   reminder(''),
@@ -114,7 +116,7 @@ enum ReportDocument {
 /// One report the designer can edit and the exchange format can carry.
 class ReportKind {
   const ReportKind({required this.id, required this.slot,
-      this.numbersFirstPage = false, this.papers = Paper.values});
+      this.numbersFirstPage = false, this.papers = Paper.sheets});
 
   /// The id used in the editor, the export file and every widget key.
   final String id;
@@ -184,6 +186,9 @@ const List<ReportKind> fixedReportKinds = [
   ReportKind(id: 'stock_expiry', slot: ReportDocSlot('stock_expiry')),
   ReportKind(id: 'badges', slot: ReportDocSlot('badges')),
   ReportKind(id: 'space_codes', slot: ReportDocSlot('space_codes')),
+  // #4481 — the till's receipt and its day report, on a roll.
+  ReportKind(id: 'till_receipt', slot: ReportDocSlot('till_receipt'), papers: Paper.rolls),
+  ReportKind(id: 'till_day_report', slot: ReportDocSlot('till_day_report'), papers: Paper.rolls),
 ];
 
 /// The most reminder levels any lookup by id needs to consider: the

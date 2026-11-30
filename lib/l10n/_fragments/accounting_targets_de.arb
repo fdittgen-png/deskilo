@@ -47,13 +47,9 @@
   "acctMapLine": "{key} → {remote}",
   "acctMapDelete": "Zuordnung entfernen",
   "acctMapAdd": "Zuordnung hinzufügen",
-  "acctMapKeyInvalid": "Das ist kein Schlüssel dieser Art.",
   "acctMapKind": "Was zugeordnet wird",
   "acctMapRole": "Rolle in den Büchern",
-  "acctMapQualifier": "Satzgruppe (optional)",
-  "acctMapTaxKey": "Steuerkomponente",
-  "acctMapTaxKeyHelper": "Steuer|Behörde|Behandlung|Satz|Version, wie der Steuerbericht sie gruppiert: VAT|FR|taxed|20|2014",
-  "acctMapParty": "Mitglied",
+  "acctMapParty": "Mitglied, Standort oder Lieferant",
   "acctMapRemoteCode": "Code im System",
   "acctMapRemoteMissing": "Geben Sie den Code oder die Kennung an, die das System verwendet.",
   "acctMapRemoteId": "Kennung im System (optional)",
@@ -107,5 +103,10 @@
   "accountingSignInExpired": "Dieser Anmeldelink ist abgelaufen oder wurde schon verwendet. Beginnen Sie erneut unter Buchhaltung.",
   "accountingSignInFailed": "Die Anmeldung wurde nicht abgeschlossen. Der Grund steht bei der Verbindung unter Buchhaltung.",
   "accountingSignInBack": "Zurück zur Buchhaltung",
-  "accountingSignInNotYours": "Diese Anmeldung hat jemand anderes begonnen. Beginnen Sie erneut unter Buchhaltung."
+  "accountingSignInNotYours": "Diese Anmeldung hat jemand anderes begonnen. Beginnen Sie erneut unter Buchhaltung.",
+  "acctMapGroupMembers": "Mitglieder",
+  "acctMapPickMissing": "Wählen Sie den Eintrag, für den das steht.",
+  "acctMapStateRetired": "Stillgelegt — neu zuordnen",
+  "acctMapStateGone": "Nicht mehr vorhanden — neu zuordnen",
+  "acctMapStateUnlinked": "Mit keinem Eintrag verknüpft — wählen Sie einen"
 }

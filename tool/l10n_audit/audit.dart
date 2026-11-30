@@ -211,6 +211,11 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
     reason: 'cloud region names as the provider spells them — a place '
         'name plus the identifier the console shows.',
   ),
+  // #4481 -- the designer's sample receipt: invented fixture data a design previews against, as the rest of the sample.
+  'lib/features/money/presentation/report_sample_data.dart': (
+    allowed: 2,
+    reason: 'the designer\'s sample receipt: invented fixture data, never interface text',
+  ),
   'lib/features/money/presentation/widgets/report_texts_panel.dart': (
     allowed: 1,
     reason: 'the field label IS the placeholder the owner types into a '

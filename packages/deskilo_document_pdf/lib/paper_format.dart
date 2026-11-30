@@ -9,4 +9,6 @@ import 'package:pdf/pdf.dart';
 PdfPageFormat pdfPageFormatOf(Paper paper) => switch (paper) {
   Paper.a4 => PdfPageFormat.a4,
   Paper.letter => PdfPageFormat.letter,
+  // #4481 -- a roll: its width, and a height that follows the content
+  Paper.roll80 || Paper.roll58 => PdfPageFormat(paper.widthMm * PdfPageFormat.mm, double.infinity),
 };

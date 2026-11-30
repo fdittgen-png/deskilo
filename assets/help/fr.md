@@ -2922,6 +2922,7 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 **Bon à savoir**
 
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
 
@@ -3035,7 +3036,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
 - Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
-- Une ligne vendue depuis le stock est dans l’unité propre de l’article jusqu’à ce que vous la changiez : le sélecteur **Unité** liste d’abord les unités dans lesquelles l’article se convertit déjà, puis toutes les autres unités de l’entreprise. En choisir une demande combien d’unités de l’article elle contient (1 carton = 12 pièces) ; une fois enregistrée, la ligne prend l’unité à son prix converti et le stock bouge dans l’unité de l’article. **Nouvelle unité…** ouvre l’éditeur des unités et vous ramène au brouillon.
+- Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
 
@@ -3179,6 +3180,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 **Bon à savoir**
 
 - **Modifier le nom, le prix et la TVA** demande le droit de gérer les services ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
+- **Unité de vente** et **Unité d'achat**, dans l'éditeur de l'article, sont les unités dans lesquelles une ligne démarre. Laissées vides, elles suivent le groupe de l'article en direct : le champ indique *Groupe : <unité>*. Celle que vous choisissez est celle de l'article, et **Reprendre celle du groupe** la rend. L'unité de stock est figée dès que le stock a bougé dans cette unité.
 - Les badges en haut de la page disent ce que l’article attend encore.
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
@@ -3277,6 +3279,8 @@ Vous vendez au comptoir avec une imprimante de tickets sur votre réseau (80 ou 
 Activez **Imprimante de tickets** (il faut les sessions de caisse). L'appareil de chaque caisse règle sa propre imprimante : après une vente, appuyez sur **Configurer l'imprimante de tickets**, ou ouvrez **Imprimante de tickets**, puis saisissez l'adresse de l'imprimante sur votre réseau (Adresse de l'imprimante) et son port (9100 sauf indication contraire de l'imprimante), la largeur du papier, la page de codes, si un tiroir-caisse y est relié et si une vente s'imprime d'elle-même, après demande ou seulement à la demande. **Impression d'essai** imprime une page de test.
 
 Après une vente en espèces, le tiroir s'ouvre. **Imprimer le ticket** imprime le ticket ; **Imprimer une copie** l'imprime de nouveau marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. : un duplicata est compté et ne prend jamais un nouveau numéro de ticket. La touche **Ouvrir le tiroir** d'une disposition de caisse ouvre le tiroir hors vente. Quand l'imprimante est injoignable, la caisse affiche **Ticket non imprimé — la vente est terminée. Imprimez à nouveau, ou affichez le ticket pour le partager.** : la vente est terminée dans tous les cas, et le ticket peut être affiché et partagé. Dans un navigateur rien ne s'imprime : l'impression demande l'application.
+
+Dans un navigateur, la caisse n'a pas d'imprimante à elle : **Imprimer le ticket** ouvre la fenêtre d'impression du navigateur avec le ticket sur une page de la largeur du rouleau de la caisse (80 ou 58 mm, d'après **Imprimante de tickets**), et **Imprimer une copie** l'imprime de nouveau marqué comme copie, comptée de la même façon. Un ticket ouvert plus tard, et le rapport de journée, offrent la même chose. Le tiroir ne s'ouvre pas depuis un navigateur.
 
 Testé à ce jour : les octets par rapport aux fichiers de référence et un récepteur local. Aucun modèle d'imprimante n'a encore été essayé.
 
@@ -6772,6 +6776,28 @@ Vous tenez vos registres de TVA dans un autre système comptable, et vous devez 
 - Une liste vide indique « Rien n'a été remis ni envoyé dans cette période. »
 
 **Voir aussi:** [Exports comptables](help:user.invoicing.accounting-export) · [Où les registres sont conservés](help:user.invoicing.records-location)
+
+### Relier vos éléments au système comptable
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous remettez des documents à Pennylane ou à Business Central, et l'autre système doit savoir quel compte, quel code de taxe et quel client représente chacun de vos éléments.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](app:/money/accounting), touchez **Systèmes comptables**, puis les correspondances de la connexion.
+2. Touchez **Ajouter une correspondance** et choisissez **Ce qui est mis en correspondance** : un compte, un code de TVA, un client ou un article.
+3. Choisissez l'élément dans votre propre comptabilité : le **Rôle dans la comptabilité** de votre plan comptable, le **Taux de TVA**, ou le **Membre, site ou fournisseur**.
+4. Indiquez le **Code dans le système** (ou son identifiant) que l'autre système utilise, puis enregistrez.
+
+**Bon à savoir**
+
+- Vous ne saisissez jamais de clé. L'application la déduit de l'élément choisi : un élément renommé garde sa correspondance.
+- Un taux de TVA garde sa correspondance quand son pourcentage change ; un document est remis avec le code du taux en vigueur à sa date.
+- Un rôle n'est proposé que si votre plan comptable a un compte derrière lui.
+- Une correspondance dont l'élément a été désactivé, supprimé ou jamais retrouvé est listée avec **Retiré — à relier de nouveau**, **Disparu — à relier de nouveau** ou **Non relié à un élément — choisissez-en un**. Elle reste lue lors des remises ; ouvrez-la et choisissez un élément pour la relier de nouveau.
+
+**Voir aussi:** [Transferts : le lien numérique vers votre système comptable](help:user.invoicing.transfers)
 
 ### Où les registres sont conservés
 

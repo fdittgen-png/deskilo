@@ -158,6 +158,9 @@ void main() {
         'period_month', 'period_year', //
         // #2376 — the book reports.
         'book_period', 'book_rows', 'book_total_debit', 'book_total_credit',
+        // #4481 — the till's receipt and day report.
+        'receipt_title', 'receipt_tax_label', 'receipt_tax', 'receipt_total_label', 'receipt_tenders',
+        'receipt_change_label', 'receipt_change', 'receipt_copy', 'receipt_footer',
       ]);
     });
 

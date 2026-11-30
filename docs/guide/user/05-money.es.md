@@ -646,6 +646,7 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 **Conviene saber**
 
 - Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
+- En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
 <!-- anchor: user.money.accounting.export.profiles -->
@@ -765,7 +766,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
-- Una línea vendida de las existencias está en la unidad propia del artículo hasta que la cambie: el selector **Unidad** lista primero las unidades a las que el artículo ya se convierte y después todas las demás unidades del negocio. Elegir una de estas pregunta cuántas unidades del artículo contiene (1 caja = 12 piezas); una vez guardada, la línea toma la unidad a su precio convertido y las existencias se mueven en la unidad del artículo. **Nueva unidad…** abre el editor de unidades y vuelve al borrador.
+- Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector **Unidad** ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene **Añadir una conversión…** al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
@@ -916,6 +917,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 **Conviene saber**
 
 - **Editar nombre, precio e IVA** necesita el derecho de gestionar los servicios; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
+- **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella.
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
@@ -1019,6 +1021,8 @@ Vende en un mostrador con una impresora de tiques en su red (80 o 58 mm, ESC/POS
 Active **Impresora de tiques** (requiere las sesiones de caja). El dispositivo de cada caja configura su propia impresora: tras una venta pulse **Configurar la impresora de tickets**, o abra **Impresora de tickets**, e introduzca la dirección de la impresora en su red (Dirección de la impresora) y su puerto (9100 salvo que la impresora indique otro), el ancho del papel, la página de códigos, si tiene un cajón conectado y si una venta se imprime sola, tras preguntar o solo cuando se pide. **Impresión de prueba** imprime una página de prueba.
 
 Tras una venta en efectivo se abre el cajón. **Imprimir el ticket** imprime el tique; **Imprimir una copia** lo imprime de nuevo marcado **COPIA 1**, **COPIA 2**, etc.: una copia se cuenta y nunca toma un nuevo número de tique. La tecla **Abrir el cajón** de un diseño de caja abre el cajón fuera de una venta. Cuando la impresora no responde, la caja dice **Tique no impreso — la venta está completa. Imprima de nuevo, o muestre el tique para compartirlo.**: la venta está completa en todo caso, y el tique puede mostrarse y compartirse. En un navegador no se imprime nada: imprimir necesita la aplicación.
+
+En un navegador la caja no tiene impresora propia: **Imprimir el ticket** abre el diálogo de impresión del navegador con el ticket en una página del ancho del rollo de la caja (80 o 58 mm, según **Impresora de tiques**), e **Imprimir una copia** lo imprime de nuevo marcado como copia, contada del mismo modo. Un ticket abierto más tarde, y el informe del día, ofrecen lo mismo. El cajón no se abre desde un navegador.
 
 Probado hasta ahora: los bytes frente a archivos de referencia y un receptor local. Aún no se ha probado ningún modelo de impresora.
 

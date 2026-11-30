@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/asset_valuation.dart';
 
@@ -104,10 +105,10 @@ class _ManualDialogState extends State<_ManualDialog> {
             ),
             _field('valuation-manual-from', _from, l10n.valuationManualFrom),
             _field('valuation-manual-to', _to, l10n.valuationManualTo),
-            _field(
-              'valuation-manual-currency',
-              _currency,
-              l10n.valuationManualCurrency,
+            CurrencyField(
+              textKey: const ValueKey('valuation-manual-currency'),
+              controller: _currency,
+              label: l10n.valuationManualCurrency,
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(

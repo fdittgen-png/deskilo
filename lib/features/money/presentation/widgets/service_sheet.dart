@@ -26,6 +26,8 @@ import '../../domain/service_category.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_category_providers.dart';
+import '../../providers/service_sale_unit_provider.dart';
+import 'line_unit_picker.dart' show LineUnitPicker;
 import 'vat_rate_field.dart';
 
 /// Opens and saves the service editor.
@@ -41,6 +43,8 @@ abstract final class ServiceEditor {
     final l10n = context.l10n;
     // #4376 — one request id per sheet: a retry of the same save is the same request.
     final requestId = newRequestId();
+    // #4546 -- the sale unit picked in the sheet; null while it is left as read
+    final saleUnit = ValueNotifier<String?>(null);
     // #3614 — a standard task: a side panel beside the table at the desk.
     final draft = await showTask<ServiceDraft>(
       context,
@@ -48,8 +52,11 @@ abstract final class ServiceEditor {
       builder: (context) => _ServiceSheet(
         service: service,
         workspaceId: workspaceId,
+        saleUnit: saleUnit,
       ),
     );
+    final picked = saleUnit.value;
+    saleUnit.dispose();
     if (draft == null || !context.mounted) return;
     // #3552 — one write, from here and from the setup guide's step alike.
     if (!await runGuarded(
@@ -62,6 +69,18 @@ abstract final class ServiceEditor {
           .save(workspaceId, draft, serviceId: service?.id, requestId: requestId),
     )) {
       return;
+    }
+    final saver = ref.read(serviceSaleUnitSaverProvider);
+    final id = service?.id;
+    if (picked != null && saver != null && id != null) {
+      if (!context.mounted) return;
+      await runGuarded(
+        context,
+        domain: 'money',
+        message: 'service sale unit save failed',
+        errorText: l10n.servicesSaveFailed,
+        action: () => saver(workspaceId: workspaceId, serviceId: id, unit: picked),
+      );
     }
     ref
       ..invalidate(allServicesProvider)
@@ -80,8 +99,9 @@ abstract final class ServiceEditor {
 }
 
 class _ServiceSheet extends ConsumerStatefulWidget {
-  const _ServiceSheet({this.service, required this.workspaceId});
+  const _ServiceSheet({this.service, required this.workspaceId, required this.saleUnit});
 
+  final ValueNotifier<String?> saleUnit;
   final ServiceItem? service;
   final String workspaceId;
 
@@ -252,6 +272,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               held: widget.service,
               category: _category,
             ),
+            if (widget.service != null)
+              _SaleUnitField(
+                key: const ValueKey('services-sale-unit-field'),
+                workspaceId: widget.workspaceId,
+                serviceId: widget.service!.id,
+                picked: widget.saleUnit,
+              ),
             SwitchListTile(
               key: const ValueKey('services-public'),
               contentPadding: EdgeInsets.zero,
@@ -321,6 +348,31 @@ class _CategoryField extends ConsumerWidget {
         onChanged: (v) {
           if (v != null) category.value = (id: v, label: options.where((c) => c.id == v).map((c) => c.label).firstOrNull ?? '');
         },
+      ),
+    );
+  }
+}
+
+/// #4546 -- the unit the service is sold in, its own value; shown for a service already kept, where the composition root wires it.
+class _SaleUnitField extends ConsumerWidget {
+  const _SaleUnitField({super.key, required this.workspaceId, required this.serviceId, required this.picked});
+
+  final String workspaceId;
+  final String serviceId;
+  final ValueNotifier<String?> picked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(serviceSaleUnitSaverProvider) == null) return const SizedBox.shrink();
+    final held = ref.watch(serviceSaleUnitProvider((workspaceId: workspaceId, serviceId: serviceId))).value ?? ''; // empty-ok: only the start of a picker; an unread unit shows none
+    return ValueListenableBuilder<String?>(
+      valueListenable: picked,
+      builder: (context, value, _) => LineUnitPicker(
+        key: const ValueKey('services-sale-unit'),
+        workspaceId: workspaceId,
+        value: value ?? held,
+        label: context.l10n.servicesSaleUnit,
+        onChanged: (code) => picked.value = code,
       ),
     );
   }

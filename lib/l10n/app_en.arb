@@ -924,9 +924,9 @@
   "@acctMapDelete": {
     "description": "#2370 Mappings sheet tooltip: remove a mapping."
   },
-  "acctMapKeyInvalid": "This is not a key of this kind.",
-  "@acctMapKeyInvalid": {
-    "description": "#2370 Mapping dialog error: the key is not of this kind."
+  "acctMapGroupMembers": "Members",
+  "@acctMapGroupMembers": {
+    "description": "#4531 Mapping dialog list heading: the members a party map can stand for."
   },
   "acctMapKind": "What is mapped",
   "@acctMapKind": {
@@ -960,13 +960,13 @@
       }
     }
   },
-  "acctMapParty": "Member",
+  "acctMapParty": "Member, site or supplier",
   "@acctMapParty": {
     "description": "#2370 Mapping dialog field: the member mapped."
   },
-  "acctMapQualifier": "Rate group (optional)",
-  "@acctMapQualifier": {
-    "description": "#2370 Mapping dialog field: the rate group or provider of a qualified role, optional."
+  "acctMapPickMissing": "Pick the record this stands for.",
+  "@acctMapPickMissing": {
+    "description": "#4531 Mapping dialog error: no record picked for the map."
   },
   "acctMapRemoteCode": "Code in the system",
   "@acctMapRemoteCode": {
@@ -988,13 +988,17 @@
   "@acctMapRole": {
     "description": "#2370 Mapping dialog field: the role of the books."
   },
-  "acctMapTaxKey": "Tax component",
-  "@acctMapTaxKey": {
-    "description": "#2370 Mapping dialog field: the tax component key."
+  "acctMapStateGone": "No longer there — map it again",
+  "@acctMapStateGone": {
+    "description": "#4531 Mappings sheet flag: the record was deleted, so the map is shown flagged."
   },
-  "acctMapTaxKeyHelper": "scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014",
-  "@acctMapTaxKeyHelper": {
-    "description": "#2370 Mapping dialog helper: the shape of a tax component key; keep the example unchanged."
+  "acctMapStateRetired": "Retired — map it again",
+  "@acctMapStateRetired": {
+    "description": "#4531 Mappings sheet flag: the record is out of use, so the map is shown flagged."
+  },
+  "acctMapStateUnlinked": "Not linked to a record — pick one",
+  "@acctMapStateUnlinked": {
+    "description": "#4531 Mappings sheet flag: the map points at no record of the business."
   },
   "acctMapsButton": "{count, plural, =0{Mappings} one{One mapping} other{{count} mappings}}",
   "@acctMapsButton": {
@@ -28523,6 +28527,14 @@
   "@libraryYours": {
     "description": "Shown as a title in workspace library screen (workspace)."
   },
+  "lineUnitAddConversion": "Add a conversion…",
+  "@lineUnitAddConversion": {
+    "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
+  },
+  "lineUnitAddConversionTitle": "Which unit?",
+  "@lineUnitAddConversionTitle": {
+    "description": "#4545 the title of the choice of the unit to add a conversion for"
+  },
   "linkedAccountsIntro": "Sign into this account with any linked identity. The available providers depend on your server.",
   "@linkedAccountsIntro": {
     "description": "Shown as the text in linked accounts screen (auth)."
@@ -41156,6 +41168,14 @@
   "@reportDocStockExpiry": {
     "description": "#4431 the expiry report"
   },
+  "reportDocTillDayReport": "Till day report",
+  "@reportDocTillDayReport": {
+    "description": "#4481 the till day report as a report kind"
+  },
+  "reportDocTillReceipt": "Till receipt",
+  "@reportDocTillReceipt": {
+    "description": "#4481 the till receipt as a report kind"
+  },
   "reportDocTrialBalance": "Trial balance",
   "@reportDocTrialBalance": {
     "description": "Report kind (#2376): the trial balance with its auxiliary balance"
@@ -41432,6 +41452,42 @@
   "reportFieldMeaningPurchaseOrder": "The buyer's purchase-order reference",
   "@reportFieldMeaningPurchaseOrder": {
     "description": "#966 report guide: meaning of purchase_order"
+  },
+  "reportFieldMeaningReceiptChange": "The change given back; empty when there was none",
+  "@reportFieldMeaningReceiptChange": {
+    "description": "#4481 report guide: meaning of receipt_change"
+  },
+  "reportFieldMeaningReceiptChangeLabel": "The words before the change given back",
+  "@reportFieldMeaningReceiptChangeLabel": {
+    "description": "#4481 report guide: meaning of receipt_change_label"
+  },
+  "reportFieldMeaningReceiptCopy": "The mark of a reprint with its number; empty on the original",
+  "@reportFieldMeaningReceiptCopy": {
+    "description": "#4481 report guide: meaning of receipt_copy"
+  },
+  "reportFieldMeaningReceiptFooter": "The words at the foot of a till receipt",
+  "@reportFieldMeaningReceiptFooter": {
+    "description": "#4481 report guide: meaning of receipt_footer"
+  },
+  "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
+  "@reportFieldMeaningReceiptTax": {
+    "description": "#4481 report guide: meaning of receipt_tax"
+  },
+  "reportFieldMeaningReceiptTaxLabel": "The words before the tax on a till document",
+  "@reportFieldMeaningReceiptTaxLabel": {
+    "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTenders": "How it was paid: each tender with its amount",
+  "@reportFieldMeaningReceiptTenders": {
+    "description": "#4481 report guide: meaning of receipt_tenders"
+  },
+  "reportFieldMeaningReceiptTitle": "The receipt's or day report's title with its number",
+  "@reportFieldMeaningReceiptTitle": {
+    "description": "#4481 report guide: meaning of receipt_title"
+  },
+  "reportFieldMeaningReceiptTotalLabel": "The words before the total on a till document",
+  "@reportFieldMeaningReceiptTotalLabel": {
+    "description": "#4481 report guide: meaning of receipt_total_label"
   },
   "reportFieldMeaningRecoveryIndemnity": "The recovery indemnity mention",
   "@reportFieldMeaningRecoveryIndemnity": {
@@ -43776,6 +43832,10 @@
         "type": "int"
       }
     }
+  },
+  "servicesSaleUnit": "Sale unit",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
   },
   "servicesSaveFailed": "The service could not be saved. Try again.",
   "@servicesSaveFailed": {
@@ -49321,6 +49381,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Fixed: the stock has already moved in this unit.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
+  },
   "stockEditItemTitle": "Stock settings of {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -49342,9 +49406,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Purchase unit",
+  "@stockEditPurchaseUnit": {
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
+  },
   "stockEditRemove": "Remove",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Sale unit",
+  "@stockEditSaleUnit": {
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditSave": "Save",
   "@stockEditSave": {
@@ -49382,9 +49454,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Group: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Package unit",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "None: the unit of the stock",
+  "@stockEditUnitNone": {
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Price of one",
   "@stockEditUnitPrice": {
@@ -49401,6 +49486,10 @@
   "stockEditUnitsTitle": "Package units",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Use the group's",
+  "@stockEditUseGroupUnit": {
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Nothing is in stock yet.",
   "@stockEmpty": {

@@ -646,6 +646,7 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 **Da sapere**
 
 - Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 <!-- anchor: user.money.accounting.export.profiles -->
@@ -765,7 +766,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
 - Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
-- Una riga venduta dalle scorte è nell’unità propria dell’articolo finché non la si cambia: il selettore **Unità** elenca prima le unità in cui l’articolo si converte già, poi ogni altra unità dell’attività. Sceglierne una chiede quante unità dell’articolo contiene (1 scatola = 12 pezzi); una volta salvata, la riga prende l’unità al suo prezzo convertito e le scorte si muovono nell’unità dell’articolo. **Nuova unità…** apre l’editor delle unità e riporta alla bozza.
+- Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Pagare fatture senza mese](help:user.money.finances.standalone)
 
@@ -916,6 +917,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 **Da sapere**
 
 - **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
+- **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
 - I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
@@ -1019,6 +1021,8 @@ Vende al banco con una stampante di scontrini nella Sua rete (80 o 58 mm, ESC/PO
 Attivi **Stampante di scontrini** (servono le sessioni di cassa). Il dispositivo di ogni cassa imposta la propria stampante: dopo una vendita prema **Configura la stampante di scontrini**, oppure apra **Stampante di scontrini**, e inserisca l'indirizzo della stampante nella Sua rete (Indirizzo della stampante) e la porta (9100 salvo indicazione diversa della stampante), la larghezza della carta, la tabella di codici, se vi è collegato un cassetto e se una vendita si stampa da sé, dopo una domanda o solo su richiesta. **Stampa di prova** stampa una pagina di prova.
 
 Dopo una vendita in contanti il cassetto si apre. **Stampa lo scontrino** stampa lo scontrino; **Stampa una copia** lo stampa di nuovo contrassegnato **COPIA 1**, **COPIA 2** e così via: una copia è contata e non prende mai un nuovo numero di scontrino. Il tasto **Aprire il cassetto** di un layout di cassa apre il cassetto fuori da una vendita. Quando la stampante non risponde, la cassa dice **Scontrino non stampato — la vendita è completa. Stampi di nuovo, o mostri lo scontrino per condividerlo.**: la vendita è comunque completa, e lo scontrino può essere mostrato e condiviso. In un browser non si stampa nulla: stampare richiede l'app.
+
+In un browser la cassa non ha una stampante propria: **Stampa lo scontrino** apre la finestra di stampa del browser con lo scontrino su una pagina larga quanto il rotolo della cassa (80 o 58 mm, da **Stampante di scontrini**), e **Stampa una copia** lo stampa di nuovo segnato come copia, contata allo stesso modo. Uno scontrino aperto in seguito, e il rapporto giornaliero, offrono lo stesso. Il cassetto non si apre da un browser.
 
 Provato finora: i byte rispetto ai file di riferimento e un ricevitore locale. Nessun modello di stampante è stato ancora provato.
 

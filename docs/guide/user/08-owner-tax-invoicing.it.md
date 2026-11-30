@@ -1401,6 +1401,29 @@ Tiene i Suoi registri IVA in un altro sistema contabile e deve mostrare come vi 
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Dove sono conservate le scritture](help:user.invoicing.records-location)
 
+<!-- anchor: user.invoicing.accounting-maps -->
+### Collegare i vostri record al sistema contabile
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sapere quale dei suoi conti, codici IVA e clienti rappresenta ciascuno dei Suoi record.
+
+**Passaggi**
+
+1. Apra [Contabilità e IVA](app:/money/accounting), tocchi **Sistemi contabili** e poi le corrispondenze della connessione.
+2. Tocchi **Aggiungi una corrispondenza** e scelga **Che cosa si associa**: un conto, un codice IVA, un cliente o un articolo.
+3. Scelga il record dalla Sua contabilità: il **Ruolo nella contabilità** del Suo piano dei conti, l'**Aliquota IVA** o il **Membro, sede o fornitore**.
+4. Indichi il **Codice nel sistema** (o il suo identificativo) usato dall'altro sistema e salvi.
+
+**Da sapere**
+
+- Non digita mai una chiave. L'app la ricava dal record scelto: un record rinominato mantiene il suo collegamento.
+- Un'aliquota IVA mantiene il collegamento quando cambia la sua percentuale; un documento viene consegnato con il codice dell'aliquota in vigore alla sua data.
+- Un ruolo viene proposto solo se il Suo piano dei conti ha un conto dietro di esso.
+- Un collegamento il cui record è stato dismesso, eliminato o mai trovato compare con **Dismesso — da collegare di nuovo**, **Non esiste più — da collegare di nuovo** o **Non collegato a un record — scegline uno**. Resta letto durante le consegne; lo apra e scelga un record per collegarlo di nuovo.
+
+**Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
+
 <!-- anchor: user.invoicing.records-location -->
 ### Dove sono conservate le scritture
 

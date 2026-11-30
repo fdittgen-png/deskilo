@@ -3,9 +3,11 @@
 // #4368 -- the day report on the till's receipt printer, at the paper width the device's printer has: the figures the
 // server froze, in the same words as on screen (the sessions and their differences, the takings by tender, the sales
 // by tax rate, cash paid in and out), the day's sales as the total. Shown only where the business prints its receipts.
+// #4481 -- in a browser it goes to the print dialog as a PDF on the roll the setting names.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/files/pdf_print.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -16,6 +18,7 @@ import '../../domain/escpos_receipt.dart';
 import '../../domain/till_day.dart';
 import '../../domain/till_print_job.dart';
 import '../../providers/till_printer_providers.dart';
+import '../till_web_print.dart';
 import 'day_report_view.dart' show dayTenderName;
 
 
@@ -62,19 +65,21 @@ class DayReportPrintButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(tillPrinterSettingsProvider).value;
-    if (!ref.watch(tillPrinterOnProvider) || settings == null || !settings.configured) return const SizedBox.shrink();
+    final web = ref.watch(pdfPrintAvailableProvider);
+    if (!ref.watch(tillPrinterOnProvider) || settings == null || !(web || settings.configured)) return const SizedBox.shrink();
     final l10n = context.l10n;
     return IconButton(
       key: const ValueKey('day-report-print'),
       tooltip: l10n.tillPrintReceipt,
       icon: const Icon(Icons.print_outlined),
       onPressed: () async {
-        final job = tillPrintJob(
-          receipt: dayReportPrint(l10n: l10n, fmt: appFormatOf(context), business: ref.read(tillBusinessProvider).name, report: report, currency: currency),
-          settings: settings,
-        );
+        final receipt = dayReportPrint(l10n: l10n, fmt: appFormatOf(context), business: ref.read(tillBusinessProvider).name, report: report, currency: currency);
         try {
-          await ref.read(receiptSenderProvider(settings)).send(job);
+          if (web) {
+            await printTillDocument(ref, kindId: 'till_day_report', receipt: receipt, settings: settings);
+          } else {
+            await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings));
+          }
           if (context.mounted) AppSnack.info(context, l10n.tillPrinted);
         } on Object catch (e, st) {
           TraceLogger.instance.warn('money', 'the day report was not printed', error: e, stackTrace: st);

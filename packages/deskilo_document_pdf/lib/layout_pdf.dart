@@ -48,7 +48,8 @@ Future<Uint8List> buildLayoutPdf({
   List<String>? diagnostics,
 }) async {
   final format = pdfPageFormatOf(document.paper);
-  final pageW = format.width, pageH = format.height;
+  final measure = _measureOf(format, document.paper);
+  final pageW = measure.width, pageH = measure.height;
   final margin = document.margin.resolve(pageW);
   // #902 — the letterhead sits near the top edge and the footer near the
   // bottom one; the text column keeps the side margin.
@@ -59,7 +60,7 @@ Future<Uint8List> buildLayoutPdf({
   final ctx = _Box(contentW, contentH, images, markup, diagnostics);
 
   final theme = pw.ThemeData.withFont(base: baseFont, bold: boldFont);
-  final place = RecipientPlacement(document, format, contentH, marginTop,
+  final place = RecipientPlacement(document, measure, contentH, marginTop,
       theme, (name: recipientName, address: recipientAddress));
   final windowOn = place.windowOn;
   final headerH = place.headerH;
@@ -71,64 +72,22 @@ Future<Uint8List> buildLayoutPdf({
   final doc = pw.Document(title: documentTitle);
   final markSize = math.min(120.0, 820 / math.max(watermark.length, 1));
 
-  doc.addPage(
-    pw.MultiPage(
+  doc.addPage(document.paper.roll
+      ? pw.Page(
+          pageFormat: format,
+          theme: theme,
+          margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
+          build: (context) => _rollColumn(document, ctx, place, contentH, additionalBody),
+        )
+      : pw.MultiPage(
       pageTheme: pw.PageTheme(
         pageFormat: format,
         theme: theme,
         margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-        buildBackground: !windowOn
-            ? null
-            : (context) => context.pageNumber != 1
-                ? pw.SizedBox()
-                : pw.FullPage(
-                    ignoreMargins: true,
-                    child: pw.Stack(children: [
-                      pw.Positioned(
-                        left: place.left,
-                        top: place.top,
-                        child: pw.SizedBox(
-                          width: place.width,
-                          height: place.height,
-                          child: addressWindowRecipient(
-                            name: recipientName,
-                            address: recipientAddress,
-                            fontSize: place.fontSize,
-                          ),
-                        ),
-                      ),
-                    ]),
-                  ),
-        buildForeground: watermark.isEmpty
-            ? null
-            : (context) => pw.FullPage(
-                  ignoreMargins: true,
-                  child: pw.Opacity(
-                    opacity: 0.5,
-                    child: pw.Center(
-                      child: pw.Transform.rotate(
-                        angle: math.pi / 4,
-                        child: pw.Text(watermark,
-                            style: pw.TextStyle(
-                                fontSize: markSize,
-                                color: PdfColors.grey400,
-                                fontWeight: pw.FontWeight.bold)),
-                      ),
-                    ),
-                  ),
-                ),
+        buildBackground: windowOn ? _windowOf(place, recipientName, recipientAddress) : null,
+        buildForeground: _watermarkOf(watermark, markSize),
       ),
-      header: (context) => context.pageNumber == 1
-          ? pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-              children: [
-                if (headerH == null) ctx.zone(document.header) else ctx.zone(document.header,
-                        height: headerH, clip: true, context: context),
-                if (reserve > 0) pw.SizedBox(height: reserve),
-              ],
-            )
-          : ctx.zone(document.continuation,
-              height: document.continuation.height?.resolve(contentH)),
+      header: _headerOf(document, ctx, headerH, reserve, contentH),
       footer: (context) => reportPageFooter(context,
         pageLabel: pageLabel,
         content: [ctx.zone(document.footer,
@@ -164,6 +123,75 @@ Future<Uint8List> buildLayoutPdf({
   if (lastPage != null) doc.addPage(lastPage);
   return doc.save();
 }
+
+/// #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one.
+PdfPageFormat _measureOf(PdfPageFormat format, Paper paper) =>
+    format.height.isFinite ? format : PdfPageFormat(format.width, paper.heightMm * PdfPageFormat.mm);
+
+/// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column.
+pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, double contentH,
+        List<pw.Widget> additionalBody) =>
+    pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+      children: [
+        ctx.zone(document.header),
+        ...place.recipientInFlow(),
+        ...ctx.children(document.body.children, height: contentH),
+        ...additionalBody,
+        ctx.zone(document.footer, bottomAligned: true),
+      ],
+    );
+
+/// The letterhead on the first page (cut at [headerH] when the window sets it, the body kept below [reserve]), the
+/// continuation header on the others.
+pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, double reserve, double contentH) =>
+    (context) => context.pageNumber == 1
+        ? pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: [
+              if (headerH == null)
+                ctx.zone(document.header)
+              else
+                ctx.zone(document.header, height: headerH, clip: true, context: context),
+              if (reserve > 0) pw.SizedBox(height: reserve),
+            ],
+          )
+        : ctx.zone(document.continuation, height: document.continuation.height?.resolve(contentH));
+
+/// The recipient in the envelope window, on the first page only.
+pw.BuildCallback _windowOf(RecipientPlacement place, String name, String address) => (context) => context.pageNumber != 1
+    ? pw.SizedBox()
+    : pw.FullPage(
+        ignoreMargins: true,
+        child: pw.Stack(children: [
+          pw.Positioned(
+            left: place.left,
+            top: place.top,
+            child: pw.SizedBox(
+              width: place.width,
+              height: place.height,
+              child: addressWindowRecipient(name: name, address: address, fontSize: place.fontSize),
+            ),
+          ),
+        ]),
+      );
+
+/// The watermark drawn across every page, or null when there is none.
+pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.isEmpty
+    ? null
+    : (context) => pw.FullPage(
+          ignoreMargins: true,
+          child: pw.Opacity(
+            opacity: 0.5,
+            child: pw.Center(
+              child: pw.Transform.rotate(
+                angle: math.pi / 4,
+                child: pw.Text(watermark,
+                    style: pw.TextStyle(fontSize: markSize, color: PdfColors.grey400, fontWeight: pw.FontWeight.bold)),
+              ),
+            ),
+          ),
+        );
 
 /// The box an element resolves against: its parent's width and height,
 /// and the image library.

@@ -3057,6 +3057,7 @@ The categories the services are listed under, on the services page and on the pu
 **Good to know**
 
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
 <!-- anchor: user.money.accounting.export.profiles -->
@@ -3176,7 +3177,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
-- A line sold from stock is in the item's own unit until you change it: the **Unit** picker lists the units the item already converts from first, then every other unit of the business. Choosing one of those asks how many of the item's unit it holds (1 box = 12 pieces); once saved, the line takes the unit at its converted price and the stock moves in the item's unit. **New unit…** opens the units editor and brings you back to the draft.
+- A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 
 **See also:** [Billing customers](#billing-customers) · [Paying invoices without a month](#paying-invoices-without-a-month)
 
@@ -3327,6 +3328,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 **Good to know**
 
 - **Edit name, price and VAT** needs the right to manage services; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
+- **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
 - The badges at the top of the page name what the item still needs.
 - After a save the page shows the new value at once, and so does the list.
 
@@ -3430,6 +3432,8 @@ You sell at a counter with a receipt printer on your network (80 or 58 mm, ESC/P
 Turn on **Receipt printer** (it needs till sessions). Each till's device sets its own printer: after a sale press **Set up the receipt printer**, or open **Receipt printer**, and enter the printer's address on your network (Printer address) and its port (9100 unless the printer says otherwise), the paper width, the code page, whether a cash drawer hangs on it, and whether a sale prints by itself, after asking, or only when asked. **Test print** prints a test page.
 
 After a cash sale the drawer opens. **Print the receipt** prints the receipt; **Print a copy** prints it again marked **COPY 1**, **COPY 2**, and so on: a copy is counted and never takes a new receipt number. The **Open the drawer** key of a till layout opens the drawer outside a sale. When the printer cannot be reached the till says **Receipt not printed — the sale is complete. Print again, or show the receipt to share it.**: the sale is complete either way, and the receipt can be shown and shared. In a browser nothing prints: printing needs the app.
+
+In a browser the till has no printer of its own: **Print the receipt** opens the browser's print dialog with the receipt as a page as wide as the till's roll (80 or 58 mm, from **Receipt printer**), and **Print a copy** prints it again marked as a copy, counted the same way. A receipt opened later, and the day report, offer the same. The drawer does not open from a browser.
 
 Tested so far: the bytes against goldens and a local listener. No printer model has been tried yet.
 
@@ -7166,6 +7170,29 @@ You keep your VAT records in another accounting system, and you need to show how
 - An empty list says "Nothing was handed out or delivered in this period."
 
 **See also:** [Accounting exports](#accounting-exports) · [Where the records are kept](#where-the-records-are-kept)
+
+<!-- anchor: user.invoicing.accounting-maps -->
+### Mapping your records to the accounting system
+
+**Audience:** Owner · Billing administrator
+
+You deliver documents to Pennylane or Business Central, and the other system needs to know which of its accounts, tax codes and customers stands for each of your records.
+
+**Steps**
+
+1. Open [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), tap **Accounting systems**, then the mappings of the connection.
+2. Tap **Add a mapping** and choose **What is mapped**: an account, a tax code, a customer or an item.
+3. Pick the record from your own books: the **Role in the books** of your chart of accounts, the **VAT rate**, or the **Member, site or supplier**.
+4. Give the **Code in the system** (or its identifier) the other system uses, then save.
+
+**Good to know**
+
+- You never type a key. The app derives it from the record you picked, so a renamed record keeps its mapping.
+- A VAT rate keeps its mapping when its percentage changes; a document is delivered with the code of the rate in force on its date.
+- A role is offered only if your chart of accounts has an account behind it.
+- A mapping whose record was switched off, deleted or never matched is listed with **Retired — map it again**, **No longer there — map it again** or **Not linked to a record — pick one**. It is still read when documents are delivered; open it and pick a record to map it again.
+
+**See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept

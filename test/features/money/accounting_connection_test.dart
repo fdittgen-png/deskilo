@@ -115,7 +115,7 @@ void main() {
     expect(ok(AccountingMapKind.account, 'revenue:standard'), isTrue);
     expect(ok(AccountingMapKind.account, 'Revenue'), isFalse);
     expect(ok(AccountingMapKind.item, 'revenue'), isTrue);
-    expect(ok(AccountingMapKind.party, memberMapKey(_member)), isTrue);
+    expect(ok(AccountingMapKind.party, 'member:$_member'), isTrue);
     expect(ok(AccountingMapKind.party, 'member:42'), isFalse);
   });
 
@@ -124,13 +124,16 @@ void main() {
     final commands = AccountingConnectionCommands(repo);
     final c = (await commands.connectWithToken('ws', issuerSiteId: 's', targetId: 'pennylane_api',
         displayName: ' Pennylane ', token: 'tok-secret-2370', remoteTenantId: ''))!;
-    expect(mapDraftProblem(const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|5.5', remoteCode: 'FR_55')),
+    expect(mapDraftProblem(const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|5.5', remoteCode: 'FR_55', localId: 'rate-1')),
         MapDraftProblem.key);
-    expect(mapDraftProblem(const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|taxed|5.5|2014')),
+    expect(mapDraftProblem(const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|taxed|5.5|2014', localId: 'rate-1')),
         MapDraftProblem.remote);
-    expect(await commands.saveMap(c.id, const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|5.5', remoteCode: 'x')), isNull);
+    expect(mapDraftProblem(const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|taxed|5.5|2014', remoteCode: 'FR_55')),
+        MapDraftProblem.local, reason: 'a map is never saved without the record it stands for');
+    expect(await commands.saveMap(c.id, const AccountingMapDraft(kind: AccountingMapKind.tax, key: 'VAT|FR|5.5', remoteCode: 'x', localId: 'rate-1')), isNull);
     final saved = (await commands.saveMap(c.id,
-        const AccountingMapDraft(kind: AccountingMapKind.tax, key: ' VAT|FR|taxed|5.5|2014 ', remoteCode: ' FR_55 ')))!;
+        const AccountingMapDraft(kind: AccountingMapKind.tax, key: ' VAT|FR|taxed|5.5|2014 ', remoteCode: ' FR_55 ', localId: 'rate-1')))!;
+    expect(saved.maps.single.localId, 'rate-1');
     expect(saved.maps.single.key, 'VAT|FR|taxed|5.5|2014');
     expect(saved.maps.single.remote, 'FR_55');
   });
