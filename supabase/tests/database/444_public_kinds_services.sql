@@ -27,6 +27,11 @@ insert into public.setting_values(scope,workspace_id,key,value) values
  ('workspace','00000000-0000-4000-8000-0000003553b1','business.kind','"studio"'),
  ('workspace','00000000-0000-4000-8000-0000003553b1','business.more_kinds','"coworking"'),
  ('workspace','00000000-0000-4000-8000-0000003553b2','business.kind','"practice"');
+-- #4529: the categories are the business's own records, made before a service names one
+insert into public.service_categories (workspace_id, code, label) values
+ ('00000000-0000-4000-8000-0000003553b1', 'classes', 'Classes'),
+ ('00000000-0000-4000-8000-0000003553b2', 'body', 'Body'),
+ ('00000000-0000-4000-8000-0000003553b2', 'aaa', 'Aaa');
 insert into public.services(id,workspace_id,name,price_cents,active,is_public,category,duration_minutes,sort_order) values
  ('00000000-0000-4000-8000-0000003553d1','00000000-0000-4000-8000-0000003553b1','Yoga flow',2500,true,true,'Classes',60,1),
  ('00000000-0000-4000-8000-0000003553d2','00000000-0000-4000-8000-0000003553b1','SECRET-UNPUBLISHED-3553',1000,true,false,null,null,2),

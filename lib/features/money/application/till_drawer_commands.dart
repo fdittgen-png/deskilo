@@ -37,6 +37,13 @@ class TillDrawerCommands {
     return saved;
   }
 
+  /// #4530 -- a till category: a new one (no [code]) or an existing one's name, position and archive.
+  Future<TillCategory> saveTillCategory({String? code, required String name, int? position, bool? archived}) async {
+    final saved = await _port.saveTillCategory(workspaceId, code: code, name: name, position: position, archived: archived);
+    _ref.invalidate(tillCategoriesProvider(workspaceId));
+    return saved;
+  }
+
   Future<DrawerOpened> openSession({required String requestId, required String tillId, required int floatMinor, Denominations? denominations}) async {
     final opened = await _port.openSession(workspaceId, requestId: requestId, tillId: tillId, floatMinor: floatMinor, denominations: denominations);
     _ref.invalidate(tillDrawerProvider(workspaceId));

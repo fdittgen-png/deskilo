@@ -1,0 +1,17 @@
+{
+  "featureTillCategoriesTitle": "Categorías de caja",
+  "featureTillCategoriesDesc": "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos.",
+  "tillCategoriesTitle": "Categorías de caja",
+  "tillCategoriesSubtitle": "Los chips bajo los que la caja agrupa sus teclas, en el orden que se muestra aquí.",
+  "tillCategoriesAdd": "Añadir una categoría",
+  "tillCategoriesEdit": "Editar la categoría",
+  "tillCategoriesName": "Nombre",
+  "tillCategoriesNameMissing": "Dé un nombre a la categoría.",
+  "tillCategoriesNameTooLong": "Como máximo {max} caracteres.",
+  "tillCategoriesNameTaken": "Otra categoría ya tiene este nombre.",
+  "tillCategoriesUnknown": "Esta categoría no es de este negocio.",
+  "tillCategoriesArchived": "Archivada",
+  "tillCategoriesArchivedHelp": "Una categoría archivada se queda en los grupos y artículos que la llevan y en sus teclas de caja; ya no se ofrece.",
+  "tillCategoriesArchivedName": "{name} (archivada)",
+  "tillCategoriesSaved": "La categoría está guardada."
+}

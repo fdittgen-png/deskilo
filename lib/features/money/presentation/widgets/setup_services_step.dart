@@ -51,7 +51,6 @@ class _SetupServicesStepState extends ConsumerState<SetupServicesStep> {
         ref,
         workspaceId: widget.workspaceId,
         service: service,
-        categories: [for (final s in stored) s.category],
       );
 
   @override

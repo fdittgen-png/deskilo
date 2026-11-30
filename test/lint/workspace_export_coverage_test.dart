@@ -78,6 +78,7 @@ final Set<String> _exported = {
 /// disagree with in review.
 const Map<String, String> _notExported = {
   'counter_cash_reasons': 'the reasons of cash in and out of a till drawer (#4514): the built-in ones come with every business, its own ones are a few names typed again on Master data, and the cash entries and counts exported keep the code they were recorded with',
+  'till_categories': 'the categories a till groups its keys under (#4530): a few names the business types again on Master data, and the items and groups exported keep no till category of their own (their till_category is a parameter, set again from the groups\' sheet by a configuration transfer)',
   'till_layouts': 'the arrangement of a till\'s keys and tools (#4448): it names this installation\'s tills and items by their ids, which a workbook of one business does not carry; a layout is set up again from its trade template in a few taps, and the tills and items it arranges are exported',
   'billing_access_grants': 'an account\'s access to one billing customer\'s documents (#4164): a login of this installation and a one-time code, which identify nobody outside it and must never leave it in a workbook; the billing customers themselves are exported (billing_parties), and access is granted again only by a new invitation',
   'configuration_choice_events': 'the server\'s record of what each confirmation of a business kind did (#4168): append-only provenance of a configuration choice, never a business record; the settings and features it concerns are exported with the workspace, and the person who confirmed is a user id returned to them by their own rights request',
@@ -649,6 +650,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // #4479 — the purchase VAT and the receive unit an item keeps of its own against its group: overrides like the units above, read
     // through item_effective_core and set again from the group's sheet by a configuration transfer.
     'default_purchase_vat_rate_id', 'default_receive_unit', 'default_receive_factor_num', 'default_receive_factor_den',
+    // #4529 — the record of the category a service is listed under: the sheet carries its text (`category`, the label); the table
+    // service_categories joins the business's export, and the identity is this installation's own, set again from the label.
+    'category_id',
     // #4523 — the text a label format held before the upgrade cleared it: a mark for this installation's owner to choose
     // a format again, read through the label read; a configuration transfer carries the format itself.
     'label_template_lost',

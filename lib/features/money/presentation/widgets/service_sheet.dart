@@ -15,27 +15,28 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show newRequestId;
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/save_service.dart';
+import '../../domain/service_category.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/service_category_providers.dart';
 import 'vat_rate_field.dart';
 
 /// Opens and saves the service editor.
 abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
-  /// workspace; [categories] are proposed for the category field.
+  /// workspace; its category is picked among the business's own (#4529).
   static Future<void> open(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     ServiceItem? service,
-    Iterable<String> categories = const [],
   }) async {
     final l10n = context.l10n;
     // #4376 — one request id per sheet: a retry of the same save is the same request.
@@ -46,10 +47,7 @@ abstract final class ServiceEditor {
       size: TaskSize.standard,
       builder: (context) => _ServiceSheet(
         service: service,
-        categories: {
-          for (final c in categories)
-            if (c.trim().isNotEmpty) c.trim(),
-        }.toList()..sort(),
+        workspaceId: workspaceId,
       ),
     );
     if (draft == null || !context.mounted) return;
@@ -82,10 +80,10 @@ abstract final class ServiceEditor {
 }
 
 class _ServiceSheet extends ConsumerStatefulWidget {
-  const _ServiceSheet({this.service, this.categories = const []});
+  const _ServiceSheet({this.service, required this.workspaceId});
 
   final ServiceItem? service;
-  final List<String> categories;
+  final String workspaceId;
 
   @override
   ConsumerState<_ServiceSheet> createState() => _ServiceSheetState();
@@ -96,7 +94,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   late final TextEditingController _price;
   late final TextEditingController _description;
   late final TextEditingController _duration;
-  late final TextEditingController _category;
+  late final ValueNotifier<({String id, String label})> _category;
   late bool _active;
   late bool _public;
   late String _vatRateId;
@@ -116,7 +114,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _duration = TextEditingController(
       text: service?.durationMinutes?.toString() ?? '',
     );
-    _category = TextEditingController(text: service?.category ?? '');
+    _category = ValueNotifier((id: service?.categoryId ?? '', label: service?.category ?? ''));
     _active = service?.active ?? true;
     _public = service?.isPublic ?? false;
     _vatRateId = service?.vatRateId ?? '';
@@ -148,7 +146,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       details: ServiceDetails(
         description: _description.text,
         durationMinutes: duration.minutes,
-        category: _category.text,
+        category: _category.value.label,
+        categoryId: _category.value.id,
         isPublic: _public,
       ),
     );
@@ -248,8 +247,10 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             ),
             const FormGap(),
             _CategoryField(
-              controller: _category,
-              categories: widget.categories,
+              key: const ValueKey('services-category-field'),
+              workspaceId: widget.workspaceId,
+              held: widget.service,
+              category: _category,
             ),
             SwitchListTile(
               key: const ValueKey('services-public'),
@@ -289,67 +290,38 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   }
 }
 
-/// The category, with the workspace's existing categories proposed as the
-/// owner types (free text: a new category is just a new word).
-class _CategoryField extends StatefulWidget {
-  const _CategoryField({required this.controller, required this.categories});
+/// #4529 -- the category, picked among the business's own: the active ones, none, and the one the service already holds when it has
+/// been retired since (it stays, marked, and is not offered to another service).
+class _CategoryField extends ConsumerWidget {
+  const _CategoryField({super.key, required this.workspaceId, required this.held, required this.category});
 
-  final TextEditingController controller;
-  final List<String> categories;
-
-  @override
-  State<_CategoryField> createState() => _CategoryFieldState();
-}
-
-class _CategoryFieldState extends State<_CategoryField> {
-  final _focus = FocusNode();
+  final String workspaceId;
+  final ServiceItem? held;
+  final ValueNotifier<({String id, String label})> category;
 
   @override
-  void dispose() {
-    _focus.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => RawAutocomplete<String>(
-    textEditingController: widget.controller,
-    focusNode: _focus,
-    optionsBuilder: (value) {
-      final typed = foldForSearch(value.text.trim());
-      return [
-        for (final c in widget.categories)
-          if (typed.isEmpty || foldForSearch(c).contains(typed)) c,
-      ];
-    },
-    fieldViewBuilder: (context, controller, focusNode, onSubmit) =>
-        AppTextField(
-          key: const ValueKey('services-category'),
-          controller: controller,
-          focusNode: focusNode,
-          label: context.l10n.servicesCategory,
-          maxLength: ServiceLimits.categoryMaxLength,
-        ),
-    optionsViewBuilder: (context, onSelected, options) => Align(
-      alignment: Alignment.topLeft,
-      child: Material(
-        elevation: 4,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height / 3,
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              for (final o in options)
-                ListTile(
-                  key: ValueKey('services-category-option-$o'),
-                  title: Text(o),
-                  onTap: () => onSelected(o),
-                ),
-            ],
-          ),
-        ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final all = ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const <ServiceCategory>[]; // empty-ok: only options; an unread list offers none
+    final heldId = held?.categoryId ?? '';
+    final options = [
+      for (final c in all)
+        if (!c.retired || c.id == heldId) c,
+    ];
+    return ValueListenableBuilder(
+      valueListenable: category,
+      builder: (context, current, _) => AppDropdownField<String>(
+        key: const ValueKey('services-category'),
+        label: l10n.servicesCategory,
+        value: options.any((c) => c.id == current.id) ? current.id : '',
+        items: [
+          ('', l10n.servicesCategoryNone),
+          for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
+        ],
+        onChanged: (v) {
+          if (v != null) category.value = (id: v, label: options.where((c) => c.id == v).map((c) => c.label).firstOrNull ?? '');
+        },
       ),
-    ),
-  );
+    );
+  }
 }
