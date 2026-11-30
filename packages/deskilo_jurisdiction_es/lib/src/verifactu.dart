@@ -54,6 +54,8 @@ class VerifactuRecord {
     this.buyerName = '',
     this.buyerNif = '',
     this.breakdown = const [],
+    this.rectifiedNumber = '',
+    this.rectifiedIssueDate = '',
   });
 
   /// IDEmisorFactura — the seller's NIF, without the 'ES' prefix.
@@ -94,7 +96,47 @@ class VerifactuRecord {
   /// One entry per VAT rate of the invoice.
   final List<RegisterVatLine> breakdown;
 
+  /// #4560 -- the invoice an R1 rectifies (FacturasRectificadas): its number
+  /// and its issue date, dd-MM-yyyy; '' when the record names none. Not a
+  /// field the huella covers.
+  final String rectifiedNumber;
+  final String rectifiedIssueDate;
+
   bool get isFirst => previousHuella.isEmpty;
+
+  /// The same R1 record naming the invoice it rectifies, [number] issued on
+  /// [issuedAt]: its huella is left as it is, the block not being one of its
+  /// fields. Only a rectification names one.
+  VerifactuRecord rectifying({
+    required String number,
+    required DateTime issuedAt,
+  }) {
+    if (!type.startsWith('R')) {
+      throw ArgumentError.value(
+        type,
+        'type',
+        'only a rectification names the invoice it rectifies',
+      );
+    }
+    return VerifactuRecord(
+      issuerNif: issuerNif,
+      number: this.number,
+      issueDate: issueDate,
+      type: type,
+      taxTotal: taxTotal,
+      grandTotal: grandTotal,
+      previousHuella: previousHuella,
+      generatedAt: generatedAt,
+      huella: huella,
+      previousNumber: previousNumber,
+      previousIssueDate: previousIssueDate,
+      buyerName: buyerName,
+      buyerNif: buyerNif,
+      breakdown: breakdown,
+      rectifiedNumber: number,
+      rectifiedIssueDate: _verifactuDate(issuedAt),
+    );
+  }
 
   /// The same record with its amounts replaced, the huella left as is — a
   /// tampered copy, which [verifactuChainHolds] must catch.
@@ -114,6 +156,8 @@ class VerifactuRecord {
         buyerName: buyerName,
         buyerNif: buyerNif,
         breakdown: breakdown,
+        rectifiedNumber: rectifiedNumber,
+        rectifiedIssueDate: rectifiedIssueDate,
       );
 }
 
@@ -341,6 +385,17 @@ String verifactuRecordXml(
       el('TipoFactura', r.type);
       // A rectification "por diferencias" states the change itself.
       if (r.type.startsWith('R')) el('TipoRectificativa', 'I');
+      // #4560 -- the invoice it rectifies, by the issuer's NIF, its number
+      // and its date (Validaciones §4: only on R1-R5).
+      if (r.rectifiedNumber.isNotEmpty) {
+        b.element(
+          'sum1:FacturasRectificadas',
+          nest: () => b.element(
+            'sum1:IDFacturaRectificada',
+            nest: () => id(r.issuerNif, r.rectifiedNumber, r.rectifiedIssueDate),
+          ),
+        );
+      }
       el('DescripcionOperacion', description);
       if (r.buyerNif.isNotEmpty) {
         b.element(
