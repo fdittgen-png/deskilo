@@ -10,6 +10,20 @@ import '../domain/accounting_export_profile.dart';
 class InMemoryAccountingExportProfiles implements AccountingExportProfileRepository {
   InMemoryAccountingExportProfiles();
 
+  /// The Demo's business keeps the numbers of its accountant's file for the whole business (DATEV, SKR03-length accounts).
+  InMemoryAccountingExportProfiles.starter(String workspaceId) {
+    _byWorkspace[workspaceId] = [
+      AccountingExportProfile(
+        id: '$workspaceId-profile-${_next++}',
+        siteId: null,
+        target: _target,
+        formatId: datevProfileFormat,
+        settings: const DatevProfileSettings(consultantNumber: '1234567', clientNumber: '12345'),
+        retired: false,
+      ),
+    ];
+  }
+
   final Map<String, List<AccountingExportProfile>> _byWorkspace = {};
   int _next = 0;
   static const _target = 'datev';
