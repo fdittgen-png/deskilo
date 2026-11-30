@@ -13,6 +13,7 @@ import 'package:deskilo/app/refusals_wiring.dart';
 import 'package:deskilo/core/country/postal_geography.dart';
 import 'package:deskilo/core/demo/demo_loader.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/help/presentation/help_gate.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
@@ -27,6 +28,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await loadDemoLibrary();
   // #4536 — the compile-time copy of the countries an address may name is a deferred library too.
   await PostalGeography.ensureLoaded();
+  // #3828 — the in-app help is a deferred library as well.
+  await loadHelpLibrary();
   // #4413 — the features' refusal words, as main.dart registers them.
   registerFeatureRefusals();
   await testMain();

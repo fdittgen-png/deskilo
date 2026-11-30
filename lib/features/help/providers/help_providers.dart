@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/trace/trace_logger.dart';
-import '../presentation/screens/help_screen.dart';
+import '../presentation/help_assets.dart';
 
 part 'help_providers.g.dart';
 
