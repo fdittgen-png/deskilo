@@ -349,10 +349,7 @@ class PutAwayDraft {
           required: true,
           label: l10n.purchaseOrderUnit,
           value: p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit),
-          onChanged: (u) {
-            p.unit = u == (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit) ? null : u;
-            refresh();
-          },
+          onChanged: (u) { p.unit = u == (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit) ? null : u; refresh(); },
         ),
       KeyedSubtree(
         // a scan sets the place from outside: the field starts again from it

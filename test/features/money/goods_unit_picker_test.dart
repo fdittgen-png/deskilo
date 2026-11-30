@@ -22,11 +22,11 @@ class _World {
   List<LineUnit> converts = [_piece];
 }
 
-Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {bool canAdd = true}) async {
+Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {bool canAdd = true, List<LineUnit> converts = const [_piece]}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final w = _World();
+  final w = _World()..converts = converts;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -109,8 +109,7 @@ void main() {
       testWidgets('a unit that converts is picked, and the line takes its price', (tester) async {
         final form = StandaloneLineForm();
         addTearDown(form.dispose);
-        final w = await _pump(tester, form, size);
-        w.converts = [_piece, _box];
+        await _pump(tester, form, size, converts: [_piece, _box]);
         await _openPicker(tester);
         await tester.tap(find.text('Box').last);
         await _settle(tester);

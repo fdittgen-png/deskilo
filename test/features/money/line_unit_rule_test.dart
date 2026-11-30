@@ -60,7 +60,9 @@ void main() {
     test('a stocked item offers its units and starts a sale in its sale unit, a purchase in its purchase unit', () {
       const item = ItemOrderUnits(units: [piece, carton], defaultUnit: 'carton', saleUnit: 'piece', inventoryUnit: 'piece');
       final sell = offerLineUnits(business: business, item: item, use: LineUnitUse.sell);
-      expect((sell.units.map((u) => u.code).toList(), sell.startUnit, sell.inventoryUnit), (['piece', 'carton'], 'piece', 'piece'));
+      expect(sell.units.map((u) => u.code), ['piece', 'carton']);
+      expect(sell.startUnit, 'piece');
+      expect(sell.inventoryUnit, 'piece');
       expect(offerLineUnits(business: business, item: item, use: LineUnitUse.buy).startUnit, 'carton');
       expect(offerLineUnits(business: business, item: item, use: LineUnitUse.receive).startUnit, 'carton');
     });

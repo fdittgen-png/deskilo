@@ -13,7 +13,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/line_unit_offer.dart';
-import '../../providers/pickable_units_provider.dart' show ItemConversionSaver, itemConversionSaverProvider, itemOrderUnitsProvider;
+import '../../providers/pickable_units_provider.dart' show ItemConversionSaver, itemConversionSaverProvider;
 import '../standalone/goods_conversion_dialog.dart';
 import '../standalone/line_unit_text.dart';
 
@@ -98,7 +98,7 @@ class LineUnitPicker extends ConsumerWidget {
       AppSnack.error(context, problem ?? l.standaloneInvoiceLineConversionFailed);
       return;
     }
-    ref.invalidate(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: item, supplierId: supplierId)));
+    refreshItemUnits(ref, workspaceId: workspaceId, itemId: item, supplierId: supplierId);
     onChanged(unit.code);
   }
 

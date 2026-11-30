@@ -6,6 +6,7 @@
 // an item without stock management, offers the business's units. The offer is read through [lineUnitOfferProvider]; nothing else of the
 // money feature reads the units providers (test/lint/line_unit_picker_only_test.dart).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../domain/line_unit.dart';
 import 'pickable_units_provider.dart';
@@ -19,6 +20,7 @@ typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inven
 
 /// The rule, over what was read: [item] is what the stock answers for the item (null: no item, or one without stock management),
 /// [business] the business's units and [builtIn] the units a free line always offers.
+@visibleForTesting
 LineUnitOffer offerLineUnits({
   required List<LineUnit> business,
   List<LineUnit> builtIn = const [],
@@ -68,6 +70,10 @@ final lineUnitOfferProvider = Provider.autoDispose.family<LineUnitOffer, _OfferK
   }
   return offerLineUnits(business: business, builtIn: key.builtIn, item: read.value, use: key.use);
 });
+
+/// The units an item converts from are read again: after a conversion was saved for it.
+void refreshItemUnits(WidgetRef ref, {required String workspaceId, required String itemId, String? supplierId}) =>
+    ref.invalidate(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)));
 
 /// The offer of a line of [itemId], once the stock has answered: for code that starts a line (`startGoodsLine`) and cannot watch.
 Future<LineUnitOffer> readLineUnitOffer(ProviderContainer container, {required String workspaceId, required String itemId, required LineUnitUse use, String? supplierId}) async {
