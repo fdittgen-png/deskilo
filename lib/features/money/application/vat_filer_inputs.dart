@@ -8,6 +8,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show VatDe
 
 import '../domain/vat_filing_files.dart';
 import '../domain/vat_filing_profile.dart';
+import 'vat_filing_profile_commands.dart';
 
 /// The party [filer] recorded, its basis read from the tax-point choice it kept.
 VatFilingParty _partyOf(VatReturnFiler filer, {required TaxReferenceSet reference}) => VatFilingParty(
@@ -92,4 +93,32 @@ VatFilePlan vatFilePlan(
     askNothing: !notRecorded && _factsKept(asked, row?.facts),
     keepAnswers: !notRecorded && row == null && asked.isNotEmpty,
   );
+}
+
+/// The filing profiles of the business while the feature is on: every row (a return names its row even once retired), and how the
+/// facts answered for a file are kept so the next file asks them no more.
+typedef VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Function(String country, VatFilerProfile facts) keep});
+
+/// Reads the [VatFilerSource] of the current business; none while the feature is off or no business is open.
+class VatFilerSources {
+  const VatFilerSources({required this.on, required this.workspaceId, required this.profiles, required this.commands, required this.refresh});
+
+  final bool on;
+  final String? workspaceId;
+  final Future<List<VatFilingProfile>> Function(String workspaceId) profiles;
+  final VatFilingProfileCommands commands;
+  final void Function(String workspaceId) refresh;
+
+  Future<VatFilerSource?> read() async {
+    final id = workspaceId;
+    if (!on || id == null) return null;
+    return (
+      profiles: await profiles(id),
+      keep: (String country, VatFilerProfile facts) async {
+        // a refusal only means the next file asks again: the file itself is still saved
+        await commands.save(id, countryCode: country, facts: facts);
+        refresh(id);
+      },
+    );
+  }
 }

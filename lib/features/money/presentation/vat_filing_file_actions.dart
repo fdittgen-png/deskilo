@@ -5,9 +5,7 @@
 // channel that files it; nothing here transmits.
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -18,9 +16,6 @@ import '../application/jurisdiction/installed_vat_filings.dart';
 import '../application/save_vat_filing_file.dart';
 import '../application/vat_filer_inputs.dart';
 import '../domain/vat_filing_files.dart';
-import '../domain/vat_filing_profile.dart';
-import '../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
-import '../providers/vat_filing_profile_providers.dart';
 import 'vat_filing_facts_dialogs.dart';
 
 /// The words of each file button, by the id the add-on declares
@@ -42,34 +37,11 @@ String? vatFilingFileLabel(AppLocalizations l10n, String? country) {
   return _fileButtonLabels[id]?.call(l10n);
 }
 
-/// #4533 -- the filing profiles of the business when the feature is on: every row (a return names its row even once retired), and how
-/// the facts answered for a file are kept so the next file asks them no more.
-typedef _VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Function(String country, VatFilerProfile facts) keep});
-
-/// The filing profiles of the current business while the feature is on; null when it is off (the file is stated for the business as
-/// it stands and the facts are asked, as before). Kept answers refresh the list.
-Future<_VatFilerSource?> _filerSourceOf(WidgetRef ref) async {
-  final ws = ref.read(currentWorkspaceProvider).value;
-  if (ws == null || !featureOn(ref.read(enabledFeatureKeysProvider), vatFilingProfilesKey, byDefault: false)) return null;
-  final profiles = await ref.read(vatFilingProfilesProvider(ws.id).future);
-  final commands = ref.read(vatFilingProfileCommandsProvider);
-  return (
-    profiles: profiles,
-    keep: (String country, VatFilerProfile facts) async {
-      // a refusal only means the next file asks again: the file itself is still saved
-      await commands.save(ws.id, countryCode: country, facts: facts);
-      ref.invalidate(vatFilingProfilesProvider(ws.id));
-    },
-  );
-}
-
 /// Asks what the file still needs, then lets [save] write it.
-/// #4533 -- while the filing profiles are on, the file is stated for the party the return recorded and with the facts of the profile row
-/// it names; only what that row lacks is asked, and a business with no row for its country keeps the answers from the period's first
-/// day. A filed return that recorded no filer says so, and its facts are asked.
-Future<void> exportVatFilingFile(BuildContext context, WidgetRef ref, SaveVatFilingFile save, VatDeclaration declaration) async {
-  final filer = await _filerSourceOf(ref);
-  if (!context.mounted) return;
+/// #4533 -- with [filer] (the filing profiles, while the feature is on), the file is stated for the party the return recorded and with
+/// the facts of the profile row it names; only what that row lacks is asked, and a business with no row for its country keeps the answers
+/// from the period's first day. A filed return that recorded no filer says so, and its facts are asked.
+Future<void> exportVatFilingFile(BuildContext context, SaveVatFilingFile save, VatDeclaration declaration, {VatFilerSource? filer}) async {
   final l10n = context.l10n;
   final country = save.country;
   final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};

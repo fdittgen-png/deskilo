@@ -104,7 +104,10 @@ Future<void> _pumpButton(
               ref.watch(currentWorkspaceProvider);
               return TextButton(
                 key: const ValueKey('file'),
-                onPressed: () => exportVatFilingFile(context, ref, save, declaration),
+                onPressed: () async {
+                  final filer = await ref.read(vatFilerSourcesProvider).read();
+                  if (context.mounted) await exportVatFilingFile(context, save, declaration, filer: filer);
+                },
                 child: const Text('file'),
               );
             },
