@@ -3080,6 +3080,26 @@ I numeri che servono al file di un commercialista sono conservati una volta per 
 - Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
 - Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Profili di dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Chi presenta le dichiarazioni IVA viene conservato per Paese, con il giorno da cui si applica ciascun insieme di dati: l’ufficio delle entrate, il numero fiscale tedesco (Steuernummer), la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata: il file di una dichiarazione presentata non cambia quando l’impresa o i suoi dati cambiano in seguito.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di dichiarazione IVA**.
+2. Toccare **Aggiunga dati di dichiarazione**, scegliere il **Paese** e il giorno da cui si applicano i dati, compilare ciò che il Paese richiede e salvare.
+3. Per cambiare i dati, toccare una riga: una nuova riga parte dai suoi dati con un giorno proprio. La riga precedente resta per le dichiarazioni preparate con essa.
+4. Toccare **Ritirare** su una riga che non si applica più. **Profili ritirati** le elenca, con **Ripristinare**.
+
+**Da sapere**
+
+- Una dichiarazione registra, quando viene preparata, l’impresa così com’è e la riga in vigore l’ultimo giorno del periodo. Preparata di nuovo, li riprende; presentata, li conserva.
+- La prima volta che un file IVA chiede i dati del Paese (il dichiarante italiano, gli indicatori spagnoli, la Steuernummer), le risposte vengono conservate qui dal primo giorno del periodo: il file successivo non chiede più nulla.
+- Una dichiarazione presentata prima di questa funzione non ha dati registrati: il suo file li chiede di nuovo e lo indica.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profili di pagamento
 
@@ -4416,6 +4436,28 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 #### Organizzazione
 
 **Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
+
+**Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](#registri-della-privacy)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Registri della privacy
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un’attività può tenere i propri registri della privacy: le sue **Politiche di conservazione**, per quanto tempo conserva ciò che ciascuna copre e su quale base, e i suoi **Archivi di dati**, dove conserva dati personali, per quale finalità e secondo quale politica. Un’informativa sulla privacy e un blocco di conservazione indicano allora una politica invece di descriverla a parole. Un’attività che non ne tiene scrive la propria conservazione a parole, come prima. La funzione **Registri della privacy** la attiva.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici**, poi **Politiche di conservazione**, e tocca **Aggiungi una politica**. Indica un nome, il **Periodo in mesi** (vuoto quando la base fissa il termine, come la durata di un contratto) e la **Base giuridica o motivo**, poi salva.
+2. Apri **Archivi di dati** e tocca **Aggiungi un archivio di dati**. Indica un nome e la **Finalità del trattamento**, scegli la sua **Politica di conservazione** e salva.
+3. Tocca **Ritirare** su un registro non più in uso; **Registri ritirati** lo elenca, con **Ripristinare**.
+4. Quando imposti un blocco di conservazione, scegli accanto al suo motivo la **Politica di conservazione** che segue.
+
+**Buono a sapersi**
+
+- Un’informativa sulla privacy che indica una politica mostra il suo periodo e la sua base dal registro. Una politica ritirata in seguito resta sulle informative, sugli archivi e sui blocchi che la indicano; uno nuovo indica solo una politica attiva.
+- Due registri attivi dello stesso tipo non possono condividere un nome. Un registro non viene mai eliminato, solo ritirato.
+- Un periodo è un numero intero di mesi da 1 a 1200.
 
 <!-- anchor: user.workspace.settings.units -->
 ### Unità di misura

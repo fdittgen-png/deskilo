@@ -14,6 +14,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../application/save_vat_filing_file.dart';
+import '../application/vat_filer_inputs.dart';
 import '../domain/vat_filing_files.dart';
 import 'vat_filing_facts_dialogs.dart';
 
@@ -37,14 +38,23 @@ String? vatFilingFileLabel(AppLocalizations l10n, String? country) {
 }
 
 /// Asks what the file still needs, then lets [save] write it.
-Future<void> exportVatFilingFile(
-  BuildContext context,
-  SaveVatFilingFile save,
-  VatDeclaration declaration,
-) async {
+/// #4533 -- with [filer] (the filing profiles, while the feature is on), the file is stated for the party the return recorded and with
+/// the facts of the profile row it names; only what that row lacks is asked, and a business with no row for its country keeps the answers
+/// from the period's first day. A filed return that recorded no filer says so, and its facts are asked.
+Future<void> exportVatFilingFile(BuildContext context, SaveVatFilingFile save, VatDeclaration declaration, {VatFilerSource? filer}) async {
   final l10n = context.l10n;
-  final facts = await _askFacts(context, l10n, save);
+  final country = save.country;
+  final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
+  final plan = vatFilePlan(declaration, profiles: filer?.profiles, country: country, asked: asked, reference: save.reference);
+  final party = plan.party;
+  if (plan.notRecorded) AppSnack.info(context, l10n.vatFilingFactsNotRecorded);
+  final initial = vatFilingFactsOf(plan.row?.facts);
+  final facts = plan.askNothing ? initial : await _askFacts(context, l10n, save, initial: initial);
   if (facts == null || !context.mounted) return;
+  if (plan.keepAnswers && filer != null && country != null) {
+    await filer.keep(country, vatFilerProfileOf(facts, asked, validFrom: declaration.periodStart));
+    if (!context.mounted) return;
+  }
   await runGuarded(
     context,
     domain: 'money',
@@ -53,7 +63,7 @@ Future<void> exportVatFilingFile(
     action: () async {
       final String? path;
       try {
-        path = await save(declaration, facts: facts);
+        path = await save(declaration, facts: facts, as: party);
       } on VatFilingFileException catch (e, st) {
         TraceLogger.instance.warn(
           'money',
@@ -91,23 +101,25 @@ String vatFilingProblemText(AppLocalizations l10n, VatFilingFileProblem p) =>
 Future<VatFilingFacts?> _askFacts(
   BuildContext context,
   AppLocalizations l10n,
-  SaveVatFilingFile save,
-) {
+  SaveVatFilingFile save, {
+  VatFilingFacts initial = const VatFilingFacts(),
+}) {
   final asked = vatFilingOf(save.country)?.factsAsked ?? const <String>{};
   if (asked.contains('taxNumber')) {
     // The Steuernummer is not the VAT id a registered space keeps.
-    return _askTaxNumber(context, l10n, save.party?.legalId ?? '').then(
+    return _askTaxNumber(context, l10n, initial.taxNumber.isNotEmpty ? initial.taxNumber : save.party?.legalId ?? '').then(
       (number) => number == null ? null : VatFilingFacts(taxNumber: number),
     );
   }
   if (asked.contains('spanishFacts')) {
-    return askSpanishFilingFacts(context, l10n);
+    return askSpanishFilingFacts(context, l10n, initial: initial);
   }
   if (asked.contains('italianDeclarant')) {
     return askItalianDeclarant(
       context,
       l10n,
       roles: vatFilingOf(save.country)?.factChoices['declarantRole'] ?? const [],
+      initial: initial,
     );
   }
   return Future.value(const VatFilingFacts());

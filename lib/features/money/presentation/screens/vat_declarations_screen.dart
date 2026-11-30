@@ -377,7 +377,7 @@ class _VatDeclarationsScreenState
         key: ValueKey('vat-decl-filing-${declaration.id}'),
         icon: const Icon(Icons.upload_file_outlined, size: 18),
         label: Text(label),
-        onPressed: () => exportVatFilingFile(context, ref.read(saveVatFilingFileProvider), declaration),
+        onPressed: () => ref.read(vatFilerSourcesProvider).read().then((filer) => context.mounted ? exportVatFilingFile(context, ref.read(saveVatFilingFileProvider), declaration, filer: filer) : null),
       ),
     // #2470 — the same nine boxes, submitted to HMRC (web build; the sheet
     // says so elsewhere).

@@ -22,6 +22,7 @@ class RetentionHold {
     required this.placedAt,
     this.releasedAt,
     this.releaseReason,
+    this.policyId,
   });
 
   factory RetentionHold.fromJson(Object? raw) {
@@ -35,6 +36,7 @@ class RetentionHold {
       placedAt: r.dateTime('placed_at'),
       releasedAt: r.dateTimeOrNull('released_at'),
       releaseReason: r.stringOrNull('release_reason'),
+      policyId: r.stringOrNull('retention_policy_id'),
     );
   }
 
@@ -50,6 +52,9 @@ class RetentionHold {
   final DateTime placedAt;
   final DateTime? releasedAt;
   final String? releaseReason;
+
+  /// #4534 -- the retention policy of the business the hold names beside its reason; null: none.
+  final String? policyId;
 
   bool get active => releasedAt == null;
 }
@@ -72,6 +77,7 @@ abstract class RetentionHoldRepository {
     String? issuerSiteId,
     String? docClass,
     required String reason,
+    String? policyId,
   });
 
   Future<RetentionHold> releaseHold(String holdId, String reason);

@@ -104,6 +104,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/expense-categories': {_P.workspaceSettings}, // #4512
   '/money/service-categories': {_P.workspaceSettings}, // #4529
   '/money/accounting-export-profiles': {_P.workspaceSettings}, // #4532
+  '/money/vat-filing-profiles': {_P.workspaceSettings}, // #4533
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522
   '/money/supplier-contact-roles': {_P.manageBilling}, // #4518
   '/invoices': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
@@ -137,6 +138,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/settings/public-page': {_P.workspaceSettings},
   '/legal-identity': {_P.workspaceSettings},
   '/settings/sites': {_P.manageSites},
+  '/settings/retention-policies': {_P.workspaceSettings}, // #4534
+  '/settings/data-stores': {_P.workspaceSettings}, // #4534
   '/editor': {_P.manageSites},
   '/editor/level/:levelId': {_P.manageSites},
   '/roles': {_P.manageRoles},

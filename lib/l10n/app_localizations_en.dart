@@ -8432,6 +8432,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataReportTitle => 'Workspace data report';
 
   @override
+  String get dataStoreAdd => 'Add a data store';
+
+  @override
+  String get dataStoreEditTitle => 'Edit data store';
+
+  @override
+  String get dataStoreNewTitle => 'New data store';
+
+  @override
+  String get dataStorePurpose => 'Purpose of the processing';
+
+  @override
+  String get dataStoresEmpty => 'No data store yet.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Where the business keeps personal data, for what purpose, under which retention policy';
+
+  @override
+  String get dataStoresTitle => 'Data stores';
+
+  @override
   String get dateFieldImpossible => 'This date does not exist.';
 
   @override
@@ -13255,6 +13277,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featurePriceNegotiationsTitle => 'Price negotiations';
 
   @override
+  String get featurePrivacyRecordsDesc =>
+      'The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Privacy records';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'An owner picks a year and sees the public holidays that would become closure days, then confirms. Re-running a year adds nothing, and a month that already carries an invoice is skipped and named — generating holidays never changes a bill that was already issued.';
 
@@ -13756,6 +13785,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureVatDeclarationsTitle => 'VAT declarations';
+
+  @override
+  String get featureVatFilingProfilesDesc =>
+      'The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country\'s tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'VAT filing profiles';
 
   @override
   String get featureVatGroups => 'VAT groups';
@@ -21803,6 +21839,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataCustomersDesc => 'Who you invoice';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'The places the business keeps personal data in, with their purpose and the retention policy they follow.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'The categories an expense or a receipt is filed under: your own list, in your own words.';
 
@@ -21843,6 +21883,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Where your goods are kept';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'The periods the business keeps personal data for, each with its basis. A privacy notice, a data store and a retention hold name one.';
 
   @override
   String get masterDataSearchHint =>
@@ -28014,6 +28058,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Retention: $name. $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Retention: $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'Your rights: $contact';
   }
@@ -28062,6 +28120,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Optional. On, this device\'s address and each notification go to the push service; off, the app keeps working and nothing is sent to this device.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Give a name of 1 to 120 characters that no other active record of this kind uses.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'A period is a whole number of months from 1 to 1200, or empty.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Choose an active retention policy of the business.';
+
+  @override
+  String get privacyRecordSaveFailed => 'The record was not saved. Try again.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Write 1 to 500 characters.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Retired records';
+
+  @override
   String get privacyRequestsAnswered => 'Answered';
 
   @override
@@ -28078,6 +28157,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'Waiting for an answer';
+
+  @override
+  String get privacyRetentionPolicyField => 'Retention policy';
+
+  @override
+  String get privacyRetentionPolicyNone => 'None recorded';
 
   @override
   String get privacySelfServiceOff =>
@@ -30546,6 +30631,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
+
+  @override
+  String get refusalRetentionHold =>
+      'This hold was not placed: its issuer, its class of record or its reason was refused.';
+
+  @override
   String get refusalServiceCategory =>
       'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 
@@ -30672,6 +30765,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalVatRateVersioned =>
       'This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.';
+
+  @override
+  String get refusalVatReturn =>
+      'This VAT return cannot be changed this way: its period is filed or overlaps a filed return, the period is not valid, or the business is not VAT registered. Prepare it again, or declare the change in the next period.';
 
   @override
   String get regionalClock => 'Clock';
@@ -32470,6 +32567,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'The retention period has ended: the space may review the erasure';
+
+  @override
+  String get retentionPoliciesEmpty => 'No retention policy yet.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'How long the business keeps what each policy covers, and on what basis';
+
+  @override
+  String get retentionPoliciesTitle => 'Retention policies';
+
+  @override
+  String get retentionPolicyAdd => 'Add a policy';
+
+  @override
+  String get retentionPolicyBasis => 'Legal basis or reason';
+
+  @override
+  String get retentionPolicyEditTitle => 'Edit retention policy';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '$months month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'New retention policy';
+
+  @override
+  String get retentionPolicyNoPeriod => 'As long as the basis requires';
+
+  @override
+  String get retentionPolicyPeriod => 'Period in months';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Leave empty when the basis sets the term';
 
   @override
   String retentionResetRefused(String why) {
@@ -45508,6 +45648,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatExigibilityTitle => 'VAT falls due';
+
+  @override
+  String get vatFilingFactsNotRecorded =>
+      'This return was filed before its facts were recorded: confirm them for this file.';
+
+  @override
+  String get vatFilingProfileAdd => 'Add filing facts';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'These facts do not fit the country: an Italian tax code has 16 letters and digits, or 11 digits.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Name the country and the day the facts apply from; a tax office has at most 120 characters.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'New filing facts';
+
+  @override
+  String get vatFilingProfileNoOffice => 'No tax office named';
+
+  @override
+  String get vatFilingProfilePeriodBusiness => 'As set for the business';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'The filing facts could not be saved.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · from $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'This country already has facts from that day.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Tax office';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode => 'Tax office code';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'No filing facts kept yet. The VAT file asks the country\'s facts and keeps your first answers here.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Who files the VAT returns in each country, from the day each set of facts applies. A return keeps the facts it was prepared with.';
 
   @override
   String get vatGroupDeposit => 'Deposit (outside VAT)';

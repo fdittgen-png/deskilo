@@ -8,6 +8,7 @@ import 'vat_components.dart';
 import 'vat_form_boxes.dart';
 import 'vat_form_catalogue.dart';
 import 'vat_forms.dart';
+import 'vat_return_filer.dart';
 
 export 'vat_forms.dart' show VatFormBox;
 
@@ -163,6 +164,7 @@ class VatDeclaration implements SystemStamped {
     this.submittedChannel = '',
     this.submittedReceipt = '',
     this.number = '',
+    this.filer,
     this.system = SystemColumns.none,
   });
 
@@ -191,6 +193,9 @@ class VatDeclaration implements SystemStamped {
   final String submittedReceipt;
   /// #928 — DECL-2026-0001, drawn when the declaration is filed; '' for a draft.
   final String number;
+
+  /// #4533 — who files it, as recorded when it was prepared; null on a return prepared before 1038 (its facts were not recorded).
+  final VatReturnFiler? filer;
 
   /// Filed with the tax authority: immutable from then on.
   bool get isFiled => status == 'filed' || status == 'submitted';
@@ -221,6 +226,7 @@ class VatDeclaration implements SystemStamped {
         submittedChannel: row['submitted_channel'] as String? ?? '',
         submittedReceipt: row['submitted_receipt'] as String? ?? '',
         number: row['number'] as String? ?? '',
+        filer: VatReturnFiler.fromJson(JsonReader.of(row, context: 'vat_declarations').objectOrEmpty('filer')),
       );
 }
 

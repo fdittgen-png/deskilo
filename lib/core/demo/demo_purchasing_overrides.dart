@@ -39,6 +39,8 @@ List<Override> demoPurchasingOverrides(
     serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
     // #4532 -- the business's accounting export profiles, kept in memory
     accountingExportProfileRepositoryProvider.overrideWith((ref) => InMemoryAccountingExportProfiles.starter(demoOpenSpace(ref).id)),
+    // #4533 -- the business's VAT filing profiles, kept in memory: one for its own country
+    vatFilingProfileRepositoryProvider.overrideWith((ref) => InMemoryVatFilingProfiles.starter(demoOpenSpace(ref).id, ref.watch(currentWorkspaceProvider).value?.countryCode ?? '')),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
     // #4522 -- the business's payment-term profiles, kept in memory
     paymentTermProfileRepositoryProvider.overrideWith((ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id)),

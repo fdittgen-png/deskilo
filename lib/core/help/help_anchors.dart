@@ -22,7 +22,7 @@ abstract final class HelpAnchor {
   /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
-  static const moneyServiceCategories = 'user.money.service.categories'; static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles';
+  static const moneyServiceCategories = 'user.money.service.categories'; static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles'; static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
   static const moneySupplierBalance = 'user.money.suppliers.balance';
@@ -367,7 +367,7 @@ abstract final class HelpAnchor {
   /// #4466 — Settings › Devices: a till board connected by its QR code or its typed code.
   static const settingsDevices = 'user.workspace.settings.devices';
   /// #4485 — the Master data page and its groups.
-  static const masterData = 'user.workspace.settings.master-data';
+  static const masterData = 'user.workspace.settings.master-data'; static const settingsPrivacyRecords = 'user.workspace.settings.privacy-records'; // #4534
   static const masterDataMeasures = 'user.workspace.master-data.measures';
   static const masterDataCatalogue = 'user.workspace.master-data.catalogue';
   static const masterDataPlaces = 'user.workspace.master-data.places';

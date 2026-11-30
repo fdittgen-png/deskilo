@@ -11,6 +11,17 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/privacy_notice.dart';
 
+/// #4534 -- how a policy's period reads: its months, or the basis's own term.
+String retentionPeriodText(AppLocalizations l10n, int? months) =>
+    months == null ? l10n.retentionPolicyNoPeriod : l10n.retentionPolicyMonths(months);
+
+/// #4534 -- the retention a notice states: the period and basis of the policy it names, else its words; null when it states none.
+String? _noticeRetentionText(AppLocalizations l10n, PrivacyNotice notice) => switch (notice.retentionPolicy) {
+  final p? => l10n.privacyNoticeRetentionPolicy(p.name, retentionPeriodText(l10n, p.periodMonths), p.basis),
+  null when notice.retention.trim().isNotEmpty => l10n.privacyNoticeRetentionText(notice.retention.trim()),
+  null => null,
+};
+
 String _orUnrecorded(AppLocalizations l10n, String value) =>
     value.trim().isEmpty || value.trim().toLowerCase().startsWith('unknown')
     ? (l10n.privacyNoticeNotRecorded)
@@ -53,6 +64,10 @@ class PrivacyNoticeView extends StatelessWidget {
               ),
           style: theme.textTheme.bodyMedium,
         ),
+        if (_noticeRetentionText(l10n, notice) case final retention?) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(retention, key: const ValueKey('privacy-notice-retention'), style: theme.textTheme.bodyMedium),
+        ],
         for (final r in notice.recipients) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(r.name, style: theme.textTheme.titleSmall),
