@@ -7,9 +7,12 @@
 // identification block resuming at 90 mm, a footer on every page, a
 // continuation strip on pages 2+. Pure Dart: the CLI prints them too;
 // the app passes its localized [LetterStrings].
+import 'package:deskilo_document_model/paper.dart';
+
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
 import 'report_kind.dart';
+import 'report_till_layouts.dart';
 
 /// The words a default layout needs, in the reader's language.
 class LetterStrings {
@@ -65,7 +68,9 @@ bool isPersonFacingKind(String kindId) =>
 /// The layout a document renders with: the owner's positioned design
 /// for the kind wins; a kind the owner designed as BANDS keeps them;
 /// otherwise — with the letter standard on and a person-facing kind —
-/// the default positioned layout; null keeps the built-in bands.
+/// the default positioned layout; a till document without a design
+/// (#4481) takes the default layout of its [roll]; null keeps the
+/// built-in bands.
 String? resolveLayoutXml({
   required InvoicePdfTemplate template,
   required String kindId,
@@ -73,9 +78,11 @@ String? resolveLayoutXml({
   bool bandsDesigned = false,
   LetterStrings strings = const LetterStrings(),
   String countryCode = 'FR',
+  Paper roll = Paper.roll80,
 }) {
   final designed = template.layoutFor(kindId);
   if (designed != null) return designed;
+  if (!bandsDesigned && isTillReportKind(kindId)) return defaultTillLayoutXml(kindId, paper: roll);
   if (letterStandard && !bandsDesigned && isPersonFacingKind(kindId)) {
     return defaultLetterLayoutXml(kindId, strings,
         window: template.addressWindow ?? addressWindowForCountry(countryCode));

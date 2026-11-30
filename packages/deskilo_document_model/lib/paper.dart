@@ -26,6 +26,9 @@ enum Paper {
   /// The sheets a business, a country or a document kind chooses from; a till roll is a layout's paper, never one of them.
   static const List<Paper> sheets = [a4, letter];
 
+  /// The till's rolls, the papers of a receipt and a day report.
+  static const List<Paper> rolls = [roll80, roll58];
+
   /// The paper [wire] names, or null when it names none.
   static Paper? fromWire(String? wire) {
     for (final paper in values) {

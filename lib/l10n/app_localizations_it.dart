@@ -31507,6 +31507,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDocStockExpiry => 'Rapporto di scadenza';
 
   @override
+  String get reportDocTillDayReport => 'Rapporto giornaliero di cassa';
+
+  @override
+  String get reportDocTillReceipt => 'Scontrino di cassa';
+
+  @override
   String get reportDocTrialBalance => 'Bilancio di verifica';
 
   @override
@@ -31731,6 +31737,42 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'Il riferimento dell\'ordine d\'acquisto';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'Il resto restituito; vuoto quando non c\'è stato';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Le parole prima del resto restituito';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'Il segno di una ristampa con il suo numero; vuoto sull\'originale';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Le parole in fondo a uno scontrino di cassa';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'L\'imposta inclusa nel totale di un documento di cassa';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Le parole prima dell\'imposta su un documento di cassa';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Come è stato pagato: ogni mezzo con il suo importo';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'Il titolo dello scontrino o del rapporto giornaliero, con il suo numero';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Le parole prima del totale su un documento di cassa';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

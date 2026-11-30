@@ -1,0 +1,46 @@
+{
+  "reportDocTillReceipt": "Kassenbon",
+  "@reportDocTillReceipt": {
+    "description": "#4481 the till receipt as a report kind"
+  },
+  "reportDocTillDayReport": "Kassen-Tagesbericht",
+  "@reportDocTillDayReport": {
+    "description": "#4481 the till day report as a report kind"
+  },
+  "reportFieldMeaningReceiptTitle": "Der Titel des Bons oder Tagesberichts mit seiner Nummer",
+  "@reportFieldMeaningReceiptTitle": {
+    "description": "#4481 report guide: meaning of receipt_title"
+  },
+  "reportFieldMeaningReceiptTaxLabel": "Die Worte vor der Steuer auf einem Kassenbeleg",
+  "@reportFieldMeaningReceiptTaxLabel": {
+    "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
+  "@reportFieldMeaningReceiptTax": {
+    "description": "#4481 report guide: meaning of receipt_tax"
+  },
+  "reportFieldMeaningReceiptTotalLabel": "Die Worte vor dem Gesamtbetrag auf einem Kassenbeleg",
+  "@reportFieldMeaningReceiptTotalLabel": {
+    "description": "#4481 report guide: meaning of receipt_total_label"
+  },
+  "reportFieldMeaningReceiptTenders": "Wie bezahlt wurde: jedes Zahlungsmittel mit seinem Betrag",
+  "@reportFieldMeaningReceiptTenders": {
+    "description": "#4481 report guide: meaning of receipt_tenders"
+  },
+  "reportFieldMeaningReceiptChangeLabel": "Die Worte vor dem Rückgeld",
+  "@reportFieldMeaningReceiptChangeLabel": {
+    "description": "#4481 report guide: meaning of receipt_change_label"
+  },
+  "reportFieldMeaningReceiptChange": "Das Rückgeld; leer, wenn es keines gab",
+  "@reportFieldMeaningReceiptChange": {
+    "description": "#4481 report guide: meaning of receipt_change"
+  },
+  "reportFieldMeaningReceiptCopy": "Der Vermerk eines Nachdrucks mit seiner Nummer; leer auf dem Original",
+  "@reportFieldMeaningReceiptCopy": {
+    "description": "#4481 report guide: meaning of receipt_copy"
+  },
+  "reportFieldMeaningReceiptFooter": "Die Worte am Fuß eines Kassenbons",
+  "@reportFieldMeaningReceiptFooter": {
+    "description": "#4481 report guide: meaning of receipt_footer"
+  }
+}

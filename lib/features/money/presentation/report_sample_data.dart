@@ -159,4 +159,16 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
         {'heading': true, 'strong': false, 'label': '411000 Clients', 'detail': '', 'debit': '', 'credit': '', 'balance': ''},
         {'heading': false, 'strong': true, 'label': 'Total 411000', 'detail': '', 'debit': '600,00 €', 'credit': '0,00 €', 'balance': '600,00 € D'},
       ],
+      // #4481 — the till's receipt: its words arrive written, as on the roll.
+      'receipt_title': 'Receipt R-00042',
+      'receipt_tax_label': 'Of which VAT',
+      'receipt_tax': '24,17 €',
+      'receipt_total_label': 'Total',
+      'receipt_tenders': [
+        {'label': 'Cash', 'amount': '150,00 €'},
+      ],
+      'receipt_change_label': 'Change',
+      'receipt_change': '5,00 €',
+      'receipt_copy': '',
+      'receipt_footer': 'Thank you',
     };

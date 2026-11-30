@@ -61,7 +61,11 @@ ReportFieldGroup reportFieldGroup(String field) => switch (field) {
       'voided' ||
       'proforma' ||
       'copy' ||
-      'credit_note' =>
+      'credit_note' ||
+      // #4481 — the till's receipt and day report.
+      'receipt_title' ||
+      'receipt_copy' ||
+      'receipt_footer' =>
         ReportFieldGroup.document,
       'member' ||
       'workspace' ||
@@ -94,7 +98,12 @@ ReportFieldGroup reportFieldGroup(String field) => switch (field) {
       'pending_expenses_total' ||
       'book_period' ||
       'book_total_debit' ||
-      'book_total_credit' =>
+      'book_total_credit' ||
+      'receipt_tax_label' ||
+      'receipt_tax' ||
+      'receipt_total_label' ||
+      'receipt_change_label' ||
+      'receipt_change' =>
         ReportFieldGroup.money,
       'iban' ||
       'bic' ||
@@ -130,6 +139,7 @@ ReportFieldGroup reportFieldGroup(String field) => switch (field) {
       'vat_positions' ||
       'vat_rate_totals' ||
       'book_rows' ||
+      'receipt_tenders' ||
       'status_members' =>
         ReportFieldGroup.loops,
       _ => ReportFieldGroup.legal,
@@ -265,6 +275,21 @@ String _bookFieldMeaning(String field, AppLocalizations l10n) =>
       'book_rows' => l10n.reportFieldMeaningBookRows,
       'book_total_debit' => l10n.reportFieldMeaningBookTotalDebit,
       'book_total_credit' => l10n.reportFieldMeaningBookTotalCredit,
+      _ => _tillFieldMeaning(field, l10n),
+    };
+
+/// #4481 — the till's receipt and day report's fields; any other field reads as itself.
+String _tillFieldMeaning(String field, AppLocalizations l10n) =>
+    switch (field) {
+      'receipt_title' => l10n.reportFieldMeaningReceiptTitle,
+      'receipt_tax_label' => l10n.reportFieldMeaningReceiptTaxLabel,
+      'receipt_tax' => l10n.reportFieldMeaningReceiptTax,
+      'receipt_total_label' => l10n.reportFieldMeaningReceiptTotalLabel,
+      'receipt_tenders' => l10n.reportFieldMeaningReceiptTenders,
+      'receipt_change_label' => l10n.reportFieldMeaningReceiptChangeLabel,
+      'receipt_change' => l10n.reportFieldMeaningReceiptChange,
+      'receipt_copy' => l10n.reportFieldMeaningReceiptCopy,
+      'receipt_footer' => l10n.reportFieldMeaningReceiptFooter,
       _ => field,
     };
 
@@ -290,6 +315,7 @@ String reportFieldMarkup(String field) => switch (field) {
         '{% for t in vat_rate_totals %}{{ t.rate }} | {{ t.net }} | {{ t.vat }} | {{ t.gross }}{% endfor %}',
       'book_rows' =>
         '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
+      'receipt_tenders' => '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
       _ => '{{ $field }}',
     };
 
