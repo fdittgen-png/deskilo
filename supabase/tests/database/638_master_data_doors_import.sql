@@ -4,7 +4,7 @@
 -- no rate of the business, a retired rate or another business's rate stops the import with the code the commands and the direct writes
 -- give (636, 637), and nothing of the file is written; a row that already holds the retired rate of a label keeps it. Rolled back.
 begin;
-select plan(21);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -81,6 +81,15 @@ update public.vat_rates set active = false where id = pg_temp.u(501);
 select is(pg_temp.import('{"tables": {"packages": [{"name": "Month", "days": 20, "price_cents": 32000, "vat_rate": "Std 20"}]}, "workspace": {"subscription_vat_rate": "Std 20"}}'),
   'written', 'a package and the subscription keep the rate they hold once it is retired');
 select is((select vat_rate_id from public.packages where workspace_id = pg_temp.u(101) and name = 'Month'), pg_temp.u(501), 'and the rate is still the package''s');
+
+-- a site's country and the business's language (1041): a value that its reference does not hold, through the import
+select is(pg_temp.import('{"tables": {"sites": [{"name": "Annex", "country_code": "QQ"}]}}'), 'DKX08',
+  'country, import sites, unknown value: refused with the code of the field');
+select is(pg_temp.import('{"workspace": {"default_locale": "pt"}}'), 'DKX08',
+  'language, import the business''s language, unknown value: refused with the code of the field');
+select is((select count(*)::int from public.sites where workspace_id = pg_temp.u(101) and name = 'Annex')
+          + (select count(*)::int from public.workspaces where id = pg_temp.u(101) and default_locale = 'pt'), 0,
+  'and neither was written');
 
 select * from finish();
 rollback;

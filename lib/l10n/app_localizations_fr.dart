@@ -30956,6 +30956,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'Ce pays, cette devise ou cette langue n’est pas connu de l’application : choisissez-le dans la liste.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un membre parti revient comme nouveau membre : rendez-le actif pour l’accueillir de nouveau.';
 
@@ -43986,6 +43990,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutKindUnknown =>
       'Un élément que cette application ne connaît pas';
+
+  @override
+  String get tillLayoutLoadNew => 'Charger la nouvelle disposition';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Une nouvelle disposition est publiée pour cette caisse.';
 
   @override
   String get tillLayoutNoRoom =>

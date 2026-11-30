@@ -30834,6 +30834,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'La aplicación no conoce este país, esta moneda o este idioma: elíjalo de la lista.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un miembro que se fue vuelve como miembro nuevo: actívelo para darle de nuevo la bienvenida.';
 
@@ -43804,6 +43808,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutKindUnknown =>
       'Un elemento que esta aplicación no conoce';
+
+  @override
+  String get tillLayoutLoadNew => 'Cargar el nuevo diseño';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Hay un nuevo diseño publicado para esta caja.';
 
   @override
   String get tillLayoutNoRoom =>

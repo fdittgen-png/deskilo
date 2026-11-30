@@ -30867,6 +30867,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalMasterReference =>
+      'L’app non conosce questo Paese, questa valuta o questa lingua: lo scelga dall’elenco.';
+
+  @override
   String get refusalMemberReturnsAsNew =>
       'Un membro che è uscito ritorna come nuovo membro: lo renda attivo per riaccoglierlo.';
 
@@ -43858,6 +43862,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillLayoutKindUnknown => 'Un elemento che questa app non conosce';
+
+  @override
+  String get tillLayoutLoadNew => 'Carichi il nuovo layout';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'È pubblicato un nuovo layout per questa cassa.';
 
   @override
   String get tillLayoutNoRoom =>
