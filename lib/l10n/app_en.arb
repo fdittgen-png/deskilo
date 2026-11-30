@@ -17657,6 +17657,14 @@
   "@featureSeriesBookingDesc": {
     "description": "One-line description under the series booking switch"
   },
+  "featureServiceCategoriesDesc": "The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it.",
+  "@featureServiceCategoriesDesc": {
+    "description": "#4529 service categories: featureServiceCategoriesDesc"
+  },
+  "featureServiceCategoriesTitle": "Service categories",
+  "@featureServiceCategoriesTitle": {
+    "description": "#4529 service categories: featureServiceCategoriesTitle"
+  },
   "featureServiceFulfilmentDesc": "Follow an ordered service as an engagement of its own: ordered, started, done, or cancelled with a reason, with every step kept. The quote, the invoice and the payments stay as they are beside it. Nothing is invoiced or paid by it. Asked for, under billing customers.",
   "@featureServiceFulfilmentDesc": {
     "description": "a feature in the Features list (#4178)"
@@ -17932,6 +17940,14 @@
   "featureTierPlatform": "Platform",
   "@featureTierPlatform": {
     "description": "Shown as a text in feature tile (workspace)."
+  },
+  "featureTillCategoriesDesc": "The till's chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry.",
+  "@featureTillCategoriesDesc": {
+    "description": "#4530 the till categories feature: what it does"
+  },
+  "featureTillCategoriesTitle": "Till categories",
+  "@featureTillCategoriesTitle": {
+    "description": "#4530 the till categories feature: its title"
   },
   "featureUiAnimationsDesc": "Smooth transitions and state animations across the app. Off means every change is instant; the device's reduced-motion setting always wins.",
   "@featureUiAnimationsDesc": {
@@ -25911,6 +25927,14 @@
   "@itemGroupsTitle": {
     "description": "#4361 G12 item groups: itemGroupsTitle"
   },
+  "itemKindProduct": "A product: its stock is managed",
+  "@itemKindProduct": {
+    "description": "#4547 under the stock switch of an item: its stock is managed, so it is a product"
+  },
+  "itemKindService": "A service: no stock is managed",
+  "@itemKindService": {
+    "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
+  },
   "journalBlocked": "Map these roles in the book chart first: {roles}",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",
@@ -28652,6 +28676,10 @@
   "masterDataSearchHint": "Type a name or a code, or pick from the list",
   "@masterDataSearchHint": {
     "description": "#3563 Helper under a field that names master data (a country, a currency): what can be typed."
+  },
+  "masterDataServiceCategoriesDesc": "The categories the services are listed under, on the services page and on the public page: your own list, in your own words.",
+  "@masterDataServiceCategoriesDesc": {
+    "description": "#4529 service categories: masterDataServiceCategoriesDesc"
   },
   "masterDataServicesDesc": "The services you sell",
   "@masterDataServicesDesc": {
@@ -39975,6 +40003,10 @@
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
   },
+  "refusalServiceCategory": "This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
+  "@refusalServiceCategory": {
+    "description": "#4529 service categories: refusalServiceCategory"
+  },
   "refusalSession": "Your session has ended. Sign in again, then retry.",
   "@refusalSession": {
     "description": "#1305 Shown when the session expired during an action"
@@ -43436,6 +43468,66 @@
       }
     }
   },
+  "serviceCategoriesEmpty": "No category yet.",
+  "@serviceCategoriesEmpty": {
+    "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesSubtitle": "The categories the services are listed under",
+  "@serviceCategoriesSubtitle": {
+    "description": "#4529 service categories: serviceCategoriesSubtitle"
+  },
+  "serviceCategoriesTitle": "Service categories",
+  "@serviceCategoriesTitle": {
+    "description": "#4529 service categories: serviceCategoriesTitle"
+  },
+  "serviceCategoryAdd": "New category",
+  "@serviceCategoryAdd": {
+    "description": "#4529 service categories: serviceCategoryAdd"
+  },
+  "serviceCategoryEditTitle": "Edit the category",
+  "@serviceCategoryEditTitle": {
+    "description": "#4529 service categories: serviceCategoryEditTitle"
+  },
+  "serviceCategoryMoveDown": "Move down",
+  "@serviceCategoryMoveDown": {
+    "description": "#4529 service categories: serviceCategoryMoveDown"
+  },
+  "serviceCategoryMoveUp": "Move up",
+  "@serviceCategoryMoveUp": {
+    "description": "#4529 service categories: serviceCategoryMoveUp"
+  },
+  "serviceCategoryNameHint": "How the category reads on the services page, for instance Massages",
+  "@serviceCategoryNameHint": {
+    "description": "#4529 service categories: serviceCategoryNameHint"
+  },
+  "serviceCategoryNameRequired": "Give the category a name.",
+  "@serviceCategoryNameRequired": {
+    "description": "#4529 service categories: serviceCategoryNameRequired"
+  },
+  "serviceCategoryNameTaken": "Another active category already has this name.",
+  "@serviceCategoryNameTaken": {
+    "description": "#4529 service categories: serviceCategoryNameTaken"
+  },
+  "serviceCategoryNewTitle": "New service category",
+  "@serviceCategoryNewTitle": {
+    "description": "#4529 service categories: serviceCategoryNewTitle"
+  },
+  "serviceCategoryRetire": "Retire",
+  "@serviceCategoryRetire": {
+    "description": "#4529 service categories: serviceCategoryRetire"
+  },
+  "serviceCategoryRetiredMark": "Retired",
+  "@serviceCategoryRetiredMark": {
+    "description": "#4529 service categories: serviceCategoryRetiredMark"
+  },
+  "serviceCategoryRetiredSection": "Retired categories",
+  "@serviceCategoryRetiredSection": {
+    "description": "#4529 service categories: serviceCategoryRetiredSection"
+  },
+  "serviceCategorySaveFailed": "The category was not saved. Try again.",
+  "@serviceCategorySaveFailed": {
+    "description": "#4529 service categories: serviceCategorySaveFailed"
+  },
   "serviceChargeSettlementOf": "Service charge settlement — {supplier}",
   "@serviceChargeSettlementOf": {
     "description": "#3813 the expense schedule of a service charge settlement, named after its supplier",
@@ -43465,6 +43557,19 @@
   "servicesCategory": "Category",
   "@servicesCategory": {
     "description": "#3552 the service editor: the group the service is listed under"
+  },
+  "servicesCategoryNone": "No category",
+  "@servicesCategoryNone": {
+    "description": "#4529 service categories: servicesCategoryNone"
+  },
+  "servicesCategoryRetired": "{name} (retired)",
+  "@servicesCategoryRetired": {
+    "description": "#4529 service categories: servicesCategoryRetired",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "servicesDescription": "Description",
   "@servicesDescription": {
@@ -48173,6 +48278,10 @@
         "type": "String"
       }
     }
+  },
+  "standaloneInvoiceLineVariantHint": "Pick the variant (required)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
   },
   "standaloneInvoiceLines": "Lines",
   "@standaloneInvoiceLines": {
@@ -55147,6 +55256,68 @@
   "@tillCashShort": {
     "description": "#4366 the till"
   },
+  "tillCategoriesAdd": "Add a category",
+  "@tillCategoriesAdd": {
+    "description": "#4530 the button adding a till category"
+  },
+  "tillCategoriesArchived": "Archived",
+  "@tillCategoriesArchived": {
+    "description": "#4530 the switch archiving a till category"
+  },
+  "tillCategoriesArchivedHelp": "An archived category stays on the groups and items that hold it and on their till keys; it is no longer offered.",
+  "@tillCategoriesArchivedHelp": {
+    "description": "#4530 under the archive switch"
+  },
+  "tillCategoriesArchivedName": "{name} (archived)",
+  "@tillCategoriesArchivedName": {
+    "description": "#4530 the name of an archived till category in the list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCategoriesEdit": "Edit the category",
+  "@tillCategoriesEdit": {
+    "description": "#4530 the title of the sheet editing a till category"
+  },
+  "tillCategoriesName": "Name",
+  "@tillCategoriesName": {
+    "description": "#4530 the field: a till category's name"
+  },
+  "tillCategoriesNameMissing": "Give the category a name.",
+  "@tillCategoriesNameMissing": {
+    "description": "#4530 a till category without a name"
+  },
+  "tillCategoriesNameTaken": "Another category already has this name.",
+  "@tillCategoriesNameTaken": {
+    "description": "#4530 another active till category has this name"
+  },
+  "tillCategoriesNameTooLong": "At most {max} characters.",
+  "@tillCategoriesNameTooLong": {
+    "description": "#4530 a till category's name is too long [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tillCategoriesSaved": "The category is saved.",
+  "@tillCategoriesSaved": {
+    "description": "#4530 the snack after a till category was saved"
+  },
+  "tillCategoriesSubtitle": "The chips the till groups its keys under, in the order shown here.",
+  "@tillCategoriesSubtitle": {
+    "description": "#4530 under the title: what the till categories are"
+  },
+  "tillCategoriesTitle": "Till categories",
+  "@tillCategoriesTitle": {
+    "description": "#4530 the till categories screen and its Master data card"
+  },
+  "tillCategoriesUnknown": "This category is not one of this business's.",
+  "@tillCategoriesUnknown": {
+    "description": "#4530 the till category is not one of the business"
+  },
   "tillCategoryAll": "All",
   "@tillCategoryAll": {
     "description": "#4366 the till"
@@ -56005,6 +56176,10 @@
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
+  },
+  "tillLayoutNothingToSell": "This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?",
+  "@tillLayoutNothingToSell": {
+    "description": "#4543 before publishing a till layout that has nothing to sell"
   },
   "tillLayoutPageDesk": "Desk",
   "@tillLayoutPageDesk": {

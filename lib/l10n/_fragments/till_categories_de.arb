@@ -1,0 +1,17 @@
+{
+  "featureTillCategoriesTitle": "Kassenkategorien",
+  "featureTillCategoriesDesc": "Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel.",
+  "tillCategoriesTitle": "Kassenkategorien",
+  "tillCategoriesSubtitle": "Die Chips, unter denen die Kasse ihre Tasten gruppiert, in der hier gezeigten Reihenfolge.",
+  "tillCategoriesAdd": "Kategorie hinzufügen",
+  "tillCategoriesEdit": "Kategorie bearbeiten",
+  "tillCategoriesName": "Bezeichnung",
+  "tillCategoriesNameMissing": "Geben Sie der Kategorie einen Namen.",
+  "tillCategoriesNameTooLong": "Höchstens {max} Zeichen.",
+  "tillCategoriesNameTaken": "Eine andere Kategorie trägt diesen Namen bereits.",
+  "tillCategoriesUnknown": "Diese Kategorie gehört nicht zu diesem Unternehmen.",
+  "tillCategoriesArchived": "Archiviert",
+  "tillCategoriesArchivedHelp": "Eine archivierte Kategorie bleibt an den Gruppen und Artikeln, die sie tragen, und an ihren Kassentasten; sie wird nicht mehr angeboten.",
+  "tillCategoriesArchivedName": "{name} (archiviert)",
+  "tillCategoriesSaved": "Die Kategorie ist gespeichert."
+}

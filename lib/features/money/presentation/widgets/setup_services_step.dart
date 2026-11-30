@@ -21,6 +21,7 @@ import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/service_catalogue_providers.dart';
 import 'service_sheet.dart';
 
 class SetupServicesStep extends ConsumerStatefulWidget {
@@ -51,13 +52,12 @@ class _SetupServicesStepState extends ConsumerState<SetupServicesStep> {
         ref,
         workspaceId: widget.workspaceId,
         service: service,
-        categories: [for (final s in stored) s.category],
       );
 
   @override
   Widget build(BuildContext context) {
     final money = appFormatOf(context).moneyIn(widget.currencyCode);
-    return switch (ref.watch(allServicesProvider)) {
+    return switch (ref.watch(serviceCatalogueProvider)) { // #4547 the services, not the products
       AsyncValue(hasValue: true, :final value) => SetupStepLayout(
         form: _form(context, value ?? const [], money),
         preview: _Preview(

@@ -6,7 +6,7 @@
 -- a later change of its group; a per-unit tag mode on an item not tracked by piece, a proposal as an override and
 -- an unknown unit are refused in words; the feature off refuses. Rolled back.
 begin;
-select plan(45);
+select plan(46);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -164,9 +164,12 @@ select is(pg_temp.run_as(pg_temp.u(1), 'select count(*)::text from public.item_g
 -- ── refusals in words ──
 select is(pg_temp.ovr(1, 960, 301, pg_temp.rev(301), 'tag_mode', 'set', '"per_unit"'), 'ERR DKG11', 'a per-unit tag mode on an item not tracked by piece is refused');
 select is(pg_temp.ovr(1, 961, 301, pg_temp.rev(301), 'price_rounding', 'set', '"0.05"'), 'ERR DKG11', 'a proposal is not an override');
-select is(pg_temp.f(pg_temp.ovr(1, 962, 301, pg_temp.rev(301), 'till_category', 'set', '"Dairy"'), 'revision') is not null, true,
+-- #4530: a till category is one of the business's list, named by its code
+insert into public.till_categories (workspace_id, code, name) values (pg_temp.u(101), 'dairy', 'Dairy');
+select is(pg_temp.ovr(1, 963, 301, pg_temp.rev(301), 'till_category', 'set', '"Cheese"'), 'ERR DKG04', 'a till category the business has not is refused');
+select is(pg_temp.f(pg_temp.ovr(1, 962, 301, pg_temp.rev(301), 'till_category', 'set', '"dairy"'), 'revision') is not null, true,
   'an own till category is kept');
-select is(pg_temp.eff(301, 'till_category'), 'Dairy|item', 'and shown as its own');
+select is(pg_temp.eff(301, 'till_category'), 'dairy|item', 'and shown as its own');
 
 -- ── deleting ──
 select is(pg_temp.run_as(pg_temp.u(1), format('select public.item_group_delete_v1(%L, %L, %L, 4)::text', pg_temp.u(101), pg_temp.u(970), pg_temp.u(501))), 'ERR DKG11',

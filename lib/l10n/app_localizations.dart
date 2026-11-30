@@ -21676,6 +21676,18 @@ abstract class AppLocalizations {
   /// **'Repeat a reservation daily, weekly or on weekdays.'**
   String get featureSeriesBookingDesc;
 
+  /// #4529 service categories: featureServiceCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it.'**
+  String get featureServiceCategoriesDesc;
+
+  /// #4529 service categories: featureServiceCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get featureServiceCategoriesTitle;
+
   /// a feature in the Features list (#4178)
   ///
   /// In en, this message translates to:
@@ -22089,6 +22101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Platform'**
   String get featureTierPlatform;
+
+  /// #4530 the till categories feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'The till\'s chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry.'**
+  String get featureTillCategoriesDesc;
+
+  /// #4530 the till categories feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Till categories'**
+  String get featureTillCategoriesTitle;
 
   /// Shown as a text in feature copy (workspace).
   ///
@@ -31427,6 +31451,18 @@ abstract class AppLocalizations {
   /// **'Item groups'**
   String get itemGroupsTitle;
 
+  /// #4547 under the stock switch of an item: its stock is managed, so it is a product
+  ///
+  /// In en, this message translates to:
+  /// **'A product: its stock is managed'**
+  String get itemKindProduct;
+
+  /// #4547 under the stock switch of an item: its stock is not managed, so it is a service
+  ///
+  /// In en, this message translates to:
+  /// **'A service: no stock is managed'**
+  String get itemKindService;
+
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:
@@ -34503,6 +34539,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type a name or a code, or pick from the list'**
   String get masterDataSearchHint;
+
+  /// #4529 service categories: masterDataServiceCategoriesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The categories the services are listed under, on the services page and on the public page: your own list, in your own words.'**
+  String get masterDataServiceCategoriesDesc;
 
   /// #4485 one line under the Services card
   ///
@@ -48706,6 +48748,12 @@ abstract class AppLocalizations {
   /// **'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.'**
   String get refusalPersonalHomeHostsNoWorkspace;
 
+  /// #4529 service categories: refusalServiceCategory
+  ///
+  /// In en, this message translates to:
+  /// **'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.'**
+  String get refusalServiceCategory;
+
   /// #1305 Shown when the session expired during an action
   ///
   /// In en, this message translates to:
@@ -53212,6 +53260,96 @@ abstract class AppLocalizations {
   /// **'reference server ({host})'**
   String serverReferenceLabel(String host);
 
+  /// #4529 service categories: serviceCategoriesEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No category yet.'**
+  String get serviceCategoriesEmpty;
+
+  /// #4529 service categories: serviceCategoriesSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The categories the services are listed under'**
+  String get serviceCategoriesSubtitle;
+
+  /// #4529 service categories: serviceCategoriesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get serviceCategoriesTitle;
+
+  /// #4529 service categories: serviceCategoryAdd
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get serviceCategoryAdd;
+
+  /// #4529 service categories: serviceCategoryEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get serviceCategoryEditTitle;
+
+  /// #4529 service categories: serviceCategoryMoveDown
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get serviceCategoryMoveDown;
+
+  /// #4529 service categories: serviceCategoryMoveUp
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get serviceCategoryMoveUp;
+
+  /// #4529 service categories: serviceCategoryNameHint
+  ///
+  /// In en, this message translates to:
+  /// **'How the category reads on the services page, for instance Massages'**
+  String get serviceCategoryNameHint;
+
+  /// #4529 service categories: serviceCategoryNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get serviceCategoryNameRequired;
+
+  /// #4529 service categories: serviceCategoryNameTaken
+  ///
+  /// In en, this message translates to:
+  /// **'Another active category already has this name.'**
+  String get serviceCategoryNameTaken;
+
+  /// #4529 service categories: serviceCategoryNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New service category'**
+  String get serviceCategoryNewTitle;
+
+  /// #4529 service categories: serviceCategoryRetire
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get serviceCategoryRetire;
+
+  /// #4529 service categories: serviceCategoryRetiredMark
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get serviceCategoryRetiredMark;
+
+  /// #4529 service categories: serviceCategoryRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired categories'**
+  String get serviceCategoryRetiredSection;
+
+  /// #4529 service categories: serviceCategorySaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'The category was not saved. Try again.'**
+  String get serviceCategorySaveFailed;
+
   /// #3813 the expense schedule of a service charge settlement, named after its supplier
   ///
   /// In en, this message translates to:
@@ -53241,6 +53379,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get servicesCategory;
+
+  /// #4529 service categories: servicesCategoryNone
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get servicesCategoryNone;
+
+  /// #4529 service categories: servicesCategoryRetired
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (retired)'**
+  String servicesCategoryRetired(String name);
 
   /// #3552 the service editor: what a stranger reads about the service
   ///
@@ -59312,6 +59462,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{unit} (set a conversion)'**
   String standaloneInvoiceLineUnitDefine(String unit);
+
+  /// #4544 goods line variants: standaloneInvoiceLineVariantHint
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the variant (required)'**
+  String get standaloneInvoiceLineVariantHint;
 
   /// #4165 standalone invoice composer: standaloneInvoiceLines
   ///
@@ -68180,6 +68336,84 @@ abstract class AppLocalizations {
   /// **'The cash given is less than the total.'**
   String get tillCashShort;
 
+  /// #4530 the button adding a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category'**
+  String get tillCategoriesAdd;
+
+  /// #4530 the switch archiving a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get tillCategoriesArchived;
+
+  /// #4530 under the archive switch
+  ///
+  /// In en, this message translates to:
+  /// **'An archived category stays on the groups and items that hold it and on their till keys; it is no longer offered.'**
+  String get tillCategoriesArchivedHelp;
+
+  /// #4530 the name of an archived till category in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String tillCategoriesArchivedName(String name);
+
+  /// #4530 the title of the sheet editing a till category
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get tillCategoriesEdit;
+
+  /// #4530 the field: a till category's name
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tillCategoriesName;
+
+  /// #4530 a till category without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get tillCategoriesNameMissing;
+
+  /// #4530 another active till category has this name
+  ///
+  /// In en, this message translates to:
+  /// **'Another category already has this name.'**
+  String get tillCategoriesNameTaken;
+
+  /// #4530 a till category's name is too long [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} characters.'**
+  String tillCategoriesNameTooLong(int max);
+
+  /// #4530 the snack after a till category was saved
+  ///
+  /// In en, this message translates to:
+  /// **'The category is saved.'**
+  String get tillCategoriesSaved;
+
+  /// #4530 under the title: what the till categories are
+  ///
+  /// In en, this message translates to:
+  /// **'The chips the till groups its keys under, in the order shown here.'**
+  String get tillCategoriesSubtitle;
+
+  /// #4530 the till categories screen and its Master data card
+  ///
+  /// In en, this message translates to:
+  /// **'Till categories'**
+  String get tillCategoriesTitle;
+
+  /// #4530 the till category is not one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'This category is not one of this business\'s.'**
+  String get tillCategoriesUnknown;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -69137,6 +69371,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no free place for this widget on this grid.'**
   String get tillLayoutNoRoom;
+
+  /// #4543 before publishing a till layout that has nothing to sell
+  ///
+  /// In en, this message translates to:
+  /// **'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?'**
+  String get tillLayoutNothingToSell;
 
   /// #4448 the till layout editor
   ///
