@@ -17,7 +17,8 @@ bool _loaded = false;
 Future<void>? _loading;
 
 /// Fetches the help's library (once; a failed fetch is asked for again).
-Future<void> _loadHelpLibrary() async {
+@visibleForTesting
+Future<void> loadHelpLibrary() async {
   // A flag, not the finished future: a future keeps the zone it completed in, and a test's zone is gone by the next
   // test.
   if (_loaded) return;
@@ -30,10 +31,11 @@ Future<void> _loadHelpLibrary() async {
   }
 }
 
-/// How the help's library is fetched. Tests override it to hold or fail the fetch.
+/// How the help's library is fetched. Tests override it to hold or fail the fetch; an override that lets the help open
+/// ends in [loadHelpLibrary], since the screen's code is reachable only once its library is loaded.
 @visibleForTesting
 final helpLibraryLoaderProvider = Provider<Future<void> Function()>(
-  (ref) => _loadHelpLibrary,
+  (ref) => loadHelpLibrary,
 );
 
 /// The help screen for [topic] and [anchor], once its library is there.

@@ -37,7 +37,10 @@ void main() {
     tester,
   ) async {
     final fetch = Completer<void>();
-    await pumpGate(tester, () => fetch.future);
+    await pumpGate(tester, () async {
+      await fetch.future;
+      await loadHelpLibrary();
+    });
     expect(find.byKey(HelpGate.loadingKey), findsOneWidget);
     expect(find.text('Welcome to the help.'), findsNothing);
     fetch.complete();
@@ -53,6 +56,7 @@ void main() {
     await pumpGate(tester, () async {
       calls++;
       if (calls == 1) throw StateError('offline');
+      await loadHelpLibrary();
     });
     await tester.pumpAndSettle();
     expect(find.byKey(HelpGate.failedKey), findsOneWidget);
