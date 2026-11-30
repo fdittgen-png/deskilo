@@ -60525,6 +60525,12 @@ abstract class AppLocalizations {
   /// **'Inventory unit'**
   String get stockEditInventoryUnitChoice;
 
+  /// #4546 stockEditInventoryUnitFixed
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed: the stock has already moved in this unit.'**
+  String get stockEditInventoryUnitFixed;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -60549,11 +60555,23 @@ abstract class AppLocalizations {
   /// **'Can be bought'**
   String get stockEditPurchasable;
 
+  /// #4546 stockEditPurchaseUnit
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase unit'**
+  String get stockEditPurchaseUnit;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Remove'**
   String get stockEditRemove;
+
+  /// #4546 stockEditSaleUnit
+  ///
+  /// In en, this message translates to:
+  /// **'Sale unit'**
+  String get stockEditSaleUnit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -60609,11 +60627,23 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
+  /// #4546 the empty unit picker of an item of a group: the group's unit
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {unit}'**
+  String stockEditUnitGroup(String unit);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
+
+  /// #4546 stockEditUnitNone
+  ///
+  /// In en, this message translates to:
+  /// **'None: the unit of the stock'**
+  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -60638,6 +60668,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
+
+  /// #4546 stockEditUseGroupUnit
+  ///
+  /// In en, this message translates to:
+  /// **'Use the group\'s'**
+  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///

@@ -3308,6 +3308,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 **Conviene saber**
 
 - **Editar nombre, precio e IVA** necesita el derecho de gestionar los servicios; cualquier otra acción, el de gestionar las existencias. Quien solo puede ver las existencias lee el resumen, las existencias y las variantes, sin ninguna acción.
+- **Unidad de venta** y **Unidad de compra**, en el editor del artículo, son las unidades en las que empieza una línea. Si se dejan vacías, siguen al grupo del artículo en directo: el campo muestra *Grupo: <unidad>*. La que se elige es la del artículo, y **Usar la del grupo** la devuelve. La unidad de stock queda fija cuando el stock ya se ha movido en ella (#4546).
 - Las insignias de arriba dicen lo que aún le falta al artículo.
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 

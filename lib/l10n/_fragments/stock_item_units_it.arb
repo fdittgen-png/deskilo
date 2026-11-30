@@ -1,0 +1,31 @@
+{
+  "stockEditSaleUnit": "Unità di vendita",
+  "@stockEditSaleUnit": {
+    "description": "#4546 stockEditSaleUnit"
+  },
+  "stockEditPurchaseUnit": "Unità di acquisto",
+  "@stockEditPurchaseUnit": {
+    "description": "#4546 stockEditPurchaseUnit"
+  },
+  "stockEditUnitNone": "Nessuna: l'unità della giacenza",
+  "@stockEditUnitNone": {
+    "description": "#4546 stockEditUnitNone"
+  },
+  "stockEditUnitGroup": "Gruppo: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockEditUseGroupUnit": "Usi quella del gruppo",
+  "@stockEditUseGroupUnit": {
+    "description": "#4546 stockEditUseGroupUnit"
+  },
+  "stockEditInventoryUnitFixed": "Fissa: la giacenza si è già mossa in questa unità.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "#4546 stockEditInventoryUnitFixed"
+  }
+}

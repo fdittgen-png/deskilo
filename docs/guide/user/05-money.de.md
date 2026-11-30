@@ -897,6 +897,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 **Gut zu wissen**
 
 - **Name, Preis und MwSt. bearbeiten** braucht das Recht, Leistungen zu verwalten; jede andere Aktion das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest Übersicht, Bestand und Varianten ohne Aktion.
+- **Verkaufseinheit** und **Einkaufseinheit** im Editor des Artikels sind die Einheiten, in denen eine Zeile beginnt. Leer folgen sie live der Gruppe des Artikels: das Feld zeigt *Gruppe: <Einheit>*. Eine gewählte Einheit gehört dem Artikel, und **Die der Gruppe übernehmen** gibt sie zurück. Die Bestandseinheit ist festgelegt, sobald sich der Bestand in ihr bewegt hat (#4546).
 - Die Abzeichen oben auf der Seite nennen, was dem Artikel noch fehlt.
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 

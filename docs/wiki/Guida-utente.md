@@ -3308,6 +3308,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 **Da sapere**
 
 - **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
+- **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa (#4546).
 - I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 

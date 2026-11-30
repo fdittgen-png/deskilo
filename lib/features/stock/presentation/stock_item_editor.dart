@@ -21,11 +21,13 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
+import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import 'stock_config_text.dart';
+import 'stock_item_units_section.dart';
 import 'stock_unit_picker.dart';
 
 /// Opens the editor of [itemId]; true when something was saved. [options] says whether lots are asked for, whether the
@@ -51,13 +53,15 @@ Future<bool> showStockItemEditor(
   if (config == null || !context.mounted) return false;
   final own = await _ownValues(StockReads(commands, groups: options.groups), workspaceId, itemId);
   if (!context.mounted) return false;
+  final groupUnits = await _groupUnits(options.groups, workspaceId, itemId);
+  if (!context.mounted) return false;
   final unitCodes = await stockUnitCodes(context, workspaceId);
   if (!context.mounted) return false;
   final workspace = await ProviderScope.containerOf(context).read(currentWorkspaceProvider.future);
   if (workspace == null || !context.mounted) return false;
   final currency = workspace.currencyCode;
   final money = (currency: currency, locale: appFormatOf(context).locale);
-  final editor = _ItemDraft(config, workspaceId: workspaceId, unitCodes: unitCodes, lotsOn: options.lots, keepInStock: options.keep, own: own, money: money);
+  final editor = _ItemDraft(config, groupUnits: groupUnits, workspaceId: workspaceId, unitCodes: unitCodes, lotsOn: options.lots, keepInStock: options.keep, own: own, money: money);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -79,7 +83,7 @@ class _UnitRow {
       num = TextEditingController(text: '${u.factorNum}'),
       den = TextEditingController(text: '${u.factorDen}'),
       defaultPurchase = u.defaultPurchase,
-      defaultSale = u.defaultSale;
+      defaultSale = u.defaultSale; // carried as read: the legacy flags are no longer edited (#4546)
 
   final ({String currency, String locale}) money;
   final TextEditingController unit;
@@ -125,6 +129,14 @@ class _CodeRow {
   void dispose() => code.dispose();
 }
 
+/// What the item's group gives it as sale and purchase unit; nothing without groups, or when the read fails.
+Future<GroupUnitDefaults> _groupUnits(ItemGroups? groups, String workspaceId, String itemId) => guardRead(
+  domain: 'stock',
+  message: 'the group units of an item were not read for its editor',
+  read: () async => groups == null ? GroupUnitDefaults.none : GroupUnitDefaults.of(await groups.effective(workspaceId, itemId)),
+  fallback: (_) => GroupUnitDefaults.none,
+);
+
 /// The settings in which the item of a group keeps a value of its own against the group's. Without groups, or when the
 /// read fails, nothing is marked: the mark is information, never a reason to keep the editor closed.
 Future<Set<String>> _ownValues(StockReads reads, String workspaceId, String itemId) => guardRead(
@@ -135,12 +147,13 @@ Future<Set<String>> _ownValues(StockReads reads, String workspaceId, String item
 );
 
 class _ItemDraft {
-  _ItemDraft(this.config, {required this.workspaceId, required this.unitCodes, required this.lotsOn, bool keepInStock = false, this.own = const {}, required this.money})
+  _ItemDraft(this.config, {required GroupUnitDefaults groupUnits, required this.workspaceId, required this.unitCodes, required this.lotsOn, bool keepInStock = false, this.own = const {}, required this.money})
     : tracking = config.tracking,
       shelfLife = TextEditingController(text: config.shelfLifeDays?.toString() ?? ''),
       stockable = keepInStock || config.stockable,
       purchasable = config.purchasable,
       sellable = config.sellable,
+      unitsDraft = ItemUnitsDraft(config, groupUnits),
       units = [for (final u in config.units) _UnitRow(u, money)],
       codes = [for (final c in config.codes) _CodeRow(c)];
 
@@ -173,6 +186,7 @@ class _ItemDraft {
   bool purchasable;
   bool sellable;
   final List<_UnitRow> units;
+  final ItemUnitsDraft unitsDraft;
   final List<_CodeRow> codes;
 
   void dispose() {
@@ -218,7 +232,11 @@ class _ItemDraft {
       domain: 'stock',
       message: 'the stock settings of an item were not saved',
       action: () async {
-        await commands.saveItem(workspaceId, current, requestId);
+        final saved = await commands.saveItem(workspaceId, current, requestId);
+        final blocks = unitsDraft.blocks;
+        if (blocks.isNotEmpty) {
+          await commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', blocks: blocks);
+        }
       },
       problem: (e) => stockProblemText(l10n, e),
     );
@@ -258,13 +276,7 @@ class _ItemDraft {
           refresh();
         },
       ),
-      ListTile(
-        key: const ValueKey('stock-item-inventory-unit'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditInventoryUnit),
-        subtitle: _ownMark(l10n, context, 'inventory_unit'),
-        trailing: Text(config.inventoryUnit),
-      ),
+      ...unitsDraft.fields(context, refresh, workspaceId),
       if (lotsOn) ..._trackingFields(context, l10n, refresh),
       const FormGap(),
       FormSection(
@@ -402,28 +414,6 @@ class _ItemDraft {
         helper: l10n.stockEditUnitPriceHelp,
         currency: money.currency,
         allowNegative: false,
-      ),
-      CheckboxListTile(
-        key: ValueKey('stock-unit-$i-default-purchase'),
-        dense: true,
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditDefaultPurchase),
-        value: u.defaultPurchase,
-        onChanged: (v) {
-          u.defaultPurchase = v ?? false;
-          refresh();
-        },
-      ),
-      CheckboxListTile(
-        key: ValueKey('stock-unit-$i-default-sale'),
-        dense: true,
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditDefaultSale),
-        value: u.defaultSale,
-        onChanged: (v) {
-          u.defaultSale = v ?? false;
-          refresh();
-        },
       ),
     ];
   }

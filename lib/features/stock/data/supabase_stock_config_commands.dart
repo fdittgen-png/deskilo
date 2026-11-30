@@ -28,6 +28,9 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
           .from(ServerTable.services)
           .select(
             'id, stock_revision, stockable, purchasable, sellable, inventory_unit, tracking, shelf_life_days, '
+            'default_sale_unit, default_sale_factor_num, default_sale_factor_den, default_sale_price_cents, '
+            'default_purchase_unit, default_purchase_factor_num, default_purchase_factor_den, '
+            'default_receive_unit, default_receive_factor_num, default_receive_factor_den, '
             'item_units!item_units_workspace_id_item_id_fkey(unit, factor_num, factor_den, default_purchase, default_sale, price_cents), '
             'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit)',
           )
@@ -39,7 +42,13 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
     );
     if (row == null) return null;
     final r = JsonReader.of(row, context: 'services');
+    // #4546 -- whether the stock has moved (the inventory unit is then fixed on the item)
+    final moved = await StockRpc(_client).rows('stock_movements', () => _client.from('stock_movements').select('id').eq('item_id', itemId).limit(1));
     return StockItemConfig(
+      hasMovements: moved.isNotEmpty,
+      ownSale: OwnUnit.read(r, 'default_sale'),
+      ownPurchase: OwnUnit.read(r, 'default_purchase'),
+      ownReceive: OwnUnit.read(r, 'default_receive'),
       itemId: r.string('id'),
       revision: r.integer('stock_revision'),
       stockable: r.boolOr('stockable', fallback: false),
@@ -89,6 +98,21 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
     'p_expected_revision': config.revision,
     'p_request_id': requestId,
     'p_item': config.toSave(),
+  }, 'item_id');
+
+  @override
+  Future<StockSaved> saveItemUnits(
+    String workspaceId, {
+    required String itemId,
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, OwnUnit?> blocks,
+  }) => _save('item_units_save_v1', {
+    'p_workspace_id': workspaceId,
+    'p_request_id': requestId,
+    'p_item_id': itemId,
+    'p_expected_revision': expectedRevision,
+    'p_units': {for (final e in blocks.entries) e.key: e.value?.toJson()},
   }, 'item_id');
 
   @override

@@ -38288,6 +38288,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Unité de stock';
 
   @override
+  String get stockEditInventoryUnitFixed =>
+      'Figée : le stock a déjà bougé dans cette unité.';
+
+  @override
   String stockEditItemTitle(String item) {
     return 'Réglages du stock de $item';
   }
@@ -38303,7 +38307,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditPurchasable => 'Peut être acheté';
 
   @override
+  String get stockEditPurchaseUnit => 'Unité d\'achat';
+
+  @override
   String get stockEditRemove => 'Retirer';
+
+  @override
+  String get stockEditSaleUnit => 'Unité de vente';
 
   @override
   String get stockEditSave => 'Enregistrer';
@@ -38334,7 +38344,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditTrackingNone => 'Sans suivi';
 
   @override
+  String stockEditUnitGroup(String unit) {
+    return 'Groupe : $unit';
+  }
+
+  @override
   String get stockEditUnitName => 'Unité de conditionnement';
+
+  @override
+  String get stockEditUnitNone => 'Aucune : l\'unité du stock';
 
   @override
   String get stockEditUnitPrice => 'Prix d\'un';
@@ -38349,6 +38367,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockEditUnitsTitle => 'Unités de conditionnement';
+
+  @override
+  String get stockEditUseGroupUnit => 'Reprendre celle du groupe';
 
   @override
   String get stockEmpty => 'Rien n’est encore en stock.';

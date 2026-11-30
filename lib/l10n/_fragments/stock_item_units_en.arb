@@ -1,0 +1,31 @@
+{
+  "stockEditSaleUnit": "Sale unit",
+  "@stockEditSaleUnit": {
+    "description": "#4546 stockEditSaleUnit"
+  },
+  "stockEditPurchaseUnit": "Purchase unit",
+  "@stockEditPurchaseUnit": {
+    "description": "#4546 stockEditPurchaseUnit"
+  },
+  "stockEditUnitNone": "None: the unit of the stock",
+  "@stockEditUnitNone": {
+    "description": "#4546 stockEditUnitNone"
+  },
+  "stockEditUnitGroup": "Group: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockEditUseGroupUnit": "Use the group's",
+  "@stockEditUseGroupUnit": {
+    "description": "#4546 stockEditUseGroupUnit"
+  },
+  "stockEditInventoryUnitFixed": "Fixed: the stock has already moved in this unit.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "#4546 stockEditInventoryUnitFixed"
+  }
+}

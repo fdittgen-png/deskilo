@@ -22259,6 +22259,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Fija: el stock ya se ha movido en esta unidad.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "#4546 stockEditInventoryUnitFixed"
+  },
   "stockEditItemTitle": "Ajustes de existencias de {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -22280,9 +22284,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Unidad de compra",
+  "@stockEditPurchaseUnit": {
+    "description": "#4546 stockEditPurchaseUnit"
+  },
   "stockEditRemove": "Quitar",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Unidad de venta",
+  "@stockEditSaleUnit": {
+    "description": "#4546 stockEditSaleUnit"
   },
   "stockEditSave": "Guardar",
   "@stockEditSave": {
@@ -22320,9 +22332,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Grupo: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Unidad de envase",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "Ninguna: la unidad del stock",
+  "@stockEditUnitNone": {
+    "description": "#4546 stockEditUnitNone"
   },
   "stockEditUnitPrice": "Precio de uno",
   "@stockEditUnitPrice": {
@@ -22339,6 +22364,10 @@
   "stockEditUnitsTitle": "Unidades de envase",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Usar la del grupo",
+  "@stockEditUseGroupUnit": {
+    "description": "#4546 stockEditUseGroupUnit"
   },
   "stockEmpty": "Todavía no hay nada en existencias.",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",

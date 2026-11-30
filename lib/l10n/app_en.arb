@@ -49185,6 +49185,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Fixed: the stock has already moved in this unit.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "#4546 stockEditInventoryUnitFixed"
+  },
   "stockEditItemTitle": "Stock settings of {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -49206,9 +49210,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Purchase unit",
+  "@stockEditPurchaseUnit": {
+    "description": "#4546 stockEditPurchaseUnit"
+  },
   "stockEditRemove": "Remove",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Sale unit",
+  "@stockEditSaleUnit": {
+    "description": "#4546 stockEditSaleUnit"
   },
   "stockEditSave": "Save",
   "@stockEditSave": {
@@ -49246,9 +49258,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Group: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Package unit",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "None: the unit of the stock",
+  "@stockEditUnitNone": {
+    "description": "#4546 stockEditUnitNone"
   },
   "stockEditUnitPrice": "Price of one",
   "@stockEditUnitPrice": {
@@ -49265,6 +49290,10 @@
   "stockEditUnitsTitle": "Package units",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Use the group's",
+  "@stockEditUseGroupUnit": {
+    "description": "#4546 stockEditUseGroupUnit"
   },
   "stockEmpty": "Nothing is in stock yet.",
   "@stockEmpty": {

@@ -194,6 +194,9 @@ class FakeItemConfig implements StockConfigCommands {
   final bool legacyUnit;
   StockConfigFailure? failWith;
   final savedItems = <(StockItemConfig, String)>[];
+
+  /// #4546 -- the unit blocks saved, by request.
+  final savedUnits = <(Map<String, OwnUnit?>, String)>[];
   final savedPlaces = <({Map<String, Object?> place, String? id, int? rev})>[];
 
   static const wine = StockItemConfig(
@@ -311,6 +314,19 @@ class FakeItemConfig implements StockConfigCommands {
     if (failWith case final StockConfigFailure e) throw e;
     savedItems.add((config, requestId));
     return (id: config.itemId, revision: config.revision + 1, replayed: false);
+  }
+
+  @override
+  Future<StockSaved> saveItemUnits(
+    String workspaceId, {
+    required String itemId,
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, OwnUnit?> blocks,
+  }) async {
+    if (failWith case final StockConfigFailure e) throw e;
+    savedUnits.add((blocks, requestId));
+    return (id: itemId, revision: expectedRevision + 1, replayed: false);
   }
 
   @override

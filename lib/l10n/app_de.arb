@@ -22259,6 +22259,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "#4546 stockEditInventoryUnitFixed"
+  },
   "stockEditItemTitle": "Lagereinstellungen von {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -22280,9 +22284,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Einkaufseinheit",
+  "@stockEditPurchaseUnit": {
+    "description": "#4546 stockEditPurchaseUnit"
+  },
   "stockEditRemove": "Entfernen",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Verkaufseinheit",
+  "@stockEditSaleUnit": {
+    "description": "#4546 stockEditSaleUnit"
   },
   "stockEditSave": "Speichern",
   "@stockEditSave": {
@@ -22320,9 +22332,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Gruppe: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Verpackungseinheit",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "Keine: die Einheit des Bestands",
+  "@stockEditUnitNone": {
+    "description": "#4546 stockEditUnitNone"
   },
   "stockEditUnitPrice": "Preis von einem",
   "@stockEditUnitPrice": {
@@ -22339,6 +22364,10 @@
   "stockEditUnitsTitle": "Verpackungseinheiten",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Die der Gruppe übernehmen",
+  "@stockEditUseGroupUnit": {
+    "description": "#4546 stockEditUseGroupUnit"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",

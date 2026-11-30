@@ -194,6 +194,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       purchasable: config.purchasable, sellable: config.sellable,
       inventoryUnit: unit, tracking: config.tracking, shelfLifeDays: config.shelfLifeDays,
       units: config.units, codes: config.codes,
+      ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, hasMovements: old.hasMovements,
     );
     // a service turned into an item joins the goods ledger the other pages read
     final turnedOn = candidates;
@@ -202,6 +203,29 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       if (named != null) turnedOn.added.add(StockItem(id: named.id, name: named.name, unit: unit));
     }
     return (id: config.itemId, revision: revision, replayed: false);
+  }
+
+  @override
+  Future<StockSaved> saveItemUnits(
+    String workspaceId, {
+    required String itemId,
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, OwnUnit?> blocks,
+  }) async {
+    final old = _mine(workspaceId) ? await item(workspaceId, itemId) : null;
+    if (old == null) throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
+    if (old.revision != expectedRevision) throw const StockConfigStale();
+    final revision = old.revision + 1;
+    _items[itemId] = StockItemConfig(
+      itemId: itemId, revision: revision, stockable: old.stockable, purchasable: old.purchasable, sellable: old.sellable,
+      inventoryUnit: old.inventoryUnit, tracking: old.tracking, shelfLifeDays: old.shelfLifeDays, units: old.units, codes: old.codes,
+      ownSale: blocks.containsKey('sale') ? blocks['sale'] : old.ownSale,
+      ownPurchase: blocks.containsKey('purchase') ? blocks['purchase'] : old.ownPurchase,
+      ownReceive: blocks.containsKey('receive') ? blocks['receive'] : old.ownReceive,
+      hasMovements: old.hasMovements || _withHistory.contains(itemId),
+    );
+    return (id: itemId, revision: revision, replayed: false);
   }
 
   /// #4402 -- what a new item needs beside its stock settings: a service of the Demo's catalogue and a home in its
