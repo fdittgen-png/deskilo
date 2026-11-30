@@ -3058,7 +3058,7 @@
   "billingAccessNone": "Noch keine Einladung.",
   "billingAccessNotACustomer": "Nur ein Rechnungskunde kann eingeladen werden. Nichts wurde geändert.",
   "billingAccessNotAllowed": "Sie dürfen hier keine Kunden zu einem Konto einladen. Nichts wurde geändert.",
-  "billingAccessPaymentSoon": "Diese Rechnungen von hier aus online zu bezahlen, folgt mit einem späteren Update. Wenn Sie bereits bezahlt haben, melden Sie es: Der Betrieb bestätigt es.",
+  "billingAccessPaymentSoon": "Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.",
   "billingAccessPreviewLine": "{business} lädt Sie ein, die auf {name} ausgestellten Rechnungen zu lesen.",
   "billingAccessPreviewUnnamed": "{business} lädt Sie ein, die auf Sie ausgestellten Rechnungen zu lesen.",
   "billingAccessReasonTooLong": "Der Grund ist zu lang. Kürzen Sie ihn; nichts wurde geändert.",

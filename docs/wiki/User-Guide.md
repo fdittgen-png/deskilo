@@ -3727,7 +3727,7 @@ A business that invoices you can give you a code, so you read what it invoices y
 - A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
 - Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
 - If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
-- Paying these invoices online from here is not offered yet.
+- To pay online, choose **Pay** on the card and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
 
 **See also:** [Your finances across spaces](#your-finances-across-spaces)
 

@@ -5369,6 +5369,7 @@ const List<String> uiKeyPatterns = [
   'billed-declare-{}-{}',
   'billed-invoice-{}',
   'billed-open-{}-{}',
+  'billed-pay-{}-{}',
   'billed-{}-{}',
   'billing-access-grant-{}',
   'billing-access-revoke-{}',

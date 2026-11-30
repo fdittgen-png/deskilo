@@ -3058,7 +3058,7 @@
   "billingAccessNone": "Nessun invito per ora.",
   "billingAccessNotACustomer": "Si può invitare solo un cliente fatturato. Non è stato modificato nulla.",
   "billingAccessNotAllowed": "Qui non è consentito invitare clienti a un account. Non è stato modificato nulla.",
-  "billingAccessPaymentSoon": "Pagare queste fatture online da qui arriverà con un aggiornamento successivo. Se ha già pagato, lo dichiari: l'attività lo conferma.",
+  "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",
   "billingAccessPreviewLine": "{business} La invita a leggere le fatture intestate a {name}.",
   "billingAccessPreviewUnnamed": "{business} La invita a leggere le fatture che ha emesso a Suo nome.",
   "billingAccessReasonTooLong": "Il motivo è troppo lungo. Lo accorci; non è stato modificato nulla.",
