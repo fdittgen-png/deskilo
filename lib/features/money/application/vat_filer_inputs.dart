@@ -10,7 +10,7 @@ import '../domain/vat_filing_files.dart';
 import '../domain/vat_filing_profile.dart';
 
 /// The party [filer] recorded, its basis read from the tax-point choice it kept.
-VatFilingParty vatFilingPartyOf(VatReturnFiler filer, {required TaxReferenceSet reference}) => VatFilingParty(
+VatFilingParty _partyOf(VatReturnFiler filer, {required TaxReferenceSet reference}) => VatFilingParty(
   countryCode: filer.countryCode,
   name: filer.name,
   street: filer.street,
@@ -34,7 +34,7 @@ VatFilingFacts vatFilingFactsOf(VatFilerProfile? p) => p == null
       );
 
 /// Whether [p] holds every fact the add-on [asked] for, so the file asks nothing.
-bool vatFilingFactsKept(Set<String> asked, VatFilerProfile? p) {
+bool _factsKept(Set<String> asked, VatFilerProfile? p) {
   if (p == null) return asked.isEmpty;
   if (asked.contains('taxNumber') && p.taxNumber.isEmpty) return false;
   if (asked.contains('italianDeclarant') &&
@@ -86,10 +86,10 @@ VatFilePlan vatFilePlan(
   final id = recorded?.profileId;
   final row = id == null ? vatFilingProfileAt(profiles, country, declaration.periodEnd) : profiles.where((p) => p.id == id).firstOrNull;
   return (
-    party: recorded != null && reference != null ? vatFilingPartyOf(recorded, reference: reference) : null,
+    party: recorded != null && reference != null ? _partyOf(recorded, reference: reference) : null,
     row: row,
     notRecorded: notRecorded,
-    askNothing: !notRecorded && vatFilingFactsKept(asked, row?.facts),
+    askNothing: !notRecorded && _factsKept(asked, row?.facts),
     keepAnswers: !notRecorded && row == null && asked.isNotEmpty,
   );
 }

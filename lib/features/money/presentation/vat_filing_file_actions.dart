@@ -44,11 +44,11 @@ String? vatFilingFileLabel(AppLocalizations l10n, String? country) {
 
 /// #4533 -- the filing profiles of the business when the feature is on: every row (a return names its row even once retired), and how
 /// the facts answered for a file are kept so the next file asks them no more.
-typedef VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Function(String country, VatFilerProfile facts) keep});
+typedef _VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Function(String country, VatFilerProfile facts) keep});
 
 /// The filing profiles of the current business while the feature is on; null when it is off (the file is stated for the business as
 /// it stands and the facts are asked, as before). Kept answers refresh the list.
-Future<VatFilerSource?> vatFilerSourceOf(WidgetRef ref) async {
+Future<_VatFilerSource?> _filerSourceOf(WidgetRef ref) async {
   final ws = ref.read(currentWorkspaceProvider).value;
   if (ws == null || !featureOn(ref.read(enabledFeatureKeysProvider), vatFilingProfilesKey, byDefault: false)) return null;
   final profiles = await ref.read(vatFilingProfilesProvider(ws.id).future);
@@ -63,23 +63,13 @@ Future<VatFilerSource?> vatFilerSourceOf(WidgetRef ref) async {
   );
 }
 
-/// The screen's button: reads the filing profiles (while the feature is on), then files [declaration] with [save].
-Future<void> exportVatFilingFileWith(BuildContext context, WidgetRef ref, SaveVatFilingFile save, VatDeclaration declaration) async {
-  final filer = await vatFilerSourceOf(ref);
-  if (!context.mounted) return;
-  await exportVatFilingFile(context, save, declaration, filer: filer);
-}
-
 /// Asks what the file still needs, then lets [save] write it.
-/// #4533 -- with [filer], the file is stated for the party the return recorded and with the facts of the profile row it names; only
-/// what that row lacks is asked, and a business with no row for its country keeps the answers from the period's first day. A filed return
-/// that recorded no filer says so, and its facts are asked.
-Future<void> exportVatFilingFile(
-  BuildContext context,
-  SaveVatFilingFile save,
-  VatDeclaration declaration, {
-  VatFilerSource? filer,
-}) async {
+/// #4533 -- while the filing profiles are on, the file is stated for the party the return recorded and with the facts of the profile row
+/// it names; only what that row lacks is asked, and a business with no row for its country keeps the answers from the period's first
+/// day. A filed return that recorded no filer says so, and its facts are asked.
+Future<void> exportVatFilingFile(BuildContext context, WidgetRef ref, SaveVatFilingFile save, VatDeclaration declaration) async {
+  final filer = await _filerSourceOf(ref);
+  if (!context.mounted) return;
   final l10n = context.l10n;
   final country = save.country;
   final asked = vatFilingOf(country)?.factsAsked ?? const <String>{};
