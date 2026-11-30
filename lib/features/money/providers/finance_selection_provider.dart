@@ -56,6 +56,13 @@ FinanceSelection financeSelection(Ref ref) {
 FinanceWorkspaceEntry financeWorkspaceEntry(Ref ref) =>
     (_) async => null;
 
+/// #4165 — enters a business for a billing subject reached through a
+/// billing access. Nothing by default; the composition root supplies it
+/// (`financeBilledEntryFromApp`, lib/app).
+@Riverpod(keepAlive: true)
+FinanceBilledEntry financeBilledEntry(Ref ref) =>
+    (_, {required subjectId, required businessName, required currency}) async => null;
+
 /// My finances' commands on a selection and a payment being processed.
 /// Kept alive: a command outlives the tap that started it. It reads kept-
 /// alive providers only; the selection is the page's, and the page takes
@@ -64,6 +71,7 @@ FinanceWorkspaceEntry financeWorkspaceEntry(Ref ref) =>
 FinanceSelectionCommands financeSelectionCommands(Ref ref) =>
     FinanceSelectionCommands(
       enter: ref.watch(financeWorkspaceEntryProvider),
+      enterBilled: ref.watch(financeBilledEntryProvider),
     );
 
 /// #3556 — the request ids of my payments, one set per account, shared by

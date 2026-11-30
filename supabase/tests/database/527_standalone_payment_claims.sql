@@ -93,8 +93,8 @@ select is(pg_temp.refusal_code(format($$select public.open_payment_intent(%L, %L
   'DKC14', 'the monthly path refuses the same mixed selection by its own code');
 select is(pg_temp.refusal_code($$select pg_temp.open_sp(array[current_setting('t.sb')::uuid], 4000, '00000000-0000-4000-8000-00000416f003')$$),
   'DKC02', 'another member''s standalone invoice is not Ada''s to pay');
-select is(pg_temp.refusal($$select pg_temp.open_sp(array[pg_temp.inv('SP-S3')], 1000, '00000000-0000-4000-8000-00000416f004', 't.m_b')$$),
-  'a payment is opened for yourself, or by whoever issues the invoices', 'Ada cannot open a payment for Ben');
+select is(pg_temp.refusal_code($$select pg_temp.open_sp(array[pg_temp.inv('SP-S3')], 1000, '00000000-0000-4000-8000-00000416f004', 't.m_b')$$),
+  'DKC02', 'Ada cannot open a payment for Ben');
 select is(pg_temp.refusal_code($$select pg_temp.open_sp(array[pg_temp.inv('SP-SC')], 900, '00000000-0000-4000-8000-00000416f005')$$),
   'DKC11', 'an invoice in another currency is refused');
 select is(pg_temp.refusal_code($$select pg_temp.open_sp(array[pg_temp.inv('SP-S3')], 900, '00000000-0000-4000-8000-00000416f006')$$),
