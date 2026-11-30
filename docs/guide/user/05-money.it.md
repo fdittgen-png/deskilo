@@ -1099,6 +1099,21 @@ Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** 
 
 **Reso cauzione** riprende il vuoto dell'ultimo articolo registrato (le bottiglie di una cassa d'acqua, ad esempio): digiti prima il numero sul tastierino, altrimenti se ne riprende uno. Il vuoto è tolto dalla vendita e compare come **Vuoto reso** sullo scontrino; torna in magazzino quando la vendita è fatta. Serve il diritto **Modificare un prezzo alla cassa**, non si fa offline, un vuoto tracciato per lotto o etichetta non viene ripreso alla cassa, e una vendita il cui totale non sarebbe sopra lo zero non viene fatta (paghi allora i vuoti dal cassetto).
 
+<!-- anchor: user.money.till-layout.canvas -->
+#### La griglia
+
+Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto un elemento e lo trascini in un altro punto (con un mouse, prema e trascini): un contorno mostra dove arriva, in rosso dove non può andare, e torna al suo posto se lo rilascia lì. La maniglia nell'angolo dell'elemento selezionato lo ingrandisce o lo rimpicciolisce. I pulsanti sotto la griglia fanno lo stesso un passo alla volta, e con una tastiera le frecce spostano l'elemento selezionato e Maiusc con una freccia lo ridimensiona. Un elemento non esce mai dalla griglia, non si sovrappone mai a un altro e non diventa mai più piccolo di quanto il suo strumento richiede.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Gli elementi che può aggiungere
+
+**Aggiungere un elemento** elenca tutto ciò che una cassa può mostrare: tasti articolo, tasti categoria, tasti funzione, tastierino numerico, calcolatrice, campo di scansione, carrello, totale e resto, nota del cliente e gli altri strumenti. Un tasto articolo chiede quale articolo vende; un tasto funzione chiede quale funzione esegue.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Anteprima
+
+L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con le proporzioni della cassa, e non reagisce a nessun tocco. Su uno schermo largo sta accanto alla griglia; su un telefono, **Mostra l'anteprima** la apre sotto la griglia.
+
 <!-- anchor: user.money.till-offline -->
 ### Quando la cassa è offline
 

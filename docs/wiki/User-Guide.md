@@ -3510,6 +3510,21 @@ At the till, the layout's keys work as you placed them. The **numeric keypad** t
 
 **Deposit return** takes back the deposit of the last item rung up (the bottles of a crate of water, say): type how many on the keypad first, or one is taken. The deposit is taken off the sale and shows as **Deposit returned** on the receipt; it comes back into stock when the sale is made. It needs the right **Change a price at the till**, it is not done offline, a deposit tracked by lot or tag is not taken back at the till, and a sale whose total would not be above zero is not made (pay the deposits out from the drawer instead).
 
+<!-- anchor: user.money.till-layout.canvas -->
+#### The grid
+
+Each widget sits on the grid of the width chosen above it. Long press a widget and drag it to another place (with a mouse, press and drag): an outline shows where it lands, in red where it cannot go, and it goes back if you let go there. The handle at the corner of the selected widget makes it larger or smaller. The buttons under the grid do the same one step at a time, and on a keyboard the arrow keys move the selected widget and Shift with an arrow key resizes it. A widget never leaves the grid, never lies on another and never gets smaller than its tool needs.
+
+<!-- anchor: user.money.till-layout.catalogue -->
+#### Widgets you can add
+
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the customer note and the other tools. An item key asks which item it sells; a function key asks which function it runs.
+
+<!-- anchor: user.money.till-layout.preview -->
+#### Preview
+
+The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, **Show the preview** opens it under the grid.
+
 <!-- anchor: user.money.till-offline -->
 ### When the till is offline
 

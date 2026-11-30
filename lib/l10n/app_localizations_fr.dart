@@ -43906,6 +43906,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillLayoutCalcPush => 'Sur la ligne choisie';
 
   @override
+  String get tillLayoutCanvasHelp => 'La grille de la disposition';
+
+  @override
+  String get tillLayoutCatalogueHelp => 'Les éléments à ajouter';
+
+  @override
+  String get tillLayoutCellDragHint =>
+      'Appui long puis glisser pour le déplacer, ou utiliser les boutons sous la grille';
+
+  @override
+  String tillLayoutCellSemantics(
+    String name,
+    int col,
+    int row,
+    int cols,
+    int rows,
+  ) {
+    return '$name, colonne $col, ligne $row, $cols sur $rows';
+  }
+
+  @override
   String get tillLayoutChooseFunction => 'Quelle fonction ?';
 
   @override
@@ -44019,6 +44040,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillLayoutPageSale => 'Vente';
 
   @override
+  String get tillLayoutPreviewHelp => 'L\'aperçu de la disposition';
+
+  @override
+  String get tillLayoutPreviewShow => 'Afficher l\'aperçu';
+
+  @override
   String get tillLayoutPublish => 'Publier sur la caisse';
 
   @override
@@ -44041,6 +44068,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutResetDone =>
       'Cette caisse utilise de nouveau ses touches générées.';
+
+  @override
+  String get tillLayoutResizeHandle => 'Faire glisser pour redimensionner';
 
   @override
   String get tillLayoutSizeDesk => 'Largeur bureau';

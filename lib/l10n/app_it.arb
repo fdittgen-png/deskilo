@@ -25739,6 +25739,39 @@
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
   },
   "tillLayoutCalcPush": "Sulla riga scelta",
+  "tillLayoutCanvasHelp": "La griglia del layout",
+  "@tillLayoutCanvasHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCanvasHelp"
+  },
+  "tillLayoutCatalogueHelp": "Gli elementi che può aggiungere",
+  "@tillLayoutCatalogueHelp": {
+    "description": "#4448 till layout canvas: tillLayoutCatalogueHelp"
+  },
+  "tillLayoutCellDragHint": "Tieni premuto e trascina per spostarlo, oppure usa i pulsanti sotto la griglia",
+  "@tillLayoutCellDragHint": {
+    "description": "#4448 till layout canvas: tillLayoutCellDragHint"
+  },
+  "tillLayoutCellSemantics": "{name}, colonna {col}, riga {row}, {cols} per {rows}",
+  "@tillLayoutCellSemantics": {
+    "description": "#4448 till layout canvas: tillLayoutCellSemantics",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "col": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutChooseFunction": "Quale funzione?",
   "tillLayoutChooseItem": "Quale articolo?",
   "tillLayoutChoosePage": "Quale pagina apre?",
@@ -25774,6 +25807,14 @@
   "tillLayoutPageDrinks": "Bevande",
   "tillLayoutPageFood": "Cibo",
   "tillLayoutPageSale": "Vendita",
+  "tillLayoutPreviewHelp": "L'anteprima del layout",
+  "@tillLayoutPreviewHelp": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewHelp"
+  },
+  "tillLayoutPreviewShow": "Mostra l'anteprima",
+  "@tillLayoutPreviewShow": {
+    "description": "#4448 till layout canvas: tillLayoutPreviewShow"
+  },
   "tillLayoutPublish": "Pubblicare sulla cassa",
   "tillLayoutPublished": "Pubblicato. La cassa lo adotta alla sessione successiva.",
   "tillLayoutReload": "Ricaricare",
@@ -25781,6 +25822,10 @@
   "tillLayoutReset": "Tornare ai tasti generati",
   "tillLayoutResetConfirm": "Questa cassa torna ai tasti che crea dai Suoi articoli. Il suo layout e la sua bozza vengono rimossi.",
   "tillLayoutResetDone": "Questa cassa usa di nuovo i tasti generati.",
+  "tillLayoutResizeHandle": "Trascina per ridimensionare",
+  "@tillLayoutResizeHandle": {
+    "description": "#4448 till layout canvas: tillLayoutResizeHandle"
+  },
   "tillLayoutSizeDesk": "Larghezza desktop",
   "tillLayoutSizePhone": "Larghezza telefono",
   "tillLayoutSizeTablet": "Larghezza tablet",

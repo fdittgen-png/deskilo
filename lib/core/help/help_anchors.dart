@@ -27,8 +27,7 @@ abstract final class HelpAnchor {
   static const moneySupplierContacts = 'user.money.supplier.contacts';
   static const moneySupplierBalance = 'user.money.suppliers.balance';
 
-  /// #4164 — the billing customers: whom the business invoices, with or
-  /// without an account.
+  /// #4164 — the billing customers: whom the business invoices, with or without an account.
   static const moneyBillingCustomers = 'user.money.customers.billing';
 
   /// #4164 B2 — a billing customer's access to their own invoices: the
@@ -36,13 +35,11 @@ abstract final class HelpAnchor {
   static const moneyBillingAccess = 'user.money.customers.access';
   static const moneyBilledToYou = 'user.money.finances.billed';
 
-  /// #4165 — a customer invoice without a month: issued by the business,
-  /// paid by the customer apart from monthly invoices.
+  /// #4165 — a customer invoice without a month: issued by the business, paid by the customer apart from monthly invoices.
   static const moneyStandaloneInvoice = 'user.money.invoices.standalone';
   static const moneyStandalonePayment = 'user.money.finances.standalone';
 
-  /// #4166 — the customer quotes: an offer to a billing customer, sent and
-  /// amended as revisions.
+  /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
 
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
@@ -72,6 +69,9 @@ abstract final class HelpAnchor {
   static const moneyTill = 'user.money.till';
   static const moneyTillDrawer = 'user.money.till-drawer';
   static const moneyTillLayout = 'user.money.till-layout';
+  static const moneyTillLayoutCanvas = 'user.money.till-layout.canvas';
+  static const moneyTillLayoutCatalogue = 'user.money.till-layout.catalogue';
+  static const moneyTillLayoutPreview = 'user.money.till-layout.preview';
   static const moneyTillCategories = 'user.money.till-categories'; // #4530
   static const moneyTillOffline = 'user.money.till-offline';
   static const moneyTillPrinter = 'user.money.till-printer';
