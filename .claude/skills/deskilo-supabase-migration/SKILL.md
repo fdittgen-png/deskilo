@@ -71,7 +71,7 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - A file that changes a master's shape and carries its rows has a kept upgrade fixture: a pgTAP file with
   the old shape's rows (a word typed twice, a blank, a value no record matches), the file's own upgrade text
   between `-- BEGIN UPGRADE <file>` / `-- END UPGRADE`, and nothing-lost assertions (#4540, lint
-  `master_upgrade_fixtures_test`; 634–637 are the pattern).
+  `master_upgrade_fixtures_test`; 634, 635, 641 and 642 are the pattern).
 - LAST statement: `select public.set_deskilo_schema_version(NNNN);` (lint
   `migration_version_marker_test`).
 

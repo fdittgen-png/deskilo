@@ -110,10 +110,10 @@ const Map<String, _Proof> _shapeChanges = {
     '#4518 new tables with built-in roles, three new empty columns on the suppliers; the writes are commands',
   ),
   '1008_label_formats.sql': _Fixture(
-    'supabase/tests/database/636_upgrade_label_formats.sql',
+    'supabase/tests/database/641_upgrade_label_formats.sql',
   ),
   '1013_payment_term_profiles.sql': _Fixture(
-    'supabase/tests/database/637_upgrade_payment_term_profiles.sql',
+    'supabase/tests/database/642_upgrade_payment_term_profiles.sql',
   ),
   '1015_group_tax_defaults_and_receive_unit.sql': _Owed(
     '#4479 an item that only mirrored its group\'s sale VAT follows the group',
