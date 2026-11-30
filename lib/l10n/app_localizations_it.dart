@@ -708,12 +708,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctMapGroupMembers => 'Membri';
 
   @override
-  String get acctMapGroupSites => 'Sedi';
-
-  @override
-  String get acctMapGroupSuppliers => 'Fornitori';
-
-  @override
   String get acctMapKind => 'Che cosa si associa';
 
   @override
@@ -738,9 +732,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctMapPickMissing => 'Scegli il record che rappresenta.';
-
-  @override
-  String get acctMapRate => 'Aliquota IVA';
 
   @override
   String get acctMapRemoteCode => 'Codice nel sistema';

@@ -294,8 +294,8 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
 
     if (_kind == AccountingMapKind.party) {
       group(l10n.acctMapGroupMembers, choices.members);
-      group(l10n.acctMapGroupSites, choices.sites);
-      group(l10n.acctMapGroupSuppliers, choices.suppliers);
+      group(l10n.featureMultiSite, choices.sites);
+      group(l10n.myBusinessSuppliers, choices.suppliers);
     } else {
       group(null, choices.forKind(_kind));
     }
@@ -303,7 +303,7 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
   }
 
   String _recordLabel(AppLocalizations l10n) => switch (_kind) {
-    AccountingMapKind.tax => l10n.acctMapRate,
+    AccountingMapKind.tax => l10n.vatServiceRate,
     AccountingMapKind.party => l10n.acctMapParty,
     _ => l10n.acctMapRole,
   };
