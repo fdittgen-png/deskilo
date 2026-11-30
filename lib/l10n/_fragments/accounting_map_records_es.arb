@@ -1,0 +1,6 @@
+{
+  "refusalAccountingMapAccount": "Esta correspondencia no puede guardarse: no hay ninguna cuenta del plan detrás de su rol. Asocie un rol que el plan tenga.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  }
+}

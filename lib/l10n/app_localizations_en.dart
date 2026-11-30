@@ -234,6 +234,68 @@ class AppLocalizationsEn extends AppLocalizations {
       'Development workspace: the file is marked DEV and is not the real books.';
 
   @override
+  String get accountingExportProfileAccountBaseInvalid =>
+      'The first debtor and creditor accounts are numbers.';
+
+  @override
+  String get accountingExportProfileAccountLengthInvalid =>
+      'The account length is 4 to 8.';
+
+  @override
+  String get accountingExportProfileAdd => 'New profile';
+
+  @override
+  String get accountingExportProfileClientInvalid =>
+      'The client number is 1 to 5 digits.';
+
+  @override
+  String get accountingExportProfileConsultantInvalid =>
+      'The consultant number is 1 to 7 digits.';
+
+  @override
+  String get accountingExportProfileCostCentreInvalid =>
+      'The cost centre is at most 40 characters.';
+
+  @override
+  String get accountingExportProfileEditTitle => 'Edit the export profile';
+
+  @override
+  String get accountingExportProfileIssuer => 'Issuer';
+
+  @override
+  String get accountingExportProfileNewTitle => 'New export profile';
+
+  @override
+  String get accountingExportProfileRetiredSection => 'Retired profiles';
+
+  @override
+  String get accountingExportProfileSaveFailed =>
+      'The profile was not saved. Try again.';
+
+  @override
+  String accountingExportProfileSummary(String consultant, String client) {
+    return 'Consultant $consultant, client $client';
+  }
+
+  @override
+  String get accountingExportProfileTaken =>
+      'This issuer already has a DATEV profile.';
+
+  @override
+  String get accountingExportProfileWholeBusiness => 'The whole business';
+
+  @override
+  String get accountingExportProfilesEmpty =>
+      'No profile yet. An export asks for the numbers and can keep them here.';
+
+  @override
+  String get accountingExportProfilesSubtitle =>
+      'The numbers an accountant\'s file needs, kept for each issuer';
+
+  @override
+  String get accountingExportProfilesTitle => 'Accounting export profiles';
+
+  @override
   String get accountingExportsAgain => 'Export this period again';
 
   @override
@@ -8421,6 +8483,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datevDebtorBase => 'Debitor of member number 0';
 
   @override
+  String get datevKeepProfile => 'Keep these numbers';
+
+  @override
+  String get datevKeepProfileHint =>
+      'Saved for the profile, so the next export needs no number typed again.';
+
+  @override
   String datevProblemAccountLength(String account, String length) {
     return 'account $account does not have $length digits';
   }
@@ -8488,6 +8557,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String datevProblemTaxKey(String percent, String account) {
     return 'no BU-Schlüssel is recorded for $percent on account $account';
   }
+
+  @override
+  String get datevProfileNone => 'Type the numbers';
+
+  @override
+  String get datevProfileNotKept =>
+      'The numbers were used for this export but not kept.';
 
   @override
   String get datevVoucherLinks =>
@@ -12233,6 +12309,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureAccountingConnectorsTitle => 'Accounting systems';
 
   @override
+  String get featureAccountingExportProfilesDesc =>
+      'The business keeps, for each issuer and export format, the settings an accountant\'s file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it.';
+
+  @override
+  String get featureAccountingExportProfilesTitle =>
+      'Accounting export profiles';
+
+  @override
   String get featureAccountingPeriodsDesc =>
       'Close a period of the books so that no invoice dated inside it can be voided and no payment matched inside it, and keep a log of every accounting export. Off: nothing is locked and exports are not logged.';
 
@@ -13397,6 +13481,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingTitle => 'Standalone invoices';
+
+  @override
+  String get featureStockCountReasonsDesc =>
+      'A stock count that differs from the stock names one of the business\'s reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Stock count reasons';
 
   @override
   String get featureStockCountsDesc =>
@@ -21654,6 +21745,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get managedProfileTitle => 'Managed profile';
+
+  @override
+  String get masterDataAccountingExportProfilesDesc =>
+      'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.';
 
   @override
   String masterDataCount(int count) {
@@ -30261,6 +30356,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This connection is closed for this: it was revoked, or it has already delivered. Revoke it and connect again. Nothing was saved.';
 
   @override
+  String get refusalAccountingExportProfile =>
+      'This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.';
+
+  @override
+  String get refusalAccountingMapAccount =>
+      'This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.';
+
+  @override
   String get refusalAccountingValue =>
       'The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.';
 
@@ -37509,6 +37612,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockCountsReason => 'Reason (optional)';
 
   @override
+  String get stockCountsReasonCode => 'Reason';
+
+  @override
   String get stockCountsReject => 'Reject';
 
   @override
@@ -42430,10 +42536,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillCashReasonCountingError => 'Counting error';
 
   @override
+  String get tillCashReasonDamaged => 'Damaged';
+
+  @override
   String get tillCashReasonExpense => 'Expense';
 
   @override
+  String get tillCashReasonGoodwill => 'Goodwill';
+
+  @override
   String get tillCashReasonOther => 'Other';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Changed price';
+
+  @override
+  String get tillCashReasonStockCountDifference => 'Stock count difference';
 
   @override
   String get tillCashShort => 'The cash given is less than the total.';

@@ -1,0 +1,110 @@
+{
+  "featureAccountingExportProfilesTitle": "Profils d’export comptable",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
+  },
+  "featureAccountingExportProfilesDesc": "L’entreprise conserve, pour chaque émetteur et chaque format d’export, les réglages dont le fichier d’un comptable a besoin : pour DATEV, les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil et le journal des exports le nomme.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "accountingExportProfilesTitle": "Profils d’export comptable",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
+  "accountingExportProfilesSubtitle": "Les numéros dont le fichier d’un comptable a besoin, conservés pour chaque émetteur",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "masterDataAccountingExportProfilesDesc": "Les numéros de conseiller et de client DATEV et la structure des comptes, conservés une fois pour chaque émetteur au lieu d’être saisis à chaque export.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
+  },
+  "accountingExportProfileAdd": "Nouveau profil",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileNewTitle": "Nouveau profil d’export",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileEditTitle": "Modifier le profil d’export",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Émetteur",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileWholeBusiness": "L’ensemble de l’entreprise",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfileSummary": "Conseiller {consultant}, client {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileRetiredSection": "Profils retirés",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfilesEmpty": "Aucun profil pour l’instant. Un export demande les numéros et peut les conserver ici.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfileSaveFailed": "Le profil n’a pas été enregistré. Réessayez.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileConsultantInvalid": "Le numéro de conseiller compte de 1 à 7 chiffres.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileClientInvalid": "Le numéro de client compte de 1 à 5 chiffres.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "La longueur des comptes va de 4 à 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAccountBaseInvalid": "Les premiers comptes de débiteurs et de créanciers sont des nombres.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "Le centre de coûts compte au plus 40 caractères.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileTaken": "Cet émetteur a déjà un profil DATEV.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "refusalAccountingExportProfile": "Ce profil d’export ne peut pas être utilisé : choisissez-en un que l’entreprise conserve, ou demandez au propriétaire de le rétablir.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
+  },
+  "datevProfileNone": "Saisir les numéros",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevKeepProfile": "Conserver ces numéros",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Enregistrés dans le profil : le prochain export n’a plus aucun numéro à saisir.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
+  "datevProfileNotKept": "Les numéros ont servi à cet export mais n’ont pas été conservés.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
+  }
+}

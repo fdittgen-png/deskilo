@@ -1416,6 +1416,12 @@
       ]
     },
     {
+      "key": "accountingExportProfiles",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "accountingPeriods",
       "maturity": "beta",
       "lifecycle": "active",
@@ -2339,6 +2345,12 @@
     },
     {
       "key": "standaloneInvoicing",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "stockCountReasons",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

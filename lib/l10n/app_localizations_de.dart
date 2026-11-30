@@ -234,6 +234,68 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entwicklungs-Arbeitsbereich: die Datei ist als DEV markiert und nicht die echte Buchhaltung.';
 
   @override
+  String get accountingExportProfileAccountBaseInvalid =>
+      'Das erste Debitoren- und Kreditorenkonto sind Zahlen.';
+
+  @override
+  String get accountingExportProfileAccountLengthInvalid =>
+      'Die Kontenlänge liegt zwischen 4 und 8.';
+
+  @override
+  String get accountingExportProfileAdd => 'Neues Profil';
+
+  @override
+  String get accountingExportProfileClientInvalid =>
+      'Die Mandantennummer hat 1 bis 5 Ziffern.';
+
+  @override
+  String get accountingExportProfileConsultantInvalid =>
+      'Die Beraternummer hat 1 bis 7 Ziffern.';
+
+  @override
+  String get accountingExportProfileCostCentreInvalid =>
+      'Die Kostenstelle hat höchstens 40 Zeichen.';
+
+  @override
+  String get accountingExportProfileEditTitle => 'Exportprofil bearbeiten';
+
+  @override
+  String get accountingExportProfileIssuer => 'Aussteller';
+
+  @override
+  String get accountingExportProfileNewTitle => 'Neues Exportprofil';
+
+  @override
+  String get accountingExportProfileRetiredSection => 'Stillgelegte Profile';
+
+  @override
+  String get accountingExportProfileSaveFailed =>
+      'Das Profil wurde nicht gespeichert. Versuchen Sie es erneut.';
+
+  @override
+  String accountingExportProfileSummary(String consultant, String client) {
+    return 'Berater $consultant, Mandant $client';
+  }
+
+  @override
+  String get accountingExportProfileTaken =>
+      'Dieser Aussteller hat bereits ein DATEV-Profil.';
+
+  @override
+  String get accountingExportProfileWholeBusiness => 'Das ganze Unternehmen';
+
+  @override
+  String get accountingExportProfilesEmpty =>
+      'Noch kein Profil. Ein Export fragt nach den Nummern und kann sie hier festhalten.';
+
+  @override
+  String get accountingExportProfilesSubtitle =>
+      'Die Nummern, die die Datei eines Steuerberaters braucht, je Aussteller festgehalten';
+
+  @override
+  String get accountingExportProfilesTitle => 'Exportprofile der Buchhaltung';
+
+  @override
   String get accountingExportsAgain => 'Diesen Zeitraum erneut exportieren';
 
   @override
@@ -8490,6 +8552,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get datevDebtorBase => 'Debitor zu Mitgliedsnummer 0';
 
   @override
+  String get datevKeepProfile => 'Diese Nummern festhalten';
+
+  @override
+  String get datevKeepProfileHint =>
+      'Im Profil gespeichert, damit beim nächsten Export keine Nummer mehr eingetippt werden muss.';
+
+  @override
   String datevProblemAccountLength(String account, String length) {
     return 'Konto $account hat nicht $length Stellen';
   }
@@ -8557,6 +8626,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String datevProblemTaxKey(String percent, String account) {
     return 'für $percent auf Konto $account ist kein BU-Schlüssel hinterlegt';
   }
+
+  @override
+  String get datevProfileNone => 'Nummern eintippen';
+
+  @override
+  String get datevProfileNotKept =>
+      'Die Nummern wurden für diesen Export verwendet, aber nicht festgehalten.';
 
   @override
   String get datevVoucherLinks =>
@@ -12347,6 +12423,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureAccountingConnectorsTitle => 'Buchhaltungssysteme';
 
   @override
+  String get featureAccountingExportProfilesDesc =>
+      'Das Unternehmen hält für jeden Aussteller und jedes Exportformat fest, was die Datei eines Steuerberaters braucht: für DATEV die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt es.';
+
+  @override
+  String get featureAccountingExportProfilesTitle =>
+      'Exportprofile der Buchhaltung';
+
+  @override
   String get featureAccountingPeriodsDesc =>
       'Eine Periode der Bücher abschließen: Keine Rechnung mit Datum darin kann storniert, keine Zahlung darin zugeordnet werden, und jeder Buchhaltungsexport wird protokolliert. Aus: Nichts wird gesperrt und Exporte werden nicht protokolliert.';
 
@@ -13520,6 +13604,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingTitle => 'Einzelrechnungen';
+
+  @override
+  String get featureStockCountReasonsDesc =>
+      'Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher.';
+
+  @override
+  String get featureStockCountReasonsTitle => 'Gründe für Bestandszählungen';
 
   @override
   String get featureStockCountsDesc =>
@@ -21861,6 +21952,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get managedProfileTitle => 'Verwaltetes Profil';
+
+  @override
+  String get masterDataAccountingExportProfilesDesc =>
+      'Die DATEV-Berater- und Mandantennummer und die Kontenstruktur, einmal je Aussteller festgehalten statt bei jedem Export eingetippt.';
 
   @override
   String masterDataCount(int count) {
@@ -30565,6 +30660,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Verbindung lässt das nicht mehr zu: Sie wurde widerrufen oder hat bereits übermittelt. Widerrufen Sie sie und verbinden Sie neu. Nichts wurde gespeichert.';
 
   @override
+  String get refusalAccountingExportProfile =>
+      'Dieses Exportprofil kann nicht verwendet werden: Wählen Sie eines, das das Unternehmen führt, oder bitten Sie den Inhaber, es wieder zu aktivieren.';
+
+  @override
+  String get refusalAccountingMapAccount =>
+      'Diese Zuordnung kann nicht gespeichert werden: Hinter ihrer Rolle steht kein Konto des Kontenplans. Ordnen Sie eine Rolle zu, die der Kontenplan führt.';
+
+  @override
   String get refusalAccountingValue =>
       'Der Server hat diesen Wert abgelehnt: Prüfen Sie Token, Schlüssel oder Aussteller und versuchen Sie es erneut. Nichts wurde gespeichert.';
 
@@ -37917,6 +38020,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockCountsReason => 'Grund (optional)';
 
   @override
+  String get stockCountsReasonCode => 'Grund';
+
+  @override
   String get stockCountsReject => 'Ablehnen';
 
   @override
@@ -42917,10 +43023,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillCashReasonCountingError => 'Zählfehler';
 
   @override
+  String get tillCashReasonDamaged => 'Beschädigt';
+
+  @override
   String get tillCashReasonExpense => 'Ausgabe';
 
   @override
+  String get tillCashReasonGoodwill => 'Kulanz';
+
+  @override
   String get tillCashReasonOther => 'Sonstiges';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Geänderter Preis';
+
+  @override
+  String get tillCashReasonStockCountDifference =>
+      'Abweichung bei der Bestandszählung';
 
   @override
   String get tillCashShort => 'Der gegebene Betrag ist kleiner als die Summe.';

@@ -31,6 +31,7 @@ const Map<String, String> _masterDataEditors = {
   '/money/expense-categories': '#4512 the categories an expense or a receipt is filed under',
   '/money/payment-term-profiles': '#4522 when invoices and bills fall due',
   '/money/service-categories': '#4529 the categories the services are listed under',
+  '/money/accounting-export-profiles': '#4532 the numbers an accountant\'s file needs, kept per issuer',
   '/money/supplier-contact-roles': '#4518 the roles of a supplier\'s contacts',
   '/settings/sites': '#945 the sites',
 };

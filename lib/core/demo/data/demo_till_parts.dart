@@ -26,7 +26,10 @@ const _million = 1000 * 1000;
 /// The Demo business's `counter.max_discount_percent`, and whether its cashier holds the right to change a price at the
 /// till (the Demo's owner does).
 class DemoTillPricing {
-  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}});
+  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}, this.priceReasons = const {'other', 'goodwill', 'damaged'}});
+
+  /// #4537 -- the codes of the reasons a changed price may name: the built-in ones of that use (kBuiltinCashReasons).
+  final Set<String> priceReasons;
 
   /// #4478 -- the items some item is sold with as its deposit: the syrup's glass bottle (#4487).
   final Set<String> deposits;
@@ -70,7 +73,12 @@ int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing, {required
   final minor = (price * pow(10, minorDigits) / _million).round();
   if (minor == listed) return listed;
   if (!pricing.mayChangePrice) throw demoTillRefused(DkCode.dkn01, 'not allowed to change a price', reason: 'price');
-  if ((l.priceReason ?? '').trim().isEmpty) throw demoTillRefused(DkCode.dkl02, 'a changed price needs its reason', reason: 'price_reason');
+  final code = l.priceReasonCode;
+  if (code != null && !pricing.priceReasons.contains(code)) {
+    throw demoTillRefused(DkCode.dkl13, 'this reason is not on the business\'s list', reason: 'reason_unknown');
+  }
+  // a coded reason's name stands for words not typed, as the server takes it (1025)
+  if (code == null && (l.priceReason ?? '').trim().isEmpty) throw demoTillRefused(DkCode.dkl02, 'a changed price needs its reason', reason: 'price_reason');
   return minor;
 }
 

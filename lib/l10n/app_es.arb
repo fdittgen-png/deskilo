@@ -180,6 +180,82 @@
   "@accountingExportDevelopment": {
     "description": "#936 accounting exports: accountingExportDevelopment"
   },
+  "accountingExportProfileAccountBaseInvalid": "Las primeras cuentas de deudores y acreedores son números.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "La longitud de las cuentas va de 4 a 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAdd": "Nuevo perfil",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileClientInvalid": "El número de cliente tiene de 1 a 5 dígitos.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileConsultantInvalid": "El número de asesor tiene de 1 a 7 dígitos.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "El centro de coste tiene como máximo 40 caracteres.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileEditTitle": "Editar el perfil de exportación",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Emisor",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileNewTitle": "Nuevo perfil de exportación",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileRetiredSection": "Perfiles retirados",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfileSaveFailed": "No se guardó el perfil. Inténtelo de nuevo.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileSummary": "Asesor {consultant}, cliente {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileTaken": "Este emisor ya tiene un perfil DATEV.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "accountingExportProfileWholeBusiness": "Todo el negocio",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfilesEmpty": "Aún no hay perfiles. Una exportación pide los números y puede guardarlos aquí.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfilesSubtitle": "Los números que necesita el archivo de un asesor, guardados para cada emisor",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "accountingExportProfilesTitle": "Perfiles de exportación contable",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
   "accountingExportsAgain": "Exportar de nuevo este periodo",
   "accountingExportsBy": "Hecho por",
   "accountingExportsFingerprint": "Huella",
@@ -4806,6 +4882,14 @@
     "description": "DATEV export dialog (#2375): the Kreditor account of supplier counter 0"
   },
   "datevDebtorBase": "Cuenta Debitor del miembro n.º 0",
+  "datevKeepProfile": "Guardar estos números",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Se guardan en el perfil: la próxima exportación no necesita ningún número escrito.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
   "datevProblemAccountLength": "la cuenta {account} no tiene {length} dígitos",
   "datevProblemAutomatic": "el {percent} se contabilizaría en {account}, la cuenta automática de otro tipo",
   "datevProblemBooksBlocked": "Los libros no pudieron contabilizar las compras: {subjects}",
@@ -4850,6 +4934,14 @@
     }
   },
   "datevProblemTaxKey": "no hay ningún BU-Schlüssel registrado para el {percent} en la cuenta {account}",
+  "datevProfileNone": "Escribir los números",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevProfileNotKept": "Los números se usaron en esta exportación pero no se guardaron.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
+  },
   "datevVoucherLinks": "Adjuntar los PDF de las facturas y enlazarlos desde cada línea (Beleglink)",
   "decisionSurfaceEmpty": "Nada le espera",
   "@decisionSurfaceEmpty": {
@@ -7385,6 +7477,14 @@
   "featureAccountingBookTitle": "Libro contable",
   "featureAccountingConnectorsDesc": "Conecta la contabilidad de cada emisor con el sistema contable en el que se lleva (Pennylane y bexio por su API, los demás por fichero), nombra cada cuenta, código de impuesto y cliente como ese sistema los conoce, y lista cada fichero y cada envío que llevó un documento, con su SHA-256: el enlace digital que una inspección fiscal pide ver.",
   "featureAccountingConnectorsTitle": "Sistemas contables",
+  "featureAccountingExportProfilesDesc": "El negocio guarda, para cada emisor y cada formato de exportación, los ajustes que necesita el archivo de un asesor: para DATEV, los números de asesor y de cliente, la longitud de las cuentas y las primeras cuentas de deudores y acreedores. Una exportación parte de su perfil y el registro de exportaciones lo nombra.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "featureAccountingExportProfilesTitle": "Perfiles de exportación contable",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
+  },
   "featureAccountingPeriodsDesc": "Cerrar un periodo de los libros: ninguna factura con fecha en él puede anularse, ningún cobro conciliarse en él, y cada exportación contable queda registrada. Desactivado: nada se bloquea y las exportaciones no se registran.",
   "@featureAccountingPeriodsDesc": {
     "description": "#2365 accounting periods"
@@ -8143,6 +8243,8 @@
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
   },
+  "featureStockCountReasonsDesc": "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes.",
+  "featureStockCountReasonsTitle": "Motivos de recuento de stock",
   "featureStockCountsDesc": "Cuente un artículo en un lugar. El recuento espera a alguien que pueda aprobar ajustes y solo se aplica si el stock no se ha movido desde entonces. Desactivado: no se registra ningún recuento; el registro no cambia.",
   "@featureStockCountsDesc": {
     "description": "#4172 feature description"
@@ -13163,6 +13265,10 @@
   "@managedProfileTitle": {
     "description": "#887 managed profiles: managedProfileTitle"
   },
+  "masterDataAccountingExportProfilesDesc": "Los números de asesor y de cliente de DATEV y la estructura de cuentas, guardados una vez por emisor en lugar de escritos en cada exportación.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
+  },
   "masterDataCount": "{count, plural, =0{Ningún registro} one{{count} registro} other{{count} registros}}",
   "masterDataCustomersDesc": "A quién factura",
   "masterDataExpenseCategoriesDesc": "Las categorías bajo las que se registra un gasto o un justificante: su propia lista, con sus propias palabras.",
@@ -17429,6 +17535,14 @@
   "refStatusRefunded": "Reembolsada",
   "refTypeCreditNote": "Nota de crédito",
   "refusalAccountingClosed": "Esta conexión ya no lo admite: se revocó o ya ha enviado documentos. Revóquela y vuelva a conectarse. No se ha guardado nada.",
+  "refusalAccountingExportProfile": "Este perfil de exportación no puede usarse: elija uno que el negocio guarde, o pida al propietario que lo recupere.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
+  },
+  "refusalAccountingMapAccount": "Esta correspondencia no puede guardarse: no hay ninguna cuenta del plan detrás de su rol. Asocie un rol que el plan tenga.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "El servidor ha rechazado este valor: compruebe el token, la clave o el emisor e inténtelo de nuevo. No se ha guardado nada.",
   "refusalAlreadyDecided": "Alguien ya lo ha decidido. La lista muestra el resultado.",
   "refusalBankFileRefused": "El servidor rechazó el extracto entero (demasiado grande, demasiados movimientos o varias monedas). No se ha importado nada.",
@@ -22117,6 +22231,7 @@
   "stockCountsOpen": "Contar",
   "stockCountsPlace": "Lugar",
   "stockCountsReason": "Motivo (opcional)",
+  "stockCountsReasonCode": "Motivo",
   "stockCountsReject": "Rechazar",
   "stockCountsStale": "El stock se movió desde este recuento: cuente de nuevo.",
   "stockCountsStateApplied": "Aplicado",
@@ -25187,8 +25302,12 @@
   "tillCashReasonChange": "Cambio",
   "tillCashReasonCountDifference": "Diferencia de recuento",
   "tillCashReasonCountingError": "Error de recuento",
+  "tillCashReasonDamaged": "Dañado",
   "tillCashReasonExpense": "Gasto",
+  "tillCashReasonGoodwill": "Gesto comercial",
   "tillCashReasonOther": "Otro",
+  "tillCashReasonPriceOverride": "Precio cambiado",
+  "tillCashReasonStockCountDifference": "Diferencia de recuento de stock",
   "tillCashShort": "El efectivo entregado es inferior al total.",
   "tillCategoriesAdd": "Añadir una categoría",
   "tillCategoriesArchived": "Archivada",
