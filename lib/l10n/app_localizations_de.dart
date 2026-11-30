@@ -20030,6 +20030,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupsTitle => 'Artikelgruppen';
 
   @override
+  String get itemKindProduct => 'Ein Produkt: sein Bestand wird geführt';
+
+  @override
+  String get itemKindService => 'Eine Leistung: kein Bestand wird geführt';
+
+  @override
   String journalBlocked(String roles) {
     return 'Ordnen Sie zuerst diese Rollen im Kontenplan zu: $roles';
   }
@@ -37604,6 +37610,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get standaloneInvoiceLineVariantHint =>
+      'Variante wählen (erforderlich)';
+
+  @override
   String get standaloneInvoiceLines => 'Positionen';
 
   @override
@@ -43650,6 +43660,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?';
 
   @override
   String get tillLayoutPageDesk => 'Theke';

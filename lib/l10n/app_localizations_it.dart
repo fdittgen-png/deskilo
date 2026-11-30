@@ -19996,6 +19996,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemGroupsTitle => 'Gruppi di articoli';
 
   @override
+  String get itemKindProduct => 'Un prodotto: la sua giacenza è gestita';
+
+  @override
+  String get itemKindService => 'Un servizio: nessuna giacenza è gestita';
+
+  @override
   String journalBlocked(String roles) {
     return 'Associa prima questi ruoli nel piano dei conti: $roles';
   }
@@ -37551,6 +37557,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get standaloneInvoiceLineVariantHint =>
+      'Scegliere la variante (obbligatorio)';
+
+  @override
   String get standaloneInvoiceLines => 'Righe';
 
   @override
@@ -43567,6 +43577,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Non c\'è posto libero per questo elemento su questa griglia.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?';
 
   @override
   String get tillLayoutPageDesk => 'Banco';

@@ -38,9 +38,19 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(false) bool isPublic,
     /// #3552 — the order within its category.
     @Default(0) int sortOrder,
+    /// #4547 — its stock is managed (`services.stockable`): what makes it a product rather than a service ([kind]).
+    @Default(false) bool stockable,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;
+}
+
+/// #4547 -- what an item of the catalogue is: a service, or a product (an item whose stock is managed). Nothing else
+/// stores it: the item's stock management decides.
+enum ItemKind { service, product }
+
+extension ServiceItemKind on ServiceItem {
+  ItemKind get kind => stockable ? ItemKind.product : ItemKind.service;
 }
 
 /// The bounds public.services checks (0711): a duration of 5 to 1440 minutes,
