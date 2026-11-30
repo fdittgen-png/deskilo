@@ -266,7 +266,6 @@ const _foundWhenWidened = {
   'set_personal_preferences@0737',
   'set_seat_block@0809',
   'upsert_site@0789',
-  'void_invoice@0942',
   // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
   // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
   'customer_quote_line_clean@0996',
