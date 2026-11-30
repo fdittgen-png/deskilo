@@ -245,7 +245,7 @@ void main() {
     await space.server.saveStepDraft(
       'ws-1',
       'legal_identity',
-      payload: {'vat_regime': 'not_subject', 'legalForm': 'SAS'},
+      payload: {'vat_regime': 'not_subject', 'legalFormOwn': 'SAS'},
       expectedVersion: null,
       requestId: 'seed',
     );
