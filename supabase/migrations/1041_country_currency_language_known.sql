@@ -13,7 +13,8 @@
 --     or none.
 --   * Checked when the value is set or changed: a value a row already holds stays. A value outside its reference is refused with DKX08
 --     {"field": <column>, "reason": "country_unknown" | "currency_unknown" | "language_unknown"}, whatever the door (the command, the
---     configuration import, an assistant's operation, a direct write). A country is read whatever its case.
+--     configuration import, an assistant's operation, a direct write). A country is read whatever its case. A supplier article's price
+--     currency keeps the code its command already gives, DKG11 {"field": "price_currency", "reason": "currency_unknown"}.
 -- A refusal carries DKX08 (checked free in lib/core/codes/dk_code.dart; its words are the app's) (pgTAP 636, 637, 638).
 
 -- ── whether [p_value] belongs to the reference [p_kind] ────────────────────────────────────────────────────
@@ -50,6 +51,10 @@ begin
     continue when tg_op = 'UPDATE' and v_value is not distinct from v_old ->> v_col;
     continue when v_value = '' and right(v_kind, 1) = '?';
     if not public.master_reference_known(rtrim(v_kind, '?'), v_value) then
+      -- a supplier article's price currency keeps the code its command gives (save_supplier_item_mapping_v1: DKG11)
+      if tg_table_name = 'supplier_item_mappings' then
+        perform public.stock_config_refuse(v_col, 'currency_unknown');
+      end if;
       perform public.refuse('DKX08', jsonb_build_object('field', v_col, 'reason',
         case rtrim(v_kind, '?') when 'currency' then 'currency_unknown' when 'language' then 'language_unknown' else 'country_unknown' end),
         format('%s is not a value of its reference', v_col));
