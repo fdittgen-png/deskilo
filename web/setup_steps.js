@@ -486,14 +486,6 @@ const STEPS=[
 // #3889 -- the payment term counts as the business's own only when the person
 // typed it: the field marks the answer as stated, and the export carries the
 // term only then (an untouched one stays the platform's default to review).
-function legalFormInputs(){
- const list=legalFormList();
- if(!list.length)return [input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint'))];
- const e=list.find(x=>x[0]===S.mentions.legalFormCode);
- const out=[selectEl(T('mentionLegalFormCode'),'mentions.legalFormCode',[['',T('mentionLegalFormOther')],...list.map(x=>[x[0],x[1]+' — '+x[2]])],'',v=>{if(!list.some(x=>x[0]===v&&x[3]))set('mentions.shareCapital','')},'legal')];
- if(e&&e[3])out.push(input(T('mentionShareCapital',{currency:S.currency}),'mentions.shareCapital','','number','','legal'));
- out.push(e?h('p',{class:'hint'},T('mentionLegalFormPrinted',{mention:legalMention()})):input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint')));
- return out}
 function statesTerm(d){const i=d.querySelector('input'),typed=i.oninput;i.oninput=e=>{S.reminders.firstDaysStated=true;if(typed)typed.call(i,e)};return d}
 function toDoInApp(){const out=[T('todoCreateSpace',{name:S.name.trim()||'—'})];
  const ms=S.members.filter(m=>String(m.email||'').trim());

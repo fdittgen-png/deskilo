@@ -279,6 +279,14 @@ function legalMention(s=S){
  return (SETUP_REGISTRY.legalFormPhrases[LANG]||SETUP_REGISTRY.legalFormPhrases.en).replace('{form}',e[1]).replace('{amount}',amount)}
 // #4535 — the legal form: picked from the country's list, the capital beside it and the mention as an invoice prints it; the text
 // is typed only for a form the list lacks ("Other") or in a country with no list.
+function legalFormInputs(){
+ const list=legalFormList();
+ if(!list.length)return [input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint'))];
+ const e=list.find(x=>x[0]===S.mentions.legalFormCode);
+ const out=[selectEl(T('mentionLegalFormCode'),'mentions.legalFormCode',[['',T('mentionLegalFormOther')],...list.map(x=>[x[0],x[1]+' — '+x[2]])],'',v=>{if(!list.some(x=>x[0]===v&&x[3]))set('mentions.shareCapital','')},'legal')];
+ if(e&&e[3])out.push(input(T('mentionShareCapital',{currency:S.currency}),'mentions.shareCapital','','number','','legal'));
+ out.push(e?h('p',{class:'hint'},T('mentionLegalFormPrinted',{mention:legalMention()})):input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint')));
+ return out}
 // #3904 — the answers marked secret (the e-invoice tokens) stay in this tab:
 // what the page keeps in the browser's storage carries them empty, so after a
 // reload they are not set until typed again or imported from the file.
