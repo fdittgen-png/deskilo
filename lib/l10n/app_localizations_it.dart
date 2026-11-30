@@ -43871,6 +43871,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLayoutKindUnknown => 'Un elemento che questa app non conosce';
 
   @override
+  String get tillLayoutLoadNew => 'Carichi il nuovo layout';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'È pubblicato un nuovo layout per questa cassa.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Non c\'è posto libero per questo elemento su questa griglia.';
 

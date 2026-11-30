@@ -25768,6 +25768,8 @@
   "tillLayoutKindPasses": "Abbonamenti dello studio",
   "tillLayoutKindTotal": "Totale e resto",
   "tillLayoutKindUnknown": "Un elemento che questa app non conosce",
+  "tillLayoutLoadNew": "Carichi il nuovo layout",
+  "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
   "tillLayoutPageDesk": "Banco",

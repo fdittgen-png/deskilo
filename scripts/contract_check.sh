@@ -101,3 +101,20 @@ if ! diff -u <(grep -v '^#' "$COMMITTED") <(grep -v '^#' "$OUT/contract.txt"); t
   fail "$COMMITTED is not what the migrations build — the diff above is the review; copy the + side into the file (keep its header)"
 fi
 echo "contract: committed file equals the replay"
+
+# #4397 (part 2) -- the readable body of every public function, one file per name (scripts/function_snapshot.py), written from the
+# replay into $OUT/functions/ (the run's artifact) and compared with the committed supabase/schema/functions/. Until a first set is
+# committed the run records it and says so; from then on a migration that changes a function commits its file in the same change.
+SNAPSHOT=supabase/schema/functions
+"${PSQL_BIN:-psql}" "$DB_URL" -v ON_ERROR_STOP=1 -At -c "$(python3 "$HERE/function_snapshot.py" sql)" > "$OUT/functions.json" \
+  || fail "the function bodies were not read from the replay"
+python3 "$HERE/function_snapshot.py" write "$OUT/functions.json" "$OUT/functions" || fail "the function snapshot was not written"
+if [ -d "$SNAPSHOT" ]; then
+  if ! diff -ru "$SNAPSHOT" "$OUT/functions" > "$OUT/functions.diff"; then
+    head -200 "$OUT/functions.diff"
+    fail "$SNAPSHOT is not what the migrations build -- copy this run's report/functions/ over it, or predict the changed functions on dev (scripts/function_snapshot.py sql --only <names>, then write --partial)"
+  fi
+  echo "functions: the committed snapshot equals the replay ($(ls "$SNAPSHOT" | wc -l | tr -d ' ') files)"
+else
+  echo "::notice::no committed function snapshot yet: commit this run's report/functions/ as $SNAPSHOT (#4397)"
+fi

@@ -56651,6 +56651,14 @@
   "@tillLayoutKindUnknown": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutLoadNew": "Load the new layout",
+  "@tillLayoutLoadNew": {
+    "description": "#4448 part B: tillLayoutLoadNew — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
+  "tillLayoutNewPublished": "A new layout is published for this till.",
+  "@tillLayoutNewPublished": {
+    "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
