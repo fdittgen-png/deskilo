@@ -72,6 +72,11 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null,
       units: [StockUnitDraft(unit: 'third', factorNum: 1, factorDen: 3)], codes: [],
     ),
+    // #4442 -- counted in metres; bought by the km through the business's general km-to-m conversion, so no unit of its own
+    'demo-item-cable': const StockItemConfig(
+      itemId: 'demo-item-cable', revision: 1, stockable: true, purchasable: true, sellable: true,
+      inventoryUnit: 'm', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+    ),
   };
 
   final Map<String, StockPlaceConfig> _places = {
@@ -145,7 +150,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   /// The items the Demo's movements name: their unit and tracking are fixed.
-  static const _withHistory = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup'};
+  static const _withHistory = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup', 'demo-item-cable'};
 
   int _next = 1;
 

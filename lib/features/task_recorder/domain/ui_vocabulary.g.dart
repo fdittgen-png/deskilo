@@ -1062,6 +1062,7 @@ const Set<String> uiKeys = {
   'demo-item-basket',
   'demo-item-beans',
   'demo-item-bottle',
+  'demo-item-cable',
   'demo-item-milk',
   'demo-item-mugs',
   'demo-item-shirt',

@@ -37,6 +37,8 @@ const _shirt = StockItem(id: 'demo-item-shirt', name: 'T-shirt', unit: 'piece');
 // #4362 -- a gift basket, each piece tagged one by one, and a crate of apples, one tag per crate.
 const _basket = StockItem(id: 'demo-item-basket', name: 'Gift basket', unit: 'piece');
 const _apples = StockItem(id: 'demo-item-apples', name: 'Apples, crate', unit: 'piece');
+// #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
+const _cable = StockItem(id: 'demo-item-cable', name: 'Installation cable', unit: 'm');
 
 /// #4487 -- the Demo's one deposit item: the glass bottle of its syrup.
 const _bottleDeposit = 'demo-item-bottle';
@@ -65,10 +67,12 @@ typedef _Story = ({
 
 const _stories = <_Story>[
   (n: 8, item: _mugs, stored: '6', enteredUnit: 'piece', entered: '6', reason: 'transfer', daysAgo: 0, to: _transit, from: _main),
+  (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: _customer, from: _main),
   (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: _customer, from: _shelf),
   (n: 7, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 3, to: _main, from: null),
   (n: 6, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 4, to: _main, from: null),
   (n: 5, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 5, to: _main, from: null),
+  (n: 10, item: _cable, stored: '2000', enteredUnit: 'km', entered: '2', reason: 'receipt', daysAgo: 6, to: _main, from: null),
   (n: 4, item: _mugs, stored: '12', enteredUnit: 'piece', entered: '12', reason: 'transfer', daysAgo: 8, to: _shelf, from: _main),
   (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: _main, from: null),
   (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: _main, from: null),
@@ -141,7 +145,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
   /// The ledger every Demo stock fake reads and writes.
   late final StockLedger core;
 
-  static const items = [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle];
+  static const items = [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;
