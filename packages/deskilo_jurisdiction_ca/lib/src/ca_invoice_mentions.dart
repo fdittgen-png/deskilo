@@ -9,7 +9,7 @@ import 'package:deskilo_jurisdiction_standards/deskilo_jurisdiction_standards.da
     show formatCanadianRegistration, isValidCanadianBn, isValidQstNumber;
 
 /// Bumped in the same commit as any change of the lines this add-on states.
-const caInvoiceMentionsImplementationVersion = '1';
+const caInvoiceMentionsImplementationVersion = '2';
 
 /// The Canadian invoice mentions.
 class CaInvoiceMentions extends InvoiceMentionsContribution {
@@ -36,6 +36,17 @@ class CaInvoiceMentions extends InvoiceMentionsContribution {
   @override
   String formatSellerLegalId(String id) =>
       isValidQstNumber(id) ? formatCanadianRegistration(id) : id;
+
+  @override
+  String get legalFormsSource => 'Canada Business Corporations Act (Inc., Corp.) and the provincial business corporations acts; Canada Not-for-profit Corporations Act';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'sole', abbreviation: 'Sole proprietorship', name: 'Sole proprietorship'),
+    LegalFormEntry(code: 'inc', abbreviation: 'Inc.', name: 'Corporation', takesCapital: true),
+    LegalFormEntry(code: 'partnership', abbreviation: 'Partnership', name: 'General partnership'),
+    LegalFormEntry(code: 'npo', abbreviation: 'NPO', name: 'Not-for-profit corporation', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => [

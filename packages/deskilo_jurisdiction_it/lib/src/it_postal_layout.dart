@@ -3,8 +3,6 @@
 // #3649 -- how an address in Italy is written below its street: the postal code, the locality in capitals, then the province code (Poste Italiane: 20121 MILANO MI).
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
-import 'it_regions.dart';
-
 /// Bumped in the same commit as any change of how this layout writes an address.
 const itPostalLayoutImplementationVersion = '2';
 
@@ -31,7 +29,6 @@ class ItPostalLayout extends PostalLayoutContribution {
       kind: RegionKind.province,
       requiredInForm: true,
       requiredOnInvoice: RegionOnInvoice.everyParty,
-      names: itRegions,
     ),
   );
 }
