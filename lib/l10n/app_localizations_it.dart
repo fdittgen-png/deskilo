@@ -21763,6 +21763,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get libraryYours => 'I suoi modelli';
 
   @override
+  String get lineUnitAddConversion => 'Aggiungi una conversione…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Quale unità?';
+
+  @override
   String get linkedAccountsIntro =>
       'Acceda a questo account con un’identità collegata. I provider disponibili dipendono dal suo server.';
 

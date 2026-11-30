@@ -21798,6 +21798,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Welche Einheit?';
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 

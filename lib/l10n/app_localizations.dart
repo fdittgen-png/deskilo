@@ -34348,6 +34348,18 @@ abstract class AppLocalizations {
   /// **'Your templates'**
   String get libraryYours;
 
+  /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a conversion…'**
+  String get lineUnitAddConversion;
+
+  /// #4545 the title of the choice of the unit to add a conversion for
+  ///
+  /// In en, this message translates to:
+  /// **'Which unit?'**
+  String get lineUnitAddConversionTitle;
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:

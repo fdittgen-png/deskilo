@@ -21744,6 +21744,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String get lineUnitAddConversion => 'Añadir una conversión…';
+
+  @override
+  String get lineUnitAddConversionTitle => '¿Qué unidad?';
+
+  @override
   String get linkedAccountsIntro =>
       'Inicie sesión en esta cuenta con una identidad vinculada. Los proveedores disponibles dependen de su servidor.';
 
