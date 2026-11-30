@@ -40,7 +40,7 @@ import '../domain/action_registry.dart';
 import '../guide/guide_session.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
-import 'ui_labels.g.dart';
+import 'ui_label_words.dart';
 export 'ui_capture_observer.dart' show RecorderWindowObserver;
 
 /// The live capture, while the recorder's indicator is mounted.
@@ -98,7 +98,7 @@ class UiCapture implements GuardedCommandWatcher {
   /// The app message [text] is, by key; null for anything else.
   String? labelKeyOf(String? text) {
     final l10n = _l10n;
-    if (text == null || l10n == null) return null;
+    if (text == null || l10n == null || !uiLabelsLoaded) return null;
     final index = _labelIndex ??= () {
       final out = <String, String>{};
       for (final key in uiLabelKeys) {

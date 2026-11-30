@@ -36,6 +36,7 @@ import '../../providers/recorder_providers.dart';
 import '../guide_host/guide_host.dart';
 import '../route_classification.dart';
 import '../ui_capture.dart';
+import '../ui_label_words.dart' show uiLabelsReadyProvider;
 
 class RecordingIndicator extends ConsumerWidget {
   const RecordingIndicator({
@@ -179,6 +180,8 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
 
   @override
   Widget build(BuildContext context) {
+    // #3828 -- a running recording names what was tapped in the app's words: fetch them (once) while it runs.
+    ref.watch(uiLabelsReadyProvider);
     final status = ref.watch(recorderStatusProvider).value;
     final live =
         status != null &&
