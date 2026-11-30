@@ -760,6 +760,14 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "serviceCategories",
+   false
+  ],
+  [
+   "tillCategories",
+   false
+  ],
+  [
    "stockCountReasons",
    false
   ]
@@ -899,6 +907,8 @@ window.SETUP_REGISTRY={
   "stockLabels": "stockManagement",
   "counterStockOnKeys": "counterTillSessions",
   "paymentTermProfiles": "invoicing",
+  "serviceCategories": "services",
+  "tillCategories": "counterTillSessions",
   "stockCountReasons": "stockCounts"
  },
  "availableIn": {
@@ -1618,6 +1628,7 @@ window.SETUP_PROCESSES=[
     "key": "pricing",
     "features": [
      "services",
+     "serviceCategories",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
@@ -1630,7 +1641,8 @@ window.SETUP_PROCESSES=[
      "counterReceiptPrinter",
      "counterEmbeddedTerminal",
      "counterCashReasons",
-     "counterStockOnKeys"
+     "counterStockOnKeys",
+     "tillCategories"
     ]
    }
   ]
@@ -2026,7 +2038,8 @@ window.SETUP_LEVELS={
       "memberReports",
       "dataAccessLog",
       "financeFaces",
-      "priceNegotiations"
+      "priceNegotiations",
+      "serviceCategories"
      ],
      "needs": {}
     },
@@ -2186,6 +2199,7 @@ window.SETUP_LEVELS={
       "counterCashReasons",
       "stockLabels",
       "counterStockOnKeys",
+      "tillCategories",
       "stockCountReasons"
      ],
      "needs": {

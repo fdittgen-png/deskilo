@@ -20,6 +20,7 @@ import '../../../core/scan/scan_no_camera.dart';
 import '../../../core/scan/scan_prefs.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/app_durations.dart';
 import '../domain/stock_scan_session.dart';
 import 'stock_scan_feed.dart';
 
@@ -66,7 +67,7 @@ class _CameraDialogState extends ConsumerState<_CameraDialog> {
   void _onCode(String text) {
     final now = ref.read(clockProvider).now();
     // the camera sees the same label in many frames: the same text within a moment is one read
-    if (text == _lastCode && _lastAt != null && now.difference(_lastAt!) < const Duration(milliseconds: 1500)) return;
+    if (text == _lastCode && _lastAt != null && now.difference(_lastAt!) < AppDurations.scanRepeat) return;
     _lastCode = text;
     _lastAt = now;
     final read = classifyGoodsCode(text);

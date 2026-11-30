@@ -1696,6 +1696,14 @@ window.SETUP_L10N={
     "Payment-term profiles",
     "The business keeps its payment terms as profiles: the days an invoice or a bill is due after its date, to the end of that month or not, an early-payment discount, the late penalty and the recovery indemnity. One profile is the default; a member or a supplier may have its own. An invoice is due after its member's profile, else the default, and keeps the date it was given when it was issued."
    ],
+   "serviceCategories": [
+    "Service categories",
+    "The business keeps its own list of the categories a service is listed under: add one, rename one, put them in order, retire one that is no longer used. A service keeps its category, and a retired one stays on the services that hold it."
+   ],
+   "tillCategories": [
+    "Till categories",
+    "The till's chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry."
+   ],
    "stockCountReasons": [
     "Stock count reasons",
     "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before."
@@ -3813,6 +3821,14 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Profils de conditions de paiement",
     "L'entreprise tient ses conditions de paiement sous forme de profils : les jours après sa date où une facture ou une facture fournisseur est due, fin de mois ou non, un escompte pour paiement anticipé, la pénalité de retard et l'indemnité de recouvrement. Un profil est celui par défaut ; un membre ou un fournisseur peut avoir le sien. Une facture est due selon le profil de son membre, sinon celui par défaut, et garde la date reçue à son émission."
+   ],
+   "serviceCategories": [
+    "Catégories de services",
+    "L’entreprise tient sa propre liste des catégories sous lesquelles un service est présenté : en ajouter une, la renommer, les ordonner, retirer celle qui ne sert plus. Un service garde sa catégorie, et une catégorie retirée reste sur les services qui la portent."
+   ],
+   "tillCategories": [
+    "Catégories de caisse",
+    "Les puces de la caisse regroupent ses touches selon ces catégories, dans cet ordre. Un groupe ou un article en choisit une ; une catégorie archivée reste là où elle est et n'est plus proposée. Désactivée, la caisse regroupe toujours ses touches selon les catégories de ses articles."
    ],
    "stockCountReasons": [
     "Motifs de comptage de stock",
@@ -5932,6 +5948,14 @@ window.SETUP_L10N={
     "Zahlungsbedingungsprofile",
     "Das Unternehmen führt seine Zahlungsbedingungen als Profile: die Tage nach ihrem Datum, nach denen eine Rechnung oder Eingangsrechnung fällig ist, zum Monatsende oder nicht, ein Skonto, der Verzugszins und die Mahnpauschale. Ein Profil ist der Standard; ein Mitglied oder ein Lieferant kann ein eigenes haben. Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standard, und behält das Datum, das sie bei der Ausstellung erhielt."
    ],
+   "serviceCategories": [
+    "Leistungskategorien",
+    "Das Unternehmen führt seine eigene Liste der Kategorien, unter denen eine Leistung geführt wird: eine hinzufügen, umbenennen, ordnen, eine nicht mehr gebrauchte stilllegen. Eine Leistung behält ihre Kategorie, und eine stillgelegte bleibt an den Leistungen, die sie tragen."
+   ],
+   "tillCategories": [
+    "Kassenkategorien",
+    "Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel."
+   ],
    "stockCountReasons": [
     "Gründe für Bestandszählungen",
     "Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher."
@@ -8050,6 +8074,14 @@ window.SETUP_L10N={
     "Perfiles de condiciones de pago",
     "La empresa guarda sus condiciones de pago como perfiles: los días tras su fecha en que vence una factura o una factura de proveedor, a fin de mes o no, un descuento por pronto pago, la penalización por demora y la indemnización por costes de cobro. Un perfil es el predeterminado; un miembro o un proveedor puede tener el suyo. Una factura vence según el perfil de su miembro, si no según el predeterminado, y conserva la fecha que recibió al emitirse."
    ],
+   "serviceCategories": [
+    "Categorías de servicios",
+    "El negocio lleva su propia lista de las categorías bajo las que se presenta un servicio: añadir una, renombrarla, ordenarlas, retirar la que ya no se usa. Un servicio conserva su categoría, y una retirada se queda en los servicios que la tienen."
+   ],
+   "tillCategories": [
+    "Categorías de caja",
+    "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos."
+   ],
    "stockCountReasons": [
     "Motivos de recuento de stock",
     "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes."
@@ -10167,6 +10199,14 @@ window.SETUP_L10N={
    "paymentTermProfiles": [
     "Profili di condizioni di pagamento",
     "L'azienda tiene le sue condizioni di pagamento come profili: i giorni dopo la data in cui scade una fattura o una fattura del fornitore, a fine mese o no, uno sconto per pagamento anticipato, la penale di mora e l'indennità di recupero. Un profilo è quello predefinito; un membro o un fornitore può averne uno proprio. Una fattura scade secondo il profilo del suo membro, altrimenti quello predefinito, e conserva la data ricevuta all'emissione."
+   ],
+   "serviceCategories": [
+    "Categorie di servizi",
+    "L’attività tiene un proprio elenco delle categorie sotto cui si presenta un servizio: aggiungerne una, rinominarla, ordinarle, ritirare quella non più usata. Un servizio conserva la sua categoria, e una ritirata resta sui servizi che la portano."
+   ],
+   "tillCategories": [
+    "Categorie di cassa",
+    "I chip della cassa raggruppano i tasti secondo queste categorie, in quest'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli."
    ],
    "stockCountReasons": [
     "Motivi dei conteggi di magazzino",

@@ -11,6 +11,8 @@
 // the few features the template turns on or off; `dart run
 // tool/build_builtin_templates.dart` expands it, and the contract test
 // fails if the expansion and the file disagree.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import 'workspace_feature.dart';
 
 /// Every flag, from a base plus explicit [on] and [off] lists of feature
@@ -43,9 +45,10 @@ Map<String, bool> _expandFeatureProfile({
 Map<String, bool>? expandTemplateProfile(Map<String, dynamic> template) {
   final profile = template['feature_profile'];
   if (profile is! Map) return null;
+  final r = JsonReader(Map<String, Object?>.from(profile), context: 'feature_profile');
   return _expandFeatureProfile(
-    base: '${profile['base'] ?? 'core'}',
-    on: [for (final k in profile['on'] as List? ?? const <Object?>[]) '$k'],
-    off: [for (final k in profile['off'] as List? ?? const <Object?>[]) '$k'],
+    base: '${r.raw('base') ?? 'core'}',
+    on: [for (final k in r.list('on')) '$k'],
+    off: [for (final k in r.list('off')) '$k'],
   );
 }

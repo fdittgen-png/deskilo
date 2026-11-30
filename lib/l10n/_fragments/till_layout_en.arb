@@ -212,7 +212,7 @@
   "@tillLayoutGone": {
     "description": "#4448 a key of a published till layout whose item is no longer sold: shown disabled"
   },
-  "tillLayoutCalcPush": "Onto the last line",
+  "tillLayoutCalcPush": "Onto the selected line",
   "@tillLayoutCalcPush": {
     "description": "#4448 the calculator's result becomes the last basket line's quantity"
   },

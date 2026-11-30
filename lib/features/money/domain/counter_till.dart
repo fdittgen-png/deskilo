@@ -15,8 +15,7 @@ export 'till_returns.dart';
 export 'till_stock.dart';
 
 /// One operation of the counter in the business's country, under the case the owner declared, with the evidence the
-/// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether
-/// a tax professional confirmed it.
+/// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether a tax professional confirmed it.
 class TillOperation {
   const TillOperation({
     required this.operation,
@@ -207,8 +206,7 @@ class TillDraft {
   }
 }
 
-/// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale,
-/// named by its [tenderId] (the server knows its amount).
+/// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale, named by its [tenderId] (the server knows its amount).
 class TillTender {
   const TillTender({required this.kind, required this.amountMinor, this.tenderId});
 
@@ -235,8 +233,7 @@ class TillCardAsked {
   }
 }
 
-/// #4436 -- a track ID a goods line took: a lot (its code as received, the quantity taken from it, in the item's
-/// inventory unit) or a piece (its tag).
+/// #4436 -- a track ID a goods line took: a lot (its code as received, the quantity taken from it, in the item's inventory unit) or a piece (its tag).
 class TillTrack {
   const TillTrack({required this.kind, required this.code, this.quantity});
 
@@ -328,6 +325,7 @@ class TillKey {
     required this.unit,
     this.grossMinor,
     this.category,
+    this.categoryOrder,
     this.colour,
     this.minAge,
     this.weighed = false,
@@ -343,8 +341,11 @@ class TillKey {
   /// offline. The server prices every online sale; this is never used for one.
   final int? grossMinor;
 
-  /// The group of keys it sits under (the item's till category); null for the keys without one.
+  /// The group of keys it sits under (the name of the item's till category); null for the keys without one.
   final String? category;
+
+  /// #4530 -- where [category] stands in the business's list of till categories; null where the list does not say.
+  final int? categoryOrder;
 
   /// The key's colour as `#rrggbb`, or null for the default.
   final String? colour;

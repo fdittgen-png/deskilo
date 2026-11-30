@@ -90,7 +90,7 @@
   "tillDayTenderOther": "Sonstige",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Verkäufe nach Steuersatz",
-  "tillDayRateLine": "{rate} %: netto {net}, Steuer {tax}, brutto {gross}",
+  "tillDayRateLine": "{rate}: netto {net}, Steuer {tax}, brutto {gross}",
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",
   "tillDayPaidOut": "Bargeld entnommen: {amount}",
   "tillDayRefunds": "Erstattungen: {amount}",

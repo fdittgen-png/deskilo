@@ -21,6 +21,7 @@ import '../../domain/business_kind_proposal.dart';
 import '../../domain/business_profile.dart';
 import '../../domain/feature_lifecycle.dart';
 import '../../domain/feature_operation.dart';
+import '../../domain/known_business_kind.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
@@ -36,15 +37,15 @@ import 'feature_maturity_badge.dart';
 String _businessKindName(AppLocalizations l10n, String code) =>
     businessKindLabel(l10n, code) ?? code;
 
-String _kindDescription(AppLocalizations l10n, String code) => switch (code) {
-  'coworking' => l10n.businessKindDescCoworking,
-  'studio' => l10n.businessKindDescStudio,
-  'practice' => l10n.businessKindDescPractice,
-  'salon' => l10n.businessKindDescSalon,
-  'freelancer' => l10n.businessKindDescFreelancer,
-  'shop' => l10n.businessKindDescShop,
-  'service' => l10n.businessKindDescService,
-  _ => '',
+String _kindDescription(AppLocalizations l10n, String code) => switch (KnownBusinessKind.fromCode(code)) {
+  KnownBusinessKind.coworking => l10n.businessKindDescCoworking,
+  KnownBusinessKind.studio => l10n.businessKindDescStudio,
+  KnownBusinessKind.practice => l10n.businessKindDescPractice,
+  KnownBusinessKind.salon => l10n.businessKindDescSalon,
+  KnownBusinessKind.freelancer => l10n.businessKindDescFreelancer,
+  KnownBusinessKind.shop => l10n.businessKindDescShop,
+  KnownBusinessKind.service => l10n.businessKindDescService,
+  null => '',
 };
 
 /// The first three names, then "and N more".
@@ -75,7 +76,7 @@ class _Choice {
   String shopType;
 
   /// Whether the business is a shop (primary or further kind): the type is asked.
-  bool get isShop => kind == 'shop' || more.contains('shop');
+  bool get isShop => [kind, ...more].any((code) => KnownBusinessKind.fromCode(code)?.asksShopType ?? false);
 
   void choose(String code) {
     kind = code;

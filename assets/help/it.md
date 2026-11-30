@@ -2906,6 +2906,25 @@ Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
 
+### Categorie di servizi
+
+**Destinatari:** Amministratore · Proprietario
+
+Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica, sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con i testi che i suoi servizi portavano già.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**.
+2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle.
+3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta a un altro servizio. **Categorie ritirate** le elenca, con **Ripristinare**.
+4. Nella scheda di un servizio, scegliere la sua **Categoria** da questo elenco, oppure **Nessuna categoria**.
+
+**Da sapere**
+
+- Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
+- La scheda di un servizio propone solo le categorie di questo elenco.
+
 ### Profili di pagamento
 
 **Destinatari:** Amministratore · Proprietario
@@ -3260,6 +3279,16 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
 
+### Raggruppare i tasti della cassa in categorie
+
+**Destinatari:** Amministratore · Proprietario
+
+Si vendono molti articoli al banco e si vuole che la cassa li mostri sotto pochi chip — caffè, freschi, regali — nell'ordine scelto.
+
+La cassa raggruppa i tasti sotto chip, uno per categoria di cassa, nell'ordine dell'elenco dell'attività; **Tutti** mostra ogni tasto. Un gruppo sceglie la sua categoria nella sua scheda (**Categoria in cassa**), e un articolo senza una propria mostra quella del gruppo. Si può scegliere solo una categoria dell'elenco, mai una parola digitata: due grafie della stessa parola sono sempre un solo chip.
+
+Attivare **Categorie di cassa** (richiede le sessioni di cassa) e aprire **Dati anagrafici** › **Categorie di cassa**, dove le modifica chi può configurare le casse. **Aggiungi una categoria** ne crea una con il suo **Nome**; un'altra categoria attiva con lo stesso nome viene rifiutata. Le frecce spostano una categoria in alto o in basso: è l'ordine dei chip in cassa. Una categoria **Archiviata** non viene più proposta; i gruppi e gli articoli che la portano la conservano, e il suo chip resta finché un tasto la porta. Le categorie che un'attività digitava su gruppi e articoli sono diventate una volta il suo elenco: le grafie diverse solo per maiuscole o spazi sono diventate una categoria, chiamata come era scritta più spesso. Con la funzione disattivata, la cassa e la scheda del gruppo usano l'elenco così com'è, e nessuna viene modificata.
+
 ### Organizzare la Sua cassa
 
 **Destinatari:** Amministratore · Proprietario
@@ -3272,7 +3301,7 @@ Il layout ha una griglia per ogni larghezza in cui la cassa è usata: **Larghezz
 
 **Salvare** conserva una bozza; **Pubblicare sulla cassa** la rende il layout usato dalla cassa. Una cassa già aperta conserva il suo layout fino alla sessione successiva: la cassa non cambia mai durante una vendita. Se qualcun altro ha modificato il layout da quando lo ha aperto, il salvataggio viene rifiutato con **Qualcuno ha modificato questo layout; lo ricarichi.** Un layout che il server non può accettare viene rifiutato con il suo primo problema. Una cassa senza layout pubblicato mantiene i tasti che genera dai Suoi articoli.
 
-Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** digita una quantità con il separatore decimale della Sua lingua (1,5); il tasto articolo successivo vende quella quantità, e un articolo pesato la prende come peso invece di chiederlo. **Quantità ×** mette invece la quantità digitata sull'ultima riga. La **calcolatrice** calcola in modo esatto, e **Sull'ultima riga** rende il suo risultato la quantità dell'ultima riga; non fissa mai un prezzo. Un **tasto categoria** apre la pagina che indica.
+Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** digita una quantità con il separatore decimale della Sua lingua (1,5); il tasto articolo successivo vende quella quantità, e un articolo pesato la prende come peso invece di chiederlo. **Quantità ×** mette invece la quantità digitata sull'ultima riga. La **calcolatrice** calcola in modo esatto, e **Sulla riga scelta** rende il suo risultato la quantità di quella riga: quella che ha toccato nel carrello, altrimenti l'ultima. Per chi può modificare un prezzo, **Usa come prezzo** propone il risultato come prezzo della riga e ne chiede il motivo. Il tastierino digita nel campo che ha il focus (un codice a barre nel campo di lettura), e un peso, un prezzo o il contante consegnato ricevono lo stesso tastierino nella loro finestra. Un **tasto categoria** apre la pagina che indica.
 
 **Copiare su un'altra cassa** salva il layout come bozza di un'altra cassa, da pubblicare lì. **Tornare ai tasti generati** rimuove, dopo conferma, il layout e la bozza di questa cassa: la cassa usa di nuovo i tasti che crea dai Suoi articoli. Nella demo, il **Bakery counter** mostra il modello Panetteria con tastierino e calcolatrice.
 

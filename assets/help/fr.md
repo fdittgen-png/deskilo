@@ -2906,6 +2906,25 @@ Les catégories sous lesquelles une dépense ou un justificatif est classé form
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
 
+### Catégories de services
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique, forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec les textes que ses services portaient déjà.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services**.
+2. Touchez **Nouvelle catégorie**, donnez son **Nom** et enregistrez. Touchez une catégorie pour la renommer, ou utilisez **Monter** et **Descendre** pour les ranger.
+3. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée à un autre service. **Catégories retirées** les liste, avec **Rétablir**.
+4. Dans la fiche d’un service, choisissez sa **Catégorie** dans cette liste, ou **Aucune catégorie**.
+
+**Bon à savoir**
+
+- Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
+- La fiche d’un service ne propose que les catégories de cette liste.
+
 ### Profils de paiement
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3260,6 +3279,16 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 **Clôture de la journée.** Une personne qui peut voir les finances ouvre **Clôture de la journée** depuis le tiroir-caisse et appuie sur **Clôturer la journée** quand chaque caisse est fermée (une caisse encore ouverte est nommée et refuse la clôture). Les sessions fermées du jour forment un rapport numéroté : chaque session avec l'attendu, le compté, l'écart et son motif, les encaissements par moyen de paiement et par taux de taxe, les espèces entrées et sorties, les remboursements et la plage des numéros de tickets. **Journées clôturées** liste les rapports déjà faits ; une journée clôturée ne change jamais. C'est le registre propre de l'entreprise ; le contenu légal qu'un pays demande à une clôture de journée vient avec son propre module.
 
+### Regrouper les touches de la caisse en catégories
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez beaucoup d'articles au comptoir et voulez que la caisse les présente sous quelques puces — café, frais, cadeaux — dans l'ordre que vous choisissez.
+
+La caisse regroupe ses touches sous des puces, une par **Catégorie de caisse**, dans l'ordre de la liste de votre entreprise ; **Tous** montre toutes les touches. Un groupe choisit sa catégorie dans sa fiche (**Catégorie en caisse**), et un article sans catégorie propre montre celle de son groupe. Seule une catégorie de la liste peut être choisie, jamais un mot tapé : deux orthographes du même mot font toujours une seule puce.
+
+Activez **Catégories de caisse** (cela demande les sessions de caisse) et ouvrez **Données de base** › **Catégories de caisse**, où une personne qui peut configurer les caisses les modifie. **Ajouter une catégorie** en crée une avec son **Nom** ; une autre catégorie active du même nom est refusée. Les flèches montent ou descendent une catégorie : c'est l'ordre des puces en caisse. Une catégorie **Archivée** n'est plus proposée ; les groupes et les articles qui la portent la gardent, et sa puce reste tant qu'une touche la porte. Les catégories qu'une entreprise tapait sur ses groupes et ses articles sont devenues sa liste une fois : les orthographes qui ne diffèrent que par les majuscules ou les espaces ont formé une seule catégorie, nommée comme elle était le plus souvent écrite. Fonction désactivée, la caisse et la fiche du groupe utilisent la liste telle quelle, et aucune n'est modifiée.
+
 ### Disposer votre caisse
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3272,7 +3301,7 @@ La disposition a une grille pour chaque largeur où la caisse est utilisée : **
 
 **Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une caisse déjà ouverte garde sa disposition jusqu'à sa prochaine session : la caisse ne change jamais pendant une vente. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles.
 
-À la caisse, les touches agissent comme vous les avez placées. Le **pavé numérique** saisit une quantité avec le séparateur décimal de votre langue (1,5) ; la touche d'article suivante vend cette quantité, et un article pesé la prend comme poids au lieu de la demander. **Quantité ×** place plutôt la quantité saisie sur la dernière ligne. La **calculatrice** compte exactement, et **Sur la dernière ligne** fait de son résultat la quantité de la dernière ligne ; elle ne fixe jamais un prix. Une **touche de catégorie** ouvre la page qu'elle nomme.
+À la caisse, les touches agissent comme vous les avez placées. Le **pavé numérique** saisit une quantité avec le séparateur décimal de votre langue (1,5) ; la touche d'article suivante vend cette quantité, et un article pesé la prend comme poids au lieu de la demander. **Quantité ×** place plutôt la quantité saisie sur la dernière ligne. La **calculatrice** compte exactement, et **Sur la ligne choisie** fait de son résultat la quantité de cette ligne : celle que vous avez touchée dans le panier, sinon la dernière. Pour un membre qui a le droit de modifier un prix, **Prendre comme prix** propose le résultat comme prix de la ligne et en demande la raison. Le pavé saisit dans le champ qui a le focus (un code-barres dans le champ de lecture), et un poids, un prix ou l'espèces remises reprennent le même pavé dans leur fenêtre. Une **touche de catégorie** ouvre la page qu'elle nomme.
 
 **Copier sur une autre caisse** enregistre la disposition comme brouillon d'une autre caisse, à publier là-bas. **Revenir aux touches générées** supprime, après confirmation, la disposition et le brouillon de cette caisse : la caisse utilise de nouveau les touches qu'elle crée à partir de vos articles. Dans la démo, le **Bakery counter** montre le modèle Boulangerie avec son pavé et sa calculatrice.
 

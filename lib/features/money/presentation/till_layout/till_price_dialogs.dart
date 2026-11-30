@@ -17,6 +17,7 @@ import '../../domain/cash_reason.dart';
 import '../../domain/counter_till.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../till_drawer/cash_reason_text.dart';
+import '../till_keypad_pad.dart';
 
 /// What a changed price is set to: the price, its words and the business's coded reason picked, if any.
 typedef TillPriceSet = ({String price, String reason, String? code});
@@ -96,6 +97,7 @@ class _PriceDialogState extends ConsumerState<_PriceDialog> {
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
             autofocus: true,
           ),
+          TillKeypadPad(target: TillKeypadTarget(_amount)),
           if (!d && offered.isNotEmpty) ...[
             const FormGap(),
             Wrap(

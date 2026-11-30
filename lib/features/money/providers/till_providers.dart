@@ -8,7 +8,7 @@ import '../domain/counter_till.dart';
 import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
 import '../presentation/till_session.dart';
-import 'bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
+import 'bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider, myPermissionsProvider;
 
 /// #4366 -- the till's server: readiness, a priced draft and the one command that makes the sale. The app wires the
 /// live one (`tillPortFromApp`); the Demo and the tests replace it.
@@ -19,6 +19,9 @@ final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(
   final TillCopyPort copies => copies,
   _ => null,
 });
+
+/// #4448 -- whether the cashier holds the right to set a line's price at the till (`overrideTillPrice`); the server checks it again.
+final mayOverrideTillPriceProvider = Provider<bool>((ref) => ref.watch(myPermissionsProvider).any((p) => p.wireName == 'overrideTillPrice'));
 
 /// #4520 -- the stock at the till: the till port itself where it reads it, null where it does not.
 final tillStockPortProvider = Provider<TillStockPort?>((ref) => switch (ref.watch(tillPortProvider)) {

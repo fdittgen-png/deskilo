@@ -3040,6 +3040,26 @@ Las categorías bajo las que se registra un gasto o un justificante son la lista
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - El formulario de gasto y el del justificante ofrecen solo las categorías de esta lista.
 
+<!-- anchor: user.money.service.categories -->
+### Categorías de servicios
+
+**Público:** Administrador/a · Propietario
+
+Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública, son la lista propia del negocio, con sus propias palabras. Un negocio empieza con los textos que sus servicios ya llevaban.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**.
+2. Toque **Nueva categoría**, indique su **Nombre** y guarde. Toque una categoría para renombrarla, o use **Subir** y **Bajar** para ordenarlas.
+3. Toque **Retirar** en una categoría que ya no se usa: deja de ofrecerse a otro servicio. **Categorías retiradas** las lista, con **Recuperar**.
+4. En la ficha de un servicio, elija su **Categoría** de esta lista, o **Sin categoría**.
+
+**Conviene saber**
+
+- Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
+- Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
+- La ficha de un servicio ofrece solo las categorías de esta lista.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Perfiles de pago
 
@@ -3413,6 +3433,17 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
 
+<!-- anchor: user.money.till-categories -->
+### Agrupar las teclas de la caja en categorías
+
+**Público:** Administrador/a · Propietario
+
+Vende muchos artículos en el mostrador y quiere que la caja los presente bajo unos pocos chips — café, frescos, regalos — en el orden que usted elija.
+
+La caja agrupa sus teclas bajo chips, uno por categoría de caja, en el orden de la lista de su negocio; **Todos** muestra todas las teclas. Un grupo elige su categoría en su ficha (**Categoría en caja**), y un artículo sin categoría propia muestra la de su grupo. Solo se puede elegir una categoría de la lista, nunca una palabra escrita: dos grafías de la misma palabra son siempre un solo chip.
+
+Active **Categorías de caja** (requiere las sesiones de caja) y abra **Datos maestros** › **Categorías de caja**, donde las edita quien puede configurar las cajas. **Añadir una categoría** crea una con su **Nombre**; otra categoría activa del mismo nombre se rechaza. Las flechas suben o bajan una categoría: es el orden de los chips en la caja. Una categoría **Archivada** ya no se ofrece; los grupos y artículos que la llevan la conservan, y su chip se queda mientras una tecla la lleve. Las categorías que un negocio escribía en sus grupos y artículos se convirtieron una vez en su lista: las grafías que solo diferían en mayúsculas o espacios formaron una categoría, con el nombre escrito más a menudo. Con la función desactivada, la caja y la ficha del grupo usan la lista tal como está, y ninguna se edita.
+
 <!-- anchor: user.money.till-layout -->
 ### Organizar su caja
 
@@ -3426,7 +3457,7 @@ El diseño tiene una cuadrícula para cada ancho en que se usa la caja: **Ancho 
 
 **Guardar** conserva un borrador; **Publicar en la caja** lo convierte en el diseño que usa la caja. Una caja ya abierta conserva su diseño hasta su próxima sesión: la caja nunca cambia durante una venta. Si otra persona cambió el diseño desde que lo abrió, se rechaza el guardado con **Alguien ha cambiado este diseño; vuelva a cargarlo.** Un diseño que el servidor no puede aceptar se rechaza con su primer problema. Una caja sin diseño publicado conserva las teclas que genera a partir de sus artículos.
 
-En la caja, las teclas funcionan como las colocó. El **teclado numérico** escribe una cantidad con el separador decimal de su idioma (1,5); la siguiente tecla de artículo vende esa cantidad, y un artículo pesado la toma como su peso en lugar de preguntarlo. **Cantidad ×** pone la cantidad escrita en la última línea. La **calculadora** cuenta con exactitud, y **A la última línea** hace de su resultado la cantidad de la última línea; nunca fija un precio. Una **tecla de categoría** abre la página que nombra.
+En la caja, las teclas funcionan como las colocó. El **teclado numérico** escribe una cantidad con el separador decimal de su idioma (1,5); la siguiente tecla de artículo vende esa cantidad, y un artículo pesado la toma como su peso en lugar de preguntarlo. **Cantidad ×** pone la cantidad escrita en la última línea. La **calculadora** cuenta con exactitud, y **A la línea elegida** hace de su resultado la cantidad de esa línea: la que tocó en la cesta, si no la última. A quien puede cambiar un precio, **Usar como precio** le ofrece el resultado como precio de la línea y le pide el motivo. El teclado escribe en el campo que tiene el foco (un código de barras en el campo de lectura), y un peso, un precio o el efectivo entregado reciben el mismo teclado en su ventana. Una **tecla de categoría** abre la página que nombra.
 
 **Copiar a otra caja** guarda el diseño como borrador de otra caja, para publicarlo allí. **Volver a las teclas generadas** elimina, tras confirmar, el diseño y el borrador de esta caja: la caja vuelve a usar las teclas que crea a partir de sus artículos. En la demo, el **Bakery counter** muestra la plantilla Panadería con su teclado y su calculadora.
 

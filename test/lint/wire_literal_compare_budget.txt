@@ -17,7 +17,7 @@
 9 lib/features/directory/presentation/public_facet_labels.dart
 4 lib/features/directory/presentation/public_page_editor.dart
 1 lib/features/directory/presentation/public_profile_facts.dart
-3 lib/features/directory/presentation/public_workspace_view.dart
+2 lib/features/directory/presentation/public_workspace_view.dart
 9 lib/features/directory/presentation/setup_public_page_step.dart
 1 lib/features/editor/presentation/widgets/level_background_menu.dart
 18 lib/features/events/presentation/event_lines.dart
@@ -128,7 +128,7 @@
 2 lib/features/workspace/application/settings_commands.dart
 2 lib/features/workspace/presentation/application_status_label.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
-18 lib/features/workspace/presentation/business_kind_names.dart
+4 lib/features/workspace/presentation/business_kind_names.dart
 2 lib/features/workspace/presentation/member_customer_capacity.dart
 3 lib/features/workspace/presentation/report_editor/bi_report_charts.dart
 2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
@@ -148,7 +148,6 @@
 1 lib/features/workspace/presentation/widgets/bi_item_views.dart
 9 lib/features/workspace/presentation/widgets/bi_sales_views.dart
 1 lib/features/workspace/presentation/widgets/bi_toolbar.dart
-8 lib/features/workspace/presentation/widgets/business_kind_sheet.dart
 3 lib/features/workspace/presentation/widgets/composer_attach_menu.dart
 1 lib/features/workspace/presentation/widgets/cost_allocation_editor.dart
 3 lib/features/workspace/presentation/widgets/documents_table.dart
