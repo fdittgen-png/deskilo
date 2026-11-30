@@ -114,6 +114,18 @@ void main() {
         expect(find.byKey(const ValueKey('legal-identity-capital')), findsNothing);
       });
 
+      testWidgets('Other with nothing typed yet shows the free text to type in', (tester) async {
+        final state = await _open(tester, size: size);
+        await tester.tap(find.byKey(const ValueKey('legal-identity-form-pick')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('legal-form-other')).last);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('legal-identity-legal-form')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-form')), 'Cabinet Martin');
+        expect(state.text.text, 'Cabinet Martin');
+        expect(state.code, '');
+      });
+
       testWidgets('Other keeps the text as typed', (tester) async {
         final state = await _open(tester, size: size, text: 'Cabinet Martin, profession libérale');
         expect(find.byKey(const ValueKey('legal-identity-legal-form')), findsOneWidget);

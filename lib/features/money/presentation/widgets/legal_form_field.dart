@@ -90,6 +90,9 @@ class LegalFormField extends ConsumerStatefulWidget {
 }
 
 class _LegalFormFieldState extends ConsumerState<LegalFormField> {
+  /// "Other" was chosen: the free text shows even while it is still empty.
+  bool _other = false;
+
   List<LegalFormEntry> get _entries {
     final all = installedLegalForms(widget.country);
     final first = widget.sellerKind == 'association';
@@ -121,6 +124,7 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
 
   void _pick(String? value) {
     final s = widget.state;
+    _other = value == _otherValue;
     if (value == null || value == _otherValue) {
       s.code = '';
       s.capital.clear();
@@ -149,7 +153,7 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
     final suggestion = s.code.isEmpty && s.text.text.trim().isNotEmpty
         ? classifyLegacyLegalForm(s.text.text, entries)
         : null;
-    final value = picked != null ? picked.code : (s.text.text.trim().isEmpty ? null : _otherValue);
+    final value = picked != null ? picked.code : (_other || s.text.text.trim().isNotEmpty ? _otherValue : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -163,10 +167,11 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
             items: [
               for (final e in entries)
                 DropdownMenuItem(
+                  key: ValueKey('legal-form-${e.code}'),
                   value: e.code,
                   child: Text(_label(l10n, e), overflow: TextOverflow.ellipsis),
                 ),
-              DropdownMenuItem(value: _otherValue, child: Text(l10n.invoiceLegalFormOther)),
+              DropdownMenuItem(key: const ValueKey('legal-form-other'), value: _otherValue, child: Text(l10n.invoiceLegalFormOther)),
             ],
             onChanged: _pick,
           ),

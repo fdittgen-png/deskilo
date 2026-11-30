@@ -144,11 +144,14 @@ void main() {
       (tester) async {
     final workspace = await pumpIdentity(tester);
 
-    await reveal(tester, const ValueKey('legal-identity-legal-form'));
-    await tester.enterText(
-      find.byKey(const ValueKey('legal-identity-legal-form')),
-      'SARL au capital de 7 500 €',
-    );
+    // #4535 — the legal form is picked from the country's list, the capital typed beside it
+    await reveal(tester, const ValueKey('legal-identity-form-pick'));
+    await tester.tap(find.byKey(const ValueKey('legal-identity-form-pick')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('legal-form-gmbh')).last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-capital')), '7500');
+    await tester.pumpAndSettle();
     await reveal(tester, const ValueKey('legal-identity-registration'));
     await tester.enterText(
       find.byKey(const ValueKey('legal-identity-registration')),
@@ -165,7 +168,9 @@ void main() {
 
     final legal = InvoiceLegal.fromJson(
         workspace.workspaces.single.invoiceLegal);
-    expect(legal.legalForm, 'SARL au capital de 7 500 €');
+    expect(legal.legalFormCode, 'gmbh');
+    expect(legal.shareCapitalCents, 750000);
+    expect(legal.legalForm, startsWith('GmbH'), reason: 'the mention printed is composed from the form and the capital');
     expect(legal.registration, 'RCS Saint-Brieuc 680 357 910');
     expect(legal.insurance, 'Assurance Pro — France métropolitaine');
     // The clauses the owner left empty stay empty in STORAGE — the

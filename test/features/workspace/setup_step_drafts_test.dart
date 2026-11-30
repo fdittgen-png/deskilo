@@ -198,6 +198,12 @@ void main() {
       space: space,
       step: 'legal_identity',
       edit: () async {
+        // #4535 — a form is picked from the list; "Other" keeps the text as typed
+        await tester.ensureVisible(find.byKey(const ValueKey('legal-identity-form-pick')));
+        await tester.tap(find.byKey(const ValueKey('legal-identity-form-pick')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('legal-form-other')).last);
+        await tester.pumpAndSettle();
         await tester.enterText(_field('setup-legal-form'), 'SARL');
         await tester.pump();
       },
