@@ -23,6 +23,7 @@ import 'tax_reference_gate_fields.dart';
 import 'tax_reference_labels.dart';
 import 'tax_reference_language_fields.dart';
 import 'tax_reference_paper_fields.dart';
+import 'tax_reference_postal_fields.dart';
 import 'tax_reference_sales_fields.dart';
 import 'vat_exemption_field.dart';
 
@@ -57,7 +58,7 @@ class _VersionForm {
             _ => '',
           },
           ...taxReferenceExtraTexts(from?.value),
-          ...documentLanguageTexts(from?.value), ...documentPaperTexts(from?.value),
+          ...documentLanguageTexts(from?.value), ...documentPaperTexts(from?.value), ...postalTexts(from?.value),
           'tax_code': switch (from?.value) {
             AccountMapValue(:final taxCode) => taxCode,
             _ => '',
@@ -183,6 +184,7 @@ class _VersionForm {
             cashBackstop: choice['cash_backstop']!,
           ),
         TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper => _pairedValue(),
+        TaxDomain.postalCountry || TaxDomain.subdivision => postalValueOf(domain, fields), // #4536
         TaxDomain.issuingGate => IssuingGateValue(
             supported: flag['supported']!,
             requiresTaxNumber: flag['requires_tax_number']!,
@@ -266,6 +268,7 @@ class _VersionForm {
       if (domain == TaxDomain.country) ...countryFieldErrors(l10n, fields),
       if (domain == TaxDomain.documentLanguage) ...documentLanguageFieldErrors(l10n, fields),
       if (domain == TaxDomain.documentPaper) ...documentPaperFieldErrors(l10n, fields, choice),
+      ...postalFieldErrors(l10n, domain, fields), // #4536
       if (domain == TaxDomain.mandate &&
           !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(fields.text('from')))
         'from': l10n.taxRefInvalidDate,
@@ -384,6 +387,7 @@ class _VersionForm {
             _text('position', l10n.taxRefPosition, type: TextInputType.number),
           ],
         TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _text('papers', l10n.taxRefPapers)],
+        TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _text(f.key, f.label)],
         TaxDomain.documentLanguage => [_text('languages', l10n.taxRefLanguages),
             _switch('customer_language', l10n.taxRefCustomerLanguage, refresh), _text('required_languages', l10n.taxRefRequiredLanguages)],
         TaxDomain.rateComponent => [

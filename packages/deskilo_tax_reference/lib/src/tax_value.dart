@@ -16,6 +16,7 @@ export 'sales_tax_component.dart';
 export 'tax_domain.dart';
 
 part 'tax_value_documents.dart';
+part 'tax_value_postal.dart';
 
 /// The country every country shares: a row for `*` applies where the
 /// country has no row of its own for the same key.
@@ -109,6 +110,8 @@ sealed class TaxValue {
         ),
       TaxDomain.documentLanguage => DocumentLanguageValue.read(r),
       TaxDomain.documentPaper => DocumentPaperValue.read(r),
+      TaxDomain.postalCountry => PostalCountryValue.read(r),
+      TaxDomain.subdivision => SubdivisionValue(name: r.string('name')),
     };
   }
 }

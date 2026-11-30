@@ -42669,6 +42669,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefDomainMandate => 'E-Rechnungs-Pflichten';
 
   @override
+  String get taxRefDomainPostalCountry => 'Länder der Adressen';
+
+  @override
   String get taxRefDomainRate => 'Steuersätze';
 
   @override
@@ -42679,6 +42682,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefDomainSalesTax => 'Sales Tax je Postleitzahl';
+
+  @override
+  String get taxRefDomainSubdivision => 'Gliederungen der Adressen';
 
   @override
   String get taxRefDomainTaxPoint => 'Zeitpunkt der Steuerentstehung';
@@ -42783,6 +42789,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Mitgliedstaat hat keine weiteren Felder.';
 
   @override
+  String taxRefNameInLanguage(String language) {
+    return 'Name auf $language';
+  }
+
+  @override
   String get taxRefNationalChannel =>
       'Nationaler Übermittlungsweg vorgeschrieben';
 
@@ -42861,6 +42872,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefStatus => 'Status';
+
+  @override
+  String get taxRefSubdivisionName => 'Name, den die Post druckt';
 
   @override
   String get taxRefSupported => 'Ausstellung unterstützt';

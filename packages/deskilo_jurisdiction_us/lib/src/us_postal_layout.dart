@@ -3,8 +3,6 @@
 // #3649 -- how an address in the United States is written below its street: the city, the state code and the ZIP code on one line, in capitals (USPS Publication 28).
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
-import 'us_regions.dart';
-
 /// Bumped in the same commit as any change of how this layout writes an address.
 const usPostalLayoutImplementationVersion = '2';
 
@@ -31,7 +29,6 @@ class UsPostalLayout extends PostalLayoutContribution {
       kind: RegionKind.state,
       requiredInForm: true,
       requiredOnInvoice: RegionOnInvoice.seller,
-      names: usRegions,
     ),
   );
 }

@@ -42716,6 +42716,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefDomainMandate => 'Obligations de facturation électronique';
 
   @override
+  String get taxRefDomainPostalCountry => 'Pays des adresses';
+
+  @override
   String get taxRefDomainRate => 'Taux';
 
   @override
@@ -42726,6 +42729,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefDomainSalesTax => 'Taxe de vente par code postal';
+
+  @override
+  String get taxRefDomainSubdivision => 'Subdivisions des adresses';
 
   @override
   String get taxRefDomainTaxPoint => 'Exigibilité';
@@ -42831,6 +42837,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefMemberEmpty => 'Un État membre n\'a pas d\'autres champs.';
 
   @override
+  String taxRefNameInLanguage(String language) {
+    return 'Nom en $language';
+  }
+
+  @override
   String get taxRefNationalChannel => 'Canal national obligatoire';
 
   @override
@@ -42908,6 +42919,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefStatus => 'Statut';
+
+  @override
+  String get taxRefSubdivisionName => 'Nom imprimé par la poste';
 
   @override
   String get taxRefSupported => 'Émission prise en charge';

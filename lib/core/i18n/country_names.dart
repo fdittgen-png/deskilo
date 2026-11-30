@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../l10n/app_localizations.dart';
+import '../country/postal_geography.dart';
 
 /// Localized display name for a [CountryCatalog] code (#153 — shared by
 /// the onboarding form and the workspace settings screen; the catalog
@@ -41,7 +42,8 @@ String localizedCountryName(AppLocalizations l10n, String code) {
     'LU' => l10n.countryNameLU,
     'GB' => l10n.countryNameGB,
     'US' => l10n.countryNameUS,
-    _ => code,
+    // #4536 -- any other country an address may name: the reference's name
+    _ => PostalGeography.nameOf(code, l10n.localeName) ?? code,
   };
 }
 

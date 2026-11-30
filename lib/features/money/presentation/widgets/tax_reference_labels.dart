@@ -31,6 +31,8 @@ String taxValueSummary(AppLocalizations l10n, TaxValue v, String? locale) => swi
   CountryValue() => '${v.currency} · ${v.timeZone}',
   DocumentLanguageValue() => v.languages.join(', '),
   DocumentPaperValue() => [v.paper ?? 'A4', ...?v.papers].join(' · '),
+  PostalCountryValue() => v.names['en'] ?? '',
+  SubdivisionValue() => v.name,
 };
 
 String taxDomainLabel(BuildContext context, TaxDomain d) => switch (d) {
@@ -53,6 +55,8 @@ String taxDomainLabel(BuildContext context, TaxDomain d) => switch (d) {
   TaxDomain.country => context.l10n.taxRefDomainCountry,
   TaxDomain.documentLanguage => context.l10n.taxRefDomainDocumentLanguage,
   TaxDomain.documentPaper => context.l10n.taxRefDomainDocumentPaper,
+  TaxDomain.postalCountry => context.l10n.taxRefDomainPostalCountry,
+  TaxDomain.subdivision => context.l10n.taxRefDomainSubdivision,
 };
 
 /// The lists of a return box as the version form edits them, comma

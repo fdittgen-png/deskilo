@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "taxRefDomainPostalCountry": "Pays des adresses",
+  "taxRefDomainSubdivision": "Subdivisions des adresses",
+  "taxRefNameInLanguage": "Nom en {language}",
+  "taxRefSubdivisionName": "Nom imprimé par la poste"
+}

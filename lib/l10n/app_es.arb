@@ -25060,6 +25060,7 @@
   "@taxRefDomainMandate": {
     "description": "#2479 tax reference: Domain filter: e-invoicing mandate calendar."
   },
+  "taxRefDomainPostalCountry": "Países de las direcciones",
   "taxRefDomainRate": "Tipos",
   "@taxRefDomainRate": {
     "description": "#2477 tax reference: Domain filter: rates."
@@ -25076,6 +25077,7 @@
   "@taxRefDomainSalesTax": {
     "description": "#2362 sales tax: taxRefDomainSalesTax"
   },
+  "taxRefDomainSubdivision": "Subdivisiones de las direcciones",
   "taxRefDomainTaxPoint": "Devengo",
   "@taxRefDomainTaxPoint": {
     "description": "#2479 tax reference: Domain filter: the tax point policy of a country."
@@ -25181,6 +25183,7 @@
   "@taxRefMemberEmpty": {
     "description": "#2477 tax reference: Hint in the form of an EU member."
   },
+  "taxRefNameInLanguage": "Nombre en {language}",
   "taxRefNationalChannel": "Canal nacional obligatorio",
   "@taxRefNationalChannel": {
     "description": "#2479 tax reference: Switch: the law routes every invoice through a national channel the app does not speak yet."
@@ -25265,6 +25268,7 @@
   "@taxRefStatus": {
     "description": "#2362 sales tax: taxRefStatus"
   },
+  "taxRefSubdivisionName": "Nombre que imprime el correo",
   "taxRefSupported": "Emisión admitida",
   "@taxRefSupported": {
     "description": "#2479 tax reference: Switch: DesKilo issues invoices for sellers of this country."
