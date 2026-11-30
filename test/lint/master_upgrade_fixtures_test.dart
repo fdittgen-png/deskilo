@@ -43,6 +43,8 @@ const Map<String, List<String>> _masterTables = {
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'accountingExportProfiles': ['accounting_export_profiles'],
+  'retentionPolicies': ['retention_policies'],
+  'dataStores': ['privacy_data_stores'],
   'paymentTermProfiles': ['payment_term_profiles'],
   'bankAccounts': ['bank_accounts'],
   'sites': ['sites'],
@@ -129,6 +131,9 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   '1027_accounting_export_profiles.sql': _NoOwnerRows(
     '#4532 a new table; its writes are the save and retire commands',
+  ),
+  '1036_privacy_records.sql': _NoOwnerRows(
+    '#4534 two new tables and the optional policy column of a hold; their writes are the save and retire commands',
   ),
 };
 

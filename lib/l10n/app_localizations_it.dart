@@ -30883,6 +30883,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa installazione è uno spazio personale: non ospita alcuno spazio di lavoro. Crei lo spazio di lavoro su un\'installazione che ne ospita.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'Non è stato salvato nulla: la politica di conservazione o l\'archivio di dati non è un registro attivo di questa attività, oppure uno dei suoi valori è stato rifiutato.';
+
+  @override
+  String get refusalRetentionHold =>
+      'Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.';
+
+  @override
   String get refusalServiceCategory =>
       'Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
 

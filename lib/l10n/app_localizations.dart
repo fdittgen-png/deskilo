@@ -49096,6 +49096,18 @@ abstract class AppLocalizations {
   /// **'This installation is a personal home: it hosts no workspace. Create the workspace on an installation that hosts workspaces.'**
   String get refusalPersonalHomeHostsNoWorkspace;
 
+  /// #4534 privacy records: refusalPrivacyRecord
+  ///
+  /// In en, this message translates to:
+  /// **'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.'**
+  String get refusalPrivacyRecord;
+
+  /// #4534 privacy records: refusalRetentionHold
+  ///
+  /// In en, this message translates to:
+  /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
+  String get refusalRetentionHold;
+
   /// #4529 service categories: refusalServiceCategory
   ///
   /// In en, this message translates to:

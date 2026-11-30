@@ -39,5 +39,8 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkx04 => l10n.refusalServiceCategory,
       // #4532 (1027): an accounting export profile that is unknown or not the business's own, or a value of it refused.
       DkCode.dkx05 => l10n.refusalAccountingExportProfile,
+      // #4534 (1036): a privacy record or notice refused (DKX06), a retention hold refused (DKX07): the reason is in the detail.
+      DkCode.dkx06 => l10n.refusalPrivacyRecord,
+      DkCode.dkx07 => l10n.refusalRetentionHold,
       _ => null,
     };

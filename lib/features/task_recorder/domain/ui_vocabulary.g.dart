@@ -14354,6 +14354,8 @@ const Set<String> uiLabelKeys = {
   'refusalPaymentTermProfile',
   'refusalPermission',
   'refusalPersonalHomeHostsNoWorkspace',
+  'refusalPrivacyRecord',
+  'refusalRetentionHold',
   'refusalServiceCategory',
   'refusalSession',
   'refusalStockConfig',

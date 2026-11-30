@@ -17,7 +17,8 @@
 --     (name, period, basis, retired) with the notice, so a policy retired later stays on the notice that names it.
 --   * A retention hold may name a policy of its business (retention_holds.retention_policy_id, active when placed) beside its reason.
 --   * Both tables join the business's export.
--- A refusal carries DKX06 (checked free in lib/core/codes/dk_code.dart; its words are the app's); the detail names the reason.
+-- A refusal carries DKX06 (a privacy record or notice) or DKX07 (a retention hold), checked free in lib/core/codes/dk_code.dart, with
+-- the reason in the detail; publishing by someone who may not is DKN01. The app's words name each code.
 
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
 insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values
@@ -313,16 +314,16 @@ declare
 begin
   if p_workspace_id is null then
     if not public.is_instance_operator() then
-      raise exception 'only the operator of this installation publishes its privacy notice';
+      raise exception 'only the operator of this installation publishes its privacy notice' using errcode = 'DKN01', detail = 'not_operator';
     end if;
   elsif auth.uid() is null or not public.is_owner_of(p_workspace_id) then
-    raise exception 'only the owner publishes the privacy notice of a space';
+    raise exception 'only the owner publishes the privacy notice of a space' using errcode = 'DKN01', detail = 'not_owner';
   end if;
   if p_version is null or p_version !~ '^[0-9A-Za-z._-]{1,40}$' then
-    raise exception 'a notice version is 1 to 40 letters, digits, dots, dashes or underscores';
+    raise exception 'a notice version is 1 to 40 letters, digits, dots, dashes or underscores' using errcode = 'DKX06', detail = 'notice_version';
   end if;
   if not public.privacy_notice_manifest_valid(p_manifest) then
-    raise exception 'a notice names its controller, rights contact, retention and, per recipient, role, purpose, legal basis, data categories, region, transfer mechanism and whether it is essential — and holds no credential';
+    raise exception 'a notice names its controller, rights contact, retention and, per recipient, role, purpose, legal basis, data categories, region, transfer mechanism and whether it is essential — and holds no credential' using errcode = 'DKX06', detail = 'notice_manifest';
   end if;
   if p_manifest ? 'retention_policy_id' then
     if p_workspace_id is null then
@@ -333,7 +334,7 @@ begin
   if exists (select 1 from public.privacy_notices n
               where n.space_id is not distinct from p_workspace_id
                 and n.version = p_version) then
-    raise exception 'that version was already published; publish a new one';
+    perform public.refuse('DKX06', '{"reason": "notice_version_taken"}'::jsonb, 'that version was already published; publish a new one');
   end if;
   update public.privacy_notices n set status = 'superseded'
    where n.space_id is not distinct from p_workspace_id and n.status = 'published';
@@ -414,14 +415,14 @@ begin
   perform public.retention_hold_writer(p_workspace_id);
   if p_issuer_site_id is not null and not exists (
        select 1 from public.sites s where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id) then
-    raise exception 'the issuer is not a site of this workspace' using errcode = '22023';
+    raise exception 'the issuer is not a site of this workspace' using errcode = 'DKX07', detail = 'hold_issuer';
   end if;
   if p_doc_class is not null and not exists (
        select 1 from public.tax_reference t where t.domain = 'retention' and t.key = p_doc_class) then
-    raise exception 'no retention rule knows this class of record' using errcode = '22023';
+    raise exception 'no retention rule knows this class of record' using errcode = 'DKX07', detail = 'hold_class';
   end if;
   if char_length(btrim(coalesce(p_reason, ''))) not between 1 and 500 then
-    raise exception 'a hold names its reason' using errcode = '22023';
+    raise exception 'a hold names its reason' using errcode = 'DKX07', detail = 'hold_reason';
   end if;
   if p_retention_policy_id is not null then
     perform public.retention_policy_active(p_workspace_id, p_retention_policy_id);

@@ -17756,6 +17756,14 @@
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
   },
+  "refusalPrivacyRecord": "No se guardó nada: la política de conservación o el almacén de datos no es un registro activo de esta empresa, o uno de sus valores fue rechazado.",
+  "@refusalPrivacyRecord": {
+    "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalRetentionHold": "Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.",
+  "@refusalRetentionHold": {
+    "description": "#4534 privacy records: refusalRetentionHold"
+  },
   "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"

@@ -30972,6 +30972,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette installation est un espace personnel : elle n\'héberge aucun espace de travail. Créez l\'espace de travail sur une installation qui en héberge.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'Rien n\'a été enregistré : la politique de conservation ou le stockage de données n\'est pas un registre actif de cette entreprise, ou l\'une de ses valeurs a été refusée.';
+
+  @override
+  String get refusalRetentionHold =>
+      'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
+
+  @override
   String get refusalServiceCategory =>
       'Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.';
 
