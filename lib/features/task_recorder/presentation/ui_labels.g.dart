@@ -437,6 +437,7 @@ Map<String, _Getter> _part0() => {
   'tillDrawerStateClosed': (l) => l.tillDrawerStateClosed,
   'tillDrawerTillNotesHint': (l) => l.tillDrawerTillNotesHint,
   'tillLayoutNoRoom': (l) => l.tillLayoutNoRoom,
+  'tillLayoutNothingToSell': (l) => l.tillLayoutNothingToSell,
   'tillLayoutPageSale': (l) => l.tillLayoutPageSale,
   'tillPrinterModeAlways': (l) => l.tillPrinterModeAlways,
   'tillReadinessSupported': (l) => l.tillReadinessSupported,

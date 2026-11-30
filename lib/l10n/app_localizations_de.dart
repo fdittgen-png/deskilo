@@ -43567,6 +43567,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
 
   @override
+  String get tillLayoutNothingToSell =>
+      'Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?';
+
+  @override
   String get tillLayoutPageDesk => 'Theke';
 
   @override

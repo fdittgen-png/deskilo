@@ -43482,6 +43482,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non c\'è posto libero per questo elemento su questa griglia.';
 
   @override
+  String get tillLayoutNothingToSell =>
+      'Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?';
+
+  @override
   String get tillLayoutPageDesk => 'Banco';
 
   @override

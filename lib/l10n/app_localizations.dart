@@ -69366,6 +69366,12 @@ abstract class AppLocalizations {
   /// **'There is no free place for this widget on this grid.'**
   String get tillLayoutNoRoom;
 
+  /// #4543 before publishing a till layout that has nothing to sell
+  ///
+  /// In en, this message translates to:
+  /// **'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?'**
+  String get tillLayoutNothingToSell;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:

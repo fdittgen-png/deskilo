@@ -25381,6 +25381,7 @@
   "tillLayoutKindTotal": "Total y cambio",
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
+  "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutPageDesk": "Mostrador",
   "tillLayoutPageDrinks": "Bebidas",
   "tillLayoutPageFood": "Comida",
