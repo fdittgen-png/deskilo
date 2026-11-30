@@ -90,7 +90,7 @@ class StockCountsScreen extends ConsumerWidget {
             domain: 'stock',
             message: 'the count reasons could not be read',
             read: () => ref.read(cashReasonsProvider(workspaceId).future),
-            fallback: (_) => const <CashReason>[],
+            fallback: (_) => const <CashReason>[], // empty-ok: unread, the count takes its words alone
           )
         : const <CashReason>[];
     if (!context.mounted) return;

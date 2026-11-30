@@ -280,9 +280,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.stockReturns,
         // #4172 — counts of stock, approved before they move it.
         WorkspaceFeature.stockCounts,
-        // #4295 — scheduled cycle counts.
-        WorkspaceFeature.stockCycleCounts,
-        WorkspaceFeature.stockCountReasons, // #4537
+        // #4295 — scheduled cycle counts; #4537 — a count's coded reasons.
+        WorkspaceFeature.stockCycleCounts, WorkspaceFeature.stockCountReasons,
         // #4361 item groups; #4523 shelf labels and price tags.
         WorkspaceFeature.stockItemGroups, WorkspaceFeature.stockLabels,
         // #4362 — RFID tags.

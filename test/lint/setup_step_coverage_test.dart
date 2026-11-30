@@ -93,6 +93,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterStockOnKeys,
   // #4530 — the till categories are named on Master data, beside the tills.
   WorkspaceFeature.tillCategories,
+  // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
+  WorkspaceFeature.stockCountReasons,
   // Booking and the plan read what is already set up.
   WorkspaceFeature.seriesBooking,
   WorkspaceFeature.seatDayTimeline,
