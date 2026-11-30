@@ -2947,10 +2947,21 @@ constraint validation_policies.validation_policies_workspace_id_event_type_key U
 constraint validation_policies.validation_policies_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint vat_declarations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint vat_declarations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint vat_declarations.vat_declarations_filer_check CHECK ((jsonb_typeof(filer) = 'object'::text))
 constraint vat_declarations.vat_declarations_pkey PRIMARY KEY (id)
 constraint vat_declarations.vat_declarations_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'prepared'::text, 'filed'::text])))
 constraint vat_declarations.vat_declarations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint vat_declarations.vat_declarations_workspace_id_period_start_period_end_key UNIQUE (workspace_id, period_start, period_end)
+constraint vat_filing_profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint vat_filing_profiles.system_company_present CHECK ((company_id IS NOT NULL))
+constraint vat_filing_profiles.vat_filing_profiles_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint vat_filing_profiles.vat_filing_profiles_facts_check CHECK ((jsonb_typeof(facts) = 'object'::text))
+constraint vat_filing_profiles.vat_filing_profiles_period_check CHECK ((period = ANY (ARRAY[''::text, 'month'::text, 'quarter'::text, 'annual'::text])))
+constraint vat_filing_profiles.vat_filing_profiles_pkey PRIMARY KEY (id)
+constraint vat_filing_profiles.vat_filing_profiles_tax_number_check CHECK ((char_length(tax_number) <= 40))
+constraint vat_filing_profiles.vat_filing_profiles_tax_office_check CHECK ((char_length(tax_office) <= 120))
+constraint vat_filing_profiles.vat_filing_profiles_tax_office_code_check CHECK ((char_length(tax_office_code) <= 60))
+constraint vat_filing_profiles.vat_filing_profiles_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint vat_rates.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint vat_rates.system_company_present CHECK ((company_id IS NOT NULL))
 constraint vat_rates.vat_rates_category_check CHECK ((category = ANY (ARRAY['S'::text, 'Z'::text, 'E'::text, 'O'::text])))
@@ -3661,7 +3672,7 @@ routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | defi
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:60e99a54bb53
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7b715189c7e
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
-routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:41609a84f606
+routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6c4ae7fa3598
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
 routine public.feature_available_in(p_country text, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:afd99a4fede6
 routine public.feature_effective(p_workspace_id uuid, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:1d4c5b503042
@@ -4653,7 +4664,7 @@ routine public.save_stock_reorder_point_v1(p_workspace_id uuid, p_point_id uuid,
 routine public.save_supplier(p_workspace_id uuid, p_supplier_id uuid, p_name text, p_tax_id text, p_tax_id_kind text, p_street text, p_postal_code text, p_city text, p_country_code text, p_contact text, p_number text, p_subdivision text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:527806d558d6
 routine public.save_supplier_item_mapping_v1(p_workspace_id uuid, p_mapping_id uuid, p_expected_revision integer, p_request_id uuid, p_mapping jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1161b6f58ac0
 routine public.save_supplier_terms_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_terms jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:27ac853d6309
-routine public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb, p_total_net_cents integer, p_total_vat_cents integer, p_currency text, p_invoice_count integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0729051c79e0
+routine public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb, p_total_net_cents integer, p_total_vat_cents integer, p_currency text, p_invoice_count integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:7e4843553438
 routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[]) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:21c016636d3b
 routine public.save_workspace_as_template_once(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[], p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2800511d785e
 routine public.save_workspace_field(p_workspace_id uuid, p_key text, p_type text, p_labels jsonb, p_required boolean, p_personal_data boolean, p_visibility text, p_contexts text[], p_group_key text, p_sort_order integer, p_validation jsonb, p_active boolean, p_options jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:3c19a7eaf973
@@ -4799,7 +4810,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:0f328e487ea1
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:7abf962fe51b
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -5020,7 +5031,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:9f3d86977d33
+routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:56b8e4a09596
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753
@@ -5104,7 +5115,12 @@ routine public.valuation_batch_json(b asset_valuation_batches) -> jsonb | functi
 routine public.valuation_bridge(r asset_valuation_rows) -> text | function | invoker | immutable | exec:service_role | body:42be3c1c13ba
 routine public.vat_acquisition_split(p_net bigint, p_percent numeric, p_share numeric) -> TABLE(tax_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:08a0f34cd310
 routine public.vat_components_entry(p_country text, p_percent numeric, p_net bigint, p_vat bigint) -> jsonb | function | invoker | stable | exec:service_role | body:5251dae676d1
-routine public.vat_declarations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:7e545bd2ecfe
+routine public.vat_declarations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:bcd4e39ed4c3
+routine public.vat_filing_facts_check(p_country text, p_facts jsonb) -> void | function | invoker | immutable | exec:service_role | body:e3a72e5b6d68
+routine public.vat_filing_profile_at(p_workspace_id uuid, p_country text, p_day date) -> vat_filing_profiles | function | invoker | stable | exec:service_role | body:ea3e21e49aa8
+routine public.vat_filing_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82de2de39760
+routine public.vat_filing_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:61fb420d1a1c
+routine public.vat_filing_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:520f1f82a905
 routine public.vat_input_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(expense_id uuid, tax_point date, percent numeric, category text, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:f52b62e95390
 routine public.vat_input_split(p_gross bigint, p_percent numeric, p_share numeric) -> TABLE(net_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:95597107b5ee
 routine public.vat_percent_components(p_country text, p_percent numeric) -> jsonb | function | definer | stable | exec:service_role | body:6cecb7e04f44
@@ -5117,6 +5133,7 @@ routine public.vat_rate_in_force(p_rate_id uuid, p_date date) -> numeric | funct
 routine public.vat_rate_percent_at(p_rate_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:89d0065cfc67
 routine public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:0f10091227a1
 routine public.vat_return_entries_guard() -> trigger | function | invoker | volatile | exec:service_role | body:809594bfdd22
+routine public.vat_return_filer(p_workspace_id uuid, p_period_end date) -> jsonb | function | invoker | stable | exec:service_role | body:ec905acd430e
 routine public.vat_return_lines(p_workspace_id uuid, p_start date, p_end date) -> TABLE(direction text, invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:c024f8f43ddf
 routine public.vat_return_summary(p_workspace_id uuid, p_start date, p_end date) -> TABLE(lines jsonb, total_net_cents integer, total_vat_cents integer, invoice_count integer) | function | definer | stable | exec:service_role | body:07add76ad3a4
 routine public.vat_split_net(p_gross bigint, p_percent numeric) -> bigint | function | invoker | immutable | exec:authenticated,service_role | body:9614bff5ba9f
@@ -5800,6 +5817,8 @@ trigger validation_policies.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger vat_declarations.book_period_vat_close CREATE TRIGGER book_period_vat_close AFTER UPDATE OF status ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION book_period_vat_close()
 trigger vat_declarations.vat_declarations_guard CREATE TRIGGER vat_declarations_guard BEFORE INSERT OR UPDATE ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION vat_declarations_guard()
 trigger vat_declarations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger vat_filing_profiles.vat_filing_profiles_rules CREATE TRIGGER vat_filing_profiles_rules BEFORE DELETE OR UPDATE ON public.vat_filing_profiles FOR EACH ROW EXECUTE FUNCTION vat_filing_profiles_guard()
+trigger vat_filing_profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_filing_profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger vat_rates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_rates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger vat_return_entries.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.vat_return_entries FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger vat_return_entries.vat_return_entries_guard CREATE TRIGGER vat_return_entries_guard BEFORE INSERT OR DELETE OR UPDATE ON public.vat_return_entries FOR EACH ROW EXECUTE FUNCTION vat_return_entries_guard()
