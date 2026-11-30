@@ -7848,6 +7848,14 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
+  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "featureInvoiceCreditNotesTitle": "Avoirs sur factures",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
   "featureInvoiceEmailDesc": "Une facture émise peut être envoyée par e-mail depuis le serveur, avec l'expéditeur de l'entreprise, à l'adresse de contact du client, dans la langue de ses documents. Chaque facture est envoyée une fois ; la renvoyer est un acte délibéré, gardé avec sa propre trace. Désactivé : les factures se partagent ou se téléchargent comme avant.",
   "featureInvoiceEmailTitle": "Factures par e-mail",
   "featureInvoiceJourneyDesc": "Chaque facture montre où elle en est — Émise, Paiement, Confirmation, Close — et à qui est le tour : le membre paie, un admin confirme le paiement déclaré, l'émetteur le rapproche, les valideurs décident. Le hub des émetteurs ajoute un bandeau d'étapes avec les compteurs et une explication « Comment ça marche ».",

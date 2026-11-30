@@ -782,6 +782,10 @@ window.SETUP_REGISTRY={
   [
    "vatFilingProfiles",
    false
+  ],
+  [
+   "invoiceCreditNotes",
+   false
   ]
  ],
  "requires": {
@@ -924,7 +928,8 @@ window.SETUP_REGISTRY={
   "stockCountReasons": "stockCounts",
   "accountingExportProfiles": "accountingConnectors",
   "privacyRecords": "memberDataExport",
-  "vatFilingProfiles": "vatDeclarations"
+  "vatFilingProfiles": "vatDeclarations",
+  "invoiceCreditNotes": "standaloneInvoicing"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2075,6 +2080,7 @@ window.SETUP_PROCESSES=[
      "settlementFold",
      "numberSequences",
      "standaloneInvoicing",
+     "invoiceCreditNotes",
      "billingCustomers",
      "customerQuotes",
      "serviceFulfilment"
@@ -2441,7 +2447,8 @@ window.SETUP_LEVELS={
       "billingCustomers",
       "customerQuotes",
       "serviceFulfilment",
-      "paymentTermProfiles"
+      "paymentTermProfiles",
+      "invoiceCreditNotes"
      ],
      "needs": {}
     }

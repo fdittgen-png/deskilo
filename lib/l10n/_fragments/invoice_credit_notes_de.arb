@@ -1,0 +1,10 @@
+{
+  "featureInvoiceCreditNotesTitle": "Gutschriften zu Rechnungen",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
+  "featureInvoiceCreditNotesDesc": "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  }
+}

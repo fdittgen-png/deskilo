@@ -1,0 +1,10 @@
+{
+  "featureInvoiceCreditNotesTitle": "Facturas rectificativas",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
+  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  }
+}

@@ -17079,6 +17079,14 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
+  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "featureInvoiceCreditNotesTitle": "Credit notes for invoices",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
   "featureInvoiceEmailDesc": "An issued invoice can be sent by e-mail from the server, with the business's own sender, to the customer's contact address, in the customer's document language. Each invoice is e-mailed once; sending it again is a deliberate act, kept with its own record. Off: invoices are shared or downloaded as before.",
   "@featureInvoiceEmailDesc": {
     "description": "#3673 feature switch: featureInvoiceEmailDesc"

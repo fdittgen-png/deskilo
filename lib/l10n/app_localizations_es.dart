@@ -12939,6 +12939,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Coloca al destinatario donde lo muestra un sobre con ventanilla, para que una factura impresa pueda doblarse y enviarse. El lado sigue al país y puede cambiarse.';
 
   @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Facturas rectificativas';
+
+  @override
   String get featureInvoiceEmailDesc =>
       'Una factura emitida puede enviarse por correo desde el servidor, con el remitente de la empresa, a la dirección de contacto del cliente, en el idioma de sus documentos. Cada factura se envía una vez; volver a enviarla es un acto deliberado, con su propio registro. Desactivado: las facturas se comparten o descargan como antes.';
 

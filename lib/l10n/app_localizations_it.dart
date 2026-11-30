@@ -12946,6 +12946,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Collochi il destinatario dove lo mostra una busta a finestra, così una fattura stampata può essere piegata e spedita. Il lato segue il paese ed è modificabile.';
 
   @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Note di credito sulle fatture';
+
+  @override
   String get featureInvoiceEmailDesc =>
       'Una fattura emessa può essere inviata via e-mail dal server, con il mittente dell\'azienda, all\'indirizzo di contatto del cliente, nella lingua dei suoi documenti. Ogni fattura viene inviata una volta; inviarla di nuovo è un atto deliberato, con una propria traccia. Disattivato: le fatture si condividono o si scaricano come prima.';
 

@@ -53,10 +53,9 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
     SetupLevel(
       'simple',
       features: {
-        // #3550 — a business with places books them from the first level,
-        // with the place features that sat in other processes' levels and
-        // are on for a new space (a level counts as reached only when all
-        // its features are on).
+        // #3550 — a business with places books them from the first level, with the place
+        // features a new space has on that sat in other processes' levels (a level is
+        // reached only when all its features are on).
         WorkspaceFeature.placeBooking,
         WorkspaceFeature.singleRoomLevelNames,
         WorkspaceFeature.placeFeedback,
@@ -184,6 +183,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.usageInvoices,
         // #4165 — a customer invoice without a member-month.
         WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.invoiceCreditNotes, // #4558
         WorkspaceFeature.usageRecords,
         WorkspaceFeature.invoiceSettlement,
         WorkspaceFeature.invoiceJourney,
