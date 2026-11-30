@@ -25,8 +25,7 @@ double _heightPt(Paper paper) =>
     paper == Paper.a4 ? _a4HeightPt : paper.heightMm * _mmPt;
 
 /// #4481 -- the height of each page of [bytes], in points, from its MediaBox: a roll's page is as long as its content.
-@visibleForTesting
-List<double> pageHeightsPt(Uint8List bytes) => [
+List<double> _pageHeightsPt(Uint8List bytes) => [
   for (final m in RegExp(r'/MediaBox\s*\[\s*[-\d.]+\s+[-\d.]+\s+[-\d.]+\s+([-\d.]+)\s*\]').allMatches(String.fromCharCodes(bytes)))
     double.parse(m.group(1)!),
 ];
@@ -74,7 +73,7 @@ List<String> pageStreams(Uint8List bytes) {
 /// Text is glyph-encoded by the embedded font, so the CONTENT cannot be
 /// read back — only the position, which is the thing under test.
 List<InkAt> textPositions(Uint8List bytes, {Paper paper = Paper.a4}) {
-  final rollHeights = paper.roll ? pageHeightsPt(bytes) : const <double>[];
+  final rollHeights = paper.roll ? _pageHeightsPt(bytes) : const <double>[];
   final found = <InkAt>[];
   final streams = pageStreams(bytes);
   for (var page = 0; page < streams.length; page++) {

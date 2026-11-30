@@ -48,8 +48,7 @@ Future<Uint8List> buildLayoutPdf({
   List<String>? diagnostics,
 }) async {
   final format = pdfPageFormatOf(document.paper);
-  // #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one
-  final measure = format.height.isFinite ? format : PdfPageFormat(format.width, document.paper.heightMm * PdfPageFormat.mm);
+  final measure = _measureOf(format, document.paper);
   final pageW = measure.width, pageH = measure.height;
   final margin = document.margin.resolve(pageW);
   // #902 — the letterhead sits near the top edge and the footer near the
@@ -73,29 +72,14 @@ Future<Uint8List> buildLayoutPdf({
   final doc = pw.Document(title: documentTitle);
   final markSize = math.min(120.0, 820 / math.max(watermark.length, 1));
 
-  // #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column
-  if (document.paper.roll) {
-    doc.addPage(pw.Page(
-      pageFormat: format,
-      theme: theme,
-      margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-      build: (context) => pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-        children: [
-          ctx.zone(document.header),
-          ...place.recipientInFlow(),
-          ...ctx.children(document.body.children, height: contentH),
-          ...additionalBody,
-          ctx.zone(document.footer, bottomAligned: true),
-        ],
-      ),
-    ));
-    if (lastPage != null) doc.addPage(lastPage);
-    return doc.save();
-  }
-
-  doc.addPage(
-    pw.MultiPage(
+  doc.addPage(document.paper.roll
+      ? pw.Page(
+          pageFormat: format,
+          theme: theme,
+          margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
+          build: (context) => _rollColumn(document, ctx, place, contentH, additionalBody),
+        )
+      : pw.MultiPage(
       pageTheme: pw.PageTheme(
         pageFormat: format,
         theme: theme,
@@ -122,24 +106,7 @@ Future<Uint8List> buildLayoutPdf({
                       ),
                     ]),
                   ),
-        buildForeground: watermark.isEmpty
-            ? null
-            : (context) => pw.FullPage(
-                  ignoreMargins: true,
-                  child: pw.Opacity(
-                    opacity: 0.5,
-                    child: pw.Center(
-                      child: pw.Transform.rotate(
-                        angle: math.pi / 4,
-                        child: pw.Text(watermark,
-                            style: pw.TextStyle(
-                                fontSize: markSize,
-                                color: PdfColors.grey400,
-                                fontWeight: pw.FontWeight.bold)),
-                      ),
-                    ),
-                  ),
-                ),
+        buildForeground: _watermarkOf(watermark, markSize),
       ),
       header: (context) => context.pageNumber == 1
           ? pw.Column(
@@ -187,6 +154,41 @@ Future<Uint8List> buildLayoutPdf({
   if (lastPage != null) doc.addPage(lastPage);
   return doc.save();
 }
+
+/// #4481 -- a roll's page has no height of its own: lengths resolve against its paper's nominal one.
+PdfPageFormat _measureOf(PdfPageFormat format, Paper paper) =>
+    format.height.isFinite ? format : PdfPageFormat(format.width, paper.heightMm * PdfPageFormat.mm);
+
+/// #4481 -- a till roll is one page as long as what it carries: its header, the body and its footer in one column.
+pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement place, double contentH,
+        List<pw.Widget> additionalBody) =>
+    pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+      children: [
+        ctx.zone(document.header),
+        ...place.recipientInFlow(),
+        ...ctx.children(document.body.children, height: contentH),
+        ...additionalBody,
+        ctx.zone(document.footer, bottomAligned: true),
+      ],
+    );
+
+/// The watermark drawn across every page, or null when there is none.
+pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.isEmpty
+    ? null
+    : (context) => pw.FullPage(
+          ignoreMargins: true,
+          child: pw.Opacity(
+            opacity: 0.5,
+            child: pw.Center(
+              child: pw.Transform.rotate(
+                angle: math.pi / 4,
+                child: pw.Text(watermark,
+                    style: pw.TextStyle(fontSize: markSize, color: PdfColors.grey400, fontWeight: pw.FontWeight.bold)),
+              ),
+            ),
+          ),
+        );
 
 /// The box an element resolves against: its parent's width and height,
 /// and the image library.
