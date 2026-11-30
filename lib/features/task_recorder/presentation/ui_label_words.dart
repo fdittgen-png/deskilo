@@ -17,7 +17,8 @@ import 'ui_labels.g.dart' deferred as labels;
 bool _loaded = false;
 Future<void>? _loading;
 
-/// Whether the table is there; [uiLabel] answers null until it is.
+/// Whether the table is there; [uiLabel] answers null until it is. The capture's index of the app's words waits for it
+/// (`UiCapture.labelKeyOf`): an index built from an empty table would stay empty.
 bool get uiLabelsLoaded => _loaded;
 
 /// Fetches the table (once; a failed fetch is asked for again).

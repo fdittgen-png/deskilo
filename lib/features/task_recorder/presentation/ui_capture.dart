@@ -98,7 +98,6 @@ class UiCapture implements GuardedCommandWatcher {
   /// The app message [text] is, by key; null for anything else.
   String? labelKeyOf(String? text) {
     final l10n = _l10n;
-    // #3828 -- never an index of an empty table: before the words are there, no text is one of them.
     if (text == null || l10n == null || !uiLabelsLoaded) return null;
     final index = _labelIndex ??= () {
       final out = <String, String>{};
