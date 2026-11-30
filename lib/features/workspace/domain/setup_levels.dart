@@ -223,6 +223,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.vatCounterparty,
         WorkspaceFeature.supplyClassification,
         WorkspaceFeature.vatDeclarations,
+        WorkspaceFeature.vatFilingProfiles, // #4533
         WorkspaceFeature.inputVat,
         WorkspaceFeature.viesVerification,
         WorkspaceFeature.recapitulativeStatement,

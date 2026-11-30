@@ -13919,6 +13919,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'Déclarations de TVA';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'Profils de déclaration de TVA';
+
+  @override
   String get featureVatGroups => 'Groupes de TVA';
 
   @override

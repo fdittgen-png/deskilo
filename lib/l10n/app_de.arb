@@ -8411,6 +8411,14 @@
   "@featureVatDeclarationsTitle": {
     "description": "Feature toggle title (#534)"
   },
+  "featureVatFilingProfilesDesc": "Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung.",
+  "@featureVatFilingProfilesDesc": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "featureVatFilingProfilesTitle": "Profile für die Umsatzsteuer-Voranmeldung",
+  "@featureVatFilingProfilesTitle": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesTitle"
+  },
   "featureVatGroups": "USt-Gruppen",
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"

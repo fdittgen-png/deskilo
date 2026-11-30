@@ -8411,6 +8411,14 @@
   "@featureVatDeclarationsTitle": {
     "description": "Feature toggle title (#534)"
   },
+  "featureVatFilingProfilesDesc": "L’impresa conserva, per Paese, chi presenta le sue dichiarazioni IVA, con la data da cui si applica ogni dato: l’ufficio delle entrate, il numero fiscale del Paese, la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata; una modifica successiva non cambia mai una dichiarazione presentata.",
+  "@featureVatFilingProfilesDesc": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "featureVatFilingProfilesTitle": "Profili di dichiarazione IVA",
+  "@featureVatFilingProfilesTitle": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesTitle"
+  },
   "featureVatGroups": "Gruppi IVA",
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"

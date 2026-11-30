@@ -13883,6 +13883,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'USt-Voranmeldungen';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung.';
+
+  @override
+  String get featureVatFilingProfilesTitle =>
+      'Profile für die Umsatzsteuer-Voranmeldung';
+
+  @override
   String get featureVatGroups => 'USt-Gruppen';
 
   @override

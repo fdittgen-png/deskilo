@@ -450,4 +450,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     requires: WorkspaceFeature.accountingConnectors,
     defaultOn: false,
   ),
+  // #4533 — who files a VAT return, kept per business and country with the date each fact applies from (tax office, tax number, period,
+  // the Italian declarant, the Spanish flags), and frozen on each return. Off: the file is built from the business as it stands now and the
+  // country's facts are asked each time, as before.
+  WorkspaceFeature.vatFilingProfiles: FeatureManifestEntry(
+    feature: WorkspaceFeature.vatFilingProfiles,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.vatDeclarations,
+    defaultOn: false,
+  ),
 };

@@ -8411,6 +8411,14 @@
   "@featureVatDeclarationsTitle": {
     "description": "Feature toggle title (#534)"
   },
+  "featureVatFilingProfilesDesc": "L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée.",
+  "@featureVatFilingProfilesDesc": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "featureVatFilingProfilesTitle": "Profils de déclaration de TVA",
+  "@featureVatFilingProfilesTitle": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesTitle"
+  },
   "featureVatGroups": "Groupes de TVA",
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"

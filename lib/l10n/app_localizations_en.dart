@@ -13758,6 +13758,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'VAT declarations';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country\'s tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'VAT filing profiles';
+
+  @override
   String get featureVatGroups => 'VAT groups';
 
   @override

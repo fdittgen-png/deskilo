@@ -22390,6 +22390,18 @@ abstract class AppLocalizations {
   /// **'VAT declarations'**
   String get featureVatDeclarationsTitle;
 
+  /// #4533 VAT filing profiles: featureVatFilingProfilesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country\'s tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return.'**
+  String get featureVatFilingProfilesDesc;
+
+  /// #4533 VAT filing profiles: featureVatFilingProfilesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'VAT filing profiles'**
+  String get featureVatFilingProfilesTitle;
+
   /// #947 VAT groups: featureVatGroups
   ///
   /// In en, this message translates to:

@@ -248,6 +248,7 @@
         "validationScopes": false,
         "vatCounterparty": false,
         "vatDeclarations": false,
+        "vatFilingProfiles": false,
         "vatGroups": false,
         "vatManagement": false,
         "vatRateHistory": false,

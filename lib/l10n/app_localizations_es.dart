@@ -13855,6 +13855,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureVatDeclarationsTitle => 'Declaraciones de IVA';
 
   @override
+  String get featureVatFilingProfilesDesc =>
+      'La empresa guarda, por país, quién presenta sus declaraciones del IVA, con la fecha desde la que se aplica cada dato: la oficina tributaria, el número fiscal del país, el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó; un cambio posterior nunca modifica una declaración presentada.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'Perfiles de declaración del IVA';
+
+  @override
   String get featureVatGroups => 'Grupos de IVA';
 
   @override

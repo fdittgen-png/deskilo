@@ -774,6 +774,10 @@ window.SETUP_REGISTRY={
   [
    "accountingExportProfiles",
    false
+  ],
+  [
+   "vatFilingProfiles",
+   false
   ]
  ],
  "requires": {
@@ -914,7 +918,8 @@ window.SETUP_REGISTRY={
   "serviceCategories": "services",
   "tillCategories": "counterTillSessions",
   "stockCountReasons": "stockCounts",
-  "accountingExportProfiles": "accountingConnectors"
+  "accountingExportProfiles": "accountingConnectors",
+  "vatFilingProfiles": "vatDeclarations"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1760,6 +1765,7 @@ window.SETUP_PROCESSES=[
      "bankImport",
      "vatManagement",
      "vatDeclarations",
+     "vatFilingProfiles",
      "mtdSubmission",
      "vatGroups",
      "vatRateHistory",
@@ -2128,7 +2134,8 @@ window.SETUP_LEVELS={
       "viesVerification",
       "recapitulativeStatement",
       "inputVat",
-      "salesTax"
+      "salesTax",
+      "vatFilingProfiles"
      ],
      "needs": {
       "money": "invoices"
