@@ -121,6 +121,11 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - The preview is also the only place before the pull request where `pg_prove` reads
   a pgTAP file: it counts the plan, and a top-level `select` that prints `ok` (a
   setup call returning text) is read as a test. Run setup calls in a `do` block.
+- **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public function, and
+  the database job fails when a migration changes a function without its file. Predict it in the SAME rolled-back dev step as
+  the contract: run `python3 scripts/function_snapshot.py sql --only <names the migration defines or patches>` after the
+  migration, save the answer's JSON, then `python3 scripts/function_snapshot.py write result.json supabase/schema/functions --partial`.
+  No extra replay; until the first full set is committed (from a run's `report/functions/`), the job only records it.
 - `docs/database/dictionary.json` drift only WARNS on a PR (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
 - After merging master into a migration branch, run `dart run tool/build_instance.dart`
