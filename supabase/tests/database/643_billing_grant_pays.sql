@@ -5,7 +5,7 @@
 -- payload names the grant; the input refusals carry their codes (DKC07, DKC15, DKC17). After a revocation the payment
 -- stays the subject's. Rolled back.
 begin;
-select plan(17);
+select plan(18);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -82,6 +82,9 @@ select is((select member_id::text from public.payment_intents where id = current
 set local role authenticated;
 select is(pg_temp.code($$select pg_temp.open_sp('GP-3', 700, gen_random_uuid(), 't.s2')$$), 'DKC02',
   'another subject of the same business is not the grant holder''s to pay');
+select is(pg_temp.code($$select public.open_standalone_payment_intent_v1(current_setting('t.ws')::uuid,
+    current_setting('t.s1')::uuid, 'stripe', 700, 'EUR', gen_random_uuid(), array[pg_temp.inv('GP-3')])$$), 'DKC01',
+  'nor is another subject''s invoice, named under the grant holder''s own subject: none of the subject''s is named');
 select is((public.resume_payment_claim(current_setting('t.ws')::uuid, current_setting('t.intent')::uuid) ->> 'id'),
   current_setting('t.intent'), 'the grant holder continues the payment it opened');
 select ok(jsonb_path_exists(public.my_finance_overview_v2(), '$.** ? (@.claim_can_continue == true)'),
