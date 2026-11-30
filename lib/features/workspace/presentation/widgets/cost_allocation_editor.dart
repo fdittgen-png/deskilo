@@ -6,9 +6,10 @@
 // revision too, so a past month keeps the rule it was spread by. Only
 // manageBilling may edit; the server checks it again.
 //
-// #4551 — the category is picked from the business's expense categories, by
-// the text a purchase filed under it holds (`expense_category_resolve`), never
-// typed: the rule matches the purchases by that text.
+// #4551 — the category is picked from the business's expense categories
+// (allocationCategoriesProvider, wired by the composition root), by the text a
+// purchase filed under it holds, never typed: the rule matches the purchases
+// by that text.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,13 +25,11 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/expense_category.dart';
-import '../../../money/presentation/expense_category_names.dart';
-import '../../../money/providers/expense_category_providers.dart';
 import '../../application/save_allocation_rule.dart';
 import '../../domain/cost_allocation.dart';
 import '../../domain/cost_allocation_rules.dart';
 import '../../domain/workspace_permission.dart';
+import '../../providers/allocation_categories_provider.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/cost_allocation_providers.dart';
 import '../../providers/workspace_providers.dart';
@@ -40,33 +39,32 @@ import 'bi_module_section.dart';
 /// under it hold and how it reads: the active ones in the business's order,
 /// one per text, and [held] (the text the edited rule already names) even
 /// when no active category files under it any more.
+@visibleForTesting
 List<(String, String)> allocationCategoryChoices(
   AppLocalizations l10n,
-  List<ExpenseCategory> all,
+  List<AllocationCategory> all,
   String? held,
 ) {
   final out = <(String, String)>[];
   final seen = <String>{};
-  for (final c in activeExpenseCategories(all)) {
-    if (seen.add(c.filedText)) {
-      out.add((c.filedText, expenseCategoryName(l10n, c)));
-    }
+  for (final c in all) {
+    if (c.active && seen.add(c.filed)) out.add((c.filed, c.name(l10n)));
   }
   if (held != null && held.isNotEmpty && seen.add(held)) {
-    out.add((held, allocationCategoryName(l10n, all, held)));
+    out.add((held, _categoryName(l10n, all, held)));
   }
   return out;
 }
 
 /// How the category a rule names by [filed] reads: the name of the category
 /// that files under that text, or the text itself.
-String allocationCategoryName(
+String _categoryName(
   AppLocalizations l10n,
-  List<ExpenseCategory> all,
+  List<AllocationCategory> all,
   String filed,
 ) {
   for (final c in all) {
-    if (c.filedText == filed) return expenseCategoryName(l10n, c);
+    if (c.filed == filed) return c.name(l10n);
   }
   return filed;
 }
@@ -104,8 +102,8 @@ class CostAllocationRulesDialog extends ConsumerWidget {
     if (workspace == null) return const SizedBox.shrink();
     final rules = ref.watch(allocationRulesProvider(workspace.id));
     final categories =
-        ref.watch(expenseCategoriesProvider(workspace.id)).value ??
-        const <ExpenseCategory>[];
+        ref.watch(allocationCategoriesProvider(workspace.id)).value ??
+        const <AllocationCategory>[];
     Future<void> edit(AllocationRule? rule, {bool retire = false}) =>
         showDialog<void>(
           context: context,
@@ -132,7 +130,7 @@ class CostAllocationRulesDialog extends ConsumerWidget {
                   title: Text(
                     rule.category.isEmpty
                         ? l10n.allocationRuleOneLine
-                        : allocationCategoryName(
+                        : _categoryName(
                             l10n,
                             categories,
                             rule.category,
@@ -384,19 +382,24 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (widget.rule?.purchaseLineId == null)
-                AsyncReadBody<List<ExpenseCategory>>.part(
+                AsyncReadBody<List<AllocationCategory>>.part(
                   value: ref.watch(
-                    expenseCategoriesProvider(widget.workspaceId),
+                    allocationCategoriesProvider(widget.workspaceId),
                   ),
                   onRetry: () => ref.invalidate(
-                    expenseCategoriesProvider(widget.workspaceId),
+                    allocationCategoriesProvider(widget.workspaceId),
                   ),
                   data: (all) => AppDropdownField<String>(
                     key: const ValueKey('allocation-category'),
                     label: l10n.allocationRuleCategory,
                     value: _category,
-                    items: allocationCategoryChoices(l10n, all, _category),
-                    onChanged: (v) => setState(() => _category = v),
+                    items: allocationCategoryChoices(
+                      l10n,
+                      all,
+                      widget.rule?.category,
+                    ),
+                    // the field shows the pick; the form reads it on save
+                    onChanged: (v) => _category = v,
                   ),
                 )
               else

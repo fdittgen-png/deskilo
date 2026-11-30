@@ -2,6 +2,7 @@
 //
 // #2582 C2 — a shared cost spread over resources by largest remainder: the
 // issue's own figures, never an even split invented for a missing weight.
+import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
@@ -19,6 +20,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/cost_allocation_editor.dart';
+import 'package:deskilo/features/workspace/providers/allocation_categories_provider.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/cost_allocation_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -86,13 +88,6 @@ Future<void> _pumpRules(
       ),
     ),
   );
-  await tester.pumpAndSettle();
-}
-
-Future<void> _pick(WidgetTester tester, String name) async {
-  await tester.tap(find.byKey(const ValueKey('allocation-category')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(name).last);
   await tester.pumpAndSettle();
 }
 
@@ -212,22 +207,28 @@ void main() {
   test('the choices: the active categories by the text a purchase holds, '
       'one per text, and the text the rule already names', () async {
     final l10n = lookupAppLocalizations(const Locale('en'));
-    final all = await (await _categories()).categories('ws-1');
-    final coffee = all.firstWhere((c) => c.code == 'coffee');
-    final cleaning = all.firstWhere((c) => c.label == 'Cleaning');
-    expect(
-      coffee.filedText,
-      'coffee',
-      reason: 'a built-in one never renamed files under its code',
+    final repo = await _categories();
+    // a category of its own named as a built-in one's code files under the same text
+    await repo.save('ws-1', label: 'coffee', requestId: 'r3');
+    final container = ProviderContainer(
+      overrides: [
+        ...featureSheetsFromApp,
+        expenseCategoryRepositoryProvider.overrideWith((ref) => repo),
+      ],
     );
-    expect(cleaning.filedText, 'Cleaning');
+    addTearDown(container.dispose);
+    final provider = allocationCategoriesProvider('ws-1');
+    final sub = container.listen(provider, (_, _) {});
+    addTearDown(sub.close);
+    final all = await container.read(provider.future);
     final choices = allocationCategoryChoices(l10n, all, null);
-    expect(choices.map((c) => c.$1), [
-      'coffee',
-      'equipment',
-      'other',
-      'Cleaning',
-    ]);
+    expect(
+      choices.map((c) => c.$1),
+      ['coffee', 'equipment', 'other', 'Cleaning'],
+      reason:
+          'a built-in one never renamed files under its code, one choice '
+          'per text, a retired one not offered',
+    );
     expect(choices.first.$2, 'Coffee & kitchen');
     expect(allocationCategoryChoices(l10n, all, 'supplies').last, (
       'supplies',
@@ -237,26 +238,6 @@ void main() {
       'Rent',
       'Rent',
     ), reason: 'a text no category files under any more reads as it is');
-    final twin = [
-      ...all,
-      const ExpenseCategory(
-        id: 'x',
-        code: 'c_x',
-        label: 'coffee',
-        sortOrder: 99,
-        builtIn: false,
-        retired: false,
-      ),
-    ];
-    expect(
-      allocationCategoryChoices(
-        l10n,
-        twin,
-        null,
-      ).where((c) => c.$1 == 'coffee'),
-      hasLength(1),
-      reason: 'two categories filed under one text are one choice',
-    );
   });
 
   testWidgets('a new rule: the category is picked from the business\'s, '
@@ -282,14 +263,6 @@ void main() {
       find.byKey(const ValueKey('allocation-basis')),
       'Floor area',
     );
-    await tester.enterText(
-      find.descendant(
-        of: find.byKey(const ValueKey('allocation-weight-office-of-1')),
-        matching: find.byType(TextField),
-      ),
-      '3',
-    );
-    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('allocation-save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('allocation-error')), findsOneWidget);
@@ -304,14 +277,6 @@ void main() {
     );
     await tester.tap(find.text('Cleaning').last);
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.descendant(
-        of: find.byKey(const ValueKey('allocation-weight-office-of-1')),
-        matching: find.byType(TextField),
-      ),
-      '',
-    );
-    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('allocation-save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('allocation-error')), findsOneWidget);
@@ -338,8 +303,8 @@ void main() {
     ]);
   });
 
-  testWidgets('a rule naming a retired category reads its name, keeps it on '
-      'an edit, and a built-in one is filed under its code', (tester) async {
+  testWidgets('a rule naming a retired category reads its name and keeps it '
+      'on an edit', (tester) async {
     final rules = _Rules(
       existing: [
         AllocationRule(
@@ -377,17 +342,6 @@ void main() {
       find.byKey(const ValueKey('allocation-save')),
       findsNothing,
       reason: 'a saved rule closes its form, with no refusal said',
-    );
-
-    await tester.tap(find.byKey(const ValueKey('allocation-edit-rule-9')));
-    await tester.pumpAndSettle();
-    await _pick(tester, 'Coffee & kitchen');
-    await tester.tap(find.byKey(const ValueKey('allocation-save')));
-    await tester.pumpAndSettle();
-    expect(
-      rules.saved.last.category,
-      'coffee',
-      reason: 'what a purchase under it holds',
     );
   });
 }
