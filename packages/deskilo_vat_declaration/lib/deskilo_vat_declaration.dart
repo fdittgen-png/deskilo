@@ -16,3 +16,4 @@ export 'src/vat_form_catalogue/gb.dart';
 export 'src/vat_form_catalogue/it.dart';
 export 'src/vat_form_terms.dart';
 export 'src/vat_forms.dart';
+export 'src/vat_return_filer.dart';

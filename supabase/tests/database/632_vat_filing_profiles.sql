@@ -7,7 +7,7 @@
 -- An Italian profile keeps its declarant beside the French one. Facts a country does not file, a malformed fiscal code, a row changed or
 -- deleted directly, another business, a plain member and the feature off are refused. Rolled back.
 begin;
-select plan(20);
+select plan(23);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -26,12 +26,29 @@ $f$;
 create or replace function pg_temp.as_user(p_user uuid) returns void language sql as $f$
   select set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated')::text, true)
 $f$;
+-- the profile rows of the business a user reads, through the table's policies
+create or replace function pg_temp.seen(p_user uuid) returns int language plpgsql as $f$
+declare v int;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into v from public.vat_filing_profiles where workspace_id = '00000000-0000-4000-8000-000000006320';
+  reset role;
+  return v;
+end
+$f$;
 create or replace function pg_temp.save(p_ws uuid, p_profile jsonb) returns jsonb language sql as $f$
   select public.vat_filing_profile_save_v1(p_ws, gen_random_uuid(), p_profile)
 $f$;
 create or replace function pg_temp.filer(p_ws uuid, p_start date) returns jsonb language sql stable as $f$
   select filer from public.vat_declarations where workspace_id = p_ws and period_start = p_start
 $f$;
+-- the tax office of the profile row a return names
+create or replace function pg_temp.office(p_ws uuid, p_start date) returns text language sql stable as $f$
+  select p.tax_office from public.vat_filing_profiles p where p.id = (pg_temp.filer(p_ws, p_start) -> 'profile' ->> 'id')::uuid
+$f$;
+
+grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', format('filer-%s@deskilo.test', n), '', now(), now(), now()
@@ -52,10 +69,12 @@ on conflict do nothing;
 select pg_temp.as_user(pg_temp.u(6321));
 select pg_temp.save(pg_temp.u(6320), '{"country_code": "FR", "valid_from": "2026-01-01", "tax_office": "SIE Paris 2e", "tax_office_code": "75102", "tax_number": "", "period": "quarter"}');
 select public.save_vat_declaration(pg_temp.u(6320), '2026-01-01', '2026-03-31');
-select is(pg_temp.filer(pg_temp.u(6320), '2026-01-01') -> 'profile' ->> 'tax_office', 'SIE Paris 2e',
+select is(pg_temp.office(pg_temp.u(6320), '2026-01-01'), 'SIE Paris 2e',
   'a prepared return records the profile in force on the period''s last day');
 select is(pg_temp.filer(pg_temp.u(6320), '2026-01-01') ->> 'name', 'Atelier Filer', 'and the business''s name as it stands');
 select is(pg_temp.filer(pg_temp.u(6320), '2026-01-01') ->> 'vat_id', 'FR12345678901', 'and its VAT identifier');
+select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.filer(pg_temp.u(6320), '2026-01-01') -> 'profile') k), array['id', 'valid_from'],
+  'the return names the profile row by its id and day only: the facts stay behind the profiles'' own right');
 select public.mark_vat_declaration_submitted(
   (select id from public.vat_declarations where workspace_id = pg_temp.u(6320) and period_start = '2026-01-01'), 'manual', 'DGFIP-1');
 select set_config('t.filed', pg_temp.filer(pg_temp.u(6320), '2026-01-01')::text, true);
@@ -71,11 +90,11 @@ select is(pg_temp.refusal($$ update public.vat_declarations set filer = '{}' whe
 
 -- the second quarter takes the profile in force on its own last day, and again when prepared again
 select public.save_vat_declaration(pg_temp.u(6320), '2026-04-01', '2026-06-30');
-select is(pg_temp.filer(pg_temp.u(6320), '2026-04-01') -> 'profile' ->> 'tax_office', 'SIE Lyon 3e', 'the next quarter takes the profile in force on 30 June');
+select is(pg_temp.office(pg_temp.u(6320), '2026-04-01'), 'SIE Lyon 3e', 'the next quarter takes the profile in force on 30 June');
 select is(pg_temp.filer(pg_temp.u(6320), '2026-04-01') ->> 'name', 'Atelier Filer SAS', 'and the business as it stands now');
 select pg_temp.save(pg_temp.u(6320), '{"country_code": "FR", "valid_from": "2026-05-01", "tax_office": "SIE Nice", "period": "quarter"}');
 select public.save_vat_declaration(pg_temp.u(6320), '2026-04-01', '2026-06-30');
-select is(pg_temp.filer(pg_temp.u(6320), '2026-04-01') -> 'profile' ->> 'tax_office', 'SIE Nice', 'a return prepared again takes the newer profile');
+select is(pg_temp.office(pg_temp.u(6320), '2026-04-01'), 'SIE Nice', 'a return prepared again takes the newer profile');
 select is(pg_temp.refusal($$ update public.vat_declarations set filer = '{}' where workspace_id = '00000000-0000-4000-8000-000000006320' and period_start = '2026-04-01' $$),
   'P0001 ', 'the filer of a prepared return comes only from its preparation');
 
@@ -105,6 +124,8 @@ select ok(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000
 select pg_temp.as_user(pg_temp.u(6322));
 select ok(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "FR", "valid_from": "2026-07-01"}') $$) <> 'ok',
   'a member without the settings right keeps no profile');
+select is(pg_temp.seen(pg_temp.u(6322)), 0, 'a member without the settings right reads no profile row');
+select ok(pg_temp.seen(pg_temp.u(6321)) > 0, 'the owner reads them');
 select pg_temp.as_user(pg_temp.u(6321));
 update public.workspaces set feature_flags = feature_flags || '{"vatFilingProfiles": false}' where id = pg_temp.u(6320);
 select ok(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "FR", "valid_from": "2026-07-01"}') $$) <> 'ok',

@@ -14,7 +14,9 @@
 --   * vat_filing_profile_save_v1 and vat_filing_profile_retire_v1 are the commands, for the right workspaceSettings and the feature
 --     vatFilingProfiles (a child of vatDeclarations). A profile is read by whoever holds workspaceSettings.
 --   * vat_declarations.filer: save_vat_declaration writes into it the business's identity as it stands (name, address, VAT and legal
---     identifiers, country, the tax-point choice) and the profile in force on the period's last day (vat_return_filer). A prepared return
+--     identifiers, country, the tax-point choice) and which profile row was in force on the period's last day (vat_return_filer): its
+--     id and day only. A profile row never changes, so the reference is frozen; its facts (the tax number, the Italian declarant's
+--     fiscal code) stay readable only under the profiles' own right, workspaceSettings, while a return is read under viewFinances. A prepared return
 --     takes it again each time it is prepared again; a filed return never changes (vat_declarations_guard keeps the filer with the
 --     figures). A return prepared before this migration keeps an empty filer: the app says its facts were not recorded.
 --   * The table joins the business's export.
@@ -130,10 +132,9 @@ begin
     'vat_id', coalesce(v_ws.vat_id, ''),
     'legal_id', coalesce(v_ws.legal_id, ''),
     'vat_tax_point', coalesce(v_ws.invoice_legal ->> 'vat_tax_point', ''),
-    'profile', case when v_profile.id is null then null else jsonb_build_object(
-      'id', v_profile.id, 'valid_from', v_profile.valid_from, 'tax_office', v_profile.tax_office,
-      'tax_office_code', v_profile.tax_office_code, 'tax_number', v_profile.tax_number, 'period', v_profile.period,
-      'facts', v_profile.facts) end);
+    -- the profile by its row (never changed, only retired: the reference is as frozen as a copy), so its facts stay readable only by
+    -- whoever reads the profiles; a return is read under viewFinances
+    'profile', case when v_profile.id is null then null else jsonb_build_object('id', v_profile.id, 'valid_from', v_profile.valid_from) end);
 end;
 $fn$;
 revoke execute on function public.vat_return_filer(uuid, date) from public, anon, authenticated;
