@@ -3201,6 +3201,22 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 **Voir aussi:** [Clients facturés](#clients-facturés) · [Payer des factures sans mois](#payer-des-factures-sans-mois)
 
+<!-- anchor: user.money.invoices.goods -->
+### Des biens sur une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur un devis accepté que vous facturez) vend un article que vous gardez en stock. Le stock suit la facture.
+
+**Bon à savoir**
+
+- L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
+- Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
+- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
+
+**Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Choisir une ligne parmi vos services](#choisir-une-ligne-parmi-vos-services)
+
 <!-- anchor: user.money.quotes -->
 ### Devis
 
