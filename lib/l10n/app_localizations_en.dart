@@ -19757,6 +19757,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupsTitle => 'Item groups';
 
   @override
+  String get itemKindProduct => 'A product: its stock is managed';
+
+  @override
+  String get itemKindService => 'A service: no stock is managed';
+
+  @override
   String journalBlocked(String roles) {
     return 'Map these roles in the book chart first: $roles';
   }
@@ -37114,6 +37120,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get standaloneInvoiceLineVariantHint => 'Pick the variant (required)';
+
+  @override
   String get standaloneInvoiceLines => 'Lines';
 
   @override
@@ -43086,6 +43095,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'There is no free place for this widget on this grid.';
+
+  @override
+  String get tillLayoutNothingToSell =>
+      'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?';
 
   @override
   String get tillLayoutPageDesk => 'Desk';

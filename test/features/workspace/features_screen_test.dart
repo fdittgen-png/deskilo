@@ -100,7 +100,8 @@ void main() {
     // #4523 — stockLabels: printing labels is asked for.
     // #4520 — counterStockOnKeys: the stock on the till keys is asked for.
     // #4530 — tillCategories: editing the till categories is asked for.
-    expect(onCount, featureManifest.length - 84);
+    // #4537 — stockCountReasons: a count's coded reason is asked for.
+    expect(onCount, featureManifest.length - 85);
   });
 
   testWidgets(

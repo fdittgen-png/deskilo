@@ -11808,6 +11808,8 @@
   "itemGroupsAdd": "Gruppe hinzufügen",
   "itemGroupsEmpty": "Noch keine Gruppe. Eine Gruppe hält Einstellungen, die ihre Artikel teilen.",
   "itemGroupsTitle": "Artikelgruppen",
+  "itemKindProduct": "Ein Produkt: sein Bestand wird geführt",
+  "itemKindService": "Eine Leistung: kein Bestand wird geführt",
   "journalBlocked": "Ordnen Sie zuerst diese Rollen im Kontenplan zu: {roles}",
   "journalFecMissingRate": "Diese Belege lauten auf eine andere Währung als die Buchführung, und für sie ist kein Wechselkurs erfasst; der FEC wurde nicht erstellt: {documents}",
   "journalFecPartyCode": "Der FEC braucht für jeden Geschäftspartner einen Kundencode aus bis zu 13 Buchstaben und Ziffern: Vergeben Sie zuerst eine Mitglieds- oder Lieferantennummer an: {names}",
@@ -21904,6 +21906,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Variante wählen (erforderlich)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Positionen",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"
@@ -25382,6 +25388,7 @@
   "tillLayoutKindTotal": "Summe und Rückgeld",
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
+  "tillLayoutNothingToSell": "Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?",
   "tillLayoutPageDesk": "Theke",
   "tillLayoutPageDrinks": "Getränke",
   "tillLayoutPageFood": "Speisen",

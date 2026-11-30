@@ -23,6 +23,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/public_page.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/service_catalogue_providers.dart';
 import '../vat_price_label.dart';
 import '../widgets/service_sheet.dart';
 
@@ -50,7 +51,8 @@ class ServicesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final servicesAsync = ref.watch(allServicesProvider);
+    // #4547 -- the services only: the products (their stock managed) are listed under Stock
+    final servicesAsync = ref.watch(serviceCatalogueProvider);
     final chargesVat =
         ref.watch(currentWorkspaceProvider).value?.vatRegime ==
             'vat_registered';

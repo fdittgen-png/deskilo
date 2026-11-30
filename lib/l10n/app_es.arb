@@ -11808,6 +11808,8 @@
   "itemGroupsAdd": "Añadir un grupo",
   "itemGroupsEmpty": "Aún no hay ningún grupo. Un grupo reúne ajustes que sus artículos comparten.",
   "itemGroupsTitle": "Grupos de artículos",
+  "itemKindProduct": "Un producto: se gestiona su stock",
+  "itemKindService": "Un servicio: no se gestiona stock",
   "journalBlocked": "Asigne primero estos roles en el plan de cuentas: {roles}",
   "journalFecMissingRate": "Estos documentos están en otra moneda que la contabilidad y no tienen un tipo de cambio registrado; el FEC no se ha generado: {documents}",
   "journalFecPartyCode": "El FEC necesita un código de cliente para cada tercero, de hasta 13 letras y cifras: asigne primero un número de miembro o de proveedor a: {names}",
@@ -21904,6 +21906,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Elija la variante (obligatorio)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Líneas",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"
@@ -25382,6 +25388,7 @@
   "tillLayoutKindTotal": "Total y cambio",
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
+  "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutPageDesk": "Mostrador",
   "tillLayoutPageDrinks": "Bebidas",
   "tillLayoutPageFood": "Comida",

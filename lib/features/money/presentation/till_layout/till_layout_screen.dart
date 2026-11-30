@@ -157,11 +157,29 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     publish: false,
   );
 
-  Future<void> _publish() => _run(
-    (id) => _port.publish(widget.workspaceId, requestId: id, tillId: widget.tillId, expectedVersion: _edit.version),
-    context.l10n.tillLayoutPublished,
-    publish: true,
-  );
+  Future<void> _publish() async {
+    final l10n = context.l10n;
+    // #4543 -- a layout with nothing to sell is published only once the person knows the till keeps its generated keys
+    if (!(_edit.layout?.sells ?? true)) {
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (d) => AlertDialog(
+          title: Text(l10n.tillLayoutPublish),
+          content: Text(l10n.tillLayoutNothingToSell),
+          actions: [
+            TextButton(key: const ValueKey('till-layout-publish-cancel'), onPressed: () => Navigator.of(d).pop(false), child: Text(MaterialLocalizations.of(d).cancelButtonLabel)),
+            FilledButton(key: const ValueKey('till-layout-publish-confirm'), onPressed: () => Navigator.of(d).pop(true), child: Text(l10n.tillLayoutPublish)),
+          ],
+        ),
+      );
+      if (sure != true || !mounted) return;
+    }
+    await _run(
+      (id) => _port.publish(widget.workspaceId, requestId: id, tillId: widget.tillId, expectedVersion: _edit.version),
+      l10n.tillLayoutPublished,
+      publish: true,
+    );
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: _edit, builder: (context, _) => _page(context));

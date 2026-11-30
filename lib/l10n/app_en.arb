@@ -25935,6 +25935,14 @@
   "@itemGroupsTitle": {
     "description": "#4361 G12 item groups: itemGroupsTitle"
   },
+  "itemKindProduct": "A product: its stock is managed",
+  "@itemKindProduct": {
+    "description": "#4547 under the stock switch of an item: its stock is managed, so it is a product"
+  },
+  "itemKindService": "A service: no stock is managed",
+  "@itemKindService": {
+    "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
+  },
   "journalBlocked": "Map these roles in the book chart first: {roles}",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",
@@ -48275,6 +48283,10 @@
       }
     }
   },
+  "standaloneInvoiceLineVariantHint": "Pick the variant (required)",
+  "@standaloneInvoiceLineVariantHint": {
+    "description": "#4544 goods line variants: standaloneInvoiceLineVariantHint"
+  },
   "standaloneInvoiceLines": "Lines",
   "@standaloneInvoiceLines": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceLines"
@@ -56188,6 +56200,10 @@
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
+  },
+  "tillLayoutNothingToSell": "This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?",
+  "@tillLayoutNothingToSell": {
+    "description": "#4543 before publishing a till layout that has nothing to sell"
   },
   "tillLayoutPageDesk": "Desk",
   "@tillLayoutPageDesk": {

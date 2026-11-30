@@ -1,0 +1,10 @@
+{
+  "itemKindProduct": "A product: its stock is managed",
+  "@itemKindProduct": {
+    "description": "#4547 under the stock switch of an item: its stock is managed, so it is a product"
+  },
+  "itemKindService": "A service: no stock is managed",
+  "@itemKindService": {
+    "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
+  }
+}
