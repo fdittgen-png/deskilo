@@ -4,7 +4,7 @@
 -- such writes each refuses with the code of the field, the code the commands give (636); a table no client writes refuses them all.
 -- A write that lands, or a refusal under another code, fails the matrix. Rolled back.
 begin;
-select plan(33);
+select plan(54);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -106,6 +106,23 @@ insert into matrix (field, door, kase, got)
 select 'VAT rate', 'update services.vat_rate_id', b.kase, pg_temp.door(1, format('update public.services set vat_rate_id = %L where id = %L',
   b.vat, pg_temp.u(301))) from bad b where b.kase <> 'retired' order by b.n;
 
+-- unit: an item's sale, purchase and receive unit
+insert into matrix (field, door, kase, got)
+select 'unit', 'update services.' || c.col, b.kase, pg_temp.door(1, format('update public.services set %I = %L where id = %L',
+  c.col, b.unit, pg_temp.u(301))) from bad b, (values (1, 'default_sale_unit'), (2, 'default_purchase_unit'), (3, 'default_receive_unit')) c(o, col)
+  order by c.o, b.n;
+
+-- VAT rate: a package's, an accessory's, the subscription's
+insert into matrix (field, door, kase, got)
+select 'VAT rate', 'insert packages.vat_rate_id', b.kase, pg_temp.door(1, format('insert into public.packages (workspace_id, name, days, price_cents, vat_rate_id) values (%L, %L, 10, 9000, %L)',
+  pg_temp.u(101), 'Ten days ' || b.n, b.vat)) from bad b order by b.n;
+insert into matrix (field, door, kase, got)
+select 'VAT rate', 'insert accessories.vat_rate_id', b.kase, pg_temp.door(1, format('insert into public.accessories (workspace_id, name, vat_rate_id) values (%L, %L, %L)',
+  pg_temp.u(101), 'Screen ' || b.n, b.vat)) from bad b order by b.n;
+insert into matrix (field, door, kase, got)
+select 'VAT rate', 'update workspaces.subscription_vat_rate_id', b.kase, pg_temp.door(1, format('update public.workspaces set subscription_vat_rate_id = %L where id = %L',
+  b.vat, pg_temp.u(101))) from bad b order by b.n;
+
 -- time zone: a zone that does not exist
 insert into matrix (field, door, kase, got)
 values ('time zone', 'update workspaces.timezone', 'unknown',
@@ -134,6 +151,19 @@ select is((select count(*)::int from public.services where workspace_id = pg_tem
 select is((select coalesce(category_id::text, '') || '|' || coalesce(till_category, '') || '|' || coalesce(vat_rate_id::text, '')
              from public.services where id = pg_temp.u(301)), '||', 'the item holds none of the refused values');
 select is((select timezone from public.workspaces where id = pg_temp.u(101)), 'Europe/Paris', 'and the business keeps its time zone');
+select is((select count(*)::int from public.packages where workspace_id = pg_temp.u(101)) + (select count(*)::int from public.accessories where workspace_id = pg_temp.u(101))
+          + (select count(*)::int from public.workspaces where id = pg_temp.u(101) and subscription_vat_rate_id is not null), 0,
+  'no package, accessory or subscription rate was written by a refusal');
+
+-- what a row already holds stays when its rate is retired or its unit archived later
+insert into public.packages (id, workspace_id, name, days, price_cents, vat_rate_id) values (pg_temp.u(701), pg_temp.u(101), 'Month', 20, 30000, pg_temp.u(501));
+update public.services set default_sale_unit = 'crate' where id = pg_temp.u(301);
+update public.vat_rates set active = false where id = pg_temp.u(501);
+update public.workspace_units set archived = true where workspace_id = pg_temp.u(101) and code = 'crate';
+select is(pg_temp.door(1, format('update public.packages set price_cents = 32000 where id = %L', pg_temp.u(701))), 'written',
+  'a package keeps the rate it holds once the rate is retired');
+select is(pg_temp.door(1, format('update public.services set name = ''Big mugs'' where id = %L', pg_temp.u(301))), 'written',
+  'an item keeps the sale unit it holds once the unit is archived');
 
 select * from finish();
 rollback;

@@ -4,7 +4,7 @@
 -- business's, and each refuses with the code of the field, the code the other doors give (637 the direct writes). A command that
 -- takes the value without refusing, or refuses with another code, fails the matrix. Rolled back.
 begin;
-select plan(41);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004539' || lpad(n::text, 4, '0'))::uuid;
@@ -103,22 +103,22 @@ select 'unit', 'save_stock_item_v1 units', b.kase, pg_temp.door(1, format('selec
 insert into matrix (field, door, kase, got)
 select 'unit', 'item_units_save_v1', b.kase, pg_temp.door(1, format('select public.item_units_save_v1(%L, gen_random_uuid(), %L, %s, %L::jsonb)',
   pg_temp.u(101), pg_temp.u(302), pg_temp.rev(302), jsonb_build_object('sale', jsonb_build_object('unit', b.unit)))) from bad b order by b.n;
--- the inventory unit and an item's or a group's sale unit, by commands that refuse an unknown unit and another business's
+-- the inventory unit and an item's or a group's sale unit
 insert into matrix (field, door, kase, got)
 select 'unit', 'create_stock_item_v1', b.kase, pg_temp.door(1, format('select public.create_stock_item_v1(%L, gen_random_uuid(), %L::jsonb)',
-  pg_temp.u(101), jsonb_build_object('name', 'Crates ' || b.n, 'inventory_unit', b.unit))) from bad b where b.kase <> 'retired' order by b.n;
+  pg_temp.u(101), jsonb_build_object('name', 'Crates ' || b.n, 'inventory_unit', b.unit))) from bad b order by b.n;
 insert into matrix (field, door, kase, got)
 select 'unit', 'save_stock_item_v1 inventory unit', b.kase, pg_temp.door(1, format('select public.save_stock_item_v1(%L, %L, %s, gen_random_uuid(), %L::jsonb)',
   pg_temp.u(101), pg_temp.u(301), pg_temp.rev(301), jsonb_build_object('stockable', true, 'purchasable', true, 'sellable', true, 'inventory_unit', b.unit,
-    'tracking', 'none', 'shelf_life_days', null, 'units', '[]'::jsonb, 'codes', '[]'::jsonb))) from bad b where b.kase <> 'retired' order by b.n;
+    'tracking', 'none', 'shelf_life_days', null, 'units', '[]'::jsonb, 'codes', '[]'::jsonb))) from bad b order by b.n;
 insert into matrix (field, door, kase, got)
 select 'unit', 'item_override_save_v1 ' || p.param, b.kase, pg_temp.door(1, format('select public.item_override_save_v1(%L, gen_random_uuid(), %L, %s, %L, ''set'', %L::jsonb)',
   pg_temp.u(101), pg_temp.u(301), pg_temp.rev(301), p.param, to_jsonb(b.unit)))
-  from bad b, (values (1, 'inventory_unit'), (2, 'default_sale_unit')) p(o, param) where b.kase <> 'retired' order by p.o, b.n;
+  from bad b, (values (1, 'inventory_unit'), (2, 'default_sale_unit')) p(o, param) order by p.o, b.n;
 insert into matrix (field, door, kase, got)
 select 'unit', 'item_group_save_v1 ' || p.param, b.kase, pg_temp.door(1, format('select public.item_group_save_v1(%L, gen_random_uuid(), %L, (select revision from public.item_groups where id = %L), %L::jsonb)',
   pg_temp.u(101), pg_temp.u(601), pg_temp.u(601), jsonb_build_object('parameters', jsonb_build_object(p.param, b.unit))))
-  from bad b, (values (1, 'inventory_unit'), (2, 'default_sale_unit')) p(o, param) where b.kase <> 'retired' order by p.o, b.n;
+  from bad b, (values (1, 'inventory_unit'), (2, 'default_sale_unit')) p(o, param) order by p.o, b.n;
 
 -- VAT rate: a new service, an item's own, a group's
 insert into matrix (field, door, kase, got)
