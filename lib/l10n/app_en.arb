@@ -305,6 +305,82 @@
   "@accountingExportDevelopment": {
     "description": "#936 accounting exports: accountingExportDevelopment"
   },
+  "accountingExportProfileAccountBaseInvalid": "The first debtor and creditor accounts are numbers.",
+  "@accountingExportProfileAccountBaseInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountBaseInvalid"
+  },
+  "accountingExportProfileAccountLengthInvalid": "The account length is 4 to 8.",
+  "@accountingExportProfileAccountLengthInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAccountLengthInvalid"
+  },
+  "accountingExportProfileAdd": "New profile",
+  "@accountingExportProfileAdd": {
+    "description": "#4532 accounting export profiles: accountingExportProfileAdd"
+  },
+  "accountingExportProfileClientInvalid": "The client number is 1 to 5 digits.",
+  "@accountingExportProfileClientInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileClientInvalid"
+  },
+  "accountingExportProfileConsultantInvalid": "The consultant number is 1 to 7 digits.",
+  "@accountingExportProfileConsultantInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileConsultantInvalid"
+  },
+  "accountingExportProfileCostCentreInvalid": "The cost centre is at most 40 characters.",
+  "@accountingExportProfileCostCentreInvalid": {
+    "description": "#4532 accounting export profiles: accountingExportProfileCostCentreInvalid"
+  },
+  "accountingExportProfileEditTitle": "Edit the export profile",
+  "@accountingExportProfileEditTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileEditTitle"
+  },
+  "accountingExportProfileIssuer": "Issuer",
+  "@accountingExportProfileIssuer": {
+    "description": "#4532 accounting export profiles: accountingExportProfileIssuer"
+  },
+  "accountingExportProfileNewTitle": "New export profile",
+  "@accountingExportProfileNewTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfileNewTitle"
+  },
+  "accountingExportProfileRetiredSection": "Retired profiles",
+  "@accountingExportProfileRetiredSection": {
+    "description": "#4532 accounting export profiles: accountingExportProfileRetiredSection"
+  },
+  "accountingExportProfileSaveFailed": "The profile was not saved. Try again.",
+  "@accountingExportProfileSaveFailed": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSaveFailed"
+  },
+  "accountingExportProfileSummary": "Consultant {consultant}, client {client}",
+  "@accountingExportProfileSummary": {
+    "description": "#4532 accounting export profiles: accountingExportProfileSummary",
+    "placeholders": {
+      "consultant": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "accountingExportProfileTaken": "This issuer already has a DATEV profile.",
+  "@accountingExportProfileTaken": {
+    "description": "#4532 accounting export profiles: accountingExportProfileTaken"
+  },
+  "accountingExportProfileWholeBusiness": "The whole business",
+  "@accountingExportProfileWholeBusiness": {
+    "description": "#4532 accounting export profiles: accountingExportProfileWholeBusiness"
+  },
+  "accountingExportProfilesEmpty": "No profile yet. An export asks for the numbers and can keep them here.",
+  "@accountingExportProfilesEmpty": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesEmpty"
+  },
+  "accountingExportProfilesSubtitle": "The numbers an accountant's file needs, kept for each issuer",
+  "@accountingExportProfilesSubtitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesSubtitle"
+  },
+  "accountingExportProfilesTitle": "Accounting export profiles",
+  "@accountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: accountingExportProfilesTitle"
+  },
   "accountingExportsAgain": "Export this period again",
   "@accountingExportsAgain": {
     "description": "#3616 export history row action: a NEW export of the same period, with its own log entry; the original file is not kept"
@@ -11147,6 +11223,14 @@
   "@datevDebtorBase": {
     "description": "DATEV export dialog (#2375): the Debitor account of member counter 0"
   },
+  "datevKeepProfile": "Keep these numbers",
+  "@datevKeepProfile": {
+    "description": "#4532 accounting export profiles: datevKeepProfile"
+  },
+  "datevKeepProfileHint": "Saved for the profile, so the next export needs no number typed again.",
+  "@datevKeepProfileHint": {
+    "description": "#4532 accounting export profiles: datevKeepProfileHint"
+  },
   "datevProblemAccountLength": "account {account} does not have {length} digits",
   "@datevProblemAccountLength": {
     "description": "DATEV export (#2375): an account does not have the declared length",
@@ -11291,6 +11375,14 @@
         "type": "String"
       }
     }
+  },
+  "datevProfileNone": "Type the numbers",
+  "@datevProfileNone": {
+    "description": "#4532 accounting export profiles: datevProfileNone"
+  },
+  "datevProfileNotKept": "The numbers were used for this export but not kept.",
+  "@datevProfileNotKept": {
+    "description": "#4532 accounting export profiles: datevProfileNotKept"
   },
   "datevVoucherLinks": "Include the invoice PDFs and link them from each row (Beleglink)",
   "@datevVoucherLinks": {
@@ -16345,6 +16437,14 @@
   "@featureAccountingConnectorsTitle": {
     "description": "#2370 Features screen: the accounting systems the books are handed to, a platform flag."
   },
+  "featureAccountingExportProfilesDesc": "The business keeps, for each issuer and export format, the settings an accountant's file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it.",
+  "@featureAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesDesc"
+  },
+  "featureAccountingExportProfilesTitle": "Accounting export profiles",
+  "@featureAccountingExportProfilesTitle": {
+    "description": "#4532 accounting export profiles: featureAccountingExportProfilesTitle"
+  },
   "featureAccountingPeriodsDesc": "Close a period of the books so that no invoice dated inside it can be voided and no payment matched inside it, and keep a log of every accounting export. Off: nothing is locked and exports are not logged.",
   "@featureAccountingPeriodsDesc": {
     "description": "#2365 accounting periods"
@@ -17728,6 +17828,14 @@
   "featureStandaloneInvoicingTitle": "Standalone invoices",
   "@featureStandaloneInvoicingTitle": {
     "description": "#4165 feature switch: featureStandaloneInvoicingTitle"
+  },
+  "featureStockCountReasonsDesc": "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.",
+  "@featureStockCountReasonsDesc": {
+    "description": "#4537 the stock count reasons feature: what it does"
+  },
+  "featureStockCountReasonsTitle": "Stock count reasons",
+  "@featureStockCountReasonsTitle": {
+    "description": "#4537 the stock count reasons feature: its title"
   },
   "featureStockCountsDesc": "Count an item at a place. The count waits for someone who may approve adjustments, and it is applied only if the stock has not moved since it was counted. Off: no count is recorded; the ledger is unaffected.",
   "@featureStockCountsDesc": {
@@ -28607,6 +28715,10 @@
   "managedProfileTitle": "Managed profile",
   "@managedProfileTitle": {
     "description": "#887 managed profiles: managedProfileTitle"
+  },
+  "masterDataAccountingExportProfilesDesc": "The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.",
+  "@masterDataAccountingExportProfilesDesc": {
+    "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
   "masterDataCount": "{count, plural, =0{No records} one{{count} record} other{{count} records}}",
   "@masterDataCount": {
@@ -39839,6 +39951,14 @@
   "@refusalAccountingClosed": {
     "description": "#2370 Refusal (DKA02): the accounting connection was revoked, or it already delivered and its token cannot change."
   },
+  "refusalAccountingExportProfile": "This export profile cannot be used: pick one the business keeps, or ask the owner to bring it back.",
+  "@refusalAccountingExportProfile": {
+    "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
+  },
+  "refusalAccountingMapAccount": "This account map cannot be saved: no account of the chart is behind its role. Map a role the chart carries.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  },
   "refusalAccountingValue": "The server refused this value: check the token, the key or the issuer and try again. Nothing was saved.",
   "@refusalAccountingValue": {
     "description": "#2370 Refusal (DKA03): the server refused a value of an accounting connection (token, key, issuer, file)."
@@ -48819,6 +48939,10 @@
   "@stockCountsReason": {
     "description": "#4172 stock returns and counts screens"
   },
+  "stockCountsReasonCode": "Reason",
+  "@stockCountsReasonCode": {
+    "description": "#4537 the field of a stock count: the business's coded reason of its difference"
+  },
   "stockCountsReject": "Reject",
   "@stockCountsReject": {
     "description": "#4172 stock returns and counts screens"
@@ -55284,13 +55408,29 @@
   "@tillCashReasonCountingError": {
     "description": "#4514 the built-in reason of a count difference: a counting error"
   },
+  "tillCashReasonDamaged": "Damaged",
+  "@tillCashReasonDamaged": {
+    "description": "#4537 a built-in reason of a changed price: the goods are damaged"
+  },
   "tillCashReasonExpense": "Expense",
   "@tillCashReasonExpense": {
     "description": "#4514 the built-in reason: a small expense paid from the drawer"
   },
+  "tillCashReasonGoodwill": "Goodwill",
+  "@tillCashReasonGoodwill": {
+    "description": "#4537 a built-in reason of a changed price: a gesture to the customer"
+  },
   "tillCashReasonOther": "Other",
   "@tillCashReasonOther": {
     "description": "#4514 the built-in reason: other"
+  },
+  "tillCashReasonPriceOverride": "Changed price",
+  "@tillCashReasonPriceOverride": {
+    "description": "#4537 a use of a reason: a changed price at the till"
+  },
+  "tillCashReasonStockCountDifference": "Stock count difference",
+  "@tillCashReasonStockCountDifference": {
+    "description": "#4537 a use of a reason: a stock count that differs from the stock"
   },
   "tillCashShort": "The cash given is less than the total.",
   "@tillCashShort": {

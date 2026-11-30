@@ -1,0 +1,9 @@
+{
+  "featureStockCountReasonsTitle": "Motivi dei conteggi di magazzino",
+  "featureStockCountReasonsDesc": "Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell'attività accanto alle sue parole, dall'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima.",
+  "tillCashReasonGoodwill": "Gesto commerciale",
+  "tillCashReasonDamaged": "Danneggiato",
+  "tillCashReasonPriceOverride": "Prezzo modificato",
+  "tillCashReasonStockCountDifference": "Differenza del conteggio di magazzino",
+  "stockCountsReasonCode": "Motivo"
+}

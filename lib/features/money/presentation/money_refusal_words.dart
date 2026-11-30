@@ -16,6 +16,8 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dka01 => l10n.refusalChangedMeanwhile,
       DkCode.dka02 => l10n.refusalAccountingClosed,
       DkCode.dka03 => l10n.refusalAccountingValue,
+      // #4531 (1029): an account or item map whose role no account of the chart carries.
+      DkCode.dka04 => l10n.refusalAccountingMapAccount,
       DkCode.dkb01 => l10n.refusalBankLineDecided,
       DkCode.dkb02 => l10n.refusalBankLineRefused,
       DkCode.dkb03 => l10n.refusalBankFileRefused,
@@ -35,5 +37,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkx03 => l10n.refusalPaymentTermProfile,
       // #4529 (1018): a service category that is unknown, retired or not the business's own.
       DkCode.dkx04 => l10n.refusalServiceCategory,
+      // #4532 (1027): an accounting export profile that is unknown or not the business's own, or a value of it refused.
+      DkCode.dkx05 => l10n.refusalAccountingExportProfile,
       _ => null,
     };

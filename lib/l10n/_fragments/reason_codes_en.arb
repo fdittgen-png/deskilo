@@ -1,0 +1,30 @@
+{
+  "featureStockCountReasonsTitle": "Stock count reasons",
+  "@featureStockCountReasonsTitle": {
+    "description": "#4537 the stock count reasons feature: its title"
+  },
+  "featureStockCountReasonsDesc": "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before.",
+  "@featureStockCountReasonsDesc": {
+    "description": "#4537 the stock count reasons feature: what it does"
+  },
+  "tillCashReasonGoodwill": "Goodwill",
+  "@tillCashReasonGoodwill": {
+    "description": "#4537 a built-in reason of a changed price: a gesture to the customer"
+  },
+  "tillCashReasonDamaged": "Damaged",
+  "@tillCashReasonDamaged": {
+    "description": "#4537 a built-in reason of a changed price: the goods are damaged"
+  },
+  "tillCashReasonPriceOverride": "Changed price",
+  "@tillCashReasonPriceOverride": {
+    "description": "#4537 a use of a reason: a changed price at the till"
+  },
+  "tillCashReasonStockCountDifference": "Stock count difference",
+  "@tillCashReasonStockCountDifference": {
+    "description": "#4537 a use of a reason: a stock count that differs from the stock"
+  },
+  "stockCountsReasonCode": "Reason",
+  "@stockCountsReasonCode": {
+    "description": "#4537 the field of a stock count: the business's coded reason of its difference"
+  }
+}

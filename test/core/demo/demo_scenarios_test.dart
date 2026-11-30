@@ -70,6 +70,7 @@ import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
+import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -86,6 +87,7 @@ import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
+import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart' show InMemoryAccountingExportProfiles;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
 import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
@@ -1501,9 +1503,9 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final config = DemoStockConfigCommands(demoFirstSpaceId);
       final ledger = DemoStockLedger(demoFirstSpaceId, config);
       final reversals = DemoStockReversals(ledger);
-      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-1', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '10', requestId: 'req-1', variantId: null, lotId: null, reason: ''));
+      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-1', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '10', requestId: 'req-1', variantId: null, lotId: null, reason: '', reasonCode: null));
       await reversals.decideCount(demoFirstSpaceId, 'count-1', StockCountDecision.apply, 'req-2');
-      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-2', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-3', variantId: null, lotId: null, reason: ''));
+      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-2', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-3', variantId: null, lotId: null, reason: '', reasonCode: null));
       await ledger.post(
         DemoStockPost(item: ledger.itemOf('demo-item-beans')!, quantity: ExactQuantity.parse('1'), from: 'demo-place-main', to: 'demo-place-shelf', reason: 'transfer'),
       );
@@ -1609,6 +1611,24 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'label_taken';
       }
       return offered.contains(massages.id) && !offered.contains(rooms.id) && refused;
+    },
+  ),
+  // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
+  WorkspaceFeature.accountingExportProfiles: _action(
+    _owner,
+    'Ada keeps the DATEV numbers of the business: they are read again for the next export, and a second profile of the same issuer is refused',
+    (w) async {
+      final repo = InMemoryAccountingExportProfiles();
+      const numbers = DatevProfileSettings(consultantNumber: '1234567', clientNumber: '12345');
+      final made = await repo.save(demoFirstSpaceId, settings: numbers, requestId: 'req-1');
+      final again = (await repo.profiles(demoFirstSpaceId)).single;
+      var refused = false;
+      try {
+        await repo.save(demoFirstSpaceId, settings: numbers, requestId: 'req-2');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'profile_taken';
+      }
+      return again.id == made.id && again.settings.clientNumber == '12345' && refused;
     },
   ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.
@@ -2044,6 +2064,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = serverErrorCode(e) == DkCode.dkl13;
       }
       return mugs.tillCategory == 'gifts' && list.first.code == 'gifts' && list.first.name == 'Presents' && refused;
+    },
+  ),
+  // #4537 — a count of the beans that differs names its reason from the business's list; a reason of a changed price is not
+  // one of a count's.
+  WorkspaceFeature.stockCountReasons: _action(
+    _owner,
+    'the owner counts 9 kg of beans with the reason Counting error and the count keeps it; a count naming Goodwill, a '
+    'reason of a changed price, is refused',
+    (_) async {
+      final ledger = DemoStockLedger(demoFirstSpaceId, DemoStockConfigCommands(demoFirstSpaceId));
+      final reversals = DemoStockReversals(ledger);
+      await reversals.recordCount(demoFirstSpaceId, (countId: 'count-r1', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-r1', variantId: null, lotId: null, reason: 'shelf', reasonCode: 'counting_error'));
+      var refused = false;
+      try {
+        await reversals.recordCount(demoFirstSpaceId, (countId: 'count-r2', itemId: 'demo-item-beans', locationId: 'demo-place-main', observed: '9', requestId: 'req-r2', variantId: null, lotId: null, reason: '', reasonCode: 'goodwill'));
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl13;
+      }
+      final counts = await reversals.counts(demoFirstSpaceId);
+      return counts.any((c) => c.countId == 'count-r1') && !counts.any((c) => c.countId == 'count-r2') && refused;
     },
   ),
 };

@@ -106,6 +106,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.moneySupplierContacts,
   HelpAnchor.moneyPaymentTermProfiles,
   HelpAnchor.moneyServiceCategories,
+  HelpAnchor.moneyAccountingExportProfiles,
   HelpAnchor.masterData,
   HelpAnchor.masterDataMeasures,
   HelpAnchor.masterDataCatalogue,

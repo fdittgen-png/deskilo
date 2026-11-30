@@ -1,0 +1,9 @@
+{
+  "featureStockCountReasonsTitle": "Motivos de recuento de stock",
+  "featureStockCountReasonsDesc": "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes.",
+  "tillCashReasonGoodwill": "Gesto comercial",
+  "tillCashReasonDamaged": "Dañado",
+  "tillCashReasonPriceOverride": "Precio cambiado",
+  "tillCashReasonStockCountDifference": "Diferencia de recuento de stock",
+  "stockCountsReasonCode": "Motivo"
+}

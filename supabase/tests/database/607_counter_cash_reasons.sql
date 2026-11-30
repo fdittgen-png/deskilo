@@ -66,12 +66,12 @@ insert into public.counter_till_sessions (id, workspace_id, till_id, float_minor
 
 -- the reasons a business has
 select is((select array_agg(code order by sort_order) from public.counter_cash_reasons where workspace_id = pg_temp.u(101)),
-  array['change', 'expense', 'counting_error', 'other'], 'a new business has the built-in reasons');
+  array['change', 'expense', 'counting_error', 'other', 'goodwill', 'damaged'], 'a new business has the built-in reasons');
 select public.counter_cash_reasons_seed(pg_temp.u(102), 'change, Pourboires ,expense');
 select is((select name from public.counter_cash_reasons where workspace_id = pg_temp.u(102) and code = 'pourboires'), 'Pourboires',
   'an old setting''s own word became a reason named as it was typed');
-select is((select count(*)::int from public.counter_cash_reasons where workspace_id = pg_temp.u(102)), 5, 'beside the built-in ones, once each');
-select is(pg_temp.run_as(pg_temp.u(2), format('select count(*)::text from public.counter_cash_reasons where workspace_id = %L', pg_temp.u(101))), '4',
+select is((select count(*)::int from public.counter_cash_reasons where workspace_id = pg_temp.u(102)), 7, 'beside the built-in ones, once each');
+select is(pg_temp.run_as(pg_temp.u(2), format('select count(*)::text from public.counter_cash_reasons where workspace_id = %L', pg_temp.u(101))), '6',
   'a member reads the reasons');
 select is(pg_temp.run_as(pg_temp.u(1), format('insert into public.counter_cash_reasons (workspace_id, code, name, processes) values (%L, ''x'', ''X'', ''{paid_in}'') returning 1', pg_temp.u(101))),
   'ERR 42501', 'and no one writes the table');

@@ -10,8 +10,10 @@ import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/stock/presentation/stock_counts_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -32,18 +34,31 @@ final _en = AppLocalizationsEn();
 class _World {
   _World() {
     ledger = DemoStockLedger('ws-1', config);
-    reversals = DemoStockReversals(ledger);
+    reversals = _Kept(ledger);
   }
 
   final config = DemoStockConfigCommands('ws-1');
   late final DemoStockLedger ledger;
-  late final DemoStockReversals reversals;
+  late final _Kept reversals;
+}
+
+/// #4537 -- the Demo's counts, keeping the last draft sent: what the sheet asked the server to record.
+class _Kept extends DemoStockReversals {
+  _Kept(super._ledger);
+
+  StockCountDraft? last;
+
+  @override
+  Future<void> recordCount(String workspaceId, StockCountDraft draft) {
+    last = draft;
+    return super.recordCount(workspaceId, draft);
+  }
 }
 
 const _count = {WorkspacePermission.viewStock, WorkspacePermission.manageStock};
 const _approve = {...{WorkspacePermission.viewStock, WorkspacePermission.manageStock}, WorkspacePermission.approveStockAdjustments};
 
-Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermission> held = _approve, AppFormat? format}) async {
+Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermission> held = _approve, AppFormat? format, bool reasons = false}) async {
   await pumpApp(
     tester,
     const StockCountsScreen(),
@@ -60,7 +75,9 @@ Future<void> _open(WidgetTester tester, _World w, Size size, {Set<WorkspacePermi
       myMemberProvider.overrideWith(
         (ref) async => const Member(id: 'demo-member-owner', workspaceId: 'ws-1', userId: 'u', isAdmin: false, isOwner: true, status: MemberStatus.active),
       ),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockCounts}),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockCounts, if (reasons) WorkspaceFeature.stockCountReasons}),
+      // #4537 -- the business's reasons, the built-in ones
+      tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()),
     ],
   );
   await _settle(tester);
@@ -100,11 +117,41 @@ StockCountDraft _draft(String observed, String request) => (
   variantId: null,
   lotId: null,
   reason: '',
+  reasonCode: null,
 );
 
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
+      // #4537 -- a count's difference names a reason of the business beside its words, where count reasons are on
+      testWidgets('a count names a reason of its use from the list, beside its words', (tester) async {
+        final w = _World();
+        await _open(tester, w, size, reasons: true);
+        await tester.tap(find.byKey(const ValueKey('stock-count-open')));
+        await _settle(tester);
+        await _choose(tester, 'stock-move-item', 'Coffee beans');
+        await _choose(tester, 'stock-move-place', 'MAIN · Main store');
+        await tester.enterText(find.byKey(const ValueKey('stock-count-observed')), '9');
+        await tester.tap(find.byKey(const ValueKey('stock-count-reason-code')));
+        await _settle(tester);
+        expect(find.text(_en.tillCashReasonGoodwill), findsNothing, reason: 'a reason of a changed price is not a count\'s');
+        await tester.tap(find.text(_en.tillCashReasonCountingError).last);
+        await _settle(tester);
+        await tester.enterText(find.byKey(const ValueKey('stock-count-reason')), 'top shelf');
+        await tester.tap(find.byKey(const ValueKey('stock-count-submit')));
+        await _settle(tester);
+        expect((w.reversals.last?.reasonCode, w.reversals.last?.reason), ('counting_error', 'top shelf'));
+      });
+
+      testWidgets('where count reasons are off the sheet asks its words only', (tester) async {
+        final w = _World();
+        await _open(tester, w, size);
+        await tester.tap(find.byKey(const ValueKey('stock-count-open')));
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('stock-count-reason-code')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-count-reason')), findsOneWidget);
+      });
+
       // #4424 -- the quantities read in the member's format: 12,5 kg in French
       testWidgets('a French format shows what the book held as 12,5 kg', (tester) async {
         final w = _World();

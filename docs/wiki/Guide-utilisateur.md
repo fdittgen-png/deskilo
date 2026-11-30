@@ -3059,6 +3059,25 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Profils d’export comptable
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les numéros dont le fichier d’un comptable a besoin sont conservés une fois pour chaque émetteur au lieu d’être saisis à chaque export. Pour DATEV : les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil, et le journal des exports nomme le profil utilisé.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils d’export comptable**.
+2. Touchez **Nouveau profil**, choisissez l’**Émetteur** (un site, ou l’ensemble de l’entreprise), remplissez les numéros et enregistrez. Touchez un profil pour changer ses numéros.
+3. Touchez **Retirer** sur un profil qui ne sert plus : aucun export n’en part. **Profils retirés** les liste, avec **Rétablir**.
+4. À l’export DATEV, choisissez le **Profil** : les numéros sont remplis. Activez **Conserver ces numéros** pour garder ce que vous avez saisi pour l’export suivant.
+
+**Bon à savoir**
+
+- Chaque émetteur a un profil DATEV actif.
+- Un export parti d’un profil le montre dans le journal des exports, quoi qu’il arrive ensuite au profil.
+- Le numéro de conseiller compte de 1 à 7 chiffres et le numéro de client de 1 à 5 ; la longueur des comptes va de 4 à 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profils de paiement
@@ -3431,7 +3450,7 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 **Compter et fermer** demande les **Espèces comptées dans le tiroir** et ce qui est **Déposé à la banque**. Quand l'entreprise compte à l'aveugle, les espèces attendues ne s'affichent pas avant le comptage ; une personne qui peut voir les finances les voit, ainsi que l'écart pendant la saisie. Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces.
 
-**Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié.
+**Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
 
 **Clôture de la journée.** Une personne qui peut voir les finances ouvre **Clôture de la journée** depuis le tiroir-caisse et appuie sur **Clôturer la journée** quand chaque caisse est fermée (une caisse encore ouverte est nommée et refuse la clôture). Les sessions fermées du jour forment un rapport numéroté : chaque session avec l'attendu, le compté, l'écart et son motif, les encaissements par moyen de paiement et par taux de taxe, les espèces entrées et sorties, les remboursements et la plage des numéros de tickets. **Journées clôturées** liste les rapports déjà faits ; une journée clôturée ne change jamais. C'est le registre propre de l'entreprise ; le contenu légal qu'un pays demande à une clôture de journée vient avec son propre module.
 
@@ -3463,7 +3482,7 @@ La disposition a une grille pour chaque largeur où la caisse est utilisée : **
 
 **Copier sur une autre caisse** enregistre la disposition comme brouillon d'une autre caisse, à publier là-bas. **Revenir aux touches générées** supprime, après confirmation, la disposition et le brouillon de cette caisse : la caisse utilise de nouveau les touches qu'elle crée à partir de vos articles. Dans la démo, le **Bakery counter** montre le modèle Boulangerie avec son pavé et sa calculatrice.
 
-**Changer un prix** modifie le prix de la dernière ligne : saisissez le nouveau prix (ou d'abord sur le pavé) et un **Motif**, que le ticket conserve à côté du prix de l'article. Il faut le droit **Modifier un prix à la caisse** (propriétaires et administrateurs par défaut) ; sans lui, la caisse le dit et la ligne reste au prix de l'article. **Remise sur une ligne** retire un pourcentage du prix de l'article de la dernière ligne, au plus **Remise maximale à la caisse** (0 par défaut, soit aucune remise à la caisse) ; une remise plus forte est refusée en nommant la limite. Une ligne prend une remise ou un prix modifié, pas les deux. Une vente que la caisse envoie après avoir vendu hors ligne garde son prix, dans la tolérance de prix hors ligne.
+**Changer un prix** modifie le prix de la dernière ligne : saisissez le nouveau prix (ou d'abord sur le pavé) et un **Motif**, que le ticket conserve à côté du prix de l'article. Il faut le droit **Modifier un prix à la caisse** (propriétaires et administrateurs par défaut) ; sans lui, la caisse le dit et la ligne reste au prix de l'article. **Remise sur une ligne** retire un pourcentage du prix de l'article de la dernière ligne, au plus **Remise maximale à la caisse** (0 par défaut, soit aucune remise à la caisse) ; une remise plus forte est refusée en nommant la limite. Une ligne prend une remise ou un prix modifié, pas les deux. Une vente que la caisse envoie après avoir vendu hors ligne garde son prix, dans la tolérance de prix hors ligne. Les motifs de votre entreprise utilisés pour un prix modifié sont proposés au-dessus du motif : touchez-en un et son nom devient les mots, que vous pouvez encore changer ; le ticket garde les deux.
 
 **Réimprimer le dernier ticket** affiche de nouveau le ticket de la dernière vente, marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. Un duplicata ne prend jamais un nouveau numéro de ticket, et chaque duplicata imprimé est compté.
 

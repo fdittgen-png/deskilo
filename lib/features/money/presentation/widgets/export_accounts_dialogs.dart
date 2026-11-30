@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/accounting_export_profile.dart';
 
 /// The account dialogs for the three mapped exports (#669).
 ///
@@ -127,6 +130,8 @@ class DatevExportSettings {
     required this.creditorBase,
     required this.costCentre,
     required this.voucherLinks,
+    this.profileId,
+    this.keep = false,
   });
 
   final DatevAccounts accounts;
@@ -148,12 +153,38 @@ class DatevExportSettings {
 
   /// Whether the invoice PDFs travel with the file, linked from each row.
   final bool voucherLinks;
+
+  /// #4532 -- the profile the numbers were taken from; null = typed.
+  final String? profileId;
+
+  /// #4532 -- whether the numbers are kept for the profile (a new one, or the changed numbers of [profileId]).
+  final bool keep;
 }
+
+/// #4532 -- a profile offered to the DATEV dialog: its issuer's name and the numbers it keeps.
+typedef DatevProfileChoice = ({String id, String label, DatevProfileSettings settings});
+
+/// #4532 -- the choice of the profile the numbers are taken from.
+Widget _profileField(AppLocalizations l10n, ValueNotifier<String> chosen, List<DatevProfileChoice> profiles, void Function(String id) take) =>
+    ValueListenableBuilder<String>(
+      valueListenable: chosen,
+      builder: (context, id, _) => AppDropdownField<String>(
+        key: const ValueKey('datev-profile'),
+        label: l10n.uxProfileSection,
+        value: id,
+        items: [('', l10n.datevProfileNone), for (final p in profiles) (p.id, p.label)],
+        onChanged: (v) {
+          if (v != null) take(v);
+        },
+      ),
+    );
 
 Future<DatevExportSettings?> showDatevAccountsDialog(
   BuildContext context, {
   required String costCentre,
   required DatevAccounts initial,
+  List<DatevProfileChoice> profiles = const [],
+  bool mayKeep = false,
 }) {
   final l10n = context.l10n;
   final consultant = TextEditingController();
@@ -175,6 +206,24 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
   );
   final kost = TextEditingController(text: costCentre);
   final links = ValueNotifier(true);
+  // #4532 -- the numbers are taken from a profile: the one picked, else the only one
+  final chosen = ValueNotifier<String>(profiles.length == 1 ? profiles.first.id : '');
+  final keep = ValueNotifier(false);
+  void take(String id) {
+    chosen.value = id;
+    for (final p in profiles) {
+      if (p.id != id) continue;
+      consultant.text = p.settings.consultantNumber;
+      client.text = p.settings.clientNumber;
+      accountLength.text = '${p.settings.accountLength}';
+      debtorBase.text = '${p.settings.debtorBase}';
+      creditorBase.text = '${p.settings.creditorBase}';
+      kost.text = p.settings.costCentre.isEmpty ? costCentre : p.settings.costCentre;
+      links.value = p.settings.voucherLinks;
+    }
+  }
+
+  if (profiles.length == 1) take(profiles.first.id);
 
   Widget field(
     String key,
@@ -199,6 +248,7 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
+          if (profiles.isNotEmpty) _profileField(l10n, chosen, profiles, take),
           field('datev-consultant', consultant,
               l10n.datevConsultantNumber),
           field('datev-client', client,
@@ -225,6 +275,18 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
               onChanged: (value) => links.value = value,
             ),
           ),
+          if (mayKeep)
+            ValueListenableBuilder<bool>(
+              valueListenable: keep,
+              builder: (context, on, _) => SwitchListTile(
+                key: const ValueKey('datev-keep-profile'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.datevKeepProfile),
+                subtitle: Text(l10n.datevKeepProfileHint),
+                value: on,
+                onChanged: (value) => keep.value = value,
+              ),
+            ),
         ]),
       ),
       actions: [
@@ -252,6 +314,8 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
             creditorBase: int.tryParse(creditorBase.text.trim()) ?? 0,
             costCentre: kost.text.trim(),
             voucherLinks: links.value,
+            profileId: chosen.value.isEmpty ? null : chosen.value,
+            keep: mayKeep && keep.value,
           )),
           child: Text(l10n.commonSave),
         ),
