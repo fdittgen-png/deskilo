@@ -1332,7 +1332,7 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 - Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
 - Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
 - Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
-- Pagare queste fatture online da qui non è ancora previsto.
+- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
 
 **Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 

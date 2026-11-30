@@ -37,6 +37,6 @@
   "billingAccessGroupTitle": "{business} · account {ref}",
   "billingAccessGroupOpen": "Ancora aperto: {amounts}",
   "billingAccessGroupSettled": "Nulla di aperto",
-  "billingAccessPaymentSoon": "Pagare queste fatture online da qui arriverà con un aggiornamento successivo. Se ha già pagato, lo dichiari: l'attività lo conferma.",
+  "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",
   "billingAccessDeclare": "Dichiari come pagato"
 }
