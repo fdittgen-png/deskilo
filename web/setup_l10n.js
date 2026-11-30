@@ -1703,6 +1703,14 @@ window.SETUP_L10N={
    "tillCategories": [
     "Till categories",
     "The till's chips group its keys by these categories, in this order. A group or an item picks one; an archived category stays where it is and is not offered again. Off, the till still groups its keys by the categories its items carry."
+   ],
+   "stockCountReasons": [
+    "Stock count reasons",
+    "A stock count that differs from the stock names one of the business's reasons beside its words, from the list kept with the cash reasons. Off, a count takes its words as before."
+   ],
+   "accountingExportProfiles": [
+    "Accounting export profiles",
+    "The business keeps, for each issuer and export format, the settings an accountant's file needs: for DATEV the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile and the export log names it."
    ]
   },
   "process": {
@@ -3825,6 +3833,14 @@ window.SETUP_L10N={
    "tillCategories": [
     "Catégories de caisse",
     "Les puces de la caisse regroupent ses touches selon ces catégories, dans cet ordre. Un groupe ou un article en choisit une ; une catégorie archivée reste là où elle est et n'est plus proposée. Désactivée, la caisse regroupe toujours ses touches selon les catégories de ses articles."
+   ],
+   "stockCountReasons": [
+    "Motifs de comptage de stock",
+    "Un comptage de stock qui diffère du stock nomme un des motifs de l'entreprise à côté de ses mots, pris dans la liste tenue avec les motifs d'espèces. Désactivé, un comptage prend ses mots comme avant."
+   ],
+   "accountingExportProfiles": [
+    "Profils d’export comptable",
+    "L’entreprise conserve, pour chaque émetteur et chaque format d’export, les réglages dont le fichier d’un comptable a besoin : pour DATEV, les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil et le journal des exports le nomme."
    ]
   },
   "process": {
@@ -5947,6 +5963,14 @@ window.SETUP_L10N={
    "tillCategories": [
     "Kassenkategorien",
     "Die Chips der Kasse gruppieren ihre Tasten nach diesen Kategorien, in dieser Reihenfolge. Eine Gruppe oder ein Artikel wählt eine aus; eine archivierte Kategorie bleibt, wo sie ist, und wird nicht mehr angeboten. Ausgeschaltet gruppiert die Kasse ihre Tasten weiterhin nach den Kategorien ihrer Artikel."
+   ],
+   "stockCountReasons": [
+    "Gründe für Bestandszählungen",
+    "Eine Bestandszählung, die vom Bestand abweicht, nennt neben ihren Worten einen der Gründe des Betriebs, aus der Liste, die bei den Bargeldgründen geführt wird. Ausgeschaltet nimmt eine Zählung ihre Worte wie bisher."
+   ],
+   "accountingExportProfiles": [
+    "Exportprofile der Buchhaltung",
+    "Das Unternehmen hält für jeden Aussteller und jedes Exportformat fest, was die Datei eines Steuerberaters braucht: für DATEV die Berater- und Mandantennummer, die Kontenlänge und das erste Debitoren- und Kreditorenkonto. Ein Export geht von seinem Profil aus, und das Exportprotokoll nennt es."
    ]
   },
   "process": {
@@ -8069,6 +8093,14 @@ window.SETUP_L10N={
    "tillCategories": [
     "Categorías de caja",
     "Los chips de la caja agrupan sus teclas por estas categorías, en este orden. Un grupo o un artículo elige una; una categoría archivada se queda donde está y ya no se ofrece. Desactivada, la caja sigue agrupando sus teclas por las categorías de sus artículos."
+   ],
+   "stockCountReasons": [
+    "Motivos de recuento de stock",
+    "Un recuento de stock que difiere del stock nombra uno de los motivos del negocio junto a sus palabras, de la lista que se lleva con los motivos de efectivo. Desactivado, un recuento toma sus palabras como antes."
+   ],
+   "accountingExportProfiles": [
+    "Perfiles de exportación contable",
+    "El negocio guarda, para cada emisor y cada formato de exportación, los ajustes que necesita el archivo de un asesor: para DATEV, los números de asesor y de cliente, la longitud de las cuentas y las primeras cuentas de deudores y acreedores. Una exportación parte de su perfil y el registro de exportaciones lo nombra."
    ]
   },
   "process": {
@@ -10191,6 +10223,14 @@ window.SETUP_L10N={
    "tillCategories": [
     "Categorie di cassa",
     "I chip della cassa raggruppano i tasti secondo queste categorie, in quest'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli."
+   ],
+   "stockCountReasons": [
+    "Motivi dei conteggi di magazzino",
+    "Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell'attività accanto alle sue parole, dall'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima."
+   ],
+   "accountingExportProfiles": [
+    "Profili di esportazione contabile",
+    "L’attività conserva, per ogni emittente e ogni formato di esportazione, le impostazioni che servono al file di un commercialista: per DATEV i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo e il registro delle esportazioni lo nomina."
    ]
   },
   "process": {

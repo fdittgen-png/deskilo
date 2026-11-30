@@ -2926,6 +2926,25 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 
+### Profili di esportazione contabile
+
+**Destinatari:** Amministratore · Proprietario
+
+I numeri che servono al file di un commercialista sono conservati una volta per ogni emittente invece di essere digitati a ogni esportazione. Per DATEV sono i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo, e il registro delle esportazioni nomina il profilo usato.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di esportazione contabile**.
+2. Toccare **Nuovo profilo**, scegliere l’**Emittente** (una sede, o l’intera attività), compilare i numeri e salvare. Toccare un profilo per cambiare i suoi numeri.
+3. Toccare **Ritirare** su un profilo non più usato: nessuna esportazione parte da esso. **Profili ritirati** li elenca, con **Ripristinare**.
+4. Nell’esportazione DATEV, scegliere il **Profilo** e i numeri sono compilati. Attivare **Conservare questi numeri** per tenere quanto digitato per la prossima esportazione.
+
+**Da sapere**
+
+- Ogni emittente ha un profilo DATEV attivo.
+- Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
+- Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
+
 ### Profili di pagamento
 
 **Destinatari:** Amministratore · Proprietario
@@ -3277,7 +3296,7 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 
 **Contare e chiudere** chiede i **Contanti contati nel cassetto** e quanto viene **Portato in banca**. Quando l'attività conta alla cieca, i contanti attesi non vengono mostrati prima del conteggio; chi può vedere le finanze li vede, insieme alla differenza mentre digita. Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti.
 
-**Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato.
+**Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
 
@@ -3307,7 +3326,7 @@ Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** 
 
 **Copiare su un'altra cassa** salva il layout come bozza di un'altra cassa, da pubblicare lì. **Tornare ai tasti generati** rimuove, dopo conferma, il layout e la bozza di questa cassa: la cassa usa di nuovo i tasti che crea dai Suoi articoli. Nella demo, il **Bakery counter** mostra il modello Panetteria con tastierino e calcolatrice.
 
-**Cambiare un prezzo** modifica il prezzo dell'ultima riga: digiti il nuovo prezzo (o prima sul tastierino) e un **Motivo**, che lo scontrino conserva accanto al prezzo dell'articolo. Serve il diritto **Modificare un prezzo alla cassa** (titolari e amministratori per impostazione predefinita); senza, la cassa lo dice e la riga resta al prezzo dell'articolo. **Sconto su una riga** toglie una percentuale dal prezzo dell'articolo dell'ultima riga, al massimo **Sconto massimo alla cassa** (0 per impostazione predefinita, cioè nessuno sconto alla cassa); uno sconto maggiore è rifiutato indicando il limite. Una riga prende uno sconto o un prezzo modificato, non entrambi. Una vendita che la cassa invia dopo aver venduto offline mantiene il suo prezzo, entro la tolleranza di prezzo offline.
+**Cambiare un prezzo** modifica il prezzo dell'ultima riga: digiti il nuovo prezzo (o prima sul tastierino) e un **Motivo**, che lo scontrino conserva accanto al prezzo dell'articolo. Serve il diritto **Modificare un prezzo alla cassa** (titolari e amministratori per impostazione predefinita); senza, la cassa lo dice e la riga resta al prezzo dell'articolo. **Sconto su una riga** toglie una percentuale dal prezzo dell'articolo dell'ultima riga, al massimo **Sconto massimo alla cassa** (0 per impostazione predefinita, cioè nessuno sconto alla cassa); uno sconto maggiore è rifiutato indicando il limite. Una riga prende uno sconto o un prezzo modificato, non entrambi. Una vendita che la cassa invia dopo aver venduto offline mantiene il suo prezzo, entro la tolleranza di prezzo offline. I motivi dell'attività per un prezzo modificato sono proposti sopra il motivo: toccandone uno, il suo nome diventa le parole, che si possono ancora cambiare; lo scontrino conserva entrambi.
 
 **Ristampare l'ultimo scontrino** mostra di nuovo lo scontrino dell'ultima vendita, contrassegnato **COPIA 1**, **COPIA 2** e così via. Una copia non prende mai un nuovo numero di scontrino, e ogni copia stampata viene contata.
 

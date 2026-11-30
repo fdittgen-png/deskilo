@@ -131,6 +131,12 @@ enum MasterDataKind {
     Icons.category_outlined,
     [WorkspaceFeature.serviceCategories],
   ),
+  accountingExportProfiles(
+    MasterDataGroup.organisation,
+    Routes.moneyAccountingExportProfiles,
+    Icons.rule_folder_outlined,
+    [WorkspaceFeature.accountingExportProfiles],
+  ),
   paymentTermProfiles(
     MasterDataGroup.organisation,
     Routes.moneyPaymentTermProfiles,
@@ -180,6 +186,7 @@ enum MasterDataKind {
     expenseCategories => l10n.expenseCategoriesTitle,
     paymentTermProfiles => l10n.paymentTermProfilesTitle,
     serviceCategories => l10n.serviceCategoriesTitle,
+    accountingExportProfiles => l10n.accountingExportProfilesTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -202,6 +209,7 @@ enum MasterDataKind {
     expenseCategories => l10n.masterDataExpenseCategoriesDesc,
     paymentTermProfiles => l10n.masterDataPaymentTermProfilesDesc,
     serviceCategories => l10n.masterDataServiceCategoriesDesc,
+    accountingExportProfiles => l10n.masterDataAccountingExportProfilesDesc,
     sites => l10n.masterDataSitesDesc,
   };
 

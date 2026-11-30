@@ -36,6 +36,9 @@ const String purchaseAnalyticsKey = 'purchaseAnalytics';
 /// them.
 const String accountingConnectorsKey = 'accountingConnectors';
 
+/// #4532 -- the export profiles that keep the DATEV numbers between runs.
+const String accountingExportProfilesKey = 'accountingExportProfiles';
+
 /// #2377 — the book periods and the export log: with the accounting
 /// systems, what makes the server log a file handed out.
 const String accountingPeriodsKey = 'accountingPeriods';

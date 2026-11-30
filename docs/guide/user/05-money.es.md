@@ -649,6 +649,25 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+<!-- anchor: user.money.accounting.export.profiles -->
+### Perfiles de exportación contable
+
+**Público:** Administrador/a · Propietario
+
+Los números que necesita el archivo de un asesor se guardan una vez por emisor en lugar de escribirse en cada exportación. Para DATEV son los números de asesor y de cliente, la longitud de las cuentas y las primeras cuentas de deudores y acreedores. Una exportación parte de su perfil, y el registro de exportaciones nombra el perfil usado.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de exportación contable**.
+2. Toque **Nuevo perfil**, elija el **Emisor** (una sede, o todo el negocio), rellene los números y guarde. Toque un perfil para cambiar sus números.
+3. Toque **Retirar** en un perfil que ya no se usa: ninguna exportación parte de él. **Perfiles retirados** los lista, con **Recuperar**.
+4. En la exportación DATEV, elija el **Perfil** y los números se rellenan. Active **Guardar estos números** para conservar lo escrito para la próxima exportación.
+
+**Conviene saber**
+
+- Cada emisor tiene un perfil DATEV activo.
+- Una exportación que partió de un perfil lo muestra en el registro de exportaciones, pase lo que pase después con el perfil.
+- El número de asesor tiene de 1 a 7 dígitos y el de cliente de 1 a 5; la longitud de las cuentas va de 4 a 8.
 
 <!-- anchor: user.money.payment.term.profiles -->
 ### Perfiles de pago
@@ -1020,7 +1039,7 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 
 **Contar y cerrar** pide el **Efectivo contado en el cajón** y lo que se **Lleva al banco**. Cuando el negocio cuenta a ciegas, el efectivo esperado no se muestra antes del recuento; quien puede ver las finanzas lo ve, y la diferencia mientras escribe. Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo.
 
-**Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita.
+**Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
 
@@ -1052,7 +1071,7 @@ En la caja, las teclas funcionan como las colocó. El **teclado numérico** escr
 
 **Copiar a otra caja** guarda el diseño como borrador de otra caja, para publicarlo allí. **Volver a las teclas generadas** elimina, tras confirmar, el diseño y el borrador de esta caja: la caja vuelve a usar las teclas que crea a partir de sus artículos. En la demo, el **Bakery counter** muestra la plantilla Panadería con su teclado y su calculadora.
 
-**Cambiar un precio** cambia el precio de la última línea: escriba el nuevo precio (o antes en el teclado) y un **Motivo**, que el tique conserva junto al precio del artículo. Requiere el derecho **Cambiar un precio en la caja** (propietarios y administradores por defecto); sin él, la caja lo dice y la línea se queda al precio del artículo. **Descuento en una línea** quita un porcentaje del precio del artículo de la última línea, como máximo **Descuento máximo en la caja** (0 por defecto, es decir, ningún descuento en la caja); un descuento mayor se rechaza nombrando el límite. Una línea toma un descuento o un precio cambiado, no ambos. Una venta que la caja envía tras vender sin conexión conserva su precio, dentro de la tolerancia de precio sin conexión.
+**Cambiar un precio** cambia el precio de la última línea: escriba el nuevo precio (o antes en el teclado) y un **Motivo**, que el tique conserva junto al precio del artículo. Requiere el derecho **Cambiar un precio en la caja** (propietarios y administradores por defecto); sin él, la caja lo dice y la línea se queda al precio del artículo. **Descuento en una línea** quita un porcentaje del precio del artículo de la última línea, como máximo **Descuento máximo en la caja** (0 por defecto, es decir, ningún descuento en la caja); un descuento mayor se rechaza nombrando el límite. Una línea toma un descuento o un precio cambiado, no ambos. Una venta que la caja envía tras vender sin conexión conserva su precio, dentro de la tolerancia de precio sin conexión. Los motivos de su negocio para un precio cambiado se ofrecen encima del motivo: toque uno y su nombre se vuelve las palabras, que aún puede cambiar; el ticket guarda ambos.
 
 **Reimprimir el último ticket** muestra de nuevo el tique de la última venta, marcado **COPIA 1**, **COPIA 2**, etc. Una copia nunca toma un nuevo número de tique, y cada copia impresa se cuenta.
 

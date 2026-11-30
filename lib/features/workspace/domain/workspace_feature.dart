@@ -101,13 +101,11 @@ enum WorkspaceFeature {
   /// letter, which drew three identical `M` circles in a workspace of three Mathieus.
   uniqueMonograms,
 
-  /// #798 — the two swipes on a message everyone already knows from
-  /// their phone: RIGHT quotes it into the reply, LEFT takes an unread
+  /// #798 — the two swipes on a message everyone already knows from their phone: RIGHT quotes it into the reply, LEFT takes an unread
   /// message back after confirming. OFF leaves the long-press delete.
   messageGestures,
 
-  /// #802 — the subscription invoice, raised BEFORE the month it pays
-  /// for. Off, the fee stays on the whole-month invoice as it always was.
+  /// #802 — the subscription invoice, raised BEFORE the month it pays for. Off, the fee stays on the whole-month invoice as it always was.
   subscriptionInvoices,
 
   /// #802 — the end-of-month invoice for what the month actually cost
@@ -451,7 +449,9 @@ enum WorkspaceFeature {
   counterStockOnKeys,
   paymentTermProfiles,
   serviceCategories,
-  tillCategories;
+  tillCategories,
+  stockCountReasons,
+  accountingExportProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
@@ -460,8 +460,7 @@ enum WorkspaceFeature {
 /// The declarative feature registry, in DISPLAY order: children follow their parent.
 const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest};
 
-/// #2566 — a flag nobody has chosen is what a NEW workspace stores for it:
-/// a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
+/// #2566 — a flag nobody has chosen is what a NEW workspace stores for it: a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>
     entry.tier == FeatureTier.core && entry.defaultOn;
 

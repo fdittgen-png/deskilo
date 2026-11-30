@@ -69,8 +69,8 @@ class BookPeriodCommands {
     required String formatId,
     required int year,
     required List<int> bytes,
-    required int rows,
-    required int documents,
+    required ({int rows, int documents}) counts,
+    String? profileId,
   }) => _record(
     workspaceId,
     bytes,
@@ -80,8 +80,9 @@ class BookPeriodCommands {
       to: DateTime(year, 12, 31),
       sha256: '',
       bytes: 0,
-      rows: rows,
-      documents: documents,
+      rows: counts.rows,
+      documents: counts.documents,
+      profileId: profileId,
     ),
   );
 
@@ -102,6 +103,7 @@ class BookPeriodCommands {
           bytes: bytes.length,
           rows: what.rows,
           documents: what.documents,
+          profileId: what.profileId,
         ),
       );
     } on Exception catch (e, st) {

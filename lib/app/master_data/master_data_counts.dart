@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderBase;
 
 import '../../core/devices/connected_boards_provider.dart';
+import '../../features/money/providers/accounting_export_profile_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/expense_category_providers.dart';
@@ -44,5 +45,6 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.expenseCategories => expenseCategoriesProvider(workspaceId),
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),
+  MasterDataKind.accountingExportProfiles => accountingExportProfilesProvider(workspaceId),
   MasterDataKind.sites => sitesProvider,
 };

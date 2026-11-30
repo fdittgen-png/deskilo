@@ -158,6 +158,7 @@ class DemoStockCycleCounts implements StockCycleCounts {
         variantId: line.variantId,
         lotId: line.lotId,
         reason: 'cycle count',
+        reasonCode: null,
       ));
       return _book.counted(lineId, ExactQuantity.parse(observed.trim()), baseline, sees: _sees(), at: _now());
     }));

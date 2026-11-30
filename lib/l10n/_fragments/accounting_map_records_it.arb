@@ -1,0 +1,6 @@
+{
+  "refusalAccountingMapAccount": "Questa corrispondenza non può essere salvata: nessun conto del piano si trova dietro il suo ruolo. Associare un ruolo che il piano contiene.",
+  "@refusalAccountingMapAccount": {
+    "description": "#4531 accounting maps: refusalAccountingMapAccount"
+  }
+}

@@ -143,6 +143,7 @@ class BookExportRecord {
     required this.bytes,
     required this.rows,
     required this.documents,
+    this.profileId,
   });
 
   final String formatId;
@@ -152,6 +153,9 @@ class BookExportRecord {
   final int bytes;
   final int rows;
   final int documents;
+
+  /// #4532 — the accounting export profile the export started from; null = none.
+  final String? profileId;
 }
 
 /// The periods and the export log of one space; every write is an RPC.

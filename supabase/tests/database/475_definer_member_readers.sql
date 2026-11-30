@@ -122,7 +122,7 @@ insert into listed (sig, reason) values
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
   ('revoke_handover(uuid)',
    'revokes a managed-profile handover of one subject id; a customer-only row has none'),
-  ('save_accounting_map_v1(uuid,text,text,text,text,text)',
+  ('save_accounting_map_v1(uuid,text,text,text,text,text,uuid,date)',
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('schedule_member_share_change(uuid,integer,date,uuid)',
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),

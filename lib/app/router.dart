@@ -22,6 +22,7 @@ import 'page_routes.dart';
 import 'resume_places.dart';
 import 'route_env.dart';
 import 'route_redirect.dart';
+import 'routes/accounting_export_profile_routes.dart';
 import 'routes/auth_routes.dart';
 import 'routes/billing_customer_routes.dart';
 import 'routes/customer_quote_routes.dart';
@@ -130,6 +131,7 @@ GoRouter router(Ref ref) {
       ...taskRecorderRoutes(env),
       ...moneyRoutes(env),
       ...billingCustomerRoutes(env),
+      ...accountingExportProfileRoutes(env),
       ...stockRoutes(env),
       ...customerQuoteRoutes(env),
       ...serviceFulfilmentRoutes(env),

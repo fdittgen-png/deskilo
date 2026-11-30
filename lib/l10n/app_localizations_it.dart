@@ -235,6 +235,70 @@ class AppLocalizationsIt extends AppLocalizations {
       'Spazio di sviluppo: il file è contrassegnato DEV e non è la contabilità reale.';
 
   @override
+  String get accountingExportProfileAccountBaseInvalid =>
+      'I primi conti di debitori e creditori sono numeri.';
+
+  @override
+  String get accountingExportProfileAccountLengthInvalid =>
+      'La lunghezza dei conti va da 4 a 8.';
+
+  @override
+  String get accountingExportProfileAdd => 'Nuovo profilo';
+
+  @override
+  String get accountingExportProfileClientInvalid =>
+      'Il numero di cliente ha da 1 a 5 cifre.';
+
+  @override
+  String get accountingExportProfileConsultantInvalid =>
+      'Il numero di consulente ha da 1 a 7 cifre.';
+
+  @override
+  String get accountingExportProfileCostCentreInvalid =>
+      'Il centro di costo ha al massimo 40 caratteri.';
+
+  @override
+  String get accountingExportProfileEditTitle =>
+      'Modificare il profilo di esportazione';
+
+  @override
+  String get accountingExportProfileIssuer => 'Emittente';
+
+  @override
+  String get accountingExportProfileNewTitle => 'Nuovo profilo di esportazione';
+
+  @override
+  String get accountingExportProfileRetiredSection => 'Profili ritirati';
+
+  @override
+  String get accountingExportProfileSaveFailed =>
+      'Il profilo non è stato salvato. Riprovare.';
+
+  @override
+  String accountingExportProfileSummary(String consultant, String client) {
+    return 'Consulente $consultant, cliente $client';
+  }
+
+  @override
+  String get accountingExportProfileTaken =>
+      'Questo emittente ha già un profilo DATEV.';
+
+  @override
+  String get accountingExportProfileWholeBusiness => 'L’intera attività';
+
+  @override
+  String get accountingExportProfilesEmpty =>
+      'Ancora nessun profilo. Un’esportazione chiede i numeri e può conservarli qui.';
+
+  @override
+  String get accountingExportProfilesSubtitle =>
+      'I numeri che servono al file di un commercialista, conservati per ogni emittente';
+
+  @override
+  String get accountingExportProfilesTitle =>
+      'Profili di esportazione contabile';
+
+  @override
   String get accountingExportsAgain => 'Esporta di nuovo questo periodo';
 
   @override
@@ -8471,6 +8535,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get datevDebtorBase => 'Conto Debitor del membro n. 0';
 
   @override
+  String get datevKeepProfile => 'Conservare questi numeri';
+
+  @override
+  String get datevKeepProfileHint =>
+      'Salvati nel profilo: la prossima esportazione non richiede più alcun numero.';
+
+  @override
   String datevProblemAccountLength(String account, String length) {
     return 'il conto $account non ha $length cifre';
   }
@@ -8538,6 +8609,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String datevProblemTaxKey(String percent, String account) {
     return 'nessun BU-Schlüssel è registrato per il $percent sul conto $account';
   }
+
+  @override
+  String get datevProfileNone => 'Digitare i numeri';
+
+  @override
+  String get datevProfileNotKept =>
+      'I numeri sono stati usati per questa esportazione ma non conservati.';
 
   @override
   String get datevVoucherLinks =>
@@ -12321,6 +12399,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureAccountingConnectorsTitle => 'Sistemi contabili';
 
   @override
+  String get featureAccountingExportProfilesDesc =>
+      'L’attività conserva, per ogni emittente e ogni formato di esportazione, le impostazioni che servono al file di un commercialista: per DATEV i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo e il registro delle esportazioni lo nomina.';
+
+  @override
+  String get featureAccountingExportProfilesTitle =>
+      'Profili di esportazione contabile';
+
+  @override
   String get featureAccountingPeriodsDesc =>
       'Chiudere un periodo dei libri: nessuna fattura datata al suo interno può essere annullata, nessun incasso abbinato al suo interno, e ogni esportazione contabile viene registrata. Disattivato: nulla viene bloccato e le esportazioni non vengono registrate.';
 
@@ -13498,6 +13584,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingTitle => 'Fatture singole';
+
+  @override
+  String get featureStockCountReasonsDesc =>
+      'Un conteggio di magazzino che differisce dalla giacenza indica uno dei motivi dell\'attività accanto alle sue parole, dall\'elenco tenuto con i motivi di contante. Disattivato, un conteggio prende le sue parole come prima.';
+
+  @override
+  String get featureStockCountReasonsTitle =>
+      'Motivi dei conteggi di magazzino';
 
   @override
   String get featureStockCountsDesc =>
@@ -21825,6 +21919,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get managedProfileTitle => 'Profilo gestito';
+
+  @override
+  String get masterDataAccountingExportProfilesDesc =>
+      'I numeri di consulente e di cliente DATEV e la struttura dei conti, conservati una volta per ogni emittente invece di essere digitati a ogni esportazione.';
 
   @override
   String masterDataCount(int count) {
@@ -30516,6 +30614,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo collegamento non lo consente più: è stato revocato o ha già inviato documenti. Lo revochi e si colleghi di nuovo. Non è stato salvato nulla.';
 
   @override
+  String get refusalAccountingExportProfile =>
+      'Questo profilo di esportazione non può essere usato: scegliere uno che l’attività conserva, oppure chiedere al titolare di ripristinarlo.';
+
+  @override
+  String get refusalAccountingMapAccount =>
+      'Questa corrispondenza non può essere salvata: nessun conto del piano si trova dietro il suo ruolo. Associare un ruolo che il piano contiene.';
+
+  @override
   String get refusalAccountingValue =>
       'Il server ha rifiutato questo valore: verifichi il token, la chiave o l\'emittente e riprovi. Non è stato salvato nulla.';
 
@@ -37860,6 +37966,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockCountsReason => 'Motivo (facoltativo)';
 
   @override
+  String get stockCountsReasonCode => 'Motivo';
+
+  @override
   String get stockCountsReject => 'Rifiuta';
 
   @override
@@ -42859,10 +42968,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillCashReasonCountingError => 'Errore di conteggio';
 
   @override
+  String get tillCashReasonDamaged => 'Danneggiato';
+
+  @override
   String get tillCashReasonExpense => 'Spesa';
 
   @override
+  String get tillCashReasonGoodwill => 'Gesto commerciale';
+
+  @override
   String get tillCashReasonOther => 'Altro';
+
+  @override
+  String get tillCashReasonPriceOverride => 'Prezzo modificato';
+
+  @override
+  String get tillCashReasonStockCountDifference =>
+      'Differenza del conteggio di magazzino';
 
   @override
   String get tillCashShort => 'I contanti dati sono inferiori al totale.';
