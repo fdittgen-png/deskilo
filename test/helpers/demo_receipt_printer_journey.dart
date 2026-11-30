@@ -60,7 +60,7 @@ Future<bool> receiptPrinterJourney() async {
   // in a browser: the next print is the next copy, on the roll of a 58 mm setting
   final n2 = await till.copy(ws, requestId: 'demo-copy-2', receiptId: sold.receiptId);
   final roll = tillRollOf(const TillPrinterSettings(paperMm: 58));
-  final page = resolveLayoutXml(template: InvoicePdfTemplate.empty, kindId: 'till_receipt', letterStandard: false, roll: roll) ?? '';
+  final page = resolveTillLayoutXml(InvoicePdfTemplate.empty, 'till_receipt', roll: roll) ?? '';
   final data = tillReportData(
     tillReceiptOf(
       l10n: l10n,
