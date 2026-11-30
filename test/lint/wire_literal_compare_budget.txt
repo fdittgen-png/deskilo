@@ -45,9 +45,9 @@
 2 lib/features/money/presentation/counter_readiness_panel.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
 3 lib/features/money/presentation/dunning_hold_actions.dart
+2 lib/features/money/presentation/einvoice_submission_announce.dart
 2 lib/features/money/presentation/engagements/engagement_text.dart
 5 lib/features/money/presentation/gobd_procedure_document.dart
-2 lib/features/money/presentation/invoice_einvoice_actions.dart
 3 lib/features/money/presentation/quotes/quote_decision_sheet.dart
 2 lib/features/money/presentation/report_actions.dart
 15 lib/features/money/presentation/report_defaults.dart

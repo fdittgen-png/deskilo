@@ -4,7 +4,9 @@
 // is about to be built, and that invoice could not be read. Thrown before the
 // document is made; `runGuarded` answers it with a sentence, so nothing leaves
 // without the reference and the person is told why.
-class ReferencedInvoiceUnknown implements Exception {
+import '../failure/app_failure.dart';
+
+class ReferencedInvoiceUnknown implements TypedRefusal {
   const ReferencedInvoiceUnknown(this.invoiceId);
 
   /// The invoice that could not be read.

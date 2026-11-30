@@ -23,6 +23,11 @@ const _gatherers = {
   // runs under printOrRetry after readDocumentPolicies (document_policies).
   'lib/features/money/presentation/invoice_documents.dart':
       'its print entries call readDocumentPolicies first',
+  // Defines facturXmlOf, the CII a Factur-X embeds (moved out of
+  // invoice_documents.dart, #4558): its callers read first, through
+  // InvoiceDocumentFlow and the print entries of invoice_documents.dart.
+  'lib/features/money/presentation/invoice_factur_x_xml.dart':
+      'its callers read the template (InvoiceDocumentFlow, the print entries)',
   // Defines renderLetterDoc and letterLayoutXml for the letter prints.
   'lib/features/money/presentation/report_layout_actions.dart':
       'each caller reads (this lint holds the callers)',
