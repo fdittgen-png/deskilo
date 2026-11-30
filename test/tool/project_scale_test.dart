@@ -33,6 +33,8 @@ const _notUsed = {
   924, // reserved with 0922-0923 (#4432), not needed
   932, // reserved for #4436, renumbered to 0939-0940
   933, // reserved for #4436, renumbered to 0939-0940
+  1032, // allocation category (#4551): kept if the branch needs no migration
+  1033, // privacy records (#4534) moved to batch 33 and took its number there
 };
 
 int _valueOf(List<Measure> all, String startsWith) => all
