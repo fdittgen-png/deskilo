@@ -84,41 +84,10 @@ Future<Uint8List> buildLayoutPdf({
         pageFormat: format,
         theme: theme,
         margin: pw.EdgeInsets.fromLTRB(margin, marginTop, margin, marginBottom),
-        buildBackground: !windowOn
-            ? null
-            : (context) => context.pageNumber != 1
-                ? pw.SizedBox()
-                : pw.FullPage(
-                    ignoreMargins: true,
-                    child: pw.Stack(children: [
-                      pw.Positioned(
-                        left: place.left,
-                        top: place.top,
-                        child: pw.SizedBox(
-                          width: place.width,
-                          height: place.height,
-                          child: addressWindowRecipient(
-                            name: recipientName,
-                            address: recipientAddress,
-                            fontSize: place.fontSize,
-                          ),
-                        ),
-                      ),
-                    ]),
-                  ),
+        buildBackground: windowOn ? _windowOf(place, recipientName, recipientAddress) : null,
         buildForeground: _watermarkOf(watermark, markSize),
       ),
-      header: (context) => context.pageNumber == 1
-          ? pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-              children: [
-                if (headerH == null) ctx.zone(document.header) else ctx.zone(document.header,
-                        height: headerH, clip: true, context: context),
-                if (reserve > 0) pw.SizedBox(height: reserve),
-              ],
-            )
-          : ctx.zone(document.continuation,
-              height: document.continuation.height?.resolve(contentH)),
+      header: _headerOf(document, ctx, headerH, reserve, contentH),
       footer: (context) => reportPageFooter(context,
         pageLabel: pageLabel,
         content: [ctx.zone(document.footer,
@@ -172,6 +141,40 @@ pw.Widget _rollColumn(LayoutDocument document, _Box ctx, RecipientPlacement plac
         ctx.zone(document.footer, bottomAligned: true),
       ],
     );
+
+/// The letterhead on the first page (cut at [headerH] when the window sets it, the body kept below [reserve]), the
+/// continuation header on the others.
+pw.BuildCallback _headerOf(LayoutDocument document, _Box ctx, double? headerH, double reserve, double contentH) =>
+    (context) => context.pageNumber == 1
+        ? pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: [
+              if (headerH == null)
+                ctx.zone(document.header)
+              else
+                ctx.zone(document.header, height: headerH, clip: true, context: context),
+              if (reserve > 0) pw.SizedBox(height: reserve),
+            ],
+          )
+        : ctx.zone(document.continuation, height: document.continuation.height?.resolve(contentH));
+
+/// The recipient in the envelope window, on the first page only.
+pw.BuildCallback _windowOf(RecipientPlacement place, String name, String address) => (context) => context.pageNumber != 1
+    ? pw.SizedBox()
+    : pw.FullPage(
+        ignoreMargins: true,
+        child: pw.Stack(children: [
+          pw.Positioned(
+            left: place.left,
+            top: place.top,
+            child: pw.SizedBox(
+              width: place.width,
+              height: place.height,
+              child: addressWindowRecipient(name: name, address: address, fontSize: place.fontSize),
+            ),
+          ),
+        ]),
+      );
 
 /// The watermark drawn across every page, or null when there is none.
 pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.isEmpty
