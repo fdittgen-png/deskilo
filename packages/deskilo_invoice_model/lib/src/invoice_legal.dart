@@ -20,6 +20,9 @@ class InvoiceLegal {
     this.vatTaxPoint,
     this.declarationPeriod,
     this.legalForm = '',
+    this.legalFormCode = '',
+    this.shareCapitalCents,
+    this.shareCapitalCurrency = '',
     this.registration = '',
     this.paymentTerms = '',
     this.latePenalty = '',
@@ -97,6 +100,13 @@ class InvoiceLegal {
   /// For an association: 'Association loi 1901'.
   final String legalForm;
 
+  /// #4535 — the form picked from the country's list (`sarl`, `gmbh`), '' when the mention is still free text; with it
+  /// the share capital the owner stated, in minor units of [shareCapitalCurrency]. [legalForm] stays the composed
+  /// mention: it is what an invoice prints and freezes.
+  final String legalFormCode;
+  final int? shareCapitalCents;
+  final String shareCapitalCurrency;
+
   /// 'RCS Saint-Brieuc 680 357 910' — the trade-register line.
   final String registration;
 
@@ -153,6 +163,43 @@ class InvoiceLegal {
   /// rate is the CRA's, not computed here.
   final bool quickMethod;
 
+  /// The same identity with the legal form replaced: the composed mention, the code of the form picked from the
+  /// country's list ('' for a free text) and its share capital.
+  InvoiceLegal withLegalForm({
+    required String legalForm,
+    String code = '',
+    int? capitalCents,
+    String currency = '',
+  }) => InvoiceLegal(
+    sellerKind: sellerKind,
+    customerCapacity: customerCapacity,
+    reverseChargeOptIn: reverseChargeOptIn,
+    vatTaxPoint: vatTaxPoint,
+    declarationPeriod: declarationPeriod,
+    legalForm: legalForm,
+    legalFormCode: code,
+    shareCapitalCents: code.isEmpty ? null : capitalCents,
+    shareCapitalCurrency: code.isEmpty || capitalCents == null ? '' : currency,
+    registration: registration,
+    paymentTerms: paymentTerms,
+    latePenalty: latePenalty,
+    recoveryIndemnity: recoveryIndemnity,
+    escompte: escompte,
+    insurance: insurance,
+    specialMentions: specialMentions,
+    einvoiceEndpointId: einvoiceEndpointId,
+    einvoiceEndpointScheme: einvoiceEndpointScheme,
+    subdivision: subdivision,
+    contactEmail: contactEmail,
+    contactPhone: contactPhone,
+    optionToTax: optionToTax,
+    optionToTaxDate: optionToTaxDate,
+    optionToTaxReference: optionToTaxReference,
+    facilitiesPackage: facilitiesPackage,
+    lettingKind: lettingKind,
+    quickMethod: quickMethod,
+  );
+
   /// The same identity with the UK land-taxation choice replaced.
   InvoiceLegal withLandTaxation({
     required bool optionToTax,
@@ -168,6 +215,9 @@ class InvoiceLegal {
     vatTaxPoint: vatTaxPoint,
     declarationPeriod: declarationPeriod,
     legalForm: legalForm,
+    legalFormCode: legalFormCode,
+    shareCapitalCents: shareCapitalCents,
+    shareCapitalCurrency: shareCapitalCurrency,
     registration: registration,
     paymentTerms: paymentTerms,
     latePenalty: latePenalty,
@@ -202,6 +252,9 @@ class InvoiceLegal {
     vatTaxPoint: vatTaxPoint,
     declarationPeriod: declarationPeriod,
     legalForm: legalForm,
+    legalFormCode: legalFormCode,
+    shareCapitalCents: shareCapitalCents,
+    shareCapitalCurrency: shareCapitalCurrency,
     registration: registration,
     paymentTerms: paymentTerms,
     latePenalty: latePenalty,
@@ -245,6 +298,9 @@ class InvoiceLegal {
         r.stringOrNull('vat_declaration_period'),
       ),
       legalForm: r.stringOr('legal_form'),
+      legalFormCode: r.stringOr('legal_form_code'),
+      shareCapitalCents: r.intOrNull('share_capital_cents'),
+      shareCapitalCurrency: r.stringOr('share_capital_currency'),
       registration: r.stringOr('registration'),
       paymentTerms: r.stringOr('payment_terms'),
       latePenalty: r.stringOr('late_penalty'),
@@ -274,6 +330,12 @@ class InvoiceLegal {
         'vat_exigibility': ?_legacyExigibility(vatTaxPoint),
         'vat_declaration_period': ?declarationPeriod?.name,
         'legal_form': legalForm.trim(),
+        // only when a form was picked: a free text mention serialises exactly as before
+        if (legalFormCode.isNotEmpty) ...{
+          'legal_form_code': legalFormCode,
+          'share_capital_cents': ?shareCapitalCents,
+          if (shareCapitalCents != null) 'share_capital_currency': shareCapitalCurrency,
+        },
         'registration': registration.trim(),
         'payment_terms': paymentTerms.trim(),
         'late_penalty': latePenalty.trim(),
@@ -305,6 +367,9 @@ class InvoiceLegal {
       other.vatTaxPoint == vatTaxPoint &&
       other.declarationPeriod == declarationPeriod &&
       other.legalForm == legalForm &&
+      other.legalFormCode == legalFormCode &&
+      other.shareCapitalCents == shareCapitalCents &&
+      other.shareCapitalCurrency == shareCapitalCurrency &&
       other.registration == registration &&
       other.paymentTerms == paymentTerms &&
       other.latePenalty == latePenalty &&
@@ -327,7 +392,7 @@ class InvoiceLegal {
   @override
   int get hashCode => Object.hashAll([
         vatTaxPoint, declarationPeriod, reverseChargeOptIn, sellerKind,
-        customerCapacity, legalForm, registration, paymentTerms, latePenalty,
+        customerCapacity, legalForm, legalFormCode, shareCapitalCents, shareCapitalCurrency, registration, paymentTerms, latePenalty,
         recoveryIndemnity, escompte, insurance, specialMentions,
         einvoiceEndpointId, einvoiceEndpointScheme, subdivision, contactEmail,
         contactPhone, optionToTax, optionToTaxDate, optionToTaxReference,
@@ -342,15 +407,29 @@ Map<String, Object?> withSellerLines(
   Map<String, Object?> stored, {
   required String legalForm,
   required String registration,
+  String legalFormCode = '',
+  int? shareCapitalCents,
+  String shareCapitalCurrency = '',
 }) {
-  final lines = InvoiceLegal(legalForm: legalForm, registration: registration)
-      .toJson();
+  final lines = InvoiceLegal(
+    legalForm: legalForm,
+    registration: registration,
+    legalFormCode: legalFormCode,
+    shareCapitalCents: shareCapitalCents,
+    shareCapitalCurrency: shareCapitalCurrency,
+  ).toJson();
   return {
-    ...stored,
+    // the three keys of a picked form are replaced as a group: dropped when the owner goes back to free text
+    for (final e in stored.entries)
+      if (!_pickedFormKeys.contains(e.key)) e.key: e.value,
     'legal_form': lines['legal_form'],
     'registration': lines['registration'],
+    for (final k in _pickedFormKeys)
+      if (lines.containsKey(k)) k: lines[k],
   };
 }
+
+const _pickedFormKeys = {'legal_form_code', 'share_capital_cents', 'share_capital_currency'};
 
 /// The basis a seller in [country] declares on, under [legal]'s choice. The
 /// application reads it as `legal.taxPointBasis(country)` (an extension at

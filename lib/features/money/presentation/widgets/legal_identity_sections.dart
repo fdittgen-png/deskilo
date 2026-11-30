@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
+import 'legal_form_field.dart';
 
 /// #480 -- the statutory mention lines the documents print, one controller
 /// per line.
 class LegalMentionControllers {
-  final legalForm = TextEditingController();
+  final form = LegalFormState();
   final registration = TextEditingController();
   final paymentTerms = TextEditingController();
   final latePenalty = TextEditingController();
@@ -20,7 +23,7 @@ class LegalMentionControllers {
   final special = TextEditingController();
 
   void load(InvoiceLegal legal) {
-    legalForm.text = legal.legalForm;
+    form.load(legal);
     registration.text = legal.registration;
     paymentTerms.text = legal.paymentTerms;
     latePenalty.text = legal.latePenalty;
@@ -31,8 +34,8 @@ class LegalMentionControllers {
   }
 
   void dispose() {
+    form.dispose();
     for (final c in [
-      legalForm,
       registration,
       paymentTerms,
       latePenalty,
@@ -110,7 +113,7 @@ class LegalAddressFields extends StatelessWidget {
 /// The mention lines (#480), with the statutory default (or an example) as
 /// the helper so the owner sees what an empty field prints; an association
 /// (#484) gets its own hints.
-class LegalMentionFields extends StatelessWidget {
+class LegalMentionFields extends ConsumerWidget {
   const LegalMentionFields({
     super.key,
     required this.controllers,
@@ -121,20 +124,27 @@ class LegalMentionFields extends StatelessWidget {
   final String sellerKind;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final business = ref.watch(invoicingBusinessProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _mentionField(
-          context,
-          'legal-identity-legal-form',
-          controllers.legalForm,
-          l10n.invoiceLegalFormField,
-          hint: sellerKind == 'association'
-              ? (l10n.invoiceLegalFormHintAssociation)
-              : l10n.invoiceLegalFormHint,
-          anchor: HelpAnchor.legalForm,
+        LegalFormField(
+          state: controllers.form,
+          country: business.country,
+          currency: business.currency,
+          sellerKind: sellerKind,
+          textField: _mentionField(
+            context,
+            'legal-identity-legal-form',
+            controllers.form.text,
+            l10n.invoiceLegalFormField,
+            hint: sellerKind == 'association'
+                ? (l10n.invoiceLegalFormHintAssociation)
+                : l10n.invoiceLegalFormHint,
+            anchor: HelpAnchor.legalForm,
+          ),
         ),
         _mentionField(
           context,

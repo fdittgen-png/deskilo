@@ -18151,6 +18151,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceLegalEscompteField => 'Descuento por pronto pago';
 
   @override
+  String invoiceLegalFormCapital(String currency) {
+    return 'Capital social ($currency)';
+  }
+
+  @override
+  String invoiceLegalFormCapitalPhrase(String form, String amount) {
+    return '$form con capital social de $amount';
+  }
+
+  @override
   String get invoiceLegalFormField => 'Forma jurídica y capital';
 
   @override
@@ -18158,6 +18168,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceLegalFormHintAssociation => 'p. ej. Association loi 1901';
+
+  @override
+  String get invoiceLegalFormOther => 'Otra: conservar mi texto';
+
+  @override
+  String get invoiceLegalFormPick => 'Forma jurídica';
+
+  @override
+  String invoiceLegalFormPrinted(String mention) {
+    return 'Impreso en las facturas: $mention';
+  }
+
+  @override
+  String invoiceLegalFormSuggest(String form) {
+    return 'Este texto se lee como $form. ¿Usar la entrada de la lista?';
+  }
+
+  @override
+  String get invoiceLegalFormSuggestUse => 'Usarla';
 
   @override
   String get invoiceLegalInsuranceField => 'Seguro profesional';

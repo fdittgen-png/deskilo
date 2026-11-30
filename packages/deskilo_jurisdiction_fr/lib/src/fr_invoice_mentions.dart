@@ -6,7 +6,7 @@
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
 /// Bumped in the same commit as any change of the lines this add-on states.
-const frInvoiceMentionsImplementationVersion = '1';
+const frInvoiceMentionsImplementationVersion = '2';
 
 /// The French invoice mentions.
 class FrInvoiceMentions extends InvoiceMentionsContribution {
@@ -54,6 +54,22 @@ class FrInvoiceMentions extends InvoiceMentionsContribution {
     'recoveryIndemnity',
     'escompte',
   };
+
+  @override
+  String get legalFormsSource => 'Service-Public.fr « Choisir une forme juridique » and INSEE\'s catégories juridiques des entreprises (nomenclature of legal categories); the association under the loi du 1er juillet 1901';
+
+  @override
+  List<LegalFormEntry> get legalForms => const [
+    LegalFormEntry(code: 'ei', abbreviation: 'EI', name: 'Entreprise individuelle'),
+    LegalFormEntry(code: 'eurl', abbreviation: 'EURL', name: 'Entreprise unipersonnelle à responsabilité limitée', takesCapital: true),
+    LegalFormEntry(code: 'sarl', abbreviation: 'SARL', name: 'Société à responsabilité limitée', takesCapital: true),
+    LegalFormEntry(code: 'sas', abbreviation: 'SAS', name: 'Société par actions simplifiée', takesCapital: true),
+    LegalFormEntry(code: 'sasu', abbreviation: 'SASU', name: 'Société par actions simplifiée unipersonnelle', takesCapital: true),
+    LegalFormEntry(code: 'sa', abbreviation: 'SA', name: 'Société anonyme', takesCapital: true),
+    LegalFormEntry(code: 'snc', abbreviation: 'SNC', name: 'Société en nom collectif', takesCapital: true),
+    LegalFormEntry(code: 'sci', abbreviation: 'SCI', name: 'Société civile immobilière', takesCapital: true),
+    LegalFormEntry(code: 'association', abbreviation: 'Association loi 1901', name: 'Association déclarée (loi du 1er juillet 1901)', association: true),
+  ];
 
   @override
   List<String> mentions(InvoiceMentionContext context) => [
