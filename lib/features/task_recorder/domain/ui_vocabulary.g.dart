@@ -7399,6 +7399,7 @@ const Set<String> uiRoutes = {
   '/money/cash',
   '/money/accounting',
   '/money/accounting/exports',
+  '/money/accounting-export-profiles',
   '/accounting/connected',
   '/money/repartition-wizard',
   '/settings/wording',
