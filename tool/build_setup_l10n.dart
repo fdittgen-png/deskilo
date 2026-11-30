@@ -28,6 +28,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/core/country/country_catalog.dart';
+import 'package:deskilo/core/jurisdiction/installed_legal_forms.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/locale/report_language.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -483,6 +484,23 @@ Map<String, Object?> setupRegistryData() {
       for (final c in CountryCatalog.countries)
         if (paymentSlipOf(c.code) != null) c.code,
     ]..sort(),
+    // #4535 — the legal forms each country lists, and the phrase that states the share capital in each language: the page picks
+    // the form from the same list the app does and composes the same mention.
+    'legalForms': {
+      for (final c in CountryCatalog.countries)
+        if (installedLegalForms(c.code) case final forms when forms.isNotEmpty)
+          c.code: [
+            for (final e in forms) [e.code, e.abbreviation, e.name, e.takesCapital, e.association],
+          ],
+    },
+    'legalFormPhrases': {
+      for (final locale in setupLocales)
+        locale: _arbString(
+          jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync()) as Map<String, dynamic>,
+          'invoiceLegalFormCapitalPhrase',
+          locale,
+        ),
+    },
     'reminders': {
       'levels': DunningRules.defaults.levels,
       'firstDays': DunningRules.defaults.firstAfterDays,

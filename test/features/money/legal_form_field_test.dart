@@ -56,7 +56,7 @@ Future<LegalFormState> _open(
               country: country,
               currency: currency,
               sellerKind: sellerKind,
-              textField: TextField(key: const ValueKey('legal-identity-legal-form'), controller: state.text),
+              textField: TextField(key: const ValueKey('legal-identity-legal-form-own'), controller: state.text),
             ),
           ),
         ),
@@ -120,15 +120,15 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('legal-form-other')).last);
         await tester.pumpAndSettle();
-        expect(find.byKey(const ValueKey('legal-identity-legal-form')), findsOneWidget);
-        await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-form')), 'Cabinet Martin');
+        expect(find.byKey(const ValueKey('legal-identity-legal-form-own')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-form-own')), 'Cabinet Martin');
         expect(state.text.text, 'Cabinet Martin');
         expect(state.code, '');
       });
 
       testWidgets('Other keeps the text as typed', (tester) async {
         final state = await _open(tester, size: size, text: 'Cabinet Martin, profession libérale');
-        expect(find.byKey(const ValueKey('legal-identity-legal-form')), findsOneWidget);
+        expect(find.byKey(const ValueKey('legal-identity-legal-form-own')), findsOneWidget);
         expect(find.byKey(const ValueKey('legal-identity-form-suggestion')), findsNothing, reason: 'no list entry reads in it');
         expect(state.text.text, 'Cabinet Martin, profession libérale');
         expect(state.code, '');
@@ -168,7 +168,7 @@ void main() {
   testWidgets('a country with no list shows the free text and nothing else', (tester) async {
     await _open(tester, country: 'IE', locale: 'en');
     expect(find.byKey(const ValueKey('legal-identity-form-pick')), findsNothing);
-    expect(find.byKey(const ValueKey('legal-identity-legal-form')), findsOneWidget);
+    expect(find.byKey(const ValueKey('legal-identity-legal-form-own')), findsOneWidget);
   });
 
   test('the form of an identity read from storage keeps what was stored', () {

@@ -56,10 +56,6 @@ String _plain(String id) => id.replaceAll(RegExp(r'[-_.]?\$\{?\w+\}?'), '');
 /// Free-text fields of the registry that are allowed for now, each with the issue that removes it and the count.
 const _counted = <String, ({String issue, int count})>{
   "web/setup_params.js: 'mentions.legalForm'": (issue: '#4535', count: 1),
-  "lib/features/money/presentation/widgets/legal_identity_sections.dart: 'legal-identity-legal-form'":
-      (issue: '#4535', count: 1),
-  "lib/features/money/presentation/widgets/setup_legal_identity_step.dart: 'setup-legal-form'":
-      (issue: '#4535', count: 1),
   "lib/features/workspace/presentation/widgets/cost_allocation_editor.dart: 'allocation-category'":
       (issue: '#4551', count: 1),
 };

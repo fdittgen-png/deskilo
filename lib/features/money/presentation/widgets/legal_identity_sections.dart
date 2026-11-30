@@ -137,7 +137,7 @@ class LegalMentionFields extends ConsumerWidget {
           sellerKind: sellerKind,
           textField: _mentionField(
             context,
-            'legal-identity-legal-form',
+            'legal-identity-legal-form-own',
             controllers.form.text,
             l10n.invoiceLegalFormField,
             hint: sellerKind == 'association'

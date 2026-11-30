@@ -241,7 +241,7 @@ const STEPS=[
    if(S.country==='GB')k.push(lbl(T('legalLandTax'),'vat'),h('p',{class:'hint'},T('legalLandTaxHint')),checkbox(T('legalOptionToTax'),'',S.landTax.option,v=>set('landTax.option',v),'','vat'),S.landTax.option?h('div',{class:'row'},input(T('legalOptionDate'),'landTax.date','','date','','vat'),input(T('legalOptionRef'),'landTax.ref','','text','','vat')):null,checkbox(T('legalFacilitiesPackage'),T('legalFacilitiesPackageDesc'),S.landTax.facilities,v=>set('landTax.facilities',v),'','vat'))}
   k.push(lbl(T('legalBillingAddress'),'legal'),h('div',{class:'row'},input(T('fieldStreet'),'street','','text','','legal'),input(T('fieldPostal'),'postal','','text','','legal'),input(T('fieldCity'),'city','','text','','legal'),input(T('fieldRegion'),'subdivision','','text','','legal')),
    lbl(T('legalMentions'),'legal','mentions'),help('legal'),
-   input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint')),input(T('mentionTerms'),'mentions.terms',T('mentionTermsHint')),
+   ...legalFormInputs(),input(T('mentionTerms'),'mentions.terms',T('mentionTermsHint')),
    h('div',{class:'row'},input(T('mentionPenalty'),'mentions.penalty',''),input(T('mentionRecovery'),'mentions.recovery','')),
    h('div',{class:'row'},input(T('mentionEscompte'),'mentions.escompte',''),input(T('mentionInsurance'),'mentions.insurance','')),input(T('mentionSpecial'),'mentions.special',''));
   if(on('dunning')){k.push(lbl(T('legalDunning'),'dunning','reminders'),help('dunning'),h('p',{class:'hint'},T('legalDunningHint')),h('div',{class:'row'},input(T('dunningLevels'),'reminders.levels','','number'),statesTerm(input(T('dunningFirstDays'),'reminders.firstDays','','number')),input(T('dunningBetweenDays'),'reminders.betweenDays','','number')));
@@ -486,6 +486,14 @@ const STEPS=[
 // #3889 -- the payment term counts as the business's own only when the person
 // typed it: the field marks the answer as stated, and the export carries the
 // term only then (an untouched one stays the platform's default to review).
+function legalFormInputs(){
+ const list=legalFormList();
+ if(!list.length)return [input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint'))];
+ const e=list.find(x=>x[0]===S.mentions.legalFormCode);
+ const out=[selectEl(T('mentionLegalFormCode'),'mentions.legalFormCode',[['',T('mentionLegalFormOther')],...list.map(x=>[x[0],x[1]+' — '+x[2]])],'',v=>{if(!list.some(x=>x[0]===v&&x[3]))set('mentions.shareCapital','')},'legal')];
+ if(e&&e[3])out.push(input(T('mentionShareCapital',{currency:S.currency}),'mentions.shareCapital','','number','','legal'));
+ out.push(e?h('p',{class:'hint'},T('mentionLegalFormPrinted',{mention:legalMention()})):input(T('mentionLegalForm'),'mentions.legalForm',T('mentionLegalFormHint')));
+ return out}
 function statesTerm(d){const i=d.querySelector('input'),typed=i.oninput;i.oninput=e=>{S.reminders.firstDaysStated=true;if(typed)typed.call(i,e)};return d}
 function toDoInApp(){const out=[T('todoCreateSpace',{name:S.name.trim()||'—'})];
  const ms=S.members.filter(m=>String(m.email||'').trim());

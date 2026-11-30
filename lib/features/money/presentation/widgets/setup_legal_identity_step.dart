@@ -259,7 +259,7 @@ class _SetupLegalIdentityStepState
               currency: _stored?.currencyCode ?? '',
               sellerKind: _legal.sellerKind,
               textField: AppTextField(
-                key: const ValueKey('setup-legal-form'),
+                key: const ValueKey('setup-legal-form-own'),
                 controller: _fields['legalForm'],
                 label: l10n.invoiceLegalFormField,
                 helper: l10n.invoiceLegalFormHint,
