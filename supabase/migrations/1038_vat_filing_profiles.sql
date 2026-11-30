@@ -7,9 +7,9 @@
 --
 -- #4533 (FIN-13, #4500 package 4) -- who files a VAT return is kept per business and country, dated, and frozen on each return.
 --   * vat_filing_profiles(workspace_id, country_code, valid_from, tax_office, tax_office_code, tax_number, period, facts, retired_at): the
---     filer's facts with the day they apply from. The country's own facts are checked by vat_filing_facts_check: the Italian declarant
---     (declarant_fiscal_code, declarant_role) and the Spanish flags (monthly_refund, immediate_supply, cash_criterion_recipient); a country
---     with none takes none. A change is a new row with a later valid_from, so the history stays; a row is never changed or deleted, only
+--     filer's facts with the day they apply from. The country's own facts are checked by key and shape by vat_filing_facts_check: the
+--     Italian declarant (declarant_fiscal_code, declarant_role) and the Spanish flags (monthly_refund, immediate_supply,
+--     cash_criterion_recipient); which of them a country files is its add-on's to say. A change is a new row with a later valid_from, so the history stays; a row is never changed or deleted, only
 --     retired, and saving again for the same country and day retires the row it replaces. One active row per country and day.
 --   * vat_filing_profile_at(business, country, day) is the one reader of the profile in force on a day.
 --   * vat_filing_profile_save_v1 and vat_filing_profile_retire_v1 are the commands, for the right workspaceSettings and the feature
@@ -68,41 +68,36 @@ revoke execute on function public.vat_filing_profiles_guard() from public, anon,
 create trigger vat_filing_profiles_rules before update or delete on public.vat_filing_profiles
   for each row execute function public.vat_filing_profiles_guard();
 
--- the country's own facts, or the refusal that names what is wrong
-create or replace function public.vat_filing_facts_check(p_country text, p_facts jsonb)
+-- the facts a country files, each by its key and shape, or the refusal that names what is wrong. Which of them a country files is its
+-- add-on's to say (the app asks and keeps only those); the server keeps what each one is.
+create or replace function public.vat_filing_facts_check(p_facts jsonb)
 returns void language plpgsql immutable set search_path = public as $fn$
 declare
-  v_allowed text[] := case p_country
-    when 'IT' then array['declarant_fiscal_code', 'declarant_role']
-    when 'ES' then array['monthly_refund', 'immediate_supply', 'cash_criterion_recipient']
-    else array[]::text[] end;
   v_key text;
 begin
   if p_facts is null or jsonb_typeof(p_facts) <> 'object' then
     raise exception 'the facts of a filing profile are an object' using errcode = 'DKV03', detail = 'facts_malformed';
   end if;
   for v_key in select jsonb_object_keys(p_facts) loop
-    if not v_key = any (v_allowed) then
-      raise exception 'this country files without the fact %', v_key using errcode = 'DKV03', detail = 'facts_malformed';
+    if v_key in ('monthly_refund', 'immediate_supply', 'cash_criterion_recipient') then
+      if jsonb_typeof(p_facts -> v_key) <> 'boolean' then
+        raise exception 'a filing flag is yes or no' using errcode = 'DKV03', detail = 'facts_malformed';
+      end if;
+    elsif v_key = 'declarant_fiscal_code' then
+      if coalesce(p_facts ->> v_key, '') !~ '^([A-Z0-9]{16}|[0-9]{11})?$' then
+        raise exception 'a declarant''s fiscal code has 16 letters and digits, or 11 digits' using errcode = 'DKV03', detail = 'facts_malformed';
+      end if;
+    elsif v_key = 'declarant_role' then
+      if coalesce(p_facts ->> v_key, '') !~ '^([0-9]{1,2})?$' then
+        raise exception 'the declarant role is its code' using errcode = 'DKV03', detail = 'facts_malformed';
+      end if;
+    else
+      raise exception 'no VAT file states the fact %', v_key using errcode = 'DKV03', detail = 'facts_malformed';
     end if;
   end loop;
-  if p_country = 'IT' then
-    if coalesce(p_facts ->> 'declarant_fiscal_code', '') !~ '^([A-Z0-9]{16}|[0-9]{11})?$' then
-      raise exception 'an Italian fiscal code has 16 letters and digits, or 11 digits' using errcode = 'DKV03', detail = 'facts_malformed';
-    end if;
-    if coalesce(p_facts ->> 'declarant_role', '') !~ '^([0-9]{1,2})?$' then
-      raise exception 'the declarant role is its code' using errcode = 'DKV03', detail = 'facts_malformed';
-    end if;
-  elsif p_country = 'ES' then
-    for v_key in select k from jsonb_object_keys(p_facts) k loop
-      if jsonb_typeof(p_facts -> v_key) <> 'boolean' then
-        raise exception 'a Spanish filing flag is yes or no' using errcode = 'DKV03', detail = 'facts_malformed';
-      end if;
-    end loop;
-  end if;
 end;
 $fn$;
-revoke execute on function public.vat_filing_facts_check(text, jsonb) from public, anon, authenticated;
+revoke execute on function public.vat_filing_facts_check(jsonb) from public, anon, authenticated;
 
 -- the profile in force on a day: the latest active row of the country that applies from it or before
 create or replace function public.vat_filing_profile_at(p_workspace_id uuid, p_country text, p_day date)
@@ -173,7 +168,7 @@ begin
     raise exception 'a filing profile names a country, the day it applies from and facts within their lengths' using errcode = 'DKV03', detail = 'profile_malformed';
   end if;
   v_from := (p_profile ->> 'valid_from')::date;
-  perform public.vat_filing_facts_check(v_country, v_facts);
+  perform public.vat_filing_facts_check(v_facts);
   -- saving again for the same country and day replaces that row: it is retired, the new one is the active one
   update public.vat_filing_profiles set retired_at = now()
    where workspace_id = p_workspace_id and country_code = v_country and valid_from = v_from and retired_at is null;
@@ -290,7 +285,7 @@ $function$
 ;
 revoke execute on function public.vat_declarations_guard() from public, anon, authenticated;
 
--- restates 0402 (save_vat_declaration, with the anchored patch of 0406), from the live definition: the return records its filer as it is prepared
+-- restates 0406 (save_vat_declaration), from the live definition: the return records its filer as it is prepared
 CREATE OR REPLACE FUNCTION public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb DEFAULT NULL::jsonb, p_total_net_cents integer DEFAULT NULL::integer, p_total_vat_cents integer DEFAULT NULL::integer, p_currency text DEFAULT NULL::text, p_invoice_count integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql

@@ -7,19 +7,19 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../application/save_vat_filing_file.dart';
 import '../application/vat_filer_inputs.dart';
 import '../domain/vat_filing_files.dart';
 import '../domain/vat_filing_profile.dart';
+import '../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../providers/vat_filing_profile_providers.dart';
 import 'vat_filing_facts_dialogs.dart';
 
@@ -50,7 +50,7 @@ typedef VatFilerSource = ({List<VatFilingProfile> profiles, Future<void> Functio
 /// it stands and the facts are asked, as before). Kept answers refresh the list.
 Future<VatFilerSource?> vatFilerSourceOf(WidgetRef ref) async {
   final ws = ref.read(currentWorkspaceProvider).value;
-  if (ws == null || !ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.vatFilingProfiles)) return null;
+  if (ws == null || !featureOn(ref.read(enabledFeatureKeysProvider), vatFilingProfilesKey, byDefault: false)) return null;
   final profiles = await ref.read(vatFilingProfilesProvider(ws.id).future);
   final commands = ref.read(vatFilingProfileCommandsProvider);
   return (
@@ -61,6 +61,13 @@ Future<VatFilerSource?> vatFilerSourceOf(WidgetRef ref) async {
       ref.invalidate(vatFilingProfilesProvider(ws.id));
     },
   );
+}
+
+/// The screen's button: reads the filing profiles (while the feature is on), then files [declaration] with [save].
+Future<void> exportVatFilingFileWith(BuildContext context, WidgetRef ref, SaveVatFilingFile save, VatDeclaration declaration) async {
+  final filer = await vatFilerSourceOf(ref);
+  if (!context.mounted) return;
+  await exportVatFilingFile(context, save, declaration, filer: filer);
 }
 
 /// Asks what the file still needs, then lets [save] write it.

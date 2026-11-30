@@ -2,6 +2,7 @@
 //
 // #4533 -- who files the VAT returns of a business in one country, with the day the facts apply from (1038). A change is a new row with
 // a later day; a row is never changed, only retired. Each return records the profile in force on its last day when it is prepared.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 export 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show VatFilerProfile;
@@ -24,13 +25,13 @@ class VatFilingProfile {
   final VatFilerProfile facts;
   final bool retired;
 
-  factory VatFilingProfile.fromJson(Object? raw) {
-    final json = Map<String, dynamic>.from(raw! as Map);
+  factory VatFilingProfile.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'vat_filing_profiles');
     return VatFilingProfile(
-      id: json['id'] as String,
-      countryCode: json['country_code'] as String,
+      id: r.string('id'),
+      countryCode: r.string('country_code'),
       facts: VatFilerProfile.fromJson(json),
-      retired: json['retired'] == true || json['retired_at'] != null,
+      retired: r.boolOr('retired', fallback: false) || r.stringOrNull('retired_at') != null,
     );
   }
 }

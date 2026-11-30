@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4533 -- the VAT filing profiles kept in memory (the Demo's, and the tests'), under the rules the server applies (1038): a row is never
-// changed, only retired; saving again for the same country and day retires the row it replaces; a country files only its own facts.
+// changed, only retired; saving again for the same country and day retires the row it replaces; each fact keeps its shape.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -31,19 +31,20 @@ class InMemoryVatFilingProfiles implements VatFilingProfileRepository {
   PostgrestException _refused(String detail) =>
       PostgrestException(message: 'vat filing profile: $detail', code: DkCode.dkv03, details: detail);
 
-  static const _factsOf = {
-    'IT': {VatFilingFactKeys.declarantFiscalCode, VatFilingFactKeys.declarantRole},
-    'ES': {VatFilingFactKeys.monthlyRefund, VatFilingFactKeys.immediateSupply, VatFilingFactKeys.cashCriterionRecipient},
-  };
+  static const _flags = {VatFilingFactKeys.monthlyRefund, VatFilingFactKeys.immediateSupply, VatFilingFactKeys.cashCriterionRecipient};
+  static const _texts = {VatFilingFactKeys.declarantFiscalCode, VatFilingFactKeys.declarantRole};
 
   void _check(String country, VatFilerProfile f) {
     if (!RegExp(r'^[A-Z]{2}$').hasMatch(country) || f.taxOffice.length > 120 || f.taxOfficeCode.length > 60 || f.taxNumber.length > 40) {
       throw _refused('profile_malformed');
     }
     if (!const {'', 'month', 'quarter', 'annual'}.contains(f.period)) throw _refused('profile_malformed');
-    final allowed = _factsOf[country] ?? const <String>{};
-    if (f.facts.keys.any((k) => !allowed.contains(k))) throw _refused('facts_malformed');
+    for (final e in f.facts.entries) {
+      final shaped = _flags.contains(e.key) ? e.value is bool : _texts.contains(e.key) && e.value is String;
+      if (!shaped) throw _refused('facts_malformed');
+    }
     if (!RegExp(r'^([A-Z0-9]{16}|[0-9]{11})?$').hasMatch(f.text(VatFilingFactKeys.declarantFiscalCode))) throw _refused('facts_malformed');
+    if (!RegExp(r'^([0-9]{1,2})?$').hasMatch(f.text(VatFilingFactKeys.declarantRole))) throw _refused('facts_malformed');
   }
 
   @override

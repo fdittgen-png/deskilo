@@ -111,8 +111,8 @@ select is((select count(*)::int from public.vat_filing_profiles where workspace_
 select is((public.vat_filing_profile_at(pg_temp.u(6320), 'FR', '2026-06-30')).tax_office, 'SIE Nice Est', 'and it is the one in force');
 
 -- refusals
-select is(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "FR", "valid_from": "2026-07-01", "facts": {"monthly_refund": true}}') $$),
-  'DKV03 facts_malformed', 'a fact the country does not file is refused');
+select is(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "FR", "valid_from": "2026-07-01", "facts": {"siret_hint": "x"}}') $$),
+  'DKV03 facts_malformed', 'a fact no VAT file states is refused');
 select is(pg_temp.refusal($$ select pg_temp.save('00000000-0000-4000-8000-000000006320', '{"country_code": "IT", "valid_from": "2026-07-01", "facts": {"declarant_fiscal_code": "ABC"}}') $$),
   'DKV03 facts_malformed', 'a malformed Italian fiscal code is refused');
 select is(pg_temp.refusal($$ update public.vat_filing_profiles set tax_office = 'x' where workspace_id = '00000000-0000-4000-8000-000000006320' $$),

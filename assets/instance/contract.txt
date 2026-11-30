@@ -5116,10 +5116,10 @@ routine public.valuation_bridge(r asset_valuation_rows) -> text | function | inv
 routine public.vat_acquisition_split(p_net bigint, p_percent numeric, p_share numeric) -> TABLE(tax_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:08a0f34cd310
 routine public.vat_components_entry(p_country text, p_percent numeric, p_net bigint, p_vat bigint) -> jsonb | function | invoker | stable | exec:service_role | body:5251dae676d1
 routine public.vat_declarations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:bcd4e39ed4c3
-routine public.vat_filing_facts_check(p_country text, p_facts jsonb) -> void | function | invoker | immutable | exec:service_role | body:e3a72e5b6d68
+routine public.vat_filing_facts_check(p_facts jsonb) -> void | function | invoker | immutable | exec:service_role | body:8bb299b79758
 routine public.vat_filing_profile_at(p_workspace_id uuid, p_country text, p_day date) -> vat_filing_profiles | function | invoker | stable | exec:service_role | body:ea3e21e49aa8
 routine public.vat_filing_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82de2de39760
-routine public.vat_filing_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:61fb420d1a1c
+routine public.vat_filing_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e742e80b280c
 routine public.vat_filing_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:520f1f82a905
 routine public.vat_input_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(expense_id uuid, tax_point date, percent numeric, category text, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:f52b62e95390
 routine public.vat_input_split(p_gross bigint, p_percent numeric, p_share numeric) -> TABLE(net_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:95597107b5ee

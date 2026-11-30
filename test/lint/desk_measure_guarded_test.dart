@@ -26,6 +26,7 @@ const _notGuardedYet = <String, String>{
   '/stock/value': '#4173 a total, a list of unpriced goods and a list of priced goods: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/money/bank-accounts': '#4496 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/expense-categories': '#4512 a list and a sheet: its widget tests render it at phone and desk widths',
+  '/money/vat-filing-profiles': '#4533 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/payment-term-profiles': '#4522 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/service-categories': '#4529 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',

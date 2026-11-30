@@ -452,8 +452,7 @@ enum WorkspaceFeature {
   tillCategories,
   stockCountReasons,
   accountingExportProfiles,
-  privacyRecords,
-  vatFilingProfiles;
+  privacyRecords, vatFilingProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
