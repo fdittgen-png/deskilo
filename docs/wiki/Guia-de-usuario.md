@@ -3080,6 +3080,26 @@ Los números que necesita el archivo de un asesor se guardan una vez por emisor 
 - Una exportación que partió de un perfil lo muestra en el registro de exportaciones, pase lo que pase después con el perfil.
 - El número de asesor tiene de 1 a 7 dígitos y el de cliente de 1 a 5; la longitud de las cuentas va de 4 a 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Perfiles de declaración del IVA
+
+**Público:** Administrador/a · Propietario
+
+Quién presenta las declaraciones del IVA se guarda por país, con el día desde el que se aplica cada conjunto de datos: la oficina tributaria, el número fiscal alemán (Steuernummer), el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó: el fichero de una declaración presentada no cambia cuando la empresa o sus datos cambian después.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego **Perfiles de declaración del IVA**.
+2. Pulse **Añadir datos de declaración**, elija el **País** y el día desde el que se aplican los datos, rellene lo que el país pide y guarde.
+3. Para cambiar los datos, pulse una fila: una fila nueva parte de sus datos con un día propio. La fila anterior se mantiene para las declaraciones preparadas con ella.
+4. Pulse **Retirar** en una fila que ya no se aplica. **Perfiles retirados** las lista, con **Recuperar**.
+
+**Conviene saber**
+
+- Una declaración registra, al prepararse, la empresa tal como está y la fila vigente el último día del periodo. Preparada de nuevo, los vuelve a tomar; presentada, los conserva.
+- La primera vez que un fichero del IVA pide los datos del país (el declarante italiano, los indicadores españoles, la Steuernummer), las respuestas se guardan aquí desde el primer día del periodo: el fichero siguiente no pide nada.
+- Una declaración presentada antes de esta función no tiene datos registrados: su fichero los vuelve a pedir y lo indica.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Perfiles de pago
 
@@ -4416,6 +4436,28 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 #### Organización
 
 **Sedes**: las direcciones de la empresa y las plantas de cada una.
+
+**Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](#registros-de-privacidad)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Registros de privacidad
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Una empresa puede llevar sus registros de privacidad: sus **Políticas de conservación**, cuánto tiempo conserva lo que cubre cada una y con qué fundamento, y sus **Almacenes de datos**, dónde conserva datos personales, con qué finalidad y según qué política. Un aviso de privacidad y una retención indican entonces una política en lugar de describirla con palabras. Una empresa que no lleva ninguno escribe su conservación con palabras, como antes. La función **Registros de privacidad** lo activa.
+
+**Pasos**
+
+1. Abra **Datos maestros**, luego **Políticas de conservación**, y toque **Añadir una política**. Indique un nombre, el **Plazo en meses** (vacío cuando el fundamento fija el plazo, como la duración de un contrato) y el **Fundamento legal o motivo**, y guarde.
+2. Abra **Almacenes de datos** y toque **Añadir un almacén de datos**. Indique un nombre y la **Finalidad del tratamiento**, elija su **Política de conservación** y guarde.
+3. Toque **Retirar** en un registro que ya no se usa; **Registros retirados** lo lista, con **Recuperar**.
+4. Cuando establezca una retención, elija junto a su motivo la **Política de conservación** que sigue.
+
+**Conviene saber**
+
+- Un aviso de privacidad que indica una política muestra su plazo y su fundamento desde el registro. Una política retirada más tarde permanece en los avisos, almacenes y retenciones que la indican; uno nuevo solo indica una política activa.
+- Dos registros activos de un mismo tipo no pueden compartir un nombre. Un registro nunca se elimina, solo se retira.
+- Un plazo es un número entero de meses de 1 a 1200.
 
 <!-- anchor: user.workspace.settings.units -->
 ### Unidades de medida

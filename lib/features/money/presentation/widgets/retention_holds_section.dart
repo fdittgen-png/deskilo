@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -10,6 +11,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/vat/retention.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -39,6 +41,10 @@ class RetentionHoldsSection extends ConsumerWidget {
     final sites = scope.issuers;
     final canManage = scope.permissions.contains(retentionHoldPermission);
     final day = appFormatOf(context).dates(DateShape.date);
+    // #4534 -- the policies a new hold may name are read while the section shows, so the sheet offers them at once
+    if (canManage && featureOn(ref.watch(enabledFeatureKeysProvider), privacyRecordsKey, byDefault: false)) {
+      ref.watch(holdRetentionPoliciesProvider(workspaceId));
+    }
     return Column(
       key: const ValueKey('retention-holds'),
       mainAxisSize: MainAxisSize.min,
@@ -110,6 +116,11 @@ class RetentionHoldsSection extends ConsumerWidget {
     final fields = FormControllers();
     String? docClass;
     String? issuer;
+    String? policyId;
+    // #4534 -- with the privacy records on, a hold may name an active retention policy of the business
+    final policies = featureOn(ref.read(enabledFeatureKeysProvider), privacyRecordsKey, byDefault: false)
+        ? ref.read(holdRetentionPoliciesProvider(workspaceId)).value ?? const <({String id, String name})>[] // empty-ok: no policy offered, the hold keeps its reason
+        : const <({String id, String name})>[];
     final placed = await showAppFormSheet(
       context,
       AppFormSheet(
@@ -129,6 +140,7 @@ class RetentionHoldsSection extends ConsumerWidget {
                   issuerSiteId: issuer,
                   docClass: docClass,
                   reason: fields.text('reason'),
+                  policyId: policyId,
                 );
             return outcome == RetentionHoldOutcome.done
                 ? null
@@ -171,6 +183,19 @@ class RetentionHoldsSection extends ConsumerWidget {
             onChanged: (v) => issuer = v,
           ),
           const FormGap(),
+          if (policies.isNotEmpty) ...[
+            AppDropdownField<String>(
+              key: const ValueKey('retention-hold-policy'),
+              label: l10n.privacyRetentionPolicyField,
+              value: policyId ?? '',
+              items: [('', l10n.privacyRetentionPolicyNone), for (final p in policies) (p.id, p.name)],
+              onChanged: (v) {
+                policyId = (v == null || v.isEmpty) ? null : v;
+                refresh();
+              },
+            ),
+            const FormGap(),
+          ],
           AppTextField(
             key: const ValueKey('retention-hold-reason'),
             controller: fields['reason'],

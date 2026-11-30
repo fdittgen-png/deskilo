@@ -4830,6 +4830,34 @@
   "dataReportPartPurchases": "Achats et fournisseurs",
   "dataReportSubtitle": "Membres, réservations, factures, paiements, achats et le plan avec ses prix, avec les totaux, à lire ou à imprimer.",
   "dataReportTitle": "Rapport de données de l’espace",
+  "dataStoreAdd": "Ajouter un stockage de données",
+  "@dataStoreAdd": {
+    "description": "#4534 privacy records: dataStoreAdd"
+  },
+  "dataStoreEditTitle": "Modifier le stockage de données",
+  "@dataStoreEditTitle": {
+    "description": "#4534 privacy records: dataStoreEditTitle"
+  },
+  "dataStoreNewTitle": "Nouveau stockage de données",
+  "@dataStoreNewTitle": {
+    "description": "#4534 privacy records: dataStoreNewTitle"
+  },
+  "dataStorePurpose": "Finalité du traitement",
+  "@dataStorePurpose": {
+    "description": "#4534 privacy records: dataStorePurpose"
+  },
+  "dataStoresEmpty": "Aucun stockage de données pour l'instant.",
+  "@dataStoresEmpty": {
+    "description": "#4534 privacy records: dataStoresEmpty"
+  },
+  "dataStoresSubtitle": "Où l'entreprise conserve des données personnelles, dans quel but, selon quelle politique de conservation",
+  "@dataStoresSubtitle": {
+    "description": "#4534 privacy records: dataStoresSubtitle"
+  },
+  "dataStoresTitle": "Stockages de données",
+  "@dataStoresTitle": {
+    "description": "#4534 privacy records: dataStoresTitle"
+  },
   "dateFieldImpossible": "Cette date n'existe pas.",
   "@dateFieldImpossible": {
     "description": "#3612 desk entry: the typed date and amount fields of the form kit"
@@ -8083,6 +8111,14 @@
   },
   "featurePriceNegotiationsDesc": "Le tarif est la valeur par défaut ; un membre peut avoir ses propres conditions — abonnement, dépassement, remise sur les suppléments, prix unitaires par service et forfait, pourcentage d'occupation — proposées par qui détient « Gérer les accords commerciaux » et validées selon les règles. Vues par le membre, les propriétaires et les titulaires de « Consulter les accords commerciaux » ; chaque consultation est journalisée.",
   "featurePriceNegotiationsTitle": "Négociations tarifaires",
+  "featurePrivacyRecordsDesc": "L'entreprise tient ses politiques de conservation et ses stockages de données dans un registre. Un avis de confidentialité et un gel de conservation désignent une politique au lieu de la décrire en mots ; une entreprise sans registre garde ses mots.",
+  "@featurePrivacyRecordsDesc": {
+    "description": "#4534 privacy records: featurePrivacyRecordsDesc"
+  },
+  "featurePrivacyRecordsTitle": "Registres de confidentialité",
+  "@featurePrivacyRecordsTitle": {
+    "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
   "featurePublicHolidaysDesc": "Le propriétaire choisit une année, voit les jours fériés qui deviendraient des jours de fermeture, puis confirme. Relancer une année n'ajoute rien, et un mois déjà facturé est ignoré et nommé — générer des jours fériés ne modifie jamais une facture déjà émise.",
   "@featurePublicHolidaysDesc": {
     "description": "#1274 public holidays: the feature switch description"
@@ -8410,6 +8446,14 @@
   "featureVatDeclarationsTitle": "Déclarations de TVA",
   "@featureVatDeclarationsTitle": {
     "description": "Feature toggle title (#534)"
+  },
+  "featureVatFilingProfilesDesc": "L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée.",
+  "@featureVatFilingProfilesDesc": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesDesc"
+  },
+  "featureVatFilingProfilesTitle": "Profils de déclaration de TVA",
+  "@featureVatFilingProfilesTitle": {
+    "description": "#4533 VAT filing profiles: featureVatFilingProfilesTitle"
   },
   "featureVatGroups": "Groupes de TVA",
   "@featureVatGroups": {
@@ -13287,6 +13331,10 @@
   },
   "masterDataCount": "{count, plural, =0{Aucun enregistrement} one{{count} enregistrement} other{{count} enregistrements}}",
   "masterDataCustomersDesc": "Ceux que vous facturez",
+  "masterDataDataStoresDesc": "Les lieux où l'entreprise conserve des données personnelles, avec leur finalité et la politique de conservation qu'ils suivent.",
+  "@masterDataDataStoresDesc": {
+    "description": "#4534 privacy records: masterDataDataStoresDesc"
+  },
   "masterDataExpenseCategoriesDesc": "Les catégories sous lesquelles une dépense ou un justificatif est classé : votre propre liste, avec vos propres mots.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
@@ -13312,6 +13360,10 @@
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
   },
   "masterDataPlacesDesc": "Où vos marchandises sont rangées",
+  "masterDataRetentionPoliciesDesc": "Les durées pendant lesquelles l'entreprise conserve des données personnelles, chacune avec sa base. Un avis de confidentialité, un stockage de données et un gel de conservation en désignent une.",
+  "@masterDataRetentionPoliciesDesc": {
+    "description": "#4534 privacy records: masterDataRetentionPoliciesDesc"
+  },
   "masterDataSearchHint": "Saisissez un nom ou un code, ou choisissez dans la liste",
   "masterDataServiceCategoriesDesc": "Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique : votre propre liste, avec vos propres mots.",
   "@masterDataServiceCategoriesDesc": {
@@ -16145,6 +16197,30 @@
       }
     }
   },
+  "privacyNoticeRetentionPolicy": "Conservation : {name}. {period}. {basis}",
+  "@privacyNoticeRetentionPolicy": {
+    "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeRetentionText": "Conservation : {text}",
+  "@privacyNoticeRetentionText": {
+    "description": "#4534 privacy records: privacyNoticeRetentionText",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "privacyNoticeRights": "Vos droits : {contact}",
   "@privacyNoticeRights": {
     "description": "#1914 privacy notice: privacyNoticeRights",
@@ -16193,12 +16269,44 @@
   "@privacyPushOnDeviceHint": {
     "description": "#1914 privacy notice: privacyPushOnDeviceHint"
   },
+  "privacyRecordNameInvalid": "Donnez un nom de 1 à 120 caractères qu'aucun autre registre actif de ce type n'utilise.",
+  "@privacyRecordNameInvalid": {
+    "description": "#4534 privacy records: privacyRecordNameInvalid"
+  },
+  "privacyRecordPeriodInvalid": "Une durée est un nombre entier de mois de 1 à 1200, ou vide.",
+  "@privacyRecordPeriodInvalid": {
+    "description": "#4534 privacy records: privacyRecordPeriodInvalid"
+  },
+  "privacyRecordPolicyInvalid": "Choisissez une politique de conservation active de l'entreprise.",
+  "@privacyRecordPolicyInvalid": {
+    "description": "#4534 privacy records: privacyRecordPolicyInvalid"
+  },
+  "privacyRecordSaveFailed": "Le registre n'a pas été enregistré. Réessayez.",
+  "@privacyRecordSaveFailed": {
+    "description": "#4534 privacy records: privacyRecordSaveFailed"
+  },
+  "privacyRecordTextInvalid": "Écrivez de 1 à 500 caractères.",
+  "@privacyRecordTextInvalid": {
+    "description": "#4534 privacy records: privacyRecordTextInvalid"
+  },
+  "privacyRecordsRetiredSection": "Registres retirés",
+  "@privacyRecordsRetiredSection": {
+    "description": "#4534 privacy records: privacyRecordsRetiredSection"
+  },
   "privacyRequestsAnswered": "Traitées",
   "privacyRequestsColKind": "Demande",
   "privacyRequestsColReceived": "Reçue le",
   "privacyRequestsColStatus": "Où elle en est",
   "privacyRequestsColWho": "Membre",
   "privacyRequestsOpen": "En attente de réponse",
+  "privacyRetentionPolicyField": "Politique de conservation",
+  "@privacyRetentionPolicyField": {
+    "description": "#4534 privacy records: privacyRetentionPolicyField"
+  },
+  "privacyRetentionPolicyNone": "Aucune enregistrée",
+  "@privacyRetentionPolicyNone": {
+    "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
   "privacySelfServiceOff": "Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.",
   "privacySpaceNotice": "La notice de confidentialité de cet espace",
   "@privacySpaceNotice": {
@@ -17656,6 +17764,14 @@
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
   },
+  "refusalPrivacyRecord": "Rien n'a été enregistré : la politique de conservation ou le stockage de données n'est pas un registre actif de cette entreprise, ou l'une de ses valeurs a été refusée.",
+  "@refusalPrivacyRecord": {
+    "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalRetentionHold": "Ce gel n'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.",
+  "@refusalRetentionHold": {
+    "description": "#4534 privacy records: refusalRetentionHold"
+  },
   "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -17723,6 +17839,10 @@
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
+  },
+  "refusalVatReturn": "Cette déclaration de TVA ne peut pas être modifiée ainsi : sa période est déposée ou chevauche une déclaration déposée, la période n’est pas valide, ou l’entreprise n’est pas assujettie à la TVA. Préparez-la de nouveau, ou déclarez le changement dans la période suivante.",
+  "@refusalVatReturn": {
+    "description": "#4533 VAT filing profiles: refusalVatReturn"
   },
   "regionalClock": "Horloge",
   "@regionalClock": {
@@ -19243,6 +19363,55 @@
   "retentionKeptReviewEnded": "Conservé jusqu’à ce qu’une personne vérifie la règle de conservation ; sa durée a pris fin le {date}",
   "retentionKeptUntil": "Conservé jusqu’au {date} selon {rule}",
   "retentionPeriodEnded": "La durée de conservation a pris fin : l’espace peut examiner l’effacement",
+  "retentionPoliciesEmpty": "Aucune politique de conservation pour l'instant.",
+  "@retentionPoliciesEmpty": {
+    "description": "#4534 privacy records: retentionPoliciesEmpty"
+  },
+  "retentionPoliciesSubtitle": "Combien de temps l'entreprise conserve ce que couvre chaque politique, et sur quelle base",
+  "@retentionPoliciesSubtitle": {
+    "description": "#4534 privacy records: retentionPoliciesSubtitle"
+  },
+  "retentionPoliciesTitle": "Politiques de conservation",
+  "@retentionPoliciesTitle": {
+    "description": "#4534 privacy records: retentionPoliciesTitle"
+  },
+  "retentionPolicyAdd": "Ajouter une politique",
+  "@retentionPolicyAdd": {
+    "description": "#4534 privacy records: retentionPolicyAdd"
+  },
+  "retentionPolicyBasis": "Base légale ou motif",
+  "@retentionPolicyBasis": {
+    "description": "#4534 privacy records: retentionPolicyBasis"
+  },
+  "retentionPolicyEditTitle": "Modifier la politique de conservation",
+  "@retentionPolicyEditTitle": {
+    "description": "#4534 privacy records: retentionPolicyEditTitle"
+  },
+  "retentionPolicyMonths": "{months, plural, one{{months} mois} other{{months} mois}}",
+  "@retentionPolicyMonths": {
+    "description": "#4534 privacy records: retentionPolicyMonths",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionPolicyNewTitle": "Nouvelle politique de conservation",
+  "@retentionPolicyNewTitle": {
+    "description": "#4534 privacy records: retentionPolicyNewTitle"
+  },
+  "retentionPolicyNoPeriod": "Aussi longtemps que la base l'exige",
+  "@retentionPolicyNoPeriod": {
+    "description": "#4534 privacy records: retentionPolicyNoPeriod"
+  },
+  "retentionPolicyPeriod": "Durée en mois",
+  "@retentionPolicyPeriod": {
+    "description": "#4534 privacy records: retentionPolicyPeriod"
+  },
+  "retentionPolicyPeriodHint": "Laisser vide quand la base fixe la durée",
+  "@retentionPolicyPeriodHint": {
+    "description": "#4534 privacy records: retentionPolicyPeriodHint"
+  },
   "retentionResetRefused": "Rien n’a été supprimé : la comptabilité doit encore être conservée. {why}",
   "retentionTitle": "Durées de conservation",
   "@retentionTitle": {
@@ -27160,6 +27329,70 @@
   "vatExigibilityTitle": "Exigibilité de la TVA",
   "@vatExigibilityTitle": {
     "description": "#896 vat exigibility: vatExigibilityTitle"
+  },
+  "vatFilingFactsNotRecorded": "Cette déclaration a été déposée avant que ses informations soient enregistrées : confirmez-les pour ce fichier.",
+  "@vatFilingFactsNotRecorded": {
+    "description": "#4533 VAT filing profiles: vatFilingFactsNotRecorded"
+  },
+  "vatFilingProfileAdd": "Ajouter des informations de déclaration",
+  "@vatFilingProfileAdd": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileAdd"
+  },
+  "vatFilingProfileFactsInvalid": "Ces informations ne correspondent pas au pays : un code fiscal italien a 16 lettres et chiffres, ou 11 chiffres.",
+  "@vatFilingProfileFactsInvalid": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileFactsInvalid"
+  },
+  "vatFilingProfileMalformed": "Indiquez le pays et le jour à partir duquel les informations s’appliquent ; un service des impôts a au plus 120 caractères.",
+  "@vatFilingProfileMalformed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileMalformed"
+  },
+  "vatFilingProfileNewTitle": "Nouvelles informations de déclaration",
+  "@vatFilingProfileNewTitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNewTitle"
+  },
+  "vatFilingProfileNoOffice": "Aucun service des impôts indiqué",
+  "@vatFilingProfileNoOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileNoOffice"
+  },
+  "vatFilingProfilePeriodBusiness": "Comme réglé pour l’entreprise",
+  "@vatFilingProfilePeriodBusiness": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilePeriodBusiness"
+  },
+  "vatFilingProfileSaveFailed": "Les informations de déclaration n’ont pas pu être enregistrées.",
+  "@vatFilingProfileSaveFailed": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSaveFailed"
+  },
+  "vatFilingProfileSummary": "{country} · à partir du {date}",
+  "@vatFilingProfileSummary": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileSummary country is the country code; date arrives formatted.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vatFilingProfileTaken": "Ce pays a déjà des informations à partir de ce jour.",
+  "@vatFilingProfileTaken": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaken"
+  },
+  "vatFilingProfileTaxOffice": "Service des impôts",
+  "@vatFilingProfileTaxOffice": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOffice"
+  },
+  "vatFilingProfileTaxOfficeCode": "Code du service des impôts",
+  "@vatFilingProfileTaxOfficeCode": {
+    "description": "#4533 VAT filing profiles: vatFilingProfileTaxOfficeCode"
+  },
+  "vatFilingProfilesEmpty": "Aucune information de déclaration conservée. Le fichier de TVA demande les informations du pays et conserve ici vos premières réponses.",
+  "@vatFilingProfilesEmpty": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesEmpty"
+  },
+  "vatFilingProfilesSubtitle": "Qui dépose les déclarations de TVA dans chaque pays, à partir du jour où chaque ensemble d’informations s’applique. Une déclaration garde les informations avec lesquelles elle a été préparée.",
+  "@vatFilingProfilesSubtitle": {
+    "description": "#4533 VAT filing profiles: vatFilingProfilesSubtitle"
   },
   "vatGroupDeposit": "Consigne (hors TVA)",
   "@vatGroupDeposit": {

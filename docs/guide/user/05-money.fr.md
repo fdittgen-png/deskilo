@@ -669,6 +669,26 @@ Les numéros dont le fichier d’un comptable a besoin sont conservés une fois 
 - Un export parti d’un profil le montre dans le journal des exports, quoi qu’il arrive ensuite au profil.
 - Le numéro de conseiller compte de 1 à 7 chiffres et le numéro de client de 1 à 5 ; la longueur des comptes va de 4 à 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Profils de déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Qui dépose les déclarations de TVA est conservé par pays, avec le jour à partir duquel chaque ensemble d’informations s’applique : le service des impôts, le numéro fiscal allemand (Steuernummer), la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée : le fichier d’une déclaration déposée ne change pas quand l’entreprise ou ses informations changent ensuite.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de déclaration de TVA**.
+2. Touchez **Ajouter des informations de déclaration**, choisissez le **Pays** et le jour à partir duquel les informations s’appliquent, remplissez ce que le pays demande et enregistrez.
+3. Pour changer les informations, touchez une ligne : une nouvelle ligne part de ses informations avec un jour qui lui est propre. La ligne précédente reste pour les déclarations préparées avec elle.
+4. Touchez **Retirer** sur une ligne qui ne s’applique plus. **Profils retirés** les liste, avec **Rétablir**.
+
+**Bon à savoir**
+
+- Une déclaration enregistre, quand elle est préparée, l’entreprise telle qu’elle est et la ligne en vigueur le dernier jour de la période. Préparée de nouveau, elle les reprend ; déposée, elle les garde.
+- La première fois qu’un fichier de TVA demande les informations du pays (le déclarant italien, les indicateurs espagnols, la Steuernummer), les réponses sont conservées ici à partir du premier jour de la période : le fichier suivant ne demande plus rien.
+- Une déclaration déposée avant cette fonction n’a pas d’informations enregistrées : son fichier les demande de nouveau et le dit.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profils de paiement
 

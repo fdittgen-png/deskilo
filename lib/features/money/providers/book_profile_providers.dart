@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../workspace/providers/workspace_providers.dart';
@@ -98,4 +98,10 @@ final accountingExportSourceProvider = Provider<AccountingExportSource>(
     ref.watch(accountingSourceQueriesProvider),
     () => GenericJournalExport(ref.read(bookProfileRepositoryProvider)),
   ),
+);
+
+/// #4534 -- the active retention policies of [workspaceId] a new hold may name, as id and name. None here: the composition root
+/// wires the business's own records (the money feature never imports the profile feature).
+final holdRetentionPoliciesProvider = FutureProvider.autoDispose.family<List<({String id, String name})>, String>(
+  (ref, workspaceId) async => const [],
 );

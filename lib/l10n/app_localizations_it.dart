@@ -8484,6 +8484,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataReportTitle => 'Rapporto dati dello spazio';
 
   @override
+  String get dataStoreAdd => 'Aggiungi un archivio di dati';
+
+  @override
+  String get dataStoreEditTitle => 'Modifica l\'archivio di dati';
+
+  @override
+  String get dataStoreNewTitle => 'Nuovo archivio di dati';
+
+  @override
+  String get dataStorePurpose => 'Finalità del trattamento';
+
+  @override
+  String get dataStoresEmpty => 'Ancora nessun archivio di dati.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Dove l\'azienda conserva dati personali, per quale finalità, secondo quale politica di conservazione';
+
+  @override
+  String get dataStoresTitle => 'Archivi di dati';
+
+  @override
   String get dateFieldImpossible => 'Questa data non esiste.';
 
   @override
@@ -13355,6 +13377,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featurePriceNegotiationsTitle => 'Negoziazioni di prezzo';
 
   @override
+  String get featurePrivacyRecordsDesc =>
+      'L\'azienda tiene a registro le proprie politiche di conservazione e i propri archivi di dati. Un\'informativa sulla privacy e un blocco di conservazione indicano una politica invece di descriverla a parole; un\'azienda senza registri mantiene le proprie parole.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Registri della privacy';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'Il proprietario sceglie un anno, vede i giorni festivi che diventerebbero giorni di chiusura e conferma. Rilanciare un anno non aggiunge nulla, e un mese già fatturato viene saltato e nominato: generare i festivi non cambia mai una fattura già emessa.';
 
@@ -13864,6 +13893,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureVatDeclarationsTitle => 'Dichiarazioni IVA';
+
+  @override
+  String get featureVatFilingProfilesDesc =>
+      'L’impresa conserva, per Paese, chi presenta le sue dichiarazioni IVA, con la data da cui si applica ogni dato: l’ufficio delle entrate, il numero fiscale del Paese, la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata; una modifica successiva non cambia mai una dichiarazione presentata.';
+
+  @override
+  String get featureVatFilingProfilesTitle => 'Profili di dichiarazione IVA';
 
   @override
   String get featureVatGroups => 'Gruppi IVA';
@@ -21977,6 +22013,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataCustomersDesc => 'A chi si fattura';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'I luoghi in cui l\'azienda conserva dati personali, con la loro finalità e la politica di conservazione che seguono.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Le categorie sotto cui si registra una spesa o un giustificativo: un elenco proprio, con parole proprie.';
 
@@ -22019,6 +22059,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Dove si conservano le merci';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'I periodi per cui l\'azienda conserva dati personali, ciascuno con la sua base. Un\'informativa sulla privacy, un archivio di dati e un blocco di conservazione ne indicano uno.';
 
   @override
   String get masterDataSearchHint =>
@@ -28252,6 +28296,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Conservazione: $name. $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Conservazione: $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'I suoi diritti: $contact';
   }
@@ -28300,6 +28358,28 @@ class AppLocalizationsIt extends AppLocalizations {
       'Facoltativo. Attivo, l\'indirizzo di questo dispositivo e ogni notifica passano dal servizio push; disattivo, l\'app continua a funzionare e a questo dispositivo non viene inviato nulla.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Indica un nome da 1 a 120 caratteri che nessun altro registro attivo di questo tipo usi.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'Un periodo è un numero intero di mesi da 1 a 1200, oppure vuoto.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Scegli una politica di conservazione attiva dell\'azienda.';
+
+  @override
+  String get privacyRecordSaveFailed =>
+      'Il registro non è stato salvato. Riprova.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Scrivi da 1 a 500 caratteri.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Registri ritirati';
+
+  @override
   String get privacyRequestsAnswered => 'Evase';
 
   @override
@@ -28316,6 +28396,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'In attesa di risposta';
+
+  @override
+  String get privacyRetentionPolicyField => 'Politica di conservazione';
+
+  @override
+  String get privacyRetentionPolicyNone => 'Nessuna registrata';
 
   @override
   String get privacySelfServiceOff =>
@@ -30804,6 +30890,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa installazione è uno spazio personale: non ospita alcuno spazio di lavoro. Crei lo spazio di lavoro su un\'installazione che ne ospita.';
 
   @override
+  String get refusalPrivacyRecord =>
+      'Non è stato salvato nulla: la politica di conservazione o l\'archivio di dati non è un registro attivo di questa attività, oppure uno dei suoi valori è stato rifiutato.';
+
+  @override
+  String get refusalRetentionHold =>
+      'Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.';
+
+  @override
   String get refusalServiceCategory =>
       'Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
 
@@ -30930,6 +31024,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalVatRateVersioned =>
       'Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.';
+
+  @override
+  String get refusalVatReturn =>
+      'Questa dichiarazione IVA non può essere modificata così: il suo periodo è presentato o si sovrappone a una dichiarazione presentata, il periodo non è valido, oppure l’impresa non è soggetta a IVA. La prepari di nuovo, oppure dichiari la modifica nel periodo successivo.';
 
   @override
   String get regionalClock => 'Orologio';
@@ -32750,6 +32848,51 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'Il periodo di conservazione è terminato: lo spazio può esaminare la cancellazione';
+
+  @override
+  String get retentionPoliciesEmpty =>
+      'Ancora nessuna politica di conservazione.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'Per quanto tempo l\'azienda conserva ciò che ogni politica copre, e su quale base';
+
+  @override
+  String get retentionPoliciesTitle => 'Politiche di conservazione';
+
+  @override
+  String get retentionPolicyAdd => 'Aggiungi una politica';
+
+  @override
+  String get retentionPolicyBasis => 'Base giuridica o motivo';
+
+  @override
+  String get retentionPolicyEditTitle =>
+      'Modifica la politica di conservazione';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months mesi',
+      one: '$months mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'Nuova politica di conservazione';
+
+  @override
+  String get retentionPolicyNoPeriod => 'Finché la base lo richiede';
+
+  @override
+  String get retentionPolicyPeriod => 'Periodo in mesi';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Lasciare vuoto quando la base fissa il termine';
 
   @override
   String retentionResetRefused(String why) {
@@ -45949,6 +46092,59 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatExigibilityTitle => 'Esigibilità dell’IVA';
+
+  @override
+  String get vatFilingFactsNotRecorded =>
+      'Questa dichiarazione è stata presentata prima che i suoi dati fossero registrati: li confermi per questo file.';
+
+  @override
+  String get vatFilingProfileAdd => 'Aggiunga dati di dichiarazione';
+
+  @override
+  String get vatFilingProfileFactsInvalid =>
+      'Questi dati non corrispondono al Paese: un codice fiscale italiano ha 16 lettere e cifre, oppure 11 cifre.';
+
+  @override
+  String get vatFilingProfileMalformed =>
+      'Indichi il Paese e il giorno da cui si applicano i dati; un ufficio delle entrate ha al massimo 120 caratteri.';
+
+  @override
+  String get vatFilingProfileNewTitle => 'Nuovi dati di dichiarazione';
+
+  @override
+  String get vatFilingProfileNoOffice =>
+      'Nessun ufficio delle entrate indicato';
+
+  @override
+  String get vatFilingProfilePeriodBusiness => 'Come impostato per l’impresa';
+
+  @override
+  String get vatFilingProfileSaveFailed =>
+      'Non è stato possibile salvare i dati di dichiarazione.';
+
+  @override
+  String vatFilingProfileSummary(String country, String date) {
+    return '$country · dal $date';
+  }
+
+  @override
+  String get vatFilingProfileTaken =>
+      'Questo Paese ha già dati da quel giorno.';
+
+  @override
+  String get vatFilingProfileTaxOffice => 'Ufficio delle entrate';
+
+  @override
+  String get vatFilingProfileTaxOfficeCode =>
+      'Codice dell’ufficio delle entrate';
+
+  @override
+  String get vatFilingProfilesEmpty =>
+      'Nessun dato di dichiarazione conservato. Il file IVA chiede i dati del Paese e conserva qui le Sue prime risposte.';
+
+  @override
+  String get vatFilingProfilesSubtitle =>
+      'Chi presenta le dichiarazioni IVA in ogni Paese, dal giorno in cui si applica ciascun insieme di dati. Una dichiarazione conserva i dati con cui è stata preparata.';
 
   @override
   String get vatGroupDeposit => 'Cauzione (fuori IVA)';
