@@ -15,7 +15,6 @@ import '../../../core/jurisdiction/installed_accounting_formats.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../workspace/providers/workspace_providers.dart' show sitesProvider;
 import '../application/generic_journal_export.dart';
 import '../application/originals_summary.dart';
 import '../domain/accounting_export_profile.dart';
@@ -24,6 +23,7 @@ import '../domain/audit_trail.dart';
 import '../domain/gobd_package.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
+import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_run.dart';
 import 'datev_profile.dart';
@@ -282,7 +282,7 @@ extension GermanAccountingExports on AccountingExportRun {
   Future<List<DatevProfileChoice>> _datevProfiles() async {
     try {
       final all = await ref.read(accountingExportProfilesProvider(workspace.id).future);
-      final sites = {for (final s in await ref.read(sitesProvider.future)) s.id: s.name};
+      final sites = ref.read(accountingSystemsScopeProvider).issuers;
       return [
         for (final p in all)
           if (!p.retired && p.formatId == datevProfileFormat)
@@ -337,8 +337,7 @@ extension GermanAccountingExports on AccountingExportRun {
           formatId: format.id,
           year: year,
           bytes: bytes,
-          rows: rows,
-          documents: exported.length,
+          counts: (rows: rows, documents: exported.length),
           profileId: profileId,
         );
   }

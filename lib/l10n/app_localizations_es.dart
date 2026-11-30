@@ -8606,9 +8606,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get datevProfileLabel => 'Perfil';
-
-  @override
   String get datevProfileNone => 'Escribir los números';
 
   @override

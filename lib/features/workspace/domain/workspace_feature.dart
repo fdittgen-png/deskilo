@@ -451,8 +451,7 @@ enum WorkspaceFeature {
   counterStockOnKeys,
   paymentTermProfiles,
   serviceCategories,
-  tillCategories,
-  accountingExportProfiles;
+  tillCategories, accountingExportProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

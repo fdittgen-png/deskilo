@@ -8611,9 +8611,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get datevProfileLabel => 'Profilo';
-
-  @override
   String get datevProfileNone => 'Digitare i numeri';
 
   @override

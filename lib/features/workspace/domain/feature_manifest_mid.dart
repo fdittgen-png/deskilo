@@ -441,4 +441,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     tier: FeatureTier.platform,
     defaultOn: false,
   ),
+  // #4532 — the settings an accountant's file needs (DATEV's consultant and client numbers, account length, debtor and creditor bases) kept per
+  // issuer instead of typed on every export. Off until an owner asks for it; the export asks for the numbers as before.
+  WorkspaceFeature.accountingExportProfiles: FeatureManifestEntry(
+    feature: WorkspaceFeature.accountingExportProfiles,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.accountingConnectors,
+    defaultOn: false,
+  ),
 };

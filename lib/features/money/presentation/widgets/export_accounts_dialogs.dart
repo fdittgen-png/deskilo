@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_export_profile.dart';
 
 /// The account dialogs for the three mapped exports (#669).
@@ -163,6 +164,21 @@ class DatevExportSettings {
 /// #4532 -- a profile offered to the DATEV dialog: its issuer's name and the numbers it keeps.
 typedef DatevProfileChoice = ({String id, String label, DatevProfileSettings settings});
 
+/// #4532 -- the choice of the profile the numbers are taken from.
+Widget _profileField(AppLocalizations l10n, ValueNotifier<String> chosen, List<DatevProfileChoice> profiles, void Function(String id) take) =>
+    ValueListenableBuilder<String>(
+      valueListenable: chosen,
+      builder: (context, id, _) => AppDropdownField<String>(
+        key: const ValueKey('datev-profile'),
+        label: l10n.uxProfileSection,
+        value: id,
+        items: [('', l10n.datevProfileNone), for (final p in profiles) (p.id, p.label)],
+        onChanged: (v) {
+          if (v != null) take(v);
+        },
+      ),
+    );
+
 Future<DatevExportSettings?> showDatevAccountsDialog(
   BuildContext context, {
   required String costCentre,
@@ -232,19 +248,7 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
-          if (profiles.isNotEmpty)
-            ValueListenableBuilder<String>(
-              valueListenable: chosen,
-              builder: (context, id, _) => AppDropdownField<String>(
-                key: const ValueKey('datev-profile'),
-                label: l10n.datevProfileLabel,
-                value: id,
-                items: [('', l10n.datevProfileNone), for (final p in profiles) (p.id, p.label)],
-                onChanged: (v) {
-                  if (v != null) take(v);
-                },
-              ),
-            ),
+          if (profiles.isNotEmpty) _profileField(l10n, chosen, profiles, take),
           field('datev-consultant', consultant,
               l10n.datevConsultantNumber),
           field('datev-client', client,

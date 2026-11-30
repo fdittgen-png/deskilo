@@ -11376,10 +11376,6 @@
       }
     }
   },
-  "datevProfileLabel": "Profile",
-  "@datevProfileLabel": {
-    "description": "#4532 accounting export profiles: datevProfileLabel"
-  },
   "datevProfileNone": "Type the numbers",
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"

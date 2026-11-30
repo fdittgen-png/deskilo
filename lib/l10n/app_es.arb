@@ -4934,10 +4934,6 @@
     }
   },
   "datevProblemTaxKey": "no hay ningún BU-Schlüssel registrado para el {percent} en la cuenta {account}",
-  "datevProfileLabel": "Perfil",
-  "@datevProfileLabel": {
-    "description": "#4532 accounting export profiles: datevProfileLabel"
-  },
   "datevProfileNone": "Escribir los números",
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"

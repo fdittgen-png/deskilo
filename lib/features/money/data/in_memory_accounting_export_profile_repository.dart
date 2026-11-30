@@ -12,6 +12,7 @@ class InMemoryAccountingExportProfiles implements AccountingExportProfileReposit
 
   final Map<String, List<AccountingExportProfile>> _byWorkspace = {};
   int _next = 0;
+  static const _target = 'datev';
 
   List<AccountingExportProfile> _of(String workspaceId) => _byWorkspace.putIfAbsent(workspaceId, () => []);
 
@@ -35,8 +36,6 @@ class InMemoryAccountingExportProfiles implements AccountingExportProfileReposit
     String workspaceId, {
     String? id,
     String? siteId,
-    String target = 'datev',
-    String formatId = datevProfileFormat,
     required DatevProfileSettings settings,
     required String requestId,
   }) async {
@@ -47,12 +46,12 @@ class InMemoryAccountingExportProfiles implements AccountingExportProfileReposit
       if (at < 0) throw _refused('accounting_export_profile_unknown');
       return all[at] = all[at].copyWith(settings: settings);
     }
-    if (all.any((p) => !p.retired && p.siteId == siteId && p.target == target && p.formatId == formatId)) throw _refused('profile_taken');
+    if (all.any((p) => !p.retired && p.siteId == siteId && p.target == _target && p.formatId == datevProfileFormat)) throw _refused('profile_taken');
     final made = AccountingExportProfile(
       id: '$workspaceId-profile-${_next++}',
       siteId: siteId,
-      target: target,
-      formatId: formatId,
+      target: _target,
+      formatId: datevProfileFormat,
       settings: settings,
       retired: false,
     );

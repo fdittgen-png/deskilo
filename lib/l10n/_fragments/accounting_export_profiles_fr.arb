@@ -91,10 +91,6 @@
   "@refusalAccountingExportProfile": {
     "description": "#4532 accounting export profiles: refusalAccountingExportProfile"
   },
-  "datevProfileLabel": "Profil",
-  "@datevProfileLabel": {
-    "description": "#4532 accounting export profiles: datevProfileLabel"
-  },
   "datevProfileNone": "Saisir les numéros",
   "@datevProfileNone": {
     "description": "#4532 accounting export profiles: datevProfileNone"

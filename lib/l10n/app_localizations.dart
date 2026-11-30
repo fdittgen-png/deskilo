@@ -13565,12 +13565,6 @@ abstract class AppLocalizations {
   /// **'no BU-Schlüssel is recorded for {percent} on account {account}'**
   String datevProblemTaxKey(String percent, String account);
 
-  /// #4532 accounting export profiles: datevProfileLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get datevProfileLabel;
-
   /// #4532 accounting export profiles: datevProfileNone
   ///
   /// In en, this message translates to:

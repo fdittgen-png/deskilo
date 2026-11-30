@@ -485,7 +485,7 @@ class AccountingExportRun {
         // A download that did not happen is no access to the books.
         if (!handedOut) return;
         await ref.read(bookPeriodCommandProvider).logExportBytes(workspace.id,
-            formatId: format.id, year: year, bytes: bytes, rows: files.length, documents: yearInvoices.length);
+            formatId: format.id, year: year, bytes: bytes, counts: (rows: files.length, documents: yearInvoices.length));
       },
     );
   }

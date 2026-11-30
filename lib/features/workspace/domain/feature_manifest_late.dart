@@ -388,15 +388,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     requires: WorkspaceFeature.accountingBook,
     defaultOn: false,
   ),
-  // #4532 — the settings an accountant's file needs (DATEV's consultant and client numbers, account length, debtor and creditor bases) kept per
-  // issuer instead of typed on every export. Off until an owner asks for it; the export asks for the numbers as before.
-  WorkspaceFeature.accountingExportProfiles: FeatureManifestEntry(
-    feature: WorkspaceFeature.accountingExportProfiles,
-    surface: FeatureSurface.money,
-    tier: FeatureTier.platform,
-    requires: WorkspaceFeature.accountingConnectors,
-    defaultOn: false,
-  ),
   // The bank's own statements read into the space: each movement once,
   // matched to an invoice by the reference the payer typed and confirmed
   // by a person, or kept in a work list. Asked for: it needs the space's
