@@ -66,7 +66,7 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
   },
   // The services screen: priced accessories and where a service is taxed.
   // #3308 — the passes are what the space sells at the desk, beside its services.
-  'services': {_F.accessorySupplements, _F.supplyClassification, _F.guestPasses},
+  'services': {_F.accessorySupplements, _F.supplyClassification, _F.guestPasses, _F.serviceCategories},
   'purchases': {
     _F.supplyExpenses,
     _F.supplierContacts,

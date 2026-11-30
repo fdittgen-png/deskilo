@@ -65,8 +65,8 @@ class TillKeysOrLayout extends ConsumerWidget {
     if (till == null || !ref.watch(tillLayoutsOnProvider)) return generated;
     final layout = ref.watch(tillPublishedLayoutProvider((workspaceId: workspaceId, tillId: till))).value;
     final sold = items.value;
-    // no layout, or the items not read yet (or not readable): the generated keys say so in their own way
-    if (layout == null || layout.pages.isEmpty || sold == null) return generated;
+    // no layout, one with nothing to sell (#4543), or the items not read yet (or not readable): the generated keys stand
+    if (layout == null || layout.pages.isEmpty || !layout.sells || sold == null) return generated;
     return _LaidOut(
       key: const ValueKey('till-layout-laid-out'),
       layout: layout,

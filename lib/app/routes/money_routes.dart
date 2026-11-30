@@ -37,6 +37,7 @@ import '../../features/money/presentation/screens/purchase_orders_screen.dart';
 import '../../features/money/presentation/screens/recorded_payments_screen.dart';
 import '../../features/money/presentation/screens/repartition_wizard_screen.dart';
 import '../../features/money/presentation/screens/report_editor_screen.dart';
+import '../../features/money/presentation/screens/service_categories_screen.dart';
 import '../../features/money/presentation/screens/services_screen.dart';
 import '../../features/money/presentation/screens/supplier_contact_roles_screen.dart';
 import '../../features/money/presentation/screens/suppliers_desk.dart';
@@ -280,14 +281,13 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
       builder: (context, state) => const GuestPassesScreen(),
     ),
     // #4496 — the bank accounts statements are imported into (Master data).
-    GoRoute(
-      path: Routes.moneyBankAccounts,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money')),
-      builder: (context, state) => const BankAccountsScreen(),
-    ),
-    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles (Master data).
+    GoRoute(path: Routes.moneyBankAccounts, builder: (context, state) => const BankAccountsScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money'))),
+    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories (Master data).
     GoRoute(path: Routes.moneyExpenseCategories, builder: (context, state) => const ExpenseCategoriesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money'))),
+    GoRoute(path: Routes.moneyServiceCategories, builder: (context, state) => const ServiceCategoriesScreen(),
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.serviceCategories], to: '/money'))),
     GoRoute(path: Routes.moneyPaymentTermProfiles, builder: (context, state) => const PaymentTermProfilesScreen(),
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.paymentTermProfiles], to: '/money'))),
     GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),

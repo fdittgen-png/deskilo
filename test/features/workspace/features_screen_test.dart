@@ -99,7 +99,8 @@ void main() {
     // #4514 — counterCashReasons: editing the cash reasons is asked for.
     // #4523 — stockLabels: printing labels is asked for.
     // #4520 — counterStockOnKeys: the stock on the till keys is asked for.
-    expect(onCount, featureManifest.length - 83);
+    // #4530 — tillCategories: editing the till categories is asked for.
+    expect(onCount, featureManifest.length - 84);
   });
 
   testWidgets(

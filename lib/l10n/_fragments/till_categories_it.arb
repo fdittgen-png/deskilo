@@ -1,0 +1,17 @@
+{
+  "featureTillCategoriesTitle": "Categorie di cassa",
+  "featureTillCategoriesDesc": "I chip della cassa raggruppano i tasti secondo queste categorie, in quest'ordine. Un gruppo o un articolo ne sceglie una; una categoria archiviata resta dov'è e non viene più proposta. Disattivata, la cassa raggruppa comunque i tasti secondo le categorie degli articoli.",
+  "tillCategoriesTitle": "Categorie di cassa",
+  "tillCategoriesSubtitle": "I chip sotto cui la cassa raggruppa i tasti, nell'ordine mostrato qui.",
+  "tillCategoriesAdd": "Aggiungi una categoria",
+  "tillCategoriesEdit": "Modifica la categoria",
+  "tillCategoriesName": "Nome",
+  "tillCategoriesNameMissing": "Dia un nome alla categoria.",
+  "tillCategoriesNameTooLong": "Al massimo {max} caratteri.",
+  "tillCategoriesNameTaken": "Un'altra categoria ha già questo nome.",
+  "tillCategoriesUnknown": "Questa categoria non appartiene a questa attività.",
+  "tillCategoriesArchived": "Archiviata",
+  "tillCategoriesArchivedHelp": "Una categoria archiviata resta sui gruppi e sugli articoli che la portano e sui loro tasti di cassa; non viene più proposta.",
+  "tillCategoriesArchivedName": "{name} (archiviata)",
+  "tillCategoriesSaved": "La categoria è salvata."
+}

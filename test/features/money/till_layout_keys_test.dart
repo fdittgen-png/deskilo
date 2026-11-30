@@ -97,7 +97,35 @@ Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required
   return calls;
 }
 
+/// #4543 -- a published layout with the basket and the payment keys only: nothing to sell.
+Future<DemoTillLayouts> _payOnly() async {
+  final store = DemoTillLayouts();
+  final grid = TillGrid(cols: 4, rows: 6, cells: [
+    TillCell(kindWire: TillWidgetKind.basket.wire, col: 0, row: 0, colSpan: 2, rowSpan: 2),
+    TillCell(kindWire: TillWidgetKind.functionKey.wire, col: 2, row: 0, params: const {tillCellFunctionParam: 'pay_cash'}),
+  ]);
+  final layout = TillLayout(name: 'Pay only', pages: [TillPage(name: 'Sale', grids: {for (final s in TillLayoutSize.values) s: grid})]);
+  final v = await store.save('ws-1', requestId: 'r1', tillId: _till, layout: layout, expectedVersion: 0);
+  await store.publish('ws-1', requestId: 'r2', tillId: _till, expectedVersion: v);
+  return store;
+}
+
 void main() {
+  testWidgets('#4543 a published layout with nothing to sell leaves the till its generated keys', (tester) async {
+    final calls = await _open(tester, await tester.runAsync(_payOnly) as DemoTillLayouts, on: true);
+    expect(find.byKey(const ValueKey('till-keys')), findsOneWidget);
+    expect(find.byKey(const ValueKey('till-layout-keys')), findsNothing);
+    await tester.tap(find.text('Oat milk'));
+    expect(calls, ['tap demo-item-milk -']);
+  });
+
+  test('#4543 a layout sells with an item key or a category key, and not with the basket and payment keys alone', () {
+    TillLayout of(List<TillCell> cells) => TillLayout(name: 'L', pages: [TillPage(name: 'P', grids: {TillLayoutSize.tablet: TillGrid(cols: 4, rows: 4, cells: cells)})]);
+    expect(of([TillCell(kindWire: TillWidgetKind.basket.wire, col: 0, row: 0)]).sells, isFalse);
+    expect(of([TillCell(kindWire: TillWidgetKind.itemKey.wire, col: 0, row: 0, params: tillItemKeyParams('i', 'I'))]).sells, isTrue);
+    expect(of([TillCell(kindWire: TillWidgetKind.categoryKey.wire, col: 0, row: 0, params: tillCategoryKeyParams(0, 'Drinks'))]).sells, isTrue);
+  });
+
   testWidgets('the published layout rings up its item, runs its function keys, and disables a key no longer sold', (tester) async {
     final calls = await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
     expect(find.byKey(const ValueKey('till-layout-keys')), findsOneWidget);

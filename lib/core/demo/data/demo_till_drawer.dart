@@ -16,6 +16,13 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
+/// #4530 -- the Demo shop's till categories, the shelves its items sit on (demo_stock_ledger.dart names them by code).
+const List<TillCategory> _demoTillCategories = [
+  TillCategory(code: 'coffee', name: 'Coffee', position: 10),
+  TillCategory(code: 'fresh', name: 'Fresh', position: 20),
+  TillCategory(code: 'gifts', name: 'Gifts', position: 30),
+];
+
 PostgrestException _refused(String code, String message, {String? reason, Map<String, Object?> more = const {}}) => PostgrestException(
   message: message,
   code: code,
@@ -218,6 +225,36 @@ class DemoTillDrawer implements TillDrawerPort {
     if (!_reasons.any((r) => r.code == code.trim() && r.offeredFor(process))) {
       throw _refused(DkCode.dkl13, 'this reason is not on the business\'s list', reason: 'reason_unknown');
     }
+  }
+
+  /// #4530 (1019) -- the business's till categories: the ones the Demo's items carry.
+  final DemoTable<TillCategory> _categories = DemoTable((c) => c.code, _demoTillCategories);
+
+  @override
+  Future<List<TillCategory>> tillCategories(String workspaceId) async => tillCategoriesInOrder(_categories);
+
+  @override
+  Future<TillCategory> saveTillCategory(String workspaceId, {String? code, required String name, int? position, bool? archived}) async {
+    final named = name.trim();
+    final problems = checkTillCategory(name: named, code: code, others: _categories);
+    if (problems.contains(TillCategoryProblem.nameTaken)) {
+      throw _refused(DkCode.dkl13, 'another till category has this name', reason: 'category_name_taken');
+    }
+    if (problems.isNotEmpty) throw _refused(DkCode.dkl13, 'a till category has a name of at most 40 characters', reason: 'category_name');
+    if (code == null) {
+      final made = TillCategory(
+        code: tillCategoryCodeOf(named, taken: {for (final c in _categories) c.code}),
+        name: named,
+        position: position ?? _categories.fold<int>(0, (m, c) => c.position > m ? c.position : m) + 10,
+        archived: archived ?? false,
+      );
+      _categories.add(made);
+      return made;
+    }
+    final at = _categories.indexOfId(code);
+    if (at < 0) throw _refused(DkCode.dkg04, 'not a till category of this business', reason: 'till_category');
+    final was = _categories[at];
+    return _categories[at] = TillCategory(code: code, name: named, position: position ?? was.position, archived: archived ?? was.archived);
   }
 
   @override
