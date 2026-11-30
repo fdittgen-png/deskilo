@@ -6,6 +6,8 @@
 // marked as one, it never repeats a payment. No dependency: the commands are a handful of bytes.
 import 'dart:typed_data';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack;
+
 /// The code page the printer is told to use (ESC t n) and the table that turns text into its bytes.
 enum EscposCodePage {
   /// PC437 (the printer's usual default): é ß ñ à, no euro sign.
@@ -28,6 +30,13 @@ enum EscposCodePage {
   }
 }
 
+/// #4436 -- a line's track IDs as the roll prints them: `LOT-7 ×3, LOT-9 ×1`; a page without the × sign (PC437)
+/// prints `LOT-7 x3`, never a question mark.
+String _tracksText(List<LineTrack> tracks, EscposCodePage page) {
+  final text = tracks.map((t) => t.text).join(', ');
+  return page.byteOf(0xD7) == null ? text.replaceAll('×', 'x') : text;
+}
+
 // The upper halves (0x80-0xFF) of the two pages, one character per byte.
 const _cp437 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ';
 const _cp858 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈ€ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´­±‗¾¶§÷¸°¨·¹³²■ ';
@@ -48,13 +57,17 @@ class EscposProfile {
 
 /// One line of the receipt: its words, the quantity when it is not one, and its amount.
 class ReceiptPrintLine {
-  const ReceiptPrintLine({required this.label, required this.amount, this.detail = ''});
+  const ReceiptPrintLine({required this.label, required this.amount, this.detail = '', this.tracks = const []});
 
   final String label;
   final String amount;
 
   /// A second, indented line under the label (for instance `0.35 kg`); empty when there is none.
   final String detail;
+
+  /// #4436 -- the track IDs this goods line took, as the receipt froze them (`LOT-7 ×3`, a piece's tag); none for a
+  /// line that took nothing traced, so an untraced receipt prints as before.
+  final List<LineTrack> tracks;
 }
 
 /// A tender as the receipt says it: its words and its amount.
@@ -128,6 +141,7 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
   for (final l in receipt.lines) {
     out.pair(l.label, l.amount, cols);
     if (l.detail.isNotEmpty) out.line('  ${l.detail}');
+    if (l.tracks.isNotEmpty) out.line('  ${_tracksText(l.tracks, profile.codePage)}');
   }
   out
     ..line('-' * cols)

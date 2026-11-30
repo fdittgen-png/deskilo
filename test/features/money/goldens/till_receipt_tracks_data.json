@@ -1,0 +1,66 @@
+{
+  "workspace": "Épicerie du Marché",
+  "receipt_title": "Receipt R-00002",
+  "issued": "2026-11-22 10:05",
+  "lines": [
+    {
+      "label": "Honey",
+      "amount": "18,00 €",
+      "detail": "3 jar",
+      "negative": false,
+      "track_ids": "LOT-7 ×2, LOT-9 ×1",
+      "tracks": [
+        {
+          "kind": "lot",
+          "code": "LOT-7",
+          "quantity": "2",
+          "expires_on": "",
+          "text": "LOT-7 ×2"
+        },
+        {
+          "kind": "lot",
+          "code": "LOT-9",
+          "quantity": "1",
+          "expires_on": "",
+          "text": "LOT-9 ×1"
+        }
+      ]
+    },
+    {
+      "label": "Knife",
+      "amount": "24,00 €",
+      "detail": "",
+      "negative": false,
+      "track_ids": "TAG-0042",
+      "tracks": [
+        {
+          "kind": "piece",
+          "code": "TAG-0042",
+          "quantity": "",
+          "expires_on": "",
+          "text": "TAG-0042"
+        }
+      ]
+    },
+    {
+      "label": "Oat milk",
+      "amount": "2,10 €",
+      "detail": "",
+      "negative": false
+    }
+  ],
+  "receipt_tax_label": "of which tax",
+  "receipt_tax": "7,35 €",
+  "receipt_total_label": "Total",
+  "total": "44,10 €",
+  "receipt_tenders": [
+    {
+      "label": "Cash",
+      "amount": "50,00 €"
+    }
+  ],
+  "receipt_change_label": "Change",
+  "receipt_change": "5,90 €",
+  "receipt_copy": "",
+  "receipt_footer": "Thank you"
+}

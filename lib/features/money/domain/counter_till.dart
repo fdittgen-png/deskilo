@@ -4,6 +4,7 @@
 // (`counter_receipt_draft_v1`), numbers and takes tenders in ONE command (`counter_receipt_finalize_v1`) and says
 // whether the country allows any of it (`counter_readiness_v1`); this file is what it answers and the port the till
 // uses. Amounts are MINOR units; a quantity is an exact decimal string; nothing here prices a line.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, lineTracksOf;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'counter_receipt_document.dart';
@@ -267,6 +268,12 @@ class TillSoldLine {
     return TillSoldLine(lineNo: r.integer('line_no'), tracks: [for (final t in r.listOrAbsent('tracks')) TillTrack.fromJson(t)]);
   }
 }
+
+/// #4436 -- [tracks] as a document's line names them (the shared reader of every document): what cannot be read, an
+/// unknown kind or a track without a code, is left out, never guessed.
+List<LineTrack> lineTracksOfSale(List<TillTrack> tracks) => lineTracksOf([
+  for (final t in tracks) {'kind': t.kind, 'code': t.code, 'quantity': t.quantity ?? ''},
+]);
 
 /// A sale made: its number and totals.
 class TillSold {

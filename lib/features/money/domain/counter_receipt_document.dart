@@ -5,6 +5,7 @@
 // reads version 1 and refuses any other version rather than guess it, and it reads only the keys version 1 defines,
 // so a later writer's added keys are ignored. The document is shown as the server froze it: the reader prices
 // nothing, and a document whose lines, tax breakdown and totals do not agree is said to disagree, never repaired.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, lineTracksOf;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
@@ -41,9 +42,13 @@ class CounterReceiptLine {
     required this.taxMinor,
     required this.grossMinor,
     this.returned = false,
+    this.tracks = const [],
   });
 
   final String label;
+
+  /// #4436 -- the track IDs this goods line took, frozen with the receipt (0939); none for a line of no traced goods.
+  final List<LineTrack> tracks;
 
   /// #4478 -- a deposit brought back: its amounts are below zero and it is taken off the sale.
   final bool returned;
@@ -73,6 +78,7 @@ class CounterReceiptLine {
       taxMinor: _minor(amounts, 'tax_minor'),
       grossMinor: _minor(amounts, 'gross_minor'),
       returned: r.isTrue('returned'),
+      tracks: lineTracksOf(r.raw('tracks')),
     );
   }
 }
