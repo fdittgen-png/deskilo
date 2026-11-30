@@ -3,7 +3,9 @@
 // #4432 (G18) -- "Every movement of this lot" on a movement's page: the steps in order with their places, pieces and
 // documents; a document the reader may not see is said, never left out; the current movement is marked and the
 // others open their own page; a cut-short chain says so; a failed read is asked again and is never an empty chain.
-// The answer of 0923 is read as the server writes it. At phone and desk width.
+// The answer of 0923 is read as the server writes it. #4436: a sold line read backwards names what it took, each lot
+// with its quantity and each piece by its tag, before its steps; a sold line that took nothing says the chain is empty.
+// At phone and desk width.
 import 'package:deskilo/features/stock/domain/stock_trace_chain.dart';
 import 'package:deskilo/features/stock/presentation/stock_chain_section.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -32,23 +34,47 @@ const _answer = {
   'truncated': true,
 };
 
+/// What 0940 answers for a sold line that took two lots and one piece of the second, its sale the only step.
+const _sold = {
+  'subject': 'sale_line',
+  'steps': [
+    {'movement_id': 'm-9', 'at': '2026-11-22T09:00:00Z', 'reason': 'sale', 'quantity': 3,
+     'from': {'code': 'FLOOR'}, 'to': {'code': 'CUSTOMER'}, 'pieces': 1,
+     'document': {'kind': 'counter_receipt', 'id': 'cr-1', 'label': 'R-00002'}},
+  ],
+  'took': {
+    'lots': ['a', 'b'],
+    'pieces': ['x'],
+    'tracks': [
+      {'kind': 'lot', 'lot_id': 'a', 'code': 'SUP-A', 'quantity': '2'},
+      {'kind': 'lot', 'lot_id': 'b', 'code': 'SUP-B', 'quantity': '1'},
+      {'kind': 'piece', 'piece_id': 'x', 'code': 'E28068940000401561D6CC01', 'lot_id': 'b'},
+    ],
+  },
+  'truncated': false,
+};
+
 class _Reader implements StockTraceChainReader {
-  _Reader({this.fail = false});
+  _Reader({this.fail = false, this.answer = _answer});
 
   bool fail;
+  final Map<String, Object?> answer;
   int calls = 0;
 
   @override
   Future<TraceChain> chain(String workspaceId, {String? lotId, String? pieceId, String? movementId, String? counterLineId}) async {
     calls++;
     if (fail) throw StateError('offline');
-    return TraceChain.fromJson(_answer);
+    return TraceChain.fromJson(answer);
   }
 }
 
-Future<void> _pump(WidgetTester tester, _Reader reader, Size size) => pumpApp(
+const _movement = StockChainSection(workspaceId: 'ws-1', movementId: 'm-2');
+const _line = StockChainSection(workspaceId: 'ws-1', counterLineId: 'line-1');
+
+Future<void> _pump(WidgetTester tester, _Reader reader, Size size, {StockChainSection section = _movement}) => pumpApp(
   tester,
-  const Scaffold(body: SingleChildScrollView(child: StockChainSection(workspaceId: 'ws-1', movementId: 'm-2'))),
+  Scaffold(body: SingleChildScrollView(child: section)),
   size: size,
   overrides: [stockTraceChainReaderProvider.overrideWithValue(reader)],
 );
@@ -91,6 +117,33 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('stock-chain-step-m-3')), findsOneWidget);
         expect(reader.calls, 2);
+      });
+
+      testWidgets('a sold line names each lot it took with its quantity and each piece by its tag', (tester) async {
+        await _pump(tester, _Reader(answer: _sold), size, section: _line);
+        await tester.pumpAndSettle();
+        expect(find.text(_en.stockChainSaleTitle), findsOneWidget);
+        String took(int i) => (tester.widget<ListTile>(find.byKey(ValueKey('stock-chain-took-$i'))).title! as Text).data!;
+        expect([took(0), took(1), took(2)], [
+          _en.stockChainTookLot('SUP-A', '2'),
+          _en.stockChainTookLot('SUP-B', '1'),
+          _en.stockChainTookPiece('E28068940000401561D6CC01'),
+        ]);
+        expect(find.byKey(const ValueKey('stock-chain-took-3')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-chain-empty')), findsNothing,
+            reason: 'one step, but what the line took is shown');
+        expect(tester.getTopLeft(find.byKey(const ValueKey('stock-chain-took-2'))).dy,
+            lessThan(tester.getTopLeft(find.byKey(const ValueKey('stock-chain-step-m-9'))).dy),
+            reason: 'what was taken comes before the steps');
+        expect(find.textContaining(_en.stockChainReceipt('R-00002')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a sold line that took nothing traced says its chain is empty', (tester) async {
+        await _pump(tester, _Reader(answer: const {'subject': 'sale_line', 'steps': <Object?>[]}), size, section: _line);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('stock-chain-empty')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-chain-took-0')), findsNothing);
       });
     });
   }

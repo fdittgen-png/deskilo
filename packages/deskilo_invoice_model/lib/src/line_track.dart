@@ -68,6 +68,10 @@ List<LineTrack> _lineTracksFrom(Object? snapshot) {
   ];
 }
 
+/// The tracks a frozen line carries (`tracks`, as the counter receipt's own frozen lines do, 0939); read as
+/// [lineTracksByLineId] reads each row's.
+List<LineTrack> lineTracksOf(Object? snapshot) => _lineTracksFrom(snapshot);
+
 /// The embedded `invoice_line_tracks` rows (`[{line_id, tracks}]`) as the tracks by line id; a row without a line id,
 /// and anything that is not a list, reads as none.
 Map<String, List<LineTrack>> lineTracksByLineId(Object? embedded) => {

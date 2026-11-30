@@ -88,6 +88,7 @@ ReceiptPrint counterReceiptPrint(
           detail: l.quantity == '1'
               ? ''
               : '${l.quantity.replaceAll('.', separator)} ${l.unit}'.trim(),
+          tracks: l.tracks,
         ),
     ],
     taxLabel: l10n.tillReceiptTax,
