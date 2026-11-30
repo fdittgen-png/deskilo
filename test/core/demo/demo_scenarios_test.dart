@@ -93,6 +93,7 @@ import 'package:deskilo/features/money/providers/payment_term_profile_providers.
 import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
+import 'package:deskilo/features/profile/data/in_memory_privacy_record_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -1629,6 +1630,24 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         refused = e.details == 'profile_taken';
       }
       return again.id == made.id && again.settings.clientNumber == '12345' && refused;
+    },
+  ),
+  // #4534 — privacy records: the business's retention policies and data stores; a policy retired later stays on the store that names it.
+  WorkspaceFeature.privacyRecords: _action(
+    _owner,
+    'Ada retires the policy her member files follow: the store keeps naming it, and a new store cannot name a retired policy',
+    (w) async {
+      final repo = InMemoryPrivacyRecords.starter();
+      final members = (await repo.policies(demoFirstSpaceId)).firstWhere((p) => p.periodMonths == null);
+      await repo.setPolicyRetired(demoFirstSpaceId, members.id, retired: true, requestId: 'req-1');
+      final files = (await repo.stores(demoFirstSpaceId)).firstWhere((s) => s.policyId == members.id);
+      var refused = false;
+      try {
+        await repo.saveStore(demoFirstSpaceId, name: 'Mailing list', purpose: 'News', policyId: members.id, requestId: 'req-2');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'policy';
+      }
+      return files.policyId == members.id && refused;
     },
   ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.

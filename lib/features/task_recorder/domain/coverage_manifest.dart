@@ -360,7 +360,7 @@ const List<RouteCoverage> routeCoverage = [
     CoverageStatus.planned,
     owner: '#1884',
   ),
-  RouteCoverage('/settings/sites', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/settings/sites', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/retention-policies', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/data-stores', CoverageStatus.planned, owner: '#1884'), // #4534
   RouteCoverage(
     '/money/status',
     CoverageStatus.excluded,
@@ -420,7 +420,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/sales', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/cash', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/accounting', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/money/accounting/exports', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting-export-profiles', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/accounting/exports', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting-export-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/vat-filing-profiles', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/accounting/connected', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage(
     '/money/repartition-wizard',

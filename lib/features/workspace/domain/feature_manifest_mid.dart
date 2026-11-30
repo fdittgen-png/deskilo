@@ -78,6 +78,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
       surface: FeatureSurface.members,
       tier: FeatureTier.core,
     ),
+  // #4534 — the data stores and retention policies a business keeps on record: a privacy notice and a retention hold name a
+  // policy by its record. Off until an owner asks for it; a notice and a hold keep their words as before.
+  WorkspaceFeature.privacyRecords: FeatureManifestEntry(
+    feature: WorkspaceFeature.privacyRecords,
+    surface: FeatureSurface.settings,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.memberDataExport,
+    defaultOn: false,
+  ),
   // #720 — Finances as three faces (Payments · Consumption · Invoices)
   // under one period chooser. OFF keeps the single column.
   WorkspaceFeature.financeFaces: FeatureManifestEntry(
@@ -448,6 +457,16 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.accountingConnectors,
+    defaultOn: false,
+  ),
+  // #4533 — who files a VAT return, kept per business and country with the date each fact applies from (tax office, tax number, period,
+  // the Italian declarant, the Spanish flags), and frozen on each return. Off: the file is built from the business as it stands now and the
+  // country's facts are asked each time, as before.
+  WorkspaceFeature.vatFilingProfiles: FeatureManifestEntry(
+    feature: WorkspaceFeature.vatFilingProfiles,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.vatDeclarations,
     defaultOn: false,
   ),
 };

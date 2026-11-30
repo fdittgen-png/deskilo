@@ -3080,6 +3080,26 @@ Die Nummern, die die Datei eines Steuerberaters braucht, werden einmal je Ausste
 - Ein Export, der von einem Profil ausging, zeigt es im Exportprotokoll, was auch später mit dem Profil geschieht.
 - Die Beraternummer hat 1 bis 7 Ziffern, die Mandantennummer 1 bis 5; die Kontenlänge liegt zwischen 4 und 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Profile für die Umsatzsteuer-Voranmeldung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Wer die Umsatzsteuererklärungen abgibt, wird je Land festgehalten, mit dem Tag, ab dem die Angaben gelten: Finanzamt, Steuernummer, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; die Datei einer abgegebenen Erklärung ändert sich nicht, wenn sich das Unternehmen oder die Angaben später ändern.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Profile für die Umsatzsteuer-Voranmeldung**.
+2. Tippen Sie auf **Erklärungsangaben hinzufügen**, wählen Sie das **Land** und den Tag, ab dem die Angaben gelten, füllen Sie aus, was das Land verlangt, und speichern Sie.
+3. Um die Angaben zu ändern, tippen Sie auf eine Zeile: Eine neue Zeile beginnt mit ihren Angaben und einem eigenen Tag. Die frühere Zeile bleibt für die Erklärungen, die mit ihr erstellt wurden.
+4. Tippen Sie bei einer Zeile, die nicht mehr gilt, auf **Stilllegen**. **Stillgelegte Profile** listet sie, mit **Wieder aktivieren**.
+
+**Gut zu wissen**
+
+- Eine Erklärung hält beim Erstellen das Unternehmen fest, wie es ist, und die Zeile, die am letzten Tag des Zeitraums gilt. Erneut erstellt, übernimmt sie beides neu; abgegeben, behält sie es.
+- Fragt eine Umsatzsteuerdatei zum ersten Mal die Angaben des Landes ab (die italienische erklärende Person, die spanischen Kennzeichen, die Steuernummer), werden die Antworten hier ab dem ersten Tag des Zeitraums festgehalten: Die nächste Datei fragt nichts mehr.
+- Eine Erklärung, die vor dieser Funktion abgegeben wurde, hat keine festgehaltenen Angaben: Ihre Datei fragt sie erneut ab und sagt es.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Zahlungsprofile
 
@@ -4416,6 +4436,28 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 #### Organisation
 
 **Standorte**: die Adressen des Unternehmens und die Ebenen an jeder.
+
+**Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](#datenschutzverzeichnisse)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Datenschutzverzeichnisse
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrungsrichtlinien**, wie lange es aufbewahrt, was jede umfasst, und auf welcher Grundlage, und seine **Datenspeicher**, wo es personenbezogene Daten speichert, zu welchem Zweck und nach welcher Richtlinie. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen dann eine Richtlinie, statt sie in Worten zu beschreiben. Ein Unternehmen ohne Verzeichnis schreibt seine Aufbewahrung wie bisher in Worten. Die Funktion **Datenschutzverzeichnisse** schaltet dies ein.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten**, dann **Aufbewahrungsrichtlinien**, und tippen Sie auf **Richtlinie hinzufügen**. Geben Sie einen Namen, die **Frist in Monaten** (leer, wenn die Grundlage die Frist bestimmt, etwa die Dauer eines Vertrags) und die **Rechtsgrundlage oder Grund** an und speichern Sie.
+2. Öffnen Sie **Datenspeicher** und tippen Sie auf **Datenspeicher hinzufügen**. Geben Sie einen Namen und den **Zweck der Verarbeitung** an, wählen Sie seine **Aufbewahrungsrichtlinie** und speichern Sie.
+3. Tippen Sie bei einem nicht mehr genutzten Eintrag auf **Stilllegen**; **Zurückgezogene Einträge** listet ihn, mit **Wieder aktivieren**.
+4. Wenn Sie eine Aufbewahrungssperre setzen, wählen Sie neben ihrem Grund die **Aufbewahrungsrichtlinie**, der sie folgt.
+
+**Gut zu wissen**
+
+- Ein Datenschutzhinweis, der eine Richtlinie nennt, zeigt ihre Frist und Grundlage aus dem Verzeichnis. Eine später zurückgezogene Richtlinie bleibt auf den Hinweisen, Speichern und Sperren, die sie nennen; ein neuer Eintrag nennt nur eine aktive Richtlinie.
+- Zwei aktive Einträge einer Art können keinen Namen teilen. Ein Eintrag wird nie gelöscht, nur zurückgezogen.
+- Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200.
 
 <!-- anchor: user.workspace.settings.units -->
 ### Maßeinheiten

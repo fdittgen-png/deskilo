@@ -3080,6 +3080,26 @@ Les numéros dont le fichier d’un comptable a besoin sont conservés une fois 
 - Un export parti d’un profil le montre dans le journal des exports, quoi qu’il arrive ensuite au profil.
 - Le numéro de conseiller compte de 1 à 7 chiffres et le numéro de client de 1 à 5 ; la longueur des comptes va de 4 à 8.
 
+<!-- anchor: user.money.vat.filing.profiles -->
+### Profils de déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Qui dépose les déclarations de TVA est conservé par pays, avec le jour à partir duquel chaque ensemble d’informations s’applique : le service des impôts, le numéro fiscal allemand (Steuernummer), la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée : le fichier d’une déclaration déposée ne change pas quand l’entreprise ou ses informations changent ensuite.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de déclaration de TVA**.
+2. Touchez **Ajouter des informations de déclaration**, choisissez le **Pays** et le jour à partir duquel les informations s’appliquent, remplissez ce que le pays demande et enregistrez.
+3. Pour changer les informations, touchez une ligne : une nouvelle ligne part de ses informations avec un jour qui lui est propre. La ligne précédente reste pour les déclarations préparées avec elle.
+4. Touchez **Retirer** sur une ligne qui ne s’applique plus. **Profils retirés** les liste, avec **Rétablir**.
+
+**Bon à savoir**
+
+- Une déclaration enregistre, quand elle est préparée, l’entreprise telle qu’elle est et la ligne en vigueur le dernier jour de la période. Préparée de nouveau, elle les reprend ; déposée, elle les garde.
+- La première fois qu’un fichier de TVA demande les informations du pays (le déclarant italien, les indicateurs espagnols, la Steuernummer), les réponses sont conservées ici à partir du premier jour de la période : le fichier suivant ne demande plus rien.
+- Une déclaration déposée avant cette fonction n’a pas d’informations enregistrées : son fichier les demande de nouveau et le dit.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Profils de paiement
 
@@ -4416,6 +4436,28 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 #### Organisation
 
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
+
+**Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](#registres-de-confidentialité)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Registres de confidentialité
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une entreprise peut tenir ses registres de confidentialité : ses **Politiques de conservation**, combien de temps elle conserve ce que chacune couvre et sur quelle base, et ses **Stockages de données**, où elle conserve des données personnelles, dans quel but et selon quelle politique. Un avis de confidentialité et un gel de conservation désignent alors une politique au lieu de la décrire en mots. Une entreprise qui n’en tient pas écrit sa conservation en mots, comme avant. La fonction **Registres de confidentialité** l’active.
+
+**Étapes**
+
+1. Ouvrez **Données de base**, puis **Politiques de conservation**, et touchez **Ajouter une politique**. Indiquez un nom, la **Durée en mois** (vide quand la base fixe la durée, comme celle d’un contrat) et la **Base légale ou motif**, puis enregistrez.
+2. Ouvrez **Stockages de données** et touchez **Ajouter un stockage de données**. Indiquez un nom et la **Finalité du traitement**, choisissez sa **Politique de conservation**, et enregistrez.
+3. Touchez **Retirer** sur un registre qui ne sert plus ; **Registres retirés** le liste, avec **Rétablir**.
+4. Quand vous posez un gel de conservation, choisissez la **Politique de conservation** qu’il suit à côté de son motif.
+
+**Bon à savoir**
+
+- Un avis de confidentialité qui désigne une politique affiche sa durée et sa base depuis le registre. Une politique retirée plus tard reste sur les avis, stockages et gels qui la désignent ; un nouveau ne désigne qu’une politique active.
+- Deux registres actifs d’un même type ne peuvent pas partager un nom. Un registre n’est jamais supprimé, seulement retiré.
+- Une durée est un nombre entier de mois de 1 à 1200.
 
 <!-- anchor: user.workspace.settings.units -->
 ### Unités de mesure

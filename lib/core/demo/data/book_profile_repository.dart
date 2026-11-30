@@ -291,6 +291,7 @@ class FakeRetentionHoldRepository implements RetentionHoldRepository {
     String? issuerSiteId,
     String? docClass,
     required String reason,
+    String? policyId,
   }) async {
     final hold = RetentionHold(
       id: 'hold-${holds.length + 1}',
@@ -299,6 +300,7 @@ class FakeRetentionHoldRepository implements RetentionHoldRepository {
       docClass: docClass,
       reason: reason.trim(),
       placedAt: now(),
+      policyId: policyId,
     );
     holds.add(hold);
     return hold;

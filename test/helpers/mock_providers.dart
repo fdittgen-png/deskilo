@@ -122,6 +122,7 @@ import 'package:deskilo/features/money/domain/recorded_payments.dart'
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
+import 'package:deskilo/features/money/domain/vat_filing_profile.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
@@ -138,6 +139,7 @@ import 'package:deskilo/features/money/providers/service_category_providers.dart
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
 import 'package:deskilo/features/money/providers/usage_read_providers.dart';
+import 'package:deskilo/features/money/providers/vat_filing_profile_providers.dart';
 import 'package:deskilo/features/money/providers/vies_providers.dart';
 import 'package:deskilo/features/plan/domain/accessory_repository.dart';
 import 'package:deskilo/features/plan/domain/charging_station_repository.dart';
@@ -146,6 +148,7 @@ import 'package:deskilo/features/plan/providers/accessory_providers.dart';
 import 'package:deskilo/features/plan/providers/charging_station_providers.dart';
 import 'package:deskilo/features/plan/providers/default_level_controller.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
+import 'package:deskilo/features/profile/domain/privacy_records.dart';
 import 'package:deskilo/features/profile/domain/profile_repository.dart';
 import 'package:deskilo/features/profile/providers/personal_preferences_providers.dart';
 import 'package:deskilo/features/profile/providers/profile_providers.dart';
@@ -274,6 +277,8 @@ List<Override> standardTestOverrides({
   ExpenseCategoryRepository? expenseCategories,
   ServiceCategoryRepository? serviceCategories,
   AccountingExportProfileRepository? accountingExportProfiles,
+  PrivacyRecordRepository? privacyRecords,
+  VatFilingProfileRepository? vatFilingProfiles,
   PaymentTermProfileRepository? paymentTermProfiles,
   SupplierContactRepository? supplierContacts,
   // #3587 — a test of the payments read brings its own; else the Demo's
@@ -399,6 +404,8 @@ List<Override> standardTestOverrides({
     expenseCategoryRepositoryProvider.overrideWith((ref) => expenseCategories ?? InMemoryExpenseCategories()),
     serviceCategoryRepositoryProvider.overrideWith((ref) => serviceCategories ?? InMemoryServiceCategories()),
     accountingExportProfileRepositoryProvider.overrideWith((ref) => accountingExportProfiles ?? InMemoryAccountingExportProfiles()),
+    privacyRecordRepositoryProvider.overrideWith((ref) => privacyRecords ?? InMemoryPrivacyRecords()),
+    vatFilingProfileRepositoryProvider.overrideWith((ref) => vatFilingProfiles ?? InMemoryVatFilingProfiles()),
     // #4522 — the business's payment-term profiles, in memory: none until a test gives some.
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
