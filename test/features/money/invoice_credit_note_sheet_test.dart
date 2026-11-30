@@ -6,6 +6,7 @@
 // quantities are bounded before anything is sent; a refusal is worded; and a
 // lost answer is looked for, then the same lines go again under the SAME
 // request id, which the server answers with the credit note already made.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
@@ -261,7 +262,7 @@ void main() {
           final commands = await _pump(tester, size);
           commands.failWith = const PostgrestException(
             message: 'invoice already voided',
-            code: 'DKI03',
+            code: DkCode.dki03,
             details: '{"reason": "voided"}',
           );
           await _openSheet(tester);

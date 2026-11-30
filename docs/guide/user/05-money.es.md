@@ -811,7 +811,7 @@ Una línea marcada **Vendido de las existencias** en una factura sin mes (o en u
 
 **Público:** Administrador/a · Propietario
 
-Una factura rectificativa corrige una factura sin mes emitida con razón: el cliente devuelve dos de tres artículos, o un servicio resultó menor. Es un documento numerado propio que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Necesita el derecho a emitir facturas y la función **Facturas rectificativas** (#4558).
+Una factura rectificativa corrige una factura sin mes emitida con razón: el cliente devuelve dos de tres artículos, o un servicio resultó menor. Es un documento numerado propio que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Necesita el derecho a emitir facturas y la función **Facturas rectificativas**.
 
 **Pasos**
 

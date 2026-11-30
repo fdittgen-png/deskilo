@@ -3,7 +3,7 @@
 // #4558 — the invoices' sources of the workspace workbook, kept apart from
 // `workspace_export_sources.dart` so neither file outgrows its length budget.
 // [workspaceExportSources] spreads them in place: the order is unchanged.
-part of 'workspace_export_sources.dart';
+import 'workspace_export_sources.dart';
 
 /// The invoices, their maturities and their last sending.
 const List<ExportSource> workspaceMoneyExportSources = [

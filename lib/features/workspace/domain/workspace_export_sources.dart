@@ -8,10 +8,9 @@
 // columns the migrations leave behind.
 import 'package:meta/meta.dart';
 
-part 'workspace_export_sources_money.dart';
+import 'workspace_export_sources_money.dart';
 
 /// One table the workbook reads.
-@visibleForTesting
 class ExportSource {
   const ExportSource(
     this.table, {

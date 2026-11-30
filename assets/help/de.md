@@ -3078,7 +3078,7 @@ Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder 
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der Kunde gibt zwei von drei Artikeln zurück, oder eine Leistung fiel kleiner aus. Sie ist ein eigenes nummeriertes Dokument, das die Rechnung und die gutgeschriebenen Positionen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Sie brauchen das Recht, Rechnungen auszustellen, und die Funktion **Gutschriften zu Rechnungen** (#4558).
+Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der Kunde gibt zwei von drei Artikeln zurück, oder eine Leistung fiel kleiner aus. Sie ist ein eigenes nummeriertes Dokument, das die Rechnung und die gutgeschriebenen Positionen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Sie brauchen das Recht, Rechnungen auszustellen, und die Funktion **Gutschriften zu Rechnungen**.
 
 **Schritte**
 

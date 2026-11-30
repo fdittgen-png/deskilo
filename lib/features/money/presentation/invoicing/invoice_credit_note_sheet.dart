@@ -63,36 +63,17 @@ String _refusalText(AppLocalizations l10n, Refusal refusal) =>
       CreditNoteRefusal.other => l10n.invoiceCreditNoteRefusedOther,
     };
 
-/// The credit note of [invoice]: answers whether one was issued.
-Future<bool> showInvoiceCreditNoteSheet(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice,
-) {
-  final form = _CreditNoteForm(context, ref, invoice);
-  return showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: form.l10n.invoiceCreditNoteTitle(invoice.number),
-      submitLabel: form.l10n.invoiceCreditNoteSubmit,
-      submitKey: const ValueKey('invoice-credit-submit'),
-      onDispose: form.fields.dispose,
-      validate: form.validate,
-      onSubmit: form.submit,
-      builder: form.build,
-    ),
-  );
-}
-
-/// The sheet's lines, what was typed and the attempt whose answer did not
-/// come: sent again as it was, the lines locked until it is known.
-class _CreditNoteForm {
-  _CreditNoteForm(this.context, this.ref, this.invoice)
-    : l10n = context.l10n,
-      lines = creditableLines(
-        invoice,
-        ref.read(invoicesProvider).value ?? const <Invoice>[],
-      ) {
+/// The credit note of [invoice], against the [invoices] already read: the
+/// sheet's lines, what was typed and the attempt whose answer did not come,
+/// sent again as it was, the lines locked until it is known.
+class InvoiceCreditNoteSheet {
+  InvoiceCreditNoteSheet(
+    this.context,
+    this.ref,
+    this.invoice,
+    Iterable<Invoice> invoices,
+  ) : l10n = context.l10n,
+      lines = creditableLines(invoice, invoices) {
     fields = FormControllers({for (final l in lines) l.lineId: ''});
   }
 
@@ -105,6 +86,20 @@ class _CreditNoteForm {
   CreditNoteAttempt? pending;
 
   CreditNoteIssuance get _issuance => ref.read(creditNoteIssuanceProvider);
+
+  /// Opens the sheet: answers whether a credit note was issued.
+  Future<bool> show() => showAppFormSheet(
+    context,
+    AppFormSheet(
+      title: l10n.invoiceCreditNoteTitle(invoice.number),
+      submitLabel: l10n.invoiceCreditNoteSubmit,
+      submitKey: const ValueKey('invoice-credit-submit'),
+      onDispose: fields.dispose,
+      validate: validate,
+      onSubmit: submit,
+      builder: build,
+    ),
+  );
 
   Map<String, String> validate() => {
     for (final l in lines)

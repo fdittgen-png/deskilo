@@ -4,6 +4,7 @@
 // take, the quantities it accepts, the refusals in its terms, the credit note
 // sent once and looked for by its request id, and the workbook column naming
 // the invoice a credit note credits.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
@@ -267,25 +268,25 @@ void main() {
     test('DKI01 with a line over what is left, the feature off, DKI03, anything else', () {
       expect(
         creditNoteRefusalOf(
-          const Refusal(code: 'DKI01', details: 'line_1_quantity_over'),
+          const Refusal(code: DkCode.dki01, details: 'line_1_quantity_over'),
         ),
         CreditNoteRefusal.overLeft,
       );
       expect(
         creditNoteRefusalOf(
-          const Refusal(code: 'DKI01', details: 'invoice_feature_disabled'),
+          const Refusal(code: DkCode.dki01, details: 'invoice_feature_disabled'),
         ),
         CreditNoteRefusal.featureOff,
       );
       expect(
         creditNoteRefusalOf(
-          const Refusal(code: 'DKI03', details: '{"reason": "voided"}'),
+          const Refusal(code: DkCode.dki03, details: '{"reason": "voided"}'),
         ),
         CreditNoteRefusal.voided,
       );
       expect(
         creditNoteRefusalOf(
-          const Refusal(code: 'DKI01', details: 'not_creditable'),
+          const Refusal(code: DkCode.dki01, details: 'not_creditable'),
         ),
         CreditNoteRefusal.other,
       );
@@ -312,7 +313,7 @@ void main() {
     test('a refusal keeps the server\'s code and details', () async {
       commands.failWith = const PostgrestException(
         message: 'invoice_essentials_missing',
-        code: 'DKI01',
+        code: DkCode.dki01,
         details: 'line_1_quantity_over',
       );
       final out = await issuance.issue(_attempt);

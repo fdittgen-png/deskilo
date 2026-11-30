@@ -811,7 +811,7 @@ A line marked **Sold from stock** on an invoice without a month (or on an accept
 
 **Audience:** Administrator · Owner
 
-A credit note corrects an invoice without a month that was rightly issued: the customer returns two of three items, or one service turned out smaller. It is a numbered document of its own that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. You need the right to issue invoices and the **Credit notes for invoices** feature (#4558).
+A credit note corrects an invoice without a month that was rightly issued: the customer returns two of three items, or one service turned out smaller. It is a numbered document of its own that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. You need the right to issue invoices and the **Credit notes for invoices** feature.
 
 **Steps**
 

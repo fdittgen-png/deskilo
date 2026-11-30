@@ -3222,7 +3222,7 @@ Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur u
 
 **Public:** Administrateur·rice · Propriétaire
 
-Un avoir corrige une facture sans mois émise à bon droit : le client rend deux articles sur trois, ou une prestation s'est révélée plus petite. C'est un document numéroté à part entière qui cite la facture et les lignes et quantités qu'il crédite, aux prix et à la TVA facturés. Il vous faut le droit d'émettre des factures et la fonctionnalité **Avoirs sur factures** (#4558).
+Un avoir corrige une facture sans mois émise à bon droit : le client rend deux articles sur trois, ou une prestation s'est révélée plus petite. C'est un document numéroté à part entière qui cite la facture et les lignes et quantités qu'il crédite, aux prix et à la TVA facturés. Il vous faut le droit d'émettre des factures et la fonctionnalité **Avoirs sur factures**.
 
 **Étapes**
 

@@ -811,7 +811,7 @@ Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un pre
 
 **Destinatari:** Amministratore · Proprietario
 
-Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente rende due articoli su tre, o un servizio è risultato più piccolo. È un documento numerato a sé che cita la fattura e le righe e quantità che accredita, ai prezzi e all'IVA fatturati. Le servono il diritto di emettere fatture e la funzione **Note di credito sulle fatture** (#4558).
+Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente rende due articoli su tre, o un servizio è risultato più piccolo. È un documento numerato a sé che cita la fattura e le righe e quantità che accredita, ai prezzi e all'IVA fatturati. Le servono il diritto di emettere fatture e la funzione **Note di credito sulle fatture**.
 
 **Passaggi**
 

@@ -364,11 +364,13 @@ class InvoiceMoreMenu extends ConsumerWidget {
         invoiceLifecycleOf(invoice, match) == InvoiceLifecycle.open;
     final partly = r?.stage == ReceivableStage.partlyPaid;
     // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
-    // credit notes correct is never also cancelled.
-    final all = ref.watch(invoicesProvider).value ?? const <Invoice>[];
-    final credit = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
+    // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
+    // and Cancel stays as before: the server refuses a credited invoice in words.
+    final all = ref.watch(invoicesProvider).value;
+    final credit = all != null &&
+        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
         creditableLines(invoice, all).isNotEmpty;
-    final cancel = open && creditNotesOf(invoice, all).isEmpty;
+    final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
     if (!(open || partly || awaitsReplacement || credit)) return const [];
     return [
       ('invoice-more-corrections', l.invoicePageMoreCorrections, null),
@@ -382,7 +384,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
         (
           'invoice-more-credit-note',
           l.invoiceCreditNoteAction,
-          () => showInvoiceCreditNoteSheet(context, ref, invoice),
+          () => InvoiceCreditNoteSheet(context, ref, invoice, all).show(),
         ),
       if (cancel) ...[
         (
