@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// #4516 -- the unit of a goods line is a picker over the business's units, the ones the item converts from first. A unit the item cannot
-// convert to asks "1 box = [n] pieces" and is saved as the item's conversion, then the line takes the unit at its converted price;
-// cancelling, a refusal and a number that is not one leave the line as it was; "New unit…" opens the units editor and comes back to the draft.
+// #4545 -- the unit of a goods line is the one picker of every line: it offers the units the item converts from and nothing else (no
+// "define a conversion", no "New unit…" inside a sale), and a unit picked takes the line at that unit's price.
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
@@ -20,15 +19,14 @@ const _kg = LineUnit(code: 'kg', label: 'Kilogram');
 class _World {
   final List<({String unit, int num, int den})> saved = [];
   bool refuse = false;
-  int opened = 0;
   List<LineUnit> converts = [_piece];
 }
 
-Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {bool canAddUnits = true, bool canSave = true}) async {
+Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {bool canAdd = true, List<LineUnit> converts = const [_piece]}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final w = _World();
+  final w = _World()..converts = converts;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -37,11 +35,7 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
         itemOrderUnitsProvider.overrideWith(
           (ref, key) async => ItemOrderUnits(units: w.converts, saleUnit: 'piece', inventoryUnit: 'piece'),
         ),
-        itemUnitPriceProvider.overrideWith((ref, key) async => switch (key.unit) {
-          'box' => 1200,
-          _ => 100,
-        }),
-        if (canSave)
+        if (canAdd)
           itemConversionSaverProvider.overrideWith(
             (ref) => ({required workspaceId, required itemId, required unit, required factorNum, required factorDen}) async {
               if (w.refuse) return false;
@@ -50,7 +44,10 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
               return true;
             },
           ),
-        if (canAddUnits) newUnitOpenerProvider.overrideWith((ref) => (context, ws) async => w.opened++),
+        itemUnitPriceProvider.overrideWith((ref, key) async => switch (key.unit) {
+          'box' => 1200,
+          _ => 100,
+        }),
       ],
       child: MaterialApp(
         locale: const Locale('en'),
@@ -96,26 +93,38 @@ Future<void> _openPicker(WidgetTester tester) async {
 void main() {
   for (final (label, size) in [('390 wide', const Size(390, 900)), ('1440 wide', const Size(1440, 900))]) {
     group(label, () {
-      testWidgets('an item with no conversion offers every unit: its own first, the others to define, then New unit…', (tester) async {
+      testWidgets('the picker offers the units the item converts from, and no other unit of the business', (tester) async {
         final form = StandaloneLineForm();
         addTearDown(form.dispose);
         await _pump(tester, form, size);
         expect(tester.takeException(), isNull);
-        expect(find.byKey(const ValueKey('standalone-line-0-goods-unit-pick')), findsOneWidget, reason: 'not locked on the item\'s own unit');
         await _openPicker(tester);
-        expect(find.text('Box (set a conversion)'), findsOneWidget);
-        expect(find.text('Kilogram (set a conversion)'), findsOneWidget);
-        expect(find.text('New unit…'), findsOneWidget);
-        final shown = [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''];
-        expect(shown.indexOf('Piece'), lessThan(shown.indexOf('Box (set a conversion)')), reason: 'the units the item converts from come first');
+        expect(find.text('Piece'), findsWidgets);
+        expect(find.text('Box'), findsNothing, reason: 'a unit the item does not convert to is never offered as a unit: the invoice would refuse it');
+        expect(find.text('Kilogram'), findsNothing);
+        expect(find.text('Add a conversion…'), findsOneWidget, reason: 'for whoever may edit the item: the way to make it one');
+        expect(find.text('New unit…'), findsNothing, reason: 'units are made on the Master data page');
       });
 
-      testWidgets('a unit with no conversion asks "1 box = ? piece", saves 12, and the line takes the box at its converted price', (tester) async {
+      testWidgets('a unit that converts is picked, and the line takes its price', (tester) async {
+        final form = StandaloneLineForm();
+        addTearDown(form.dispose);
+        await _pump(tester, form, size, converts: [_piece, _box]);
+        await _openPicker(tester);
+        await tester.tap(find.text('Box').last);
+        await _settle(tester);
+        expect(form.goodsUnit?.code, 'box');
+        expect(form.price.text, '12.00', reason: 'the box\'s price follows the unit');
+      });
+
+      testWidgets('Add a conversion… asks which unit and how many pieces, saves it, and the line takes the unit at its price', (tester) async {
         final form = StandaloneLineForm();
         addTearDown(form.dispose);
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
-        await tester.tap(find.text('Box (set a conversion)').last);
+        await tester.tap(find.text('Add a conversion…').last);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('line-unit-add-box')));
         await _settle(tester);
         expect(find.byKey(const ValueKey('goods-conversion-dialog')), findsOneWidget);
         await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '12');
@@ -123,36 +132,29 @@ void main() {
         await _settle(tester);
         expect(w.saved, [(unit: 'box', num: 12, den: 1)]);
         expect(form.goodsUnit?.code, 'box');
-        expect(form.price.text, '12.00', reason: 'the box\'s price follows the conversion');
+        expect(form.price.text, '12.00');
       });
 
-      testWidgets('cancelling the step leaves the line in pieces and saves nothing', (tester) async {
+      testWidgets('cancelling the factor, or a refused save, leaves the line in pieces', (tester) async {
         final form = StandaloneLineForm();
         addTearDown(form.dispose);
         final w = await _pump(tester, form, size);
         await _openPicker(tester);
-        await tester.tap(find.text('Box (set a conversion)').last);
+        await tester.tap(find.text('Add a conversion…').last);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('line-unit-add-box')));
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('goods-conversion-cancel')));
         await _settle(tester);
         expect(w.saved, isEmpty);
         expect(form.goodsUnit?.code, 'piece');
-      });
-
-      testWidgets('a number that is not one is said and nothing is saved; a refused save keeps the unit', (tester) async {
-        final form = StandaloneLineForm();
-        addTearDown(form.dispose);
-        final w = await _pump(tester, form, size);
-        await _openPicker(tester);
-        await tester.tap(find.text('Box (set a conversion)').last);
-        await _settle(tester);
-        await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '0');
-        await tester.tap(find.byKey(const ValueKey('goods-conversion-save')));
-        await _settle(tester);
-        expect(find.text('Enter a number above 0, with at most three decimals.'), findsOneWidget);
-        expect(w.saved, isEmpty);
 
         w.refuse = true;
+        await _openPicker(tester);
+        await tester.tap(find.text('Add a conversion…').last);
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('line-unit-add-box')));
+        await _settle(tester);
         await tester.enterText(find.descendant(of: find.byKey(const ValueKey('goods-conversion-factor')), matching: find.byType(EditableText)), '12');
         await tester.tap(find.byKey(const ValueKey('goods-conversion-save')));
         await _settle(tester);
@@ -160,23 +162,12 @@ void main() {
         expect(form.goodsUnit?.code, 'piece');
       });
 
-      testWidgets('New unit… opens the units editor', (tester) async {
+      testWidgets('without the right to edit the item there is no footer', (tester) async {
         final form = StandaloneLineForm();
         addTearDown(form.dispose);
-        final w = await _pump(tester, form, size);
+        await _pump(tester, form, size, canAdd: false);
         await _openPicker(tester);
-        await tester.tap(find.text('New unit…').last);
-        await _settle(tester);
-        expect(w.opened, 1);
-        expect(form.goodsUnit?.code, 'piece');
-      });
-
-      testWidgets('without the right to edit units there is no New unit…, and nothing to save a conversion with offers the item\'s own unit alone', (tester) async {
-        final form = StandaloneLineForm();
-        addTearDown(form.dispose);
-        await _pump(tester, form, size, canAddUnits: false, canSave: false);
-        expect(find.byKey(const ValueKey('standalone-line-0-goods-unit')), findsOneWidget);
-        expect(find.byKey(const ValueKey('standalone-line-0-goods-unit-pick')), findsNothing);
+        expect(find.text('Add a conversion…'), findsNothing);
       });
     });
   }

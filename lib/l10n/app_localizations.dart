@@ -1226,11 +1226,23 @@ abstract class AppLocalizations {
   /// **'Remove the mapping'**
   String get acctMapDelete;
 
-  /// #2370 Mapping dialog error: the key is not of this kind.
+  /// #4531 Mapping dialog list heading: the members a party map can stand for.
   ///
   /// In en, this message translates to:
-  /// **'This is not a key of this kind.'**
-  String get acctMapKeyInvalid;
+  /// **'Members'**
+  String get acctMapGroupMembers;
+
+  /// #4531 Mapping dialog list heading: the sites a party map can stand for.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get acctMapGroupSites;
+
+  /// #4531 Mapping dialog list heading: the suppliers a party map can stand for.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get acctMapGroupSuppliers;
 
   /// #2370 Mapping dialog field: what is mapped.
   ///
@@ -1271,14 +1283,20 @@ abstract class AppLocalizations {
   /// #2370 Mapping dialog field: the member mapped.
   ///
   /// In en, this message translates to:
-  /// **'Member'**
+  /// **'Member, site or supplier'**
   String get acctMapParty;
 
-  /// #2370 Mapping dialog field: the rate group or provider of a qualified role, optional.
+  /// #4531 Mapping dialog error: no record picked for the map.
   ///
   /// In en, this message translates to:
-  /// **'Rate group (optional)'**
-  String get acctMapQualifier;
+  /// **'Pick the record this stands for.'**
+  String get acctMapPickMissing;
+
+  /// #4531 Mapping dialog field: the VAT rate a tax map stands for.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate'**
+  String get acctMapRate;
 
   /// #2370 Mapping dialog field: the code in the system.
   ///
@@ -1310,17 +1328,23 @@ abstract class AppLocalizations {
   /// **'Role in the books'**
   String get acctMapRole;
 
-  /// #2370 Mapping dialog field: the tax component key.
+  /// #4531 Mappings sheet flag: the record was deleted, so the map is shown flagged.
   ///
   /// In en, this message translates to:
-  /// **'Tax component'**
-  String get acctMapTaxKey;
+  /// **'No longer there — map it again'**
+  String get acctMapStateGone;
 
-  /// #2370 Mapping dialog helper: the shape of a tax component key; keep the example unchanged.
+  /// #4531 Mappings sheet flag: the record is out of use, so the map is shown flagged.
   ///
   /// In en, this message translates to:
-  /// **'scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014'**
-  String get acctMapTaxKeyHelper;
+  /// **'Retired — map it again'**
+  String get acctMapStateRetired;
+
+  /// #4531 Mappings sheet flag: the map points at no record of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to a record — pick one'**
+  String get acctMapStateUnlinked;
 
   /// #2370 Button: the mappings of a connection, with their number.
   ///
@@ -34384,6 +34408,18 @@ abstract class AppLocalizations {
   /// **'Your templates'**
   String get libraryYours;
 
+  /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a conversion…'**
+  String get lineUnitAddConversion;
+
+  /// #4545 the title of the choice of the unit to add a conversion for
+  ///
+  /// In en, this message translates to:
+  /// **'Which unit?'**
+  String get lineUnitAddConversionTitle;
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:
@@ -50320,6 +50356,18 @@ abstract class AppLocalizations {
   /// **'Expiry report'**
   String get reportDocStockExpiry;
 
+  /// #4481 the till day report as a report kind
+  ///
+  /// In en, this message translates to:
+  /// **'Till day report'**
+  String get reportDocTillDayReport;
+
+  /// #4481 the till receipt as a report kind
+  ///
+  /// In en, this message translates to:
+  /// **'Till receipt'**
+  String get reportDocTillReceipt;
+
   /// Report kind (#2376): the trial balance with its auxiliary balance
   ///
   /// In en, this message translates to:
@@ -50727,6 +50775,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The buyer\'s purchase-order reference'**
   String get reportFieldMeaningPurchaseOrder;
+
+  /// #4481 report guide: meaning of receipt_change
+  ///
+  /// In en, this message translates to:
+  /// **'The change given back; empty when there was none'**
+  String get reportFieldMeaningReceiptChange;
+
+  /// #4481 report guide: meaning of receipt_change_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the change given back'**
+  String get reportFieldMeaningReceiptChangeLabel;
+
+  /// #4481 report guide: meaning of receipt_copy
+  ///
+  /// In en, this message translates to:
+  /// **'The mark of a reprint with its number; empty on the original'**
+  String get reportFieldMeaningReceiptCopy;
+
+  /// #4481 report guide: meaning of receipt_footer
+  ///
+  /// In en, this message translates to:
+  /// **'The words at the foot of a till receipt'**
+  String get reportFieldMeaningReceiptFooter;
+
+  /// #4481 report guide: meaning of receipt_tax
+  ///
+  /// In en, this message translates to:
+  /// **'The tax included in a till document\'s total'**
+  String get reportFieldMeaningReceiptTax;
+
+  /// #4481 report guide: meaning of receipt_tax_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the tax on a till document'**
+  String get reportFieldMeaningReceiptTaxLabel;
+
+  /// #4481 report guide: meaning of receipt_tenders
+  ///
+  /// In en, this message translates to:
+  /// **'How it was paid: each tender with its amount'**
+  String get reportFieldMeaningReceiptTenders;
+
+  /// #4481 report guide: meaning of receipt_title
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt\'s or day report\'s title with its number'**
+  String get reportFieldMeaningReceiptTitle;
+
+  /// #4481 report guide: meaning of receipt_total_label
+  ///
+  /// In en, this message translates to:
+  /// **'The words before the total on a till document'**
+  String get reportFieldMeaningReceiptTotalLabel;
 
   /// #966 report guide: meaning of recovery_indemnity
   ///

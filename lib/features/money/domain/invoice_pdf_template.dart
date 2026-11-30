@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:collection';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'address_window.dart';
+import 'till_report_data.dart';
 
 /// Owner-written invoice report template (#454, rebuilt as a banded
 /// reporting tool in #470): three LIQUID bands — [header] above
@@ -301,7 +301,7 @@ class InvoicePdfTemplate {
     // read « Septembre 100 % » without the engine deciding the wording;
     // each line of `lines` also carries `kind`, `pct` and `month`.
     'period_month', 'period_year',
-    'book_period', 'book_rows', 'book_total_debit', 'book_total_credit', // #2376
+    'book_period', 'book_rows', 'book_total_debit', 'book_total_credit', ...tillReportPlaceholders, // #2376; #4481
   ];
 
   /// #875 — the VALUE an absent placeholder takes.
@@ -326,7 +326,7 @@ class InvoicePdfTemplate {
   ];
 
   static const List<String> _listPlaceholders = [
-    'lines', 'vat', 'usage_records', 'vat_form_boxes', 'configuration_rows', 'vat_positions', 'vat_rate_totals', 'book_rows',
+    'lines', 'vat', 'usage_records', 'vat_form_boxes', 'configuration_rows', 'vat_positions', 'vat_rate_totals', 'book_rows', 'receipt_tenders',
   ];
 
   static Map<String, Object?> get placeholderDefaults => {

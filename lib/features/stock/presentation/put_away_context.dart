@@ -48,6 +48,7 @@ class PutAwayContext {
     required this.currency,
     this.perUnit = const {},
     this.receive = const {},
+    this.workspaceId = '',
   });
 
   final List<StockPlace> places;
@@ -65,6 +66,9 @@ class PutAwayContext {
 
   /// #4479 -- the unit goods are received in, by line number: offered besides the line's own.
   final Map<int, String> receive;
+
+  /// #4545 -- the business, for the picker of a line's unit.
+  final String workspaceId;
 }
 
 /// Reads what the form needs for [lines]; null when the stock side could not
@@ -82,7 +86,7 @@ Future<PutAwayContext?> loadPutAwayContext(
     read: () async {
       final read = await StockReads(config, queries: services.queries, groups: services.groups)
           .putAway(workspaceId, {for (final l in lines) l.lineNo: l.serviceId});
-      return PutAwayContext(places: read.places, items: read.items, variants: read.variants, currency: services.currency, perUnit: read.perUnit, receive: read.receive);
+      return PutAwayContext(places: read.places, items: read.items, variants: read.variants, currency: services.currency, perUnit: read.perUnit, receive: read.receive, workspaceId: workspaceId);
     },
     fallback: (_) {
       if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);

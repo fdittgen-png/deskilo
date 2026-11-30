@@ -703,7 +703,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctMapDelete => 'Zuordnung entfernen';
 
   @override
-  String get acctMapKeyInvalid => 'Das ist kein Schlüssel dieser Art.';
+  String get acctMapGroupMembers => 'Mitglieder';
+
+  @override
+  String get acctMapGroupSites => 'Standorte';
+
+  @override
+  String get acctMapGroupSuppliers => 'Lieferanten';
 
   @override
   String get acctMapKind => 'Was zugeordnet wird';
@@ -726,10 +732,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Mitglied';
+  String get acctMapParty => 'Mitglied, Standort oder Lieferant';
 
   @override
-  String get acctMapQualifier => 'Satzgruppe (optional)';
+  String get acctMapPickMissing => 'Wählen Sie den Eintrag, für den das steht.';
+
+  @override
+  String get acctMapRate => 'Steuersatz';
 
   @override
   String get acctMapRemoteCode => 'Code im System';
@@ -748,11 +757,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctMapRole => 'Rolle in den Büchern';
 
   @override
-  String get acctMapTaxKey => 'Steuerkomponente';
+  String get acctMapStateGone => 'Nicht mehr vorhanden — neu zuordnen';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'Steuer|Behörde|Behandlung|Satz|Version, wie der Steuerbericht sie gruppiert: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Stillgelegt — neu zuordnen';
+
+  @override
+  String get acctMapStateUnlinked =>
+      'Mit keinem Eintrag verknüpft — wählen Sie einen';
 
   @override
   String acctMapsButton(int count) {
@@ -21824,6 +21836,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
+
+  @override
+  String get lineUnitAddConversionTitle => 'Welche Einheit?';
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 
@@ -31723,6 +31741,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportDocStockExpiry => 'Verfallsbericht';
 
   @override
+  String get reportDocTillDayReport => 'Kassen-Tagesbericht';
+
+  @override
+  String get reportDocTillReceipt => 'Kassenbon';
+
+  @override
   String get reportDocTrialBalance => 'Summen- und Saldenliste';
 
   @override
@@ -31943,6 +31967,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPurchaseOrder => 'Die Bestellnummer des Käufers';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'Das Rückgeld; leer, wenn es keines gab';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Die Worte vor dem Rückgeld';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'Der Vermerk eines Nachdrucks mit seiner Nummer; leer auf dem Original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Die Worte am Fuß eines Kassenbons';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Die Worte vor der Steuer auf einem Kassenbeleg';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Wie bezahlt wurde: jedes Zahlungsmittel mit seinem Betrag';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'Der Titel des Bons oder Tagesberichts mit seiner Nummer';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Die Worte vor dem Gesamtbetrag auf einem Kassenbeleg';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

@@ -24,7 +24,10 @@ ReportBands professionalReportBands({
         ReportDocument.quote ||
         ReportDocument.biAnalytics ||
         ReportDocument.workspaceConfiguration ||
-        ReportDocument.bankReconciliation => true,
+        ReportDocument.bankReconciliation ||
+        // #4481 — the till's documents carry their own header, as the roll prints it.
+        ReportDocument.tillReceipt ||
+        ReportDocument.tillDayReport => true,
         _ => false,
       }) {
     return content;

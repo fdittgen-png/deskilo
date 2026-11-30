@@ -3,7 +3,6 @@
 // #4471 -- the units a form of the money feature offers to PICK from for [workspaceId]: the business's units of measure that are
 // not archived while the units feature is on, the six of before while it is off. The composition root (lib/app) wires them
 // behind it (the money feature never imports the stock); with nothing wired none is offered.
-import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/line_unit.dart';
@@ -51,7 +50,3 @@ typedef ItemConversionSaver = Future<bool> Function({
 });
 
 final itemConversionSaverProvider = Provider<ItemConversionSaver?>((ref) => null);
-
-/// #4516 -- opens the Master data units editor and answers when the person comes back to the draft, so a unit made there is on offer. Null
-/// where the person may not edit the units, or nothing is wired.
-final newUnitOpenerProvider = Provider<Future<void> Function(BuildContext context, String workspaceId)?>((ref) => null);

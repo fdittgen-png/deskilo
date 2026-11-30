@@ -704,7 +704,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctMapDelete => 'Quitar la correspondencia';
 
   @override
-  String get acctMapKeyInvalid => 'No es una clave de este tipo.';
+  String get acctMapGroupMembers => 'Miembros';
+
+  @override
+  String get acctMapGroupSites => 'Sedes';
+
+  @override
+  String get acctMapGroupSuppliers => 'Proveedores';
 
   @override
   String get acctMapKind => 'Lo que se hace corresponder';
@@ -727,10 +733,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Miembro';
+  String get acctMapParty => 'Miembro, sede o proveedor';
 
   @override
-  String get acctMapQualifier => 'Grupo de tipos (opcional)';
+  String get acctMapPickMissing => 'Elija el registro que representa.';
+
+  @override
+  String get acctMapRate => 'Tipo de IVA';
 
   @override
   String get acctMapRemoteCode => 'Código en el sistema';
@@ -749,11 +758,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctMapRole => 'Función en la contabilidad';
 
   @override
-  String get acctMapTaxKey => 'Componente del impuesto';
+  String get acctMapStateGone => 'Ya no existe — vuelva a asignarlo';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'impuesto|autoridad|tratamiento|tipo|versión, como el informe de impuestos los agrupa: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Dado de baja — vuelva a asignarlo';
+
+  @override
+  String get acctMapStateUnlinked => 'Sin vincular a un registro — elija uno';
 
   @override
   String acctMapsButton(int count) {
@@ -21771,6 +21782,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String get lineUnitAddConversion => 'Añadir una conversión…';
+
+  @override
+  String get lineUnitAddConversionTitle => '¿Qué unidad?';
+
+  @override
   String get linkedAccountsIntro =>
       'Inicie sesión en esta cuenta con una identidad vinculada. Los proveedores disponibles dependen de su servidor.';
 
@@ -31637,6 +31654,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDocStockExpiry => 'Informe de caducidad';
 
   @override
+  String get reportDocTillDayReport => 'Informe diario de caja';
+
+  @override
+  String get reportDocTillReceipt => 'Ticket de caja';
+
+  @override
   String get reportDocTrialBalance => 'Balance de sumas y saldos';
 
   @override
@@ -31860,6 +31883,42 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportFieldMeaningPurchaseOrder =>
       'La referencia del pedido del comprador';
+
+  @override
+  String get reportFieldMeaningReceiptChange =>
+      'El cambio devuelto; vacío cuando no lo hubo';
+
+  @override
+  String get reportFieldMeaningReceiptChangeLabel =>
+      'Las palabras antes del cambio devuelto';
+
+  @override
+  String get reportFieldMeaningReceiptCopy =>
+      'La marca de una reimpresión con su número; vacía en el original';
+
+  @override
+  String get reportFieldMeaningReceiptFooter =>
+      'Las palabras al pie de un ticket de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTax =>
+      'El impuesto incluido en el total de un documento de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTaxLabel =>
+      'Las palabras antes del impuesto en un documento de caja';
+
+  @override
+  String get reportFieldMeaningReceiptTenders =>
+      'Cómo se pagó: cada medio con su importe';
+
+  @override
+  String get reportFieldMeaningReceiptTitle =>
+      'El título del ticket o del informe diario, con su número';
+
+  @override
+  String get reportFieldMeaningReceiptTotalLabel =>
+      'Las palabras antes del total en un documento de caja';
 
   @override
   String get reportFieldMeaningRecoveryIndemnity =>

@@ -135,7 +135,6 @@ class AccountingTargetsView extends ConsumerWidget {
                           c,
                     ],
                     manage: scope.manage,
-                    memberNames: scope.memberNames,
                   ),
             ],
           ),
@@ -173,7 +172,6 @@ class _ConnectionCard extends ConsumerWidget {
     required this.connection,
     required this.revoked,
     required this.manage,
-    required this.memberNames,
     super.key,
   });
 
@@ -184,7 +182,6 @@ class _ConnectionCard extends ConsumerWidget {
   final AccountingConnection? connection;
   final List<AccountingConnection> revoked;
   final bool manage;
-  final Map<String, String> memberNames;
 
   void _changed(WidgetRef ref) =>
       ref.invalidate(accountingConnectionsProvider(workspaceId));
@@ -384,7 +381,6 @@ class _ConnectionCard extends ConsumerWidget {
             workspaceId: workspaceId,
             connection: c,
             manage: manage,
-            memberNames: memberNames,
           ),
           child: Text(l10n.acctMapsButton(c.maps.length)),
         ),

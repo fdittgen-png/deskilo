@@ -1,0 +1,28 @@
+{
+  "note": "#4545 -- the one rule of the units a line may be in, as cases both the app (convertibleUnitCodes, offerLineUnits) and the server (unit_is_convertible, 0971/0992) answer. The pgTAP file is generated from this file: dart run tool/build_unit_rule_pgtap.dart. Group-unit cases are not here: they need a group, and the Dart rule for them is tested in group_unit_defaults_test.",
+  "units": [
+    {"code": "carton", "dimension": "package"},
+    {"code": "box", "dimension": "package"}
+  ],
+  "items": [
+    {"id": "mugs", "stockable": true, "inventory": "piece", "units": [{"unit": "carton", "num": 12, "den": 1}]},
+    {"id": "plates", "stockable": true, "inventory": "piece", "units": []},
+    {"id": "flour", "stockable": true, "inventory": "kg", "units": []},
+    {"id": "tea", "stockable": true, "inventory": "g", "units": [{"unit": "box", "num": 250, "den": 1}]},
+    {"id": "consulting", "stockable": false, "inventory": "piece", "units": []}
+  ],
+  "asks": [
+    {"item": "mugs", "unit": "piece", "accepted": true, "why": "the unit it is counted in"},
+    {"item": "mugs", "unit": "carton", "accepted": true, "why": "its own conversion"},
+    {"item": "mugs", "unit": "kg", "accepted": false, "why": "a kilo has no conversion to a piece"},
+    {"item": "mugs", "unit": "box", "accepted": false, "why": "a packaging unit it does not list"},
+    {"item": "plates", "unit": "carton", "accepted": false, "why": "an item that lists no package refuses it"},
+    {"item": "plates", "unit": "piece", "accepted": true, "why": "its inventory unit"},
+    {"item": "flour", "unit": "g", "accepted": true, "why": "a general conversion, one step"},
+    {"item": "flour", "unit": "piece", "accepted": false, "why": "no conversion to a kilo"},
+    {"item": "tea", "unit": "kg", "accepted": true, "why": "a general conversion from grams"},
+    {"item": "tea", "unit": "box", "accepted": true, "why": "its own box of 250 g"},
+    {"item": "tea", "unit": "carton", "accepted": false, "why": "a package it does not list"},
+    {"item": "consulting", "unit": "carton", "accepted": true, "why": "an item without stock management takes any unit of the business"}
+  ]
+}

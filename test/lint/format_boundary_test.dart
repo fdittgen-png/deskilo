@@ -85,6 +85,10 @@ const _allowed = <String, Map<String, Allowed>>{
       29,
       'layout geometry: column widths in percent units of a stored layout file, not a displayed rate',
     ),
+    'lib/features/money/domain/report_till_layouts.dart': (
+      4,
+      'layout geometry: column widths in percent units of a stored layout file, not a displayed rate',
+    ),
     'lib/features/money/presentation/report_sample_data.dart': (
       6,
       'a sample row printed to show a design its placeholders: fixed French sample data, never a member\'s figure',

@@ -65,14 +65,16 @@ FakeAccountingConnectionRepository seedDemoAccountingConnections(
         AccountingMap(
           id: 'demo-map-revenue',
           kind: AccountingMapKind.account,
-          key: 'revenue:standard',
+          key: 'revenue',
+          localId: 'ws-1-mapping-revenue',
           remoteCode: '706000',
           remoteName: 'Prestations de services',
         ),
         AccountingMap(
           id: 'demo-map-vat-20',
           kind: AccountingMapKind.tax,
-          key: 'VAT|FR|taxed|20|2014',
+          key: 'VAT|FR|taxed|20|1900',
+          localId: 'demo-vat-20',
           remoteCode: 'FR_200',
         ),
       ],

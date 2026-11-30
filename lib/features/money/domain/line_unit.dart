@@ -3,7 +3,7 @@
 // #4442 -- a unit a free line of a quote or an invoice may be sold in besides the four it always offers: the business's
 // own (kilometres, a drum of cable). The units themselves belong to the business's configuration (the stock reads and
 // maintains them); the money feature only knows what a line carries of one -- its code, its label and its UN/ECE code --
-// and is given them through `lineUnitsProvider`, so it never imports the stock.
+// and is given them through the one offer (`lineUnitOfferProvider`), so it never imports the stock.
 class LineUnit {
   const LineUnit({required this.code, this.label, this.unEceCode});
 

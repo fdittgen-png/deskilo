@@ -766,7 +766,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
-- A line sold from stock is in the item's own unit until you change it: the **Unit** picker lists the units the item already converts from first, then every other unit of the business. Choosing one of those asks how many of the item's unit it holds (1 box = 12 pieces); once saved, the line takes the unit at its converted price and the stock moves in the item's unit. **New unit…** opens the units editor and brings you back to the draft.
+- A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
@@ -1021,6 +1021,8 @@ You sell at a counter with a receipt printer on your network (80 or 58 mm, ESC/P
 Turn on **Receipt printer** (it needs till sessions). Each till's device sets its own printer: after a sale press **Set up the receipt printer**, or open **Receipt printer**, and enter the printer's address on your network (Printer address) and its port (9100 unless the printer says otherwise), the paper width, the code page, whether a cash drawer hangs on it, and whether a sale prints by itself, after asking, or only when asked. **Test print** prints a test page.
 
 After a cash sale the drawer opens. **Print the receipt** prints the receipt; **Print a copy** prints it again marked **COPY 1**, **COPY 2**, and so on: a copy is counted and never takes a new receipt number. The **Open the drawer** key of a till layout opens the drawer outside a sale. When the printer cannot be reached the till says **Receipt not printed — the sale is complete. Print again, or show the receipt to share it.**: the sale is complete either way, and the receipt can be shown and shared. In a browser nothing prints: printing needs the app.
+
+In a browser the till has no printer of its own: **Print the receipt** opens the browser's print dialog with the receipt as a page as wide as the till's roll (80 or 58 mm, from **Receipt printer**), and **Print a copy** prints it again marked as a copy, counted the same way. A receipt opened later, and the day report, offer the same. The drawer does not open from a browser.
 
 Tested so far: the bytes against goldens and a local listener. No printer model has been tried yet.
 
