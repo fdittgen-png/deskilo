@@ -4,6 +4,7 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/country/postal_geography.dart';
 import '../../../../core/i18n/rate_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -36,7 +37,7 @@ String taxValueSummary(AppLocalizations l10n, TaxValue v, String? locale) => swi
 String _documentOrAddressSummary(TaxValue v) => switch (v) {
   DocumentLanguageValue() => v.languages.join(', '),
   DocumentPaperValue() => [v.paper ?? 'A4', ...?v.papers].join(' · '),
-  PostalCountryValue() => v.names['en'] ?? '',
+  PostalCountryValue() => PostalCountry('', v.names).nameIn('en'),
   SubdivisionValue() => v.name,
   _ => '',
 };

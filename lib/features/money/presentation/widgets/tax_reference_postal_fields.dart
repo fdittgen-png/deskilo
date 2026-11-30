@@ -9,11 +9,11 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The languages a country's name is written in, as the rows hold them.
-const postalNameLanguages = ['en', 'fr', 'de', 'es', 'it'];
+const _postalNameLanguages = ['en', 'fr', 'de', 'es', 'it'];
 
 /// The texts of the form, from the version copied.
 Map<String, String> postalTexts(TaxValue? v) => {
-  for (final l in postalNameLanguages)
+  for (final l in _postalNameLanguages)
     'name_$l': v is PostalCountryValue ? v.names[l] ?? '' : '',
   'subdivision_name': v is SubdivisionValue ? v.name : '',
 };
@@ -24,7 +24,7 @@ List<({String key, String label})> postalFieldsOf(
   TaxDomain domain,
 ) => switch (domain) {
   TaxDomain.postalCountry => [
-    for (final l in postalNameLanguages)
+    for (final l in _postalNameLanguages)
       (
         key: 'name_$l',
         label: l10n.taxRefNameInLanguage(localizedLanguageName(l10n, l)),
@@ -52,6 +52,6 @@ TaxValue postalValueOf(TaxDomain domain, FormControllers fields) =>
     ? SubdivisionValue(name: fields.text('subdivision_name').trim())
     : PostalCountryValue(
         names: {
-          for (final l in postalNameLanguages) l: fields.text('name_$l').trim(),
+          for (final l in _postalNameLanguages) l: fields.text('name_$l').trim(),
         },
       );
