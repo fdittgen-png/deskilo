@@ -182,7 +182,7 @@ void main() {
       contains('page="Roll80"'),
     );
     expect(
-      resolveTillLayoutXml(t, 'till_day_report', roll: Paper.roll58),
+      defaultTillLayoutXml('till_day_report', paper: Paper.roll58),
       contains('page="Roll58"'),
     );
     expect(
