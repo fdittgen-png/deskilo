@@ -806,6 +806,28 @@ Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder 
 
 **Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Zeile aus Ihren Leistungen wählen](help:user.money.lines.service)
 
+<!-- anchor: user.money.invoices.credit-note -->
+### Gutschriften
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der Kunde gibt zwei von drei Artikeln zurück, oder eine Leistung fiel kleiner aus. Sie ist ein eigenes nummeriertes Dokument, das die Rechnung und die gutgeschriebenen Positionen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Sie brauchen das Recht, Rechnungen auszustellen, und die Funktion **Gutschriften zu Rechnungen**.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen**.
+2. Geben Sie Position für Position an, wie viel gutgeschrieben wird. Jede Position nennt, wie viel noch gutgeschrieben werden kann; **Alles Verbleibende gutschreiben** füllt alle aus.
+3. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
+
+**Gut zu wissen**
+
+- Gutschrift oder als fehlerhaft markieren. **Als fehlerhaft markieren** sagt, dass die Rechnung nie hätte ausgestellt werden dürfen, und eine Ersatzrechnung folgt. Eine Gutschrift lässt die Rechnung, wie sie war, und korrigiert sie ganz oder teilweise. Sobald eine Rechnung eine Gutschrift hat, korrigieren ihre Gutschriften sie: Sie kann nicht mehr zusätzlich als fehlerhaft markiert werden, und **Diese Rechnung stornieren, irrtümlich ausgestellt** wird nicht mehr angeboten.
+- Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
+- Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
+
+**Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
+
 <!-- anchor: user.money.quotes -->
 ### Angebote
 

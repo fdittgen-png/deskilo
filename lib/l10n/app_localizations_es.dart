@@ -17729,6 +17729,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceCreate => 'Nueva factura';
 
   @override
+  String get invoiceCreditNoteAction => 'Emitir una factura rectificativa';
+
+  @override
+  String get invoiceCreditNoteAll => 'Abonar todo lo que queda';
+
+  @override
+  String invoiceCreditNoteAtMost(String left) {
+    return 'Como máximo se puede abonar aún $left.';
+  }
+
+  @override
+  String get invoiceCreditNoteIntro =>
+      'Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.';
+
+  @override
+  String invoiceCreditNoteIssued(String number) {
+    return 'Rectificativa $number emitida.';
+  }
+
+  @override
+  String get invoiceCreditNoteIssuedFound => 'La rectificativa está emitida.';
+
+  @override
+  String invoiceCreditNoteLineLabel(String line, String left) {
+    return '$line: hasta $left';
+  }
+
+  @override
+  String get invoiceCreditNoteNothing =>
+      'Indique una cantidad en al menos una línea.';
+
+  @override
+  String get invoiceCreditNoteQuantityInvalid =>
+      'Indique una cantidad mayor que cero, por ejemplo 2 o 1,5.';
+
+  @override
+  String get invoiceCreditNoteRefusedOff =>
+      'Las rectificativas están desactivadas para este negocio.';
+
+  @override
+  String get invoiceCreditNoteRefusedOther =>
+      'Esta factura ya no se puede abonar.';
+
+  @override
+  String get invoiceCreditNoteRefusedOver =>
+      'Parte de una línea se abonó mientras tanto. Cierre y vuelva a abrir para ver lo que queda.';
+
+  @override
+  String get invoiceCreditNoteRefusedVoided =>
+      'Esta factura se marcó como errónea mientras tanto, así que ya no se puede abonar.';
+
+  @override
+  String get invoiceCreditNoteSubmit => 'Emitir la rectificativa';
+
+  @override
+  String invoiceCreditNoteTitle(String number) {
+    return 'Rectificativa de $number';
+  }
+
+  @override
+  String get invoiceCreditNoteUnknown =>
+      'La respuesta no llegó, así que no se sabe si la rectificativa se emitió. Búsquela primero. Enviar de nuevo las mismas líneas nunca abona dos veces.';
+
+  @override
   String get invoiceDetailedToggle =>
       'Incluir el anexo detallado (asistencias, servicios, pagos)';
 
@@ -19347,6 +19411,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String invoiceVoidConfirm(String number) {
     return '¿Marcar la factura $number como errónea? Esta acción no se puede deshacer.';
   }
+
+  @override
+  String get invoiceVoidCredited =>
+      'Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.';
 
   @override
   String get invoiceVoided => 'Factura marcada como errónea.';

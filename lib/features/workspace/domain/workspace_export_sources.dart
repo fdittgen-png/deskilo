@@ -8,8 +8,9 @@
 // columns the migrations leave behind.
 import 'package:meta/meta.dart';
 
+import 'workspace_export_sources_money.dart';
+
 /// One table the workbook reads.
-@visibleForTesting
 class ExportSource {
   const ExportSource(
     this.table, {
@@ -331,60 +332,7 @@ const List<ExportSource> workspaceExportSources = [
       'shelf_life_days',
     },
   ),
-  ExportSource(
-    'invoices',
-    headers: {
-      'id': 'number',
-      'member_id': 'member',
-      'total_cents': 'total',
-      'replaces_number': 'replaces',
-      'details': 'detailed',
-      'vat_totals': 'vat_by_rate',
-      'lines': 'line',
-      'issuer_name': 'issued_by',
-    },
-    sheets: ['Invoices', 'Invoice lines'],
-    columns: {
-      'id',
-      'number',
-      // #3850 — the language and conventions frozen at issue.
-      'document_language',
-      'format_locale',
-      // #3852 — the paper set at issue.
-      'paper',
-      'member_id',
-      'period',
-      'issued_at',
-      'total_cents',
-      'currency',
-      'voided_at',
-      'replaces_number',
-      'details',
-      'kind',
-      'title',
-      'vat_totals',
-      'lines',
-      'issuer_name',
-    },
-  ),
-  ExportSource(
-    'invoice_maturities',
-    headers: {
-      'invoice_id': 'number',
-    },
-    sheets: ['Invoices'],
-    columns: {'invoice_id', 'due_on'},
-  ),
-  ExportSource(
-    'invoice_transmissions',
-    headers: {
-      'invoice_id': 'number',
-      'sent_at': 'last_sent_at',
-    },
-    sheets: ['Invoices'],
-    columns: {'invoice_id', 'sent_at'},
-    partial: 'the last sending time of each invoice only',
-  ),
+  ...workspaceMoneyExportSources,
   // #2860 — written whole by export_workspace_records (0540).
   ExportSource.everyColumn('sites'),
   ExportSource.everyColumn('fee_bands'),

@@ -3217,6 +3217,28 @@ Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un pre
 
 **Vedere anche:** [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese) · [Scegliere una riga tra i propri servizi](#scegliere-una-riga-tra-i-propri-servizi)
 
+<!-- anchor: user.money.invoices.credit-note -->
+### Note di credito
+
+**Destinatari:** Amministratore · Proprietario
+
+Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente rende due articoli su tre, o un servizio è risultato più piccolo. È un documento numerato a sé che cita la fattura e le righe e quantità che accredita, ai prezzi e all'IVA fatturati. Le servono il diritto di emettere fatture e la funzione **Note di credito sulle fatture**.
+
+**Passaggi**
+
+1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
+2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
+3. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
+
+**Da sapere**
+
+- Una nota di credito o segnare come errata. **Segna come errata** dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e **Annulla questa fattura, emessa per errore** non è più proposto.
+- Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
+- I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
+
+**Vedi anche:** [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese) · [Beni su una fattura](#beni-su-una-fattura)
+
 <!-- anchor: user.money.quotes -->
 ### Preventivi
 

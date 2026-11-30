@@ -3074,6 +3074,27 @@ A line marked **Sold from stock** on an invoice without a month (or on an accept
 
 **See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Picking a line from your services](help:user.money.lines.service)
 
+### Credit notes
+
+**Audience:** Administrator · Owner
+
+A credit note corrects an invoice without a month that was rightly issued: the customer returns two of three items, or one service turned out smaller. It is a numbered document of its own that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. You need the right to issue invoices and the **Credit notes for invoices** feature.
+
+**Steps**
+
+1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
+2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
+3. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
+
+**Good to know**
+
+- A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
+- Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
+- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
+
+**See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Goods on an invoice](help:user.money.invoices.goods)
+
 ### Quotes
 
 **Audience:** Administrator · Owner

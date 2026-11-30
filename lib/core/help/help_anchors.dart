@@ -2,6 +2,8 @@
 
 import 'help_anchor_index.dart';
 
+export 'help_anchors_availability.dart';
+
 /// #1016 — the identity a help symbol, a guide heading, a screenshot and its crops all share.
 ///
 /// Each dotted id names a guide heading comment and its screenshot.
@@ -38,6 +40,9 @@ abstract final class HelpAnchor {
   /// #4165 — a customer invoice without a month: issued by the business, paid by the customer apart from monthly invoices.
   static const moneyStandaloneInvoice = 'user.money.invoices.standalone';
   static const moneyStandalonePayment = 'user.money.finances.standalone';
+
+  /// #4558 — the credit note of an issued invoice without a month, and how it differs from marking it erroneous.
+  static const moneyInvoiceCreditNote = 'user.money.invoices.credit-note';
 
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
@@ -446,40 +451,6 @@ abstract final class HelpAnchor {
 
   /// The endpoint a development workspace uses, which reaches no state.
   static const einvoiceDev = 'user.money.einvoice.dev';
-
-  // ── workspace · availability and booking rules ─────────────────────
-  /// Which weekdays the space is open at all.
-  static const availabilityOpenWeekdays =
-      'user.workspace.availability.open-weekdays';
-
-  /// Half day, full day, or a grid of N minutes.
-  static const availabilityGranularity =
-      'user.workspace.availability.granularity';
-
-  /// The working day, which with the granularity defines a half-day.
-  static const availabilityWorkingHours =
-      'user.workspace.availability.working-hours';
-
-  /// Dates the space is shut whatever the weekday.
-  static const availabilityClosureDays =
-      'user.workspace.availability.closure-days';
-
-  /// The rules the server enforces on every creation path.
-  static const availabilityPolicies = 'user.workspace.availability.policies';
-
-  /// Whether a booking wholly in the past is allowed.
-  static const availabilityAllowPast = 'user.workspace.availability.allow-past';
-
-  /// Whether an administrator may end someone else's presence.
-  static const availabilityAdminCheckout =
-      'user.workspace.availability.admin-checkout';
-
-  /// The four answers to a booking outside the opening hours.
-  static const availabilityOutsideHours =
-      'user.workspace.availability.outside-hours';
-
-  /// Horizon, minimum and maximum duration, simultaneous bookings.
-  static const availabilityLimits = 'user.workspace.availability.limits';
 
   /// Deploying between the two sides of a space.
   static const advancedDeploy = 'user.advanced.deploy';

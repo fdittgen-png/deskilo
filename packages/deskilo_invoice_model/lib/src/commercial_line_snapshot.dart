@@ -58,10 +58,14 @@ final class CommercialLineV1 extends CommercialLine {
     this.dimensions = const [],
     this.taxFacts = const {},
     this.discount,
+    this.creditsLineId = '',
   });
 
   /// The line's own identity in its document, scoped to the seller.
   final String lineId;
+
+  /// #4558 -- on a credit note, the invoice line this line credits; empty on any other line.
+  final String creditsLineId;
   final CommercialDecimal quantity;
   final CommercialUnit unit;
   final CommercialUnitPrice unitPrice;
@@ -92,6 +96,7 @@ final class CommercialLineV1 extends CommercialLine {
   Map<String, Object?> toJson() => {
     'version': _commercialLineVersion,
     'line_id': lineId,
+    if (creditsLineId.isNotEmpty) 'credits_line_id': creditsLineId,
     if (source != null) 'source_ref': source!.toJson(),
     'quantity': quantity.text,
     'unit': unit.toJson(),
@@ -201,6 +206,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     dimensions: item.dimensions,
     taxFacts: _map(raw['tax_facts']) ?? const {},
     discount: _map(raw['discount']),
+    creditsLineId: _text(raw['credits_line_id']),
   );
 }
 
