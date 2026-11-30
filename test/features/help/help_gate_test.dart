@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/help/presentation/help_gate.dart';
 import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,12 +61,7 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.byKey(HelpGate.failedKey), findsOneWidget);
-    expect(
-      find.text(
-        'The help could not be loaded. Check the connection and try again.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.byType(ReadFailureBanner), findsOneWidget);
     await tester.tap(find.byKey(HelpGate.retryKey));
     await tester.pumpAndSettle();
     expect(calls, 2);

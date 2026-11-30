@@ -73,17 +73,18 @@ class _HelpGateState extends ConsumerState<HelpGate> {
         return const Scaffold(body: LoadingView(key: HelpGate.loadingKey));
       }
       if (snapshot.hasError) {
+        final failed = ReadFailureBanner(
+          error: snapshot.error!,
+          onRetry: _retry,
+          retryKey: HelpGate.retryKey,
+        );
         return Scaffold(
           appBar: AppBar(),
           body: Center(
             key: HelpGate.failedKey,
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xl),
-              child: ReadFailureBanner(
-                error: snapshot.error!,
-                onRetry: _retry,
-                retryKey: HelpGate.retryKey,
-              ),
+              child: failed,
             ),
           ),
         );
