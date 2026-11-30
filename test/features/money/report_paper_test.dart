@@ -80,12 +80,12 @@ String _stable(Uint8List bytes) => latin1
     .replaceAll(RegExp(r'/(CreationDate|ModDate)\s*\([^)]*\)'), '');
 
 void main() {
-  test('the two papers and their wire words', () {
+  test('the two sheet papers and their wire words; a layout also takes the two till rolls (#4481)', () {
     expect(Paper.fromWire('A4'), Paper.a4);
     expect(Paper.fromWire('Letter'), Paper.letter);
     expect(Paper.fromWire('Legal'), isNull);
     expect(Paper.fromWire(null), isNull);
-    expect(LayoutDocument.pageFormats, ['A4', 'Letter']);
+    expect(LayoutDocument.pageFormats, ['A4', 'Letter', 'Roll80', 'Roll58']);
   });
 
   test('a layout made on Letter is read; another paper is refused', () {

@@ -7,6 +7,7 @@ import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _drum = LineUnit(code: 'drum', label: 'Drum', unEceCode: 'DR');
@@ -18,18 +19,21 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, List<Li
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   late BuildContext context;
+  // the picker reads the business's units through a provider (#4545): by default none, so the editor's own are offered
   await tester.pumpWidget(
-    MaterialApp(
-      locale: const Locale('en'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: StatefulBuilder(
-            builder: (c, setState) {
-              context = c;
-              return StandaloneLineEditor(index: 0, form: form, rates: const [], units: units, onChanged: () => setState(() {}), onRemove: null);
-            },
+    ProviderScope(
+      child: MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: StatefulBuilder(
+              builder: (c, setState) {
+                context = c;
+                return StandaloneLineEditor(index: 0, form: form, rates: const [], units: units, onChanged: () => setState(() {}), onRemove: null);
+              },
+            ),
           ),
         ),
       ),

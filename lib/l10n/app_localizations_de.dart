@@ -706,12 +706,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctMapGroupMembers => 'Mitglieder';
 
   @override
-  String get acctMapGroupSites => 'Standorte';
-
-  @override
-  String get acctMapGroupSuppliers => 'Lieferanten';
-
-  @override
   String get acctMapKind => 'Was zugeordnet wird';
 
   @override
@@ -736,9 +730,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get acctMapPickMissing => 'Wählen Sie den Eintrag, für den das steht.';
-
-  @override
-  String get acctMapRate => 'Steuersatz';
 
   @override
   String get acctMapRemoteCode => 'Code im System';
