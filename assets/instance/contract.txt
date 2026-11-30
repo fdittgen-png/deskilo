@@ -1772,6 +1772,13 @@ constraint price_negotiations.price_negotiations_subscription_pct_check CHECK ((
 constraint price_negotiations.price_negotiations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint price_negotiations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint price_negotiations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint privacy_data_stores.privacy_data_stores_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
+constraint privacy_data_stores.privacy_data_stores_pkey PRIMARY KEY (id)
+constraint privacy_data_stores.privacy_data_stores_purpose_check CHECK (((char_length(btrim(purpose)) >= 1) AND (char_length(btrim(purpose)) <= 500)))
+constraint privacy_data_stores.privacy_data_stores_retention_policy_id_fkey FOREIGN KEY (retention_policy_id) REFERENCES retention_policies(id)
+constraint privacy_data_stores.privacy_data_stores_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint privacy_data_stores.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint privacy_data_stores.system_company_present CHECK ((company_id IS NOT NULL))
 constraint privacy_notice_acknowledgments.privacy_notice_acknowledgments_notice_id_fkey FOREIGN KEY (notice_id) REFERENCES privacy_notices(id) ON DELETE CASCADE
 constraint privacy_notice_acknowledgments.privacy_notice_acknowledgments_pkey PRIMARY KEY (id)
 constraint privacy_notice_acknowledgments.privacy_notice_acknowledgments_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
@@ -2213,9 +2220,17 @@ constraint retention_holds.retention_holds_reason_check CHECK (((char_length(btr
 constraint retention_holds.retention_holds_release_reason_check CHECK (((release_reason IS NULL) OR ((char_length(btrim(release_reason)) >= 1) AND (char_length(btrim(release_reason)) <= 500))))
 constraint retention_holds.retention_holds_release_whole CHECK (((released_at IS NULL) = (release_reason IS NULL)))
 constraint retention_holds.retention_holds_released_by_fkey FOREIGN KEY (released_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint retention_holds.retention_holds_retention_policy_id_fkey FOREIGN KEY (retention_policy_id) REFERENCES retention_policies(id)
 constraint retention_holds.retention_holds_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint retention_holds.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint retention_holds.system_company_present CHECK ((company_id IS NOT NULL))
+constraint retention_policies.retention_policies_basis_check CHECK (((char_length(btrim(basis)) >= 1) AND (char_length(btrim(basis)) <= 500)))
+constraint retention_policies.retention_policies_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
+constraint retention_policies.retention_policies_period_months_check CHECK (((period_months >= 1) AND (period_months <= 1200)))
+constraint retention_policies.retention_policies_pkey PRIMARY KEY (id)
+constraint retention_policies.retention_policies_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint retention_policies.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint retention_policies.system_company_present CHECK ((company_id IS NOT NULL))
 constraint retired_invite_codes.retired_invite_codes_pkey PRIMARY KEY (code)
 constraint retired_invite_codes.retired_invite_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint retired_invite_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -3565,7 +3580,7 @@ routine public.create_workspace(p_name text, p_country_code text, p_currency_cod
 routine public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb, p_template_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:1be3d02c11a4
 routine public.create_workspace_twin(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:df10fe1153d4
 routine public.currency_minor_digits(p_currency text) -> integer | function | invoker | stable | exec:authenticated,service_role | body:412ba865763b
-routine public.current_privacy_notice(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:18b05ca5e88e
+routine public.current_privacy_notice(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f14481ed91a6
 routine public.customer_quote_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:960642c8bb9a
 routine public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date) -> jsonb | function | definer | volatile | exec:service_role | body:3af87de5f3cd
 routine public.customer_quote_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:a7af5988fd9e
@@ -4345,7 +4360,7 @@ routine public.place_dunning_hold(p_invoice_id uuid, p_reason text, p_note text)
 routine public.place_feedback_member(p_workspace uuid, p_kind text, p_resource uuid) -> members | function | definer | stable | exec:service_role | body:3b78664cfc6e
 routine public.place_feedback_of(p_workspace uuid, p_kind text, p_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:629f7edf1397
 routine public.place_rating_summary(p_workspace uuid, p_kind text, p_resource uuid, p_member uuid) -> jsonb | function | definer | stable | exec:service_role | body:33058e62be96
-routine public.place_retention_hold(p_workspace_id uuid, p_issuer_site_id uuid, p_doc_class text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f88511191cca
+routine public.place_retention_hold(p_workspace_id uuid, p_issuer_site_id uuid, p_doc_class text, p_reason text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:58b68632727b
 routine public.place_visible_to(p_member uuid, p_office uuid, p_level uuid) -> boolean | function | definer | stable | exec:service_role | body:dd4853bb9952
 routine public.plan_media_orphans(p_workspace_id uuid, p_limit integer) -> SETOF text | function | definer | stable | exec:authenticated,service_role | body:9d9ed014d04e
 routine public.post_context_notice(p_context_kind text, p_context_id uuid, p_notice jsonb, p_body text) -> uuid | function | definer | volatile | exec:service_role | body:d77a52768f00
@@ -4374,7 +4389,11 @@ routine public.preview_my_member_profile(p_as text) -> jsonb | function | define
 routine public.preview_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:7fd3ab9e7e9a
 routine public.preview_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45d31da05d
 routine public.preview_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b115c43eb789
-routine public.privacy_notice_manifest_valid(p jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:a749c88d5751
+routine public.privacy_data_store_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a921583b5db
+routine public.privacy_data_store_save_v1(p_workspace_id uuid, p_request_id uuid, p_store jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:150f970b2dd0
+routine public.privacy_notice_manifest_valid(p jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0b1c7298273b
+routine public.privacy_notice_policy_json(p_workspace_id uuid, p_manifest jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:ce19ae5b25f1
+routine public.privacy_records_guard() -> trigger | function | invoker | volatile | exec:service_role | body:26918c0b69ee
 routine public.profile_birthday_readable(p_subject uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:81f6b97641a8
 routine public.profile_directory_person() -> trigger | function | definer | volatile | exec:service_role | body:6ae1f1405a18
 routine public.profile_full_name(p profiles) -> text | function | invoker | immutable | exec:authenticated,service_role | body:02ff110b4db3
@@ -4410,7 +4429,7 @@ routine public.public_workspace_document(p_workspace uuid) -> jsonb | function |
 routine public.public_workspace_offer(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:e5a1d82880a0
 routine public.public_workspace_setting_text(p_workspace uuid, p_key text) -> text | function | definer | stable | exec:service_role | body:e429ee221f9d
 routine public.public_workspace_tax_treatment(p_workspace uuid) -> text | function | definer | stable | exec:service_role | body:abbcb49cec6a
-routine public.publish_privacy_notice(p_workspace_id uuid, p_version text, p_manifest jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fc12cf39df7d
+routine public.publish_privacy_notice(p_workspace_id uuid, p_version text, p_manifest jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3106b3db6eac
 routine public.purchase_allocations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:d49cfc07ddd5
 routine public.purchase_apply_event_state(p_event events) -> void | function | definer | volatile | exec:service_role | body:866a954639c4
 routine public.purchase_approval_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:3dab76d294d2
@@ -4587,8 +4606,11 @@ routine public.retention_assess(p_workspace_id uuid, p_issuer_site_id uuid, p_cl
 routine public.retention_assess_records(p_workspace_id uuid, p_classes text[], p_records jsonb) -> jsonb | function | definer | stable | exec:service_role | body:1207a116ab3b
 routine public.retention_hold_writer(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:a8a4863dd41b
 routine public.retention_holds(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6e366e7db3a
-routine public.retention_holds_json(p_hold retention_holds) -> jsonb | function | invoker | stable | exec:service_role | body:9337c95d7061
+routine public.retention_holds_json(p_hold retention_holds) -> jsonb | function | invoker | stable | exec:service_role | body:41abf05df9aa
 routine public.retention_member_records(p_workspace_id uuid, p_member_id uuid, p_store text) -> jsonb | function | definer | stable | exec:service_role | body:d4d8735ab24a
+routine public.retention_policy_active(p_workspace_id uuid, p_policy_id uuid) -> void | function | invoker | stable | exec:service_role | body:478f821b92a9
+routine public.retention_policy_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e3577ba8e104
+routine public.retention_policy_save_v1(p_workspace_id uuid, p_request_id uuid, p_policy jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fca25ac0f2a8
 routine public.retention_refuse_unless_eligible(p_what text, p_assessment jsonb) -> void | function | definer | stable | exec:service_role | body:c32504357756
 routine public.retention_rule(p_workspace_id uuid, p_class text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:74a6c55c8f47
 routine public.retention_rule_for(p_workspace_id uuid, p_class text) -> jsonb | function | definer | stable | exec:service_role | body:205606e2d87f
@@ -5605,6 +5627,8 @@ trigger platform_admins.zz_system_columns_stamp CREATE TRIGGER zz_system_columns
 trigger premises_leases.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.premises_leases FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger presence.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.presence FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger price_negotiations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.price_negotiations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger privacy_data_stores.privacy_data_stores_rules CREATE TRIGGER privacy_data_stores_rules BEFORE DELETE OR UPDATE ON public.privacy_data_stores FOR EACH ROW EXECUTE FUNCTION privacy_records_guard()
+trigger privacy_data_stores.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_data_stores FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger privacy_notice_acknowledgments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_notice_acknowledgments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger privacy_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_notices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger profile_birthdays.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.profile_birthdays FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -5686,6 +5710,8 @@ trigger resource_favorites.zz_system_columns_stamp CREATE TRIGGER zz_system_colu
 trigger resource_ratings.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.resource_ratings FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger resource_ratings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.resource_ratings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retention_holds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retention_holds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger retention_policies.retention_policies_rules CREATE TRIGGER retention_policies_rules BEFORE DELETE OR UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION privacy_records_guard()
+trigger retention_policies.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retired_invite_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retired_invite_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger rights_requests.rights_requests_guard CREATE TRIGGER rights_requests_guard BEFORE UPDATE ON public.rights_requests FOR EACH ROW EXECUTE FUNCTION rights_requests_guard()
 trigger rights_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.rights_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
