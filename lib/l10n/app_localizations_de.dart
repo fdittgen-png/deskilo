@@ -703,7 +703,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctMapDelete => 'Zuordnung entfernen';
 
   @override
-  String get acctMapKeyInvalid => 'Das ist kein Schlüssel dieser Art.';
+  String get acctMapGroupMembers => 'Mitglieder';
+
+  @override
+  String get acctMapGroupSites => 'Standorte';
+
+  @override
+  String get acctMapGroupSuppliers => 'Lieferanten';
 
   @override
   String get acctMapKind => 'Was zugeordnet wird';
@@ -726,10 +732,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Mitglied';
+  String get acctMapParty => 'Mitglied, Standort oder Lieferant';
 
   @override
-  String get acctMapQualifier => 'Satzgruppe (optional)';
+  String get acctMapPickMissing => 'Wählen Sie den Eintrag, für den das steht.';
+
+  @override
+  String get acctMapRate => 'Steuersatz';
 
   @override
   String get acctMapRemoteCode => 'Code im System';
@@ -748,11 +757,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctMapRole => 'Rolle in den Büchern';
 
   @override
-  String get acctMapTaxKey => 'Steuerkomponente';
+  String get acctMapStateGone => 'Nicht mehr vorhanden — neu zuordnen';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'Steuer|Behörde|Behandlung|Satz|Version, wie der Steuerbericht sie gruppiert: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Stillgelegt — neu zuordnen';
+
+  @override
+  String get acctMapStateUnlinked =>
+      'Mit keinem Eintrag verknüpft — wählen Sie einen';
 
   @override
   String acctMapsButton(int count) {

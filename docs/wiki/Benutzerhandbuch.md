@@ -7171,6 +7171,29 @@ Sie führen Ihre Umsatzsteueraufzeichnungen in einem anderen Buchhaltungssystem 
 
 **Siehe auch:** [Buchhaltungsexporte](#buchhaltungsexporte) · [Wo die Aufzeichnungen aufbewahrt werden](#wo-die-aufzeichnungen-aufbewahrt-werden)
 
+<!-- anchor: user.invoicing.accounting-maps -->
+### Ihre Einträge dem Buchhaltungssystem zuordnen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie liefern Belege an Pennylane oder Business Central, und das andere System muss wissen, welches seiner Konten, Steuercodes und Kunden für welchen Ihrer Einträge steht.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung & USt](https://fdittgen-png.github.io/deskilo/#/money/accounting), tippen Sie auf **Buchhaltungssysteme** und dann bei der Verbindung auf die Zuordnungen.
+2. Tippen Sie auf **Zuordnung hinzufügen** und wählen Sie **Was zugeordnet wird**: ein Konto, einen Steuerschlüssel, einen Kunden oder einen Artikel.
+3. Wählen Sie den Eintrag aus Ihren eigenen Büchern: die **Rolle in den Büchern** Ihres Kontenplans, den **Steuersatz** oder das **Mitglied, den Standort oder Lieferanten**.
+4. Geben Sie den **Code im System** (oder dessen Kennung) an, den das andere System verwendet, und speichern Sie.
+
+**Gut zu wissen**
+
+- Einen Schlüssel tippen Sie nie. Die App leitet ihn aus dem gewählten Eintrag ab: Ein umbenannter Eintrag behält seine Zuordnung.
+- Ein Steuersatz behält seine Zuordnung, wenn sich sein Prozentsatz ändert; ein Beleg wird mit dem Code des Satzes geliefert, der an seinem Datum galt.
+- Eine Rolle wird nur angeboten, wenn Ihr Kontenplan ein Konto dafür hat.
+- Eine Zuordnung, deren Eintrag stillgelegt, gelöscht oder nie gefunden wurde, steht mit **Stillgelegt — neu zuordnen**, **Nicht mehr vorhanden — neu zuordnen** oder **Mit keinem Eintrag verknüpft — wählen Sie einen** in der Liste. Sie wird bei Lieferungen weiter gelesen; öffnen Sie sie und wählen Sie einen Eintrag, um sie neu zuzuordnen.
+
+**Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](#übertragungen-die-digitale-verbindung-zu-ihrem-buchhaltungssystem)
+
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden
 

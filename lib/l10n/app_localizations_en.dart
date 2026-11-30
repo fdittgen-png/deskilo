@@ -699,7 +699,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctMapDelete => 'Remove the mapping';
 
   @override
-  String get acctMapKeyInvalid => 'This is not a key of this kind.';
+  String get acctMapGroupMembers => 'Members';
+
+  @override
+  String get acctMapGroupSites => 'Sites';
+
+  @override
+  String get acctMapGroupSuppliers => 'Suppliers';
 
   @override
   String get acctMapKind => 'What is mapped';
@@ -722,10 +728,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get acctMapParty => 'Member';
+  String get acctMapParty => 'Member, site or supplier';
 
   @override
-  String get acctMapQualifier => 'Rate group (optional)';
+  String get acctMapPickMissing => 'Pick the record this stands for.';
+
+  @override
+  String get acctMapRate => 'VAT rate';
 
   @override
   String get acctMapRemoteCode => 'Code in the system';
@@ -744,11 +753,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctMapRole => 'Role in the books';
 
   @override
-  String get acctMapTaxKey => 'Tax component';
+  String get acctMapStateGone => 'No longer there — map it again';
 
   @override
-  String get acctMapTaxKeyHelper =>
-      'scheme|authority|treatment|rate|version, as the tax report groups it: VAT|FR|taxed|20|2014';
+  String get acctMapStateRetired => 'Retired — map it again';
+
+  @override
+  String get acctMapStateUnlinked => 'Not linked to a record — pick one';
 
   @override
   String acctMapsButton(int count) {

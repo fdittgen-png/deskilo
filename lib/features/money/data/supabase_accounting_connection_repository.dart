@@ -234,6 +234,7 @@ class SupabaseAccountingConnectionRepository
     'p_remote_id': draft.remoteId,
     'p_remote_code': draft.remoteCode,
     'p_remote_name': draft.remoteName,
+    'p_local_id': draft.localId,
   });
 
   @override
