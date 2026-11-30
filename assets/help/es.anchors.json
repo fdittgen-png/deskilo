@@ -137,6 +137,7 @@
   "user.money.customers.billing": "Clientes facturados",
   "user.money.customers.access": "Acceso por cuenta de un cliente facturado",
   "user.money.invoices.standalone": "Una factura de cliente sin mes",
+  "user.money.invoices.goods": "Bienes en una factura",
   "user.money.quotes": "Presupuestos",
   "user.money.lines.service": "Elegir una línea entre sus servicios",
   "user.money.engagements": "Servicios en curso",

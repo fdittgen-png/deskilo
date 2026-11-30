@@ -137,6 +137,7 @@
   "user.money.customers.billing": "Billing customers",
   "user.money.customers.access": "Account access for a billing customer",
   "user.money.invoices.standalone": "A customer invoice without a month",
+  "user.money.invoices.goods": "Goods on an invoice",
   "user.money.quotes": "Quotes",
   "user.money.lines.service": "Picking a line from your services",
   "user.money.engagements": "Service engagements",

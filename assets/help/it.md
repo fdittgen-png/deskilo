@@ -3059,6 +3059,21 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Pagare fatture senza mese](help:user.money.finances.standalone)
 
+### Beni su una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un preventivo accettato che Lei fattura) vende un articolo che tiene a scorta. Le scorte seguono la fattura.
+
+**Da sapere**
+
+- L'emissione fa uscire i beni. Quando sceglie **Emettere la fattura**, i beni escono dal luogo indicato in **Impostazioni del magazzino** → **Regole del magazzino** → **Luogo da cui escono i beni venduti in fattura**, nello stesso passo in cui la fattura riceve il suo numero. Un articolo gestito a lotti esce dal lotto che la riga indica, altrimenti prima da quello con la scadenza più vicina; un articolo gestito pezzo per pezzo esce con i pezzi che la riga indica.
+- Una mancanza è segnalata prima dell'emissione. **Verificare la fattura** nomina la riga i cui beni non sono disponibili. La sua emissione è rifiutata, e nulla viene numerato, a meno che l'attività consenta **Le scorte possono scendere sotto zero**. Anche allora, un articolo gestito a lotti o pezzo per pezzo non scende mai sotto zero.
+- Segnare la fattura come errata fa rientrare i beni. **Segna come errata** li riporta al luogo da cui sono usciti, con il loro lotto e i loro pezzi, registrati come reso del cliente di quella fattura. I beni che il cliente ha già reso tramite le scorte non rientrano una seconda volta.
+- Una fattura mensile non porta articoli a scorta, e le sue scorte non sono toccate.
+
+**Vedere anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Scegliere una riga tra i propri servizi](help:user.money.lines.service)
+
 ### Preventivi
 
 **Destinatari:** Amministratore · Proprietario
