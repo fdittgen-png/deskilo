@@ -40,6 +40,9 @@ insert into public.members (workspace_id, user_id, is_owner, is_admin, joined_at
 insert into public.services (id, workspace_id, name, price_cents) values
  ('00000000-0000-4000-8000-0000003552c1', '00000000-0000-4000-8000-0000003552b1', 'Massage', 6000);
 
+-- #4529: a category is picked among the business's own, never made from a word
+insert into public.service_categories (workspace_id, code, label) values ('00000000-0000-4000-8000-0000003552b1', 'massage', 'Massage');
+
 select is((select is_public from public.services where id = '00000000-0000-4000-8000-0000003552c1'),
           false, 'a service is not public until the business says so');
 

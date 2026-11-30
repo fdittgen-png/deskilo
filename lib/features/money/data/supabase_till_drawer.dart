@@ -87,6 +87,25 @@ class SupabaseTillDrawer implements TillDrawerPort {
       }));
 
   @override
+  Future<List<TillCategory>> tillCategories(String workspaceId) async {
+    final rows = await fetchConfigurationList(
+      table: 'till_categories',
+      build: () => _client.from('till_categories').select('code, name, sort_order, archived').eq('workspace_id', workspaceId).order('sort_order', ascending: true).order('code', ascending: true),
+    );
+    return [for (final r in rows) TillCategory.fromJson(r)];
+  }
+
+  @override
+  Future<TillCategory> saveTillCategory(String workspaceId, {String? code, required String name, int? position, bool? archived}) async =>
+      TillCategory.fromJson(await _call('till_category_save_v1', {
+        'p_workspace_id': workspaceId,
+        'p_code': code,
+        'p_name': name,
+        'p_sort_order': position,
+        'p_archived': archived,
+      }));
+
+  @override
   Future<DrawerEntryMade> cashEntry(String workspaceId, {required String requestId, required String sessionId, required DrawerEntry entry}) async =>
       DrawerEntryMade.fromJson(await _call('counter_cash_entry_v1', {
         'p_workspace_id': workspaceId,

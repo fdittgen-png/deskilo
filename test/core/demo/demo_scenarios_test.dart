@@ -17,6 +17,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
@@ -37,6 +38,7 @@ import 'package:deskilo/core/demo/data/demo_stock_reorder.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
@@ -86,6 +88,7 @@ import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
+import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -1589,6 +1592,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return offered.contains(cleaning.code) && !offered.contains('supplies') && refused;
     },
   ),
+  // #4529 — service categories: the business keeps its own list; one added is offered, one retired is not, a name is kept once.
+  WorkspaceFeature.serviceCategories: _action(
+    _owner,
+    'Ada adds Massages and Rooms and retires Rooms: a service is offered Massages and not Rooms, and a second Massages is refused',
+    (w) async {
+      final repo = InMemoryServiceCategories();
+      final massages = await repo.save(demoFirstSpaceId, label: 'Massages', requestId: 'req-1');
+      final rooms = await repo.save(demoFirstSpaceId, label: 'Rooms', requestId: 'req-2');
+      await repo.setRetired(demoFirstSpaceId, rooms.id, retired: true, requestId: 'req-3');
+      final offered = [for (final c in await repo.categories(demoFirstSpaceId)) if (!c.retired) c.id];
+      var refused = false;
+      try {
+        await repo.save(demoFirstSpaceId, label: 'massages', requestId: 'req-4');
+      } on PostgrestException catch (e) {
+        refused = e.details == 'label_taken';
+      }
+      return offered.contains(massages.id) && !offered.contains(rooms.id) && refused;
+    },
+  ),
   // #4518 — supplier contacts: a preferred purchasing contact, swapped by another; a malformed e-mail and a preferred one without e-mail are refused.
   WorkspaceFeature.supplierContacts: _action(
     _owner,
@@ -2002,6 +2024,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+    },
+  ),
+  // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.
+  WorkspaceFeature.tillCategories: _action(
+    _owner,
+    'the owner renames Gifts to Presents and moves it first: the mugs keep their category and the till names their chip '
+    'Presents, before Coffee; a second category named presents is refused',
+    (_) async {
+      final drawer = DemoTillDrawer();
+      await drawer.saveTillCategory(demoFirstSpaceId, code: 'gifts', name: 'Presents', position: 5);
+      final list = await drawer.tillCategories(demoFirstSpaceId);
+      final mugs = (await DemoStockQueries(DemoStockLedger(demoFirstSpaceId, DemoStockConfigCommands(demoFirstSpaceId))).items(demoFirstSpaceId))
+          .firstWhere((i) => i.id == 'demo-item-mugs');
+      var refused = false;
+      try {
+        await drawer.saveTillCategory(demoFirstSpaceId, name: 'presents');
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl13;
+      }
+      return mugs.tillCategory == 'gifts' && list.first.code == 'gifts' && list.first.name == 'Presents' && refused;
     },
   ),
 };

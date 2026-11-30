@@ -233,6 +233,12 @@ class TillLayout {
   }
 
   int get cellCount => pages.fold(0, (a, p) => a + p.grids.values.fold(0, (b, g) => b + g.cells.length));
+
+  /// #4543 -- whether it has something to sell: an item key or a category key on some grid. One without is no layout for
+  /// the till: the generated keys stand, in the app and on the board (counter_board_catalogue_v1).
+  bool get sells => pages.any((p) => p.grids.values.any(
+        (g) => g.cells.any((c) => c.kind == TillWidgetKind.itemKey || c.kind == TillWidgetKind.categoryKey),
+      ));
 }
 
 /// Why a layout cannot be saved, with where: the page (from 0), the size and the cell (from 0) when it is about one.

@@ -155,7 +155,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.dataAccessLog,
         WorkspaceFeature.financeFaces,
         WorkspaceFeature.memberReports,
-        WorkspaceFeature.services,
+        WorkspaceFeature.services, WorkspaceFeature.serviceCategories, // #4529
         WorkspaceFeature.accessorySupplements,
         WorkspaceFeature.priceNegotiations,
       },
@@ -302,7 +302,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.counterOfflineCash,
         // #4442
         WorkspaceFeature.unitsOfMeasure,
-        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, // #4448, #4368, #4466, #4514, #4520
+        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, WorkspaceFeature.tillCategories, // #4448, #4368, #4466, #4514, #4520, #4530
       },
     ),
   ],

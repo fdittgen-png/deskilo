@@ -50,6 +50,30 @@ void main() {
     expect(find.text('Inactive'), findsOneWidget);
   });
 
+  // #4547 — one catalogue holds services and products; the Services screen
+  // lists the services: an item whose stock is managed is listed under Stock.
+  testWidgets('a mixed catalogue lists its services only, never a product',
+      (tester) async {
+    await pumpServices(
+      tester,
+      money: FakeMoneyRepository()
+        ..services.clear()
+        ..services.addAll(const [
+          ServiceItem(id: 's-1', workspaceId: 'ws-1', name: 'Massage', priceCents: 6000, active: true),
+          ServiceItem(id: 'p-1', workspaceId: 'ws-1', name: 'Massage oil', priceCents: 1500, active: true, stockable: true),
+        ]),
+    );
+
+    expect(find.text('Massage'), findsOneWidget);
+    expect(find.text('Massage oil'), findsNothing);
+  });
+
+  test('#4547 an item\'s type follows its stock management', () {
+    const service = ServiceItem(id: 's', workspaceId: 'w', name: 'Massage', priceCents: 1, active: true);
+    expect(service.kind, ItemKind.service);
+    expect(service.copyWith(stockable: true).kind, ItemKind.product);
+  });
+
   // #4318 — the public page carries the first N public services; the list
   // says how many are public and marks the ones it does not show.
   List<ServiceItem> publicServices(int n) => [

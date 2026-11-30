@@ -134,6 +134,7 @@ const workspaceProcesses = <WorkspaceProcess>[
   WorkspaceProcess('membershipCommerce', [
     WorkspaceSubprocess('pricing', [
       WorkspaceFeature.services,
+      WorkspaceFeature.serviceCategories, // #4529
       WorkspaceFeature.accessorySupplements,
       WorkspaceFeature.priceNegotiations,
       WorkspaceFeature.memberPaymentTerms,
@@ -155,6 +156,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.counterCashReasons,
       // #4520
       WorkspaceFeature.counterStockOnKeys,
+      // #4530
+      WorkspaceFeature.tillCategories,
     ]),
   ]),
   // #4449 — the goods the business keeps, moves, counts and traces: out of pricing, into a process of their own.

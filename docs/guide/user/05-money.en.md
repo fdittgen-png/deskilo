@@ -629,6 +629,26 @@ The categories an expense or a receipt is filed under are the business's own lis
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The expense form and the receipt form offer only the categories on this list.
 
+<!-- anchor: user.money.service.categories -->
+### Service categories
+
+**Audience:** Administrator · Owner
+
+The categories the services are listed under, on the services page and on the public page, are the business's own list, in its own words. A business starts with the texts its services already carried.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Service categories**.
+2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in order.
+3. Tap **Retire** on a category that is no longer used: it is no longer offered to another service. **Retired categories** lists them, with **Bring back**.
+4. In a service's sheet, pick its **Category** from this list, or **No category**.
+
+**Good to know**
+
+- A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- Two active categories cannot share a name. A category is never deleted, only retired.
+- The service sheet offers only the categories on this list.
+
 <!-- anchor: user.money.payment.term.profiles -->
 ### Payment-term profiles
 
@@ -1004,6 +1024,17 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
+<!-- anchor: user.money.till-categories -->
+### Group the till's keys in categories
+
+**Audience:** Administrator · Owner
+
+You sell many items at a counter and want the till to show them under a few chips — coffee, fresh, gifts — in the order you choose.
+
+The till groups its keys under chips, one per **Till category**, in the order of your business's list; **All** shows every key. A group picks its category in its sheet (**Till category**), and an item without one of its own shows its group's. Only a category from the list can be picked, never a typed word: two spellings of the same word are always one chip.
+
+Turn on **Till categories** (it needs till sessions) and open **Master data** › **Till categories**, where someone who may configure the tills edits them. **Add a category** gives one with its **Name**; another active category of the same name is refused. The arrows move a category up or down, which is the order of the chips at the till. A category marked **Archived** is no longer offered; the groups and items that hold it keep it, and its chip stays while a key carries it. The categories a business typed on its groups and items before became its list once: spellings that differ only in capitals or spaces became one category, named as they were written most often. With the feature off, the till and the group sheet still use the list as it is, and none is edited.
+
 <!-- anchor: user.money.till-layout -->
 ### Lay out your till
 
@@ -1015,7 +1046,7 @@ Turn on **Till layouts** (it needs till sessions). In **Till drawer**, someone w
 
 The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
 
-**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A till already open keeps its layout until its next session: the till never changes under a running sale. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items.
+**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A till already open keeps its layout until its next session: the till never changes under a running sale. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
 
 At the till, the layout's keys work as you placed them. The **numeric keypad** types a quantity in your language's decimal mark (1,5 in French, 1.5 in English); the next item key you press sells that quantity, and a weighed item takes it as its weight instead of asking. **Quantity ×** puts the typed quantity on the last line instead. The **calculator** counts exactly, and **Onto the selected line** makes its result that line's quantity: the line you touched in the basket, else the last one. For a member with the right to override a price, **Use as price** offers the result as the line's price and asks the reason. The keypad types into the field that has the focus (a barcode in the scan field), and a weight, a price or the cash handed over takes the same pad in its window. A **category key** opens the page it names.
 

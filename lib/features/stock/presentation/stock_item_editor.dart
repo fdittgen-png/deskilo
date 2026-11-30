@@ -232,6 +232,7 @@ class _ItemDraft {
         key: const ValueKey('stock-item-stockable'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockEditStockable),
+        subtitle: Text(stockable ? l10n.itemKindProduct : l10n.itemKindService, key: const ValueKey('stock-item-kind')), // #4547
         value: stockable,
         onChanged: (v) {
           stockable = v;

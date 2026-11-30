@@ -47,6 +47,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
   (pg_temp.u(204), pg_temp.u(102), pg_temp.u(4), true, true, 'active');
 
+-- #4529: a category is picked among the business's own, never made from a word
+insert into public.service_categories (workspace_id, code, label) values (pg_temp.u(101), 'coaching', 'coaching'), (pg_temp.u(102), 'coaching', 'coaching');
 select is(pg_temp.f(pg_temp.create_as(1, 701, '{"name": "Coaching hour", "price_cents": 6000, "category": "coaching"}'), 'name'), 'Coaching hour', 'the owner creates a service');
 select is((select count(*)::int from public.services where workspace_id = pg_temp.u(101)), 1, 'one service exists');
 select is(pg_temp.f(pg_temp.create_as(1, 701, '{"name": "Coaching hour", "price_cents": 6000, "category": "coaching"}'), 'id'),
