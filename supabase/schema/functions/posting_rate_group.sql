@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.posting_rate_group(p_country text, p_percent numeric, p_category text, p_day date)
  RETURNS text
  LANGUAGE sql

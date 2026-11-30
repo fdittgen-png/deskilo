@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_hu_move_v1(p_workspace_id uuid, p_request_id uuid, p_unit_id uuid, p_to uuid, p_revision integer)
  RETURNS jsonb
  LANGUAGE plpgsql

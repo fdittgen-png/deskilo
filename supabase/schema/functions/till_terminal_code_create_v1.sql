@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.record_national_channel_acceptance_v1(p_workspace_id uuid, p_country text, p_channel text, p_environment text, p_receipt jsonb, p_accepted_at timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql

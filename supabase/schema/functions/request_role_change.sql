@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.request_role_change(p_workspace_id uuid, p_target_member_id uuid, p_make_admin boolean)
  RETURNS uuid
  LANGUAGE plpgsql

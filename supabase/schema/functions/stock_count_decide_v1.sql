@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_count_decide_v1(p_workspace_id uuid, p_request_id uuid, p_count_id uuid, p_decision text, p_note text DEFAULT ''::text)
  RETURNS jsonb
  LANGUAGE plpgsql

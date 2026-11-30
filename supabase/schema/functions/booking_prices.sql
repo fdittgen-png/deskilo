@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.booking_prices(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)
  RETURNS TABLE(reservation_id uuid, member_id uuid, kind text, amount_cents integer, currency text)
  LANGUAGE plpgsql

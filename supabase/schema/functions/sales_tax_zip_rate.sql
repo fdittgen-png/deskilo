@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.sales_tax_zip_rate(p_postal text, p_on date)
  RETURNS jsonb
  LANGUAGE sql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.till_terminal_lease_request_v1(p_device_id uuid, p_secret text, p_lease_hash text)
  RETURNS jsonb
  LANGUAGE plpgsql

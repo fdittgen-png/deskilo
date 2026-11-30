@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_hu_page_v1(p_workspace_id uuid, p_location_id uuid DEFAULT NULL::uuid, p_state text DEFAULT 'open'::text, p_limit integer DEFAULT 50, p_after jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

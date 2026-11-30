@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.item_rates_in_force_v1(p_workspace_id uuid)
  RETURNS TABLE(item_id uuid, vat_rate_id uuid, purchase_vat_rate_id uuid)
  LANGUAGE plpgsql

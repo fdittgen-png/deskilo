@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.mcp_cursor_position(p_cursor text, p_operation text, p_workspace_id uuid)
  RETURNS TABLE(at timestamp with time zone, id uuid)
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.operator_approve_mcp_client(p_client_id text, p_name text, p_active boolean DEFAULT true)
  RETURNS jsonb
  LANGUAGE sql

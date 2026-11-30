@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.instance_set_mcp_runtime(p_enabled boolean, p_reason text DEFAULT 'operator_request'::text)
  RETURNS jsonb
  LANGUAGE plpgsql

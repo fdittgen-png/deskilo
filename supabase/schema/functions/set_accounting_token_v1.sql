@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.set_accounting_token_v1(p_connection_id uuid, p_token text, p_remote_tenant_id text)
  RETURNS jsonb
  LANGUAGE plpgsql

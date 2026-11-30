@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.set_expense_schedule_vat(p_schedule_id uuid, p_vat jsonb)
  RETURNS void
  LANGUAGE plpgsql

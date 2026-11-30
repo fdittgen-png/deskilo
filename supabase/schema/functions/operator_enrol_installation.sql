@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.operator_enrol_installation(p_installation_id uuid, p_origin text, p_publishable_key text, p_roles text[], p_capability_versions text[], p_accepting_new_workspaces boolean DEFAULT true)
  RETURNS jsonb
  LANGUAGE plpgsql

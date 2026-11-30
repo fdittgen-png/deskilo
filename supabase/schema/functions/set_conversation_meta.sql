@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.set_conversation_meta(p_conversation_id uuid, p_title text, p_avatar_path text)
  RETURNS void
  LANGUAGE plpgsql

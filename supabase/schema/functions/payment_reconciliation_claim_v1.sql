@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer)
  RETURNS TABLE(workspace_id uuid, lease_token uuid, intents jsonb)
  LANGUAGE plpgsql

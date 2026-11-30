@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.list_mcp_eligibility_requests()
  RETURNS TABLE(request_id uuid, local_user_id uuid, email text, revision integer, requested_at timestamp with time zone)
  LANGUAGE plpgsql

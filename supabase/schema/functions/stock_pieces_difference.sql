@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_pieces_difference(p_workspace_id uuid, p_item_id uuid, p_place uuid)
  RETURNS TABLE(variant_id uuid, lot_id uuid, ledger numeric, pieces bigint)
  LANGUAGE sql

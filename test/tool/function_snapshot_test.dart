@@ -10,6 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _script = 'scripts/function_snapshot.py';
 
+/// The licence and the origin, on every file the writer leaves (test/lint/spdx_headers_test).
+const _header =
+    '-- SPDX-License-Identifier: AGPL-3.0-or-later\n-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).\n';
+
 ProcessResult _run(List<String> args) => Process.runSync('python3', [_script, ...args]);
 
 void main() {
@@ -34,8 +38,8 @@ void main() {
     File('${out.path}/gone.sql').writeAsStringSync('old');
     final r = _run(['write', answer({'f': 'CREATE OR REPLACE FUNCTION public.f()\n', 'g': 'A\nB'}).path, out.path]);
     expect(r.exitCode, 0, reason: '${r.stderr}');
-    expect(File('${out.path}/f.sql').readAsStringSync(), 'CREATE OR REPLACE FUNCTION public.f()\n');
-    expect(File('${out.path}/g.sql').readAsStringSync(), 'A\nB\n', reason: 'one trailing newline, always');
+    expect(File('${out.path}/f.sql').readAsStringSync(), '${_header}CREATE OR REPLACE FUNCTION public.f()\n');
+    expect(File('${out.path}/g.sql').readAsStringSync(), '${_header}A\nB\n', reason: 'one trailing newline, always');
     expect(File('${out.path}/gone.sql').existsSync(), isFalse);
   });
 
@@ -44,7 +48,7 @@ void main() {
     File('${out.path}/kept.sql').writeAsStringSync('kept\n');
     expect(_run(['write', answer({'f': 'body'}).path, out.path, '--partial']).exitCode, 0);
     expect(File('${out.path}/kept.sql').existsSync(), isTrue);
-    expect(File('${out.path}/f.sql').readAsStringSync(), 'body\n');
+    expect(File('${out.path}/f.sql').readAsStringSync(), '${_header}body\n');
     expect(_run(['write', answer({'../x': 'body'}).path, out.path, '--partial']).exitCode, isNot(0));
   });
 }

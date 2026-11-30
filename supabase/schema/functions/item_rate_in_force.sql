@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.item_rate_in_force(p_workspace_id uuid, p_item_id uuid, p_param text)
  RETURNS uuid
  LANGUAGE sql

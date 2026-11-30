@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.invoice_issue_readiness(p_workspace_id uuid, p_member_id uuid, p_period text, p_kind text DEFAULT 'full'::text, p_replaces uuid DEFAULT NULL::uuid, p_correction_reason text DEFAULT ''::text)
  RETURNS text[]
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.unit_factor(p_workspace_id uuid, p_item_id uuid, p_from text, p_to text)
  RETURNS TABLE(num bigint, den bigint)
  LANGUAGE plpgsql

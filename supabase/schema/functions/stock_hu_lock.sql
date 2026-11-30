@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_hu_lock(p_workspace_id uuid, p_unit uuid, p_revision integer)
  RETURNS stock_handling_units
  LANGUAGE plpgsql

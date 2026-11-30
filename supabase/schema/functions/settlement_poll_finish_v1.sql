@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.settlement_poll_finish_v1(p_workspace_id uuid, p_provider text, p_lease_token uuid, p_result jsonb)
  RETURNS boolean
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.payment_reconciliation_due(p_workspace_id uuid)
  RETURNS TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone)
  LANGUAGE sql

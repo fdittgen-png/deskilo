@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text DEFAULT ''::text, p_visibility text DEFAULT 'private'::text, p_tags text[] DEFAULT '{}'::text[], p_groups text[] DEFAULT NULL::text[])
  RETURNS uuid
  LANGUAGE plpgsql

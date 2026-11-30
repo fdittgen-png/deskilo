@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer DEFAULT NULL::integer, p_overage_fee_cents integer DEFAULT NULL::integer, p_discount_percent numeric DEFAULT NULL::numeric, p_note text DEFAULT ''::text, p_valid_from date DEFAULT NULL::date, p_subscription_pct integer DEFAULT NULL::integer, p_items jsonb DEFAULT '{}'::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql

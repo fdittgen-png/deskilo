@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.hmrc_filing_context_v1(p_declaration_id uuid, p_connection_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.decide_mcp_eligibility(p_subject uuid, p_decision_id uuid, p_approve boolean, p_expected_revision integer DEFAULT NULL::integer, p_valid_days integer DEFAULT 90, p_reason text DEFAULT ''::text)
  RETURNS jsonb
  LANGUAGE plpgsql

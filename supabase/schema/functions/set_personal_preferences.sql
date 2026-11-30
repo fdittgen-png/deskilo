@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.set_personal_preferences(p_patch jsonb, p_workspace_id uuid DEFAULT NULL::uuid, p_expected_account uuid DEFAULT NULL::uuid)
  RETURNS void
  LANGUAGE plpgsql

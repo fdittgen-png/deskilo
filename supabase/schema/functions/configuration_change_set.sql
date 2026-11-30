@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text)
  RETURNS jsonb
  LANGUAGE plpgsql

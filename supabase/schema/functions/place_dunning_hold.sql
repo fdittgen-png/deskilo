@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.place_dunning_hold(p_invoice_id uuid, p_reason text, p_note text DEFAULT ''::text)
  RETURNS uuid
  LANGUAGE plpgsql

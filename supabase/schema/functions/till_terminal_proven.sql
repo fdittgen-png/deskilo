@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.till_terminal_proven(p_device_id uuid, p_secret text, OUT terminal till_terminals, OUT reason text)
  RETURNS record
  LANGUAGE plpgsql

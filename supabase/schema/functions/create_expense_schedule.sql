@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.create_expense_schedule(p_workspace_id uuid, p_title text, p_amount_cents integer, p_starts_on date, p_unit text, p_every integer DEFAULT 1, p_repeat_count integer DEFAULT NULL::integer, p_ends_on date DEFAULT NULL::date, p_description text DEFAULT ''::text)
  RETURNS uuid
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.my_business_kinds_v1()
  RETURNS TABLE(workspace_id uuid, kind text)
  LANGUAGE sql

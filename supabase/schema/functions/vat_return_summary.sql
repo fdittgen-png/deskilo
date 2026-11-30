@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.vat_return_summary(p_workspace_id uuid, p_start date, p_end date)
  RETURNS TABLE(lines jsonb, total_net_cents integer, total_vat_cents integer, invoice_count integer)
  LANGUAGE sql

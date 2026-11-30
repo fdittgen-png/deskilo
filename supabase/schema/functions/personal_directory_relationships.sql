@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.personal_directory_relationships(p_user uuid)
  RETURNS TABLE(network_id text, permitted_name text, fresh boolean)
  LANGUAGE sql

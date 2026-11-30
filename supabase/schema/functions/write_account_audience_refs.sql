@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.write_account_audience_refs(p_user uuid, p_field text, p_audience text, p_refs text[])
  RETURNS void
  LANGUAGE plpgsql

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.my_personal_message_directory_v1(p_section text, p_workspace_network_id text DEFAULT NULL::text, p_after_key text DEFAULT NULL::text, p_query text DEFAULT ''::text)
  RETURNS jsonb
  LANGUAGE plpgsql

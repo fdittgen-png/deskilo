@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.save_workspace_public_page(p_workspace uuid, p_document jsonb, p_published boolean, p_mode text DEFAULT 'replace'::text)
  RETURNS jsonb
  LANGUAGE plpgsql

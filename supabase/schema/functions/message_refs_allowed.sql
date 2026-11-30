@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.message_refs_allowed(p_body text, p_users uuid[])
  RETURNS boolean
  LANGUAGE plpgsql

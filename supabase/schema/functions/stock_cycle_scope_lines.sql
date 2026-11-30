@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.stock_cycle_scope_lines(p_plan_id uuid)
  RETURNS TABLE(item_id uuid, variant_id uuid, lot_id uuid, location_id uuid)
  LANGUAGE plpgsql

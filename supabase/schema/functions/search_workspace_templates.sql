@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.search_workspace_templates(p_query text DEFAULT ''::text, p_required text[] DEFAULT '{}'::text[], p_excluded text[] DEFAULT '{}'::text[], p_limit integer DEFAULT 25, p_cursor text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql

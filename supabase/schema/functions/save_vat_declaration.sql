@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb DEFAULT NULL::jsonb, p_total_net_cents integer DEFAULT NULL::integer, p_total_vat_cents integer DEFAULT NULL::integer, p_currency text DEFAULT NULL::text, p_invoice_count integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql

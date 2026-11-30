@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.record_vies_check(p_member_id uuid, p_vat_id text, p_status text, p_consultation text, p_detail text)
  RETURNS jsonb
  LANGUAGE plpgsql

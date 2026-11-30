@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.request_usage_record_delete(p_record_id uuid, p_reason text DEFAULT ''::text)
  RETURNS uuid
  LANGUAGE plpgsql

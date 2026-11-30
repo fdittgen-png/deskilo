@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.create_invitation(p_workspace_id uuid, p_is_admin boolean, p_first_name text DEFAULT ''::text, p_last_name text DEFAULT ''::text, p_member_id uuid DEFAULT NULL::uuid, p_also_prod boolean DEFAULT false)
  RETURNS text
  LANGUAGE plpgsql

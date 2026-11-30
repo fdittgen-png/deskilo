@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.event_readable(p_workspace_id uuid, p_type text, p_actor uuid, p_subject uuid)
  RETURNS boolean
  LANGUAGE sql

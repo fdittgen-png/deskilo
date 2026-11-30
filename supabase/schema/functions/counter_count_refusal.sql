@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_stored jsonb)
  RETURNS bigint
  LANGUAGE plpgsql

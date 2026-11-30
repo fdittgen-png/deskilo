@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.einvoice_match_candidates(p_inbox_id uuid)
  RETURNS TABLE(event_id uuid, filed_on date, category text, note text, amount_cents bigint, status text)
  LANGUAGE plpgsql

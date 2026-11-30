@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.mcp_booking_period_minutes(p_workspace_id uuid)
  RETURNS TABLE(work_start integer, half_boundary integer, work_end integer, tz text)
  LANGUAGE sql

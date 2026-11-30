@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.ingest_einvoice(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb)
  RETURNS uuid
  LANGUAGE plpgsql

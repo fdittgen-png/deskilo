@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.save_workspace_field(p_workspace_id uuid, p_key text, p_type text, p_labels jsonb, p_required boolean DEFAULT NULL::boolean, p_personal_data boolean DEFAULT NULL::boolean, p_visibility text DEFAULT NULL::text, p_contexts text[] DEFAULT NULL::text[], p_group_key text DEFAULT NULL::text, p_sort_order integer DEFAULT NULL::integer, p_validation jsonb DEFAULT NULL::jsonb, p_active boolean DEFAULT NULL::boolean, p_options jsonb DEFAULT NULL::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
