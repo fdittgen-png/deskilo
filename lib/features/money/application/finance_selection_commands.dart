@@ -25,6 +25,12 @@ import '../domain/payment_gateway_repository.dart';
 /// selection of another workspace cannot change any of them.
 typedef FinanceWorkspaceEntry = Future<FinanceCommandTarget?> Function(WorkspaceTarget target);
 
+/// #4165 — enters a business for a billing subject this account reaches
+/// through a billing access (0910), without being a member there: the
+/// commands act for [subjectId], and the business's server checks the access.
+typedef FinanceBilledEntry = Future<FinanceCommandTarget?> Function(
+  WorkspaceTarget target, {required String subjectId, required String businessName, required String currency});
+
 class FinanceCommandTarget {
   const FinanceCommandTarget({required this.target, required this.memberId,
     required this.currency, required this.commands, required this.gateway,
@@ -46,17 +52,25 @@ class FinanceCommandTarget {
 }
 
 class FinanceSelectionCommands {
-  FinanceSelectionCommands({required this.enter});
+  FinanceSelectionCommands({required this.enter, this.enterBilled});
   final FinanceWorkspaceEntry enter;
+  final FinanceBilledEntry? enterBilled;
 
   Future<FinanceCommandTarget?> capture(FinanceSelection selection) async {
     final target = selection.invoices.firstOrNull?.target;
     if (target == null || selection.invoices.any((i) => i.target != target)) return null;
+    // #4165 — invoices read through a billing access are declared for their
+    // subject through the billed entry; a selection never mixes the two.
+    if (selection.invoices.any((i) => i.billingOnly)) {
+      final subject = selection.subjectId;
+      if (!selection.invoices.every((i) => i.billingOnly) || subject == null || enterBilled == null) return null;
+      final first = selection.invoices.first;
+      return enterBilled!(target, subjectId: subject, businessName: first.workspaceName, currency: first.currency);
+    }
     final captured = await enter(target);
     // #4165 — invoices without a month are paid by their financial subject:
     // the one this account acts as there. Another subject's are not paid
-    // through this entry (a billing grant has its own, later); nothing is
-    // sent for a debtor the account is not.
+    // through this entry; nothing is sent for a debtor the account is not.
     if (captured != null && selection.isStandalone && selection.subjectId != captured.memberId) {
       captured.release();
       return null;

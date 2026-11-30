@@ -6816,6 +6816,10 @@
   "@billingAccessCodeUnusable": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessDeclare": "Declare as paid",
+  "@billingAccessDeclare": {
+    "description": "#4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid."
+  },
   "billingAccessEnter": "Use a billing code",
   "@billingAccessEnter": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -6899,7 +6903,7 @@
   "@billingAccessNotAllowed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
-  "billingAccessPaymentSoon": "Paying these invoices from here comes with a later update.",
+  "billingAccessPaymentSoon": "Paying these invoices online from here comes with a later update. If you already paid, declare it: the business confirms it.",
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
@@ -9270,6 +9274,10 @@
   "claimRefusedEmpty": "Choose the invoices this payment is for.",
   "@claimRefusedEmpty": {
     "description": "#3556 Refusal: the payment named no invoice"
+  },
+  "claimRefusedInput": "The business could not take this payment as it was entered. Check the date and the way you paid, then try again.",
+  "@claimRefusedInput": {
+    "description": "#4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id)."
   },
   "claimRefusedMonthlyInStandalone": "Monthly invoices are paid with their month, apart from invoices without one. Nothing was charged.",
   "@claimRefusedMonthlyInStandalone": {

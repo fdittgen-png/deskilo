@@ -35,6 +35,7 @@
   "financesDeclareFailed": "No se pudo registrar la declaración. Vuelva a intentarlo.",
   "financesWithdrawFailed": "No se pudo retirar el pago. Vuelva a intentarlo.",
   "claimRefusedOther": "El negocio rechazó estas facturas para este pago. Actualice y vuelva a intentarlo.",
+  "claimRefusedInput": "El negocio no pudo registrar este pago tal como se introdujo. Compruebe la fecha y la forma de pago, y vuelva a intentarlo.",
   "payOnlineStartAgain": "Este pago ya no se puede continuar. Vuelva a iniciar el pago.",
   "payOnlineClaimsUnsupported": "El servicio de pago de este negocio debe actualizarse antes de poder pagar en línea facturas seleccionadas.",
   "payOnlineClaimNotTaken": "El servicio de pago no tomó estas facturas, así que el pago no se abrió. No se ha cobrado nada.",

@@ -177,6 +177,65 @@ final class FinanceWorkspaceEntryProvider
 String _$financeWorkspaceEntryHash() =>
     r'679f53274433aa2f7e0f6f9efb35439aff9665b0';
 
+/// #4165 — enters a business for a billing subject reached through a
+/// billing access. Nothing by default; the composition root supplies it
+/// (`financeBilledEntryFromApp`, lib/app).
+
+@ProviderFor(financeBilledEntry)
+final financeBilledEntryProvider = FinanceBilledEntryProvider._();
+
+/// #4165 — enters a business for a billing subject reached through a
+/// billing access. Nothing by default; the composition root supplies it
+/// (`financeBilledEntryFromApp`, lib/app).
+
+final class FinanceBilledEntryProvider
+    extends
+        $FunctionalProvider<
+          FinanceBilledEntry,
+          FinanceBilledEntry,
+          FinanceBilledEntry
+        >
+    with $Provider<FinanceBilledEntry> {
+  /// #4165 — enters a business for a billing subject reached through a
+  /// billing access. Nothing by default; the composition root supplies it
+  /// (`financeBilledEntryFromApp`, lib/app).
+  FinanceBilledEntryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'financeBilledEntryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$financeBilledEntryHash();
+
+  @$internal
+  @override
+  $ProviderElement<FinanceBilledEntry> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FinanceBilledEntry create(Ref ref) {
+    return financeBilledEntry(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FinanceBilledEntry value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FinanceBilledEntry>(value),
+    );
+  }
+}
+
+String _$financeBilledEntryHash() =>
+    r'fd822b01fcd7311554c4c9e48e51ffc76c3b3490';
+
 /// My finances' commands on a selection and a payment being processed.
 /// Kept alive: a command outlives the tap that started it. It reads kept-
 /// alive providers only; the selection is the page's, and the page takes
@@ -237,7 +296,7 @@ final class FinanceSelectionCommandsProvider
 }
 
 String _$financeSelectionCommandsHash() =>
-    r'e30cc7353b24f5e5ccf7b8e83419a3012f980cdd';
+    r'ce20ca4ddcfaf7947f52344a806d2f540e2a7659';
 
 /// #3556 — the request ids of my payments, one set per account, shared by
 /// My finances and the Money screen: a retry after a lost answer is the
