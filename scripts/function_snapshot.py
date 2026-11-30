@@ -19,6 +19,10 @@ import re
 import sys
 
 _NAME = re.compile(r'^[a-z_][a-z0-9_]*$')
+# every file carries the licence (test/lint/spdx_headers_test) and says where it comes from; the job and a lane write the
+# same header, so the comparison stays byte for byte
+HEADER = ('-- SPDX-License-Identifier: AGPL-3.0-or-later\n'
+          '-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).\n')
 
 
 def query(only=None):
@@ -48,7 +52,7 @@ def write(result_path, out_dir, partial):
         if not _NAME.match(name):
             raise SystemExit(f'function_snapshot: {name!r} is not a plain identifier')
         with open(os.path.join(out_dir, name + '.sql'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(text.rstrip('\n') + '\n')
+            f.write(HEADER + text.rstrip('\n') + '\n')
     if not partial:
         for file in os.listdir(out_dir):
             if file.endswith('.sql') and file[:-4] not in bodies:

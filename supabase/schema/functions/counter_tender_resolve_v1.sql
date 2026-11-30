@@ -1,0 +1,55 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.counter_tender_resolve_v1(p_workspace_id uuid, p_request_id uuid, p_tender_id uuid, p_outcome text, p_provider_ref text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me uuid;
+  v_digest text;
+  v_done jsonb;
+  v_tender public.counter_tenders;
+  v_rec public.counter_receipts;
+  v_recon text;
+  v_result jsonb;
+begin
+  v_me := public.counter_actor(p_workspace_id);
+  if p_request_id is null or p_tender_id is null or p_outcome not in ('accepted', 'refused', 'unknown') or char_length(coalesce(p_provider_ref, '')) > 200 then
+    raise exception 'an answer is recorded with a request id, a tender and its outcome' using errcode = '22023';
+  end if;
+  v_digest := md5(p_tender_id::text || '|' || p_outcome || '|' || coalesce(p_provider_ref, ''));
+  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_tender_resolve', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
+  end if;
+  select * into v_tender from public.counter_tenders t where t.id = p_tender_id and t.workspace_id = p_workspace_id and t.kind = 'card' for update;
+  if v_tender.id is null then
+    raise exception 'not a card tender of this business' using errcode = 'DKL04';
+  end if;
+  perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
+  -- from `unknown` only a person who may see the finances settles it: the cashier's own word is not the way out of a
+  -- timeout (the provider's answer is read and entered by a supervisor, or arrives through a verified channel later)
+  if v_tender.state = 'unknown' and not public.has_permission(p_workspace_id, 'viewFinances') then
+    raise exception 'an unknown authorization is settled by someone who may see the finances' using errcode = 'DKN01';
+  end if;
+  if v_tender.state not in ('requested', 'unknown') then
+    raise exception 'this authorization is already settled' using errcode = 'DKL11';
+  end if;
+  if v_tender.state = 'unknown' and p_outcome = 'unknown' then
+    raise exception 'this authorization is already unknown' using errcode = 'DKL11';
+  end if;
+  select * into v_rec from public.counter_receipts x where x.id = v_tender.receipt_id for update;
+  v_recon := null;
+  if p_outcome = 'accepted' and (v_rec.state <> 'draft' or v_rec.revision <> v_tender.offered_revision) then
+    v_recon := 'needed';
+  end if;
+  -- the provider key is the request's own and is never overwritten: the provider's reference is kept beside it
+  update public.counter_tenders set state = p_outcome, provider_ref = nullif(p_provider_ref, ''), resolved_by_member_id = v_me,
+         reconciliation = v_recon, resolved_at = case when p_outcome = 'unknown' then null else now() end
+   where id = v_tender.id;
+  v_result := jsonb_build_object('tender_id', v_tender.id, 'state', p_outcome, 'reconciliation', v_recon, 'replayed', false);
+  return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_tender_resolve', v_digest, v_result);
+end;
+$function$

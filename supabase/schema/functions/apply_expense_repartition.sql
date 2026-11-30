@@ -1,0 +1,33 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.apply_expense_repartition(p_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_r public.expense_repartitions; v_share jsonb;
+begin
+  select * into v_r from public.expense_repartitions where id = p_id for update;
+  if v_r.id is null or v_r.applied_at is not null then return; end if;
+  for v_share in select * from jsonb_array_elements(v_r.shares) loop
+    insert into public.ledger_entries
+      (workspace_id, member_id, kind, category, amount_cents, description,
+       period, event_id, vat_percent)
+    values
+      (v_r.workspace_id,
+       (v_share->>'member_id')::uuid,
+       case when v_r.amount_cents > 0 then 'charge' else 'credit' end,
+       'adjustment',
+       abs((v_share->>'amount_cents')::int),
+       v_r.title,
+       v_r.period,
+       v_r.event_id,
+       public.workspace_default_vat_percent(v_r.workspace_id));
+  end loop;
+  update public.expense_repartitions
+     set applied_at = now(), status = 'confirmed',
+         decided_at = coalesce(decided_at, now())
+   where id = p_id;
+end;
+$function$

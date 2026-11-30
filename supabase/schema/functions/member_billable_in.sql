@@ -1,0 +1,18 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.member_billable_in(p_member_id uuid, p_period text, p_kind text)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_m public.members;
+begin
+  select * into v_m from public.members where id = p_member_id;
+  if v_m.id is null or v_m.status not in ('active', 'paused') then return false; end if;
+  if p_kind = 'usage' then return true; end if;
+  if p_period is null or p_period !~ '^[0-9]{4}-[0-9]{2}$' then return v_m.status = 'active'; end if;
+  return not public.member_paused_on(p_member_id, to_date(p_period || '-01', 'YYYY-MM-DD'), v_m.status);
+end;
+$function$

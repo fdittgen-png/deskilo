@@ -1,0 +1,103 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.purchase_write_lines(p_workspace_id uuid, p_purchase_id uuid, p_lines jsonb)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  e jsonb;
+  n int := 0;
+  v_gross bigint;
+  v_net bigint;
+  v_tax bigint;
+  v_rec bigint;
+  v_kind text;
+  v_site uuid;
+  v_rkind text;
+  v_rid uuid;
+  v_found boolean;
+  v_rsite uuid;
+  v_item uuid;
+  v_qty numeric;
+begin
+  if p_lines is null or jsonb_typeof(p_lines) <> 'array'
+     or jsonb_array_length(p_lines) not between 1 and 200 then
+    raise exception 'a purchase has between 1 and 200 lines';
+  end if;
+  delete from public.purchase_lines where purchase_id = p_purchase_id;
+  for e in select value from jsonb_array_elements(p_lines) loop
+    n := n + 1;
+    v_gross := (e ->> 'gross_cents')::bigint;
+    if v_gross is null or v_gross < 0 then raise exception 'a line needs a gross amount'; end if;
+    v_net := nullif(e ->> 'net_cents', '')::bigint;
+    v_tax := nullif(e ->> 'tax_cents', '')::bigint;
+    if (v_net is null) <> (v_tax is null) then
+      raise exception 'net and tax are given together or not at all';
+    end if;
+    if v_net is not null and v_net + v_tax <> v_gross then
+      raise exception 'net plus tax is not the gross amount';
+    end if;
+    v_rec := nullif(e ->> 'recoverable_tax_cents', '')::bigint;
+    if v_rec is not null and (v_tax is null or v_rec < 0 or v_rec > v_tax) then
+      raise exception 'the recoverable tax lies between 0 and the tax';
+    end if;
+    v_kind := coalesce(nullif(e ->> 'recognition_kind', ''), 'unresolved');
+    -- Where the cost belongs: the space's own site and resource, never
+    -- another space's; a resource alone names its site.
+    v_site := nullif(e ->> 'cost_site_id', '')::uuid;
+    v_rkind := nullif(e ->> 'resource_kind', '');
+    v_rid := nullif(e ->> 'resource_id', '')::uuid;
+    if (v_rkind is null) <> (v_rid is null) then
+      raise exception 'a resource is named by its kind and its id';
+    end if;
+    if v_rkind is not null then
+      if v_rkind not in ('level', 'office', 'desk', 'seat') then
+        raise exception 'unknown resource kind';
+      end if;
+      v_found := false;
+      v_rsite := null;
+      select r.found, r.site_id into v_found, v_rsite
+        from public.purchase_resource_site(p_workspace_id, v_rkind, v_rid) r;
+      if not coalesce(v_found, false) then raise exception 'unknown resource'; end if;
+      if v_site is not null and v_rsite is not null and v_site <> v_rsite then
+        raise exception 'the resource lies on another site';
+      end if;
+      v_site := coalesce(v_site, v_rsite);
+    end if;
+    -- #3294 step 4 -- the item the line bought: a catalogue entry of this
+    -- space, with how many of it; an item without a quantity is refused.
+    v_item := nullif(e ->> 'service_id', '')::uuid;
+    v_qty := coalesce(nullif(e ->> 'quantity', '')::numeric, 1);
+    if v_item is not null then
+      if not exists (select 1 from public.services s
+                      where s.id = v_item and s.workspace_id = p_workspace_id) then
+        raise exception 'unknown item';
+      end if;
+      if nullif(e ->> 'quantity', '') is null or v_qty <= 0 then
+        raise exception 'an item is bought in a quantity above zero';
+      end if;
+    end if;
+    if v_item is not null and not public.unit_is_pickable(p_workspace_id, e ->> 'unit', v_item) then
+      perform public.stock_config_refuse(format('lines[%s].unit', n - 1), 'unit_unknown');
+    end if;
+    if v_site is not null and not exists (
+         select 1 from public.sites s where s.id = v_site and s.workspace_id = p_workspace_id) then
+      raise exception 'unknown site';
+    end if;
+    insert into public.purchase_lines
+      (workspace_id, purchase_id, line_no, description, quantity, unit, gross_cents,
+       net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents,
+       nonrecoverable_tax_cents, tax_component_keys, supply, recognition_kind,
+       cost_site_id, resource_kind, resource_id, service_id)
+    values
+      (p_workspace_id, p_purchase_id, n, left(coalesce(e ->> 'description', ''), 500),
+       v_qty, left(coalesce(e ->> 'unit', ''), 20),
+       v_gross, v_net, v_tax, nullif(e ->> 'tax_rate_percent', '')::numeric, v_rec,
+       case when v_rec is null then null else v_tax - v_rec end,
+       coalesce(array(select jsonb_array_elements_text(e -> 'tax_component_keys')), '{}'),
+       e -> 'supply', v_kind, v_site, v_rkind, v_rid, v_item);
+  end loop;
+end;
+$function$
