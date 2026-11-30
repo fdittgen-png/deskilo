@@ -834,6 +834,7 @@ const Set<String> uiKeys = {
   'counter-readiness-sheet',
   'counter-receipt',
   'counter-receipt-disagrees',
+  'counter-receipt-print',
   'counter-receipt-print-note',
   'counter-receipt-retry',
   'counter-receipt-share',

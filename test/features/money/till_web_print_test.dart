@@ -39,7 +39,7 @@ class _Dialog {
 
   final bool fails;
   final pages = <({Uint8List bytes, String name})>[];
-  var asked = 0;
+  int asked = 0;
 
   Future<void> call(Uint8List bytes, {required String name}) async {
     asked++;

@@ -16,7 +16,6 @@ import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
-import '../domain/invoice_pdf_template.dart';
 import '../domain/report_letter_layouts.dart';
 import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
@@ -36,10 +35,9 @@ Future<void> printTillDocument(
   required ReceiptPrint receipt,
   required TillPrinterSettings settings,
 }) async {
-  final xml = resolveLayoutXml(
-    template: await invoicePdfTemplateRead(ref),
-    kindId: kindId,
-    letterStandard: false,
+  final xml = resolveTillLayoutXml(
+    await invoicePdfTemplateRead(ref),
+    kindId,
     roll: tillRollOf(settings),
   )!;
   final bytes = await tryLayoutPdf(
