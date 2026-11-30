@@ -106,8 +106,7 @@ enum WorkspaceFeature {
   /// message back after confirming. OFF leaves the long-press delete.
   messageGestures,
 
-  /// #802 — the subscription invoice, raised BEFORE the month it pays
-  /// for. Off, the fee stays on the whole-month invoice as it always was.
+  /// #802 — the subscription invoice, raised BEFORE the month it pays for. Off, the fee stays on the whole-month invoice as it always was.
   subscriptionInvoices,
 
   /// #802 — the end-of-month invoice for what the month actually cost
@@ -451,7 +450,8 @@ enum WorkspaceFeature {
   counterStockOnKeys,
   paymentTermProfiles,
   serviceCategories,
-  tillCategories, accountingExportProfiles;
+  tillCategories,
+  accountingExportProfiles;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
