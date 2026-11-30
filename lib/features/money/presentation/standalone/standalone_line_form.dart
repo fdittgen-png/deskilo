@@ -327,7 +327,7 @@ class StandaloneLineEditor extends StatelessWidget {
                     : null,
               ),
             ],
-            LineVariantField(index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged),
+            LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: onChanged),
             if ((services.isNotEmpty || form.serviceId != null) && form.itemId == null) ...[
               const FormGap(),
               _serviceField(context),

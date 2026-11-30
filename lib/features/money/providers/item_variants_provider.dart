@@ -8,6 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/line_variant.dart';
 
 /// One item of one business.
-typedef ItemVariantsKey = ({String workspaceId, String itemId});
+typedef _ItemVariantsKey = ({String workspaceId, String itemId});
 
-final itemVariantsProvider = FutureProvider.autoDispose.family<List<LineVariant>, ItemVariantsKey>((ref, key) async => const <LineVariant>[]);
+final itemVariantsProvider = FutureProvider.autoDispose.family<List<LineVariant>, _ItemVariantsKey>((ref, key) async => const <LineVariant>[]);

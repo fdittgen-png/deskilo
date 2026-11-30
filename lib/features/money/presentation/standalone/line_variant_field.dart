@@ -9,6 +9,7 @@ import '../../../../core/format/amount_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/line_variant.dart';
 import '../../providers/item_variants_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
@@ -31,9 +32,11 @@ class LineVariantField extends ConsumerWidget {
     if (variants.isEmpty) return const SizedBox.shrink();
     final l = context.l10n;
     final held = form.variantId;
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: AppDropdownField<String>(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const FormGap(),
+        AppDropdownField<String>(
         key: ValueKey('standalone-line-$index-variant'),
         label: l.standaloneFieldVariant,
         hint: l.standaloneInvoiceLineVariantHint,
@@ -53,7 +56,8 @@ class LineVariantField extends ConsumerWidget {
                 onChanged();
               }
             : null,
-      ),
+        ),
+      ],
     );
   }
 }
