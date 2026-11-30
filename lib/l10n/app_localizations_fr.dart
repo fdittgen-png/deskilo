@@ -43992,6 +43992,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un élément que cette application ne connaît pas';
 
   @override
+  String get tillLayoutLoadNew => 'Charger la nouvelle disposition';
+
+  @override
+  String get tillLayoutNewPublished =>
+      'Une nouvelle disposition est publiée pour cette caisse.';
+
+  @override
   String get tillLayoutNoRoom =>
       'Il n\'y a pas de place libre pour cet élément sur cette grille.';
 

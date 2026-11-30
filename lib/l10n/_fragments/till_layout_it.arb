@@ -84,5 +84,7 @@
   "tillReturnNotAllowed": "Non può riprendere un vuoto alla cassa.",
   "tillReturnTracked": "Questo vuoto è tracciato per lotto o etichetta: non viene ripreso alla cassa.",
   "tillReturnNotDeposit": "Questo articolo non è il vuoto di alcun articolo venduto.",
-  "tillReturnedLabel": "Vuoto reso: {item}"
+  "tillReturnedLabel": "Vuoto reso: {item}",
+  "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
+  "tillLayoutLoadNew": "Carichi il nuovo layout"
 }
