@@ -44,16 +44,14 @@ declare
   v_result jsonb;
   v_p text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'not allowed to configure the units of an item' using errcode = 'DKN01';
-  end if;
   if p_request_id is null or p_item_id is null or p_expected_revision is null or coalesce(jsonb_typeof(p_units), '') <> 'object' then
     perform public.stock_config_refuse('request', 'malformed');
   end if;
   -- who may: the stock's configurers for an item, the service managers for a service
   select * into i from public.services where id = p_item_id and workspace_id = p_workspace_id;
   if i.id is null then
-    raise exception 'not an item of this business' using errcode = 'DKG04';
+    -- the same refusal as a caller who may not: whether an id is an item of the business is not told to a stranger
+    raise exception 'not allowed to configure the units of an item' using errcode = 'DKN01';
   end if;
   if i.stockable then
     v_me := public.stock_config_actor(p_workspace_id);
