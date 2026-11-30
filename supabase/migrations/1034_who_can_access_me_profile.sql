@@ -8,6 +8,7 @@
 -- members_admin lists. The function is restated whole, as one body, so a fresh installation and every existing one hold the same text;
 -- each of its reads of members names status = 'active'.
 
+-- restates 0133 (with the anchored patches of 0137, 0139 and 0161 as dev holds them)
 CREATE OR REPLACE FUNCTION public.who_can_access_me(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -45,5 +46,7 @@ begin
   );
 end;
 $function$;
+revoke execute on function public.who_can_access_me(uuid) from public, anon;
+grant execute on function public.who_can_access_me(uuid) to authenticated;
 
 select public.set_deskilo_schema_version(1034);
