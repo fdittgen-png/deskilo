@@ -42,10 +42,13 @@ String localizedCountryName(AppLocalizations l10n, String code) {
     'LU' => l10n.countryNameLU,
     'GB' => l10n.countryNameGB,
     'US' => l10n.countryNameUS,
-    // #4536 -- any other country an address may name: the reference's name
-    _ => PostalGeography.nameOf(code, l10n.localeName) ?? code,
+    _ => _postalName(l10n, code),
   };
 }
+
+/// #4536 -- [code]'s name in the reference, else the code itself.
+String _postalName(AppLocalizations l10n, String code) =>
+    PostalGeography.nameOf(code, l10n.localeName) ?? code;
 
 /// The language half of a format-locale label (#713): `fr` → « Français »
 /// in the reader's own UI language. The 17 languages `kFormatLocales`

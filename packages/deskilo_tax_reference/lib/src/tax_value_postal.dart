@@ -30,3 +30,13 @@ class SubdivisionValue extends TaxValue {
   @override
   Map<String, Object?> toJson() => {'name': name};
 }
+
+/// #4536 -- the values of the rows a document or an address is written from (`document_language`, `document_paper`,
+/// `postal_country`, `subdivision`).
+TaxValue _documentOrAddressValue(TaxDomain domain, JsonReader r) => switch (domain) {
+  TaxDomain.documentLanguage => DocumentLanguageValue.read(r),
+  TaxDomain.documentPaper => DocumentPaperValue.read(r),
+  TaxDomain.postalCountry => PostalCountryValue.read(r),
+  TaxDomain.subdivision => SubdivisionValue(name: r.string('name')),
+  _ => throw ArgumentError.value(domain, 'domain', 'not a document or address domain'),
+};

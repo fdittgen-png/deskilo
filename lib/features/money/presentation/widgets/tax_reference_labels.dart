@@ -29,10 +29,16 @@ String taxValueSummary(AppLocalizations l10n, TaxValue v, String? locale) => swi
   RateComponentValue() => rateComponentsText(v).replaceAll('\n', ' + '),
   RetentionValue() => '${v.years} (${v.from})',
   CountryValue() => '${v.currency} · ${v.timeZone}',
+  _ => _documentOrAddressSummary(v),
+};
+
+/// #4536 -- the reading of a row a document or an address is written from.
+String _documentOrAddressSummary(TaxValue v) => switch (v) {
   DocumentLanguageValue() => v.languages.join(', '),
   DocumentPaperValue() => [v.paper ?? 'A4', ...?v.papers].join(' · '),
   PostalCountryValue() => v.names['en'] ?? '',
   SubdivisionValue() => v.name,
+  _ => '',
 };
 
 String taxDomainLabel(BuildContext context, TaxDomain d) => switch (d) {
