@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import 'screens/help_screen.dart' deferred as screen;
 
 bool _loaded = false;
@@ -80,7 +81,7 @@ class _HelpGateState extends ConsumerState<HelpGate> {
           body: Center(
             key: HelpGate.failedKey,
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -88,7 +89,7 @@ class _HelpGateState extends ConsumerState<HelpGate> {
                     context.l10n.helpLoadFailed,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
                   FilledButton(
                     key: HelpGate.retryKey,
                     onPressed: _retry,
