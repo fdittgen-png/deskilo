@@ -358,46 +358,28 @@ class InvoiceLegal {
         if (quickMethod) 'quick_method': true,
       };
 
-  @override
-  bool operator ==(Object other) =>
-      other is InvoiceLegal &&
-      other.sellerKind == sellerKind &&
-      other.customerCapacity == customerCapacity &&
-      other.reverseChargeOptIn == reverseChargeOptIn &&
-      other.vatTaxPoint == vatTaxPoint &&
-      other.declarationPeriod == declarationPeriod &&
-      other.legalForm == legalForm &&
-      other.legalFormCode == legalFormCode &&
-      other.shareCapitalCents == shareCapitalCents &&
-      other.shareCapitalCurrency == shareCapitalCurrency &&
-      other.registration == registration &&
-      other.paymentTerms == paymentTerms &&
-      other.latePenalty == latePenalty &&
-      other.recoveryIndemnity == recoveryIndemnity &&
-      other.escompte == escompte &&
-      other.insurance == insurance &&
-      other.specialMentions == specialMentions &&
-      other.einvoiceEndpointId == einvoiceEndpointId &&
-      other.einvoiceEndpointScheme == einvoiceEndpointScheme &&
-      other.subdivision == subdivision &&
-      other.contactEmail == contactEmail &&
-      other.contactPhone == contactPhone &&
-      other.optionToTax == optionToTax &&
-      other.optionToTaxDate == optionToTaxDate &&
-      other.optionToTaxReference == optionToTaxReference &&
-      other.facilitiesPackage == facilitiesPackage &&
-      other.lettingKind == lettingKind &&
-      other.quickMethod == quickMethod;
-
-  @override
-  int get hashCode => Object.hashAll([
+  /// Every field, in one order: what equality compares and the hash covers.
+  List<Object?> get _fields => [
         vatTaxPoint, declarationPeriod, reverseChargeOptIn, sellerKind,
         customerCapacity, legalForm, legalFormCode, shareCapitalCents, shareCapitalCurrency, registration, paymentTerms, latePenalty,
         recoveryIndemnity, escompte, insurance, specialMentions,
         einvoiceEndpointId, einvoiceEndpointScheme, subdivision, contactEmail,
         contactPhone, optionToTax, optionToTaxDate, optionToTaxReference,
         facilitiesPackage, lettingKind, quickMethod,
-      ]);
+      ];
+
+  @override
+  bool operator ==(Object other) => other is InvoiceLegal && _sameFields(other._fields, _fields);
+
+  @override
+  int get hashCode => Object.hashAll(_fields);
+}
+
+bool _sameFields(List<Object?> a, List<Object?> b) {
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 /// [stored] (`workspaces.invoice_legal`) with the seller's legal form and
