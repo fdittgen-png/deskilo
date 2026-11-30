@@ -8517,6 +8517,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dataReportTitle => 'Rapport de données de l’espace';
 
   @override
+  String get dataStoreAdd => 'Ajouter un stockage de données';
+
+  @override
+  String get dataStoreEditTitle => 'Modifier le stockage de données';
+
+  @override
+  String get dataStoreNewTitle => 'Nouveau stockage de données';
+
+  @override
+  String get dataStorePurpose => 'Finalité du traitement';
+
+  @override
+  String get dataStoresEmpty => 'Aucun stockage de données pour l\'instant.';
+
+  @override
+  String get dataStoresSubtitle =>
+      'Où l\'entreprise conserve des données personnelles, dans quel but, selon quelle politique de conservation';
+
+  @override
+  String get dataStoresTitle => 'Stockages de données';
+
+  @override
   String get dateFieldImpossible => 'Cette date n\'existe pas.';
 
   @override
@@ -13407,6 +13429,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsTitle => 'Négociations tarifaires';
+
+  @override
+  String get featurePrivacyRecordsDesc =>
+      'L\'entreprise tient ses politiques de conservation et ses stockages de données dans un registre. Un avis de confidentialité et un gel de conservation désignent une politique au lieu de la décrire en mots ; une entreprise sans registre garde ses mots.';
+
+  @override
+  String get featurePrivacyRecordsTitle => 'Registres de confidentialité';
 
   @override
   String get featurePublicHolidaysDesc =>
@@ -22054,6 +22083,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterDataCustomersDesc => 'Ceux que vous facturez';
 
   @override
+  String get masterDataDataStoresDesc =>
+      'Les lieux où l\'entreprise conserve des données personnelles, avec leur finalité et la politique de conservation qu\'ils suivent.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Les catégories sous lesquelles une dépense ou un justificatif est classé : votre propre liste, avec vos propres mots.';
 
@@ -22096,6 +22129,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get masterDataPlacesDesc => 'Où vos marchandises sont rangées';
+
+  @override
+  String get masterDataRetentionPoliciesDesc =>
+      'Les durées pendant lesquelles l\'entreprise conserve des données personnelles, chacune avec sa base. Un avis de confidentialité, un stockage de données et un gel de conservation en désignent une.';
 
   @override
   String get masterDataSearchHint =>
@@ -28343,6 +28380,20 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String privacyNoticeRetentionPolicy(
+    String name,
+    String period,
+    String basis,
+  ) {
+    return 'Conservation : $name. $period. $basis';
+  }
+
+  @override
+  String privacyNoticeRetentionText(String text) {
+    return 'Conservation : $text';
+  }
+
+  @override
   String privacyNoticeRights(String contact) {
     return 'Vos droits : $contact';
   }
@@ -28391,6 +28442,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Facultatif. Activé, l\'adresse de cet appareil et chaque notification passent par le service de notifications ; désactivé, l\'application fonctionne et rien n\'est envoyé à cet appareil.';
 
   @override
+  String get privacyRecordNameInvalid =>
+      'Donnez un nom de 1 à 120 caractères qu\'aucun autre registre actif de ce type n\'utilise.';
+
+  @override
+  String get privacyRecordPeriodInvalid =>
+      'Une durée est un nombre entier de mois de 1 à 1200, ou vide.';
+
+  @override
+  String get privacyRecordPolicyInvalid =>
+      'Choisissez une politique de conservation active de l\'entreprise.';
+
+  @override
+  String get privacyRecordSaveFailed =>
+      'Le registre n\'a pas été enregistré. Réessayez.';
+
+  @override
+  String get privacyRecordTextInvalid => 'Écrivez de 1 à 500 caractères.';
+
+  @override
+  String get privacyRecordsRetiredSection => 'Registres retirés';
+
+  @override
   String get privacyRequestsAnswered => 'Traitées';
 
   @override
@@ -28407,6 +28480,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyRequestsOpen => 'En attente de réponse';
+
+  @override
+  String get privacyRetentionPolicyField => 'Politique de conservation';
+
+  @override
+  String get privacyRetentionPolicyNone => 'Aucune enregistrée';
 
   @override
   String get privacySelfServiceOff =>
@@ -32852,6 +32931,51 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get retentionPeriodEnded =>
       'La durée de conservation a pris fin : l’espace peut examiner l’effacement';
+
+  @override
+  String get retentionPoliciesEmpty =>
+      'Aucune politique de conservation pour l\'instant.';
+
+  @override
+  String get retentionPoliciesSubtitle =>
+      'Combien de temps l\'entreprise conserve ce que couvre chaque politique, et sur quelle base';
+
+  @override
+  String get retentionPoliciesTitle => 'Politiques de conservation';
+
+  @override
+  String get retentionPolicyAdd => 'Ajouter une politique';
+
+  @override
+  String get retentionPolicyBasis => 'Base légale ou motif';
+
+  @override
+  String get retentionPolicyEditTitle =>
+      'Modifier la politique de conservation';
+
+  @override
+  String retentionPolicyMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months mois',
+      one: '$months mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retentionPolicyNewTitle => 'Nouvelle politique de conservation';
+
+  @override
+  String get retentionPolicyNoPeriod => 'Aussi longtemps que la base l\'exige';
+
+  @override
+  String get retentionPolicyPeriod => 'Durée en mois';
+
+  @override
+  String get retentionPolicyPeriodHint =>
+      'Laisser vide quand la base fixe la durée';
 
   @override
   String retentionResetRefused(String why) {

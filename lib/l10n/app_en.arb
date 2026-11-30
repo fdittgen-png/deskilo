@@ -11157,6 +11157,34 @@
   "@dataReportTitle": {
     "description": "#2862 data report: dataReportTitle"
   },
+  "dataStoreAdd": "Add a data store",
+  "@dataStoreAdd": {
+    "description": "#4534 privacy records: dataStoreAdd"
+  },
+  "dataStoreEditTitle": "Edit data store",
+  "@dataStoreEditTitle": {
+    "description": "#4534 privacy records: dataStoreEditTitle"
+  },
+  "dataStoreNewTitle": "New data store",
+  "@dataStoreNewTitle": {
+    "description": "#4534 privacy records: dataStoreNewTitle"
+  },
+  "dataStorePurpose": "Purpose of the processing",
+  "@dataStorePurpose": {
+    "description": "#4534 privacy records: dataStorePurpose"
+  },
+  "dataStoresEmpty": "No data store yet.",
+  "@dataStoresEmpty": {
+    "description": "#4534 privacy records: dataStoresEmpty"
+  },
+  "dataStoresSubtitle": "Where the business keeps personal data, for what purpose, under which retention policy",
+  "@dataStoresSubtitle": {
+    "description": "#4534 privacy records: dataStoresSubtitle"
+  },
+  "dataStoresTitle": "Data stores",
+  "@dataStoresTitle": {
+    "description": "#4534 privacy records: dataStoresTitle"
+  },
   "dateFieldImpossible": "This date does not exist.",
   "@dateFieldImpossible": {
     "description": "#3612 desk entry: the typed date and amount fields of the form kit"
@@ -17567,6 +17595,14 @@
   "featurePriceNegotiationsTitle": "Price negotiations",
   "@featurePriceNegotiationsTitle": {
     "description": "Shown as a text in feature names (workspace)."
+  },
+  "featurePrivacyRecordsDesc": "The business keeps its retention policies and its data stores on record. A privacy notice and a retention hold name a policy instead of describing it in words; a business without records keeps its words.",
+  "@featurePrivacyRecordsDesc": {
+    "description": "#4534 privacy records: featurePrivacyRecordsDesc"
+  },
+  "featurePrivacyRecordsTitle": "Privacy records",
+  "@featurePrivacyRecordsTitle": {
+    "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
   "featurePublicHolidaysDesc": "An owner picks a year and sees the public holidays that would become closure days, then confirms. Re-running a year adds nothing, and a month that already carries an invoice is skipped and named — generating holidays never changes a bill that was already issued.",
   "@featurePublicHolidaysDesc": {
@@ -28804,6 +28840,10 @@
   "@masterDataCustomersDesc": {
     "description": "#4485 one line under the Billing customers card"
   },
+  "masterDataDataStoresDesc": "The places the business keeps personal data in, with their purpose and the retention policy they follow.",
+  "@masterDataDataStoresDesc": {
+    "description": "#4534 privacy records: masterDataDataStoresDesc"
+  },
   "masterDataExpenseCategoriesDesc": "The categories an expense or a receipt is filed under: your own list, in your own words.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
@@ -28855,6 +28895,10 @@
   "masterDataPlacesDesc": "Where your goods are kept",
   "@masterDataPlacesDesc": {
     "description": "#4485 one line under the stock Places card"
+  },
+  "masterDataRetentionPoliciesDesc": "The periods the business keeps personal data for, each with its basis. A privacy notice, a data store and a retention hold name one.",
+  "@masterDataRetentionPoliciesDesc": {
+    "description": "#4534 privacy records: masterDataRetentionPoliciesDesc"
   },
   "masterDataSearchHint": "Type a name or a code, or pick from the list",
   "@masterDataSearchHint": {
@@ -36910,6 +36954,30 @@
       }
     }
   },
+  "privacyNoticeRetentionPolicy": "Retention: {name}. {period}. {basis}",
+  "@privacyNoticeRetentionPolicy": {
+    "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeRetentionText": "Retention: {text}",
+  "@privacyNoticeRetentionText": {
+    "description": "#4534 privacy records: privacyNoticeRetentionText",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "privacyNoticeRights": "Your rights: {contact}",
   "@privacyNoticeRights": {
     "description": "#1914 privacy notice: privacyNoticeRights",
@@ -36976,6 +37044,30 @@
   "@privacyPushOnDeviceHint": {
     "description": "#1914 privacy notice: privacyPushOnDeviceHint"
   },
+  "privacyRecordNameInvalid": "Give a name of 1 to 120 characters that no other active record of this kind uses.",
+  "@privacyRecordNameInvalid": {
+    "description": "#4534 privacy records: privacyRecordNameInvalid"
+  },
+  "privacyRecordPeriodInvalid": "A period is a whole number of months from 1 to 1200, or empty.",
+  "@privacyRecordPeriodInvalid": {
+    "description": "#4534 privacy records: privacyRecordPeriodInvalid"
+  },
+  "privacyRecordPolicyInvalid": "Choose an active retention policy of the business.",
+  "@privacyRecordPolicyInvalid": {
+    "description": "#4534 privacy records: privacyRecordPolicyInvalid"
+  },
+  "privacyRecordSaveFailed": "The record was not saved. Try again.",
+  "@privacyRecordSaveFailed": {
+    "description": "#4534 privacy records: privacyRecordSaveFailed"
+  },
+  "privacyRecordTextInvalid": "Write 1 to 500 characters.",
+  "@privacyRecordTextInvalid": {
+    "description": "#4534 privacy records: privacyRecordTextInvalid"
+  },
+  "privacyRecordsRetiredSection": "Retired records",
+  "@privacyRecordsRetiredSection": {
+    "description": "#4534 privacy records: privacyRecordsRetiredSection"
+  },
   "privacyRequestsAnswered": "Answered",
   "@privacyRequestsAnswered": {
     "description": "#3628 privacy requests at the desk: chip: requests answered (completed or refused)"
@@ -36999,6 +37091,14 @@
   "privacyRequestsOpen": "Waiting for an answer",
   "@privacyRequestsOpen": {
     "description": "#3628 privacy requests at the desk: chip: requests still to answer"
+  },
+  "privacyRetentionPolicyField": "Retention policy",
+  "@privacyRetentionPolicyField": {
+    "description": "#4534 privacy records: privacyRetentionPolicyField"
+  },
+  "privacyRetentionPolicyNone": "None recorded",
+  "@privacyRetentionPolicyNone": {
+    "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
   "privacySelfServiceOff": "This workspace handles data requests itself. File a rights request and the personal data admin will answer it.",
   "@privacySelfServiceOff": {
@@ -42541,6 +42641,55 @@
   "retentionPeriodEnded": "The retention period has ended: the space may review the erasure",
   "@retentionPeriodEnded": {
     "description": "#2571 retention holds and dispositions"
+  },
+  "retentionPoliciesEmpty": "No retention policy yet.",
+  "@retentionPoliciesEmpty": {
+    "description": "#4534 privacy records: retentionPoliciesEmpty"
+  },
+  "retentionPoliciesSubtitle": "How long the business keeps what each policy covers, and on what basis",
+  "@retentionPoliciesSubtitle": {
+    "description": "#4534 privacy records: retentionPoliciesSubtitle"
+  },
+  "retentionPoliciesTitle": "Retention policies",
+  "@retentionPoliciesTitle": {
+    "description": "#4534 privacy records: retentionPoliciesTitle"
+  },
+  "retentionPolicyAdd": "Add a policy",
+  "@retentionPolicyAdd": {
+    "description": "#4534 privacy records: retentionPolicyAdd"
+  },
+  "retentionPolicyBasis": "Legal basis or reason",
+  "@retentionPolicyBasis": {
+    "description": "#4534 privacy records: retentionPolicyBasis"
+  },
+  "retentionPolicyEditTitle": "Edit retention policy",
+  "@retentionPolicyEditTitle": {
+    "description": "#4534 privacy records: retentionPolicyEditTitle"
+  },
+  "retentionPolicyMonths": "{months, plural, one{{months} month} other{{months} months}}",
+  "@retentionPolicyMonths": {
+    "description": "#4534 privacy records: retentionPolicyMonths",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionPolicyNewTitle": "New retention policy",
+  "@retentionPolicyNewTitle": {
+    "description": "#4534 privacy records: retentionPolicyNewTitle"
+  },
+  "retentionPolicyNoPeriod": "As long as the basis requires",
+  "@retentionPolicyNoPeriod": {
+    "description": "#4534 privacy records: retentionPolicyNoPeriod"
+  },
+  "retentionPolicyPeriod": "Period in months",
+  "@retentionPolicyPeriod": {
+    "description": "#4534 privacy records: retentionPolicyPeriod"
+  },
+  "retentionPolicyPeriodHint": "Leave empty when the basis sets the term",
+  "@retentionPolicyPeriodHint": {
+    "description": "#4534 privacy records: retentionPolicyPeriodHint"
   },
   "retentionResetRefused": "Nothing was deleted: the books must still be kept. {why}",
   "@retentionResetRefused": {

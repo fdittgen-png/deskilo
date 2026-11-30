@@ -4437,6 +4437,28 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
 
+**Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](#registres-de-confidentialité)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Registres de confidentialité
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une entreprise peut tenir ses registres de confidentialité (#4534) : ses **Politiques de conservation**, combien de temps elle conserve ce que chacune couvre et sur quelle base, et ses **Stockages de données**, où elle conserve des données personnelles, dans quel but et selon quelle politique. Un avis de confidentialité et un gel de conservation désignent alors une politique au lieu de la décrire en mots. Une entreprise qui n’en tient pas écrit sa conservation en mots, comme avant. La fonction **Registres de confidentialité** l’active.
+
+**Étapes**
+
+1. Ouvrez **Données de base**, puis **Politiques de conservation**, et touchez **Ajouter une politique**. Indiquez un nom, la **Durée en mois** (vide quand la base fixe la durée, comme celle d’un contrat) et la **Base légale ou motif**, puis enregistrez.
+2. Ouvrez **Stockages de données** et touchez **Ajouter un stockage de données**. Indiquez un nom et la **Finalité du traitement**, choisissez sa **Politique de conservation**, et enregistrez.
+3. Touchez **Retirer** sur un registre qui ne sert plus ; **Registres retirés** le liste, avec **Rétablir**.
+4. Quand vous posez un gel de conservation, choisissez la **Politique de conservation** qu’il suit à côté de son motif.
+
+**Bon à savoir**
+
+- Un avis de confidentialité qui désigne une politique affiche sa durée et sa base depuis le registre. Une politique retirée plus tard reste sur les avis, stockages et gels qui la désignent ; un nouveau ne désigne qu’une politique active.
+- Deux registres actifs d’un même type ne peuvent pas partager un nom. Un registre n’est jamais supprimé, seulement retiré.
+- Une durée est un nombre entier de mois de 1 à 1200.
+
 <!-- anchor: user.workspace.settings.units -->
 ### Unités de mesure
 

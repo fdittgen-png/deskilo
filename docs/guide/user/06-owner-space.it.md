@@ -642,6 +642,28 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
 
+**Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
+
+<!-- anchor: user.workspace.settings.privacy-records -->
+### Registri della privacy
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un’attività può tenere i propri registri della privacy (#4534): le sue **Politiche di conservazione**, per quanto tempo conserva ciò che ciascuna copre e su quale base, e i suoi **Archivi di dati**, dove conserva dati personali, per quale finalità e secondo quale politica. Un’informativa sulla privacy e un blocco di conservazione indicano allora una politica invece di descriverla a parole. Un’attività che non ne tiene scrive la propria conservazione a parole, come prima. La funzione **Registri della privacy** la attiva.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici**, poi **Politiche di conservazione**, e tocca **Aggiungi una politica**. Indica un nome, il **Periodo in mesi** (vuoto quando la base fissa il termine, come la durata di un contratto) e la **Base giuridica o motivo**, poi salva.
+2. Apri **Archivi di dati** e tocca **Aggiungi un archivio di dati**. Indica un nome e la **Finalità del trattamento**, scegli la sua **Politica di conservazione** e salva.
+3. Tocca **Ritirare** su un registro non più in uso; **Registri ritirati** lo elenca, con **Ripristinare**.
+4. Quando imposti un blocco di conservazione, scegli accanto al suo motivo la **Politica di conservazione** che segue.
+
+**Buono a sapersi**
+
+- Un’informativa sulla privacy che indica una politica mostra il suo periodo e la sua base dal registro. Una politica ritirata in seguito resta sulle informative, sugli archivi e sui blocchi che la indicano; uno nuovo indica solo una politica attiva.
+- Due registri attivi dello stesso tipo non possono condividere un nome. Un registro non viene mai eliminato, solo ritirato.
+- Un periodo è un numero intero di mesi da 1 a 1200.
+
 <!-- anchor: user.workspace.settings.units -->
 ### Unità di misura
 

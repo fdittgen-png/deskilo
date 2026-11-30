@@ -4226,6 +4226,27 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Standorte**: die Adressen des Unternehmens und die Ebenen an jeder.
 
+**Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](help:user.workspace.settings.privacy-records)).
+
+### Datenschutzverzeichnisse
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Unternehmen kann seine Datenschutzverzeichnisse führen (#4534): seine **Aufbewahrungsrichtlinien**, wie lange es aufbewahrt, was jede umfasst, und auf welcher Grundlage, und seine **Datenspeicher**, wo es personenbezogene Daten speichert, zu welchem Zweck und nach welcher Richtlinie. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen dann eine Richtlinie, statt sie in Worten zu beschreiben. Ein Unternehmen ohne Verzeichnis schreibt seine Aufbewahrung wie bisher in Worten. Die Funktion **Datenschutzverzeichnisse** schaltet dies ein.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten**, dann **Aufbewahrungsrichtlinien**, und tippen Sie auf **Richtlinie hinzufügen**. Geben Sie einen Namen, die **Frist in Monaten** (leer, wenn die Grundlage die Frist bestimmt, etwa die Dauer eines Vertrags) und die **Rechtsgrundlage oder Grund** an und speichern Sie.
+2. Öffnen Sie **Datenspeicher** und tippen Sie auf **Datenspeicher hinzufügen**. Geben Sie einen Namen und den **Zweck der Verarbeitung** an, wählen Sie seine **Aufbewahrungsrichtlinie** und speichern Sie.
+3. Tippen Sie bei einem nicht mehr genutzten Eintrag auf **Stilllegen**; **Zurückgezogene Einträge** listet ihn, mit **Wieder aktivieren**.
+4. Wenn Sie eine Aufbewahrungssperre setzen, wählen Sie neben ihrem Grund die **Aufbewahrungsrichtlinie**, der sie folgt.
+
+**Gut zu wissen**
+
+- Ein Datenschutzhinweis, der eine Richtlinie nennt, zeigt ihre Frist und Grundlage aus dem Verzeichnis. Eine später zurückgezogene Richtlinie bleibt auf den Hinweisen, Speichern und Sperren, die sie nennen; ein neuer Eintrag nennt nur eine aktive Richtlinie.
+- Zwei aktive Einträge einer Art können keinen Namen teilen. Ein Eintrag wird nie gelöscht, nur zurückgezogen.
+- Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200.
+
 ### Maßeinheiten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung

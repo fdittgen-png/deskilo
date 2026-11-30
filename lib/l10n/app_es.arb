@@ -4830,6 +4830,34 @@
   "dataReportPartPurchases": "Compras y proveedores",
   "dataReportSubtitle": "Miembros, reservas, facturas, pagos, compras y el plano con sus precios, con totales, para leer o imprimir.",
   "dataReportTitle": "Informe de datos del espacio",
+  "dataStoreAdd": "Añadir un almacén de datos",
+  "@dataStoreAdd": {
+    "description": "#4534 privacy records: dataStoreAdd"
+  },
+  "dataStoreEditTitle": "Editar el almacén de datos",
+  "@dataStoreEditTitle": {
+    "description": "#4534 privacy records: dataStoreEditTitle"
+  },
+  "dataStoreNewTitle": "Nuevo almacén de datos",
+  "@dataStoreNewTitle": {
+    "description": "#4534 privacy records: dataStoreNewTitle"
+  },
+  "dataStorePurpose": "Finalidad del tratamiento",
+  "@dataStorePurpose": {
+    "description": "#4534 privacy records: dataStorePurpose"
+  },
+  "dataStoresEmpty": "Todavía no hay ningún almacén de datos.",
+  "@dataStoresEmpty": {
+    "description": "#4534 privacy records: dataStoresEmpty"
+  },
+  "dataStoresSubtitle": "Dónde conserva la empresa datos personales, con qué finalidad, según qué política de conservación",
+  "@dataStoresSubtitle": {
+    "description": "#4534 privacy records: dataStoresSubtitle"
+  },
+  "dataStoresTitle": "Almacenes de datos",
+  "@dataStoresTitle": {
+    "description": "#4534 privacy records: dataStoresTitle"
+  },
   "dateFieldImpossible": "Esta fecha no existe.",
   "@dateFieldImpossible": {
     "description": "#3612 desk entry: the typed date and amount fields of the form kit"
@@ -8083,6 +8111,14 @@
   },
   "featurePriceNegotiationsDesc": "La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada.",
   "featurePriceNegotiationsTitle": "Negociaciones de precios",
+  "featurePrivacyRecordsDesc": "La empresa lleva en un registro sus políticas de conservación y sus almacenes de datos. Un aviso de privacidad y una retención indican una política en lugar de describirla con palabras; una empresa sin registros conserva sus palabras.",
+  "@featurePrivacyRecordsDesc": {
+    "description": "#4534 privacy records: featurePrivacyRecordsDesc"
+  },
+  "featurePrivacyRecordsTitle": "Registros de privacidad",
+  "@featurePrivacyRecordsTitle": {
+    "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
   "featurePublicHolidaysDesc": "El propietario elige un año, ve los días festivos que se convertirían en días de cierre y confirma. Repetir un año no añade nada, y un mes que ya tiene factura se omite y se nombra: generar festivos nunca cambia una factura ya emitida.",
   "@featurePublicHolidaysDesc": {
     "description": "#1274 public holidays: the feature switch description"
@@ -13295,6 +13331,10 @@
   },
   "masterDataCount": "{count, plural, =0{Ningún registro} one{{count} registro} other{{count} registros}}",
   "masterDataCustomersDesc": "A quién factura",
+  "masterDataDataStoresDesc": "Los lugares donde la empresa conserva datos personales, con su finalidad y la política de conservación que siguen.",
+  "@masterDataDataStoresDesc": {
+    "description": "#4534 privacy records: masterDataDataStoresDesc"
+  },
   "masterDataExpenseCategoriesDesc": "Las categorías bajo las que se registra un gasto o un justificante: su propia lista, con sus propias palabras.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
@@ -13320,6 +13360,10 @@
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
   },
   "masterDataPlacesDesc": "Dónde se guardan sus mercancías",
+  "masterDataRetentionPoliciesDesc": "Los plazos durante los que la empresa conserva datos personales, cada uno con su fundamento. Un aviso de privacidad, un almacén de datos y una retención indican uno.",
+  "@masterDataRetentionPoliciesDesc": {
+    "description": "#4534 privacy records: masterDataRetentionPoliciesDesc"
+  },
   "masterDataSearchHint": "Escriba un nombre o un código, o elija de la lista",
   "masterDataServiceCategoriesDesc": "Las categorías bajo las que se presentan los servicios, en la página de servicios y en la página pública: su propia lista, con sus propias palabras.",
   "@masterDataServiceCategoriesDesc": {
@@ -16153,6 +16197,30 @@
       }
     }
   },
+  "privacyNoticeRetentionPolicy": "Conservación: {name}. {period}. {basis}",
+  "@privacyNoticeRetentionPolicy": {
+    "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeRetentionText": "Conservación: {text}",
+  "@privacyNoticeRetentionText": {
+    "description": "#4534 privacy records: privacyNoticeRetentionText",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "privacyNoticeRights": "Sus derechos: {contact}",
   "@privacyNoticeRights": {
     "description": "#1914 privacy notice: privacyNoticeRights",
@@ -16201,12 +16269,44 @@
   "@privacyPushOnDeviceHint": {
     "description": "#1914 privacy notice: privacyPushOnDeviceHint"
   },
+  "privacyRecordNameInvalid": "Indique un nombre de 1 a 120 caracteres que ningún otro registro activo de este tipo use.",
+  "@privacyRecordNameInvalid": {
+    "description": "#4534 privacy records: privacyRecordNameInvalid"
+  },
+  "privacyRecordPeriodInvalid": "Un plazo es un número entero de meses de 1 a 1200, o vacío.",
+  "@privacyRecordPeriodInvalid": {
+    "description": "#4534 privacy records: privacyRecordPeriodInvalid"
+  },
+  "privacyRecordPolicyInvalid": "Elija una política de conservación activa de la empresa.",
+  "@privacyRecordPolicyInvalid": {
+    "description": "#4534 privacy records: privacyRecordPolicyInvalid"
+  },
+  "privacyRecordSaveFailed": "El registro no se guardó. Inténtelo de nuevo.",
+  "@privacyRecordSaveFailed": {
+    "description": "#4534 privacy records: privacyRecordSaveFailed"
+  },
+  "privacyRecordTextInvalid": "Escriba de 1 a 500 caracteres.",
+  "@privacyRecordTextInvalid": {
+    "description": "#4534 privacy records: privacyRecordTextInvalid"
+  },
+  "privacyRecordsRetiredSection": "Registros retirados",
+  "@privacyRecordsRetiredSection": {
+    "description": "#4534 privacy records: privacyRecordsRetiredSection"
+  },
   "privacyRequestsAnswered": "Respondidas",
   "privacyRequestsColKind": "Solicitud",
   "privacyRequestsColReceived": "Recibida",
   "privacyRequestsColStatus": "En qué punto está",
   "privacyRequestsColWho": "Miembro",
   "privacyRequestsOpen": "Pendientes de respuesta",
+  "privacyRetentionPolicyField": "Política de conservación",
+  "@privacyRetentionPolicyField": {
+    "description": "#4534 privacy records: privacyRetentionPolicyField"
+  },
+  "privacyRetentionPolicyNone": "Ninguna registrada",
+  "@privacyRetentionPolicyNone": {
+    "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
   "privacySelfServiceOff": "Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.",
   "privacySpaceNotice": "El aviso de privacidad de este espacio",
   "@privacySpaceNotice": {
@@ -19251,6 +19351,55 @@
   "retentionKeptReviewEnded": "Se conserva hasta que una persona revise la regla de conservación; su plazo terminó el {date}",
   "retentionKeptUntil": "Se conserva hasta el {date} según {rule}",
   "retentionPeriodEnded": "El plazo de conservación ha terminado: el espacio puede revisar el borrado",
+  "retentionPoliciesEmpty": "Todavía no hay ninguna política de conservación.",
+  "@retentionPoliciesEmpty": {
+    "description": "#4534 privacy records: retentionPoliciesEmpty"
+  },
+  "retentionPoliciesSubtitle": "Cuánto tiempo conserva la empresa lo que cubre cada política, y con qué fundamento",
+  "@retentionPoliciesSubtitle": {
+    "description": "#4534 privacy records: retentionPoliciesSubtitle"
+  },
+  "retentionPoliciesTitle": "Políticas de conservación",
+  "@retentionPoliciesTitle": {
+    "description": "#4534 privacy records: retentionPoliciesTitle"
+  },
+  "retentionPolicyAdd": "Añadir una política",
+  "@retentionPolicyAdd": {
+    "description": "#4534 privacy records: retentionPolicyAdd"
+  },
+  "retentionPolicyBasis": "Fundamento legal o motivo",
+  "@retentionPolicyBasis": {
+    "description": "#4534 privacy records: retentionPolicyBasis"
+  },
+  "retentionPolicyEditTitle": "Editar la política de conservación",
+  "@retentionPolicyEditTitle": {
+    "description": "#4534 privacy records: retentionPolicyEditTitle"
+  },
+  "retentionPolicyMonths": "{months, plural, one{{months} mes} other{{months} meses}}",
+  "@retentionPolicyMonths": {
+    "description": "#4534 privacy records: retentionPolicyMonths",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionPolicyNewTitle": "Nueva política de conservación",
+  "@retentionPolicyNewTitle": {
+    "description": "#4534 privacy records: retentionPolicyNewTitle"
+  },
+  "retentionPolicyNoPeriod": "Mientras lo exija el fundamento",
+  "@retentionPolicyNoPeriod": {
+    "description": "#4534 privacy records: retentionPolicyNoPeriod"
+  },
+  "retentionPolicyPeriod": "Plazo en meses",
+  "@retentionPolicyPeriod": {
+    "description": "#4534 privacy records: retentionPolicyPeriod"
+  },
+  "retentionPolicyPeriodHint": "Dejar vacío cuando el fundamento fija el plazo",
+  "@retentionPolicyPeriodHint": {
+    "description": "#4534 privacy records: retentionPolicyPeriodHint"
+  },
   "retentionResetRefused": "No se ha borrado nada: la contabilidad aún debe conservarse. {why}",
   "retentionTitle": "Plazos de conservación",
   "@retentionTitle": {

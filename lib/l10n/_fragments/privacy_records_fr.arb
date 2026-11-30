@@ -1,0 +1,151 @@
+{
+  "featurePrivacyRecordsTitle": "Registres de confidentialité",
+  "@featurePrivacyRecordsTitle": {
+    "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featurePrivacyRecordsDesc": "L'entreprise tient ses politiques de conservation et ses stockages de données dans un registre. Un avis de confidentialité et un gel de conservation désignent une politique au lieu de la décrire en mots ; une entreprise sans registre garde ses mots.",
+  "@featurePrivacyRecordsDesc": {
+    "description": "#4534 privacy records: featurePrivacyRecordsDesc"
+  },
+  "retentionPoliciesTitle": "Politiques de conservation",
+  "@retentionPoliciesTitle": {
+    "description": "#4534 privacy records: retentionPoliciesTitle"
+  },
+  "retentionPoliciesSubtitle": "Combien de temps l'entreprise conserve ce que couvre chaque politique, et sur quelle base",
+  "@retentionPoliciesSubtitle": {
+    "description": "#4534 privacy records: retentionPoliciesSubtitle"
+  },
+  "masterDataRetentionPoliciesDesc": "Les durées pendant lesquelles l'entreprise conserve des données personnelles, chacune avec sa base. Un avis de confidentialité, un stockage de données et un gel de conservation en désignent une.",
+  "@masterDataRetentionPoliciesDesc": {
+    "description": "#4534 privacy records: masterDataRetentionPoliciesDesc"
+  },
+  "retentionPoliciesEmpty": "Aucune politique de conservation pour l'instant.",
+  "@retentionPoliciesEmpty": {
+    "description": "#4534 privacy records: retentionPoliciesEmpty"
+  },
+  "retentionPolicyAdd": "Ajouter une politique",
+  "@retentionPolicyAdd": {
+    "description": "#4534 privacy records: retentionPolicyAdd"
+  },
+  "retentionPolicyNewTitle": "Nouvelle politique de conservation",
+  "@retentionPolicyNewTitle": {
+    "description": "#4534 privacy records: retentionPolicyNewTitle"
+  },
+  "retentionPolicyEditTitle": "Modifier la politique de conservation",
+  "@retentionPolicyEditTitle": {
+    "description": "#4534 privacy records: retentionPolicyEditTitle"
+  },
+  "retentionPolicyPeriod": "Durée en mois",
+  "@retentionPolicyPeriod": {
+    "description": "#4534 privacy records: retentionPolicyPeriod"
+  },
+  "retentionPolicyPeriodHint": "Laisser vide quand la base fixe la durée",
+  "@retentionPolicyPeriodHint": {
+    "description": "#4534 privacy records: retentionPolicyPeriodHint"
+  },
+  "retentionPolicyBasis": "Base légale ou motif",
+  "@retentionPolicyBasis": {
+    "description": "#4534 privacy records: retentionPolicyBasis"
+  },
+  "retentionPolicyMonths": "{months, plural, one{{months} mois} other{{months} mois}}",
+  "@retentionPolicyMonths": {
+    "description": "#4534 privacy records: retentionPolicyMonths",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionPolicyNoPeriod": "Aussi longtemps que la base l'exige",
+  "@retentionPolicyNoPeriod": {
+    "description": "#4534 privacy records: retentionPolicyNoPeriod"
+  },
+  "dataStoresTitle": "Stockages de données",
+  "@dataStoresTitle": {
+    "description": "#4534 privacy records: dataStoresTitle"
+  },
+  "dataStoresSubtitle": "Où l'entreprise conserve des données personnelles, dans quel but, selon quelle politique de conservation",
+  "@dataStoresSubtitle": {
+    "description": "#4534 privacy records: dataStoresSubtitle"
+  },
+  "masterDataDataStoresDesc": "Les lieux où l'entreprise conserve des données personnelles, avec leur finalité et la politique de conservation qu'ils suivent.",
+  "@masterDataDataStoresDesc": {
+    "description": "#4534 privacy records: masterDataDataStoresDesc"
+  },
+  "dataStoresEmpty": "Aucun stockage de données pour l'instant.",
+  "@dataStoresEmpty": {
+    "description": "#4534 privacy records: dataStoresEmpty"
+  },
+  "dataStoreAdd": "Ajouter un stockage de données",
+  "@dataStoreAdd": {
+    "description": "#4534 privacy records: dataStoreAdd"
+  },
+  "dataStoreNewTitle": "Nouveau stockage de données",
+  "@dataStoreNewTitle": {
+    "description": "#4534 privacy records: dataStoreNewTitle"
+  },
+  "dataStoreEditTitle": "Modifier le stockage de données",
+  "@dataStoreEditTitle": {
+    "description": "#4534 privacy records: dataStoreEditTitle"
+  },
+  "dataStorePurpose": "Finalité du traitement",
+  "@dataStorePurpose": {
+    "description": "#4534 privacy records: dataStorePurpose"
+  },
+  "privacyRetentionPolicyField": "Politique de conservation",
+  "@privacyRetentionPolicyField": {
+    "description": "#4534 privacy records: privacyRetentionPolicyField"
+  },
+  "privacyRetentionPolicyNone": "Aucune enregistrée",
+  "@privacyRetentionPolicyNone": {
+    "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
+  "privacyRecordsRetiredSection": "Registres retirés",
+  "@privacyRecordsRetiredSection": {
+    "description": "#4534 privacy records: privacyRecordsRetiredSection"
+  },
+  "privacyRecordNameInvalid": "Donnez un nom de 1 à 120 caractères qu'aucun autre registre actif de ce type n'utilise.",
+  "@privacyRecordNameInvalid": {
+    "description": "#4534 privacy records: privacyRecordNameInvalid"
+  },
+  "privacyRecordPeriodInvalid": "Une durée est un nombre entier de mois de 1 à 1200, ou vide.",
+  "@privacyRecordPeriodInvalid": {
+    "description": "#4534 privacy records: privacyRecordPeriodInvalid"
+  },
+  "privacyRecordTextInvalid": "Écrivez de 1 à 500 caractères.",
+  "@privacyRecordTextInvalid": {
+    "description": "#4534 privacy records: privacyRecordTextInvalid"
+  },
+  "privacyRecordPolicyInvalid": "Choisissez une politique de conservation active de l'entreprise.",
+  "@privacyRecordPolicyInvalid": {
+    "description": "#4534 privacy records: privacyRecordPolicyInvalid"
+  },
+  "privacyRecordSaveFailed": "Le registre n'a pas été enregistré. Réessayez.",
+  "@privacyRecordSaveFailed": {
+    "description": "#4534 privacy records: privacyRecordSaveFailed"
+  },
+  "privacyNoticeRetentionPolicy": "Conservation : {name}. {period}. {basis}",
+  "@privacyNoticeRetentionPolicy": {
+    "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeRetentionText": "Conservation : {text}",
+  "@privacyNoticeRetentionText": {
+    "description": "#4534 privacy records: privacyNoticeRetentionText",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
+}

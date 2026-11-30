@@ -138,6 +138,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/settings/public-page': {_P.workspaceSettings},
   '/legal-identity': {_P.workspaceSettings},
   '/settings/sites': {_P.manageSites},
+  '/settings/retention-policies': {_P.workspaceSettings}, // #4534
+  '/settings/data-stores': {_P.workspaceSettings}, // #4534
   '/editor': {_P.manageSites},
   '/editor/level/:levelId': {_P.manageSites},
   '/roles': {_P.manageRoles},

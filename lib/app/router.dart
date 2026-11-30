@@ -36,6 +36,7 @@ import 'routes/me_routes.dart';
 import 'routes/members_routes.dart';
 import 'routes/money_routes.dart';
 import 'routes/plan_routes.dart';
+import 'routes/privacy_record_routes.dart';
 import 'routes/profile_routes.dart';
 import 'routes/reservations_routes.dart';
 import 'routes/service_fulfilment_routes.dart';
@@ -133,6 +134,7 @@ GoRouter router(Ref ref) {
       ...moneyRoutes(env),
       ...billingCustomerRoutes(env),
       ...accountingExportProfileRoutes(env),
+      ...privacyRecordRoutes(env),
       ...vatFilingProfileRoutes(env),
       ...stockRoutes(env),
       ...customerQuoteRoutes(env),

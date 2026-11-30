@@ -776,6 +776,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "privacyRecords",
+   false
+  ],
+  [
    "vatFilingProfiles",
    false
   ]
@@ -919,6 +923,7 @@ window.SETUP_REGISTRY={
   "tillCategories": "counterTillSessions",
   "stockCountReasons": "stockCounts",
   "accountingExportProfiles": "accountingConnectors",
+  "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations"
  },
  "availableIn": {
@@ -2156,6 +2161,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "dataAccessLog",
      "memberDataExport",
+     "privacyRecords",
      "dataExport",
      "dataReport",
      "recordingPrivacy"
@@ -2617,7 +2623,8 @@ window.SETUP_LEVELS={
       "setupGuide",
       "dataReport",
       "quickSearch",
-      "organisation"
+      "organisation",
+      "privacyRecords"
      ],
      "needs": {}
     },

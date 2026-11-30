@@ -48,6 +48,8 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/money/payment-term-profiles': '#4522 the profiles and a sheet; its widget tests render them at phone and desk',
   '/money/service-categories': '#4529 the categories and a sheet; its widget tests render them at phone and desk',
   '/money/accounting-export-profiles': '#4532 the profiles and a sheet; its widget tests render them at phone and desk',
+  '/settings/retention-policies': '#4534 the policies and a sheet; privacy_records_screen_test renders them at phone and desk',
+  '/settings/data-stores': '#4534 the stores and a sheet; privacy_records_screen_test renders them at phone and desk',
   '/money/supplier-contact-roles': '#4518 the roles and a sheet; its widget tests render them at phone and desk',
   '/settings/devices': '#4466 the boards connected and a code to read; its widget tests render it at phone and desk',
   '/till/layout/:tillId': '#4448 a grid, its toolbar and sheets; widget tests render it at three widths',

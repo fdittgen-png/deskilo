@@ -69,6 +69,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.paymentTermProfiles => l10n.featurePaymentTermProfilesDesc,
       WorkspaceFeature.serviceCategories => l10n.featureServiceCategoriesDesc,
       WorkspaceFeature.accountingExportProfiles => l10n.featureAccountingExportProfilesDesc,
+      WorkspaceFeature.privacyRecords => l10n.featurePrivacyRecordsDesc,
       WorkspaceFeature.vatFilingProfiles => l10n.featureVatFilingProfilesDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,

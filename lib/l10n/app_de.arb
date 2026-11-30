@@ -4830,6 +4830,34 @@
   "dataReportPartPurchases": "Einkäufe und Lieferanten",
   "dataReportSubtitle": "Mitglieder, Buchungen, Rechnungen, Zahlungen, Einkäufe und der Plan mit seinen Preisen, mit Summen, zum Lesen oder Drucken.",
   "dataReportTitle": "Datenbericht des Spaces",
+  "dataStoreAdd": "Datenspeicher hinzufügen",
+  "@dataStoreAdd": {
+    "description": "#4534 privacy records: dataStoreAdd"
+  },
+  "dataStoreEditTitle": "Datenspeicher bearbeiten",
+  "@dataStoreEditTitle": {
+    "description": "#4534 privacy records: dataStoreEditTitle"
+  },
+  "dataStoreNewTitle": "Neuer Datenspeicher",
+  "@dataStoreNewTitle": {
+    "description": "#4534 privacy records: dataStoreNewTitle"
+  },
+  "dataStorePurpose": "Zweck der Verarbeitung",
+  "@dataStorePurpose": {
+    "description": "#4534 privacy records: dataStorePurpose"
+  },
+  "dataStoresEmpty": "Noch kein Datenspeicher.",
+  "@dataStoresEmpty": {
+    "description": "#4534 privacy records: dataStoresEmpty"
+  },
+  "dataStoresSubtitle": "Wo das Unternehmen personenbezogene Daten speichert, zu welchem Zweck, nach welcher Aufbewahrungsrichtlinie",
+  "@dataStoresSubtitle": {
+    "description": "#4534 privacy records: dataStoresSubtitle"
+  },
+  "dataStoresTitle": "Datenspeicher",
+  "@dataStoresTitle": {
+    "description": "#4534 privacy records: dataStoresTitle"
+  },
   "dateFieldImpossible": "Dieses Datum gibt es nicht.",
   "@dateFieldImpossible": {
     "description": "#3612 desk entry: the typed date and amount fields of the form kit"
@@ -8083,6 +8111,14 @@
   },
   "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert.",
   "featurePriceNegotiationsTitle": "Preisverhandlungen",
+  "featurePrivacyRecordsDesc": "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.",
+  "@featurePrivacyRecordsDesc": {
+    "description": "#4534 privacy records: featurePrivacyRecordsDesc"
+  },
+  "featurePrivacyRecordsTitle": "Datenschutzverzeichnisse",
+  "@featurePrivacyRecordsTitle": {
+    "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
   "featurePublicHolidaysDesc": "Der Inhaber wählt ein Jahr, sieht die Feiertage, die zu Schließtagen würden, und bestätigt. Ein erneuter Lauf fügt nichts hinzu, und ein Monat mit bereits erstellter Rechnung wird übersprungen und benannt — erzeugte Feiertage ändern nie eine bereits gestellte Rechnung.",
   "@featurePublicHolidaysDesc": {
     "description": "#1274 public holidays: the feature switch description"
@@ -13295,6 +13331,10 @@
   },
   "masterDataCount": "{count, plural, =0{Keine Einträge} one{{count} Eintrag} other{{count} Einträge}}",
   "masterDataCustomersDesc": "Wem Sie Rechnungen stellen",
+  "masterDataDataStoresDesc": "Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.",
+  "@masterDataDataStoresDesc": {
+    "description": "#4534 privacy records: masterDataDataStoresDesc"
+  },
   "masterDataExpenseCategoriesDesc": "Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
@@ -13320,6 +13360,10 @@
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
   },
   "masterDataPlacesDesc": "Wo Ihre Waren lagern",
+  "masterDataRetentionPoliciesDesc": "Die Fristen, für die das Unternehmen personenbezogene Daten aufbewahrt, jede mit ihrer Grundlage. Ein Datenschutzhinweis, ein Datenspeicher und eine Aufbewahrungssperre nennen eine davon.",
+  "@masterDataRetentionPoliciesDesc": {
+    "description": "#4534 privacy records: masterDataRetentionPoliciesDesc"
+  },
   "masterDataSearchHint": "Namen oder Code eingeben oder aus der Liste wählen",
   "masterDataServiceCategoriesDesc": "Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der öffentlichen Seite geführt werden: Ihre eigene Liste, in Ihren eigenen Worten.",
   "@masterDataServiceCategoriesDesc": {
@@ -16153,6 +16197,30 @@
       }
     }
   },
+  "privacyNoticeRetentionPolicy": "Aufbewahrung: {name}. {period}. {basis}",
+  "@privacyNoticeRetentionPolicy": {
+    "description": "#4534 privacy records: privacyNoticeRetentionPolicy",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeRetentionText": "Aufbewahrung: {text}",
+  "@privacyNoticeRetentionText": {
+    "description": "#4534 privacy records: privacyNoticeRetentionText",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "privacyNoticeRights": "Ihre Rechte: {contact}",
   "@privacyNoticeRights": {
     "description": "#1914 privacy notice: privacyNoticeRights",
@@ -16201,12 +16269,44 @@
   "@privacyPushOnDeviceHint": {
     "description": "#1914 privacy notice: privacyPushOnDeviceHint"
   },
+  "privacyRecordNameInvalid": "Geben Sie einen Namen mit 1 bis 120 Zeichen an, den kein anderer aktiver Eintrag dieser Art verwendet.",
+  "@privacyRecordNameInvalid": {
+    "description": "#4534 privacy records: privacyRecordNameInvalid"
+  },
+  "privacyRecordPeriodInvalid": "Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200 oder leer.",
+  "@privacyRecordPeriodInvalid": {
+    "description": "#4534 privacy records: privacyRecordPeriodInvalid"
+  },
+  "privacyRecordPolicyInvalid": "Wählen Sie eine aktive Aufbewahrungsrichtlinie des Unternehmens.",
+  "@privacyRecordPolicyInvalid": {
+    "description": "#4534 privacy records: privacyRecordPolicyInvalid"
+  },
+  "privacyRecordSaveFailed": "Der Eintrag wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "@privacyRecordSaveFailed": {
+    "description": "#4534 privacy records: privacyRecordSaveFailed"
+  },
+  "privacyRecordTextInvalid": "Schreiben Sie 1 bis 500 Zeichen.",
+  "@privacyRecordTextInvalid": {
+    "description": "#4534 privacy records: privacyRecordTextInvalid"
+  },
+  "privacyRecordsRetiredSection": "Zurückgezogene Einträge",
+  "@privacyRecordsRetiredSection": {
+    "description": "#4534 privacy records: privacyRecordsRetiredSection"
+  },
   "privacyRequestsAnswered": "Beantwortet",
   "privacyRequestsColKind": "Anfrage",
   "privacyRequestsColReceived": "Eingegangen",
   "privacyRequestsColStatus": "Stand",
   "privacyRequestsColWho": "Mitglied",
   "privacyRequestsOpen": "Wartet auf Antwort",
+  "privacyRetentionPolicyField": "Aufbewahrungsrichtlinie",
+  "@privacyRetentionPolicyField": {
+    "description": "#4534 privacy records: privacyRetentionPolicyField"
+  },
+  "privacyRetentionPolicyNone": "Keine erfasst",
+  "@privacyRetentionPolicyNone": {
+    "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
   "privacySpaceNotice": "Die Datenschutzhinweise dieses Bereichs",
   "@privacySpaceNotice": {
@@ -19251,6 +19351,55 @@
   "retentionKeptReviewEnded": "Aufbewahrt, bis eine Person die Aufbewahrungsregel prüft; ihre Frist endete am {date}",
   "retentionKeptUntil": "Aufbewahrt bis {date} nach {rule}",
   "retentionPeriodEnded": "Die Aufbewahrungsfrist ist abgelaufen: der Space kann die Löschung prüfen",
+  "retentionPoliciesEmpty": "Noch keine Aufbewahrungsrichtlinie.",
+  "@retentionPoliciesEmpty": {
+    "description": "#4534 privacy records: retentionPoliciesEmpty"
+  },
+  "retentionPoliciesSubtitle": "Wie lange das Unternehmen aufbewahrt, was jede Richtlinie umfasst, und auf welcher Grundlage",
+  "@retentionPoliciesSubtitle": {
+    "description": "#4534 privacy records: retentionPoliciesSubtitle"
+  },
+  "retentionPoliciesTitle": "Aufbewahrungsrichtlinien",
+  "@retentionPoliciesTitle": {
+    "description": "#4534 privacy records: retentionPoliciesTitle"
+  },
+  "retentionPolicyAdd": "Richtlinie hinzufügen",
+  "@retentionPolicyAdd": {
+    "description": "#4534 privacy records: retentionPolicyAdd"
+  },
+  "retentionPolicyBasis": "Rechtsgrundlage oder Grund",
+  "@retentionPolicyBasis": {
+    "description": "#4534 privacy records: retentionPolicyBasis"
+  },
+  "retentionPolicyEditTitle": "Aufbewahrungsrichtlinie bearbeiten",
+  "@retentionPolicyEditTitle": {
+    "description": "#4534 privacy records: retentionPolicyEditTitle"
+  },
+  "retentionPolicyMonths": "{months, plural, one{{months} Monat} other{{months} Monate}}",
+  "@retentionPolicyMonths": {
+    "description": "#4534 privacy records: retentionPolicyMonths",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retentionPolicyNewTitle": "Neue Aufbewahrungsrichtlinie",
+  "@retentionPolicyNewTitle": {
+    "description": "#4534 privacy records: retentionPolicyNewTitle"
+  },
+  "retentionPolicyNoPeriod": "So lange, wie die Grundlage es verlangt",
+  "@retentionPolicyNoPeriod": {
+    "description": "#4534 privacy records: retentionPolicyNoPeriod"
+  },
+  "retentionPolicyPeriod": "Frist in Monaten",
+  "@retentionPolicyPeriod": {
+    "description": "#4534 privacy records: retentionPolicyPeriod"
+  },
+  "retentionPolicyPeriodHint": "Leer lassen, wenn die Grundlage die Frist bestimmt",
+  "@retentionPolicyPeriodHint": {
+    "description": "#4534 privacy records: retentionPolicyPeriodHint"
+  },
   "retentionResetRefused": "Nichts wurde gelöscht: die Buchhaltung muss noch aufbewahrt werden. {why}",
   "retentionTitle": "Aufbewahrungsfristen",
   "@retentionTitle": {

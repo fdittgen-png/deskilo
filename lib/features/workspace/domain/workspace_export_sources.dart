@@ -413,7 +413,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('usage_records'),
   ExportSource.everyColumn('invoice_matches'),
   ExportSource.everyColumn('invoice_reminders'),
-  ExportSource.everyColumn('invoice_dunning_holds'), ExportSource.everyColumn('invoice_line_tracks'), ExportSource.everyColumn('workspace_units'), ExportSource.everyColumn('unit_conversions'), ExportSource.everyColumn('expense_categories'), ExportSource.everyColumn('supplier_contact_roles'), ExportSource.everyColumn('supplier_contacts'), ExportSource.everyColumn('payment_term_profiles'), ExportSource.everyColumn('service_categories'), ExportSource.everyColumn('accounting_export_profiles'), ExportSource.everyColumn('vat_filing_profiles'), // #4436, #4442, #4512, #4518, #4522, #4529
+  ExportSource.everyColumn('invoice_dunning_holds'), ExportSource.everyColumn('invoice_line_tracks'), ExportSource.everyColumn('workspace_units'), ExportSource.everyColumn('unit_conversions'), ExportSource.everyColumn('expense_categories'), ExportSource.everyColumn('supplier_contact_roles'), ExportSource.everyColumn('supplier_contacts'), ExportSource.everyColumn('payment_term_profiles'), ExportSource.everyColumn('service_categories'), ExportSource.everyColumn('accounting_export_profiles'), ExportSource.everyColumn('vat_filing_profiles'), ExportSource.everyColumn('retention_policies'), ExportSource.everyColumn('privacy_data_stores'), // #4436, #4442, #4512, #4518, #4522, #4529, #4534
   ExportSource.everyColumn('tax_exemption_certificates'),
   ExportSource.everyColumn('suppliers'),
   // #4164 — the billing identity of each customer the business invoices.

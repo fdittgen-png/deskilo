@@ -184,6 +184,7 @@
         "planObjectDelete": true,
         "premisesLease": false,
         "priceNegotiations": false,
+        "privacyRecords": false,
         "publicHolidays": false,
         "publicListings": false,
         "purchaseAnalytics": false,
