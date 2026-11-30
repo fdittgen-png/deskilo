@@ -33477,6 +33477,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesSaleUnit => 'Sale unit';
+
+  @override
   String get servicesSaveFailed => 'The service could not be saved. Try again.';
 
   @override
@@ -37942,6 +37945,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Inventory unit';
 
   @override
+  String get stockEditInventoryUnitFixed =>
+      'Fixed: the stock has already moved in this unit.';
+
+  @override
   String stockEditItemTitle(String item) {
     return 'Stock settings of $item';
   }
@@ -37957,7 +37964,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditPurchasable => 'Can be bought';
 
   @override
+  String get stockEditPurchaseUnit => 'Purchase unit';
+
+  @override
   String get stockEditRemove => 'Remove';
+
+  @override
+  String get stockEditSaleUnit => 'Sale unit';
 
   @override
   String get stockEditSave => 'Save';
@@ -37988,7 +38001,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditTrackingNone => 'Not tracked';
 
   @override
+  String stockEditUnitGroup(String unit) {
+    return 'Group: $unit';
+  }
+
+  @override
   String get stockEditUnitName => 'Package unit';
+
+  @override
+  String get stockEditUnitNone => 'None: the unit of the stock';
 
   @override
   String get stockEditUnitPrice => 'Price of one';
@@ -38003,6 +38024,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockEditUnitsTitle => 'Package units';
+
+  @override
+  String get stockEditUseGroupUnit => 'Use the group\'s';
 
   @override
   String get stockEmpty => 'Nothing is in stock yet.';

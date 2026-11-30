@@ -53,6 +53,58 @@ class StockUnitDraft {
   }
 }
 
+/// #4546 -- a unit an item states itself for one use (its sale, purchase or receive): the unit with the factor to its inventory unit and, for
+/// the sale, the price of one, when it gives them (a unit that converts by the item's conversions or the general ones needs none).
+class OwnUnit {
+  const OwnUnit({required this.unit, this.factorNum, this.factorDen, this.priceCents});
+
+  final String unit;
+  final int? factorNum;
+  final int? factorDen;
+  final int? priceCents;
+
+  /// The block as `item_units_save_v1` takes it.
+  Map<String, Object?> toJson() => {
+    'unit': unit,
+    if (factorNum != null) 'factor_num': factorNum,
+    if (factorDen != null) 'factor_den': factorDen,
+    if (priceCents != null) 'price_cents': priceCents,
+  };
+
+  /// The block an item holds in [prefix] (`default_sale`, ...): its columns `<prefix>_unit`, `_factor_num`, `_factor_den` and, for the sale, `_price_cents`.
+  static OwnUnit? read(JsonReader r, String prefix) {
+    final unit = r.stringOrNull('${prefix}_unit');
+    if (unit == null || unit.isEmpty) return null;
+    return OwnUnit(unit: unit, factorNum: r.intOrNull('${prefix}_factor_num'), factorDen: r.intOrNull('${prefix}_factor_den'), priceCents: r.intOrNull('${prefix}_price_cents'));
+  }
+}
+
+/// #4546 -- what a save does to one of an item's own units: leaves it ([keep]), states it, or (a null unit) gives it back to its group's.
+class UnitChange {
+  const UnitChange.keep() : changed = false, unit = null;
+  const UnitChange.to(this.unit) : changed = true;
+
+  final bool changed;
+  final OwnUnit? unit;
+}
+
+/// #4546 -- the change to the sale, purchase and receive units of an item, as `item_units_save_v1` takes it: a unit not changed is not sent.
+class ItemUnitsChange {
+  const ItemUnitsChange({this.sale = const UnitChange.keep(), this.purchase = const UnitChange.keep(), this.receive = const UnitChange.keep()});
+
+  final UnitChange sale;
+  final UnitChange purchase;
+  final UnitChange receive;
+
+  bool get isEmpty => !sale.changed && !purchase.changed && !receive.changed;
+
+  Map<String, Object?> toJson() => {
+    if (sale.changed) 'sale': sale.unit?.toJson(),
+    if (purchase.changed) 'purchase': purchase.unit?.toJson(),
+    if (receive.changed) 'receive': receive.unit?.toJson(),
+  };
+}
+
 /// A code of one item: a GTIN (with its check digit) or the business's own.
 class StockCodeDraft {
   const StockCodeDraft({required this.code, required this.kind, this.unit});
@@ -90,6 +142,10 @@ class StockItemConfig {
     required this.shelfLifeDays,
     required this.units,
     required this.codes,
+    this.ownSale,
+    this.ownPurchase,
+    this.ownReceive,
+    this.hasMovements = false,
   });
 
   final String itemId;
@@ -104,6 +160,21 @@ class StockItemConfig {
   final int? shelfLifeDays;
   final List<StockUnitDraft> units;
   final List<StockCodeDraft> codes;
+
+  /// #4546 -- the unit the item is sold, bought and received in by its own choice (null: it follows its group's, else none).
+  final OwnUnit? ownSale;
+  final OwnUnit? ownPurchase;
+  final OwnUnit? ownReceive;
+
+  /// #4546 -- whether the stock has moved: the inventory unit is then fixed on the item.
+  final bool hasMovements;
+
+  /// #4546 -- the units the item states itself, as conversions: those that carry a factor (the others convert by its conversions or the general ones).
+  List<StockUnitDraft> get ownUnitDrafts => [
+    for (final o in [ownSale, ownPurchase, ownReceive])
+      if (o != null && o.factorNum != null && o.factorDen != null)
+        StockUnitDraft(unit: o.unit, factorNum: o.factorNum!, factorDen: o.factorDen!, priceCents: o.priceCents),
+  ];
 
   /// The body of a save: the lists sent are the complete lists.
   Map<String, Object?> toSave() => {

@@ -20023,6 +20023,10 @@
   "servicesPublic": "Mostra sulla nostra pagina pubblica",
   "servicesPublicPageHidden": "{count, plural, one{{count} servizio pubblico non vi è mostrato.} other{{count} servizi pubblici non vi sono mostrati.}}",
   "servicesPublicPageNotice": "{count, plural, one{{count} servizio è pubblico} other{{count} servizi sono pubblici}}. La pagina pubblica mostra {limit, plural, one{il primo ({limit})} other{i primi {limit}}}, nell’ordine di questo elenco.",
+  "servicesSaleUnit": "Unità di vendita",
+  "@servicesSaleUnit": {
+    "description": "#4546 the unit a service is sold in, in its editor"
+  },
   "servicesSaveFailed": "Non è stato possibile salvare il servizio. Riprovi.",
   "servicesTitle": "Servizi",
   "settingCouldNotSave": "Impossibile salvare l'impostazione",
@@ -22384,6 +22388,10 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditInventoryUnitFixed": "Fissa: la giacenza si è già mossa in questa unità.",
+  "@stockEditInventoryUnitFixed": {
+    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
+  },
   "stockEditItemTitle": "Impostazioni di magazzino di {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -22405,9 +22413,17 @@
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockEditPurchaseUnit": "Unità di acquisto",
+  "@stockEditPurchaseUnit": {
+    "description": "The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in"
+  },
   "stockEditRemove": "Rimuovere",
   "@stockEditRemove": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditSaleUnit": "Unità di vendita",
+  "@stockEditSaleUnit": {
+    "description": "The label of the sale unit picker in an item's stock editor: the unit a sale of the item starts in"
   },
   "stockEditSave": "Salvare",
   "@stockEditSave": {
@@ -22445,9 +22461,22 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
+  "stockEditUnitGroup": "Gruppo: {unit}",
+  "@stockEditUnitGroup": {
+    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockEditUnitName": "Unità di confezione",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitNone": "Nessuna: l'unità della giacenza",
+  "@stockEditUnitNone": {
+    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prezzo di uno",
   "@stockEditUnitPrice": {
@@ -22464,6 +22493,10 @@
   "stockEditUnitsTitle": "Unità di confezione",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUseGroupUnit": "Usi quella del gruppo",
+  "@stockEditUseGroupUnit": {
+    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",

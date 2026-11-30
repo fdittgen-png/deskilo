@@ -36,10 +36,10 @@ void main() {
     expect([for (final u in _group.unitsWith(const [listed])) (u.unit, u.factorNum)], [('carton', 10), ('pallet', 480)], reason: 'the item\'s own factor wins');
   });
 
-  test('a line starts in the item\'s own default unit, else the group\'s', () {
-    expect((_group.saleStart(const []), _group.purchaseStart(const [])), ('carton', 'pallet'));
-    const own = StockUnitDraft(unit: 'piece', factorNum: 1, factorDen: 1, defaultSale: true, defaultPurchase: true);
-    expect((_group.saleStart(const [own]), _group.purchaseStart(const [own])), ('piece', 'piece'));
+  test('a line starts in the unit the item states itself, else the group\'s', () {
+    expect((_group.saleStart(null), _group.purchaseStart(null)), ('carton', 'pallet'));
+    const own = OwnUnit(unit: 'piece');
+    expect((_group.saleStart(own), _group.purchaseStart(own)), ('piece', 'piece'));
   });
 
   test('the group\'s price is the price of its sale unit unless the item has one of its own for it', () {
@@ -50,7 +50,7 @@ void main() {
   });
 
   test('an item with no group, or whose group says nothing, starts from nothing', () {
-    expect(GroupUnitDefaults.of(null).saleStart(const []), isNull);
+    expect(GroupUnitDefaults.of(null).saleStart(null), isNull);
     expect(GroupUnitDefaults.none.unitsWith(const []), isEmpty);
   });
 }

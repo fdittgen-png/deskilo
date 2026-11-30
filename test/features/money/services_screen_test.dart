@@ -172,6 +172,10 @@ void main() {
 
   testWidgets('editing a service updates price and can deactivate it',
       (tester) async {
+    // #4546 -- the sheet has one more field (the sale unit): a window tall enough for the whole of it
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final money = await pumpServices(tester);
 
     await tester.tap(find.text('Coffee'));
