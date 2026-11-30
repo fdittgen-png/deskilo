@@ -37,6 +37,6 @@
   "billingAccessGroupTitle": "{business} · cuenta {ref}",
   "billingAccessGroupOpen": "Pendiente: {amounts}",
   "billingAccessGroupSettled": "Nada pendiente",
-  "billingAccessPaymentSoon": "Pagar estas facturas en línea desde aquí llegará con una actualización posterior. Si ya pagó, declárelo: el negocio lo confirma.",
+  "billingAccessPaymentSoon": "Pague estas facturas en línea, o declare un pago que ya hizo: el negocio lo confirma.",
   "billingAccessDeclare": "Declarar como pagado"
 }
