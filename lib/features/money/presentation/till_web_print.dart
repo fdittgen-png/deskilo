@@ -13,6 +13,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../core/files/pdf_print.dart';
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
+import '../../../core/state/policy_read.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
@@ -53,10 +54,15 @@ Future<void> printTillDocument(
   await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
 }
 
-/// The business's design: the till never watched it, so it is read before the document is made, then taken as every
-/// document takes it ([invoicePdfTemplateFor]: none where the business does not design its documents).
+/// The business's design: the till never watched it, so it is read before the document is made (#3742: a failed read
+/// is asked again, a running one awaited), then taken as every document takes it ([invoicePdfTemplateFor]: none where
+/// the business does not design its documents).
 Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
-  await ref.read(invoicePdfTemplateProvider.future);
+  await readPolicy(
+    ref,
+    invoicePdfTemplateProvider,
+    invoicePdfTemplateProvider.future,
+  );
   return invoicePdfTemplateFor(ref);
 }
 
