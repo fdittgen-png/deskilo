@@ -5,9 +5,13 @@
 // `postal_country` and `subdivision` rows), wider than [CountryCatalog], the countries a workspace can be created in:
 // a customer or a supplier abroad names any of these. The installed rows once the app has read the store, else the
 // compile-time copy of the seed.
+//
+// The compile-time copy is a deferred library: on the web it is a chunk of its own, never in the first load. The app installs
+// the rows of the bundled tax reference at start-up (installBundledTaxReference) before anything renders, so the copy is
+// fetched only when something asks for it before then (ensureLoaded); until then an address names no country beyond them.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
-import 'postal_geography_seed.g.dart';
+import 'postal_geography_seed.g.dart' deferred as seed;
 
 /// The language a name falls back to.
 const _fallbackLanguage = 'en';
@@ -28,10 +32,25 @@ class PostalCountry {
 abstract final class PostalGeography {
   static List<PostalCountry>? _countries;
   static Map<String, Map<String, String>>? _regions;
+  static bool _seedLoaded = false;
+  static Future<void>? _seedLoading;
+
+  /// Fetches the compile-time copy (once; a failed fetch is asked for again). A flag, not the finished future, answers
+  /// whether it is there: a future keeps the zone it completed in.
+  static Future<void> ensureLoaded() async {
+    if (_seedLoaded) return;
+    try {
+      await (_seedLoading ??= seed.loadLibrary());
+      _seedLoaded = true;
+    } on Object {
+      _seedLoading = null;
+      rethrow;
+    }
+  }
 
   /// Every country an address may name, by code.
   static List<PostalCountry> get countries =>
-      _countries ?? bundledPostalCountries;
+      _countries ?? (_seedLoaded ? seed.bundledPostalCountries : const []);
 
   /// The country of [code], or null when no address may name it.
   static PostalCountry? countryOf(String code) {
@@ -48,7 +67,7 @@ abstract final class PostalGeography {
   /// The subdivisions of [country]'s addresses, by code (after the country) with the name its post prints; empty
   /// when the country has no list.
   static Map<String, String> regionsOf(String country) =>
-      (_regions ?? bundledSubdivisions)[country] ?? const {};
+      (_regions ?? (_seedLoaded ? seed.bundledSubdivisions : const <String, Map<String, String>>{}))[country] ?? const {};
 
   /// Installs the rows read from the store; an empty read keeps what was there.
   static void install({
@@ -59,7 +78,7 @@ abstract final class PostalGeography {
     if (regions.isNotEmpty) _regions = Map.unmodifiable(regions);
   }
 
-  /// Back to the compile-time copy (tests).
+  /// Back to the compile-time copy, once loaded (tests).
   static void reset() {
     _countries = null;
     _regions = null;
