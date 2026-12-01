@@ -3369,6 +3369,8 @@ You work a cash drawer and want to know that the money in it is right at the end
 
 Open **Till drawer** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
 
+**Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
+
 #### Open the till
 
 Press **Open the till**, type the **Float in the drawer** (or, when your business counts by denomination, how many of each note and coin the till lists; a currency the app has no notes for is counted with the value of each typed) and confirm. A till has one open session at a time, and with till sessions on the till sells only on an open session: with none open it offers **Open the till** instead of selling.

@@ -118,5 +118,29 @@
   "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
   "tillDrawerEntryPurchaseNone": "Kein Einkauf",
   "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
-  "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen."
+  "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
+  "tillDrawerTillReceipt": "Beleg nach einem Verkauf",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Wie der Bondrucker dieses Geräts eingestellt ist",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Drucken",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Zum Teilen öffnen",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Nichts von selbst",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "Der Kassierer kann den Beleg weiterhin drucken oder zeigen.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  }
 }

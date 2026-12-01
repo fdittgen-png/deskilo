@@ -57016,6 +57016,30 @@
   "@tillDrawerTillNotesHint": {
     "description": "#4511 under the till notes and coins section"
   },
+  "tillDrawerTillReceipt": "Receipt after a sale",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "As this device's receipt printer is set",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "The cashier can still print or show the receipt.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Nothing by itself",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Print it",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Open it to share",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
   "tillDrawerTillSave": "Save the till",
   "@tillDrawerTillSave": {
     "description": "#4367 till sessions: the cash drawer"

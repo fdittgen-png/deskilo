@@ -25932,6 +25932,30 @@
   "tillDrawerTillNewTitle": "Nuova cassa",
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
   "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
+  "tillDrawerTillReceipt": "Scontrino dopo una vendita",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Come è impostata la stampante di scontrini di questo dispositivo",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "Il cassiere può sempre stampare o mostrare lo scontrino.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Niente da sé",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Stamparlo",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Aprirlo per condividerlo",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",

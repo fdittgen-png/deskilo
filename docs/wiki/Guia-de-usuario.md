@@ -3527,6 +3527,8 @@ Usted lleva un cajón de caja y quiere saber que el dinero que contiene es corre
 
 Abra **Cajón de caja** en el menú de ventas (requiere la función de sesiones de caja y el derecho de emitir facturas o de ver las finanzas). Cada caja del negocio aparece con su estado. Quien gestiona las sedes añade una caja con **Añadir una caja** y puede renombrarla o desactivarla. En la ficha de una caja, **Billetes y monedas de este cajón** fija con cuáles se cuenta; un cajón sin monedas de 1 y 2 céntimos, por ejemplo, nunca las lista. Un recuento que nombra un billete o una moneda que la caja no lleva se rechaza.
 
+**Tique tras una venta**, en la ficha de una caja, fija qué hace la caja con el tique una vez hecha la venta: **Imprimirlo** lo imprime por sí solo en la impresora de tiques de la caja, **Abrirlo para compartir** lo abre para compartirlo, **Nada por sí solo** lo deja al cajero. **Según la impresora de tiques de este dispositivo** sigue el ajuste **Impresora de tickets** del dispositivo. Sea cual sea la elección, el cajero puede seguir imprimiendo o mostrando el tique.
+
 <!-- anchor: user.money.till-drawer.open -->
 #### Abrir la caja
 

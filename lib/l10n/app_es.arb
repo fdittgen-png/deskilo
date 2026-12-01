@@ -25932,6 +25932,30 @@
   "tillDrawerTillNewTitle": "Caja nueva",
   "tillDrawerTillNotes": "Billetes y monedas de este cajón",
   "tillDrawerTillNotesHint": "El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.",
+  "tillDrawerTillReceipt": "Tique tras una venta",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Según la impresora de tiques de este dispositivo",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "El cajero puede seguir imprimiendo o mostrando el tique.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Nada por sí solo",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Imprimirlo",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Abrirlo para compartir",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
   "tillDrawerTillSave": "Guardar la caja",
   "tillDrawerTitle": "Cajón de caja",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",

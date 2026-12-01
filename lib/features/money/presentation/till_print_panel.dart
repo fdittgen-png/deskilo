@@ -20,6 +20,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_drawer.dart' show TillReceiptOffer;
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
 import '../providers/till_printer_providers.dart';
@@ -31,7 +32,11 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required this.draft, required this.lines, required this.changeMinor, this.cash = true});
+  const TillPrintPanel({super.key, required this.sold, required this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer});
+
+  /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
+  /// printer setting.
+  final TillReceiptOffer? offer;
 
   /// The sale took cash: the drawer opens for it (a card sale opens no drawer).
   final bool cash;
@@ -64,7 +69,12 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
     if (!ref.read(tillPrinterOnProvider) || ref.read(pdfPrintAvailableProvider)) return;
     final settings = await ref.read(tillPrinterSettingsProvider.future);
     if (!mounted || !settings.configured) return;
-    if (settings.mode == TillPrintMode.always) {
+    final printNow = switch (widget.offer) {
+      TillReceiptOffer.print => true,
+      TillReceiptOffer.share || TillReceiptOffer.none => false,
+      null => settings.mode == TillPrintMode.always,
+    };
+    if (printNow) {
       await _print();
     } else if (settings.drawer && widget.cash) {
       await _kick(settings);

@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_drawer.dart' show TillReceiptOffer;
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
 import 'till_keypad_pad.dart';
@@ -38,6 +39,7 @@ class TillBasket extends StatelessWidget {
     this.offline = const TillOfflineStatus(),
     this.onSendOffline,
     this.onDiscardOffline,
+    this.receiptOffer,
     this.onReceipt,
     this.onCard,
     this.onCardAnswer,
@@ -56,6 +58,9 @@ class TillBasket extends StatelessWidget {
   final TillOfflineStatus offline;
   final VoidCallback? onSendOffline;
   final VoidCallback? onDiscardOffline;
+
+  /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
+  final TillReceiptOffer? receiptOffer;
   /// #4184 -- opens the frozen document of the sale just made.
   final void Function(String receiptId)? onReceipt;
 
@@ -134,7 +139,7 @@ class TillBasket extends StatelessWidget {
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
                     print: offline.sale != null || state.draft == null
                         ? null
-                        : TillPrintPanel(sold: sold, draft: state.draft!, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash),
+                        : TillPrintPanel(sold: sold, draft: state.draft!, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer),
                   )
                 : state.unconfirmed
                 ? _Unconfirmed(state: state, onConfirm: onConfirm)
