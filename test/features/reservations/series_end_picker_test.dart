@@ -22,6 +22,12 @@ void main() {
       expect(BookingPolicies.fromRules({'max_series_days': 'soon'}).maxSeriesDays, 180);
       expect(BookingPolicies.fromRules({'max_series_days': 0}).maxSeriesDays, 1);
     });
+
+    test('a copy for another field keeps the stored value', () {
+      final copied = BookingPolicies.fromRules({'max_series_days': 90}).copyWith(adminCheckOut: true);
+      expect(copied.maxSeriesDays, 90);
+      expect(copied.adminCheckOut, isTrue);
+    });
   });
 
   Future<DatePickerDialog> openPicker(WidgetTester tester, int lastDays) async {

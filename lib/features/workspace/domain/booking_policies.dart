@@ -129,7 +129,7 @@ class BookingPolicies {
 
   /// `max_series_days` — how far after its first booking a series may run. The server's `create_series`
   /// refuses a later end (0079); it has no control on the settings screens yet, so this only reads it
-  /// and [copyWith] leaves it at its default.
+  /// and [copyWith] keeps it.
   final int maxSeriesDays;
 
   static const maxSeriesDaysKey = 'max_series_days';
@@ -292,10 +292,10 @@ class BookingPolicies {
         allowPastBookings: allowPastBookings ?? this.allowPastBookings,
         adminCheckOut: adminCheckOut ?? this.adminCheckOut,
         outsideHoursMode: outsideHoursMode ?? this.outsideHoursMode,
-        simultaneousReservations:
-            simultaneousReservations ?? this.simultaneousReservations,
+        simultaneousReservations: simultaneousReservations ?? this.simultaneousReservations,
         advanceHorizonDays: advanceHorizonDays ?? this.advanceHorizonDays,
         minDurationMinutes: minDurationMinutes ?? this.minDurationMinutes,
         maxDurationMinutes: maxDurationMinutes ?? this.maxDurationMinutes,
+        maxSeriesDays: maxSeriesDays,
       );
 }
