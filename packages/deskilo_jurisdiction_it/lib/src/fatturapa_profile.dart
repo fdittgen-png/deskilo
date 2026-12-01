@@ -273,6 +273,9 @@ class _FatturaPaWriter {
             'DatiFattureCollegate',
             nest: () {
               el('IdDocumento', _basic(c.replacesNumber, 20));
+              // #4560 -- 2.1.6.3, the date of the invoice a credit note
+              // credits, when the host knows it.
+              if (c.correctedIssuedAt case final at?) el('Data', _date(at));
             },
           );
         }
