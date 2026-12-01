@@ -6,6 +6,7 @@
 // the button; one opened form is one request; a refusal is said.
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
+import 'package:deskilo/core/text/text_limits.dart';
 import 'package:deskilo/features/workspace/domain/organisation.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/add_house_form.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/house_birth_view.dart';
@@ -224,5 +225,19 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining(_en.houseBirthPlans(0)), findsNothing);
+  });
+
+  testWidgets('the house name stops at the width a workspace name is stored '
+      'with, so the request it sends can be saved', (tester) async {
+    final (_, requests, _) = await _open(tester);
+    await tester.enterText(
+      find.byKey(const ValueKey('house-add-name')),
+      'A' * (TextLimits.houseName + 1),
+    );
+    await tester.tap(find.byKey(const ValueKey('house-add-submit')));
+    await tester.pumpAndSettle();
+
+    expect(TextLimits.houseName, 120, reason: 'workspaces.name between 1 and 120 (0001)');
+    expect(requests.single.name, 'A' * TextLimits.houseName);
   });
 }

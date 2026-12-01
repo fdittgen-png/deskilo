@@ -18,9 +18,4 @@ void main() {
   test('the supplier lookup field leaves room for the separators the lookup strips', () {
     expect(TextLimits.supplierLookupIdentifier, 40);
   });
-
-  test('two forms wider than the server keep their width until #4570 lowers it', () {
-    expect(TextLimits.vatRateLabel, 60);
-    expect(TextLimits.houseName, 200);
-  });
 }
