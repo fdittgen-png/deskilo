@@ -22,6 +22,8 @@ import 'dart:convert' show utf8;
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:xml/xml.dart';
 
+import 'ksef_buyer_id.dart';
+
 const _namespace = 'http://crd.gov.pl/wzor/2025/06/25/13775/';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
@@ -159,7 +161,7 @@ class _KsefWriter {
           nest: () {
             el(
               'NIP',
-              _nip(seller.vatId.isNotEmpty ? seller.vatId : seller.legalId),
+              ksefNip(seller.vatId.isNotEmpty ? seller.vatId : seller.legalId),
             );
             el('Nazwa', _token(seller.name, 512, '-'));
           },
@@ -176,16 +178,16 @@ class _KsefWriter {
         builder.element(
           'DaneIdentyfikacyjne',
           nest: () {
-            switch (_buyerId(buyer, c)) {
-              case _Nip(:final nip):
+            switch (ksefBuyerId(buyer, c)) {
+              case KsefNip(:final nip):
                 el('NIP', nip);
-              case _EuVat(:final country, :final number):
+              case KsefEuVat(:final country, :final number):
                 el('KodUE', country);
                 el('NrVatUE', number);
-              case _Foreign(:final country, :final number):
+              case KsefForeign(:final country, :final number):
                 el('KodKraju', country);
                 el('NrID', number);
-              case _NoId():
+              case KsefNoId():
                 el('BrakID', '1');
             }
             el('Nazwa', _token(buyer.name, 512, '-'));
@@ -413,66 +415,6 @@ String? _rateCode(double percent, String category, DocumentParty buyer) {
     'AE' => buyer.country.toUpperCase() == 'PL' ? 'oo' : 'np II',
     _ => 'np I',
   };
-}
-
-sealed class _BuyerId {}
-
-class _Nip extends _BuyerId {
-  _Nip(this.nip);
-  final String nip;
-}
-
-class _EuVat extends _BuyerId {
-  _EuVat(this.country, this.number);
-  final String country;
-  final String number;
-}
-
-class _Foreign extends _BuyerId {
-  _Foreign(this.country, this.number);
-  final String country;
-  final String number;
-}
-
-class _NoId extends _BuyerId {}
-
-/// Northern Ireland's VAT prefix: not a member state, but KSeF files its
-/// buyers' VAT numbers as an EU number, as the Union does for goods.
-const _northernIreland = 'XI';
-
-/// Whether KSeF files [code] as an EU VAT prefix: a member state of the
-/// reference data in the context, an alias row of it resolved (Greece's `EL`
-/// included), or Northern Ireland.
-bool _isEuPrefix(String code, InvoiceDocumentContext c) =>
-    code == _northernIreland ||
-    c.euMemberStates.contains(c.euCodeAliases[code] ?? code);
-
-/// A Polish buyer is identified by its NIP, another EU business by its
-/// VAT number, anyone else by what they have — or BrakID.
-_BuyerId _buyerId(DocumentParty buyer, InvoiceDocumentContext c) {
-  final country = buyer.country.toUpperCase();
-  final vat = buyer.vatId.replaceAll(RegExp(r'[\s.\-]'), '').toUpperCase();
-  if (country == 'PL') {
-    final nip = _nip(vat.isNotEmpty ? vat : buyer.legalId);
-    return RegExp(r'^[1-9]((\d[1-9])|([1-9]\d))\d{7}$').hasMatch(nip)
-        ? _Nip(nip)
-        : _NoId();
-  }
-  if (vat.isNotEmpty) {
-    final match = RegExp(r'^([A-Z]{2})([0-9A-Z+*]{1,12})$').firstMatch(vat);
-    final code = match?.group(1) == 'GR' ? 'EL' : match?.group(1);
-    if (match != null && code != null && _isEuPrefix(code, c)) {
-      return _EuVat(code, match.group(2)!);
-    }
-    return _Foreign(country, vat.length > 50 ? vat.substring(0, 50) : vat);
-  }
-  return _NoId();
-}
-
-/// 'PL 526-000-12-46' → '5260001246'.
-String _nip(String id) {
-  final digits = id.toUpperCase().replaceFirst(RegExp(r'^PL'), '');
-  return digits.replaceAll(RegExp(r'\D'), '');
 }
 
 String _date(DateTime value) => value.toIso8601String().split('T').first;

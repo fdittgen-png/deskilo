@@ -5,6 +5,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:xml/xml.dart';
 
 import 'saf_t_ledger.dart';
+import 'saf_t_line.dart';
 
 /// Which national declaration the file makes about itself (#669).
 ///
@@ -430,31 +431,22 @@ class SafTWriter {
   }
 
   void invoiceLine(int i, InvoiceLine line, String currency) {
-    // #4162 — a commercial line states its exact quantity, unit and entered
-    // net price with the net the server froze, or is refused as in CII/UBL;
-    // a legacy line keeps the #1091 integer that divides its NET.
-    final exact = structuredCommercialLine(
-      line,
-      creditNote: false,
-      currency: currency,
-    );
-    final netCents = line.authoritativeNetCents;
-    final vatCents = line.amountCents - netCents;
-    final (:quantity, :unitCents) = legacyStatedQuantity(line.quantity, netCents);
+    // #4162 — exact for a commercial line, the #1091 integer for a legacy one.
+    final stated = SafTLine(line, currency);
     builder.element('Line', nest: () {
       tag('LineNumber', '${i + 1}');
       final text = lineText(line);
       tag('Description', text.isEmpty ? fallbackDescription : text);
-      tag('Quantity', exact?.quantity ?? '$quantity');
-      tag('UnitOfMeasure', exact?.unitCode ?? 'UN');
-      tag('UnitPrice', exact?.unitPrice ?? amount(unitCents));
-      tag('CreditAmount', amount(netCents));
+      tag('Quantity', stated.quantity);
+      tag('UnitOfMeasure', stated.unitOfMeasure);
+      tag('UnitPrice', stated.unitPrice);
+      tag('CreditAmount', amount(stated.netCents));
       builder.element('TaxInformation', nest: () {
         tag('TaxType', 'VAT');
         tag('TaxCode', taxCode(line.vatPercent));
         tag('TaxPercentage', percentage(line.vatPercent));
-        if (vatCents > 0) {
-          tag('TaxAmount', amount(vatCents));
+        if (stated.vatCents > 0) {
+          tag('TaxAmount', amount(stated.vatCents));
         }
       });
       if (line.vatPercent == 0 && company.taxExemptionReason.isNotEmpty) {
