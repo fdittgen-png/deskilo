@@ -53,9 +53,7 @@ Future<CommandOutcome<RepartitionBooked>> _book(
   FakeMoneyRepository repo, {
   bool remember = true,
 }) =>
-    bookRepartition(
-      repo,
-      rules: repo,
+    Repartitions(repo, repo).book(
       workspaceId: 'ws-1',
       title: 'Internet',
       amountCents: 1000,

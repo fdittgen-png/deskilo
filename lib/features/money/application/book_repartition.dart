@@ -22,7 +22,6 @@
 // repository handed in, because the order is the whole behaviour and a
 // rule that only a widget can exercise is a rule nothing checks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:meta/meta.dart';
 
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
@@ -117,17 +116,40 @@ class Repartitions {
     required List<RepartitionShare> shares,
     bool remember = true,
   }) =>
-      bookRepartition(
-        _expenses,
-        rules: _rules,
-        workspaceId: workspaceId,
-        title: title,
-        amountCents: amountCents,
-        period: period,
-        rule: rule,
-        shares: shares,
-        remember: remember,
+      _unlessRefused(_rememberRule(workspaceId, rule, remember: remember), () => runCommand(
+          () async => RepartitionBooked(
+            id: await _expenses.distributeExpense(workspaceId: workspaceId, title: title, amountCents: amountCents,
+                method: rule.method, period: period, shares: shares),
+            ruleRemembered: remember,
+          ),
+          what: 'repartition not distributed'),
       );
+
+  /// The refusal when there is one; otherwise the money moves.
+  static Future<CommandOutcome<RepartitionBooked>> _unlessRefused(
+    Future<CommandRefused<RepartitionBooked>?> refused,
+    Future<CommandOutcome<RepartitionBooked>> Function() distribute,
+  ) async =>
+      await refused ?? await distribute();
+
+  /// Saves [rule] when it is to be remembered. A failure is the refusal
+  /// [book] returns: nothing has been distributed yet, so nothing is
+  /// half-done. The error is carried out in the outcome and the caller
+  /// reports it.
+  Future<CommandRefused<RepartitionBooked>?> _rememberRule(
+    String workspaceId,
+    RepartitionRule rule, {
+    required bool remember,
+  }) async {
+    if (!remember) return null;
+    try {
+      await _rules.setRepartitionRule(workspaceId, rule);
+      return null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'rule not saved', error: e, stackTrace: st);
+      return CommandRefused(Refusal(cause: _RepartitionNotBooked(e)));
+    }
+  }
 }
 
 /// A cost that reached the ledger, and whether it is waiting on a
@@ -140,33 +162,4 @@ class DistributedExpense {
   /// True when a validation policy holds the shares until somebody
   /// decides. The words a person reads depend on it.
   final bool pending;
-}
-
-@visibleForTesting
-Future<CommandOutcome<RepartitionBooked>> bookRepartition(
-  ExpenseRepository expenses, {
-  required BillingRulesRepository rules,
-  required String workspaceId,
-  required String title,
-  required int amountCents,
-  required String period,
-  required RepartitionRule rule,
-  required List<RepartitionShare> shares,
-  bool remember = true,
-}) async {
-  if (remember) {
-    try {
-      await rules.setRepartitionRule(workspaceId, rule);
-    } on Object catch (e, st) {
-      // The error is carried out in the outcome and the caller reports
-      // it; catching here is the point — nothing has been distributed,
-      // so nothing is half-done.
-      TraceLogger.instance.warn('money', 'rule not saved', error: e, stackTrace: st);
-      return CommandRefused(Refusal(cause: _RepartitionNotBooked(e)));
-    }
-  }
-  return runCommand(() async => RepartitionBooked(
-    id: await expenses.distributeExpense(workspaceId: workspaceId, title: title, amountCents: amountCents, method: rule.method, period: period, shares: shares),
-    ruleRemembered: remember,
-  ), what: 'repartition not distributed');
 }
