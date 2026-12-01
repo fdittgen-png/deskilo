@@ -1,0 +1,114 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.apply_workspace_template(p_workspace_id uuid, p_key text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_tpl public.workspace_templates;
+begin
+  if auth.uid() is null or not public.is_owner_of(p_workspace_id) then
+    raise exception 'only an owner configures a workspace from a template';
+  end if;
+  select * into v_tpl from public.workspace_templates
+   where key = p_key and owner_workspace_id is null;
+  if not found then raise exception 'unknown template %', p_key; end if;
+  return public.merge_floor_plan(p_workspace_id, v_tpl.floor_plan);
+end $function$
+
+CREATE OR REPLACE FUNCTION public.apply_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[] DEFAULT NULL::text[])
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_tpl public.workspace_templates;
+  v_compat jsonb;
+  v_selected text[];
+  v_table_entities text[];
+  v_snapshot jsonb;
+  v_before jsonb;
+  v_change_set jsonb;
+  v_plan_result jsonb := null;
+  v_tables jsonb := '{}'::jsonb;
+  v_ws jsonb := '{}'::jsonb;
+  v_entity jsonb;
+  v_key text;
+  v_imported jsonb;
+begin
+  if auth.uid() is null
+     or not public.has_permission(p_workspace_id, 'manageConfiguration') then
+    raise exception 'only someone who configures this workspace applies a template';
+  end if;
+  if not public.workspace_template_readable(p_template_id) then
+    raise exception 'unknown template';
+  end if;
+  select * into v_tpl from public.workspace_templates where id = p_template_id;
+
+  v_compat := public.template_compatibility(v_tpl, p_groups);
+  if v_compat->>'status' = 'not_supported' then
+    if v_compat->>'code' = 'empty' then
+      raise exception '%', v_compat->>'reason';
+    end if;
+    raise exception 'not supported: %', v_compat->>'reason';
+  end if;
+  v_selected := array(select jsonb_array_elements_text(v_compat->'selected'));
+  v_snapshot := public.template_snapshot(v_tpl, p_workspace_id);
+
+  -- What the target held, and what this application changes. Reading them
+  -- asks exportData; a delegate who may configure but not export still
+  -- applies, and the record says the snapshot was not theirs to take.
+  begin
+    v_before := public.export_entities(p_workspace_id, v_selected);
+    v_change_set := public.configuration_group_states(
+      public.configuration_change_set(p_workspace_id, v_snapshot, v_selected, 'merge'));
+  exception when others then
+    v_before := jsonb_build_object('unavailable', sqlerrm);
+    v_change_set := null;
+  end;
+
+  v_table_entities := array(select k from unnest(v_selected) k where k <> 'floor_plan');
+  if cardinality(v_table_entities) > 0 then
+    for v_entity in select value from jsonb_array_elements(public.deployable_entities()) loop
+      if not (v_entity->>'key') = any (v_table_entities) then continue; end if;
+      for v_key in select jsonb_array_elements_text(v_entity->'workspace_keys') loop
+        if (v_snapshot->'workspace') ? v_key then
+          v_ws := v_ws || jsonb_build_object(v_key, v_snapshot->'workspace'->v_key);
+        end if;
+      end loop;
+      for v_key in select jsonb_array_elements_text(v_entity->'tables') loop
+        if (v_snapshot->'tables') ? v_key then
+          v_tables := v_tables || jsonb_build_object(v_key, v_snapshot->'tables'->v_key);
+        end if;
+      end loop;
+    end loop;
+    -- #4028: the template's prices and rates are its owner business's
+    v_imported := public.import_workspace_configuration(p_workspace_id,
+      jsonb_build_object('workspace', v_ws || coalesce(
+        (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
+           from public.workspaces o where o.id = v_tpl.owner_workspace_id), '{}'::jsonb),
+        'tables', v_tables), 'merge');
+  end if;
+
+  if 'floor_plan' = any (v_selected) then
+    v_plan_result := public.merge_floor_plan(p_workspace_id,
+        public.template_priced_plan(v_tpl, p_workspace_id, v_snapshot->'tables'->'floor_plan'))
+      || public.template_price_outcome(v_tpl, p_workspace_id);
+  end if;
+
+  insert into public.workspace_template_applications
+    (workspace_id, template_id, template_key, template_version, schema_version,
+     groups, entities, change_set, before, applied_by)
+  values
+    (p_workspace_id, v_tpl.id, v_tpl.key, v_tpl.template_version, v_tpl.schema_version,
+     coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid());
+
+  return coalesce(v_plan_result, '{}'::jsonb)
+         || jsonb_build_object('applied_entities', to_jsonb(v_selected),
+                               'compatibility', v_compat->>'status',
+                               'validation_blocked', public.template_blocked_validations(v_snapshot->'tables', v_selected),
+                               'refused', coalesce(v_imported->'refused', '[]'::jsonb),
+                               'reason', v_compat->'reason');
+end $function$

@@ -8,7 +8,7 @@ import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_line_text.dart';
-import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/invoice_factur_x_xml.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -157,7 +157,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Consumer(builder: (context, ref, child) {
           ref.watch(currentWorkspaceProvider);
-          render = (invoice) => facturXmlOf(context, ref, invoice,
+          render = (invoice) => facturXmlOf(ref, invoice,
             seller: invoice.sellerParty!, buyer: invoice.buyerParty!, iban: '',
             reference: ActiveTaxReference.current);
           return const SizedBox.shrink();

@@ -3,7 +3,8 @@
 // #4165 (A2) -- the standalone invoice commands over the server's RPCs
 // (`save_standalone_invoice_draft_v1`, `preview_standalone_invoice_v1`,
 // `issue_standalone_invoice_v1`, 0820). A write is never retried here: a lost
-// answer is looked up by its request id.
+// answer is looked up by its request id. #4558 -- the credit note of an
+// issued invoice (`issue_invoice_credit_note_v1`, 1043), the same way.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/previewed_document.dart';
@@ -65,6 +66,26 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         'p_draft_id': draftId,
         'p_revision': revision,
         'p_request_id': requestId,
+      },
+    ),
+  );
+
+  @override
+  Future<StandaloneIssued> issueCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required String requestId,
+    required List<({String lineId, String quantity})> lines,
+  }) async => StandaloneIssued.fromJson(
+    await _client.rpc<Object?>(
+      'issue_invoice_credit_note_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_invoice_id': invoiceId,
+        'p_request_id': requestId,
+        'p_lines': [
+          for (final l in lines) {'line_id': l.lineId, 'quantity': l.quantity},
+        ],
       },
     ),
   );

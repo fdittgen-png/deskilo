@@ -6266,6 +6266,7 @@
   "editorToolSelect": "Seleziona",
   "editorWallSaved": "Parete disegnata",
   "editorWallUndo": "Annulli",
+  "einvoiceCommercialLinesNotYet": "Le righe di questo documento non possono ancora essere espresse in questo formato di fattura elettronica, quindi non è stata prodotta alcuna fattura elettronica. Il suo PDF resta disponibile.",
   "einvoiceConfigClear": "Rimuovi la piattaforma",
   "einvoiceConfigCleared": "Piattaforma rimossa.",
   "einvoiceConfigEndpoint": "URL di caricamento",
@@ -7847,6 +7848,14 @@
   "featureInvoiceAddressWindowDesc": "Collochi il destinatario dove lo mostra una busta a finestra, così una fattura stampata può essere piegata e spedita. Il lato segue il paese ed è modificabile.",
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
+  },
+  "featureInvoiceCreditNotesDesc": "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "featureInvoiceCreditNotesTitle": "Note di credito sulle fatture",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
   },
   "featureInvoiceEmailDesc": "Una fattura emessa può essere inviata via e-mail dal server, con il mittente dell'azienda, all'indirizzo di contatto del cliente, nella lingua dei suoi documenti. Ogni fattura viene inviata una volta; inviarla di nuovo è un atto deliberato, con una propria traccia. Disattivato: le fatture si condividono o si scaricano come prima.",
   "featureInvoiceEmailTitle": "Fatture via e-mail",
@@ -10116,6 +10125,97 @@
     }
   },
   "invoiceCreate": "Nuova fattura",
+  "invoiceCreditNoteAction": "Emetta una nota di credito",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAll": "Accrediti tutto il residuo",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "Si può ancora accreditare al massimo {left}.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteCitedUnknown": "Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteIssued": "Nota di credito {number} emessa.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note issued; number is its reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "La nota di credito è emessa.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line}: fino a {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteNothing": "Indichi una quantità su almeno una riga.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Indichi una quantità maggiore di zero, ad esempio 2 o 1,5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Le note di credito sono disattivate per questa attività.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "Questa fattura non si può più accreditare.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Parte di una riga è stata accreditata nel frattempo. Chiuda e riapra per vedere il residuo.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "Questa fattura è stata segnata come errata nel frattempo, quindi non si può più accreditare.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Emetta la nota di credito",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Nota di credito per {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteUnknown": "La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
   "invoiceDetailedToggle": "Includi l'allegato dettagliato (presenze, servizi, pagamenti)",
   "invoiceDownload": "Scarica PDF",
   "invoiceEInvoiceAction": "Fattura elettronica (XML)",
@@ -11331,6 +11431,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidCredited": "Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoided": "Fattura contrassegnata come errata.",
   "invoiceVoidedChip": "Errata",

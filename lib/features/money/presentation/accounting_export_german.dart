@@ -30,7 +30,7 @@ import 'datev_profile.dart';
 import 'e_invoice_identity.dart';
 import 'gobd_procedure_document.dart';
 import 'invoice_actions.dart';
-import 'invoice_documents.dart';
+import 'invoice_factur_x_xml.dart';
 import 'invoice_original_document.dart';
 import 'widgets/export_accounts_dialogs.dart';
 
@@ -186,7 +186,6 @@ extension GermanAccountingExports on AccountingExportRun {
               // #4120 — the CII stored with the original, where one is kept.
               'belege/${i.id}.xml': textBytes(
                 filed[i.id]!.xml ?? facturXmlOf(
-                  context,
                   ref,
                   i,
                   seller: sellerOf(i, workspace),

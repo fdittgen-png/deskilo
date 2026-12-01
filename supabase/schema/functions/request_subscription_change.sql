@@ -1,0 +1,30 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.request_subscription_change(p_member_id uuid, p_pct integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_m public.members; v_actor public.members; v_id uuid; v_payload jsonb; v_at jsonb;
+begin
+  select * into v_m from public.members where id = p_member_id;
+  if v_m.id is null then raise exception 'unknown member' using errcode = '22023'; end if;
+  if p_pct < 0 or p_pct > 100 then raise exception 'pct out of range' using errcode = '22023'; end if;
+  v_actor := public.my_active_member(v_m.workspace_id);
+  if not public.has_permission(v_m.workspace_id, 'manageMembers') then
+    raise exception 'not allowed to change subscriptions' using errcode = '42501';
+  end if;
+  v_payload := jsonb_build_object('member_id', p_member_id, 'before', v_m.subscription_pct, 'after', p_pct);
+  if public.validation_requires(v_m.workspace_id, 'subscription_change', 0) then
+    insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+    values (v_m.workspace_id, 'subscription_change', 'submitted', v_actor.id, p_member_id, v_payload, 'pending') returning id into v_id;
+    return jsonb_build_object('pending', true, 'event_id', v_id);
+  end if;
+  v_at := public.member_share_at_once(p_member_id, p_pct, v_actor.id);
+  if v_at ->> 'state' = 'applied' then
+    perform public.record_applied_event(v_m.workspace_id, 'subscription_change', v_actor.id, p_member_id,
+      v_payload || jsonb_build_object('effective_on', v_at -> 'effective_on'));
+  end if;
+  return jsonb_build_object('pending', false) || v_at;
+end $function$

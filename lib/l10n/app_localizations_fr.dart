@@ -10470,6 +10470,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editorWallUndo => 'Annuler';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'Les lignes de ce document ne peuvent pas encore être exprimées dans ce format de facture électronique : aucune facture électronique n\'a été produite. Son PDF reste disponible.';
+
+  @override
   String get einvoiceConfigClear => 'Supprimer la plateforme';
 
   @override
@@ -12994,6 +12998,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureInvoiceAddressWindowDesc =>
       'Place le destinataire à l\'endroit qu\'une enveloppe à fenêtre laisse voir, pour qu\'une facture imprimée puisse être pliée et postée. Le côté suit le pays et reste modifiable.';
+
+  @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Avoirs sur factures';
 
   @override
   String get featureInvoiceEmailDesc =>
@@ -17797,6 +17808,74 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoiceCreate => 'Nouvelle facture';
 
   @override
+  String get invoiceCreditNoteAction => 'Émettre un avoir';
+
+  @override
+  String get invoiceCreditNoteAll => 'Tout créditer';
+
+  @override
+  String invoiceCreditNoteAtMost(String left) {
+    return 'Au plus $left peut encore être crédité.';
+  }
+
+  @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'La facture que cet avoir crédite n\'a pas pu être lue : sa facture électronique n\'a pas été produite. Rouvrez les factures puis réessayez.';
+
+  @override
+  String get invoiceCreditNoteIntro =>
+      'Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.';
+
+  @override
+  String invoiceCreditNoteIssued(String number) {
+    return 'Avoir $number émis.';
+  }
+
+  @override
+  String get invoiceCreditNoteIssuedFound => 'L’avoir est émis.';
+
+  @override
+  String invoiceCreditNoteLineLabel(String line, String left) {
+    return '$line : jusqu’à $left';
+  }
+
+  @override
+  String get invoiceCreditNoteNothing =>
+      'Indiquez une quantité sur au moins une ligne.';
+
+  @override
+  String get invoiceCreditNoteQuantityInvalid =>
+      'Indiquez une quantité supérieure à zéro, par exemple 2 ou 1,5.';
+
+  @override
+  String get invoiceCreditNoteRefusedOff =>
+      'Les avoirs sont désactivés pour cette entreprise.';
+
+  @override
+  String get invoiceCreditNoteRefusedOther =>
+      'Cette facture ne peut plus être créditée.';
+
+  @override
+  String get invoiceCreditNoteRefusedOver =>
+      'Une partie d’une ligne a été créditée entre-temps. Fermez puis rouvrez pour voir ce qui reste.';
+
+  @override
+  String get invoiceCreditNoteRefusedVoided =>
+      'Cette facture a été marquée comme erronée entre-temps : elle ne peut plus être créditée.';
+
+  @override
+  String get invoiceCreditNoteSubmit => 'Émettre l’avoir';
+
+  @override
+  String invoiceCreditNoteTitle(String number) {
+    return 'Avoir sur $number';
+  }
+
+  @override
+  String get invoiceCreditNoteUnknown =>
+      'La réponse n’est pas arrivée : on ne sait pas si l’avoir a été émis. Cherchez-le d’abord. Renvoyer les mêmes lignes ne crédite jamais deux fois.';
+
+  @override
   String get invoiceDetailedToggle =>
       'Inclure l\'annexe détaillée (présences, services, paiements)';
 
@@ -19422,6 +19501,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String invoiceVoidConfirm(String number) {
     return 'Marquer la facture $number comme erronée ? Cette action est irréversible.';
   }
+
+  @override
+  String get invoiceVoidCredited =>
+      'Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.';
 
   @override
   String get invoiceVoided => 'Facture marquée comme erronée.';

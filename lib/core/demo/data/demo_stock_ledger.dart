@@ -213,6 +213,14 @@ class DemoStockLedger implements DemoInvoiceGoods {
     return took;
   }
 
+  /// #4558 -- what a credit note gives back comes from the customer into the main store, linked to the credit note.
+  @override
+  Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines) async {
+    for (final l in lines) {
+      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: _customer, to: _main, reason: 'return_in', causes: {'invoice': creditId}));
+    }
+  }
+
   /// The index of the first of [lines] the main store does not hold (an unknown item included), or null.
   @override
   int? shortLine(List<({String itemId, ExactQuantity quantity})> lines) {

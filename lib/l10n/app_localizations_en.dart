@@ -10356,6 +10356,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editorWallUndo => 'Undo';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'This document\'s lines cannot be stated in this e-invoice format yet, so no e-invoice was made. Its PDF is still available.';
+
+  @override
   String get einvoiceConfigClear => 'Remove the platform';
 
   @override
@@ -12848,6 +12852,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureInvoiceAddressWindowDesc =>
       'Place the recipient where a window envelope shows it, so a printed invoice can be folded and posted. The side follows the country and can be overridden.';
+
+  @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Credit notes for invoices';
 
   @override
   String get featureInvoiceEmailDesc =>
@@ -17594,6 +17605,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceCreate => 'New invoice';
 
   @override
+  String get invoiceCreditNoteAction => 'Issue a credit note';
+
+  @override
+  String get invoiceCreditNoteAll => 'Credit everything left';
+
+  @override
+  String invoiceCreditNoteAtMost(String left) {
+    return 'At most $left can still be credited.';
+  }
+
+  @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.';
+
+  @override
+  String get invoiceCreditNoteIntro =>
+      'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.';
+
+  @override
+  String invoiceCreditNoteIssued(String number) {
+    return 'Credit note $number issued.';
+  }
+
+  @override
+  String get invoiceCreditNoteIssuedFound => 'The credit note is issued.';
+
+  @override
+  String invoiceCreditNoteLineLabel(String line, String left) {
+    return '$line: up to $left';
+  }
+
+  @override
+  String get invoiceCreditNoteNothing =>
+      'Enter a quantity on at least one line.';
+
+  @override
+  String get invoiceCreditNoteQuantityInvalid =>
+      'Enter a quantity above zero, such as 2 or 1.5.';
+
+  @override
+  String get invoiceCreditNoteRefusedOff =>
+      'Credit notes are turned off for this business.';
+
+  @override
+  String get invoiceCreditNoteRefusedOther =>
+      'This invoice can no longer be credited.';
+
+  @override
+  String get invoiceCreditNoteRefusedOver =>
+      'Part of a line was credited meanwhile. Close this and open it again to see what is left.';
+
+  @override
+  String get invoiceCreditNoteRefusedVoided =>
+      'This invoice was marked erroneous meanwhile, so it can no longer be credited.';
+
+  @override
+  String get invoiceCreditNoteSubmit => 'Issue the credit note';
+
+  @override
+  String invoiceCreditNoteTitle(String number) {
+    return 'Credit note for $number';
+  }
+
+  @override
+  String get invoiceCreditNoteUnknown =>
+      'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.';
+
+  @override
   String get invoiceDetailedToggle =>
       'Include the detailed annex (check-ins, services, payments)';
 
@@ -19200,6 +19279,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceVoidConfirm(String number) {
     return 'Mark invoice $number as erroneous? This cannot be undone.';
   }
+
+  @override
+  String get invoiceVoidCredited =>
+      'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.';
 
   @override
   String get invoiceVoided => 'Invoice marked as erroneous.';

@@ -10452,6 +10452,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editorWallUndo => 'Rückgängig';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'Die Positionen dieses Dokuments lassen sich in diesem E-Rechnungsformat noch nicht angeben; es wurde keine E-Rechnung erstellt. Sein PDF bleibt verfügbar.';
+
+  @override
   String get einvoiceConfigClear => 'Plattform entfernen';
 
   @override
@@ -12966,6 +12970,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureInvoiceAddressWindowDesc =>
       'Platziert den Empfänger dort, wo ihn ein Fensterumschlag zeigt, damit eine gedruckte Rechnung gefaltet und versandt werden kann. Die Seite folgt dem Land und ist überschreibbar.';
+
+  @override
+  String get featureInvoiceCreditNotesDesc =>
+      'Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.';
+
+  @override
+  String get featureInvoiceCreditNotesTitle => 'Gutschriften zu Rechnungen';
 
   @override
   String get featureInvoiceEmailDesc =>
@@ -17768,6 +17779,74 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceCreate => 'Neue Rechnung';
 
   @override
+  String get invoiceCreditNoteAction => 'Gutschrift ausstellen';
+
+  @override
+  String get invoiceCreditNoteAll => 'Alles Verbleibende gutschreiben';
+
+  @override
+  String invoiceCreditNoteAtMost(String left) {
+    return 'Höchstens $left kann noch gutgeschrieben werden.';
+  }
+
+  @override
+  String get invoiceCreditNoteCitedUnknown =>
+      'Die Rechnung, die diese Gutschrift gutschreibt, konnte nicht gelesen werden; ihre E-Rechnung wurde nicht erstellt. Öffnen Sie die Rechnungen erneut und versuchen Sie es noch einmal.';
+
+  @override
+  String get invoiceCreditNoteIntro =>
+      'Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.';
+
+  @override
+  String invoiceCreditNoteIssued(String number) {
+    return 'Gutschrift $number ausgestellt.';
+  }
+
+  @override
+  String get invoiceCreditNoteIssuedFound => 'Die Gutschrift ist ausgestellt.';
+
+  @override
+  String invoiceCreditNoteLineLabel(String line, String left) {
+    return '$line: bis $left';
+  }
+
+  @override
+  String get invoiceCreditNoteNothing =>
+      'Geben Sie für mindestens eine Position eine Menge an.';
+
+  @override
+  String get invoiceCreditNoteQuantityInvalid =>
+      'Geben Sie eine Menge über null an, zum Beispiel 2 oder 1,5.';
+
+  @override
+  String get invoiceCreditNoteRefusedOff =>
+      'Gutschriften sind für dieses Unternehmen ausgeschaltet.';
+
+  @override
+  String get invoiceCreditNoteRefusedOther =>
+      'Diese Rechnung kann nicht mehr gutgeschrieben werden.';
+
+  @override
+  String get invoiceCreditNoteRefusedOver =>
+      'Ein Teil einer Position wurde inzwischen gutgeschrieben. Schließen und öffnen Sie dies erneut, um den Rest zu sehen.';
+
+  @override
+  String get invoiceCreditNoteRefusedVoided =>
+      'Diese Rechnung wurde inzwischen als fehlerhaft markiert und kann nicht mehr gutgeschrieben werden.';
+
+  @override
+  String get invoiceCreditNoteSubmit => 'Gutschrift ausstellen';
+
+  @override
+  String invoiceCreditNoteTitle(String number) {
+    return 'Gutschrift zu $number';
+  }
+
+  @override
+  String get invoiceCreditNoteUnknown =>
+      'Die Antwort ist nicht angekommen, daher ist unbekannt, ob die Gutschrift ausgestellt wurde. Suchen Sie sie zuerst. Dieselben Positionen erneut zu senden, schreibt nie doppelt gut.';
+
+  @override
   String get invoiceDetailedToggle =>
       'Detaillierten Anhang aufnehmen (Check-ins, Services, Zahlungen)';
 
@@ -19392,6 +19471,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String invoiceVoidConfirm(String number) {
     return 'Rechnung $number als fehlerhaft markieren? Das kann nicht rückgängig gemacht werden.';
   }
+
+  @override
+  String get invoiceVoidCredited =>
+      'Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.';
 
   @override
   String get invoiceVoided => 'Rechnung als fehlerhaft markiert.';

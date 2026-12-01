@@ -21,7 +21,7 @@
 --  * the business's own day decides, east and west of UTC.
 -- Rolled back.
 begin;
-select plan(110);
+select plan(111);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00003858' || lpad(n::text, 4, '0'))::uuid;
@@ -249,6 +249,9 @@ select is((select status from public.members where id = pg_temp.u(207)), 'active
   'a pause ending on a date resumes the member that day');
 
 -- ── a. paused at once after next month's advance invoice, resumed in it ──
+-- this month is invoiced first, as it is before the next one in practice: on the 1st an uninvoiced current month would be
+-- free (member_pause_money), and the answer would stop there whatever the day the file runs (red on every 1st, 1 Dec)
+select is(pg_temp.issue(210, 0), 'issued', 'this month is invoiced');
 select is(pg_temp.issue(210, 1), 'issued', 'next month is invoiced in advance');
 set local role authenticated;
 select set_config('t.a', public.request_member_status_change(pg_temp.u(210), 'paused')::text, true);

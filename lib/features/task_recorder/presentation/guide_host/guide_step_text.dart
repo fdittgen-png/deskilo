@@ -14,7 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/recording_reference.dart';
 import '../recorder_labels.dart';
-import '../ui_labels.g.dart';
+import '../ui_label_words.dart';
 
 export '../../guide/guide_destination.dart' show guideStepRoute;
 

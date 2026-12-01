@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
+    show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
 import '../l10n/context_l10n.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
+import 'referenced_invoice_unknown.dart';
 import 'refusal_text.dart';
 import 'trace_logger.dart';
 import 'workspace_context_not_ready.dart';
@@ -75,10 +79,12 @@ Future<bool> runGuarded(
   } on Object catch (e, st) {
     if (watched != null) watcher?.ended(watched, error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.error);
-    if (e is WorkspaceContextNotReady && context.mounted) {
+    final unready = _notReadyText(e);
+    if (unready != null && context.mounted) {
       // #3403 -- the reference an action needs is not ready: say so, with or
-      // without a caller-supplied text.
-      AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
+      // without a caller-supplied text; #4558 -- nor the invoice a credit
+      // note must cite.
+      AppSnack.error(context, unready(context.l10n));
       return false;
     }
     if (errorText != null && context.mounted) {
@@ -191,3 +197,14 @@ void _traceCaught(
     TraceLogger.instance.warn(domain, message, error: error, stackTrace: stack);
   }
 }
+
+/// What an action that could not start because something it reads was not
+/// there says, or null for any other failure.
+String Function(AppLocalizations l10n)? _notReadyText(Object error) =>
+    switch (error) {
+      WorkspaceContextNotReady() => (l10n) => l10n.workspaceTaxContextNotReady,
+      ReferencedInvoiceUnknown() => (l10n) => l10n.invoiceCreditNoteCitedUnknown,
+      // #4162 -- a line an e-invoice format cannot state yet: said, never generic
+      CommercialOutputBlocked() => (l10n) => l10n.einvoiceCommercialLinesNotYet,
+      _ => null,
+    };

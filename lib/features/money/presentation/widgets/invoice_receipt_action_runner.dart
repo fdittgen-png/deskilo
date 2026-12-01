@@ -12,12 +12,14 @@ import 'command_unknown_dialog.dart';
 /// held for validation, refused (or declined), or UNKNOWN — in which case the
 /// dialog offers only to look for the receipt of THIS request, never to send
 /// the act again. Returns whether the act is known to have been applied.
+/// [refusalText] words a refusal the act knows (null: [failureText]).
 Future<bool> runInvoiceReceiptAction(
   BuildContext context,
   InvoiceReceiptActions actions,
   InvoiceActionAttempt attempt, {
   required String successText,
   required String failureText,
+  String? Function(Refusal refusal)? refusalText,
 }) async {
   final l10n = context.l10n;
   var outcome = await actions.run(attempt);
@@ -56,7 +58,7 @@ Future<bool> runInvoiceReceiptAction(
         context,
         refusal.cause is InvoiceActionDeclined
             ? l10n.invoiceActionDeclined
-            : failureText,
+            : refusalText?.call(refusal) ?? failureText,
       );
     case CommandUnreached():
       break;

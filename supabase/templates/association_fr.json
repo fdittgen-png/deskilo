@@ -132,6 +132,7 @@
         "inputVat": false,
         "instanceWizard": false,
         "invoiceAddressWindow": false,
+        "invoiceCreditNotes": false,
         "invoiceEmail": false,
         "invoiceJourney": false,
         "invoicePdfTemplate": false,

@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/outcome_or_throw.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -155,6 +156,8 @@ Future<void> voidInvoiceWithConfirm(
     ),
     successText: l10n.invoiceVoided,
     failureText: l10n.workspaceGenericError,
+    // #4558 -- an invoice its credit notes correct is never also marked erroneous (1043, DKI04 credited).
+    refusalText: (r) => r.code == DkCode.dki04 && (r.details ?? '').contains('credited') ? l10n.invoiceVoidCredited : null,
   )) {
     return;
   }

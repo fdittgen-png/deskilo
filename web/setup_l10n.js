@@ -1723,6 +1723,10 @@ window.SETUP_L10N={
    "vatFilingProfiles": [
     "VAT filing profiles",
     "The business keeps, per country, who files its VAT returns, with the date each fact applies from: the tax office, the country's tax number, the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with; a later change never moves a filed return."
+   ],
+   "invoiceCreditNotes": [
+    "Credit notes for invoices",
+    "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous."
    ]
   },
   "process": {
@@ -3865,6 +3869,10 @@ window.SETUP_L10N={
    "vatFilingProfiles": [
     "Profils de déclaration de TVA",
     "L’entreprise conserve, par pays, qui dépose ses déclarations de TVA, avec la date à partir de laquelle chaque information s’applique : le service des impôts, le numéro fiscal du pays, la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée ; un changement ultérieur ne modifie jamais une déclaration déposée."
+   ],
+   "invoiceCreditNotes": [
+    "Avoirs sur factures",
+    "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée."
    ]
   },
   "process": {
@@ -6007,6 +6015,10 @@ window.SETUP_L10N={
    "vatFilingProfiles": [
     "Profile für die Umsatzsteuer-Voranmeldung",
     "Das Unternehmen hält je Land fest, wer seine Umsatzsteuererklärungen abgibt, mit dem Datum, ab dem jede Angabe gilt: Finanzamt, Steuernummer des Landes, Anmeldezeitraum, die italienische erklärende Person und die spanischen Kennzeichen. Jede Erklärung behält die Angaben, mit denen sie erstellt wurde; eine spätere Änderung verändert keine abgegebene Erklärung."
+   ],
+   "invoiceCreditNotes": [
+    "Gutschriften zu Rechnungen",
+    "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden."
    ]
   },
   "process": {
@@ -8149,6 +8161,10 @@ window.SETUP_L10N={
    "vatFilingProfiles": [
     "Perfiles de declaración del IVA",
     "La empresa guarda, por país, quién presenta sus declaraciones del IVA, con la fecha desde la que se aplica cada dato: la oficina tributaria, el número fiscal del país, el periodo de declaración, el declarante italiano y los indicadores españoles. Cada declaración conserva los datos con los que se preparó; un cambio posterior nunca modifica una declaración presentada."
+   ],
+   "invoiceCreditNotes": [
+    "Facturas rectificativas",
+    "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea."
    ]
   },
   "process": {
@@ -10291,6 +10307,10 @@ window.SETUP_L10N={
    "vatFilingProfiles": [
     "Profili di dichiarazione IVA",
     "L’impresa conserva, per Paese, chi presenta le sue dichiarazioni IVA, con la data da cui si applica ogni dato: l’ufficio delle entrate, il numero fiscale del Paese, la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata; una modifica successiva non cambia mai una dichiarazione presentata."
+   ],
+   "invoiceCreditNotes": [
+    "Note di credito sulle fatture",
+    "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata."
    ]
   },
   "process": {

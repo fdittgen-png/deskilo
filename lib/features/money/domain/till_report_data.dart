@@ -6,6 +6,8 @@
 // printed roll says.
 library;
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show lineTrackFields;
+
 import 'escpos_receipt.dart';
 
 /// The two kinds the till prints: a sale's receipt and the day report.
@@ -26,7 +28,7 @@ const tillReportPlaceholders = [
 ];
 
 /// The data of a `till_receipt` or `till_day_report` from [receipt]: each line keeps its words, its amount (empty for
-/// a line that says something without one, as a day report's do) and its detail.
+/// a line that says something without one, as a day report's do), its detail and (#4436) the track IDs it took.
 Map<String, Object?> tillReportData(ReceiptPrint receipt) => {
   'workspace': receipt.business,
   'receipt_title': receipt.title,
@@ -38,6 +40,8 @@ Map<String, Object?> tillReportData(ReceiptPrint receipt) => {
         'amount': l.amount,
         'detail': l.detail,
         'negative': false,
+        // #4436 -- `track_ids` and `tracks`, only on a line that took something traced
+        ...lineTrackFields(l.tracks),
       },
   ],
   'receipt_tax_label': receipt.taxLabel,

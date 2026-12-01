@@ -46,7 +46,7 @@ class AvailabilityPolicies extends StatelessWidget {
         Flexible(child: SectionHeader(l10n.featureBookingPoliciesTitle)),
         HelpDot(
           l10n.featureBookingPoliciesTitle,
-          anchor: HelpAnchor.availabilityPolicies,
+          anchor: AvailabilityHelpAnchor.availabilityPolicies,
         ),
       ],
     ),
@@ -55,7 +55,7 @@ class AvailabilityPolicies extends StatelessWidget {
       title: HelpDotTitle(
         l10n.policyAllowPastTitle,
         l10n.featureBookingPoliciesTitle,
-        anchor: HelpAnchor.availabilityAllowPast,
+        anchor: AvailabilityHelpAnchor.availabilityAllowPast,
       ),
       subtitle: Text(l10n.policyAllowPastDesc),
       value: policies.allowPastBookings,
@@ -67,7 +67,7 @@ class AvailabilityPolicies extends StatelessWidget {
       title: HelpDotTitle(
         l10n.policyAdminCheckoutTitle,
         l10n.featureBookingPoliciesTitle,
-        anchor: HelpAnchor.availabilityAdminCheckout,
+        anchor: AvailabilityHelpAnchor.availabilityAdminCheckout,
       ),
       subtitle: Text(l10n.policyAdminCheckoutDesc),
       value: policies.adminCheckOut,
@@ -87,7 +87,7 @@ class AvailabilityPolicies extends StatelessWidget {
       title: HelpDotTitle(
         l10n.policyOutsideHoursTitle,
         l10n.featureBookingPoliciesTitle,
-        anchor: HelpAnchor.availabilityOutsideHours,
+        anchor: AvailabilityHelpAnchor.availabilityOutsideHours,
       ),
       subtitle: Text(l10n.policyOutsideHoursDesc),
     ),
@@ -144,7 +144,7 @@ class AvailabilityPolicies extends StatelessWidget {
         Flexible(child: SectionHeader(l10n.helpTopicBookingLimits)),
         HelpDot(
           l10n.helpTopicBookingLimits,
-          anchor: HelpAnchor.availabilityLimits,
+          anchor: AvailabilityHelpAnchor.availabilityLimits,
         ),
       ],
     ),

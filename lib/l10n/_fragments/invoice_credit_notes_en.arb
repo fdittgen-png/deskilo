@@ -1,0 +1,105 @@
+{
+  "featureInvoiceCreditNotesTitle": "Credit notes for invoices",
+  "@featureInvoiceCreditNotesTitle": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesTitle"
+  },
+  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
+  "@featureInvoiceCreditNotesDesc": {
+    "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
+  },
+  "invoiceCreditNoteAction": "Issue a credit note",
+  "@invoiceCreditNoteAction": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteTitle": "Credit note for {number}",
+  "@invoiceCreditNoteTitle": {
+    "description": "#4558 the credit note of an issued invoice; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
+  "@invoiceCreditNoteIntro": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteLineLabel": "{line}: up to {left}",
+  "@invoiceCreditNoteLineLabel": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteAll": "Credit everything left",
+  "@invoiceCreditNoteAll": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteSubmit": "Issue the credit note",
+  "@invoiceCreditNoteSubmit": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteNothing": "Enter a quantity on at least one line.",
+  "@invoiceCreditNoteNothing": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteQuantityInvalid": "Enter a quantity above zero, such as 2 or 1.5.",
+  "@invoiceCreditNoteQuantityInvalid": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteAtMost": "At most {left} can still be credited.",
+  "@invoiceCreditNoteAtMost": {
+    "description": "#4558 the credit note of an issued invoice",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssued": "Credit note {number} issued.",
+  "@invoiceCreditNoteIssued": {
+    "description": "#4558 the credit note issued; number is its reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCreditNoteIssuedFound": "The credit note is issued.",
+  "@invoiceCreditNoteIssuedFound": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteUnknown": "The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.",
+  "@invoiceCreditNoteUnknown": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOver": "Part of a line was credited meanwhile. Close this and open it again to see what is left.",
+  "@invoiceCreditNoteRefusedOver": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedVoided": "This invoice was marked erroneous meanwhile, so it can no longer be credited.",
+  "@invoiceCreditNoteRefusedVoided": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOff": "Credit notes are turned off for this business.",
+  "@invoiceCreditNoteRefusedOff": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "@invoiceCreditNoteRefusedOther": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceVoidCredited": "This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.",
+  "@invoiceVoidCredited": {
+    "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceCreditNoteCitedUnknown": "The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.",
+  "@invoiceCreditNoteCitedUnknown": {
+    "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  }
+}

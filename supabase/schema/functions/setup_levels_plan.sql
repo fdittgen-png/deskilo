@@ -1,0 +1,102 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.setup_levels_plan(p_workspace_id uuid, p_args jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_cat jsonb := public.setup_level_catalogue();
+  v_flags jsonb;
+  v_country text;
+  v_current jsonb;
+  v_chosen jsonb;
+  v_preset jsonb;
+  v_changes jsonb := '[]'::jsonb;
+  v_gaps jsonb := '[]'::jsonb;
+  v_on text[] := '{}';
+  v_off text[] := '{}';
+  v_switch_on text[];
+  v_switch_off text[];
+  v_process text;
+  v_changed boolean;
+  v_rank int;
+  p jsonb;
+  l jsonb;
+  i int;
+begin
+  perform public.mcp_setup_arguments(p_args, public.setup_level_arguments());
+  select coalesce(feature_flags, '{}'::jsonb), country_code into v_flags, v_country
+    from public.workspaces where id = p_workspace_id;
+  if not found then
+    raise exception 'unknown workspace' using errcode = '22023';
+  end if;
+  select coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_current
+    from jsonb_array_elements(public.setup_current_levels(v_flags, v_country)) e;
+  v_chosen := v_current;
+  if p_args ? 'preset' then
+    select pr->'levels' into v_preset from jsonb_array_elements(v_cat->'presets') pr
+     where pr->>'preset' = p_args->>'preset';
+    if v_preset is null then
+      raise exception 'unknown preset %', p_args->>'preset' using errcode = '22023';
+    end if;
+    select v_chosen || coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_chosen
+      from jsonb_array_elements(v_preset) e;
+  end if;
+  for p in select x from jsonb_array_elements(v_cat->'processes') x loop
+    v_process := p->>'process';
+    if p_args ? v_process then
+      if public.setup_level_rank(v_process, p_args->>v_process) < 0 then
+        raise exception 'unknown level % of %', p_args->>v_process, v_process using errcode = '22023';
+      end if;
+      v_chosen := v_chosen || jsonb_build_object(v_process, p_args->>v_process);
+    end if;
+  end loop;
+  for p in select x from jsonb_array_elements(v_cat->'processes') x loop
+    v_process := p->>'process';
+    v_rank := public.setup_level_rank(v_process, v_chosen->>v_process);
+    v_changed := v_chosen->>v_process is distinct from v_current->>v_process;
+    if v_changed then
+      v_changes := v_changes || jsonb_build_array(jsonb_build_object(
+        'process', v_process, 'from', v_current->>v_process, 'to', v_chosen->>v_process));
+    end if;
+    for l, i in select y.l, (y.o - 1)::int from jsonb_array_elements(p->'levels') with ordinality y(l, o) loop
+      -- a level carries the needs of the levels below it: their features are on too
+      if i <= v_rank then
+        v_gaps := v_gaps || coalesce((
+          select jsonb_agg(jsonb_build_object('process', v_process, 'level', l->>'level', 'needs', n))
+            from jsonb_array_elements(l->'needs') n
+           where public.setup_level_rank(n->>'process', v_chosen->>(n->>'process'))
+                 < public.setup_level_rank(n->>'process', n->>'level')), '[]'::jsonb);
+      end if;
+      if v_changed then
+        if i <= v_rank then
+          v_on := v_on || array(select jsonb_array_elements_text(l->'features'));
+        else
+          v_off := v_off || array(select jsonb_array_elements_text(l->'features'));
+        end if;
+      end if;
+    end loop;
+  end loop;
+  v_switch_on := array(select f from unnest(v_on) with ordinality u(f, o)
+                        where not public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
+                        group by f order by min(o));
+  v_switch_off := array(select f from unnest(v_off) with ordinality u(f, o)
+                         where public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
+                         group by f order by min(o));
+  return jsonb_build_object(
+    'current', public.setup_current_levels(v_flags, v_country),
+    'changes', v_changes,
+    'switch_on', to_jsonb(v_switch_on),
+    'switch_off', to_jsonb(v_switch_off),
+    'gaps', v_gaps,
+    'ready_to_apply', jsonb_array_length(v_gaps) = 0 and cardinality(v_switch_on) + cardinality(v_switch_off) > 0,
+    -- off wins over on, as in the app's delta
+    'flags', coalesce((select jsonb_object_agg(f, true) from unnest(v_switch_on) f), '{}'::jsonb)
+             || coalesce((select jsonb_object_agg(f, false) from unnest(v_switch_off) f), '{}'::jsonb),
+    'expected', coalesce((select jsonb_object_agg(f, public.feature_raw(v_flags, f))
+                            from unnest(v_switch_on || v_switch_off) f), '{}'::jsonb),
+    'revision', md5(v_flags::text));
+end;
+$function$

@@ -1810,6 +1810,12 @@
       "capabilities": []
     },
     {
+      "key": "invoiceCreditNotes",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "invoiceEmail",
       "maturity": "beta",
       "lifecycle": "active",

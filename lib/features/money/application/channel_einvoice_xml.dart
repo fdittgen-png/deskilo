@@ -6,6 +6,7 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/jurisdiction/jurisdiction_resolver.dart';
+import '../../../core/trace/referenced_invoice_unknown.dart';
 import 'jurisdiction/installed_invoice_profiles.dart';
 import 'jurisdiction/invoice_document_context_builder.dart';
 
@@ -117,3 +118,31 @@ Future<DateTime?> correctedIssuedAtForSend(
   }
   return correctedIssuedAtOf(invoice, await archive());
 }
+
+/// #4558 -- BG-3 of [invoice]: the invoice a credit note credits, found among
+/// [all] (every invoice of the workspace, read whole); null for any other
+/// document, which never needs [all]. A credit note whose credited invoice is
+/// not there, or whose invoices were not read ([all] null), is refused with
+/// [ReferencedInvoiceUnknown]: its XML is never made without the reference.
+PrecedingInvoice? precedingInvoiceOf(Invoice invoice, Iterable<Invoice>? all) {
+  final credited = invoice.creditOfInvoiceId;
+  if (credited == null) return null;
+  for (final candidate in all ?? const <Invoice>[]) {
+    if (candidate.id == credited) {
+      return PrecedingInvoice(
+        number: candidate.number,
+        issuedAt: candidate.issuedAt,
+      );
+    }
+  }
+  throw ReferencedInvoiceUnknown(credited);
+}
+
+/// [precedingInvoiceOf] for an action that may wait: only a credit note asks
+/// the [archive], so an ordinary invoice never waits for it.
+Future<PrecedingInvoice?> precedingInvoiceForSend(
+  Invoice invoice,
+  Future<List<Invoice>> Function() archive,
+) async => invoice.creditOfInvoiceId == null
+    ? null
+    : precedingInvoiceOf(invoice, await archive());
