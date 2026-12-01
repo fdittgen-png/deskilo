@@ -29,7 +29,7 @@ List<OpenInvoice> openInvoicesOf(
     if (i.memberId != memberId || i.isVoided || i.totalCents <= 0) continue;
     final m = matches[i.id];
     if (m != null &&
-        (m.status != 'confirmed' ||
+        (m.standing != MatchStatus.confirmed ||
             m.settles != MatchResolution.underAccepted ||
             m.writeoffAt != null)) {
       continue;

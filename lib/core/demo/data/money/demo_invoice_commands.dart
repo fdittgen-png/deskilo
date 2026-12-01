@@ -232,7 +232,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       paidCents: -invoice.totalCents,
       resolution: MatchResolution.refunded.wire,
       note: trimmed,
-      status: _m.matchPolicyConfigured ? 'pending' : 'confirmed',
+      status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
       matchedAt: _m.clock(),
       byName: 'Flo',
     );
@@ -429,7 +429,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       paidCents: paidCents,
       resolution: resolution.wire,
       note: trimmed,
-      status: _m.matchPolicyConfigured ? 'pending' : 'confirmed',
+      status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
       paymentLedgerId: paymentLedgerId,
       matchedAt: _m.clock(),
       byName: 'Flo',
