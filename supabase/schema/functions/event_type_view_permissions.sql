@@ -42,6 +42,6 @@ AS $function$
       then array['viewFinances']
     when p_type = 'kiosk_device'
       then array['workspaceSettings']
-    when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] else array['manageConfiguration']
+    when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] when p_type = 'billing_party_link_requested' then array['manageMembers'] else array['manageConfiguration']
   end;
 $function$

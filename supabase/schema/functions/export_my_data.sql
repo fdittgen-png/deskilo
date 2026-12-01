@@ -107,12 +107,11 @@ begin
                        where n.from_member_id = v_me.id),
     'events', (select coalesce(jsonb_agg(to_jsonb(e)), '[]') from public.events e
                 where (e.actor_member_id = v_me.id or e.subject_member_id = v_me.id)
-                  and e.type not in ('payment_attempt_unreadable', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown')
+                  and e.type not in ('payment_attempt_unreadable', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown', 'billing_party_link_requested')
                   and public.event_type_restriction_holds(e.workspace_id, e.type)
                   and public.booking_event_visible(e.workspace_id, e.reservation_id)),
     'access_log', (select coalesce(jsonb_agg(to_jsonb(a)), '[]') from public.data_access_log a
                     where a.subject_member_id = v_me.id),
-    -- #1238 — the six added.
     'price_negotiations', (select coalesce(jsonb_agg(to_jsonb(n)), '[]')
                             from public.price_negotiations n
                             where n.member_id = v_me.id),
@@ -128,8 +127,6 @@ begin
     'decisions_i_made', (select coalesce(jsonb_agg(to_jsonb(d)), '[]')
                           from public.event_decisions d
                           where d.member_id = v_me.id),
-    -- The FACT of a credential, never the credential. A hash in an
-    -- export is a hash on somebody's laptop.
     'badges', (select coalesce(jsonb_agg(jsonb_build_object(
                         'id', b.id,
                         'kind', b.kind,
@@ -138,7 +135,6 @@ begin
                         'revoked_at', b.revoked_at)), '[]')
                 from public.member_badges b
                 where b.member_id = v_me.id),
-    -- #1279 — the carnets bought or given to them, and what they spent.
     'member_credits', (select coalesce(jsonb_agg(to_jsonb(c)), '[]')
                         from public.member_credits c
                         where c.member_id = v_me.id),
