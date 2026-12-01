@@ -12,6 +12,7 @@ import '../../../core/cache/cache_store.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/instance/schema_compatibility.dart';
 import '../../../core/roles/audience_roles.dart';
+import '../../../core/settings/booking_windows.dart';
 import '../../../core/storage/booking_intent_store.dart';
 import '../../../core/time/clock.dart';
 import '../../plan/providers/floor_plan_providers.dart';
@@ -104,23 +105,25 @@ Future<List<Reservation>> reservationsForDay(Ref ref, String dayKey) async {
       .fetchWindow(workspace.id, from: from, to: to);
 }
 
-/// My reserved (not yet checked-in) bookings starting within 7 days —
-/// feeds the local check-in reminders (spec §4.3).
+/// My reserved (not yet checked-in) bookings starting within the reminder
+/// lookahead (`booking.check_in_reminder_lookahead_days`; its default while the
+/// settings cannot be read) — feeds the local check-in reminders (spec §4.3).
 @riverpod
 Future<List<Reservation>> myUpcomingReservations(Ref ref) async {
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   final member = await ref.watch(myMemberProvider.future);
   if (workspace == null || member == null) return const [];
+  final lookahead = ref.watch(bookingWindowsProvider).reminderLookahead;
   final now = ref.read(clockProvider).now();
-  final horizon = now.add(const Duration(days: 7));
+  final horizon = now.add(lookahead);
   // #3102 — whole days, so every read of one day asks for the same window
-  // (and the same cache entry); `now` and the 7-day horizon are applied
-  // to the rows instead.
+  // (and the same cache entry); `now` and the horizon are applied to the
+  // rows instead. The window ends one day past the horizon's day.
   final day = DateTime.utc(now.toUtc().year, now.toUtc().month, now.toUtc().day);
   final window = await ref.watch(reservationRepositoryProvider).fetchWindow(
         workspace.id,
         from: day,
-        to: day.add(const Duration(days: 8)),
+        to: day.add(lookahead + const Duration(days: 1)),
       );
   return window
       .where((r) =>

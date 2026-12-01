@@ -313,14 +313,16 @@ final class ReservationsForDayFamily extends $Family
   String toString() => r'reservationsForDayProvider';
 }
 
-/// My reserved (not yet checked-in) bookings starting within 7 days —
-/// feeds the local check-in reminders (spec §4.3).
+/// My reserved (not yet checked-in) bookings starting within the reminder
+/// lookahead (`booking.check_in_reminder_lookahead_days`; its default while the
+/// settings cannot be read) — feeds the local check-in reminders (spec §4.3).
 
 @ProviderFor(myUpcomingReservations)
 final myUpcomingReservationsProvider = MyUpcomingReservationsProvider._();
 
-/// My reserved (not yet checked-in) bookings starting within 7 days —
-/// feeds the local check-in reminders (spec §4.3).
+/// My reserved (not yet checked-in) bookings starting within the reminder
+/// lookahead (`booking.check_in_reminder_lookahead_days`; its default while the
+/// settings cannot be read) — feeds the local check-in reminders (spec §4.3).
 
 final class MyUpcomingReservationsProvider
     extends
@@ -332,8 +334,9 @@ final class MyUpcomingReservationsProvider
     with
         $FutureModifier<List<Reservation>>,
         $FutureProvider<List<Reservation>> {
-  /// My reserved (not yet checked-in) bookings starting within 7 days —
-  /// feeds the local check-in reminders (spec §4.3).
+  /// My reserved (not yet checked-in) bookings starting within the reminder
+  /// lookahead (`booking.check_in_reminder_lookahead_days`; its default while the
+  /// settings cannot be read) — feeds the local check-in reminders (spec §4.3).
   MyUpcomingReservationsProvider._()
     : super(
         from: null,
@@ -361,7 +364,7 @@ final class MyUpcomingReservationsProvider
 }
 
 String _$myUpcomingReservationsHash() =>
-    r'64b37704ef8270f915e712b95c91bbf1358802f7';
+    r'9b43e4572ec79244725a3c86d00084852fec281e';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):
