@@ -3780,6 +3780,7 @@ Map<String, _Getter> _part8() => {
   'eInvoiceFieldNip': (l) => l.eInvoiceFieldNip,
   'eInvoiceInboxAdd': (l) => l.eInvoiceInboxAdd,
   'eInvoiceProviderRoEfactura': (l) => l.eInvoiceProviderRoEfactura,
+  'eInvoiceProviderUnknown': (l) => l.eInvoiceProviderUnknown,
   'eInvoiceReceiptNothingYet': (l) => l.eInvoiceReceiptNothingYet,
   'eInvoiceTestFieldsTitle': (l) => l.eInvoiceTestFieldsTitle,
   'editorDeleteLevelConfirmAudit': (l) => l.editorDeleteLevelConfirmAudit,
