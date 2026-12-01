@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 
@@ -158,12 +159,12 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   Future<BankLineStatus?> matchLine(
     String lineId, {
     required String invoiceId,
-    required String resolution,
+    required MatchResolution resolution,
     required String note,
   }) => _status('match_bank_line_v1', {
     'p_line_id': lineId,
     'p_invoice_id': invoiceId,
-    'p_resolution': resolution,
+    'p_resolution': resolution.wire,
     'p_note': note,
   });
 

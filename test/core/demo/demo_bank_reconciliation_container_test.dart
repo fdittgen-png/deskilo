@@ -89,7 +89,7 @@ void main() {
     await bank.matchLine(
       receipt.id,
       invoiceId: 'demo-report-invoice',
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
       note: '',
     );
     final baseline = await reader.read(

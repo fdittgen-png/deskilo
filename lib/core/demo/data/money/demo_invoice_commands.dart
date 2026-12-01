@@ -230,7 +230,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
       invoiceId: invoiceId,
       paidCents: -invoice.totalCents,
-      resolution: 'refunded',
+      resolution: MatchResolution.refunded.wire,
       note: trimmed,
       status: _m.matchPolicyConfigured ? 'pending' : 'confirmed',
       matchedAt: _m.clock(),
@@ -330,7 +330,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
-    required String resolution,
+    required MatchResolution resolution,
     String note = '',
     int? amountCents,
   }) async {
@@ -343,7 +343,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     final additional =
         existing != null &&
         !existing.pending &&
-        existing.resolution == 'under_accepted' &&
+        existing.settles == MatchResolution.underAccepted &&
         existing.writeoffAt == null;
     if (existing != null && !additional) {
       throw const PostgrestException(message: 'invoice already matched', code: DkCode.dki06);
@@ -380,21 +380,20 @@ class DemoInvoiceCommands implements InvoiceCommands {
     // #506 — every amount rule compares against what is STILL DUE.
     final dueCents = invoice.totalCents - (additional ? existing.paidCents : 0);
     final trimmed = note.trim();
-    if (resolution == 'exact' && paidCents != dueCents) {
+    if (resolution == MatchResolution.exact && paidCents != dueCents) {
       throw StateError('amount does not match the invoice');
     }
-    if ((resolution == 'over_forced' || resolution == 'over_credit_note') &&
-        paidCents <= dueCents) {
+    if (resolution.isOverpaid && paidCents <= dueCents) {
       throw StateError('amount does not exceed the invoice');
     }
-    if (resolution == 'under_accepted' && paidCents >= dueCents) {
+    if (resolution == MatchResolution.underAccepted && paidCents >= dueCents) {
       throw StateError('amount is not below the invoice');
     }
-    if ((resolution == 'over_forced' || resolution == 'under_accepted') &&
+    if ((resolution == MatchResolution.overForced || resolution == MatchResolution.underAccepted) &&
         trimmed.isEmpty) {
       throw StateError('a note is required');
     }
-    if (resolution == 'over_credit_note') {
+    if (resolution == MatchResolution.overCreditNote) {
       _m.ledger.add(
         LedgerEntry(
           id: 'ledger-credit-${_m.ledger.length + 1}',
@@ -416,7 +415,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
         invoiceId: invoiceId,
         paidCents: existing.paidCents + paidCents,
-        resolution: resolution,
+        resolution: resolution.wire,
         note: trimmed.isEmpty ? existing.note : trimmed,
         paymentLedgerId: paymentLedgerId,
         matchedAt: _m.clock(),
@@ -428,7 +427,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     _m.invoiceMatchesStore[invoiceId] = InvoiceMatch(
       invoiceId: invoiceId,
       paidCents: paidCents,
-      resolution: resolution,
+      resolution: resolution.wire,
       note: trimmed,
       status: _m.matchPolicyConfigured ? 'pending' : 'confirmed',
       paymentLedgerId: paymentLedgerId,
@@ -441,7 +440,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   /// #841 — a governed match carries the event that has to be validated,
   /// exactly as invoice_matches.event_id does on the server, so the document
   /// can show who released it. Null when no policy governs matches.
-  String? _governedEvent(Invoice invoice, int paidCents, String resolution) {
+  String? _governedEvent(Invoice invoice, int paidCents, MatchResolution resolution) {
     final eventRepository = _m.eventRepository;
     if (!_m.matchPolicyConfigured || eventRepository == null) return null;
     final eventId = 'invpay-${eventRepository.events.length + 1}';
@@ -457,7 +456,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         payload: {
           'invoice_id': invoice.id,
           'paid_cents': paidCents,
-          'resolution': resolution,
+          'resolution': resolution.wire,
         },
         status: EventStatus.pending,
         createdAt: _m.clock(),

@@ -169,7 +169,7 @@ void main() {
     await money.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: money.seedPayment('member-1', 5000),
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'paid what they could',
     );
     // The quorum confirmed the partial instalment.
@@ -222,7 +222,7 @@ void main() {
     await money.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: money.seedPayment('member-1', 5000),
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'paid what they could',
     );
     money.invoices.add(_invoice('cn', totalCents: -800));
@@ -254,7 +254,7 @@ void main() {
       await money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: avoir,
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       );
       expect(money.invoiceMatchesStore[invoice.id]!.resolution, 'exact');
 
@@ -278,7 +278,7 @@ void main() {
         money2.matchInvoice(
           invoiceId: second,
           paymentLedgerId: baked,
-          resolution: 'under_accepted',
+          resolution: MatchResolution.underAccepted,
           note: 'trying to spend it twice',
         ),
         throwsA(isA<StateError>()),
@@ -288,7 +288,7 @@ void main() {
       await money2.matchInvoice(
         invoiceId: second,
         paymentLedgerId: fresh,
-        resolution: 'under_accepted',
+        resolution: MatchResolution.underAccepted,
         note: 'partial imputation',
       );
       expect(money2.invoiceMatchesStore[second]!.paidCents, 500);
@@ -302,7 +302,7 @@ void main() {
       await money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: money.seedPayment('member-1', 5000),
-        resolution: 'under_accepted',
+        resolution: MatchResolution.underAccepted,
         note: 'partial',
       );
       money.seedCreditNote('member-1', 30000); // avoir on account

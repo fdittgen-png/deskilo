@@ -26,6 +26,7 @@ import 'package:deskilo/features/workspace/domain/cost_allocation_rules.dart';
 import 'package:deskilo/features/workspace/providers/cost_allocation_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show SupplierDraft;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -220,7 +221,7 @@ void main() {
     await bank.matchLine(
       line.id,
       invoiceId: invoice.id,
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
       note: '',
     );
 

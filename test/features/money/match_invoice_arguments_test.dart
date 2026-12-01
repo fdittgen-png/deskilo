@@ -7,6 +7,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/features/money/data/supabase_invoice_commands.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -28,7 +29,7 @@ Future<Map<String, dynamic>> _sent(int? amountCents) async {
   await SupabaseInvoiceCommands(client).matchInvoice(
     invoiceId: 'inv-1',
     paymentLedgerId: 'pay-1',
-    resolution: 'exact',
+    resolution: MatchResolution.exact,
     amountCents: amountCents,
   );
   expect(bodies, hasLength(1));
