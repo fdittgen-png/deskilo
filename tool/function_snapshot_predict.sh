@@ -105,3 +105,19 @@ for n in "${wanted[@]}"; do
   fi
 done
 echo "function_snapshot_predict: $names"
+# #4397 part 4: the share line a restatement of more than 80 lines carries, counted against the snapshot at the merge base
+# with origin/master (migration_review_classes_test counts against the newest earlier definition: the same, unless an
+# earlier migration of the branch restates the function too)
+base=$(git -C "$here" merge-base HEAD origin/master 2>/dev/null || true)
+if [[ -n "$base" ]]; then
+  for n in "${wanted[@]}"; do
+    [[ -f "$snapshot/$n.sql" ]] || continue
+    git -C "$here" cat-file -e "$base:supabase/schema/functions/$n.sql" 2>/dev/null || continue
+    git -C "$here" show "$base:supabase/schema/functions/$n.sql" | tail -n +3 > "$work/old.sql"
+    tail -n +3 "$snapshot/$n.sql" > "$work/new.sql"
+    lines=$(wc -l < "$work/new.sql" | tr -d ' ')
+    ((lines > 80)) || continue
+    added=$(git diff --no-index --numstat "$work/old.sql" "$work/new.sql" | awk '{print $1}' || true)
+    echo "function_snapshot_predict: $n: -- restates NNNN: ${added:-0} of $lines lines change"
+  done
+fi
