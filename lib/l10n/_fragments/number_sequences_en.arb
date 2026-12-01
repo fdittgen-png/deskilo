@@ -88,6 +88,10 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Another numbering series",
+  "@numberSequenceJournalUnknown": {
+    "description": "The name of a number series a newer server keeps and this app does not know"
+  },
   "memberNumberLabel": "Member no.",
   "@memberNumberLabel": {
     "description": "#928 number-sequence adopters: memberNumberLabel"

@@ -5,7 +5,10 @@
 // number series. The person confirms exactly the server's proposal: every
 // field it changes, from its current value to the new one.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
 import '../../../core/i18n/app_format.dart';
+import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/dictionary_labels.dart';
@@ -136,11 +139,5 @@ class McpSetupChangeText {
         _format.ratePercent(percent is num ? percent.toInt() : 0),
       );
 
-  String _journal(String journal) => switch (journal) {
-    'credit_note' => _l10n.numberSequenceJournalCreditNote,
-    'vat_declaration' => _l10n.numberSequenceJournalVatDeclaration,
-    'member' => _l10n.numberSequenceJournalMember,
-    'payment' => _l10n.invoicePdfPayments,
-    _ => _l10n.featureInvoicing,
-  };
+  String _journal(String journal) => numberJournalLabel(_l10n, NumberJournal.fromWire(journal));
 }

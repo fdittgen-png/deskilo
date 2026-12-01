@@ -41152,6 +41152,12 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// The name of a number series a newer server keeps and this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another numbering series'**
+  String get numberSequenceJournalUnknown;
+
   /// #928 number-sequence adopters: numberSequenceJournalVatDeclaration
   ///
   /// In en, this message translates to:

@@ -34001,6 +34001,10 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Another numbering series",
+  "@numberSequenceJournalUnknown": {
+    "description": "The name of a number series a newer server keeps and this app does not know"
+  },
   "numberSequenceJournalVatDeclaration": "VAT declarations",
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"

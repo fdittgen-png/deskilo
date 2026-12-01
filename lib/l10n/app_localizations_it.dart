@@ -25969,6 +25969,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalMember => 'Soci';
 
   @override
+  String get numberSequenceJournalUnknown => 'Un\'altra serie di numerazione';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Dichiarazioni IVA';
 
   @override

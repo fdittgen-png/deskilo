@@ -25746,6 +25746,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberSequenceJournalMember => 'Members';
 
   @override
+  String get numberSequenceJournalUnknown => 'Another numbering series';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'VAT declarations';
 
   @override

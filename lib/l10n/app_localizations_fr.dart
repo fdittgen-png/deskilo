@@ -26040,6 +26040,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceJournalMember => 'Adhérents';
 
   @override
+  String get numberSequenceJournalUnknown => 'Une autre série de numérotation';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Déclarations de TVA';
 
   @override

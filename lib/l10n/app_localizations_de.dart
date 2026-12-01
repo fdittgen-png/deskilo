@@ -25998,6 +25998,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalMember => 'Mitglieder';
 
   @override
+  String get numberSequenceJournalUnknown => 'Ein anderer Nummernkreis';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
 
   @override

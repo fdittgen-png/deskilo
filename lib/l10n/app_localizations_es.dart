@@ -25930,6 +25930,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalMember => 'Socios';
 
   @override
+  String get numberSequenceJournalUnknown => 'Otra serie de numeración';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Declaraciones de IVA';
 
   @override
