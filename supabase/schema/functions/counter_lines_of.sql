@@ -37,6 +37,14 @@ begin
     v_item := null;
     v_ret := v_in ->> 'returned' = 'true';
     begin v_item_id := nullif(v_in ->> 'item_id', '')::uuid; exception when invalid_text_representation then v_item_id := null; v_missing := v_missing || ('line_' || v_idx || '_item'); continue; end;
+    -- #4185: a variant is one of the line's own item's variants in this business, never another item's or another
+    -- business's
+    if coalesce(v_in ->> 'variant_id', '') <> '' and not exists (
+         select 1 from public.item_variants v
+          where v.workspace_id = p_workspace_id and v.item_id = v_item_id and v.id::text = v_in ->> 'variant_id') then
+      v_missing := v_missing || ('line_' || v_idx || '_variant');
+      continue;
+    end if;
     if v_item_id is not null then
       select * into v_item from public.services s where s.id = v_item_id and s.workspace_id = p_workspace_id and s.active;
       if v_item.id is null then
