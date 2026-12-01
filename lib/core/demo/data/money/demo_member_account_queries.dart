@@ -96,7 +96,7 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
       final settledPartial =
           match != null &&
           !match.pending &&
-          match.resolution == 'under_accepted' &&
+          match.settles == MatchResolution.underAccepted &&
           match.writeoffAt == null;
       if (match != null && !match.pending && !settledPartial) continue;
       final paid = settledPartial ? match.paidCents : 0;

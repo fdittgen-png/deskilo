@@ -171,7 +171,7 @@ List<Invoice> openInvoicesOf(
 
 bool _closedBy(InvoiceMatch? match) =>
     match != null &&
-    match.status == 'confirmed' &&
+    match.standing == MatchStatus.confirmed &&
     match.settles != MatchResolution.underAccepted;
 
 /// A reminder the rules say is due.
@@ -195,7 +195,7 @@ List<WizardRemindItem> remindPlan({
   final due = <WizardRemindItem>[];
   for (final invoice in openInvoicesOf(invoices, matches)) {
     final match = matches[invoice.id];
-    if (match != null && match.status == 'pending') continue;
+    if (match?.pending ?? false) continue;
     final sent = reminders[invoice.id];
     final level = dueReminderLevel(
       dueOn: invoice.dueOn,
@@ -247,7 +247,7 @@ class WizardCloseGroup {
   final byMember = <String, WizardCloseGroup>{};
   for (final invoice in openInvoicesOf(invoices, matches)) {
     final match = matches[invoice.id];
-    if (match != null && match.status == 'pending') continue;
+    if (match?.pending ?? false) continue;
     final group = byMember[invoice.memberId] ??
         WizardCloseGroup(
           memberId: invoice.memberId,

@@ -9,6 +9,7 @@
 // reconciled (money out, with the payment reported as made). Pure Dart.
 import 'dart:typed_data';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
@@ -303,11 +304,11 @@ abstract interface class BankStatementRepository {
   /// the write is not refused, and the list is read again.
   ///
   /// Confirms money in against [invoiceId] with the resolution its amount
-  /// demands (`exact`, `over_credit_note`, `over_forced`, `under_accepted`).
+  /// demands.
   Future<BankLineStatus?> matchLine(
     String lineId, {
     required String invoiceId,
-    required String resolution,
+    required MatchResolution resolution,
     required String note,
   });
 

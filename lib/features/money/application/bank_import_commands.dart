@@ -116,12 +116,11 @@ class BankImportCommands {
   }) => _repository.matchLine(
     line.id,
     invoiceId: invoiceId,
-    resolution: (line.amountCents == dueCents
-            ? MatchResolution.exact
-            : line.amountCents > dueCents
-            ? overResolution
-            : MatchResolution.underAccepted)
-        .wire,
+    resolution: line.amountCents == dueCents
+        ? MatchResolution.exact
+        : line.amountCents > dueCents
+        ? overResolution
+        : MatchResolution.underAccepted,
     note: note.trim(),
   );
 
@@ -146,7 +145,7 @@ class BankImportCommands {
       await _repository.matchLine(
         item.line.id,
         invoiceId: match.invoice.id,
-        resolution: MatchResolution.exact.wire,
+        resolution: MatchResolution.exact,
         note: '',
       );
       return BankBatchResult.confirmed;

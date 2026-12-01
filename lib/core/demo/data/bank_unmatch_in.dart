@@ -141,7 +141,7 @@ DemoUnmatchTarget demoUnmatchTarget({
   }
   final invoice = money.invoices.firstWhere((i) => i.id == invoiceId);
   final payment = money.ledger.firstWhere((e) => e.id == paymentId);
-  if (match.resolution == 'over_credit_note' ||
+  if (match.settles == MatchResolution.overCreditNote ||
       match.writeoffAt != null ||
       invoice.settledByInvoiceId != null ||
       money.invoices.any((i) => i.settledByInvoiceId == invoiceId)) {
@@ -193,7 +193,7 @@ void demoApplyUnmatch(
     money.invoiceMatchesStore[invoice.id] = target.match.copyWith(
       paidCents: paid,
       resolution: paid < invoice.totalCents
-          ? 'under_accepted'
+          ? MatchResolution.underAccepted.wire
           : latest.resolution,
       note: latest.note.isEmpty ? reason : latest.note,
       paymentLedgerId: latest.paymentLedgerId,

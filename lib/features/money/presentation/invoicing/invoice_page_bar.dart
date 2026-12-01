@@ -155,7 +155,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
             .matchInvoice(
               invoiceId: invoice.id,
               paymentLedgerId: payment,
-              resolution: MatchResolution.exact.wire,
+              resolution: MatchResolution.exact,
             );
         outcome = ConfirmOutcome.matched;
       },

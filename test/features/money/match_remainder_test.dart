@@ -105,7 +105,7 @@ void main() {
         money.matchInvoice(
           invoiceId: invoice.id,
           paymentLedgerId: paymentId,
-          resolution: 'exact',
+          resolution: MatchResolution.exact,
           amountCents: payment.amountCents + 1,
         ),
         throwsA(isA<StateError>()),
@@ -113,7 +113,7 @@ void main() {
       await money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
         amountCents: invoice.totalCents,
       );
       expect(money.usedPaymentCents[paymentId], invoice.totalCents);
@@ -122,7 +122,7 @@ void main() {
         money.matchInvoice(
           invoiceId: invoice.id,
           paymentLedgerId: paymentId,
-          resolution: 'exact',
+          resolution: MatchResolution.exact,
         ),
         throwsRefusal(DkCode.dki06),
         reason: 'the invoice already holds a part of this payment',
@@ -137,7 +137,7 @@ void main() {
       await money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       );
       final payment = money.ledger.firstWhere((e) => e.id == paymentId);
       expect(money.remainingOf(payment), 0);

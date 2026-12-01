@@ -131,7 +131,7 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
           .matchInvoice(
             invoiceId: c.invoice.invoiceId,
             paymentLedgerId: row.payment.id,
-            resolution: MatchResolution.exact.wire,
+            resolution: MatchResolution.exact,
           );
     } on Object catch (e, st) {
       TraceLogger.instance.error(

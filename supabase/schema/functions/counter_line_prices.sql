@@ -33,6 +33,7 @@ begin
       v_out := v_out || jsonb_build_array(e);
       continue;
     end if;
+    e := e - 'age_confirmed_by';   -- #4573: who confirmed an age is the server's word, never the body's
     v_item := null;
     -- #4537: the coded reason sent is kept only where the price changed, below
     v_reason_code := nullif(btrim(coalesce(e ->> 'price_reason_code', '')), '');

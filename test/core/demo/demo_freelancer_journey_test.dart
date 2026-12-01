@@ -241,7 +241,7 @@ void main() {
     await space.money.matchInvoice(
       invoiceId: issued.invoiceId,
       paymentLedgerId: 'ledger-engagement-300',
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'first instalment',
       amountCents: 30000,
     );
@@ -322,7 +322,7 @@ void main() {
     await space.money.matchInvoice(
       invoiceId: issued.invoiceId,
       paymentLedgerId: 'ledger-aires-300',
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'first instalment',
       amountCents: 30000,
     );

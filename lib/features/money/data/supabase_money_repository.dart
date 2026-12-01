@@ -160,7 +160,7 @@ class SupabaseMoneyRepository implements MoneyRepository {
   @override Future<Map<String, String>> fetchDunningHolds(String workspaceId) => _dunning.fetchDunningHolds(workspaceId);
   @override Future<void> placeDunningHold(String invoiceId, {required String reason, String note = ''}) => _dunning.placeDunningHold(invoiceId, reason: reason, note: note);
   @override Future<void> releaseDunningHold(String invoiceId) => _dunning.releaseDunningHold(invoiceId);
-  @override Future<void> matchInvoice({required String invoiceId, required String paymentLedgerId, required String resolution, String note = '', int? amountCents}) => _commands.matchInvoice(invoiceId: invoiceId, paymentLedgerId: paymentLedgerId, resolution: resolution, note: note, amountCents: amountCents);
+  @override Future<void> matchInvoice({required String invoiceId, required String paymentLedgerId, required MatchResolution resolution, String note = '', int? amountCents}) => _commands.matchInvoice(invoiceId: invoiceId, paymentLedgerId: paymentLedgerId, resolution: resolution, note: note, amountCents: amountCents);
   @override Future<PaymentApplied> applyPaymentToInvoices({required String workspaceId, required String paymentLedgerId, required List<PaymentAllocation> allocations, String note = ''}) => _commands.applyPaymentToInvoices(workspaceId: workspaceId, paymentLedgerId: paymentLedgerId, allocations: allocations, note: note);
   @override Future<List<InvoiceCapacity>> paymentInvoiceCapacity({required String workspaceId, required String paymentLedgerId}) => _commands.paymentInvoiceCapacity(workspaceId: workspaceId, paymentLedgerId: paymentLedgerId);
   @override Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(String workspaceId) => _invoices.fetchInvoiceMatches(workspaceId);

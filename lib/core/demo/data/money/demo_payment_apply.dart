@@ -15,7 +15,7 @@ import '../money_repository.dart';
 typedef DemoMatch = Future<void> Function({
   required String invoiceId,
   required String paymentLedgerId,
-  required String resolution,
+  required MatchResolution resolution,
   String note,
   int? amountCents,
 });
@@ -81,7 +81,7 @@ Future<PaymentApplied> applyPaymentInDemo(
       await match(
         invoiceId: invoiceId,
         paymentLedgerId: paymentLedgerId,
-        resolution: exact ? 'exact' : 'under_accepted',
+        resolution: exact ? MatchResolution.exact : MatchResolution.underAccepted,
         note: note,
         amountCents: amount,
       );
@@ -142,7 +142,7 @@ List<InvoiceCapacity> paymentCapacityInDemo(
     final held = match?.pending ?? false;
     if (match != null &&
         !held &&
-        (match.resolution != 'under_accepted' || match.writeoffAt != null)) {
+        (match.settles != MatchResolution.underAccepted || match.writeoffAt != null)) {
       continue;
     }
     final waiting =

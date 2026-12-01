@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'invoice.dart';
+import 'match_resolution.dart';
 
 /// #2365 — which negative lines are money that ARRIVED. A ledger expense
 /// credit is booked once, in the purchases journal, and a goodwill
@@ -18,7 +19,7 @@ int refundedCents(Invoice invoice, InvoiceMatch? match) =>
     invoice.isCreditNote &&
         match != null &&
         !match.pending &&
-        match.resolution == 'refunded' &&
+        match.settles == MatchResolution.refunded &&
         match.paidCents > 0
     ? match.paidCents
     : 0;

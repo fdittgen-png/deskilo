@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -281,7 +282,7 @@ void main() {
       // (the seed invoice's period was baked long before): cross-month
       // settlement, exactly what matching is for.
       paymentLedgerId: money.seedPayment('member-1', 5000, period: '2026-07'),
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'Rest next month',
     );
     final member = FakeWorkspaceRepository.withWorkspace();
