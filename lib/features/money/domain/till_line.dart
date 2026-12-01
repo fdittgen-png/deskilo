@@ -149,5 +149,6 @@ class TillLine {
     'discount_percent': ?discount,
     if (pieces.isEmpty && lot != null) 'lot_id': lot!.id,
     if (returned) 'returned': true,
+    'age_confirmed': ?ageConfirmed,
   };
 }

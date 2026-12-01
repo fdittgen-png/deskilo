@@ -160,7 +160,8 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
       isEmpty,
       reason:
           'ADR 0053 section 4: `-- apps: additive`, '
-          '`-- apps: needs app at least N` or `-- apps: breaks apps below N`',
+          '`-- apps: needs app at least N`, `-- apps: breaks apps below N` or '
+          '`-- apps: breaks <what> from apps below N; floor unchanged`',
     );
   });
 
@@ -268,6 +269,16 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
           'create or replace function public.deskilo_app_floor() returns int language sql as \$\$ select 5::int; \$\$;';
       expect(run('-- apps: breaks apps below 5', raise), isEmpty);
       expect(run('-- apps: breaks apps below 6', raise), hasLength(1));
+    });
+
+    test('a narrowed break names what it breaks, says the floor is unchanged and does not raise it (#4573)', () {
+      const line = '-- apps: breaks age-restricted till lines from apps below 1053; floor unchanged';
+      expect(run(line, 'select 1;'), isEmpty);
+      expect(run('-- apps: breaks age-restricted till lines from apps below 1053', 'select 1;').single,
+          contains('no `-- apps:` line'), reason: 'without "floor unchanged" it is no apps line at all');
+      const raise =
+          'create or replace function public.deskilo_app_floor() returns int language sql as \$\$ select 1053::int; \$\$;';
+      expect(run(line, raise).single, contains('raises deskilo_app_floor'));
     });
 
     test('needs app at least N asks nothing of the floor', () {

@@ -43,9 +43,13 @@ class CounterReceiptLine {
     required this.grossMinor,
     this.returned = false,
     this.tracks = const [],
+    this.ageChecked,
   });
 
   final String label;
+
+  /// #4573 -- the minimum age the cashier confirmed the customer has, frozen with the line; null for an item without one.
+  final int? ageChecked;
 
   /// #4436 -- the track IDs this goods line took, frozen with the receipt (0939); none for a line of no traced goods.
   final List<LineTrack> tracks;
@@ -79,6 +83,7 @@ class CounterReceiptLine {
       grossMinor: _minor(amounts, 'gross_minor'),
       returned: r.isTrue('returned'),
       tracks: lineTracksOf(r.raw('tracks')),
+      ageChecked: r.objectOrAbsent('age_confirmed').intOrAbsent('min_age'),
     );
   }
 }

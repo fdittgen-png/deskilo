@@ -44900,6 +44900,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillReceiptAgeChecked(String age) {
+    return 'Âge $age+ vérifié';
+  }
+
+  @override
   String get tillReceiptCash => 'Espèces';
 
   @override
