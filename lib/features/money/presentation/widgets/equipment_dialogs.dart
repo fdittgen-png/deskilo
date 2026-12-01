@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -133,7 +134,7 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
                       key: const ValueKey('equipment-name'),
                       controller: _name,
                       label: l10n.equipmentFieldName,
-                      maxLength: 200,
+                      maxLength: TextLimits.equipmentName,
                     ),
                     if (_invalid)
                       Padding(
@@ -278,7 +279,7 @@ class _DecideDialogState extends ConsumerState<_DecideDialog> {
               key: const ValueKey('equipment-basis'),
               controller: _basis,
               label: l10n.equipmentFieldBasis,
-              maxLength: 300,
+              maxLength: TextLimits.assetDecisionBasis,
             ),
             if (_decision == AssetDecision.capitalise)
               LeaseDateButton(
@@ -293,7 +294,7 @@ class _DecideDialogState extends ConsumerState<_DecideDialog> {
               key: const ValueKey('equipment-external-id'),
               controller: _external,
               label: l10n.equipmentFieldExternalId,
-              maxLength: 100,
+              maxLength: TextLimits.externalAssetId,
             ),
             if (_invalid)
               Padding(

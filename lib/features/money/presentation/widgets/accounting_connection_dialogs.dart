@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -370,20 +371,20 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
               key: const ValueKey('acct-map-code'),
               controller: _fields['code'],
               label: l10n.acctMapRemoteCode,
-              maxLength: 100,
+              maxLength: TextLimits.accountingRemoteCode,
               error: _problem == MapDraftProblem.remote ? l10n.acctMapRemoteMissing : null,
             ),
             AppTextField(
               key: const ValueKey('acct-map-id'),
               controller: _fields['id'],
               label: l10n.acctMapRemoteId,
-              maxLength: 200,
+              maxLength: TextLimits.accountingRemoteId,
             ),
             AppTextField(
               key: const ValueKey('acct-map-name'),
               controller: _fields['name'],
               label: l10n.acctMapRemoteName,
-              maxLength: 200,
+              maxLength: TextLimits.accountingRemoteName,
             ),
           ],
         ),

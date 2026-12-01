@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_journals.dart';
@@ -140,7 +141,7 @@ class AccountingJournalsDoor extends ConsumerWidget {
                   controller: fields['$role.code'],
                   fieldKey: '$role.code',
                   label: l10n.accountingJournalCode,
-                  maxLength: 20,
+                  maxLength: TextLimits.accountingJournalCode,
                 ),
                 const FormGap.small(),
                 AppTextField(
@@ -148,7 +149,7 @@ class AccountingJournalsDoor extends ConsumerWidget {
                   controller: fields['$role.label'],
                   fieldKey: '$role.label',
                   label: l10n.accountingJournalLabel,
-                  maxLength: 100,
+                  maxLength: TextLimits.accountingJournalLabel,
                 ),
               ],
             ),

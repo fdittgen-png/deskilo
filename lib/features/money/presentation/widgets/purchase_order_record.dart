@@ -13,6 +13,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -199,7 +200,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             controller: reason['reason'],
             fieldKey: 'reason',
             label: l10n.purchaseOrderCancelReason,
-            maxLength: 300,
+            maxLength: TextLimits.orderCancelReason,
           ),
         ],
       ),

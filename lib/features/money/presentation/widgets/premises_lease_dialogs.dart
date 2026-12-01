@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -252,7 +253,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
               key: const ValueKey('lease-premises'),
               controller: _premises,
               label: l10n.leaseFieldPremises,
-              maxLength: 300,
+              maxLength: TextLimits.leasePremises,
             ),
             const SizedBox(height: AppSpacing.sm),
             LeaseDateButton(
@@ -304,7 +305,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
               key: const ValueKey('lease-indexation'),
               controller: _indexation,
               label: l10n.leaseFieldIndexation,
-              maxLength: 500,
+              maxLength: TextLimits.leaseIndexationNote,
             ),
             if (_invalid)
               Padding(

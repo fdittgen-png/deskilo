@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
@@ -135,7 +136,7 @@ class _DunningHoldDialogState extends State<_DunningHoldDialog> {
             TextField(
               key: const ValueKey('dunning-hold-note'),
               controller: _note,
-              maxLength: 500,
+              maxLength: TextLimits.dunningHoldNote,
               decoration: InputDecoration(
                 labelText: l10n.invoiceHoldNote,
               ),

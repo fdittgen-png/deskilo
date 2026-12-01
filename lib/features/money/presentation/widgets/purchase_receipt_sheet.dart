@@ -13,6 +13,7 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -281,7 +282,7 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
         key: ValueKey('receipt-desc-${l.id}'),
         controller: _fields['desc-${l.id}'],
         label: l10n.purchasesDescription,
-        maxLength: 500,
+        maxLength: TextLimits.purchaseLineDescription,
       ),
       AppTextField(
         key: ValueKey('receipt-gross-${l.id}'),

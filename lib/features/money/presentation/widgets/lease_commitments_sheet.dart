@@ -7,6 +7,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -168,7 +169,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
           key: const ValueKey('match-reverse-reason'),
           controller: controller,
           label: label ?? dialog.l10n.leaseMatchReverseReason,
-          maxLength: 300,
+          maxLength: TextLimits.commitmentReverseReason,
         ),
         actions: [
           TextButton(

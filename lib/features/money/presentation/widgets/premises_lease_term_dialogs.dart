@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -152,7 +153,7 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
                 key: const ValueKey('term-label'),
                 controller: _label,
                 label: l10n.leaseTermLabel,
-                maxLength: 60,
+                maxLength: TextLimits.leaseTermLabel,
               ),
             AppTextField(
               key: const ValueKey('term-amount'),

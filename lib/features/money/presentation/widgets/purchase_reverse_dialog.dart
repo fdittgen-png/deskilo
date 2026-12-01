@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase.dart';
@@ -92,7 +93,7 @@ class _ReverseDialogState extends ConsumerState<_ReverseDialog> {
             key: const ValueKey('reverse-reason'),
             controller: _reason,
             label: l10n.purchasesReverseReason,
-            maxLength: 300,
+            maxLength: TextLimits.allocationReverseReason,
           ),
           if (_invalid)
             Text(
