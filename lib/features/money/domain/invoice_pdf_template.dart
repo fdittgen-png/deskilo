@@ -2,7 +2,7 @@
 import 'dart:collection';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'address_window.dart';
-import 'till_report_data.dart';
+import 'report_placeholder.dart';
 
 /// Owner-written invoice report template (#454, rebuilt as a banded
 /// reporting tool in #470): three LIQUID bands — [header] above
@@ -205,104 +205,9 @@ class InvoicePdfTemplate {
 
   static const InvoicePdfTemplate empty = InvoicePdfTemplate();
 
-  /// The data fields the bands can reference; pinned by test — they are
-  /// part of saved templates. `lines` iterates `{label, amount,
-  /// negative}`, `vat` iterates `{rate, net, amount}`.
-  static const List<String> placeholders = [
-    'number',
-    'member',
-    'workspace',
-    'workspace_address',
-    'period',
-    'issued',
-    // #910 — the settlement date the law wants stated.
-    'due_date',
-    // #922 — the public-sector references, when the buyer is one.
-    'purchase_order',
-    'buyer_reference',
-    'issued_by',
-    'replaces',
-    'total', 'currency', // #3851: the ISO 4217 code
-    'charges',
-    'payments',
-    'voided',
-    'proforma',
-    'copy',
-    'has_vat',
-    'lines',
-    'vat',
-    // #480 — the legal mention variables.
-    'net_total',
-    'vat_total',
-    'credit_note',
-    'refund_total',
-    'iban',
-    'bic',
-    'bank_name',
-    'bank_account',
-    'bank_code',
-    'account_holder',
-    'payment_reference',
-    'seller_legal_form',
-    'seller_registration',
-    'seller_vat_id',
-    'seller_legal_id',
-    'exemption_reason',
-    // #896 — when the tax falls due, in the seller's words.
-    'vat_exigibility_mention',
-    // #886 — the client as the postal standard prints them.
-    'client_name',
-    'client_company',
-    'client_phone',
-    'client_email',
-    'client_address',
-    'client_vat_id',
-    'client_legal_id',
-    'client_member_number',
-    // #873 — the consumption report's figures and its records loop.
-    'usage_paid',
-    'usage_included_half_days',
-    'usage_used_half_days',
-    'usage_remaining_half_days',
-    'usage_extra_half_days',
-    'usage_overage',
-    'usage_supplements',
-    'usage_records',
-    // #878 — the VAT report.
-    'vat_period',
-    'vat_period_net',
-    'vat_period_vat',
-    'vat_period_gross',
-    // #896 — which period this is: paid in it, or issued in it.
-    'vat_basis_note',
-    // #934 — the workspace status.
-    // #946 — the document site and the other sites the month stood at.
-    'site_name', 'site_address', 'usage_sites',
-    // #955 — pending payments and pending expenses apart.
-    'pending_payments_total', 'pending_expenses_total',
-    'status_from', 'status_to', 'status_invoiced', 'status_credit_notes',
-    'status_payments', 'status_reimbursed', 'status_repartitioned',
-    'status_credits', 'status_net', 'status_members',
-    'declaration_status',
-    'declaration_note',
-    'declaration_invoice_count',
-    'vat_form_boxes', 'configuration_rows',
-    'vat_positions',
-    'vat_rate_totals',
-    'payment_terms',
-    // #881 — 'workspace' | 'member': whether the conditions are the member's own.
-    'payment_terms_source',
-    'late_penalty',
-    'recovery_indemnity',
-    'escompte',
-    'insurance',
-    'special_mentions',
-    // #1002 — the period's month name and year, so a designed label can
-    // read « Septembre 100 % » without the engine deciding the wording;
-    // each line of `lines` also carries `kind`, `pct` and `month`.
-    'period_month', 'period_year',
-    'book_period', 'book_rows', 'book_total_debit', 'book_total_credit', ...tillReportPlaceholders, // #2376; #4481
-  ];
+  /// The data fields the bands can reference, in [ReportPlaceholder]'s order;
+  /// pinned by test — they are part of saved templates.
+  static final List<String> placeholders = [for (final p in ReportPlaceholder.values) p.key];
 
   /// #875 — the VALUE an absent placeholder takes.
   ///
@@ -317,29 +222,17 @@ class InvoicePdfTemplate {
   /// the type matters: seeding a flag with '' would make
   /// `{% if proforma %}` true, since '' is truthy in Liquid. Only nil
   /// and false are falsy there.
-  static const List<String> _flagPlaceholders = [
-    'voided',
-    'proforma',
-    'copy',
-    'has_vat',
-    'credit_note',
-  ];
-
-  static const List<String> _listPlaceholders = [
-    'lines', 'vat', 'usage_records', 'vat_form_boxes', 'configuration_rows', 'vat_positions', 'vat_rate_totals', 'book_rows', 'receipt_tenders',
-  ];
-
   static Map<String, Object?> get placeholderDefaults => {
         // #880 — `text.<key>` answers '' for an unknown key, so a guard
         // `{% if text.note != "" %}` stays false (the nested twin of
         // the #875 nil bug). The caller's own texts replace this.
         'text': OwnerTexts(const {}),
-        for (final key in placeholders)
-          key: _flagPlaceholders.contains(key)
-              ? false
-              : _listPlaceholders.contains(key)
-                  ? const <Object?>[]
-                  : '',
+        for (final p in ReportPlaceholder.values)
+          p.key: switch (p.fill) {
+            ReportPlaceholderFill.flag => false,
+            ReportPlaceholderFill.list => const <Object?>[],
+            ReportPlaceholderFill.text => '',
+          },
       };
 
   bool get isEmpty => !hasBands;

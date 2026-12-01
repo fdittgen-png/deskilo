@@ -9,22 +9,16 @@ library;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show lineTrackFields;
 
 import 'escpos_receipt.dart';
+import 'report_placeholder.dart';
 
 /// The two kinds the till prints: a sale's receipt and the day report.
 const tillReportKindIds = {'till_receipt', 'till_day_report'};
 
 /// The data fields only the till's documents fill; `workspace`, `issued`, `lines` and `total` are the shared ones.
 /// `receipt_tenders` iterates `{label, amount}`.
-const tillReportPlaceholders = [
-  'receipt_title',
-  'receipt_tax_label',
-  'receipt_tax',
-  'receipt_total_label',
-  'receipt_tenders',
-  'receipt_change_label',
-  'receipt_change',
-  'receipt_copy',
-  'receipt_footer',
+final tillReportPlaceholders = [
+  for (final p in ReportPlaceholder.values)
+    if (p.till) p.key,
 ];
 
 /// The data of a `till_receipt` or `till_day_report` from [receipt]: each line keeps its words, its amount (empty for

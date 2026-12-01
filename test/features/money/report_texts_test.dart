@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_layout/layout_render.dart';
 import 'package:deskilo/features/money/domain/report_layout_file.dart';
+import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_texts_panel.dart';
 import 'package:flutter/material.dart';
