@@ -3339,13 +3339,29 @@ Apra **Cassa** nel menu delle vendite (richiede la funzione scontrini di cassa e
 
 Prema **Incassare in contanti** e digiti i **Contanti dati** (o **Importo esatto**). Meno del totale viene rifiutato prima di inviare qualsiasi cosa. Il server numera la vendita e la cassa dice il resto; **Cliente successivo** riparte da un carrello vuoto. Inviare due volte la stessa vendita non la vende mai due volte.
 
-Dove il suo paese non consente ancora la cassa, questa indica l'operazione mancante e non offre nulla: nulla viene numerato né incassato. Una riga di merce richiede la gestione del magazzino; un rifiuto del server è detto a parole. Pagamenti con carta, sconti, rimborsi e resi non fanno parte di questa prima cassa.
+Dove il suo paese non consente ancora la cassa, questa indica l'operazione mancante e non offre nulla: nulla viene numerato né incassato. Una riga di merce richiede la gestione del magazzino; un rifiuto del server è detto a parole.
 
 Un articolo tracciato indica da dove è stato preso. Quando vende un articolo gestito a lotti senza scegliere un lotto, la vendita lo preleva dai lotti in giacenza, prima quello che scade per primo e mai uno scaduto; sotto la riga venduta la cassa mostra il codice di ogni lotto come è stato ricevuto, con la quantità prelevata, per esempio **Lotto SUP-A × 2 · Lotto SUP-B × 1**, e ogni pezzo con la sua etichetta. Se l'azienda usa un lettore, scansioni l'etichetta di un pezzo per aggiungerlo: la vendita preleva esattamente i pezzi scansionati, e lo stesso pezzo due volte viene rifiutato. Questi identificativi di tracciabilità sono fissati con lo scontrino: modificare in seguito un lotto o un'etichetta non altera mai uno scontrino già emesso. Nel magazzino, la tracciabilità di un lotto o di un pezzo indica lo scontrino che lo ha venduto.
 
 Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti disponibili sono elencati con la data e quanto resta, il primo a scadere per primo. Un lotto scaduto è mostrato e non può essere scelto. **Il primo a scadere (scelto dal magazzino)** restituisce la scelta al magazzino. Un articolo non tracciato per lotto dice che non ha un lotto da scegliere.
 
 **Giacenza sui tasti.** Un articolo con l'impostazione di cassa **Mostrare la giacenza alla cassa** attiva, sul suo gruppo di articoli o sull'articolo stesso, mostra sul tasto quanti ce ne sono in giacenza, nella sua unità di magazzino (**12 in giacenza**). Il numero conta i luoghi dell'attività che tengono giacenza, né le perdite né la merce in viaggio, e viene riletto dopo ogni vendita. È solo un'informazione: la cassa vende comunque un articolo a 0. È una funzione da richiedere: attivare prima **Giacenza sui tasti di cassa** nella schermata **Funzionalità**.
+
+#### Carrello
+
+Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto, dice *Tocchi un articolo per iniziare una vendita.* Tocchi una riga per cambiare la sua **Quantità venduta**, o la tolga con *Togliere … dal carrello*, finché non è pagata. Il server riprezza ogni riga dopo una modifica, e la cassa mostra il **Totale da pagare** con le imposte incluse.
+
+#### Tasti rapidi
+
+Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo di articoli. Quando gli articoli hanno una categoria di cassa, delle etichette sopra i tasti mostrano una categoria alla volta; **Tutti** mostra tutti i tasti. Un lettore scrive in **Scansiona un codice**: un codice scansionato batte il suo articolo come un tocco, e scansionarlo di nuovo ne aggiunge uno. Un codice che non indica nulla, o un articolo che non è un tasto, è rifiutato a parole.
+
+#### Articoli pesati
+
+Un articolo venduto a peso chiede il suo **Peso in** kg (nell'unità dell'articolo) quando si tocca il suo tasto: digiti il peso esatto della bilancia, per esempio 0,350. Nessun peso, o un peso di 0, è rifiutato con *Pesi prima questo articolo.* Pesare di nuovo lo stesso articolo aggiunge esattamente quel peso alla sua riga.
+
+#### Incassare in contanti
+
+**Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
 
 ### Stampare lo scontrino e aprire il cassetto
 
@@ -3369,15 +3385,27 @@ Si gestisce un cassetto di cassa e si vuole sapere che il denaro al suo interno 
 
 Aprire **Cassetto di cassa** nel menu delle vendite (richiede la funzione sessioni di cassa e il diritto di emettere fatture o di vedere le finanze). Ogni cassa dell'attività è elencata con il suo stato. Chi gestisce le sedi aggiunge una cassa con **Aggiungere una cassa** e può rinominarla o disattivarla. Nella scheda di una cassa, **Banconote e monete di questo cassetto** stabilisce con quali viene contata; un cassetto senza monete da 1 e 2 centesimi, per esempio, non le elenca mai. Un conteggio che nomina una banconota o una moneta che la cassa non tiene viene rifiutato.
 
+#### Aprire la cassa
+
 Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'attività conta per taglio, quanti pezzi di ogni banconota e moneta elencata dalla cassa; una valuta di cui l'app non conosce le banconote si conta digitando il valore di ciascun pezzo) e confermare. Una cassa ha una sola sessione aperta alla volta e, con le sessioni di cassa, la cassa vende solo su una sessione aperta: senza sessione aperta propone **Aprire la cassa** invece di vendere.
 
 **Versamento o prelievo** registra il denaro messo nel cassetto o prelevato, con un **Motivo** scelto dall'elenco dell'attività: sono proposti, per nome, solo i motivi di quel verso. Un prelievo oltre il limite dell'attività viene registrato da chi può registrare i pagamenti in uscita.
 
-**Contare e chiudere** chiede i **Contanti contati nel cassetto** e quanto viene **Portato in banca**. Quando l'attività conta alla cieca, i contanti attesi non vengono mostrati prima del conteggio; chi può vedere le finanze li vede, insieme alla differenza mentre digita. Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti.
+#### Contare e chiudere
+
+**Contare e chiudere** chiede i **Contanti contati nel cassetto** e quanto viene **Portato in banca**. Quando l'attività conta alla cieca, i contanti attesi non vengono mostrati prima del conteggio; chi può vedere le finanze li vede, insieme alla differenza mentre digita.
+
+#### Differenza di conteggio
+
+Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti. Un conteggio chiuso non cambia mai: il denaro ritrovato dopo si registra con **Versamento o prelievo** nella sessione successiva della cassa.
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
+#### Chiusura della giornata
+
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
+
+**Salvare in A4 per la contabilità** salva il rapporto in PDF su un foglio A4, su ogni dispositivo e qualunque sia la carta della cassa. Nella Demo, il sabato del bancone è già chiuso: aperto con 150,00, venti vendite in contanti, 12,40 di latte d'avena pagati dal cassetto per la sua fattura, e 1 012,35 contati contro 1 012,85 attesi; gli 0,50 mancanti sono stati chiusi con **Coin dropped**.
 
 ### Raggruppare i tasti della cassa in categorie
 

@@ -98,7 +98,7 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.tillDayTitle),
-        actions: [HelpDot(l10n.tillDayTitle, anchor: HelpAnchor.moneyTillDrawer)],
+        actions: [HelpDot(l10n.tillDayTitle, anchor: HelpAnchor.moneyTillDrawerDayClose)],
       ),
       body: workspaceId == null
           ? const LoadingView()

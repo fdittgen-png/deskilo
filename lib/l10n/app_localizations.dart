@@ -41152,6 +41152,12 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// The name of a number series a newer server keeps and this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another numbering series'**
+  String get numberSequenceJournalUnknown;
+
   /// #928 number-sequence adopters: numberSequenceJournalVatDeclaration
   ///
   /// In en, this message translates to:
@@ -69782,6 +69788,12 @@ abstract class AppLocalizations {
   /// **'The till {name} is still open. Count and close it first.'**
   String tillDayRefusalTillOpen(String name);
 
+  /// #4367 the day report saved as an A4 PDF, to be filed with the books
+  ///
+  /// In en, this message translates to:
+  /// **'Save on A4 for the books'**
+  String get tillDayReportA4;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -70152,6 +70164,30 @@ abstract class AppLocalizations {
   /// **'Paid out'**
   String get tillDrawerEntryPaidOut;
 
+  /// #4367 till sessions: the purchase document a paid-out paid
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for the purchase'**
+  String get tillDrawerEntryPurchase;
+
+  /// #4367 till sessions: a paid-out that names no purchase
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase'**
+  String get tillDrawerEntryPurchaseNone;
+
+  /// #4367 till sessions: a paid-out with no purchase in the currency to name
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase in this currency to name.'**
+  String get tillDrawerEntryPurchaseNoneToName;
+
+  /// #4367 till sessions: why a paid-out offers no purchase to name
+  ///
+  /// In en, this message translates to:
+  /// **'Naming the purchase this paid for needs the right to see the finances or to manage purchases.'**
+  String get tillDrawerEntryPurchaseNotAllowed;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -70410,10 +70446,10 @@ abstract class AppLocalizations {
   /// **'There is nothing to sell yet. Add items in the stock first.'**
   String get tillKeysEmpty;
 
-  /// #4366 the till
+  /// #4366 the till: the quick keys, the name of their help symbol
   ///
   /// In en, this message translates to:
-  /// **'Items to ring up'**
+  /// **'Quick keys'**
   String get tillKeysTitle;
 
   /// #4448 the till layout editor

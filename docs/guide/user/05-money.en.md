@@ -1084,13 +1084,33 @@ Open **Till** in the sales menu (it needs the counter receipts feature and the r
 
 Press **Take cash** and type the **Cash given** (or **Exact amount**). Less than the total is refused before anything is sent. The sale is numbered by the server and the till says the change due; **Next customer** starts a clean basket. Sending the same sale twice never sells twice.
 
-Where your country does not yet allow the counter, the till says which operation is missing and offers nothing: nothing is numbered and nothing is taken. A goods line needs stock management on; a refusal of the server is shown in words. Card payments, discounts, refunds and returns are not part of this first till.
+Where your country does not yet allow the counter, the till says which operation is missing and offers nothing: nothing is numbered and nothing is taken. A goods line needs stock management on; a refusal of the server is shown in words.
 
 A traced good names what it was taken from. When you sell an item tracked by lot without choosing a lot, the sale takes it from the lots on hand, the first to expire first and never an expired one; under the sold line the till shows each lot's code as received with the quantity taken from it, for example **Lot SUP-A × 2 · Lot SUP-B × 1**, and each piece by its tag. Where the business uses a scanner, scan a piece's tag to ring up that piece: the sale takes exactly the pieces scanned, and the same piece twice is refused. These track IDs are frozen with the receipt: changing a lot or a tag later never alters a receipt already issued. In the stock, the trace of a lot or a piece names the receipt that sold it.
 
 To choose the lot yourself, press **Choose the lot** on the line: the lots on hand are listed with their date and what is left, the first to expire first. A lot past its date is shown and cannot be chosen. **The first to expire (chosen by the stock)** leaves the choice to the stock again. An item that is not tracked by lot says it has no lot to choose.
 
 **Stock on the keys.** An item whose till setting **Show the stock at the till** is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (**12 in stock**). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on **Stock on the till keys** on the **Features** screen first.
+
+<!-- anchor: user.money.till.basket -->
+#### Basket
+
+The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
+
+<!-- anchor: user.money.till.keys -->
+#### Quick keys
+
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words.
+
+<!-- anchor: user.money.till.weighed -->
+#### Weighed goods
+
+An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
+
+<!-- anchor: user.money.till.pay -->
+#### Take cash
+
+**Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
 
 <!-- anchor: user.money.till-printer -->
 ### Print the receipt and open the drawer
@@ -1116,15 +1136,31 @@ You work a cash drawer and want to know that the money in it is right at the end
 
 Open **Till drawer** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
 
+<!-- anchor: user.money.till-drawer.open -->
+#### Open the till
+
 Press **Open the till**, type the **Float in the drawer** (or, when your business counts by denomination, how many of each note and coin the till lists; a currency the app has no notes for is counted with the value of each typed) and confirm. A till has one open session at a time, and with till sessions on the till sells only on an open session: with none open it offers **Open the till** instead of selling.
 
 **Paid in or out** records cash put into or taken out of the drawer, with a **Reason** chosen from your business's list: only the reasons used for that kind are offered, by name. A paid-out above the business's limit is recorded by someone who may record outgoing payments.
 
-**Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type. A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash.
+<!-- anchor: user.money.till-drawer.count -->
+#### Count and close
+
+**Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type.
+
+<!-- anchor: user.money.till-drawer.difference -->
+#### Count difference
+
+A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
+<!-- anchor: user.money.till-drawer.day-close -->
+#### Day close
+
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
+
+**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty cash sales, 12.40 of oat milk paid out for its bill, and 1 012.35 counted against 1 012.85 expected, the 0.50 missing closed with **Coin dropped**.
 
 <!-- anchor: user.money.till-categories -->
 ### Group the till's keys in categories

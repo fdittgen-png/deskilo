@@ -76,7 +76,15 @@ abstract final class HelpAnchor {
   static const moneyStockUnits = 'user.money.stock.units';
   static const moneyStockBulkRead = 'user.money.stock.bulkread';
   static const moneyTill = 'user.money.till';
+  static const moneyTillBasket = 'user.money.till.basket'; // #4366
+  static const moneyTillKeys = 'user.money.till.keys';
+  static const moneyTillWeighed = 'user.money.till.weighed';
+  static const moneyTillPay = 'user.money.till.pay';
   static const moneyTillDrawer = 'user.money.till-drawer';
+  static const moneyTillDrawerOpen = 'user.money.till-drawer.open'; // #4367 the float
+  static const moneyTillDrawerCount = 'user.money.till-drawer.count';
+  static const moneyTillDrawerDifference = 'user.money.till-drawer.difference';
+  static const moneyTillDrawerDayClose = 'user.money.till-drawer.day-close';
   static const moneyTillLayout = 'user.money.till-layout';
   static const moneyTillLayoutCanvas = 'user.money.till-layout.canvas';
   static const moneyTillLayoutCatalogue = 'user.money.till-layout.catalogue';

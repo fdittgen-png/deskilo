@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -88,7 +90,12 @@ class TillBasket extends StatelessWidget {
               TillOfflinePanel(status: offline, onSend: onSendOffline, onDiscard: onDiscardOffline),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
-                child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium)),
+                    HelpDot(l10n.tillBasketTitle, anchor: HelpAnchor.moneyTillBasket),
+                  ],
+                ),
               ),
               if (state.empty)
                 Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l10n.tillBasketEmpty, textAlign: TextAlign.center))
@@ -378,7 +385,14 @@ class _QuantityDialogState extends State<_QuantityDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       scrollable: true,
-      title: Text(widget.current.name),
+      title: widget.weigh
+          ? Row(
+              children: [
+                Expanded(child: Text(widget.current.name)),
+                HelpDot(l10n.tillWeightTitle(widget.current.unit), anchor: HelpAnchor.moneyTillWeighed),
+              ],
+            )
+          : Text(widget.current.name),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

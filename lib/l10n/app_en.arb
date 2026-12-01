@@ -34001,6 +34001,10 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Another numbering series",
+  "@numberSequenceJournalUnknown": {
+    "description": "The name of a number series a newer server keeps and this app does not know"
+  },
   "numberSequenceJournalVatDeclaration": "VAT declarations",
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
@@ -56470,6 +56474,10 @@
       }
     }
   },
+  "tillDayReportA4": "Save on A4 for the books",
+  "@tillDayReportA4": {
+    "description": "#4367 the day report saved as an A4 PDF, to be filed with the books"
+  },
   "tillDayReportDate": "Business day: {date}",
   "@tillDayReportDate": {
     "description": "#4367 till sessions: the cash drawer",
@@ -56829,6 +56837,22 @@
   "@tillDrawerEntryPaidOut": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerEntryPurchase": "Paid for the purchase",
+  "@tillDrawerEntryPurchase": {
+    "description": "#4367 till sessions: the purchase document a paid-out paid"
+  },
+  "tillDrawerEntryPurchaseNone": "No purchase",
+  "@tillDrawerEntryPurchaseNone": {
+    "description": "#4367 till sessions: a paid-out that names no purchase"
+  },
+  "tillDrawerEntryPurchaseNoneToName": "No purchase in this currency to name.",
+  "@tillDrawerEntryPurchaseNoneToName": {
+    "description": "#4367 till sessions: a paid-out with no purchase in the currency to name"
+  },
+  "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
+  "@tillDrawerEntryPurchaseNotAllowed": {
+    "description": "#4367 till sessions: why a paid-out offers no purchase to name"
+  },
   "tillDrawerEntryReason": "Reason",
   "@tillDrawerEntryReason": {
     "description": "#4367 till sessions: the cash drawer"
@@ -57021,9 +57045,9 @@
   "@tillKeysEmpty": {
     "description": "#4366 the till"
   },
-  "tillKeysTitle": "Items to ring up",
+  "tillKeysTitle": "Quick keys",
   "@tillKeysTitle": {
-    "description": "#4366 the till"
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Add a widget",
   "@tillLayoutAdd": {

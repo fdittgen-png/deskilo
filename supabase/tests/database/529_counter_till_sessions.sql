@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4367 (0905-0907, CS5): a till is opened with its float (one open session per till, a lost answer recovers the same one), takes paid-in and paid-out entries with a reason from the business's list (a paid-out above the limit needs the right to record outgoing payments), the expected cash is derived and hidden from a blind count, the close records the counted amount, the difference and its reason, and a closed session is frozen. Rolled back.
 begin;
-select plan(34);
+select plan(38);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -124,6 +124,14 @@ select is(pg_temp.run_as(pg_temp.u(2), 'select count(*)::text from public.counte
 select is(pg_temp.run_as(pg_temp.u(3), 'select count(*)::text from public.counter_till_sessions'), '2', 'the finances read every session');
 select is(pg_temp.run_as(pg_temp.u(3), 'select count(*)::text from public.counter_cash_entries'), '2', 'and every entry');
 select is(left(pg_temp.sexp(2, pg_temp.f(current_setting('t.s'), 'session_id')::uuid), 9), 'ERR DKN01', 'the counter does not read the expected cash of a closed session either, nor of one it did not open');
+
+-- the correction of a closed session: a counter-entry in the till's next session; the closed one keeps its figures
+select is(pg_temp.f(pg_temp.entry(2, 7035, pg_temp.f(current_setting('t.s2'), 'session_id')::uuid, 'paid_in', 260, 'other'), 'session_id'), pg_temp.f(current_setting('t.s2'), 'session_id'),
+  'the 2.60 missing at the close comes back as a counter-entry of the till''s next session');
+select is((select counted_minor || ' ' || expected_minor || ' ' || difference_minor from public.counter_till_sessions where id = pg_temp.f(current_setting('t.s'), 'session_id')::uuid), '14000 14260 -260',
+  'the closed session keeps its counted amount, its expected cash and its difference');
+select is(pg_temp.f(pg_temp.sexp(3, pg_temp.f(current_setting('t.s2'), 'session_id')::uuid), 'expected_minor'), '5260', 'the next session''s expected cash carries the counter-entry: 50.00 + 2.60');
+select is(pg_temp.f(pg_temp.sexp(3, pg_temp.f(current_setting('t.s'), 'session_id')::uuid), 'expected_minor'), '14260', 'and the closed session''s expected cash is unchanged');
 
 -- the blind count: the refusal of a difference carries no figure for the counter; an entry goes into the opener's session; names; the export
 select is(pg_temp.sclose(2, 7040, pg_temp.f(current_setting('t.s2'), 'session_id')::uuid, 1), 'ERR DKL13 {"reason": "difference_reason"}', 'a close that lacks its reason is refused without saying how far off the count was: the figure is the expected cash seen through the counted one');

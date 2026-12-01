@@ -114,5 +114,9 @@
   "settingHintCounterMaxDiscount": "Der größte Rabatt in Prozent, den eine Kassiererin oder ein Kassierer auf eine Kassenzeile geben darf. 0 heißt: kein Rabatt an der Kasse.",
   "tillDayDepositsReturned": "Zurückgenommenes Pfand: {amount}",
   "tillDrawerTillNotes": "Scheine und Münzen dieser Kasse",
-  "tillDrawerTillNotesHint": "Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung."
+  "tillDrawerTillNotesHint": "Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung.",
+  "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
+  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
+  "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
+  "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen."
 }

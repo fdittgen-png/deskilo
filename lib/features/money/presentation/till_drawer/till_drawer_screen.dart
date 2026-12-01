@@ -14,6 +14,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -21,8 +22,11 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
+import '../../domain/till_drawer_rules.dart';
+import '../../providers/purchase_providers.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
+import '../../providers/till_providers.dart';
 import '../screens/till_board_cashier.dart';
 import 'cash_entry_sheet.dart';
 import 'close_sheet.dart';
@@ -134,9 +138,30 @@ class _TillCard extends ConsumerWidget {
   Future<void> _entry(BuildContext context, WidgetRef ref, DrawerSession session) async {
     final settings = await ref.read(drawerSettingsProvider.future);
     final reasons = await ref.read(cashReasonsProvider(workspaceId).future);
+    final purchases = await _purchasesToName(ref);
     if (!context.mounted) return;
-    final done = await showCashEntrySheet(context, ref.read(tillDrawerCommandsProvider(workspaceId)), session: session, currency: currency, settings: settings, reasons: reasons);
+    final input = CashEntryInput(session: session, currency: currency, settings: settings, reasons: reasons, purchases: purchases);
+    final done = await showCashEntrySheet(context, ref.read(tillDrawerCommandsProvider(workspaceId)), input);
     if (done && context.mounted) AppSnack.success(context, context.l10n.tillDrawerEntryDone);
+  }
+
+  /// #4367 -- the purchases a paid-out may name: none where the business keeps no purchases or they could not be read, a
+  /// refusal where this person may neither see the finances nor manage purchases (the server's read rule, 0461).
+  Future<PaidOutPurchases> _purchasesToName(WidgetRef ref) async {
+    switch (ref.read(mayReadPurchasesProvider)) {
+      case null:
+        return const PaidOutPurchases.off();
+      case false:
+        return const PaidOutPurchases.notReadable();
+      case true:
+        break;
+    }
+    try {
+      return PaidOutPurchases.of(await ref.read(purchasesProvider(workspaceId).future), currency);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the purchases a paid-out may name were not read', error: e, stackTrace: st);
+      return const PaidOutPurchases.off();
+    }
   }
 
   Future<void> _close(BuildContext context, WidgetRef ref, DrawerSession session) async {

@@ -26040,6 +26040,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceJournalMember => 'Adhérents';
 
   @override
+  String get numberSequenceJournalUnknown => 'Une autre série de numérotation';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Déclarations de TVA';
 
   @override
@@ -43888,6 +43891,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Enregistrer en A4 pour la comptabilité';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Journée d\'activité : $date';
   }
@@ -44128,6 +44134,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerEntryPaidOut => 'Sortie';
 
   @override
+  String get tillDrawerEntryPurchase => 'Payé pour l\'achat';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'Aucun achat';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'Aucun achat dans cette devise à nommer.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Nommer l\'achat payé demande le droit de voir les finances ou de gérer les achats.';
+
+  @override
   String get tillDrawerEntryReason => 'Motif';
 
   @override
@@ -44283,7 +44303,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n\'y a encore rien à vendre. Ajoutez d\'abord des articles dans le stock.';
 
   @override
-  String get tillKeysTitle => 'Articles à encaisser';
+  String get tillKeysTitle => 'Touches rapides';
 
   @override
   String get tillLayoutAdd => 'Ajouter un élément';

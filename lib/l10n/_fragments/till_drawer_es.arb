@@ -114,5 +114,9 @@
   "settingHintCounterMaxDiscount": "El descuento máximo, en porcentaje, que un cajero puede aplicar a una línea de caja. 0 significa ningún descuento en la caja.",
   "tillDayDepositsReturned": "Envases devueltos: {amount}",
   "tillDrawerTillNotes": "Billetes y monedas de este cajón",
-  "tillDrawerTillNotesHint": "El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda."
+  "tillDrawerTillNotesHint": "El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.",
+  "tillDrawerEntryPurchase": "Pagado por la compra",
+  "tillDrawerEntryPurchaseNone": "Ninguna compra",
+  "tillDrawerEntryPurchaseNotAllowed": "Nombrar la compra pagada requiere el derecho de ver las finanzas o de gestionar las compras.",
+  "tillDrawerEntryPurchaseNoneToName": "Ninguna compra en esta moneda que nombrar."
 }

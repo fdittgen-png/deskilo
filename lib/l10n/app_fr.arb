@@ -14984,6 +14984,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Une autre série de numérotation",
   "numberSequenceJournalVatDeclaration": "Déclarations de TVA",
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
@@ -25818,6 +25819,7 @@
   "tillDayRefusalFuture": "Une journée ne peut pas être clôturée avant d'avoir commencé.",
   "tillDayRefusalNothing": "Aucune session n'a été fermée ce jour : il n'y a rien à clôturer.",
   "tillDayRefusalTillOpen": "La caisse {name} est encore ouverte. Comptez-la et fermez-la d'abord.",
+  "tillDayReportA4": "Enregistrer en A4 pour la comptabilité",
   "tillDayReportDate": "Journée d'activité : {date}",
   "tillDayReportNotPrinted": "Le rapport du jour n'a pas été imprimé. Vérifiez l'imprimante et réessayez.",
   "tillDayReportTitle": "Rapport de journée {number}",
@@ -25889,6 +25891,10 @@
   "tillDrawerEntryLimit": "Au-delà de {limit}, une sortie est enregistrée par une personne qui peut enregistrer des paiements sortants.",
   "tillDrawerEntryPaidIn": "Entrée",
   "tillDrawerEntryPaidOut": "Sortie",
+  "tillDrawerEntryPurchase": "Payé pour l'achat",
+  "tillDrawerEntryPurchaseNone": "Aucun achat",
+  "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
+  "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
   "tillDrawerEntryReason": "Motif",
   "tillDrawerEntryReasonMissing": "Choisissez un motif.",
   "tillDrawerEntrySubmit": "Enregistrer",
@@ -25932,7 +25938,10 @@
   "tillFailed": "La caisse n'a pas pu le faire. Réessayez.",
   "tillKeyInStock": "{quantity} en stock",
   "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
-  "tillKeysTitle": "Articles à encaisser",
+  "tillKeysTitle": "Touches rapides",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillLayoutAdd": "Ajouter un élément",
   "tillLayoutCalcPrice": "Prendre comme prix",
   "@tillLayoutCalcPrice": {

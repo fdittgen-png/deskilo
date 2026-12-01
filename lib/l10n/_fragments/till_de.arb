@@ -156,6 +156,10 @@
   "@tillCategoryAll": {
     "description": "#4366 the till"
   },
+  "tillKeysTitle": "Schnelltasten",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillScanLabel": "Code scannen",
   "@tillScanLabel": {
     "description": "#4366 the till"
@@ -288,5 +292,6 @@
   "tillDrawerNotSet": "Am Drucker dieser Kasse ist keine Kassenlade eingestellt.",
   "tillDrawerOpened": "Die Kassenlade ist offen.",
   "tillDrawerKickFailed": "Die Kassenlade ging nicht auf. Prüfen Sie den Drucker, an dem sie hängt.",
-  "tillDayReportNotPrinted": "Der Tagesbericht wurde nicht gedruckt. Prüfen Sie den Drucker und versuchen Sie es erneut."
+  "tillDayReportNotPrinted": "Der Tagesbericht wurde nicht gedruckt. Prüfen Sie den Drucker und versuchen Sie es erneut.",
+  "tillDayReportA4": "Als A4 für die Buchhaltung speichern"
 }

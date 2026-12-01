@@ -6,6 +6,8 @@
 // cash and the difference as they type. The figures of the close are shown after it.
 import 'package:flutter/material.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -178,13 +180,23 @@ class _CloseForm {
   }
 
   Widget _countField(VoidCallback refresh) => _input.byDenomination
-      ? DenominationFields(rows: _rows, currency: _currency)
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
+            ),
+            DenominationFields(rows: _rows, currency: _currency),
+          ],
+        )
       : AppAmountField(
           key: const ValueKey('drawer-counted'),
           controller: _fields['counted'],
           fieldKey: 'amount',
           label: _l10n.tillDrawerCounted,
           helper: (_input.expected == null ? _l10n.tillDrawerCountedHelpBlind : _l10n.tillDrawerCountedHelp),
+          help: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
           currency: _currency,
           allowNegative: false,
           autofocus: true,
@@ -193,7 +205,12 @@ class _CloseForm {
 
   List<Widget> _reasonField() => [
     const FormGap(),
-    Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_context).textTheme.titleSmall),
+    Row(
+      children: [
+        Expanded(child: Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_context).textTheme.titleSmall)),
+        HelpDot(_l10n.tillDrawerDifferenceReason, anchor: HelpAnchor.moneyTillDrawerDifference),
+      ],
+    ),
     if (_askReason) Text(_l10n.tillDrawerDifferenceAsked),
     const FormGap.small(),
     AppChoiceChips<String>(

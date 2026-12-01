@@ -114,5 +114,9 @@
   "settingHintCounterMaxDiscount": "Lo sconto massimo, in percentuale, che un cassiere può applicare a una riga di cassa. 0 significa nessuno sconto alla cassa.",
   "tillDayDepositsReturned": "Vuoti resi: {amount}",
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
-  "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta."
+  "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
+  "tillDrawerEntryPurchase": "Pagato per l'acquisto",
+  "tillDrawerEntryPurchaseNone": "Nessun acquisto",
+  "tillDrawerEntryPurchaseNotAllowed": "Indicare l'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.",
+  "tillDrawerEntryPurchaseNoneToName": "Nessun acquisto in questa valuta da indicare."
 }

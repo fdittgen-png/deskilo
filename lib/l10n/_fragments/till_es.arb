@@ -156,6 +156,10 @@
   "@tillCategoryAll": {
     "description": "#4366 the till"
   },
+  "tillKeysTitle": "Teclas rápidas",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillScanLabel": "Escanear un código",
   "@tillScanLabel": {
     "description": "#4366 the till"
@@ -288,5 +292,6 @@
   "tillDrawerNotSet": "No hay cajón configurado en la impresora de esta caja.",
   "tillDrawerOpened": "El cajón está abierto.",
   "tillDrawerKickFailed": "El cajón no se abrió. Compruebe la impresora a la que está conectado.",
-  "tillDayReportNotPrinted": "El informe del día no se imprimió. Compruebe la impresora e inténtelo de nuevo."
+  "tillDayReportNotPrinted": "El informe del día no se imprimió. Compruebe la impresora e inténtelo de nuevo.",
+  "tillDayReportA4": "Guardar en A4 para la contabilidad"
 }

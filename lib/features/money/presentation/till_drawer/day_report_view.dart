@@ -21,7 +21,7 @@ Future<void> showDayReport(BuildContext context, DayReport report, {required Str
     child: Scaffold(
       appBar: AppBar(
         title: Text(c.l10n.tillDayReportTitle(report.number)),
-        actions: [DayReportPrintButton(report: report, currency: currency)], // #4368
+        actions: [DayReportA4Button(report: report, currency: currency), DayReportPrintButton(report: report, currency: currency)], // #4368, #4367
         leading: IconButton(key: const ValueKey('day-report-close'), tooltip: MaterialLocalizations.of(c).closeButtonTooltip, icon: const Icon(Icons.close), onPressed: () => Navigator.of(c).pop()),
       ),
       body: _DayReportView(report: report, currency: currency, reasons: reasons),

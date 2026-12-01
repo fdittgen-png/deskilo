@@ -33,10 +33,13 @@ PostgrestException _refused(String code, String message, {String? reason, Map<St
 typedef DrawerRules = DrawerSettings;
 
 class _Entry {
-  _Entry(this.kind, this.amount);
+  _Entry(this.kind, this.amount, {this.purchase});
 
   final String kind;
   final int amount;
+
+  /// #4367 -- the purchase document a paid-out paid, when it names one.
+  final String? purchase;
 }
 
 class _Session {
@@ -302,7 +305,7 @@ class DemoTillDrawer implements TillDrawerPort {
     if (kind == 'paid_out' && limit > 0 && amountMinor > limit && !canRecordOutgoing()) {
       throw _refused(DkCode.dkl13, 'a paid-out above the limit', reason: 'above_limit', more: {'limit_minor': '$limit'});
     }
-    session.entries.add(_Entry(kind, amountMinor));
+    session.entries.add(_Entry(kind, amountMinor, purchase: entry.purchaseDocumentId));
     return _answered[requestId] = DrawerEntryMade(entryId: _id('entry'), kind: kind, amountMinor: amountMinor);
   }
 
@@ -375,9 +378,19 @@ class DemoTillDrawer implements TillDrawerPort {
     }
     final sessions = _sessions.values.where((s) => s.closed && !s.inDayClose).toList();
     if (sessions.isEmpty) throw _refused(DkCode.dkl14, 'nothing to close on this day', reason: 'nothing_to_close');
+    final report = _report(sessions, businessDate);
+    for (final s in sessions) {
+      s.inDayClose = true;
+    }
+    _closes.add((businessDate, report));
+    return _answered[requestId] = report;
+  }
+
+  /// The numbered report of the closed [sessions] on [businessDate].
+  DayReport _report(List<_Session> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
     final numbers = [for (final s in sessions) ...s.receipts];
-    final report = DayReport(
+    return DayReport(
       dayCloseId: _id('day'),
       number: 'DC-${(_closes.length + 1).toString().padLeft(4, '0')}',
       businessDate: businessDate,
@@ -405,11 +418,43 @@ class DemoTillDrawer implements TillDrawerPort {
       paidInMinor: sessions.fold(0, (a, s) => a + s._sum('paid_in')),
       paidOutMinor: sessions.fold(0, (a, s) => a + s._sum('paid_out')),
     );
-    for (final s in sessions) {
-      s.inDayClose = true;
+  }
+
+  /// #4367 -- a session opened on [tillId] with [floatMinor] for the Demo's seed, as an open keeps it; its id.
+  String seedSession(String tillId, int floatMinor) {
+    final s = _Session(_id('session'), tillId, floatMinor, me());
+    _sessions[s.id] = s;
+    return s.id;
+  }
+
+  /// #4367 -- the Demo's closed day, as the server keeps one: a paid-out of [paidOutMinor] for the expense
+  /// [purchaseId] paid, the count of [countedMinor] closed with the business's own reason [reason] (named
+  /// [reasonName] in the list of reasons), and the day [businessDate] closed with the session in its report.
+  void seedClosedDay(
+    String sessionId, {
+    required ({int minor, String purchaseId}) paidOut,
+    required int countedMinor,
+    required ({String code, String name}) reason,
+    required String businessDate,
+  }) {
+    if (!_reasons.any((r) => r.code == reason.code)) {
+      _reasons.add(
+        CashReason(
+          code: reason.code,
+          builtin: false,
+          name: reason.name,
+          processes: const {CashReasonProcess.countDifference},
+          position: 100,
+        ),
+      );
     }
-    _closes.add((businessDate, report));
-    return _answered[requestId] = report;
+    final s = _sessions[sessionId]!
+      ..entries.add(_Entry('paid_out', paidOut.minor, purchase: paidOut.purchaseId))
+      ..closed = true
+      ..counted = countedMinor
+      ..reason = reason.code
+      ..inDayClose = true;
+    _closes.add((businessDate, _report([s], businessDate)));
   }
 
   @override

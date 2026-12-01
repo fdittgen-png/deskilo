@@ -25998,6 +25998,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalMember => 'Mitglieder';
 
   @override
+  String get numberSequenceJournalUnknown => 'Ein anderer Nummernkreis';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
 
   @override
@@ -43842,6 +43845,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Als A4 für die Buchhaltung speichern';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Geschäftstag: $date';
   }
@@ -44081,6 +44087,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerEntryPaidOut => 'Entnahme';
 
   @override
+  String get tillDrawerEntryPurchase => 'Bezahlt für den Einkauf';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'Kein Einkauf';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'Kein Einkauf in dieser Währung zu nennen.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.';
+
+  @override
   String get tillDrawerEntryReason => 'Grund';
 
   @override
@@ -44238,7 +44258,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.';
 
   @override
-  String get tillKeysTitle => 'Artikel zum Kassieren';
+  String get tillKeysTitle => 'Schnelltasten';
 
   @override
   String get tillLayoutAdd => 'Element hinzufügen';

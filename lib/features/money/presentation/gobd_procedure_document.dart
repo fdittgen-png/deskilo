@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/instance/schema_compatibility.dart';
+import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/vat/retention.dart';
 import '../../../l10n/app_localizations.dart';
 import 'widgets/retention_clocks_tile.dart';
@@ -123,14 +124,7 @@ String _retentionLine(AppLocalizations l10n, RetentionRule r, String until) =>
           );
 
 String _sequence(AppLocalizations l10n, NumberSequence s) {
-  final journal = switch (s.journal) {
-    'credit_note' => l10n.numberSequenceJournalCreditNote,
-    'vat_declaration' => l10n.numberSequenceJournalVatDeclaration,
-    'member' => l10n.numberSequenceJournalMember,
-    'payment' => l10n.invoicePdfPayments,
-    'invoice' => l10n.featureInvoicing,
-    _ => s.journal,
-  };
+  final journal = numberJournalLabel(l10n, s.kind);
   final datePart = switch (s.datePart) {
     NumberDatePart.none => l10n.numberSequenceDateNone,
     NumberDatePart.year => l10n.numberSequenceDateYear,

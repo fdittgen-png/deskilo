@@ -394,6 +394,10 @@
   "@tillCategoryAll": {
     "description": "#4366 the till"
   },
+  "tillKeysTitle": "Quick keys",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillScanLabel": "Scan a code",
   "@tillScanLabel": {
     "description": "#4366 the till"
@@ -417,5 +421,9 @@
   "tillDayReportNotPrinted": "The day report was not printed. Check the printer and try again.",
   "@tillDayReportNotPrinted": {
     "description": "#4368 the day report could not be printed"
+  },
+  "tillDayReportA4": "Save on A4 for the books",
+  "@tillDayReportA4": {
+    "description": "#4367 the day report saved as an A4 PDF, to be filed with the books"
   }
 }

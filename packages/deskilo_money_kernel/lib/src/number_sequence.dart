@@ -6,6 +6,7 @@
 // and serialised only against writers of the same series. This is the
 // owner's view of the format and the counter, never a way to take one.
 import 'date_text.dart';
+import 'number_journal.dart';
 
 enum NumberDatePart { none, year, yearMonth }
 
@@ -24,8 +25,12 @@ class NumberSequence {
     this.stored = false,
   });
 
-  /// `invoice`, `credit_note`, … — what the series numbers.
+  /// What the series numbers, as stored; read it as [kind].
   final String journal;
+
+  /// [journal] decoded: a name this app does not know is
+  /// [NumberJournal.unknown].
+  NumberJournal get kind => NumberJournal.fromWire(journal);
   final String prefix;
   final String suffix;
   final NumberDatePart datePart;
@@ -48,15 +53,9 @@ class NumberSequence {
   /// draws from its own series only once that series was saved.
   final bool stored;
 
-  /// The journals every workspace has a series for; the settings screen
-  /// lists them side by side so nobody can miss that two share one.
-  static const List<String> journals = [
-    'invoice',
-    'credit_note',
-    'vat_declaration',
-    'member',
-    'payment',
-  ];
+  /// The stored names of [NumberJournal.offered], the series every
+  /// workspace has.
+  static List<String> get journals => [for (final j in NumberJournal.offered) j.wire];
 
   /// #1320 — the restarts a date part can carry. A number restarts at most
   /// as often as it prints its date, or it prints an earlier number again.

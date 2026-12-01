@@ -6,12 +6,17 @@
 // for it; someone who may see the finances sees the expected cash and the difference as they type. #4373 -- an open
 // session lists the sales recorded offline that the server refused, with their reason, and the numbers it never received.
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
 import 'package:deskilo/features/money/presentation/till_text.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show cashValuesOf;
 import 'package:flutter/material.dart';
@@ -48,6 +53,8 @@ Future<void> _open(
   DrawerSettings settings = _blind,
   String currency = 'EUR',
   TillOfflinePort? offline,
+  List<PurchaseSummary> purchases = const [],
+  Set<WorkspacePermission>? permissions,
 }) async {
   drawer.rules = () => settings;
   await pumpApp(
@@ -58,10 +65,29 @@ Future<void> _open(
       tillDrawerPortProvider.overrideWithValue(drawer),
       drawerSettingsProvider.overrideWith((ref) => settings),
       if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
+      purchasesProvider.overrideWith((ref, id) async => purchases),
+      if (permissions != null) ...[
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
+        myPermissionsProvider.overrideWithValue(permissions),
+      ],
     ],
   );
   await _settle(tester);
 }
+
+/// The drawer that keeps the last entry it was given, to read what a paid-out named.
+class _Recording extends DemoTillDrawer {
+  DrawerEntry? last;
+
+  @override
+  Future<DrawerEntryMade> cashEntry(String workspaceId, {required String requestId, required String sessionId, required DrawerEntry entry}) {
+    last = entry;
+    return super.cashEntry(workspaceId, requestId: requestId, sessionId: sessionId, entry: entry);
+  }
+}
+
+PurchaseSummary _bill(String id, {String currency = 'EUR', PurchaseState state = PurchaseState.approved, PurchaseKind kind = PurchaseKind.bill}) =>
+    PurchaseSummary(id: id, kind: kind, state: state, category: 'Food', reference: id, currency: currency, grossCents: 1240);
 
 /// The drawer with the front counter already open on [float].
 Future<DemoTillDrawer> _openedDrawer({int float = 10000, bool seesFinances = false}) async {
@@ -73,7 +99,7 @@ Future<DemoTillDrawer> _openedDrawer({int float = 10000, bool seesFinances = fal
 void main() {
   _demoRefusesOutsideThePick();
   _offlineReview();
-  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+  for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
     group('the till drawer at ${size.width.toInt()}', () {
       testWidgets('the tills are listed closed, and a till is opened with its float', (tester) async {
         final drawer = DemoTillDrawer();
@@ -146,6 +172,55 @@ void main() {
         await _tap(tester, 'drawer-entry-submit');
         expect(find.text(_en.tillDrawerEntryDone), findsOneWidget);
         expect(find.textContaining('95.00'), findsWidgets);
+      });
+
+      testWidgets('a paid-out names the purchase it paid; a paid-in names none', (tester) async {
+        final drawer = _Recording()..canSeeFinances = () => true;
+        await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
+        await _open(tester, drawer, size, permissions: {WorkspacePermission.viewFinances}, purchases: [
+          _bill('MILK-0412'),
+          _bill('USD-1', currency: 'USD'),
+          _bill('GONE', state: PurchaseState.cancelled),
+          _bill('CREDIT', kind: PurchaseKind.creditNote),
+        ]);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        await _tap(tester, 'drawer-entry-purchase');
+        expect(find.textContaining('MILK-0412'), findsWidgets);
+        for (final hidden in const ['USD-1', 'GONE', 'CREDIT']) {
+          expect(find.textContaining(hidden), findsNothing, reason: 'another currency, a cancelled bill and a credit note are not offered');
+        }
+        await tester.tap(find.textContaining('MILK-0412').last);
+        await _settle(tester);
+        await _type(tester, 'drawer-entry-amount', '12.40');
+        await _tap(tester, 'drawer-entry-reason-expense');
+        await _tap(tester, 'drawer-entry-submit');
+        expect(find.text(_en.tillDrawerEntryDone), findsOneWidget);
+        expect(drawer.last?.purchaseDocumentId, 'MILK-0412');
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        await _tap(tester, 'drawer-entry-paid_in');
+        expect(find.byKey(const ValueKey('drawer-entry-purchase')), findsNothing, reason: 'money paid in pays no purchase');
+      });
+
+      testWidgets('who may not read the purchases is told why a paid-out offers none', (tester) async {
+        await _open(tester, await _openedDrawer(), size, permissions: const {}, purchases: [_bill('MILK-0412')]);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        expect(find.byKey(const ValueKey('drawer-entry-purchase')), findsNothing);
+        expect(find.text(_en.tillDrawerEntryPurchaseNotAllowed), findsOneWidget);
+        expect(find.textContaining('MILK-0412'), findsNothing);
+      });
+
+      testWidgets('with no purchase in the drawer\'s currency a paid-out says there is none to name', (tester) async {
+        await _open(tester, await _openedDrawer(), size, permissions: {WorkspacePermission.managePurchases}, purchases: [_bill('USD-1', currency: 'USD')]);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        expect(find.byKey(const ValueKey('drawer-entry-purchase')), findsNothing);
+        expect(find.text(_en.tillDrawerEntryPurchaseNoneToName), findsOneWidget);
+      });
+
+      testWidgets('a business that keeps no purchases hears nothing of them at a paid-out', (tester) async {
+        await _open(tester, await _openedDrawer(seesFinances: true), size);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        expect(find.byKey(const ValueKey('drawer-entry-purchase')), findsNothing);
+        expect(find.text(_en.tillDrawerEntryPurchaseNotAllowed), findsNothing);
       });
 
       testWidgets('a paid-in offers its own reasons, by name (#4514)', (tester) async {
