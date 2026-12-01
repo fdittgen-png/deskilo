@@ -10,7 +10,8 @@
 --                      supabase/schema/functions/counter_lines_of.sql), the variant check added after the item is read,
 --                      nothing else changed
 
--- restates 0973: the live definition, the variant check added
+-- restates 0973: 11 of 139 lines change
+-- (the live definition, the variant check added)
 create or replace function public.counter_lines_of(p_workspace_id uuid, p_lines jsonb, p_currency text, p_basis text, p_tax_point date)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
