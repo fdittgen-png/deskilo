@@ -16,7 +16,6 @@ import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
-import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
@@ -372,7 +371,6 @@ void main() {
       expect(standaloneMissingList(_en, ['seller_eori_future']), 'seller_eori_future');
       expect(standaloneMissingList(_en, [InvoiceMissing.exemptionReason.wire]),
           invoiceMissingLabel(_en, InvoiceMissing.exemptionReason.wire));
-      expect(totalMismatchKey, StandaloneDraftFact.totalMismatch.wire);
     });
   });
 
