@@ -20,7 +20,7 @@ class ExportSource {
     this.headers = const {},
   }) : everyColumn = false;
 
-  /// #2860 — a table `export_workspace_records` (0540) writes whole: every
+  /// #2860 — a table `export_workspace_records` (0540; its list is rows of `export_tables` since 1047) writes whole: every
   /// column the schema holds, on a sheet named after the table.
   const ExportSource.everyColumn(this.table)
       : sheets = const [],

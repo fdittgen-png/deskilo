@@ -155,6 +155,10 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   A guard comparing whole rows subtracts `public.system_column_names()`.
 - Decisions apply through an AFTER UPDATE trigger on `events`, never a branch in
   `respond_to_event` (0151 idiom).
-- `export_workspace_records` carries the literal table list the export lint reads (`workspace_export_coverage_test`): a table added to the export is a WHOLE restatement of that function in the latest migration, never an anchored patch.
+- Registries are ROWS (#4396), never a restated function: a feature is a row of `feature_registry_entries` (0949,
+  `dart run tool/build_feature_registry_sql.dart`), a template field a row of `template_field_entries` (1046,
+  `dart run tool/build_template_field_registry_sql.dart`), a table the export writes whole a row of `export_tables`
+  (1047: append `('<table>', null)` between the `-- BEGIN/END EXPORT TABLE ROWS` markers, or the right that guards it;
+  `workspace_export_coverage_test` reads every block). Each lint fails on a restatement of the old function.
 - A rendering that exists in SQL and Dart (`profile_full_name` / `fullName`, …) changes
   in both; `personal_info_test` pins Dart to the SQL harness output.

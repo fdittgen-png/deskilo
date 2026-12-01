@@ -810,6 +810,11 @@ constraint expense_schedules.expense_schedules_workspace_id_fkey FOREIGN KEY (wo
 constraint expense_schedules.expense_schedules_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint expense_schedules.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint expense_schedules.system_company_present CHECK ((company_id IS NOT NULL))
+constraint export_tables.export_tables_ord_key UNIQUE (ord)
+constraint export_tables.export_tables_pkey PRIMARY KEY (table_name)
+constraint export_tables.export_tables_required_permission_check CHECK (((required_permission IS NULL) OR (required_permission ~ '^[a-z][A-Za-z]*$'::text)))
+constraint export_tables.export_tables_table_name_check CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))
+constraint export_tables.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint feature_registry_entries.feature_registry_entries_check CHECK (((parent IS NULL) OR (parent <> feature_key)))
 constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR (cardinality(countries) > 0)))
 constraint feature_registry_entries.feature_registry_entries_feature_key_check CHECK ((feature_key ~ '^[A-Za-z][A-Za-z0-9]*$'::text))
@@ -3693,7 +3698,7 @@ routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | defi
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:60e99a54bb53
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7b715189c7e
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
-routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6aacf14b098e
+routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:375d000da647
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
 routine public.feature_available_in(p_country text, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:afd99a4fede6
 routine public.feature_effective(p_workspace_id uuid, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:1d4c5b503042
@@ -5419,6 +5424,7 @@ trigger expense_occurrences.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger expense_repartitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.expense_repartitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger expense_schedules.expense_schedules_title_facts CREATE TRIGGER expense_schedules_title_facts BEFORE UPDATE OF title ON public.expense_schedules FOR EACH ROW EXECUTE FUNCTION expense_schedules_title_facts()
 trigger expense_schedules.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.expense_schedules FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger export_tables.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.export_tables FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger feature_registry_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.feature_registry_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger federation_inbox_receipts.protect_federation_history CREATE TRIGGER protect_federation_history BEFORE DELETE OR UPDATE ON public.federation_inbox_receipts FOR EACH ROW EXECUTE FUNCTION protect_federation_history()
 trigger federation_inbox_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.federation_inbox_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
