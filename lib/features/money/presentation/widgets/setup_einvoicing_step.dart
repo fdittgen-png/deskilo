@@ -3,7 +3,7 @@
 // The setup step "e-invoicing": the platform as the server stores it (the
 // connector, whether it can send, which test environments are ready) and,
 // while none is saved, the connector's documented test addresses
-// (`eInvoiceSandboxDefaults`). The credentials themselves are typed on the
+// (`EInvoiceProvider.sandbox`). The credentials themselves are typed on the
 // e-invoicing platform screen, one tap away: they are secrets the server
 // never returns, and that screen is their one editor. Where the country
 // routes every invoice through its national channel, the guide sends the

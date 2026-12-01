@@ -5,9 +5,10 @@
 // ANAF download id, the PA status); the configuration form sends the
 // connector and only that connector's fields.
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
-import 'package:deskilo/features/money/domain/einvoice_providers.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/einvoice_provider_maps.dart';
 
 Map<String, dynamic> _row({Object? receipt, String format = 'ksefFa3'}) => {
   'id': 'tx-1',

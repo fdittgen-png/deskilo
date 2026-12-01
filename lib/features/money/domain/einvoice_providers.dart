@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:meta/meta.dart';
-
 /// One field a connector needs, as the stored credentials name it ([wire]). A secret is typed, stored
 /// in Vault (0414) and never shown again: the screen only says that one is set. An address field takes
 /// a URL keyboard.
@@ -30,7 +28,7 @@ enum EInvoiceField {
   final bool url;
 
   /// The key of this field in the test environment.
-  String get testKey => eInvoiceTestKey(wire);
+  String get testKey => _testKey(wire);
 }
 
 /// #2358 — the connectors the send-e-invoice function speaks, and what each needs before it can send.
@@ -80,23 +78,4 @@ enum EInvoiceProvider {
 /// #3882 — the key a connector field has in the test environment: the function reads `<field>_uat` for
 /// a sandbox send and never falls back to the production key, and the server classifies the suffixed
 /// key like its base (a secret stays a secret).
-String eInvoiceTestKey(String field) => '${field}_uat';
-
-/// The connectors and their fields by stored name, for the parity lint against connectors.ts.
-@visibleForTesting
-final Map<String, List<String>> eInvoiceProviderFields = {
-  for (final p in EInvoiceProvider.offered) p.wire: [for (final f in p.fields) f.wire],
-};
-
-/// The secret fields by stored name, for the parity lint against the server's classification.
-@visibleForTesting
-final Set<String> eInvoiceSecretFields = {
-  for (final f in EInvoiceField.values) if (f.secret) f.wire,
-};
-
-/// The documented sandboxes by stored names, for the parity lint against connectors.ts.
-@visibleForTesting
-final Map<String, Map<String, String>> eInvoiceSandboxDefaults = {
-  for (final p in EInvoiceProvider.offered)
-    if (p.sandbox.isNotEmpty) p.wire: {for (final e in p.sandbox.entries) e.key.wire: e.value},
-};
+String _testKey(String field) => '${field}_uat';
