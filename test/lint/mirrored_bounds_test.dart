@@ -33,6 +33,7 @@ class Mirror {
   RegExp get dart => RegExp('const\\s+(?:(?:int|double|num)\\s+)?$name\\s*=\\s*([0-9]+);');
 }
 
+const _text = 'lib/core/text/text_limits.dart';
 const _service = 'lib/features/money/domain/service_item.dart';
 const _drawer = 'lib/features/money/domain/till_drawer_rules.dart';
 
@@ -72,6 +73,17 @@ const _mirrors = <Mirror>[
   Mirror('Business Central party number (accounting_business_central.ts)',
       'lib/features/money/domain/accounting_targets_business_central.dart', '_partyNumberLength',
       r'export const PARTY_NUMBER_LENGTH = (\d+);', source: 'supabase/functions/_shared/accounting_business_central.ts'),
+  // #4420 -- a text field's width is the server's cap on the same text.
+  Mirror('TextLimits.addressRegion (0785)', _text, 'addressRegion', r"subdivision ~ '\^\[A-Z0-9-\]\{0,(\d+)\}\$'", migration: '0785'),
+  Mirror('TextLimits.profileAddress (0060)', _text, 'profileAddress', r'check \(char_length\(address\) <= (\d+)\)', migration: '0060'),
+  Mirror('TextLimits.reservationDeletionReason (0121)', _text, 'reservationDeletionReason', r"'reason', left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0121'),
+  Mirror('TextLimits.instanceGrantReason (0360)', _text, 'instanceGrantReason', r'length\(v_reason\) > (\d+) then', migration: '0360'),
+  Mirror('TextLimits.rightsRequestDetails (0327)', _text, 'rightsRequestDetails', r"details text not null default '' check \(char_length\(details\) <= (\d+)\)", migration: '0327'),
+  Mirror('TextLimits.privacyIncidentNote (0666)', _text, 'privacyIncidentNote', r'if length\(v_note\) > (\d+) then', migration: '0666'),
+  Mirror('TextLimits.accessoryName (0022)', _text, 'accessoryName', r'name text not null check \(char_length\(name\) between 1 and (\d+)\)', migration: '0022'),
+  Mirror('TextLimits.conversationGroupTitle (0384)', _text, 'conversationGroupTitle', r'p_title is null or char_length\(btrim\(p_title\)\) not between 1 and (\d+)', migration: '0384'),
+  Mirror('TextLimits.publicPageField (0812)', _text, 'publicPageField', r"length\(v #>> '\{\}'\)>(\d+)", migration: '0812'),
+  Mirror('TextLimits.lotCode (0747)', _text, 'lotCode', r"lot_code text not null default '' check \(char_length\(lot_code\) <= (\d+)\)", migration: '0747'),
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),

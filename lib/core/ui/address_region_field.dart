@@ -10,6 +10,7 @@ import '../../core/text/collation.dart';
 import '../../l10n/app_localizations.dart';
 import '../jurisdiction/installed_postal_layouts.dart';
 import '../l10n/context_l10n.dart';
+import '../text/text_limits.dart';
 import '../theme/app_spacing.dart';
 import 'form_kit.dart';
 
@@ -65,7 +66,7 @@ class _AddressRegionFieldState extends State<AddressRegionField> {
               label: label,
               error: widget.error,
               enabled: widget.enabled,
-              maxLength: 10,
+              maxLength: TextLimits.addressRegion,
               onChanged: (v) => widget.onChanged(regionCode(v)),
             )
           : DropdownButtonFormField<String>(
