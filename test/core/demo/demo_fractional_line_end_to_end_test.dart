@@ -58,8 +58,33 @@ void main() {
   testWidgets('1.5 h at 80.00: editor, issue, PDF, CII, UBL and a 0.5 h credit '
       'agree, and a later tax change leaves them as issued', (tester) async {
     final fixture = DemoFixture.build();
-    final container = ProviderContainer(overrides: demoOverrides(fixture));
-    addTearDown(container.dispose);
+    late ProviderContainer container;
+    late Workspace workspace;
+    // The Demo runs on real time: its container is made and its business opened outside the test's fake clock, so
+    // what it starts keeps running (a provider first read under the fake clock never resolves in real time).
+    await tester.runAsync(() async {
+      container = ProviderContainer(overrides: demoOverrides(fixture))
+        ..listen(currentWorkspaceProvider, (_, _) {});
+      await container.read(currentWorkspaceProvider.future);
+      container.read(activeWorkspaceIdProvider.notifier).activate(_ws);
+      workspace = (await container.read(currentWorkspaceProvider.future))!;
+      // the Demo seeds its archive after the space opens: wait for it, so no
+      // seeding lands between the issue and the reading of its invoice
+      await untilReal(
+        () async =>
+            (await container.read(invoiceQueriesProvider).fetchInvoices(_ws))
+                .isNotEmpty,
+        what: 'the demo archive',
+      );
+      // the business's context (its tax reference, which picks the document
+      // language) is ready on every screen that writes a document
+      container.listen(readyWorkspaceContextProvider, (_, _) {});
+      await untilReal(
+        () => container.read(readyWorkspaceContextProvider) != null,
+        what: 'the business context',
+      );
+    });
+    addTearDown(() => container.dispose());
     final form = StandaloneLineForm(
       from: const StandaloneLine(
         description: '',
@@ -126,7 +151,6 @@ void main() {
       ['1.5', 'hour', 'HUR', '80'],
     );
 
-    late Workspace workspace;
     late Invoice invoice;
     late Invoice credit;
     late List<Invoice> all;
@@ -134,18 +158,6 @@ void main() {
     late CommandOutcome<StandaloneIssued> over;
     Uint8List? pdf;
     await tester.runAsync(() async {
-      container.listen(currentWorkspaceProvider, (_, _) {});
-      await container.read(currentWorkspaceProvider.future);
-      container.read(activeWorkspaceIdProvider.notifier).activate(_ws);
-      workspace = (await container.read(currentWorkspaceProvider.future))!;
-      // the Demo seeds its archive after the space opens: wait for it, so no
-      // seeding lands between the issue and the reading of its invoice
-      await untilReal(
-        () async =>
-            (await container.read(invoiceQueriesProvider).fetchInvoices(_ws))
-                .isNotEmpty,
-        what: 'the demo archive',
-      );
       final members = await container.read(workspaceMembersProvider.future);
       final customer = members.firstWhere((m) => !m.isKiosk && !m.isOwner).id;
 
@@ -359,7 +371,13 @@ void main() {
     expect(_one(cc, 'BilledQuantity'), '0.5');
     expect(_one(cc, 'LineTotalAmount'), '40.00');
     expect(_one(cc, 'DuePayableAmount'), '48.00');
-    expect(_one(cc, 'IssuerAssignedID'), credit.number);
+    expect(
+      _one(
+        cc.findAllElements('ExchangedDocument', namespace: '*').single,
+        'ID',
+      ),
+      credit.number,
+    );
     expect(
       cc
           .findAllElements('InvoiceReferencedDocument', namespace: '*')
