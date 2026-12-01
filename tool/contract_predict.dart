@@ -26,6 +26,7 @@
 //     → splices that answer into assets/instance/contract.txt
 // A patched or altered routine's line is dev's after the migrations: the
 // database job's comparison with the replay stays the proof.
+import 'dart:convert';
 import 'dart:io';
 
 import 'contract_predict/predict.dart';
@@ -37,6 +38,7 @@ const _script = 'scripts/contract_check.sh';
 void main(List<String> args) => exitCode = run(args);
 
 int run(List<String> args) {
+  if (args.length == 1 && args[0] == 'full') return _full();
   if (args.isNotEmpty && args[0] == 'query' && args.length >= 2) {
     return _query(args.sublist(1));
   }
@@ -103,10 +105,41 @@ int _query(List<String> migrations) {
   return _report(scope);
 }
 
+int _full() {
+  final printed = Process.runSync('bash', [_script, '--print-sql']);
+  if (printed.exitCode != 0) {
+    stderr.writeln('$_script --print-sql failed: ${printed.stderr}');
+    return 1;
+  }
+  stdout.writeln(fullContractSql(printed.stdout as String));
+  return 0;
+}
+
+/// [result]: the scoped lines (a json array), or -- read in the migrations'
+/// own transaction -- `{"scoped": [...], "added": [...], "removed": [...]}`.
+/// With the before/after difference every changed key is owned, so nothing
+/// is left unpredicted.
 int _splice(String result, List<String> migrations) {
   final scope = _completeScope(migrations);
-  final entries = parseEntries(File(result).readAsStringSync());
+  final decoded = jsonDecode(File(result).readAsStringSync());
   final file = File(_contract);
+  if (decoded is Map) {
+    List<String> list(String k) => [
+      for (final e in (decoded[k] as List?) ?? const []) e as String,
+    ];
+    final changed = changedEntries(list('added'), list('removed'));
+    final entries = [...list('scoped'), ...changed.added];
+    file.writeAsStringSync(
+      splice(file.readAsStringSync(), scope, entries, keys: changed.keys),
+    );
+    stdout.writeln(
+      'spliced ${entries.toSet().length} entries for '
+      '${scope.routines.length} routines, ${scope.tables.length} tables and '
+      '${changed.keys.length} changed keys',
+    );
+    return 0;
+  }
+  final entries = parseEntries(jsonEncode(decoded));
   file.writeAsStringSync(splice(file.readAsStringSync(), scope, entries));
   stdout.writeln(
     'spliced ${entries.length} entries for '

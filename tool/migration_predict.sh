@@ -14,10 +14,12 @@
 #
 # The contract lines are those of every routine the migrations create, drop, patch by anchor or change with `alter
 # function` (its volatility, security and search_path, and the body digest pg_get_functiondef prints them into), and of
-# every constraint and trigger of a table they create or change (`tool/contract_predict.dart query|splice`). A line read
+# every constraint and trigger of a table they create or change (`tool/contract_predict.dart query|splice`); and, read in
+# the same transaction, every contract line that differs before and after them -- a constraint rewritten by dynamic SQL
+# (1049's event type checks), a patch loop naming its routines in data -- so nothing is left unpredicted. A line read
 # after an anchored patch is dev's, which may have drifted from the replay: the database job's comparison stays the proof,
-# and its contract.txt and report/functions/ are then what to commit. Only a patch loop that names its routines in data
-# is not predicted (exit 2, named).
+# and its contract.txt and report/functions/ are then what to commit. With --applied there is no before: only the named
+# scope is read, and a patch loop naming its routines in data is reported (exit 2).
 #
 # Every repository migration above dev's schema version is applied first, in order, and named (a lane need not know
 # what dev lacks); the files given are added after them unless they are among them. Dev at a version whose file is not
@@ -109,12 +111,31 @@ sed 's/Running build hooks\.\.\.//g' "$work/contract.err" | grep . >&2 || true
 ((contract_exit == 0 || contract_exit == 2)) || { echo "migration_predict: contract_predict query failed ($contract_exit)" >&2; exit 70; }
 [[ -n "${contract_query// /}" ]] || contract_query='select null::json as lines'
 [[ "$contract_query" != *'$c$'* ]] || { echo "migration_predict: the contract query holds the quote tag" >&2; exit 70; }
-{
-  echo 'begin;'
-  [[ -n "$applied" ]] || for f in "$@"; do cat "$f"; echo; done
-  printf 'do $predict$ declare j text; c text; begin execute $q$%s$q$ into j; execute $c$%s$c$ into c; raise exception %s, json_build_object(%s, j::json, %s, coalesce(c::json, %s))::text; end $predict$;\nrollback;\n' \
-    "$query" "${contract_query%;}" "'PREDICT%'" "'functions'" "'contract'" "'[]'::json"
-} > "$work/predict.sql"
+full_query=$(dart run "$here/tool/contract_predict.dart" full 2>/dev/null)
+[[ "$full_query" == *'json_agg'* && "$full_query" != *'$f$'* ]] || { echo "migration_predict: contract_predict full failed" >&2; exit 70; }
+if [[ -n "$applied" ]]; then
+  # nothing applied: the lines of what the files name, as dev holds them
+  {
+    echo 'begin;'
+    printf 'do $predict$ declare j text; c text; begin execute $q$%s$q$ into j; execute $c$%s$c$ into c; raise exception %s, json_build_object(%s, j::json, %s, coalesce(c::json, %s))::text; end $predict$;\nrollback;\n' \
+      "$query" "${contract_query%;}" "'PREDICT%'" "'functions'" "'contract'" "'[]'::json"
+  } > "$work/predict.sql"
+else
+  # the whole contract before the migrations and after them, in their transaction: every line that changed is owned,
+  # however the migration changed it (a constraint rewritten by dynamic SQL, a patch loop naming its routines in data)
+  contract_exit=0
+  {
+    echo 'begin;'
+    printf 'create temp table _predict_before on commit drop as %s;\n' "$full_query"
+    for f in "$@"; do cat "$f"; echo; done
+    printf 'do $predict$ declare j text; c text; a json; added json; removed json; begin execute $q$%s$q$ into j; execute $c$%s$c$ into c; execute $f$%s$f$ into a;\n' \
+      "$query" "${contract_query%;}" "$full_query"
+    printf '  select coalesce(json_agg(x), %s) into added from json_array_elements_text(a) x where x not in (select json_array_elements_text(lines) from _predict_before);\n' "'[]'::json"
+    printf '  select coalesce(json_agg(x), %s) into removed from (select json_array_elements_text(lines) x from _predict_before) b where x not in (select json_array_elements_text(a));\n' "'[]'::json"
+    printf '  raise exception %s, json_build_object(%s, j::json, %s, json_build_object(%s, coalesce(c::json, %s), %s, added, %s, removed))::text; end $predict$;\nrollback;\n' \
+      "'PREDICT%'" "'functions'" "'contract'" "'scoped'" "'[]'::json" "'added'" "'removed'"
+  } > "$work/predict.sql"
+fi
 supabase db query --linked --project-ref "$project" -f "$work/predict.sql" > "$work/out" 2>&1 || true
 
 python3 -I - "$work/out" "$work/answer.json" "$work/contract.json" <<'PY'
@@ -130,7 +151,7 @@ msg = outer['error']['message']
 text = json.loads(msg[msg.index('{'):])['message']
 body, _ = json.JSONDecoder().raw_decode(text[text.index('PREDICT') + 7:])
 json.dump(body['functions'] or {}, open(sys.argv[2], 'w', encoding='utf-8'))
-json.dump(body['contract'] or [], open(sys.argv[3], 'w', encoding='utf-8'))
+json.dump(body['contract'] if body['contract'] is not None else [], open(sys.argv[3], 'w', encoding='utf-8'))
 PY
 dart run "$here/tool/contract_predict.dart" splice "$work/contract.json" "$@" 2>&1 | sed 's/Running build hooks\.\.\.//g' | grep . || true
 

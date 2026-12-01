@@ -172,4 +172,40 @@ end $m$;
     expect(owned, isNotEmpty);
     expect(splice(contract, scope, owned), contract);
   });
+
+  test('an entry is named by its routine signature, or its table and name', () {
+    expect(
+      entryKey('routine public.f(p int) -> int | function | invoker | volatile | exec:- | body:abc'),
+      'routine public.f(p int)',
+    );
+    expect(
+      entryKey("constraint events.events_type_check CHECK ((type = 'x'::text))"),
+      'constraint events.events_type_check',
+    );
+    expect(entryKey('trigger t.tr CREATE TRIGGER tr AFTER INSERT ON public.t'), 'trigger t.tr');
+  });
+
+  test('what changed before and after is owned, however it was changed: a '
+      'rewritten constraint is replaced, a dropped one removed', () {
+    const before = '# header\n'
+        "constraint events.events_type_check CHECK ((type = 'a'::text))\n"
+        'constraint gone.gone_check CHECK (true)\n'
+        'routine public.keep() -> int | function | invoker | volatile | exec:- | body:111\n';
+    final changed = changedEntries(
+      ["constraint events.events_type_check CHECK ((type = 'b'::text) OR (type = 'a'::text))"],
+      [
+        "constraint events.events_type_check CHECK ((type = 'a'::text))",
+        'constraint gone.gone_check CHECK (true)',
+      ],
+    );
+    final after = splice(
+      before,
+      MigrationScope({}, {}, []),
+      changed.added,
+      keys: changed.keys,
+    );
+    expect(after, '# header\n'
+        "constraint events.events_type_check CHECK ((type = 'b'::text) OR (type = 'a'::text))\n"
+        'routine public.keep() -> int | function | invoker | volatile | exec:- | body:111\n');
+  });
 }

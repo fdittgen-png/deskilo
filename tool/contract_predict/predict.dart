@@ -143,14 +143,52 @@ String predictionSql(String contractSql, MigrationScope scope) {
       ' where line like any (array[${patterns.join(', ')}]);';
 }
 
+/// The whole contract query as ONE json array of lines (#4563: read before
+/// and after a lane's migrations in their transaction, to see what changed).
+String fullContractSql(String contractSql) {
+  final end = contractSql.lastIndexOf('order by 1');
+  if (end < 0 || !contractSql.contains('with r as')) {
+    throw const FormatException('contract query not found in --print-sql');
+  }
+  return 'select coalesce(json_agg(line order by line collate "C"), \'[]\'::json) as lines '
+      'from (${contractSql.substring(0, end)}) q';
+}
+
 bool _isEntryStart(String l) =>
     l.startsWith('routine ') ||
     l.startsWith('constraint ') ||
     l.startsWith('trigger ');
 
+/// What names an entry: `routine public.f(args)`, `constraint t.name` or
+/// `trigger t.name` -- the part a change of the entry keeps.
+String entryKey(String line) {
+  if (line.startsWith('routine ')) {
+    final i = line.indexOf(' -> ');
+    return i < 0 ? line : line.substring(0, i);
+  }
+  final parts = line.split(' ');
+  return parts.length < 2 ? line : '${parts[0]} ${parts[1]}';
+}
+
+/// #4563 -- what the migrations changed, read in their own transaction: the
+/// lines the full contract query gives after them and not before ([added]),
+/// and before and not after ([removed]). Every key either names is owned,
+/// however the migration changed it (a constraint rewritten by dynamic SQL,
+/// a patch loop naming its routines in data): [added] is what it is now.
+({Set<String> keys, List<String> added}) changedEntries(
+  List<String> added,
+  List<String> removed,
+) => (keys: {for (final l in [...added, ...removed]) entryKey(l)}, added: added);
+
 /// [contract] with every entry [scope] owns replaced by [entries], sorted
-/// the way the replay sorts (bytewise, `collate "C"`), header kept.
-String splice(String contract, MigrationScope scope, List<String> entries) {
+/// the way the replay sorts (bytewise, `collate "C"`), header kept. An entry
+/// whose key is in [keys] is owned too.
+String splice(
+  String contract,
+  MigrationScope scope,
+  List<String> entries, {
+  Set<String> keys = const {},
+}) {
   final lines = contract.split('\n');
   if (lines.isNotEmpty && lines.last.isEmpty) lines.removeLast();
   final header = <String>[];
@@ -165,6 +203,7 @@ String splice(String contract, MigrationScope scope, List<String> entries) {
     }
   }
   bool owned(String e) =>
+      keys.contains(entryKey(e.split('\n').first)) ||
       scope.routines.any((r) => e.startsWith('routine public.$r(')) ||
       scope.tables.any(
         (t) => e.startsWith('constraint $t.') || e.startsWith('trigger $t.'),
@@ -172,7 +211,7 @@ String splice(String contract, MigrationScope scope, List<String> entries) {
   final kept = [
     for (final e in body)
       if (!owned(e)) e,
-    ...entries,
+    ...{...entries},
   ]..sort((a, b) => _bytes(a).compareTo(_bytes(b)));
   return '${[...header, ...kept].join('\n')}\n';
 }

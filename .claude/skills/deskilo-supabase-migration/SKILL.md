@@ -108,11 +108,12 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   transaction on dev it applies the branch's migrations above dev's version and writes both the contract
   lines and the function snapshots (below). It owns every routine the migrations create, drop, patch by
   anchor or change with `alter function` (volatility, security, search_path: the line and its body digest),
-  and every constraint and trigger of a table they create or change. A line read after an anchored patch
+  and every constraint and trigger of a table they create or change, and every contract line that differs
+  before and after them in that transaction (a constraint rewritten by dynamic SQL). A line read after an anchored patch
   is dev's text, which can drift from the replay: the preview's comparison stays the proof.
   (`tool/contract_predict.dart sql|apply` and `tool/function_snapshot_predict.sh` still work alone.)
-- **Exit 2** names what it cannot predict — a patch loop that names its routines in
-  data. Then the replay answers, BEFORE the pull request opens (#3751): push the
+- **Exit 2** names what it cannot predict (the old `contract_predict.dart sql|apply`, or
+  `--applied` with a patch loop naming its routines in data). Then the replay answers, BEFORE the pull request opens (#3751): push the
   branch, `gh workflow run db-preview.yml --ref <branch>` (the replay from empty, the
   policies, the contract and `supabase test db`: one job, about 8 minutes), and when
   its verdict names a file, `gh run download <run> -n database-preview` and commit its
