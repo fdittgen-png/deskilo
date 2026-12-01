@@ -27,7 +27,8 @@ import 'package:meta/meta.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../domain/money_repository.dart';
+import '../domain/billing_rules_repository.dart';
+import '../domain/expense_repository.dart';
 import '../domain/workspace_status.dart';
 
 /// Distributed. [id] is the repartition; [ruleRemembered] says whether
@@ -69,9 +70,10 @@ bool isRepartitionNotBooked(CommandOutcome<RepartitionBooked> outcome) =>
 /// so the widgets stayed counted and the point of the extraction was
 /// only half made.
 class Repartitions {
-  const Repartitions(this._money);
+  const Repartitions(this._expenses, this._rules);
 
-  final MoneyRepository _money;
+  final ExpenseRepository _expenses;
+  final BillingRulesRepository _rules;
 
   /// Distributes [shares], then says whether they BOOKED or were merely
   /// FILED awaiting a validation rule.
@@ -91,7 +93,7 @@ class Repartitions {
     required String period,
     required List<RepartitionShare> shares,
   }) async {
-    final id = await _money.distributeExpense(
+    final id = await _expenses.distributeExpense(
       workspaceId: workspaceId,
       title: title,
       amountCents: amountCents,
@@ -99,7 +101,7 @@ class Repartitions {
       period: period,
       shares: shares,
     );
-    final filed = (await _money.fetchExpenseRepartitions(workspaceId))
+    final filed = (await _expenses.fetchExpenseRepartitions(workspaceId))
         .where((r) => r.id == id)
         .firstOrNull;
     return DistributedExpense(id: id, pending: filed?.isPending ?? false);
@@ -116,7 +118,8 @@ class Repartitions {
     bool remember = true,
   }) =>
       bookRepartition(
-        _money,
+        _expenses,
+        rules: _rules,
         workspaceId: workspaceId,
         title: title,
         amountCents: amountCents,
@@ -141,7 +144,8 @@ class DistributedExpense {
 
 @visibleForTesting
 Future<CommandOutcome<RepartitionBooked>> bookRepartition(
-  MoneyRepository repository, {
+  ExpenseRepository expenses, {
+  required BillingRulesRepository rules,
   required String workspaceId,
   required String title,
   required int amountCents,
@@ -152,7 +156,7 @@ Future<CommandOutcome<RepartitionBooked>> bookRepartition(
 }) async {
   if (remember) {
     try {
-      await repository.setRepartitionRule(workspaceId, rule);
+      await rules.setRepartitionRule(workspaceId, rule);
     } on Object catch (e, st) {
       // The error is carried out in the outcome and the caller reports
       // it; catching here is the point — nothing has been distributed,
@@ -162,7 +166,7 @@ Future<CommandOutcome<RepartitionBooked>> bookRepartition(
     }
   }
   return runCommand(() async => RepartitionBooked(
-    id: await repository.distributeExpense(workspaceId: workspaceId, title: title, amountCents: amountCents, method: rule.method, period: period, shares: shares),
+    id: await expenses.distributeExpense(workspaceId: workspaceId, title: title, amountCents: amountCents, method: rule.method, period: period, shares: shares),
     ruleRemembered: remember,
   ), what: 'repartition not distributed');
 }

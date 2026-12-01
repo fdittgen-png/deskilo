@@ -87,7 +87,7 @@ Settlements settlements(Ref ref) => Settlements(
 /// #2591 — the facade's one reader: a rule (billing) and money (expenses).
 @riverpod
 Repartitions repartitions(Ref ref) =>
-    Repartitions(ref.watch(moneyRepositoryProvider));
+    Repartitions(ref.watch(expenseRepositoryProvider), ref.watch(billingRulesRepositoryProvider));
 
 /// #1449 — what a VAT period declares on the basis the workspace
 /// declares on, and whether the platform took it.
