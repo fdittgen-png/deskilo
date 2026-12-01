@@ -7,7 +7,12 @@ import 'invoice.dart';
 
 InvoiceLine invoiceLineFromSnapshot(Map<Object?, Object?> line) => InvoiceLine(
       kind: line['kind'] as String? ?? '',
-      label: line['label'] as String? ?? '',
+      // #4162 -- since 1050 a measured line's legacy label carries its measure
+      // for the integer readers; this reader states the measure itself, so it
+      // reads the plain description (none on a line issued before: its label)
+      label: _commercialDescription(line['commercial']) ??
+          line['label'] as String? ??
+          '',
       quantity: (line['quantity'] as num?)?.toInt() ?? 1,
       amountCents: (line['amount_cents'] as num?)?.toInt() ?? 0,
       vatPercent: (line['vat_percent'] as num?)?.toDouble() ?? 0,
@@ -35,5 +40,12 @@ Map<String, Object?>? _textFactsOf(Object? text) => switch (text) {
       final Map<Object?, Object?> facts => {
           for (final MapEntry(:key, :value) in facts.entries) '$key': value,
         },
+      _ => null,
+    };
+
+/// The plain description a commercial line keeps beside its legacy label
+/// (`commercial.description`, 1050); null when it has none.
+String? _commercialDescription(Object? commercial) => switch (commercial) {
+      {'description': final String d} when d.isNotEmpty => d,
       _ => null,
     };
