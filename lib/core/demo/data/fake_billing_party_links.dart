@@ -70,18 +70,18 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
       _links.add((seller: seller, customer: customerName, link: link));
 
   /// A link its business already confirmed (the Demo's seeded one), named by
-  /// plain values so a seed needs no link type of its own.
+  /// plain values so a seed needs no link type of its own; the customer's name
+  /// is the one [customerNames] holds.
   void seedConfirmed({
     required String linkId,
     required String seller,
-    required String customer,
     required String subjectId,
     required String targetWorkspaceId,
     required DateTime requestedAt,
     required DateTime decidedAt,
   }) => seed(
     seller,
-    customer,
+    customerNames[subjectId] ?? subjectId,
     BillingPartyLink(
       id: linkId,
       subjectId: subjectId,

@@ -481,7 +481,6 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   repository.seedConfirmed(
     linkId: demoLindnerLinkId,
     seller: demoFreelancerSpaceId,
-    customer: repository.customerNames[demoKesslerLindnerId] ?? 'Lindner Beratung',
     subjectId: demoKesslerLindnerId,
     targetWorkspaceId: demoPracticeSpaceId,
     requestedAt: asked,
