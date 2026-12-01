@@ -56,12 +56,14 @@ begin
       end if;
       -- #4573: an item with a minimum age is sold only with the customer's age confirmed at the till for at least that
       -- age; the line freezes the age checked and the member who checked it. A deposit brought back asks for no age.
-      if v_item.min_age is not null and v_ret is not true then
-        if coalesce(v_in ->> 'age_confirmed', '') !~ '^[0-9]{1,3}$' or (v_in ->> 'age_confirmed')::int < v_item.min_age then
+      if public.min_age_in_force(v_item) is not null and v_ret is not true then
+        if coalesce(v_in ->> 'age_confirmed', '') !~ '^[0-9]{1,3}$' or (v_in ->> 'age_confirmed')::int < public.min_age_in_force(v_item) then
           v_missing := v_missing || ('line_' || v_idx || '_age');
           continue;
         end if;
-        v_age := v_item.min_age;
+        v_age := public.min_age_in_force(v_item);
+        -- the member who confirmed it is the one who drafted the line, kept in its input; the finalize reads it back
+        if coalesce(v_in ->> 'age_confirmed_by', '') = '' then v_in := v_in || jsonb_build_object('age_confirmed_by', v_by); end if;
       end if;
       -- #4478: a returned deposit is a deposit item the business sells with an item or a group, at its own price, never
       -- a tracked one (the till cannot name its lot or tag); the server decides it, never the client's word
@@ -138,7 +140,7 @@ begin
         || jsonb_build_object('kind', 'deposit_return', 'returned', true);
     end if;
     if v_age is not null then
-      v_line := v_line || jsonb_build_object('age_confirmed', jsonb_build_object('min_age', v_age, 'by', v_by));
+      v_line := v_line || jsonb_build_object('age_confirmed', jsonb_build_object('min_age', v_age, 'by', v_in -> 'age_confirmed_by'));
     end if;
     v_g := (v_line #>> '{commercial,amounts,gross_minor}')::bigint;
     if abs(v_g) > 2000000000 then

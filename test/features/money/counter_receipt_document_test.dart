@@ -7,6 +7,7 @@
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/presentation/counter_receipt_view.dart';
+import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -160,5 +161,13 @@ void main() {
     final text = counterReceiptText(_en, _format('EUR'), doc);
     expect(text, contains(_en.tillReceiptAgeChecked('18')));
     expect(_en.tillReceiptAgeChecked('18').allMatches(text), hasLength(1), reason: 'only under the line that has an age');
+  });
+
+  test('the till asks the age in force: an item without its own takes its group\'s, and its own wins (#4573)', () {
+    StockItem item(Map<String, Object?> extra) => StockItem.fromJson({'id': 'i-1', 'name': 'Perry', 'inventory_unit': 'piece', ...extra});
+    expect(item({'min_age': null, 'min_age_in_force': 18}).minAge, 18, reason: 'the group\'s age, read in force');
+    expect(item({'min_age': 21, 'min_age_in_force': 21}).minAge, 21);
+    expect(item({'min_age': 16}).minAge, 16, reason: 'a row read without the age in force carries the item\'s own');
+    expect(item({}).minAge, isNull);
   });
 }
