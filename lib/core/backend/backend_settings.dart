@@ -384,8 +384,7 @@ class SupabaseProbeTransport implements BackendProbeTransport {
   @override
   Future<void> readOneWorkspace() => _client.from(ServerTable.workspaces)
       .select('id')
-      .limit(1)
-      .timeout(NetTimeouts.serverRead);
+      .limit(1).timeout(NetTimeouts.serverRead);
 
   @override
   Future<int?> readVersion() => readSchemaVersion(_client);

@@ -403,8 +403,7 @@ class SupabaseAuthRepository implements AuthRepository {
   /// wizard writes both (InstanceAuthConfig, #977).
   Future<String> _redirect(String purpose, {String? account}) async =>
       callbackGuard == null ? (kIsWeb
-      // Origin + path, so a deploy under /deskilo/ returns to /deskilo/
-      // rather than to the domain root.
+      // Origin + path, so a deploy under /deskilo/ returns to /deskilo/ rather than to the domain root.
       ? '${Uri.base.origin}${Uri.base.path}'
       : 'deskilo://auth-callback') : callbackGuard!.begin(purpose, account: account);
 
