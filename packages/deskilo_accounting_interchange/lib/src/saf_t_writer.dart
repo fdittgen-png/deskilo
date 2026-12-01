@@ -418,7 +418,7 @@ class SafTWriter {
       final netCents = breakdown.fold(0, (sum, t) => sum + t.netCents);
       final taxCents = breakdown.fold(0, (sum, t) => sum + t.vatCents);
       for (final (i, line) in charges.indexed) {
-        invoiceLine(i, line);
+        invoiceLine(i, line, invoice.currency);
       }
       builder.element('DocumentTotals', nest: () {
         tag('TaxPayable', amount(taxCents));
@@ -429,27 +429,32 @@ class SafTWriter {
     });
   }
 
-  void invoiceLine(int i, InvoiceLine line) {
-    final split = line.splitForIntegerQuantity;
-    // #1091 — the UnitPrice below is the NET per unit, so the
-    // quantity must divide the NET. See invoice_ubl.dart.
-    final quantity = line.quantity > 1 && split.netCents % line.quantity == 0
-        ? line.quantity
-        : 1;
+  void invoiceLine(int i, InvoiceLine line, String currency) {
+    // #4162 — a commercial line states its exact quantity, unit and entered
+    // net price with the net the server froze, or is refused as in CII/UBL;
+    // a legacy line keeps the #1091 integer that divides its NET.
+    final exact = structuredCommercialLine(
+      line,
+      creditNote: false,
+      currency: currency,
+    );
+    final netCents = line.authoritativeNetCents;
+    final vatCents = line.amountCents - netCents;
+    final (:quantity, :unitCents) = legacyStatedQuantity(line.quantity, netCents);
     builder.element('Line', nest: () {
       tag('LineNumber', '${i + 1}');
       final text = lineText(line);
       tag('Description', text.isEmpty ? fallbackDescription : text);
-      tag('Quantity', '$quantity');
-      tag('UnitOfMeasure', 'UN');
-      tag('UnitPrice', amount(split.netCents ~/ quantity));
-      tag('CreditAmount', amount(split.netCents));
+      tag('Quantity', exact?.quantity ?? '$quantity');
+      tag('UnitOfMeasure', exact?.unitCode ?? 'UN');
+      tag('UnitPrice', exact?.unitPrice ?? amount(unitCents));
+      tag('CreditAmount', amount(netCents));
       builder.element('TaxInformation', nest: () {
         tag('TaxType', 'VAT');
         tag('TaxCode', taxCode(line.vatPercent));
         tag('TaxPercentage', percentage(line.vatPercent));
-        if (split.vatCents > 0) {
-          tag('TaxAmount', amount(split.vatCents));
+        if (vatCents > 0) {
+          tag('TaxAmount', amount(vatCents));
         }
       });
       if (line.vatPercent == 0 && company.taxExemptionReason.isNotEmpty) {

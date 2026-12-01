@@ -307,6 +307,15 @@ class _KsefWriter {
     );
   }
 
+  /// #4162 -- a commercial line's unit, exact quantity (at most six places,
+  /// as P_8B allows) and entered net price; a correction's change is a
+  /// negative quantity at its positive price.
+  void exactQuantity(DocumentLineExact exact, int lineNet) {
+    el('P_8A', _token(exact.unitLabel, 256, exact.unitCode));
+    el('P_8B', lineNet < 0 ? '-${exact.quantity}' : exact.quantity);
+    el('P_9A', exact.unitPrice);
+  }
+
   void rowOf(int index, DocumentLine line) {
     final lineNet = line.netMinor;
     final units = line.quantity > 1 && lineNet.abs() % line.quantity == 0
@@ -322,9 +331,13 @@ class _KsefWriter {
       nest: () {
         el('NrWierszaFa', '${index + 1}');
         el('P_7', _token(line.text, 512, '-'));
-        el('P_8A', 'szt.');
-        el('P_8B', '$units');
-        el('P_9A', amount(lineNet ~/ units));
+        if (line.exact case final exact?) {
+          exactQuantity(exact, lineNet);
+        } else {
+          el('P_8A', 'szt.');
+          el('P_8B', '$units');
+          el('P_9A', amount(lineNet ~/ units));
+        }
         el('P_11', amount(lineNet));
         if (_rateCode(line.vatPercent, lineCategory, buyer) case final code?) {
           el('P_12', code);
