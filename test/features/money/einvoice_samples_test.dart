@@ -318,6 +318,8 @@ const _measuredSamples = {
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',
   'en16931-cii-credit-note.xml',
+  'fatturapa-measured.xml',
+  'ksef-fa3-measured.xml',
 };
 
 /// format id → file name and bytes.
@@ -487,6 +489,63 @@ Future<Map<String, Uint8List>> _samples() async {
     lineText: _line,
     iban: 'PL61109010140000071219812874',
     dueDate: DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
+  // #4162 -- the national profiles with the measured line: 0.75 kg at 12.00
+  // net (9.00); the schemas validate its decimal quantity, unit and price.
+  Invoice measuredNational(String currency, double percent, int tax) =>
+      _nationalInvoice(
+        currency: currency,
+        percent: percent,
+        gross: 900 + tax,
+        net: 900,
+      ).copyWith(
+        lines: [
+          invoiceLineFromSnapshot(<String, Object?>{
+            'kind': 'goods',
+            'label': 'Beans',
+            'amount_cents': 900 + tax,
+            'vat_percent': percent,
+            'vat_category': 'S',
+            'commercial': <String, Object?>{
+              'version': 1,
+              'line_id': 'L-1',
+              'quantity': '0.75',
+              'unit': <String, Object?>{
+                'code': 'kg',
+                'un_ece_code': 'KGM',
+                'label': 'kg',
+              },
+              'unit_price': <String, Object?>{
+                'amount': '12',
+                'currency': currency,
+                'basis': 'net',
+                'base_quantity': '1',
+              },
+              'supply': 'goods',
+              'tax_facts': <String, Object?>{},
+              'amounts': <String, Object?>{
+                'currency': currency,
+                'net_minor': '900',
+                'tax_minor': '$tax',
+                'gross_minor': '${900 + tax}',
+              },
+            },
+          }),
+        ],
+      );
+  final fatturaPaMeasured = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
+    invoice: measuredNational('EUR', 22, 198),
+    seller: _sellerIt,
+    buyer: _buyerIt,
+    lineText: _line,
+    iban: 'IT60X0542811101000000123456',
+    dueDate: DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
+  final ksefMeasured = buildChannelEInvoiceXml(EInvoiceFormat.ksefFa3, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
+    invoice: measuredNational('PLN', 23, 207),
+    seller: _sellerPl,
+    buyer: _buyerPl,
+    lineText: _line,
+    iban: 'PL61109010140000071219812874',
+    dueDate: DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
   String profiled(
     UblProfile profile,
     Invoice invoice,
@@ -551,6 +610,8 @@ Future<Map<String, Uint8List>> _samples() async {
     ),
     'fatturapa.xml': utf8.encode(fatturaPa),
     'ksef-fa3.xml': utf8.encode(ksef),
+    'fatturapa-measured.xml': utf8.encode(fatturaPaMeasured),
+    'ksef-fa3-measured.xml': utf8.encode(ksefMeasured),
     'en16931-cii.xml': utf8.encode(cii),
     'factur-x.pdf': pdf,
   };
@@ -574,7 +635,8 @@ void main() {
         samples.keys.toSet(),
         {...eInvoiceSampleFiles.values, ..._measuredSamples},
         reason: 'one sample per format the app claims is validated, and the '
-            'measured line of #4162 and its credit note in both EN 16931 syntaxes',
+            'measured line of #4162 and its credit note in both EN 16931 syntaxes '
+            'and in the national profiles',
       );
       final dir = Platform.environment['EINVOICE_SAMPLES_DIR'] ?? '';
       if (dir.isEmpty) return;

@@ -175,5 +175,7 @@ xsd() { # xsd <sample> <label> <schema>
 
 xsd fatturapa.xml "SdI schema FPR12 1.2.3" "$work/xsd/fpr12.xsd"
 xsd ksef-fa3.xml "KSeF schema FA(3) 1-0E" "$work/xsd/fa3.xsd"
+xsd fatturapa-measured.xml "SdI schema FPR12 1.2.3 (a measured line, #4162)" "$work/xsd/fpr12.xsd"
+xsd ksef-fa3-measured.xml "KSeF schema FA(3) 1-0E (a measured line, #4162)" "$work/xsd/fa3.xsd"
 
 exit $failed
