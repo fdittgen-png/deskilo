@@ -11,7 +11,6 @@ duration|lib/app/bootstrap.dart|1
 duration|lib/app/demo_visit.dart|1
 duration|lib/app/desk_members/member_change_task.dart|1
 duration|lib/app/shell/shell_swipe_coach_mark.dart|1
-duration|lib/app/webmcp_reads.dart|1
 duration|lib/core/cache/cache_store.dart|1
 duration|lib/core/capture/capture_protection.dart|1
 duration|lib/core/demo/data/book_profile_repository.dart|3

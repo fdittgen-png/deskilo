@@ -35,6 +35,7 @@ class DeskBookingForm {
     required this.period,
     required this.members,
     required this.allowSeries,
+    required this.maxSeriesDays,
     required this.day,
     required this.at,
   });
@@ -48,6 +49,9 @@ class DeskBookingForm {
   final DefaultBookingPeriod? period;
   final List<({String id, String name})> members;
   final bool allowSeries;
+
+  /// The workspace's `max_series_days`; null while the booking rules cannot be read.
+  final int? maxSeriesDays;
 
   /// The cell's day, and the instant it named (a day grid) when it did.
   final DateTime day;
@@ -81,6 +85,7 @@ class DeskBookingForm {
       period: ref.read(defaultPeriodProvider).value,
       members: members,
       allowSeries: features.contains(WorkspaceFeature.seriesBooking),
+      maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
       day: day,
       at: at,
     );
@@ -130,6 +135,7 @@ class DeskBookingForm {
       members: members,
       myMemberId: myMemberId,
       allowSeries: allowSeries,
+      maxSeriesDays: maxSeriesDays,
       now: now,
       refusalOf: gate == null
           ? null
