@@ -128,6 +128,11 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   (merge the int branch), applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
   and removes the file of one they drop. `--also` names a function patched another way (an anchored `execute`): its dev text
   may differ from the replay, so take the job's `report/functions/<name>.sql` if the diff says so. Commit the changed files.
+  It also finds what a migration patches by anchor (`pg_get_functiondef('public.<name>…`) or changes with `alter function`.
+- **A long restatement states its share** (#4397 part 4, from 1048): a whole restatement whose new body is longer than 80
+  lines carries `-- restates NNNN: K of N lines change` above it -- K the lines that differ from the newest earlier
+  definition (an earlier migration of the branch that restates it, else the snapshot at the merge base with
+  origin/master), N the lines of the new body. The predict prints the line; migration_review_classes_test checks it.
 - `docs/database/dictionary.json` drift only WARNS on a PR (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
 - After merging master into a migration branch, run `dart run tool/build_instance.dart`
