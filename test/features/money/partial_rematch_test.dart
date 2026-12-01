@@ -5,6 +5,7 @@
 // rest is written off (#504).
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/refusal_matchers.dart';
@@ -27,7 +28,7 @@ void main() {
     await money.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: paymentId,
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
 
     final match = money.invoiceMatchesStore[invoice.id]!;
@@ -47,7 +48,7 @@ void main() {
     await money.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: paymentId,
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'second instalment',
     );
 
@@ -71,7 +72,7 @@ void main() {
       money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       ),
       throwsStateError,
     );
@@ -91,7 +92,7 @@ void main() {
       money.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       ),
       throwsRefusal(DkCode.dki06),
     );

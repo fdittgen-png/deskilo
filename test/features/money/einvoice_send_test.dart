@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/presentation/invoice_actions.dart' show exportEInvoice;
 import 'package:deskilo/features/workspace/providers/operation_context_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -104,7 +105,7 @@ Future<FakeMoneyRepository> _seeded() async {
     invoiceId: id,
     paymentLedgerId:
         money.seedPayment('member-1', money.invoices.single.totalCents),
-    resolution: 'exact',
+    resolution: MatchResolution.exact,
   );
   return money;
 }
