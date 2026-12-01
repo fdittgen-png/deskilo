@@ -44650,7 +44650,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tillOfflineTaxAt(String rate) {
-    return 'davon Steuer zu $rate %';
+    return 'davon Steuer zu $rate';
   }
 
   @override

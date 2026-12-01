@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 final _en = AppLocalizationsEn();
+const _enFormat = AppFormat(locale: 'en', currencyCode: 'EUR');
 const _till = (business: 'Épicerie', currency: 'EUR');
 
 OfflineLine _line(
@@ -127,7 +128,7 @@ void main() {
 
     test('one rate is named on the tax line; several are listed under the total tax', () {
       final one = receipt(_sale([_line('Mug', 1200, vat: '20')]));
-      expect(one.taxLabel, _en.tillOfflineTaxAt('20'));
+      expect(one.taxLabel, _en.tillOfflineTaxAt(_enFormat.ratePercent(20)));
       expect(one.tax, contains('2.00'));
       expect(one.taxSplit, isEmpty);
 
@@ -144,12 +145,12 @@ void main() {
         reason: '2.00 at 20 % and 0.25 (24.50 half up) at 5.5 %',
       );
       expect(two.taxSplit.map((t) => t.label), [
-        _en.tillOfflineTaxAt('20'),
-        _en.tillOfflineTaxAt('5.5'),
+        _en.tillOfflineTaxAt(_enFormat.ratePercent(20)),
+        _en.tillOfflineTaxAt(_enFormat.ratePercent(5.5)),
       ]);
       final roll = _roll(two);
       expect(
-        roll.indexOf('of which tax at 20 %'),
+        roll.indexOf(_en.tillOfflineTaxAt(_enFormat.ratePercent(20))),
         greaterThan(roll.indexOf(_en.tillReceiptTax)),
       );
     });
@@ -178,7 +179,13 @@ void main() {
         sale: _sale([_line('Café', 235, vat: '5.5')]),
         copy: null,
       );
-      expect(r.taxLabel, AppLocalizationsFr().tillOfflineTaxAt('5,5'));
+      expect(
+        r.taxLabel,
+        AppLocalizationsFr().tillOfflineTaxAt(
+          const AppFormat(locale: 'fr', currencyCode: 'EUR').ratePercent(5.5),
+        ),
+      );
+      expect(r.taxLabel, contains('5,5'));
     });
   });
 }

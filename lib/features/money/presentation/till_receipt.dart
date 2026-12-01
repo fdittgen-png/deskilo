@@ -57,11 +57,11 @@ ReceiptPrint offlineReceiptOf({
   final money = fmt.moneyIn(till.currency);
   final separator = decimalSeparatorOf(fmt.locale);
   final split = offlineVatSplit(sale.lines);
-  String rateOf(String percent) => l10n.tillOfflineTaxAt(percent.replaceAll('.', separator));
+  String rateOf(String percent) => l10n.tillOfflineTaxAt(fmt.ratePercent(num.parse(percent)));
   return ReceiptPrint(
     business: till.business,
     title: l10n.tillOfflineRecorded(sale.seq),
-    issuedAt: fmt.dateTime(sale.occurredAt.toLocal()),
+    issuedAt: fmt.dateTime(sale.occurredAt),
     lines: [
       for (final l in sale.lines)
         ReceiptPrintLine(

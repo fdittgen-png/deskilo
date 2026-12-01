@@ -102,7 +102,7 @@ void main() {
     expect(first, contains('Recorded offline'));
     expect(first, contains('sale 3 of this till'));
     expect(first, isNot(contains('R-0')), reason: 'no receipt number before the server gives one');
-    expect(first, contains('of which tax at 5.5 %'));
+    expect(first, contains('of which tax at 5.5'));
     expect(first, contains('Not signed'));
     await tester.tap(find.byKey(const ValueKey('till-print-copy')));
     await _settle(tester);

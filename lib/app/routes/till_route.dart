@@ -80,8 +80,8 @@ class TillRoute extends ConsumerWidget {
   }
 }
 
-/// [p] as decimal text without trailing zeros: `20`, `5.5`, `7.25`.
-String _percentText(double p) => p == p.roundToDouble() ? p.round().toString() : p.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+/// [p] as the decimal text the device keeps: `20`, `5.5`, `7.25` (never shown as it is: the receipt formats it).
+String _percentText(double p) => p == p.roundToDouble() ? p.round().toString() : '$p';
 
 /// #4367 — the cash drawer: the open business, its currency and whether the person manages the sites (they add the tills).
 class _TillDrawerRoute extends ConsumerWidget {

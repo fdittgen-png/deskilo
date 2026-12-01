@@ -71094,10 +71094,10 @@ abstract class AppLocalizations {
   /// **'Sending the offline sales…'**
   String get tillOfflineSyncing;
 
-  /// #4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: decimal text, e.g. 5,5]
+  /// #4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]
   ///
   /// In en, this message translates to:
-  /// **'of which tax at {rate} %'**
+  /// **'of which tax at {rate}'**
   String tillOfflineTaxAt(String rate);
 
   /// #4373 the offline data of the device cannot be read
