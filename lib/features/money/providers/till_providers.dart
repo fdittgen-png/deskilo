@@ -23,6 +23,13 @@ final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(
 /// #4448 -- whether the cashier holds the right to set a line's price at the till (`overrideTillPrice`); the server checks it again.
 final mayOverrideTillPriceProvider = Provider<bool>((ref) => ref.watch(myPermissionsProvider).any((p) => p.wireName == 'overrideTillPrice'));
 
+/// #4367 -- whether this person may read the purchases a paid-out names, by the server's read rule (0461: the finances
+/// or the purchases to manage); null where the business keeps no purchases.
+final mayReadPurchasesProvider = Provider<bool?>((ref) {
+  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases)) return null;
+  return ref.watch(myPermissionsProvider).any((p) => p.wireName == 'viewFinances' || p.wireName == 'managePurchases');
+});
+
 /// #4520 -- the stock at the till: the till port itself where it reads it, null where it does not.
 final tillStockPortProvider = Provider<TillStockPort?>((ref) => switch (ref.watch(tillPortProvider)) {
   final TillStockPort stock => stock,

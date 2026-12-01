@@ -182,17 +182,20 @@ void main() {
   });
 
   test(
-    'the two kinds are a roll\'s, labelled, and never a business\'s sheet',
+    'the receipt is a roll\'s; the day report is a roll\'s and also an A4 sheet\'s, to be filed with the books (#4367)',
     () {
-      for (final id in tillReportKindIds) {
-        final kind = reportKindById(id)!;
-        expect(kind.papers, Paper.rolls);
-        expect(
-          kind.printedOn(Paper.a4),
-          isNull,
-          reason: 'a receipt keeps its roll on a business printing A4',
-        );
-      }
+      final receipt = reportKindById('till_receipt')!;
+      expect(receipt.papers, Paper.rolls);
+      expect(
+        receipt.printedOn(Paper.a4),
+        isNull,
+        reason: 'a receipt keeps its roll on a business printing A4',
+      );
+      // #4367 -- the lane lead's decision on #4367: the day report also prints on A4 as a second layout of the same
+      // kind, so the business files it with its books; its roll layouts stay.
+      final day = reportKindById('till_day_report')!;
+      expect(day.papers, [...Paper.rolls, Paper.a4]);
+      expect(day.printedOn(Paper.a4), Paper.a4);
       expect(
         reportKindById('till_receipt')!.document,
         ReportDocument.tillReceipt,
@@ -305,6 +308,17 @@ void main() {
       },
     );
   }
+
+  test('#4367: on A4 the day report is one sheet of 210 mm, its ink inside the margins, byte-identical in ink to its golden', () async {
+    final bytes = await _pdf('till_day_report', _day, Paper.a4);
+    final sheets = _sheets(bytes);
+    expect(sheets, hasLength(1));
+    expect(sheets.single.$1 / _mmPt, closeTo(210, 0.1));
+    expect(sheets.single.$2 / _mmPt, closeTo(297, 0.1));
+    final ink = textPositions(bytes);
+    expect(ink.every((i) => i.xMm >= 19 && i.xMm < 191), isTrue, reason: 'inside the 20 mm margins');
+    _golden('till_day_report_ink_a4.txt', _ink(bytes, Paper.a4));
+  });
 
   test('#4436: a traced line names the track IDs it took; an untraced line carries none', () {
     final lines = tillReportData(_traced)['lines']! as List;

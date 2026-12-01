@@ -77,6 +77,7 @@ import 'data/demo_stock_where_is.dart';
 import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/demo_till_lots.dart' show DemoTillStock;
+import 'data/demo_till_saturday.dart' show seedDemoSaturday;
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
@@ -266,7 +267,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.
     recordedPaymentsRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, payments)),
-    ..._tillOverrides(tills, drawers),
+    ..._tillOverrides(tills),
     ..._stockTraceOverrides(stocks, tills),
   ];
 }
@@ -466,12 +467,12 @@ List<Override> _hmrcOverrides(DemoFixture fixture) => [
 
 /// #4366 — each space's till: its own counter, its own numbers (#4185: the reference business opens its book with a cash
 /// sale and a sale whose card answer was lost). The till's ports: its sales, its drawer (following the business's settings and the person's rights) and its offline sales.
-List<Override> _tillOverrides(DemoSpaces<DemoTill> tills, DemoSpaces<DemoTillDrawer> drawers) => [
+List<Override> _tillOverrides(DemoSpaces<DemoTill> tills) => [
     tillPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
     counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
     // #4367 — the drawer follows the business's settings and the person's rights, as the server does.
     tillDrawerPortProvider.overrideWith((ref) {
-      return demoPickSpace<DemoTillDrawer>(ref, drawers)
+      return demoPickSpace<DemoTill>(ref, tills).drawer! // the till's own drawer: the till seeds it (#4367)
         ..rules = (() => ref.read(currentSettingsProvider).asData?.value == null
             ? const DrawerSettings(blindCount: true, byDenomination: false, paidOutLimitMinor: 0)
             : _drawerSettingsOf(ref.read(currentSettingsProvider).requireValue))
@@ -488,7 +489,7 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
     country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
   );
-  return key == DemoSpaceKey.home ? (till..seed()) : till;
+  return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()) : till; // #4367 -- and its closed Saturday
 });
 
 /// #4367 — the drawer's settings as the business has them.
