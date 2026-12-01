@@ -44105,6 +44105,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.';
 
   @override
+  String get tillDrawerTillReceipt => 'Tique tras una venta';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Según la impresora de tiques de este dispositivo';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'El cajero puede seguir imprimiendo o mostrando el tique.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Nada por sí solo';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Imprimirlo';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Abrirlo para compartir';
+
+  @override
   String get tillDrawerTillSave => 'Guardar la caja';
 
   @override

@@ -22,6 +22,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_drawer.dart' show TillReceiptOffer;
 import '../domain/till_offline.dart';
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
@@ -34,15 +35,24 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true})
+  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare})
     : offline = null;
 
-  /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost.
-  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline})
+  /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost. The till's
+  /// [offer] holds offline too; such a sale has no document to share until the server has it, so it has no [onShare].
+  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer})
     : draft = null,
       lines = const [],
       changeMinor = offline.changeMinor,
-      cash = true;
+      cash = true,
+      onShare = null;
+
+  /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
+  /// printer setting.
+  final TillReceiptOffer? offer;
+
+  /// Opens the receipt to be shared: called once, as the sale is made, when [offer] is to share it.
+  final VoidCallback? onShare;
 
   /// The sale took cash: the drawer opens for it (a card sale opens no drawer).
   final bool cash;
@@ -76,11 +86,19 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
 
   /// A sale was just made: print it if the till is set to, and open the drawer if one is attached.
   Future<void> _onSale() async {
+    if (widget.offer == TillReceiptOffer.share && widget.onShare != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? widget.onShare!() : null);
+    }
     // a browser's print dialog is the cashier's to open: nothing prints there by itself
     if (!ref.read(tillPrinterOnProvider) || ref.read(pdfPrintAvailableProvider)) return;
     final settings = await ref.read(tillPrinterSettingsProvider.future);
     if (!mounted || !settings.configured) return;
-    if (settings.mode == TillPrintMode.always) {
+    final printNow = switch (widget.offer) {
+      TillReceiptOffer.print => true,
+      TillReceiptOffer.share || TillReceiptOffer.none => false,
+      null => settings.mode == TillPrintMode.always,
+    };
+    if (printNow) {
       await _print();
     } else if (settings.drawer && widget.cash) {
       await _kick(settings);

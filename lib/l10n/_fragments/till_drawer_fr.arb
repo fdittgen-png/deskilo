@@ -118,5 +118,29 @@
   "tillDrawerEntryPurchase": "Payé pour l'achat",
   "tillDrawerEntryPurchaseNone": "Aucun achat",
   "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
-  "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer."
+  "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
+  "tillDrawerTillReceipt": "Ticket après une vente",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Selon l'imprimante de tickets de cet appareil",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "L'imprimer",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "L'ouvrir pour le partager",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Rien de lui-même",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "Le caissier peut toujours imprimer ou montrer le ticket.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  }
 }

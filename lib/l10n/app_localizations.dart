@@ -70416,6 +70416,42 @@ abstract class AppLocalizations {
   /// **'The drawer is counted in these. None switched off: all of the currency\'s.'**
   String get tillDrawerTillNotesHint;
 
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt after a sale'**
+  String get tillDrawerTillReceipt;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'As this device\'s receipt printer is set'**
+  String get tillDrawerTillReceiptDevice;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'The cashier can still print or show the receipt.'**
+  String get tillDrawerTillReceiptHint;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing by itself'**
+  String get tillDrawerTillReceiptNone;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Print it'**
+  String get tillDrawerTillReceiptPrint;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Open it to share'**
+  String get tillDrawerTillReceiptShare;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

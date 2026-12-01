@@ -3,14 +3,16 @@
 // #4368 -- the receipt of the sale just made, on the till's printer: with the business printing its receipts, a cash
 // sale opens the drawer the printer drives; Print sends the receipt and a second print is the copy the server counted
 // (COPY 1), never a new receipt; a printer that cannot be reached says so in words and the sale stays made; a card sale
-// opens no drawer; with the business printing nothing, the till shows no printing at all. At 1024 and 1440. #4373 -- a
-// sale recorded offline prints a receipt that says so, with its number on the till and its tax by rate, and a second
-// print is a copy the device counts (no receipt number to count it against on the server yet).
+// opens no drawer; with the business printing nothing, the till shows no printing at all. At 1024 and 1440. #4366: a
+// till set to print the receipt prints it by itself whatever the device's setting, and one set to nothing never does.
+// #4373 -- a sale recorded offline prints a receipt that says so, with its number on the till and its tax by rate, and a
+// second print is a copy the device counts (no receipt number to count it against on the server yet).
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
+import 'package:deskilo/features/money/domain/till_drawer.dart' show TillReceiptOffer;
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_print_job.dart';
 import 'package:deskilo/features/money/domain/till_printer_settings.dart';
@@ -35,7 +37,7 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required Size size, bool on = true, bool reachable = true, bool card = false, OfflineSale? offline}) async {
+Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required Size size, bool on = true, bool reachable = true, bool card = false, TillReceiptOffer? offer, TillPrintMode mode = TillPrintMode.ask, OfflineSale? offline}) async {
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
   final session = TillSession(port: till, workspaceId: 'ws');
   final printer = DemoReceiptPrinter(reachable: reachable);
@@ -48,7 +50,7 @@ Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required S
       ...standardTestOverrides(),
       tillPortProvider.overrideWithValue(till),
       tillPrinterOnProvider.overrideWithValue(on),
-      tillPrinterStoreProvider.overrideWithValue(DemoTillPrinterStore(_settings)),
+      tillPrinterStoreProvider.overrideWithValue(DemoTillPrinterStore(_settings.copyWith(mode: mode))),
       receiptSenderProvider.overrideWith((ref, s) => printer),
       tillBusinessProvider.overrideWithValue((id: 'ws', name: 'Épicerie')),
     ],
@@ -64,8 +66,8 @@ Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required S
   }
   final s = session.state.value;
   panel.value = offline != null
-      ? TillPrintPanel.offline(sold: s.sold!, offline: offline)
-      : TillPrintPanel(sold: s.sold!, draft: s.draft!, lines: s.lines, changeMinor: s.change ?? 0, cash: s.soldCash);
+      ? TillPrintPanel.offline(sold: s.sold!, offline: offline, offer: offer)
+      : TillPrintPanel(sold: s.sold!, draft: s.draft!, lines: s.lines, changeMinor: s.change ?? 0, cash: s.soldCash, offer: offer);
   await _settle(tester);
   return (printer, session);
 }
@@ -130,5 +132,18 @@ void main() {
     expect(find.byKey(const ValueKey('till-print')), findsNothing);
     expect(find.byKey(const ValueKey('till-printer-setup')), findsNothing);
     expect(printer.jobs, isEmpty);
+  });
+
+  testWidgets('a till set to print the receipt prints it by itself, though the device only asks', (tester) async {
+    final (printer, _) = await _sold(tester, size: const Size(1024, 768), offer: TillReceiptOffer.print);
+    expect(printer.jobs, hasLength(1), reason: 'the receipt, once');
+    expect(printer.jobs.single.toString(), isNot(_kick.toString()));
+    expect(find.text(_en.tillPrinted), findsOneWidget);
+  });
+
+  testWidgets('a till set to nothing by itself prints nothing, though the device prints every sale', (tester) async {
+    final (printer, _) = await _sold(tester, size: const Size(1024, 768), offer: TillReceiptOffer.none, mode: TillPrintMode.always);
+    expect(printer.jobs, [_kick], reason: 'only the drawer opens for the cash');
+    expect(find.byKey(const ValueKey('till-print')), findsOneWidget, reason: 'the cashier can still print it');
   });
 }

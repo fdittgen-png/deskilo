@@ -151,6 +151,29 @@ void main() {
         expect(find.byKey(ValueKey('drawer-denom-count-${cashValuesOf('EUR').length - 2}')), findsNothing, reason: 'no 1 and 2 cents');
       });
 
+      // #4366 -- what the till offers of the receipt once a sale is made, set in its sheet and given back to the device
+      testWidgets('a till is set to open its receipt to share, and given back to its device', (tester) async {
+        final drawer = DemoTillDrawer();
+        await _open(tester, drawer, size);
+        Future<TillReceiptOffer?> offer() async => (await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front').receiptOffer;
+        Future<void> pick(String label) async {
+          await _tap(tester, 'drawer-till-receipt');
+          await tester.tap(find.text(label).last);
+          await _settle(tester);
+          await _tap(tester, 'drawer-till-save');
+        }
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillReceiptDevice), findsOneWidget, reason: 'a till follows its device until set');
+        await pick(_en.tillDrawerTillReceiptShare);
+        expect(await offer(), TillReceiptOffer.share);
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillReceiptShare), findsOneWidget);
+        await pick(_en.tillDrawerTillReceiptDevice);
+        expect(await offer(), isNull);
+      });
+
       testWidgets('a currency the reference does not list is counted with typed values, as before', (tester) async {
         const settings = DrawerSettings(blindCount: true, byDenomination: true, paidOutLimitMinor: 0);
         await _open(tester, DemoTillDrawer(currency: 'THB'), size, settings: settings, currency: 'THB');
