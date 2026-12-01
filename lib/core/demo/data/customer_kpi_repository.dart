@@ -29,7 +29,12 @@ typedef _Credit = ({
 typedef _Ranked = ({String id, int net, String name});
 
 /// The resolutions that settle an invoice whatever was paid (0331).
-const _settling = {'exact', 'over_forced', 'over_credit_note', 'refunded'};
+const _settling = {
+  MatchResolution.exact,
+  MatchResolution.overForced,
+  MatchResolution.overCreditNote,
+  MatchResolution.refunded,
+};
 
 class DemoCustomerKpiRepository implements CustomerKpiRepository {
   DemoCustomerKpiRepository({
@@ -131,7 +136,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     final m = _confirmed(i);
     if (i.settledByInvoiceId != null ||
         m?.writeoffAt != null ||
-        _settling.contains(m?.resolution)) {
+        _settling.contains(m?.settles)) {
       return 0;
     }
     final left = i.totalCents - (m?.paidCents ?? 0) - (credits[i.id] ?? 0);
@@ -149,7 +154,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     final settled =
         credited >= e.totalCents ||
         (m != null &&
-            (_settling.contains(m.resolution) ||
+            (_settling.contains(m.settles) ||
                 paid + credited >= e.totalCents));
     if (i.dueOn == null) return PaymentCohort.unknownDue;
     if (m?.writeoffAt != null) return PaymentCohort.writtenOff;
