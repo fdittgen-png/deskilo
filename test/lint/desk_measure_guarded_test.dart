@@ -30,6 +30,7 @@ const _notGuardedYet = <String, String>{
   '/money/payment-term-profiles': '#4522 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/service-categories': '#4529 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',
+  '/settings/customer-links': '#4168 a list of requests with their answers: its widget tests render it at 390 and 1440',
   '/settings/retention-policies': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
   '/settings/data-stores': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
   '/money/supplier-contact-roles': '#4518 a list of roles and a sheet: its widget tests render it at phone and desk widths',

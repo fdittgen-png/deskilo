@@ -136,6 +136,7 @@
   "user.money.suppliers.balance": "Soldes des fournisseurs",
   "user.money.customers.billing": "Clients facturés",
   "user.money.customers.access": "Accès par compte d'un client facturé",
+  "user.money.customers.link": "Lier un client facturé à son entreprise",
   "user.money.invoices.standalone": "Une facture client sans mois",
   "user.money.invoices.goods": "Des biens sur une facture",
   "user.money.invoices.credit-note": "Avoirs",

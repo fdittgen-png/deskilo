@@ -100,6 +100,8 @@ abstract final class Routes {
   /// #4534 -- the retention policies and data stores the business keeps on record.
   static const settingsRetentionPolicies = '/settings/retention-policies';
   static const settingsDataStores = '/settings/data-stores';
+  /// #4168 -- the customer links other businesses asked of this one.
+  static const settingsCustomerLinks = '/settings/customer-links';
   static const settingsNumberSequences = '/settings/number-sequences';
   static const settingsPaymentTerms = '/settings/payment-terms';
   static const settingsPersonalInfo = '/settings/personal-info';

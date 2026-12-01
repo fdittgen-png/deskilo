@@ -136,6 +136,7 @@
   "user.money.suppliers.balance": "Lieferantensalden",
   "user.money.customers.billing": "Rechnungskunden",
   "user.money.customers.access": "Kontozugang für einen Rechnungskunden",
+  "user.money.customers.link": "Einen Rechnungskunden mit seinem Unternehmen verknüpfen",
   "user.money.invoices.standalone": "Eine Kundenrechnung ohne Monat",
   "user.money.invoices.goods": "Waren auf einer Rechnung",
   "user.money.invoices.credit-note": "Gutschriften",

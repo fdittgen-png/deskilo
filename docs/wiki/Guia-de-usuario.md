@@ -3176,6 +3176,28 @@ La lista muestra cada invitación como invitada, en lectura, caducada o terminad
 
 **Véase también:** [Clientes facturados](#clientes-facturados)
 
+<!-- anchor: user.money.customers.link -->
+### Vincular un cliente facturado con su empresa
+
+**Público:** Administrador/a · Propietario
+
+Cuando un cliente al que factura es una empresa que también usa la aplicación, puede pedirle que confirme que su ficha de cliente es esa empresa. Un vínculo dice a ambas partes quién es quién y no concede nada a ninguna: lo que el cliente lee de sus facturas sigue viniendo del **Acceso por cuenta**.
+
+**Pasos**
+
+1. Pida al cliente su identificador de empresa. Un administrador de esa empresa lo encuentra en **Espacio de coworking**, en **Su identificador de empresa para un proveedor**, y lo copia con **Copiar el identificador**.
+2. Abra **Ventas y cobros** y después **Clientes facturados**, y elija el vínculo junto al cliente (**Vincular con su empresa**). Necesita el derecho de gestionar los clientes facturados.
+3. Pegue el identificador y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
+4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio de coworking** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
+
+**Conviene saber**
+
+- Un identificador que no designa ninguna empresa y el de su propia empresa se rechazan con las mismas palabras: un identificador nunca dice si una empresa existe.
+- Elegir de nuevo **Solicitar a la empresa** tras una respuesta perdida solicita una sola vez. Tras un rechazo puede volver a solicitar: es una nueva solicitud.
+- Cualquiera de las partes termina un vínculo con **Terminar el vínculo**. No se borra nada: la solicitud y su respuesta quedan registradas.
+
+**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Una factura de cliente sin mes
 

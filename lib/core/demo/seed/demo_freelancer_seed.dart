@@ -15,6 +15,7 @@
 // arithmetic fixtures, not a tax treatment of any jurisdiction.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay, yearMonth;
+import 'package:meta/meta.dart';
 
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/billing_customer.dart';
@@ -28,13 +29,18 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../data/business_kind_repository.dart';
 import '../data/fake_billing_customers.dart';
+import '../data/fake_billing_party_links.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
 import '../data/money_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/workspace_repository.dart';
+import '../demo_dataset.dart';
+import '../demo_fixture.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
+import '../demo_spaces.dart';
+import 'demo_practice_seed.dart' show demoPracticeSpace;
 
 const _name = 'Kessler Conseil';
 
@@ -384,4 +390,101 @@ Future<void> seedFreelancerEngagement(
       requestId: 'kessler-engagement-${to.wire}',
     );
   }
+}
+
+// ── #4168 the customer links ────────────────────────────────────────────────
+// Kessler Conseil's customer Lindner Beratung is the Berlin practice (`ws-7`):
+// Bruno asked with the practice's business id and Ada, its owner, confirmed.
+// The link grants nothing: Ada reads Lindner Beratung's invoices through the
+// billing-access grant she accepted, never through the link. The rights are the
+// persona's own, as live mode reads them: asking needs `manageBillingCustomers`
+// in the seller, answering an admin of the business asked. A new request tells
+// the business asked once in its inbox, and its answer ends the notice.
+
+/// The Demo's verified link: Lindner Beratung → the Berlin practice.
+@visibleForTesting
+const demoLindnerLinkId = 'demo-link-lindner';
+
+/// How many days ago Bruno asked, and how many days Ada took to confirm.
+const _lindnerAskedDaysAgo = 20;
+const _lindnerAnsweredAfterDays = 1;
+
+/// The Demo session's links: between businesses, so one set for the fixture,
+/// whichever space is open and whoever the persona is.
+FakeBillingPartyLinkRepository demoBillingPartyLinks(DemoFixture fixture) =>
+    _linkSessions[fixture] ??= _seedLinks(fixture);
+
+final _linkSessions = Expando<FakeBillingPartyLinkRepository>('customer links');
+
+FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
+  Future<Member?> mine(String workspaceId) async =>
+      (await fixture.workspaces.fetchMyMembers())
+          .where(
+            (m) =>
+                m.workspaceId == workspaceId && m.status == MemberStatus.active,
+          )
+          .firstOrNull;
+  String notice(String linkId) => 'demo-link-notice-$linkId';
+  final repository = FakeBillingPartyLinkRepository(
+    // every business of the Demo by name, whichever persona reads: the
+    // seller's name is what the business asked reads, member there or not
+    businesses: {
+      for (final w in fixture.workspaces.workspaces) w.id: w.name,
+      for (final w in [demoFreelancerSpace(), demoPracticeSpace()]) w.id: w.name,
+    },
+    clock: () => fixture.seededAt,
+    mayManage: (workspaceId) async => effectivePermissions(
+      await mine(workspaceId),
+      fixture.workspaces.workspaces
+          .where((w) => w.id == workspaceId)
+          .firstOrNull,
+    ).contains(WorkspacePermission.manageBillingCustomers),
+    isAdminOf: (workspaceId) async {
+      final m = await mine(workspaceId);
+      return m != null && (m.isAdmin || m.isOwner);
+    },
+    onRequested: (targetWorkspaceId, linkId) {
+      // the business asked's owner is the actor and the subject, as 1049
+      // tells it; the Demo's only business that can be asked is the practice
+      if (targetWorkspaceId != demoPracticeSpaceId) return;
+      final owner = demoCast.first.memberId;
+      fixture.events.events.add(
+        WorkspaceEvent(
+          id: notice(linkId),
+          workspaceId: targetWorkspaceId,
+          type: EventType.billingPartyLinkRequested,
+          action: EventAction.created,
+          actorMemberId: owner,
+          subjectMemberId: owner,
+          payload: {'link': linkId},
+          status: EventStatus.applied,
+          createdAt: fixture.seededAt,
+        ),
+      );
+    },
+    onEnded: (linkId, state) {
+      final events = fixture.events.events;
+      for (var i = 0; i < events.length; i++) {
+        if (events[i].id != notice(linkId)) continue;
+        events[i] = events[i].copyWith(
+          payload: {...events[i].payload, 'ended': state.name},
+        );
+      }
+    },
+  );
+  for (final key in DemoSpaceKey.values) {
+    for (final p in fixture.stores.at(key).billingCustomers.of(key.id)) {
+      repository.customerNames[p.subjectId] = p.displayName;
+    }
+  }
+  final asked = fixture.seededAt.subtract(const Duration(days: _lindnerAskedDaysAgo));
+  repository.seedConfirmed(
+    linkId: demoLindnerLinkId,
+    seller: demoFreelancerSpaceId,
+    subjectId: demoKesslerLindnerId,
+    targetWorkspaceId: demoPracticeSpaceId,
+    requestedAt: asked,
+    decidedAt: asked.add(const Duration(days: _lindnerAnsweredAfterDays)),
+  );
+  return repository;
 }

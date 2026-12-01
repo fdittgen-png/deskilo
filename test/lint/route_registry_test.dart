@@ -38,6 +38,7 @@ const Map<String, String> _structural = {
   '/workspace-settings': 'the identity every money and date rule reads',
   '/settings/units': 'the units every picker reads, whatever the units feature says (#4485)',
   '/settings/master-data': 'opens only the existing screens, each behind its own flag; the units are always among them (#4485)',
+  '/settings/customer-links': 'a business is asked to confirm it is another business\'s customer whether or not it invoices: the answer is never switched off with a feature of its own (#4168)',
   '/reports': 'its documents section is part of workspace settings (#2301)',
   '/members': 'admission and roles cannot be managed without it',
   '/members/:id': 'one member of /members, beside its table (#3618)',

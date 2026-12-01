@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4168 -- the billing customer's link to the business it is, over the RPCs of
+// 1048. A refusal reaches the caller as the server raised it: the command door
+// (runCommand) reads its code, and nothing is retried here.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/data/paged_fetch.dart';
+import '../domain/billing_party_link.dart';
+
+class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
+  const SupabaseBillingPartyLinkRepository(this._client);
+
+  final SupabaseClient _client;
+
+  /// A link as the seller reads it: its row, or the answer of a request.
+  static BillingPartyLink _linkOf(JsonReader r, {String? subjectId}) =>
+      BillingPartyLink(
+        id: r.stringOrNull('link_id') ?? r.string('id'),
+        subjectId: subjectId ?? r.string('member_id'),
+        targetWorkspaceId: r.string('target_workspace_id'),
+        state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
+        requestedAt: r.dateTime('requested_at'),
+        decidedAt: r.dateTimeOrNull('decided_at'),
+        revokedAt: r.dateTimeOrNull('revoked_at'),
+      );
+
+  static AskedBillingPartyLink _askedOf(JsonReader r) => AskedBillingPartyLink(
+    id: r.string('link_id'),
+    seller: r.stringOr('seller'),
+    customer: r.stringOr('customer'),
+    state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
+    requestedAt: r.dateTime('requested_at'),
+    decidedAt: r.dateTimeOrNull('decided_at'),
+    revokedAt: r.dateTimeOrNull('revoked_at'),
+  );
+
+  @override
+  Future<List<BillingPartyLink>> linksOf(String workspaceId) async {
+    final rows = await fetchAllPages(
+      table: 'billing_party_links',
+      build: () => _client
+          .from('billing_party_links')
+          .select(
+            'id, member_id, target_workspace_id, state, requested_at, decided_at, revoked_at',
+          )
+          .eq('workspace_id', workspaceId)
+          .order('requested_at', ascending: false)
+          .order('id', ascending: true),
+    );
+    return [
+      for (final row in rows)
+        _linkOf(JsonReader(row, context: 'billing_party_links')),
+    ];
+  }
+
+  @override
+  Future<List<AskedBillingPartyLink>> askedOf(String workspaceId) async {
+    final rows = await _client.rpc<Object?>(
+      'billing_party_links_asked_v1',
+      params: {'p_workspace_id': workspaceId},
+    );
+    if (rows is! List) return const [];
+    return [
+      for (final row in rows)
+        _askedOf(
+          JsonReader(
+            Map<String, Object?>.from(row as Map),
+            context: 'billing_party_links_asked_v1',
+          ),
+        ),
+    ];
+  }
+
+  @override
+  Future<BillingPartyLink> request(
+    String workspaceId,
+    String subjectId,
+    String targetWorkspaceId,
+    String requestId,
+  ) async {
+    final answer = await _client.rpc<Object?>(
+      'request_billing_party_link_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_member_id': subjectId,
+        'p_target_workspace_id': targetWorkspaceId,
+        'p_request_id': requestId,
+      },
+    );
+    return _linkOf(
+      JsonReader.of(answer, context: 'request_billing_party_link_v1'),
+      subjectId: subjectId,
+    );
+  }
+
+  @override
+  Future<void> decide(String linkId, {required bool accept}) => _client.rpc<Object?>(
+    'decide_billing_party_link_v1',
+    params: {'p_link_id': linkId, 'p_accept': accept},
+  );
+
+  @override
+  Future<void> revoke(String linkId) => _client.rpc<Object?>(
+    'revoke_billing_party_link_v1',
+    params: {'p_link_id': linkId},
+  );
+}

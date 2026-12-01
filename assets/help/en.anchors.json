@@ -136,6 +136,7 @@
   "user.money.suppliers.balance": "Supplier balances",
   "user.money.customers.billing": "Billing customers",
   "user.money.customers.access": "Account access for a billing customer",
+  "user.money.customers.link": "Link a billing customer to its business",
   "user.money.invoices.standalone": "A customer invoice without a month",
   "user.money.invoices.goods": "Goods on an invoice",
   "user.money.invoices.credit-note": "Credit notes",

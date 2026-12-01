@@ -3176,6 +3176,28 @@ L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Te
 
 **Vedere anche:** [Clienti fatturati](#clienti-fatturati)
 
+<!-- anchor: user.money.customers.link -->
+### Collegare un cliente fatturato alla sua azienda
+
+**Destinatari:** Amministratore · Proprietario
+
+Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, può chiederle di confermare che la sua scheda cliente è quell'azienda. Un collegamento dice a entrambe le parti chi è chi e non concede nulla a nessuna: ciò che il cliente legge delle sue fatture continua a venire dall'**Accesso con account**.
+
+**Passaggi**
+
+1. Chieda al cliente il suo identificativo aziendale. Un amministratore di quell'azienda lo trova in **Spazio di coworking**, alla voce **Il suo identificativo aziendale per un fornitore**, e lo copia con **Copia l'identificativo**.
+2. Apra **Vendite e incassi** e poi **Clienti fatturati**, e scelga il collegamento accanto al cliente (**Collega alla sua azienda**). Le serve il diritto di gestire i clienti fatturati.
+3. Incolli l'identificativo e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
+4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
+
+**Da sapere**
+
+- Un identificativo che non indica alcuna azienda e quello della sua stessa azienda sono rifiutati con le stesse parole: un identificativo non dice mai se un'azienda esiste.
+- Scegliere di nuovo **Chiedi all'azienda** dopo una risposta persa chiede una sola volta. Dopo un rifiuto può chiedere di nuovo: è una nuova richiesta.
+- Ciascuna parte termina un collegamento con **Termina il collegamento**. Nulla viene cancellato: la richiesta e la sua risposta restano registrate.
+
+**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
 

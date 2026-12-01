@@ -20,6 +20,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.moneySupplierBalance,
   HelpAnchor.moneyBillingCustomers,
   HelpAnchor.moneyBillingAccess,
+  HelpAnchor.moneyBillingLink,
   HelpAnchor.moneyBilledToYou,
   HelpAnchor.moneyStandaloneInvoice,
   HelpAnchor.moneyStandalonePayment,
