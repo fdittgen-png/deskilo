@@ -9168,6 +9168,7 @@ Map<String, _Getter> _part19() => {
   'taxRefCountry': (l) => l.taxRefCountry,
   'taxRefGroups': (l) => l.taxRefGroups,
   'tillDayByRate': (l) => l.tillDayByRate,
+  'tillDayReportA4': (l) => l.tillDayReportA4,
   'tillDrawerTillName': (l) => l.tillDrawerTillName,
   'tillLayoutPublish': (l) => l.tillLayoutPublish,
   'tillLayoutStepShorter': (l) => l.tillLayoutStepShorter,

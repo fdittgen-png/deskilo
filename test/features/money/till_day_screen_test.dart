@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/real_async.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -64,9 +65,7 @@ void main() {
       // #4367 -- the report is saved on A4 for the books, whatever the till prints on: one A4 sheet as a PDF
       await tester.runAsync(() async {
         await tester.tap(find.byKey(const ValueKey('day-report-a4')));
-        for (var i = 0; i < 50 && saved.isEmpty; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-        }
+        await untilReal(() => saved.isNotEmpty, what: 'the A4 day report');
       });
       await _settle(tester);
       expect(saved, hasLength(1));

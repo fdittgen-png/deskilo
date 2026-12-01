@@ -432,29 +432,27 @@ class DemoTillDrawer implements TillDrawerPort {
   /// [reasonName] in the list of reasons), and the day [businessDate] closed with the session in its report.
   void seedClosedDay(
     String sessionId, {
-    required int paidOutMinor,
-    required String purchaseId,
+    required ({int minor, String purchaseId}) paidOut,
     required int countedMinor,
-    required String reason,
-    required String reasonName,
+    required ({String code, String name}) reason,
     required String businessDate,
   }) {
-    if (!_reasons.any((r) => r.code == reason)) {
+    if (!_reasons.any((r) => r.code == reason.code)) {
       _reasons.add(
         CashReason(
-          code: reason,
+          code: reason.code,
           builtin: false,
-          name: reasonName,
+          name: reason.name,
           processes: const {CashReasonProcess.countDifference},
           position: 100,
         ),
       );
     }
     final s = _sessions[sessionId]!
-      ..entries.add(_Entry('paid_out', paidOutMinor, purchase: purchaseId))
+      ..entries.add(_Entry('paid_out', paidOut.minor, purchase: paidOut.purchaseId))
       ..closed = true
       ..counted = countedMinor
-      ..reason = reason
+      ..reason = reason.code
       ..inDayClose = true;
     _closes.add((businessDate, _report([s], businessDate)));
   }

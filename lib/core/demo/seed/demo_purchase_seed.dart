@@ -11,7 +11,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/einvoice_inbox.dart';
 import '../../../features/money/domain/purchase.dart';
-import '../data/demo_till.dart' show demoSaturdayBefore, kDemoSaturdayMilkBill;
 import '../data/einvoice_inbox_repository.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/money_repository.dart';
@@ -60,7 +59,6 @@ DemoPurchasing seedDemoPurchasing(
   seedDemoPurchaseApproval(purchases, today, _suppliers[2]);
   _seedForeignBill(purchases, today);
   _seedReimbursedReceipt(purchases, today);
-  _seedSaturdayMilk(purchases, now);
   seedDemoPurchaseHistory(purchases, now);
   return DemoPurchasing(suppliers: suppliers, inbox: inbox, purchases: purchases);
 }
@@ -498,32 +496,5 @@ void _settle(
         : 'part offset against an expense claim',
     matchedAt: now,
     byName: 'Offset',
-  );
-}
-
-/// #4367 -- the oat milk the shop bought on its Saturday and paid out of the front counter's drawer:
-/// an approved bill of the coffee supplier, paid in cash from the till (demo_till.dart's paid-out names it).
-void _seedSaturdayMilk(FakePurchaseRepository purchases, DateTime now) {
-  final day = demoSaturdayBefore(now);
-  final saturday = DateTime(day.year, day.month, day.day);
-  purchases.addApprovedBill(
-    _document(
-      kDemoSaturdayMilkBill,
-      PurchaseKind.bill,
-      PurchaseState.draft,
-      _meta('TM-${day.day}${day.month}', saturday, supplier: _suppliers[3]),
-      [_bought(1, 'Oat milk, 6 l', 1240, 5.5)],
-    ),
-    'demo-supplier-coffee',
-    payments: [
-      SettlementAllocation(
-        id: 'demo-sup-alloc-milk-saturday',
-        isReversal: false,
-        amountCents: 1240,
-        method: 'cash',
-        reference: 'Front counter, paid out',
-        paidOn: saturday,
-      ),
-    ],
   );
 }

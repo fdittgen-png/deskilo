@@ -15,10 +15,14 @@
 // The lessor's bills carry the service charge advance as their second line
 // (matched to the lease's second term), the studio's lessor bills each month
 // of the rental, and this month's meeting-room screen is capitalised.
+//
+// #4367 -- the oat milk the shop bought on its Saturday and paid in cash out of the front counter's drawer
+// (demo_till_saturday.dart's paid-out names the bill): an approved bill of the coffee supplier, paid the same day.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../data/demo_till_saturday.dart';
 import '../data/purchase_repository.dart';
 import 'demo_lease_seed.dart';
 import 'demo_room_seed.dart';
@@ -179,6 +183,39 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     paidOn: first,
     lines: [_line(1, 'Screen, meeting room', 108000, 20, kind: 'asset')],
     supplierName: 'Bureau Plus',
+  );
+  _seedSaturdayMilk(purchases, now);
+}
+
+void _seedSaturdayMilk(FakePurchaseRepository purchases, DateTime now) {
+  final day = demoSaturdayBefore(now);
+  final saturday = DateTime(day.year, day.month, day.day);
+  final lines = [_line(1, 'Oat milk, 6 l', 1240, 5.5)];
+  final summary = PurchaseSummary(
+    id: kDemoSaturdayMilkBill,
+    supplierId: 'demo-supplier-coffee',
+    kind: PurchaseKind.bill,
+    state: PurchaseState.draft,
+    category: lines.first.description,
+    reference: 'TM-${day.day}${day.month}',
+    currency: 'EUR',
+    grossCents: 1240,
+    receivedOn: saturday,
+  );
+  final bill = PurchaseDetail(summary: summary, revision: 1, lines: lines, sources: const []);
+  purchases.addApprovedBill(
+    bill,
+    'demo-supplier-coffee',
+    payments: [
+      SettlementAllocation(
+        id: 'demo-sup-alloc-milk-saturday',
+        isReversal: false,
+        amountCents: 1240,
+        method: 'cash',
+        reference: 'Front counter, paid out',
+        paidOn: saturday,
+      ),
+    ],
   );
 }
 

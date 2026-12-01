@@ -3,7 +3,7 @@
 // #4367 -- the Demo shop's Saturday on the front counter (the one of the week before the Demo's day), as a visitor
 // finds it: the till opened with 150.00, twenty cash sales, 12.40 of oat milk paid out for its bill, counted 1 012.35
 // against 1 012.85 (-0.50, a coin dropped), and the day closed. The day report agrees with the receipts the counter's book lists for that Saturday.
-import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_saturday.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';

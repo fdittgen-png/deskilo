@@ -75,16 +75,16 @@ const String _dayReportOnA4 = '''<report-layout version="1" page="A4" margin="20
 
   <body>
     <table>
-      <col w="75%"/>
-      <col w="25%" align="right"/>
+      <col w="128mm"/>
+      <col w="42mm" align="right"/>
       {% for line in lines %}
       <row><cell>{{ line.label }}{% if line.detail != "" %} · {{ line.detail }}{% endif %}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>
     <rule/>
     <table>
-      <col w="60%"/>
-      <col w="40%" align="right"/>
+      <col w="102mm"/>
+      <col w="68mm" align="right"/>
       <row><cell>{{ receipt_tax_label }}</cell><cell>{{ receipt_tax }}</cell></row>
       <row bold="true"><cell>{{ receipt_total_label }}</cell><cell>{{ total }}</cell></row>
       {% for t in receipt_tenders %}
