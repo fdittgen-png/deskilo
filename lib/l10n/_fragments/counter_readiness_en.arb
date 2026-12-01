@@ -170,5 +170,14 @@
   "tillReceiptUnreadable": "This receipt was written by a newer version of DesKilo: update the app to read it.",
   "@tillReceiptUnreadable": {
     "description": "#4184 the counter receipt document"
+  },
+  "tillReceiptAgeChecked": "Age {age}+ checked",
+  "@tillReceiptAgeChecked": {
+    "description": "#4573 under a receipt line: the customer's minimum age the cashier confirmed at the till",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
   }
 }

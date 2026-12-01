@@ -26348,6 +26348,7 @@
   "tillReadinessUnavailable": "Indisponible",
   "tillReadinessUnconfirmed": "Pas encore confirmé par un professionnel de la fiscalité.",
   "tillReadinessUnknownCountry": "Le registre ne nomme aucune opération de caisse pour {country} : rien n'est pris en charge et la caisse ne vend rien.",
+  "tillReceiptAgeChecked": "Âge {age}+ vérifié",
   "tillReceiptCash": "Espèces",
   "@tillReceiptCash": {
     "description": "#4368 the till's receipt printer"

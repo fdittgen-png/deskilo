@@ -44846,6 +44846,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tillReceiptAgeChecked(String age) {
+    return 'Alter $age+ geprüft';
+  }
+
+  @override
   String get tillReceiptCash => 'Bar';
 
   @override

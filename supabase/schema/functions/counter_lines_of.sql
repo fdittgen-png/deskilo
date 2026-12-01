@@ -23,6 +23,8 @@ declare
   v_ret boolean;
   v_line jsonb;
   v_g bigint;
+  v_age int;
+  v_by uuid := (select m.id from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active');
 begin
   if coalesce(jsonb_typeof(p_lines), '') <> 'array' or jsonb_array_length(p_lines) not between 1 and 200 then
     return jsonb_build_object('lines', '[]'::jsonb, 'missing', jsonb_build_array('lines'), 'totals', null);
@@ -35,6 +37,7 @@ begin
       continue;
     end if;
     v_item := null;
+    v_age := null;
     v_ret := v_in ->> 'returned' = 'true';
     begin v_item_id := nullif(v_in ->> 'item_id', '')::uuid; exception when invalid_text_representation then v_item_id := null; v_missing := v_missing || ('line_' || v_idx || '_item'); continue; end;
     -- #4185: a variant is one of the line's own item's variants in this business, never another item's or another
@@ -50,6 +53,15 @@ begin
       if v_item.id is null then
         v_missing := v_missing || ('line_' || v_idx || '_item');
         continue;
+      end if;
+      -- #4573: an item with a minimum age is sold only with the customer's age confirmed at the till for at least that
+      -- age; the line freezes the age checked and the member who checked it. A deposit brought back asks for no age.
+      if v_item.min_age is not null and v_ret is not true then
+        if coalesce(v_in ->> 'age_confirmed', '') !~ '^[0-9]{1,3}$' or (v_in ->> 'age_confirmed')::int < v_item.min_age then
+          v_missing := v_missing || ('line_' || v_idx || '_age');
+          continue;
+        end if;
+        v_age := v_item.min_age;
       end if;
       -- #4478: a returned deposit is a deposit item the business sells with an item or a group, at its own price, never
       -- a tracked one (the till cannot name its lot or tag); the server decides it, never the client's word
@@ -124,6 +136,9 @@ begin
         '{commercial,amounts,gross_minor}', to_jsonb((-(v_line #>> '{commercial,amounts,gross_minor}')::bigint)::text)),
         '{amount_cents}', to_jsonb(-(v_line ->> 'amount_cents')::bigint))
         || jsonb_build_object('kind', 'deposit_return', 'returned', true);
+    end if;
+    if v_age is not null then
+      v_line := v_line || jsonb_build_object('age_confirmed', jsonb_build_object('min_age', v_age, 'by', v_by));
     end if;
     v_g := (v_line #>> '{commercial,amounts,gross_minor}')::bigint;
     if abs(v_g) > 2000000000 then

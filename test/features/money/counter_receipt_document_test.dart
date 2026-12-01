@@ -152,4 +152,13 @@ void main() {
     expect([for (final l in doc.lines) l.returned], [false, true]);
     expect(counterReceiptText(_en, _format('EUR'), doc), contains(_en.tillReturnedLabel('Bottle')));
   });
+
+  test('a line frozen with the age confirmed says the age was checked; a line without one says nothing of age (#4573)', () {
+    final cider = _line('Cider', '1', 375, 75)..['age_confirmed'] = {'min_age': 18, 'by': 'm-1'};
+    final doc = CounterReceiptDocument.decode(_frozen('EUR', [cider, _line('Milk', '1', 175, 35)]));
+    expect([for (final l in doc.lines) l.ageChecked], [18, null]);
+    final text = counterReceiptText(_en, _format('EUR'), doc);
+    expect(text, contains(_en.tillReceiptAgeChecked('18')));
+    expect(_en.tillReceiptAgeChecked('18').allMatches(text), hasLength(1), reason: 'only under the line that has an age');
+  });
 }
