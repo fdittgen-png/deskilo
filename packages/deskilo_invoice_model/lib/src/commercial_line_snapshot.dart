@@ -16,6 +16,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'commercial_line_facts.dart';
 import 'commercial_decimal.dart';
+import 'commercial_source_kind.dart';
 
 /// The only version this decoder interprets.
 const int _commercialLineVersion = 1;
@@ -86,7 +87,7 @@ final class CommercialLineV1 extends CommercialLine {
   final Map<String, Object?>? discount;
 
   /// A correction: it names an invoice line as its source.
-  bool get isCorrection => source?.kind == 'invoice';
+  bool get isCorrection => source?.origin == CommercialSourceKind.invoice;
 
   /// The structured invoice can state this line only with a reviewed unit
   /// code and a source it understands.
@@ -178,7 +179,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
   if (lineId.isEmpty) return bad('line_id');
   final source = _sourceOf(raw['source_ref']);
   if (source.bad) return bad('source_ref');
-  final correction = source.value?.kind == 'invoice';
+  final correction = source.value?.origin == CommercialSourceKind.invoice;
   final quantity = parseCommercialDecimal(
     _text(raw['quantity']),
     allowNegative: correction,

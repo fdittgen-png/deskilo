@@ -5,6 +5,8 @@
 // outcome the screen words, never an exception it has to guess at. A write is
 // never retried here: a lost answer is [CommandUnreached], and the screen
 // retries with the SAME request identity, which the server answers once.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/service_fulfilment.dart';
@@ -18,7 +20,7 @@ class ServiceFulfilmentCommands {
   Future<CommandOutcome<FulfilmentOpened>> openFromLine(
     String workspaceId, {
     required String requestId,
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   }) => _run(

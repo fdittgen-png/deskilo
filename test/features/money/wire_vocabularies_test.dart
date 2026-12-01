@@ -2,10 +2,13 @@
 //
 // #4418 -- each swept wire vocabulary decodes a value from the future to its
 // named unknown, and the screen says the neutral wording for it.
+import 'dart:convert';
+
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
+import 'package:deskilo/features/money/data/supabase_service_fulfilment_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -13,6 +16,8 @@ import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
+import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/presentation/engagements/engagement_text.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
@@ -25,6 +30,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../helpers/test_clock.dart';
 
@@ -118,6 +126,78 @@ void main() {
       expect(subject, _en.numberSequenceJournalUnknown);
       expect(subject, isNot(_en.featureInvoicing));
       expect(text.subject({'kind': 'number_sequence', 'journal': 'credit_note'}), _en.numberSequenceJournalCreditNote);
+    });
+  });
+
+  group('commercial source kind (subject of a line or an engagement)', () {
+    ServiceFulfilment engagement(String kind) => ServiceFulfilment.fromJson({
+      'fulfilment_id': 'f',
+      'subject_id': 's',
+      'state': 'ordered',
+      'revision': 1,
+      'source': {'kind': kind, 'id': 'src-1', 'line_id': 'l'},
+      'scope': const {'description': 'x', 'quantity': '1', 'unit': ''},
+      'history': const <Object?>[],
+      'invoices': const <Object?>[],
+    });
+
+    test('every known name reads back; a value from the future is unknown', () {
+      const stored = {
+        CommercialSourceKind.quote: 'quote',
+        CommercialSourceKind.commitment: 'commitment',
+        CommercialSourceKind.invoice: 'invoice',
+        CommercialSourceKind.direct: 'direct',
+      };
+      for (final MapEntry(:key, :value) in stored.entries) {
+        expect(key.wire, value);
+        expect(CommercialSourceKind.fromWire(value), key);
+      }
+      expect(CommercialSourceKind.fromWire('order_future'), CommercialSourceKind.unknown);
+      expect(CommercialSourceKind.fromWire(null), CommercialSourceKind.unknown);
+      expect(CommercialSourceKind.fromWire(''), CommercialSourceKind.unknown);
+    });
+
+    test('a line names only a quote, a commitment or an invoice as its source; '
+        'only an invoice makes it a correction', () {
+      for (final k in CommercialSourceKind.values) {
+        final ref = CommercialSourceRef(kind: k.wire, id: 'x');
+        expect(ref.origin, k);
+        expect(ref.known, CommercialSourceKind.lineSources.contains(k), reason: k.name);
+      }
+      expect(const CommercialSourceRef(kind: 'direct', id: 'x').known, isFalse);
+      expect(const CommercialSourceRef(kind: 'order_future', id: 'x').known, isFalse);
+      expect(const CommercialSourceRef(kind: 'order_future', id: 'x').toJson()['kind'], 'order_future',
+          reason: 'a kind this app does not know is kept as written');
+    });
+
+    test('an engagement from a kind this app does not know is never said to come from a quote or an invoice', () {
+      expect(engagement('quote').source.origin, CommercialSourceKind.quote);
+      expect(engagement('direct').source.origin, CommercialSourceKind.direct);
+      final future = engagement('order_future');
+      expect(future.source.origin, CommercialSourceKind.unknown);
+      expect(future.source.kind, 'order_future');
+      expect(engagementSourceLine(_en, future), _en.engagementDirect);
+    });
+
+    test('the data layer alone writes the stored name of the source kind', () async {
+      final bodies = <String, Map<String, dynamic>>{};
+      final client = SupabaseClient(
+        'https://source.example',
+        'sb_publishable_source',
+        httpClient: MockClient((request) async {
+          bodies[request.url.pathSegments.last] = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response('null', 200, request: request, headers: {'content-type': 'application/json'});
+        }),
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      final found = await SupabaseServiceFulfilmentRepository(client).ofLine(
+        'ws-1',
+        kind: CommercialSourceKind.invoice,
+        id: 'inv-1',
+        lineId: 'l-1',
+      );
+      expect(found, isNull);
+      expect(bodies['service_fulfilment_of_line_v1']?['p_kind'], 'invoice');
     });
   });
 
