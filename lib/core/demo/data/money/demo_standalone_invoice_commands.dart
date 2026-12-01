@@ -401,7 +401,8 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     final keys = by.keys.toList()..sort((x, y) => y.$1 != x.$1 ? y.$1.compareTo(x.$1) : x.$2.compareTo(y.$2));
     return [
       for (final k in keys)
-        InvoiceVatTotal(percent: k.$1, category: k.$2, netCents: by[k]![0], grossCents: by[k]![1], vatCents: by[k]![1] - by[k]![0]),
+        InvoiceVatTotal(
+          percent: k.$1, category: k.$2, netCents: by[k]![0], grossCents: by[k]![1], vatCents: by[k]![1] - by[k]![0]),
     ];
   }
 
