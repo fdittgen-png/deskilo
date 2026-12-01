@@ -10,7 +10,6 @@ import 'invoice_line_snapshot.dart';
 import 'invoice_maturity.dart';
 import 'line_track.dart';
 import 'match_resolution.dart';
-import 'match_status.dart';
 import 'vat_rate.dart';
 
 part 'invoice.freezed.dart';
@@ -121,10 +120,6 @@ sealed class InvoiceMatch with _$InvoiceMatch {
   }) = _InvoiceMatch;
 
   const InvoiceMatch._();
-
-  /// [status] decoded: a value this app does not know is
-  /// [MatchStatus.unknown].
-  MatchStatus get standing => MatchStatus.fromWire(status);
 
   bool get pending => standing == MatchStatus.pending;
 
