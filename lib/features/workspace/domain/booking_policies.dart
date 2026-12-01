@@ -87,6 +87,7 @@ class BookingPolicies {
     this.minDurationMinutes = defaultMinDuration,
     this.maxDurationMinutes = defaultMaxDuration,
     this.legendProfile = LegendProfile.full,
+    this.maxSeriesDays = defaultMaxSeriesDays,
   });
 
   /// `allow_past_bookings` — ON lets a member record a booking that
@@ -125,6 +126,18 @@ class BookingPolicies {
   /// for the legend AND the canvas. [LegendProfile.full] is today's
   /// behaviour and the default.
   final LegendProfile legendProfile;
+
+  /// `max_series_days` — how far after its first booking a series may run. The server's `create_series`
+  /// refuses a later end (0079); it has no control on the settings screens yet, so this only reads it.
+  final int maxSeriesDays;
+
+  static const maxSeriesDaysKey = 'max_series_days';
+
+  /// What `create_series` coalesces an absent key to (0079), pinned by test/lint/mirrored_bounds_test.dart.
+  static const defaultMaxSeriesDays = 180;
+
+  // not-mirrored: the server holds no ceiling; a date picker needs a last day, ten years
+  static const maxSeriesDaysCeiling = 3650;
 
   static const allowPastBookingsKey = 'allow_past_bookings';
   static const legendProfileKey = 'legend_profile';
@@ -204,6 +217,12 @@ class BookingPolicies {
         min: durationFloor,
         max: maxDurationCeiling,
       ),
+      maxSeriesDays: intFromWire(
+        rules?[maxSeriesDaysKey],
+        fallback: defaultMaxSeriesDays,
+        min: 1,
+        max: maxSeriesDaysCeiling,
+      ),
     );
   }
 
@@ -266,6 +285,7 @@ class BookingPolicies {
     int? minDurationMinutes,
     int? maxDurationMinutes,
     LegendProfile? legendProfile,
+    int? maxSeriesDays,
   }) =>
       BookingPolicies(
         legendProfile: legendProfile ?? this.legendProfile,
@@ -277,5 +297,6 @@ class BookingPolicies {
         advanceHorizonDays: advanceHorizonDays ?? this.advanceHorizonDays,
         minDurationMinutes: minDurationMinutes ?? this.minDurationMinutes,
         maxDurationMinutes: maxDurationMinutes ?? this.maxDurationMinutes,
+        maxSeriesDays: maxSeriesDays ?? this.maxSeriesDays,
       );
 }
