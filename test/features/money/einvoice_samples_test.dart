@@ -320,6 +320,8 @@ const _measuredSamples = {
   'en16931-cii-credit-note.xml',
   'fatturapa-measured.xml',
   'ksef-fa3-measured.xml',
+  'fatturapa-credit-note.xml',
+  'ksef-fa3-credit-note.xml',
 };
 
 /// format id → file name and bytes.
@@ -532,6 +534,70 @@ Future<Map<String, Uint8List>> _samples() async {
           }),
         ],
       );
+  // Its credit note of 0.5 kg (6.00 net), as the server freezes it (1043:316-318).
+  Invoice creditOfNational(Invoice sold, double percent, int tax) => sold.copyWith(
+    id: '${sold.id}-credit',
+    number: 'NC-2026-0001',
+    creditOfInvoiceId: sold.id,
+    lines: [
+      invoiceLineFromSnapshot(<String, Object?>{
+        'kind': 'goods',
+        'label': 'Beans',
+        'amount_cents': -(600 + tax),
+        'vat_percent': percent,
+        'vat_category': 'S',
+        'commercial': <String, Object?>{
+          'version': 1,
+          'line_id': 'C-1',
+          'credits_line_id': 'L-1',
+          'quantity': '0.5',
+          'unit': <String, Object?>{'code': 'kg', 'un_ece_code': 'KGM', 'label': 'kg'},
+          'unit_price': <String, Object?>{
+            'amount': '12',
+            'currency': sold.currency,
+            'basis': 'net',
+            'base_quantity': '1',
+          },
+          'supply': 'goods',
+          'tax_facts': <String, Object?>{},
+          'amounts': <String, Object?>{
+            'currency': sold.currency,
+            'net_minor': '-600',
+            'tax_minor': '${-tax}',
+            'gross_minor': '${-(600 + tax)}',
+          },
+        },
+      }),
+    ],
+    vatTotals: [
+      InvoiceVatTotal(
+        percent: percent,
+        category: 'S',
+        grossCents: -(600 + tax),
+        netCents: -600,
+        vatCents: -tax,
+      ),
+    ],
+    totalCents: -(600 + tax),
+  );
+  final soldIt = measuredNational('EUR', 22, 198);
+  final soldPl = measuredNational('PLN', 23, 207);
+  final fatturaPaCredit = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
+    invoice: creditOfNational(soldIt, 22, 132),
+    seller: _sellerIt,
+    buyer: _buyerIt,
+    lineText: _line,
+    reference: ActiveTaxReference.current,
+    preceding: PrecedingInvoice.of(soldIt),
+    creditedLineNote: const ReportStrings().creditedLine));
+  final ksefCredit = buildChannelEInvoiceXml(EInvoiceFormat.ksefFa3, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
+    invoice: creditOfNational(soldPl, 23, 138),
+    seller: _sellerPl,
+    buyer: _buyerPl,
+    lineText: _line,
+    reference: ActiveTaxReference.current,
+    preceding: PrecedingInvoice.of(soldPl),
+    creditedLineNote: const ReportStrings().creditedLine));
   final fatturaPaMeasured = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
     invoice: measuredNational('EUR', 22, 198),
     seller: _sellerIt,
@@ -612,6 +678,8 @@ Future<Map<String, Uint8List>> _samples() async {
     'ksef-fa3.xml': utf8.encode(ksef),
     'fatturapa-measured.xml': utf8.encode(fatturaPaMeasured),
     'ksef-fa3-measured.xml': utf8.encode(ksefMeasured),
+    'fatturapa-credit-note.xml': utf8.encode(fatturaPaCredit),
+    'ksef-fa3-credit-note.xml': utf8.encode(ksefCredit),
     'en16931-cii.xml': utf8.encode(cii),
     'factur-x.pdf': pdf,
   };
