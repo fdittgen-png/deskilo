@@ -3,6 +3,7 @@
 // #4168 -- a billing customer linked to the business it is (1048). The seller
 // asks with the id the business gave it; an admin of that business confirms
 // or refuses; either side ends the link. A link grants nothing.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
 
 /// Where a link stands.
@@ -33,18 +34,6 @@ class BillingPartyLink {
     this.revokedAt,
   });
 
-  factory BillingPartyLink.fromJson(Object? json) {
-    final row = json! as Map<String, Object?>;
-    return BillingPartyLink(
-      id: (row['link_id'] ?? row['id'])! as String,
-      subjectId: (row['member_id'] ?? '') as String,
-      targetWorkspaceId: (row['target_workspace_id'] ?? '') as String,
-      state: BillingPartyLinkState.fromWire(row['state']),
-      requestedAt: DateTime.parse(row['requested_at']! as String),
-      decidedAt: _date(row['decided_at']),
-      revokedAt: _date(row['revoked_at']),
-    );
-  }
 
   final String id;
 
@@ -89,18 +78,6 @@ class AskedBillingPartyLink {
     this.revokedAt,
   });
 
-  factory AskedBillingPartyLink.fromJson(Object? json) {
-    final row = json! as Map<String, Object?>;
-    return AskedBillingPartyLink(
-      id: row['link_id']! as String,
-      seller: (row['seller'] ?? '') as String,
-      customer: (row['customer'] ?? '') as String,
-      state: BillingPartyLinkState.fromWire(row['state']),
-      requestedAt: DateTime.parse(row['requested_at']! as String),
-      decidedAt: _date(row['decided_at']),
-      revokedAt: _date(row['revoked_at']),
-    );
-  }
 
   final String id;
   final String seller;
@@ -110,9 +87,6 @@ class AskedBillingPartyLink {
   final DateTime? decidedAt;
   final DateTime? revokedAt;
 }
-
-DateTime? _date(Object? value) =>
-    value is String ? DateTime.parse(value) : null;
 
 /// Why the server refused a link, as a screen can say it.
 enum BillingPartyLinkRefusalKind {
@@ -142,6 +116,21 @@ class BillingPartyLinkRefusal implements TypedRefusal {
   @override
   String toString() => 'BillingPartyLinkRefusal($kind)';
 }
+
+/// The kind of a refusal: a typed one (raised before anything was sent, or by
+/// the Demo) by its kind, a server's by its code (1048); null for anything else.
+BillingPartyLinkRefusalKind? billingPartyLinkRefusalKindOf(Refusal refusal) =>
+    switch (refusal.cause) {
+      BillingPartyLinkRefusal(:final kind) => kind,
+      _ => switch (refusal.code) {
+        DkCode.dkn01 || DkCode.dku02 => BillingPartyLinkRefusalKind.notAllowed,
+        DkCode.dku06 => BillingPartyLinkRefusalKind.unknownBusiness,
+        DkCode.dku04 => BillingPartyLinkRefusalKind.unknown,
+        DkCode.dkd01 => BillingPartyLinkRefusalKind.alreadyDecided,
+        DkCode.dku07 => BillingPartyLinkRefusalKind.conflict,
+        _ => null,
+      },
+    };
 
 /// The links of 1048, from both sides.
 abstract class BillingPartyLinkRepository {

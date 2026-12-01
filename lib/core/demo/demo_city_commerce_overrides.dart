@@ -39,7 +39,7 @@ import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
-import 'seed/demo_billing_party_link_seed.dart';
+import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {

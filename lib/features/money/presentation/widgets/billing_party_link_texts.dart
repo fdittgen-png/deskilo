@@ -2,6 +2,7 @@
 //
 // #4168 -- the words of a link's state and of a link refusal, shared by the
 // seller's dialog and the screen of the business asked.
+import '../../../../core/data/app_failure_from.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_party_link.dart';
@@ -22,15 +23,26 @@ String? billingPartyLinkProblemText<T>(
   CommandOutcome<T> outcome,
 ) => switch (outcome) {
   CommandDone<T>() => null,
-  CommandRefused<T>(refusal: Refusal(cause: final BillingPartyLinkRefusal r)) =>
-    switch (r.kind) {
-      BillingPartyLinkRefusalKind.notAllowed => l10n.businessLinkNotAllowed,
-      BillingPartyLinkRefusalKind.unknownBusiness =>
-        l10n.billingCustomerLinkTarget,
-      BillingPartyLinkRefusalKind.unknown => l10n.businessLinkGone,
-      BillingPartyLinkRefusalKind.alreadyDecided =>
-        l10n.businessLinkAlreadyDecided,
-      BillingPartyLinkRefusalKind.conflict => l10n.billingCustomerLinkConflict,
-    },
+  CommandRefused<T>(:final refusal) => switch (billingPartyLinkRefusalKindOf(
+    refusal,
+  )) {
+    BillingPartyLinkRefusalKind.notAllowed => l10n.businessLinkNotAllowed,
+    BillingPartyLinkRefusalKind.unknownBusiness =>
+      l10n.billingCustomerLinkTarget,
+    BillingPartyLinkRefusalKind.unknown => l10n.businessLinkGone,
+    BillingPartyLinkRefusalKind.alreadyDecided =>
+      l10n.businessLinkAlreadyDecided,
+    BillingPartyLinkRefusalKind.conflict => l10n.billingCustomerLinkConflict,
+    null => l10n.businessLinkFailed,
+  },
   _ => l10n.businessLinkFailed,
 };
+
+/// The words of a read that was refused, for [AsyncReadBody.refusal]; null
+/// for a failure that is not a refusal (the banner words it by its kind).
+String? billingPartyLinkReadRefusalText(AppLocalizations l10n, Object error) =>
+    switch (appFailureFrom(error)) {
+      final Refusal r when billingPartyLinkRefusalKindOf(r) != null =>
+        l10n.businessLinkNotAllowed,
+      _ => null,
+    };

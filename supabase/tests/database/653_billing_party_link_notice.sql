@@ -3,7 +3,7 @@
 -- the actor and the subject, carrying the link's id and nothing of the seller; a replay
 -- tells nothing more; the seller is told nothing. Those who manage the members read it, a plain member does not. The
 -- notice ends when the link is refused, confirmed or revoked; a new request after a refusal is told again. A business
--- with no active owner is told nothing. Nobody decides the event, and the owner's own export leaves it out. Rolled back.
+-- with no active owner is told nothing. Nobody decides the event; the owner's own export carries it, the link only. Rolled back.
 begin;
 select plan(21);
 
@@ -110,8 +110,11 @@ select is(jsonb_array_length(pg_temp.notices(101)), 0, 'the asking business is t
 -- ── who reads it ──
 select is(pg_temp.seen_by(2, 102), '1', 'the owner of the business asked reads the notice');
 select is(pg_temp.seen_by(3, 102), '0', 'a plain member does not');
-select is((pg_temp.j(pg_temp.as_user(2, format('select public.export_my_data(%L)::text', pg_temp.u(102)))) -> 'events')::text
-            like '%billing_party_link_requested%', false, 'the owner''s own export leaves the notice out');
+select is((select e -> 'payload' from jsonb_array_elements(pg_temp.j(pg_temp.as_user(2, format(
+             'select public.export_my_data(%L)::text', pg_temp.u(102)))) -> 'events') e
+            where e ->> 'type' = 'billing_party_link_requested'),
+  jsonb_build_object('link', pg_temp.j(current_setting('t.a')) ->> 'link_id'),
+  'the owner''s own export carries the notice as an event they are the actor of: the link only');
 
 -- ── it ends with the decision ──
 select pg_temp.decide(2, (pg_temp.j(current_setting('t.a')) ->> 'link_id')::uuid, false);

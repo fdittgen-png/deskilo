@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (a new event type, two triggers on billing_party_links and three anchored patches; no stored value moves)
+-- (a new event type, two triggers on billing_party_links and two functions restated with it; no stored value moves)
 --
 -- #4168 leaf 2 -- the business asked is told that another business asks to link one of its billing customers to it.
 --
@@ -11,19 +11,9 @@
 --     billing_party_links_asked_v1, by an admin, never by a delegated assistant session.
 --   * The notice ends when the link is decided or ended (confirmed, refused, revoked). Nobody decides the event
 --     itself: the decision is decide_billing_party_link_v1 (1048).
---   * It is a notice about the business, not a member's data: export_my_data leaves it out, as the other notices.
-
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
-returns text
-language plpgsql
-as $f$
-begin
-  if position(p_old in p_def) > 0 then
-    return replace(p_def, p_old, p_new);
-  end if;
-  return null;
-end
-$f$;
+--   * event_type_view_permissions and event_type_waits_for_decision are restated whole from their live definitions
+--     with the new type (each had taken its anchored patches); the owner's own export carries the notice as any
+--     event they are the actor of, which names the link only.
 
 -- ── the event type ──────────────────────────────────────────────────────
 do $constraints$
@@ -47,33 +37,68 @@ begin
 end;
 $constraints$;
 
-do $patch$
-declare
-  v_def text;
-  v_next text;
-begin
-  v_def := pg_get_functiondef('public.event_type_view_permissions(text)'::regprocedure);
-  v_next := pg_temp.anchor_replace(v_def,
-    $o$ else array['manageConfiguration']$o$,
-    $n$ when p_type = 'billing_party_link_requested' then array['manageMembers'] else array['manageConfiguration']$n$);
-  if v_next is null then raise exception '1049: the anchor of event_type_view_permissions is not found' using errcode = 'P0001'; end if;
-  execute v_next;
+-- restates 0796
+CREATE OR REPLACE FUNCTION public.event_type_view_permissions(p_type text)
+ RETURNS text[]
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+AS $fn$
+  select case
+    when p_type in ('payment', 'adjustment', 'service_charge', 'invoice_payment',
+                    'invoice_payment_reversed',
+                    'invoice_writeoff', 'invoice_reminder', 'invoice_issue',
+                    'invoice_void', 'refund', 'usage_correction', 'usage_record_delete')
+      then array['viewFinances', 'issueInvoices']
+    when p_type in ('expense', 'expense_schedule', 'expense_repartition')
+      then array['approveExpenses', 'viewFinances']
+    when p_type in ('reservation', 'space_reservation', 'reservation_delete')
+      then array['manageReservations']
+    when p_type = 'quota'
+      then array['manageReservations', 'viewFinances', 'issueInvoices']
+    when p_type in ('member_join', 'member_status_change', 'subscription_change', 'role_change')
+      then array['manageMembers']
+    when p_type = 'matrix_change'
+      then array['manageRoles', 'manageMembers']
+    when p_type = 'price_negotiation'
+      then array['viewNegotiations']
+    when p_type = 'payment_terms_change'
+      then array['paymentTermsEdit', 'viewNegotiations']
+    when p_type = 'lease_change'
+      then array['manageLease', 'viewFinances']
+    when p_type = 'commitment_variance'
+      then array['managePurchases', 'viewFinances']
+    when p_type = 'badge_security_alert'
+      then array['workspaceSettings']
+    when p_type in ('payment_instructions_change', 'credential_change')
+      then array['manageIntegrations']
+    when p_type = 'privacy_incident'
+      then array['managePrivacy']
+    when p_type = 'invoice_issued'
+      then array['viewFinances', 'issueInvoices']
+    when p_type in ('settlement_review', 'payment_attempt_unreadable')
+      then array['viewFinances']
+    when p_type = 'kiosk_device'
+      then array['workspaceSettings']
+    when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] when p_type = 'billing_party_link_requested' then array['manageMembers'] else array['manageConfiguration']
+  end;
+$fn$;
+revoke execute on function public.event_type_view_permissions(text) from public,anon;
+grant execute on function public.event_type_view_permissions(text) to authenticated;
 
-  v_def := pg_get_functiondef('public.event_type_waits_for_decision(text)'::regprocedure);
-  v_next := pg_temp.anchor_replace(v_def,
-    $o$'einvoice_outcome_unknown') then false$o$,
-    $n$'einvoice_outcome_unknown', 'billing_party_link_requested') then false$n$);
-  if v_next is null then raise exception '1049: the anchor of event_type_waits_for_decision is not found' using errcode = 'P0001'; end if;
-  execute v_next;
-
-  v_def := pg_get_functiondef('public.export_my_data(uuid)'::regprocedure);
-  v_next := pg_temp.anchor_replace(v_def,
-    $o$'stock_count_overdue', 'einvoice_outcome_unknown')$o$,
-    $n$'stock_count_overdue', 'einvoice_outcome_unknown', 'billing_party_link_requested')$n$);
-  if v_next is null then raise exception '1049: the anchor of export_my_data is not found' using errcode = 'P0001'; end if;
-  execute v_next;
-end
-$patch$;
+-- restates 0803
+CREATE OR REPLACE FUNCTION public.event_type_waits_for_decision(p_type text)
+ RETURNS boolean
+ LANGUAGE sql
+ IMMUTABLE
+AS $fn$
+  select case
+    when p_type in ('payment', 'expense', 'service_charge', 'quota', 'reservation_delete', 'invoice_writeoff', 'role_change', 'member_join', 'reservation', 'space_reservation', 'invoice_payment', 'price_negotiation', 'expense_schedule', 'expense_repartition', 'usage_correction', 'usage_record_delete', 'payment_terms_change', 'invoice_issue', 'invoice_void', 'refund', 'member_status_change', 'subscription_change', 'matrix_change', 'lease_change', 'commitment_variance') then true
+    when p_type in ('adjustment', 'badge_security_alert', 'credential_change', 'invoice_issued', 'invoice_payment_reversed', 'invoice_reminder', 'kiosk_device', 'payment_attempt_unreadable', 'payment_instructions_change', 'privacy_incident', 'settlement_review', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown', 'billing_party_link_requested') then false
+  end;
+$fn$;
+revoke execute on function public.event_type_waits_for_decision(text) from public, anon;
+grant execute on function public.event_type_waits_for_decision(text) to authenticated;
 
 create unique index events_billing_party_link_requested_open_once on public.events ((payload ->> 'link'))
   where type = 'billing_party_link_requested' and not (payload ? 'ended');

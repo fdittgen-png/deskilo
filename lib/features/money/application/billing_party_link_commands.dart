@@ -13,7 +13,7 @@ final _uuid = RegExp(
 );
 
 /// [text] as a business id, or null when it cannot be one.
-String? businessIdOf(String text) {
+String? _businessIdOf(String text) {
   final id = text.trim().toLowerCase();
   return _uuid.hasMatch(id) ? id : null;
 }
@@ -30,7 +30,7 @@ class BillingPartyLinkCommands {
     String typedBusinessId,
     String requestId,
   ) {
-    final target = businessIdOf(typedBusinessId);
+    final target = _businessIdOf(typedBusinessId);
     if (target == null) {
       return Future.value(
         const CommandRefused(

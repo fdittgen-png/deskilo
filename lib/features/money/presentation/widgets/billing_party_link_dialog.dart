@@ -15,8 +15,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -147,43 +147,44 @@ class _BillingPartyLinkDialogState
                     style: TextStyle(color: theme.colorScheme.error),
                   ),
                 ),
-              if (links.hasError)
-                OutlinedButton(
-                  key: const ValueKey('billing-link-retry'),
-                  onPressed: _reload,
-                  child: Text(l10n.billingCustomersRetry),
-                )
-              else if (!links.hasValue)
-                const Padding(padding: AppSpacing.mdAll, child: LoadingView())
-              else if (live != null)
-                ListTile(
-                  key: ValueKey('billing-link-live-${live.id}'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    live.state == BillingPartyLinkState.confirmed
-                        ? l10n.billingCustomerLinkVerified
-                        : billingPartyLinkStateText(l10n, live.state),
-                  ),
-                  subtitle: Text(
-                    l10n.businessLinkAskedOn(dates.format(live.requestedAt)),
-                  ),
-                  trailing: TextButton(
-                    key: const ValueKey('billing-link-end'),
-                    onPressed: _busy ? null : () => _end(live),
-                    child: Text(l10n.businessLinkEnd),
-                  ),
-                )
-              else ...[
-                Text(l10n.billingCustomerLinkNone),
-                const FormGap(),
-                AppTextField(
-                  key: const ValueKey('billing-link-id'),
-                  controller: _id,
-                  label: l10n.billingCustomerLinkIdField,
-                  // another id is another intention
-                  onChanged: (_) => _requestId = newRequestId(),
-                ),
-              ],
+              AsyncReadBody.part(
+                value: links,
+                retryKey: const ValueKey('billing-link-retry'),
+                onRetry: _reload,
+                refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
+                data: (_) => live != null
+                    ? ListTile(
+                        key: ValueKey('billing-link-live-${live.id}'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          live.state == BillingPartyLinkState.confirmed
+                              ? l10n.billingCustomerLinkVerified
+                              : billingPartyLinkStateText(l10n, live.state),
+                        ),
+                        subtitle: Text(
+                          l10n.businessLinkAskedOn(dates.format(live.requestedAt)),
+                        ),
+                        trailing: TextButton(
+                          key: const ValueKey('billing-link-end'),
+                          onPressed: _busy ? null : () => _end(live),
+                          child: Text(l10n.businessLinkEnd),
+                        ),
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l10n.billingCustomerLinkNone),
+                          const FormGap(),
+                          AppTextField(
+                            key: const ValueKey('billing-link-id'),
+                            controller: _id,
+                            label: l10n.billingCustomerLinkIdField,
+                            // another id is another intention
+                            onChanged: (_) => _requestId = newRequestId(),
+                          ),
+                        ],
+                      ),
+              ),
             ],
           ),
         ),

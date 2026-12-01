@@ -4,13 +4,8 @@
 // businesses asked of it, and its admin's answer. It reads who asks and for
 // which customer, the state and the dates, nothing else of the seller. A list
 // that could not be read says so: it is never shown as "nobody asked".
-//
-// [BusinessLinkTiles] is the Business settings part: the id an admin gives a
-// supplier who bills the business, and the way to the requests.
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
@@ -18,79 +13,16 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../widgets/billing_party_link_texts.dart';
-
-/// The id to give a supplier, and the requests, for an admin of the business.
-class BusinessLinkTiles extends ConsumerWidget {
-  const BusinessLinkTiles({super.key, required this.helpTopic});
-
-  final String helpTopic;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final member = ref.watch(myMemberProvider).value;
-    final workspace = ref.watch(currentWorkspaceProvider).value;
-    if (workspace == null || member == null) return const SizedBox.shrink();
-    if (!(member.isAdmin || member.actsAsOwner)) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ListTile(
-          key: const ValueKey('business-link-id'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.badge_outlined),
-          title: HelpDotTitle(
-            l10n.businessLinkIdTitle,
-            helpTopic,
-            anchor: HelpAnchor.moneyBillingLink,
-          ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.businessLinkIdSubtitle),
-              const SizedBox(height: AppSpacing.xs),
-              SelectableText(
-                workspace.id,
-                key: const ValueKey('business-link-id-value'),
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ],
-          ),
-          trailing: IconButton(
-            key: const ValueKey('business-link-id-copy'),
-            tooltip: l10n.businessLinkIdCopy,
-            icon: const Icon(Icons.copy),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: workspace.id));
-              if (context.mounted) {
-                AppSnack.success(context, l10n.businessLinkIdCopied);
-              }
-            },
-          ),
-        ),
-        ListTile(
-          key: const ValueKey('business-links-asked'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.link_outlined),
-          title: Text(l10n.businessLinksAskedTitle),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push(Routes.settingsCustomerLinks),
-        ),
-      ],
-    );
-  }
-}
+import 'money_view_data.dart';
 
 class CustomerLinksScreen extends ConsumerStatefulWidget {
   const CustomerLinksScreen({super.key});
@@ -124,7 +56,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final workspace = MoneyViewData.gates(ref).workspace;
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.businessLinksAskedTitle),
@@ -164,9 +96,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
           child: AsyncReadBody(
             value: asked,
             isEmpty: (all) => all.isEmpty,
-            refusal: (error) => error is BillingPartyLinkRefusal
-                ? l10n.businessLinkNotAllowed
-                : null,
+            refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
             retryKey: const ValueKey('customer-links-retry'),
             onRetry: () =>
                 ref.invalidate(askedBillingPartyLinksProvider(workspaceId)),

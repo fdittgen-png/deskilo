@@ -9,6 +9,8 @@ import 'dart:async';
 
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 
+import '../demo_table.dart';
+
 class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   FakeBillingPartyLinkRepository({
     required this.businesses,
@@ -41,8 +43,8 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   final DateTime Function() _clock;
 
   /// Each link with the business that asked and the customer's display name.
-  final List<({String seller, String customer, BillingPartyLink link})> _links =
-      [];
+  final DemoTable<({String seller, String customer, BillingPartyLink link})>
+  _links = DemoTable((l) => l.link.id);
   final Map<String, String> _byRequest = {};
   int _next = 1;
 
@@ -66,6 +68,29 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   /// A link as it stands, seeded (the Demo's verified Lindner Beratung).
   void seed(String seller, String customerName, BillingPartyLink link) =>
       _links.add((seller: seller, customer: customerName, link: link));
+
+  /// A link its business already confirmed (the Demo's seeded one), named by
+  /// plain values so a seed needs no link type of its own.
+  void seedConfirmed({
+    required String linkId,
+    required String seller,
+    required String customer,
+    required String subjectId,
+    required String targetWorkspaceId,
+    required DateTime requestedAt,
+    required DateTime decidedAt,
+  }) => seed(
+    seller,
+    customer,
+    BillingPartyLink(
+      id: linkId,
+      subjectId: subjectId,
+      targetWorkspaceId: targetWorkspaceId,
+      state: BillingPartyLinkState.confirmed,
+      requestedAt: requestedAt,
+      decidedAt: decidedAt,
+    ),
+  );
 
   /// The display names of the seller's customers, for [request].
   final Map<String, String> customerNames = {};
@@ -195,7 +220,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
       _links[_indexOf(id)];
 
   int _indexOf(String linkId) {
-    final i = _links.indexWhere((l) => l.link.id == linkId);
+    final i = _links.indexOfId(linkId);
     if (i < 0) _refuse(BillingPartyLinkRefusalKind.unknown);
     return i;
   }

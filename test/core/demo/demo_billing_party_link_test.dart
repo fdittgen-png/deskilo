@@ -12,9 +12,8 @@ import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
-import 'package:deskilo/core/demo/seed/demo_billing_party_link_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart'
-    show demoKesslerChiaraId, demoKesslerLindnerId;
+    show demoBillingPartyLinks, demoKesslerChiaraId, demoKesslerLindnerId, demoLindnerLinkId;
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/finance_billed.dart';
