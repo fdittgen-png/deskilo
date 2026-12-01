@@ -5426,12 +5426,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerLegalId => 'Handelsregisternummer';
 
   @override
+  String get billingCustomerLinkAction => 'Mit seinem Unternehmen verknüpfen';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.';
 
   @override
+  String get billingCustomerLinkIdField =>
+      'Die Unternehmens-ID, die es Ihnen gegeben hat';
+
+  @override
+  String get billingCustomerLinkIntro =>
+      'Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um seine Unternehmens-ID: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.';
+
+  @override
+  String get billingCustomerLinkNone =>
+      'Nicht mit einem Unternehmen verknüpft.';
+
+  @override
+  String get billingCustomerLinkSend => 'Unternehmen anfragen';
+
+  @override
   String get billingCustomerLinkTarget =>
       'Wählen Sie ein anderes Unternehmen zum Verknüpfen: Es muss existieren und ein anderes als Ihres sein. Es wurde nichts gespeichert.';
+
+  @override
+  String get billingCustomerLinkVerified => 'Bestätigtes Unternehmen';
 
   @override
   String get billingCustomerNameNeeded =>
@@ -6402,6 +6423,79 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get businessKindTitle => 'Was für ein Unternehmen ist es?';
+
+  @override
+  String get businessLinkAlreadyDecided =>
+      'Diese Anfrage wurde bereits beantwortet. Die Liste zeigt den Stand.';
+
+  @override
+  String businessLinkAskedLine(String seller, String customer) {
+    return '$seller · sein Kunde „$customer“';
+  }
+
+  @override
+  String businessLinkAskedOn(String date) {
+    return 'Angefragt am $date';
+  }
+
+  @override
+  String get businessLinkConfirm => 'Bestätigen';
+
+  @override
+  String get businessLinkEnd => 'Verknüpfung beenden';
+
+  @override
+  String get businessLinkFailed =>
+      'Die Verknüpfung wurde nicht gespeichert. Erneut versuchen.';
+
+  @override
+  String get businessLinkGone => 'Diese Verknüpfung ist nicht mehr verfügbar.';
+
+  @override
+  String get businessLinkIdCopied => 'Unternehmens-ID kopiert';
+
+  @override
+  String get businessLinkIdCopy => 'ID kopieren';
+
+  @override
+  String get businessLinkIdSubtitle =>
+      'Geben Sie sie einem Lieferanten, der Ihnen Rechnungen stellt: Damit kann er anfragen, seinen Kundendatensatz mit diesem Unternehmen zu verknüpfen. Sie bestätigen oder lehnen jede Anfrage ab, und eine Verknüpfung gewährt hier nichts.';
+
+  @override
+  String get businessLinkIdTitle =>
+      'Ihre Unternehmens-ID für einen Lieferanten';
+
+  @override
+  String get businessLinkNotAllowed =>
+      'Nur ein Administrator des Unternehmens beantwortet oder erstellt eine Verknüpfungsanfrage.';
+
+  @override
+  String get businessLinkRefuse => 'Ablehnen';
+
+  @override
+  String get businessLinkSaved => 'Gespeichert';
+
+  @override
+  String get businessLinkStateConfirmed => 'Bestätigt';
+
+  @override
+  String get businessLinkStateRefused => 'Abgelehnt';
+
+  @override
+  String get businessLinkStateRequested => 'Wartet auf Antwort';
+
+  @override
+  String get businessLinkStateRevoked => 'Beendet';
+
+  @override
+  String get businessLinksAskedEmpty => 'Kein Unternehmen hat angefragt.';
+
+  @override
+  String get businessLinksAskedIntro =>
+      'Ein Unternehmen, das Ihnen Rechnungen stellt, bittet um Bestätigung, dass sein Kunde dieses Unternehmen ist. Eine Bestätigung gewährt ihm hier nichts.';
+
+  @override
+  String get businessLinksAskedTitle => 'Angefragte Kundenverknüpfungen';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -11037,6 +11131,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eventBillingPartyLinkEnded => 'Beantwortet';
+
+  @override
+  String get eventBillingPartyLinkRequested =>
+      'Ein Unternehmen, das Ihnen Rechnungen stellt, bittet um Bestätigung, dass einer seiner Kunden dieses Unternehmen ist.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -11387,6 +11488,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeBadgeSecurityAlert => 'Schutz der Badge-Anmeldung';
+
+  @override
+  String get eventTypeBillingPartyLinkRequested =>
+      'Anfrage zur Kundenverknüpfung';
 
   @override
   String get eventTypeCommitmentVariance => 'Mietabweichung';
@@ -38259,6 +38364,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockChainOpen => 'Alle Bewegungen';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return '$amount bezahlt am $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount bezahlt am $date, vom Anbieter zurückgebucht';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Weitere Zahlungen sind auf der Rechnung erfasst.';
+
+  @override
   String get stockChainPieceTitle => 'Alle Bewegungen dieses Stücks';
 
   @override
@@ -38278,26 +38397,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String stockChainPaid(String amount, String date) {
-    return '$amount bezahlt am $date';
-  }
-
-  @override
-  String stockChainPaymentReversed(String amount, String date) {
-    return '$amount bezahlt am $date, vom Anbieter zurückgebucht';
-  }
+  String get stockChainSaleTitle => 'Was dieser Verkauf genommen hat';
 
   @override
   String stockChainStillDue(String amount) {
     return 'Noch offen: $amount';
   }
-
-  @override
-  String get stockChainPaymentsMore =>
-      'Weitere Zahlungen sind auf der Rechnung erfasst.';
-
-  @override
-  String get stockChainSaleTitle => 'Was dieser Verkauf genommen hat';
 
   @override
   String get stockChainTitle => 'Alle Bewegungen dieser Charge';

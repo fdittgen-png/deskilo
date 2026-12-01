@@ -5439,12 +5439,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerLegalId => 'Numéro d\'immatriculation';
 
   @override
+  String get billingCustomerLinkAction => 'Lier à son entreprise';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Cette demande de liaison a déjà été envoyée avec d\'autres informations. Rien n\'a été enregistré.';
 
   @override
+  String get billingCustomerLinkIdField =>
+      'L’identifiant d’entreprise qu’elle vous a donné';
+
+  @override
+  String get billingCustomerLinkIntro =>
+      'Si le client est une entreprise qui utilise cette application, demandez-lui son identifiant d’entreprise : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
+
+  @override
+  String get billingCustomerLinkNone => 'Non lié à une entreprise.';
+
+  @override
+  String get billingCustomerLinkSend => 'Demander à l’entreprise';
+
+  @override
   String get billingCustomerLinkTarget =>
       'Choisissez une autre entreprise à lier : elle doit exister et être différente de la vôtre. Rien n\'a été enregistré.';
+
+  @override
+  String get billingCustomerLinkVerified => 'Entreprise vérifiée';
 
   @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
@@ -6412,6 +6432,80 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessKindTitle => 'Quel genre d’activité est-ce ?';
+
+  @override
+  String get businessLinkAlreadyDecided =>
+      'Cette demande a déjà reçu une réponse. La liste indique où elle en est.';
+
+  @override
+  String businessLinkAskedLine(String seller, String customer) {
+    return '$seller · son client « $customer »';
+  }
+
+  @override
+  String businessLinkAskedOn(String date) {
+    return 'Demandé le $date';
+  }
+
+  @override
+  String get businessLinkConfirm => 'Confirmer';
+
+  @override
+  String get businessLinkEnd => 'Mettre fin au lien';
+
+  @override
+  String get businessLinkFailed => 'Le lien n’a pas été enregistré. Réessayez.';
+
+  @override
+  String get businessLinkGone => 'Ce lien n’est plus disponible.';
+
+  @override
+  String get businessLinkIdCopied => 'Identifiant d’entreprise copié';
+
+  @override
+  String get businessLinkIdCopy => 'Copier l’identifiant';
+
+  @override
+  String get businessLinkIdSubtitle =>
+      'Donnez-le à un fournisseur qui vous facture : il lui permet de demander à lier sa fiche client à cette entreprise. Vous confirmez ou refusez chaque demande, et un lien n’accorde rien ici.';
+
+  @override
+  String get businessLinkIdTitle =>
+      'Votre identifiant d’entreprise pour un fournisseur';
+
+  @override
+  String get businessLinkNotAllowed =>
+      'Seul un administrateur de l’entreprise répond à une demande de lien ou en fait une.';
+
+  @override
+  String get businessLinkRefuse => 'Refuser';
+
+  @override
+  String get businessLinkSaved => 'Enregistré';
+
+  @override
+  String get businessLinkStateConfirmed => 'Confirmé';
+
+  @override
+  String get businessLinkStateRefused => 'Refusé';
+
+  @override
+  String get businessLinkStateRequested => 'En attente de réponse';
+
+  @override
+  String get businessLinkStateRevoked => 'Terminé';
+
+  @override
+  String get businessLinksAskedEmpty =>
+      'Aucune entreprise n’a fait de demande.';
+
+  @override
+  String get businessLinksAskedIntro =>
+      'Une entreprise qui vous facture demande de confirmer que son client est cette entreprise. Confirmer ne lui accorde rien ici.';
+
+  @override
+  String get businessLinksAskedTitle =>
+      'Liens clients demandés à cette entreprise';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -11054,6 +11148,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get eventBillingPartyLinkEnded => 'Répondu';
+
+  @override
+  String get eventBillingPartyLinkRequested =>
+      'Une entreprise qui vous facture demande de confirmer que l’un de ses clients est cette entreprise.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -11405,6 +11506,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get eventTypeBadgeSecurityAlert =>
       'Protection de la connexion par badge';
+
+  @override
+  String get eventTypeBillingPartyLinkRequested => 'Demande de lien client';
 
   @override
   String get eventTypeCommitmentVariance => 'Écart de loyer';
@@ -38323,6 +38427,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockChainOpen => 'Tous les mouvements';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Payé $amount le $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount payé le $date, repris par le prestataire';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'D\'autres paiements sont enregistrés sur la facture.';
+
+  @override
   String get stockChainPieceTitle => 'Tous les mouvements de cette pièce';
 
   @override
@@ -38342,26 +38460,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String stockChainPaid(String amount, String date) {
-    return 'Payé $amount le $date';
-  }
-
-  @override
-  String stockChainPaymentReversed(String amount, String date) {
-    return '$amount payé le $date, repris par le prestataire';
-  }
+  String get stockChainSaleTitle => 'Ce que cette vente a pris';
 
   @override
   String stockChainStillDue(String amount) {
     return 'Reste dû : $amount';
   }
-
-  @override
-  String get stockChainPaymentsMore =>
-      'D\'autres paiements sont enregistrés sur la facture.';
-
-  @override
-  String get stockChainSaleTitle => 'Ce que cette vente a pris';
 
   @override
   String get stockChainTitle => 'Tous les mouvements de ce lot';
