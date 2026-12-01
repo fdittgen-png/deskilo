@@ -95,3 +95,15 @@ String _atLeastCurrencyPlaces(String text, int places) {
   if (have >= places) return text;
   return '${dot < 0 ? '$text.' : text}${'0' * (places - have)}';
 }
+
+/// #1091 -- the quantity and unit price a structured writer states for a
+/// legacy line of [lineNet]: its declared [declared] quantity when the net
+/// divides by it (quantity × price is then exactly the net), else one; a
+/// negative net is a negative quantity at a positive price (BR-27).
+({int quantity, int unitCents}) legacyStatedQuantity(int declared, int lineNet) {
+  final units = declared > 1 && lineNet.abs() % declared == 0 ? declared : 1;
+  return (
+    quantity: lineNet < 0 ? -units : units,
+    unitCents: lineNet.abs() ~/ units,
+  );
+}

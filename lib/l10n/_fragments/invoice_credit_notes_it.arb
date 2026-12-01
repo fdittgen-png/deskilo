@@ -104,7 +104,7 @@
   },
   "invoiceCreditNoteCitesLine": "Storna la riga {line} della fattura {number}",
   "@invoiceCreditNoteCitesLine": {
-    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there",
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
     "placeholders": {
       "line": {"type": "int"},
       "number": {"type": "String"}

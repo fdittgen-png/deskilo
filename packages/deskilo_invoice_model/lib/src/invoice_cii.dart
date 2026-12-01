@@ -172,6 +172,13 @@ class _CiiWriter {
     }
   }
 
+  /// #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
+  void lineNote(StructuredCommercialLine? exact) {
+    if (creditedLineNoteOf(input, exact) case final note?) {
+      builder.element('ram:IncludedNote', nest: () => ram('Content', note));
+    }
+  }
+
   void tradeLine(int index, InvoiceLine line) {
     // #4162 — a commercial line states its exact facts (null on a legacy one).
     final exact = structuredCommercialLine(
@@ -185,13 +192,9 @@ class _CiiWriter {
         sign * vatSplit(line.amountCents, line.vatPercent).netCents;
     // #1091 — divisibility is tested on the NET, which is what the
     // unit price is emitted from. See invoice_ubl.dart.
-    final units = line.quantity > 1 && lineNet.abs() % line.quantity == 0
-        ? line.quantity
-        : 1;
     // A charge netted on a credit note is a negative quantity at a positive
     // price, as in the UBL (BR-27).
-    final quantity = lineNet < 0 ? -units : units;
-    final unitCents = lineNet.abs() ~/ units;
+    final (:quantity, :unitCents) = legacyStatedQuantity(line.quantity, lineNet);
     // #2356 — the category the server froze on the line wins (a Z
     // zero-rated line of a VAT-registered seller); an older line derives it.
     final lineCategory = line.vatCategory.isNotEmpty
@@ -201,10 +204,7 @@ class _CiiWriter {
       builder
         ..element('ram:AssociatedDocumentLineDocument', nest: () {
           ram('LineID', '${index + 1}');
-          // #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
-          if (creditedLineNoteOf(input, exact) case final note?) {
-            builder.element('ram:IncludedNote', nest: () => ram('Content', note));
-          }
+          lineNote(exact);
         })
         ..element('ram:SpecifiedTradeProduct', nest: () {
           ram('Name', input.lineText(line));

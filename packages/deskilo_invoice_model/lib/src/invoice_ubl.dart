@@ -359,6 +359,11 @@ class _UblWriter {
     });
   }
 
+  /// #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
+  void lineNote(StructuredCommercialLine? exact) {
+    if (creditedLineNoteOf(input, exact) case final note?) cbc('Note', note);
+  }
+
   void invoiceLine(int index, InvoiceLine line) {
     // The norm's line amount is tax-EXCLUSIVE (BT-131), so the gross
     // price is split exactly as the breakdown above splits it. #1919 —
@@ -375,13 +380,9 @@ class _UblWriter {
     // #1091 — keep quantity × unit price arithmetically consistent on
     // the amount actually EMITTED (the NET, not the gross: 4 × €10.00 at
     // 20% → net 8.33 must not ship 2.08 × 4 = 8.32).
-    final units = line.quantity > 1 && lineNet.abs() % line.quantity == 0
-        ? line.quantity
-        : 1;
     // BR-27 — the item price is never negative: a negative line is a
     // negative QUANTITY at a positive price.
-    final quantity = lineNet < 0 ? -units : units;
-    final unitCents = lineNet.abs() ~/ units;
+    final (:quantity, :unitCents) = legacyStatedQuantity(line.quantity, lineNet);
     // #2356 — the category the server froze on the line wins (a Z
     // zero-rated line of a VAT-registered seller); an older line derives it.
     final lineCategory = line.vatCategory.isNotEmpty
@@ -389,8 +390,7 @@ class _UblWriter {
         : line.vatPercent > 0 ? 'S' : totals.category;
     builder.element('cac:${docName}Line', nest: () {
       cbc('ID', '${index + 1}');
-      // #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
-      if (creditedLineNoteOf(input, exact) case final note?) cbc('Note', note);
+      lineNote(exact);
       cbc(creditNote ? 'CreditedQuantity' : 'InvoicedQuantity',
           exact?.quantity ?? '$quantity',
           {'unitCode': exact?.unitCode ?? 'C62'});

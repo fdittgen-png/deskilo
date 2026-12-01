@@ -28225,7 +28225,7 @@ abstract class AppLocalizations {
   /// **'The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.'**
   String get invoiceCreditNoteCitedUnknown;
 
-  /// #4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there
+  /// #4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]
   ///
   /// In en, this message translates to:
   /// **'Credits line {line} of invoice {number}'**
