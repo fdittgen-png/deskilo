@@ -10428,6 +10428,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get editorWallUndo => 'Annulli';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'Le righe di questo documento non possono ancora essere espresse in questo formato di fattura elettronica, quindi non è stata prodotta alcuna fattura elettronica. Il suo PDF resta disponibile.';
+
+  @override
   String get einvoiceConfigClear => 'Rimuovi la piattaforma';
 
   @override

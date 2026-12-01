@@ -6266,6 +6266,7 @@
   "editorToolSelect": "Seleccionar",
   "editorWallSaved": "Pared dibujada",
   "editorWallUndo": "Deshacer",
+  "einvoiceCommercialLinesNotYet": "Las líneas de este documento aún no se pueden expresar en este formato de factura electrónica, así que no se generó ninguna. Su PDF sigue disponible.",
   "einvoiceConfigClear": "Eliminar la plataforma",
   "einvoiceConfigCleared": "Plataforma eliminada.",
   "einvoiceConfigEndpoint": "URL de subida",

@@ -9820,6 +9820,7 @@ const Set<String> uiLabelKeys = {
   'editorToolSelect',
   'editorWallSaved',
   'editorWallUndo',
+  'einvoiceCommercialLinesNotYet',
   'einvoiceConfigClear',
   'einvoiceConfigCleared',
   'einvoiceConfigEndpoint',
