@@ -19,6 +19,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -390,7 +391,7 @@ class PutAwayDraft {
           controller: p.lot,
           fieldKey: 'putaway-$n-lot',
           label: l10n.stockPutAwayLot,
-          maxLength: 64,
+          maxLength: TextLimits.lotCode,
         ),
       if (item.tracking == 'expiry')
         AppDateField(
