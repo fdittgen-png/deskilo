@@ -195,7 +195,9 @@ void main() {
   test('every TypeScript bound of an edge function is a row or says why it has none', () {
     final mirrored = {
       for (final m in _mirrors)
-        if (m.source != null) m.source!: RegExp(r'MAX_\w+|\w+_LIMIT').firstMatch(m.sql)!.group(0)!,
+        // a row whose TypeScript constant is not named like a bound (`…_LENGTH`) is not in that count
+        if (m.source != null)
+          if (RegExp(r'MAX_\w+|\w+_LIMIT').firstMatch(m.sql) case final bound?) m.source!: bound.group(0)!,
     };
     final unlisted = [
       for (final f in filesWithExtension('supabase/functions', '.ts', recursive: true))
