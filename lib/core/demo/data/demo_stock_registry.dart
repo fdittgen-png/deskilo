@@ -11,6 +11,7 @@ import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 
 class DemoStockRegistry implements StockRegistry {
@@ -34,9 +35,9 @@ class DemoStockRegistry implements StockRegistry {
   /// Item id -> the place it belongs at: the eye-level shelf of the sales floor, the back room,
   /// the depot's reserve; the syrup has none yet.
   final Map<String, String?> _homes = {
-    'demo-item-beans': 'demo-place-eye-shelf',
-    'demo-item-milk': 'demo-place-back',
-    'demo-item-mugs': 'demo-place-depot-back',
+    'demo-item-beans': DemoStockPlace.eyeShelf,
+    'demo-item-milk': DemoStockPlace.back,
+    'demo-item-mugs': DemoStockPlace.depotBack,
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);

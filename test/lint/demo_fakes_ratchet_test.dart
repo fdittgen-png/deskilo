@@ -3,6 +3,8 @@
 // #4404 -- a Demo fake finds a row by id with `DemoTable.indexOfId` / `byId` and replays a request with `Replay`; it does not write the
 // search again (`rows.indexWhere((r) => r.id == id)`) in its own file. The count of the hand-written searches in lib/core/demo is
 // recorded and only falls: up is a defect, down is written in the ceiling below in the same change. (146 at the first measure.)
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'literal_ratchet.dart';
@@ -25,5 +27,15 @@ void main() {
         perFile: perFile,
       ),
     );
+  });
+
+  test('the Demo names a stock place only through demo_stock_ids.dart (#4404)', () {
+    // a generated id ('demo-place-new-$n') is a pattern, not a place
+    final literal = RegExp(r"'demo-place-(?!new-)[a-z-]+'");
+    final offenders = [
+      for (final f in filesUnder(['lib/core/demo']))
+        if (!f.path.endsWith('demo_stock_ids.dart') && literal.hasMatch(File(f.path).readAsStringSync())) f.path,
+    ];
+    expect(offenders, isEmpty, reason: 'name the place with DemoStockPlace (lib/core/demo/data/demo_stock_ids.dart)');
   });
 }

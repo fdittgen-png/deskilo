@@ -14,6 +14,7 @@ import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 
 import 'demo_stock_candidates.dart';
+import 'demo_stock_ids.dart';
 
 /// The in-memory configuration of the reference business.
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
@@ -80,71 +81,71 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   final Map<String, StockPlaceConfig> _places = {
-    'demo-place-main': const StockPlaceConfig(
-      id: 'demo-place-main', revision: 1, kind: 'warehouse', code: 'MAIN', name: 'Main store',
+    DemoStockPlace.main: const StockPlaceConfig(
+      id: DemoStockPlace.main, revision: 1, kind: 'warehouse', code: 'MAIN', name: 'Main store',
       barcode: null, parentId: null, active: true, virtual: false, addressPath: 'MAIN',
     ),
-    'demo-place-shelf': const StockPlaceConfig(
-      id: 'demo-place-shelf', revision: 1, kind: 'shelf', code: 'SHELF-A', name: 'Shelf A',
-      barcode: null, parentId: 'demo-place-main', active: true, virtual: false,
+    DemoStockPlace.shelf: const StockPlaceConfig(
+      id: DemoStockPlace.shelf, revision: 1, kind: 'shelf', code: 'SHELF-A', name: 'Shelf A',
+      barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SHELF-A',
     ),
     // #4293 -- two sites: the store (MAIN, as before) and a central depot, each with a sales
     // and a back-room zone, and one full five-level address MAIN-SALES-A03-B02-S4.
-    'demo-place-depot': const StockPlaceConfig(
-      id: 'demo-place-depot', revision: 1, kind: 'site', code: 'DEPOT', name: 'Central depot',
+    DemoStockPlace.depot: const StockPlaceConfig(
+      id: DemoStockPlace.depot, revision: 1, kind: 'site', code: 'DEPOT', name: 'Central depot',
       barcode: null, parentId: null, active: true, virtual: false, addressPath: 'DEPOT',
     ),
-    'demo-place-sales': const StockPlaceConfig(
-      id: 'demo-place-sales', revision: 1, kind: 'zone', code: 'SALES', name: 'Sales floor',
-      barcode: null, parentId: 'demo-place-main', active: true, virtual: false,
+    DemoStockPlace.sales: const StockPlaceConfig(
+      id: DemoStockPlace.sales, revision: 1, kind: 'zone', code: 'SALES', name: 'Sales floor',
+      barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       pickRole: 'picking', addressPath: 'MAIN${stockAddressJoint}SALES',
     ),
-    'demo-place-back': const StockPlaceConfig(
-      id: 'demo-place-back', revision: 1, kind: 'zone', code: 'BACK', name: 'Back room',
-      barcode: null, parentId: 'demo-place-main', active: true, virtual: false,
+    DemoStockPlace.back: const StockPlaceConfig(
+      id: DemoStockPlace.back, revision: 1, kind: 'zone', code: 'BACK', name: 'Back room',
+      barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       pickRole: 'reserve', addressPath: 'MAIN${stockAddressJoint}BACK',
     ),
-    'demo-place-depot-back': const StockPlaceConfig(
-      id: 'demo-place-depot-back', revision: 1, kind: 'zone', code: 'BACK', name: 'Depot reserve',
-      barcode: null, parentId: 'demo-place-depot', active: true, virtual: false,
+    DemoStockPlace.depotBack: const StockPlaceConfig(
+      id: DemoStockPlace.depotBack, revision: 1, kind: 'zone', code: 'BACK', name: 'Depot reserve',
+      barcode: null, parentId: DemoStockPlace.depot, active: true, virtual: false,
       pickRole: 'reserve', addressPath: 'DEPOT${stockAddressJoint}BACK',
     ),
-    'demo-place-aisle': const StockPlaceConfig(
-      id: 'demo-place-aisle', revision: 1, kind: 'aisle', code: 'A03', name: '',
-      barcode: null, parentId: 'demo-place-sales', active: true, virtual: false,
+    DemoStockPlace.aisle: const StockPlaceConfig(
+      id: DemoStockPlace.aisle, revision: 1, kind: 'aisle', code: 'A03', name: '',
+      barcode: null, parentId: DemoStockPlace.sales, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SALES${stockAddressJoint}A03',
     ),
-    'demo-place-bay': const StockPlaceConfig(
-      id: 'demo-place-bay', revision: 1, kind: 'bay', code: 'B02', name: '',
-      barcode: null, parentId: 'demo-place-aisle', active: true, virtual: false,
+    DemoStockPlace.bay: const StockPlaceConfig(
+      id: DemoStockPlace.bay, revision: 1, kind: 'bay', code: 'B02', name: '',
+      barcode: null, parentId: DemoStockPlace.aisle, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SALES${stockAddressJoint}A03${stockAddressJoint}B02',
     ),
-    'demo-place-eye-shelf': const StockPlaceConfig(
-      id: 'demo-place-eye-shelf', revision: 1, kind: 'shelf', code: 'S4', name: 'Eye level',
-      barcode: null, parentId: 'demo-place-bay', active: true, virtual: false, pickRole: 'picking',
+    DemoStockPlace.eyeShelf: const StockPlaceConfig(
+      id: DemoStockPlace.eyeShelf, revision: 1, kind: 'shelf', code: 'S4', name: 'Eye level',
+      barcode: null, parentId: DemoStockPlace.bay, active: true, virtual: false, pickRole: 'picking',
       addressPath: 'MAIN${stockAddressJoint}SALES${stockAddressJoint}A03${stockAddressJoint}B02${stockAddressJoint}S4',
     ),
     // #4170 -- a second site, and the places the server keeps for the goods on their way and the goods written off.
-    'demo-place-branch': const StockPlaceConfig(
-      id: 'demo-place-branch', revision: 1, kind: 'warehouse', code: 'BRANCH', name: 'Branch shop',
+    DemoStockPlace.branch: const StockPlaceConfig(
+      id: DemoStockPlace.branch, revision: 1, kind: 'warehouse', code: 'BRANCH', name: 'Branch shop',
       barcode: null, parentId: null, active: true, virtual: false,
     ),
-    'demo-place-transit': const StockPlaceConfig(
-      id: 'demo-place-transit', revision: 1, kind: 'in_transit', code: 'TRANSIT', name: '',
+    DemoStockPlace.transit: const StockPlaceConfig(
+      id: DemoStockPlace.transit, revision: 1, kind: 'in_transit', code: 'TRANSIT', name: '',
       barcode: null, parentId: null, active: true, virtual: true,
     ),
-    'demo-place-loss': const StockPlaceConfig(
-      id: 'demo-place-loss', revision: 1, kind: 'loss', code: 'LOSS', name: '',
+    DemoStockPlace.loss: const StockPlaceConfig(
+      id: DemoStockPlace.loss, revision: 1, kind: 'loss', code: 'LOSS', name: '',
       barcode: null, parentId: null, active: true, virtual: true,
     ),
-    'demo-place-supplier': const StockPlaceConfig(
-      id: 'demo-place-supplier', revision: 1, kind: 'supplier', code: 'SUPPLIER', name: '',
+    DemoStockPlace.supplier: const StockPlaceConfig(
+      id: DemoStockPlace.supplier, revision: 1, kind: 'supplier', code: 'SUPPLIER', name: '',
       barcode: null, parentId: null, active: true, virtual: true,
     ),
     // #4173 -- where a sale's goods go: the server's own customer place, which holds nothing.
-    'demo-place-customer': const StockPlaceConfig(
-      id: 'demo-place-customer', revision: 1, kind: 'customer', code: 'CUSTOMER', name: '',
+    DemoStockPlace.customer: const StockPlaceConfig(
+      id: DemoStockPlace.customer, revision: 1, kind: 'customer', code: 'CUSTOMER', name: '',
       barcode: null, parentId: null, active: true, virtual: true,
     ),
   };

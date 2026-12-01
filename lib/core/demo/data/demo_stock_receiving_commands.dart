@@ -17,6 +17,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../demo_replay.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 import 'purchase_order_repository.dart';
@@ -126,7 +127,7 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
         DemoStockPost(
           item: item,
           quantity: row.inventoryQuantity,
-          from: 'demo-place-supplier',
+          from: DemoStockPlace.supplier,
           to: row.locationId,
           reason: 'receipt',
           lotId: (part.lotCode ?? '').isEmpty ? null : row.lotId,

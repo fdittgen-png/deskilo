@@ -7,17 +7,17 @@
 // of what it took (the totals never change, and it happens at one place).
 import '../../../features/stock/domain/handling_unit_book.dart';
 import '../../../features/stock/domain/handling_units.dart';
+import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 
 /// The Demo's handling units: the rules are the domain's book (#4403), on the Demo's ledger.
 class DemoStockHandlingUnits implements StockHandlingUnits {
   DemoStockHandlingUnits(DemoStockLedger ledger) : _book = HandlingUnitBook(ledger.core, prefix: 'demo') {
     _book
-      ..seed('demo-unit-1', 'PAL-001', HandlingUnitKind.pallet, _main, {'demo-item-mugs': '30'}, labelCode: '003760001234567895')
-      ..seed('demo-unit-2', 'CT-001', HandlingUnitKind.carton, _main, {'demo-item-beans': '10'});
+      ..seed('demo-unit-1', 'PAL-001', HandlingUnitKind.pallet, DemoStockPlace.main, {'demo-item-mugs': '30'}, labelCode: '003760001234567895')
+      ..seed('demo-unit-2', 'CT-001', HandlingUnitKind.carton, DemoStockPlace.main, {'demo-item-beans': '10'});
   }
 
-  static const _main = 'demo-place-main';
 
   final HandlingUnitBook _book;
   final Map<String, Object> _answers = {};

@@ -10,6 +10,7 @@ import '../../../features/stock/domain/stock_tags.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../demo_replay.dart';
+import 'demo_stock_ids.dart';
 
 class _Bound {
   _Bound(this.id, this.code, this.owner, {this.kind = 'uid', this.pieceId});
@@ -30,10 +31,10 @@ class DemoStockTags implements StockTags {
   /// every owner binds, which is what the tests that bind chips without items rely on.
   DemoStockTags({this.tagModeOf, this.nameOf}) {
     _active
-      ..add(_Bound('demo-tag-1', 'A1B2C3D4', const TagOwner.place('demo-place-shelf')))
+      ..add(_Bound('demo-tag-1', 'A1B2C3D4', const TagOwner.place(DemoStockPlace.shelf)))
       ..add(_Bound('demo-tag-2', '04E5F6A7B8C9D0', const TagOwner.item('demo-item-mugs')))
       // #4362 -- a second place tag, a crate of apples tagged per batch, and a gift basket of five pieces, each with a tag
-      ..add(_Bound('demo-tag-3', 'A1B2C3D5', const TagOwner.place('demo-place-back')))
+      ..add(_Bound('demo-tag-3', 'A1B2C3D5', const TagOwner.place(DemoStockPlace.back)))
       ..add(_Bound('demo-tag-4', 'E2801160600002054AF3D001', const TagOwner.item('demo-item-apples'), kind: 'epc'));
     for (var i = 1; i <= 5; i++) {
       _active.add(_Bound('demo-tag-${4 + i}', 'E2801160600002054AF3E00$i', const TagOwner.item('demo-item-basket'), kind: 'epc', pieceId: 'demo-piece-$i'));
@@ -48,7 +49,7 @@ class DemoStockTags implements StockTags {
   /// The item a piece tag names (already normalised), or null: the Demo's pieces are all in the main store.
   String? pieceItemOf(String code) => _active.where((t) => t.code == code && t.pieceId != null).firstOrNull?.owner.itemId;
 
-  static const _mainPlace = BulkPlace(id: 'demo-place-main', code: 'MAIN', name: 'Main store');
+  static const _mainPlace = BulkPlace(id: DemoStockPlace.main, code: 'MAIN', name: 'Main store');
 
   final List<_Bound> _active = [];
 
