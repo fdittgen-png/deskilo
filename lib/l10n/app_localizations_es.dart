@@ -44120,7 +44120,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay nada que vender. Añada primero artículos en el stock.';
 
   @override
-  String get tillKeysTitle => 'Artículos para cobrar';
+  String get tillKeysTitle => 'Teclas rápidas';
 
   @override
   String get tillLayoutAdd => 'Añadir un elemento';

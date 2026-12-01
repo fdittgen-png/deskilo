@@ -44255,7 +44255,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.';
 
   @override
-  String get tillKeysTitle => 'Artikel zum Kassieren';
+  String get tillKeysTitle => 'Schnelltasten';
 
   @override
   String get tillLayoutAdd => 'Element hinzufügen';

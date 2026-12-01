@@ -7,6 +7,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -67,25 +69,34 @@ class _TillKeysState extends State<TillKeys> {
         final keys = [for (final k in list) if (shown == null || k.category?.trim() == shown) k];
         return Column(
           children: [
-            if (categories.isNotEmpty)
-              EdgeFadeScroll(
-                key: const ValueKey('till-categories'),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-                child: Row(
-                  children: [
-                    for (final c in [null, ...categories])
-                      Padding(
-                        padding: const EdgeInsets.only(right: AppSpacing.sm),
-                        child: ChoiceChip(
-                          key: ValueKey('till-category-${c ?? 'all'}'),
-                          label: Text(c ?? l10n.tillCategoryAll),
-                          selected: shown == c,
-                          onSelected: (_) => setState(() => _category = c),
+            // the categories, and the quick keys' help symbol at the end of their row
+            Row(
+              children: [
+                Expanded(
+                  child: categories.isEmpty
+                      ? const SizedBox.shrink()
+                      : EdgeFadeScroll(
+                          key: const ValueKey('till-categories'),
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+                          child: Row(
+                            children: [
+                              for (final c in [null, ...categories])
+                                Padding(
+                                  padding: const EdgeInsets.only(right: AppSpacing.sm),
+                                  child: ChoiceChip(
+                                    key: ValueKey('till-category-${c ?? 'all'}'),
+                                    label: Text(c ?? l10n.tillCategoryAll),
+                                    selected: shown == c,
+                                    onSelected: (_) => setState(() => _category = c),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
-                  ],
                 ),
-              ),
+                HelpDot(l10n.tillKeysTitle, anchor: HelpAnchor.moneyTillKeys),
+              ],
+            ),
             Expanded(
               child: GridView.builder(
                 padding: const EdgeInsets.all(AppSpacing.md),

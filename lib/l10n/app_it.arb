@@ -25937,7 +25937,10 @@
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
-  "tillKeysTitle": "Articoli da battere",
+  "tillKeysTitle": "Tasti rapidi",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillLayoutAdd": "Aggiungere un elemento",
   "tillLayoutCalcPrice": "Usa come prezzo",
   "@tillLayoutCalcPrice": {

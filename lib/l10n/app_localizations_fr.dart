@@ -44300,7 +44300,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n\'y a encore rien à vendre. Ajoutez d\'abord des articles dans le stock.';
 
   @override
-  String get tillKeysTitle => 'Articles à encaisser';
+  String get tillKeysTitle => 'Touches rapides';
 
   @override
   String get tillLayoutAdd => 'Ajouter un élément';
