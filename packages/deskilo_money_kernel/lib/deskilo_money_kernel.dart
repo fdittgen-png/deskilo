@@ -16,6 +16,7 @@ export 'src/expense_repartition.dart';
 export 'src/fiscal_year.dart';
 export 'src/json_reader.dart';
 export 'src/money_text.dart';
+export 'src/number_journal.dart';
 export 'src/number_sequence.dart';
 export 'src/number_text.dart';
 export 'src/posting.dart';

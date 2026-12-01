@@ -2,6 +2,9 @@
 //
 // #4418 -- each swept wire vocabulary decodes a value from the future to its
 // named unknown, and the screen says the neutral wording for it.
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/l10n/number_journal_labels.dart';
+import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
@@ -19,6 +22,7 @@ import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sale
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -92,6 +96,28 @@ void main() {
       expect(m.standing, MatchStatus.unknown);
       expect(m.pending, isFalse);
       expect(openInvoicesOf([_invoice()], {'inv-1': m}), hasLength(1));
+    });
+  });
+
+  group('document kind (number series)', () {
+    test('every known name reads back; a value from the future is unknown', () {
+      for (final j in NumberJournal.offered) {
+        expect(NumberJournal.fromWire(j.wire), j);
+      }
+      expect(NumberJournal.fromWire('delivery_note_future'), NumberJournal.unknown);
+      expect(NumberJournal.fromWire(null), NumberJournal.unknown);
+      expect(NumberSequence.journals, ['invoice', 'credit_note', 'vat_declaration', 'member', 'payment']);
+    });
+
+    test('a series of an unknown kind is named neutrally, on the screen and in a proposal', () {
+      const series = NumberSequence(journal: 'delivery_note_future');
+      expect(series.kind, NumberJournal.unknown);
+      expect(numberJournalLabel(_en, series.kind), _en.numberSequenceJournalUnknown);
+      final text = McpSetupChangeText(_en, AppFormat.fallback);
+      final subject = text.subject({'kind': 'number_sequence', 'journal': 'delivery_note_future'});
+      expect(subject, _en.numberSequenceJournalUnknown);
+      expect(subject, isNot(_en.featureInvoicing));
+      expect(text.subject({'kind': 'number_sequence', 'journal': 'credit_note'}), _en.numberSequenceJournalCreditNote);
     });
   });
 

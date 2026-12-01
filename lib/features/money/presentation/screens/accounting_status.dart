@@ -112,8 +112,8 @@ _AccountingStatus _accountingStatusOf(WidgetRef ref, String workspaceId) {
     ),
     nextInvoiceNumber: sequences.whenData((all) {
       final invoice =
-          all.where((s) => s.journal == 'invoice').firstOrNull ??
-          const NumberSequence(journal: 'invoice');
+          all.where((s) => s.kind == NumberJournal.invoice).firstOrNull ??
+          NumberSequence(journal: NumberJournal.invoice.wire);
       return invoice.format(invoice.nextValue, now);
     }),
   );
