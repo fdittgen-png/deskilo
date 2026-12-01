@@ -8665,6 +8665,8 @@ const Set<String> uiLabelKeys = {
   'billingCustomerGone',
   'billingCustomerLastName',
   'billingCustomerLegalId',
+  'billingCustomerLinkConflict',
+  'billingCustomerLinkTarget',
   'billingCustomerNameNeeded',
   'billingCustomerNewTitle',
   'billingCustomerNotAllowed',

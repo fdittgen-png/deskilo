@@ -5417,6 +5417,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerLegalId => 'Número de registro mercantil';
 
   @override
+  String get billingCustomerLinkConflict =>
+      'Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada.';
+
+  @override
+  String get billingCustomerLinkTarget =>
+      'Elija otra empresa para vincular: debe existir y ser distinta de la suya. No se ha guardado nada.';
+
+  @override
   String get billingCustomerNameNeeded => 'Introduzca una empresa o un nombre.';
 
   @override

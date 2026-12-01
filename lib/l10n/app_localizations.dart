@@ -8465,6 +8465,18 @@ abstract class AppLocalizations {
   /// **'Company registration number'**
   String get billingCustomerLegalId;
 
+  /// the billing customers screen and editor: a link to a business (#4168)
+  ///
+  /// In en, this message translates to:
+  /// **'This link request was already sent with other details. Nothing was saved.'**
+  String get billingCustomerLinkConflict;
+
+  /// the billing customers screen and editor: a link to a business (#4168)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another business to link: it must exist and be another business than yours. Nothing was saved.'**
+  String get billingCustomerLinkTarget;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:

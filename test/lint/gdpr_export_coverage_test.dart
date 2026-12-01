@@ -81,6 +81,12 @@ const Map<String, String> _notExported = {
           'is answered by the space (record_rights_request) from the workspace '
           'records export, which carries this table (0825); the name and '
           'address are already on each invoice the person is billed on',
+  'billing_party_links':
+      '#4168 — that a billing customer of a business is another business, '
+          'keyed by that customer\'s subject. A customer has no account here, '
+          'so no export_my_data call is theirs; the asking business exports the '
+          'links in its workspace records export, and the business asked exports '
+          'its decided links in its own (1048)',
   'guest_passes':
       '#3308 — a pass sold at the desk to a guest, keyed by the guest\'s '
           'customer record. A guest has no account, so no export_my_data call '
