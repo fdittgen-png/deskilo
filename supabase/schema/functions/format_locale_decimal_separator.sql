@@ -36,18 +36,33 @@ AS $function$
     (26, 'hu_HU', ','),
     (27, 'ro_RO', ','),
     (28, 'el_GR', ','),
-    (29, 'ja_JP', '.')
+    (29, 'ja_JP', '.'),
+    (30, 'es_US', '.'),
+    (31, 'es_CA', '.'),
+    (32, 'es_AR', '.'),
+    (33, 'es_CL', '.'),
+    (34, 'es_CO', '.'),
+    (35, 'es_PE', '.'),
+    (36, 'es_VE', '.'),
+    (37, 'es_EC', '.'),
+    (38, 'es_UY', '.'),
+    (39, 'es_PY', '.'),
+    (40, 'es_BO', '.'),
+    (41, 'es_CR', '.'),
+    (42, 'es_PA', '.'),
+    (43, 'es_DO', '.'),
+    (44, 'es_GT', '.'),
+    (45, 'es_HN', '.'),
+    (46, 'es_NI', '.'),
+    (47, 'es_SV', '.'),
+    (48, 'es_PR', '.'),
+    (49, 'es_CU', '.')
     -- END FORMAT LOCALE DECIMAL SEPARATORS
   ), p as (
     select split_part(coalesce(p_locale, ''), '_', 1) as lang, upper(split_part(coalesce(p_locale, ''), '_', 2)) as region
   )
   select coalesce(
     (select r.sep from r, p where r.locale = p.lang || '_' || p.region),
-    (select r.sep from r, p where r.locale = 'es_MX' and p.lang = 'es' and p.region in (
-      -- BEGIN AMERICAS REGIONS
-      'US', 'CA', 'MX', 'AR', 'CL', 'CO', 'PE', 'VE', 'EC', 'UY', 'PY', 'BO', 'CR', 'PA', 'DO', 'GT', 'HN', 'NI', 'SV', 'PR', 'CU'
-      -- END AMERICAS REGIONS
-    )),
     (select r.sep from r, p where p.lang <> '' and r.locale like p.lang || '\_%' order by r.n limit 1),
     '.')
 $function$

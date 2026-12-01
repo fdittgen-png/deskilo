@@ -5,22 +5,21 @@
 // agrees with intl for every format locale the app ships, and reads every
 // frozen pair (document language _ seller country) the way the app reads it
 // (defaultFormatLocale): a newly shipped format locale fails here until the
-// migration has its row. A legacy label carries no grouping separator.
-import 'dart:io';
-
+// migration has its row, and so does a pair the app reads as another locale
+// (Spanish in the Americas reads as Mexico's) that the rows do not name. A
+// legacy label carries no grouping separator.
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/locale/report_language.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/number_symbols.dart';
 import 'package:intl/number_symbols_data.dart';
 
+import 'lint_sources.dart';
+
 /// The latest migration that defines the function.
 String _definition() {
   final files =
-      Directory('supabase/migrations')
-          .listSync()
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.sql'))
+      sqlFiles('supabase/migrations')
           .where(
             (f) => f.readAsStringSync().contains(
               'function public.format_locale_decimal_separator(',
@@ -58,21 +57,12 @@ void main() {
     ).allMatches(_between(sql, 'FORMAT LOCALE DECIMAL SEPARATORS')))
       (n: int.parse(m[1]!), locale: m[2]!, sep: m[3]!),
   ];
-  final americas = {
-    for (final m in RegExp(
-      "'([A-Z]{2})'",
-    ).allMatches(_between(sql, 'AMERICAS REGIONS')))
-      m[1]!,
-  };
 
   // the database's reading of a frozen pair, as the function states it
   String database(String pair) {
     final [lang, region] = pair.split('_');
     final exact = rows.where((r) => r.locale == '${lang}_$region').firstOrNull;
     if (exact != null) return exact.sep;
-    if (lang == 'es' && americas.contains(region)) {
-      return rows.firstWhere((r) => r.locale == 'es_MX').sep;
-    }
     final home =
         (rows.where((r) => r.locale.startsWith('${lang}_')).toList()
               ..sort((a, b) => a.n.compareTo(b.n)))
@@ -80,19 +70,36 @@ void main() {
     return home?.sep ?? '.';
   }
 
-  test('one row per format locale the app ships, in its order', () {
-    expect([for (final r in rows) r.locale], kFormatLocales);
+  test('one row per format locale the app ships, in its order, then the pairs it reads as another', () {
+    final shipped = rows.take(kFormatLocales.length);
+    expect([for (final r in shipped) r.locale], kFormatLocales);
+    for (final r in rows.skip(kFormatLocales.length)) {
+      final [lang, region] = r.locale.split('_');
+      expect(
+        defaultFormatLocale(lang, region),
+        isNot(r.locale),
+        reason: '${r.locale} is not a shipped locale',
+      );
+    }
     expect(
       [for (final r in rows) r.n],
       [for (var i = 1; i <= rows.length; i++) i],
     );
   });
 
-  test("every row is intl's decimal separator for its locale", () {
-    for (final r in rows) {
-      expect(r.sep, _intl(r.locale), reason: r.locale);
-    }
-  });
+  test(
+    "every row is intl's decimal separator for the locale the app reads it as",
+    () {
+      for (final r in rows) {
+        final [lang, region] = r.locale.split('_');
+        expect(
+          r.sep,
+          _intl(defaultFormatLocale(lang, region)),
+          reason: r.locale,
+        );
+      }
+    },
+  );
 
   test('every frozen pair reads as the app reads it, for every region', () {
     final regions = [

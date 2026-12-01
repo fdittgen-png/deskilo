@@ -49,7 +49,7 @@ begin
            'invoice_id', i.id, 'period', i.period,
            'currency', upper(coalesce(i.currency, v_currency)),
            'kind', coalesce(nullif(l ->> 'kind', ''), 'other'),
-           'label', btrim(public.invoice_line_description(l)),
+           'label', btrim(coalesce(l ->> 'label', '')),
            'gross', (l ->> 'amount_cents')::bigint,
            -- A line without its net is split by its own rate; an explicit 0
            -- is a rate, a missing or unreadable one leaves the net unknown.

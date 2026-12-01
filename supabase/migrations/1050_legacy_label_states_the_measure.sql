@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
 -- #4162 (leaf 5, AC7) -- a released app that reads a line's quantity as an integer (v1.0.3:
 -- lib/features/money/domain/invoice.dart:223 `(line['quantity'] as num?)?.toInt() ?? 1`, printed as
 -- `'qty': '${line.quantity}'` by v1.0.3:lib/features/money/domain/report_data.dart:275) reads a measured line's
@@ -10,7 +11,8 @@
 -- piece keeps its legacy label; the legacy quantity stays 1 everywhere; issued rows are never rewritten.
 --   1. format_locale_decimal_separator: the one place the database knows a decimal separator. The frozen pair
 --      (document language _ seller country) is read as the app reads it (defaultFormatLocale, app_format.dart):
---      the exact pairing it ships, Spanish in the Americas as es_MX, else the language's home pairing; an unknown
+--      the exact pairing it ships or reads as another (Spanish in the Americas reads as Mexico's), else the language's
+--      home pairing (its first row); an unknown
 --      locale reads '.'. No grouping separator, ever. format_locale_decimal_separator_test compares every row with
 --      intl, for every format locale the app ships.
 --   2. invoice_issue_format_locale: the format locale invoice_legal_language_freeze will freeze on a row, from the
@@ -18,9 +20,9 @@
 --   3. invoice_line_description: an issued line's plain description, the one home of that rule;
 --      invoice_legacy_line_labels: the labels.
 --   4. standalone_invoice_issue_core and issue_invoice_credit_note_v1 restated from the live definitions: each
---      writes the labels just before it signs its lines (7 of 256 and 3 of 203 lines change; the core now signs its issue instant through v_issued, as 1043 does).
---   5. the server's readers of an issued line's description read it through invoice_line_description:
---      service_fulfilment_line_scope (an engagement's scope) and kpi_sales_quality (sales grouped by line).
+--      writes the labels just before it signs its lines (8 of 256 and 3 of 203 lines change; the core now signs its issue instant through v_issued, as 1043 does).
+--   5. the server's reader of an issued line's description reads it through invoice_line_description:
+--      service_fulfilment_line_scope (an engagement's scope).
 
 create or replace function public.format_locale_decimal_separator(p_locale text)
 returns text language sql immutable set search_path = public as $fn$
@@ -54,18 +56,33 @@ returns text language sql immutable set search_path = public as $fn$
     (26, 'hu_HU', ','),
     (27, 'ro_RO', ','),
     (28, 'el_GR', ','),
-    (29, 'ja_JP', '.')
+    (29, 'ja_JP', '.'),
+    (30, 'es_US', '.'),
+    (31, 'es_CA', '.'),
+    (32, 'es_AR', '.'),
+    (33, 'es_CL', '.'),
+    (34, 'es_CO', '.'),
+    (35, 'es_PE', '.'),
+    (36, 'es_VE', '.'),
+    (37, 'es_EC', '.'),
+    (38, 'es_UY', '.'),
+    (39, 'es_PY', '.'),
+    (40, 'es_BO', '.'),
+    (41, 'es_CR', '.'),
+    (42, 'es_PA', '.'),
+    (43, 'es_DO', '.'),
+    (44, 'es_GT', '.'),
+    (45, 'es_HN', '.'),
+    (46, 'es_NI', '.'),
+    (47, 'es_SV', '.'),
+    (48, 'es_PR', '.'),
+    (49, 'es_CU', '.')
     -- END FORMAT LOCALE DECIMAL SEPARATORS
   ), p as (
     select split_part(coalesce(p_locale, ''), '_', 1) as lang, upper(split_part(coalesce(p_locale, ''), '_', 2)) as region
   )
   select coalesce(
     (select r.sep from r, p where r.locale = p.lang || '_' || p.region),
-    (select r.sep from r, p where r.locale = 'es_MX' and p.lang = 'es' and p.region in (
-      -- BEGIN AMERICAS REGIONS
-      'US', 'CA', 'MX', 'AR', 'CL', 'CO', 'PE', 'VE', 'EC', 'UY', 'PY', 'BO', 'CR', 'PA', 'DO', 'GT', 'HN', 'NI', 'SV', 'PR', 'CU'
-      -- END AMERICAS REGIONS
-    )),
     (select r.sep from r, p where p.lang <> '' and r.locale like p.lang || '\_%' order by r.n limit 1),
     '.')
 $fn$;
@@ -144,7 +161,7 @@ end;
 $fn$;
 revoke execute on function public.invoice_legacy_line_labels(jsonb, text) from public, anon, authenticated;
 
--- restates 0820: 7 of 256 lines change (the live body, patched since by anchor)
+-- restates 0820: 8 of 256 lines change (the live body, patched since by anchor; its rate cast names its exception)
 CREATE OR REPLACE FUNCTION public.standalone_invoice_issue_core(p_workspace_id uuid, p_actor members, p_draft standalone_invoice_drafts)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -254,7 +271,7 @@ begin
     if v_regime <> 'not_subject' then
       begin
         v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
-      exception when others then v_rate := null; end;
+      exception when invalid_text_representation then v_rate := null; end;
       if v_rate is null or not exists (select 1 from public.vat_rates r
                                         where r.id = v_rate and r.workspace_id = p_workspace_id) then
         v_missing := v_missing || ('line_' || v_idx || '_vat_rate');
@@ -624,208 +641,5 @@ AS $function$
     'unit', coalesce(nullif(p_line #>> '{commercial,unit,label}', ''), p_line #>> '{commercial,unit,code}', ''));
 $function$;
 revoke execute on function public.service_fulfilment_line_scope(jsonb) from public, anon, authenticated;
-
--- restates 0674: 1 of 199 lines change, the sales are grouped by the plain description
-CREATE OR REPLACE FUNCTION public.kpi_sales_quality(p_workspace_id uuid, p_from text, p_to text)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  -- A technical bound on the listed rows, not a business value.
-  c_rows constant int := 10;
-  v_currency text; v_tz text; v_now_month text;
-  v_start date; v_cut date;
-  v_rooms_on boolean; v_mixed boolean;
-  v_lines jsonb; v_revenue jsonb; v_services jsonb; v_rooms jsonb;
-  v_quality text[] := '{}'; v_reasons text[] := '{}';
-begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.kpi_readable(p_workspace_id, 'sales.revenue_by_kind')
-     or not public.kpi_readable(p_workspace_id, 'sales.room_margin') then
-    raise exception 'not allowed to read the sales figures of this workspace'
-      using errcode = '42501';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'workspaceStatus') then
-    raise exception 'the workspace status is not enabled for this workspace'
-      using errcode = '42501';
-  end if;
-  if p_from is null or p_to is null
-     or p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
-     or p_from > p_to
-     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + interval '23 months' then
-    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months'
-      using errcode = '22023';
-  end if;
-
-  select w.currency_code, coalesce(nullif(w.timezone, ''), 'UTC') into v_currency, v_tz
-    from public.workspaces w where w.id = p_workspace_id;
-  if v_currency is null or btrim(v_currency) = '' then
-    raise exception 'the workspace has no currency' using errcode = '22023';
-  end if;
-  v_currency := upper(v_currency);
-  v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
-  v_start := to_date(p_from, 'YYYY-MM');
-  v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
-  v_rooms_on := public.feature_effective(p_workspace_id, 'externalRooms');
-
-  -- Every sales line of the invoices of the months, net and gross.
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'invoice_id', i.id, 'period', i.period,
-           'currency', upper(coalesce(i.currency, v_currency)),
-           'kind', coalesce(nullif(l ->> 'kind', ''), 'other'),
-           'label', btrim(public.invoice_line_description(l)),
-           'gross', (l ->> 'amount_cents')::bigint,
-           -- A line without its net is split by its own rate; an explicit 0
-           -- is a rate, a missing or unreadable one leaves the net unknown.
-           'net', coalesce((l ->> 'net_cents')::bigint,
-                           case when (l ->> 'vat_percent') ~ '^[0-9]+(\.[0-9]+)?$'
-                                then public.vat_split_net((l ->> 'amount_cents')::bigint,
-                                                          (l ->> 'vat_percent')::numeric) end))), '[]'::jsonb)
-    into v_lines
-    from public.invoices i
-    cross join lateral jsonb_array_elements(case when jsonb_typeof(i.lines) = 'array'
-                                                 then i.lines else '[]'::jsonb end) l
-   where i.workspace_id = p_workspace_id and i.voided_at is null
-     and i.kind <> 'settlement' and i.period between p_from and p_to
-     and coalesce(l ->> 'kind', '') not in ('payment', 'expense', 'settled_invoice');
-
-  v_mixed := exists (
-    select 1 from public.invoices i
-     where i.workspace_id = p_workspace_id and i.voided_at is null
-       and i.kind <> 'settlement' and i.period between p_from and p_to
-       and upper(coalesce(i.currency, v_currency)) <> v_currency);
-  -- ... and the rooms' costs, which the margin reads.
-  v_mixed := v_mixed or (v_rooms_on and exists (
-    select 1 from public.room_rentals r
-     where r.workspace_id = p_workspace_id and r.status <> 'draft'
-       and upper(r.currency) <> v_currency));
-
-  with lines as (
-    select * from jsonb_to_recordset(v_lines) x(
-      invoice_id uuid, period text, currency text, kind text, label text, gross bigint, net bigint)
-  ), kinds as (
-    select l.kind, count(*) as n, sum(l.net) as net, sum(l.gross) as gross
-      from lines l group by 1
-  ), months as (
-    select l.period, sum(l.net) as net, sum(l.gross) as gross from lines l group by 1
-  )
-  select jsonb_build_object(
-           'invoices', (select count(distinct invoice_id) from lines),
-           'lines', (select count(*) from lines),
-           'net_unknown_lines', (select count(*) from lines where net is null),
-           'net_minor', case when v_mixed then null
-                             when exists (select 1 from lines)
-                                  and not exists (select 1 from lines where net is not null) then null
-                             else (select coalesce(sum(net), 0) from lines)::text end,
-           'gross_minor', case when v_mixed then null
-                               else (select coalesce(sum(gross), 0) from lines)::text end,
-           'kinds', coalesce((select jsonb_agg(jsonb_build_object(
-                      'kind', k.kind, 'lines', k.n,
-                      'net_minor', case when v_mixed then null else k.net::text end,
-                      'gross_minor', case when v_mixed then null else k.gross::text end)
-                    order by k.net desc nulls last, k.kind) from kinds k), '[]'::jsonb),
-           'months', coalesce((select jsonb_agg(jsonb_build_object(
-                       'month', m.period,
-                       'net_minor', case when v_mixed then null else m.net::text end,
-                       'gross_minor', case when v_mixed then null else m.gross::text end)
-                     order by m.period) from months m), '[]'::jsonb))
-    into v_revenue;
-
-  with lines as (
-    select * from jsonb_to_recordset(v_lines) x(
-      invoice_id uuid, period text, currency text, kind text, label text, gross bigint, net bigint)
-  ), services as (
-    select l.label, l.kind, count(*) as n, sum(l.net) as net, sum(l.gross) as gross,
-           row_number() over (order by sum(l.net) desc nulls last, l.label, l.kind) as rank
-      from lines l where l.kind in ('service', 'package') group by 1, 2
-  )
-  select jsonb_build_object(
-           'services', count(*),
-           'net_minor', case when v_mixed or (count(*) > 0 and count(net) = 0) then null
-                             else coalesce(sum(net), 0)::text end,
-           'rows', coalesce(jsonb_agg(jsonb_build_object(
-                     'rank', rank, 'name', label, 'kind', kind, 'lines', n,
-                     'net_minor', case when v_mixed then null else net::text end,
-                     'gross_minor', case when v_mixed then null else gross::text end)
-                   order by rank) filter (where rank <= c_rows), '[]'::jsonb))
-    into v_services
-    from services;
-
-  if v_rooms_on then
-    with charged as (
-      select c.rental_id, count(*) as uses, sum(c.amount_cents)::bigint as charges
-        from public.reservation_charges c
-       where c.workspace_id = p_workspace_id and c.reversed_at is null
-         and c.period between p_from and p_to
-       group by 1
-    ), expected as (
-      select s.contract_id as rental_id, sum(o.amount_cents)::bigint as cost
-        from public.expense_schedules s
-        join public.expense_occurrences o on o.schedule_id = s.id
-       where s.workspace_id = p_workspace_id and s.origin = 'workspace_contract'
-         and o.status <> 'rejected' and o.due_on between v_start and v_cut
-       group by 1
-    ), rooms as (
-      select r.id, r.office_id, btrim(o.name) as name, r.cost_kind,
-             coalesce(c.uses, 0) as uses, coalesce(c.charges, 0) as charges,
-             case when r.cost_kind = 'per_use' then r.cost_cents * coalesce(c.uses, 0)
-                  else coalesce(e.cost, 0) end as cost
-        from public.room_rentals r
-        join public.offices o on o.id = r.office_id
-        left join charged c on c.rental_id = r.id
-        left join expected e on e.rental_id = r.id
-       where r.workspace_id = p_workspace_id
-         and (c.rental_id is not null or e.rental_id is not null
-              or (r.status = 'active' and r.available_from <= v_cut
-                  and (r.available_until is null or r.available_until >= v_start)))
-    )
-    select jsonb_build_object(
-             'rooms', count(*),
-             'uses', coalesce(sum(uses), 0),
-             'charges_minor', case when v_mixed then null else coalesce(sum(charges), 0)::text end,
-             'cost_minor', case when v_mixed then null else coalesce(sum(cost), 0)::text end,
-             'margin_minor', case when v_mixed then null else coalesce(sum(charges - cost), 0)::text end,
-             'rows', coalesce(jsonb_agg(jsonb_build_object(
-                       'office_id', office_id, 'name', name, 'cost_kind', cost_kind, 'uses', uses,
-                       'charges_minor', case when v_mixed then null else charges::text end,
-                       'cost_minor', case when v_mixed then null else cost::text end,
-                       'margin_minor', case when v_mixed then null else (charges - cost)::text end)
-                     order by charges - cost desc, name, office_id), '[]'::jsonb))
-      into v_rooms
-      from rooms;
-  end if;
-
-  if v_mixed then
-    v_quality := v_quality || 'unavailable'::text;
-    v_reasons := v_reasons || 'currency_mix'::text;
-  end if;
-  if p_to >= v_now_month then
-    v_quality := v_quality || 'partial'::text;
-    v_reasons := v_reasons || 'period_not_over'::text;
-  end if;
-  if exists (select 1 from jsonb_array_elements(v_lines) e where e -> 'net' = 'null'::jsonb) then
-    v_quality := v_quality || 'partial'::text;
-    v_reasons := v_reasons || 'net_unknown'::text;
-  end if;
-  if not v_rooms_on then
-    v_reasons := v_reasons || 'external_rooms_off'::text;
-  end if;
-
-  return jsonb_build_object(
-    'kpi', 'sales.quality', 'version', 1,
-    'from', p_from, 'to', p_to, 'timezone', v_tz, 'cutoff', v_cut,
-    'currency', v_currency,
-    'revenue', v_revenue,
-    'services', v_services,
-    'rooms', v_rooms,
-    'quality', to_jsonb(v_quality),
-    'reasons', to_jsonb(v_reasons),
-    'computed_at', now());
-end
-$function$;
-revoke execute on function public.kpi_sales_quality(uuid, text, text) from public, anon;
-grant execute on function public.kpi_sales_quality(uuid, text, text) to authenticated;
 
 select public.set_deskilo_schema_version(1050);

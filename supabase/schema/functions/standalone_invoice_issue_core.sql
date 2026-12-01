@@ -109,7 +109,7 @@ begin
     if v_regime <> 'not_subject' then
       begin
         v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
-      exception when others then v_rate := null; end;
+      exception when invalid_text_representation then v_rate := null; end;
       if v_rate is null or not exists (select 1 from public.vat_rates r
                                         where r.id = v_rate and r.workspace_id = p_workspace_id) then
         v_missing := v_missing || ('line_' || v_idx || '_vat_rate');

@@ -30,7 +30,8 @@ import 'lint_sources.dart';
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
   // #4162/1050 restates standalone_invoice_issue_core from the LIVE dev body (pg_get_functiondef at schema 1048: 0820 with
-  // the anchored patches since) and adds only the legacy labels before the signature and the issue instant as v_issued.
+  // the anchored patches since) and adds only the legacy labels before the signature, the issue instant as v_issued and
+  // its rate cast's named exception (invalid_text_representation, the only error the cast raises).
   // pgTAP 654, 473, 478, 479, 480, 494, 557, 562, 586, 644, 648 and 651 green on dev with 1050, rolled back.
   'standalone_invoice_issue_core@1050',
   // #4479/0992 restates item_group_param_kind from 0883's body as 0980 left it: the same three lists, the seven unit
