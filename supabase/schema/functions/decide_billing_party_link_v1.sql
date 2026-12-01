@@ -10,7 +10,9 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- the business deciding is the link's, so the actor is checked against it below (is_admin_of answers false
+  -- without a signed-in user); a delegated assistant session never decides
+  if public.mcp_is_delegated() then
     raise exception 'only an admin of the business asked decides a link' using errcode = 'DKN01';
   end if;
   select * into l from public.billing_party_links where id = p_link_id for update;

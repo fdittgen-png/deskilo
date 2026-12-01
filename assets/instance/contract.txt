@@ -3437,7 +3437,7 @@ routine public.billing_party_clean(p_party jsonb) -> jsonb | function | invoker 
 routine public.billing_party_display_name(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:55343f9a3517
 routine public.billing_party_json(p billing_parties) -> jsonb | function | invoker | stable | exec:service_role | body:1cc9d77e8b9c
 routine public.billing_party_link_answer(l billing_party_links, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:67b01457742e
-routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b141f4d7c352
+routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17b49d17ce91
 routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party jsonb, p_expected_revision integer, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ad0cc335926
 routine public.block_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2c1298a0c4c0
 routine public.book_actor(p_workspace_id uuid, p_owner boolean) -> uuid | function | definer | stable | exec:service_role | body:dfbffead3f5e
@@ -3631,7 +3631,7 @@ routine public.customer_statement_v1(p_workspace_id uuid, p_member_id uuid, p_as
 routine public.database_administrator_deleted() -> trigger | function | definer | volatile | exec:service_role | body:0c760eddc629
 routine public.database_authority_audit_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:4df85237f376
 routine public.decide_asset_v1(p_workspace_id uuid, p_asset_id uuid, p_revision integer, p_decision text, p_basis text, p_available_for_use_on date, p_site_id uuid, p_custodian_member_id uuid, p_external_asset_id text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e2f3cd833f95
-routine public.decide_billing_party_link_v1(p_link_id uuid, p_accept boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:dfbbb79e8d96
+routine public.decide_billing_party_link_v1(p_link_id uuid, p_accept boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5711f00b5dd1
 routine public.decide_guest_visit(p_id uuid, p_accept boolean, p_host_note text, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c57a6a11a14a
 routine public.decide_mcp_eligibility(p_subject uuid, p_decision_id uuid, p_approve boolean, p_expected_revision integer, p_valid_days integer, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:182c92ef19ef
 routine public.decide_member_join(p_member_id uuid, p_approve boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:b960ba2e966e
@@ -4588,7 +4588,7 @@ routine public.reorder_levels(p_workspace_id uuid, p_level_ids uuid[], p_expecte
 routine public.replace_fee_bands(p_workspace_id uuid, p_bands jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:5dab0722816c
 routine public.report_image_names(p_workspace_id uuid) -> SETOF text | function | definer | stable | exec:service_role | body:0d0dafdd6573
 routine public.request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:984086a74bc1
-routine public.request_billing_party_link_v1(p_workspace_id uuid, p_member_id uuid, p_target_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:70908a197759
+routine public.request_billing_party_link_v1(p_workspace_id uuid, p_member_id uuid, p_target_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8e903140c06
 routine public.request_finish(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a2ce239da65b
 routine public.request_guest_visit(p_workspace_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_client_request_id uuid, p_message text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50e24d8f05cb
 routine public.request_house_membership(p_house uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ef4040d74590
@@ -4661,7 +4661,7 @@ routine public.reverse_purchase_allocation_v1(p_workspace_id uuid, p_allocation_
 routine public.review_bank_line_v1(p_line_id uuid, p_duplicate boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6386a82bf7d4
 routine public.review_payment_reversal_v1(p_intent_id uuid) -> timestamp with time zone | function | definer | volatile | exec:authenticated,service_role | body:a76574fd6ca6
 routine public.revoke_accounting_connection_v1(p_connection_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad7fded4fe08
-routine public.revoke_billing_party_link_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1106752c4e61
+routine public.revoke_billing_party_link_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad77b6b8cc20
 routine public.revoke_database_admin_internal(p_target uuid, p_actor text) -> jsonb | function | definer | volatile | exec:service_role | body:0bfc1190fea1
 routine public.revoke_guest_pass(p_workspace_id uuid, p_pass_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8f32c8e57c8c
 routine public.revoke_handover(p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:49d76bb89b5d

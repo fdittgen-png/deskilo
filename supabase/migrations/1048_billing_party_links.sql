@@ -92,10 +92,8 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.has_permission(p_workspace_id, 'manageBillingCustomers') then
-    raise exception 'only someone who manages the billing customers asks for a link' using errcode = 'DKN01';
-  end if;
+  v_me := public.command_actor(p_workspace_id, 'manageBillingCustomers', null,
+                               'only someone who manages the billing customers asks for a link');
   if p_request_id is null then
     raise exception 'a link request names its request id' using errcode = 'DKU07';
   end if;
@@ -119,8 +117,6 @@ begin
   if l.id is not null then
     return public.billing_party_link_answer(l, true);
   end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, request_id, requested_by)
   values (p_workspace_id, p_member_id, p_target_workspace_id, p_request_id, v_me)
   returning * into l;
@@ -137,7 +133,9 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- the business deciding is the link's, so the actor is checked against it below (is_admin_of answers false
+  -- without a signed-in user); a delegated assistant session never decides
+  if public.mcp_is_delegated() then
     raise exception 'only an admin of the business asked decides a link' using errcode = 'DKN01';
   end if;
   select * into l from public.billing_party_links where id = p_link_id for update;
@@ -176,7 +174,8 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- either side is the link's, so the actor is checked against it below; a delegated assistant session never ends one
+  if public.mcp_is_delegated() then
     raise exception 'only either side of a link ends it' using errcode = 'DKN01';
   end if;
   select * into l from public.billing_party_links where id = p_link_id for update;
@@ -218,7 +217,7 @@ grant execute on function public.revoke_billing_party_link_v1(uuid) to authentic
 create or replace function public.billing_party_links_asked_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.is_admin_of(p_workspace_id) then
+  if public.mcp_is_delegated() or not public.is_admin_of(p_workspace_id) then
     raise exception 'only an admin of this business reads the links asked of it' using errcode = 'DKN01';
   end if;
   return coalesce((

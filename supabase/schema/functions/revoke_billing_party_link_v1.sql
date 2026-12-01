@@ -10,7 +10,8 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- either side is the link's, so the actor is checked against it below; a delegated assistant session never ends one
+  if public.mcp_is_delegated() then
     raise exception 'only either side of a link ends it' using errcode = 'DKN01';
   end if;
   select * into l from public.billing_party_links where id = p_link_id for update;

@@ -10,10 +10,8 @@ declare
   l public.billing_party_links;
   v_me uuid;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.has_permission(p_workspace_id, 'manageBillingCustomers') then
-    raise exception 'only someone who manages the billing customers asks for a link' using errcode = 'DKN01';
-  end if;
+  v_me := public.command_actor(p_workspace_id, 'manageBillingCustomers', null,
+                               'only someone who manages the billing customers asks for a link');
   if p_request_id is null then
     raise exception 'a link request names its request id' using errcode = 'DKU07';
   end if;
@@ -37,8 +35,6 @@ begin
   if l.id is not null then
     return public.billing_party_link_answer(l, true);
   end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, request_id, requested_by)
   values (p_workspace_id, p_member_id, p_target_workspace_id, p_request_id, v_me)
   returning * into l;

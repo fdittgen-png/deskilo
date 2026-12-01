@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.billing_party_links_asked_v1(p_workspace_id uu
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.is_admin_of(p_workspace_id) then
+  if public.mcp_is_delegated() or not public.is_admin_of(p_workspace_id) then
     raise exception 'only an admin of this business reads the links asked of it' using errcode = 'DKN01';
   end if;
   return coalesce((
