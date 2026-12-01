@@ -1,5 +1,6 @@
 {
   "commercialLineMeasure": "{quantity} a {price}",
   "commercialLineMeasurePer": "{quantity} a {price} per {base}",
-  "commercialLineUnreadable": "Registrato da una versione più recente: questi dati sono mostrati così come sono e non possono essere usati qui"
+  "commercialLineUnreadable": "Registrato da una versione più recente: questi dati sono mostrati così come sono e non possono essere usati qui",
+  "einvoiceCommercialLinesNotYet": "Le righe di questo documento non possono ancora essere espresse in questo formato di fattura elettronica, quindi non è stata prodotta alcuna fattura elettronica. Il suo PDF resta disponibile."
 }
