@@ -273,7 +273,8 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.paymentAttemptUnreadable ||
       event.type == EventType.stockCountOverdue ||
       event.type == EventType.stockLow ||
-      event.type == EventType.einvoiceOutcomeUnknown) {
+      event.type == EventType.einvoiceOutcomeUnknown ||
+      event.type == EventType.billingPartyLinkRequested) {
     return false;
   }
   return !event.actorIsSubject || event.type == EventType.serviceCharge;
@@ -293,6 +294,7 @@ String _otherLine(
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
+  EventType.billingPartyLinkRequested => _billingPartyLinkLine(l10n, event),
   _ => _noticeOrFallbackLine(l10n, event, actor),
 };
 
@@ -305,6 +307,16 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
   return event.payload['ended'] == null
       ? line
       : '$line · ${l10n.eventEinvoiceNoticeEnded}';
+}
+
+/// #4168 — a business that bills this one asks to confirm its customer is this
+/// business; once the request is answered or withdrawn, says so. It names
+/// nobody: who asks is read on the links screen, by an admin.
+String _billingPartyLinkLine(AppLocalizations l10n, WorkspaceEvent event) {
+  final line = l10n.eventBillingPartyLinkRequested;
+  return event.payload['ended'] == null
+      ? line
+      : '$line · ${l10n.eventBillingPartyLinkEnded}';
 }
 
 /// #4295 — a cycle count task still open past its due day; once the task is

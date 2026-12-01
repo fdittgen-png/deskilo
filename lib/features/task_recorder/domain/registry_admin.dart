@@ -106,6 +106,7 @@ const Set<String> validationRuleKeys = {
   'stock_count_overdue',
   'stock_low',
   'einvoice_outcome_unknown',
+  'billing_party_link_requested',
 };
 
 /// The validation rule that applies when a type has none of its own.

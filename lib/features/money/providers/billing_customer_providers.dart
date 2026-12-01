@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
+import '../application/billing_party_link_commands.dart';
 import '../data/supabase_billing_access_repository.dart';
 import '../data/supabase_billing_customer_repository.dart';
 import '../data/supabase_billing_party_link_repository.dart';
@@ -47,6 +48,11 @@ final billingAccessCommandProvider = Provider<BillingAccessCommands>(
 /// #4168 -- the links of billing customers to the businesses they are (1048).
 final billingPartyLinkRepositoryProvider = Provider<BillingPartyLinkRepository>(
   (ref) => SupabaseBillingPartyLinkRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Asking, answering and ending a link.
+final billingPartyLinkCommandProvider = Provider<BillingPartyLinkCommands>(
+  (ref) => BillingPartyLinkCommands(ref.watch(billingPartyLinkRepositoryProvider)),
 );
 
 /// The seller's links of its billing customers. No silent retry: a refusal is

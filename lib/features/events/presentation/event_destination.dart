@@ -17,6 +17,8 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.stockLow, _) => '/stock/reorder',
       // #4295 — the overdue count notice opens the cycle counts, where the open task is.
       (EventType.stockCountOverdue, _) => '/stock/cycle-counts',
+      // #4168 — the link notice opens the links asked of this business.
+      (EventType.billingPartyLinkRequested, _) => '/settings/customer-links',
       _ => null,
     };
 

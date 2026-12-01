@@ -66,6 +66,8 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'settlement_review' || 'payment_attempt_unreadable' => const ['viewFinances'],
     'stock_count_overdue' => const ['manageStock'],
     'einvoice_outcome_unknown' => const ['issueInvoices'],
+    // #4168 (1049)
+    'billing_party_link_requested' => const ['manageMembers'],
     'kiosk_device' => const ['workspaceSettings'],
     // #4294 (0856)
     'stock_low' => const ['manageStock', 'managePurchases'],
