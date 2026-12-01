@@ -9,6 +9,7 @@ import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 
@@ -69,6 +70,6 @@ class DemoStockWhereIs implements StockWhereIs {
 
   List<WhereIsPiece> _pieces(String itemId, Map<String, StockPlaceConfig> places) => [
     for (final p in _tags.pieceTags(itemId))
-      WhereIsPiece(pieceId: p.pieceId, state: 'in_stock', locationId: 'demo-place-main', locationCode: places['demo-place-main']?.code ?? 'MAIN', tags: [p.code]),
+      WhereIsPiece(pieceId: p.pieceId, state: 'in_stock', locationId: DemoStockPlace.main, locationCode: places[DemoStockPlace.main]?.code ?? 'MAIN', tags: [p.code]),
   ];
 }

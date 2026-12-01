@@ -4,6 +4,7 @@
 // the owner once each, as the server tells it: the inbox row names the item and the site, what is on
 // hand and the point, and opens the Reorder page.
 import '../../../features/events/domain/workspace_event.dart';
+import '../data/demo_stock_ids.dart';
 import '../data/event_repository.dart';
 
 /// The point's own site (a business field of the notice, not a row stamp).
@@ -19,7 +20,7 @@ WorkspaceEvent _low(String item, String onHand, String point, Duration ago, Date
   payload: {
     'point': 'demo-point-$item',
     'item_id': item,
-    _siteKey: 'demo-place-main',
+    _siteKey: DemoStockPlace.main,
     'on_hand': onHand,
     'reorder_point': point,
   },

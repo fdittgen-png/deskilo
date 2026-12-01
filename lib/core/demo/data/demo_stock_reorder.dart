@@ -12,6 +12,7 @@ import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 
 class DemoStockReorder implements StockReorder {
@@ -21,26 +22,25 @@ class DemoStockReorder implements StockReorder {
   final DemoStockLedger _ledger;
   final StockConfigCommands _config;
 
-  static const _site = 'demo-place-main';
 
   /// The business's points, as the server holds them: the beans and the syrup are below theirs, the
   /// milk and the mugs above. Editable from the Reorder page (the server's rules).
   final _points = <String, StockReorderPoint>{
     'demo-point-demo-item-beans': StockReorderPoint(
-      id: 'demo-point-demo-item-beans', revision: 1, itemId: 'demo-item-beans', siteId: _site, active: true,
-      reorderPoint: ExactQuantity.parse('20'), reorderQuantity: ExactQuantity.parse('25'),
+      id: 'demo-point-demo-item-beans', revision: 1, itemId: 'demo-item-beans', active: true,
+      siteId: DemoStockPlace.main, reorderPoint: ExactQuantity.parse('20'), reorderQuantity: ExactQuantity.parse('25'),
     ),
     'demo-point-demo-item-syrup': StockReorderPoint(
-      id: 'demo-point-demo-item-syrup', revision: 1, itemId: 'demo-item-syrup', siteId: _site, active: true,
-      reorderPoint: ExactQuantity.parse('5'), targetQuantity: ExactQuantity.parse('20'),
+      id: 'demo-point-demo-item-syrup', revision: 1, itemId: 'demo-item-syrup', active: true,
+      siteId: DemoStockPlace.main, reorderPoint: ExactQuantity.parse('5'), targetQuantity: ExactQuantity.parse('20'),
     ),
     'demo-point-demo-item-milk': StockReorderPoint(
-      id: 'demo-point-demo-item-milk', revision: 1, itemId: 'demo-item-milk', siteId: _site, active: true,
-      reorderPoint: ExactQuantity.parse('10'), reorderQuantity: ExactQuantity.parse('24'),
+      id: 'demo-point-demo-item-milk', revision: 1, itemId: 'demo-item-milk', active: true,
+      siteId: DemoStockPlace.main, reorderPoint: ExactQuantity.parse('10'), reorderQuantity: ExactQuantity.parse('24'),
     ),
     'demo-point-demo-item-mugs': StockReorderPoint(
-      id: 'demo-point-demo-item-mugs', revision: 1, itemId: 'demo-item-mugs', siteId: _site, active: true,
-      reorderPoint: ExactQuantity.parse('20'), reorderQuantity: ExactQuantity.parse('48'),
+      id: 'demo-point-demo-item-mugs', revision: 1, itemId: 'demo-item-mugs', active: true,
+      siteId: DemoStockPlace.main, reorderPoint: ExactQuantity.parse('20'), reorderQuantity: ExactQuantity.parse('48'),
     ),
   };
   int _next = 1;
@@ -106,12 +106,12 @@ class DemoStockReorder implements StockReorder {
 
   @override
   Future<List<StockLowRow>> low(String workspaceId, {String? siteId}) async {
-    if (workspaceId != _workspaceId || (siteId != null && siteId != _site)) return const [];
+    if (workspaceId != _workspaceId || (siteId != null && siteId != DemoStockPlace.main)) return const [];
     final rows = <StockLowRow>[];
     for (final p in _points.values) {
       final item = DemoStockLedger.items.where((i) => i.id == p.itemId).firstOrNull;
-      if (item == null || !p.active || p.variantId != null || p.siteId != _site) continue;
-      final held = _ledger.core.heldInSite(item.id, _site);
+      if (item == null || !p.active || p.variantId != null || p.siteId != DemoStockPlace.main) continue;
+      final held = _ledger.core.heldInSite(item.id, DemoStockPlace.main);
       if (held.compareTo(p.reorderPoint) > 0) continue;
       final ExactQuantity? proposed = p.reorderQuantity ?? (p.targetQuantity == null ? null : p.targetQuantity! - held);
       rows.add(
@@ -120,7 +120,7 @@ class DemoStockReorder implements StockReorder {
           itemId: item.id,
           itemName: item.name,
           unit: item.unit,
-          siteId: _site,
+          siteId: DemoStockPlace.main,
           siteCode: 'MAIN',
           onHand: held,
           reorderPoint: p.reorderPoint,

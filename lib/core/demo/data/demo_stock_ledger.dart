@@ -22,6 +22,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_candidates.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_ids.dart';
 import 'demo_unit_conversions.dart';
 import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
 
@@ -43,13 +44,6 @@ const _cable = StockItem(id: 'demo-item-cable', name: 'Installation cable', unit
 /// #4487 -- the Demo's one deposit item: the glass bottle of its syrup.
 const _bottleDeposit = 'demo-item-bottle';
 
-const _main = 'demo-place-main';
-const _shelf = 'demo-place-shelf';
-const _branch = 'demo-place-branch';
-const _transit = 'demo-place-transit';
-const _supplier = 'demo-place-supplier';
-// #4433 -- the customer: goods sold on an invoice go there.
-const _customer = 'demo-place-customer';
 
 /// One movement of the Demo's story: the item, what was stored and entered,
 /// the reason, how long ago, where to, and from where (a supplier when none).
@@ -66,17 +60,17 @@ typedef _Story = ({
 });
 
 const _stories = <_Story>[
-  (n: 8, item: _mugs, stored: '6', enteredUnit: 'piece', entered: '6', reason: 'transfer', daysAgo: 0, to: _transit, from: _main),
-  (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: _customer, from: _main),
-  (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: _customer, from: _shelf),
-  (n: 7, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 3, to: _main, from: null),
-  (n: 6, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 4, to: _main, from: null),
-  (n: 5, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 5, to: _main, from: null),
-  (n: 10, item: _cable, stored: '2000', enteredUnit: 'km', entered: '2', reason: 'receipt', daysAgo: 6, to: _main, from: null),
-  (n: 4, item: _mugs, stored: '12', enteredUnit: 'piece', entered: '12', reason: 'transfer', daysAgo: 8, to: _shelf, from: _main),
-  (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: _main, from: null),
-  (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: _main, from: null),
-  (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: _main, from: null),
+  (n: 8, item: _mugs, stored: '6', enteredUnit: 'piece', entered: '6', reason: 'transfer', daysAgo: 0, to: DemoStockPlace.transit, from: DemoStockPlace.main),
+  (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: DemoStockPlace.customer, from: DemoStockPlace.main),
+  (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: DemoStockPlace.customer, from: DemoStockPlace.shelf),
+  (n: 7, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 3, to: DemoStockPlace.main, from: null),
+  (n: 6, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 4, to: DemoStockPlace.main, from: null),
+  (n: 5, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 5, to: DemoStockPlace.main, from: null),
+  (n: 10, item: _cable, stored: '2000', enteredUnit: 'km', entered: '2', reason: 'receipt', daysAgo: 6, to: DemoStockPlace.main, from: null),
+  (n: 4, item: _mugs, stored: '12', enteredUnit: 'piece', entered: '12', reason: 'transfer', daysAgo: 8, to: DemoStockPlace.shelf, from: DemoStockPlace.main),
+  (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: DemoStockPlace.main, from: null),
+  (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: DemoStockPlace.main, from: null),
+  (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: DemoStockPlace.main, from: null),
 ];
 
 /// The Demo's "today": the story's own fixed day, so the figures never depend
@@ -107,7 +101,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
           quantity: ExactQuantity.parse(s.stored),
           entered: ExactQuantity.parse(s.entered),
           enteredUnit: s.enteredUnit,
-          from: s.from ?? _supplier,
+          from: s.from ?? DemoStockPlace.supplier,
           to: s.to,
           reason: s.reason,
           at: _anchor.subtract(Duration(days: s.daysAgo)),
@@ -117,9 +111,9 @@ class DemoStockLedger implements DemoInvoiceGoods {
     core.addTransfer(
       StockTransfer(
         id: 'demo-transfer-1',
-        fromLocationId: _main,
+        fromLocationId: DemoStockPlace.main,
         fromCode: 'MAIN',
-        toLocationId: _branch,
+        toLocationId: DemoStockPlace.branch,
         toCode: 'BRANCH',
         status: 'loaded',
         loadedAt: _anchor,
@@ -199,15 +193,15 @@ class DemoStockLedger implements DemoInvoiceGoods {
       final item = itemOf(l.itemId)!;
       var left = l.quantity;
       // the lots the main store holds, in the order they were received; what they do not hold leaves the loose stock
-      for (final lot in core.lotsAt(item.id, _main)) {
+      for (final lot in core.lotsAt(item.id, DemoStockPlace.main)) {
         if (!(ExactQuantity.zero < left)) break;
         final part = lot.quantity < left ? lot.quantity : left;
-        core.book(DemoStockPost(item: item, quantity: part, from: _main, to: _customer, reason: 'sale', lotId: lot.id, lotCode: lot.code, causes: {'invoice': invoiceId}));
+        core.book(DemoStockPost(item: item, quantity: part, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', lotId: lot.id, lotCode: lot.code, causes: {'invoice': invoiceId}));
         (took[l.n] ??= []).add(LineTrack(kind: LineTrackKind.lot, code: lot.code, quantity: part.text));
         left = left - part;
       }
       if (ExactQuantity.zero < left) {
-        core.book(DemoStockPost(item: item, quantity: left, from: _main, to: _customer, reason: 'sale', causes: {'invoice': invoiceId}));
+        core.book(DemoStockPost(item: item, quantity: left, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', causes: {'invoice': invoiceId}));
       }
     }
     return took;
@@ -217,7 +211,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
   @override
   Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines) async {
     for (final l in lines) {
-      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: _customer, to: _main, reason: 'return_in', causes: {'invoice': creditId}));
+      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer, to: DemoStockPlace.main, reason: 'return_in', causes: {'invoice': creditId}));
     }
   }
 
@@ -228,7 +222,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
     for (final (i, l) in lines.indexed) {
       final total = (wanted[l.itemId] ?? ExactQuantity.zero) + l.quantity;
       wanted[l.itemId] = total;
-      if (itemOf(l.itemId) == null || core.held(l.itemId, _main) < total) return i;
+      if (itemOf(l.itemId) == null || core.held(l.itemId, DemoStockPlace.main) < total) return i;
     }
     return null;
   }

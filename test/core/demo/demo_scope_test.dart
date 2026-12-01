@@ -333,7 +333,6 @@ const Set<String> demoOverriddenProviders = {
   'placeFeedbackRepositoryProvider', // #2185
   'eventRepositoryProvider',
   'calendarRepositoryProvider',
-  'moneyRepositoryProvider',
   'invoiceQueriesProvider', // #2591
   'memberAccountQueriesProvider', // #2591
   'reportTemplateRepositoryProvider', // #2591

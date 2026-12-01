@@ -365,7 +365,7 @@ void main() {
         expect(container.read(workspaceRepositoryProvider), same(data.workspaces));
         expect(container.read(floorPlanRepositoryProvider), same(data.floorPlan));
         expect(container.read(reservationRepositoryProvider), same(data.reservations));
-        expect(container.read(moneyRepositoryProvider), same(data.money));
+        expect(container.read(expenseRepositoryProvider), same(data.money.expenses));
         final status = await data.money.fetchWorkspaceStatus(facts.id, '2024-11', '2026-10');
         expect(status.currency, facts.currency);
         final purchase = await container
