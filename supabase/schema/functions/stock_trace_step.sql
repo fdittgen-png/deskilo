@@ -35,7 +35,23 @@ AS $function$
         where rl.id = m.receipt_line_id and rl.workspace_id = p_workspace_id),
       (select jsonb_build_object('kind', 'counter_receipt', 'id', c.id, 'label', c.number, 'line_id', m.counter_line_id)
          from public.counter_receipts c where c.id = m.counter_receipt_id and c.workspace_id = p_workspace_id),
-      (select jsonb_build_object('kind', 'invoice', 'id', i.id, 'label', i.number)
+      -- #4173: an invoice names what was paid of it, as recorded (each payment matched to it, received or reversed, the
+      -- first 20 by date) and what it still owes; the reader already holds viewFinances here
+      (select jsonb_build_object('kind', 'invoice', 'id', i.id, 'label', i.number, 'currency', i.currency,
+                                 'still_due_cents', public.invoice_still_due_cents(i.id),
+                                 'payments', coalesce((
+                                   select jsonb_agg(p.j order by p.rn) from (
+                                     select row_number() over (order by mp.matched_at, mp.id) as rn,
+                                            jsonb_build_object('amount_cents', mp.amount_cents, 'paid_on', l.occurred_on,
+                                              'state', case when exists (select 1 from public.payment_intents pi
+                                                                          where pi.ledger_entry_id = l.id and pi.status = 'reversed')
+                                                            then 'reversed' else 'received' end) as j
+                                       from public.invoice_match_payments mp
+                                       join public.ledger_entries l on l.id = mp.payment_ledger_id
+                                      where mp.invoice_id = i.id and mp.workspace_id = p_workspace_id) p
+                                    where p.rn <= 20), '[]'::jsonb),
+                                 'payments_truncated', (select count(*) > 20 from public.invoice_match_payments mp
+                                                         where mp.invoice_id = i.id and mp.workspace_id = p_workspace_id))
          from public.invoices i where i.id = m.invoice_id and i.workspace_id = p_workspace_id),
       case when m.event_id is not null then jsonb_build_object('kind', 'event', 'id', m.event_id) end)
   ));

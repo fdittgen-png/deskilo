@@ -5,6 +5,8 @@
 // others open their own page; a cut-short chain says so; a failed read is asked again and is never an empty chain.
 // The answer of 0923 is read as the server writes it. #4436: a sold line read backwards names what it took, each lot
 // with its quantity and each piece by its tag, before its steps; a sold line that took nothing says the chain is empty.
+// #4173: a sale's invoice names what was paid of it, as recorded -- a received payment, a reversed one, more beyond the
+// page -- and what it still owes; an invoice the reader may not see, or an answer of a server before 1045, shows none.
 // At phone and desk width.
 import 'package:deskilo/features/stock/domain/stock_trace_chain.dart';
 import 'package:deskilo/features/stock/presentation/stock_chain_section.dart';
@@ -52,6 +54,28 @@ const _sold = {
     ],
   },
   'truncated': false,
+};
+
+/// A lot sold on an invoice: the sale's document carries what 1045 adds.
+Map<String, Object?> _invoiced(Map<String, Object?> document) => {
+  'subject': 'movement',
+  'lot': {'id': 'lot-1', 'code': 'L-24'},
+  'steps': [
+    {'movement_id': 'm-1', 'at': '2026-11-20T09:00:00Z', 'reason': 'receipt', 'quantity': 3,
+     'from': {'code': 'SUPPLIER'}, 'to': {'code': 'MAIN'}},
+    {'movement_id': 'm-2', 'at': '2026-11-22T09:00:00Z', 'reason': 'sale', 'quantity': 2,
+     'from': {'code': 'MAIN'}, 'to': {'code': 'CUSTOMER'}, 'document': document},
+  ],
+  'truncated': false,
+};
+
+const _paid = {
+  'kind': 'invoice', 'id': 'i-1', 'label': 'INV-2026-0007', 'currency': 'EUR', 'still_due_cents': 1200,
+  'payments': [
+    {'amount_cents': 2400, 'paid_on': '2026-11-23', 'state': 'received'},
+    {'amount_cents': 1200, 'paid_on': '2026-11-24', 'state': 'reversed'},
+  ],
+  'payments_truncated': true,
 };
 
 class _Reader implements StockTraceChainReader {
@@ -144,6 +168,38 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('stock-chain-empty')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-chain-took-0')), findsNothing);
+      });
+      testWidgets('a sale\'s invoice names each payment as recorded, a reversed one as taken back, and what it still owes', (tester) async {
+        await _pump(tester, _Reader(answer: _invoiced(_paid)), size);
+        await tester.pumpAndSettle();
+        expect(find.textContaining(_en.stockChainInvoice('INV-2026-0007')), findsOneWidget);
+        String text(String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+        expect(text('stock-chain-payment-m-2-0'), _en.stockChainPaid('€24.00', 'Nov 23, 2026'));
+        expect(text('stock-chain-payment-m-2-1'), _en.stockChainPaymentReversed('€12.00', 'Nov 24, 2026'));
+        expect(find.byKey(const ValueKey('stock-chain-payments-more-m-2')), findsOneWidget);
+        expect(text('stock-chain-due-m-2'), _en.stockChainStillDue('€12.00'));
+        expect(tester.getTopLeft(find.byKey(const ValueKey('stock-chain-step-m-2'))).dy,
+            lessThan(tester.getTopLeft(find.byKey(const ValueKey('stock-chain-payment-m-2-0'))).dy),
+            reason: 'the payments follow their sale');
+        expect(find.byKey(const ValueKey('stock-chain-payments-m-1')), findsNothing, reason: 'a receipt has no payments');
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('an invoice paid in full says nothing is owed; one the reader may not see, or an older answer, shows no payment', (tester) async {
+        await _pump(tester, _Reader(answer: _invoiced({..._paid, 'still_due_cents': 0, 'payments_truncated': false})), size);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('stock-chain-due-m-2')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-chain-payments-more-m-2')), findsNothing);
+
+        await _pump(tester, _Reader(answer: _invoiced(const {'kind': 'invoice', 'state': 'unavailable'})), size);
+        await tester.pumpAndSettle();
+        expect(find.textContaining(_en.stockChainUnavailable), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-chain-payments-m-2')), findsNothing);
+
+        await _pump(tester, _Reader(answer: _invoiced(const {'kind': 'invoice', 'id': 'i-1', 'label': 'INV-2026-0007'})), size);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('stock-chain-payment-m-2-0')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-chain-due-m-2')), findsNothing, reason: 'a server before 1045 says nothing of the money');
       });
     });
   }

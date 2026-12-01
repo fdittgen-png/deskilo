@@ -4074,6 +4074,7 @@ Map<String, _Getter> _part8() => {
   'standaloneInvoiceMore': (l) => l.standaloneInvoiceMore,
   'standaloneInvoiceServiceDate': (l) => l.standaloneInvoiceServiceDate,
   'stockCameraTitle': (l) => l.stockCameraTitle,
+  'stockChainPaymentsMore': (l) => l.stockChainPaymentsMore,
   'stockChainUnavailable': (l) => l.stockChainUnavailable,
   'stockCycleBlind': (l) => l.stockCycleBlind,
   'stockCycleCadence': (l) => l.stockCycleCadence,

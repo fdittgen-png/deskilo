@@ -28,6 +28,14 @@ begin
   if v_invoice.voided_at is not null then
     raise exception 'invoice already voided' using errcode = 'DKI03', detail = '{"reason": "voided"}';
   end if;
+  -- #4558: a credited invoice is corrected by its credit notes, never marked erroneous beside them. The invoice's row
+  -- is taken first, as issuing a credit note takes it: a credit note issued meanwhile is seen once it is committed.
+  perform 1 from public.invoices where id = p_invoice_id for update;
+  if exists (select 1 from public.invoices c
+              where c.workspace_id = v_invoice.workspace_id and c.credit_of_invoice_id = p_invoice_id
+                and c.voided_at is null) then
+    raise exception 'invoice is credited' using errcode = 'DKI04', detail = '{"reason": "credited"}';
+  end if;
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
   update public.invoices
