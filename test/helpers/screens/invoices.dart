@@ -10,6 +10,7 @@ import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -41,7 +42,7 @@ Future<FakeMoneyRepository> seededMoney({
       invoiceId: id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
   }
   return money;

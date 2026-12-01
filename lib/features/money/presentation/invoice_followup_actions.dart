@@ -351,7 +351,7 @@ Future<void> matchInvoiceToPayment(
             .matchInvoice(
               invoiceId: invoice.id,
               paymentLedgerId: choice.paymentLedgerId,
-              resolution: choice.resolution.wire,
+              resolution: choice.resolution,
               note: choice.note,
             );
       } catch (e, st) {

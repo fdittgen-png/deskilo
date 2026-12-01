@@ -4,7 +4,7 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 937 in 165 files
+# total 885 in 159 files
 1 lib/core/demo/presentation/demo_setup_card.dart
 3 lib/features/auth/presentation/screens/linked_accounts_screen.dart
 2 lib/features/calendar/presentation/screens/calendar_screen.dart
@@ -55,7 +55,6 @@
 2 lib/features/money/presentation/screens/billing_customers_screen.dart
 1 lib/features/money/presentation/screens/billing_screen.dart
 1 lib/features/money/presentation/screens/customer_quote_editor_screen.dart
-1 lib/features/money/presentation/screens/einvoice_config_screen.dart
 1 lib/features/money/presentation/screens/invoices_screen.dart
 2 lib/features/money/presentation/screens/legal_identity_screen.dart
 6 lib/features/money/presentation/screens/number_sequences_screen.dart
@@ -73,8 +72,6 @@
 3 lib/features/money/presentation/widgets/accounting_journals_sheet.dart
 2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
 2 lib/features/money/presentation/widgets/einvoice_environment_picker.dart
-23 lib/features/money/presentation/widgets/einvoice_provider_section.dart
-1 lib/features/money/presentation/widgets/einvoice_receipt_line.dart
 1 lib/features/money/presentation/widgets/einvoice_resolve_dialog.dart
 3 lib/features/money/presentation/widgets/expense_repartition_sheet.dart
 3 lib/features/money/presentation/widgets/invoice_integrity_chip.dart
@@ -84,7 +81,6 @@
 3 lib/features/money/presentation/widgets/purchase_exchange_rate.dart
 5 lib/features/money/presentation/widgets/purchase_labels.dart
 1 lib/features/money/presentation/widgets/purchase_link_inbox.dart
-1 lib/features/money/presentation/widgets/purchase_offset_dialog.dart
 3 lib/features/money/presentation/widgets/purchase_payment_dialogs.dart
 2 lib/features/money/presentation/widgets/purchase_place_field.dart
 1 lib/features/money/presentation/widgets/purchases_sheet.dart
@@ -97,7 +93,6 @@
 6 lib/features/money/presentation/widgets/setup_purchase_side_step.dart
 1 lib/features/money/presentation/widgets/supplier_dialogs.dart
 1 lib/features/money/presentation/widgets/uk_land_taxation_fields.dart
-1 lib/features/money/presentation/widgets/wizard_steps_payments.dart
 5 lib/features/plan/presentation/widgets/admin_seat_actions.dart
 3 lib/features/profile/presentation/widgets/account_settings_tiles.dart
 11 lib/features/profile/presentation/widgets/erasure_preview_view.dart

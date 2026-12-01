@@ -7,6 +7,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/settings/active_settings.dart';
+import '../core/settings/setting_defaults.g.dart';
 import '../core/webmcp/webmcp_registry.dart';
 import '../features/events/domain/workspace_event.dart';
 import '../features/events/providers/event_providers.dart';
@@ -127,6 +129,17 @@ Future<Map<String, Object?>> _listWorkspaces(
   };
 }
 
+/// The longest window one assistant read may ask for: the workspace's `mcp.read_range_days`, the same
+/// guardrail the server's assistant reads hold; its registry default while the settings cannot be read
+/// or the server predates the key.
+int _readRangeDays(Ref ref) {
+  const key = 'mcp.read_range_days';
+  final settings = ref.read(activeSettingsProvider);
+  return settings != null && settings.definitions.containsKey(key)
+      ? settings.read<int>(key)
+      : SettingDefaults.mcpReadRangeDays;
+}
+
 Future<Map<String, Object?>> _listMyReservations(
   Ref ref,
   Map<String, Object?> input,
@@ -135,10 +148,11 @@ Future<Map<String, Object?>> _listMyReservations(
 ) async {
   final from = _time(input, 'from');
   final to = _time(input, 'to');
-  if (!to.isAfter(from) || to.difference(from) > const Duration(days: 31)) {
-    throw const WebMcpRefused(
+  final days = _readRangeDays(ref);
+  if (!to.isAfter(from) || to.difference(from) > Duration(days: days)) {
+    throw WebMcpRefused(
       'validation_error',
-      'to must be after from, at most 31 days later.',
+      'to must be after from, at most $days days later.',
     );
   }
   final workspace = await ref.read(currentWorkspaceProvider.future);

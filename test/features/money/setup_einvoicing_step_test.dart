@@ -113,7 +113,7 @@ void main() {
       _overrides(
         status: const EInvoiceProviderStatus(
           configured: true,
-          provider: 'peppol',
+          provider: EInvoiceProvider.peppol,
         ),
       ),
     );
@@ -135,7 +135,7 @@ void main() {
     final money = FakeMoneyRepository()
       ..einvoiceGateway = const EInvoiceGatewayConfig(
         configured: true,
-        provider: 'peppol',
+        provider: EInvoiceProvider.peppol,
         environments: {'prod': true, 'uat': true},
       );
     await _pump(
@@ -144,7 +144,7 @@ void main() {
         money: money,
         status: const EInvoiceProviderStatus(
           configured: true,
-          provider: 'peppol',
+          provider: EInvoiceProvider.peppol,
         ),
       ),
     );
@@ -208,5 +208,14 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('setup-einvoicing-open')));
     await tester.pumpAndSettle();
     expect(find.text('platform screen'), findsOneWidget);
+  });
+
+  testWidgets('a connector this version does not know is named neutrally, never as the generic upload', (tester) async {
+    await _pump(
+      tester,
+      _overrides(status: const EInvoiceProviderStatus(configured: true, provider: EInvoiceProvider.unknown)),
+    );
+    expect(_text(tester, 'setup-einvoicing-platform'), contains('does not know'));
+    expect(_text(tester, 'setup-einvoicing-platform'), isNot(contains('Generic upload')));
   });
 }

@@ -114,12 +114,16 @@ class BookingDateTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.first,
+    required this.lastDays,
     required this.onPicked,
   });
 
   final String label;
   final DateTime value;
   final DateTime first;
+
+  /// How many days after [first] the picker reaches: the last day the server accepts.
+  final int lastDays;
   final void Function(DateTime) onPicked;
 
   @override
@@ -135,7 +139,7 @@ class BookingDateTile extends StatelessWidget {
         // display(): appFormatOf(context).wall(TZDateTime) lands in package:timezone's
         // default-UTC tz.local (#417) — a Paris midnight became Sunday.
         firstDate: appFormatOf(context).wall(first),
-        lastDate: appFormatOf(context).wall(first).add(const Duration(days: 180)),
+        lastDate: appFormatOf(context).wall(first).add(Duration(days: lastDays)),
       );
       if (picked != null) onPicked(picked);
     },

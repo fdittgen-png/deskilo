@@ -45,6 +45,10 @@ enum BookingRefusal {
   outsideHoursAheadOnly,
 }
 
+/// The latest end a series picker offers when the workspace's booking rules were not read:
+/// the default the server's `create_series` applies to an absent `max_series_days`.
+const int seriesDaysWhenUnread = BookingPolicies.defaultMaxSeriesDays;
+
 /// Everything the gate needs, read once from the workspace's
 /// availability parameters. Pure data: the same input serves the plan
 /// tap, the booking sheet, the kiosk, the scan sheet and the tests.

@@ -11,7 +11,6 @@ duration|lib/app/bootstrap.dart|1
 duration|lib/app/demo_visit.dart|1
 duration|lib/app/desk_members/member_change_task.dart|1
 duration|lib/app/shell/shell_swipe_coach_mark.dart|1
-duration|lib/app/webmcp_reads.dart|1
 duration|lib/core/cache/cache_store.dart|1
 duration|lib/core/capture/capture_protection.dart|1
 duration|lib/core/demo/data/book_profile_repository.dart|3
@@ -72,11 +71,10 @@ duration|lib/features/reservations/data/supabase_reservation_repository.dart|1
 duration|lib/features/reservations/presentation/screens/reserve_hub_header.dart|1
 duration|lib/features/reservations/presentation/screens/reserve_hub_views.dart|1
 duration|lib/features/reservations/presentation/widgets/booking_sheet.dart|2
-duration|lib/features/reservations/presentation/widgets/booking_sheet_parts.dart|1
 duration|lib/features/reservations/presentation/widgets/month_grid.dart|1
 duration|lib/features/reservations/presentation/widgets/reservation_detail_actions.dart|2
 duration|lib/features/reservations/presentation/widgets/seat_list_view.dart|1
-duration|lib/features/reservations/providers/reservation_providers.dart|2
+duration|lib/features/reservations/providers/reservation_providers.dart|1
 duration|lib/features/search/application/search_run.dart|1
 duration|lib/features/stock/presentation/stock_cycle_plan_sheet.dart|1
 duration|lib/features/task_recorder/offline/offline_tool_web.dart|2

@@ -16161,6 +16161,12 @@ abstract class AppLocalizations {
   /// **'RO e-Factura (ANAF)'**
   String get eInvoiceProviderRoEfactura;
 
+  /// #4418 the name of a connector a newer server stores and this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'A connector this version of the app does not know: update the app to change it'**
+  String get eInvoiceProviderUnknown;
+
   /// #2358 invoice detail: ask the channel for its receipt
   ///
   /// In en, this message translates to:
@@ -69776,6 +69782,12 @@ abstract class AppLocalizations {
   /// **'The till {name} is still open. Count and close it first.'**
   String tillDayRefusalTillOpen(String name);
 
+  /// #4367 the day report saved as an A4 PDF, to be filed with the books
+  ///
+  /// In en, this message translates to:
+  /// **'Save on A4 for the books'**
+  String get tillDayReportA4;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -70145,6 +70157,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid out'**
   String get tillDrawerEntryPaidOut;
+
+  /// #4367 till sessions: the purchase document a paid-out paid
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for the purchase'**
+  String get tillDrawerEntryPurchase;
+
+  /// #4367 till sessions: a paid-out that names no purchase
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase'**
+  String get tillDrawerEntryPurchaseNone;
+
+  /// #4367 till sessions: a paid-out with no purchase in the currency to name
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase in this currency to name.'**
+  String get tillDrawerEntryPurchaseNoneToName;
+
+  /// #4367 till sessions: why a paid-out offers no purchase to name
+  ///
+  /// In en, this message translates to:
+  /// **'Naming the purchase this paid for needs the right to see the finances or to manage purchases.'**
+  String get tillDrawerEntryPurchaseNotAllowed;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -71421,6 +71457,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The registry names no counter operation for {country}: nothing is supported, and the till sells nothing.'**
   String tillReadinessUnknownCountry(String country);
+
+  /// #4573 under a receipt line: the customer's minimum age the cashier confirmed at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}+ checked'**
+  String tillReceiptAgeChecked(String age);
 
   /// #4368 the till's receipt printer
   ///

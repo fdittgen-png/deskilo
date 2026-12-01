@@ -114,7 +114,7 @@ Future<bool> eInvoiceJourney() async {
     evidence: 'portal reference',
   );
   return gateway.configured &&
-      gateway.provider == 'generic' &&
+      gateway.provider == EInvoiceProvider.generic &&
       unsent &&
       delivered != null &&
       delivered.status == EInvoiceSubmissionStatus.accepted &&

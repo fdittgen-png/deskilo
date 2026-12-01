@@ -23,5 +23,6 @@
   "tillReceiptTotal": "Total {amount}",
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
   "tillReceiptDisagrees": "Les montants de ce ticket ne concordent pas entre eux. Il est affiché tel qu'il a été figé ; prévenez votre administrateur.",
-  "tillReceiptUnreadable": "Ce ticket a été écrit par une version plus récente de DesKilo : mettez l'application à jour pour le lire."
+  "tillReceiptUnreadable": "Ce ticket a été écrit par une version plus récente de DesKilo : mettez l'application à jour pour le lire.",
+  "tillReceiptAgeChecked": "Âge {age}+ vérifié"
 }

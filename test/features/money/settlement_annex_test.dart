@@ -8,6 +8,7 @@
 import 'dart:typed_data';
 
 import 'package:deskilo/features/money/domain/invoice_pdf.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,7 +40,7 @@ Future<
   await money.matchInvoice(
     invoiceId: settlement,
     paymentLedgerId: money.seedPayment('member-1', total, period: '2026-01'),
-    resolution: 'exact',
+    resolution: MatchResolution.exact,
   );
   // An ordinary closed invoice beside it: nothing to attach, nothing to ask.
   final plain = await money.createInvoice(
@@ -50,7 +51,7 @@ Future<
         'member-1',
         money.invoices.firstWhere((i) => i.id == plain).totalCents,
         period: '2026-03'),
-    resolution: 'exact',
+    resolution: MatchResolution.exact,
   );
   return (money: money, a: a, b: b, settlement: settlement, plain: plain);
 }

@@ -447,7 +447,7 @@ void main() {
           money.invoices
               .firstWhere((i) => i.id == replacementId)
               .totalCents),
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
     await pumpInvoices(tester, money: money);
 
@@ -541,7 +541,7 @@ void main() {
         invoiceId: invoice.id,
         paymentLedgerId:
             money.seedPayment(invoice.memberId, invoice.totalCents),
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       );
     }
     await pumpInvoices(tester, money: money, workspace: _reader());
@@ -1204,7 +1204,7 @@ void main() {
         invoiceId: invoice.id,
         paymentLedgerId:
             money.seedPayment(invoice.memberId, invoice.totalCents),
-        resolution: 'exact',
+        resolution: MatchResolution.exact,
       );
     }
     await pumpInvoices(tester, money: money, workspace: _reader());
@@ -1242,7 +1242,7 @@ void main() {
     await money.matchInvoice(
       invoiceId: partial,
       paymentLedgerId: money.seedPayment('member-1', 5000),
-      resolution: 'under_accepted',
+      resolution: MatchResolution.underAccepted,
       note: 'Rest next month',
     );
     final wrong = await money.createInvoice(
@@ -1289,7 +1289,7 @@ void main() {
       invoiceId: money.invoices.single.id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
     // #3587 — the archive row is the reader's (an issuer has the home).
     await pumpInvoices(tester, money: money, workspace: _reader());

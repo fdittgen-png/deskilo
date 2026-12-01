@@ -4,11 +4,11 @@
 // the `_uat` suffix the function reads; a sandbox address typed in the
 // production field would be sent, and recorded, as production.
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
-import 'package:deskilo/features/money/domain/einvoice_providers.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/einvoice_provider_maps.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -20,7 +20,7 @@ Finder _field(String key) => find.descendant(
 void main() {
   testWidgets('a Peppol sandbox configuration is sent with the _uat keys and '
       'leaves the production ones alone', (tester) async {
-    final form = EInvoiceProviderForm()..provider = 'peppol';
+    final form = EInvoiceProviderForm()..provider = EInvoiceProvider.peppol;
     addTearDown(form.dispose);
     await pumpApp(
       tester,
@@ -78,7 +78,7 @@ void main() {
       ..load(
         const EInvoiceProviderStatus(
           configured: true,
-          provider: 'peppol',
+          provider: EInvoiceProvider.peppol,
           fields: {
             'base_url': 'https://prod.example',
             'base_url_uat': 'https://sandbox.example',
@@ -97,7 +97,7 @@ void main() {
   });
 
   test('the generic connector sends no test twin of its own', () {
-    final form = EInvoiceProviderForm()..provider = 'generic';
+    final form = EInvoiceProviderForm()..provider = EInvoiceProvider.generic;
     expect(form.values(), {'provider': 'generic'});
     form.dispose();
   });

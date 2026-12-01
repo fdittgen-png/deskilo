@@ -111,12 +111,15 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   and every constraint and trigger of a table they create or change, and every contract line that differs
   before and after them in that transaction (a constraint rewritten by dynamic SQL). A line read after an anchored patch
   is dev's text, which can drift from the replay: the preview's comparison stays the proof.
-  (`tool/contract_predict.dart sql|apply` and `tool/function_snapshot_predict.sh` still work alone.)
+  Never contract_predict's raw query or function_snapshot_predict alone: `contract_predict.dart sql` reads dev as it
+  stands, so a restated function gets dev's old body digest and a new one has no line (#4573).
 - **Share line** (#4397 part 4, #4563): a restatement longer than 80 lines carries `-- restates NNNN: K of N lines
   change` directly above it. `tool/migration_predict.sh` ends by printing that exact line for each long restatement of the
   branch (`dart run tool/migration_share.dart` prints it alone), counted as `migration_review_classes_test` counts it:
   N the lines of the definition in the migration, K those not in the newest earlier definition. Paste it as printed,
-  NNNN being the migration it restates, before lane_ready.
+  number included (the newest earlier migration defining the function whole, never a later anchored patch), before
+  lane_ready. K counts body lines only, so it is the same whether the earlier definition is a migration of the branch
+  or the snapshot at the merge base.
 - **Exit 2** names what it cannot predict (the old `contract_predict.dart sql|apply`, or
   `--applied` with a patch loop naming its routines in data). Then the replay answers, BEFORE the pull request opens (#3751): push the
   branch, `gh workflow run db-preview.yml --ref <branch>` (the replay from empty, the

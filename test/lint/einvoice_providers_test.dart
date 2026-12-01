@@ -7,8 +7,9 @@
 // field the screen does not ask for is a channel that can never be
 // configured; a secret the database classifies as public is a token
 // echoed back to the screen. They must agree.
-import 'package:deskilo/features/money/domain/einvoice_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/einvoice_provider_maps.dart';
 import 'lint_sources.dart';
 
 /// provider → its required fields, as each connector record states them

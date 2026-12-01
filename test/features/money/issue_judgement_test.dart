@@ -78,7 +78,7 @@ Future<IssueJudgement> _judge(
   );
 }
 
-const _configured = EInvoiceGatewayConfig(configured: true, provider: 'peppol');
+const _configured = EInvoiceGatewayConfig(configured: true, provider: EInvoiceProvider.peppol);
 
 void main() {
   testWidgets('the gaps told before issuing are the gaps that remove Send', (

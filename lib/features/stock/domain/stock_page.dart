@@ -234,7 +234,8 @@ class StockItem {
       // #4530 -- the category in force (the item's own, else its group's), as the till reads it; a row read without it carries the item's own
       tillCategory: r.stringOrNull('till_category_in_force') ?? r.stringOrNull('till_category'),
       quickKeyColour: r.stringOrNull('quick_key_colour'),
-      minAge: r.intOrNull('min_age'),
+      // #4573 -- the age in force: the item's own, else its groups' (1053), as the server checks it
+      minAge: r.intOrNull('min_age_in_force') ?? r.intOrNull('min_age'),
       soldByWeight: r.boolOr('sold_by_weight', fallback: false),
       tillShowsStock: r.boolOr('till_shows_stock', fallback: false),
       depositItemId: r.stringOrNull('deposit_item_id'),

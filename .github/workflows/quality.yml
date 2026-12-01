@@ -1381,6 +1381,8 @@ jobs:
           bash scripts/counter_return_race.sh "$DB_URL"
           # #4436 — two tills selling the last lots of one item: one takes them, the other waits and is refused DKG03.
           bash scripts/till_last_lot_race.sh "$DB_URL"
+          # #4366 — two tills selling the last weighed kilo of one item: one takes 0.700 kg, the other waits and is refused DKG03.
+          bash scripts/till_last_weight_race.sh "$DB_URL"
 
       # #1329 — the feature-flag write compares its read-set and merges
       # under ONE row lock. Two real sessions prove there is no window

@@ -530,6 +530,7 @@ mixin ReserveSeatActions<T extends ConsumerStatefulWidget>
         allowSeries: ref
             .read(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.seriesBooking),
+        maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
         // #687 — blocking a free seat for maintenance (#161) came with
         // the Plan tab's job. The sheet has always offered it; the hub
         // passed false because the Plan tab owned the power.

@@ -44,7 +44,7 @@ Future<void> _open(WidgetTester tester, DemoTillDrawer drawer, Size size) async 
 }
 
 void main() {
-  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+  for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
     group('the till with sessions at ${size.width.toInt()}', () {
       testWidgets('no open till: it offers to open one and sells nothing', (tester) async {
         await _open(tester, DemoTillDrawer(), size);

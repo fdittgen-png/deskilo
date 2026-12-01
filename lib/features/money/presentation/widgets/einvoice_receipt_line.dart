@@ -61,7 +61,7 @@ class EInvoiceReceiptLine extends ConsumerWidget {
         canAsk &&
         transmission.id.isNotEmpty &&
         transmission.externalId.isNotEmpty &&
-        transmission.provider != 'generic';
+        transmission.provider != EInvoiceProvider.generic;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

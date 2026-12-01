@@ -3527,15 +3527,31 @@ Usted lleva un cajón de caja y quiere saber que el dinero que contiene es corre
 
 Abra **Cajón de caja** en el menú de ventas (requiere la función de sesiones de caja y el derecho de emitir facturas o de ver las finanzas). Cada caja del negocio aparece con su estado. Quien gestiona las sedes añade una caja con **Añadir una caja** y puede renombrarla o desactivarla. En la ficha de una caja, **Billetes y monedas de este cajón** fija con cuáles se cuenta; un cajón sin monedas de 1 y 2 céntimos, por ejemplo, nunca las lista. Un recuento que nombra un billete o una moneda que la caja no lleva se rechaza.
 
+<!-- anchor: user.money.till-drawer.open -->
+#### Abrir la caja
+
 Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuenta por denominación, cuántos hay de cada billete y moneda que la caja lista; una moneda cuyos billetes la aplicación no conoce se cuenta escribiendo el valor de cada uno) y confirme. Una caja tiene una sola sesión abierta a la vez, y con las sesiones de caja la caja solo vende sobre una sesión abierta: sin ninguna abierta, ofrece **Abrir la caja** en lugar de vender.
 
 **Entrada o salida de efectivo** registra el dinero puesto en el cajón o sacado de él, con un **Motivo** elegido de la lista de su negocio: solo se ofrecen, por su nombre, los motivos de ese sentido. Una salida por encima del límite del negocio la registra quien puede registrar pagos salientes.
 
-**Contar y cerrar** pide el **Efectivo contado en el cajón** y lo que se **Lleva al banco**. Cuando el negocio cuenta a ciegas, el efectivo esperado no se muestra antes del recuento; quien puede ver las finanzas lo ve, y la diferencia mientras escribe. Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo.
+<!-- anchor: user.money.till-drawer.count -->
+#### Contar y cerrar
+
+**Contar y cerrar** pide el **Efectivo contado en el cajón** y lo que se **Lleva al banco**. Cuando el negocio cuenta a ciegas, el efectivo esperado no se muestra antes del recuento; quien puede ver las finanzas lo ve, y la diferencia mientras escribe.
+
+<!-- anchor: user.money.till-drawer.difference -->
+#### Diferencia de recuento
+
+Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo. Un recuento cerrado nunca cambia: el dinero encontrado después se registra con **Entrada o salida de efectivo** en la siguiente sesión de la caja.
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
+<!-- anchor: user.money.till-drawer.day-close -->
+#### Cierre del día
+
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
+
+**Guardar en A4 para la contabilidad** guarda el informe en PDF en una hoja A4, en cualquier dispositivo y sea cual sea el papel de la caja. En la Demo, el sábado del mostrador ya está cerrado: abierto con 150,00, veinte ventas en efectivo, 12,40 de leche de avena pagados desde el cajón por su factura, y 1 012,35 contados frente a 1 012,85 esperados; los 0,50 que faltan se cerraron con **Coin dropped**.
 
 <!-- anchor: user.money.till-categories -->
 ### Agrupar las teclas de la caja en categorías

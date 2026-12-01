@@ -186,9 +186,9 @@ const List<ReportKind> fixedReportKinds = [
   ReportKind(id: 'stock_expiry', slot: ReportDocSlot('stock_expiry')),
   ReportKind(id: 'badges', slot: ReportDocSlot('badges')),
   ReportKind(id: 'space_codes', slot: ReportDocSlot('space_codes')),
-  // #4481 — the till's receipt and its day report, on a roll.
+  // #4481 — the till's receipt and its day report, on a roll; #4367 — the day report also on A4, for the books.
   ReportKind(id: 'till_receipt', slot: ReportDocSlot('till_receipt'), papers: Paper.rolls),
-  ReportKind(id: 'till_day_report', slot: ReportDocSlot('till_day_report'), papers: Paper.rolls),
+  ReportKind(id: 'till_day_report', slot: ReportDocSlot('till_day_report'), papers: [...Paper.rolls, Paper.a4]),
 ];
 
 /// The most reminder levels any lookup by id needs to consider: the

@@ -22,7 +22,7 @@ FakeMoneyRepository _money(EInvoiceSubmissionStatus status) {
     invoiceId: 'inv-1',
     status: status,
     sentAt: DateTime(2026, 11, 2, 9),
-    provider: 'peppol',
+    provider: EInvoiceProvider.peppol,
   );
   return money;
 }
@@ -79,7 +79,7 @@ void main() {
       invoiceId: 'inv-1',
       status: EInvoiceSubmissionStatus.accepted,
       sentAt: DateTime(2026, 11, 2, 9),
-      provider: 'peppol',
+      provider: EInvoiceProvider.peppol,
       documentVerdict: 'accepted',
     );
     await _pump(tester, money, canIssue: true);

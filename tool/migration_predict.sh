@@ -166,7 +166,7 @@ for n in ${wanted[@]+"${wanted[@]}"}; do
 done
 echo "migration_predict: $names"
 # #4397 part 4, #4563: the share line each long restatement of the branch carries, counted exactly as
-# migration_review_classes_test counts it (tool/migration_share/share.dart): paste the line as printed, NNNN = the
-# migration it restates
+# migration_review_classes_test counts it (tool/migration_share/share.dart): paste the line as printed, its number the
+# newest earlier migration defining the function whole
 (cd "$here" && dart run tool/migration_share.dart 2>/dev/null) | sed 's/Running build hooks\.\.\.//g; /^$/d; s/^/migration_predict: /' || true
 exit "$contract_exit"

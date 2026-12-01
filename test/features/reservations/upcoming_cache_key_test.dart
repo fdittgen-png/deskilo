@@ -6,6 +6,9 @@
 // reads within one day ask for the same window, and still return only
 // what starts after now.
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
+import 'package:deskilo/core/settings/active_settings.dart';
+import 'package:deskilo/core/settings/booking_windows.dart';
+import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
@@ -13,6 +16,7 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 const _ws = Workspace(
@@ -72,5 +76,37 @@ void main() {
       await c.read(myUpcomingReservationsProvider.future);
     }
     expect(repo.windows, hasLength(1));
+  });
+
+  // #4571 -- the window is the reminder lookahead the workspace's settings state
+  // (booking.check_in_reminder_lookahead_days), not a number of its own.
+  Future<(DateTime, DateTime)> windowAsked(List<Override> settings) async {
+    final repo = _Windows();
+    final c = ProviderContainer(
+      overrides: [
+        clockProvider.overrideWithValue(_Clock()),
+        reservationRepositoryProvider.overrideWithValue(repo),
+        currentWorkspaceProvider.overrideWith((ref) async => _ws),
+        myMemberProvider.overrideWith((ref) async => _me),
+        ...settings,
+      ],
+    );
+    addTearDown(c.dispose);
+    await c.read(myUpcomingReservationsProvider.future);
+    return repo.windows.single;
+  }
+
+  test('the window follows the lookahead the settings state', () async {
+    final (from, to) = await windowAsked([
+      bookingWindowsProvider.overrideWithValue(const BookingWindows(reminderLookahead: Duration(days: 3))),
+    ]);
+    expect(from, DateTime.utc(2026, 10, 31));
+    expect(to, DateTime.utc(2026, 11, 4), reason: 'three days ahead, read as whole days: one day past the horizon');
+  });
+
+  test('settings that cannot be read keep the registry default, never an empty window', () async {
+    final (from, to) = await windowAsked([activeSettingsProvider.overrideWithValue(null)]);
+    expect(SettingDefaults.bookingCheckInReminderLookaheadDays, 7);
+    expect(to.difference(from), const Duration(days: 8));
   });
 }

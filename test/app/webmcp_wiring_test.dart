@@ -14,6 +14,8 @@ import 'package:deskilo/app/webmcp_wiring.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
+import 'package:deskilo/core/settings/active_settings.dart';
+import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/core/webmcp/webmcp_device_switch.dart';
 import 'package:deskilo/core/webmcp/webmcp_registry.dart';
 import 'package:deskilo/core/webmcp/webmcp_tools.g.dart';
@@ -298,6 +300,7 @@ void main() {
   late FakeEventRepository events;
   late _Invoices invoiceCommands;
   var permissions = <WorkspacePermission>{};
+  SettingsSet? settings;
 
   ProviderContainer container() {
     final c = ProviderContainer(
@@ -309,6 +312,7 @@ void main() {
         enabledFeaturesSyncProvider.overrideWith((ref) => features),
         myMemberProvider.overrideWith((ref) async => _me),
         reservationRepositoryProvider.overrideWithValue(reservations),
+        activeSettingsProvider.overrideWithValue(settings),
         invoicesProvider.overrideWith(
           (ref) async => [
             _invoice('i1', 'member-1', DateTime.utc(2026, 9, 30)),
@@ -356,6 +360,7 @@ void main() {
   }
 
   setUp(() {
+    settings = null;
     permissions = {
       WorkspacePermission.viewFinances,
       WorkspacePermission.issueInvoices,
@@ -942,5 +947,54 @@ void main() {
       for (final t in webMcpTools)
         if (webMcpReadRunners.containsKey(t.id)) t.id,
     }, webMcpReadRunners.keys.toSet());
+  });
+
+  // #4571 -- the longest window one assistant read asks for is the workspace's mcp.read_range_days.
+  test('a reservations read is refused past the read range the settings state, and named in days', () async {
+    settings = SettingsSet.parse([
+      {
+        'key': 'mcp.read_range_days',
+        'type': 'int',
+        'default_value': 31,
+        'min': 1,
+        'max': 92,
+        'unit': 'days',
+        'group_key': 'assistant',
+        'scopes': ['platform'],
+        'edit_permission': 'workspaceSettings',
+        'floor_value': null,
+        'editable': true,
+        'choices': null,
+        'source': 'test',
+        'note': '',
+        'value': 10,
+        'origin': 'platform',
+      },
+    ]);
+    await armed();
+    final refused = await call('deskilo_list_my_reservations', {
+      'workspace_id': 'ws-1',
+      'from': '2026-10-01T00:00:00+02:00',
+      'to': '2026-10-12T00:00:00+02:00',
+    });
+    final error = refused['error']! as Map;
+    expect(error['code'], 'validation_error');
+    expect('${error['message']}', contains('at most 10 days later'));
+    final answered = await call('deskilo_list_my_reservations', {
+      'workspace_id': 'ws-1',
+      'from': '2026-10-01T00:00:00+02:00',
+      'to': '2026-10-10T00:00:00+02:00',
+    });
+    expect(answered['ok'], isTrue, reason: '$answered');
+  });
+
+  test('settings that cannot be read keep the registry read range of 31 days', () async {
+    await armed();
+    final refused = await call('deskilo_list_my_reservations', {
+      'workspace_id': 'ws-1',
+      'from': '2026-10-01T00:00:00+02:00',
+      'to': '2026-11-02T00:00:00+01:00',
+    });
+    expect('${(refused['error']! as Map)['message']}', contains('at most 31 days later'));
   });
 }

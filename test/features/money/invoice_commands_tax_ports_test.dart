@@ -73,10 +73,10 @@ class _Commands implements InvoiceCommands {
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
-    required String resolution,
+    required MatchResolution resolution,
     String note = '',
     int? amountCents,
-  }) async => calls.add('match:$invoiceId:$resolution');
+  }) async => calls.add('match:$invoiceId:${resolution.wire}');
 
   @override
   Future<PaymentApplied> applyPaymentToInvoices({
@@ -280,7 +280,7 @@ void main() {
     await repo.matchInvoice(
       invoiceId: 'i1',
       paymentLedgerId: 'p1',
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
     await repo.applyPaymentToInvoices(
       workspaceId: 'w1',

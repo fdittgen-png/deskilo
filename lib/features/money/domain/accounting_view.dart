@@ -31,7 +31,7 @@ import 'billing_rules.dart';
       effective.remove(invoice.id);
       if (invoice.isVoided) continue;
       final match = matches[invoice.id];
-      if (match == null || match.status == 'pending') continue;
+      if (match == null || match.pending) continue;
       effective.addAll(_allocateSettlementPayment(invoice, match));
       continue;
     }
@@ -82,7 +82,7 @@ InvoiceMatch? effectiveMatchOf(
   Invoice settlement,
   InvoiceMatch? settlementMatch,
 ) {
-  if (settlementMatch == null || settlementMatch.status == 'pending') {
+  if (settlementMatch == null || settlementMatch.pending) {
     return null;
   }
   return _allocateSettlementPayment(settlement, settlementMatch)[source.id];

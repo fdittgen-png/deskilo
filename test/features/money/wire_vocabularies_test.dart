@@ -4,12 +4,15 @@
 // named unknown, and the screen says the neutral wording for it.
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
+import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
+import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
+import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.dart';
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sales_tax.dart';
@@ -64,6 +67,31 @@ void main() {
       final lifecycle = invoiceLifecycleOf(_invoice(), match);
       expect(lifecycle, InvoiceLifecycle.paid);
       expect(invoiceLifecycleLabel(_en, lifecycle), _en.invoiceMatchedBadge);
+    });
+  });
+
+  group('payment match status', () {
+    test('every known name reads back; a value from the future is unknown', () {
+      expect(MatchStatus.fromWire('pending'), MatchStatus.pending);
+      expect(MatchStatus.fromWire('confirmed'), MatchStatus.confirmed);
+      expect(MatchStatus.fromWire('disputed_future'), MatchStatus.unknown);
+      expect(MatchStatus.fromWire(''), MatchStatus.unknown);
+      expect(MatchStatus.fromWire(null), MatchStatus.unknown);
+    });
+
+    InvoiceMatch match(String status) =>
+        InvoiceMatch(invoiceId: 'inv-1', paidCents: 25000, resolution: 'exact', status: status, matchedAt: kTestNow);
+
+    test('only a confirmed match closes the invoice for the wizard', () {
+      expect(openInvoicesOf([_invoice()], {'inv-1': match('confirmed')}), isEmpty);
+      expect(openInvoicesOf([_invoice()], {'inv-1': match('pending')}), hasLength(1));
+    });
+
+    test('a match of an unknown status is not read as waiting, and does not close the invoice', () {
+      final m = match('disputed_future');
+      expect(m.standing, MatchStatus.unknown);
+      expect(m.pending, isFalse);
+      expect(openInvoicesOf([_invoice()], {'inv-1': m}), hasLength(1));
     });
   });
 
@@ -173,6 +201,32 @@ void main() {
       expect(isBusinessEssential('seller_eori_future'), isTrue);
       expect(isBusinessEssential('buyer_eori_future'), isFalse);
       expect(isBusinessEssential(InvoiceMissing.exemptionReason.wire), isTrue);
+    });
+  });
+
+  group('e-invoice connector', () {
+    test('every known name reads back; a value from the future is unknown, never the generic one', () {
+      for (final p in EInvoiceProvider.offered) {
+        expect(EInvoiceProvider.fromWire(p.wire), p);
+        expect(eInvoiceProviderName(_en, p), isNotEmpty);
+      }
+      expect(EInvoiceProvider.fromWire('de_xrechnung_future'), EInvoiceProvider.unknown);
+      expect(EInvoiceProvider.fromWire(null), EInvoiceProvider.unknown);
+      expect(EInvoiceProvider.offered, isNot(contains(EInvoiceProvider.unknown)));
+      expect(EInvoiceProvider.unknown.fields, isEmpty);
+    });
+
+    test('a transmission through a connector from the future is decoded once and named neutrally', () {
+      final row = InvoiceTransmission.fromRow({
+        'invoice_id': 'inv-1',
+        'phase': 'submitted',
+        'status': 'accepted',
+        'sent_at': kTestNow.toIso8601String(),
+        'provider': 'de_xrechnung_future',
+      });
+      expect(row.provider, EInvoiceProvider.unknown);
+      expect(eInvoiceProviderName(_en, row.provider), _en.eInvoiceProviderUnknown);
+      expect(eInvoiceProviderName(_en, row.provider), isNot(_en.eInvoiceProviderGeneric));
     });
   });
 }

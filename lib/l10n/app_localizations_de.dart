@@ -10232,6 +10232,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceProviderRoEfactura => 'RO e-Factura (ANAF)';
 
   @override
+  String get eInvoiceProviderUnknown =>
+      'Ein Anschluss, den diese App-Version nicht kennt: Aktualisieren Sie die App, um ihn zu ändern';
+
+  @override
   String get eInvoiceReceiptAsk => 'Empfangsbestätigung der Plattform abfragen';
 
   @override
@@ -43838,6 +43842,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Als A4 für die Buchhaltung speichern';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Geschäftstag: $date';
   }
@@ -44075,6 +44082,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillDrawerEntryPaidOut => 'Entnahme';
+
+  @override
+  String get tillDrawerEntryPurchase => 'Bezahlt für den Einkauf';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'Kein Einkauf';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'Kein Einkauf in dieser Währung zu nennen.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.';
 
   @override
   String get tillDrawerEntryReason => 'Grund';
@@ -44843,6 +44864,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillReadinessUnknownCountry(String country) {
     return 'Das Register nennt für $country keinen Kassenvorgang: nichts ist unterstützt, und die Kasse verkauft nichts.';
+  }
+
+  @override
+  String tillReceiptAgeChecked(String age) {
+    return 'Alter $age+ geprüft';
   }
 
   @override

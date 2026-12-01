@@ -126,7 +126,7 @@ void main() {
       invoiceId: sid,
       paymentLedgerId: money.seedPayment('member-1', settlement.totalCents,
           period: '2026-01'),
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
     final view = accountingView(money.invoices, money.invoiceMatchesStore);
     expect(view.invoices.any((i) => i.kind == InvoiceKind.settlement), isFalse);

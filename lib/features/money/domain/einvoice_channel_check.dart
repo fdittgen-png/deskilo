@@ -114,7 +114,7 @@ List<ChannelGap> channelGapsFor(
 }) {
   if (!gateway.configured) return const [];
   final format = eInvoiceFormatFor(
-    provider: gateway.provider,
+    provider: gateway.provider.wire,
     destination: 'government',
     buyerEndpointScheme: buyer.endpointScheme,
   );

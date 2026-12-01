@@ -6034,6 +6034,10 @@
   "@eInvoiceProviderRoEfactura": {
     "description": "#2358 connector name"
   },
+  "eInvoiceProviderUnknown": "Un connecteur que cette version de l’app ne connaît pas : mettez l’app à jour pour le modifier",
+  "@eInvoiceProviderUnknown": {
+    "description": "#4418 the name of a connector a newer server stores and this version does not know"
+  },
   "eInvoiceReceiptAsk": "Demander l’accusé de la plateforme",
   "@eInvoiceReceiptAsk": {
     "description": "#2358 invoice detail: ask the channel for its receipt"
@@ -25814,6 +25818,7 @@
   "tillDayRefusalFuture": "Une journée ne peut pas être clôturée avant d'avoir commencé.",
   "tillDayRefusalNothing": "Aucune session n'a été fermée ce jour : il n'y a rien à clôturer.",
   "tillDayRefusalTillOpen": "La caisse {name} est encore ouverte. Comptez-la et fermez-la d'abord.",
+  "tillDayReportA4": "Enregistrer en A4 pour la comptabilité",
   "tillDayReportDate": "Journée d'activité : {date}",
   "tillDayReportNotPrinted": "Le rapport du jour n'a pas été imprimé. Vérifiez l'imprimante et réessayez.",
   "tillDayReportTitle": "Rapport de journée {number}",
@@ -25885,6 +25890,10 @@
   "tillDrawerEntryLimit": "Au-delà de {limit}, une sortie est enregistrée par une personne qui peut enregistrer des paiements sortants.",
   "tillDrawerEntryPaidIn": "Entrée",
   "tillDrawerEntryPaidOut": "Sortie",
+  "tillDrawerEntryPurchase": "Payé pour l'achat",
+  "tillDrawerEntryPurchaseNone": "Aucun achat",
+  "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
+  "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
   "tillDrawerEntryReason": "Motif",
   "tillDrawerEntryReasonMissing": "Choisissez un motif.",
   "tillDrawerEntrySubmit": "Enregistrer",
@@ -26348,6 +26357,7 @@
   "tillReadinessUnavailable": "Indisponible",
   "tillReadinessUnconfirmed": "Pas encore confirmé par un professionnel de la fiscalité.",
   "tillReadinessUnknownCountry": "Le registre ne nomme aucune opération de caisse pour {country} : rien n'est pris en charge et la caisse ne vend rien.",
+  "tillReceiptAgeChecked": "Âge {age}+ vérifié",
   "tillReceiptCash": "Espèces",
   "@tillReceiptCash": {
     "description": "#4368 the till's receipt printer"

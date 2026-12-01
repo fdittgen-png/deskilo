@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4573/1053 restates counter_line_prices from the LIVE dev body (pg_get_functiondef at schema 1052: 0973 with 1025's
+  // reason codes patched in; the snapshot's md5 equals the live one) and adds only one line, a body's age_confirmed_by
+  // taken out. pgTAP 657 and every counter draft suite (520-587, 609, 612, 623, 650, 656) green on dev with it, rolled back.
+  'counter_line_prices@1053',
   // #4168/1049 restates event_type_view_permissions and event_type_waits_for_decision from their LIVE definitions on dev
   // (pg_get_functiondef, every patch carried: 0802's lists and the later types up to einvoice_outcome_unknown), adding
   // billing_party_link_requested only; the predicted snapshots of both equal the live ones plus that type. pgTAP 653,

@@ -10144,6 +10144,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceProviderRoEfactura => 'RO e-Factura (ANAF)';
 
   @override
+  String get eInvoiceProviderUnknown =>
+      'A connector this version of the app does not know: update the app to change it';
+
+  @override
   String get eInvoiceReceiptAsk => 'Ask the platform for its receipt';
 
   @override
@@ -43340,6 +43344,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Save on A4 for the books';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Business day: $date';
   }
@@ -43575,6 +43582,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerEntryPaidOut => 'Paid out';
+
+  @override
+  String get tillDrawerEntryPurchase => 'Paid for the purchase';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'No purchase';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'No purchase in this currency to name.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Naming the purchase this paid for needs the right to see the finances or to manage purchases.';
 
   @override
   String get tillDrawerEntryReason => 'Reason';
@@ -44333,6 +44354,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReadinessUnknownCountry(String country) {
     return 'The registry names no counter operation for $country: nothing is supported, and the till sells nothing.';
+  }
+
+  @override
+  String tillReceiptAgeChecked(String age) {
+    return 'Age $age+ checked';
   }
 
   @override

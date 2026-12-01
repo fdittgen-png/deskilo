@@ -15,8 +15,12 @@ class FunctionDef {
 }
 
 final appsLinePattern = RegExp(
-  r'^-- apps: (additive|needs app at least \d+|breaks apps below \d+)\s*$',
+  r'^-- apps: (additive|needs app at least \d+|breaks apps below \d+|breaks [^;]+ from apps below \d+; floor unchanged)\s*$',
 );
+
+/// #4573 -- a narrowed break: what the migration refuses to apps below N, the
+/// rest of their work going on, so the floor stays where it is.
+final _narrowedBreak = RegExp(r'breaks [^;]+ from apps below \d+; floor unchanged');
 
 final _dropsOrRenames = RegExp(
   r'\b(drop\s+(table|column|function|view|materialized\s+view|type)|rename\s+(column|to))\b',
@@ -149,6 +153,16 @@ List<String> appsFindings(
         );
       }
     }
+  }
+  if (_narrowedBreak.hasMatch(line) &&
+      RegExp(
+        r'create\s+or\s+replace\s+function\s+public\.deskilo_app_floor',
+        caseSensitive: false,
+      ).hasMatch(body)) {
+    found.add(
+      '$fileName: says the floor is unchanged but raises deskilo_app_floor(); '
+      'a break of every app below N is `breaks apps below N`',
+    );
   }
   final breaks = RegExp(r'breaks apps below (\d+)').firstMatch(line);
   if (breaks != null) {

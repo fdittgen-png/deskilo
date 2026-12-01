@@ -6034,6 +6034,10 @@
   "@eInvoiceProviderRoEfactura": {
     "description": "#2358 connector name"
   },
+  "eInvoiceProviderUnknown": "Ein Anschluss, den diese App-Version nicht kennt: Aktualisieren Sie die App, um ihn zu ändern",
+  "@eInvoiceProviderUnknown": {
+    "description": "#4418 the name of a connector a newer server stores and this version does not know"
+  },
   "eInvoiceReceiptAsk": "Empfangsbestätigung der Plattform abfragen",
   "@eInvoiceReceiptAsk": {
     "description": "#2358 invoice detail: ask the channel for its receipt"
@@ -25814,6 +25818,7 @@
   "tillDayRefusalFuture": "Ein Tag kann nicht abgeschlossen werden, bevor er begonnen hat.",
   "tillDayRefusalNothing": "An diesem Tag wurde keine Sitzung geschlossen: Es gibt nichts abzuschließen.",
   "tillDayRefusalTillOpen": "Die Kasse {name} ist noch offen. Zählen und schließen Sie sie zuerst.",
+  "tillDayReportA4": "Als A4 für die Buchhaltung speichern",
   "tillDayReportDate": "Geschäftstag: {date}",
   "tillDayReportNotPrinted": "Der Tagesbericht wurde nicht gedruckt. Prüfen Sie den Drucker und versuchen Sie es erneut.",
   "tillDayReportTitle": "Tagesbericht {number}",
@@ -25885,6 +25890,10 @@
   "tillDrawerEntryLimit": "Über {limit} wird eine Entnahme von jemandem erfasst, der ausgehende Zahlungen erfassen darf.",
   "tillDrawerEntryPaidIn": "Einlage",
   "tillDrawerEntryPaidOut": "Entnahme",
+  "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
+  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
+  "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
+  "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
   "tillDrawerEntryReason": "Grund",
   "tillDrawerEntryReasonMissing": "Wählen Sie einen Grund.",
   "tillDrawerEntrySubmit": "Erfassen",
@@ -26348,6 +26357,7 @@
   "tillReadinessUnavailable": "Nicht verfügbar",
   "tillReadinessUnconfirmed": "Noch nicht von einer Steuerberatung bestätigt.",
   "tillReadinessUnknownCountry": "Das Register nennt für {country} keinen Kassenvorgang: nichts ist unterstützt, und die Kasse verkauft nichts.",
+  "tillReceiptAgeChecked": "Alter {age}+ geprüft",
   "tillReceiptCash": "Bar",
   "@tillReceiptCash": {
     "description": "#4368 the till's receipt printer"
