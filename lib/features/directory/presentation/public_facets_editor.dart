@@ -6,6 +6,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/public_facets.dart';
 import '../domain/public_workspace.dart';
@@ -110,7 +111,7 @@ class PublicFacetsEditor extends StatelessWidget {
               controller: hoursController,
               label: context.l10n.publicPageFieldHours,
               helper: context.l10n.publicPageHoursNoteHelp,
-              maxLength: 4000,
+              maxLength: TextLimits.publicPageField,
               maxLines: 3,
               enabled: enabled,
               onChanged: (value) =>

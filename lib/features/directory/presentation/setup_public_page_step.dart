@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -227,7 +228,7 @@ class _SetupPublicPageStepState extends ConsumerState<SetupPublicPageStep> {
               controller: _controllers[field]!,
               label: labels[field]!,
               enabled: !busy,
-              maxLength: 4000,
+              maxLength: TextLimits.publicPageField,
               maxLines: field == 'description' ? 3 : 1,
               keyboardType: switch (field) {
                 'email' => TextInputType.emailAddress,

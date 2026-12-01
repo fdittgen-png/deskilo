@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -86,7 +87,7 @@ class _CreateGroupState extends ConsumerState<CreateGroupScreen> {
               TextField(
                 key: const ValueKey('create-group-name'),
                 controller: _title,
-                maxLength: 60,
+                maxLength: TextLimits.conversationGroupTitle,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   labelText: l10n.groupRenameTitle,

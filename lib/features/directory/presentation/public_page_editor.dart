@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
@@ -250,7 +251,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
                           key: ValueKey('public-page-editor-text-field-$field'),
                           controller: _controllers[field]!,
                           enabled: !_busy,
-                          maxLength: 4000,
+                          maxLength: TextLimits.publicPageField,
                           maxLines: field == 'description' || field == 'plans'
                               ? 3
                               : 1,
