@@ -3,6 +3,7 @@
 // #4178 (F4) -- the words of the engagement screens that more than one of them
 // says: a state, what was ordered, where it came from, a refusal, an amount and a
 // date. Pure over the localizations: the screens only place them.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -36,10 +37,10 @@ String engagementScopeLine(FulfilmentScope scope) => [
 /// Where the engagement came from.
 String engagementSourceLine(AppLocalizations l10n, ServiceFulfilment e) {
   final quote = e.quote;
-  if (e.source.kind == 'quote' && quote != null) {
+  if (e.source.origin == CommercialSourceKind.quote && quote != null) {
     return l10n.engagementFromQuote(quote.reference ?? '');
   }
-  if (e.source.kind == 'invoice' && e.invoices.isNotEmpty) {
+  if (e.source.origin == CommercialSourceKind.invoice && e.invoices.isNotEmpty) {
     return l10n.engagementFromInvoice(e.invoices.first.number);
   }
   return l10n.engagementDirect;

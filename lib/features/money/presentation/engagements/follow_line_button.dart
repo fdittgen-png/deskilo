@@ -4,6 +4,7 @@
 // opens the line's engagement, or finds it (one per canonical source line, ever),
 // and goes there. Opening it invoices and pays nothing. A refusal is said; a
 // lost answer is retried under the same request identity.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -45,7 +46,7 @@ class _State extends ConsumerState<FollowLineButton> {
         .openFromLine(
           widget.workspaceId,
           requestId: _requestId ??= newRequestId(),
-          kind: 'quote',
+          kind: CommercialSourceKind.quote,
           id: widget.quoteId,
           lineId: widget.lineId,
         );

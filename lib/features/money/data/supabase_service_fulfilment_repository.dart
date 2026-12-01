@@ -4,6 +4,7 @@
 // becomes a typed [FulfilmentRefusal]; a transport failure passes through
 // untouched (a write is never retried here: the same request identity is what
 // makes a retry safe, and the screen offers it).
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
@@ -71,7 +72,7 @@ class SupabaseServiceFulfilmentRepository
   @override
   Future<ServiceFulfilment?> ofLine(
     String workspaceId, {
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   }) async {
@@ -80,7 +81,7 @@ class SupabaseServiceFulfilmentRepository
         'service_fulfilment_of_line_v1',
         params: {
           'p_workspace_id': workspaceId,
-          'p_kind': kind,
+          'p_kind': kind.wire,
           'p_id': id,
           'p_line_id': lineId,
         },
@@ -93,7 +94,7 @@ class SupabaseServiceFulfilmentRepository
   Future<FulfilmentOpened> openFromLine(
     String workspaceId, {
     required String requestId,
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   }) async => FulfilmentOpened.fromJson(
@@ -103,7 +104,7 @@ class SupabaseServiceFulfilmentRepository
         params: {
           'p_workspace_id': workspaceId,
           'p_request_id': requestId,
-          'p_source': {'kind': kind, 'id': id, 'line_id': lineId},
+          'p_source': {'kind': kind.wire, 'id': id, 'line_id': lineId},
         },
       ),
     ),

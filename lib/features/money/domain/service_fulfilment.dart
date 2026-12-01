@@ -7,6 +7,7 @@
 // refusals; the repository interface is what the screens depend on.
 library;
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
@@ -91,10 +92,13 @@ class FulfilmentSource {
     );
   }
 
-  /// `quote`, `invoice` or `direct`.
+  /// The stored kind: `quote`, `invoice` or `direct` (0852).
   final String kind;
   final String id;
   final String lineId;
+
+  /// [kind] as this app reads it.
+  CommercialSourceKind get origin => CommercialSourceKind.fromWire(kind);
 
   /// The accepted quote revision it came from; null for the other kinds.
   final int? revision;
@@ -414,7 +418,7 @@ abstract interface class ServiceFulfilmentRepository {
   /// The engagement a quote or invoice line already has, or null.
   Future<ServiceFulfilment?> ofLine(
     String workspaceId, {
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   });
@@ -423,7 +427,7 @@ abstract interface class ServiceFulfilmentRepository {
   Future<FulfilmentOpened> openFromLine(
     String workspaceId, {
     required String requestId,
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   });
