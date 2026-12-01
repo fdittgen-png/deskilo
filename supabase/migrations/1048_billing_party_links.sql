@@ -11,18 +11,21 @@
 -- grant of 0910.
 --
 --   * `billing_party_links`: one row per request (the seller's workspace and billing customer, the business asked, the
---     state requested -> confirmed | refused, then revoked; who asked, decided and revoked, and when). The row is both the
+--     state requested -> confirmed | refused, then revoked; when, and who of the seller asked or revoked). The row is both the
 --     request and the lasting state; a new request after a refusal is a new row. At most one live (requested or
 --     confirmed) link per customer and business. The seller reads its rows under its table guards (the rights that read
 --     billing customers); the asked business reads them only through `billing_party_links_asked_v1`, which shows the
 --     asking business's name and the customer's display name and nothing else of the seller.
+--   * `billing_party_link_decisions`: who of the business asked decided or revoked a link -- that business's own record,
+--     read by whoever manages its members; the seller's rows carry no member of another business.
 --   * `request_billing_party_link_v1(ws, member, target, request id)` (manageBillingCustomers),
 --     `decide_billing_party_link_v1(link, accept)` (an admin of the asked business),
 --     `revoke_billing_party_link_v1(link)` (either side) and the reader. Replays by request id answer the same row.
 --   * the events and validation path cannot carry it: an event's actor and subject are members of its workspace
 --     (events_actor_member_id_same_workspace, events_subject_member_id_same_workspace) and the asker belongs to another.
---   * export: the seller's rows are an export table; the asked business's export carries the links asked of it (the
---     asking business's name, the state and the dates; never the other business's member ids). Erasure: a link goes
+--   * export: the seller's rows, and the business asked's decision rows, are export tables (each by its own workspace);
+--     the asked business's export also carries the links it decided, for its admin (the asking business's name, the
+--     state and the dates; never the other business's member ids). Erasure: a link goes
 --     with its billing customer (on delete cascade); the people who asked, decided or revoked are member ids, kept as an
 --     event's actor is when a member leaves.
 
@@ -35,8 +38,8 @@ create table public.billing_party_links (
   request_id uuid not null,
   requested_by uuid references public.members(id) on delete set null,
   requested_at timestamptz not null default now(),
-  decided_by uuid references public.members(id) on delete set null,
   decided_at timestamptz,
+  -- the seller's member who revoked; a revocation by the business asked is recorded in its own table, below
   revoked_by uuid references public.members(id) on delete set null,
   revoked_at timestamptz,
   foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade,
@@ -49,6 +52,20 @@ select public.ensure_table_guards('public.billing_party_links', array['manageBil
 create unique index billing_party_links_one_live on public.billing_party_links (member_id, target_workspace_id)
   where state in ('requested', 'confirmed');
 create index billing_party_links_target_idx on public.billing_party_links (target_workspace_id);
+
+-- who of the business asked decided or revoked a link: that business's own record, never a row the seller reads (the
+-- seller learns no member of another business). Read by whoever manages that business's members; written only by the
+-- commands below.
+create table public.billing_party_link_decisions (
+  link_id uuid primary key references public.billing_party_links(id) on delete cascade,
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  decided_by uuid,
+  revoked_by uuid,
+  foreign key (workspace_id, decided_by) references public.members(workspace_id, id) on delete set null (decided_by),
+  foreign key (workspace_id, revoked_by) references public.members(workspace_id, id) on delete set null (revoked_by)
+);
+select public.ensure_system_columns('billing_party_link_decisions');
+select public.ensure_table_guards('public.billing_party_link_decisions', array['manageMembers']);
 
 -- the display name of a billing customer: its company, else its name
 create or replace function public.billing_party_display_name(p_member_id uuid)
@@ -140,9 +157,12 @@ begin
   select m.id into v_me from public.members m
    where m.workspace_id = l.target_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   update public.billing_party_links
-     set state = case when p_accept then 'confirmed' else 'refused' end, decided_by = v_me, decided_at = now()
+     set state = case when p_accept then 'confirmed' else 'refused' end, decided_at = now()
    where id = l.id
   returning * into l;
+  insert into public.billing_party_link_decisions (link_id, workspace_id, decided_by)
+  values (l.id, l.target_workspace_id, v_me)
+  on conflict (link_id) do update set decided_by = excluded.decided_by;
   return public.billing_party_link_answer(l, false);
 end;
 $fn$;
@@ -169,12 +189,24 @@ begin
   if l.state = 'refused' then
     raise exception 'already decided' using errcode = 'DKD01';
   end if;
-  select m.id into v_me from public.members m
-   where m.user_id = auth.uid() and m.status = 'active' and m.workspace_id in (l.workspace_id, l.target_workspace_id)
-   order by (m.workspace_id = l.workspace_id) desc limit 1;
-  update public.billing_party_links set state = 'revoked', revoked_by = v_me, revoked_at = now()
-   where id = l.id
-  returning * into l;
+  if public.has_permission(l.workspace_id, 'manageBillingCustomers') then
+    -- the seller revokes: its own member is recorded on the link
+    select m.id into v_me from public.members m
+     where m.workspace_id = l.workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    update public.billing_party_links set state = 'revoked', revoked_by = v_me, revoked_at = now()
+     where id = l.id
+    returning * into l;
+  else
+    -- the business asked revokes: its member is recorded in its own table, never on the seller's row
+    select m.id into v_me from public.members m
+     where m.workspace_id = l.target_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    update public.billing_party_links set state = 'revoked', revoked_at = now()
+     where id = l.id
+    returning * into l;
+    insert into public.billing_party_link_decisions (link_id, workspace_id, revoked_by)
+    values (l.id, l.target_workspace_id, v_me)
+    on conflict (link_id) do update set revoked_by = excluded.revoked_by;
+  end if;
   return public.billing_party_link_answer(l, false);
 end;
 $fn$;
@@ -203,10 +235,11 @@ grant execute on function public.billing_party_links_asked_v1(uuid) to authentic
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
-('billing_party_links', null);
+('billing_party_links', null),
+('billing_party_link_decisions', null);
 -- END EXPORT TABLE ROWS
 
--- restates 1047: 11 of 51 lines change
+-- restates 1047: 13 of 53 lines change
 create or replace function public.export_workspace_records(p_workspace_id uuid)
 returns jsonb
 language plpgsql
@@ -244,16 +277,18 @@ begin
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'table', v_table, 'columns', to_jsonb(v_columns), 'rows', v_rows));
   end loop;
-  -- #4168: the links other businesses asked of this one, as this business confirmed or refused them: the asking business's
-  -- name, the state and the dates -- never the other business's member ids
-  if exists (select 1 from public.billing_party_links l where l.target_workspace_id = p_workspace_id) then
+  -- #4168: the links other businesses asked of this one that this business decided (confirmed or refused, then perhaps
+  -- revoked): the asking business's name, the state and the dates -- never the other business's member ids. Only for an
+  -- admin of this business, the one who reads them (billing_party_links_asked_v1); a request still open is not exported.
+  if public.is_admin_of(p_workspace_id) and not public.mcp_is_delegated()
+     and exists (select 1 from public.billing_party_links l where l.target_workspace_id = p_workspace_id and l.decided_at is not null) then
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'table', 'billing_party_links_as_target',
       'columns', '["seller", "state", "requested_at", "decided_at", "revoked_at"]'::jsonb,
       'rows', (select coalesce(jsonb_agg(jsonb_build_array(w.name, l.state, l.requested_at, l.decided_at, l.revoked_at)
                                          order by l.requested_at, l.id), '[]'::jsonb)
                  from public.billing_party_links l join public.workspaces w on w.id = l.workspace_id
-                where l.target_workspace_id = p_workspace_id)));
+                where l.target_workspace_id = p_workspace_id and l.decided_at is not null)));
   end if;
   return v_out;
 end;

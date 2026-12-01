@@ -30,9 +30,12 @@ begin
   select m.id into v_me from public.members m
    where m.workspace_id = l.target_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   update public.billing_party_links
-     set state = case when p_accept then 'confirmed' else 'refused' end, decided_by = v_me, decided_at = now()
+     set state = case when p_accept then 'confirmed' else 'refused' end, decided_at = now()
    where id = l.id
   returning * into l;
+  insert into public.billing_party_link_decisions (link_id, workspace_id, decided_by)
+  values (l.id, l.target_workspace_id, v_me)
+  on conflict (link_id) do update set decided_by = excluded.decided_by;
   return public.billing_party_link_answer(l, false);
 end;
 $function$

@@ -23,12 +23,24 @@ begin
   if l.state = 'refused' then
     raise exception 'already decided' using errcode = 'DKD01';
   end if;
-  select m.id into v_me from public.members m
-   where m.user_id = auth.uid() and m.status = 'active' and m.workspace_id in (l.workspace_id, l.target_workspace_id)
-   order by (m.workspace_id = l.workspace_id) desc limit 1;
-  update public.billing_party_links set state = 'revoked', revoked_by = v_me, revoked_at = now()
-   where id = l.id
-  returning * into l;
+  if public.has_permission(l.workspace_id, 'manageBillingCustomers') then
+    -- the seller revokes: its own member is recorded on the link
+    select m.id into v_me from public.members m
+     where m.workspace_id = l.workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    update public.billing_party_links set state = 'revoked', revoked_by = v_me, revoked_at = now()
+     where id = l.id
+    returning * into l;
+  else
+    -- the business asked revokes: its member is recorded in its own table, never on the seller's row
+    select m.id into v_me from public.members m
+     where m.workspace_id = l.target_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    update public.billing_party_links set state = 'revoked', revoked_at = now()
+     where id = l.id
+    returning * into l;
+    insert into public.billing_party_link_decisions (link_id, workspace_id, revoked_by)
+    values (l.id, l.target_workspace_id, v_me)
+    on conflict (link_id) do update set revoked_by = excluded.revoked_by;
+  end if;
   return public.billing_party_link_answer(l, false);
 end;
 $function$

@@ -6,7 +6,7 @@
 -- nothing else of the seller. A new request after a refusal is a new row. A link -- requested, confirmed, refused or
 -- revoked -- grants nothing. Both exports carry the links; a link goes with its customer. Rolled back.
 begin;
-select plan(26);
+select plan(30);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -112,15 +112,26 @@ select is(pg_temp.j(pg_temp.as_user(1, format('select public.revoke_billing_part
 select is(pg_temp.as_user(2, format('select count(*)::text from public.billing_parties where workspace_id = %L', pg_temp.u(101))), '0',
   'a refused or revoked link grants nothing either');
 
+-- ── who of the business asked decided: its own record, not the seller's ──
+select is((select count(*)::int from information_schema.columns
+            where table_schema = 'public' and table_name = 'billing_party_links' and column_name in ('decided_by')), 0,
+  'the seller''s link row holds no member of the business asked');
+select is(pg_temp.as_user(2, format('select count(*)::text from public.billing_party_link_decisions where decided_by = %L', pg_temp.u(202))), '2',
+  'the business asked reads who of it decided its two links');
+select is(pg_temp.as_user(1, 'select count(*)::text from public.billing_party_link_decisions'), '0',
+  'the seller reads none of it');
+
 -- ── the exports ──
+-- a request still open: in the seller's export, not in the export of the business asked
+select ok(pg_temp.ask(1, 302, 102, 907) like '{%', 'the seller asks again, for Chiara');
 select is((select jsonb_array_length(t -> 'rows') from jsonb_array_elements(pg_temp.j(pg_temp.as_user(1, format(
-             'select public.export_workspace_records(%L)::text', pg_temp.u(101))))) t where t ->> 'table' = 'billing_party_links'), 2,
-  'the seller''s export carries its two link rows');
+             'select public.export_workspace_records(%L)::text', pg_temp.u(101))))) t where t ->> 'table' = 'billing_party_links'), 3,
+  'the seller''s export carries its three link rows');
 select is((select (t -> 'columns')::text || ' ' || (t -> 'rows' -> 0 ->> 0) || ' ' || jsonb_array_length(t -> 'rows')
              from jsonb_array_elements(pg_temp.j(pg_temp.as_user(2, format('select public.export_workspace_records(%L)::text', pg_temp.u(102))))) t
             where t ->> 'table' = 'billing_party_links_as_target'),
   '["seller", "state", "requested_at", "decided_at", "revoked_at"] Kessler Conseil 2',
-  'the business asked exports the links asked of it: the seller''s name, the state and the dates, no member ids');
+  'the business asked exports the two links it decided: the seller''s name, the state and the dates, no member ids; the open request is not');
 
 -- ── erasure: a link goes with its billing customer ──
 delete from public.members where id = pg_temp.u(301);

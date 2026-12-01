@@ -36,16 +36,18 @@ begin
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'table', v_table, 'columns', to_jsonb(v_columns), 'rows', v_rows));
   end loop;
-  -- #4168: the links other businesses asked of this one, as this business confirmed or refused them: the asking business's
-  -- name, the state and the dates -- never the other business's member ids
-  if exists (select 1 from public.billing_party_links l where l.target_workspace_id = p_workspace_id) then
+  -- #4168: the links other businesses asked of this one that this business decided (confirmed or refused, then perhaps
+  -- revoked): the asking business's name, the state and the dates -- never the other business's member ids. Only for an
+  -- admin of this business, the one who reads them (billing_party_links_asked_v1); a request still open is not exported.
+  if public.is_admin_of(p_workspace_id) and not public.mcp_is_delegated()
+     and exists (select 1 from public.billing_party_links l where l.target_workspace_id = p_workspace_id and l.decided_at is not null) then
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'table', 'billing_party_links_as_target',
       'columns', '["seller", "state", "requested_at", "decided_at", "revoked_at"]'::jsonb,
       'rows', (select coalesce(jsonb_agg(jsonb_build_array(w.name, l.state, l.requested_at, l.decided_at, l.revoked_at)
                                          order by l.requested_at, l.id), '[]'::jsonb)
                  from public.billing_party_links l join public.workspaces w on w.id = l.workspace_id
-                where l.target_workspace_id = p_workspace_id)));
+                where l.target_workspace_id = p_workspace_id and l.decided_at is not null)));
   end if;
   return v_out;
 end;
