@@ -7,8 +7,8 @@
 --
 --   * A link request raises ONE inbox event `billing_party_link_requested` in the business asked, for those who
 --     manage its members. Its owner is the actor and the subject (the asking business has no member there); without
---     an active owner nobody is told. It names the asking business and the customer's display name, as
---     billing_party_links_asked_v1 does, and nothing else of the seller.
+--     an active owner nobody is told. It carries the link's id only: who asks and for which customer is read through
+--     billing_party_links_asked_v1, by an admin, never by a delegated assistant session.
 --   * The notice ends when the link is decided or ended (confirmed, refused, revoked). Nobody decides the event
 --     itself: the decision is decide_billing_party_link_v1 (1048).
 --   * It is a notice about the business, not a member's data: export_my_data leaves it out, as the other notices.
@@ -93,9 +93,7 @@ begin
   end if;
   insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
   values (new.target_workspace_id, 'billing_party_link_requested', 'created', v_owner, v_owner,
-          jsonb_build_object('link', new.id,
-                             'seller', (select w.name from public.workspaces w where w.id = new.workspace_id),
-                             'customer', public.billing_party_display_name(new.member_id)),
+          jsonb_build_object('link', new.id),
           'applied')
   on conflict ((payload ->> 'link')) where type = 'billing_party_link_requested' and not (payload ? 'ended') do nothing;
   return new;

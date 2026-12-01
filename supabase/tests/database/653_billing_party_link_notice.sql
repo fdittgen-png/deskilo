@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4168 leaf 2 (1049): the business asked is told of a link request. One inbox event in the business asked, its owner
--- the actor and the subject, naming the asking business and the customer's display name and nothing else; a replay
+-- the actor and the subject, carrying the link's id and nothing of the seller; a replay
 -- tells nothing more; the seller is told nothing. Those who manage the members read it, a plain member does not. The
 -- notice ends when the link is refused, confirmed or revoked; a new request after a refusal is told again. A business
 -- with no active owner is told nothing. Nobody decides the event, and the owner's own export leaves it out. Rolled back.
 begin;
-select plan(19);
+select plan(21);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -73,15 +73,34 @@ create or replace function pg_temp.seen_by(n int, p_ws int) returns text languag
     pg_temp.u(p_ws), 'billing_party_link_requested'))
 $f$;
 
+-- the whole refusal of a request as user n: its code, words, detail and hint
+create or replace function pg_temp.refusal(n int, p_target uuid, p_req int) returns text language plpgsql as $f$
+declare v text; c text; m text; d text; h text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  set local role authenticated;
+  begin
+    execute format('select public.request_billing_party_link_v1(%L, %L, %L, %L)::text',
+      pg_temp.u(101), pg_temp.u(302), p_target, pg_temp.u(p_req)) into v;
+    v := 'ANSWERED';
+  exception when others then
+    get stacked diagnostics c = returned_sqlstate, m = message_text, d = pg_exception_detail, h = pg_exception_hint;
+    v := concat_ws(' | ', c, m, d, h);
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+grant execute on function pg_temp.refusal(int, uuid, int) to authenticated;
+
 -- ── a request tells the business asked ──
 select set_config('t.a', pg_temp.ask(1, 301, 102, 901), false);
 select is(jsonb_array_length(pg_temp.notices(102)), 1, 'a link request tells the business asked once');
 select is(pg_temp.notices(102) -> 0 ->> 'actor_member_id', pg_temp.u(202)::text, 'its owner is the actor');
 select is(pg_temp.notices(102) -> 0 ->> 'subject_member_id', pg_temp.u(202)::text, 'and the subject');
 select is(pg_temp.notices(102) -> 0 -> 'payload',
-  jsonb_build_object('link', pg_temp.j(current_setting('t.a')) ->> 'link_id', 'seller', 'Kessler Conseil',
-                     'customer', 'Lindner Beratung GmbH'),
-  'it names the link, the asking business and the customer''s display name, nothing else of the seller');
+  jsonb_build_object('link', pg_temp.j(current_setting('t.a')) ->> 'link_id'),
+  'it carries the link only: who asks, and for which customer, is read by an admin through the reader');
 select is(pg_temp.notices(102) -> 0 ->> 'status', 'applied', 'it is a notice: nothing waits on it');
 select is(public.event_type_waits_for_decision('billing_party_link_requested'), false, 'nobody decides the event itself');
 select is(pg_temp.ask(1, 301, 102, 901) is not null, true, 'the same request again');
@@ -106,6 +125,12 @@ select is(jsonb_array_length(pg_temp.notices(102)), 2, 'ending a confirmed link 
 select set_config('t.c', pg_temp.ask(1, 302, 102, 907), false);
 select pg_temp.as_user(1, format('select public.revoke_billing_party_link_v1(%L)::text', pg_temp.j(current_setting('t.c')) ->> 'link_id'));
 select is(pg_temp.notice_of('t.c') -> 'payload' ->> 'ended', 'revoked', 'a request the seller withdraws ends its notice');
+
+-- ── an id does not tell whether a business exists ──
+select is(pg_temp.refusal(1, '7b0c8a52-4d3e-4f6a-9c1b-2e5d8f7a6c40'::uuid, 909) like 'DKU06 | %', true,
+  'an id of no business is refused with DKU06');
+select is(pg_temp.refusal(1, pg_temp.u(101), 910), pg_temp.refusal(1, '7b0c8a52-4d3e-4f6a-9c1b-2e5d8f7a6c40'::uuid, 911),
+  'a business that exists but cannot be asked (the seller itself) is refused with the same code, words, detail and hint');
 
 -- ── nobody to tell ──
 select is(pg_temp.j(pg_temp.ask(1, 302, 103, 908)) ->> 'state', 'requested', 'a business with no active owner can be asked');
