@@ -6,7 +6,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../money_repository.dart';
+import '../workspace_repository.dart';
+import 'demo_document_language.dart';
 import 'demo_document_numbering.dart';
 
 /// #4165 -- the standalone invoice commands in the demo, answered from one
@@ -29,6 +32,16 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
 
   /// The business's currency, as the demo's invoices are issued in.
   String currency = 'EUR';
+
+  /// #4566 -- the business that issues: what a document's frozen language is read from (null: none is frozen).
+  FakeWorkspaceRepository? business;
+
+  /// The language and format locale 0753 freezes on a document [workspaceId] issues to [memberId] now.
+  ({String language, String formatLocale})? _frozenLocale(String workspaceId, String memberId) => switch (business) {
+    final b? => demoFrozenDocumentLocale(b, demoTaxReference(),
+        workspaceId: workspaceId, memberId: memberId, day: _m.clock()),
+    null => null,
+  };
 
   PostgrestException _refused(String detail) => PostgrestException(
     message: 'invoice_essentials_missing',
@@ -237,6 +250,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         (name: d.draft.subjectMemberId, address: '');
     final id = 'inv-${_m.nextInvoiceNumber}';
     final invoiceLines = [for (final l in p['lines']! as List) invoiceLineFromSnapshot(l as Map)];
+    final locale = _frozenLocale(workspaceId, d.draft.subjectMemberId);
     // #4433, #4436 -- the goods leave the store, and what each line took is frozen with the invoice
     final sold = _sold(d.draft.lines);
     final took = sold.isEmpty ? const <int, List<LineTrack>>{} : await goods!.sellOnInvoice(id, sold);
@@ -268,6 +282,8 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         vatTotals: _vatTotalsOf(invoiceLines),
         dueOn: d.draft.dueOn,
         maturityBasis: 'document_term',
+        documentLanguage: locale?.language,
+        formatLocale: locale?.formatLocale,
       ),
     );
     _m.nextInvoiceNumber =
@@ -317,6 +333,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     final counter = series.nextValue;
     final id = 'inv-${_m.nextInvoiceNumber++}';
     final total = credited.fold<int>(0, (s, l) => s + l.amountCents);
+    final credit = _frozenLocale(workspaceId, invoice.memberId);
     _m.invoices.insert(0, invoice.copyWith(
       id: id,
       number: series.format(counter, _m.clock()),
@@ -328,6 +345,9 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
       vatTotals: _vatTotalsOf(credited),
       dueOn: DateTime(_m.clock().year, _m.clock().month, _m.clock().day),
       maturityBasis: 'document_term',
+      // 0753: the credit note is a new insert, written in the language its business has today
+      documentLanguage: credit?.language,
+      formatLocale: credit?.formatLocale,
       creditOfInvoiceId: invoiceId,
       settledByInvoiceId: null,
     ));

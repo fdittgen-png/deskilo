@@ -165,7 +165,7 @@ class DemoLazySpaces {
   );
 
   /// The space [key] names, built now if it was not yet.
-  DemoSpaceParts space(DemoSpaceKey key) => switch (key) {
+  DemoSpaceParts space(DemoSpaceKey key) => _issuing(switch (key) {
     DemoSpaceKey.home => _home,
     DemoSpaceKey.leipzig => secondSpace,
     DemoSpaceKey.london => london,
@@ -177,7 +177,12 @@ class DemoLazySpaces {
     DemoSpaceKey.freelancer => freelancer,
     DemoSpaceKey.shop => shop,
     DemoSpaceKey.twin => twin,
-  };
+  });
+
+  /// #4566 -- the space's invoice commands read its business as it stands when
+  /// a document is issued: the language the document is frozen in comes from it.
+  DemoSpaceParts _issuing(DemoSpaceParts space) =>
+      space..money.standaloneInvoiceCommands.business ??= space.workspaces;
 
   /// #3846 — the spaces built so far: the main space, and each other space
   /// from its first read.
