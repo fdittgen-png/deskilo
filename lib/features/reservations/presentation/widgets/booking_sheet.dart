@@ -12,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
+import '../../../workspace/domain/booking_policies.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/picked_time.dart';
 import '../../domain/reservation_repository.dart';
@@ -19,8 +20,7 @@ import 'booking_range_text.dart';
 import 'booking_review_summary.dart';
 import 'booking_sheet_parts.dart';
 
-/// What the booking sheet returns: the chosen window (start + end), an
-/// optional recurrence and who the booking is for (null/self = caller).
+/// What the booking sheet returns: the chosen window (start + end), an optional recurrence and who the booking is for (null/self = caller).
 class BookingChoice {
   const BookingChoice(
     this.start,
@@ -39,12 +39,10 @@ class BookingChoice {
   final DateTime? until;
   final String? forMemberId;
 
-  /// True: block the seat for maintenance instead of booking it (#161).
-  /// Every other field is ignored then.
+  /// True: block the seat for maintenance instead of booking it (#161). Every other field is ignored then.
   final bool block;
 
-  /// #772 — reserve AND check in in one gesture (browsed window contains
-  /// now); false for a plain reservation.
+  /// #772 — reserve AND check in in one gesture (browsed window contains now); false for a plain reservation.
   final bool checkInNow;
 
   /// #2016 — the action CONFIRMED in the sheet was a walk-up check-in
@@ -91,6 +89,7 @@ class BookingSheet extends StatefulWidget {
     this.members = const [],
     this.myMemberId,
     this.allowSeries = true,
+    this.maxSeriesDays,
     this.allowBlocking = false,
     this.refusalOf,
     this.refusalTextOf,
@@ -155,6 +154,9 @@ class BookingSheet extends StatefulWidget {
 
   /// Series booking feature gate (#146): false hides the repeat picker.
   final bool allowSeries;
+
+  /// The workspace's `max_series_days`, the latest end the repeat picker offers; null (unread) is the server's default.
+  final int? maxSeriesDays;
 
   /// Seat-blocking affordance (#161): true adds "Make not reservable" for
   /// owners and delegated admins.
@@ -566,6 +568,7 @@ class _BookingSheetState extends State<BookingSheet> {
                         label: l10n.planUntilDateLabel,
                         value: _until,
                         first: widget.start,
+                        lastDays: widget.maxSeriesDays ?? BookingPolicies.defaultMaxSeriesDays,
                         onPicked: (d) {
                           setState(() => _until = d);
                           widget.onFieldCommitted?.call('repeat');

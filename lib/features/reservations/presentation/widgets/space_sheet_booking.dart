@@ -195,6 +195,7 @@ class SpaceSheetBooking {
         members: subjects,
         myMemberId: me?.id,
         allowSeries: allowSeries,
+        maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
       ),
     );
     if (choice == null || !context.mounted) return;
