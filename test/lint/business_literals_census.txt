@@ -88,7 +88,6 @@ duration|lib/features/workspace/presentation/widgets/workspace_application_threa
 limit|lib/core/demo/data/demo_stock_code_resolver.dart|1
 limit|lib/core/demo/data/demo_stock_cycle_counts.dart|1
 limit|lib/features/workspace/application/template_search.dart|1
-maxLength|lib/features/mcp/presentation/widgets/instance_grant_dialog.dart|1
 maxLength|lib/features/me/presentation/group_name_dialog.dart|1
 maxLength|lib/features/members/presentation/widgets/privacy_admin_sheets.dart|1
 maxLength|lib/features/money/presentation/dunning_hold_actions.dart|1
