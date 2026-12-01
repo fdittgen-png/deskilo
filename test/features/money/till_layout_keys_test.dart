@@ -191,10 +191,22 @@ void main() {
     expect(selection.targetIn(_session.state.value.lines), 0);
   });
 
-  testWidgets('#4448 the calculator offers its result as the price only to a member with the price-override right, and the dialog asks the reason', (tester) async {
+  testWidgets('#4448 the calculator sets a price only for a member with the price-override right: without it the push is refused in words, with it the dialog asks the reason', (tester) async {
     await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
-    await tester.ensureVisible(find.byKey(const ValueKey('till-calc-push')));
-    expect(find.byKey(const ValueKey('till-calc-price')), findsNothing, reason: 'without the right: a quantity only');
+    unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
+    await _settle(tester);
+    final before = _session.state.value.draft?.totals.grossMinor;
+    for (final k in ['till-calc-1', 'till-calc-.', 'till-calc-5', 'till-calc-equals']) {
+      await tester.ensureVisible(find.byKey(ValueKey(k)));
+      await tester.tap(find.byKey(ValueKey(k)));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.byKey(const ValueKey('till-calc-price')));
+    await tester.tap(find.byKey(const ValueKey('till-calc-price')));
+    await tester.pump();
+    expect(find.text(_en.tillPriceNotAllowed), findsOneWidget, reason: 'without the right: refused in words');
+    expect(find.byKey(const ValueKey('till-price-amount')), findsNothing, reason: 'and no price dialog opens');
+    expect(_session.state.value.draft?.totals.grossMinor, before, reason: 'the line keeps the item\'s price');
 
     await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true, permissions: {WorkspacePermission.overrideTillPrice});
     unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));

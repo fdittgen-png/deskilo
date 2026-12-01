@@ -381,8 +381,15 @@ class _LaidOutState extends State<_LaidOut> {
       case TillWidgetKind.calculator:
         final separator = decimalSeparatorOf(appFormatOf(context).locale);
         final mayPrice = ProviderScope.containerOf(context).read(mayOverrideTillPriceProvider);
-        // the price is the member's to set only with the right; the dialog asks its reason and the server checks it again
-        return TillCalculatorTool(key: key, onQuantity: _onLast, onAmount: mayPrice ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator))) : null);
+        // the price is the member's to set only with the right; the dialog asks its reason and the server checks it again.
+        // Without the right the push is refused in words (#4448), the line keeps the item's price
+        return TillCalculatorTool(
+          key: key,
+          onQuantity: _onLast,
+          onAmount: mayPrice
+              ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator)))
+              : (_) => AppSnack.info(context, l10n.tillPriceNotAllowed),
+        );
       default:
         // the basket, its total and the scan field have their place beside the keys
         return Card(key: key, child: Center(child: Text(tillWidgetName(l10n, c.kind), textAlign: TextAlign.center)));

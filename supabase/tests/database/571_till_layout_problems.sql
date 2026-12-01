@@ -3,11 +3,11 @@
 -- problem; a cell past its grid, two cells on one place, a tool below its span, an unknown kind or function, an item key
 -- naming no item of this business (another business's item included), the cell cap, no name, no page and a bad grid are
 -- each named with where they are; a size the server does not know is kept, not judged. The save and publish commands:
--- the owner and an admin (configureTill is an admin default) save, a member does not; the same request replays; a stale
+-- the owner and an admin (configureTill is an admin default) save and publish, a member does neither; the same request replays; a stale
 -- version is refused; an invalid layout is refused with its first problem; another business's till and a business
 -- without the flag are refused; a seller reads the published layout and never the draft. Rolled back.
 begin;
-select plan(29);
+select plan(30);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -117,6 +117,7 @@ select is(pg_temp.save(1, 101, 905, 401, 2, pg_temp.lay('{"kind": "basket", "col
   'ERR DKL02 {"reason": "outside_grid page 0 phone cell 0"}', 'an invalid layout is refused with its first problem');
 select is(pg_temp.save(1, 101, 906, 402, 0, current_setting('t.lay')::jsonb), 'ERR DKL02 {"reason": "till"}', 'another business''s till is not this business''s');
 select is(left(pg_temp.save(1, 102, 907, 402, 0, current_setting('t.lay')::jsonb), 9), 'ERR DKG01', 'a business without till layouts saves none');
+select is(left(pg_temp.publish(4, 910, 2), 9), 'ERR DKN01', 'a seller without the right does not publish a layout either');
 select is(pg_temp.f(pg_temp.publish(2, 911, 2), 'version'), '1', 'the draft at the version read is published');
 select is(left(pg_temp.publish(1, 912, 1), 9), 'ERR DKL10', 'publishing a version that moved is refused');
 select is(pg_temp.run_as(pg_temp.u(4), $q$select string_agg(status, ',' order by status) from public.till_layouts$q$), 'published',
