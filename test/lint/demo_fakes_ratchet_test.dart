@@ -12,6 +12,9 @@ import 'literal_ratchet.dart';
 /// The hand-written id searches of lib/core/demo today. Never raised.
 const int _indexWhereCeiling = 145;
 
+/// The code lines of lib/core/demo longer than 120 characters today (comments not counted). Never raised.
+const int _longLineCeiling = 368;
+
 void main() {
   test('the Demo fakes search their rows by id with the shared table, and the hand-written searches only fall (#4404)', () {
     final kind = LiteralKind('indexWhere in a Demo fake', RegExp(r'\bindexWhere\('));
@@ -37,5 +40,21 @@ void main() {
         if (!f.path.endsWith('demo_stock_ids.dart') && literal.hasMatch(File(f.path).readAsStringSync())) f.path,
     ];
     expect(offenders, isEmpty, reason: 'name the place with DemoStockPlace (lib/core/demo/data/demo_stock_ids.dart)');
+  });
+
+  test('the Demo fakes keep their code lines within 120 characters, and the longer ones only fall (#4404)', () {
+    final kind = LiteralKind('a code line over 120 characters in a Demo file', RegExp(r'^.{121,}$', multiLine: true));
+    final perFile = countLiterals(filesUnder(['lib/core/demo']), [kind])[kind.name]!;
+    expect(
+      total(perFile),
+      _longLineCeiling,
+      reason: ratchetMessage(
+        rule: 'Demo fakes (#4404): a code line in lib/core/demo stays within 120 characters',
+        kind: kind.name,
+        ceiling: _longLineCeiling,
+        actual: total(perFile),
+        perFile: perFile,
+      ),
+    );
   });
 }
