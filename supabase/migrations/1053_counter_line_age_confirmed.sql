@@ -145,7 +145,7 @@ end;
 $fn$;
 revoke execute on function public.counter_line_prices(uuid, text, jsonb) from public, anon, authenticated;
 
--- restates 1052: 17 of 156 lines change
+-- restates 1052: 20 of 156 lines change
 create or replace function public.counter_lines_of(p_workspace_id uuid, p_lines jsonb, p_currency text, p_basis text, p_tax_point date)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
