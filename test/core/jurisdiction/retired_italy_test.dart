@@ -200,7 +200,7 @@ void main() {
       'destination': 'government',
     };
     final t = InvoiceTransmission.fromRow(row);
-    expect(t.provider, 'it_sdi');
+    expect(t.provider, EInvoiceProvider.itSdi);
     expect(t.format, EInvoiceFormat.fatturaPa.name);
     expect(t.externalId, 'uuid-123');
     expect(t.documentHash, 'a' * 64);

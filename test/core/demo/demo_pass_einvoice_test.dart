@@ -19,7 +19,7 @@ void main() {
     final f = DemoFixture.build();
     final gateway = await f.money.eInvoices.fetchEInvoiceGateway('ws-1');
     expect(gateway.configured, isTrue);
-    expect(gateway.provider, 'generic');
+    expect(gateway.provider, EInvoiceProvider.generic);
     final status = await f.money.eInvoices.fetchEInvoiceStatus('ws-1');
     expect(status.configured, isTrue);
     expect(status.fields.values.join(), isNot(contains('http://')));

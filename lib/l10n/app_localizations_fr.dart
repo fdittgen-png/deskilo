@@ -10254,6 +10254,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceProviderRoEfactura => 'RO e-Factura (ANAF)';
 
   @override
+  String get eInvoiceProviderUnknown =>
+      'Un connecteur que cette version de l’app ne connaît pas : mettez l’app à jour pour le modifier';
+
+  @override
   String get eInvoiceReceiptAsk => 'Demander l’accusé de la plateforme';
 
   @override

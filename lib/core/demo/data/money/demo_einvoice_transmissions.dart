@@ -169,7 +169,7 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   /// settles it.
   @override
   Future<EInvoiceTestState> fetchEInvoiceTest(String workspaceId) async =>
-      _m.einvoiceGateway.provider == 'it_sdi'
+      _m.einvoiceGateway.provider == EInvoiceProvider.itSdi
       ? EInvoiceTestState(
           available: true,
           format: EInvoiceFormat.fatturaPa.name,
@@ -185,7 +185,7 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     required String format,
     required List<int> bytes,
   }) async {
-    if (_m.einvoiceGateway.provider != 'it_sdi') {
+    if (_m.einvoiceGateway.provider != EInvoiceProvider.itSdi) {
       return const EInvoiceTestSent(refusal: EInvoiceTestRefusal.unavailable);
     }
     if (testVerdict == EInvoiceTestVerdict.awaiting) {

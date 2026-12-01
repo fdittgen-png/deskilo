@@ -128,7 +128,7 @@ void seedDemoMoneyStory(
     invoiceId: 'demo-invoice-chiara',
     status: EInvoiceSubmissionStatus.uncertain,
     sentAt: lastMonth.add(const Duration(days: 1)),
-    provider: 'peppol',
+    provider: EInvoiceProvider.peppol,
     format: 'peppolBis',
     detail: 'In progress or unresolved - do not resend',
   );

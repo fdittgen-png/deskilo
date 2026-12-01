@@ -16161,6 +16161,12 @@ abstract class AppLocalizations {
   /// **'RO e-Factura (ANAF)'**
   String get eInvoiceProviderRoEfactura;
 
+  /// #4418 the name of a connector a newer server stores and this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'A connector this version of the app does not know: update the app to change it'**
+  String get eInvoiceProviderUnknown;
+
   /// #2358 invoice detail: ask the channel for its receipt
   ///
   /// In en, this message translates to:
