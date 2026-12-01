@@ -17757,6 +17757,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Storna la riga $line della fattura $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.';
 
@@ -38195,6 +38200,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockChainOpen => 'Tutti i movimenti';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Pagato $amount il $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount pagato il $date, stornato dal fornitore';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Altri pagamenti sono registrati sulla fattura.';
+
+  @override
   String get stockChainPieceTitle => 'Tutti i movimenti di questo pezzo';
 
   @override
@@ -38215,6 +38234,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockChainSaleTitle => 'Ciò che questa vendita ha preso';
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Ancora dovuto: $amount';
+  }
 
   @override
   String get stockChainTitle => 'Tutti i movimenti di questo lotto';

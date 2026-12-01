@@ -17748,6 +17748,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo leer la factura que rectifica esta factura rectificativa, así que no se generó su factura electrónica. Vuelva a abrir las facturas e inténtelo de nuevo.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Abona la línea $line de la factura $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.';
 
@@ -38159,6 +38164,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockChainOpen => 'Todos los movimientos';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Pagado $amount el $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount pagado el $date, devuelto por el proveedor';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Hay más pagos registrados en la factura.';
+
+  @override
   String get stockChainPieceTitle => 'Todos los movimientos de esta pieza';
 
   @override
@@ -38179,6 +38198,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockChainSaleTitle => 'Lo que tomó esta venta';
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Pendiente: $amount';
+  }
 
   @override
   String get stockChainTitle => 'Todos los movimientos de este lote';

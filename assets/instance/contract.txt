@@ -2866,6 +2866,10 @@ constraint tax_reference.tax_reference_pkey PRIMARY KEY (id)
 constraint tax_reference.tax_reference_shape CHECK (tax_reference_valid(domain, value))
 constraint tax_reference.tax_reference_source_check CHECK ((btrim(source) <> ''::text))
 constraint tax_reference.tax_reference_version UNIQUE (domain, country, key, valid_from)
+constraint template_field_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint template_field_entries.template_field_entries_entry_check CHECK (((jsonb_typeof(entry) = 'object'::text) AND (NOT (entry ? 'id'::text))))
+constraint template_field_entries.template_field_entries_field_id_check CHECK ((field_id <> ''::text))
+constraint template_field_entries.template_field_entries_pkey PRIMARY KEY (field_id)
 constraint till_categories.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint till_categories.system_company_present CHECK ((company_id IS NOT NULL))
 constraint till_categories.till_categories_code_check CHECK ((code ~ '^[a-z0-9_]{1,40}$'::text))
@@ -4997,7 +5001,7 @@ routine public.stock_trace_one(p_workspace_id uuid, p_movement_id uuid) -> jsonb
 routine public.stock_trace_purchase(p_workspace_id uuid, p_movement_id uuid, p_receipt_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3871cd32ea88
 routine public.stock_trace_reader(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:a2700635ef0c
 routine public.stock_trace_settlement(p_workspace_id uuid, p_obligation_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:2f049070461e
-routine public.stock_trace_step(p_workspace_id uuid, m stock_movements) -> jsonb | function | definer | stable | exec:service_role | body:174b6e5361d7
+routine public.stock_trace_step(p_workspace_id uuid, m stock_movements) -> jsonb | function | definer | stable | exec:service_role | body:f3336fdca345
 routine public.stock_tracks_of(p_workspace_id uuid, p_movements uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:c5991087aa1b
 routine public.stock_transfer_load_v1(p_workspace_id uuid, p_request_id uuid, p_to_location_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:659abd3337f7
 routine public.stock_transfer_receive_v1(p_workspace_id uuid, p_request_id uuid, p_transfer_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:da146b514dee
@@ -5059,7 +5063,7 @@ routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_de
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9906b0d4a427
-routine public.template_field_registry() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:1c62a1402b28
+routine public.template_field_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:1bf2f961db8e
 routine public.template_local_needs(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:680fc4d8017c
 routine public.template_local_slot_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:41d51bce65a7
 routine public.template_outline(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e7a5648e8753
@@ -5073,7 +5077,7 @@ routine public.template_regional_capture() -> trigger | function | definer | vol
 routine public.template_search_fold(p_text text) -> text | function | invoker | immutable | exec:service_role | body:83dc55a5dcf9
 routine public.template_snapshot(p_template workspace_templates, p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:2faa633b79c5
 routine public.template_supported_schema_versions() -> integer[] | function | invoker | immutable | exec:authenticated,service_role | body:53e229c024d6
-routine public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:fb9a295f1ab3
+routine public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:349b76de70cc
 routine public.template_wording_check(p_workspace_id uuid, p_config jsonb) -> void | function | definer | stable | exec:service_role | body:2d5eb567bc03
 routine public.till_category_code_for(p_workspace_id uuid, p_name text) -> text | function | definer | stable | exec:service_role | body:f46134778efb
 routine public.till_category_in_force(s services) -> text | function | invoker | stable | exec:authenticated,service_role | body:8b4e3946706e
@@ -5840,6 +5844,7 @@ trigger suppliers.master_references_known CREATE TRIGGER master_references_known
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger template_field_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.template_field_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_categories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_categories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_layouts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_layouts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_terminal_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_terminal_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

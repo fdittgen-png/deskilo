@@ -17794,6 +17794,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnung, die diese Gutschrift gutschreibt, konnte nicht gelesen werden; ihre E-Rechnung wurde nicht erstellt. Öffnen Sie die Rechnungen erneut und versuchen Sie es noch einmal.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Gutschrift zu Position $line der Rechnung $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.';
 
@@ -38251,6 +38256,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockChainOpen => 'Alle Bewegungen';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return '$amount bezahlt am $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount bezahlt am $date, vom Anbieter zurückgebucht';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Weitere Zahlungen sind auf der Rechnung erfasst.';
+
+  @override
   String get stockChainPieceTitle => 'Alle Bewegungen dieses Stücks';
 
   @override
@@ -38271,6 +38290,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockChainSaleTitle => 'Was dieser Verkauf genommen hat';
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Noch offen: $amount';
+  }
 
   @override
   String get stockChainTitle => 'Alle Bewegungen dieser Charge';

@@ -123,8 +123,9 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   setup call returning text) is read as a test. Run setup calls in a `do` block.
 - **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public function, and
   the database job fails when a migration changes a function without its file. One command, in the same branch:
-  `tool/function_snapshot_predict.sh [--also name,name] supabase/migrations/NNNN_x.sql` (every migration not yet on dev, in
-  order). It applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
+  `tool/function_snapshot_predict.sh [--also name,name] [supabase/migrations/NNNN_x.sql]`. It reads dev's schema version,
+  puts every migration of the branch above it first (and names them), refuses when dev is at a number this branch lacks
+  (merge the int branch), applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
   and removes the file of one they drop. `--also` names a function patched another way (an anchored `execute`): its dev text
   may differ from the replay, so take the job's `report/functions/<name>.sql` if the diff says so. Commit the changed files.
 - `docs/database/dictionary.json` drift only WARNS on a PR (#2089);

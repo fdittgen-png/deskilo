@@ -10146,6 +10146,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Avoir sur la ligne {line} de la facture {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
@@ -22550,10 +22562,14 @@
   "stockChainEmpty": "Aucun autre mouvement n'est enregistré.",
   "stockChainInvoice": "Facture {label}",
   "stockChainOpen": "Tous les mouvements",
+  "stockChainPaid": "Payé {amount} le {date}",
+  "stockChainPaymentReversed": "{amount} payé le {date}, repris par le prestataire",
+  "stockChainPaymentsMore": "D'autres paiements sont enregistrés sur la facture.",
   "stockChainPieceTitle": "Tous les mouvements de cette pièce",
   "stockChainPieces": "{count, plural, one{{count} pièce} other{{count} pièces}}",
   "stockChainReceipt": "Ticket {label}",
   "stockChainSaleTitle": "Ce que cette vente a pris",
+  "stockChainStillDue": "Reste dû : {amount}",
   "stockChainTitle": "Tous les mouvements de ce lot",
   "stockChainTookLot": "Lot {code} · {quantity}",
   "stockChainTookPiece": "Pièce {tag}",

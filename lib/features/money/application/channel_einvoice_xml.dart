@@ -129,10 +129,7 @@ PrecedingInvoice? precedingInvoiceOf(Invoice invoice, Iterable<Invoice>? all) {
   if (credited == null) return null;
   for (final candidate in all ?? const <Invoice>[]) {
     if (candidate.id == credited) {
-      return PrecedingInvoice(
-        number: candidate.number,
-        issuedAt: candidate.issuedAt,
-      );
+      return PrecedingInvoice.of(candidate);
     }
   }
   throw ReferencedInvoiceUnknown(credited);

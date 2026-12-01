@@ -23187,6 +23187,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Credits line {line} of invoice {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
@@ -49165,6 +49177,34 @@
   "@stockChainOpen": {
     "description": "#4432 G18 trace chain"
   },
+  "stockChainPaid": "Paid {amount} on {date}",
+  "@stockChainPaid": {
+    "description": "#4173 G6 trace chain: a payment of a sold line's invoice; amount arrives formatted in the invoice's currency, date arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainPaymentReversed": "{amount} paid on {date}, taken back by the provider",
+  "@stockChainPaymentReversed": {
+    "description": "#4173 G6 trace chain: a payment the provider took back; amount arrives formatted in the invoice's currency, date arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainPaymentsMore": "More payments are recorded on the invoice.",
+  "@stockChainPaymentsMore": {
+    "description": "#4173 G6 trace chain: an invoice's payments"
+  },
   "stockChainPieceTitle": "Every movement of this piece",
   "@stockChainPieceTitle": {
     "description": "#4432 G18 trace chain"
@@ -49190,6 +49230,15 @@
   "stockChainSaleTitle": "What this sale took",
   "@stockChainSaleTitle": {
     "description": "#4436 G21 find by track ID"
+  },
+  "stockChainStillDue": "Still owed: {amount}",
+  "@stockChainStillDue": {
+    "description": "#4173 G6 trace chain: what the invoice still owes; amount arrives formatted in the invoice's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "stockChainTitle": "Every movement of this lot",
   "@stockChainTitle": {

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4558 -- a credit note of an issued invoice (its lines carry their exact
-// commercial facts) opens as a PDF, the original it is kept as. Where an
-// e-invoice format cannot state its lines yet (UBL, the national profiles:
-// #4162), the download and the send say so in words, never the generic error.
+// commercial facts) opens as a PDF, the original it is kept as, with the CII
+// that states its lines (#4162). Its UBL download and its Peppol send state
+// them too; where a national profile cannot state them yet (FatturaPA:
+// #4162), the send says so in words, never the generic error.
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
@@ -56,9 +57,10 @@ Map<String, Object?> _line(
     'tax_facts': <String, Object?>{},
     'amounts': {
       'currency': 'EUR',
-      'net_minor': '${(gross.abs() / 1.2).round()}',
-      'tax_minor': '${gross.abs() - (gross.abs() / 1.2).round()}',
-      'gross_minor': '${gross.abs()}',
+      // a credit note's line negates its amounts (1043)
+      'net_minor': '${gross.sign * (gross.abs() / 1.2).round()}',
+      'tax_minor': '${gross.sign * (gross.abs() - (gross.abs() / 1.2).round())}',
+      'gross_minor': '$gross',
       'rule': 'half_up_per_line',
     },
   },
@@ -163,7 +165,7 @@ void main() {
     expect(String.fromCharCodes(document!.bytes.take(5)), '%PDF-');
   });
 
-  group('an e-invoice that cannot state its lines yet says so', () {
+  group('its e-invoices state its lines, or say why not', () {
     const seller = InvoiceParty(
       name: 'pezenas1',
       street: '2 Place du Marché',
@@ -188,11 +190,14 @@ void main() {
     const said =
         "This document's lines cannot be stated in this e-invoice format yet, so no e-invoice was made. Its PDF is still available.";
 
-    Future<void> expectSaid(
+    /// Runs [build] as the app runs a download or a send: [said] is the
+    /// refusal it shows, or null when it builds the e-invoice instead.
+    Future<String?> run(
       WidgetTester tester,
-      String Function(EInvoiceInput input) build,
-    ) async {
-      final (_, credit) = await _credited();
+      String Function(EInvoiceInput input) build, {
+      String? said,
+    }) async {
+      final (money, credit) = await _credited();
       final input = EInvoiceInput(
         paymentReferenceRules: installedPaymentReferenceRules,
         nationalRules: installedNationalInvoiceRules,
@@ -201,11 +206,10 @@ void main() {
         buyer: buyer,
         lineText: (line) => invoiceLineText(const ReportStrings(), line),
         reference: ActiveTaxReference.current,
-        preceding: PrecedingInvoice(
-          number: 'F-2026-0042',
-          issuedAt: DateTime(2026, 11, 30),
-        ),
+        preceding: PrecedingInvoice.of(money.invoices.first),
+        creditedLineNote: const ReportStrings().creditedLine,
       );
+      String? built;
       await pumpApp(
         tester,
         Scaffold(
@@ -217,7 +221,7 @@ void main() {
                 domain: 'money',
                 message: 'e-invoice export failed',
                 errorText: 'generic',
-                action: () async => build(input),
+                action: () async => built = build(input),
               ),
               child: const Text('go'),
             ),
@@ -227,24 +231,37 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('go')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      final snack = tester.widget<SnackBar>(find.byType(SnackBar));
-      expect((snack.content as Text).data, said);
+      if (said == null) {
+        expect(find.byType(SnackBar), findsNothing);
+      } else {
+        final snack = tester.widget<SnackBar>(find.byType(SnackBar));
+        expect((snack.content as Text).data, said);
+      }
+      return built;
     }
 
-    testWidgets('the UBL download of a credit note', (tester) async {
-      await expectSaid(tester, buildInvoiceUbl);
-    });
-
-    testWidgets('the channel send of a credit note (Peppol, FatturaPA)', (
+    testWidgets('the UBL download of a credit note states its line (#4162)', (
       tester,
     ) async {
-      await expectSaid(
+      final xml = await run(tester, buildInvoiceUbl);
+      expect(xml, contains('Credits line 1 of invoice F-2026-0042'));
+    });
+
+    testWidgets('its Peppol send states it; its FatturaPA send says why not', (
+      tester,
+    ) async {
+      final xml = await run(
         tester,
         (input) => buildChannelEInvoiceXml(EInvoiceFormat.peppolBis, input),
       );
-      await expectSaid(
-        tester,
-        (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
+      expect(xml, contains('<cac:CreditNoteLine>'));
+      expect(
+        await run(
+          tester,
+          (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
+          said: said,
+        ),
+        isNull,
       );
     });
   });

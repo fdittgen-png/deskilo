@@ -17823,6 +17823,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La facture que cet avoir crédite n\'a pas pu être lue : sa facture électronique n\'a pas été produite. Rouvrez les factures puis réessayez.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Avoir sur la ligne $line de la facture $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.';
 
@@ -38315,6 +38320,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockChainOpen => 'Tous les mouvements';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Payé $amount le $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount payé le $date, repris par le prestataire';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'D\'autres paiements sont enregistrés sur la facture.';
+
+  @override
   String get stockChainPieceTitle => 'Tous les mouvements de cette pièce';
 
   @override
@@ -38335,6 +38354,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockChainSaleTitle => 'Ce que cette vente a pris';
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Reste dû : $amount';
+  }
 
   @override
   String get stockChainTitle => 'Tous les mouvements de ce lot';

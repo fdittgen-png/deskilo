@@ -100,7 +100,7 @@ class StockChainSection extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final (i, t) in value.took.indexed) _TookTile(index: i, track: t),
-                for (final s in value.steps)
+                for (final s in value.steps) ...[
                   ListTile(
                     key: ValueKey('stock-chain-step-${s.movementId}'),
                     contentPadding: EdgeInsets.zero,
@@ -113,6 +113,9 @@ class StockChainSection extends ConsumerWidget {
                     ].join(' · ')),
                     onTap: s.movementId == movementId ? null : () => context.push(Routes.stockMovement(s.movementId)),
                   ),
+                  if (s.document case final d? when d.kind == TraceDocumentKind.invoice && d.available)
+                    _InvoicePayments(movementId: s.movementId, document: d),
+                ],
                 if (value.truncated) Text(l10n.stockChainTruncated, key: const ValueKey('stock-chain-truncated')),
               ],
             ),
@@ -126,6 +129,40 @@ class StockChainSection extends ConsumerWidget {
           Text(_title(l10n), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           body,
+        ],
+      ),
+    );
+  }
+}
+
+/// #4173 -- what was paid of a step's invoice, as recorded: each payment matched to it (a reversed one says so), and
+/// what it still owes. Shown only when the reader may see the invoice (the server sends nothing else).
+class _InvoicePayments extends StatelessWidget {
+  const _InvoicePayments({required this.movementId, required this.document});
+
+  final String movementId;
+  final TraceDocument document;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final fmt = appFormatOf(context);
+    final due = document.stillDueMinor;
+    return Padding(
+      key: ValueKey('stock-chain-payments-$movementId'),
+      padding: const EdgeInsets.only(left: AppSpacing.md, bottom: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, p) in document.payments.indexed)
+            Text(
+              p.reversed
+                  ? l10n.stockChainPaymentReversed(fmt.money(p.amountMinor, currency: document.currency), fmt.date(p.paidOn))
+                  : l10n.stockChainPaid(fmt.money(p.amountMinor, currency: document.currency), fmt.date(p.paidOn)),
+              key: ValueKey('stock-chain-payment-$movementId-$i'),
+            ),
+          if (document.paymentsTruncated) Text(l10n.stockChainPaymentsMore, key: ValueKey('stock-chain-payments-more-$movementId')),
+          if (due != null && due > 0) Text(l10n.stockChainStillDue(fmt.money(due, currency: document.currency)), key: ValueKey('stock-chain-due-$movementId')),
         ],
       ),
     );

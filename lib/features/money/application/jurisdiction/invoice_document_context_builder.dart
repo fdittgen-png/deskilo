@@ -38,6 +38,7 @@ InvoiceDocumentContext invoiceDocumentContextOf(
   DateTime? correctedIssuedAt,
 }) {
   final invoice = input.invoice;
+  refuseCreditNoteWithoutPreceding(input); // #4560 -- BG-3, as CII and UBL
   // #4162 — the national profiles state an integer quantity; the exact facts
   // of a commercial line reach CII and UBL only, so far.
   if (invoice.lines.any((l) => l.commercial != null)) {
@@ -63,7 +64,8 @@ InvoiceDocumentContext invoiceDocumentContextOf(
     currency: invoice.currency,
     currencyExponent: Currencies.minorDigits(invoice.currency),
     creditNote: invoice.isCreditNote,
-    replacesNumber: invoice.replacesNumber,
+    // #4560 -- a credit note names the invoice it credits (BG-3), with its date
+    replacesNumber: input.preceding?.number ?? invoice.replacesNumber,
     seller: _party(input.seller),
     buyer: _party(input.buyer),
     lines: [
@@ -103,7 +105,7 @@ InvoiceDocumentContext invoiceDocumentContextOf(
     transmitterId: transmitterId,
     progressive: _progressive(progressive, invoice.number),
     period: invoice.period ?? '',
-    correctedIssuedAt: correctedIssuedAt,
+    correctedIssuedAt: correctedIssuedAt ?? input.preceding?.issuedAt,
     euMemberStates: input.reference.euMembers(),
     euCodeAliases: input.reference.euAliases(),
   );

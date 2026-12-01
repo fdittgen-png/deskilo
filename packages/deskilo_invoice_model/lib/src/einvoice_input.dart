@@ -2,6 +2,8 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'invoice.dart';
+import 'invoice_line_commercial.dart';
+import 'invoice_structured_line.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
 /// What every invoice-document builder (UBL, CII, FatturaPA) renders from:
@@ -21,6 +23,7 @@ class EInvoiceInput {
     required this.paymentReferenceRules,
     required this.nationalRules,
     this.preceding,
+    this.creditedLineNote,
   });
 
   final Invoice invoice;
@@ -54,17 +57,41 @@ class EInvoiceInput {
   /// and issue date (BT-26). A credit note of an issued invoice
   /// (`creditOfInvoiceId`) is never built without it.
   final PrecedingInvoice? preceding;
+
+  /// #4162 -- the localized BT-127 note a credit-note line carries, naming the
+  /// line of [preceding] it credits by its position there ("Credits line 2 of
+  /// invoice F-2026-0042"). Asked only for a commercial credit-note line.
+  final String Function(int line, String invoiceNumber)? creditedLineNote;
 }
 
 /// #4558 -- the invoice a document refers to, as BG-3 states it.
 class PrecedingInvoice {
-  const PrecedingInvoice({required this.number, required this.issuedAt});
+  const PrecedingInvoice({
+    required this.number,
+    required this.issuedAt,
+    this.lineIds = const [],
+  });
+
+  /// [original] as a later document cites it.
+  factory PrecedingInvoice.of(Invoice original) => PrecedingInvoice(
+    number: original.number,
+    issuedAt: original.issuedAt,
+    lineIds: [
+      for (final line in original.lines)
+        if (line.amountCents > 0) line.commercialLineId ?? '',
+    ],
+  );
 
   /// BT-25, the preceding invoice's number.
   final String number;
 
   /// BT-26, the preceding invoice's issue date.
   final DateTime issuedAt;
+
+  /// #4162 -- the commercial line ids of the invoice's stated lines, in the
+  /// order its structured invoice numbers them (BT-126: its positive lines);
+  /// '' for a legacy line.
+  final List<String> lineIds;
 }
 
 /// #4558 -- a credit note of an issued invoice cites it (BG-3): built
@@ -74,4 +101,19 @@ void refuseCreditNoteWithoutPreceding(EInvoiceInput input) {
   if (input.invoice.creditOfInvoiceId != null && input.preceding == null) {
     throw ArgumentError('a credit note cites the invoice it credits (BG-3)');
   }
+}
+
+/// #4162 -- the BT-127 note of a credit-note line: the line of the preceding
+/// invoice it credits, by its position there. Null for any other line. A line
+/// that cites what the document cannot name is refused, never stated without
+/// its source.
+String? creditedLineNoteOf(EInvoiceInput input, StructuredCommercialLine? exact) {
+  if (exact == null || exact.creditsLineId.isEmpty) return null;
+  final preceding = input.preceding;
+  final note = input.creditedLineNote;
+  final at = preceding?.lineIds.indexOf(exact.creditsLineId) ?? -1;
+  if (preceding == null || note == null || at < 0) {
+    throw const CommercialOutputBlocked();
+  }
+  return note(at + 1, preceding.number);
 }

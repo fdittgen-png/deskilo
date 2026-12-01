@@ -17620,6 +17620,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Credits line $line of invoice $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.';
 
@@ -37841,6 +37846,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockChainOpen => 'Every movement';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Paid $amount on $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount paid on $date, taken back by the provider';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'More payments are recorded on the invoice.';
+
+  @override
   String get stockChainPieceTitle => 'Every movement of this piece';
 
   @override
@@ -37861,6 +37880,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockChainSaleTitle => 'What this sale took';
+
+  @override
+  String stockChainStillDue(String amount) {
+    return 'Still owed: $amount';
+  }
 
   @override
   String get stockChainTitle => 'Every movement of this lot';
