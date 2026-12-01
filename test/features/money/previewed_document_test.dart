@@ -5,6 +5,7 @@
 // total; a document whose lines do not add up to the accepted total is refused.
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
+import 'package:deskilo/features/money/domain/standalone_missing.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, Object?> _line(String label, String id, int net, int tax, num pct) => {
@@ -97,7 +98,7 @@ void main() {
     test('lines that do not add up to the accepted total are refused, never shown with one of the two', () {
       final d = _prep(accepted: 13000).documentOf(_accepted(lines));
       expect(d.ready, isFalse);
-      expect(d.missing, [totalMismatchKey]);
+      expect(d.missing, [StandaloneDraftFact.totalMismatch.wire]);
       expect(d.lines, isEmpty);
       expect(d.totalCents, 0);
     });

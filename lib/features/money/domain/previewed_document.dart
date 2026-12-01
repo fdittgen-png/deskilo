@@ -9,10 +9,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'customer_quote.dart';
+import 'standalone_missing.dart';
 
 /// The key a preview names when the lines it shows do not add up to the total
 /// it was told: the document is refused, never shown with one of the two.
-const String totalMismatchKey = 'total_mismatch';
+final String _totalMismatch = StandaloneDraftFact.totalMismatch.wire;
 
 class PreviewedDocument {
   const PreviewedDocument({
@@ -48,7 +49,7 @@ class PreviewedDocument {
   }
 
   /// The facts the server cannot accept, as it named them (`line_1_quantity`,
-  /// `due_on`, `draft_stale`, [totalMismatchKey]...). Empty when it can be issued.
+  /// `due_on`, `draft_stale`, [StandaloneDraftFact.totalMismatch]...). Empty when it can be issued.
   final List<String> missing;
   final List<InvoiceLine> lines;
   final int totalCents;
@@ -98,11 +99,11 @@ extension QuoteConversionDocument on QuoteConversionPrep {
   /// the total the issuer would now freeze. No new RPC: the lines are the
   /// accepted revision's own. The frozen lines must add up to the total that
   /// was accepted; if they do not, the document is refused with
-  /// [totalMismatchKey], never shown with one of the two.
+  /// [StandaloneDraftFact.totalMismatch], never shown with one of the two.
   PreviewedDocument documentOf(QuoteRevision accepted) {
     final lines = accepted.frozen;
     final disagrees = lines.isNotEmpty && _grossOfLines(lines) != acceptedTotalCents;
-    final keys = [...missing, if (disagrees && !missing.contains(totalMismatchKey)) totalMismatchKey];
+    final keys = [...missing, if (disagrees && !missing.contains(_totalMismatch)) _totalMismatch];
     if (keys.isNotEmpty) return PreviewedDocument(missing: keys, currency: currency);
     // The issuer's total moved since the acceptance: the accepted lines never
     // stand under the new total as if they added up. The document names the
