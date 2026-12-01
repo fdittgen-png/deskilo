@@ -15,6 +15,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     FutureOr<bool> Function(String workspaceId)? mayManage,
     FutureOr<bool> Function(String workspaceId)? isAdminOf,
     this.onRequested,
+    this.onEnded,
     DateTime Function()? clock,
   }) : mayManage = mayManage ?? _always,
        isAdminOf = isAdminOf ?? _always,
@@ -33,6 +34,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
 
   /// Told of each new request: the business asked and the link (the inbox notice).
   final void Function(String targetWorkspaceId, String linkId)? onRequested;
+
+  /// Told when an asked link is answered or withdrawn (the notice ends).
+  final void Function(String linkId, BillingPartyLinkState state)? onEnded;
 
   final DateTime Function() _clock;
 
@@ -161,6 +165,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
       _refuse(BillingPartyLinkRefusalKind.alreadyDecided);
     }
     _links[i] = (seller: l.seller, customer: l.customer, link: l.link.withState(next, _clock()));
+    onEnded?.call(linkId, next);
   }
 
   @override
@@ -181,6 +186,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
       customer: l.customer,
       link: l.link.withState(BillingPartyLinkState.revoked, _clock()),
     );
+    if (l.link.state == BillingPartyLinkState.requested) {
+      onEnded?.call(linkId, BillingPartyLinkState.revoked);
+    }
   }
 
   ({String seller, String customer, BillingPartyLink link}) _find(String id) =>

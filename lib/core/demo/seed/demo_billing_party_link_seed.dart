@@ -18,7 +18,8 @@ import '../demo_dataset.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
-import 'demo_freelancer_seed.dart' show demoKesslerLindnerId;
+import 'demo_freelancer_seed.dart' show demoFreelancerSpace, demoKesslerLindnerId;
+import 'demo_practice_seed.dart' show demoPracticeSpace;
 
 /// The Demo's verified link: Lindner Beratung → the Berlin practice.
 const demoLindnerLinkId = 'demo-link-lindner';
@@ -32,8 +33,11 @@ FakeBillingPartyLinkRepository seedDemoBillingPartyLinks(DemoFixture fixture) {
           )
           .firstOrNull;
   final repository = FakeBillingPartyLinkRepository(
+    // every business of the Demo by name, whichever persona reads: the
+    // seller's name is what the business asked reads, member there or not
     businesses: {
       for (final w in fixture.workspaces.workspaces) w.id: w.name,
+      for (final w in [demoFreelancerSpace(), demoPracticeSpace()]) w.id: w.name,
     },
     clock: () => fixture.seededAt,
     mayManage: (workspaceId) async => effectivePermissions(
@@ -65,6 +69,14 @@ FakeBillingPartyLinkRepository seedDemoBillingPartyLinks(DemoFixture fixture) {
           status: EventStatus.applied,
           createdAt: fixture.seededAt,
         ),
+      );
+    },
+    onEnded: (linkId, state) {
+      final events = fixture.events.events;
+      final i = events.indexWhere((e) => e.id == 'demo-link-notice-$linkId');
+      if (i < 0) return;
+      events[i] = events[i].copyWith(
+        payload: {...events[i].payload, 'ended': state.name},
       );
     },
   );
