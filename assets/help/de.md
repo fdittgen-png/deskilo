@@ -3389,6 +3389,8 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
 
+**Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Barverkäufe, 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 1 012,35 gezählt gegen 1 012,85 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
+
 ### Die Tasten der Kasse in Kategorien gruppieren
 
 **Zielgruppe:** Administrator:in · Inhaber

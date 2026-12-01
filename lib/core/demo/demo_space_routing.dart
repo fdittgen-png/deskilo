@@ -471,6 +471,7 @@ List<Override> _tillOverrides(DemoSpaces<DemoTill> tills, DemoSpaces<DemoTillDra
     counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
     // #4367 — the drawer follows the business's settings and the person's rights, as the server does.
     tillDrawerPortProvider.overrideWith((ref) {
+      demoPickSpace<DemoTill>(ref, tills); // the space's till seeds its drawer (the home shop's closed Saturday)
       return demoPickSpace<DemoTillDrawer>(ref, drawers)
         ..rules = (() => ref.read(currentSettingsProvider).asData?.value == null
             ? const DrawerSettings(blindCount: true, byDenomination: false, paidOutLimitMinor: 0)
@@ -488,7 +489,8 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
     country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
   );
-  return key == DemoSpaceKey.home ? (till..seed()) : till;
+  // #4367 -- the home shop also has its closed Saturday on the front counter
+  return key == DemoSpaceKey.home ? (till..seed()..seedSaturday()) : till;
 });
 
 /// #4367 — the drawer's settings as the business has them.

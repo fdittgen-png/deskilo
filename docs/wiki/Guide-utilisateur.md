@@ -3551,6 +3551,8 @@ Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, q
 
 **Clôture de la journée.** Une personne qui peut voir les finances ouvre **Clôture de la journée** depuis le tiroir-caisse et appuie sur **Clôturer la journée** quand chaque caisse est fermée (une caisse encore ouverte est nommée et refuse la clôture). Les sessions fermées du jour forment un rapport numéroté : chaque session avec l'attendu, le compté, l'écart et son motif, les encaissements par moyen de paiement et par taux de taxe, les espèces entrées et sorties, les remboursements et la plage des numéros de tickets. **Journées clôturées** liste les rapports déjà faits ; une journée clôturée ne change jamais. C'est le registre propre de l'entreprise ; le contenu légal qu'un pays demande à une clôture de journée vient avec son propre module.
 
+**Enregistrer en A4 pour la comptabilité** enregistre le rapport en PDF sur une feuille A4, sur tout appareil et quel que soit le papier de la caisse. Dans la Démo, le samedi du comptoir est déjà clôturé : ouvert avec 150,00, vingt ventes en espèces, 12,40 de lait d'avoine payés depuis le tiroir pour sa facture, et 1 012,35 comptés pour 1 012,85 attendus, les 0,50 manquants fermés avec **Coin dropped**.
+
 <!-- anchor: user.money.till-categories -->
 ### Regrouper les touches de la caisse en catégories
 

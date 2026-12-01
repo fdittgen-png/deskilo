@@ -595,6 +595,66 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
     return sold.number;
   }
 
+  /// #4367 -- the Demo shop's Saturday on the front counter, closed with its day: the till opened with 150.00, twenty
+  /// cash sales (875.25), 12.40 of oat milk paid out of the drawer for its bill ([kDemoSaturdayMilkBill]), counted
+  /// 1 012.35 against the 1 012.85 expected (-0.50, a coin dropped), and the day's report.
+  void seedSaturday() {
+    final drawer = this.drawer;
+    final clock = this.clock;
+    if (drawer == null || clock == null) return;
+    final saturday = demoSaturdayBefore(clock());
+    const till = 'demo-till-front';
+    final session = drawer.seedSession(till, 15000);
+    final prices = {
+      'beans': DemoStockRegistry.catalogue['demo-item-beans']!.$2,
+      'milk': DemoStockRegistry.catalogue['demo-item-milk']!.$2,
+      'mugs': DemoStockRegistry.catalogue['demo-item-mugs']!.$2,
+    };
+    for (final (i, basket) in kDemoSaturdayBaskets.indexed) {
+      final id = 'demo-receipt-saturday-${i + 1}';
+      final lines = <CounterBookLine>[];
+      void add(String label, int count, String unit, int price, {bool goods = true}) {
+        if (count == 0) return;
+        final no = lines.length + 1;
+        lines.add(CounterBookLine(
+          id: '$id-line-$no',
+          lineNo: no,
+          label: label,
+          quantity: '$count',
+          unit: unit,
+          grossMinor: count * price,
+          goods: goods,
+        ));
+      }
+
+      add(_beansName, basket.beans, 'kg', prices['beans']!);
+      add('Oat milk', basket.milk, 'l', prices['milk']!);
+      add('Mug', basket.mugs, 'unit', prices['mugs']!);
+      add('Coffee to go', basket.coffees, 'unit', kDemoCoffeeToGoMinor, goods: false);
+      final gross = lines.fold(0, (a, l) => a + l.grossMinor);
+      final tax = _tax(gross);
+      final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
+      final sale = _Rec(id: id, kind: 'sale', lines: lines, totals: totals)
+        ..state = 'finalized'
+        ..number = _number()
+        ..tillId = till
+        ..finalizedAt = saturday.add(Duration(minutes: 30 * i));
+      final tender = 'demo-tender-${++_tenderSeq}';
+      sale.tenders.add(CounterBookTender(id: tender, part: 1, kind: 'cash', amountMinor: gross, state: 'accepted'));
+      _book[id] = sale;
+      drawer.recordCashSale(till, gross, number: sale.number);
+    }
+    drawer.seedClosedDay(
+      session,
+      paidOutMinor: 1240,
+      purchaseId: kDemoSaturdayMilkBill,
+      countedMinor: 101235,
+      reason: 'coin_dropped',
+      reasonName: 'Coin dropped',
+      businessDate: saturday.toIso8601String().substring(0, 10),
+    );
+  }
+
   /// The Demo's book as a visitor finds it: two oat milks and a bag of beans sold for cash, and a bag of beans whose
   /// card answer was lost at the terminal, waiting for the terminal's journal to be read.
   /// Opens the book with one cash sale and one sale whose card answer was lost.
@@ -633,3 +693,41 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
     );
   }
 }
+
+/// #4367 -- the Saturday the Demo's front counter was worked and closed: the one of the week before [now]'s day, so it
+/// is always past whatever day the Demo opens on (the receipts from 9:00, one every half hour).
+DateTime demoSaturdayBefore(DateTime now) {
+  final day = DateTime.utc(now.year, now.month, now.day);
+  final back = (day.weekday - DateTime.saturday) % 7;
+  return day.subtract(Duration(days: back == 0 ? 7 : back)).add(const Duration(hours: 9));
+}
+
+/// #4367 -- the bill of the oat milk paid out of the drawer that Saturday (demo_purchase_seed.dart).
+const String kDemoSaturdayMilkBill = 'demo-bill-milk-saturday';
+
+/// #4367 -- a coffee to go, sold at the counter as a service.
+const int kDemoCoffeeToGoMinor = 235;
+
+/// #4367 -- the Saturday's twenty cash sales: bags of beans, litres of oat milk, mugs and coffees to go; 875.25 in all.
+const List<({int beans, int milk, int mugs, int coffees})> kDemoSaturdayBaskets = [
+  (beans: 2, milk: 1, mugs: 0, coffees: 2),
+  (beans: 1, milk: 1, mugs: 0, coffees: 1),
+  (beans: 2, milk: 2, mugs: 0, coffees: 1),
+  (beans: 1, milk: 3, mugs: 1, coffees: 2),
+  (beans: 2, milk: 0, mugs: 0, coffees: 1),
+  (beans: 1, milk: 1, mugs: 0, coffees: 1),
+  (beans: 2, milk: 2, mugs: 0, coffees: 2),
+  (beans: 1, milk: 3, mugs: 0, coffees: 1),
+  (beans: 2, milk: 0, mugs: 0, coffees: 1),
+  (beans: 1, milk: 1, mugs: 0, coffees: 2),
+  (beans: 2, milk: 2, mugs: 1, coffees: 1),
+  (beans: 1, milk: 3, mugs: 0, coffees: 1),
+  (beans: 2, milk: 0, mugs: 0, coffees: 2),
+  (beans: 1, milk: 1, mugs: 0, coffees: 1),
+  (beans: 2, milk: 2, mugs: 0, coffees: 1),
+  (beans: 1, milk: 3, mugs: 0, coffees: 2),
+  (beans: 2, milk: 0, mugs: 0, coffees: 1),
+  (beans: 1, milk: 1, mugs: 1, coffees: 1),
+  (beans: 2, milk: 2, mugs: 0, coffees: 2),
+  (beans: 1, milk: 3, mugs: 0, coffees: 1),
+];
