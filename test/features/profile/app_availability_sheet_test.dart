@@ -12,6 +12,7 @@ import 'package:deskilo/core/instance/app_availability.dart';
 import 'package:deskilo/core/instance/app_availability_providers.dart';
 import 'package:deskilo/core/instance/app_channel.dart';
 import 'package:deskilo/core/instance/data/app_availability_repository.dart';
+import 'package:deskilo/core/instance/data/app_availability_rows.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/profile/presentation/widgets/app_availability_sheet.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class _FakeAvailability implements AppAvailabilityRepository {
   Refusal? refusal;
 
   @override
-  Future<AppAvailability> read() async => AppAvailability.fromJson(_answer);
+  Future<AppAvailability> read() async => appAvailabilityFromJson(_answer);
 
   @override
   Future<AppReceiptRecorded> record(AppReceiptDraft draft) async {

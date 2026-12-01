@@ -103,7 +103,8 @@ class _AvailabilityList extends StatelessWidget {
         AppSpacing.lg,
         AppSpacing.md,
         AppSpacing.lg,
-        AppSpacing.xl * 4,
+        // the last receipt ends above the floating button
+        kFabSafeBottom,
       ),
       children: [
         Text(

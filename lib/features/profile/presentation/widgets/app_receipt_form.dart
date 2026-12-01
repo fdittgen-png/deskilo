@@ -108,7 +108,7 @@ Future<bool> showAppReceiptForm(
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('app-receipt-number'),
-          controller: fields['number'],
+          controller: fields[AppReceiptField.number.name],
           fieldKey: AppReceiptField.number.name,
           label: l10n.appAvailabilityFieldNumber,
           keyboardType: TextInputType.number,
@@ -151,7 +151,7 @@ Future<bool> showAppReceiptForm(
         const FormGap(),
         AppTextField(
           key: const ValueKey('app-receipt-evidence'),
-          controller: fields['evidence'],
+          controller: fields[AppReceiptField.evidence.name],
           fieldKey: AppReceiptField.evidence.name,
           label: l10n.appAvailabilityFieldEvidence,
           helper: l10n.appAvailabilityFieldEvidenceHelper,

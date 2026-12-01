@@ -40,29 +40,6 @@ class AppAvailabilityReceipt {
 
   /// The channel, or null for one this app does not know.
   AppChannel? get channel => AppChannel.fromWire(channelWire);
-
-  /// The receipt in [raw], or null when it lacks what a receipt is.
-  static AppAvailabilityReceipt? fromJson(Object? raw) {
-    if (raw is! Map) return null;
-    final id = raw['id'], channel = raw['channel'], evidence = raw['evidence'];
-    final number = _int(raw['number']), since = _day(raw['since']);
-    if (id is! String ||
-        channel is! String ||
-        number == null ||
-        since == null) {
-      return null;
-    }
-    final corrects = raw['corrects'];
-    return AppAvailabilityReceipt(
-      id: id,
-      number: number,
-      channelWire: channel,
-      since: since,
-      evidence: evidence is String ? evidence : '',
-      correctsId: corrects is String ? corrects : null,
-      recorded: DateTime.tryParse('${raw['recorded']}'),
-    );
-  }
 }
 
 /// What `app_availability_v1()` answers: the channels promised, the support
@@ -105,38 +82,6 @@ class AppAvailability {
       if (!receipts.any((r) => r.channelWire == channel && r.number >= number))
         channel,
   ];
-
-  /// The answer in [raw]; a receipt that cannot be read is left out, an
-  /// answer without its day is refused.
-  static AppAvailability fromJson(Object? raw) {
-    final map = raw is String ? jsonDecode(raw) : raw;
-    if (map is! Map) {
-      throw const FormatException('app availability: not an object');
-    }
-    final today = _day(map['today']);
-    if (today == null) throw const FormatException('app availability: no day');
-    final promised = map['promised'],
-        receipts = map['receipts'],
-        earliest = map['earliest'];
-    return AppAvailability(
-      promised: [
-        if (promised is List)
-          for (final p in promised)
-            if (p is String) p,
-      ],
-      windowDays: _int(map['window_days']),
-      today: today,
-      receipts: [
-        if (receipts is List)
-          for (final r in receipts) ?AppAvailabilityReceipt.fromJson(r),
-      ],
-      earliest: {
-        if (earliest is Map)
-          for (final MapEntry(:key, :value) in earliest.entries)
-            ?int.tryParse('$key'): _day(value),
-      },
-    );
-  }
 }
 
 /// A field of the receipt form, by the name the server's DKY03 detail gives.
@@ -204,10 +149,10 @@ AppReceiptField? refusedReceiptField(Object error) {
   final details = serverErrorDetails(error);
   if (details == null) return null;
   try {
-    final decoded = jsonDecode(details);
-    return decoded is Map
-        ? AppReceiptField.fromWire('${decoded['field']}')
-        : null;
+    return switch (jsonDecode(details)) {
+      {'field': final String field} => AppReceiptField.fromWire(field),
+      _ => null,
+    };
   } on FormatException catch (e, st) {
     TraceLogger.instance.warn(
       'instance',
@@ -241,25 +186,3 @@ class AppAvailabilityCommands {
 
 /// The day [d] names, without its time.
 DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
-
-int? _int(Object? raw) => switch (raw) {
-  final int n => n,
-  final num n => n.toInt(),
-  final String s => int.tryParse(s),
-  _ => null,
-};
-
-/// A server date ('2026-12-01'), or null.
-DateTime? _day(Object? raw) {
-  if (raw is! String || raw.length < 10) return null;
-  final parsed = DateTime.tryParse(raw.substring(0, 10));
-  return parsed == null
-      ? null
-      : DateTime(parsed.year, parsed.month, parsed.day);
-}
-
-/// [day] as the server writes a date.
-String appReceiptDayWire(DateTime day) =>
-    '${day.year.toString().padLeft(4, '0')}-'
-    '${day.month.toString().padLeft(2, '0')}-'
-    '${day.day.toString().padLeft(2, '0')}';
