@@ -50,6 +50,11 @@ import 'accounting_targets_xero.dart';
 export 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 export 'accounting_target.dart';
 
+/// The client code of a French auxiliary account: the plan comptable's practice of up to 13
+/// capitals and digits after the collective's root (411DUPONT01). The FEC and Pennylane read the same.
+const _frAuxiliaryCodeLength = 13;
+const _frAuxiliaryCode = CustomerIdRule(maxLength: _frAuxiliaryCodeLength, charset: r'[A-Z0-9]+');
+
 /// SAF-T, invoicing subset — the OECD tree, ledger omitted on purpose.
 @visibleForTesting
 const safTFormat = AccountingFormat(
@@ -250,10 +255,7 @@ const List<AccountingTarget> accountingTargets = [
     operations: {AccountingOperation.sale, AccountingOperation.credit, AccountingOperation.receipt, AccountingOperation.refund, AccountingOperation.writeOff, AccountingOperation.expense},
     taxCodeModel: TaxCodeModel.none,
     format: fecFormat,
-    // #2376 — the client code of an auxiliary account: the plan
-    // comptable's practice of up to 13 capitals and digits after the
-    // collective's root (411DUPONT01).
-    customerIdRule: CustomerIdRule(maxLength: 13, charset: r'[A-Z0-9]+'),
+    customerIdRule: _frAuxiliaryCode,
   ),
   AccountingTarget(
     id: 'fr_ereporting',
@@ -427,7 +429,7 @@ const List<AccountingTarget> accountingTargets = [
     payload: AccountingPayload.journal,
     operations: {AccountingOperation.sale, AccountingOperation.credit, AccountingOperation.receipt, AccountingOperation.refund, AccountingOperation.writeOff},
     taxCodeModel: TaxCodeModel.perRate,
-    customerIdRule: CustomerIdRule(maxLength: 13, charset: r'[A-Z0-9]+'),
+    customerIdRule: _frAuxiliaryCode,
     // A company API token from Pennylane's settings, or a sign-in where
     // the installation registered a Pennylane partner application.
     connectsBy: {AccountingAuthKind.token, AccountingAuthKind.oauth2},

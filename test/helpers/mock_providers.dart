@@ -861,7 +861,6 @@ List<Override> _moneyOverrides(
   MoneyRepository money,
   CreditMoveRepository? creditMoves,
 ) => [
-      moneyRepositoryProvider.overrideWithValue(money),
       invoiceQueriesProvider.overrideWithValue(money),
       invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money)),
       memberAccountQueriesProvider.overrideWithValue(money),

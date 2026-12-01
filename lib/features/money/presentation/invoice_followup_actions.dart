@@ -17,6 +17,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/state/policy_read.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -67,7 +68,7 @@ Future<void> requestInvoiceWriteoffDialog(
           TextField(
             key: const ValueKey('invoice-writeoff-reason'),
             controller: reasonController,
-            maxLength: 300,
+            maxLength: TextLimits.writeOffReason,
             maxLines: 2,
             decoration: InputDecoration(
               labelText:

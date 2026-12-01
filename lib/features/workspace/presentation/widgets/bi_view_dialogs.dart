@@ -45,7 +45,7 @@ class _NameDialogState extends State<BiNameDialog> {
         key: const ValueKey('bi-views-name'),
         controller: _name,
         autofocus: true,
-        maxLength: 80,
+        maxLength: BiSavedView.maxName,
         decoration: InputDecoration(labelText: l10n.biViewName),
       ),
       actions: [
@@ -114,7 +114,7 @@ class _SaveDialogState extends State<BiSaveDialog> {
               key: const ValueKey('bi-views-name'),
               controller: _name,
               autofocus: true,
-              maxLength: 80,
+              maxLength: BiSavedView.maxName,
               decoration: InputDecoration(labelText: l10n.biViewName),
             ),
             if (widget.canShare)

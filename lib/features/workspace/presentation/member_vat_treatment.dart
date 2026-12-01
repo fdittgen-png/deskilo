@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -95,7 +96,7 @@ Future<void> pickMemberVatTreatment(
               TextField(
                 key: const Key('vat-treatment-reason'),
                 controller: reason,
-                maxLength: 200,
+                maxLength: TextLimits.vatExemptionReason,
                 decoration: InputDecoration(
                   labelText: l10n.vatTreatmentReasonField,
                   counterText: '',

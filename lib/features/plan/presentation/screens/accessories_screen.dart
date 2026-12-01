@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -264,7 +265,7 @@ class _AccessorySheetState extends State<_AccessorySheet> {
           TextField(
             controller: _name,
             autofocus: widget.accessory == null,
-            maxLength: 80,
+            maxLength: TextLimits.accessoryName,
             decoration: InputDecoration(
               labelText: l10n.accessoriesName,
             ),

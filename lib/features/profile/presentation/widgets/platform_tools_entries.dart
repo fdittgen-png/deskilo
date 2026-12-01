@@ -13,6 +13,7 @@ import '../../../../core/settings/settings.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/presentation/widgets/settings_editor.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import 'app_availability_sheet.dart';
 
 class PlatformToolsEntries extends ConsumerWidget {
   const PlatformToolsEntries({super.key});
@@ -30,6 +31,13 @@ class PlatformToolsEntries extends ConsumerWidget {
               ref,
               FeatureSheet.taxReferenceEditor,
             ),
+          ),
+          // #3732 — since when each app is available on each promised channel.
+          ListTile(
+            key: const ValueKey('profiles-app-availability'),
+            leading: const Icon(Icons.system_update_outlined),
+            title: Text(context.l10n.appAvailabilityTitle),
+            onTap: () => showAppAvailabilitySheet(context),
           ),
           // #2484 — the platform's default values of the settings registry.
           if (ref

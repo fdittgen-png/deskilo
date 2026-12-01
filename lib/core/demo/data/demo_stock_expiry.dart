@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/stock/domain/stock_expiry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
+import 'demo_stock_ids.dart';
 import 'demo_stock_tags.dart';
 
 class _Lot {
@@ -26,10 +27,10 @@ class _Lot {
 }
 
 const _lots = [
-  _Lot('demo-item-milk', 'Oat milk', 'MILK-09', -6, '2', 'l', 'demo-place-main', 'MAIN', 'Main store'),
-  _Lot('demo-item-milk', 'Oat milk', 'MILK-12', 4, '6', 'l', 'demo-place-main', 'MAIN', 'Main store'),
-  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-OLD', -2, '1', 'piece', 'demo-place-shelf', 'SHELF-A', 'Shelf A'),
-  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-1', 12, '1', 'piece', 'demo-place-back', 'BACK', 'Back room'),
+  _Lot('demo-item-milk', 'Oat milk', 'MILK-09', -6, '2', 'l', DemoStockPlace.main, 'MAIN', 'Main store'),
+  _Lot('demo-item-milk', 'Oat milk', 'MILK-12', 4, '6', 'l', DemoStockPlace.main, 'MAIN', 'Main store'),
+  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-OLD', -2, '1', 'piece', DemoStockPlace.shelf, 'SHELF-A', 'Shelf A'),
+  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-1', 12, '1', 'piece', DemoStockPlace.back, 'BACK', 'Back room'),
 ];
 
 /// The gift basket's lot expires this many days after the Demo's day.
@@ -137,9 +138,9 @@ class DemoStockExpiry implements StockExpiry {
   }
 
   static bool _atPlace(ExpiryRow r, String placeId) => switch (placeId) {
-    'demo-place-main' => r.locationCode == 'MAIN',
-    'demo-place-shelf' => r.locationCode == 'SHELF-A',
-    'demo-place-back' => r.locationCode == 'BACK',
+    DemoStockPlace.main => r.locationCode == 'MAIN',
+    DemoStockPlace.shelf => r.locationCode == 'SHELF-A',
+    DemoStockPlace.back => r.locationCode == 'BACK',
     _ => false,
   };
 }

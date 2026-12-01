@@ -53,8 +53,7 @@ Future<CommandOutcome<RepartitionBooked>> _book(
   FakeMoneyRepository repo, {
   bool remember = true,
 }) =>
-    bookRepartition(
-      repo,
+    Repartitions(repo, repo).book(
       workspaceId: 'ws-1',
       title: 'Internet',
       amountCents: 1000,
@@ -129,7 +128,7 @@ void _distributionGroup() {
     test('booked, when no validation rule holds them', () async {
       final repo = FakeMoneyRepository();
 
-      final done = await Repartitions(repo).distribute(
+      final done = await Repartitions(repo, repo).distribute(
         workspaceId: 'ws-1',
         title: 'Internet',
         amountCents: 1000,
@@ -147,7 +146,7 @@ void _distributionGroup() {
     test('waiting, when one does', () async {
       final repo = FakeMoneyRepository()..repartitionPolicyConfigured = true;
 
-      final done = await Repartitions(repo).distribute(
+      final done = await Repartitions(repo, repo).distribute(
         workspaceId: 'ws-1',
         title: 'Internet',
         amountCents: 1000,

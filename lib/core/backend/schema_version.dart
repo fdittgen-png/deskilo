@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../codes/pg_code.dart';
 import '../instance/schema_compatibility.dart';
 import '../lifecycle/app_foreground.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 
 part 'schema_version.g.dart';
@@ -39,7 +40,7 @@ Future<int?> readSchemaVersion(SupabaseClient client) async {
   try {
     final value = await client
         .rpc<Object?>('deskilo_schema_version')
-        .timeout(const Duration(seconds: 8));
+        .timeout(NetTimeouts.versionProbe);
     return value is int ? value : int.tryParse('$value');
   } on PostgrestException catch (e, st) {
     if (isMissingFunction(e)) return null;

@@ -11,6 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -212,13 +213,13 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
               key: const ValueKey('valuation-source'),
               controller: _source,
               label: l10n.valuationFieldSource,
-              maxLength: 100,
+              maxLength: TextLimits.valuationSourceSystem,
             ),
             AppTextField(
               key: const ValueKey('valuation-reference'),
               controller: _reference,
               label: l10n.valuationFieldReference,
-              maxLength: 200,
+              maxLength: TextLimits.valuationSourceReference,
             ),
             DropdownButtonFormField<String>(
               key: const ValueKey('valuation-movements'),
@@ -384,7 +385,7 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
                   key: const ValueKey('valuation-reason'),
                   controller: _reason,
                   label: l10n.valuationReason,
-                  maxLength: 300,
+                  maxLength: TextLimits.valuationConfirmReason,
                 ),
             ],
           ],

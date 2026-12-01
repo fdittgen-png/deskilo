@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../events/providers/event_providers.dart';
@@ -65,7 +66,7 @@ Future<void> settleCreditInvoiceDialog(
           TextField(
             key: const ValueKey('invoice-refund-note'),
             controller: noteController,
-            maxLength: 300,
+            maxLength: TextLimits.refundNote,
             maxLines: 2,
             decoration: InputDecoration(
               labelText:

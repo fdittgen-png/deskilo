@@ -8,49 +8,6 @@ part of 'money_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-
-@ProviderFor(moneyRepository)
-final moneyRepositoryProvider = MoneyRepositoryProvider._();
-
-final class MoneyRepositoryProvider
-    extends
-        $FunctionalProvider<MoneyRepository, MoneyRepository, MoneyRepository>
-    with $Provider<MoneyRepository> {
-  MoneyRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'moneyRepositoryProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$moneyRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<MoneyRepository> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  MoneyRepository create(Ref ref) {
-    return moneyRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(MoneyRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<MoneyRepository>(value),
-    );
-  }
-}
-
-String _$moneyRepositoryHash() => r'9bdaea43040eabcd9fbb098c331362166871db1d';
-
 /// The signed-in member's statement for a period ('yyyy-MM').
 /// #1449 — the decision behind Register payment: the sheet says what was
 /// chosen, this says which month it belongs to and whether there is
@@ -214,7 +171,7 @@ final class RepartitionsProvider
   }
 }
 
-String _$repartitionsHash() => r'c71888e14b6f28a005e593090293cff440157b47';
+String _$repartitionsHash() => r'c4f3d5ca84e49e9a7a601017e9f27436433042a6';
 
 /// #1449 — what a VAT period declares on the basis the workspace
 /// declares on, and whether the platform took it.

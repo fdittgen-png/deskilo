@@ -290,7 +290,7 @@ void _unknownSpace() {
     );
     addTearDown(container.dispose);
     await container.read(currentWorkspaceProvider.future);
-    expect(() => container.read(moneyRepositoryProvider), throwsA(predicate((e) => e.toString().contains('unknown demo space: ws-unknown'))));
+    expect(() => container.read(expenseRepositoryProvider), throwsA(predicate((e) => e.toString().contains('unknown demo space: ws-unknown'))));
     expect(() => container.read(kpiRepositoryProvider), throwsA(predicate((e) => e.toString().contains('unknown demo space: ws-unknown'))));
     // #3867 — the purchase and analysis routers fail closed too, never to the main space.
     expect(() => container.read(purchaseRepositoryProvider), throwsA(predicate((e) => e.toString().contains('unknown demo space: ws-unknown'))));

@@ -1122,6 +1122,129 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get appAvailabilityAdd => 'Add a receipt';
+
+  @override
+  String get appAvailabilityChannelNeeded => 'Choose the channel.';
+
+  @override
+  String get appAvailabilityCorrect => 'Correct';
+
+  @override
+  String get appAvailabilityCorrectTitle => 'Correct a receipt';
+
+  @override
+  String get appAvailabilityCorrects => 'Corrects an earlier receipt';
+
+  @override
+  String get appAvailabilityCorrectsInvalid =>
+      'A correction names a receipt of the same number and channel.';
+
+  @override
+  String get appAvailabilityCouldNotSave =>
+      'The receipt could not be recorded.';
+
+  @override
+  String appAvailabilityEarliest(String date) {
+    return 'Earliest floor raise: $date';
+  }
+
+  @override
+  String get appAvailabilityEmpty => 'No receipt is recorded yet.';
+
+  @override
+  String get appAvailabilityEvidenceInvalid =>
+      'Say what proves it, in at most 500 characters.';
+
+  @override
+  String get appAvailabilityFieldChannel => 'Channel';
+
+  @override
+  String get appAvailabilityFieldEvidence => 'Evidence';
+
+  @override
+  String get appAvailabilityFieldEvidenceHelper =>
+      'A store listing, a release page or a served commit.';
+
+  @override
+  String get appAvailabilityFieldNumber => 'Compatibility number';
+
+  @override
+  String get appAvailabilityFieldSince => 'Available since';
+
+  @override
+  String appAvailabilityNotYetDue(String channels) {
+    return 'Not yet due: $channels';
+  }
+
+  @override
+  String get appAvailabilityNothingPromised =>
+      'No channel is promised, so no raise of the oldest app accepted is ever due.';
+
+  @override
+  String appAvailabilityNumber(int number) {
+    return 'Compatibility number $number';
+  }
+
+  @override
+  String get appAvailabilityNumberInvalid =>
+      'Enter a whole number of at least 1.';
+
+  @override
+  String appAvailabilityPromised(String channels) {
+    return 'Promised channels: $channels';
+  }
+
+  @override
+  String get appAvailabilityRecord => 'Record';
+
+  @override
+  String appAvailabilitySince(String date) {
+    return 'Available since $date';
+  }
+
+  @override
+  String get appAvailabilitySinceInvalid =>
+      'Choose a day that is not after today.';
+
+  @override
+  String get appAvailabilityTitle => 'App availability';
+
+  @override
+  String appAvailabilityUnknownChannel(String wire) {
+    return 'Unknown channel ($wire)';
+  }
+
+  @override
+  String appAvailabilityWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Support window: $days days',
+      one: 'Support window: $days day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appChannelAndroidFdroid => 'F-Droid';
+
+  @override
+  String get appChannelAndroidPlay => 'Google Play';
+
+  @override
+  String get appChannelIos => 'App Store';
+
+  @override
+  String get appChannelMacos => 'macOS app';
+
+  @override
+  String get appChannelWeb => 'Web app';
+
+  @override
+  String get appChannelWindows => 'Windows app';
+
+  @override
   String get appTitle => 'DesKilo';
 
   @override
@@ -30697,6 +30820,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone has already decided this. The list shows the outcome.';
 
   @override
+  String get refusalAppFloorNotYet =>
+      'The oldest app accepted cannot be raised yet: a newer app has not been available on every promised channel for the support window.';
+
+  @override
+  String get refusalAppReceiptInvalid =>
+      'The receipt cannot be recorded: check the number, the channel, the day and the evidence.';
+
+  @override
+  String get refusalAppReceiptKept =>
+      'A receipt is never changed or deleted: record a correction instead.';
+
+  @override
   String get refusalBankFileRefused =>
       'The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.';
 
@@ -33972,6 +34107,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fixed by the software; it is shown so you know it exists.';
 
   @override
+  String get settingHintAppsPromises =>
+      'Whether this installation promises its apps on this channel. The oldest app accepted is raised only once a newer app has been available on every promised channel for the support window, counted from the receipts in App availability.';
+
+  @override
   String get settingHintAppsSupportWindowDays =>
       'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.';
 
@@ -34452,6 +34591,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHistoryEmpty => 'No stored version: the default applies.';
+
+  @override
+  String get settingLabelAppsPromisesAndroidFdroid => 'Promised on F-Droid';
+
+  @override
+  String get settingLabelAppsPromisesAndroidPlay => 'Promised on Google Play';
+
+  @override
+  String get settingLabelAppsPromisesIos => 'Promised on the App Store';
+
+  @override
+  String get settingLabelAppsPromisesMacos => 'Promised as a macOS app';
+
+  @override
+  String get settingLabelAppsPromisesWeb => 'Promised on the web app';
+
+  @override
+  String get settingLabelAppsPromisesWindows => 'Promised as a Windows app';
 
   @override
   String get settingLabelAppsSupportWindowDays =>

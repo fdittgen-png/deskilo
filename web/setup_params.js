@@ -74,6 +74,17 @@ const FED_RETENTION=[['1','optOneHour'],['6','optHours',{n:6}],['24','optHours',
 const FED_FACT_BATCH=[['100','optEntries',{n:100}],['250','optEntries',{n:250}],['500','optEntries',{n:500}],['1000','optEntries',{n:1000}],['2000','optEntries',{n:2000}]];
 // #3732 — the support window of older apps (platform setting apps.support_window_days): 1..365 days.
 const APP_SUPPORT_WINDOW=[['7','optDays',{n:7}],['14','optDays',{n:14}],['30','optDaysDefault',{n:30}],['60','optDays',{n:60}],['90','optDays',{n:90}],['180','optDays',{n:180}]];
+// #3732 (K5) — the support window's question, then the channels the apps are promised on (platform settings
+// apps.promises_<channel>): nothing promised, no raise of the oldest app accepted is ever due.
+function appSupportEls(){return [
+ selectEl(T('appSupportWindow'),'appSupport.windowDays',opts(APP_SUPPORT_WINDOW),T('appSupportWindowHint'),null,'identity'),
+ checkbox(T('appPromisesWeb'),T('appPromisesHint'),S.appSupport.promisesWeb,v=>set('appSupport.promisesWeb',v),'','identity'),
+ checkbox(T('appPromisesAndroidPlay'),T('appPromisesHint'),S.appSupport.promisesAndroidPlay,v=>set('appSupport.promisesAndroidPlay',v),'','identity'),
+ checkbox(T('appPromisesAndroidFdroid'),T('appPromisesHint'),S.appSupport.promisesAndroidFdroid,v=>set('appSupport.promisesAndroidFdroid',v),'','identity'),
+ checkbox(T('appPromisesIos'),T('appPromisesHint'),S.appSupport.promisesIos,v=>set('appSupport.promisesIos',v),'','identity'),
+ checkbox(T('appPromisesMacos'),T('appPromisesHint'),S.appSupport.promisesMacos,v=>set('appSupport.promisesMacos',v),'','identity'),
+ checkbox(T('appPromisesWindows'),T('appPromisesHint'),S.appSupport.promisesWindows,v=>set('appSupport.promisesWindows',v),'','identity'),
+]}
 // #4416 — the error reports apps send to this installation (platform settings trace.*): per person and hour 0..600,
 // the size cap 1024..262144 bytes, the retention 1..365 days.
 const TRACE_PER_HOUR=[['0','optReportsOff'],['5','optPerHour',{n:5}],['10','optPerHour',{n:10}],['20','optPerHourDefault',{n:20}],['60','optPerHour',{n:60}]];
@@ -203,6 +214,9 @@ const PARAM_META=[
  ['federation.answerWait','fedAnswerWait','enum',()=>FED_ANSWER_WAIT.map(x=>x[0])],
  ['federation.factBatch','fedFactBatch','enum',()=>FED_FACT_BATCH.map(x=>x[0])],
  ['appSupport.windowDays','appSupportWindow','enum',()=>APP_SUPPORT_WINDOW.map(x=>x[0])],
+ // #3732 (K5) — the channels the apps are promised on (platform settings apps.promises_<channel>).
+ ['appSupport.promisesWeb','appPromisesWeb','bool'],['appSupport.promisesAndroidPlay','appPromisesAndroidPlay','bool'],['appSupport.promisesAndroidFdroid','appPromisesAndroidFdroid','bool'],
+ ['appSupport.promisesIos','appPromisesIos','bool'],['appSupport.promisesMacos','appPromisesMacos','bool'],['appSupport.promisesWindows','appPromisesWindows','bool'],
  ['traceReports.perHour','traceReportsPerHour','enum',()=>TRACE_PER_HOUR.map(x=>x[0])],
  ['traceReports.maxBytes','traceReportMaxBytes','enum',()=>TRACE_MAX_BYTES.map(x=>x[0])],
  ['traceReports.retentionDays','traceReportRetention','enum',()=>TRACE_RETENTION.map(x=>x[0])],

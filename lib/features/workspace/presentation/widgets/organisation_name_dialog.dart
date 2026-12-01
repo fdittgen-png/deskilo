@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/form_kit.dart';
 
 /// Asks for the organisation's name.
@@ -41,7 +42,7 @@ class _OrganisationNameDialogState extends State<OrganisationNameDialog> {
         key: const ValueKey('organisation-name-field'),
         controller: _name,
         label: l10n.organisationName,
-        maxLength: 200,
+        maxLength: TextLimits.organisationName,
         autofocus: true,
       ),
       actions: [

@@ -6,10 +6,9 @@
 // leaves the Overview and comes back. The #4224 test compares the stores; this
 // one reads the screen's own providers and text.
 import 'package:deskilo/core/demo/data/event_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_descriptor.dart';
 import 'package:deskilo/features/workspace/presentation/screens/workspace_overview_screen.dart';
@@ -33,13 +32,13 @@ void main() {
       'request waiting, less overdue, now and after coming back', (
     tester,
   ) async {
-    final (_, container, router) = await openDemoSpaceAsOwner(
+    final (journey, container, router) = await openDemoSpaceAsOwner(
       tester,
       space: 'practice',
       size: const Size(1440, 900),
     );
     final workspaceId = container.read(currentWorkspaceProvider).value!.id;
-    final money = container.read(moneyRepositoryProvider) as FakeMoneyRepository;
+    final money = journey.fixture.space(DemoSpaceKey.of(workspaceId)).money;
     final events = container.read(eventRepositoryProvider) as FakeEventRepository;
 
     // A customer of the practice declares an open invoice paid.

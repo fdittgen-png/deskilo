@@ -7196,8 +7196,9 @@ Vous exploitez une installation et une nouvelle version de l'application arrive.
 
 1. Mettez d'abord le serveur à jour : appliquez ses nouvelles migrations, puis ses fonctions. Rien ne change pour les membres : une application déjà installée continue de fonctionner, car le serveur ne fait qu'ajouter.
 2. Publiez l'application. Avant tout envoi, le train de publication lit l'installation qu'il dessert et s'arrête, en nommant les migrations manquantes, quand l'installation est en retard, refuse la nouvelle application ou ne peut pas être lue. Une fois l'application publiée, la version du serveur y indique *À jour*, et une ancienne application indique *Le serveur est plus récent que cette app — mettez l'app à jour dès que possible*.
-3. Attendez le délai de prise en charge : [Profils](app:/profiles) → **Réglages de la plateforme (valeurs par défaut)** → **Versions de l'application** → **Délai de prise en charge des anciennes applications**. Il court à partir du jour où la nouvelle application est disponible sur le canal de distribution le plus lent, pas du jour où elle a été construite : l'examen d'un store peut prendre des jours.
-4. Seulement alors, relevez l'application la plus ancienne acceptée par l'installation, dans une migration à part. Une application en dessous affiche **Cette application doit être mise à jour** avec la façon de la mettre à jour sur sa plateforme ; rien de ce que le membre a saisi n'est perdu.
+3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Versions de l'application**.
+4. Lisez le relèvement au plus tôt dans **Disponibilité des applications** : le jour où l'application est devenue disponible sur le dernier canal promis, plus le **Délai de prise en charge des anciennes applications**. Tant qu'un canal promis n'a pas de justificatif, le numéro indique *Pas encore dû* avec les canaux qui manquent.
+5. À partir de ce jour, relevez l'application la plus ancienne acceptée par l'installation, dans une migration à part qui appelle d'abord `public.app_floor_raise_check(<numéro>)`. Avant ce jour, ou tant qu'un canal promis n'a pas de justificatif, la migration est refusée (DKY01) et rien n'en est appliqué. Une application sous le nouveau plancher affiche **Cette application doit être mise à jour** avec la façon de la mettre à jour sur sa plateforme ; rien de ce que le membre a saisi n'est perdu.
 
 **Bon à savoir**
 
@@ -7206,7 +7207,31 @@ Vous exploitez une installation et une nouvelle version de l'application arrive.
 - Le train de publication ne fait que lire l'installation : il n'applique aucune migration et ne change pas qui peut publier.
 - Ne relevez jamais l'application la plus ancienne acceptée dans la migration qui a besoin de la nouvelle application : les testeurs de cette installation seraient bloqués dès qu'elle est appliquée.
 
-**Voir aussi:** [Faire tourner votre propre serveur](help:user.advanced.own-server)
+**Voir aussi:** [Faire tourner votre propre serveur](help:user.advanced.own-server) · [Disponibilité des applications](help:user.advanced.app-availability)
+
+### Disponibilité des applications
+
+**Public:** Opérateur·rice
+
+Vous exploitez l'installation et enregistrez depuis quand chaque application est disponible sur chaque canal où vous la promettez. Le jour où l'application la plus ancienne acceptée peut être relevée se compte à partir de ces justificatifs.
+
+<!-- image: user-advanced-app-availability -->
+
+**Étapes**
+
+1. Ouvrez [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications**. Le haut nomme les canaux promis et le délai de prise en charge.
+2. Quand une application est disponible sur un canal, touchez **Ajouter un justificatif** et saisissez son **Numéro de compatibilité**, le **Canal**, **Disponible depuis** (aujourd'hui au plus tard, compté en UTC) et la **Preuve** : une fiche de boutique, une page de version ou un commit servi.
+3. Sous chaque numéro de compatibilité, du plus récent au plus ancien, lisez ses justificatifs et soit *Relèvement du plancher au plus tôt* avec sa date, soit *Pas encore dû* avec les canaux promis qui n'ont aucun justificatif de ce numéro ou d'un plus récent.
+4. Pour rectifier un justificatif, touchez **Corriger** : le même formulaire, avec son numéro et son canal, enregistre un nouveau justificatif qui désigne celui qu'il corrige.
+
+**Bon à savoir**
+
+- Seul le propriétaire de la plateforme lit et enregistre les justificatifs.
+- Le relèvement au plus tôt est le jour où une application de ce numéro ou d'un plus récent est devenue disponible sur le dernier canal promis, plus le délai de prise en charge.
+- Un justificatif n'est jamais modifié ni supprimé. Parmi les justificatifs d'un même numéro et d'un même canal, le jour le plus tardif compte : une correction n'avance jamais le relèvement.
+- Les canaux promis sont les réglages **Versions de l'application** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
+
+**Voir aussi:** [Publier une nouvelle version : le serveur d'abord](help:user.advanced.releases)
 
 ### Les assistants : ce que c'est
 

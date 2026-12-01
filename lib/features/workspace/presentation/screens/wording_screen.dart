@@ -25,6 +25,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/l10n/lexicon_defaults.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -306,7 +307,7 @@ class _TermTile extends StatelessWidget {
           key: const ValueKey('wording-field'),
           controller: controller,
           autofocus: true,
-          maxLength: 120,
+          maxLength: TextLimits.lexiconTerm,
           decoration: InputDecoration(
             labelText: l10n.wordingTitle,
             helperText: l10n.wordingResetHint,

@@ -18,6 +18,7 @@ Future<bool?> _openSheet(
   Future<String?> Function() onSubmit, {
   VoidCallback? onDispose,
   FieldErrors Function()? validate,
+  FieldErrors Function()? refusedFields,
 }) async {
   bool? result;
   await tester.pumpWidget(
@@ -35,6 +36,7 @@ Future<bool?> _openSheet(
                   onSubmit: onSubmit,
                   onDispose: onDispose,
                   validate: validate,
+                  refusedFields: refusedFields,
                   builder: (context, refresh) => [
                     AppTextField(
                       key: const ValueKey('name'),
@@ -163,6 +165,26 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('save')));
     await tester.pumpAndSettle();
     expect(submits, 1);
+    expect(find.text('New thing'), findsNothing, reason: 'closed on success');
+  });
+
+  testWidgets('a refusal that names a field is said under it, not above '
+      'the buttons', (tester) async {
+    var refused = <String, String>{'city': 'No such city.'};
+    await _openSheet(
+      tester,
+      () async => refused.isEmpty ? null : 'refused',
+      refusedFields: () => refused,
+    );
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pumpAndSettle();
+    expect(find.text('No such city.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('form-sheet-error')), findsNothing);
+    expect(find.text('New thing'), findsOneWidget, reason: 'still open');
+
+    refused = {};
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pumpAndSettle();
     expect(find.text('New thing'), findsNothing, reason: 'closed on success');
   });
 }

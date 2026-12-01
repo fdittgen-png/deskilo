@@ -9,6 +9,7 @@
 // empty result that reads as "no template does this".
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/page_sizes.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/template_capabilities.dart';
 import '../domain/template_inspection.dart';
@@ -62,7 +63,7 @@ class TemplateSearch {
     final ids = <String>{};
     String? cursor;
     for (var page = 0; page < maxPages; page++) {
-      final result = await server.search(required: features, limit: 100, cursor: cursor);
+      final result = await server.search(required: features, limit: PageSizes.templateSearchMax, cursor: cursor);
       ids.addAll(result.templates.map((t) => t.id));
       cursor = result.nextCursor;
       if (cursor == null) return ids;

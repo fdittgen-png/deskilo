@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 
 class ApplicationCommentDialog extends StatefulWidget {
   const ApplicationCommentDialog({super.key});
@@ -25,7 +26,7 @@ class _CommentState extends State<ApplicationCommentDialog> {
       title: Text(l10n.memberRejectJoin),
       content: TextField(
         controller: _comment,
-        maxLength: 4000,
+        maxLength: TextLimits.applicationComment,
         minLines: 2,
         maxLines: 5,
         key: const ValueKey('application-decision-comment'),

@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -407,7 +408,7 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
               AppTextField(
                 key: const ValueKey('allocation-basis'),
                 controller: _basis,
-                maxLength: 300,
+                maxLength: TextLimits.allocationRuleBasis,
                 label: l10n.allocationRuleBasis,
               ),
               ListTile(

@@ -86,7 +86,7 @@ void main() {
     container
       ..read(workspaceRepositoryProvider)
       ..read(floorPlanRepositoryProvider)
-      ..read(moneyRepositoryProvider)
+      ..read(expenseRepositoryProvider)
       ..read(purchaseRepositoryProvider)
       ..read(guestPassRepositoryProvider);
     expect(f.builtSpaces, {DemoSpaceKey.home});
@@ -96,7 +96,7 @@ void main() {
     await container.read(currentWorkspaceProvider.future);
     container
       ..read(floorPlanRepositoryProvider)
-      ..read(moneyRepositoryProvider)
+      ..read(expenseRepositoryProvider)
       ..read(purchaseRepositoryProvider)
       ..read(guestPassRepositoryProvider);
     expect(f.builtSpaces, {DemoSpaceKey.home, DemoSpaceKey.london});

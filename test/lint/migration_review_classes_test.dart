@@ -21,8 +21,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meta/meta.dart';
 
+import '../../tool/migration_share/share.dart';
 import 'lint_sources.dart';
 
 /// The first migration the rules apply to; earlier ones are grandfathered
@@ -46,10 +46,6 @@ final _create = RegExp(
 );
 
 final _restates = RegExp(r'--\s*restates\s+(\d{4})\b');
-
-/// The public functions [sql] creates, in order.
-List<String> definedFunctions(String sql) =>
-    [for (final m in _create.allMatches(_code(sql))) m.group(1)!.toLowerCase()];
 
 /// For each `create or replace function public.f` in [sql] that [latest] says an
 /// earlier migration defines: the number its comment must name, or a message
@@ -89,64 +85,6 @@ List<String> unstatedAudiences(String sql) {
       ).hasMatch(code))
         '${m.group(1)}.${m.group(2)}',
   ];
-}
-
-/// #4397 part 4 -- the first migration whose long restatements state their share of changed lines.
-const String _shareFrom = '1048';
-
-/// A body longer than this states its share.
-const int _shareOver = 80;
-
-final _restatesShare = RegExp(r'--\s*restates\s+(\d{4}):\s*(\d+)\s+of\s+(\d+)\s+lines?\s+changes?');
-
-/// The whole definition of public.[fn] in [sql] -- from `create or replace function` to the end of its body -- or null.
-@visibleForTesting
-String? definitionOf(String sql, String fn) {
-  final m = RegExp('create\\s+or\\s+replace\\s+function\\s+public\\.$fn\\s*\\(', caseSensitive: false).firstMatch(sql);
-  if (m == null) return null;
-  final open = RegExp(r'\bas\s+(\$[A-Za-z_]*\$)', caseSensitive: false).firstMatch(sql.substring(m.start));
-  if (open == null) return null;
-  final tag = open.group(1)!;
-  final bodyStart = m.start + open.end;
-  final close = sql.indexOf(tag, bodyStart);
-  return close < 0 ? null : sql.substring(m.start, close + tag.length);
-}
-
-/// The lines of [next] that are not in [previous] (a longest common subsequence of the lines, trailing blanks ignored).
-@visibleForTesting
-int changedLines(String previous, String next) {
-  List<String> linesOf(String s) => [for (final l in s.split('\n')) l.trimRight()];
-  final a = linesOf(previous), b = linesOf(next);
-  var row = List<int>.filled(b.length + 1, 0);
-  for (var i = 1; i <= a.length; i++) {
-    final cur = List<int>.filled(b.length + 1, 0);
-    for (var j = 1; j <= b.length; j++) {
-      cur[j] = a[i - 1] == b[j - 1] ? row[j - 1] + 1 : (row[j] > cur[j - 1] ? row[j] : cur[j - 1]);
-    }
-    row = cur;
-  }
-  return b.length - row[b.length];
-}
-
-/// What the restatement of [fn] in [sql] must say, given the newest earlier definition [previous] (the latest earlier
-/// migration of the branch that restates it, else its snapshot at the merge base): a message when its body is longer than
-/// [_shareOver] lines and the share line is missing or wrong, else null.
-@visibleForTesting
-String? shareFault(String sql, String fn, String previous) {
-  final next = definitionOf(sql, fn);
-  if (next == null) return null;
-  final lines = next.split('\n').length;
-  if (lines <= _shareOver) return null;
-  final added = changedLines(previous, next);
-  final m = RegExp('create\\s+or\\s+replace\\s+function\\s+public\\.$fn\\s*\\(', caseSensitive: false).firstMatch(sql)!;
-  final near = sql.substring(0, m.start).split('\n').reversed.take(4).join('\n');
-  final said = _restatesShare.firstMatch(near);
-  final want = '$added of $lines lines change';
-  if (said == null) return '$fn: say `-- restates NNNN: $want` ($lines lines restated whole)';
-  if (int.parse(said.group(2)!) != added || int.parse(said.group(3)!) != lines) {
-    return '$fn: says ${said.group(2)} of ${said.group(3)}, the newest earlier definition gives $want';
-  }
-  return null;
 }
 
 /// git's answer, or null where there is no git or no such revision.
@@ -201,27 +139,18 @@ void main() {
       return;
     }
     // the newest earlier definition of each function: a restatement earlier in the branch, else the snapshot at the base
-    final previous = <String, String>{};
-    final faults = <String>[];
-    for (final f in files) {
-      final name = nameOf(f);
-      if (name.compareTo(_shareFrom) < 0) continue;
-      if (_git(['cat-file', '-e', '$base:supabase/migrations/$name']) != null) continue; // on master already
-      final sql = f.readAsStringSync();
-      for (final fn in definedFunctions(sql).toSet()) {
-        final earlier = previous[fn] ??
-            _git(['show', '$base:supabase/schema/functions/$fn.sql'])?.split('\n').skip(2).join('\n');
-        if (earlier != null) {
-          final fault = shareFault(sql, fn, earlier);
-          if (fault != null) faults.add('$name: $fault');
-        }
-        final now = definitionOf(sql, fn);
-        if (now != null) previous[fn] = now;
-      }
-    }
+    // (tool/migration_share/share.dart, the counting tool/migration_predict.sh prints too)
+    final faults = [
+      for (final c in branchShares(
+        [for (final f in files) (name: nameOf(f), sql: f.readAsStringSync())],
+        onMaster: (name) => _git(['cat-file', '-e', '$base:supabase/migrations/$name']) != null,
+        snapshotAtBase: (fn) => _git(['show', '$base:supabase/schema/functions/$fn.sql'])?.split('\n').skip(2).join('\n'),
+      ))
+        if (c.fault != null) '${c.migration}: ${c.fault}',
+    ];
     expect(faults, isEmpty,
         reason: 'put `-- restates NNNN: K of N lines change` above each long restatement, K counted against the newest '
-            'earlier definition (tool/function_snapshot_predict.sh prints it for the snapshot at the base).');
+            'earlier definition (dart run tool/migration_share.dart, and tool/migration_predict.sh, print the exact line).');
   });
 
   test('a column a migration adds states its audience (AUDIENCE)', () {

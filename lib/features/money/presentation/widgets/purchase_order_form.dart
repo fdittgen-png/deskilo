@@ -19,6 +19,7 @@ import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -336,13 +337,13 @@ class PurchaseOrderForm {
         helper: recipientFrom == null ? null : l10n.purchaseOrderRecipientFromContact(recipientFrom!),
         keyboardType: TextInputType.emailAddress,
         autofillHints: const [AutofillHints.email],
-        maxLength: 254,
+        maxLength: TextLimits.orderRecipientEmail,
       ),
       AppTextField(
         key: const ValueKey('purchase-order-note'),
         controller: fields['note'],
         label: l10n.purchaseOrderNote,
-        maxLength: 1000,
+        maxLength: TextLimits.orderNote,
       ),
       for (var i = 0; i < lines; i++) ..._line(context, ref, l10n, i, refresh),
       const FormGap(),
@@ -445,7 +446,7 @@ class PurchaseOrderForm {
       controller: fields['desc-$i'],
       fieldKey: 'desc-$i',
       label: l10n.purchaseOrderDescription,
-      maxLength: 500,
+      maxLength: TextLimits.orderLineDescription,
     ),
     AppTextField(
       key: ValueKey('purchase-order-qty-$i'),

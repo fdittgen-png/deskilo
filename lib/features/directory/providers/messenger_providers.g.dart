@@ -244,7 +244,7 @@ final class MessengerInboxProvider
   MessengerInbox create() => MessengerInbox();
 }
 
-String _$messengerInboxHash() => r'29be75bee748c508e7098b0a3972c157370e1c8c';
+String _$messengerInboxHash() => r'2ffd111b0beee26755e9e124ccd9cdecca19395c';
 
 /// #2556 C1 — Me › Messages, composed from its sources: my personal
 /// conversations and groups where my account lives (the personal home,
