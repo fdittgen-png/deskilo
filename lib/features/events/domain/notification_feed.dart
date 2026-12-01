@@ -145,6 +145,8 @@ const _moneyEvents = <EventType>{
   // #4294 — stock and purchases are the Money area
   EventType.stockLow,
   EventType.einvoiceOutcomeUnknown,
+  // #4168 — a customer link asked by a business that bills this one
+  EventType.billingPartyLinkRequested,
 };
 
 /// The category a workspace event belongs to. A check-in/check-out is a

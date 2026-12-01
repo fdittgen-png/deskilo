@@ -3035,6 +3035,27 @@ La liste montre chaque invitation comme invitée, en lecture, expirée ou termin
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing)
 
+### Lier un client facturé à son entreprise
+
+**Public:** Administrateur·rice · Propriétaire
+
+Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'application, vous pouvez lui demander de confirmer que votre fiche client est cette entreprise. Un lien dit aux deux parties qui est qui et n'accorde rien à aucune : ce que le client lit de vos factures vient toujours de l'**Accès par compte**.
+
+**Étapes**
+
+1. Demandez au client son identifiant d'entreprise. Un administrateur de cette entreprise le trouve dans **Espace de coworking**, sous **Votre identifiant d'entreprise pour un fournisseur**, et le copie avec **Copier l'identifiant**.
+2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, et choisissez le lien à côté du client (**Lier à son entreprise**). Il vous faut le droit de gérer les clients facturés.
+3. Collez l'identifiant et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
+4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
+
+**Bon à savoir**
+
+- Un identifiant qui ne désigne aucune entreprise et celui de votre propre entreprise sont refusés avec les mêmes mots : un identifiant ne dit jamais si une entreprise existe.
+- Choisir de nouveau **Demander à l'entreprise** après une réponse perdue ne demande qu'une fois. Après un refus, vous pouvez redemander : c'est une nouvelle demande.
+- Chaque partie met fin à un lien avec **Mettre fin au lien**. Rien n'est effacé : la demande et sa réponse restent enregistrées.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
+
 ### Une facture client sans mois
 
 **Public:** Administrateur·rice · Propriétaire

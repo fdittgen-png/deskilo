@@ -319,7 +319,5 @@ String _refusalText(AppLocalizations l10n, BillingCustomerRefusalKind kind) =>
       BillingCustomerRefusalKind.notAllowed => l10n.billingCustomerNotAllowed,
       BillingCustomerRefusalKind.unknownCustomer => l10n.billingCustomerGone,
       BillingCustomerRefusalKind.nameNeeded => l10n.billingCustomerNameNeeded,
-      BillingCustomerRefusalKind.linkTarget => l10n.billingCustomerLinkTarget,
-      BillingCustomerRefusalKind.linkConflict => l10n.billingCustomerLinkConflict,
       BillingCustomerRefusalKind.other => l10n.billingCustomerSaveFailed,
     };

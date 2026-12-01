@@ -38,6 +38,8 @@ Rows marked ✓ are asserted by `test/core/demo/demo_persona_accountability_test
 | send a messenger message | signed with her name | signed with her name | signed with his name ✓ | — | |
 | send a member note | from her | from her | from him ✓ | — | |
 | send a conversation message | from her, to the other person of a direct thread ✓ | from her | from him, to the other person ✓ | — | only a current participant: a third person, or a member removed from the group, is refused ✓ (`send_conversation_message`, 0313) |
+| ask to link a billing customer to the business it is (#4168) | for a business where she holds `manageBillingCustomers`; asking for Kessler Conseil, which is Bruno's, is refused | per rights | Bruno asks for Kessler Conseil, which he owns | — | the request names the business by the id its admin gave; an id of no business and the seller's own are refused alike (`request_billing_party_link_v1`, 1048; asserted by `test/core/demo/demo_billing_party_link_test.dart`) |
+| answer a link request, or end a link (#4168) | an admin of the business asked: Ada confirms or refuses for the practice | an admin of that business | Bruno cannot answer for the practice: the link is unknown to him | — | the business asked is told once in its inbox, its owner the actor, and the notice ends with the answer; the link grants nothing (`decide_billing_party_link_v1`, 1048; the notice 1049; asserted by `test/core/demo/demo_billing_party_link_test.dart`) |
 
 ## Visibility
 

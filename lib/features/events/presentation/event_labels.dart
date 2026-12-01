@@ -18,6 +18,8 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.stockCountOverdue: l10n.eventTypeStockCountOverdue,
     EventType.stockLow: l10n.eventTypeStockLow,
     EventType.einvoiceOutcomeUnknown: l10n.eventTypeEinvoiceOutcomeUnknown,
+    EventType.billingPartyLinkRequested:
+        l10n.eventTypeBillingPartyLinkRequested,
     EventType.paymentInstructionsChange:
         l10n.eventTypePaymentInstructionsChange,
     EventType.reservation: l10n.eventTypeReservation,

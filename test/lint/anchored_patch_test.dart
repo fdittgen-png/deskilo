@@ -29,6 +29,12 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4168/1049 restates event_type_view_permissions and event_type_waits_for_decision from their LIVE definitions on dev
+  // (pg_get_functiondef, every patch carried: 0802's lists and the later types up to einvoice_outcome_unknown), adding
+  // billing_party_link_requested only; the predicted snapshots of both equal the live ones plus that type. pgTAP 653,
+  // 13, 455 and 456 green on dev with it, rolled back.
+  'event_type_view_permissions@1049',
+  'event_type_waits_for_decision@1049',
   // #4479/0992 restates item_group_param_kind from 0883's body as 0980 left it: the same three lists, the seven unit
   // parameters moved from 'proposal' to 'item'. pgTAP 600 and 588 green on dev with it, rolled back.
   'item_group_param_kind@0992',
@@ -310,8 +316,6 @@ const _overPatchCeiling = <String, int>{
   'delete_plan_object': 3,
   'deployable_entities': 7,
   'erase_my_membership': 4,
-  'event_type_view_permissions': 3,
-  'event_type_waits_for_decision': 3,
   'export_my_data': 27,
   'export_my_personal_data_v1': 3,
   'export_workspace_configuration': 15,

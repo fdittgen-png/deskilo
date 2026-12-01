@@ -138,6 +138,8 @@ select is((select (t -> 'columns')::text || ' ' || (t -> 'rows' -> 0 ->> 0) || '
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values (pg_temp.u(5), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'link4168-5@deskilo.test', '', now(), now(), now());
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(205), pg_temp.u(102), pg_temp.u(5), true, true, 'active');
+-- (from 1049 on the owner is also the actor of the link notices; an event keeps its actor, so they go first)
+delete from public.events where workspace_id = pg_temp.u(102) and type = 'billing_party_link_requested';
 delete from public.members where id = pg_temp.u(202);
 select is((select count(*)::text || ':' || count(decided_by)::text || ':' || count(revoked_by)::text
              from public.billing_party_link_decisions where workspace_id = pg_temp.u(102)), '2:0:0',

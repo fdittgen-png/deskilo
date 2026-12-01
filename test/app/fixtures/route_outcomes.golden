@@ -134,6 +134,7 @@ signed-out on  /settings -> /auth
 signed-out on  /settings/assistant-setup -> /auth
 signed-out on  /settings/assistants -> /auth
 signed-out on  /settings/colours -> /auth
+signed-out on  /settings/customer-links -> /auth
 signed-out on  /settings/data-stores -> /auth
 signed-out on  /settings/devices -> /auth
 signed-out on  /settings/master-data -> /auth
@@ -329,6 +330,7 @@ signed-out off /settings -> /auth
 signed-out off /settings/assistant-setup -> /auth
 signed-out off /settings/assistants -> /auth
 signed-out off /settings/colours -> /auth
+signed-out off /settings/customer-links -> /auth
 signed-out off /settings/data-stores -> /auth
 signed-out off /settings/devices -> /auth
 signed-out off /settings/master-data -> /auth
@@ -524,6 +526,7 @@ no-space on  /settings -> (open)
 no-space on  /settings/assistant-setup -> /me
 no-space on  /settings/assistants -> /me
 no-space on  /settings/colours -> /me
+no-space on  /settings/customer-links -> /me
 no-space on  /settings/data-stores -> /me
 no-space on  /settings/devices -> /me
 no-space on  /settings/master-data -> /me
@@ -719,6 +722,7 @@ no-space off /settings -> (open)
 no-space off /settings/assistant-setup -> /me
 no-space off /settings/assistants -> /me
 no-space off /settings/colours -> /me
+no-space off /settings/customer-links -> /me
 no-space off /settings/data-stores -> /me
 no-space off /settings/devices -> /me
 no-space off /settings/master-data -> /me
@@ -914,6 +918,7 @@ member on  /settings -> (open)
 member on  /settings/assistant-setup -> /calendar
 member on  /settings/assistants -> /calendar
 member on  /settings/colours -> /calendar
+member on  /settings/customer-links -> /calendar
 member on  /settings/data-stores -> /calendar
 member on  /settings/devices -> /calendar
 member on  /settings/master-data -> /calendar
@@ -1109,6 +1114,7 @@ member off /settings -> (open)
 member off /settings/assistant-setup -> /messages
 member off /settings/assistants -> /messages
 member off /settings/colours -> /messages
+member off /settings/customer-links -> /messages
 member off /settings/data-stores -> /messages
 member off /settings/devices -> /messages
 member off /settings/master-data -> /messages
@@ -1304,6 +1310,7 @@ admin on  /settings -> (open)
 admin on  /settings/assistant-setup -> /calendar
 admin on  /settings/assistants -> /calendar
 admin on  /settings/colours -> /calendar
+admin on  /settings/customer-links -> (open)
 admin on  /settings/data-stores -> /calendar
 admin on  /settings/devices -> /calendar
 admin on  /settings/master-data -> (open)
@@ -1500,6 +1507,7 @@ admin off /settings -> (open)
 admin off /settings/assistant-setup -> /messages
 admin off /settings/assistants -> /messages
 admin off /settings/colours -> /messages
+admin off /settings/customer-links -> (open)
 admin off /settings/data-stores -> /messages
 admin off /settings/devices -> /messages
 admin off /settings/master-data -> /settings
@@ -1695,6 +1703,7 @@ owner on  /settings -> (open)
 owner on  /settings/assistant-setup -> (open)
 owner on  /settings/assistants -> (open)
 owner on  /settings/colours -> /settings
+owner on  /settings/customer-links -> (open)
 owner on  /settings/data-stores -> /settings/master-data
 owner on  /settings/devices -> /settings
 owner on  /settings/master-data -> (open)
@@ -1891,6 +1900,7 @@ owner off /settings -> (open)
 owner off /settings/assistant-setup -> (open)
 owner off /settings/assistants -> (open)
 owner off /settings/colours -> /settings
+owner off /settings/customer-links -> (open)
 owner off /settings/data-stores -> /settings/master-data
 owner off /settings/devices -> /settings
 owner off /settings/master-data -> (open)

@@ -136,6 +136,7 @@
   "user.money.suppliers.balance": "Saldos de proveedores",
   "user.money.customers.billing": "Clientes facturados",
   "user.money.customers.access": "Acceso por cuenta de un cliente facturado",
+  "user.money.customers.link": "Vincular un cliente facturado con su empresa",
   "user.money.invoices.standalone": "Una factura de cliente sin mes",
   "user.money.invoices.goods": "Bienes en una factura",
   "user.money.invoices.credit-note": "Facturas rectificativas",
