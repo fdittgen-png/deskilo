@@ -66,7 +66,7 @@ void main() {
       'reservations': container.read(reservationRepositoryProvider),
       'events': container.read(eventRepositoryProvider),
       'calendar': container.read(calendarRepositoryProvider),
-      'money': container.read(moneyRepositoryProvider),
+      'money': container.read(expenseRepositoryProvider),
       'purchases': container.read(purchaseRepositoryProvider),
       'suppliers': container.read(supplierRepositoryProvider),
     };
@@ -77,7 +77,7 @@ void main() {
       'reservations': container.read(reservationRepositoryProvider),
       'events': container.read(eventRepositoryProvider),
       'calendar': container.read(calendarRepositoryProvider),
-      'money': container.read(moneyRepositoryProvider),
+      'money': container.read(expenseRepositoryProvider),
       'purchases': container.read(purchaseRepositoryProvider),
       'suppliers': container.read(supplierRepositoryProvider),
     };
@@ -86,7 +86,7 @@ void main() {
     }
     expect(twin['workspace'], same(fixture.twin.workspaces));
     expect(twin['reservations'], same(fixture.twin.reservations));
-    expect(twin['money'], same(fixture.twin.money));
+    expect(twin['money'], same(fixture.twin.money.expenses));
   });
 
   test('the twin carries its production\'s plan, copied, and its whole '

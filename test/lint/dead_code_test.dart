@@ -18,6 +18,10 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
+  // #4404 took the last app reader of the whole money repository; its four port tests still build it, and #4569 removes
+  // it with the forwarding fake.
+  'lib/features/money/data/supabase_money_repository.dart::SupabaseMoneyRepository':
+      '#4569 — removed with the forwarding money fake, once no test builds the whole repository',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':
