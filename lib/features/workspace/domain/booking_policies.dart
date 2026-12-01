@@ -128,7 +128,8 @@ class BookingPolicies {
   final LegendProfile legendProfile;
 
   /// `max_series_days` — how far after its first booking a series may run. The server's `create_series`
-  /// refuses a later end (0079); it has no control on the settings screens yet, so this only reads it.
+  /// refuses a later end (0079); it has no control on the settings screens yet, so this only reads it
+  /// and [copyWith] leaves it at its default.
   final int maxSeriesDays;
 
   static const maxSeriesDaysKey = 'max_series_days';
@@ -285,7 +286,6 @@ class BookingPolicies {
     int? minDurationMinutes,
     int? maxDurationMinutes,
     LegendProfile? legendProfile,
-    int? maxSeriesDays,
   }) =>
       BookingPolicies(
         legendProfile: legendProfile ?? this.legendProfile,
@@ -297,6 +297,5 @@ class BookingPolicies {
         advanceHorizonDays: advanceHorizonDays ?? this.advanceHorizonDays,
         minDurationMinutes: minDurationMinutes ?? this.minDurationMinutes,
         maxDurationMinutes: maxDurationMinutes ?? this.maxDurationMinutes,
-        maxSeriesDays: maxSeriesDays ?? this.maxSeriesDays,
       );
 }
