@@ -110,10 +110,10 @@ Future<List<Reservation>> reservationsForDay(Ref ref, String dayKey) async {
 /// settings cannot be read) — feeds the local check-in reminders (spec §4.3).
 @riverpod
 Future<List<Reservation>> myUpcomingReservations(Ref ref) async {
+  final lookahead = ref.watch(bookingWindowsProvider).reminderLookahead;
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   final member = await ref.watch(myMemberProvider.future);
   if (workspace == null || member == null) return const [];
-  final lookahead = ref.watch(bookingWindowsProvider).reminderLookahead;
   final now = ref.read(clockProvider).now();
   final horizon = now.add(lookahead);
   // #3102 — whole days, so every read of one day asks for the same window

@@ -12,7 +12,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
-import '../../../workspace/domain/booking_policies.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/picked_time.dart';
 import '../../domain/reservation_repository.dart';
@@ -568,7 +567,7 @@ class _BookingSheetState extends State<BookingSheet> {
                         label: l10n.planUntilDateLabel,
                         value: _until,
                         first: widget.start,
-                        lastDays: widget.maxSeriesDays ?? BookingPolicies.defaultMaxSeriesDays,
+                        lastDays: widget.maxSeriesDays ?? seriesDaysWhenUnread,
                         onPicked: (d) {
                           setState(() => _until = d);
                           widget.onFieldCommitted?.call('repeat');

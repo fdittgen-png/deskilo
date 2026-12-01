@@ -364,7 +364,7 @@ final class MyUpcomingReservationsProvider
 }
 
 String _$myUpcomingReservationsHash() =>
-    r'9b43e4572ec79244725a3c86d00084852fec281e';
+    r'8c3ea6ddb4263a1b9d98f9767baf6e2434d2b7b9';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):
