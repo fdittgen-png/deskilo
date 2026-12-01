@@ -11,6 +11,7 @@ import 'package:deskilo/features/workspace/domain/feature_lifecycle.dart';
 import 'package:deskilo/features/workspace/domain/feature_operation.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/screens/features_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/feature_capability_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -301,6 +302,19 @@ void main() {
           flags: const {'customRoles': false},
           installation: source,
         );
+        // The list builds its rows lazily: past the 30000 px view, a row
+        // exists only once it is scrolled to.
+        await tester.scrollUntilVisible(
+          tile(WorkspaceFeature.customRoles),
+          500,
+          scrollable: find
+              .descendant(
+                of: find.byType(FeatureCapabilityList),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.pumpAndSettle();
         final note = find.descendant(
           of: tile(WorkspaceFeature.customRoles),
           matching: find.textContaining('could not confirm'),
