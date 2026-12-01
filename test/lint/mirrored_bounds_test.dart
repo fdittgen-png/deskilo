@@ -150,6 +150,9 @@ const _mirrors = <Mirror>[
       r'label text not null check \(char_length\(label\) between 1 and (\d+)\)', migration: '0072'),
   Mirror('TextLimits.houseName (0001)', _text, 'houseName',
       r'name text not null check \(char_length\(name\) between 1 and (\d+)\)', migration: '0001'),
+  // #4571 -- a series' end is offered no later than create_series accepts.
+  Mirror('BookingPolicies.defaultMaxSeriesDays (0079)', 'lib/features/workspace/domain/booking_policies.dart',
+      'defaultMaxSeriesDays', r"coalesce\(\(v_rules->>'max_series_days'\)::int, (\d+)\)", migration: '0079'),
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),
