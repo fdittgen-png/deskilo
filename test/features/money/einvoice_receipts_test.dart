@@ -81,7 +81,7 @@ void main() {
   group('the configuration form', () {
     test('sends the connector and only its own fields', () {
       final form = EInvoiceProviderForm()
-        ..provider = 'ro_efactura'
+        ..provider = EInvoiceProvider.roEfactura
         ..controllerFor('base_url').text =
             ' https://api.anaf.ro/test/FCTEL/rest '
         ..controllerFor('cif').text = 'RO1234567'
@@ -105,12 +105,12 @@ void main() {
         ..load(
           const EInvoiceProviderStatus(
             configured: true,
-            provider: 'peppol',
+            provider: EInvoiceProvider.peppol,
             fields: {'base_url': 'https://ap.example', 'legal_entity_id': '42'},
             secretsSet: ['api_key'],
           ),
         );
-      expect(form.provider, 'peppol');
+      expect(form.provider, EInvoiceProvider.peppol);
       expect(form.controllerFor('base_url').text, 'https://ap.example');
       expect(form.controllerFor('api_key').text, isEmpty);
       form.dispose();
@@ -118,10 +118,10 @@ void main() {
 
     test('an unknown connector from a newer server reads as generic', () {
       final form = EInvoiceProviderForm()
-        ..load(const EInvoiceProviderStatus(configured: true, provider: 'x'));
-      expect(form.provider, 'generic');
+        ..load(const EInvoiceProviderStatus(configured: true, provider: EInvoiceProvider.unknown));
+      expect(form.provider, EInvoiceProvider.generic);
       expect(form.values(), {'provider': 'generic'});
-      expect(eInvoiceProviderFields.keys, contains(form.provider));
+      expect(eInvoiceProviderFields.keys, contains(form.provider.wire));
       form.dispose();
     });
   });

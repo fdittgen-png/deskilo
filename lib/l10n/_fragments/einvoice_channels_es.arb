@@ -132,6 +132,10 @@
   "@eInvoiceProviderGeneric": {
     "description": "#2358 connector name"
   },
+  "eInvoiceProviderUnknown": "Un conector que esta versión de la app no conoce: actualice la app para cambiarlo",
+  "@eInvoiceProviderUnknown": {
+    "description": "#4418 the name of a connector a newer server stores and this version does not know"
+  },
   "eInvoiceProviderPeppol": "Punto de acceso Peppol",
   "@eInvoiceProviderPeppol": {
     "description": "#2358 connector name"

@@ -420,7 +420,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
                   secretsSet: status.secretsSet,
                   onChanged: (_) => setState(() {}),
                 ),
-                if (_providerForm.provider == 'generic')
+                if (_providerForm.provider == EInvoiceProvider.generic)
                   ..._genericFields(l10n, status),
                 // #568 — the customer's own delivery service, beside the
                 // government platform above. Behind its feature flag.
