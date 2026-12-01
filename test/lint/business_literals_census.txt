@@ -115,8 +115,6 @@ maxLength|lib/features/money/presentation/widgets/supplier_bank_dialog.dart|3
 maxLength|lib/features/money/presentation/widgets/supplier_dialogs.dart|7
 maxLength|lib/features/money/presentation/widgets/supplier_lookup_dialog.dart|1
 maxLength|lib/features/money/presentation/widgets/vat_rate_editor.dart|1
-maxLength|lib/features/profile/presentation/widgets/account_settings_dialogs.dart|1
-maxLength|lib/features/profile/presentation/widgets/rights_requests_tile.dart|1
 maxLength|lib/features/reservations/presentation/widgets/reservation_deletion_dialog.dart|1
 maxLength|lib/features/stock/presentation/purchase_order_putaway.dart|1
 maxLength|lib/features/task_recorder/presentation/screens/guide_draft_screen.dart|1

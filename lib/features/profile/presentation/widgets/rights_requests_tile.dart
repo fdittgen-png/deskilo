@@ -17,6 +17,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/rights_labels.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -249,7 +250,7 @@ class _NewRightsRequestDialogState extends State<_NewRightsRequestDialog> {
             TextField(
               key: const ValueKey('rights-request-details'),
               controller: _details,
-              maxLength: 2000,
+              maxLength: TextLimits.rightsRequestDetails,
               maxLines: 3,
               decoration: InputDecoration(
                 labelText: l10n.rightsRequestDetails,

@@ -151,7 +151,7 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
               key: const ValueKey('address-field'),
               controller: _controller,
               maxLines: 3,
-              maxLength: 400,
+              maxLength: TextLimits.profileAddress,
               decoration: InputDecoration(
                 labelText: l10n.addressTitle,
               ),
