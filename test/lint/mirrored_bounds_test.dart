@@ -254,17 +254,19 @@ void main() {
   });
 
   test('every TypeScript bound of an edge function is a row or says why it has none', () {
-    final mirrored = {
-      for (final m in _mirrors)
-        // a row whose TypeScript constant is not named like a bound (`…_LENGTH`) is not in that count
-        if (m.source != null)
-          if (RegExp(r'MAX_\w+|\w+_LIMIT').firstMatch(m.sql) case final bound?) m.source!: bound.group(0)!,
-    };
+    // every TypeScript row names its constant (`NAME = (\d+)`), whatever the name's shape; each pair is
+    // compared with its source by the test above
+    final mirrored = <String>{};
+    for (final m in _mirrors.where((m) => m.source != null)) {
+      final constant = RegExp(r'([A-Z][A-Z0-9_]+) =').firstMatch(m.sql)?.group(1);
+      expect(constant, isNotNull, reason: '${m.label}: the row\'s pattern names no TypeScript constant (NAME = ...)');
+      mirrored.add('${m.source}:$constant');
+    }
     final unlisted = [
       for (final f in filesWithExtension('supabase/functions', '.ts', recursive: true))
         if (!f.path.endsWith('_test.ts'))
           for (final name in unlistedTsBounds(f.readAsStringSync()))
-            if (mirrored[f.path.replaceAll('\\', '/')] != name) '${f.path}: $name',
+            if (!mirrored.contains('${f.path.replaceAll('\\', '/')}:$name')) '${f.path}: $name',
     ];
     expect(unlisted, isEmpty, reason: 'give it a row in _mirrors, or a // not-mirrored: <why> marker');
   });
