@@ -44781,10 +44781,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventes hors ligne envoyées';
 
   @override
+  String get tillOfflineReviewTitle => 'Enregistré hors ligne : à vérifier';
+
+  @override
   String get tillOfflineSendNow => 'Chercher la connexion maintenant';
 
   @override
   String get tillOfflineSyncing => 'Envoi des ventes hors ligne…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'dont taxe à $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

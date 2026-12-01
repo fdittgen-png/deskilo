@@ -44730,10 +44730,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOfflineReportTitle => 'Offline-Verkäufe gesendet';
 
   @override
+  String get tillOfflineReviewTitle => 'Offline erfasst: zu prüfen';
+
+  @override
   String get tillOfflineSendNow => 'Verbindung jetzt suchen';
 
   @override
   String get tillOfflineSyncing => 'Die Offline-Verkäufe werden gesendet …';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'davon Steuer zu $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

@@ -44598,10 +44598,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventas sin conexión enviadas';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrado sin conexión: por revisar';
+
+  @override
   String get tillOfflineSendNow => 'Buscar la conexión ahora';
 
   @override
   String get tillOfflineSyncing => 'Enviando las ventas sin conexión…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'de los cuales impuesto al $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

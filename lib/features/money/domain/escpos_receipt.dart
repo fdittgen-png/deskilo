@@ -90,6 +90,7 @@ class ReceiptPrint {
     required this.taxLabel,
     required this.tax,
     required this.tenders,
+    this.taxSplit = const [],
     this.changeLabel = '',
     this.change = '',
     this.copyMark = '',
@@ -107,6 +108,9 @@ class ReceiptPrint {
   final String total;
   final String taxLabel;
   final String tax;
+
+  /// #4373 -- the tax by VAT rate under [tax], each a label and its amount; empty for a receipt that states only the total.
+  final List<({String label, String amount})> taxSplit;
   final List<ReceiptPrintTender> tenders;
   final String changeLabel;
   final String change;
@@ -143,10 +147,12 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
     if (l.detail.isNotEmpty) out.line('  ${l.detail}');
     if (l.tracks.isNotEmpty) out.line('  ${_tracksText(l.tracks, profile.codePage)}');
   }
-  out
-    ..line('-' * cols)
-    ..pair(receipt.taxLabel, receipt.tax, cols)
-    ..pair(receipt.totalLabel, receipt.total, cols, bold: true, double: true);
+  out.line('-' * cols);
+  if (receipt.taxLabel.isNotEmpty) out.pair(receipt.taxLabel, receipt.tax, cols);
+  for (final t in receipt.taxSplit) {
+    out.pair('  ${t.label}', t.amount, cols);
+  }
+  out.pair(receipt.totalLabel, receipt.total, cols, bold: true, double: true);
   for (final t in receipt.tenders) {
     out.pair(t.label, t.amount, cols);
   }

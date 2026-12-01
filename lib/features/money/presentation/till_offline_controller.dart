@@ -75,7 +75,7 @@ class TillOfflineController {
     try {
       await kit.queue.cachePrices([
         for (final k in keys)
-          if (k.grossMinor != null) OfflinePrice(itemId: k.id, name: k.name, unit: k.unit, grossMinor: k.grossMinor!),
+          if (k.grossMinor != null) OfflinePrice(itemId: k.id, name: k.name, unit: k.unit, grossMinor: k.grossMinor!, vatPercent: k.vatPercent),
       ]);
       _put(status.value.copyWith(waiting: kit.queue.pendingCount, unreadable: false));
       // sales that waited since the app was last closed offline are sent now, if the connection is there
