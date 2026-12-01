@@ -202,7 +202,14 @@ void _seedSaturdayMilk(FakePurchaseRepository purchases, DateTime now) {
     grossCents: 1240,
     receivedOn: saturday,
   );
-  final bill = PurchaseDetail(summary: summary, revision: 1, lines: lines, sources: const []);
+  final bill = PurchaseDetail(
+    summary: summary,
+    revision: 1,
+    lines: lines,
+    sources: const [],
+    supplierName: 'Torréfacteur du Midi',
+    dueOn: saturday,
+  );
   purchases.addApprovedBill(
     bill,
     'demo-supplier-coffee',
