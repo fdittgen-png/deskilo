@@ -5426,6 +5426,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerLegalId => 'Handelsregisternummer';
 
   @override
+  String get billingCustomerLinkConflict =>
+      'Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.';
+
+  @override
+  String get billingCustomerLinkTarget =>
+      'Wählen Sie ein anderes Unternehmen zum Verknüpfen: Es muss existieren und ein anderes als Ihres sein. Es wurde nichts gespeichert.';
+
+  @override
   String get billingCustomerNameNeeded =>
       'Geben Sie eine Firma oder einen Namen ein.';
 

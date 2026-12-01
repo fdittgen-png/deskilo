@@ -68,6 +68,8 @@ public.billing_access_grants.billing_access_grants_select
 public.billing_access_grants.mcp_delegated_deny
 public.billing_parties.billing_parties_select
 public.billing_parties.mcp_delegated_deny
+public.billing_party_links.billing_party_links_select
+public.billing_party_links.mcp_delegated_deny
 public.book_accounts.mcp_delegated_deny
 public.book_exports.book_exports_select
 public.book_exports.mcp_delegated_deny

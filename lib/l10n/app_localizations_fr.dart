@@ -5439,6 +5439,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerLegalId => 'Numéro d\'immatriculation';
 
   @override
+  String get billingCustomerLinkConflict =>
+      'Cette demande de liaison a déjà été envoyée avec d\'autres informations. Rien n\'a été enregistré.';
+
+  @override
+  String get billingCustomerLinkTarget =>
+      'Choisissez une autre entreprise à lier : elle doit exister et être différente de la vôtre. Rien n\'a été enregistré.';
+
+  @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
 
   @override

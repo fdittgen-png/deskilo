@@ -7083,6 +7083,14 @@
   "@billingCustomerLegalId": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerLinkConflict": "This link request was already sent with other details. Nothing was saved.",
+  "@billingCustomerLinkConflict": {
+    "description": "the billing customers screen and editor: a link to a business (#4168)"
+  },
+  "billingCustomerLinkTarget": "Choose another business to link: it must exist and be another business than yours. Nothing was saved.",
+  "@billingCustomerLinkTarget": {
+    "description": "the billing customers screen and editor: a link to a business (#4168)"
+  },
   "billingCustomerNameNeeded": "Enter a company or a name.",
   "@billingCustomerNameNeeded": {
     "description": "the billing customers screen and editor (#4164)"

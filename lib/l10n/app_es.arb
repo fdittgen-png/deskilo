@@ -3096,6 +3096,8 @@
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerLastName": "Apellidos",
   "billingCustomerLegalId": "Número de registro mercantil",
+  "billingCustomerLinkConflict": "Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada.",
+  "billingCustomerLinkTarget": "Elija otra empresa para vincular: debe existir y ser distinta de la suya. No se ha guardado nada.",
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",

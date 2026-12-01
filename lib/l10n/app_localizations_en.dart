@@ -5384,6 +5384,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerLegalId => 'Company registration number';
 
   @override
+  String get billingCustomerLinkConflict =>
+      'This link request was already sent with other details. Nothing was saved.';
+
+  @override
+  String get billingCustomerLinkTarget =>
+      'Choose another business to link: it must exist and be another business than yours. Nothing was saved.';
+
+  @override
   String get billingCustomerNameNeeded => 'Enter a company or a name.';
 
   @override
