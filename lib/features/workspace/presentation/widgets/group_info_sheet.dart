@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -391,7 +392,7 @@ class _GroupInfoSheet extends ConsumerWidget {
       context,
       title: l10n.groupRenameTitle,
       initial: conversation.title ?? '',
-      maxLength: 60,
+      maxLength: TextLimits.conversationRename,
       fieldKey: const ValueKey('group-rename-field'),
     );
     if (title == null || title.trim().isEmpty || !context.mounted) return;
@@ -417,7 +418,7 @@ class _GroupInfoSheet extends ConsumerWidget {
       context,
       title: l10n.groupDescriptionTitle,
       initial: details?.description ?? '',
-      maxLength: 500,
+      maxLength: TextLimits.conversationDescription,
       maxLines: 5,
       fieldKey: const ValueKey('group-description-field'),
     );

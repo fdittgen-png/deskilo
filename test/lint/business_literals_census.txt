@@ -88,17 +88,3 @@ duration|lib/features/workspace/presentation/widgets/workspace_application_threa
 limit|lib/core/demo/data/demo_stock_code_resolver.dart|1
 limit|lib/core/demo/data/demo_stock_cycle_counts.dart|1
 limit|lib/features/workspace/application/template_search.dart|1
-maxLength|lib/features/workspace/presentation/member_vat_treatment.dart|1
-maxLength|lib/features/workspace/presentation/screens/availability_actions.dart|1
-maxLength|lib/features/workspace/presentation/screens/documents_screen.dart|1
-maxLength|lib/features/workspace/presentation/screens/wording_screen.dart|1
-maxLength|lib/features/workspace/presentation/screens/workspace_code_screen.dart|1
-maxLength|lib/features/workspace/presentation/widgets/add_house_form.dart|1
-maxLength|lib/features/workspace/presentation/widgets/application_comment_dialog.dart|1
-maxLength|lib/features/workspace/presentation/widgets/bi_report_panel.dart|1
-maxLength|lib/features/workspace/presentation/widgets/bi_view_dialogs.dart|2
-maxLength|lib/features/workspace/presentation/widgets/cost_allocation_editor.dart|1
-maxLength|lib/features/workspace/presentation/widgets/group_info_sheet.dart|2
-maxLength|lib/features/workspace/presentation/widgets/organisation_name_dialog.dart|1
-maxLength|lib/features/workspace/presentation/widgets/symbol_editor.dart|1
-maxLength|lib/features/workspace/presentation/widgets/workspace_application_thread.dart|1

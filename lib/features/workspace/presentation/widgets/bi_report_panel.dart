@@ -275,7 +275,7 @@ class _BiReportPanelState extends ConsumerState<BiReportPanel> {
               key: const ValueKey('bi-report-name'),
               controller: _name,
               label: l10n.biViewName,
-              maxLength: 80,
+              maxLength: BiSavedView.maxName,
               onChanged: (_) => _change(_visuals),
             ),
             if (_conflict)

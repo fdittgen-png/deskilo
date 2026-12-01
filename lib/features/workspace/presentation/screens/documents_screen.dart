@@ -8,6 +8,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -93,7 +94,7 @@ class DocumentsScreen extends ConsumerWidget {
         controller: draft.title,
         fieldKey: _AddDraft.titleField,
         label: l10n.documentsTitleLabel,
-        maxLength: 120,
+        maxLength: TextLimits.documentTitle,
         help: HelpDot(topic, anchor: HelpAnchor.featureDocuments),
       ),
       const FormGap(),
