@@ -7,6 +7,7 @@
 // (routed per space, demo_space_routing.dart) and the tax reference snapshot
 // the app installed from its bundled copy at start-up (a demonstration has
 // no installation to read rows from), at Demo's one fictional installation.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/workspace/providers/settings_providers.dart';
@@ -16,6 +17,11 @@ import '../settings/settings.dart';
 import '../settings/settings_capture.dart';
 import '../vat/tax_reference_active.dart';
 import '../vat/tax_reference_snapshot.dart';
+
+/// The tax reference of every Demo business: the snapshot the app installed
+/// from its bundled copy (a demonstration has no installation to read rows
+/// from). The one place the Demo reads it: its context and its issuing (#4566).
+TaxReferenceSet demoTaxReference() => ActiveTaxReference.current;
 
 /// [workspaceContextProvider] in a Demo scope at [installationId].
 Override demoWorkspaceContext(String installationId) =>
@@ -53,6 +59,6 @@ Override demoWorkspaceContext(String installationId) =>
               SettingsSet.defaults(const []),
             ),
         calendar: await calendar,
-        taxReference: TaxReferenceSnapshot(ActiveTaxReference.current),
+        taxReference: TaxReferenceSnapshot(demoTaxReference()),
       );
     });

@@ -6,7 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../../../vat/tax_reference_active.dart';
+import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../money_repository.dart';
 import '../workspace_repository.dart';
 import 'demo_document_language.dart';
@@ -38,7 +38,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
 
   /// The language and format locale 0753 freezes on a document [workspaceId] issues to [memberId] now.
   ({String language, String formatLocale})? _frozenLocale(String workspaceId, String memberId) => switch (business) {
-    final b? => demoFrozenDocumentLocale(b, ActiveTaxReference.current,
+    final b? => demoFrozenDocumentLocale(b, demoTaxReference(),
         workspaceId: workspaceId, memberId: memberId, day: _m.clock()),
     null => null,
   };
