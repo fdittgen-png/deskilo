@@ -12,6 +12,7 @@ import '../../../../core/files/file_saver.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
+import '../../../../core/net/net_timeouts.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -81,7 +82,7 @@ class WorkspaceSettingsBackup {
           final fileName = workspaceXmlFileName(workspace.name);
           final path = await ref
               .read(fileSaverProvider)(bytes: bytes, fileName: fileName)
-              .timeout(const Duration(seconds: 30));
+              .timeout(NetTimeouts.fileSave);
           TraceLogger.instance.log(TraceLevel.info, 'workspace',
               'xml export saved: ${path ?? '(no path)'} (${bytes.length} bytes)');
           if (!context.mounted) return;

@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../backend/connected_installations.dart';
 import '../../codes/pg_code.dart';
+import '../../net/net_timeouts.dart';
 import '../../trace/trace_logger.dart';
 import '../public_network_negotiator.dart';
 import '../public_network_operations.dart';
@@ -34,7 +35,7 @@ class PublicNetworkNegotiator {
     try {
       final raw = await client
           .rpc<Object?>(_descriptor.rpc!)
-          .timeout(const Duration(seconds: 12));
+          .timeout(NetTimeouts.serverRead);
       return readPublicDescriptor(raw);
     } on PostgrestException catch (e, st) {
       // The captured answer of a server from before negotiation.

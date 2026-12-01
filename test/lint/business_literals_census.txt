@@ -148,16 +148,3 @@ maxLength|lib/features/workspace/presentation/widgets/group_info_sheet.dart|2
 maxLength|lib/features/workspace/presentation/widgets/organisation_name_dialog.dart|1
 maxLength|lib/features/workspace/presentation/widgets/symbol_editor.dart|1
 maxLength|lib/features/workspace/presentation/widgets/workspace_application_thread.dart|1
-timeout|lib/core/backend/app_floor.dart|1
-timeout|lib/core/backend/backend_settings.dart|1
-timeout|lib/core/backend/connected_installations.dart|2
-timeout|lib/core/backend/connection_outcome.dart|1
-timeout|lib/core/backend/origin_only_client.dart|1
-timeout|lib/core/backend/schema_version.dart|1
-timeout|lib/core/backend/secondary_federation.dart|1
-timeout|lib/core/instance/data/personal_home_probe.dart|2
-timeout|lib/core/public_network/data/public_network_client.dart|1
-timeout|lib/features/auth/data/supabase_auth_repository.dart|1
-timeout|lib/features/directory/providers/messenger_providers.dart|2
-timeout|lib/features/help/presentation/screens/support_bundle_screen.dart|1
-timeout|lib/features/workspace/presentation/screens/workspace_settings_backup.dart|1

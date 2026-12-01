@@ -17,6 +17,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../codes/pg_code.dart';
+import '../net/net_timeouts.dart';
 import '../public_network/public_network_negotiator.dart';
 import '../public_network/public_network_operations.dart';
 import '../trace/trace_logger.dart';
@@ -154,7 +155,7 @@ Future<PublicServerProfile> describeTarget(SupabaseClient client) async {
   try {
     final raw = await client
         .rpc<Object?>(PublicNetworkOperations.networkDescriptorRead.rpc!)
-        .timeout(const Duration(seconds: 12));
+        .timeout(NetTimeouts.serverRead);
     return readPublicDescriptor(raw);
   } on PostgrestException catch (e, st) {
     if (!isMissingFunction(e)) rethrow;

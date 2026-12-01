@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/server_names.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 import 'auth_secret_store.dart';
 import 'backend_settings.dart';
@@ -138,7 +139,7 @@ class ConnectedInstallations {
     try {
       await client.auth
           .signInWithOtp(email: email.trim(), shouldCreateUser: false)
-          .timeout(const Duration(seconds: 20));
+          .timeout(NetTimeouts.request);
     } catch (e, st) {
       // trace-exempt: rethrown as the typed outcome, stack kept; the caller traces.
       Error.throwWithStackTrace(
@@ -350,7 +351,7 @@ class ConnectedInstallations {
       _check(source);
       final T result;
       try {
-        result = await action(client).timeout(const Duration(seconds: 20));
+        result = await action(client).timeout(NetTimeouts.request);
       } on TimeoutException catch (_, st) {
         // trace-exempt: rethrown as the typed outcome, stack kept; the caller traces.
         Error.throwWithStackTrace(

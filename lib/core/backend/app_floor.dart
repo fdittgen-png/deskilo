@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../instance/app_compatibility.dart';
 import '../lifecycle/app_foreground.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 import 'context_client_providers.dart';
 import 'schema_version.dart';
@@ -39,7 +40,7 @@ Future<int?> readAppFloor(SupabaseClient client) async {
   try {
     value = await client
         .rpc<Object?>('deskilo_app_floor')
-        .timeout(const Duration(seconds: 8));
+        .timeout(NetTimeouts.versionProbe);
   } on PostgrestException catch (e, st) {
     if (isMissingFunction(e)) return null;
     // trace-exempt: rethrown as a typed failure, stack kept; the caller traces.

@@ -11,6 +11,7 @@ import '../../../../core/diagnostics/support_bundle.dart';
 import '../../../../core/files/file_saver.dart';
 import '../../../../core/instance/schema_compatibility.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/net/net_timeouts.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -83,7 +84,7 @@ class _SupportBundleScreenState extends ConsumerState<SupportBundleScreen> {
     try {
       final version = await ref
           .read(appVersionProvider.future)
-          .timeout(const Duration(seconds: 3), onTimeout: () => '');
+          .timeout(NetTimeouts.platformRead, onTimeout: () => '');
       if (!mounted || generation != _generation) return;
       if (!listEquals(scope, _scope())) {
         _invalidate();

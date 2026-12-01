@@ -30,6 +30,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/server_names.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 import 'auth_callback_dispatch.dart';
 import 'auth_callback_guard.dart';
@@ -195,7 +196,7 @@ class SecondaryFederation implements IdentityConnector {
       final authority = FederationAuthority.parse(
         await client
             .rpc<Object?>(ServerRpc.publicIdentityAuthority)
-            .timeout(const Duration(seconds: 12)),
+            .timeout(NetTimeouts.serverRead),
       );
       if (authority == null) {
         throw const IdentityConnectUnavailable(
