@@ -13,6 +13,9 @@ de accountingJournalCode
 de addressRegionCounty
 de addressRegionRegion
 de amenityMonitor
+de appChannelAndroidFdroid
+de appChannelAndroidPlay
+de appChannelIos
 de appTitle
 de backendServerTitle
 de badgeDefaultLabel
@@ -186,6 +189,9 @@ de workspacePaperLetter
 de workspaceSettingsTitle
 es aboutAttribution
 es amenityMonitor
+es appChannelAndroidFdroid
+es appChannelAndroidPlay
+es appChannelIos
 es appTitle
 es bankFormatMt940
 es biTotal
@@ -277,6 +283,9 @@ fr accountingExportsTitle
 fr accountingJournalCode
 fr addressRegionCanton
 fr addressRegionProvince
+fr appChannelAndroidFdroid
+fr appChannelAndroidPlay
+fr appChannelIos
 fr appTitle
 fr badgeDefaultLabel
 fr bankFormatMt940
@@ -502,6 +511,9 @@ it aboutAttribution
 it acctTransferFile
 it amenityDock
 it amenityMonitor
+it appChannelAndroidFdroid
+it appChannelAndroidPlay
+it appChannelIos
 it appTitle
 it authPasswordLabel
 it backendServerTitle
