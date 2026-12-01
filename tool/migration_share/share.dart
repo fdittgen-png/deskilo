@@ -31,6 +31,18 @@ String? definitionOf(String sql, String fn) {
   return close < 0 ? null : sql.substring(m.start, close + tag.length);
 }
 
+/// The body of the definition [def] -- the text between its dollar-quote tags -- or null without one. A migration's
+/// `create or replace function ... as $fn$` and a snapshot's `pg_get_functiondef` header (`RETURNS ... AS $function$`)
+/// differ in form, never in what the body does: the share counts bodies, so where the earlier definition lives (a
+/// migration of the branch or the snapshot at the merge base) does not change it (#4573).
+String? bodyOf(String def) {
+  final open = RegExp(r'\bas\s+(\$[A-Za-z_]*\$)', caseSensitive: false).firstMatch(def);
+  if (open == null) return null;
+  final tag = open.group(1)!;
+  final close = def.indexOf(tag, open.end);
+  return close < 0 ? null : def.substring(open.end, close);
+}
+
 /// The lines of [next] that are not in [previous] (a longest common subsequence of the lines, trailing blanks ignored).
 int changedLines(String previous, String next) {
   List<String> linesOf(String s) => [for (final l in s.split('\n')) l.trimRight()];
@@ -53,19 +65,20 @@ String? shareWanted(String sql, String fn, String previous) {
   if (next == null) return null;
   final lines = next.split('\n').length;
   if (lines <= shareOver) return null;
-  return '${changedLines(previous, next)} of $lines lines change';
+  return '${changedLines(bodyOf(previous) ?? previous, bodyOf(next) ?? next)} of $lines lines change';
 }
 
-/// What the restatement of [fn] in [sql] must say, given the newest earlier definition [previous]: a message when its
-/// definition is longer than [shareOver] lines and the share line is missing or wrong, else null.
-String? shareFault(String sql, String fn, String previous) {
+/// What the restatement of [fn] in [sql] must say, given the newest earlier definition [previous] (from migration
+/// [restates], when known): a message when its definition is longer than [shareOver] lines and the share line is missing
+/// or wrong, else null.
+String? shareFault(String sql, String fn, String previous, {String? restates}) {
   final want = shareWanted(sql, fn, previous);
   if (want == null) return null;
   final m = _create.allMatches(sql).firstWhere((x) => x.group(1)!.toLowerCase() == fn);
   final near = sql.substring(0, m.start).split('\n').reversed.take(4).join('\n');
   final said = _restatesShare.firstMatch(near);
   final lines = int.parse(want.split(' ')[2]);
-  if (said == null) return '$fn: say `-- restates NNNN: $want` ($lines lines restated whole)';
+  if (said == null) return '$fn: say `-- restates ${restates ?? 'NNNN'}: $want` ($lines lines restated whole)';
   if ('${said.group(2)} of ${said.group(3)} lines change' != want) {
     return '$fn: says ${said.group(2)} of ${said.group(3)}, the newest earlier definition gives $want';
   }
@@ -74,7 +87,9 @@ String? shareFault(String sql, String fn, String previous) {
 
 /// One long restatement of the branch: the migration, the function, the share it must state, and what is wrong (null
 /// when the migration already says it).
-typedef ShareCheck = ({String migration, String fn, String want, String? fault});
+/// [restates] is the number of the newest earlier migration that defines the function whole (what the line names), null
+/// when none does.
+typedef ShareCheck = ({String migration, String fn, String? restates, String want, String? fault});
 
 /// The long restatements of the branch's own migrations ([migrations]: name and text, in order; [onMaster] says which
 /// are on master already), each against the newest earlier definition: an earlier one of the branch, else
@@ -85,17 +100,26 @@ List<ShareCheck> branchShares(
   required String? Function(String fn) snapshotAtBase,
 }) {
   final previous = <String, String>{};
+  // the newest migration defining each function whole, master's included: the number the line names
+  final lastWhole = <String, String>{};
   final out = <ShareCheck>[];
   for (final f in migrations) {
-    if (f.name.compareTo(shareFrom) < 0 || onMaster(f.name)) continue;
+    final number = f.name.split('_').first;
+    final checked = f.name.compareTo(shareFrom) >= 0 && !onMaster(f.name);
     for (final fn in definedFunctions(f.sql).toSet()) {
-      final earlier = previous[fn] ?? snapshotAtBase(fn);
-      if (earlier != null) {
-        final want = shareWanted(f.sql, fn, earlier);
-        if (want != null) out.add((migration: f.name, fn: fn, want: want, fault: shareFault(f.sql, fn, earlier)));
+      if (checked) {
+        final earlier = previous[fn] ?? snapshotAtBase(fn);
+        if (earlier != null) {
+          final restates = lastWhole[fn];
+          final want = shareWanted(f.sql, fn, earlier);
+          if (want != null) {
+            out.add((migration: f.name, fn: fn, restates: restates, want: want, fault: shareFault(f.sql, fn, earlier, restates: restates)));
+          }
+        }
+        final now = definitionOf(f.sql, fn);
+        if (now != null) previous[fn] = now;
       }
-      final now = definitionOf(f.sql, fn);
-      if (now != null) previous[fn] = now;
+      if (definitionOf(f.sql, fn) != null) lastWhole[fn] = number;
     }
   }
   return out;

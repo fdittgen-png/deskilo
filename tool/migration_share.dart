@@ -4,7 +4,10 @@
 // test/lint/migration_review_classes_test.dart counts it (tool/migration_share/share.dart):
 //
 //   dart run tool/migration_share.dart
-//   1052_counter_line_variant_of_item.sql: counter_lines_of: -- restates NNNN: 11 of 139 lines change (missing)
+//   1052_counter_line_variant_of_item.sql: counter_lines_of: -- restates 0973: 11 of 139 lines change (missing)
+//
+// The number is the newest earlier migration that defines the function whole (a later anchored patch is not one), so
+// the line is pasted as printed.
 //
 // Exit 0 when every one is already stated, 1 when one is missing or wrong, 2 without a merge base with origin/master.
 import 'dart:io';
@@ -36,7 +39,7 @@ void main() {
   var faults = 0;
   for (final c in checks) {
     if (c.fault != null) faults++;
-    stdout.writeln('${c.migration}: ${c.fn}: -- restates NNNN: ${c.want} (${c.fault == null ? 'stated' : 'missing or wrong'})');
+    stdout.writeln('${c.migration}: ${c.fn}: -- restates ${c.restates ?? 'NNNN'}: ${c.want} (${c.fault == null ? 'stated' : 'missing or wrong'})');
   }
   exit(faults == 0 ? 0 : 1);
 }
