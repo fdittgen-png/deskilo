@@ -63,9 +63,8 @@ abstract final class TextLimits {
   /// The reason a member's invoices carry no VAT (set_member_vat_treatment).
   static const int vatExemptionReason = 200;
 
-  /// The label of a VAT rate.
-  // not-mirrored: vat_rates.label stores 40 (0072); the form follows it in #4570
-  static const int vatRateLabel = 60;
+  /// The label of a VAT rate (vat_rates.label, 0072).
+  static const int vatRateLabel = 40;
 
   /// The reason an incoming e-invoice is rejected (reject_einvoice).
   static const int einvoiceRejectReason = 500;
@@ -243,9 +242,8 @@ abstract final class TextLimits {
   /// The letters of a workspace's symbol (set_workspace_branding).
   static const int workspaceSymbol = 2;
 
-  /// The name of a new house of an organisation.
-  // not-mirrored: workspaces.name stores 120 (0001); the form follows it in #4570
-  static const int houseName = 200;
+  /// The name of a new house of an organisation: a workspace's name (workspaces.name, 0001).
+  static const int houseName = 120;
 
   /// An organisation's name (create_organisation, rename_organisation).
   static const int organisationName = 200;
