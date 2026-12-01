@@ -6,6 +6,18 @@
 // the registry's, read through `SettingsSet`.
 
 abstract final class SettingDefaults {
+  /// `apps.promises_android_fdroid`
+  static const bool appsPromisesAndroidFdroid = false;
+  /// `apps.promises_android_play`
+  static const bool appsPromisesAndroidPlay = false;
+  /// `apps.promises_ios`
+  static const bool appsPromisesIos = false;
+  /// `apps.promises_macos`
+  static const bool appsPromisesMacos = false;
+  /// `apps.promises_web`
+  static const bool appsPromisesWeb = false;
+  /// `apps.promises_windows`
+  static const bool appsPromisesWindows = false;
   /// `apps.support_window_days`
   static const int appsSupportWindowDays = 30;
   /// `assets.valuation_max_rows`
