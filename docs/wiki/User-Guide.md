@@ -3527,13 +3527,27 @@ You work a cash drawer and want to know that the money in it is right at the end
 
 Open **Till drawer** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
 
+<!-- anchor: user.money.till-drawer.open -->
+#### Open the till
+
 Press **Open the till**, type the **Float in the drawer** (or, when your business counts by denomination, how many of each note and coin the till lists; a currency the app has no notes for is counted with the value of each typed) and confirm. A till has one open session at a time, and with till sessions on the till sells only on an open session: with none open it offers **Open the till** instead of selling.
 
 **Paid in or out** records cash put into or taken out of the drawer, with a **Reason** chosen from your business's list: only the reasons used for that kind are offered, by name. A paid-out above the business's limit is recorded by someone who may record outgoing payments.
 
-**Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type. A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash.
+<!-- anchor: user.money.till-drawer.count -->
+#### Count and close
+
+**Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type.
+
+<!-- anchor: user.money.till-drawer.difference -->
+#### Count difference
+
+A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
+
+<!-- anchor: user.money.till-drawer.day-close -->
+#### Day close
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 

@@ -28,7 +28,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
 }
 
 void main() {
-  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+  for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
     testWidgets('the day close at ${size.width.toInt()}: refused while a till is open, then reported', (tester) async {
       final drawer = DemoTillDrawer()..canSeeFinances = () => true;
       final open = await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 10000);

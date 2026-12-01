@@ -43945,6 +43945,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerEntryPaidOut => 'Salida';
 
   @override
+  String get tillDrawerEntryPurchase => 'Pagado por la compra';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'Ninguna compra';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'Ninguna compra en esta moneda que nombrar.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Nombrar la compra pagada requiere el derecho de ver las finanzas o de gestionar las compras.';
+
+  @override
   String get tillDrawerEntryReason => 'Motivo';
 
   @override

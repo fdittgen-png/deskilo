@@ -70146,6 +70146,30 @@ abstract class AppLocalizations {
   /// **'Paid out'**
   String get tillDrawerEntryPaidOut;
 
+  /// #4367 till sessions: the purchase document a paid-out paid
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for the purchase'**
+  String get tillDrawerEntryPurchase;
+
+  /// #4367 till sessions: a paid-out that names no purchase
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase'**
+  String get tillDrawerEntryPurchaseNone;
+
+  /// #4367 till sessions: a paid-out with no purchase in the currency to name
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase in this currency to name.'**
+  String get tillDrawerEntryPurchaseNoneToName;
+
+  /// #4367 till sessions: why a paid-out offers no purchase to name
+  ///
+  /// In en, this message translates to:
+  /// **'Naming the purchase this paid for needs the right to see the finances or to manage purchases.'**
+  String get tillDrawerEntryPurchaseNotAllowed;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

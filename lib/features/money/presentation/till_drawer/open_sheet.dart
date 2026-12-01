@@ -5,6 +5,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show tillCashValues;
 import 'package:flutter/material.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -62,8 +64,13 @@ Future<bool> showOpenTillSheet(
         }
       },
       builder: (context, refresh) => [
-        if (byDenomination)
-          DenominationFields(rows: rows, currency: currency)
+        if (byDenomination) ...[
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: HelpDot(l10n.tillDrawerFloat, anchor: HelpAnchor.moneyTillDrawerOpen),
+          ),
+          DenominationFields(rows: rows, currency: currency),
+        ]
         else
           AppAmountField(
             key: const ValueKey('drawer-float'),
@@ -71,6 +78,7 @@ Future<bool> showOpenTillSheet(
             fieldKey: 'amount',
             label: l10n.tillDrawerFloat,
             helper: l10n.tillDrawerFloatHelp,
+            help: HelpDot(l10n.tillDrawerFloat, anchor: HelpAnchor.moneyTillDrawerOpen),
             currency: currency,
             allowNegative: false,
             autofocus: true,

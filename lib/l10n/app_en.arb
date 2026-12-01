@@ -56825,6 +56825,22 @@
   "@tillDrawerEntryPaidOut": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerEntryPurchase": "Paid for the purchase",
+  "@tillDrawerEntryPurchase": {
+    "description": "#4367 till sessions: the purchase document a paid-out paid"
+  },
+  "tillDrawerEntryPurchaseNone": "No purchase",
+  "@tillDrawerEntryPurchaseNone": {
+    "description": "#4367 till sessions: a paid-out that names no purchase"
+  },
+  "tillDrawerEntryPurchaseNoneToName": "No purchase in this currency to name.",
+  "@tillDrawerEntryPurchaseNoneToName": {
+    "description": "#4367 till sessions: a paid-out with no purchase in the currency to name"
+  },
+  "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
+  "@tillDrawerEntryPurchaseNotAllowed": {
+    "description": "#4367 till sessions: why a paid-out offers no purchase to name"
+  },
   "tillDrawerEntryReason": "Reason",
   "@tillDrawerEntryReason": {
     "description": "#4367 till sessions: the cash drawer"
