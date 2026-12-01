@@ -24,9 +24,6 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../providers/money_providers.dart';
 import '../screens/number_sequences_screen.dart';
 
-/// The journal whose numbers invoices carry.
-const _invoiceJournal = 'invoice';
-
 class SetupNumberingStep extends ConsumerWidget {
   const SetupNumberingStep({super.key});
 
@@ -37,9 +34,9 @@ class SetupNumberingStep extends ConsumerWidget {
           context,
           ref,
           (value ?? const <NumberSequence>[])
-                  .where((s) => s.journal == _invoiceJournal)
+                  .where((s) => s.kind == NumberJournal.invoice)
                   .firstOrNull ??
-              NumberSequence.defaultsFor(_invoiceJournal),
+              NumberSequence.defaultsFor(NumberJournal.invoice.wire),
         ),
         AsyncError(:final error) => Padding(
           padding: AppSpacing.lgAll,

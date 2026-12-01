@@ -41152,6 +41152,12 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// The name of a number series a newer server keeps and this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another numbering series'**
+  String get numberSequenceJournalUnknown;
+
   /// #928 number-sequence adopters: numberSequenceJournalVatDeclaration
   ///
   /// In en, this message translates to:
@@ -70476,10 +70482,10 @@ abstract class AppLocalizations {
   /// **'There is nothing to sell yet. Add items in the stock first.'**
   String get tillKeysEmpty;
 
-  /// #4366 the till
+  /// #4366 the till: the quick keys, the name of their help symbol
   ///
   /// In en, this message translates to:
-  /// **'Items to ring up'**
+  /// **'Quick keys'**
   String get tillKeysTitle;
 
   /// #4448 the till layout editor

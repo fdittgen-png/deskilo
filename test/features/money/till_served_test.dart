@@ -3,13 +3,16 @@
 // #4366 (CS4) -- the till serves a basket in few taps and to everyone: a five-line basket with one weighed line reaches
 // the tender in a counted number of taps, pinned so it can only fall (Lead decision, 1 Dec: "served in seconds" as
 // interactions); an item the counter has no price for is refused in words and nothing can be paid; and the till meets
-// Flutter's accessibility guidelines on a phone (labelled and large-enough tap targets, readable contrast).
+// Flutter's accessibility guidelines on a phone (labelled and large-enough tap targets, readable contrast); the basket,
+// the quick keys, a weighed line and the cash tender each carry the help symbol of their own section of "Till".
 import 'package:deskilo/app/routes/till_route.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -122,4 +125,21 @@ void main() {
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     semantics.dispose();
   });
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('at ${size.width.toInt()} the basket, the quick keys, a weighed line and the cash tender each open their own help', (tester) async {
+      await _open(tester, size);
+      Iterable<String?> anchors() => tester.widgetList<HelpDot>(find.byType(HelpDot, skipOffstage: false)).map((d) => d.anchor);
+      expect(anchors(), containsAll([HelpAnchor.moneyTill, HelpAnchor.moneyTillBasket, HelpAnchor.moneyTillKeys]));
+
+      await _tap(tester, 'till-key-demo-item-beans');
+      expect(anchors(), contains(HelpAnchor.moneyTillWeighed), reason: 'the weight asked of a weighed item');
+      await tester.enterText(find.byKey(const ValueKey('till-quantity')), '0.350');
+      await _tap(tester, 'till-quantity-confirm');
+      expect(anchors(), isNot(contains(HelpAnchor.moneyTillWeighed)));
+
+      await _tap(tester, 'till-pay');
+      expect(anchors(), contains(HelpAnchor.moneyTillPay), reason: 'the cash tender');
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

@@ -1198,6 +1198,7 @@ Map<String, _Getter> _part2() => {
   'noPlacesSetupPricingHint': (l) => l.noPlacesSetupPricingHint,
   'noteRefFilterLabel': (l) => l.noteRefFilterLabel,
   'noteRefNoReservations': (l) => l.noteRefNoReservations,
+  'numberSequenceJournalUnknown': (l) => l.numberSequenceJournalUnknown,
   'numberSequenceResetLimited': (l) => l.numberSequenceResetLimited,
   'numberSequenceResetNever': (l) => l.numberSequenceResetNever,
   'numberSequenceResetYearly': (l) => l.numberSequenceResetYearly,

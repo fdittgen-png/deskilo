@@ -13294,6 +13294,7 @@ const Set<String> uiLabelKeys = {
   'numberSequenceGapless',
   'numberSequenceJournalCreditNote',
   'numberSequenceJournalMember',
+  'numberSequenceJournalUnknown',
   'numberSequenceJournalVatDeclaration',
   'numberSequenceNext',
   'numberSequencePrefix',

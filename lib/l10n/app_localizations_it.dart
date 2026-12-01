@@ -25969,6 +25969,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalMember => 'Soci';
 
   @override
+  String get numberSequenceJournalUnknown => 'Un\'altra serie di numerazione';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Dichiarazioni IVA';
 
   @override
@@ -44193,7 +44196,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non c\'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.';
 
   @override
-  String get tillKeysTitle => 'Articoli da battere';
+  String get tillKeysTitle => 'Tasti rapidi';
 
   @override
   String get tillLayoutAdd => 'Aggiungere un elemento';

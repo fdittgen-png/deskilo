@@ -25746,6 +25746,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberSequenceJournalMember => 'Members';
 
   @override
+  String get numberSequenceJournalUnknown => 'Another numbering series';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'VAT declarations';
 
   @override
@@ -43773,7 +43776,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is nothing to sell yet. Add items in the stock first.';
 
   @override
-  String get tillKeysTitle => 'Items to ring up';
+  String get tillKeysTitle => 'Quick keys';
 
   @override
   String get tillLayoutAdd => 'Add a widget';
