@@ -5,29 +5,16 @@ import 'package:meta/meta.dart';
 
 import 'template_field_registry.dart';
 
-/// #1655 — the field registry as the database reads it.
-///
-/// `inspect_workspace_template` walks a template's payload and needs, per
-/// field, the same disposition the client shows: portability, what an
-/// absent value means, bounds, natural key, dependencies, bindings, the
-/// process. A second hand-typed copy in SQL would drift the first time a
-/// field was added, so `public.template_field_registry()` is GENERATED
-/// from [templateFieldRegistry] — `dart run
-/// tool/build_template_field_registry_sql.dart` — and
-/// `template_field_registry_sql_test` requires the latest migration
-/// defining it to carry exactly this text.
-///
-/// One record per line, keys in a fixed order, empty lists and nulls
-/// left out: the literal is diffable by a person, and its md5 is the
-/// registry revision the inspection reports.
-@visibleForTesting
-String templateFieldRegistryJson() => '[\n${[for (final r in _templateFieldRecords()) '    ${jsonEncode(r)}'].join(',\n')}\n  ]';
+// #1655 -- the field registry as the database reads it. `inspect_workspace_template` walks a template's payload and needs,
+// per field, the same disposition the client shows: portability, what an absent value means, bounds, natural key,
+// dependencies, bindings, the process. A second hand-typed copy in SQL would drift the first time a field was added, so
+// the database's registry is GENERATED from [templateFieldRegistry]; since 1046 (#4396) it is rows, one per field.
 
-/// The registry's records, in its order (by id), each in the shape the database answers.
-List<Map<String, Object?>> _templateFieldRecords() => [
+/// The registry's records by field id, in its order (by id), each in the shape the database answers but without its
+/// `id`: the row carries the id as its key, and `template_field_registry()` puts it back into the record it answers.
+Map<String, Map<String, Object?>> _templateFieldRecords() => {
   for (final s in templateFieldRegistry())
-    {
-      'id': s.id,
+    s.id: {
       'entity': s.entity,
       'type': s.type.name,
       'portability': _snake(s.portability.name),
@@ -41,7 +28,7 @@ List<Map<String, Object?>> _templateFieldRecords() => [
       if (s.reason != null) 'reason': s.reason,
       'process': templateFieldProcess(s),
     },
-];
+};
 
 String _snake(String camel) => camel.replaceAllMapped(
     RegExp('[A-Z]'), (m) => '_${m.group(0)!.toLowerCase()}');
@@ -51,10 +38,8 @@ String _snake(String camel) => camel.replaceAllMapped(
 /// changes or removes a field carries the rows of that one change between these markers, written by
 /// `dart run tool/build_template_field_registry_sql.dart`; the lint reads every such block, in migration order, and
 /// requires the rows they accumulate to be the Dart registry's.
-@visibleForTesting
-const templateFieldRowsBegin = '-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)';
-@visibleForTesting
-const templateFieldRowsEnd = '-- END TEMPLATE FIELD ROWS';
+const _rowsBegin = '-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)';
+const _rowsEnd = '-- END TEMPLATE FIELD ROWS';
 
 /// One row of a block: `('<id>', '<record as json>')`, a quote doubled inside either.
 final _rowPattern = RegExp(r"^\('((?:[^']|'')+)', '((?:[^']|'')*)'\)[,;]?$", multiLine: true);
@@ -67,9 +52,9 @@ String _quote(String s) => s.replaceAll("'", "''");
 Iterable<String> _blocksOf(String source) sync* {
   var from = 0;
   while (true) {
-    final begin = source.indexOf(templateFieldRowsBegin, from);
+    final begin = source.indexOf(_rowsBegin, from);
     if (begin < 0) return;
-    final end = source.indexOf(templateFieldRowsEnd, begin);
+    final end = source.indexOf(_rowsEnd, begin);
     if (end < 0) throw const FormatException('a template field block is not closed');
     yield source.substring(begin, end);
     from = end;
@@ -95,8 +80,12 @@ Map<String, String> accumulatedTemplateFieldRegistry(Iterable<String> sources) {
   return registry;
 }
 
-/// The Dart registry by field id, each record as its canonical JSON (the shape [accumulatedTemplateFieldRegistry] reads).
-Map<String, String> templateFieldRegistryRows() => {for (final r in _templateFieldRecords()) r['id']! as String: jsonEncode(r)};
+/// The Dart registry by field id, each record (without its id) as its canonical JSON: the shape
+/// [accumulatedTemplateFieldRegistry] reads.
+@visibleForTesting
+Map<String, String> templateFieldRegistryRows() => {
+  for (final MapEntry(:key, :value) in _templateFieldRecords().entries) key: jsonEncode(value),
+};
 
 /// The block a migration carries to bring [stored] (what the migrations accumulate) to the Dart registry: only the rows
 /// that are new or changed, and a deletion for each field no longer in it. Null when there is nothing to carry.
@@ -109,13 +98,13 @@ String? templateFieldRowsSql(Map<String, String> stored) {
   final gone = [for (final key in stored.keys) if (!expected.containsKey(key)) key];
   if (rows.isEmpty && gone.isEmpty) return null;
   return [
-    templateFieldRowsBegin,
+    _rowsBegin,
     if (rows.isNotEmpty) ...[
       'insert into public.template_field_entries (field_id, entry) values',
       rows.join(',\n'),
       'on conflict (field_id) do update set entry = excluded.entry;',
     ],
     for (final key in gone) "delete from public.template_field_entries where field_id = '${_quote(key)}';",
-    templateFieldRowsEnd,
+    _rowsEnd,
   ].join('\n');
 }

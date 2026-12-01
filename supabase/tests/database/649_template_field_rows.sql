@@ -1,20 +1,22 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4396 (1046): the template field registry is rows. template_field_registry() answers the rows of
 -- template_field_entries, each one's record, in id order (C collation) -- the answer the configuration transfer and the
--- inspection read, whose md5 is the registry revision. Each row's id is its record's id. The reader and the walker over
+-- inspection read, whose md5 is the registry revision. A row keeps its record without the id, which the reader puts back. The reader and the walker over
 -- it are stable, not immutable (they read a table). A signed-in role reads the rows; a delegated assistant session reads
 -- none, and nobody but a migration writes them. Rolled back.
 begin;
 select plan(9);
 
 select is(md5(public.template_field_registry()::text),
-          md5(coalesce((select jsonb_agg(e.entry order by e.field_id collate "C") from public.template_field_entries e), '[]'::jsonb)::text),
-          'the registry is its rows, each record in id order');
+          md5(coalesce((select jsonb_agg(e.entry || jsonb_build_object('id', e.field_id) order by e.field_id collate "C")
+                         from public.template_field_entries e), '[]'::jsonb)::text),
+          'the registry is its rows, each record with its id, in id order');
 select is(jsonb_array_length(public.template_field_registry()), (select count(*)::int from public.template_field_entries),
           'one record per row');
 select ok((select count(*) from public.template_field_entries) > 400, 'the rows hold the whole registry (470 fields at 1046)');
-select is((select count(*)::int from public.template_field_entries where entry ->> 'id' <> field_id), 0,
-          'each row''s id is its record''s id');
+select is((select count(*)::int from jsonb_array_elements(public.template_field_registry()) r
+             where not exists (select 1 from public.template_field_entries e where e.field_id = r ->> 'id')), 0,
+          'each record answers the id of its row');
 select is((select array_agg(r ->> 'id' order by o) from jsonb_array_elements(public.template_field_registry()) with ordinality x (r, o)),
           (select array_agg(field_id order by field_id collate "C") from public.template_field_entries),
           'the records come in id order, C collation');
