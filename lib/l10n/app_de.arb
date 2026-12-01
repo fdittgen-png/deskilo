@@ -3096,6 +3096,8 @@
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerLastName": "Nachname",
   "billingCustomerLegalId": "Handelsregisternummer",
+  "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.",
+  "billingCustomerLinkTarget": "Wählen Sie ein anderes Unternehmen zum Verknüpfen: Es muss existieren und ein anderes als Ihres sein. Es wurde nichts gespeichert.",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",

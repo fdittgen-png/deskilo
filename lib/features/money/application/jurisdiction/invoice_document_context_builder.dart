@@ -39,11 +39,6 @@ InvoiceDocumentContext invoiceDocumentContextOf(
 }) {
   final invoice = input.invoice;
   refuseCreditNoteWithoutPreceding(input); // #4560 -- BG-3, as CII and UBL
-  // #4162 — the national profiles state an integer quantity; the exact facts
-  // of a commercial line reach CII and UBL only, so far.
-  if (invoice.lines.any((l) => l.commercial != null)) {
-    throw const CommercialOutputBlocked();
-  }
   final totals = eInvoiceTotalsOf(
     invoice: invoice,
     seller: input.seller,
@@ -69,15 +64,7 @@ InvoiceDocumentContext invoiceDocumentContextOf(
     seller: _party(input.seller),
     buyer: _party(input.buyer),
     lines: [
-      for (final line in totals.supplies)
-        DocumentLine(
-          text: input.lineText(line),
-          quantity: line.quantity,
-          grossMinor: line.amountCents,
-          netMinor: vatSplit(line.amountCents, line.vatPercent).netCents,
-          vatPercent: line.vatPercent,
-          vatCategory: line.vatCategory,
-        ),
+      for (final line in totals.supplies) _line(input, line),
     ],
     vatBreakdown: [
       for (final t in totals.supplyBreakdown)
@@ -126,4 +113,31 @@ String _progressive(String given, String number) {
       .toString()
       .substring(0, 10)
       .toUpperCase();
+}
+
+/// #4162 -- one supply position; a commercial line is stated exactly, or
+/// refused as in CII and UBL (`structuredCommercialLine`), with the net the
+/// server froze, signed as the line is.
+DocumentLine _line(EInvoiceInput input, InvoiceLine line) {
+  final exact = structuredCommercialLine(
+    line,
+    creditNote: input.invoice.isCreditNote,
+    currency: input.invoice.currency,
+  );
+  return DocumentLine(
+    text: input.lineText(line),
+    quantity: line.quantity,
+    grossMinor: line.amountCents,
+    netMinor: line.authoritativeNetCents,
+    vatPercent: line.vatPercent,
+    vatCategory: line.vatCategory,
+    exact: exact == null
+        ? null
+        : DocumentLineExact(
+            quantity: exact.quantity,
+            unitCode: exact.unitCode,
+            unitLabel: exact.unitLabel,
+            unitPrice: exact.unitPrice,
+          ),
+  );
 }

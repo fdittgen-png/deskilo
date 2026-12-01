@@ -132,7 +132,6 @@ void main() {
   test('what cannot be stated exactly is refused, never defaulted to C62', () {
     final blocked = <String, InvoiceLine>{
       'no UN/ECE code': _line(_facts(unitCode: '')),
-      'a gross price': _line(_facts(basis: 'gross')),
       'a correction': _line(_facts(quantity: '-0.5', extra: {
         'source_ref': {'kind': 'invoice', 'id': 'INV-0', 'line_id': 'L-0'},
         'amounts': {'currency': 'EUR', 'net_minor': '-600', 'tax_minor': '-120', 'gross_minor': '-720'},
@@ -156,9 +155,14 @@ void main() {
     expect(() => buildInvoiceCii(_input(_invoice([other]))), throwsA(isA<CommercialOutputBlocked>()));
   });
 
-  test('the national profiles and the SAF-T book still refuse a commercial line', () {
+  test('the national profiles get the same exact statement, or the same refusal', () {
+    final line = invoiceDocumentContextOf(_input(_invoice([_line()]))).lines.single;
     expect(
-      () => invoiceDocumentContextOf(_input(_invoice([_line()]))),
+      [line.exact?.quantity, line.exact?.unitCode, line.exact?.unitPrice, line.netMinor],
+      ['0.75', 'KGM', '12.00', 900],
+    );
+    expect(
+      () => invoiceDocumentContextOf(_input(_invoice([_line(_facts(unitCode: ''))]))),
       throwsA(isA<CommercialOutputBlocked>()),
     );
   });

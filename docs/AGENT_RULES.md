@@ -101,6 +101,9 @@ The contract is [`docs/domain/contracts/data-integrity.md`](domain/contracts/dat
   field the configuration transfer carries is added, changed or removed by a
   migration carrying the rows `dart run tool/build_template_field_registry_sql.dart`
   prints, never by restating the function.
+  The tables the workspace export writes whole are rows of `export_tables`
+  (1047): a migration that adds one appends its row between the export table
+  markers; `export_workspace_records()` is restated only when its logic changes.
   `test/lint/feature_registry_sql_test.dart` names the feature until it does.
 
 Every `WorkspaceFeature` also belongs to exactly one primary subprocess in

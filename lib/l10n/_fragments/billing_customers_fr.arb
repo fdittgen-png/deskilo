@@ -36,5 +36,7 @@
   "billingCustomerStale": "Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n'a été enregistré.",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
-  "billingCustomerSaveFailed": "Le client n'a pas pu être enregistré. Réessayez."
+  "billingCustomerSaveFailed": "Le client n'a pas pu être enregistré. Réessayez.",
+  "billingCustomerLinkTarget": "Choisissez une autre entreprise à lier : elle doit exister et être différente de la vôtre. Rien n'a été enregistré.",
+  "billingCustomerLinkConflict": "Cette demande de liaison a déjà été envoyée avec d'autres informations. Rien n'a été enregistré."
 }

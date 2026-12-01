@@ -359,6 +359,38 @@ const Map<String, String> _notExported = {
           'fresh space could import',
 };
 
+
+/// #4396 (1047) -- the tables the export writes whole are rows of `public.export_tables`, written by migrations between
+/// these markers: a table added is an inserted row, a table removed a deleted one.
+const _exportRowsBegin = '-- BEGIN EXPORT TABLE ROWS';
+const _exportRowsEnd = '-- END EXPORT TABLE ROWS';
+final _exportRow = RegExp(r"^\('([a-z_][a-z0-9_]*)', (?:null|'[A-Za-z]+')\)[,;]?$", multiLine: true);
+final _exportDelete = RegExp(r"^delete from public\.export_tables where table_name = '([a-z_][a-z0-9_]*)';$", multiLine: true);
+
+/// The tables the marked blocks of the migration [sources] (in migration order) accumulate.
+Set<String> exportTableRows(Iterable<String> sources) {
+  final tables = <String>{};
+  for (final source in sources) {
+    var from = 0;
+    while (true) {
+      final begin = source.indexOf(_exportRowsBegin, from);
+      if (begin < 0) break;
+      final end = source.indexOf(_exportRowsEnd, begin);
+      if (end < 0) throw const FormatException('an export table block is not closed');
+      final block = source.substring(begin, end);
+      final steps = <int, void Function()>{
+        for (final m in _exportRow.allMatches(block)) m.start: () => tables.add(m.group(1)!),
+        for (final m in _exportDelete.allMatches(block)) m.start: () => tables.remove(m.group(1)),
+      };
+      for (final at in steps.keys.toList()..sort()) {
+        steps[at]!();
+      }
+      from = end;
+    }
+  }
+  return tables;
+}
+
 void main() {
   test('every workspace-scoped table is exported or exempt with a reason '
       '(#1310 S2)', () {
@@ -449,21 +481,35 @@ void main() {
 
   test('the tables written whole are the ones the server answers (#2860)',
       () {
-    final sql = sqlFiles('supabase/migrations')
-        .lastWhere((f) => f
-            .readAsStringSync()
-            .contains('function public.export_workspace_records('))
-        .readAsStringSync();
-    final list = RegExp(r"v_tables text\[\] := array\[(.*?)\];", dotAll: true)
-        .firstMatch(sql)!
-        .group(1)!;
-    final server = RegExp(r"'([a-z_]+)'").allMatches(list).map((m) => m[1]!)
-        .toSet();
     final declared = {
       for (final s in workspaceExportSources)
         if (s.everyColumn) s.table,
     };
-    expect(declared, server);
+    expect(declared, exportTableRows([
+      for (final f in sqlFiles('supabase/migrations')) f.readAsStringSync(),
+    ]),
+        reason: 'a table written whole is a row of public.export_tables (#4396, 1047): append '
+            "('<table>', null) between the export table markers in the migration that adds it");
+  });
+
+  test('no migration after 1047 lists the export tables in the function (#4396)', () {
+    final listed = [
+      for (final f in sqlFiles('supabase/migrations'))
+        if (f.uri.pathSegments.last.compareTo('1047') > 0 &&
+            f.readAsStringSync().contains(RegExp(r'v_tables\s+text\[\]')))
+          f.uri.pathSegments.last,
+    ];
+    expect(listed, isEmpty, reason: 'append the table to export_tables instead');
+  });
+
+  test('the rows are read in order, the latest block winning, a deleted table gone (#4396)', () {
+    const blocks = [
+      "$_exportRowsBegin\ninsert into public.export_tables (table_name, required_permission) values\n('a', null),\n('b', 'viewFinances');\n$_exportRowsEnd",
+      "$_exportRowsBegin\ninsert into public.export_tables (table_name, required_permission) values\n('c', null);\n"
+          "delete from public.export_tables where table_name = 'a';\n$_exportRowsEnd",
+    ];
+    expect(exportTableRows(blocks), {'b', 'c'});
+    expect(exportTableRows(['no block here']), isEmpty);
   });
 
   test('a declared column the sheet does not write is found (#3989)', () {

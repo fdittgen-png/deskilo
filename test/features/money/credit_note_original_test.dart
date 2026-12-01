@@ -2,9 +2,9 @@
 //
 // #4558 -- a credit note of an issued invoice (its lines carry their exact
 // commercial facts) opens as a PDF, the original it is kept as, with the CII
-// that states its lines (#4162). Its UBL download and its Peppol send state
-// them too; where a national profile cannot state them yet (FatturaPA:
-// #4162), the send says so in words, never the generic error.
+// that states its lines (#4162). Its UBL download and its Peppol and
+// FatturaPA sends state them too; a line no format can state (a unit without
+// its UN/ECE code) is refused in words, never with the generic error.
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
@@ -35,6 +35,7 @@ Map<String, Object?> _line(
   String quantity,
   int gross, {
   String credits = '',
+  String unitCode = 'C62',
 }) => {
   'kind': 'goods',
   'label': 'Mugs',
@@ -46,7 +47,7 @@ Map<String, Object?> _line(
     'line_id': lineId,
     if (credits.isNotEmpty) 'credits_line_id': credits,
     'quantity': quantity,
-    'unit': {'code': 'piece', 'un_ece_code': 'C62', 'label': 'pc'},
+    'unit': {'code': 'piece', 'un_ece_code': unitCode, 'label': 'pc'},
     'unit_price': {
       'amount': '10',
       'currency': 'EUR',
@@ -68,7 +69,9 @@ Map<String, Object?> _line(
 
 /// The sale of three mugs and the credit note of one, both issued after
 /// originals are kept.
-Future<(FakeMoneyRepository, Invoice)> _credited() async {
+Future<(FakeMoneyRepository, Invoice)> _credited({
+  String unitCode = 'C62',
+}) async {
   final money = FakeMoneyRepository();
   await money.createInvoice(
     workspaceId: 'ws-1',
@@ -89,7 +92,11 @@ Future<(FakeMoneyRepository, Invoice)> _credited() async {
     number: 'AV-2026-0001',
     source: 'standalone',
     creditOfInvoiceId: sale.id,
-    lines: [invoiceLineFromSnapshot(_line('c-1', '1', -1200, credits: 'l-1'))],
+    lines: [
+      invoiceLineFromSnapshot(
+        _line('c-1', '1', -1200, credits: 'l-1', unitCode: unitCode),
+      ),
+    ],
     totalCents: -1200,
     keepsOriginal: true,
   );
@@ -196,8 +203,9 @@ void main() {
       WidgetTester tester,
       String Function(EInvoiceInput input) build, {
       String? said,
+      String unitCode = 'C62',
     }) async {
-      final (money, credit) = await _credited();
+      final (money, credit) = await _credited(unitCode: unitCode);
       final input = EInvoiceInput(
         paymentReferenceRules: installedPaymentReferenceRules,
         nationalRules: installedNationalInvoiceRules,
@@ -247,22 +255,30 @@ void main() {
       expect(xml, contains('Credits line 1 of invoice F-2026-0042'));
     });
 
-    testWidgets('its Peppol send states it; its FatturaPA send says why not', (
+    testWidgets('its Peppol and FatturaPA sends state it (#4162)', (
       tester,
     ) async {
-      final xml = await run(
+      final peppol = await run(
         tester,
         (input) => buildChannelEInvoiceXml(EInvoiceFormat.peppolBis, input),
       );
-      expect(xml, contains('<cac:CreditNoteLine>'));
-      expect(
-        await run(
-          tester,
-          (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
-          said: said,
-        ),
-        isNull,
+      expect(peppol, contains('<cac:CreditNoteLine>'));
+      final sdi = await run(
+        tester,
+        (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
       );
+      expect(sdi, contains('<Quantita>1.00</Quantita>'));
+    });
+
+    testWidgets('a line no format can state is refused in words', (
+      tester,
+    ) async {
+      for (final build in <String Function(EInvoiceInput)>[
+        buildInvoiceUbl,
+        (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
+      ]) {
+        expect(await run(tester, build, said: said, unitCode: ''), isNull);
+      }
     });
   });
 }

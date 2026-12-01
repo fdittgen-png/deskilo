@@ -147,5 +147,13 @@
   "billingCustomerSaveFailed": "The customer could not be saved. Try again.",
   "@billingCustomerSaveFailed": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomerLinkTarget": "Choose another business to link: it must exist and be another business than yours. Nothing was saved.",
+  "@billingCustomerLinkTarget": {
+    "description": "the billing customers screen and editor: a link to a business (#4168)"
+  },
+  "billingCustomerLinkConflict": "This link request was already sent with other details. Nothing was saved.",
+  "@billingCustomerLinkConflict": {
+    "description": "the billing customers screen and editor: a link to a business (#4168)"
   }
 }

@@ -41,15 +41,18 @@ final _dropTable = RegExp(
 );
 
 /// #4399 -- `select public.ensure_table_guards('public.t'[, reads[, writes]])` (1017) creates a business table's policies:
-/// `t_select`, `mcp_delegated_deny` and, where write permissions are named, `t_insert`, `t_update` and `t_delete`.
+/// `t_select`, `mcp_delegated_deny` and, where write permissions are named, `t_insert`, `t_update` and `t_delete`. A table
+/// without `workspace_id` is a personal surface: `mcp_delegated_deny` and `personal_native_session`, and no read policy
+/// (#4396: 1047's export_tables, which only the export reads).
 final _guards = RegExp(
   r"ensure_table_guards\(\s*'(?:public\.)?([a-z0-9_]+)'\s*(?:,\s*(array\[[^\]]*\]|[^,)]+?)\s*(?:,\s*(array\[[^\]]*\]|[^,)]+?)\s*)?)?\)",
   caseSensitive: false,
 );
 
 /// The policies one `ensure_table_guards` call [m] leaves on its table.
-List<String> _guardPolicies(RegExpMatch m) {
+List<String> _guardPolicies(RegExpMatch m, String text) {
   final t = m.group(1)!.toLowerCase();
+  if (!_isBusinessTable(t, text)) return ['public.$t.mcp_delegated_deny', 'public.$t.personal_native_session'];
   final writes = m.group(3);
   final writing = writes != null && writes.trim().toLowerCase() != 'null' && !RegExp(r'^array\[\s*\]').hasMatch(writes.trim());
   return [
@@ -57,6 +60,14 @@ List<String> _guardPolicies(RegExpMatch m) {
     'public.$t.mcp_delegated_deny',
     if (writing) ...['public.$t.${t}_insert', 'public.$t.${t}_update', 'public.$t.${t}_delete'],
   ];
+}
+
+/// Whether the `create table` of [table] in [text] (the migration that guards it) has a `workspace_id` column; a table
+/// created elsewhere is taken as a business table, as every guarded table was until 1047.
+bool _isBusinessTable(String table, String text) {
+  final create = RegExp('create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?(?:public\\.)?$table\\s*\\((.*?)\\n\\);',
+      caseSensitive: false, dotAll: true).firstMatch(text);
+  return create == null || RegExp(r'\bworkspace_id\b').hasMatch(create.group(1)!);
 }
 
 String _bare(String s) => s.trim().toLowerCase().replaceAll('"', '');
@@ -92,7 +103,7 @@ Set<String> policiesCreatedBy(Iterable<String> sql) {
       for (final m in _dropTable.allMatches(text))
         (at: m.start, kind: 'table', name: table(m.group(1)!)),
       for (final m in _guards.allMatches(text.replaceAll(RegExp(r'--[^\n]*'), '')))
-        for (final p in _guardPolicies(m)) (at: m.start, kind: 'create', name: p),
+        for (final p in _guardPolicies(m, text)) (at: m.start, kind: 'create', name: p),
     ]..sort((a, b) => a.at.compareTo(b.at));
     for (final e in events) {
       switch (e.kind) {

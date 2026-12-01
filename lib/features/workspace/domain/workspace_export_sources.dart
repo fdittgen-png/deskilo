@@ -20,7 +20,7 @@ class ExportSource {
     this.headers = const {},
   }) : everyColumn = false;
 
-  /// #2860 — a table `export_workspace_records` (0540) writes whole: every
+  /// #2860 — a table `export_workspace_records` (0540; its list is rows of `export_tables` since 1047) writes whole: every
   /// column the schema holds, on a sheet named after the table.
   const ExportSource.everyColumn(this.table)
       : sheets = const [],
@@ -366,6 +366,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('suppliers'),
   // #4164 — the billing identity of each customer the business invoices.
   ExportSource.everyColumn('billing_parties'),
+  // #4168 — the links the business asked between its billing customers and the businesses they are.
+  ExportSource.everyColumn('billing_party_links'), ExportSource.everyColumn('billing_party_link_decisions'),
   // #4166 — the customer quotes, what was sent, what was decided, what was invoiced.
   ExportSource.everyColumn('customer_quotes'),
   ExportSource.everyColumn('customer_quote_revisions'),

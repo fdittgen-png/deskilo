@@ -128,6 +128,11 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   (merge the int branch), applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
   and removes the file of one they drop. `--also` names a function patched another way (an anchored `execute`): its dev text
   may differ from the replay, so take the job's `report/functions/<name>.sql` if the diff says so. Commit the changed files.
+  It also finds what a migration patches by anchor (`pg_get_functiondef('public.<name>…`) or changes with `alter function`.
+- **A long restatement states its share** (#4397 part 4, from 1048): a whole restatement whose new body is longer than 80
+  lines carries `-- restates NNNN: K of N lines change` above it -- K the lines that differ from the newest earlier
+  definition (an earlier migration of the branch that restates it, else the snapshot at the merge base with
+  origin/master), N the lines of the new body. The predict prints the line; migration_review_classes_test checks it.
 - `docs/database/dictionary.json` drift only WARNS on a PR (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
 - After merging master into a migration branch, run `dart run tool/build_instance.dart`
@@ -150,6 +155,10 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   A guard comparing whole rows subtracts `public.system_column_names()`.
 - Decisions apply through an AFTER UPDATE trigger on `events`, never a branch in
   `respond_to_event` (0151 idiom).
-- `export_workspace_records` carries the literal table list the export lint reads (`workspace_export_coverage_test`): a table added to the export is a WHOLE restatement of that function in the latest migration, never an anchored patch.
+- Registries are ROWS (#4396), never a restated function: a feature is a row of `feature_registry_entries` (0949,
+  `dart run tool/build_feature_registry_sql.dart`), a template field a row of `template_field_entries` (1046,
+  `dart run tool/build_template_field_registry_sql.dart`), a table the export writes whole a row of `export_tables`
+  (1047: append `('<table>', null)` between the `-- BEGIN/END EXPORT TABLE ROWS` markers, or the right that guards it;
+  `workspace_export_coverage_test` reads every block). Each lint fails on a restatement of the old function.
 - A rendering that exists in SQL and Dart (`profile_full_name` / `fullName`, …) changes
   in both; `personal_info_test` pins Dart to the SQL harness output.
