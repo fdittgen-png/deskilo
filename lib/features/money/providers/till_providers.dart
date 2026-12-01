@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_discount_approval.dart';
 import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
 import '../presentation/till_session.dart';
@@ -17,6 +18,12 @@ final tillPortProvider = Provider<TillPort>((ref) => throw UnimplementedError('t
 /// #4476 -- the till's copies of a receipt: the till port itself where it prints them, null where it does not.
 final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(tillPortProvider)) {
   final TillCopyPort copies => copies,
+  _ => null,
+});
+
+/// #4575 -- whom the till asks to approve a discount above the limit: the till port itself where it can, null where not.
+final tillDiscountApprovalPortProvider = Provider<TillDiscountApprovalPort?>((ref) => switch (ref.watch(tillPortProvider)) {
+  final TillDiscountApprovalPort approvals => approvals,
   _ => null,
 });
 

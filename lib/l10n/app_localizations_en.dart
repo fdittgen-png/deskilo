@@ -26893,6 +26893,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the production side of a development and production pair.';
 
   @override
+  String get permAllowsApproveCounterDiscounts =>
+      'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.';
+
+  @override
   String get permAllowsApproveExpenses =>
       'Approve the expenses members submit.';
 
@@ -27051,6 +27055,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Edit the space\'s identity, booking rules and features.';
+
+  @override
+  String get permApproveCounterDiscounts =>
+      'Approve a discount above the limit at the till';
 
   @override
   String get permApproveExpenses => 'Approve expenses';
@@ -43413,6 +43421,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillDepositMissing(String name) {
     return 'The deposit of $name is not for sale at the counter. Nothing was added.';
   }
+
+  @override
+  String get tillDiscountApproveAsk => 'Ask a supervisor';
+
+  @override
+  String get tillDiscountApproveConfirm => 'Approve';
+
+  @override
+  String get tillDiscountApproveLocked =>
+      'Too many wrong PINs for this person: try again later. The line keeps its price.';
+
+  @override
+  String get tillDiscountApproveNobody =>
+      'Nobody here may approve a discount above the limit.';
+
+  @override
+  String get tillDiscountApproveNotAllowed =>
+      'This person may not approve a discount above the limit. The line keeps its price.';
+
+  @override
+  String get tillDiscountApprovePin => 'Their PIN';
+
+  @override
+  String get tillDiscountApproveStale =>
+      'The sale changed meanwhile: ask again.';
+
+  @override
+  String tillDiscountApproveTitle(String percent) {
+    return 'A supervisor approves $percent off';
+  }
+
+  @override
+  String get tillDiscountApproveWrongPin =>
+      'This PIN is not right for this person. The line keeps its price.';
+
+  @override
+  String tillDiscountApprovedBy(String name) {
+    return 'Discount approved by $name';
+  }
+
+  @override
+  String get tillDiscountApprover => 'Supervisor';
 
   @override
   String get tillDiscountBeyond =>

@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/counter_book.dart';
 import '../../../features/money/domain/counter_till.dart';
+import '../../../features/money/domain/till_discount_approval.dart';
 import '../../../features/money/domain/till_keypad.dart';
 import '../../../features/money/domain/till_offline.dart';
 import '../../codes/dk_code.dart';
@@ -26,7 +27,12 @@ const _million = 1000 * 1000;
 /// The Demo business's `counter.max_discount_percent`, and whether its cashier holds the right to change a price at the
 /// till (the Demo's owner does).
 class DemoTillPricing {
-  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}, this.priceReasons = const {'other', 'goodwill', 'damaged'}});
+  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}, this.priceReasons = const {'other', 'goodwill', 'damaged'}, this.mayApproveDiscounts = false, this.approvers = const []});
+
+  /// #4575 -- whether the cashier holds approveCounterDiscounts (a discount above the limit without asking anyone), and
+  /// whom they may ask otherwise, each with the PIN that approves.
+  final bool mayApproveDiscounts;
+  final List<({TillApprover who, String pin})> approvers;
 
   /// #4537 -- the codes of the reasons a changed price may name: the built-in ones of that use (kBuiltinCashReasons).
   final Set<String> priceReasons;
@@ -56,14 +62,14 @@ int demoTillLineAmount(TillLine l, int unitPrice, int amount, DemoTillPricing pr
   return -amount;
 }
 
-int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing, {required int minorDigits}) {
+int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing, {required int minorDigits, bool approved = false}) {
   final maxDiscountPercent = pricing.maxDiscountPercent;
   final discount = l.discount;
   if (discount != null) {
     if (l.price != null) throw demoTillRefused(DkCode.dkl02, 'a discount or a price, not both', reason: 'price_and_discount');
     final pct = tillMillionths(discount);
     if (pct == null || pct <= 0 || pct > 100 * _million) throw demoTillRefused(DkCode.dkl02, 'a discount is a percentage', reason: 'discount');
-    if (pct > maxDiscountPercent * _million) {
+    if (pct > maxDiscountPercent * _million && !approved) {
       throw demoTillRefused(DkCode.dkn01, 'beyond the limit', reason: 'discount_limit', max: maxDiscountPercent);
     }
     return (listed * (100 * _million - pct) / (100 * _million)).round();

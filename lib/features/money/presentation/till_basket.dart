@@ -12,6 +12,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/trace/till_price_refusal.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
@@ -46,6 +47,7 @@ class TillBasket extends StatelessWidget {
     this.onCard,
     this.onCardAnswer,
     this.onLot,
+    this.onAskApproval,
   });
 
   final TillState state;
@@ -71,6 +73,9 @@ class TillBasket extends StatelessWidget {
 
   /// #4185 -- records the terminal's answer to the card asked: `accepted`, `refused` or `unknown`.
   final void Function(String outcome)? onCardAnswer;
+
+  /// #4575 -- asks a supervisor to approve the discount the server refused beyond the limit; null where the till cannot.
+  final VoidCallback? onAskApproval;
 
   /// #4366 -- chooses the lot line [index] is sold from; null where the till reads no lots.
   final void Function(int index)? onLot;
@@ -152,7 +157,7 @@ class TillBasket extends StatelessWidget {
                 ? _Unconfirmed(state: state, onConfirm: onConfirm)
                 : state.card != null
                 ? TillCardPanel(state: state, money: money, onAnswer: onCardAnswer, onNext: onNext)
-                : _Footer(state: state, money: money, offline: offline.active, onPay: onPay, onRetry: onRetry, onCard: offline.active ? null : onCard);
+                : _Footer(state: state, money: money, offline: offline.active, onPay: onPay, onRetry: onRetry, onCard: offline.active ? null : onCard, onAskApproval: offline.active ? null : onAskApproval);
 }
 
 class _Line extends StatelessWidget {
@@ -181,6 +186,7 @@ class _Line extends StatelessWidget {
         if (line.depositFor != null) l10n.tillDepositLine,
         if (line.returned) l10n.tillReturnedLine,
         if (line.lot case final lot?) l10n.tillLotLine(lot.code),
+        if (line.discountApprovedBy case final by?) l10n.tillDiscountApprovedBy(by),
       ].join(' · '),
     );
     if (tracks.isEmpty) return text;
@@ -246,7 +252,7 @@ class _Unconfirmed extends StatelessWidget {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer({required this.state, required this.money, required this.offline, required this.onPay, required this.onRetry, required this.onCard});
+  const _Footer({required this.state, required this.money, required this.offline, required this.onPay, required this.onRetry, required this.onCard, required this.onAskApproval});
 
   final TillState state;
   final MoneyFormat money;
@@ -256,6 +262,7 @@ class _Footer extends StatelessWidget {
   final VoidCallback onPay;
   final VoidCallback onRetry;
   final VoidCallback? onCard;
+  final VoidCallback? onAskApproval;
 
   @override
   Widget build(BuildContext context) {
@@ -283,6 +290,11 @@ class _Footer extends StatelessWidget {
         if (draft == null && problem != null && !state.busy && !state.empty) ...[
           const FormGap.small(),
           OutlinedButton(key: const ValueKey('till-reprice'), onPressed: onRetry, child: Text(l10n.tillRetry)),
+        ],
+        // #4575 -- a discount beyond the limit: someone who holds the right may approve it here
+        if (onAskApproval != null && problem != null && !state.busy && tillPriceRefusalOf(problem)?.reason == TillPriceRefusal.discountBeyond) ...[
+          const FormGap.small(),
+          OutlinedButton(key: const ValueKey('till-discount-ask'), onPressed: onAskApproval, child: Text(l10n.tillDiscountApproveAsk)),
         ],
         const FormGap(),
         FilledButton(

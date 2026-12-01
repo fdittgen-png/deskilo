@@ -15631,6 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Entrer dans la production d'une paire développement et production.",
+  "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN à la caisse ; la ligne garde qui l'a approuvée. Sans ce droit, une remise au-delà de la limite demande quelqu'un qui le détient.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
@@ -15672,6 +15673,7 @@
   "permAllowsViewPersonalData": "Consulter les e-mails, identités gérées et adresses postales des membres.",
   "permAllowsViewStock": "Voir le stock : quoi est où, ses lots et ses mouvements.",
   "permAllowsWorkspaceSettings": "Modifier l'identité de l'espace, ses règles de réservation et ses fonctions.",
+  "permApproveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse",
   "permApproveExpenses": "Approuver les dépenses",
   "@permApproveExpenses": {
     "description": "Permission label (#513)"
@@ -25846,6 +25848,17 @@
       }
     }
   },
+  "tillDiscountApproveAsk": "Demander à un responsable",
+  "tillDiscountApproveConfirm": "Approuver",
+  "tillDiscountApproveLocked": "Trop de codes PIN erronés pour cette personne : réessayez plus tard. La ligne garde son prix.",
+  "tillDiscountApproveNobody": "Personne ici ne peut accorder une remise au-delà de la limite.",
+  "tillDiscountApproveNotAllowed": "Cette personne ne peut pas accorder une remise au-delà de la limite. La ligne garde son prix.",
+  "tillDiscountApprovePin": "Son code PIN",
+  "tillDiscountApproveStale": "La vente a changé entre-temps : demandez à nouveau.",
+  "tillDiscountApproveTitle": "Un responsable accorde {percent} de remise",
+  "tillDiscountApproveWrongPin": "Ce code PIN n'est pas le bon pour cette personne. La ligne garde son prix.",
+  "tillDiscountApprovedBy": "Remise accordée par {name}",
+  "tillDiscountApprover": "Responsable",
   "tillDiscountBeyond": "Cette remise dépasse ce que l'entreprise autorise à la caisse.",
   "tillDiscountField": "Remise (%)",
   "tillDiscountInvalid": "Une remise est un pourcentage du prix de l'article, sur une ligne sans prix modifié.",

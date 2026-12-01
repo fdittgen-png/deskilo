@@ -58,6 +58,8 @@ begin
     v_session := public.counter_open_session(p_workspace_id, p_body ->> 'till_id');
   end if;
   v_tp := public.workspace_today(p_workspace_id);
+  -- #4575: the receipt a supervisor's discount approval names, for counter_line_prices (a new sale has none yet)
+  perform set_config('deskilo.counter_receipt', coalesce(p_receipt_id::text, ''), true);
   v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);
   if jsonb_array_length(v_calc -> 'missing') > 0 then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02',

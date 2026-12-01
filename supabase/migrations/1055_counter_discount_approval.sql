@@ -1,0 +1,403 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: additive
+-- apps: additive
+--
+-- #4575 -- a till line's discount above the business's limit (counter.max_discount_percent), approved at the till: by
+-- the cashier when they hold the new right approveCounterDiscounts, or by a supervisor who holds it, with their PIN, for
+-- this receipt, this item and at most this percent. The line keeps who approved it and when.
+--
+--   approveCounterDiscounts         a new right, an admin default: role_permission_catalog, has_permission_raw and
+--                                   member_permission_raw restated from their live definitions with it added; the
+--                                   template field rows of the role lists.
+--   counter_discount_approvals      each approval asked at the till: the receipt at its revision, the item, the percent,
+--                                   the supervisor and who asked; a wrong PIN is a row too, counted for the lockout
+--                                   (security.badge_lockout_failures / _minutes, grown as the badge's: x2 an hour, x3 a day).
+--   counter_discount_approvers_v1   the members a cashier may ask: active, holding the right.
+--   counter_discount_approve_v1     the supervisor's PIN checked (the account badge PIN) for an open draft at the revision
+--                                   the till holds; refused in words: not_allowed, wrong_pin, locked.
+--   counter_line_prices             restated from its live definition (1053): above the limit, the cashier's own right or an
+--                                   approval of this receipt, item and a percent at least the line's; stamped on the line.
+--   counter_receipt_draft_v1        patched at one asserted anchor of its live body (0894 + 0908 + 0965): the receipt it
+--                                   drafts is named to the transaction before its lines are priced.
+
+-- ── approveCounterDiscounts ──────────────────────────────────────────────────
+-- restates the live definition (0964): approveCounterDiscounts appended, nothing else changed
+CREATE OR REPLACE FUNCTION public.role_permission_catalog()
+ RETURNS text[]
+ LANGUAGE sql
+ IMMUTABLE
+AS $function$
+  select array[
+    'manageRoles','manageMembers','manageValidation','workspaceSettings',
+    'issueInvoices','viewFinances','manageDocuments','manageServices',
+    'approveExpenses','viewNegotiations','manageNegotiations','paymentTermsEdit',
+    'manageSites','manageBilling','manageReservations','operateKiosk','exportData',
+    'designDocuments','viewPersonalData','manageIntegrations','manageConfiguration',
+    'deployToProd','deployToDev','accessProd','viewAnalytics',
+    'useMessages','makeReservations','viewCalendar','viewDirectory',
+    'viewMyMoney','viewDocuments','managePurchases','recordOutgoingPayments',
+    'manageLease','managePrivacy','viewStock','manageStock','approveStockAdjustments',
+    'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts'];
+$function$;
+
+-- approveCounterDiscounts is an admin default: both readers of the admin defaults, restated from their live definitions
+-- (0964) with it added, nothing else
+CREATE OR REPLACE FUNCTION public.has_permission_raw(ws uuid, perm text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select exists (
+    select 1 from public.members m join public.workspaces w on w.id = ws
+     where m.workspace_id = ws and m.user_id = auth.uid() and m.status = 'active'
+       and public.feature_effective_in(w.feature_flags, 'customRoles')
+       and perm = any(public.member_custom_permissions(m.id)))
+  or exists (
+    select 1 from public.members m join public.workspaces w on w.id = ws
+    where m.workspace_id = ws and m.user_id = auth.uid() and m.status = 'active'
+      and ( m.is_owner
+        or (m.co_owner = 'active' and (case when w.role_permissions ? 'co_owner' then w.role_permissions->'co_owner' ? perm else true end))
+        or (m.is_admin and (
+             (case when w.role_permissions ? 'admin' then w.role_permissions->'admin' ? perm
+                   else perm in ('manageMembers','manageDocuments','manageServices','approveExpenses',
+                                 'viewFinances','viewNegotiations','manageNegotiations','paymentTermsEdit',
+                                 'manageSites','manageReservations','operateKiosk','exportData','viewPersonalData',
+                                 'deployToDev','accessProd','viewAnalytics','configureTill', 'overrideTillPrice', 'approveCounterDiscounts') end)
+             or (perm = 'issueInvoices' and public.feature_effective_in(w.feature_flags, 'adminInvoicing'))))
+        or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
+$function$;
+
+CREATE OR REPLACE FUNCTION public.member_permission_raw(p_member_id uuid, perm text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select exists (
+    select 1 from public.members m join public.workspaces w on w.id = m.workspace_id
+     where m.id = p_member_id and m.status = 'active'
+       and public.feature_effective_in(w.feature_flags, 'customRoles')
+       and perm = any(public.member_custom_permissions(m.id)))
+  or exists (
+    select 1 from public.members m join public.workspaces w on w.id = m.workspace_id
+    where m.id = p_member_id and m.status = 'active'
+      and ( m.is_owner
+        or (m.co_owner = 'active' and (case when w.role_permissions ? 'co_owner' then w.role_permissions->'co_owner' ? perm else true end))
+        or (m.is_admin and (
+             (case when w.role_permissions ? 'admin' then w.role_permissions->'admin' ? perm
+                   else perm in ('manageMembers','manageDocuments','manageServices','approveExpenses',
+                                 'viewFinances','viewNegotiations','manageNegotiations','paymentTermsEdit',
+                                 'manageSites','manageReservations','operateKiosk','exportData','viewPersonalData',
+                                 'deployToDev','accessProd','viewAnalytics','configureTill', 'overrideTillPrice', 'approveCounterDiscounts') end)
+             or (perm = 'issueInvoices' and public.feature_effective_in(w.feature_flags, 'adminInvoicing'))))
+        or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
+$function$;
+
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('tables.workspace_roles[].permissions', '{"entity":"workspace_roles","type":"list","portability":"literal","absent":"inherit","key":"key","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.admin', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.co_owner', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.member', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts"],"process":"workspaceAccess"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
+
+-- ── the approvals ────────────────────────────────────────────────────────────
+create table public.counter_discount_approvals (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  receipt_id uuid not null references public.counter_receipts(id) on delete cascade,
+  receipt_revision int not null,
+  item_id uuid not null references public.services(id) on delete cascade,
+  discount_percent numeric(5,2) not null check (discount_percent > 0 and discount_percent <= 100),
+  approver_member_id uuid not null references public.members(id) on delete cascade,
+  asked_by_member_id uuid not null references public.members(id) on delete cascade,
+  outcome text not null check (outcome in ('approved', 'wrong_pin')),
+  decided_at timestamptz not null default now()
+);
+select public.ensure_system_columns('counter_discount_approvals');
+create index counter_discount_approvals_receipt on public.counter_discount_approvals (receipt_id);
+create index counter_discount_approvals_pin on public.counter_discount_approvals (approver_member_id, decided_at desc)
+  where outcome = 'wrong_pin';
+
+alter table public.counter_discount_approvals enable row level security;
+revoke all on public.counter_discount_approvals from public, anon, authenticated;
+grant select on public.counter_discount_approvals to authenticated;
+-- who approved which discount is the finances' to read; the till writes only through counter_discount_approve_v1
+create policy counter_discount_approvals_select on public.counter_discount_approvals for select to authenticated
+  using (workspace_id in (select public.workspaces_permitting(array['viewFinances'])));
+create policy mcp_delegated_deny on public.counter_discount_approvals as restrictive for all to authenticated
+  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('counter_discount_approvals', 'viewFinances');
+-- END EXPORT TABLE ROWS
+
+-- ── whom to ask ──────────────────────────────────────────────────────────────
+create or replace function public.counter_discount_approvers_v1(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.counter_actor(p_workspace_id);
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('member_id', m.id, 'name', public.profile_full_name(p)) order by public.profile_full_name(p), m.id)
+      from public.members m join public.profiles p on p.id = m.user_id
+     where m.workspace_id = p_workspace_id and m.status = 'active'
+       and public.member_has_permission(m.id, 'approveCounterDiscounts')), '[]'::jsonb);
+end;
+$fn$;
+revoke execute on function public.counter_discount_approvers_v1(uuid) from public, anon;
+grant execute on function public.counter_discount_approvers_v1(uuid) to authenticated;
+
+-- ── the supervisor's PIN ─────────────────────────────────────────────────────
+create or replace function public.counter_discount_approve_v1(
+  p_workspace_id uuid, p_receipt_id uuid, p_expected_revision int, p_item_id uuid, p_discount_percent text,
+  p_approver_member_id uuid, p_pin text)
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_me uuid;
+  v_rec public.counter_receipts;
+  v_pct numeric;
+  v_approver public.members;
+  v_pin_hash text;
+  v_ok boolean;
+  v_failures int := (public.setting_value(null, 'security.badge_lockout_failures') #>> '{}')::int;
+  v_window int := (public.setting_value(null, 'security.badge_lockout_minutes') #>> '{}')::int;
+  v_recent int;
+  v_hour int;
+  v_day int;
+  v_id uuid;
+begin
+  v_me := public.counter_actor(p_workspace_id);
+  if coalesce(p_discount_percent, '') !~ '^[0-9]{1,3}(\.[0-9]{1,2})?$' then
+    perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is a percentage');
+  end if;
+  v_pct := p_discount_percent::numeric;
+  if v_pct <= 0 or v_pct > 100 then
+    perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is a percentage');
+  end if;
+  select * into v_rec from public.counter_receipts x where x.id = p_receipt_id and x.workspace_id = p_workspace_id for update;
+  if v_rec.id is null or v_rec.state <> 'draft' or v_rec.kind <> 'sale' then
+    raise exception 'this receipt is not an open draft' using errcode = 'DKL04';
+  end if;
+  -- the approval is for the sale the till shows: one that changed meanwhile is asked again
+  if p_expected_revision is distinct from v_rec.revision then
+    raise exception 'this receipt changed meanwhile' using errcode = 'DKL10';
+  end if;
+  if not exists (select 1 from public.counter_receipt_lines l where l.receipt_id = v_rec.id and l.item_id = p_item_id) then
+    perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is taken off an item''s price');
+  end if;
+  select * into v_approver from public.members m
+   where m.id = p_approver_member_id and m.workspace_id = p_workspace_id and m.status = 'active';
+  if v_approver.id is null or not public.member_has_permission(v_approver.id, 'approveCounterDiscounts') then
+    return jsonb_build_object('ok', false, 'reason', 'not_allowed');
+  end if;
+  -- one bcrypt operation for every attempt, a PIN set or not; the dummy is not a credential and matches nothing
+  select k.pin_hash into v_pin_hash from public.account_badge_pins k where k.user_id = v_approver.user_id;
+  v_ok := coalesce(extensions.crypt(coalesce(p_pin, ''), coalesce(nullif(v_pin_hash, ''),
+    '$2a$10$2plMicy7EHI.UoIbbvMoN.1Qo8HHEaVimd3U1x43GzYgUfyETw.H.')) = v_pin_hash, false);
+  -- the wrong PINs of this supervisor lock their approvals as a badge's lock it: the window, twice as many in an hour,
+  -- three times as many in a day
+  perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.id::text, 0));
+  select count(*) filter (where a.decided_at > now() - make_interval(mins => v_window)),
+         count(*) filter (where a.decided_at > now() - interval '1 hour'), count(*)
+    into v_recent, v_hour, v_day from public.counter_discount_approvals a
+   where a.approver_member_id = v_approver.id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
+  if v_recent >= v_failures or v_hour >= 2 * v_failures or v_day >= 3 * v_failures then
+    return jsonb_build_object('ok', false, 'reason', 'locked');
+  end if;
+  insert into public.counter_discount_approvals (workspace_id, receipt_id, receipt_revision, item_id, discount_percent,
+                                                 approver_member_id, asked_by_member_id, outcome)
+  values (p_workspace_id, v_rec.id, v_rec.revision, p_item_id, v_pct, v_approver.id, v_me,
+          case when v_ok then 'approved' else 'wrong_pin' end)
+  returning id into v_id;
+  if not v_ok then
+    return jsonb_build_object('ok', false, 'reason', 'wrong_pin');
+  end if;
+  return jsonb_build_object('ok', true, 'approval_id', v_id);
+end;
+$fn$;
+revoke execute on function public.counter_discount_approve_v1(uuid, uuid, int, uuid, text, uuid, text) from public, anon;
+grant execute on function public.counter_discount_approve_v1(uuid, uuid, int, uuid, text, uuid, text) to authenticated;
+
+-- ── the line's price ─────────────────────────────────────────────────────────
+-- restates 1053: 26 of 144 lines change
+-- (its live definition): above the limit, the cashier's right or an approval of this receipt and item
+CREATE OR REPLACE FUNCTION public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  e jsonb;
+  v_out jsonb := '[]'::jsonb;
+  v_item public.services;
+  v_item_id uuid;
+  v_digits int := public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id));
+  v_scale numeric;
+  v_list numeric;
+  v_price numeric;
+  v_base numeric;
+  v_pct numeric;
+  v_max int := coalesce((public.setting_value(p_workspace_id, 'counter.max_discount_percent') #>> '{}')::int, 0);
+  v_tolerance int := coalesce((public.setting_value(p_workspace_id, 'counter.offline_price_tolerance_percent') #>> '{}')::int, 0);
+  v_reason text;
+  v_reason_code text;
+  v_approval uuid;
+  v_by uuid;
+  v_at timestamptz;
+  -- the offline tolerance holds only for the server's own sync (0944), which marks its transaction; a body's word is not enough
+  v_offline boolean := p_kind = 'offline_till' and coalesce(current_setting('deskilo.counter_offline_sync', true), '') = 'on';
+begin
+  if coalesce(jsonb_typeof(p_lines), '') <> 'array' then
+    return p_lines;   -- counter_lines_of names what is missing
+  end if;
+  v_scale := 10::numeric ^ coalesce(v_digits, 2);
+  for e in select value from jsonb_array_elements(p_lines) loop
+    if jsonb_typeof(e) <> 'object' then
+      v_out := v_out || jsonb_build_array(e);
+      continue;
+    end if;
+    -- #4575: who approved a discount above the limit, and when, is the server's word; the body names only the approval
+    e := e - 'discount_approved_by' - 'discount_approved_at';
+    begin v_approval := nullif(e ->> 'discount_approval_id', '')::uuid; exception when invalid_text_representation then v_approval := null; end;
+    e := e - 'discount_approval_id';
+    v_by := null;
+    v_at := null;
+    e := e - 'age_confirmed_by';   -- #4573: who confirmed an age is the server's word, never the body's
+    v_item := null;
+    -- #4537: the coded reason sent is kept only where the price changed, below
+    v_reason_code := nullif(btrim(coalesce(e ->> 'price_reason_code', '')), '');
+    e := e - 'price_reason_code';
+    begin v_item_id := nullif(e ->> 'item_id', '')::uuid; exception when invalid_text_representation then v_item_id := null; end;
+    if v_item_id is not null then
+      select * into v_item from public.services s where s.id = v_item_id and s.workspace_id = p_workspace_id and s.active;
+    end if;
+    v_list := case when v_item.id is not null then v_item.price_cents::numeric / v_scale end;
+    -- #4478: a returned deposit is money leaving the sale: the right to change a price, never offline; its price is the
+    -- deposit item's, and counter_lines_of refuses any other
+    if e ->> 'returned' = 'true' then
+      if v_offline or p_kind = 'offline_till' then
+        perform public.refuse('DKL02', '{"reason": "deposit_return_offline"}'::jsonb, 'a deposit is not returned offline');
+      end if;
+      if not public.has_permission(p_workspace_id, 'overrideTillPrice') then
+        perform public.refuse('DKN01', '{"reason": "deposit_return"}'::jsonb, 'not allowed to return a deposit at the till');
+      end if;
+      v_out := v_out || jsonb_build_array(e);
+      continue;
+    end if;
+    if coalesce(e ->> 'discount_percent', '') <> '' then
+      if coalesce(e ->> 'unit_price', '') <> '' then
+        perform public.refuse('DKL02', '{"reason": "price_and_discount"}'::jsonb, 'a till line takes a discount or a price, not both');
+      end if;
+      if v_list is null then
+        perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is taken off an item''s price');
+      end if;
+      if (e ->> 'discount_percent') !~ '^[0-9]{1,3}(\.[0-9]{1,2})?$' then
+        perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is a percentage');
+      end if;
+      v_pct := (e ->> 'discount_percent')::numeric;
+      if v_pct <= 0 or v_pct > 100 then
+        perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is a percentage');
+      end if;
+      if v_pct > v_max then
+        -- #4575: above the limit, someone who holds approveCounterDiscounts gives it: the cashier who does, or a supervisor
+        -- at the till with their PIN (counter_discount_approve_v1) for this receipt, this item and at most this percent
+        if public.has_permission(p_workspace_id, 'approveCounterDiscounts') then
+          select m.id into v_by from public.members m
+           where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+          v_at := now();
+        elsif v_approval is not null then
+          select a.approver_member_id, a.decided_at into v_by, v_at
+            from public.counter_discount_approvals a
+           where a.id = v_approval and a.workspace_id = p_workspace_id and a.outcome = 'approved'
+             and a.receipt_id::text = coalesce(nullif(current_setting('deskilo.counter_receipt', true), ''), '-')
+             and a.item_id = v_item.id and a.discount_percent >= v_pct;
+        end if;
+        if v_by is null then
+          perform public.refuse('DKN01', jsonb_build_object('reason', 'discount_limit', 'max', v_max), 'this discount is beyond what the business allows');
+        end if;
+        e := e || jsonb_build_object('discount_approved_by', v_by, 'discount_approved_at', v_at);
+      end if;
+      e := e || jsonb_build_object(
+        'unit_price', trim_scale(round(v_item.price_cents * (100 - v_pct) / 100) / v_scale)::text,
+        'base_quantity', '1',
+        'list_price', trim_scale(v_list)::text);
+    else
+      -- the price one base unit sells at: the one sent, or the item's, over the base quantity sent (absent reads 1)
+      begin
+        v_base := coalesce(nullif(e ->> 'base_quantity', ''), '1')::numeric;
+        v_price := case when v_base > 0 then coalesce(nullif(e ->> 'unit_price', '')::numeric, v_list) / v_base end;
+      exception when invalid_text_representation or numeric_value_out_of_range or division_by_zero then
+        v_price := null;   -- counter_lines_of refuses a price or a base quantity it cannot read
+      end;
+      if v_price is not null and (v_list is null or v_price <> v_list) then
+        if v_offline and v_list is not null and v_list > 0 and abs(v_price - v_list) * 100 <= v_tolerance * v_list then
+          null;   -- the offline till sold at the price it held, within the business's tolerance
+        else
+          if not public.has_permission(p_workspace_id, 'overrideTillPrice') then
+            perform public.refuse('DKN01', '{"reason": "price"}'::jsonb, 'not allowed to change a price at the till');
+          end if;
+          -- an item's price changed says why; a line without an item has no price to change, only its own
+          v_reason := btrim(coalesce(e ->> 'price_reason', ''));
+          -- #4537: a coded reason of the business, active for a changed price; its name stands for words not typed
+          if v_reason_code is not null then
+            if not public.counter_cash_reason_active(p_workspace_id, v_reason_code, 'price_override') then
+              perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'this reason is not on the business''s list');
+            end if;
+            if v_reason = '' then
+              v_reason := coalesce((select r.name from public.counter_cash_reasons r
+                                     where r.workspace_id = p_workspace_id and r.code = v_reason_code), v_reason_code);
+            end if;
+            e := e || jsonb_build_object('price_reason_code', v_reason_code);
+          end if;
+          if v_list is not null and char_length(v_reason) not between 1 and 200 then
+            perform public.refuse('DKL02', '{"reason": "price_reason"}'::jsonb, 'a changed price needs its reason');
+          end if;
+          if v_reason <> '' then e := e || jsonb_build_object('price_reason', left(v_reason, 200)); end if;
+        end if;
+      end if;
+      if v_list is not null then
+        e := e || jsonb_build_object('list_price', trim_scale(v_list)::text);
+      end if;
+    end if;
+    v_out := v_out || jsonb_build_array(e);
+  end loop;
+  return v_out;
+end;
+$function$;
+revoke execute on function public.counter_line_prices(uuid, text, jsonb) from public, anon, authenticated;
+
+-- ── the draft names its receipt ──────────────────────────────────────────────
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text
+language plpgsql
+as $f$
+begin
+  if position(p_old in p_def) = 0 then
+    return null;
+  end if;
+  return replace(p_def, p_old, p_new);
+end
+$f$;
+
+do $migration$
+declare
+  v_def text;
+begin
+  select pg_get_functiondef('public.counter_receipt_draft_v1(uuid,uuid,uuid,integer,jsonb)'::regprocedure) into v_def;
+  v_def := pg_temp.anchor_replace(v_def,
+    $a$  v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);$a$,
+    $a$  -- #4575: the receipt a supervisor's discount approval names, for counter_line_prices (a new sale has none yet)
+  perform set_config('deskilo.counter_receipt', coalesce(p_receipt_id::text, ''), true);
+  v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);$a$);
+  if v_def is null then
+    raise exception '%: counter_receipt_draft_v1 anchor missing', '1055' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$migration$;
+
+select public.set_deskilo_schema_version(1055);

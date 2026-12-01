@@ -74,6 +74,8 @@ void main() {
           WorkspacePermission.configureTill,
           // #4476 — admins change a price at the till.
           WorkspacePermission.overrideTillPrice,
+          // #4575 — admins approve a discount above the limit at the till.
+          WorkspacePermission.approveCounterDiscounts,
         },
       );
       expect(defaultPermissionsFor(PermissionRole.member), isEmpty);

@@ -21,6 +21,9 @@ declare
   v_tolerance int := coalesce((public.setting_value(p_workspace_id, 'counter.offline_price_tolerance_percent') #>> '{}')::int, 0);
   v_reason text;
   v_reason_code text;
+  v_approval uuid;
+  v_by uuid;
+  v_at timestamptz;
   -- the offline tolerance holds only for the server's own sync (0944), which marks its transaction; a body's word is not enough
   v_offline boolean := p_kind = 'offline_till' and coalesce(current_setting('deskilo.counter_offline_sync', true), '') = 'on';
 begin
@@ -33,6 +36,12 @@ begin
       v_out := v_out || jsonb_build_array(e);
       continue;
     end if;
+    -- #4575: who approved a discount above the limit, and when, is the server's word; the body names only the approval
+    e := e - 'discount_approved_by' - 'discount_approved_at';
+    begin v_approval := nullif(e ->> 'discount_approval_id', '')::uuid; exception when invalid_text_representation then v_approval := null; end;
+    e := e - 'discount_approval_id';
+    v_by := null;
+    v_at := null;
     e := e - 'age_confirmed_by';   -- #4573: who confirmed an age is the server's word, never the body's
     v_item := null;
     -- #4537: the coded reason sent is kept only where the price changed, below
@@ -70,7 +79,23 @@ begin
         perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is a percentage');
       end if;
       if v_pct > v_max then
-        perform public.refuse('DKN01', jsonb_build_object('reason', 'discount_limit', 'max', v_max), 'this discount is beyond what the business allows');
+        -- #4575: above the limit, someone who holds approveCounterDiscounts gives it: the cashier who does, or a supervisor
+        -- at the till with their PIN (counter_discount_approve_v1) for this receipt, this item and at most this percent
+        if public.has_permission(p_workspace_id, 'approveCounterDiscounts') then
+          select m.id into v_by from public.members m
+           where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+          v_at := now();
+        elsif v_approval is not null then
+          select a.approver_member_id, a.decided_at into v_by, v_at
+            from public.counter_discount_approvals a
+           where a.id = v_approval and a.workspace_id = p_workspace_id and a.outcome = 'approved'
+             and a.receipt_id::text = coalesce(nullif(current_setting('deskilo.counter_receipt', true), ''), '-')
+             and a.item_id = v_item.id and a.discount_percent >= v_pct;
+        end if;
+        if v_by is null then
+          perform public.refuse('DKN01', jsonb_build_object('reason', 'discount_limit', 'max', v_max), 'this discount is beyond what the business allows');
+        end if;
+        e := e || jsonb_build_object('discount_approved_by', v_by, 'discount_approved_at', v_at);
       end if;
       e := e || jsonb_build_object(
         'unit_price', trim_scale(round(v_item.price_cents * (100 - v_pct) / 100) / v_scale)::text,
