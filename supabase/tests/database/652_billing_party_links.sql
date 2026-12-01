@@ -6,7 +6,7 @@
 -- nothing else of the seller. A new request after a refusal is a new row. A link -- requested, confirmed, refused or
 -- revoked -- grants nothing. Both exports carry the links; a link goes with its customer. Rolled back.
 begin;
-select plan(30);
+select plan(31);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -132,6 +132,16 @@ select is((select (t -> 'columns')::text || ' ' || (t -> 'rows' -> 0 ->> 0) || '
             where t ->> 'table' = 'billing_party_links_as_target'),
   '["seller", "state", "requested_at", "decided_at", "revoked_at"] Kessler Conseil 2',
   'the business asked exports the two links it decided: the seller''s name, the state and the dates, no member ids; the open request is not');
+
+-- ── erasure: a member of the business asked who goes leaves the decision, without its name ──
+-- (another owner first: the last owner of a business is never removed)
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(5), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'link4168-5@deskilo.test', '', now(), now(), now());
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(205), pg_temp.u(102), pg_temp.u(5), true, true, 'active');
+delete from public.members where id = pg_temp.u(202);
+select is((select count(*)::text || ':' || count(decided_by)::text || ':' || count(revoked_by)::text
+             from public.billing_party_link_decisions where workspace_id = pg_temp.u(102)), '2:0:0',
+  'a decider who is removed is no longer named: the two decisions stay, decided_by and revoked_by are cleared');
 
 -- ── erasure: a link goes with its billing customer ──
 delete from public.members where id = pg_temp.u(301);
