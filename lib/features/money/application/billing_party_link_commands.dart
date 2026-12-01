@@ -61,3 +61,10 @@ class BillingPartyLinkCommands {
     what: 'billing customer link not ended',
   );
 }
+
+/// Whether a failed read was the server (or the Demo) refusing it, as a link
+/// refusal; anything else is a failure the read banner words by its kind.
+bool isBillingPartyLinkRefusal(Object error) => switch (appFailureFrom(error)) {
+  final Refusal r => billingPartyLinkRefusalKindOf(r) != null,
+  _ => false,
+};

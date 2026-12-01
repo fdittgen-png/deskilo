@@ -405,9 +405,9 @@ Future<void> seedFreelancerEngagement(
 @visibleForTesting
 const demoLindnerLinkId = 'demo-link-lindner';
 
-/// How long ago Bruno asked, and how long Ada took to confirm.
-const _lindnerAskedDaysAgo = Duration(days: 20);
-const _lindnerAnsweredAfter = Duration(days: 1);
+/// How many days ago Bruno asked, and how many days Ada took to confirm.
+const _lindnerAskedDaysAgo = 20;
+const _lindnerAnsweredAfterDays = 1;
 
 /// The Demo session's links: between businesses, so one set for the fixture,
 /// whichever space is open and whoever the persona is.
@@ -477,14 +477,14 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
       repository.customerNames[p.subjectId] = p.displayName;
     }
   }
-  final asked = fixture.seededAt.subtract(_lindnerAskedDaysAgo);
+  final asked = fixture.seededAt.subtract(const Duration(days: _lindnerAskedDaysAgo));
   repository.seedConfirmed(
     linkId: demoLindnerLinkId,
     seller: demoFreelancerSpaceId,
     subjectId: demoKesslerLindnerId,
     targetWorkspaceId: demoPracticeSpaceId,
     requestedAt: asked,
-    decidedAt: asked.add(_lindnerAnsweredAfter),
+    decidedAt: asked.add(const Duration(days: _lindnerAnsweredAfterDays)),
   );
   return repository;
 }

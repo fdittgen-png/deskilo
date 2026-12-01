@@ -2,9 +2,9 @@
 //
 // #4168 -- the words of a link's state and of a link refusal, shared by the
 // seller's dialog and the screen of the business asked.
-import '../../../../core/data/app_failure_from.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/billing_party_link_commands.dart';
 import '../../domain/billing_party_link.dart';
 
 String billingPartyLinkStateText(
@@ -41,8 +41,4 @@ String? billingPartyLinkProblemText<T>(
 /// The words of a read that was refused, for [AsyncReadBody.refusal]; null
 /// for a failure that is not a refusal (the banner words it by its kind).
 String? billingPartyLinkReadRefusalText(AppLocalizations l10n, Object error) =>
-    switch (appFailureFrom(error)) {
-      final Refusal r when billingPartyLinkRefusalKindOf(r) != null =>
-        l10n.businessLinkNotAllowed,
-      _ => null,
-    };
+    isBillingPartyLinkRefusal(error) ? l10n.businessLinkNotAllowed : null;

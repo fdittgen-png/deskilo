@@ -37,13 +37,9 @@ begin
 end;
 $constraints$;
 
--- restates 0796
-CREATE OR REPLACE FUNCTION public.event_type_view_permissions(p_type text)
- RETURNS text[]
- LANGUAGE sql
- IMMUTABLE
- SET search_path TO 'public'
-AS $fn$
+-- restates 0802
+create or replace function public.event_type_view_permissions(p_type text)
+returns text[] language sql immutable set search_path = public as $fn$
   select case
     when p_type in ('payment', 'adjustment', 'service_charge', 'invoice_payment',
                     'invoice_payment_reversed',
@@ -87,11 +83,8 @@ revoke execute on function public.event_type_view_permissions(text) from public,
 grant execute on function public.event_type_view_permissions(text) to authenticated;
 
 -- restates 0803
-CREATE OR REPLACE FUNCTION public.event_type_waits_for_decision(p_type text)
- RETURNS boolean
- LANGUAGE sql
- IMMUTABLE
-AS $fn$
+create or replace function public.event_type_waits_for_decision(p_type text)
+returns boolean language sql immutable as $fn$
   select case
     when p_type in ('payment', 'expense', 'service_charge', 'quota', 'reservation_delete', 'invoice_writeoff', 'role_change', 'member_join', 'reservation', 'space_reservation', 'invoice_payment', 'price_negotiation', 'expense_schedule', 'expense_repartition', 'usage_correction', 'usage_record_delete', 'payment_terms_change', 'invoice_issue', 'invoice_void', 'refund', 'member_status_change', 'subscription_change', 'matrix_change', 'lease_change', 'commitment_variance') then true
     when p_type in ('adjustment', 'badge_security_alert', 'credential_change', 'invoice_issued', 'invoice_payment_reversed', 'invoice_reminder', 'kiosk_device', 'payment_attempt_unreadable', 'payment_instructions_change', 'privacy_incident', 'settlement_review', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown', 'billing_party_link_requested') then false
