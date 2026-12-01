@@ -53,7 +53,12 @@ class _CashDialogState extends State<_CashDialog> {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(widget.currency);
     return AlertDialog(
-      title: HelpDotTitle(l10n.tillPayCash, l10n.tillPayCash, anchor: HelpAnchor.moneyTillPay),
+      title: Row(
+        children: [
+          Expanded(child: Text(l10n.tillPayCash)),
+          HelpDot(l10n.tillPayCash, anchor: HelpAnchor.moneyTillPay),
+        ],
+      ),
       content: ValueListenableBuilder<String?>(
         valueListenable: _error,
         builder: (context, error, _) => Column(

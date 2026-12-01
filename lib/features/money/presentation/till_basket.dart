@@ -90,7 +90,12 @@ class TillBasket extends StatelessWidget {
               TillOfflinePanel(status: offline, onSend: onSendOffline, onDiscard: onDiscardOffline),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
-                child: HelpDotTitle(l10n.tillBasketTitle, l10n.tillBasketTitle, anchor: HelpAnchor.moneyTillBasket, style: theme.textTheme.titleMedium),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium)),
+                    HelpDot(l10n.tillBasketTitle, anchor: HelpAnchor.moneyTillBasket),
+                  ],
+                ),
               ),
               if (state.empty)
                 Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l10n.tillBasketEmpty, textAlign: TextAlign.center))
@@ -379,7 +384,12 @@ class _QuantityDialogState extends State<_QuantityDialog> {
     return AlertDialog(
       scrollable: true,
       title: widget.weigh
-          ? HelpDotTitle(widget.current.name, l10n.tillWeightTitle(widget.current.unit), anchor: HelpAnchor.moneyTillWeighed)
+          ? Row(
+              children: [
+                Expanded(child: Text(widget.current.name)),
+                HelpDot(l10n.tillWeightTitle(widget.current.unit), anchor: HelpAnchor.moneyTillWeighed),
+              ],
+            )
           : Text(widget.current.name),
       content: Column(
         mainAxisSize: MainAxisSize.min,
