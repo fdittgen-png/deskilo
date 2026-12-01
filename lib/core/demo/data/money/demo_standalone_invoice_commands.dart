@@ -264,6 +264,10 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         signature: 'f' * 64,
         keepsOriginal: true,
         source: 'standalone',
+        // what the server freezes at issue: the breakdown per rate and the due date (invoice_maturities, document_term)
+        vatTotals: _vatTotalsOf(invoiceLines),
+        dueOn: d.draft.dueOn,
+        maturityBasis: 'document_term',
       ),
     );
     _m.nextInvoiceNumber =
@@ -320,7 +324,10 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
       lines: credited,
       lineTracks: const {},
       totalCents: total,
-      vatTotals: const [],
+      // 1043: the sum of the credit's lines per rate and category, due the day it is issued
+      vatTotals: _vatTotalsOf(credited),
+      dueOn: DateTime(_m.clock().year, _m.clock().month, _m.clock().day),
+      maturityBasis: 'document_term',
       creditOfInvoiceId: invoiceId,
       settledByInvoiceId: null,
     ));
@@ -361,6 +368,23 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
   }
 
   /// The gross the live credit notes already took from [line] (positive), at the line's quantity [whole] less what is left.
+  /// The VAT breakdown the server freezes with a document: its lines' frozen amounts summed per rate and category,
+  /// the highest rate first (1043:327-340).
+  List<InvoiceVatTotal> _vatTotalsOf(List<InvoiceLine> lines) {
+    final by = <(double, String), List<int>>{};
+    for (final l in lines) {
+      final a = (l.commercial! as CommercialLineV1).amounts;
+      final s = by.putIfAbsent((l.vatPercent, l.vatCategory), () => [0, 0]);
+      s[0] += a.netMinor;
+      s[1] += a.grossMinor;
+    }
+    final keys = by.keys.toList()..sort((x, y) => y.$1 != x.$1 ? y.$1.compareTo(x.$1) : x.$2.compareTo(y.$2));
+    return [
+      for (final k in keys)
+        InvoiceVatTotal(percent: k.$1, category: k.$2, netCents: by[k]![0], grossCents: by[k]![1], vatCents: by[k]![1] - by[k]![0]),
+    ];
+  }
+
   int _creditedGross(CreditableLine line, ExactQuantity whole) {
     final c = line.line.commercial! as CommercialLineV1;
     var taken = 0;
