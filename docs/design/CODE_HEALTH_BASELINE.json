@@ -39,8 +39,6 @@
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
 
-      "lib/features/money/domain/invoice_pdf_template.dart": 568,
-
       "lib/features/money/presentation/accounting_export_run.dart": 568,
 
       "lib/features/money/presentation/report_defaults.dart": 637,
