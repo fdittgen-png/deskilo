@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 
 /// #492 — the request dialog: explains that an owner/admin validates
@@ -26,7 +27,7 @@ Future<String?> askDeletionReason(BuildContext context) async {
           TextField(
             key: const ValueKey('reservation-delete-reason'),
             controller: reasonController,
-            maxLength: 300,
+            maxLength: TextLimits.reservationDeletionReason,
             maxLines: 2,
             decoration: InputDecoration(
               labelText: l10n.reservationDeleteReasonLabel,
