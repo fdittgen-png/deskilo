@@ -56466,6 +56466,10 @@
       }
     }
   },
+  "tillDayReportA4": "Save on A4 for the books",
+  "@tillDayReportA4": {
+    "description": "#4367 the day report saved as an A4 PDF, to be filed with the books"
+  },
   "tillDayReportDate": "Business day: {date}",
   "@tillDayReportDate": {
     "description": "#4367 till sessions: the cash drawer",

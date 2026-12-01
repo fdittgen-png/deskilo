@@ -25814,6 +25814,7 @@
   "tillDayRefusalFuture": "Un día no puede cerrarse antes de empezar.",
   "tillDayRefusalNothing": "No se cerró ninguna sesión este día: no hay nada que cerrar.",
   "tillDayRefusalTillOpen": "La caja {name} sigue abierta. Cuéntela y ciérrela primero.",
+  "tillDayReportA4": "Guardar en A4 para la contabilidad",
   "tillDayReportDate": "Día de actividad: {date}",
   "tillDayReportNotPrinted": "El informe del día no se imprimió. Compruebe la impresora e inténtelo de nuevo.",
   "tillDayReportTitle": "Informe del día {number}",

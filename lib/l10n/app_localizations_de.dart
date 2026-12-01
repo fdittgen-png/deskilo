@@ -43838,6 +43838,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Als A4 für die Buchhaltung speichern';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Geschäftstag: $date';
   }

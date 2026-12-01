@@ -7,6 +7,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/files/file_delivery.dart';
+import '../../../../core/files/file_delivery_notice.dart';
+import '../../../../core/files/file_names.dart';
 import '../../../../core/files/pdf_print.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -83,6 +86,40 @@ class DayReportPrintButton extends ConsumerWidget {
           if (context.mounted) AppSnack.info(context, l10n.tillPrinted);
         } on Object catch (e, st) {
           TraceLogger.instance.warn('money', 'the day report was not printed', error: e, stackTrace: st);
+          if (context.mounted) AppSnack.error(context, l10n.tillDayReportNotPrinted);
+        }
+      },
+    );
+  }
+}
+
+/// #4367 -- saves the day report as an A4 PDF, to be filed with the books: on every device, whatever the till prints on.
+class DayReportA4Button extends ConsumerWidget {
+  const DayReportA4Button({super.key, required this.report, required this.currency});
+
+  final DayReport report;
+  final String currency;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return IconButton(
+      key: const ValueKey('day-report-a4'),
+      tooltip: l10n.tillDayReportA4,
+      icon: const Icon(Icons.description_outlined),
+      onPressed: () async {
+        final receipt = dayReportPrint(l10n: l10n, fmt: appFormatOf(context), business: ref.read(tillBusinessProvider).name, report: report, currency: currency);
+        try {
+          final bytes = await dayReportA4Pdf(receipt);
+          if (!context.mounted) return;
+          Future<void> deliver() async {
+            final delivery = await deliverFile(context, ref, bytes: bytes, fileName: '${safeFileSlug(receipt.title)}.pdf');
+            if (context.mounted) announceFileDelivery(context, delivery, retry: deliver);
+          }
+
+          await deliver();
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn('money', 'the A4 day report was not made', error: e, stackTrace: st);
           if (context.mounted) AppSnack.error(context, l10n.tillDayReportNotPrinted);
         }
       },

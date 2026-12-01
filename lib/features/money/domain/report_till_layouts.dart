@@ -15,8 +15,12 @@ import 'till_report_data.dart';
 bool isTillReportKind(String kindId) => tillReportKindIds.contains(kindId);
 
 /// The default layout of the till's document [kindId] on [paper] (a roll). A narrower roll keeps the same type and the
-/// same order; its margins are smaller.
+/// same order; its margins are smaller. #4367 -- the day report is also printed on A4, to be filed with the books.
 String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
+  if (paper == Paper.a4) {
+    assert(kindId == 'till_day_report', 'of the till documents only the day report is printed on A4');
+    return _dayReportOnA4;
+  }
   assert(paper.roll, 'a till document is printed on a roll');
   final side = paper == Paper.roll58 ? '2mm' : '3mm';
   return '''<report-layout version="1" page="${paper.wire}" margin="$side" margin-top="4mm" margin-bottom="6mm">
@@ -57,3 +61,43 @@ String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
 </report-layout>
 ''';
 }
+
+/// #4367 -- the day report on an A4 sheet: the title and the business at the top left, the same lines and figures as on
+/// the roll, the amounts in a right-hand column, the business and the title again at the foot of each sheet.
+const String _dayReportOnA4 = '''<report-layout version="1" page="A4" margin="20mm" margin-top="18mm" margin-bottom="18mm">
+
+  <header>
+    <text style="heading" bold="true">{{ receipt_title }}</text>
+    <text style="subheading">{{ workspace }}</text>
+    <text style="small">{{ issued }}</text>
+    <rule/>
+  </header>
+
+  <body>
+    <table>
+      <col w="75%"/>
+      <col w="25%" align="right"/>
+      {% for line in lines %}
+      <row><cell>{{ line.label }}{% if line.detail != "" %} · {{ line.detail }}{% endif %}</cell><cell>{{ line.amount }}</cell></row>
+      {% endfor %}
+    </table>
+    <rule/>
+    <table>
+      <col w="60%"/>
+      <col w="40%" align="right"/>
+      <row><cell>{{ receipt_tax_label }}</cell><cell>{{ receipt_tax }}</cell></row>
+      <row bold="true"><cell>{{ receipt_total_label }}</cell><cell>{{ total }}</cell></row>
+      {% for t in receipt_tenders %}
+      <row><cell>{{ t.label }}</cell><cell>{{ t.amount }}</cell></row>
+      {% endfor %}
+    </table>
+  </body>
+
+  <footer height="14mm">
+    <rule/>
+    <text style="small">{{ workspace }} · {{ receipt_title }}</text>
+    {% if receipt_footer != "" %}<text style="small">{{ receipt_footer }}</text>{% endif %}
+  </footer>
+
+</report-layout>
+''';

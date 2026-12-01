@@ -25814,6 +25814,7 @@
   "tillDayRefusalFuture": "Ein Tag kann nicht abgeschlossen werden, bevor er begonnen hat.",
   "tillDayRefusalNothing": "An diesem Tag wurde keine Sitzung geschlossen: Es gibt nichts abzuschließen.",
   "tillDayRefusalTillOpen": "Die Kasse {name} ist noch offen. Zählen und schließen Sie sie zuerst.",
+  "tillDayReportA4": "Als A4 für die Buchhaltung speichern",
   "tillDayReportDate": "Geschäftstag: {date}",
   "tillDayReportNotPrinted": "Der Tagesbericht wurde nicht gedruckt. Prüfen Sie den Drucker und versuchen Sie es erneut.",
   "tillDayReportTitle": "Tagesbericht {number}",

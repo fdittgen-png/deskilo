@@ -43884,6 +43884,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Enregistrer en A4 pour la comptabilité';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Journée d\'activité : $date';
   }

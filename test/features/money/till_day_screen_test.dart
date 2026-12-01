@@ -2,7 +2,11 @@
 //
 // #4367 (CS5) -- the day close at a phone and at a desk: refused while a till is open (naming it), then one numbered report
 // with each session's difference and reason, listed afterwards among the closed days and opened again from the list.
+import 'dart:convert' show latin1;
+import 'dart:typed_data';
+
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_day_screen.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
@@ -31,12 +35,20 @@ void main() {
   for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
     testWidgets('the day close at ${size.width.toInt()}: refused while a till is open, then reported', (tester) async {
       final drawer = DemoTillDrawer()..canSeeFinances = () => true;
+      final saved = <({Uint8List bytes, String name})>[];
       final open = await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 10000);
       await pumpApp(
         tester,
         const TillDayScreen(workspaceId: 'ws-1', currency: 'EUR'),
         size: size,
-        overrides: [tillDrawerPortProvider.overrideWithValue(drawer)],
+        overrides: [
+          tillDrawerPortProvider.overrideWithValue(drawer),
+          fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+          typedFileSaverProvider.overrideWithValue(({required Uint8List bytes, required String fileName}) async {
+            saved.add((bytes: bytes, name: fileName));
+            return SavedFile(fileName);
+          }),
+        ],
       );
       await _settle(tester);
       expect(find.byKey(const ValueKey('day-none')), findsOneWidget);
@@ -49,6 +61,18 @@ void main() {
       expect(find.byKey(const ValueKey('day-session-Front counter')), findsOneWidget);
       expect(find.text(_en.tillDaySessionReason(_en.tillCashReasonCountingError)), findsOneWidget);
       expect(find.textContaining('-€1.00'), findsWidgets);
+      // #4367 -- the report is saved on A4 for the books, whatever the till prints on: one A4 sheet as a PDF
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const ValueKey('day-report-a4')));
+        for (var i = 0; i < 50 && saved.isEmpty; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+      });
+      await _settle(tester);
+      expect(saved, hasLength(1));
+      expect(saved.single.name, endsWith('.pdf'));
+      expect(String.fromCharCodes(saved.single.bytes.take(4)), '%PDF');
+      expect(latin1.decode(saved.single.bytes), matches(RegExp(r'/MediaBox\s*\[\s*0\s+0\s+595\.\d+\s+841\.\d+')), reason: 'an A4 sheet');
       await _tap(tester, 'day-report-close');
       expect(find.byKey(const ValueKey('day-none')), findsNothing);
 

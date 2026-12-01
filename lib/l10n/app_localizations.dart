@@ -69776,6 +69776,12 @@ abstract class AppLocalizations {
   /// **'The till {name} is still open. Count and close it first.'**
   String tillDayRefusalTillOpen(String name);
 
+  /// #4367 the day report saved as an A4 PDF, to be filed with the books
+  ///
+  /// In en, this message translates to:
+  /// **'Save on A4 for the books'**
+  String get tillDayReportA4;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

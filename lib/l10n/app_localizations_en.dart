@@ -43340,6 +43340,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Save on A4 for the books';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Business day: $date';
   }
