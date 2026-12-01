@@ -3,7 +3,7 @@
 // The setup step "e-invoicing": the platform as the server stores it (the
 // connector, whether it can send, which test environments are ready) and,
 // while none is saved, the connector's documented test addresses
-// (`eInvoiceSandboxDefaults`). The credentials themselves are typed on the
+// (`EInvoiceProvider.sandbox`). The credentials themselves are typed on the
 // e-invoicing platform screen, one tap away: they are secrets the server
 // never returns, and that screen is their one editor. Where the country
 // routes every invoice through its national channel, the guide sends the
@@ -30,7 +30,6 @@ import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/einvoice_gateway.dart';
 import '../../domain/einvoice_mandates.dart';
-import '../../domain/einvoice_providers.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import 'e_invoice_sheet.dart';
@@ -133,7 +132,7 @@ class _PlatformForm extends StatelessWidget {
 class _TestEnvironments extends StatelessWidget {
   const _TestEnvironments({required this.provider, required this.gateway});
 
-  final String provider;
+  final EInvoiceProvider provider;
   final EInvoiceGatewayConfig gateway;
 
   @override
@@ -152,7 +151,7 @@ class _TestEnvironments extends StatelessWidget {
         key: const ValueKey('setup-einvoicing-test-ready'),
       );
     }
-    final sandbox = eInvoiceSandboxDefaults[provider] ?? const {};
+    final sandbox = provider.sandbox;
     if (sandbox.isEmpty) {
       return Text(
         l10n.setupGrowEinvoicingNoSandbox,
@@ -166,7 +165,7 @@ class _TestEnvironments extends StatelessWidget {
         Text(l10n.setupGrowEinvoicingSandboxIntro),
         for (final MapEntry(:key, :value) in sandbox.entries)
           ListTile(
-            key: ValueKey('setup-einvoicing-sandbox-$key'),
+            key: ValueKey('setup-einvoicing-sandbox-${key.wire}'),
             dense: true,
             contentPadding: EdgeInsets.zero,
             title: Text(eInvoiceFieldLabel(l10n, key)),

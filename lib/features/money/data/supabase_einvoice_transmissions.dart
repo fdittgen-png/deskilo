@@ -53,7 +53,7 @@ class SupabaseEInvoiceTransmissions implements EInvoiceTransmissions {
     if (data == null) return EInvoiceGatewayConfig.notConfigured;
     return EInvoiceGatewayConfig(
       configured: data['configured'] == true,
-      provider: data['provider'] as String? ?? 'generic',
+      provider: EInvoiceProvider.fromWire(data['provider'] as String? ?? 'generic'),
       missing: [
         for (final field in (data['missing'] as List? ?? const []))
           field as String,
@@ -126,7 +126,7 @@ class SupabaseEInvoiceTransmissions implements EInvoiceTransmissions {
     return EInvoiceProviderStatus(
       configured: map['configured'] == true,
       // #2358 — the connector the space uses; 'generic' before it existed.
-      provider: JsonReader.of(map).stringOr('provider', 'generic'),
+      provider: EInvoiceProvider.fromWire(JsonReader.of(map).stringOr('provider', 'generic')),
       fields: {
         for (final entry in (map['fields'] as Map? ?? const {}).entries)
           entry.key as String: '${entry.value}',

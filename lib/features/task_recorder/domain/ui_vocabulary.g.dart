@@ -9786,6 +9786,7 @@ const Set<String> uiLabelKeys = {
   'eInvoiceProviderPeppol',
   'eInvoiceProviderPlKsef',
   'eInvoiceProviderRoEfactura',
+  'eInvoiceProviderUnknown',
   'eInvoiceReceiptAsk',
   'eInvoiceReceiptFailed',
   'eInvoiceReceiptNothingYet',

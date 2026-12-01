@@ -6034,6 +6034,10 @@
   "@eInvoiceProviderRoEfactura": {
     "description": "#2358 connector name"
   },
+  "eInvoiceProviderUnknown": "Un conector que esta versión de la app no conoce: actualice la app para cambiarlo",
+  "@eInvoiceProviderUnknown": {
+    "description": "#4418 the name of a connector a newer server stores and this version does not know"
+  },
   "eInvoiceReceiptAsk": "Pedir el acuse a la plataforma",
   "@eInvoiceReceiptAsk": {
     "description": "#2358 invoice detail: ask the channel for its receipt"

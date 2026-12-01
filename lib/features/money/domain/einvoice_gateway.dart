@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'einvoice_providers.dart';
+
+export 'einvoice_providers.dart' show EInvoiceProvider;
 export 'einvoice_resolution.dart';
 
 /// Whether this workspace can SEND an e-invoice, and what it still needs
@@ -10,7 +13,7 @@ export 'einvoice_resolution.dart';
 class EInvoiceGatewayConfig {
   const EInvoiceGatewayConfig({
     required this.configured,
-    this.provider = 'generic',
+    this.provider = EInvoiceProvider.generic,
     this.missing = const [],
     this.environments = const {},
     this.destinations = const {},
@@ -22,7 +25,7 @@ class EInvoiceGatewayConfig {
   final bool configured;
 
   /// Which adapter the function will use.
-  final String provider;
+  final EInvoiceProvider provider;
 
   /// Config fields the owner has not filled in yet.
   final List<String> missing;
@@ -144,7 +147,7 @@ class InvoiceTransmission {
     this.format = '',
     this.receipt = const {},
     this.receiptAt,
-    this.provider = 'generic',
+    this.provider = EInvoiceProvider.generic,
     this.externalId = '',
     this.documentHash = '',
     this.detail = '',
@@ -178,7 +181,7 @@ class InvoiceTransmission {
   /// yet: a national channel that waits for the confirmation stays closed.
   bool get awaitsDocumentVerdict =>
       status == EInvoiceSubmissionStatus.accepted &&
-      provider != 'generic' &&
+      provider != EInvoiceProvider.generic &&
       documentVerdict.isEmpty;
 
   /// The one fact a reader wants from [receipt]: the number the network
@@ -238,7 +241,7 @@ class InvoiceTransmission {
         destination: destination,
         documentVerdict: documentVerdict,
       );
-  final String provider;
+  final EInvoiceProvider provider;
   final String externalId;
 
   /// SHA-256 of the bytes that left.
@@ -269,7 +272,7 @@ class InvoiceTransmission {
           status: row['status'] as String?,
         ),
         sentAt: DateTime.parse(row['sent_at'] as String).toLocal(),
-        provider: row['provider'] as String? ?? 'generic',
+        provider: EInvoiceProvider.fromWire(row['provider'] as String? ?? 'generic'),
         externalId: row['external_id'] as String? ?? '',
         documentHash: row['document_hash'] as String? ?? '',
         detail: row['detail'] as String? ?? '',
@@ -290,16 +293,15 @@ class InvoiceTransmission {
 class EInvoiceProviderStatus {
   const EInvoiceProviderStatus({
     required this.configured,
-    this.provider = 'generic',
+    this.provider = EInvoiceProvider.generic,
     this.fields = const {},
     this.secretsSet = const [],
   });
 
   final bool configured;
 
-  /// #2358 — the connector: 'generic', 'peppol', 'fr_pa', 'it_sdi',
-  /// 'pl_ksef' or 'ro_efactura'.
-  final String provider;
+  /// #2358 — the connector, decoded from its stored name.
+  final EInvoiceProvider provider;
   final Map<String, String> fields;
   final List<String> secretsSet;
 }

@@ -12,7 +12,7 @@ import '../../domain/einvoice_providers.dart';
 /// connector needs. Holds its own controllers so the screen only asks it
 /// for [values] when it saves.
 class EInvoiceProviderForm {
-  String provider = 'generic';
+  EInvoiceProvider provider = EInvoiceProvider.generic;
   final Map<String, TextEditingController> _fields = {};
 
   TextEditingController controllerFor(String field) =>
@@ -20,15 +20,12 @@ class EInvoiceProviderForm {
 
   /// Fills the non-secret fields the server echoes back.
   void load(EInvoiceProviderStatus status) {
-    provider = eInvoiceProviderFields.containsKey(status.provider)
-        ? status.provider
-        : 'generic';
-    for (final fields in eInvoiceProviderFields.values) {
-      for (final field in fields) {
-        if (eInvoiceSecretFields.contains(field)) continue;
-        controllerFor(field).text = status.fields[field] ?? '';
-        final test = eInvoiceTestKey(field);
-        controllerFor(test).text = status.fields[test] ?? '';
+    provider = status.provider == EInvoiceProvider.unknown ? EInvoiceProvider.generic : status.provider;
+    for (final p in EInvoiceProvider.offered) {
+      for (final field in p.fields) {
+        if (field.secret) continue;
+        controllerFor(field.wire).text = status.fields[field.wire] ?? '';
+        controllerFor(field.testKey).text = status.fields[field.testKey] ?? '';
       }
     }
   }
@@ -38,19 +35,19 @@ class EInvoiceProviderForm {
   /// never re-typed to change an address. The generic connector's own
   /// fields stay with the screen that always had them.
   Map<String, String> values() => {
-    'provider': provider,
-    if (provider != 'generic')
-      for (final field in eInvoiceProviderFields[provider]!) ...{
-        field: controllerFor(field).text.trim(),
+    'provider': provider.wire,
+    if (provider != EInvoiceProvider.generic)
+      for (final field in provider.fields) ...{
+        field.wire: controllerFor(field.wire).text.trim(),
         // #3882 — the test environment's twin, kept apart from production.
-        eInvoiceTestKey(field): controllerFor(eInvoiceTestKey(field)).text.trim(),
+        field.testKey: controllerFor(field.testKey).text.trim(),
       },
   };
 
   void clearSecrets() {
-    for (final field in eInvoiceSecretFields) {
-      _fields[field]?.clear();
-      _fields[eInvoiceTestKey(field)]?.clear();
+    for (final field in EInvoiceField.values.where((f) => f.secret)) {
+      _fields[field.wire]?.clear();
+      _fields[field.testKey]?.clear();
     }
   }
 
@@ -61,34 +58,36 @@ class EInvoiceProviderForm {
   }
 }
 
-String eInvoiceProviderName(AppLocalizations l10n, String provider) =>
-    switch (provider) {
-      'peppol' => l10n.eInvoiceProviderPeppol,
-      'fr_pa' => l10n.eInvoiceProviderFrPa,
-      'it_sdi' => l10n.eInvoiceProviderItSdi,
-      'pl_ksef' => l10n.eInvoiceProviderPlKsef,
-      'ro_efactura' => l10n.eInvoiceProviderRoEfactura,
-      'es_verifactu' => l10n.eInvoiceProviderEsVerifactu,
-      _ => l10n.eInvoiceProviderGeneric,
-    };
+/// A connector's name; one this app does not know is said neutrally, never as the generic one.
+String eInvoiceProviderName(AppLocalizations l10n, EInvoiceProvider provider) => switch (provider) {
+  EInvoiceProvider.generic => l10n.eInvoiceProviderGeneric,
+  EInvoiceProvider.peppol => l10n.eInvoiceProviderPeppol,
+  EInvoiceProvider.frPa => l10n.eInvoiceProviderFrPa,
+  EInvoiceProvider.itSdi => l10n.eInvoiceProviderItSdi,
+  EInvoiceProvider.plKsef => l10n.eInvoiceProviderPlKsef,
+  EInvoiceProvider.roEfactura => l10n.eInvoiceProviderRoEfactura,
+  EInvoiceProvider.esVerifactu => l10n.eInvoiceProviderEsVerifactu,
+  EInvoiceProvider.unknown => l10n.eInvoiceProviderUnknown,
+};
 
-String eInvoiceFieldLabel(AppLocalizations l10n, String field) => switch (field) {
-  'base_url' => l10n.eInvoiceFieldBaseUrl,
-  'api_key' => l10n.eInvoiceFieldApiKey,
-  'legal_entity_id' => l10n.eInvoiceFieldLegalEntityId,
-  'token_url' => l10n.eInvoiceFieldTokenUrl,
-  'client_id' => l10n.eInvoiceFieldClientId,
-  'client_secret' => l10n.eInvoiceFieldClientSecret,
-  'login_url' => l10n.eInvoiceFieldLoginUrl,
-  'username' => l10n.eInvoiceFieldUsername,
-  'password' => l10n.eInvoiceFieldPassword,
-  'nip' => l10n.eInvoiceFieldNip,
-  'ksef_token' => l10n.eInvoiceFieldKsefToken,
-  'cif' => l10n.eInvoiceFieldCif,
-  'access_token' => l10n.eInvoiceFieldAccessToken,
-  'client_certificate' => l10n.eInvoiceFieldClientCertificate,
-  'private_key' => l10n.eInvoiceFieldPrivateKey,
-  _ => field,
+String eInvoiceFieldLabel(AppLocalizations l10n, EInvoiceField field) => switch (field) {
+  EInvoiceField.endpoint => l10n.einvoiceConfigEndpoint,
+  EInvoiceField.authValue => l10n.einvoiceConfigToken,
+  EInvoiceField.baseUrl => l10n.eInvoiceFieldBaseUrl,
+  EInvoiceField.apiKey => l10n.eInvoiceFieldApiKey,
+  EInvoiceField.legalEntityId => l10n.eInvoiceFieldLegalEntityId,
+  EInvoiceField.tokenUrl => l10n.eInvoiceFieldTokenUrl,
+  EInvoiceField.clientId => l10n.eInvoiceFieldClientId,
+  EInvoiceField.clientSecret => l10n.eInvoiceFieldClientSecret,
+  EInvoiceField.loginUrl => l10n.eInvoiceFieldLoginUrl,
+  EInvoiceField.username => l10n.eInvoiceFieldUsername,
+  EInvoiceField.password => l10n.eInvoiceFieldPassword,
+  EInvoiceField.nip => l10n.eInvoiceFieldNip,
+  EInvoiceField.ksefToken => l10n.eInvoiceFieldKsefToken,
+  EInvoiceField.cif => l10n.eInvoiceFieldCif,
+  EInvoiceField.accessToken => l10n.eInvoiceFieldAccessToken,
+  EInvoiceField.clientCertificate => l10n.eInvoiceFieldClientCertificate,
+  EInvoiceField.privateKey => l10n.eInvoiceFieldPrivateKey,
 };
 
 /// The picker and, for a named connector, its fields. The generic
@@ -103,7 +102,7 @@ class EInvoiceProviderSection extends StatelessWidget {
 
   final EInvoiceProviderForm form;
   final List<String> secretsSet;
-  final ValueChanged<String> onChanged;
+  final ValueChanged<EInvoiceProvider> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -113,17 +112,17 @@ class EInvoiceProviderSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DropdownButtonFormField<String>(
+        DropdownButtonFormField<EInvoiceProvider>(
           key: const ValueKey('einvoice-provider'),
           initialValue: provider,
           isExpanded: true,
           decoration: InputDecoration(labelText: l10n.eInvoiceProviderLabel),
           items: [
-            for (final name in eInvoiceProviderFields.keys)
+            for (final option in EInvoiceProvider.offered)
               DropdownMenuItem(
-                value: name,
+                value: option,
                 child: Text(
-                  eInvoiceProviderName(l10n, name),
+                  eInvoiceProviderName(l10n, option),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -141,10 +140,10 @@ class EInvoiceProviderSection extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        if (provider != 'generic') ...[
-          for (final field in eInvoiceProviderFields[provider]!) ...[
+        if (provider != EInvoiceProvider.generic) ...[
+          for (final field in provider.fields) ...[
             const SizedBox(height: AppSpacing.md),
-            _field(l10n, field, field),
+            _field(l10n, field, field.wire),
           ],
           const SizedBox(height: AppSpacing.lg),
           Text(
@@ -158,9 +157,9 @@ class EInvoiceProviderSection extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          for (final field in eInvoiceProviderFields[provider]!) ...[
+          for (final field in provider.fields) ...[
             const SizedBox(height: AppSpacing.md),
-            _field(l10n, field, eInvoiceTestKey(field), test: true),
+            _field(l10n, field, field.testKey, test: true),
           ],
         ],
       ],
@@ -171,19 +170,19 @@ class EInvoiceProviderSection extends StatelessWidget {
   /// under. The test twin is obscured when its base is, and never logged.
   Widget _field(
     AppLocalizations l10n,
-    String field,
+    EInvoiceField field,
     String key, {
     bool test = false,
   }) {
-    final secret = eInvoiceSecretFields.contains(field);
+    final secret = field.secret;
     final label = eInvoiceFieldLabel(l10n, field);
-    final String? sandbox = eInvoiceSandboxDefaults[form.provider]?[field];
+    final String? sandbox = form.provider.sandbox[field];
     return AppTextField(
       key: ValueKey('einvoice-provider-$key'),
       controller: form.controllerFor(key),
       label: test ? l10n.eInvoiceTestFieldLabel(label) : label,
       obscureText: secret,
-      keyboardType: field.endsWith('_url')
+      keyboardType: field.url
           ? TextInputType.url
           : TextInputType.text,
       // A stored secret says it is set. The documented sandbox address is

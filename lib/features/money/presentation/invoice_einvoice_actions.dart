@@ -326,7 +326,7 @@ class _EInvoiceExportRun {
     // #2358 — what the configured channel receives, what it still needs,
     // and which official validator that format passes.
     final sendFormat = eInvoiceFormatFor(
-      provider: gateway.provider,
+      provider: gateway.provider.wire,
       destination: 'government',
       buyerEndpointScheme: s.buyer.endpointScheme,
     );
@@ -410,7 +410,7 @@ class _EInvoiceExportRun {
       workspaceId: s.workspaceId,
       environment: environment,
       destination: toCustomer ? 'customer' : 'government',
-      provider: gateway.provider,
+      provider: gateway.provider.wire,
     );
   }
 
