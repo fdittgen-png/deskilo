@@ -4,7 +4,9 @@
 // is printed: a printer that cannot be reached says so, in words, and the receipt can be printed again (a reprint, marked
 // as a copy) -- it never touches the sale. A cash drawer attached to the printer is kicked open once, with the first
 // print or, when nothing prints by itself, on its own. #4481 -- in a browser the receipt goes to the print dialog as a
-// PDF on the roll the setting names: the first print is the original, a later one a copy the server counts.
+// PDF on the roll the setting names: the first print is the original, a later one a copy the server counts. #4373 -- a sale
+// recorded offline prints too: the receipt says it was recorded offline, with its number on the till, and a print after the
+// first is a copy counted on the device (the server has no receipt to count it against yet).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -21,6 +23,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart' show TillReceiptOffer;
+import '../domain/till_offline.dart';
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
 import '../providers/till_printer_providers.dart';
@@ -32,7 +35,17 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare});
+  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare})
+    : offline = null;
+
+  /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost. The till's
+  /// [offer] holds offline too; such a sale has no document to share until the server has it, so it has no [onShare].
+  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer})
+    : draft = null,
+      lines = const [],
+      changeMinor = offline.changeMinor,
+      cash = true,
+      onShare = null;
 
   /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
   /// printer setting.
@@ -45,7 +58,12 @@ class TillPrintPanel extends ConsumerStatefulWidget {
   final bool cash;
 
   final TillSold sold;
-  final TillDraft draft;
+
+  /// What the server priced; null for a sale recorded offline.
+  final TillDraft? draft;
+
+  /// The sale as the device recorded it offline; null for a sale the server made.
+  final OfflineSale? offline;
   final List<TillLine> lines;
   final int changeMinor;
 
@@ -107,8 +125,11 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
     setState(() => _state = _Print.printing);
     final l10n = context.l10n;
     final format = appFormatOf(context);
+    final offline = widget.offline;
     int? copy;
-    if (_sent > 0) {
+    if (_sent > 0 && offline != null) {
+      copy = _sent; // no receipt on the server yet: the device counts its copies
+    } else if (_sent > 0) {
       // a print after the first is a copy: counted by the server, never numbered again (a retry after a failure too)
       final copies = ref.read(tillCopyPortProvider);
       try {
@@ -121,13 +142,16 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
       }
       if (!mounted) return;
     }
-    final receipt = tillReceiptOf(
+    final business = ref.read(tillBusinessProvider).name;
+    final receipt = offline != null
+        ? offlineReceiptOf(l10n: l10n, fmt: format, till: (business: business, currency: widget.sold.totals.currency), sale: offline, copy: copy)
+        : tillReceiptOf(
       l10n: l10n,
       fmt: format,
       sale: (
-        business: ref.read(tillBusinessProvider).name,
+        business: business,
         sold: widget.sold,
-        draft: widget.draft,
+        draft: widget.draft!,
         lines: widget.lines,
         at: ref.read(clockProvider).now(),
         givenMinor: widget.sold.totals.grossMinor + widget.changeMinor,

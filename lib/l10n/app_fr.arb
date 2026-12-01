@@ -26225,6 +26225,10 @@
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
   },
+  "tillOfflineReviewTitle": "Enregistré hors ligne : à vérifier",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineSendNow": "Chercher la connexion maintenant",
   "@tillOfflineSendNow": {
     "description": "#4373 look for the connection and send the waiting sales"
@@ -26232,6 +26236,15 @@
   "tillOfflineSyncing": "Envoi des ventes hors ligne…",
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
+  },
+  "tillOfflineTaxAt": "dont taxe à {rate}",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
   },
   "tillOfflineUnreadable": "Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu'un responsable n'a pas décidé.",
   "@tillOfflineUnreadable": {

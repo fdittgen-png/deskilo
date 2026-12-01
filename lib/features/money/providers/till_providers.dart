@@ -78,6 +78,14 @@ final tillSessionProvider = Provider.family<TillSession, String>((ref, workspace
 /// one (`tillPortFromApp`'s sibling); the Demo and the tests replace it.
 final tillOfflinePortProvider = Provider<TillOfflinePort>((ref) => throw UnimplementedError('the offline till port is wired by the app'));
 
+/// #4373 -- what came in offline in a till session and needs a look: the sales the server refused (their cash stays in the
+/// count) and the numbers it never received. Read from the server, never retried by itself: where the offline till is not
+/// wired it has nothing to say.
+final tillOfflineReviewProvider = FutureProvider.autoDispose.family<OfflineList, ({String workspaceId, String sessionId})>(
+  (ref, k) => ref.watch(tillOfflinePortProvider).list(k.workspaceId, sessionId: k.sessionId),
+  retry: (_, _) => null,
+);
+
 /// #4373 -- where the offline state of a business's till is kept: the app wires the secure store (`tillOfflineStoreFromApp`); the
 /// Demo and the tests keep it in memory.
 final tillOfflineStoreFactoryProvider = Provider<OfflineStore Function(String workspaceId)>(

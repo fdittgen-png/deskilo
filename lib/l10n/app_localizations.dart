@@ -71148,6 +71148,12 @@ abstract class AppLocalizations {
   /// **'Offline sales sent'**
   String get tillOfflineReportTitle;
 
+  /// #4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded offline: to look at'**
+  String get tillOfflineReviewTitle;
+
   /// #4373 look for the connection and send the waiting sales
   ///
   /// In en, this message translates to:
@@ -71159,6 +71165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sending the offline sales…'**
   String get tillOfflineSyncing;
+
+  /// #4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]
+  ///
+  /// In en, this message translates to:
+  /// **'of which tax at {rate}'**
+  String tillOfflineTaxAt(String rate);
 
   /// #4373 the offline data of the device cannot be read
   ///

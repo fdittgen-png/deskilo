@@ -26225,6 +26225,10 @@
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
   },
+  "tillOfflineReviewTitle": "Registrado sin conexión: por revisar",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineSendNow": "Buscar la conexión ahora",
   "@tillOfflineSendNow": {
     "description": "#4373 look for the connection and send the waiting sales"
@@ -26232,6 +26236,15 @@
   "tillOfflineSyncing": "Enviando las ventas sin conexión…",
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
+  },
+  "tillOfflineTaxAt": "de los cuales impuesto al {rate}",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
   },
   "tillOfflineUnreadable": "Los datos sin conexión de este dispositivo no se pueden leer. No se venderá nada sin conexión hasta que un responsable decida.",
   "@tillOfflineUnreadable": {

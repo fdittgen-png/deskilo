@@ -44601,10 +44601,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillOfflineReportTitle => 'Vendite offline inviate';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrato offline: da verificare';
+
+  @override
   String get tillOfflineSendNow => 'Cerca subito la connessione';
 
   @override
   String get tillOfflineSyncing => 'Invio delle vendite offline…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'di cui imposta al $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

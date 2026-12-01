@@ -338,6 +338,7 @@ class TillKey {
     this.weighed = false,
     this.depositItemId,
     this.inStock,
+    this.vatPercent,
   });
 
   final String id;
@@ -366,6 +367,9 @@ class TillKey {
   /// The item whose deposit is added with this one, or null.
   final String? depositItemId;
   final String? inStock; // #4520 -- how many are in stock, in [unit], for an item that shows it at the till; null for one that does not
+
+  /// #4373 -- the VAT rate in [grossMinor] as decimal text (`20`, `5.5`), when the route knows it: what an offline receipt states.
+  final String? vatPercent;
 }
 
 /// #4476 -- a copy of a finalized receipt, printed again: counted by the server and never numbered again. Its number

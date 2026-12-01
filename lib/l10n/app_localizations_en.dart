@@ -44174,10 +44174,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOfflineReportTitle => 'Offline sales sent';
 
   @override
+  String get tillOfflineReviewTitle => 'Recorded offline: to look at';
+
+  @override
   String get tillOfflineSendNow => 'Look for the connection now';
 
   @override
   String get tillOfflineSyncing => 'Sending the offline sales…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'of which tax at $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>
