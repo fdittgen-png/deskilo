@@ -321,6 +321,9 @@ const _measuredSamples = {
   'fatturapa-measured.xml',
   'ksef-fa3-measured.xml',
   'fatturapa-credit-note.xml',
+  'en16931-cii-gross.xml',
+  'en16931-ubl-gross.xml',
+  'fatturapa-gross.xml',
   'ksef-fa3-credit-note.xml',
 };
 
@@ -598,6 +601,66 @@ Future<Map<String, Uint8List>> _samples() async {
     reference: ActiveTaxReference.current,
     preceding: PrecedingInvoice.of(soldPl),
     creditedLineNote: const ReportStrings().creditedLine));
+  // #4162 -- a price entered GROSS, as 0996:297-301 freezes it: 3 h at 10.00
+  // gross, 20 % (22 % for SdI): its net unit price needs three places (8.333).
+  Invoice grossPriced(String currency, double percent, int net, int gross) =>
+      _nationalInvoice(
+        currency: currency,
+        percent: percent,
+        gross: gross,
+        net: net,
+      ).copyWith(
+        lines: [
+          invoiceLineFromSnapshot(<String, Object?>{
+            'kind': 'service',
+            'label': 'Desk hours',
+            'amount_cents': gross,
+            'vat_percent': percent,
+            'vat_category': 'S',
+            'commercial': <String, Object?>{
+              'version': 1,
+              'line_id': 'L-1',
+              'quantity': '3',
+              'unit': <String, Object?>{
+                'code': 'hour',
+                'un_ece_code': 'HUR',
+                'label': 'h',
+              },
+              'unit_price': <String, Object?>{
+                'amount': '10',
+                'currency': currency,
+                'basis': 'gross',
+                'base_quantity': '1',
+              },
+              'supply': 'general',
+              'tax_facts': <String, Object?>{},
+              'amounts': <String, Object?>{
+                'currency': currency,
+                'net_minor': '$net',
+                'tax_minor': '${gross - net}',
+                'gross_minor': '$gross',
+              },
+            },
+          }),
+        ],
+      );
+  // 3 × 10.00 = 30.00 gross; net round(3000 / 1.2) = 2500, round(3000 / 1.22) = 2459.
+  EInvoiceInput grossInput(Invoice invoice, InvoiceParty seller, InvoiceParty buyer, String iban) => EInvoiceInput(
+    paymentReferenceRules: installedPaymentReferenceRules,
+    nationalRules: installedNationalInvoiceRules,
+    invoice: invoice,
+    seller: seller,
+    buyer: buyer,
+    lineText: _line,
+    iban: iban,
+    dueDate: DateTime(2026, 10, 30),
+    reference: ActiveTaxReference.current,
+  );
+  final euGross = grossPriced('EUR', 20, 2500, 3000);
+  final ciiGross = buildInvoiceCii(grossInput(euGross, _seller, _buyer, 'FR7630006000011234567890189'));
+  final ublGross = buildInvoiceUbl(grossInput(euGross, _seller, _buyer, 'FR7630006000011234567890189'));
+  final fatturaPaGross = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa,
+      grossInput(grossPriced('EUR', 22, 2459, 3000), _sellerIt, _buyerIt, 'IT60X0542811101000000123456'));
   final fatturaPaMeasured = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
     invoice: measuredNational('EUR', 22, 198),
     seller: _sellerIt,
@@ -680,6 +743,9 @@ Future<Map<String, Uint8List>> _samples() async {
     'ksef-fa3-measured.xml': utf8.encode(ksefMeasured),
     'fatturapa-credit-note.xml': utf8.encode(fatturaPaCredit),
     'ksef-fa3-credit-note.xml': utf8.encode(ksefCredit),
+    'en16931-cii-gross.xml': utf8.encode(ciiGross),
+    'en16931-ubl-gross.xml': utf8.encode(ublGross),
+    'fatturapa-gross.xml': utf8.encode(fatturaPaGross),
     'en16931-cii.xml': utf8.encode(cii),
     'factur-x.pdf': pdf,
   };
