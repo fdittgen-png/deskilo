@@ -44691,6 +44691,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventes hors ligne envoyées';
 
   @override
+  String get tillOfflineReviewTitle => 'Enregistré hors ligne : à vérifier';
+
+  @override
   String get tillOfflineSendNow => 'Chercher la connexion maintenant';
 
   @override

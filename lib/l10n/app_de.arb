@@ -26192,6 +26192,10 @@
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
   },
+  "tillOfflineReviewTitle": "Offline erfasst: zu prüfen",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineSendNow": "Verbindung jetzt suchen",
   "@tillOfflineSendNow": {
     "description": "#4373 look for the connection and send the waiting sales"

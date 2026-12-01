@@ -71076,6 +71076,12 @@ abstract class AppLocalizations {
   /// **'Offline sales sent'**
   String get tillOfflineReportTitle;
 
+  /// #4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded offline: to look at'**
+  String get tillOfflineReviewTitle;
+
   /// #4373 look for the connection and send the waiting sales
   ///
   /// In en, this message translates to:

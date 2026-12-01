@@ -44508,6 +44508,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventas sin conexión enviadas';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrado sin conexión: por revisar';
+
+  @override
   String get tillOfflineSendNow => 'Buscar la conexión ahora';
 
   @override

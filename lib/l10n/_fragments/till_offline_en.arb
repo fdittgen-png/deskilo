@@ -30,6 +30,10 @@
       }
     }
   },
+  "tillOfflineReviewTitle": "Recorded offline: to look at",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineNotSigned": "Not signed. It is sent to the server when the connection returns.",
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"

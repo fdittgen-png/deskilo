@@ -27,6 +27,7 @@ import '../screens/till_board_cashier.dart';
 import 'cash_entry_sheet.dart';
 import 'close_sheet.dart';
 import 'drawer_text.dart';
+import 'offline_review.dart';
 import 'open_sheet.dart';
 import 'terminal_console.dart';
 import 'till_edit_sheet.dart';
@@ -190,6 +191,8 @@ class _TillCard extends ConsumerWidget {
             ),
             Text(state, key: ValueKey('drawer-state-${till.id}')),
             if (session != null) _Expected(workspaceId: workspaceId, sessionId: session.id, currency: currency),
+            // #4373 -- the sales recorded offline that the server refused or never received
+            if (session != null) TillOfflineReview(workspaceId: workspaceId, sessionId: session.id),
             const FormGap(),
             Wrap(
               spacing: AppSpacing.sm,

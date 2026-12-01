@@ -8244,6 +8244,7 @@ Map<String, _Getter> _part17() => {
   'templateProfileFull': (l) => l.templateProfileFull,
   'tillCashShort': (l) => l.tillCashShort,
   'tillDrawerOpenAction': (l) => l.tillDrawerOpenAction,
+  'tillOfflineReviewTitle': (l) => l.tillOfflineReviewTitle,
   'tillOpExportFiscal': (l) => l.tillOpExportFiscal,
   'tillPriceField': (l) => l.tillPriceField,
   'tipAvailabilityGrid': (l) => l.tipAvailabilityGrid,

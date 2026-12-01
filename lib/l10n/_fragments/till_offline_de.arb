@@ -30,6 +30,10 @@
       }
     }
   },
+  "tillOfflineReviewTitle": "Offline erfasst: zu prüfen",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineNotSigned": "Nicht signiert. Der Beleg wird an den Server gesendet, sobald die Verbindung wieder da ist.",
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"

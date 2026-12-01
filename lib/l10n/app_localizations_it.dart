@@ -44561,6 +44561,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillOfflineReportTitle => 'Vendite offline inviate';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrato offline: da verificare';
+
+  @override
   String get tillOfflineSendNow => 'Cerca subito la connessione';
 
   @override

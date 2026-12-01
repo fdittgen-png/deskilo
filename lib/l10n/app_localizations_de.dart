@@ -44640,6 +44640,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOfflineReportTitle => 'Offline-Verkäufe gesendet';
 
   @override
+  String get tillOfflineReviewTitle => 'Offline erfasst: zu prüfen';
+
+  @override
   String get tillOfflineSendNow => 'Verbindung jetzt suchen';
 
   @override
