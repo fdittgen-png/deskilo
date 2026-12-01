@@ -16593,6 +16593,12 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get editorWallUndo;
 
+  /// #4162 an e-invoice refused because its commercial lines cannot be stated in the chosen format yet (a credit note in UBL, any commercial line in FatturaPA/KSeF)
+  ///
+  /// In en, this message translates to:
+  /// **'This document\'s lines cannot be stated in this e-invoice format yet, so no e-invoice was made. Its PDF is still available.'**
+  String get einvoiceCommercialLinesNotYet;
+
   /// Button: forget the platform
   ///
   /// In en, this message translates to:

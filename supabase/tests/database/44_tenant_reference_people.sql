@@ -43,7 +43,7 @@ select lives_ok(
 
 select is(
   (select count(*)::int from pg_constraint where conname like '%\_same\_workspace' and convalidated),
-  44, 'forty-four relations are held to one workspace (24 financial, incl. the guest pass''s offer and member (#3308) + 20 others, incl. the e-invoice artifact (#3335) and a capability state''s actor (#3336))');
+  45, 'forty-five relations are held to one workspace (25 financial, incl. the guest pass''s offer and member (#3308) and the invoice a credit note credits (#4558) + 20 others, incl. the e-invoice artifact (#3335) and a capability state''s actor (#3336))');
 
 alter table public.member_notes drop constraint member_notes_to_member_id_same_workspace;
 select lives_ok(

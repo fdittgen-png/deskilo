@@ -154,6 +154,7 @@ SQL
 holder=$!
 wait_marker "$scratch/credit_ready"
 PGAPPNAME="invoice-credit-race" psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/door" 2>&1 <<SQL &
+\\set VERBOSITY verbose
 begin;
 $as_owner select 'returned ' || (public.stock_return_v1('$ws', gen_random_uuid(), gen_random_uuid(), 'customer',
   jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', '$sale', 'quantity', '1',
@@ -189,6 +190,7 @@ SQL
 holder=$!
 wait_marker "$scratch/credit2_ready"
 PGAPPNAME="invoice-void-race" psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/void" 2>&1 <<SQL &
+\\set VERBOSITY verbose
 begin;
 $as_owner select public.void_invoice('$inv2');
 commit;

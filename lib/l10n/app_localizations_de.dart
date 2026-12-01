@@ -10452,6 +10452,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editorWallUndo => 'Rückgängig';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'Die Positionen dieses Dokuments lassen sich in diesem E-Rechnungsformat noch nicht angeben; es wurde keine E-Rechnung erstellt. Sein PDF bleibt verfügbar.';
+
+  @override
   String get einvoiceConfigClear => 'Plattform entfernen';
 
   @override

@@ -6266,6 +6266,7 @@
   "editorToolSelect": "Sélection",
   "editorWallSaved": "Mur tracé",
   "editorWallUndo": "Annuler",
+  "einvoiceCommercialLinesNotYet": "Les lignes de ce document ne peuvent pas encore être exprimées dans ce format de facture électronique : aucune facture électronique n'a été produite. Son PDF reste disponible.",
   "einvoiceConfigClear": "Supprimer la plateforme",
   "einvoiceConfigCleared": "Plateforme supprimée.",
   "einvoiceConfigEndpoint": "URL de dépôt",

@@ -10426,6 +10426,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get editorWallUndo => 'Deshacer';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'Las líneas de este documento aún no se pueden expresar en este formato de factura electrónica, así que no se generó ninguna. Su PDF sigue disponible.';
+
+  @override
   String get einvoiceConfigClear => 'Eliminar la plataforma';
 
   @override

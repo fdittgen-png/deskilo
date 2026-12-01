@@ -10356,6 +10356,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editorWallUndo => 'Undo';
 
   @override
+  String get einvoiceCommercialLinesNotYet =>
+      'This document\'s lines cannot be stated in this e-invoice format yet, so no e-invoice was made. Its PDF is still available.';
+
+  @override
   String get einvoiceConfigClear => 'Remove the platform';
 
   @override
