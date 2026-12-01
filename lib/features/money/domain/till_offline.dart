@@ -79,6 +79,12 @@ List<({String percent, int taxMinor})>? offlineVatSplit(List<OfflineLine> lines)
   ];
 }
 
+/// [rate] as a number of percent (`5.5` -> 5.5) for display, or null for text that is not a rate from 0 to 100.
+double? offlineRatePercent(String rate) => switch (_hundredths(rate)) {
+  final h? => h / 100,
+  null => null,
+};
+
 /// [rate] (`20`, `5.5`, `7.25`) in hundredths of a percent, or null for text that is not a rate from 0 to 100.
 int? _hundredths(String rate) {
   final m = RegExp(r'^(\d{1,3})(?:\.(\d{1,2}))?$').firstMatch(rate);
