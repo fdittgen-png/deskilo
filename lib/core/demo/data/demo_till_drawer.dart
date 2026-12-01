@@ -166,14 +166,8 @@ class DemoTillDrawer implements TillDrawerPort {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl12, 'not a till of this business', reason: 'till_unknown');
     if (!active && _openOn(tillId) != null) throw _refused(DkCode.dkl12, 'a till with an open session is closed first', reason: 'already_open');
-    final saved = DrawerTill(
-      id: tillId,
-      name: clean,
-      active: active,
-      siteId: siteId,
-      denominations: _tills[at].denominations,
-      receiptOffer: _tills[at].receiptOffer,
-    );
+    final saved = DrawerTill(id: tillId, name: clean, active: active, siteId: siteId,
+        denominations: _tills[at].denominations, receiptOffer: _tills[at].receiptOffer);
     _tills[at] = saved;
     return _answered[requestId] = saved;
   }
@@ -191,14 +185,8 @@ class DemoTillDrawer implements TillDrawerPort {
     }
     final t = _tills[at];
     final picked = values.isEmpty ? null : [for (final v in current) if (values.contains(v)) v];
-    _tills[at] = DrawerTill(
-      id: t.id,
-      name: t.name,
-      active: t.active,
-      siteId: t.siteId,
-      denominations: picked,
-      receiptOffer: t.receiptOffer,
-    );
+    _tills[at] = DrawerTill(id: t.id, name: t.name, active: t.active, siteId: t.siteId,
+        denominations: picked, receiptOffer: t.receiptOffer);
     return picked;
   }
 
@@ -212,14 +200,8 @@ class DemoTillDrawer implements TillDrawerPort {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
     final t = _tills[at];
-    _tills[at] = DrawerTill(
-      id: t.id,
-      name: t.name,
-      active: t.active,
-      siteId: t.siteId,
-      denominations: t.denominations,
-      receiptOffer: offer,
-    );
+    _tills[at] = DrawerTill(id: t.id, name: t.name, active: t.active, siteId: t.siteId,
+        denominations: t.denominations, receiptOffer: offer);
     return offer;
   }
 
