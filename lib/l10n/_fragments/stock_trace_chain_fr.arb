@@ -33,5 +33,9 @@
   "stockTrackFindTruncated": "Seules les premières correspondances sont affichées.",
   "stockChainSaleTitle": "Ce que cette vente a pris",
   "stockChainTookLot": "Lot {code} · {quantity}",
-  "stockChainTookPiece": "Pièce {tag}"
+  "stockChainTookPiece": "Pièce {tag}",
+  "stockChainPaid": "Payé {amount} le {date}",
+  "stockChainPaymentReversed": "{amount} payé le {date}, repris par le prestataire",
+  "stockChainStillDue": "Reste dû : {amount}",
+  "stockChainPaymentsMore": "D'autres paiements sont enregistrés sur la facture."
 }

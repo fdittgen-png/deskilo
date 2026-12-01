@@ -23189,7 +23189,7 @@
   },
   "invoiceCreditNoteCitesLine": "Credits line {line} of invoice {number}",
   "@invoiceCreditNoteCitesLine": {
-    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
     "placeholders": {
       "line": {
         "type": "int"
@@ -49177,28 +49177,6 @@
   "@stockChainOpen": {
     "description": "#4432 G18 trace chain"
   },
-  "stockChainPieceTitle": "Every movement of this piece",
-  "@stockChainPieceTitle": {
-    "description": "#4432 G18 trace chain"
-  },
-  "stockChainPieces": "{count, plural, one{{count} piece} other{{count} pieces}}",
-  "@stockChainPieces": {
-    "description": "#4432 G18 trace chain",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "stockChainReceipt": "Receipt {label}",
-  "@stockChainReceipt": {
-    "description": "#4432 G18 trace chain",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
   "stockChainPaid": "Paid {amount} on {date}",
   "@stockChainPaid": {
     "description": "#4173 G6 trace chain: a payment of a sold line's invoice; amount arrives formatted in the invoice's currency, date arrives formatted",
@@ -49223,6 +49201,36 @@
       }
     }
   },
+  "stockChainPaymentsMore": "More payments are recorded on the invoice.",
+  "@stockChainPaymentsMore": {
+    "description": "#4173 G6 trace chain: an invoice's payments"
+  },
+  "stockChainPieceTitle": "Every movement of this piece",
+  "@stockChainPieceTitle": {
+    "description": "#4432 G18 trace chain"
+  },
+  "stockChainPieces": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "@stockChainPieces": {
+    "description": "#4432 G18 trace chain",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockChainReceipt": "Receipt {label}",
+  "@stockChainReceipt": {
+    "description": "#4432 G18 trace chain",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "stockChainSaleTitle": "What this sale took",
+  "@stockChainSaleTitle": {
+    "description": "#4436 G21 find by track ID"
+  },
   "stockChainStillDue": "Still owed: {amount}",
   "@stockChainStillDue": {
     "description": "#4173 G6 trace chain: what the invoice still owes; amount arrives formatted in the invoice's currency",
@@ -49231,14 +49239,6 @@
         "type": "String"
       }
     }
-  },
-  "stockChainPaymentsMore": "More payments are recorded on the invoice.",
-  "@stockChainPaymentsMore": {
-    "description": "#4173 G6 trace chain: an invoice's payments"
-  },
-  "stockChainSaleTitle": "What this sale took",
-  "@stockChainSaleTitle": {
-    "description": "#4436 G21 find by track ID"
   },
   "stockChainTitle": "Every movement of this lot",
   "@stockChainTitle": {

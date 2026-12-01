@@ -104,7 +104,7 @@
   },
   "invoiceCreditNoteCitesLine": "Gutschrift zu Position {line} der Rechnung {number}",
   "@invoiceCreditNoteCitesLine": {
-    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
     "placeholders": {
       "line": {"type": "int"},
       "number": {"type": "String"}

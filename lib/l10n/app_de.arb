@@ -10148,7 +10148,7 @@
   },
   "invoiceCreditNoteCitesLine": "Gutschrift zu Position {line} der Rechnung {number}",
   "@invoiceCreditNoteCitesLine": {
-    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
     "placeholders": {
       "line": {
         "type": "int"
@@ -22562,14 +22562,14 @@
   "stockChainEmpty": "Keine weitere Bewegung erfasst.",
   "stockChainInvoice": "Rechnung {label}",
   "stockChainOpen": "Alle Bewegungen",
+  "stockChainPaid": "{amount} bezahlt am {date}",
+  "stockChainPaymentReversed": "{amount} bezahlt am {date}, vom Anbieter zurückgebucht",
+  "stockChainPaymentsMore": "Weitere Zahlungen sind auf der Rechnung erfasst.",
   "stockChainPieceTitle": "Alle Bewegungen dieses Stücks",
   "stockChainPieces": "{count, plural, one{{count} Stück} other{{count} Stück}}",
   "stockChainReceipt": "Beleg {label}",
-  "stockChainPaid": "{amount} bezahlt am {date}",
-  "stockChainPaymentReversed": "{amount} bezahlt am {date}, vom Anbieter zurückgebucht",
-  "stockChainStillDue": "Noch offen: {amount}",
-  "stockChainPaymentsMore": "Weitere Zahlungen sind auf der Rechnung erfasst.",
   "stockChainSaleTitle": "Was dieser Verkauf genommen hat",
+  "stockChainStillDue": "Noch offen: {amount}",
   "stockChainTitle": "Alle Bewegungen dieser Charge",
   "stockChainTookLot": "Charge {code} · {quantity}",
   "stockChainTookPiece": "Stück {tag}",
