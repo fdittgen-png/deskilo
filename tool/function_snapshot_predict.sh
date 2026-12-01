@@ -14,7 +14,8 @@
 # does not have. Without supabase/schema/functions/ the branch predates the snapshot: merge the int branch first.
 #
 # The names are every `create [or replace] function public.<name>` and `drop function [if exists] public.<name>` of the
-# files; --also adds a function the files change another way (an anchored patch through execute). A name with no
+# files, and every function they patch by anchor (`pg_get_functiondef('public.<name>...`, `proname = '<name>'`) or
+# change with `alter function public.<name>`; --also adds one changed any other way. A name with no
 # function left after the migrations loses its file. A body restated whole equals the replay's byte for byte; one
 # patched by anchor is dev's long-patched text and may differ: the database job's diff is then the proof, and its
 # report/functions/<name>.sql is the file to commit.
@@ -54,6 +55,18 @@ cd "$here"
 
 names=$( { grep -hoiE '(create[[:space:]]+(or[[:space:]]+replace[[:space:]]+)?function|drop[[:space:]]+function([[:space:]]+if[[:space:]]+exists)?)[[:space:]]+public\.[a-z_][a-z0-9_]*' "$@" \
   | sed -E 's/.*public\.//' | tr 'A-Z' 'a-z'; tr ',' '\n' <<<"$also"; } | grep -E '^[a-z_][a-z0-9_]*$' | sort -u | paste -sd, -)
+# what a migration changes without a whole definition (Lead, 1 Dec: 1043 patched void_invoice by anchor and its file was
+# never written): a body read to be patched, a function looked up by name, an `alter function`
+anchored=$( { { grep -hoiE "pg_get_functiondef\\([[:space:]]*'public\\.[a-z_][a-z0-9_]*" "$@" || true; } | sed -E "s/.*public\\.//"
+              { grep -hoiE "proname[[:space:]]*=[[:space:]]*'[a-z_][a-z0-9_]*'" "$@" || true; } | sed -E "s/.*'([a-z0-9_]+)'/\\1/"
+              { grep -hoiE "alter[[:space:]]+function[[:space:]]+public\\.[a-z_][a-z0-9_]*" "$@" || true; } | sed -E "s/.*public\\.//"; } \
+  | tr 'A-Z' 'a-z' | { grep -E '^[a-z_][a-z0-9_]*$' || true; } | sort -u)
+extra=''
+for n in $anchored; do [[ ",$names," == *",$n,"* ]] || extra=${extra:+$extra,}$n; done
+if [[ -n "$extra" ]]; then
+  echo "function_snapshot_predict: also writing what the migrations patch by anchor or alter: $extra"
+  names=$(printf '%s,%s' "$names" "$extra" | tr ',' '\n' | grep . | sort -u | paste -sd, -)
+fi
 [[ -n "$names" ]] || { echo "function_snapshot_predict: the files name no function; nothing to predict"; exit 0; }
 
 work=$(mktemp -d)
