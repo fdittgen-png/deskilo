@@ -18,6 +18,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../codes/dk_code.dart';
+import '../../data/page_sizes.dart';
 import '../demo_replay.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
@@ -83,7 +84,7 @@ class DemoStockCycleCounts implements StockCycleCounts {
       active: true,
     );
     final due = now.subtract(const Duration(days: 9));
-    final costs = {for (final r in (await _registry.page(_workspaceId, limit: 200)).rows) r.itemId: r.cost};
+    final costs = {for (final r in (await _registry.page(_workspaceId, limit: PageSizes.stockPageMax)).rows) r.itemId: r.cost};
     final rows = [
       for (final r in await _ledger.onHand())
         if ((_value(r, costs) ?? 0) >= 2000) r,

@@ -140,6 +140,11 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.allocationRuleBasis (0531)', _text, 'allocationRuleBasis', r'basis text not null check \(char_length\(btrim\(basis\)\) between 1 and (\d+)\)', migration: '0531'),
   Mirror('BiSavedView.maxName (0588)', 'lib/features/workspace/domain/bi_saved_view.dart', 'maxName',
       r'char_length\(btrim\(p_name\)\) not between 1 and (\d+)', migration: '0588'),
+  // #4420 -- a paged read asks for the server's largest page.
+  Mirror('PageSizes.templateSearchMax (0283)', 'lib/core/data/page_sizes.dart', 'templateSearchMax',
+      r'least\(greatest\(coalesce\(p_limit, 25\), 1\), (\d+)\)', migration: '0283'),
+  Mirror('PageSizes.stockPageMax (0833)', 'lib/core/data/page_sizes.dart', 'stockPageMax',
+      r'p_limit < 1 or p_limit > (\d+)', migration: '0833'),
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),

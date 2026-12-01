@@ -85,6 +85,3 @@ duration|lib/features/workspace/application/creation_intent.dart|1
 duration|lib/features/workspace/data/nager_holiday_source.dart|1
 duration|lib/features/workspace/presentation/widgets/member_note_composer.dart|1
 duration|lib/features/workspace/presentation/widgets/workspace_application_thread.dart|1
-limit|lib/core/demo/data/demo_stock_code_resolver.dart|1
-limit|lib/core/demo/data/demo_stock_cycle_counts.dart|1
-limit|lib/features/workspace/application/template_search.dart|1
