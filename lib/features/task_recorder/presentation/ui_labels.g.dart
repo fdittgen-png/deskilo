@@ -585,6 +585,7 @@ Map<String, _Getter> _part1() => {
   'editorCanvasSemantics': (l) => l.editorCanvasSemantics,
   'editorDecorPaletteHint': (l) => l.editorDecorPaletteHint,
   'editorSeatNfcHelp': (l) => l.editorSeatNfcHelp,
+  'einvoiceCommercialLinesNotYet': (l) => l.einvoiceCommercialLinesNotYet,
   'einvoiceTestSent': (l) => l.einvoiceTestSent,
   'emblemRemoved': (l) => l.emblemRemoved,
   'environmentDev': (l) => l.environmentDev,
