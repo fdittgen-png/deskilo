@@ -9,10 +9,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'customer_quote.dart';
+import 'standalone_missing.dart';
 
 /// The key a preview names when the lines it shows do not add up to the total
 /// it was told: the document is refused, never shown with one of the two.
-const String totalMismatchKey = 'total_mismatch';
+final String totalMismatchKey = StandaloneDraftFact.totalMismatch.wire;
 
 class PreviewedDocument {
   const PreviewedDocument({

@@ -16,12 +16,15 @@ import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/domain/standalone_missing.dart';
 import 'package:deskilo/features/money/presentation/engagements/engagement_text.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.dart';
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
@@ -339,6 +342,37 @@ void main() {
       expect(isBusinessEssential('seller_eori_future'), isTrue);
       expect(isBusinessEssential('buyer_eori_future'), isFalse);
       expect(isBusinessEssential(InvoiceMissing.exemptionReason.wire), isTrue);
+    });
+  });
+
+  group('standalone missing fact (what a draft lacks)', () {
+    test('every known fact reads back and is worded, never shown as its key', () {
+      for (final f in StandaloneLineFact.values) {
+        if (f == StandaloneLineFact.unknown) continue;
+        expect(StandaloneLineFact.fromWire(f.wire), f);
+        expect(standaloneMissingList(_en, ['line_2_${f.wire}']),
+            isNot(_en.standaloneInvoiceMissingLine('2', f.wire)), reason: f.wire);
+      }
+      for (final f in StandaloneDraftFact.values) {
+        if (f == StandaloneDraftFact.unknown) continue;
+        expect(StandaloneDraftFact.fromWire(f.wire), f);
+        expect(standaloneMissingList(_en, [f.wire]), isNot(f.wire), reason: f.wire);
+      }
+      expect(standaloneMissingList(_en, ['line_2_unit_price']),
+          _en.standaloneInvoiceMissingLine('2', _en.standaloneFieldPrice));
+    });
+
+    test('a key from the future is unknown and shown as itself; an invoice essential keeps its words', () {
+      expect(standaloneLineMissing('line_3_colour_future'),
+          (position: '3', fact: StandaloneLineFact.unknown, raw: 'colour_future'));
+      expect(standaloneMissingList(_en, ['line_3_colour_future']),
+          _en.standaloneInvoiceMissingLine('3', 'colour_future'));
+      expect(standaloneLineMissing('due_on'), isNull);
+      expect(StandaloneDraftFact.fromWire('seller_eori_future'), StandaloneDraftFact.unknown);
+      expect(standaloneMissingList(_en, ['seller_eori_future']), 'seller_eori_future');
+      expect(standaloneMissingList(_en, [InvoiceMissing.exemptionReason.wire]),
+          invoiceMissingLabel(_en, InvoiceMissing.exemptionReason.wire));
+      expect(totalMismatchKey, StandaloneDraftFact.totalMismatch.wire);
     });
   });
 

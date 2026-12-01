@@ -2,75 +2,69 @@
 //
 // #4165 (A2) -- the words for what the server names as missing from a
 // standalone draft (stable keys, 0820): a line's own facts, the draft's, and
-// every essential the existing invoice refusals already name.
+// every essential the existing invoice refusals already name. #4418: the keys
+// are decoded once in the domain; this switches on the names.
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/previewed_document.dart';
+import '../../domain/standalone_missing.dart';
 import '../widgets/invoice_missing_sales_tax.dart';
 
-/// #4510 -- the missing fact of a line that names a service the business does not offer.
-const _serviceFact = 'service';
-
 String _text(AppLocalizations l, String key) {
-  final line = RegExp(r'^line_(\d+)_(.+)$').firstMatch(key);
-  if (line != null) {
-    final fact = switch (line.group(2)) {
-      'description' => l.standaloneFieldDescription,
-      'quantity' => l.standaloneFieldQuantity,
-      'unit' => l.standaloneFieldUnit,
-      'unit_price' => l.standaloneFieldPrice,
-      'base_quantity' => l.standaloneFieldBase,
-      'basis' => l.standaloneFieldBasis,
-      'supply' => l.standaloneFieldSupply,
-      'vat_rate' => l.standaloneFieldVatRate,
-      'amount' => l.standaloneFieldAmount,
-      'line_id' => l.standaloneFieldLineId,
-      _serviceFact => l.standaloneFieldService,
-      final other => _goodsFact(l, other) ?? other ?? key,
-    };
-    return l.standaloneInvoiceMissingLine(line.group(1)!, fact);
-  }
-  return _draftText(l, key);
+  final line = standaloneLineMissing(key);
+  if (line == null) return _draftText(l, key);
+  final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? line.raw;
+  return l.standaloneInvoiceMissingLine(line.position, fact);
 }
 
-/// #4433 -- a goods line: what it sells, and what the stock says when it would leave.
-String? _goodsFact(AppLocalizations l, String? fact) => switch (fact) {
-  'item' => l.standaloneFieldItem,
-  'variant' => l.standaloneFieldVariant,
-  'lot' => l.standaloneFieldLot,
-  'units' => l.standaloneFieldPieces,
-  'goods_off' => l.standaloneFieldGoodsOff,
-  'goods_cross_border' => l.standaloneFieldGoodsAbroad,
-  'stock_not_enough' => l.standaloneFieldStockShort,
-  'stock_pieces' => l.standaloneFieldStockPieces,
-  'stock_lot' => l.standaloneFieldStockLot,
-  'stock_lot_expired' => l.standaloneFieldStockExpired,
-  'stock' => l.standaloneFieldStock,
+String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.description => l.standaloneFieldDescription,
+  StandaloneLineFact.quantity => l.standaloneFieldQuantity,
+  StandaloneLineFact.unit => l.standaloneFieldUnit,
+  StandaloneLineFact.unitPrice => l.standaloneFieldPrice,
+  StandaloneLineFact.baseQuantity => l.standaloneFieldBase,
+  StandaloneLineFact.basis => l.standaloneFieldBasis,
+  StandaloneLineFact.supply => l.standaloneFieldSupply,
+  StandaloneLineFact.vatRate => l.standaloneFieldVatRate,
+  StandaloneLineFact.amount => l.standaloneFieldAmount,
+  StandaloneLineFact.lineId => l.standaloneFieldLineId,
+  StandaloneLineFact.service => l.standaloneFieldService,
   _ => null,
 };
 
-String _draftText(AppLocalizations l, String key) => switch (key) {
-    'service_date' => l.standaloneFactServiceDate,
-    'due_on' => l.standaloneFactDueDate,
-    'due_on_before_issue' => l.standaloneFactDueDatePast,
-    'due_on_too_far' => l.standaloneFactDueDateFar,
-    'lines' => l.standaloneFactLines,
-    'lines_too_many' => l.standaloneFactTooManyLines,
-    'total_amount' => l.standaloneFactAmount,
-    'total_not_positive' => l.standaloneFactTotal,
-    totalMismatchKey => l.standaloneFactTotalMismatch,
-    'currency' => l.standaloneFactCurrency,
-    'unknown_subject' => l.standaloneFactUnknownSubject,
-    'stock_sale_place' => l.standaloneFactSalePlace,
-    'goods_off' => l.standaloneFieldGoodsOff,
-    _ => _stateText(l, key),
-  };
+/// #4433 -- a goods line: what it sells, and what the stock says when it would leave.
+String? _goodsFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.item => l.standaloneFieldItem,
+  StandaloneLineFact.variant => l.standaloneFieldVariant,
+  StandaloneLineFact.lot => l.standaloneFieldLot,
+  StandaloneLineFact.units => l.standaloneFieldPieces,
+  StandaloneLineFact.goodsOff => l.standaloneFieldGoodsOff,
+  StandaloneLineFact.goodsCrossBorder => l.standaloneFieldGoodsAbroad,
+  StandaloneLineFact.stockNotEnough => l.standaloneFieldStockShort,
+  StandaloneLineFact.stockPieces => l.standaloneFieldStockPieces,
+  StandaloneLineFact.stockLot => l.standaloneFieldStockLot,
+  StandaloneLineFact.stockLotExpired => l.standaloneFieldStockExpired,
+  StandaloneLineFact.stock => l.standaloneFieldStock,
+  _ => null,
+};
 
-String _stateText(AppLocalizations l, String key) => switch (key) {
-    'draft_stale' || 'draft_unknown' => l.standaloneFactStale,
-    'draft_closed' => l.standaloneFactClosed,
-    'approval_required' => l.standaloneFactApproval,
-    'sales_tax_unsupported' => l.standaloneFactSalesTax,
-    _ => invoiceMissingLabel(l, key),
+String _draftText(AppLocalizations l, String key) => switch (StandaloneDraftFact.fromWire(key)) {
+    StandaloneDraftFact.serviceDate => l.standaloneFactServiceDate,
+    StandaloneDraftFact.dueOn => l.standaloneFactDueDate,
+    StandaloneDraftFact.dueOnBeforeIssue => l.standaloneFactDueDatePast,
+    StandaloneDraftFact.dueOnTooFar => l.standaloneFactDueDateFar,
+    StandaloneDraftFact.lines => l.standaloneFactLines,
+    StandaloneDraftFact.linesTooMany => l.standaloneFactTooManyLines,
+    StandaloneDraftFact.totalAmount => l.standaloneFactAmount,
+    StandaloneDraftFact.totalNotPositive => l.standaloneFactTotal,
+    StandaloneDraftFact.totalMismatch => l.standaloneFactTotalMismatch,
+    StandaloneDraftFact.currency => l.standaloneFactCurrency,
+    StandaloneDraftFact.unknownSubject => l.standaloneFactUnknownSubject,
+    StandaloneDraftFact.stockSalePlace => l.standaloneFactSalePlace,
+    StandaloneDraftFact.goodsOff => l.standaloneFieldGoodsOff,
+    StandaloneDraftFact.draftStale || StandaloneDraftFact.draftUnknown => l.standaloneFactStale,
+    StandaloneDraftFact.draftClosed => l.standaloneFactClosed,
+    StandaloneDraftFact.approvalRequired => l.standaloneFactApproval,
+    StandaloneDraftFact.salesTaxUnsupported => l.standaloneFactSalesTax,
+    StandaloneDraftFact.unknown => invoiceMissingLabel(l, key),
   };
 
 /// The missing facts of a preview or a refusal, worded and joined: what a sentence of any surface names.
