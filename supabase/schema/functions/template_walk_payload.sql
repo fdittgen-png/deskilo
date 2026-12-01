@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
- IMMUTABLE
+ STABLE
  SET search_path TO 'public'
 AS $function$
 declare
