@@ -38200,6 +38200,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockChainOpen => 'Tutti i movimenti';
 
   @override
+  String stockChainPaid(String amount, String date) {
+    return 'Pagato $amount il $date';
+  }
+
+  @override
+  String stockChainPaymentReversed(String amount, String date) {
+    return '$amount pagato il $date, stornato dal fornitore';
+  }
+
+  @override
+  String get stockChainPaymentsMore =>
+      'Altri pagamenti sono registrati sulla fattura.';
+
+  @override
   String get stockChainPieceTitle => 'Tutti i movimenti di questo pezzo';
 
   @override
@@ -38219,26 +38233,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String stockChainPaid(String amount, String date) {
-    return 'Pagato $amount il $date';
-  }
-
-  @override
-  String stockChainPaymentReversed(String amount, String date) {
-    return '$amount pagato il $date, stornato dal fornitore';
-  }
+  String get stockChainSaleTitle => 'Ciò che questa vendita ha preso';
 
   @override
   String stockChainStillDue(String amount) {
     return 'Ancora dovuto: $amount';
   }
-
-  @override
-  String get stockChainPaymentsMore =>
-      'Altri pagamenti sono registrati sulla fattura.';
-
-  @override
-  String get stockChainSaleTitle => 'Ciò che questa vendita ha preso';
 
   @override
   String get stockChainTitle => 'Tutti i movimenti di questo lotto';

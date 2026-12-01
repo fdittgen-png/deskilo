@@ -60573,6 +60573,24 @@ abstract class AppLocalizations {
   /// **'Every movement'**
   String get stockChainOpen;
 
+  /// #4173 G6 trace chain: a payment of a sold line's invoice; amount arrives formatted in the invoice's currency, date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} on {date}'**
+  String stockChainPaid(String amount, String date);
+
+  /// #4173 G6 trace chain: a payment the provider took back; amount arrives formatted in the invoice's currency, date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid on {date}, taken back by the provider'**
+  String stockChainPaymentReversed(String amount, String date);
+
+  /// #4173 G6 trace chain: an invoice's payments
+  ///
+  /// In en, this message translates to:
+  /// **'More payments are recorded on the invoice.'**
+  String get stockChainPaymentsMore;
+
   /// #4432 G18 trace chain
   ///
   /// In en, this message translates to:
@@ -60591,35 +60609,17 @@ abstract class AppLocalizations {
   /// **'Receipt {label}'**
   String stockChainReceipt(String label);
 
-  /// #4173 G6 trace chain: a payment of a sold line's invoice; amount arrives formatted in the invoice's currency, date arrives formatted
+  /// #4436 G21 find by track ID
   ///
   /// In en, this message translates to:
-  /// **'Paid {amount} on {date}'**
-  String stockChainPaid(String amount, String date);
-
-  /// #4173 G6 trace chain: a payment the provider took back; amount arrives formatted in the invoice's currency, date arrives formatted
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} paid on {date}, taken back by the provider'**
-  String stockChainPaymentReversed(String amount, String date);
+  /// **'What this sale took'**
+  String get stockChainSaleTitle;
 
   /// #4173 G6 trace chain: what the invoice still owes; amount arrives formatted in the invoice's currency
   ///
   /// In en, this message translates to:
   /// **'Still owed: {amount}'**
   String stockChainStillDue(String amount);
-
-  /// #4173 G6 trace chain: an invoice's payments
-  ///
-  /// In en, this message translates to:
-  /// **'More payments are recorded on the invoice.'**
-  String get stockChainPaymentsMore;
-
-  /// #4436 G21 find by track ID
-  ///
-  /// In en, this message translates to:
-  /// **'What this sale took'**
-  String get stockChainSaleTitle;
 
   /// #4432 G18 trace chain
   ///

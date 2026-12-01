@@ -33,5 +33,9 @@
   "stockTrackFindTruncated": "Solo se muestran las primeras coincidencias.",
   "stockChainSaleTitle": "Lo que tomó esta venta",
   "stockChainTookLot": "Lote {code} · {quantity}",
-  "stockChainTookPiece": "Pieza {tag}"
+  "stockChainTookPiece": "Pieza {tag}",
+  "stockChainPaid": "Pagado {amount} el {date}",
+  "stockChainPaymentReversed": "{amount} pagado el {date}, devuelto por el proveedor",
+  "stockChainStillDue": "Pendiente: {amount}",
+  "stockChainPaymentsMore": "Hay más pagos registrados en la factura."
 }
