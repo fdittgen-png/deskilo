@@ -1084,13 +1084,33 @@ Abra **Caja** en el menú de ventas (necesita la función de tickets de caja y e
 
 Pulse **Cobrar en efectivo** y escriba el **Efectivo entregado** (o **Importe exacto**). Menos que el total se rechaza antes de enviar nada. El servidor numera la venta y la caja indica el cambio; **Siguiente cliente** empieza una cesta vacía. Enviar dos veces la misma venta nunca la vende dos veces.
 
-Donde su país aún no permite la caja, esta nombra la operación que falta y no ofrece nada: nada se numera ni se cobra. Una línea de mercancía necesita la gestión de stock; el rechazo del servidor se dice con palabras. Los pagos con tarjeta, descuentos, reembolsos y devoluciones no forman parte de esta primera caja.
+Donde su país aún no permite la caja, esta nombra la operación que falta y no ofrece nada: nada se numera ni se cobra. Una línea de mercancía necesita la gestión de stock; el rechazo del servidor se dice con palabras.
 
 Un artículo trazado indica de dónde se tomó. Cuando vende un artículo seguido por lote sin elegir un lote, la venta lo toma de los lotes en existencia, primero el que caduca antes y nunca uno caducado; bajo la línea vendida, la caja muestra el código de cada lote tal como se recibió, con la cantidad tomada, por ejemplo **Lote SUP-A × 2 · Lote SUP-B × 1**, y cada pieza por su etiqueta. Si la empresa usa un lector, escanee la etiqueta de una pieza para añadirla: la venta toma exactamente las piezas escaneadas, y la misma pieza dos veces se rechaza. Estos identificadores de trazabilidad quedan fijados con el ticket: cambiar más tarde un lote o una etiqueta nunca altera un ticket ya emitido. En las existencias, la trazabilidad de un lote o de una pieza indica el ticket que lo vendió.
 
 Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lotes en existencia aparecen con su fecha y lo que queda, el primero en caducar primero. Un lote caducado se muestra y no se puede elegir. **El primero en caducar (elegido por el stock)** devuelve la elección al stock. Un artículo que no se sigue por lote dice que no tiene lote que elegir.
 
 **Existencias en las teclas.** Un artículo cuyo ajuste de caja **Mostrar las existencias en la caja** está activado, en su grupo de artículos o en el propio artículo, muestra en su tecla cuántos hay en existencias, en su unidad de existencias (**12 en existencias**). El número cuenta los lugares del negocio que tienen existencias, ni pérdidas ni mercancía en camino, y se vuelve a leer tras cada venta. Es solo información: la caja sigue vendiendo un artículo a 0. Es una función que se solicita: active primero **Existencias en las teclas de caja** en la pantalla **Funciones**.
+
+<!-- anchor: user.money.till.basket -->
+#### Cesta
+
+La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía, dice *Toque un artículo para empezar una venta.* Toque una línea para cambiar su **Cantidad vendida**, o quítela con *Quitar … de la cesta*, mientras no esté pagada. El servidor vuelve a poner precio a cada línea tras un cambio, y la caja muestra el **Total a pagar** con los impuestos incluidos.
+
+<!-- anchor: user.money.till.keys -->
+#### Teclas rápidas
+
+Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras.
+
+<!-- anchor: user.money.till.weighed -->
+#### Artículos pesados
+
+Un artículo vendido al peso pide su **Peso en** kg (en la unidad del artículo) al pulsar su tecla: escriba el peso exacto de la balanza, por ejemplo 0,350. Sin peso, o con un peso de 0, se rechaza con *Pese primero este artículo.* Pesar otra vez el mismo artículo añade exactamente ese peso a su línea.
+
+<!-- anchor: user.money.till.pay -->
+#### Cobrar en efectivo
+
+**Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
 
 <!-- anchor: user.money.till-printer -->
 ### Imprimir el tique y abrir el cajón

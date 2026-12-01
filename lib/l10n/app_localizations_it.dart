@@ -44173,7 +44173,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non c\'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.';
 
   @override
-  String get tillKeysTitle => 'Articoli da battere';
+  String get tillKeysTitle => 'Tasti rapidi';
 
   @override
   String get tillLayoutAdd => 'Aggiungere un elemento';

@@ -70440,10 +70440,10 @@ abstract class AppLocalizations {
   /// **'There is nothing to sell yet. Add items in the stock first.'**
   String get tillKeysEmpty;
 
-  /// #4366 the till
+  /// #4366 the till: the quick keys, the name of their help symbol
   ///
   /// In en, this message translates to:
-  /// **'Items to ring up'**
+  /// **'Quick keys'**
   String get tillKeysTitle;
 
   /// #4448 the till layout editor

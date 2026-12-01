@@ -57041,9 +57041,9 @@
   "@tillKeysEmpty": {
     "description": "#4366 the till"
   },
-  "tillKeysTitle": "Items to ring up",
+  "tillKeysTitle": "Quick keys",
   "@tillKeysTitle": {
-    "description": "#4366 the till"
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Add a widget",
   "@tillLayoutAdd": {

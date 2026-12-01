@@ -394,6 +394,10 @@
   "@tillCategoryAll": {
     "description": "#4366 the till"
   },
+  "tillKeysTitle": "Quick keys",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillScanLabel": "Scan a code",
   "@tillScanLabel": {
     "description": "#4366 the till"

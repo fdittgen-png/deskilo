@@ -25937,7 +25937,10 @@
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
   "tillKeyInStock": "{quantity} en existencias",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
-  "tillKeysTitle": "Artículos para cobrar",
+  "tillKeysTitle": "Teclas rápidas",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillLayoutAdd": "Añadir un elemento",
   "tillLayoutCalcPrice": "Usar como precio",
   "@tillLayoutCalcPrice": {
