@@ -281,7 +281,6 @@ class _TillState extends ConsumerState<_Till> {
     super.initState();
     _configureOffline();
     _session.offline.addListener(_offlineChanged);
-    _session.state.addListener(_soldChanged);
     _cachePrices();
   }
 
@@ -294,24 +293,8 @@ class _TillState extends ConsumerState<_Till> {
   @override
   void dispose() {
     _session.offline.removeListener(_offlineChanged);
-    _session.state.removeListener(_soldChanged);
     _session.leave();
     super.dispose();
-  }
-
-  /// The receipt the till last opened by itself, so a sale opens it once.
-  String? _shared;
-
-  /// #4366 -- a till that offers the receipt to share opens it as the sale is made (cash or card); a sale recorded
-  /// offline has no receipt yet.
-  void _soldChanged() {
-    final sold = _session.state.value.sold;
-    if (sold == null || widget.till?.receiptOffer != TillReceiptOffer.share || _session.offline.value.sale != null) return;
-    if (_shared == sold.receiptId) return;
-    _shared = sold.receiptId;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: sold.receiptId));
-    });
   }
 
   /// #4373 -- the till sells offline when the business has it on and a session is open on the till being used.
@@ -490,8 +473,7 @@ class _TillState extends ConsumerState<_Till> {
               onDiscardOffline: () => unawaited(_discardOffline()),
               onCard: () => unawaited(_session.payCard().then((_) => mounted ? ref.invalidate(tillStockProvider(widget.workspaceId)) : null)),
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
-              onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)),
-              receiptOffer: widget.till?.receiptOffer,
+              onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)), receiptOffer: widget.till?.receiptOffer,
             ),
           ),
         );

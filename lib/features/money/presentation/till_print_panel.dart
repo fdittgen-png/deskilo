@@ -32,11 +32,14 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer});
+  const TillPrintPanel({super.key, required this.sold, required this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare});
 
   /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
   /// printer setting.
   final TillReceiptOffer? offer;
+
+  /// Opens the receipt to be shared: called once, as the sale is made, when [offer] is to share it.
+  final VoidCallback? onShare;
 
   /// The sale took cash: the drawer opens for it (a card sale opens no drawer).
   final bool cash;
@@ -65,6 +68,9 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
 
   /// A sale was just made: print it if the till is set to, and open the drawer if one is attached.
   Future<void> _onSale() async {
+    if (widget.offer == TillReceiptOffer.share && widget.onShare != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? widget.onShare!() : null);
+    }
     // a browser's print dialog is the cashier's to open: nothing prints there by itself
     if (!ref.read(tillPrinterOnProvider) || ref.read(pdfPrintAvailableProvider)) return;
     final settings = await ref.read(tillPrinterSettingsProvider.future);
