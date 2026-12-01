@@ -13,6 +13,7 @@
 // A credit-note line names the invoice line it credits and is stated as what
 // it credits: its quantity and its net positive, as a 381 document states them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
@@ -110,6 +111,7 @@ StructuredCommercialLine? structuredCommercialLine(
 /// most SdI and KSeF accept), whose quantity × price / base rounds half up
 /// back to the frozen [net] exactly; null when none does, and the line is
 /// then refused rather than stated with a price that contradicts its net.
+@visibleForTesting
 String? netPriceOfGross({
   required int net,
   required String quantity,
