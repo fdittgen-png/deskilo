@@ -1484,6 +1484,169 @@
       }
     }
   },
+  "appAvailabilityAdd": "Add a receipt",
+  "@appAvailabilityAdd": {
+    "description": "#3732 App availability: opens the form of a new receipt"
+  },
+  "appAvailabilityChannelNeeded": "Choose the channel.",
+  "@appAvailabilityChannelNeeded": {
+    "description": "#3732 App availability form: no channel is chosen"
+  },
+  "appAvailabilityCorrect": "Correct",
+  "@appAvailabilityCorrect": {
+    "description": "#3732 App availability: opens the form of a receipt that corrects this one"
+  },
+  "appAvailabilityCorrectTitle": "Correct a receipt",
+  "@appAvailabilityCorrectTitle": {
+    "description": "#3732 App availability: the title of the form of a correcting receipt"
+  },
+  "appAvailabilityCorrects": "Corrects an earlier receipt",
+  "@appAvailabilityCorrects": {
+    "description": "#3732 App availability: this receipt names an earlier one it corrects"
+  },
+  "appAvailabilityCorrectsInvalid": "A correction names a receipt of the same number and channel.",
+  "@appAvailabilityCorrectsInvalid": {
+    "description": "#3732 App availability form: the corrected receipt is unknown or of another number or channel"
+  },
+  "appAvailabilityCouldNotSave": "The receipt could not be recorded.",
+  "@appAvailabilityCouldNotSave": {
+    "description": "#3732 App availability form: recording failed for a reason no field explains"
+  },
+  "appAvailabilityEarliest": "Earliest floor raise: {date}",
+  "@appAvailabilityEarliest": {
+    "description": "#3732 App availability: the first day the oldest app accepted may be raised to this number",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appAvailabilityEmpty": "No receipt is recorded yet.",
+  "@appAvailabilityEmpty": {
+    "description": "#3732 App availability: the list holds no receipt"
+  },
+  "appAvailabilityEvidenceInvalid": "Say what proves it, in at most 500 characters.",
+  "@appAvailabilityEvidenceInvalid": {
+    "description": "#3732 App availability form: the evidence is empty or longer than 500 characters"
+  },
+  "appAvailabilityFieldChannel": "Channel",
+  "@appAvailabilityFieldChannel": {
+    "description": "#3732 App availability form: the channel the app is available on"
+  },
+  "appAvailabilityFieldEvidence": "Evidence",
+  "@appAvailabilityFieldEvidence": {
+    "description": "#3732 App availability form: what proves the app is available"
+  },
+  "appAvailabilityFieldEvidenceHelper": "A store listing, a release page or a served commit.",
+  "@appAvailabilityFieldEvidenceHelper": {
+    "description": "#3732 App availability form: under the evidence field"
+  },
+  "appAvailabilityFieldNumber": "Compatibility number",
+  "@appAvailabilityFieldNumber": {
+    "description": "#3732 App availability form: the compatibility number of the app now available"
+  },
+  "appAvailabilityFieldSince": "Available since",
+  "@appAvailabilityFieldSince": {
+    "description": "#3732 App availability form: the day the app became available on the channel"
+  },
+  "appAvailabilityNotYetDue": "Not yet due: {channels}",
+  "@appAvailabilityNotYetDue": {
+    "description": "#3732 App availability: the promised channels without a receipt of this number or newer, joined by commas",
+    "placeholders": {
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "appAvailabilityNothingPromised": "No channel is promised, so no raise of the oldest app accepted is ever due.",
+  "@appAvailabilityNothingPromised": {
+    "description": "#3732 App availability: no apps.promises_<channel> setting is on"
+  },
+  "appAvailabilityNumber": "Compatibility number {number}",
+  "@appAvailabilityNumber": {
+    "description": "#3732 App availability: the heading of one compatibility number's receipts [not a count: number]",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "appAvailabilityNumberInvalid": "Enter a whole number of at least 1.",
+  "@appAvailabilityNumberInvalid": {
+    "description": "#3732 App availability form: the compatibility number is missing or below 1"
+  },
+  "appAvailabilityPromised": "Promised channels: {channels}",
+  "@appAvailabilityPromised": {
+    "description": "#3732 App availability: the channels the installation promises its apps on, joined by commas",
+    "placeholders": {
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "appAvailabilityRecord": "Record",
+  "@appAvailabilityRecord": {
+    "description": "#3732 App availability: records the receipt"
+  },
+  "appAvailabilitySince": "Available since {date}",
+  "@appAvailabilitySince": {
+    "description": "#3732 App availability: the day a receipt says the app became available on its channel",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appAvailabilitySinceInvalid": "Choose a day that is not after today.",
+  "@appAvailabilitySinceInvalid": {
+    "description": "#3732 App availability form: the day is missing or after the platform's today (UTC)"
+  },
+  "appAvailabilityTitle": "App availability",
+  "@appAvailabilityTitle": {
+    "description": "#3732 Platform tools: the sheet of the availability receipts per compatibility number and channel"
+  },
+  "appAvailabilityUnknownChannel": "Unknown channel ({wire})",
+  "@appAvailabilityUnknownChannel": {
+    "description": "#3732 App availability: a channel this app does not know, by the server's word",
+    "placeholders": {
+      "wire": {
+        "type": "String"
+      }
+    }
+  },
+  "appAvailabilityWindow": "{days, plural, one{Support window: {days} day} other{Support window: {days} days}}",
+  "@appAvailabilityWindow": {
+    "description": "#3732 App availability: the support window (apps.support_window_days)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "appChannelAndroidFdroid": "F-Droid",
+  "@appChannelAndroidFdroid": {
+    "description": "#3732 Distribution channel: F-Droid"
+  },
+  "appChannelAndroidPlay": "Google Play",
+  "@appChannelAndroidPlay": {
+    "description": "#3732 Distribution channel: Google Play"
+  },
+  "appChannelIos": "App Store",
+  "@appChannelIos": {
+    "description": "#3732 Distribution channel: the App Store"
+  },
+  "appChannelMacos": "macOS app",
+  "@appChannelMacos": {
+    "description": "#3732 Distribution channel: the macOS app"
+  },
+  "appChannelWeb": "Web app",
+  "@appChannelWeb": {
+    "description": "#3732 Distribution channel: the web app"
+  },
+  "appChannelWindows": "Windows app",
+  "@appChannelWindows": {
+    "description": "#3732 Distribution channel: the Windows app"
+  },
   "appTitle": "DesKilo",
   "@appTitle": {
     "description": "Application name shown in the task switcher and app bar. Brand name — identical in all locales."
@@ -40406,6 +40569,18 @@
   "@refusalAlreadyDecided": {
     "description": "#1305 Shown when a validation was already decided by someone else"
   },
+  "refusalAppFloorNotYet": "The oldest app accepted cannot be raised yet: a newer app has not been available on every promised channel for the support window.",
+  "@refusalAppFloorNotYet": {
+    "description": "#3732 Refusal DKY01: the floor may not be raised yet"
+  },
+  "refusalAppReceiptInvalid": "The receipt cannot be recorded: check the number, the channel, the day and the evidence.",
+  "@refusalAppReceiptInvalid": {
+    "description": "#3732 Refusal DKY03: an availability receipt the server refuses"
+  },
+  "refusalAppReceiptKept": "A receipt is never changed or deleted: record a correction instead.",
+  "@refusalAppReceiptKept": {
+    "description": "#3732 Refusal DKY02: an availability receipt is append-only"
+  },
   "refusalBankFileRefused": "The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.",
   "@refusalBankFileRefused": {
     "description": "#2380 Refusal DKB03: the server refused the statement whole."
@@ -44441,6 +44616,10 @@
   "@settingGuardrailFallback": {
     "description": "#2484 settings: Reason when a guardrail has no note."
   },
+  "settingHintAppsPromises": "Whether this installation promises its apps on this channel. The oldest app accepted is raised only once a newer app has been available on every promised channel for the support window, counted from the receipts in App availability.",
+  "@settingHintAppsPromises": {
+    "description": "#3732 Platform settings apps.promises_<channel>: what each decides, under its name"
+  },
   "settingHintAppsSupportWindowDays": "How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.",
   "@settingHintAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: what it decides, under its name"
@@ -44924,6 +45103,30 @@
   "settingHistoryEmpty": "No stored version: the default applies.",
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
+  },
+  "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
+  "@settingLabelAppsPromisesAndroidFdroid": {
+    "description": "#3732 Platform setting apps.promises_android_fdroid: its name in the settings editor"
+  },
+  "settingLabelAppsPromisesAndroidPlay": "Promised on Google Play",
+  "@settingLabelAppsPromisesAndroidPlay": {
+    "description": "#3732 Platform setting apps.promises_android_play: its name in the settings editor"
+  },
+  "settingLabelAppsPromisesIos": "Promised on the App Store",
+  "@settingLabelAppsPromisesIos": {
+    "description": "#3732 Platform setting apps.promises_ios: its name in the settings editor"
+  },
+  "settingLabelAppsPromisesMacos": "Promised as a macOS app",
+  "@settingLabelAppsPromisesMacos": {
+    "description": "#3732 Platform setting apps.promises_macos: its name in the settings editor"
+  },
+  "settingLabelAppsPromisesWeb": "Promised on the web app",
+  "@settingLabelAppsPromisesWeb": {
+    "description": "#3732 Platform setting apps.promises_web: its name in the settings editor"
+  },
+  "settingLabelAppsPromisesWindows": "Promised as a Windows app",
+  "@settingLabelAppsPromisesWindows": {
+    "description": "#3732 Platform setting apps.promises_windows: its name in the settings editor"
   },
   "settingLabelAppsSupportWindowDays": "Support window for older apps",
   "@settingLabelAppsSupportWindowDays": {

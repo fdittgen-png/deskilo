@@ -144,6 +144,12 @@ constraint analytics_history.analytics_history_pkey PRIMARY KEY (workspace_id)
 constraint analytics_history.analytics_history_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint analytics_history.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint analytics_history.system_company_present CHECK ((company_id IS NOT NULL))
+constraint app_availability_receipts.app_availability_receipts_channel_check CHECK ((channel = ANY (ARRAY['web'::text, 'android_play'::text, 'android_fdroid'::text, 'ios'::text, 'macos'::text, 'windows'::text])))
+constraint app_availability_receipts.app_availability_receipts_compatibility_number_check CHECK ((compatibility_number >= 1))
+constraint app_availability_receipts.app_availability_receipts_corrects_id_fkey FOREIGN KEY (corrects_id) REFERENCES app_availability_receipts(id)
+constraint app_availability_receipts.app_availability_receipts_evidence_check CHECK (((char_length(btrim(evidence)) >= 1) AND (char_length(btrim(evidence)) <= 500)))
+constraint app_availability_receipts.app_availability_receipts_pkey PRIMARY KEY (id)
+constraint app_availability_receipts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint asset_valuation_batches.asset_valuation_batches_basis_check CHECK ((basis = ANY (ARRAY['book'::text, 'tax'::text])))
 constraint asset_valuation_batches.asset_valuation_batches_check CHECK ((period_to >= period_from))
 constraint asset_valuation_batches.asset_valuation_batches_check1 CHECK (((status = 'staged'::text) = (reviewed_at IS NULL)))
@@ -3345,6 +3351,11 @@ routine public.analytics_reservation_target() -> trigger | function | definer | 
 routine public.analytics_seat_changed() -> trigger | function | definer | volatile | exec:service_role | body:1638777ebde6
 routine public.analytics_seat_reopen(p_seat_id uuid) -> void | function | definer | volatile | exec:service_role | body:b0d459ad9d1f
 routine public.analytics_workspace_changed() -> trigger | function | definer | volatile | exec:service_role | body:2ecc9180a068
+routine public.app_availability_receipts_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:084b77cd0fd5
+routine public.app_availability_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:85d65becb13f
+routine public.app_floor_raise_check(p_number integer) -> void | function | definer | stable | exec:service_role | body:5d46e8d8ca34
+routine public.app_floor_raise_earliest(p_number integer) -> date | function | definer | stable | exec:service_role | body:b2a1cab0b46f
+routine public.app_promised_channels() -> text[] | function | definer | stable | exec:service_role | body:fd210957288b
 routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b2bd1e51a2bc
 routine public.apply_declared_payment_claim() -> trigger | function | definer | volatile | exec:service_role | body:77ed10671be0
 routine public.apply_due_member_term_changes(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:7d7ca9ea50b9
@@ -4407,6 +4418,7 @@ routine public.place_rating_summary(p_workspace uuid, p_kind text, p_resource uu
 routine public.place_retention_hold(p_workspace_id uuid, p_issuer_site_id uuid, p_doc_class text, p_reason text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:58b68632727b
 routine public.place_visible_to(p_member uuid, p_office uuid, p_level uuid) -> boolean | function | definer | stable | exec:service_role | body:dd4853bb9952
 routine public.plan_media_orphans(p_workspace_id uuid, p_limit integer) -> SETOF text | function | definer | stable | exec:authenticated,service_role | body:9d9ed014d04e
+routine public.platform_today() -> date | function | invoker | stable | exec:service_role | body:f7625a29cadd
 routine public.post_context_notice(p_context_kind text, p_context_id uuid, p_notice jsonb, p_body text) -> uuid | function | definer | volatile | exec:service_role | body:d77a52768f00
 routine public.postal_region_rules() -> jsonb | function | invoker | immutable | exec:service_role | body:95e4509a2045
 routine public.posted_rows_no_truncate() -> trigger | function | definer | volatile | exec:service_role | body:ed79bce05c14
@@ -4529,6 +4541,7 @@ routine public.reconcile_reminder_attempts() -> integer | function | definer | v
 routine public.reconcile_workspace(p_workspace_id uuid) -> TABLE("check" text, subject uuid, detail text) | function | definer | volatile | exec:authenticated,service_role | body:5cccc13f093d
 routine public.record_accounting_delivery(p_connection_id uuid, p_document_kind text, p_document_id uuid, p_event_date date, p_document_number text, p_period_from date, p_period_to date, p_payload_sha256 text, p_status text, p_remote jsonb, p_error text, p_in_flight_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:aee4aa329b58
 routine public.record_accounting_revocation(p_connection_id uuid, p_outcome text) -> jsonb | function | definer | volatile | exec:service_role | body:d94ea1290ee8
+routine public.record_app_availability_v1(p_number integer, p_channel text, p_since date, p_evidence text, p_corrects uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:78a8d0dbf1bc
 routine public.record_applied_event(p_workspace_id uuid, p_type text, p_actor uuid, p_subject uuid, p_payload jsonb) -> uuid | function | definer | volatile | exec:service_role | body:e0cda8411fab
 routine public.record_badge_auth_failure(p_hash text, p_workspace uuid, p_kiosk uuid, p_tried_for uuid) -> void | function | definer | volatile | exec:service_role | body:f63b543ea96c
 routine public.record_book_export_v1(p_workspace_id uuid, p_format_id text, p_from date, p_to date, p_sha256 text, p_bytes bigint, p_rows integer, p_documents integer, p_declared jsonb, p_profile_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f7a3f4577119
@@ -5321,6 +5334,8 @@ trigger accounting_export_profiles.accounting_export_profiles_rules CREATE TRIGG
 trigger accounting_export_profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.accounting_export_profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger accounting_maps.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.accounting_maps FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger analytics_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.analytics_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger app_availability_receipts.app_availability_receipts_append_only CREATE TRIGGER app_availability_receipts_append_only BEFORE DELETE OR UPDATE ON public.app_availability_receipts FOR EACH ROW EXECUTE FUNCTION app_availability_receipts_append_only()
+trigger app_availability_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.app_availability_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger asset_valuation_batches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.asset_valuation_batches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger asset_valuation_rows.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.asset_valuation_rows FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger badge_auth_attempts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.badge_auth_attempts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
