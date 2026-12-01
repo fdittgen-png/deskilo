@@ -10,6 +10,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,
   HelpAnchor.advancedErrorReports,
+  HelpAnchor.advancedAppAvailability,
   HelpAnchor.workspaceBusinessKind,
   HelpAnchor.moneySales,
   HelpAnchor.moneyPurchases,

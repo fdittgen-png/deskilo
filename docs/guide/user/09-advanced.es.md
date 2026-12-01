@@ -203,8 +203,9 @@ Usted gestiona una instalación y llega una nueva versión de la aplicación. El
 
 1. Actualice primero el servidor: aplique sus nuevas migraciones y después sus funciones. Para los miembros no cambia nada: una aplicación ya instalada sigue funcionando, porque el servidor solo añade.
 2. Publique la aplicación. Antes de cualquier subida, el tren de publicación lee la instalación a la que entrega y se detiene, nombrando las migraciones que faltan, cuando la instalación va por detrás, rechaza la nueva aplicación o no se puede leer. Una vez publicada la aplicación, la versión del servidor indica en ella *Actualizado*, y una aplicación antigua indica *El servidor es más reciente que esta app: actualice la app cuando pueda*.
-3. Espere el plazo de soporte: [Perfiles](app:/profiles) → **Ajustes de la plataforma (valores por defecto)** → **Versiones de la aplicación** → **Plazo de soporte de las aplicaciones antiguas**. Cuenta desde el día en que la nueva aplicación está disponible en el canal de distribución más lento, no desde el día en que se construyó: la revisión de una tienda puede tardar días.
-4. Solo entonces eleve la aplicación más antigua que acepta la instalación, en una migración propia. Una aplicación por debajo muestra **Esta aplicación necesita una actualización** con cómo actualizarla en su plataforma; no se pierde nada de lo que el miembro introdujo.
+3. Registre el día en que la nueva aplicación está disponible en cada canal: [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones** → **Añadir un justificante**, un justificante por canal, con su prueba. Los canales que cuentan son los prometidos en **Ajustes de la plataforma (valores por defecto)** → **Versiones de la aplicación**.
+4. Lea la elevación más temprana en **Disponibilidad de las aplicaciones**: el día en que la aplicación quedó disponible en el último canal prometido, más el **Plazo de soporte de las aplicaciones antiguas**. Mientras un canal prometido no tenga justificante, el número indica *Aún no toca* con los canales que faltan.
+5. A partir de ese día, eleve la aplicación más antigua que acepta la instalación, en una migración propia que llame primero a `public.app_floor_raise_check(<número>)`. Antes de ese día, o mientras un canal prometido no tenga justificante, la migración se rechaza (DKY01) y no se aplica nada de ella. Una aplicación por debajo del nuevo mínimo muestra **Esta aplicación necesita una actualización** con cómo actualizarla en su plataforma; no se pierde nada de lo que el miembro introdujo.
 
 **Conviene saber**
 
@@ -213,7 +214,32 @@ Usted gestiona una instalación y llega una nueva versión de la aplicación. El
 - El tren de publicación solo lee la instalación: no aplica ninguna migración ni cambia quién puede publicar.
 - Nunca eleve la aplicación más antigua aceptada en la migración que necesita la nueva aplicación: los probadores de esa instalación quedarían bloqueados en cuanto se aplique.
 
-**Véase también:** [Gestione su propio servidor](help:user.advanced.own-server)
+**Véase también:** [Gestione su propio servidor](help:user.advanced.own-server) · [Disponibilidad de las aplicaciones](help:user.advanced.app-availability)
+
+<!-- anchor: user.advanced.app-availability -->
+### Disponibilidad de las aplicaciones
+
+**Público:** Operador/a
+
+Usted gestiona la instalación y registra desde cuándo cada aplicación está disponible en cada canal en el que la promete. El día en que se puede elevar la aplicación más antigua aceptada se cuenta desde estos justificantes.
+
+<!-- image: user-advanced-app-availability -->
+
+**Pasos**
+
+1. Abra [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Disponibilidad de las aplicaciones**. Arriba figuran los canales prometidos y el plazo de soporte.
+2. Cuando una aplicación esté disponible en un canal, toque **Añadir un justificante** e introduzca su **Número de compatibilidad**, el **Canal**, **Disponible desde** (hoy como muy tarde, contado en UTC) y la **Prueba**: una ficha de tienda, una página de versión o un commit servido.
+3. Bajo cada número de compatibilidad, del más reciente al más antiguo, lea sus justificantes y, o bien *Elevación del mínimo como pronto* con su fecha, o bien *Aún no toca* con los canales prometidos que no tienen justificante de ese número ni de uno más reciente.
+4. Para rectificar un justificante, toque **Corregir** en él: el mismo formulario, con su número y su canal, registra un justificante nuevo que nombra el que corrige.
+
+**Conviene saber**
+
+- Solo el propietario de la plataforma lee y registra los justificantes.
+- La elevación más temprana es el día en que una aplicación de ese número o de uno más reciente quedó disponible en el último canal prometido, más el plazo de soporte.
+- Un justificante nunca se modifica ni se elimina. De los justificantes de un mismo número y canal cuenta el día más tardío, así que una corrección nunca adelanta la elevación.
+- Los canales prometidos son los ajustes de **Versiones de la aplicación** en **Ajustes de la plataforma (valores por defecto)**. Sin ninguno prometido, no se calcula ningún día y una migración que eleva el mínimo siempre se rechaza.
+
+**Véase también:** [Publicar una nueva versión: primero el servidor](help:user.advanced.releases)
 
 <!-- anchor: user.advanced.assistants -->
 ### Asistentes: qué son

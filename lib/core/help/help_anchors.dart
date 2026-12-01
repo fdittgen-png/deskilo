@@ -226,6 +226,9 @@ abstract final class HelpAnchor {
   /// The error reports the installation's operator reads (#4416).
   static const advancedErrorReports = 'user.advanced.error-reports';
 
+  /// Since when each app is available on each promised channel (#3732).
+  static const advancedAppAvailability = 'user.advanced.app-availability';
+
   /// Bands, or a positioned layout that wins over them.
   static const reportsEditor = 'user.money.reports.editor';
 

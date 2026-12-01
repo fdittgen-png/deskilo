@@ -107,7 +107,9 @@ const DEFAULTS={
  federation:{retentionHours:'24',answerWait:'120',factBatch:'500'},
  // #3732 — how many days an older app stays accepted after a newer one is available on the
  // slowest channel (platform setting apps.support_window_days).
- appSupport:{windowDays:'30'},
+ // #3732 (K5) — the channels the apps are promised on (platform settings apps.promises_<channel>):
+ // the window counts from the receipts of every promised channel.
+ appSupport:{windowDays:'30',promisesWeb:false,promisesAndroidPlay:false,promisesAndroidFdroid:false,promisesIos:false,promisesMacos:false,promisesWindows:false},
  // #4416 — the error reports apps send (platform settings trace.reports_per_hour, trace.report_max_bytes,
  // trace.report_retention_days).
  traceReports:{perHour:'20',maxBytes:'16384',retentionDays:'30'},

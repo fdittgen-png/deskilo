@@ -412,7 +412,8 @@ String? settingRangeLabel(AppLocalizations l10n, SettingDefinition d) {
 
 /// #4217 — the window to send a checkout again, per provider; #4325 — how long
 /// a prepared e-invoice may wait for its dispatch before the owner is told;
-/// #3732 — how long an older app stays accepted (the installation's own);
+/// #3732 — how long an older app stays accepted (the installation's own) and
+/// the channels it promises its apps on;
 /// #4416 — the error reports apps send to the installation.
 String _paymentSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'payments.resend_window_mollie_minutes' => l10n.settingLabelPaymentsResendWindowMollieMinutes,
@@ -420,6 +421,12 @@ String _paymentSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'payments.resend_window_stripe_minutes' => l10n.settingLabelPaymentsResendWindowStripeMinutes,
       'einvoice.stuck_attempt_minutes' => l10n.settingLabelEinvoiceStuckAttemptMinutes,
       'apps.support_window_days' => l10n.settingLabelAppsSupportWindowDays,
+      'apps.promises_web' => l10n.settingLabelAppsPromisesWeb,
+      'apps.promises_android_play' => l10n.settingLabelAppsPromisesAndroidPlay,
+      'apps.promises_android_fdroid' => l10n.settingLabelAppsPromisesAndroidFdroid,
+      'apps.promises_ios' => l10n.settingLabelAppsPromisesIos,
+      'apps.promises_macos' => l10n.settingLabelAppsPromisesMacos,
+      'apps.promises_windows' => l10n.settingLabelAppsPromisesWindows,
       'trace.reports_per_hour' => l10n.settingLabelTraceReportsPerHour,
       'trace.report_max_bytes' => l10n.settingLabelTraceReportMaxBytes,
       'trace.report_retention_days' => l10n.settingLabelTraceReportRetentionDays,
@@ -432,6 +439,8 @@ String? _paymentSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'payments.resend_window_stripe_minutes' => l10n.settingHintPaymentsResendWindowStripeMinutes,
       'einvoice.stuck_attempt_minutes' => l10n.settingHintEinvoiceStuckAttemptMinutes,
       'apps.support_window_days' => l10n.settingHintAppsSupportWindowDays,
+      'apps.promises_web' || 'apps.promises_android_play' || 'apps.promises_android_fdroid' || 'apps.promises_ios' ||
+          'apps.promises_macos' || 'apps.promises_windows' => l10n.settingHintAppsPromises,
       'trace.reports_per_hour' => l10n.settingHintTraceReportsPerHour,
       'trace.report_max_bytes' => l10n.settingHintTraceReportMaxBytes,
       'trace.report_retention_days' => l10n.settingHintTraceReportRetentionDays,

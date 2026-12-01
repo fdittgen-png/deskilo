@@ -7591,8 +7591,9 @@ Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il se
 
 1. Aggiorni prima il server: applichi le sue nuove migrazioni, poi le sue funzioni. Per i membri non cambia nulla: un'app già installata continua a funzionare, perché il server aggiunge soltanto.
 2. Pubblichi l'app. Prima di ogni caricamento, il treno di rilascio legge l'installazione a cui consegna e si ferma, indicando le migrazioni mancanti, quando l'installazione è indietro, rifiuta la nuova app o non può essere letta. Una volta pubblicata l'app, la versione del server vi risulta *Aggiornato*, e un'app precedente indica *Il server è più recente di questa app: aggiorni l'app appena possibile*.
-3. Attenda il periodo di supporto: [Profili](https://fdittgen-png.github.io/deskilo/#/profiles) → **Impostazioni della piattaforma (valori predefiniti)** → **Versioni dell'app** → **Periodo di supporto delle app precedenti**. Decorre dal giorno in cui la nuova app è disponibile sul canale di distribuzione più lento, non dal giorno in cui è stata costruita: la revisione di uno store può richiedere giorni.
-4. Solo allora alzi l'app più vecchia accettata dall'installazione, in una migrazione a sé. Un'app al di sotto mostra **Questa app deve essere aggiornata** con il modo di aggiornarla sulla sua piattaforma; nulla di ciò che il membro ha inserito va perso.
+3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](https://fdittgen-png.github.io/deskilo/#/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Versioni dell'app**.
+4. Legga l'innalzamento più vicino in **Disponibilità delle app**: il giorno in cui l'app è diventata disponibile sull'ultimo canale promesso, più il **Periodo di supporto delle app precedenti**. Finché un canale promesso non ha un'attestazione, il numero indica *Non ancora dovuto* con i canali mancanti.
+5. Da quel giorno alzi l'app più vecchia accettata dall'installazione, in una migrazione a sé che chiama per prima `public.app_floor_raise_check(<numero>)`. Prima di quel giorno, o finché un canale promesso non ha un'attestazione, la migrazione viene rifiutata (DKY01) e nulla di essa viene applicato. Un'app sotto la nuova soglia mostra **Questa app deve essere aggiornata** con il modo di aggiornarla sulla sua piattaforma; nulla di ciò che il membro ha inserito va perso.
 
 **Da sapere**
 
@@ -7601,7 +7602,32 @@ Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il se
 - Il treno di rilascio legge soltanto l'installazione: non applica alcuna migrazione e non cambia chi può pubblicare.
 - Non alzi mai l'app più vecchia accettata nella migrazione che per prima richiede la nuova app: i tester di quell'installazione resterebbero bloccati appena viene applicata.
 
-**Vedi anche:** [Gestire il proprio server](#gestire-il-proprio-server)
+**Vedi anche:** [Gestire il proprio server](#gestire-il-proprio-server) · [Disponibilità delle app](#disponibilità-delle-app)
+
+<!-- anchor: user.advanced.app-availability -->
+### Disponibilità delle app
+
+**Destinatari:** Operatore
+
+Lei gestisce l'installazione e registra da quando ogni app è disponibile su ogni canale su cui la promette. Il giorno in cui l'app più vecchia accettata può essere alzata si conta da queste attestazioni.
+
+<!-- image: user-advanced-app-availability -->
+
+**Passaggi**
+
+1. Apra [Profili](https://fdittgen-png.github.io/deskilo/#/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app**. In alto compaiono i canali promessi e il periodo di supporto.
+2. Quando un'app è disponibile su un canale, tocchi **Aggiungi un'attestazione** e inserisca il suo **Numero di compatibilità**, il **Canale**, **Disponibile dal** (al più tardi oggi, contato in UTC) e la **Prova**: una scheda dello store, una pagina di rilascio o un commit servito.
+3. Sotto ogni numero di compatibilità, dal più recente, legga le sue attestazioni e, o *Innalzamento della soglia al più presto* con la sua data, o *Non ancora dovuto* con i canali promessi che non hanno un'attestazione di quel numero o di uno più recente.
+4. Per rettificare un'attestazione, tocchi **Correggi** su di essa: lo stesso modulo, con il suo numero e il suo canale, registra una nuova attestazione che indica quella che corregge.
+
+**Da sapere**
+
+- Solo il proprietario della piattaforma legge e registra le attestazioni.
+- L'innalzamento più vicino è il giorno in cui un'app di quel numero o di uno più recente è diventata disponibile sull'ultimo canale promesso, più il periodo di supporto.
+- Un'attestazione non viene mai modificata né eliminata. Tra le attestazioni di uno stesso numero e canale conta il giorno più tardo, quindi una correzione non anticipa mai l'innalzamento.
+- I canali promessi sono le impostazioni **Versioni dell'app** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
+
+**Vedi anche:** [Pubblicare una nuova versione: prima il server](#pubblicare-una-nuova-versione-prima-il-server)
 
 <!-- anchor: user.advanced.assistants -->
 ### Assistenti: che cosa sono

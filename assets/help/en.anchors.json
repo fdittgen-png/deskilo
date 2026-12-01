@@ -357,6 +357,7 @@
   "user.advanced.own-server": "Run your own server",
   "user.advanced.app-floor": "When an installation requires a newer app",
   "user.advanced.releases": "Release a new version: the server first",
+  "user.advanced.app-availability": "App availability",
   "user.advanced.assistants": "Assistants: what they are",
   "user.advanced.assistants-connect": "Connect an assistant",
   "user.advanced.assistants-approve": "Approvals and confirmations for assistants",

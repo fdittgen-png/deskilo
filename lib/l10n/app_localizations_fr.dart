@@ -1133,6 +1133,130 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get appAvailabilityAdd => 'Ajouter un justificatif';
+
+  @override
+  String get appAvailabilityChannelNeeded => 'Choisissez le canal.';
+
+  @override
+  String get appAvailabilityCorrect => 'Corriger';
+
+  @override
+  String get appAvailabilityCorrectTitle => 'Corriger un justificatif';
+
+  @override
+  String get appAvailabilityCorrects => 'Corrige un justificatif antérieur';
+
+  @override
+  String get appAvailabilityCorrectsInvalid =>
+      'Une correction désigne un justificatif du même numéro et du même canal.';
+
+  @override
+  String get appAvailabilityCouldNotSave =>
+      'Le justificatif n\'a pas pu être enregistré.';
+
+  @override
+  String appAvailabilityEarliest(String date) {
+    return 'Relèvement du plancher au plus tôt : $date';
+  }
+
+  @override
+  String get appAvailabilityEmpty =>
+      'Aucun justificatif n\'est encore enregistré.';
+
+  @override
+  String get appAvailabilityEvidenceInvalid =>
+      'Indiquez ce qui le prouve, en 500 caractères au plus.';
+
+  @override
+  String get appAvailabilityFieldChannel => 'Canal';
+
+  @override
+  String get appAvailabilityFieldEvidence => 'Preuve';
+
+  @override
+  String get appAvailabilityFieldEvidenceHelper =>
+      'Une fiche de boutique, une page de version ou un commit servi.';
+
+  @override
+  String get appAvailabilityFieldNumber => 'Numéro de compatibilité';
+
+  @override
+  String get appAvailabilityFieldSince => 'Disponible depuis';
+
+  @override
+  String appAvailabilityNotYetDue(String channels) {
+    return 'Pas encore dû : $channels';
+  }
+
+  @override
+  String get appAvailabilityNothingPromised =>
+      'Aucun canal n\'est promis : relever l\'application la plus ancienne acceptée n\'est donc jamais dû.';
+
+  @override
+  String appAvailabilityNumber(int number) {
+    return 'Numéro de compatibilité $number';
+  }
+
+  @override
+  String get appAvailabilityNumberInvalid =>
+      'Saisissez un nombre entier d\'au moins 1.';
+
+  @override
+  String appAvailabilityPromised(String channels) {
+    return 'Canaux promis : $channels';
+  }
+
+  @override
+  String get appAvailabilityRecord => 'Enregistrer';
+
+  @override
+  String appAvailabilitySince(String date) {
+    return 'Disponible depuis le $date';
+  }
+
+  @override
+  String get appAvailabilitySinceInvalid =>
+      'Choisissez un jour qui n\'est pas après aujourd\'hui.';
+
+  @override
+  String get appAvailabilityTitle => 'Disponibilité des applications';
+
+  @override
+  String appAvailabilityUnknownChannel(String wire) {
+    return 'Canal inconnu ($wire)';
+  }
+
+  @override
+  String appAvailabilityWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Délai de prise en charge : $days jours',
+      one: 'Délai de prise en charge : $days jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appChannelAndroidFdroid => 'F-Droid';
+
+  @override
+  String get appChannelAndroidPlay => 'Google Play';
+
+  @override
+  String get appChannelIos => 'App Store';
+
+  @override
+  String get appChannelMacos => 'Application macOS';
+
+  @override
+  String get appChannelWeb => 'Application web';
+
+  @override
+  String get appChannelWindows => 'Application Windows';
+
+  @override
   String get appTitle => 'DesKilo';
 
   @override
@@ -30945,6 +31069,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu\'un a déjà décidé. La liste affiche le résultat.';
 
   @override
+  String get refusalAppFloorNotYet =>
+      'L\'application la plus ancienne acceptée ne peut pas encore être relevée : une application plus récente n\'est pas disponible depuis le délai de prise en charge sur chaque canal promis.';
+
+  @override
+  String get refusalAppReceiptInvalid =>
+      'Le justificatif ne peut pas être enregistré : vérifiez le numéro, le canal, le jour et la preuve.';
+
+  @override
+  String get refusalAppReceiptKept =>
+      'Un justificatif n\'est jamais modifié ni supprimé : enregistrez plutôt une correction.';
+
+  @override
   String get refusalBankFileRefused =>
       'Le serveur a refusé le relevé en entier (trop grand, trop de mouvements ou plusieurs devises). Rien n\'a été importé.';
 
@@ -34268,6 +34404,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par le logiciel ; affiché pour que vous sachiez qu\'il existe.';
 
   @override
+  String get settingHintAppsPromises =>
+      'Si cette installation promet ses applications sur ce canal. L\'application la plus ancienne acceptée n\'est relevée qu\'une fois qu\'une application plus récente est disponible sur chaque canal promis depuis le délai de prise en charge, compté à partir des justificatifs de Disponibilité des applications.';
+
+  @override
   String get settingHintAppsSupportWindowDays =>
       'Combien de jours une ancienne application reste acceptée après qu\'une plus récente est disponible sur le canal de distribution le plus lent. L\'application la plus ancienne acceptée par cette installation n\'est relevée qu\'une fois ce nombre de jours écoulé, pour que chaque membre ait le temps de la mettre à jour.';
 
@@ -34749,6 +34889,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Aucune version enregistrée : la valeur par défaut s\'applique.';
+
+  @override
+  String get settingLabelAppsPromisesAndroidFdroid => 'Promise sur F-Droid';
+
+  @override
+  String get settingLabelAppsPromisesAndroidPlay => 'Promise sur Google Play';
+
+  @override
+  String get settingLabelAppsPromisesIos => 'Promise sur l\'App Store';
+
+  @override
+  String get settingLabelAppsPromisesMacos => 'Promise comme application macOS';
+
+  @override
+  String get settingLabelAppsPromisesWeb => 'Promise sur l\'application web';
+
+  @override
+  String get settingLabelAppsPromisesWindows =>
+      'Promise comme application Windows';
 
   @override
   String get settingLabelAppsSupportWindowDays =>

@@ -1904,6 +1904,198 @@ abstract class AppLocalizations {
   /// **'{digits, plural, =0{{currency} has no decimals.} one{{currency} has one decimal.} other{{currency} has {digits} decimals.}}'**
   String amountFieldTooManyDecimals(int digits, String currency);
 
+  /// #3732 App availability: opens the form of a new receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Add a receipt'**
+  String get appAvailabilityAdd;
+
+  /// #3732 App availability form: no channel is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the channel.'**
+  String get appAvailabilityChannelNeeded;
+
+  /// #3732 App availability: opens the form of a receipt that corrects this one
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get appAvailabilityCorrect;
+
+  /// #3732 App availability: the title of the form of a correcting receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Correct a receipt'**
+  String get appAvailabilityCorrectTitle;
+
+  /// #3732 App availability: this receipt names an earlier one it corrects
+  ///
+  /// In en, this message translates to:
+  /// **'Corrects an earlier receipt'**
+  String get appAvailabilityCorrects;
+
+  /// #3732 App availability form: the corrected receipt is unknown or of another number or channel
+  ///
+  /// In en, this message translates to:
+  /// **'A correction names a receipt of the same number and channel.'**
+  String get appAvailabilityCorrectsInvalid;
+
+  /// #3732 App availability form: recording failed for a reason no field explains
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt could not be recorded.'**
+  String get appAvailabilityCouldNotSave;
+
+  /// #3732 App availability: the first day the oldest app accepted may be raised to this number
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest floor raise: {date}'**
+  String appAvailabilityEarliest(String date);
+
+  /// #3732 App availability: the list holds no receipt
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt is recorded yet.'**
+  String get appAvailabilityEmpty;
+
+  /// #3732 App availability form: the evidence is empty or longer than 500 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Say what proves it, in at most 500 characters.'**
+  String get appAvailabilityEvidenceInvalid;
+
+  /// #3732 App availability form: the channel the app is available on
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get appAvailabilityFieldChannel;
+
+  /// #3732 App availability form: what proves the app is available
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence'**
+  String get appAvailabilityFieldEvidence;
+
+  /// #3732 App availability form: under the evidence field
+  ///
+  /// In en, this message translates to:
+  /// **'A store listing, a release page or a served commit.'**
+  String get appAvailabilityFieldEvidenceHelper;
+
+  /// #3732 App availability form: the compatibility number of the app now available
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility number'**
+  String get appAvailabilityFieldNumber;
+
+  /// #3732 App availability form: the day the app became available on the channel
+  ///
+  /// In en, this message translates to:
+  /// **'Available since'**
+  String get appAvailabilityFieldSince;
+
+  /// #3732 App availability: the promised channels without a receipt of this number or newer, joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet due: {channels}'**
+  String appAvailabilityNotYetDue(String channels);
+
+  /// #3732 App availability: no apps.promises_<channel> setting is on
+  ///
+  /// In en, this message translates to:
+  /// **'No channel is promised, so no raise of the oldest app accepted is ever due.'**
+  String get appAvailabilityNothingPromised;
+
+  /// #3732 App availability: the heading of one compatibility number's receipts [not a count: number]
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility number {number}'**
+  String appAvailabilityNumber(int number);
+
+  /// #3732 App availability form: the compatibility number is missing or below 1
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of at least 1.'**
+  String get appAvailabilityNumberInvalid;
+
+  /// #3732 App availability: the channels the installation promises its apps on, joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Promised channels: {channels}'**
+  String appAvailabilityPromised(String channels);
+
+  /// #3732 App availability: records the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get appAvailabilityRecord;
+
+  /// #3732 App availability: the day a receipt says the app became available on its channel
+  ///
+  /// In en, this message translates to:
+  /// **'Available since {date}'**
+  String appAvailabilitySince(String date);
+
+  /// #3732 App availability form: the day is missing or after the platform's today (UTC)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day that is not after today.'**
+  String get appAvailabilitySinceInvalid;
+
+  /// #3732 Platform tools: the sheet of the availability receipts per compatibility number and channel
+  ///
+  /// In en, this message translates to:
+  /// **'App availability'**
+  String get appAvailabilityTitle;
+
+  /// #3732 App availability: a channel this app does not know, by the server's word
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown channel ({wire})'**
+  String appAvailabilityUnknownChannel(String wire);
+
+  /// #3732 App availability: the support window (apps.support_window_days)
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Support window: {days} day} other{Support window: {days} days}}'**
+  String appAvailabilityWindow(int days);
+
+  /// #3732 Distribution channel: F-Droid
+  ///
+  /// In en, this message translates to:
+  /// **'F-Droid'**
+  String get appChannelAndroidFdroid;
+
+  /// #3732 Distribution channel: Google Play
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get appChannelAndroidPlay;
+
+  /// #3732 Distribution channel: the App Store
+  ///
+  /// In en, this message translates to:
+  /// **'App Store'**
+  String get appChannelIos;
+
+  /// #3732 Distribution channel: the macOS app
+  ///
+  /// In en, this message translates to:
+  /// **'macOS app'**
+  String get appChannelMacos;
+
+  /// #3732 Distribution channel: the web app
+  ///
+  /// In en, this message translates to:
+  /// **'Web app'**
+  String get appChannelWeb;
+
+  /// #3732 Distribution channel: the Windows app
+  ///
+  /// In en, this message translates to:
+  /// **'Windows app'**
+  String get appChannelWindows;
+
   /// Application name shown in the task switcher and app bar. Brand name — identical in all locales.
   ///
   /// In en, this message translates to:
@@ -49060,6 +49252,24 @@ abstract class AppLocalizations {
   /// **'Someone has already decided this. The list shows the outcome.'**
   String get refusalAlreadyDecided;
 
+  /// #3732 Refusal DKY01: the floor may not be raised yet
+  ///
+  /// In en, this message translates to:
+  /// **'The oldest app accepted cannot be raised yet: a newer app has not been available on every promised channel for the support window.'**
+  String get refusalAppFloorNotYet;
+
+  /// #3732 Refusal DKY03: an availability receipt the server refuses
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt cannot be recorded: check the number, the channel, the day and the evidence.'**
+  String get refusalAppReceiptInvalid;
+
+  /// #3732 Refusal DKY02: an availability receipt is append-only
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt is never changed or deleted: record a correction instead.'**
+  String get refusalAppReceiptKept;
+
   /// #2380 Refusal DKB03: the server refused the statement whole.
   ///
   /// In en, this message translates to:
@@ -54310,6 +54520,12 @@ abstract class AppLocalizations {
   /// **'Fixed by the software; it is shown so you know it exists.'**
   String get settingGuardrailFallback;
 
+  /// #3732 Platform settings apps.promises_<channel>: what each decides, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this installation promises its apps on this channel. The oldest app accepted is raised only once a newer app has been available on every promised channel for the support window, counted from the receipts in App availability.'**
+  String get settingHintAppsPromises;
+
   /// #3732 Platform setting apps.support_window_days: what it decides, under its name
   ///
   /// In en, this message translates to:
@@ -55035,6 +55251,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No stored version: the default applies.'**
   String get settingHistoryEmpty;
+
+  /// #3732 Platform setting apps.promises_android_fdroid: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised on F-Droid'**
+  String get settingLabelAppsPromisesAndroidFdroid;
+
+  /// #3732 Platform setting apps.promises_android_play: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised on Google Play'**
+  String get settingLabelAppsPromisesAndroidPlay;
+
+  /// #3732 Platform setting apps.promises_ios: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised on the App Store'**
+  String get settingLabelAppsPromisesIos;
+
+  /// #3732 Platform setting apps.promises_macos: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised as a macOS app'**
+  String get settingLabelAppsPromisesMacos;
+
+  /// #3732 Platform setting apps.promises_web: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised on the web app'**
+  String get settingLabelAppsPromisesWeb;
+
+  /// #3732 Platform setting apps.promises_windows: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Promised as a Windows app'**
+  String get settingLabelAppsPromisesWindows;
 
   /// #3732 Platform setting apps.support_window_days: its name in the settings editor
   ///

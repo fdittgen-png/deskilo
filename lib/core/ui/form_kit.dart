@@ -238,6 +238,7 @@ class AppFormSheet extends StatefulWidget {
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
+    this.refusedFields,
   });
 
   final String title;
@@ -255,6 +256,11 @@ class AppFormSheet extends StatefulWidget {
 
   /// The per-field check, run before [onSubmit]; empty = valid.
   final FieldErrors Function()? validate;
+
+  /// Asked after [onSubmit] answered a refusal: the fields the refusal
+  /// names (a server detail that names one). When it names any, they are
+  /// shown under their fields like [validate]'s, not above the buttons.
+  final FieldErrors Function()? refusedFields;
   final Key? submitKey;
   final Key errorKey;
 
@@ -298,20 +304,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
     if (_saving) return;
     final errors = widget.validate?.call() ?? const <String, String>{};
     if (errors.isNotEmpty) {
-      setState(() {
-        _problem = null;
-        _fieldErrors = errors;
-      });
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _focusFirstProblem();
-      });
-      unawaited(
-        SemanticsService.sendAnnouncement(
-          View.of(context),
-          errors.values.first,
-          Directionality.of(context),
-        ),
-      );
+      _showFieldErrors(errors);
       return;
     }
     setState(() {
@@ -326,10 +319,34 @@ class _AppFormSheetState extends State<AppFormSheet> {
       Navigator.of(context).pop(true);
       return;
     }
+    final refused = widget.refusedFields?.call() ?? const <String, String>{};
+    if (refused.isNotEmpty) {
+      _saving = false;
+      _showFieldErrors(refused);
+      return;
+    }
     setState(() {
       _saving = false;
       _problem = problem;
     });
+  }
+
+  /// Shows [errors] under their fields, focuses the first and announces it.
+  void _showFieldErrors(FieldErrors errors) {
+    setState(() {
+      _problem = null;
+      _fieldErrors = errors;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focusFirstProblem();
+    });
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        errors.values.first,
+        Directionality.of(context),
+      ),
+    );
   }
 
   void _refresh() {
