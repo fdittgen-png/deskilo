@@ -28,8 +28,10 @@ class TillSelection extends ChangeNotifier {
     return i != null && i < lines.length && lines.length == _count && lines[i].itemId == _itemId ? i : null;
   }
 
-  /// The line the tools work on: the selected one, else the last; -1 for an empty basket.
-  int targetIn(List<TillLine> lines) => selectedIn(lines) ?? lines.length - 1;
+  /// The line the tools work on: the selected one, else the last line rung up -- never a deposit that came with an item
+  /// (#4448: a syrup's bottle deposit is the basket's last line; the calculator then set the deposit's quantity, not the
+  /// syrup's). Changing the item carries its deposit along. -1 for an empty basket.
+  int targetIn(List<TillLine> lines) => selectedIn(lines) ?? lines.lastIndexWhere((l) => l.depositFor == null);
 }
 
 /// The selection of the till on screen.

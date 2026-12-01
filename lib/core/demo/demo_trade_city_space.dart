@@ -110,7 +110,7 @@ class DemoTradeCityData implements DemoSpaceParts {
     if (city == demoMilan) {
       money.einvoiceGateway = const EInvoiceGatewayConfig(
         configured: true,
-        provider: 'it_sdi',
+        provider: EInvoiceProvider.itSdi,
       );
       money.eInvoices
         ..testId = '${city.prefix}-sdi-test'

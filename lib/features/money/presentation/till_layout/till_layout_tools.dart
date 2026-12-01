@@ -145,7 +145,7 @@ class _TillCalculatorToolState extends State<TillCalculatorTool> {
                   child: FilledButton(
                     key: const ValueKey('till-calc-push'),
                     onPressed: shown == null || shown <= 0 || _failed ? null : () => widget.onQuantity(tillDecimalText(shown)),
-                    child: Text(l10n.tillLayoutCalcPush),
+                    child: _OneLine(l10n.tillLayoutCalcPush),
                   ),
                 ),
                 if (widget.onAmount case final amount?) ...[
@@ -154,7 +154,7 @@ class _TillCalculatorToolState extends State<TillCalculatorTool> {
                     child: FilledButton.tonal(
                       key: const ValueKey('till-calc-price'),
                       onPressed: shown == null || shown < 0 || _failed ? null : () => amount(tillDecimalText(shown)),
-                      child: Text(l10n.tillLayoutCalcPrice),
+                      child: _OneLine(l10n.tillLayoutCalcPrice),
                     ),
                   ),
                 ],
@@ -165,4 +165,24 @@ class _TillCalculatorToolState extends State<TillCalculatorTool> {
       ),
     );
   }
+}
+
+/// #4448 -- a calculator button's label in a phone's narrow cell: one line, never wrapped (a second line pushed the tool
+/// past its cell). It is cut with an ellipsis at the reader's own text size, never shrunk, and its whole words are its
+/// tooltip and its semantics label.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: Semantics(
+          label: label,
+          excludeSemantics: true,
+          child: Text(label, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis),
+        ),
+      );
 }

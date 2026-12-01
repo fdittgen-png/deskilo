@@ -24,7 +24,7 @@ Future<FakeMoneyRepository> _pump(WidgetTester tester) async {
   final money = FakeMoneyRepository()
     ..einvoiceGateway = const EInvoiceGatewayConfig(
       configured: true,
-      provider: 'it_sdi',
+      provider: EInvoiceProvider.itSdi,
     );
   await pumpApp(
     tester,

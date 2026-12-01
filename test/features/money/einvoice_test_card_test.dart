@@ -13,7 +13,7 @@ import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
-FakeMoneyRepository _money({String provider = 'it_sdi'}) =>
+FakeMoneyRepository _money({EInvoiceProvider provider = EInvoiceProvider.itSdi}) =>
     FakeMoneyRepository()
       ..einvoiceGateway = EInvoiceGatewayConfig(
         configured: true,
@@ -37,7 +37,7 @@ void main() {
   testWidgets('a channel that takes no test document shows no card', (
     tester,
   ) async {
-    await _pump(tester, _money(provider: 'peppol'));
+    await _pump(tester, _money(provider: EInvoiceProvider.peppol));
     expect(find.byKey(const ValueKey('einvoice-test-card')), findsNothing);
   });
 
