@@ -44140,6 +44140,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOfflineSyncing => 'Sending the offline sales…';
 
   @override
+  String tillOfflineTaxAt(String rate) {
+    return 'of which tax at $rate %';
+  }
+
+  @override
   String get tillOfflineUnreadable =>
       'The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.';
 

@@ -44514,6 +44514,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOfflineSyncing => 'Enviando las ventas sin conexión…';
 
   @override
+  String tillOfflineTaxAt(String rate) {
+    return 'de los cuales impuesto al $rate %';
+  }
+
+  @override
   String get tillOfflineUnreadable =>
       'Los datos sin conexión de este dispositivo no se pueden leer. No se venderá nada sin conexión hasta que un responsable decida.';
 

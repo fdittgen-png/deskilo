@@ -21,6 +21,15 @@
       }
     }
   },
+  "tillOfflineTaxAt": "dont taxe à {rate} %",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: decimal text, e.g. 5,5]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "tillOfflineNotSigned": "Non signé. Il est envoyé au serveur au retour de la connexion.",
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"

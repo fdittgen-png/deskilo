@@ -57557,6 +57557,15 @@
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
   },
+  "tillOfflineTaxAt": "of which tax at {rate} %",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: decimal text, e.g. 5,5]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "tillOfflineUnreadable": "The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

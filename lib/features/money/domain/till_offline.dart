@@ -11,39 +11,87 @@ import 'till_quantity.dart';
 
 /// The price an item had when the till went offline: gross, minor units of one unit.
 class OfflinePrice {
-  const OfflinePrice({required this.itemId, required this.name, required this.unit, required this.grossMinor});
+  const OfflinePrice({required this.itemId, required this.name, required this.unit, required this.grossMinor, this.vatPercent});
 
   final String itemId;
   final String name;
   final String unit;
   final int grossMinor;
 
-  Map<String, Object?> toJson() => {'item_id': itemId, 'name': name, 'unit': unit, 'gross_minor': grossMinor};
+  /// The VAT rate in the price, as decimal text (`20`, `5.5`); null when the till did not know it (prices kept before it did).
+  final String? vatPercent;
+
+  Map<String, Object?> toJson() => {'item_id': itemId, 'name': name, 'unit': unit, 'gross_minor': grossMinor, if (vatPercent != null) 'vat_percent': vatPercent};
 
   factory OfflinePrice.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'offline.price');
-    return OfflinePrice(itemId: r.string('item_id'), name: r.stringOr('name'), unit: r.stringOr('unit'), grossMinor: r.integer('gross_minor'));
+    return OfflinePrice(
+      itemId: r.string('item_id'),
+      name: r.stringOr('name'),
+      unit: r.stringOr('unit'),
+      grossMinor: r.integer('gross_minor'),
+      vatPercent: r.stringOrNull('vat_percent'),
+    );
   }
 }
 
-/// A line of an offline sale: the item, its exact quantity and the unit price it was sold at.
+/// A line of an offline sale: the item, its exact quantity, the unit price it was sold at and the VAT rate in that price.
 class OfflineLine {
-  const OfflineLine({required this.itemId, required this.name, required this.quantity, required this.unitMinor});
+  const OfflineLine({required this.itemId, required this.name, required this.quantity, required this.unitMinor, this.vatPercent});
 
   final String itemId;
   final String name;
   final String quantity;
   final int unitMinor;
 
+  /// The VAT rate in [unitMinor] as decimal text; null for a sale recorded before the till kept it.
+  final String? vatPercent;
+
   /// The line's amount, half up once: null only for a quantity that is not one (never a line the till made).
   int get amountMinor => tillLineAmount(unitMinor, quantity) ?? 0;
 
-  Map<String, Object?> toJson() => {'item_id': itemId, 'name': name, 'quantity': quantity, 'unit_minor': unitMinor};
+  Map<String, Object?> toJson() => {'item_id': itemId, 'name': name, 'quantity': quantity, 'unit_minor': unitMinor, if (vatPercent != null) 'vat_percent': vatPercent};
 
   factory OfflineLine.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'offline.line');
-    return OfflineLine(itemId: r.string('item_id'), name: r.stringOr('name'), quantity: r.string('quantity'), unitMinor: r.integer('unit_minor'));
+    return OfflineLine(
+      itemId: r.string('item_id'),
+      name: r.stringOr('name'),
+      quantity: r.string('quantity'),
+      unitMinor: r.integer('unit_minor'),
+      vatPercent: r.stringOrNull('vat_percent'),
+    );
   }
+}
+
+/// The VAT in the lines of an offline sale, by rate: for each rate (decimal text, in the order first sold), the tax contained in
+/// the gross amounts sold at it, half up once per rate. Null when a line does not say its rate: such a receipt states no split.
+/// The server prices the sale again when it is sent; this is what the offline receipt says until then.
+List<({String percent, int taxMinor})>? offlineVatSplit(List<OfflineLine> lines) {
+  final gross = <String, int>{};
+  for (final l in lines) {
+    final rate = l.vatPercent;
+    if (rate == null || _hundredths(rate) == null) return null;
+    gross[rate] = (gross[rate] ?? 0) + l.amountMinor;
+  }
+  return [
+    for (final MapEntry(key: rate, value: g) in gross.entries) (percent: rate, taxMinor: _taxIn(g, _hundredths(rate)!)),
+  ];
+}
+
+/// [rate] (`20`, `5.5`, `7.25`) in hundredths of a percent, or null for text that is not a rate from 0 to 100.
+int? _hundredths(String rate) {
+  final m = RegExp(r'^(\d{1,3})(?:\.(\d{1,2}))?$').firstMatch(rate);
+  if (m == null) return null;
+  final v = int.parse(m[1]!) * 100 + int.parse((m[2] ?? '').padRight(2, '0'));
+  return v > 10000 ? null : v;
+}
+
+/// The tax contained in [gross] at [p] hundredths of a percent, half up (away from zero).
+int _taxIn(int gross, int p) {
+  final d = 10000 + p;
+  final t = (2 * gross.abs() * p + d) ~/ (2 * d);
+  return gross < 0 ? -t : t;
 }
 
 /// How often an offline till looks for its connection again: a technical interval, nothing a business sets.

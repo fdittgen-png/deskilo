@@ -26200,6 +26200,15 @@
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
   },
+  "tillOfflineTaxAt": "davon Steuer zu {rate} %",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: decimal text, e.g. 5,5]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "tillOfflineUnreadable": "Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

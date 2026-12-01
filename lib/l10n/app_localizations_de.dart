@@ -44646,6 +44646,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOfflineSyncing => 'Die Offline-Verkäufe werden gesendet …';
 
   @override
+  String tillOfflineTaxAt(String rate) {
+    return 'davon Steuer zu $rate %';
+  }
+
+  @override
   String get tillOfflineUnreadable =>
       'Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.';
 

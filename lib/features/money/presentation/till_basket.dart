@@ -132,9 +132,11 @@ class TillBasket extends StatelessWidget {
                     onNext: state.busy ? null : onNext,
                     // a sale recorded offline has no frozen document until the server has received it
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
-                    print: offline.sale != null || state.draft == null
-                        ? null
-                        : TillPrintPanel(sold: sold, draft: state.draft!, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash),
+                    print: switch ((offline.sale, state.draft)) {
+                      (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale),
+                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash),
+                      _ => null,
+                    },
                   )
                 : state.unconfirmed
                 ? _Unconfirmed(state: state, onConfirm: onConfirm)
@@ -305,7 +307,7 @@ class _Sold extends StatelessWidget {
   final VoidCallback? onNext;
   final VoidCallback? onReceipt;
 
-  /// #4368 -- the receipt on the till's printer, and the drawer; null for a sale recorded offline (no number yet).
+  /// #4368 -- the receipt on the till's printer, and the drawer; #4373 -- a sale recorded offline prints as one, without a number.
   final Widget? print;
 
   @override
