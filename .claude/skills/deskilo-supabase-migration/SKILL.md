@@ -15,7 +15,7 @@ per-case subtransactions, results in the aborting RAISE) is the user-level
 2. Prove on the dev project first (rolled-back harness or pgTAP probe, red first), then
    `apply_migration` with the exact file text — all BEFORE the first push.
 3. `dart run tool/record_applied_migrations.dart` → commit `supabase/APPLIED.sha256`; an applied file never changes again.
-4. Predict `assets/instance/contract.txt` with `tool/contract_predict.dart`; on exit 2, and for every new pgTAP file, run the database preview on the pushed branch BEFORE the pull request opens (§4).
+4. Predict `assets/instance/contract.txt` and the function snapshots in one step with `tool/migration_predict.sh`; on exit 2, and for every new pgTAP file, run the database preview on the pushed branch BEFORE the pull request opens (§4).
 5. `dart run tool/build_instance.dart`; check `bundle.json` names every migration.
 
 Idioms, pgTAP probe mechanics and incidents: [reference.md](reference.md).
@@ -103,15 +103,17 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 
 ## 4. Contract digest and generated files
 - `quality · database` is a REQUIRED check: a stale `assets/instance/contract.txt`
-  holds the PR open. Before the first push:
-  `dart run tool/contract_predict.dart sql supabase/migrations/NNNN_x.sql` → run the
-  printed query on dev → save the row as JSON (`[{"lines": [...]}]`) →
-  `dart run tool/contract_predict.dart apply supabase/migrations/NNNN_x.sql result.json`.
-  It owns what the file defines WHOLE (a function created or dropped there, the
-  constraints and triggers of a table created there).
-- **Exit 2** names what it cannot predict — an anchored patch (dev's long-patched
-  bodies drift from the replay) or a constraint/trigger change on an existing
-  table. Then the replay answers, BEFORE the pull request opens (#3751): push the
+  holds the PR open. Before the first push, ONE command (#4563):
+  `tool/migration_predict.sh [--also name,name] [supabase/migrations/NNNN_x.sql]`. In one rolled-back
+  transaction on dev it applies the branch's migrations above dev's version and writes both the contract
+  lines and the function snapshots (below). It owns every routine the migrations create, drop, patch by
+  anchor or change with `alter function` (volatility, security, search_path: the line and its body digest),
+  and every constraint and trigger of a table they create or change, and every contract line that differs
+  before and after them in that transaction (a constraint rewritten by dynamic SQL). A line read after an anchored patch
+  is dev's text, which can drift from the replay: the preview's comparison stays the proof.
+  (`tool/contract_predict.dart sql|apply` and `tool/function_snapshot_predict.sh` still work alone.)
+- **Exit 2** names what it cannot predict (the old `contract_predict.dart sql|apply`, or
+  `--applied` with a patch loop naming its routines in data). Then the replay answers, BEFORE the pull request opens (#3751): push the
   branch, `gh workflow run db-preview.yml --ref <branch>` (the replay from empty, the
   policies, the contract and `supabase test db`: one job, about 8 minutes), and when
   its verdict names a file, `gh run download <run> -n database-preview` and commit its
@@ -122,8 +124,8 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   a pgTAP file: it counts the plan, and a top-level `select` that prints `ok` (a
   setup call returning text) is read as a test. Run setup calls in a `do` block.
 - **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public function, and
-  the database job fails when a migration changes a function without its file. One command, in the same branch:
-  `tool/function_snapshot_predict.sh [--also name,name] [supabase/migrations/NNNN_x.sql]`. It reads dev's schema version,
+  the database job fails when a migration changes a function without its file. `tool/migration_predict.sh` writes
+  them with the contract lines (as `tool/function_snapshot_predict.sh` alone does). It reads dev's schema version,
   puts every migration of the branch above it first (and names them), refuses when dev is at a number this branch lacks
   (merge the int branch), applies them on dev in ONE rolled-back transaction, writes the file of every function they create or restate,
   and removes the file of one they drop. `--also` names a function patched another way (an anchored `execute`): its dev text
