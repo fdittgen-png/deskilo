@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/rights_labels.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
@@ -355,7 +356,7 @@ Future<void> showIncidentSheet(
           controller: fields['note'],
           label: l10n.privacyAdminIncidentNote,
           maxLines: 4,
-          maxLength: 1000,
+          maxLength: TextLimits.privacyIncidentNote,
         ),
       ],
     ),

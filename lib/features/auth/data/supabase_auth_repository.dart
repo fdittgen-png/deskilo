@@ -13,6 +13,7 @@ import '../../../core/backend/federation_authority.dart';
 import '../../../core/backend/native_federation_flow.dart';
 import '../../../core/backend/schema_version.dart';
 import '../../../core/data/server_names.dart';
+import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/auth_outcome.dart';
 import '../domain/auth_repository.dart';
@@ -402,8 +403,7 @@ class SupabaseAuthRepository implements AuthRepository {
   /// wizard writes both (InstanceAuthConfig, #977).
   Future<String> _redirect(String purpose, {String? account}) async =>
       callbackGuard == null ? (kIsWeb
-      // Origin + path, so a deploy under /deskilo/ returns to /deskilo/
-      // rather than to the domain root.
+      // Origin + path, so a deploy under /deskilo/ returns to /deskilo/ rather than to the domain root.
       ? '${Uri.base.origin}${Uri.base.path}'
       : 'deskilo://auth-callback') : callbackGuard!.begin(purpose, account: account);
 
@@ -412,7 +412,7 @@ class SupabaseAuthRepository implements AuthRepository {
     final root = Uri.parse(_client.rest.url);
     final uri = root.replace(path: root.path.replaceFirst(RegExp(r'/rest/v1/?$'), '/auth/v1/settings'));
     final response = await providerSettingsGet(uri,
-      headers: {'apikey': _client.auth.headers['apikey'] ?? ''}).timeout(const Duration(seconds: 10));
+      headers: {'apikey': _client.auth.headers['apikey'] ?? ''}).timeout(NetTimeouts.authSettings);
     if (response.statusCode != 200) throw StateError('auth provider settings unavailable');
     final json = jsonDecode(response.body);
     if (json is! Map || json['external'] is! Map) throw StateError('invalid auth provider settings');

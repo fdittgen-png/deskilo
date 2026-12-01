@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -118,7 +119,7 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
               key: const ValueKey('notice-reason'),
               controller: _reason,
               label: l10n.leaseNoticeReason,
-              maxLength: 500,
+              maxLength: TextLimits.leaseNoticeReason,
             ),
             if (_invalid)
               Padding(

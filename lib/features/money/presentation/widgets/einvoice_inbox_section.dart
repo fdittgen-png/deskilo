@@ -10,6 +10,7 @@ import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -285,7 +286,7 @@ class _RejectDialogState extends State<_RejectDialog> {
         controller: _reason,
         label: l10n.eInvoiceInboxReason,
         autofocus: true,
-        maxLength: 500,
+        maxLength: TextLimits.einvoiceRejectReason,
       ),
       actions: [
         TextButton(

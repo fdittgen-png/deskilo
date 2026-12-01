@@ -10,6 +10,7 @@ import '../../../features/stock/domain/stock_config_commands.dart';
 import '../../../features/stock/domain/stock_page.dart';
 import '../../../features/stock/domain/stock_registry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
+import '../../data/page_sizes.dart';
 import 'demo_stock_tags.dart';
 
 class DemoStockCodeResolver implements StockCodeResolver {
@@ -65,7 +66,7 @@ class DemoStockCodeResolver implements StockCodeResolver {
     StockCursor? after;
     var complete = false;
     while (!complete) {
-      final page = await _registry.page(_workspaceId, limit: 200, after: after);
+      final page = await _registry.page(_workspaceId, limit: PageSizes.stockPageMax, after: after);
       final found = await _inPage(page.rows, typed, held);
       if (found != null) return found;
       complete = page.complete || page.next == null;

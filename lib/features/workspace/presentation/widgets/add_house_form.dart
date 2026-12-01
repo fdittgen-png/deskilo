@@ -16,6 +16,7 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/time_zone_picker.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -183,7 +184,7 @@ abstract final class AddHouseForm {
             controller: fields['name'],
             fieldKey: 'name',
             label: l10n.houseAddName,
-            maxLength: 200,
+            maxLength: TextLimits.houseName,
           ),
           const FormGap(),
           // Before the button: what travels, what arrives to be priced,

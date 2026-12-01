@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/text_limits.dart';
 
 /// Asks for the name of one of my groups; pops the name typed, or null.
 class GroupNameDialog extends StatefulWidget {
@@ -32,7 +33,7 @@ class _GroupNameDialogState extends State<GroupNameDialog> {
         key: const ValueKey('me-group-name-field'),
         controller: _name,
         autofocus: true,
-        maxLength: 40,
+        maxLength: TextLimits.meGroupName,
         textCapitalization: TextCapitalization.sentences,
         onSubmitted: (v) => Navigator.of(context).pop(v),
       ),

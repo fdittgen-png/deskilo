@@ -12,6 +12,7 @@ import '../cache/cache_scope.dart';
 import '../codes/pg_code.dart';
 import '../data/server_names.dart';
 import '../instance/schema_compatibility.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 import 'backend_config.dart';
 import 'backend_key.dart';
@@ -383,8 +384,7 @@ class SupabaseProbeTransport implements BackendProbeTransport {
   @override
   Future<void> readOneWorkspace() => _client.from(ServerTable.workspaces)
       .select('id')
-      .limit(1)
-      .timeout(const Duration(seconds: 12));
+      .limit(1).timeout(NetTimeouts.serverRead);
 
   @override
   Future<int?> readVersion() => readSchemaVersion(_client);

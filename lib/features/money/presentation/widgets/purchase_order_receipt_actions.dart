@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -239,7 +240,7 @@ class _ReceiptSheet {
             controller: fields['note'],
             fieldKey: 'note',
             label: l10n.purchaseOrderReceiveNote,
-            maxLength: 500,
+            maxLength: TextLimits.goodsReceiptNote,
           ),
           if (put != null) ...put.buildAlso(context, refresh),
         ],

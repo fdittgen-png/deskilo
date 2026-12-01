@@ -10,6 +10,7 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -363,7 +364,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 key: const ValueKey('purchase-reference'),
                 controller: _reference,
                 label: optional(l10n.purchasesReference),
-                maxLength: 200,
+                maxLength: TextLimits.purchaseReference,
               ),
               AppDateField(
                 key: const ValueKey('purchase-invoice-date'),
@@ -433,7 +434,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 key: const ValueKey('purchase-description'),
                 controller: _description,
                 label: optional(l10n.purchasesDescription),
-                maxLength: 500,
+                maxLength: TextLimits.purchaseLineDescription,
               ),
               // #3294 — the item the line bought, with the purchase figures on.
               PurchaseItemFields(

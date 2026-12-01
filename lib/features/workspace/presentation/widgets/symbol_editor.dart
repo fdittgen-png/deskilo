@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -119,7 +120,7 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
               child: TextField(
                 key: const ValueKey('symbol-letters'),
                 controller: _text,
-                maxLength: 2,
+                maxLength: TextLimits.workspaceSymbol,
                 textCapitalization: TextCapitalization.characters,
                 decoration: InputDecoration(
                   labelText: l10n.symbolLetters,

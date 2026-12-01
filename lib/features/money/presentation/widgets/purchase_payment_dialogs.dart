@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -181,7 +182,7 @@ class _PayDialogState extends ConsumerState<_PayDialog> {
               key: const ValueKey('pay-reference'),
               controller: _reference,
               label: l10n.purchasesPayReference,
-              maxLength: 200,
+              maxLength: TextLimits.paymentReference,
             ),
             const SizedBox(height: AppSpacing.sm),
             AppDateField(

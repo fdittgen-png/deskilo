@@ -7,6 +7,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_catalogue.dart';
@@ -168,7 +169,7 @@ class VatRateRow extends StatelessWidget {
             child: TextField(
               key: ValueKey('vat-rate-label-$index'),
               controller: draft.label,
-              maxLength: 60,
+              maxLength: TextLimits.vatRateLabel,
               decoration: InputDecoration(
                 labelText: l10n.vatRateLabelField,
                 counterText: '',

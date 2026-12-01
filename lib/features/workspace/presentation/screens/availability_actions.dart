@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -324,7 +325,7 @@ class ReasonDialogState extends State<ReasonDialog> {
       content: TextField(
         controller: _reason,
         autofocus: true,
-        maxLength: 120,
+        maxLength: TextLimits.closureReason,
         decoration: InputDecoration(labelText: l10n.reservationDeleteReasonLabel),
       ),
       actions: [

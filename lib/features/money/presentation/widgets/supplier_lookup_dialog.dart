@@ -16,6 +16,7 @@ import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -356,7 +357,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
               enabled: !_busy,
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => _find(),
-              maxLength: 40,
+              maxLength: TextLimits.supplierLookupIdentifier,
             ),
             if (_busy) ...[
               const FormGap.small(),

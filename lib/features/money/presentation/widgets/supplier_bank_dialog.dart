@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/supplier_providers.dart';
@@ -105,19 +106,19 @@ class _SupplierBankDialogState extends ConsumerState<_SupplierBankDialog> {
               key: const ValueKey('supplier-bank-holder'),
               controller: _holder,
               label: l10n.suppliersBankHolder,
-              maxLength: 200,
+              maxLength: TextLimits.bankAccountHolder,
             ),
             AppTextField(
               key: const ValueKey('supplier-bank-iban'),
               controller: _iban,
               label: l10n.suppliersBankIban,
-              maxLength: 40,
+              maxLength: TextLimits.bankIban,
             ),
             AppTextField(
               key: const ValueKey('supplier-bank-bic'),
               controller: _bic,
               label: l10n.suppliersBankBic,
-              maxLength: 20,
+              maxLength: TextLimits.bankBic,
             ),
           ],
         ),

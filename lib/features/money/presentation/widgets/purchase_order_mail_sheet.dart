@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/purchase_order_commands.dart';
@@ -66,13 +67,13 @@ class PurchaseOrderMailSheet {
             label: l10n.purchaseOrderMailSender,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
-            maxLength: 254,
+            maxLength: TextLimits.mailSenderEmail,
           ),
           AppTextField(
             key: const ValueKey('purchase-order-mail-name'),
             controller: fields['name'],
             label: l10n.purchaseOrderMailSenderName,
-            maxLength: 120,
+            maxLength: TextLimits.mailSenderName,
           ),
           AppTextField(
             key: const ValueKey('purchase-order-mail-key'),
@@ -82,7 +83,7 @@ class PurchaseOrderMailSheet {
                 ? l10n.purchaseOrderMailKeyKept
                 : null,
             obscureText: true,
-            maxLength: 200,
+            maxLength: TextLimits.mailApiKey,
           ),
         ],
       ),

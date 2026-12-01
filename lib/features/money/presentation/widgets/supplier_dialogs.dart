@@ -12,6 +12,7 @@ import 'package:flutter/semantics.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -389,7 +390,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               l10n,
               'name',
               l10n.suppliersFieldName,
-              maxLength: 300,
+              maxLength: TextLimits.supplierName,
               autofocus: prefill == null,
             ),
             _field(
@@ -397,9 +398,9 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               'number',
               l10n.suppliersFieldNumber,
               helper: l10n.suppliersFieldNumberHelp,
-              maxLength: 20,
+              maxLength: TextLimits.supplierNumber,
             ),
-            _field(l10n, 'taxId', l10n.suppliersFieldTaxId, maxLength: 60),
+            _field(l10n, 'taxId', l10n.suppliersFieldTaxId, maxLength: TextLimits.supplierTaxIdEntered),
             CheckboxListTile(
               key: const ValueKey('supplier-group'),
               contentPadding: EdgeInsets.zero,
@@ -407,14 +408,14 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               title: Text(l10n.suppliersFieldGroup),
               onChanged: (v) => setState(() => _group = v ?? false),
             ),
-            _field(l10n, 'street', l10n.siteStreet, maxLength: 200),
+            _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
             _field(
               l10n,
               'postalCode',
               l10n.suppliersFieldPostalCode,
-              maxLength: 20,
+              maxLength: TextLimits.supplierPostalCode,
             ),
-            _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: 100),
+            _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
             CountryField(
               textKey: ValueKey(_widgetKeys['countryCode']!),
               controller: _fields['countryCode'],
@@ -439,7 +440,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
                 },
               ),
             ),
-            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: 300),
+            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
             SupplierSaveStatus(
               key: _statusKey,
               state: _step.value,

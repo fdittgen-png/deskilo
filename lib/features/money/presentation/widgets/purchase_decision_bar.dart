@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -137,7 +138,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
           key: const ValueKey('purchase-reject-reason'),
           controller: controller,
           label: dialog.l10n.purchasesRejectReason,
-          maxLength: 300,
+          maxLength: TextLimits.purchaseRejectReason,
         ),
         actions: [
           TextButton(

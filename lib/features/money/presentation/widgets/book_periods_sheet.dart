@@ -7,6 +7,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -346,7 +347,7 @@ class _ReopenDialogState extends ConsumerState<_ReopenDialog> {
               key: const ValueKey('book-period-reason'),
               controller: _reason,
               label: l10n.bookPeriodsReason,
-              maxLength: 300,
+              maxLength: TextLimits.periodReopenReason,
             ),
             if (_invalid)
               Text(

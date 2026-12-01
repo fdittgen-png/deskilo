@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/server_names.dart';
+import '../net/net_timeouts.dart';
 import '../trace/trace_logger.dart';
 import 'auth_secret_store.dart';
 import 'backend_settings.dart';
@@ -21,9 +22,8 @@ export 'connected_target.dart' show ConnectedInstallation;
 export 'connection_outcome.dart';
 export 'origin_only_client.dart';
 
-/// Each connection was separately authorized on its own server. The encrypted
-/// collection belongs to one account AND its home origin, never to the device
-/// globally. Neither email matching nor a canonical bearer joins accounts.
+/// Each connection was separately authorized on its own server. The encrypted collection belongs to one
+/// account AND its home origin, never to the device globally. Neither email matching nor a canonical bearer joins accounts.
 ///
 /// #1832 A — every failure is a typed [ConnectionFailure]; a committed
 /// action is never reported as failed because saving the refreshed session
@@ -138,7 +138,7 @@ class ConnectedInstallations {
     try {
       await client.auth
           .signInWithOtp(email: email.trim(), shouldCreateUser: false)
-          .timeout(const Duration(seconds: 20));
+          .timeout(NetTimeouts.request);
     } catch (e, st) {
       // trace-exempt: rethrown as the typed outcome, stack kept; the caller traces.
       Error.throwWithStackTrace(
@@ -350,7 +350,7 @@ class ConnectedInstallations {
       _check(source);
       final T result;
       try {
-        result = await action(client).timeout(const Duration(seconds: 20));
+        result = await action(client).timeout(NetTimeouts.request);
       } on TimeoutException catch (_, st) {
         // trace-exempt: rethrown as the typed outcome, stack kept; the caller traces.
         Error.throwWithStackTrace(

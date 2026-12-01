@@ -30,7 +30,8 @@ const Set<AccountingOperation> _operations = {
 
 /// A Sage Business Cloud contact reference holds at most eight characters
 /// (accounting_sage.ts `CONTACT_REFERENCE_LENGTH`).
-const _contactReference = CustomerIdRule(maxLength: 8);
+const _contactReferenceLength = 8;
+const _contactReference = CustomerIdRule(maxLength: _contactReferenceLength);
 
 /// #2373 -- Sage 50 Canada's general-journal text import, written from the
 /// local book's postings. The sales-invoice `.IMP` layout (a knowledge base

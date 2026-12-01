@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -202,7 +203,7 @@ class _ThreadState extends ConsumerState<WorkspaceApplicationThread> {
                     child: TextField(
                       controller: _body,
                       enabled: !_sending,
-                      maxLength: 4000,
+                      maxLength: TextLimits.applicationMessage,
                       minLines: 1,
                       maxLines: 3,
                       key: const ValueKey('application-reply'),

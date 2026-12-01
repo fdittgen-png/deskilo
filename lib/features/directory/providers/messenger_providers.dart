@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/connection_outcome.dart';
+import '../../../core/net/net_timeouts.dart';
 import '../../../core/settings/messaging_windows.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -116,7 +117,7 @@ class MessengerInbox extends _$MessengerInbox {
     try {
       final page = await repository
           .inboxPage(slot.role, before: more ? slot.next : null)
-          .timeout(const Duration(seconds: 20));
+          .timeout(NetTimeouts.request);
       next = more ? slot.appended(page) : slot.firstPage(page);
     } on InboxSourceRefused catch (e, st) {
       next = switch (e.failure) {
@@ -167,7 +168,7 @@ class MessengerInbox extends _$MessengerInbox {
   Future<InboxSlot> _legacy(MessengerRepository repository, InboxSlot slot) async {
     try {
       return slot.legacyRows(
-        await repository.inbox().timeout(const Duration(seconds: 20)),
+        await repository.inbox().timeout(NetTimeouts.request),
       );
     } on Object catch (e, st) {
       TraceLogger.instance.warn(

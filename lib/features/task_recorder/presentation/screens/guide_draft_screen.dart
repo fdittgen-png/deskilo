@@ -203,7 +203,7 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
           TextField(
             key: const ValueKey('guide-title-field'),
             controller: _title,
-            maxLength: 120,
+            maxLength: const GuideLimits().maxTitleLength,
             decoration: InputDecoration(
               labelText: l10n.taskWizardGuideName,
             ),

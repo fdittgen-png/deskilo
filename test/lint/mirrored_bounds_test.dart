@@ -33,6 +33,7 @@ class Mirror {
   RegExp get dart => RegExp('const\\s+(?:(?:int|double|num)\\s+)?$name\\s*=\\s*([0-9]+);');
 }
 
+const _text = 'lib/core/text/text_limits.dart';
 const _service = 'lib/features/money/domain/service_item.dart';
 const _drawer = 'lib/features/money/domain/till_drawer_rules.dart';
 
@@ -65,6 +66,85 @@ const _mirrors = <Mirror>[
   // #4318 -- the public services a public page carries.
   Mirror('publicPageServiceLimit (public_page_service_limit())', 'lib/features/money/domain/public_page.dart',
       'publicPageServiceLimit', r'function public\.public_page_service_limit\(\)[^$]*\$\$\s*select\s+(\d+)\s*\$\$'),
+  // #4420 -- a customer id an accounting export refuses when longer than the target's field.
+  Mirror('Sage contact reference (accounting_sage.ts)', 'lib/features/money/domain/accounting_targets_sage.dart',
+      '_contactReferenceLength', r'export const CONTACT_REFERENCE_LENGTH = (\d+);',
+      source: 'supabase/functions/_shared/accounting_sage.ts'),
+  Mirror('Business Central party number (accounting_business_central.ts)',
+      'lib/features/money/domain/accounting_targets_business_central.dart', '_partyNumberLength',
+      r'export const PARTY_NUMBER_LENGTH = (\d+);', source: 'supabase/functions/_shared/accounting_business_central.ts'),
+  // #4420 -- a text field's width is the server's cap on the same text.
+  Mirror('TextLimits.addressRegion (0785)', _text, 'addressRegion', r"subdivision ~ '\^\[A-Z0-9-\]\{0,(\d+)\}\$'", migration: '0785'),
+  Mirror('TextLimits.profileAddress (0060)', _text, 'profileAddress', r'check \(char_length\(address\) <= (\d+)\)', migration: '0060'),
+  Mirror('TextLimits.reservationDeletionReason (0121)', _text, 'reservationDeletionReason', r"'reason', left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0121'),
+  Mirror('TextLimits.instanceGrantReason (0360)', _text, 'instanceGrantReason', r'length\(v_reason\) > (\d+) then', migration: '0360'),
+  Mirror('TextLimits.rightsRequestDetails (0327)', _text, 'rightsRequestDetails', r"details text not null default '' check \(char_length\(details\) <= (\d+)\)", migration: '0327'),
+  Mirror('TextLimits.privacyIncidentNote (0666)', _text, 'privacyIncidentNote', r'if length\(v_note\) > (\d+) then', migration: '0666'),
+  Mirror('TextLimits.accessoryName (0022)', _text, 'accessoryName', r'name text not null check \(char_length\(name\) between 1 and (\d+)\)', migration: '0022'),
+  Mirror('TextLimits.conversationGroupTitle (0384)', _text, 'conversationGroupTitle', r'p_title is null or char_length\(btrim\(p_title\)\) not between 1 and (\d+)', migration: '0384'),
+  Mirror('TextLimits.publicPageField (0812)', _text, 'publicPageField', r"length\(v #>> '\{\}'\)>(\d+)", migration: '0812'),
+  Mirror('TextLimits.lotCode (0747)', _text, 'lotCode', r"lot_code text not null default '' check \(char_length\(lot_code\) <= (\d+)\)", migration: '0747'),
+  Mirror('TextLimits.dunningHoldNote (0331)', _text, 'dunningHoldNote', r"note text not null default '' check \(char_length\(note\) <= (\d+)\)", migration: '0331'),
+  Mirror('TextLimits.refundNote (0181)', _text, 'refundNote', r"'note', left\(coalesce\(p_note, ''\), (\d+)\)", migration: '0181'),
+  Mirror('TextLimits.writeOffReason (0144)', _text, 'writeOffReason', r"'reason', left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0144'),
+  Mirror('TextLimits.vatExemptionReason (0182)', _text, 'vatExemptionReason', r"vat_exemption_reason = left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0182'),
+  Mirror('TextLimits.einvoiceRejectReason (0415)', _text, 'einvoiceRejectReason', r'char_length\(v_reason\) not between 1 and (\d+)', migration: '0415'),
+  Mirror('TextLimits.periodReopenReason (0504)', _text, 'periodReopenReason', r'reopen_reason = left\(v_reason, (\d+)\)', migration: '0504'),
+  Mirror('TextLimits.supplierName (0458)', _text, 'supplierName', r'check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '0458'),
+  Mirror('TextLimits.supplierNumber (0458)', _text, 'supplierNumber', r'char_length\(supplier_number\) between 1 and (\d+)', migration: '0458'),
+  Mirror('TextLimits.supplierTaxIdEntered (0789)', _text, 'supplierTaxIdEntered', r'tax_id_entered = left\(v_entered, (\d+)\)', migration: '0789'),
+  Mirror('TextLimits.supplierStreet (0458)', _text, 'supplierStreet', r'char_length\(street\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.supplierPostalCode (0458)', _text, 'supplierPostalCode', r'char_length\(postal_code\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.supplierCity (0458)', _text, 'supplierCity', r'char_length\(city\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.supplierContact (0458)', _text, 'supplierContact', r'char_length\(contact\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.bankAccountHolder (0458)', _text, 'bankAccountHolder', r'char_length\(account_holder\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.bankIban (0458)', _text, 'bankIban', r'char_length\(iban\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.bankBic (0458)', _text, 'bankBic', r'char_length\(bic\) <= (\d+)', migration: '0458'),
+  Mirror('TextLimits.purchaseReference (0590)', _text, 'purchaseReference', r"left\(coalesce\(p_payload ->> 'original_reference', ''\), (\d+)\)", migration: '0590'),
+  Mirror('TextLimits.purchaseLineDescription (0461)', _text, 'purchaseLineDescription', r"description text not null default '' check \(char_length\(description\) <= (\d+)\)", migration: '0461'),
+  Mirror('TextLimits.purchaseRejectReason (0468)', _text, 'purchaseRejectReason', r'decision_reason = left\(btrim\(p_reason\), (\d+)\)', migration: '0468'),
+  Mirror('TextLimits.allocationReverseReason (0468)', _text, 'allocationReverseReason', r'v_ledger, left\(btrim\(p_reason\), (\d+)\)', migration: '0468'),
+  Mirror('TextLimits.paymentReference (0468)', _text, 'paymentReference', r"left\(coalesce\(p_reference, ''\), (\d+)\)", migration: '0468'),
+  Mirror('TextLimits.orderRecipientEmail (0681)', _text, 'orderRecipientEmail', r'char_length\(recipient_email\) <= (\d+)', migration: '0681'),
+  Mirror('TextLimits.orderNote (0681)', _text, 'orderNote', r"left\(coalesce\(p_payload ->> 'note', ''\), (\d+)\)", migration: '0681'),
+  Mirror('TextLimits.orderLineDescription (0681)', _text, 'orderLineDescription', r'left\(v_desc, (\d+)\)', migration: '0681'),
+  Mirror('TextLimits.orderCancelReason (0681)', _text, 'orderCancelReason', r"v_reason = '' or char_length\(v_reason\) > (\d+)", migration: '0681'),
+  Mirror('TextLimits.goodsReceiptNote (0684)', _text, 'goodsReceiptNote', r"left\(btrim\(coalesce\(p_note, ''\)\), (\d+)\)", migration: '0684'),
+  Mirror('TextLimits.mailSenderEmail (0730)', _text, 'mailSenderEmail', r'char_length\(v_email\) > (\d+)', migration: '0730'),
+  Mirror('TextLimits.mailSenderName (0730)', _text, 'mailSenderName', r'char_length\(v_name\) > (\d+)', migration: '0730'),
+  Mirror('TextLimits.mailApiKey (0730)', _text, 'mailApiKey', r"\{8,(\d+)\}\$'", migration: '0730'),
+  Mirror('TextLimits.leasePremises (0474)', _text, 'leasePremises', r'premises text not null check \(char_length\(btrim\(premises\)\) between 1 and (\d+)\)', migration: '0474'),
+  Mirror('TextLimits.leaseIndexationNote (0474)', _text, 'leaseIndexationNote', r'char_length\(indexation_note\) <= (\d+)', migration: '0474'),
+  Mirror('TextLimits.leaseNoticeReason (0474)', _text, 'leaseNoticeReason', r'termination_reason = left\(btrim\(p_reason\), (\d+)\)', migration: '0474'),
+  Mirror('TextLimits.leaseTermLabel (0474)', _text, 'leaseTermLabel', r"label text not null default '' check \(char_length\(label\) <= (\d+)\)", migration: '0474'),
+  Mirror('TextLimits.commitmentReverseReason (0479)', _text, 'commitmentReverseReason', r'left\(btrim\(p_reason\), (\d+)\)', migration: '0479'),
+  Mirror('TextLimits.equipmentName (0491)', _text, 'equipmentName', r'left\(v_description, (\d+)\)', migration: '0491'),
+  Mirror('TextLimits.assetDecisionBasis (0491)', _text, 'assetDecisionBasis', r'decision_basis = left\(v_basis, (\d+)\)', migration: '0491'),
+  Mirror('TextLimits.externalAssetId (0491)', _text, 'externalAssetId', r"external_asset_id = left\(btrim\(coalesce\(p_external_asset_id, ''\)\), (\d+)\)", migration: '0491'),
+  Mirror('TextLimits.valuationSourceSystem (0500)', _text, 'valuationSourceSystem', r'source_system[^,]*between 1 and (\d+)', migration: '0500'),
+  Mirror('TextLimits.valuationSourceReference (0500)', _text, 'valuationSourceReference', r'char_length\(source_reference\) <= (\d+)', migration: '0500'),
+  Mirror('TextLimits.valuationConfirmReason (0500)', _text, 'valuationConfirmReason', r"reason text not null default '' check \(char_length\(reason\) <= (\d+)\)", migration: '0500'),
+  Mirror('TextLimits.accountingConnectionName (0595)', _text, 'accountingConnectionName', r'char_length\(display_name\) <= (\d+)', migration: '0595'),
+  Mirror('TextLimits.accountingTenant (0595)', _text, 'accountingTenant', r'char_length\(remote_tenant_id\) <= (\d+)', migration: '0595'),
+  Mirror('TextLimits.accountingRemoteCode (0595)', _text, 'accountingRemoteCode', r'char_length\(remote_code\) <= (\d+)', migration: '0595'),
+  Mirror('TextLimits.accountingRemoteId (0595)', _text, 'accountingRemoteId', r'char_length\(remote_id\) <= (\d+)', migration: '0595'),
+  Mirror('TextLimits.accountingRemoteName (0595)', _text, 'accountingRemoteName', r'char_length\(remote_name\) <= (\d+)', migration: '0595'),
+  Mirror('TextLimits.documentTitle (0099)', _text, 'documentTitle', r'title text not null check \(char_length\(title\) between 1 and (\d+)\)', migration: '0099'),
+  Mirror('TextLimits.inviteCode (0051)', _text, 'inviteCode', r'\^\[A-Z0-9\]\{4,(\d+)\}\$', migration: '0051'),
+  Mirror('TextLimits.lexiconTerm (0223)', _text, 'lexiconTerm', r'length\(p_text\) > (\d+)', migration: '0223'),
+  Mirror('TextLimits.applicationMessage (0303)', _text, 'applicationMessage', r'char_length\(btrim\(p_body\)\) not between 1 and (\d+)', migration: '0303'),
+  Mirror('TextLimits.applicationComment (0303)', _text, 'applicationComment', r'char_length\(p_comment\)>(\d+)', migration: '0303'),
+  Mirror('TextLimits.conversationDescription (0383)', _text, 'conversationDescription', r"description = left\(btrim\(coalesce\(p_description, ''\)\), (\d+)\)", migration: '0383'),
+  Mirror('TextLimits.workspaceSymbol (0397)', _text, 'workspaceSymbol', r'\[\[:alnum:\]\]\{1,(\d+)\}\$', migration: '0397'),
+  Mirror('TextLimits.organisationName (0775)', _text, 'organisationName', r"length\(btrim\(coalesce\(p_name, ''\)\)\) not between 1 and (\d+)", migration: '0775'),
+  Mirror('TextLimits.allocationRuleBasis (0531)', _text, 'allocationRuleBasis', r'basis text not null check \(char_length\(btrim\(basis\)\) between 1 and (\d+)\)', migration: '0531'),
+  Mirror('BiSavedView.maxName (0588)', 'lib/features/workspace/domain/bi_saved_view.dart', 'maxName',
+      r'char_length\(btrim\(p_name\)\) not between 1 and (\d+)', migration: '0588'),
+  // #4420 -- a paged read asks for the server's largest page.
+  Mirror('PageSizes.templateSearchMax (0283)', 'lib/core/data/page_sizes.dart', 'templateSearchMax',
+      r'least\(greatest\(coalesce\(p_limit, 25\), 1\), (\d+)\)', migration: '0283'),
+  Mirror('PageSizes.stockPageMax (0833)', 'lib/core/data/page_sizes.dart', 'stockPageMax',
+      r'p_limit < 1 or p_limit > (\d+)', migration: '0833'),
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),
@@ -174,15 +254,19 @@ void main() {
   });
 
   test('every TypeScript bound of an edge function is a row or says why it has none', () {
-    final mirrored = {
-      for (final m in _mirrors)
-        if (m.source != null) m.source!: RegExp(r'MAX_\w+|\w+_LIMIT').firstMatch(m.sql)!.group(0)!,
-    };
+    // every TypeScript row names its constant (`NAME = (\d+)`), whatever the name's shape; each pair is
+    // compared with its source by the test above
+    final mirrored = <String>{};
+    for (final m in _mirrors.where((m) => m.source != null)) {
+      final constant = RegExp(r'([A-Z][A-Z0-9_]+) =').firstMatch(m.sql)?.group(1);
+      expect(constant, isNotNull, reason: '${m.label}: the row\'s pattern names no TypeScript constant (NAME = ...)');
+      mirrored.add('${m.source}:$constant');
+    }
     final unlisted = [
       for (final f in filesWithExtension('supabase/functions', '.ts', recursive: true))
         if (!f.path.endsWith('_test.ts'))
           for (final name in unlistedTsBounds(f.readAsStringSync()))
-            if (mirrored[f.path.replaceAll('\\', '/')] != name) '${f.path}: $name',
+            if (!mirrored.contains('${f.path.replaceAll('\\', '/')}:$name')) '${f.path}: $name',
     ];
     expect(unlisted, isEmpty, reason: 'give it a row in _mirrors, or a // not-mirrored: <why> marker');
   });

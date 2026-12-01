@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/accounting_connection.dart';
@@ -168,7 +169,7 @@ class _TokenDialogState extends ConsumerState<_TokenDialog> {
                 key: const ValueKey('acct-token-name'),
                 controller: _fields['name'],
                 label: l10n.acctTokenName,
-                maxLength: 120,
+                maxLength: TextLimits.accountingConnectionName,
               ),
               const FormGap(),
             ],
@@ -210,7 +211,7 @@ class _TokenDialogState extends ConsumerState<_TokenDialog> {
                 key: const ValueKey('acct-token-tenant'),
                 controller: _fields['tenant'],
                 label: l10n.acctTokenTenant(name),
-                maxLength: 200,
+                maxLength: TextLimits.accountingTenant,
               ),
             ],
           ],
