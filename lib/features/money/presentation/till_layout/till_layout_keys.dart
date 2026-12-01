@@ -307,9 +307,12 @@ class _LaidOutState extends State<_LaidOut> {
     return LayoutBuilder(
       builder: (context, box) {
         final grids = pages[_page].grids;
-        // the size the window reaches, or the largest one the page has below it
+        // the size the WINDOW reaches, or the largest one the page has below it (#4448: beside the basket the keys area of
+        // a 1440 desk is about 860 wide, and measured there the desk and tablet grids were never laid out); the columns
+        // still share the width the keys have
+        final window = MediaQuery.sizeOf(context).width;
         final size = TillLayoutSize.values.reversed.firstWhere(
-          (s) => s.width <= TillLayoutSize.forWidth(box.maxWidth).width && grids.containsKey(s),
+          (s) => s.width <= TillLayoutSize.forWidth(window).width && grids.containsKey(s),
           orElse: () => grids.keys.first,
         );
         final grid = grids[size]!;
