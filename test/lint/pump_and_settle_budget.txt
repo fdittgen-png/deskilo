@@ -51,6 +51,7 @@
 # review {"path":"test/features/money/billing_customers_screen_test.dart","before":0,"after":10,"invariant":"each test opens the real sheet and settles the list, the sheet and the refusal it shows; a stale revision and a lost answer are asserted by the words on the screen","cost":"about one second for the file"}
 # review {"path":"test/features/reservations/bound_confirmation_switch_test.dart","before":20,"after":33,"invariant":"the detail time edit (with and without a repeat), extend, end early and the hub series-preview confirmation are each driven to their picker or question, the context is switched, and the confirming tap settles on the stale refusal with no write on either installation; the unchanged-context twins settle on the one write","cost":"eight further widget tests, about three seconds in all"}
 # review {"path":"test/features/money/member_tax_certificates_test.dart","before":0,"after":13,"invariant":"#4501 a certificate's state is picked from the business country's states, or the certificate marked multistate: the sheet opens, the state list opens and the state is picked, the switch is turned, each settled once before the stored certificate or its line is read","cost":"four tests, about 3 s locally"}
+# review {"path":"test/features/money/billing_party_links_screens_test.dart","before":0,"after":15,"invariant":"#4168 both sides of a customer link at 390 and 1440: each confirm, refuse, end and ask waits for its answer and the list or dialog it rereads, the dialog for its opening","cost":"four tests per width of about 1 s each; every settle waits for a tap answered by the fake and its reread"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -105,6 +106,7 @@
 11 test/features/money/asset_register_test.dart
 11 test/features/money/asset_valuations_screen_test.dart
 10 test/features/money/billing_customers_screen_test.dart
+15 test/features/money/billing_party_links_screens_test.dart
 20 test/features/money/billing_screen_test.dart
 11 test/features/money/billing_v2_integration_test.dart
 10 test/features/money/book_chart_sheet_test.dart

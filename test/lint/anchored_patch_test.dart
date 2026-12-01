@@ -29,6 +29,17 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4168/1049 restates event_type_view_permissions and event_type_waits_for_decision from their LIVE definitions on dev
+  // (pg_get_functiondef, every patch carried: 0802's lists and the later types up to einvoice_outcome_unknown), adding
+  // billing_party_link_requested only; the predicted snapshots of both equal the live ones plus that type. pgTAP 653,
+  // 13, 455 and 456 green on dev with it, rolled back.
+  'event_type_view_permissions@1049',
+  'event_type_waits_for_decision@1049',
+  // #4162/1050 restates standalone_invoice_issue_core from the LIVE dev body (pg_get_functiondef at schema 1048: 0820 with
+  // the anchored patches since) and adds only the legacy labels before the signature, the issue instant as v_issued and
+  // its rate cast's named exception (invalid_text_representation, the only error the cast raises).
+  // pgTAP 654, 473, 478, 479, 480, 494, 557, 562, 586, 644, 648 and 651 green on dev with 1050, rolled back.
+  'standalone_invoice_issue_core@1050',
   // #4479/0992 restates item_group_param_kind from 0883's body as 0980 left it: the same three lists, the seven unit
   // parameters moved from 'proposal' to 'item'. pgTAP 600 and 588 green on dev with it, rolled back.
   'item_group_param_kind@0992',
@@ -310,8 +321,6 @@ const _overPatchCeiling = <String, int>{
   'delete_plan_object': 3,
   'deployable_entities': 7,
   'erase_my_membership': 4,
-  'event_type_view_permissions': 3,
-  'event_type_waits_for_decision': 3,
   'export_my_data': 27,
   'export_my_personal_data_v1': 3,
   'export_workspace_configuration': 15,
@@ -331,7 +340,6 @@ const _overPatchCeiling = <String, int>{
   'save_stock_item_v1': 8,
   'set_role_permissions': 3,
   'settle_invoices': 3,
-  'standalone_invoice_issue_core': 3,
   'stock_apply_lines': 7,
   'stock_put_away_apply': 4,
   'stock_record': 3,

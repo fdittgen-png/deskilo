@@ -35,6 +35,10 @@ abstract final class HelpAnchor {
   /// #4164 B2 — a billing customer's access to their own invoices: the
   /// seller's invitation and the account's code.
   static const moneyBillingAccess = 'user.money.customers.access';
+
+  /// #4168 — a billing customer linked to the business it is: the id a
+  /// business gives a supplier, the supplier's request, and the answer.
+  static const moneyBillingLink = 'user.money.customers.link';
   static const moneyBilledToYou = 'user.money.finances.billed';
 
   /// #4165 — a customer invoice without a month: issued by the business, paid by the customer apart from monthly invoices.

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/ui/wizard_navigation.dart';
 import '../../features/auth/providers/auth_providers.dart';
+import '../../features/money/presentation/screens/customer_links_screen.dart';
 import '../../features/money/presentation/screens/devices_screen.dart';
 import '../../features/plan/presentation/widgets/setup_places_step.dart';
 import '../../features/stock/presentation/units_of_measure_screen.dart';
@@ -221,6 +222,7 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const UnitsOfMeasureScreen(),
     ),
+    _customerLinksRoute(env), // #4168
     GoRoute(
       path: Routes.settingsDevices,
       redirect: env.guard(
@@ -453,3 +455,16 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
     ),
   ];
 }
+
+/// #4168 — the customer links other businesses asked of this one; its admin
+/// answers (the server reads them to an admin only).
+GoRoute _customerLinksRoute(RouteEnv env) => GoRoute(
+  path: Routes.settingsCustomerLinks,
+  redirect: env.guard(
+    const RouteAccess(
+      permission: WorkspacePermission.manageMembers,
+      to: '/settings',
+    ),
+  ),
+  builder: (context, state) => const CustomerLinksScreen(),
+);

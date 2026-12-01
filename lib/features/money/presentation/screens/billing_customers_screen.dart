@@ -20,9 +20,11 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../widgets/billing_access_dialog.dart';
 import '../widgets/billing_customer_sheet.dart';
+import '../widgets/billing_party_link_dialog.dart';
 import 'money_view_data.dart';
 
 class BillingCustomersScreen extends ConsumerStatefulWidget {
@@ -107,6 +109,12 @@ class _BillingCustomersScreenState
   ) {
     final l10n = context.l10n;
     final customers = ref.watch(billingCustomersProvider(workspaceId));
+    // #4168 — the customers whose business confirmed the link.
+    final verified = {
+      for (final l in ref.watch(billingPartyLinksProvider(workspaceId)).value ??
+          const <BillingPartyLink>[])
+        if (l.state == BillingPartyLinkState.confirmed) l.subjectId,
+    };
     return Column(
       children: [
         Padding(
@@ -170,7 +178,18 @@ class _BillingCustomersScreenState
                   return ListTile(
                     key: ValueKey('billing-customer-row-${p.subjectId}'),
                     title: Text(p.displayName),
-                    subtitle: place.isEmpty ? null : Text(place),
+                    subtitle: switch ((place.isEmpty, verified.contains(p.subjectId))) {
+                      (true, false) => null,
+                      (false, false) => Text(place),
+                      (true, true) => Text(
+                        l10n.billingCustomerLinkVerified,
+                        key: ValueKey('billing-customer-verified-${p.subjectId}'),
+                      ),
+                      (false, true) => Text(
+                        '$place · ${l10n.billingCustomerLinkVerified}',
+                        key: ValueKey('billing-customer-verified-${p.subjectId}'),
+                      ),
+                    },
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -179,6 +198,18 @@ class _BillingCustomersScreenState
                           'consumer' => Text(l10n.billingCustomerConsumer),
                           _ => const SizedBox.shrink(),
                         },
+                        // #4168 — the link to the business the customer is.
+                        if (canManage)
+                          IconButton(
+                            key: ValueKey('billing-customer-link-${p.subjectId}'),
+                            tooltip: l10n.billingCustomerLinkAction,
+                            icon: const Icon(Icons.link_outlined),
+                            onPressed: () => showBillingPartyLinkDialog(
+                              context,
+                              workspaceId: workspaceId,
+                              customer: p,
+                            ),
+                          ),
                         // #4164 B2 — the customer's own account access.
                         if (canManage)
                           IconButton(
