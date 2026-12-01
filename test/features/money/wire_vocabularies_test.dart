@@ -13,9 +13,11 @@ import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
+import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/presentation/engagements/engagement_text.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
@@ -25,6 +27,7 @@ import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sales_tax.dart';
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
+import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -198,6 +201,35 @@ void main() {
       );
       expect(found, isNull);
       expect(bodies['service_fulfilment_of_line_v1']?['p_kind'], 'invoice');
+    });
+  });
+
+  group('report placeholder (a saved template\'s field names)', () {
+    test('every field reads back from its stored name; a name the registry does not have is none of them', () {
+      for (final p in ReportPlaceholder.values) {
+        expect(ReportPlaceholder.of(p.key), p);
+      }
+      expect(InvoicePdfTemplate.placeholders.toSet(), hasLength(ReportPlaceholder.values.length));
+      expect(ReportPlaceholder.of('signature_future'), isNull);
+      expect(ReportPlaceholder.of('text.greeting'), isNull);
+    });
+
+    test('a name from another build is grouped under the legal mentions, reads as itself and inserts as a token', () {
+      expect(reportFieldGroup('signature_future'), ReportFieldGroup.legal);
+      expect(reportFieldMeaning('signature_future', _en), 'signature_future');
+      expect(reportFieldMarkup('signature_future'), '{{ signature_future }}');
+      expect(InvoicePdfTemplate.placeholderDefaults.containsKey('signature_future'), isFalse);
+    });
+
+    test('an absent flag is false, an absent loop empty, any other field empty text', () {
+      final defaults = InvoicePdfTemplate.placeholderDefaults;
+      expect(defaults['proforma'], isFalse);
+      expect(defaults['receipt_tenders'], isEmpty);
+      expect(defaults['status_members'], '');
+      for (final p in ReportPlaceholder.values) {
+        expect(reportFieldMeaning(p.key, _en), isNot(p.key), reason: '${p.key} has a meaning');
+        expect(reportFieldMarkup(p.key).startsWith('{% for'), p.fill == ReportPlaceholderFill.list, reason: p.key);
+      }
     });
   });
 
