@@ -55,6 +55,10 @@ Future<DemoTillLayouts> _published() async {
 
 late TillSession _session;
 
+/// #4448 -- the till side of a layout (render, keypad, calculator) on a phone, a tablet and a desk; null is the default size.
+const _sizes = [Size(390, 844), Size(1024, 768), Size(1440, 900)];
+Size? _size;
+
 /// The session's queue runs in the test's own time: a few frames carry a command through the Demo till.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
@@ -71,6 +75,7 @@ Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required
   _session = TillSession(port: till, workspaceId: 'ws-1');
   await pumpApp(
     tester,
+    size: _size,
     Scaffold(
       body: TillKeysOrLayout(
         workspaceId: 'ws-1',
@@ -125,6 +130,11 @@ void main() {
     expect(of([TillCell(kindWire: TillWidgetKind.itemKey.wire, col: 0, row: 0, params: tillItemKeyParams('i', 'I'))]).sells, isTrue);
     expect(of([TillCell(kindWire: TillWidgetKind.categoryKey.wire, col: 0, row: 0, params: tillCategoryKeyParams(0, 'Drinks'))]).sells, isTrue);
   });
+
+  for (final size in _sizes) {
+    group('at ${size.width.toInt()}', () {
+      setUp(() => _size = size);
+      tearDown(() => _size = null);
 
   testWidgets('the published layout rings up its item, runs its function keys, and disables a key no longer sold', (tester) async {
     final calls = await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
@@ -205,6 +215,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('till-calc-price')));
     await tester.pump();
     expect(find.text(_en.tillPriceNotAllowed), findsOneWidget, reason: 'without the right: refused in words');
+    // a phone's narrow cell cuts the button's words on one line; a screen reader hears them whole
+    final semantics = tester.ensureSemantics();
+    expect(find.bySemanticsLabel(_en.tillLayoutCalcPrice), findsOneWidget);
+    expect(find.bySemanticsLabel(_en.tillLayoutCalcPush), findsOneWidget);
+    semantics.dispose();
     expect(find.byKey(const ValueKey('till-price-amount')), findsNothing, reason: 'and no price dialog opens');
     expect(_session.state.value.draft?.totals.grossMinor, before, reason: 'the line keeps the item\'s price');
 
@@ -225,6 +240,8 @@ void main() {
     await _settle(tester);
     expect(_session.state.value.draft?.totals.grossMinor, 150);
   });
+    });
+  }
 
   testWidgets('a category key opens the page it names', (tester) async {
     final store = DemoTillLayouts(items: {'demo-item-milk'});
