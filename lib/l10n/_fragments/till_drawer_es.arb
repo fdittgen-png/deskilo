@@ -118,5 +118,29 @@
   "tillDrawerEntryPurchase": "Pagado por la compra",
   "tillDrawerEntryPurchaseNone": "Ninguna compra",
   "tillDrawerEntryPurchaseNotAllowed": "Nombrar la compra pagada requiere el derecho de ver las finanzas o de gestionar las compras.",
-  "tillDrawerEntryPurchaseNoneToName": "Ninguna compra en esta moneda que nombrar."
+  "tillDrawerEntryPurchaseNoneToName": "Ninguna compra en esta moneda que nombrar.",
+  "tillDrawerTillReceipt": "Tique tras una venta",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Según la impresora de tiques de este dispositivo",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Imprimirlo",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Abrirlo para compartir",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Nada por sí solo",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "El cajero puede seguir imprimiendo o mostrando el tique.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  }
 }

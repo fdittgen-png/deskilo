@@ -44158,6 +44158,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.';
 
   @override
+  String get tillDrawerTillReceipt => 'Scontrino dopo una vendita';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Come è impostata la stampante di scontrini di questo dispositivo';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'Il cassiere può sempre stampare o mostrare lo scontrino.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Niente da sé';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Stamparlo';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Aprirlo per condividerlo';
+
+  @override
   String get tillDrawerTillSave => 'Salvare la cassa';
 
   @override

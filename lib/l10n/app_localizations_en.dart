@@ -43738,6 +43738,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'The drawer is counted in these. None switched off: all of the currency\'s.';
 
   @override
+  String get tillDrawerTillReceipt => 'Receipt after a sale';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'As this device\'s receipt printer is set';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'The cashier can still print or show the receipt.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Nothing by itself';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Print it';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Open it to share';
+
+  @override
   String get tillDrawerTillSave => 'Save the till';
 
   @override
