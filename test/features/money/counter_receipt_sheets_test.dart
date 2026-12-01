@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4185 (CS2, leaf 3) -- the acts on the counter's receipts, driven through their sheets to the end, at 390 and 1440:
+// a correction credits at most what is left of each line and is a new receipt citing the sale; its refund pays back at
+// most what the correction credits, and once it is all paid back no refund is offered; its goods come back at most once
+// per line; an open card authorization takes its answer, after which the sale can be completed. A quantity or an amount
+// beyond what is left is refused in the sheet, with nothing sent.
+import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/features/money/domain/counter_book.dart';
+import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
+import 'package:deskilo/features/money/providers/counter_book_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+final _en = AppLocalizationsEn();
+const _sale = 'demo-receipt-seed-1';
+const _waiting = 'demo-receipt-seed-2';
+
+Future<DemoTill> _open(WidgetTester tester, Size size) async {
+  final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20)..seed();
+  await pumpApp(
+    tester,
+    const CounterReceiptsScreen(workspaceId: 'ws-1'),
+    size: size,
+    overrides: [...standardTestOverrides(), counterBookPortProvider.overrideWithValue(till)],
+  );
+  await _settle(tester);
+  return till;
+}
+
+Future<void> _settle(WidgetTester tester) async {
+  await tester.pump();
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  final f = find.byKey(ValueKey(key));
+  await tester.ensureVisible(f);
+  await tester.pump();
+  await tester.tap(f);
+  await _settle(tester);
+}
+
+Future<void> _type(WidgetTester tester, String key, String text) async {
+  final f = find.byKey(ValueKey(key));
+  await tester.ensureVisible(f);
+  await tester.enterText(f, text);
+  await tester.pump();
+}
+
+Future<CounterBook> _book(DemoTill till) => till.book('ws-1');
+
+/// Credits one litre of the sale's two of oat milk, and answers the correction.
+Future<CounterBookReceipt> _correctOneMilk(WidgetTester tester, DemoTill till) async {
+  await _tap(tester, 'counter-correct-$_sale');
+  await _type(tester, 'counter-correct-qty-$_sale-line-1', '1');
+  await _type(tester, 'counter-correct-reason', 'One bottle was broken');
+  await _tap(tester, 'counter-correct-submit');
+  return (await _book(till)).receipts.singleWhere((r) => r.isCorrection);
+}
+
+void main() {
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    group('at ${size.width.toInt()}', () {
+      testWidgets('a correction credits at most what is left of a line, and is a new receipt citing the sale', (tester) async {
+        final till = await _open(tester, size);
+        await _tap(tester, 'counter-correct-$_sale');
+        await _type(tester, 'counter-correct-qty-$_sale-line-1', '3');
+        await _type(tester, 'counter-correct-reason', 'One bottle was broken');
+        await _tap(tester, 'counter-correct-submit');
+        expect(find.text(_en.counterSaleAtMost('2')), findsOneWidget);
+        expect((await _book(till)).receipts.where((r) => r.isCorrection), isEmpty, reason: 'nothing was sent');
+
+        await _type(tester, 'counter-correct-qty-$_sale-line-1', '1');
+        await _tap(tester, 'counter-correct-submit');
+        final correction = (await _book(till)).receipts.singleWhere((r) => r.isCorrection);
+        expect(correction.correctsId, _sale);
+        expect(correction.lines.single.quantity, '1');
+        expect(find.byKey(ValueKey('counter-receipt-${correction.id}')), findsOneWidget);
+        // the sale itself is unchanged: two litres sold, one left to credit
+        final sale = (await _book(till)).byId(_sale)!;
+        expect(sale.lines.first.quantity, '2');
+        expect((await _book(till)).leftOf(sale.lines.first), '1');
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a refund pays back at most what the correction credits, and then none is offered', (tester) async {
+        final till = await _open(tester, size);
+        final correction = await _correctOneMilk(tester, till);
+        final left = correction.refundLeftMinor;
+        expect(left, greaterThan(0));
+
+        await _tap(tester, 'counter-refund-${correction.id}');
+        await _type(tester, 'counter-refund-amount', '999');
+        await _tap(tester, 'counter-refund-submit');
+        expect(find.text(_en.counterSaleAtMost('€${(left / 100).toStringAsFixed(2)}')), findsOneWidget);
+        expect((await _book(till)).byId(correction.id)!.refundedMinor, 0, reason: 'nothing was sent');
+
+        await _type(tester, 'counter-refund-amount', (left / 100).toStringAsFixed(2));
+        await _tap(tester, 'counter-refund-submit');
+        expect((await _book(till)).byId(correction.id)!.refundLeftMinor, 0);
+        expect(find.byKey(ValueKey('counter-refund-${correction.id}')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the goods of a correction come back once, and no further return is offered', (tester) async {
+        final till = await _open(tester, size);
+        final correction = await _correctOneMilk(tester, till);
+        final line = correction.lines.single;
+
+        await _tap(tester, 'counter-return-${correction.id}');
+        await _type(tester, 'counter-return-qty-${line.id}', '1');
+        await _tap(tester, 'counter-return-submit');
+        final after = (await _book(till)).byId(correction.id)!;
+        expect(after.returned[line.id], '1');
+        expect(find.byKey(ValueKey('counter-return-${correction.id}')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('an open card authorization takes its answer, and the sale can then be completed', (tester) async {
+        final till = await _open(tester, size);
+        final tender = (await _book(till)).byId(_waiting)!.openAuthorizations.single;
+
+        await _tap(tester, 'counter-answer-${tender.id}');
+        await _tap(tester, 'counter-answer-accepted');
+        await _type(tester, 'counter-answer-ref', 'T-0042');
+        await _tap(tester, 'counter-answer-submit');
+        final sale = (await _book(till)).byId(_waiting)!;
+        expect(sale.openAuthorizations, isEmpty);
+        expect(sale.tenders.single.state, 'accepted');
+        expect(find.byKey(ValueKey('counter-answer-${tender.id}')), findsNothing);
+        expect(find.byKey(const ValueKey('counter-complete-$_waiting')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    });
+  }
+}
