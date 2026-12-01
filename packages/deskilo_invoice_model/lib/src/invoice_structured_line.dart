@@ -23,6 +23,7 @@ class StructuredCommercialLine {
   const StructuredCommercialLine({
     required this.quantity,
     required this.unitCode,
+    this.unitLabel = '',
     required this.netCents,
     required this.unitPrice,
     required this.baseQuantity,
@@ -35,6 +36,9 @@ class StructuredCommercialLine {
 
   /// The reviewed UN/ECE code of the unit.
   final String unitCode;
+
+  /// The unit as the document prints it ('kg', 'h').
+  final String unitLabel;
 
   /// The line's tax-exclusive amount, frozen by the server (BT-131).
   final int netCents;
@@ -77,6 +81,7 @@ StructuredCommercialLine? structuredCommercialLine(
   return StructuredCommercialLine(
     quantity: commercial.quantity.text,
     unitCode: commercial.unit.unEceCode,
+    unitLabel: commercial.unit.label,
     netCents: credits ? -commercial.amounts.netMinor : commercial.amounts.netMinor,
     creditsLineId: commercial.creditsLineId,
     unitPrice: _atLeastCurrencyPlaces(

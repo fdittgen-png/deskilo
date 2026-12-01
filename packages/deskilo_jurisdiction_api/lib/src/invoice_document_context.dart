@@ -44,6 +44,7 @@ class DocumentLine {
     required this.netMinor,
     required this.vatPercent,
     this.vatCategory = '',
+    this.exact,
   });
 
   /// The localized position wording, as the PDF prints it.
@@ -61,6 +62,34 @@ class DocumentLine {
 
   /// The UNCL5305 category frozen on the line; '' when none.
   final String vatCategory;
+
+  /// #4162 -- a commercial line's exact statement; null on a legacy line,
+  /// which states its integer [quantity] as before. When set, [netMinor] is
+  /// the net the server froze.
+  final DocumentLineExact? exact;
+}
+
+/// #4162 -- the exact quantity and price of a commercial line, as the host's
+/// structured invoice states them: decimal texts, never rounded to an integer.
+class DocumentLineExact {
+  const DocumentLineExact({
+    required this.quantity,
+    required this.unitCode,
+    required this.unitLabel,
+    required this.unitPrice,
+  });
+
+  /// The exact decimal quantity, positive.
+  final String quantity;
+
+  /// The reviewed UN/ECE unit code ('KGM', 'HUR').
+  final String unitCode;
+
+  /// The unit as the document prints it ('kg', 'h').
+  final String unitLabel;
+
+  /// The entered net unit price as exact decimal text, positive.
+  final String unitPrice;
 }
 
 /// The VAT of one rate and category, in minor units.

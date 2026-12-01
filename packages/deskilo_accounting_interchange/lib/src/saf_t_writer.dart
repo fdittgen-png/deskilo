@@ -5,6 +5,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:xml/xml.dart';
 
 import 'saf_t_ledger.dart';
+import 'saf_t_line.dart';
 
 /// Which national declaration the file makes about itself (#669).
 ///
@@ -418,7 +419,7 @@ class SafTWriter {
       final netCents = breakdown.fold(0, (sum, t) => sum + t.netCents);
       final taxCents = breakdown.fold(0, (sum, t) => sum + t.vatCents);
       for (final (i, line) in charges.indexed) {
-        invoiceLine(i, line);
+        invoiceLine(i, line, invoice.currency);
       }
       builder.element('DocumentTotals', nest: () {
         tag('TaxPayable', amount(taxCents));
@@ -429,27 +430,23 @@ class SafTWriter {
     });
   }
 
-  void invoiceLine(int i, InvoiceLine line) {
-    final split = line.splitForIntegerQuantity;
-    // #1091 — the UnitPrice below is the NET per unit, so the
-    // quantity must divide the NET. See invoice_ubl.dart.
-    final quantity = line.quantity > 1 && split.netCents % line.quantity == 0
-        ? line.quantity
-        : 1;
+  void invoiceLine(int i, InvoiceLine line, String currency) {
+    // #4162 — exact for a commercial line, the #1091 integer for a legacy one.
+    final stated = SafTLine(line, currency);
     builder.element('Line', nest: () {
       tag('LineNumber', '${i + 1}');
       final text = lineText(line);
       tag('Description', text.isEmpty ? fallbackDescription : text);
-      tag('Quantity', '$quantity');
-      tag('UnitOfMeasure', 'UN');
-      tag('UnitPrice', amount(split.netCents ~/ quantity));
-      tag('CreditAmount', amount(split.netCents));
+      tag('Quantity', stated.quantity);
+      tag('UnitOfMeasure', stated.unitOfMeasure);
+      tag('UnitPrice', stated.unitPrice);
+      tag('CreditAmount', amount(stated.netCents));
       builder.element('TaxInformation', nest: () {
         tag('TaxType', 'VAT');
         tag('TaxCode', taxCode(line.vatPercent));
         tag('TaxPercentage', percentage(line.vatPercent));
-        if (split.vatCents > 0) {
-          tag('TaxAmount', amount(split.vatCents));
+        if (stated.vatCents > 0) {
+          tag('TaxAmount', amount(stated.vatCents));
         }
       });
       if (line.vatPercent == 0 && company.taxExemptionReason.isNotEmpty) {

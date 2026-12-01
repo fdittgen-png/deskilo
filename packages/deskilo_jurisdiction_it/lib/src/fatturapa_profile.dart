@@ -297,6 +297,13 @@ class _FatturaPaWriter {
     );
   }
 
+  /// #4162 -- a commercial line's exact quantity and unit (2.2.1.5-6): the
+  /// schema's 2 to 8 decimals, the quantity a credit note credits positive.
+  void exactQuantity(DocumentLineExact exact) {
+    el('Quantita', _atLeastTwo(exact.quantity));
+    el('UnitaMisura', _latin(exact.unitLabel, 10, exact.unitCode));
+  }
+
   void detailLine(int index, DocumentLine line) {
     final lineNet = sign * line.netMinor;
     // The same divisibility rule as the UBL: quantity × price must
@@ -314,8 +321,15 @@ class _FatturaPaWriter {
       nest: () {
         el('NumeroLinea', '${index + 1}');
         el('Descrizione', _latin(line.text, 1000, '-'));
-        if (units > 1) el('Quantita', '$units.00');
-        el('PrezzoUnitario', amount(lineNet ~/ units));
+        if (line.exact case final exact?) {
+          exactQuantity(exact);
+        } else if (units > 1) {
+          el('Quantita', '$units.00');
+        }
+        el('PrezzoUnitario', switch (line.exact) {
+          final exact? => _atLeastTwo(exact.unitPrice),
+          null => amount(lineNet ~/ units),
+        });
         el('PrezzoTotale', amount(lineNet));
         el('AliquotaIVA', _rate(line.vatPercent));
         if (line.vatPercent == 0) {
@@ -417,6 +431,15 @@ String _date(DateTime value) => value.toIso8601String().split('T').first;
 String _rate(double percent) => percent.toStringAsFixed(2);
 
 String _twoDecimals(String text) => text.contains('.') ? text : '$text.00';
+
+/// An exact decimal text with at least two places ('0.75' stays, '3' is
+/// '3.00', '0.5' is '0.50'); the commercial contract keeps at most six.
+String _atLeastTwo(String text) {
+  final dot = text.indexOf('.');
+  if (dot < 0) return '$text.00';
+  final places = text.length - dot - 1;
+  return places >= 2 ? text : '$text${'0' * (2 - places)}';
+}
 
 /// Latin-1 text on one line, cut to [max]; [empty] when nothing is left
 /// (the schema refuses an empty element).
