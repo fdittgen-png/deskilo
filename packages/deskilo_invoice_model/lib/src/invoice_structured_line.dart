@@ -9,7 +9,7 @@
 // What cannot be stated exactly is refused, never defaulted: a line the reader
 // cannot interpret, a unit without its UN/ECE code, a source kind not acted
 // on, a correction (no producer writes one yet), and a price entered gross
-// (the structured price is net, and no rule derives it from a gross one yet).
+// whose net price no eight-place decimal reproduces (`netPriceOfGross`).
 // A credit-note line names the invoice line it credits and is stated as what
 // it credits: its quantity and its net positive, as a 381 document states them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -71,26 +71,81 @@ StructuredCommercialLine? structuredCommercialLine(
       credits != creditNote ||
       commercial.isCorrection ||
       !commercial.exportable ||
-      commercial.unitPrice.gross ||
       (credits ? commercial.amounts.netMinor > 0 : commercial.amounts.netMinor < 0) ||
       commercial.amounts.currency != currency.trim().toUpperCase() ||
       commercial.unitPrice.currency != commercial.amounts.currency) {
     throw const CommercialOutputBlocked();
   }
   final base = commercial.unitPrice.baseQuantity;
+  final net = commercial.amounts.netMinor.abs();
+  final unitPrice = commercial.unitPrice.gross
+      ? netPriceOfGross(
+          net: net,
+          quantity: commercial.quantity.text,
+          baseQuantity: base.text,
+          exponent: exponentOf(currency),
+        )
+      : _atLeastCurrencyPlaces(
+          commercial.unitPrice.amount.text,
+          exponentOf(currency),
+        );
+  if (unitPrice == null) throw const CommercialOutputBlocked();
   return StructuredCommercialLine(
     quantity: commercial.quantity.text,
     unitCode: commercial.unit.unEceCode,
     unitLabel: commercial.unit.label,
     netCents: credits ? -commercial.amounts.netMinor : commercial.amounts.netMinor,
     creditsLineId: commercial.creditsLineId,
-    unitPrice: _atLeastCurrencyPlaces(
-      commercial.unitPrice.amount.text,
-      exponentOf(currency),
-    ),
+    unitPrice: unitPrice,
     baseQuantity: base.text == '1' ? null : base.text,
     baseUnitCode: commercial.unit.unEceCode,
   );
+}
+
+/// #4162 -- the structured net unit price of a price entered GROSS. The
+/// producer froze the line's net from the gross (0996: gross = qty × price /
+/// base, rounded half up to the minor unit; net = gross × 100 / (100 + rate),
+/// rounded); the structured invoice states a NET price. This is the net
+/// price with the fewest places, from the currency's own up to eight (the
+/// most SdI and KSeF accept), whose quantity × price / base rounds half up
+/// back to the frozen [net] exactly; null when none does, and the line is
+/// then refused rather than stated with a price that contradicts its net.
+String? netPriceOfGross({
+  required int net,
+  required String quantity,
+  required String baseQuantity,
+  required int exponent,
+}) {
+  final q = ExactDecimal.parse(quantity);
+  final b = ExactDecimal.parse(baseQuantity);
+  final minor = BigInt.from(10).pow(exponent);
+  final target = BigInt.from(net);
+  for (var places = exponent; places <= 8; places++) {
+    final scale = BigInt.from(10).pow(places);
+    // price = net / 10^exponent × base / quantity, at [places] decimals
+    final price = _halfUp(
+      target * b.units * q.denominator * scale,
+      minor * b.denominator * q.units,
+    );
+    // what that price states back, in minor units
+    final stated = _halfUp(
+      q.units * price * b.denominator * minor,
+      q.denominator * scale * b.units,
+    );
+    if (stated == target) return _placesText(price, places);
+  }
+  return null;
+}
+
+/// [n] / [d] for non-negative values, rounded half up.
+BigInt _halfUp(BigInt n, BigInt d) => (n * BigInt.two + d) ~/ (d * BigInt.two);
+
+/// [units] at [places] decimals: 123456, 4 → '12.3456'.
+String _placesText(BigInt units, int places) {
+  if (places == 0) return '$units';
+  final digits = units.toString().padLeft(places + 1, '0');
+  final cut = digits.length - places;
+  return '${digits.substring(0, cut)}.${digits.substring(cut)}';
 }
 
 String _atLeastCurrencyPlaces(String text, int places) {
