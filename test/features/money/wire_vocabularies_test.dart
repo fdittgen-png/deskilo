@@ -6,10 +6,12 @@ import 'dart:convert';
 
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/data/supabase_service_fulfilment_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
+import 'package:deskilo/features/money/domain/accounting_format.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
@@ -24,6 +26,7 @@ import 'package:deskilo/features/money/presentation/engagements/engagement_text.
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
+import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.dart';
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
@@ -371,6 +374,22 @@ void main() {
       expect(standaloneMissingList(_en, ['seller_eori_future']), 'seller_eori_future');
       expect(standaloneMissingList(_en, [InvoiceMissing.exemptionReason.wire]),
           invoiceMissingLabel(_en, InvoiceMissing.exemptionReason.wire));
+    });
+  });
+
+  group('accounting export format (named by its writer family)', () {
+    test('every offered format is worded; only a book report or an unworded country reads as its id', () {
+      final formats = {
+        for (final c in ['FR', 'DE', 'PT', 'NO', 'LU', 'AT', 'DK', 'RO', 'CH', 'GB', 'US', 'CA', 'IT', 'ES', 'PL'])
+          for (final f in formatsFor(c, reference: ActiveTaxReference.current)) f.id: f,
+      };
+      expect(formats.keys, containsAll(['fec', 'datev', 'saft_no', 'faia_lu', 'saft_pt', 'audit_trail', 'bundle']));
+      for (final f in formats.values) {
+        final asId = f.kind == ExportKind.bookReport || f.id == 'saft_dk' || f.id == 'saft_ro';
+        expect(accountingFormatName(_en, f), asId ? f.id : isNot(f.id), reason: f.id);
+      }
+      expect(accountingFormatName(_en, formats['saft_no']!), _en.invoiceExportSafTNo);
+      expect(accountingFormatName(_en, formats['faia_lu']!), _en.invoiceExportFaiaLu);
     });
   });
 
