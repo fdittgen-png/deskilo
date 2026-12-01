@@ -149,8 +149,9 @@ void main() {
         if (c.fault != null) '${c.migration}: ${c.fault}',
     ];
     expect(faults, isEmpty,
-        reason: 'put `-- restates NNNN: K of N lines change` above each long restatement, K counted against the newest '
-            'earlier definition (dart run tool/migration_share.dart, and tool/migration_predict.sh, print the exact line).');
+        reason: 'put `-- restates NNNN: K of N lines change` above each long restatement, NNNN the newest earlier whole '
+            'definition and K the body lines changed against it (dart run tool/migration_share.dart, and '
+            'tool/migration_predict.sh, print the exact line, number included).');
   });
 
   test('a column a migration adds states its audience (AUDIENCE)', () {
@@ -187,6 +188,34 @@ void main() {
           reason: 'two lines differ from the base, one from the newest earlier definition');
       final short = fn([for (var i = 0; i < 70; i++) '  select $i;'].join('\n'));
       expect(shareFault('$short;', 'f', old), isNull, reason: '80 lines or fewer: exempt');
+    });
+
+    test('SHARE counts bodies: a migration and its snapshot as the earlier definition give one share (#4573)', () {
+      final body = [for (var i = 0; i < 88; i++) '  select $i;'].join('\n');
+      final asMigration = 'create or replace function public.f(a integer)\nreturns void language sql as \$fn\$\n$body\n\$fn\$';
+      final asSnapshot = 'CREATE OR REPLACE FUNCTION public.f(a integer)\n RETURNS void\n LANGUAGE sql\nAS \$function\$\n$body\n\$function\$';
+      final next = 'create or replace function public.f(a integer)\nreturns void language sql as \$fn\$\n'
+          '${body.replaceFirst('select 3;', 'select 33;')}\n\$fn\$';
+      final lines = next.split('\n').length;
+      expect(shareWanted('$next;', 'f', asMigration), '1 of $lines lines change');
+      expect(shareWanted('$next;', 'f', asSnapshot), '1 of $lines lines change',
+          reason: 'the snapshot\'s pg_get_functiondef header is form, not a change');
+    });
+
+    test('SHARE names the newest whole definition, never a later anchored patch (#4573)', () {
+      final body = [for (var i = 0; i < 88; i++) '  select $i;'].join('\n');
+      String def(String b) => 'create or replace function public.f(a integer)\nreturns void language sql as \$fn\$\n$b\n\$fn\$;';
+      final checks = branchShares(
+        [
+          (name: '0973_whole.sql', sql: def(body)),
+          (name: '1025_patch.sql', sql: "select pg_get_functiondef('public.f(integer)'::regprocedure);"),
+          (name: '1053_restates.sql', sql: def(body.replaceFirst('select 3;', 'select 33;'))),
+        ],
+        onMaster: (name) => name != '1053_restates.sql',
+        snapshotAtBase: (_) => def(body),
+      );
+      expect([for (final c in checks) (c.migration, c.restates)], [('1053_restates.sql', '0973')]);
+      expect(checks.single.fault, contains('say `-- restates 0973: '), reason: 'the line is pasted as printed');
     });
 
     test('RESTATE', () {
