@@ -361,7 +361,7 @@ void main() {
     final money = await pumpVat(tester);
 
     await tester.tap(find.byKey(const ValueKey('vat-add-rate')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.enterText(
       find.byKey(const ValueKey('vat-rate-label-0')),
       'R' * (TextLimits.vatRateLabel + 1),
@@ -371,7 +371,8 @@ void main() {
       '20',
     );
     await tester.tap(find.byKey(const ValueKey('vat-save')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(TextLimits.vatRateLabel, 40, reason: 'vat_rates.label between 1 and 40 (0072)');
     expect(money.vatRates.single.label, 'R' * TextLimits.vatRateLabel);

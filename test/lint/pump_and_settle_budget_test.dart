@@ -36,12 +36,6 @@ const _reviewedGrowth = <String, _ReviewedGrowth>{
     'the legal form is picked from a dropdown: the menu opens and closes with an animation before the capital is typed',
     'two settles of a dropdown menu, under 100 ms each',
   ),
-  'test/features/money/vat_screen_test.dart': _ReviewedGrowth(
-    23,
-    25,
-    'a rate label typed past the stored width is cut by the field and saved: the new row opens, then the save writes',
-    'two settles of the VAT screen, the same two every save test in the file takes',
-  ),
 };
 
 List<String> _growthFailures(
