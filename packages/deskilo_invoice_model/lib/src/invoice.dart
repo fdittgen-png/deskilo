@@ -121,7 +121,7 @@ sealed class InvoiceMatch with _$InvoiceMatch {
 
   const InvoiceMatch._();
 
-  bool get pending => status == 'pending';
+  bool get pending => standing == MatchStatus.pending;
 
   /// #4418 -- [resolution] decoded: a value this app does not know is
   /// [MatchResolution.unknown].

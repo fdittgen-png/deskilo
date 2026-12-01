@@ -7,6 +7,7 @@ import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
+import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
@@ -66,6 +67,31 @@ void main() {
       final lifecycle = invoiceLifecycleOf(_invoice(), match);
       expect(lifecycle, InvoiceLifecycle.paid);
       expect(invoiceLifecycleLabel(_en, lifecycle), _en.invoiceMatchedBadge);
+    });
+  });
+
+  group('payment match status', () {
+    test('every known name reads back; a value from the future is unknown', () {
+      expect(MatchStatus.fromWire('pending'), MatchStatus.pending);
+      expect(MatchStatus.fromWire('confirmed'), MatchStatus.confirmed);
+      expect(MatchStatus.fromWire('disputed_future'), MatchStatus.unknown);
+      expect(MatchStatus.fromWire(''), MatchStatus.unknown);
+      expect(MatchStatus.fromWire(null), MatchStatus.unknown);
+    });
+
+    InvoiceMatch match(String status) =>
+        InvoiceMatch(invoiceId: 'inv-1', paidCents: 25000, resolution: 'exact', status: status, matchedAt: kTestNow);
+
+    test('only a confirmed match closes the invoice for the wizard', () {
+      expect(openInvoicesOf([_invoice()], {'inv-1': match('confirmed')}), isEmpty);
+      expect(openInvoicesOf([_invoice()], {'inv-1': match('pending')}), hasLength(1));
+    });
+
+    test('a match of an unknown status is not read as waiting, and does not close the invoice', () {
+      final m = match('disputed_future');
+      expect(m.standing, MatchStatus.unknown);
+      expect(m.pending, isFalse);
+      expect(openInvoicesOf([_invoice()], {'inv-1': m}), hasLength(1));
     });
   });
 

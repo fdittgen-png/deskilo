@@ -142,7 +142,7 @@ class WizardMatchStep extends ConsumerWidget {
         for (final invoice in open)
           Consumer(builder: (context, ref, _) {
             final match = wiz.matches[invoice.id];
-            final pending = match != null && match.status == 'pending';
+            final pending = match?.pending ?? false;
             final credit =
                 ref.watch(memberAccountProvider(invoice.memberId)).value?.creditCents ??
                     0;
