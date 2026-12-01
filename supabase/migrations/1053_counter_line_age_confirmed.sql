@@ -26,7 +26,7 @@ $fn$;
 revoke execute on function public.min_age_in_force(public.services) from public, anon;
 grant execute on function public.min_age_in_force(public.services) to authenticated;
 
--- restates 0973: 4 of 115 lines change
+-- restates 0973: 1 of 115 lines change
 -- (its live definition, 0973 patched by 1025; the body's age_confirmed_by taken out)
 create or replace function public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
