@@ -43710,6 +43710,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Guardar en A4 para la contabilidad';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Día de actividad: $date';
   }
@@ -43947,6 +43950,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDrawerEntryPaidOut => 'Salida';
+
+  @override
+  String get tillDrawerEntryPurchase => 'Pagado por la compra';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'Ninguna compra';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'Ninguna compra en esta moneda que nombrar.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Nombrar la compra pagada requiere el derecho de ver las finanzas o de gestionar las compras.';
 
   @override
   String get tillDrawerEntryReason => 'Motivo';

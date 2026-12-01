@@ -43344,6 +43344,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillDayReportA4 => 'Save on A4 for the books';
+
+  @override
   String tillDayReportDate(String date) {
     return 'Business day: $date';
   }
@@ -43579,6 +43582,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerEntryPaidOut => 'Paid out';
+
+  @override
+  String get tillDrawerEntryPurchase => 'Paid for the purchase';
+
+  @override
+  String get tillDrawerEntryPurchaseNone => 'No purchase';
+
+  @override
+  String get tillDrawerEntryPurchaseNoneToName =>
+      'No purchase in this currency to name.';
+
+  @override
+  String get tillDrawerEntryPurchaseNotAllowed =>
+      'Naming the purchase this paid for needs the right to see the finances or to manage purchases.';
 
   @override
   String get tillDrawerEntryReason => 'Reason';

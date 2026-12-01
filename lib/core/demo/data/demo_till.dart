@@ -595,6 +595,25 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
     return sold.number;
   }
 
+  /// #4367 -- a cash sale finalized on [tillId] at [at], in the book and the drawer's session (demo_till_saturday).
+  void seedCashSale(String id, String tillId, DateTime at,
+      List<({String label, int count, String unit, int each, bool goods})> sold) {
+    final lines = [
+      for (final (no, l) in sold.indexed)
+        CounterBookLine(id: '$id-line-${no + 1}', lineNo: no + 1, label: l.label, quantity: '${l.count}', unit: l.unit,
+            grossMinor: l.count * l.each, goods: l.goods),
+    ];
+    final gross = lines.fold(0, (a, l) => a + l.grossMinor);
+    final tax = _tax(gross);
+    final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
+    final sale = _Rec(id: id, kind: 'sale', lines: lines, totals: totals)..state = 'finalized'..number = _number()
+      ..tillId = tillId..finalizedAt = at;
+    final tender = 'demo-tender-${++_tenderSeq}';
+    sale.tenders.add(CounterBookTender(id: tender, part: 1, kind: 'cash', amountMinor: gross, state: 'accepted'));
+    _book[id] = sale;
+    drawer?.recordCashSale(tillId, gross, number: sale.number);
+  }
+
   /// The Demo's book as a visitor finds it: two oat milks and a bag of beans sold for cash, and a bag of beans whose
   /// card answer was lost at the terminal, waiting for the terminal's journal to be read.
   /// Opens the book with one cash sale and one sale whose card answer was lost.

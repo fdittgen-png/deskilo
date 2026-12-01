@@ -19,6 +19,7 @@ import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_letter_layouts.dart';
+import '../domain/report_till_layouts.dart';
 import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
 import '../providers/money_providers.dart';
@@ -52,6 +53,20 @@ Future<void> printTillDocument(
   );
   if (bytes == null) throw StateError('the $kindId PDF could not be made');
   await ref.read(pdfPrinterProvider)(bytes, name: receipt.title);
+}
+
+/// #4367 -- the day report on an A4 sheet, to be filed with the books: the A4 layout of the same report kind (a business's
+/// own design of the day report is its roll's). Throws when the document could not be made.
+Future<Uint8List> dayReportA4Pdf(ReceiptPrint receipt) async {
+  final bytes = await tryLayoutPdf(
+    layoutXml: defaultTillLayoutXml('till_day_report', paper: Paper.a4),
+    data: tillReportData(receipt),
+    what: 'till_day_report',
+    print: LayoutPrint(documentTitle: receipt.title, pageLabel: ''),
+    font: (asset) async => pw.Font.ttf(await rootBundle.load(asset)),
+  );
+  if (bytes == null) throw StateError('the A4 day report could not be made');
+  return bytes;
 }
 
 /// The business's design: the till never watched it, so it is read before the document is made (#3742: a failed read

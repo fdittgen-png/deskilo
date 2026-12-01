@@ -2,6 +2,7 @@
 //
 // #4367 -- what the drawer's forms check before anything is sent: the shape of what was typed. The server decides the
 // rest (a reason not on the list, a limit, a difference that needs its reason); its refusal is said in words as it comes.
+import 'purchase.dart';
 import 'till_drawer.dart';
 
 /// The field a problem belongs to.
@@ -69,4 +70,33 @@ Map<DrawerField, DrawerProblem> checkClose({
     if (bankedMinor != null && (bankedMinor < 0 || bankedMinor > countedMinor)) DrawerField.banked: DrawerProblem.bankedAboveCounted,
     if (expectedMinor != null && expectedMinor != countedMinor && differenceReason.trim().isEmpty) DrawerField.differenceReason: DrawerProblem.differenceReasonMissing,
   };
+}
+
+/// The most purchases a paid-out offers to name: the newest ones.
+const int _paidOutPurchaseChoices = 30;
+
+/// #4367 -- what a paid-out offers to name the purchase it paid with: nothing where the business keeps no purchases, a
+/// refusal said in words where this person may not read them, else the purchases it may name (perhaps none).
+class PaidOutPurchases {
+  const PaidOutPurchases.off() : shown = false, readable = false, choices = const [];
+
+  const PaidOutPurchases.notReadable() : shown = true, readable = false, choices = const [];
+
+  /// A bill or a member's receipt in the drawer's [currency], neither rejected nor cancelled, newest first as [purchases]
+  /// lists them. The server checks the document is the business's.
+  PaidOutPurchases.of(List<PurchaseSummary> purchases, String currency)
+    : shown = true,
+      readable = true,
+      choices = [
+        for (final p in purchases)
+          if (p.currency == currency &&
+              p.kind != PurchaseKind.creditNote &&
+              p.state != PurchaseState.rejected &&
+              p.state != PurchaseState.cancelled)
+            p,
+      ].take(_paidOutPurchaseChoices).toList();
+
+  final bool shown;
+  final bool readable;
+  final List<PurchaseSummary> choices;
 }
