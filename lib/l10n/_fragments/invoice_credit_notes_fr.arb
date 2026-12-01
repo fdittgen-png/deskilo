@@ -101,5 +101,13 @@
   "invoiceCreditNoteCitedUnknown": "La facture que cet avoir crédite n'a pas pu être lue : sa facture électronique n'a pas été produite. Rouvrez les factures puis réessayez.",
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteCitesLine": "Avoir sur la ligne {line} de la facture {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there",
+    "placeholders": {
+      "line": {"type": "int"},
+      "number": {"type": "String"}
+    }
   }
 }

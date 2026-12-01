@@ -37,6 +37,8 @@ String facturXmlOf(
       invoice: invoice,
       // #4558 -- BG-3 of a credit note, from the invoices as read (all of them)
       preceding: precedingInvoiceOf(invoice, ref.read(invoicesProvider).value),
+      // #4162 -- the line each credit-note line credits, in the PDF's language
+      creditedLineNote: words.creditedLine,
       seller: seller,
       buyer: buyer,
       iban: iban,

@@ -56,6 +56,7 @@ class ReportStrings {
     this.subscriptionMonth = _subscriptionMonth,
     this.nameDashLabel = '{name} — {label}',
     this.cancelledLine = _cancelledLine,
+    this.creditedLine = _creditedLine,
     this.daysOpen = _daysOpen,
     this.countryName = _countryCode,
   });
@@ -135,6 +136,12 @@ class ReportStrings {
   /// #3809 — a charge taken back, printed from its frozen facts.
   final String Function(String what) cancelledLine;
   static String _cancelledLine(String what) => 'Cancelled: $what';
+
+  /// #4162 -- a credit-note line's note in the structured invoice (BT-127):
+  /// the line of the invoice it credits, by its position there.
+  final String Function(int line, String number) creditedLine;
+  static String _creditedLine(int line, String number) =>
+      'Credits line $line of invoice $number';
 
   /// #3768 -- how long a reminded invoice has been open, with the plural of
   /// the day count in the document's language (`days_open_text`).

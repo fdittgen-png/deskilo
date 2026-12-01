@@ -10146,6 +10146,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Storna la riga {line} della fattura {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"

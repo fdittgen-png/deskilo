@@ -316,6 +316,8 @@ const _pdfStrings = InvoicePdfStrings(
 const _measuredSamples = {
   'en16931-ubl-measured.xml',
   'en16931-cii-measured.xml',
+  'en16931-ubl-credit-note.xml',
+  'en16931-cii-credit-note.xml',
 };
 
 /// format id → file name and bytes.
@@ -379,6 +381,70 @@ Future<Map<String, Uint8List>> _samples() async {
     ],
     totalCents: 1080,
   );
+  // #4162 -- its credit note of 0.5 kg (6.00 net, 1.20 VAT), as the server
+  // freezes it (1043): the line it credits cited, every amount credited.
+  final creditNote = measured.copyWith(
+    id: 'inv-credit',
+    number: 'AV-2026-0001',
+    creditOfInvoiceId: measured.id,
+    lines: [
+      invoiceLineFromSnapshot(<String, Object?>{
+        'kind': 'service',
+        'label': 'Beans',
+        'quantity': 1,
+        'amount_cents': -720,
+        'vat_percent': 20,
+        'vat_category': 'S',
+        'commercial': <String, Object?>{
+          'version': 1,
+          'line_id': 'C-1',
+          'credits_line_id': 'L-1',
+          'quantity': '0.5',
+          'unit': <String, Object?>{
+            'code': 'kg',
+            'un_ece_code': 'KGM',
+            'label': 'kg',
+          },
+          'unit_price': <String, Object?>{
+            'amount': '12',
+            'currency': 'EUR',
+            'basis': 'net',
+            'base_quantity': '1',
+          },
+          'supply': 'goods',
+          'tax_facts': <String, Object?>{},
+          'amounts': <String, Object?>{
+            'currency': 'EUR',
+            'net_minor': '-600',
+            'tax_minor': '-120',
+            'gross_minor': '-720',
+          },
+        },
+      }),
+    ],
+    vatTotals: const [
+      InvoiceVatTotal(
+        percent: 20,
+        category: 'S',
+        grossCents: -720,
+        netCents: -600,
+        vatCents: -120,
+      ),
+    ],
+    totalCents: -720,
+  );
+  EInvoiceInput creditNoteInput() => EInvoiceInput(
+    paymentReferenceRules: installedPaymentReferenceRules,
+    nationalRules: installedNationalInvoiceRules,
+    invoice: creditNote,
+    seller: _seller,
+    buyer: _buyer,
+    lineText: _line,
+    iban: 'FR7630006000011234567890189',
+    reference: ActiveTaxReference.current,
+    preceding: PrecedingInvoice.of(measured),
+    creditedLineNote: const ReportStrings().creditedLine,
+  );
   EInvoiceInput measuredInput() => EInvoiceInput(
     paymentReferenceRules: installedPaymentReferenceRules,
     nationalRules: installedNationalInvoiceRules,
@@ -439,6 +505,8 @@ Future<Map<String, Uint8List>> _samples() async {
     'en16931-ubl.xml': utf8.encode(ubl),
     'en16931-ubl-measured.xml': utf8.encode(buildInvoiceUbl(measuredInput())),
     'en16931-cii-measured.xml': utf8.encode(buildInvoiceCii(measuredInput())),
+    'en16931-ubl-credit-note.xml': utf8.encode(buildInvoiceUbl(creditNoteInput())),
+    'en16931-cii-credit-note.xml': utf8.encode(buildInvoiceCii(creditNoteInput())),
     'peppol-bis.xml': utf8.encode(
       profiled(
         UblProfile.peppolBis,
@@ -506,7 +574,7 @@ void main() {
         samples.keys.toSet(),
         {...eInvoiceSampleFiles.values, ..._measuredSamples},
         reason: 'one sample per format the app claims is validated, and the '
-            'measured line of #4162 in both EN 16931 syntaxes',
+            'measured line of #4162 and its credit note in both EN 16931 syntaxes',
       );
       final dir = Platform.environment['EINVOICE_SAMPLES_DIR'] ?? '';
       if (dir.isEmpty) return;

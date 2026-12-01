@@ -144,6 +144,7 @@ Future<({List<int> bytes, String fileName})> _channelXmlFile(
     paymentTerms: terms,
     reference: reference,
     preceding: await precedingInvoiceForSend(invoice, () => archive),
+    creditedLineNote: words.creditedLine,
   );
   final xml = buildChannelEInvoiceXml(
     format,
@@ -455,6 +456,7 @@ class _EInvoiceExportRun {
         final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
           preceding: preceding,
+          creditedLineNote: words.creditedLine,
           invoice: s.invoice,
           seller: s.seller,
           buyer: s.buyer,

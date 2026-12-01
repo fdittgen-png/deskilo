@@ -389,6 +389,8 @@ class _UblWriter {
         : line.vatPercent > 0 ? 'S' : totals.category;
     builder.element('cac:${docName}Line', nest: () {
       cbc('ID', '${index + 1}');
+      // #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
+      if (creditedLineNoteOf(input, exact) case final note?) cbc('Note', note);
       cbc(creditNote ? 'CreditedQuantity' : 'InvoicedQuantity',
           exact?.quantity ?? '$quantity',
           {'unitCode': exact?.unitCode ?? 'C62'});

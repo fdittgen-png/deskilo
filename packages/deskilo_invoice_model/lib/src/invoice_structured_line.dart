@@ -8,9 +8,10 @@
 //
 // What cannot be stated exactly is refused, never defaulted: a line the reader
 // cannot interpret, a unit without its UN/ECE code, a source kind not acted
-// on, a correction or a credit note (they cite their source line, which is
-// another checkpoint's), and a price entered gross (the structured price is
-// net, and no rule derives it from a gross one yet).
+// on, a correction (no producer writes one yet), and a price entered gross
+// (the structured price is net, and no rule derives it from a gross one yet).
+// A credit-note line names the invoice line it credits and is stated as what
+// it credits: its quantity and its net positive, as a 381 document states them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'commercial_line_snapshot.dart';
@@ -26,6 +27,7 @@ class StructuredCommercialLine {
     required this.unitPrice,
     required this.baseQuantity,
     required this.baseUnitCode,
+    this.creditsLineId = '',
   });
 
   /// Exact decimal text of the quantity.
@@ -44,6 +46,9 @@ class StructuredCommercialLine {
   /// The quantity the price is quoted for (BT-149), or null when it is one.
   final String? baseQuantity;
   final String baseUnitCode;
+
+  /// On a credit note, the line of the preceding invoice this one credits.
+  final String creditsLineId;
 }
 
 /// The structured facts of [line], null for a legacy line; throws
@@ -55,12 +60,15 @@ StructuredCommercialLine? structuredCommercialLine(
 }) {
   final commercial = line.commercial;
   if (commercial == null) return null;
+  // #4162 -- a credit note's line credits one line (positive quantity,
+  // negated net, 1043); any other line charges (positive net).
+  final credits = commercial is CommercialLineV1 && commercial.creditsLineId.isNotEmpty;
   if (commercial is! CommercialLineV1 ||
-      creditNote ||
+      credits != creditNote ||
       commercial.isCorrection ||
       !commercial.exportable ||
       commercial.unitPrice.gross ||
-      commercial.amounts.netMinor < 0 ||
+      (credits ? commercial.amounts.netMinor > 0 : commercial.amounts.netMinor < 0) ||
       commercial.amounts.currency != currency.trim().toUpperCase() ||
       commercial.unitPrice.currency != commercial.amounts.currency) {
     throw const CommercialOutputBlocked();
@@ -69,7 +77,8 @@ StructuredCommercialLine? structuredCommercialLine(
   return StructuredCommercialLine(
     quantity: commercial.quantity.text,
     unitCode: commercial.unit.unEceCode,
-    netCents: commercial.amounts.netMinor,
+    netCents: credits ? -commercial.amounts.netMinor : commercial.amounts.netMinor,
+    creditsLineId: commercial.creditsLineId,
     unitPrice: _atLeastCurrencyPlaces(
       commercial.unitPrice.amount.text,
       exponentOf(currency),

@@ -101,5 +101,13 @@
   "invoiceCreditNoteCitedUnknown": "Die Rechnung, die diese Gutschrift gutschreibt, konnte nicht gelesen werden; ihre E-Rechnung wurde nicht erstellt. Öffnen Sie die Rechnungen erneut und versuchen Sie es noch einmal.",
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteCitesLine": "Gutschrift zu Position {line} der Rechnung {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there",
+    "placeholders": {
+      "line": {"type": "int"},
+      "number": {"type": "String"}
+    }
   }
 }

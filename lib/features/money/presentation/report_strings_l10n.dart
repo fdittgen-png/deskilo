@@ -48,6 +48,7 @@ ReportStrings reportStringsOf(
     subscriptionMonth: l10n.billSubscriptionMonth,
     nameDashLabel: l10n.titleDashDetail('{name}', '{label}'),
     cancelledLine: l10n.invoiceLineCancelled,
+    creditedLine: l10n.invoiceCreditNoteCitesLine,
     daysOpen: l10n.reminderPdfDaysOpenLine,
     countryName: (code) => localizedCountryName(l10n, code),
   );

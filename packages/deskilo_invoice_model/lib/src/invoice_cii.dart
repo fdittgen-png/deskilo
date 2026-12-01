@@ -67,6 +67,13 @@ class _CiiWriter {
   final XmlBuilder builder = XmlBuilder();
 
   Invoice get invoice => input.invoice;
+
+  /// #4162 -- a credit note (381) states its lines and amounts as what it
+  /// credits, positive, like the UBL CreditNote (#1919); EN 16931 wants at
+  /// least one line (BR-16). One that nets money received is refused before
+  /// it is sent (readiness) and keeps the charges-and-prepaid statement.
+  bool get statesCredit => invoice.isCreditNote && totals.moneyCents == 0;
+  int get sign => statesCredit ? -1 : 1;
   InvoiceParty get seller => input.seller;
   InvoiceParty get buyer => input.buyer;
 
@@ -109,7 +116,8 @@ class _CiiWriter {
       context();
       document();
       builder.element('rsm:SupplyChainTradeTransaction', nest: () {
-        for (final (i, line) in totals.charges.indexed) {
+        for (final (i, line)
+            in (statesCredit ? totals.supplies : totals.charges).indexed) {
           tradeLine(i, line);
         }
         agreement();
@@ -173,14 +181,17 @@ class _CiiWriter {
     );
     // BT-131/BT-146 are tax-exclusive: split the gross like the
     // breakdown does.
-    final lineNet =
-        exact?.netCents ?? vatSplit(line.amountCents, line.vatPercent).netCents;
+    final lineNet = exact?.netCents ??
+        sign * vatSplit(line.amountCents, line.vatPercent).netCents;
     // #1091 — divisibility is tested on the NET, which is what the
     // unit price is emitted from. See invoice_ubl.dart.
-    final quantity = line.quantity > 1 && lineNet % line.quantity == 0
+    final units = line.quantity > 1 && lineNet.abs() % line.quantity == 0
         ? line.quantity
         : 1;
-    final unitCents = lineNet ~/ quantity;
+    // A charge netted on a credit note is a negative quantity at a positive
+    // price, as in the UBL (BR-27).
+    final quantity = lineNet < 0 ? -units : units;
+    final unitCents = lineNet.abs() ~/ units;
     // #2356 — the category the server froze on the line wins (a Z
     // zero-rated line of a VAT-registered seller); an older line derives it.
     final lineCategory = line.vatCategory.isNotEmpty
@@ -190,6 +201,10 @@ class _CiiWriter {
       builder
         ..element('ram:AssociatedDocumentLineDocument', nest: () {
           ram('LineID', '${index + 1}');
+          // #4162 -- BT-127: the line of the preceding invoice a credit-note line credits.
+          if (creditedLineNoteOf(input, exact) case final note?) {
+            builder.element('ram:IncludedNote', nest: () => ram('Content', note));
+          }
         })
         ..element('ram:SpecifiedTradeProduct', nest: () {
           ram('Name', input.lineText(line));
@@ -373,7 +388,7 @@ class _CiiWriter {
 
   void taxGroup(InvoiceVatTotal total) {
     builder.element('ram:ApplicableTradeTax', nest: () {
-      money('CalculatedAmount', total.vatCents);
+      money('CalculatedAmount', sign * total.vatCents);
       ram('TypeCode', 'VAT');
       if (total.category != 'S') {
         // #2440 — BT-120 per category: the rate's own reason first.
@@ -382,7 +397,7 @@ class _CiiWriter {
             : totals.exemptionText;
         if (reason.isNotEmpty) ram('ExemptionReason', reason);
       }
-      money('BasisAmount', total.netCents);
+      money('BasisAmount', sign * total.netCents);
       ram('CategoryCode', total.category);
       if (total.category != 'S' && totals.exemptionCode.isNotEmpty) {
         ram('ExemptionReasonCode', totals.exemptionCode);
@@ -415,17 +430,19 @@ class _CiiWriter {
   void monetarySummation() {
     builder.element('ram:SpecifiedTradeSettlementHeaderMonetarySummation',
         nest: () {
-      money('LineTotalAmount', totals.netCents);
-      money('TaxBasisTotalAmount', totals.netCents);
-      money('TaxTotalAmount', totals.taxCents,
+      money('LineTotalAmount', sign * totals.netCents);
+      money('TaxBasisTotalAmount', sign * totals.netCents);
+      money('TaxTotalAmount', sign * totals.taxCents,
           {'currencyID': invoice.currency});
-      // The grand total is the gross the member was charged.
-      money('GrandTotalAmount', totals.chargesCents);
-      if (totals.prepaidCents > 0) {
+      // The grand total is the gross the member was charged; on a credit
+      // note, the gross it credits.
+      money('GrandTotalAmount',
+          statesCredit ? sign * invoice.totalCents : totals.chargesCents);
+      if (!statesCredit && totals.prepaidCents > 0) {
         money('TotalPrepaidAmount', totals.prepaidCents);
       }
-      // The solde — what is left to pay.
-      money('DuePayableAmount', invoice.totalCents);
+      // The solde — what is left to pay (or to give back).
+      money('DuePayableAmount', sign * invoice.totalCents);
     });
   }
 }
