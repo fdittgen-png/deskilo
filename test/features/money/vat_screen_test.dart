@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/text/text_limits.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -353,5 +354,26 @@ void main() {
       ];
     await pumpVat(tester, money: money, workspace: workspace);
     expect(find.byKey(const ValueKey('vat-rate-law-0')), findsNothing);
+  });
+
+  testWidgets('a rate label stops at the width the rates table stores, so '
+      'the save is never refused for its length', (tester) async {
+    final money = await pumpVat(tester);
+
+    await tester.tap(find.byKey(const ValueKey('vat-add-rate')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('vat-rate-label-0')),
+      'R' * (TextLimits.vatRateLabel + 1),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('vat-rate-percent-0')),
+      '20',
+    );
+    await tester.tap(find.byKey(const ValueKey('vat-save')));
+    await tester.pumpAndSettle();
+
+    expect(TextLimits.vatRateLabel, 40, reason: 'vat_rates.label between 1 and 40 (0072)');
+    expect(money.vatRates.single.label, 'R' * TextLimits.vatRateLabel);
   });
 }
