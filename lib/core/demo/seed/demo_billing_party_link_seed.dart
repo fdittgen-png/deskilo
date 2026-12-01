@@ -24,6 +24,13 @@ import 'demo_practice_seed.dart' show demoPracticeSpace;
 /// The Demo's verified link: Lindner Beratung → the Berlin practice.
 const demoLindnerLinkId = 'demo-link-lindner';
 
+/// The Demo session's links: between businesses, so one set for the fixture,
+/// whichever space is open and whoever the persona is.
+FakeBillingPartyLinkRepository demoBillingPartyLinks(DemoFixture fixture) =>
+    _sessions[fixture] ??= seedDemoBillingPartyLinks(fixture);
+
+final _sessions = Expando<FakeBillingPartyLinkRepository>('billing party links');
+
 FakeBillingPartyLinkRepository seedDemoBillingPartyLinks(DemoFixture fixture) {
   Future<Member?> mine(String workspaceId) async =>
       (await fixture.workspaces.fetchMyMembers())

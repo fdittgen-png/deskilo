@@ -25,7 +25,7 @@ void main() {
 
   setUp(() => fixture = DemoFixture.build());
 
-  BillingPartyLinkRepository links() => fixture.stores.home.billingPartyLinks;
+  BillingPartyLinkRepository links() => demoBillingPartyLinks(fixture);
 
   List<WorkspaceEvent> notices() => [
     for (final e in fixture.events.events)
