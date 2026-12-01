@@ -84,7 +84,8 @@ class DemoStockCycleCounts implements StockCycleCounts {
       active: true,
     );
     final due = now.subtract(const Duration(days: 9));
-    final costs = {for (final r in (await _registry.page(_workspaceId, limit: PageSizes.stockPageMax)).rows) r.itemId: r.cost};
+    final page = await _registry.page(_workspaceId, limit: PageSizes.stockPageMax);
+    final costs = {for (final r in page.rows) r.itemId: r.cost};
     final rows = [
       for (final r in await _ledger.onHand())
         if ((_value(r, costs) ?? 0) >= 2000) r,
