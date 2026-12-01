@@ -66,7 +66,7 @@ void main() {
       'reservations': container.read(reservationRepositoryProvider),
       'events': container.read(eventRepositoryProvider),
       'calendar': container.read(calendarRepositoryProvider),
-      'money': container.read(moneyRepositoryProvider),
+      'money': container.read(expenseRepositoryProvider),
       'purchases': container.read(purchaseRepositoryProvider),
       'suppliers': container.read(supplierRepositoryProvider),
     };
@@ -77,7 +77,7 @@ void main() {
       'reservations': container.read(reservationRepositoryProvider),
       'events': container.read(eventRepositoryProvider),
       'calendar': container.read(calendarRepositoryProvider),
-      'money': container.read(moneyRepositoryProvider),
+      'money': container.read(expenseRepositoryProvider),
       'purchases': container.read(purchaseRepositoryProvider),
       'suppliers': container.read(supplierRepositoryProvider),
     };

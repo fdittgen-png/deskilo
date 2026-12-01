@@ -205,9 +205,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ),
     eventRepositoryProvider.overrideWith((ref) => open(ref).events),
     calendarRepositoryProvider.overrideWith((ref) => open(ref).calendar),
-    // #2591 — each money port has its own demo adapter over the space's
-    // one in-memory store; the facade stays for the tests that read it.
-    moneyRepositoryProvider.overrideWith(money),
+    // #2591 / #4404 — each money port has its own demo adapter over the
+    // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.
     bankStatementRepositoryProvider.overrideWith((ref) {
       return demoPickSpace<FakeBankStatementRepository>(ref, banks)

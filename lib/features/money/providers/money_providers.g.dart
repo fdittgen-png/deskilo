@@ -8,49 +8,6 @@ part of 'money_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-
-@ProviderFor(moneyRepository)
-final moneyRepositoryProvider = MoneyRepositoryProvider._();
-
-final class MoneyRepositoryProvider
-    extends
-        $FunctionalProvider<MoneyRepository, MoneyRepository, MoneyRepository>
-    with $Provider<MoneyRepository> {
-  MoneyRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'moneyRepositoryProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$moneyRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<MoneyRepository> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  MoneyRepository create(Ref ref) {
-    return moneyRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(MoneyRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<MoneyRepository>(value),
-    );
-  }
-}
-
-String _$moneyRepositoryHash() => r'9bdaea43040eabcd9fbb098c331362166871db1d';
-
 /// The signed-in member's statement for a period ('yyyy-MM').
 /// #1449 — the decision behind Register payment: the sheet says what was
 /// chosen, this says which month it belongs to and whether there is

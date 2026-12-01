@@ -24,14 +24,12 @@ import '../application/save_legal_identity.dart';
 import '../application/schedule_expense.dart';
 import '../application/settle_invoices.dart';
 import '../application/submit_expense.dart';
-import '../data/supabase_money_repository.dart';
 import '../domain/billing_rules.dart' show BillingRules;
 import '../domain/dunning.dart';
 import '../domain/einvoice_gateway.dart';
 import '../domain/fee_band.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/member_account.dart';
-import '../domain/money_repository.dart';
 import '../domain/package.dart';
 import '../domain/payment_intent.dart';
 import '../domain/price_negotiation.dart';
@@ -39,7 +37,6 @@ import '../domain/service_item.dart';
 import '../domain/statement.dart';
 import '../domain/subscription_levels.dart';
 import '../domain/workspace_status.dart';
-import 'credit_providers.dart';
 import 'money_queries_providers.dart';
 
 export '../domain/bill_sections.dart' show currentPeriod;
@@ -48,23 +45,6 @@ export 'money_queries_providers.dart';
 export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
 
 part 'money_providers.g.dart';
-
-@Riverpod(keepAlive: true)
-MoneyRepository moneyRepository(Ref ref) => SupabaseMoneyRepository(
-      ref.watch(moneyClientProvider),
-      invoices: ref.watch(invoiceQueriesProvider),
-      accounts: ref.watch(memberAccountQueriesProvider),
-      templates: ref.watch(reportTemplateRepositoryProvider),
-      commands: ref.watch(invoiceCommandsProvider),
-      tax: ref.watch(taxReportingRepositoryProvider),
-      terms: ref.watch(commercialTermsProvider),
-      expenses: ref.watch(expenseRepositoryProvider),
-      dunning: ref.watch(dunningRepositoryProvider),
-      billing: ref.watch(billingRulesRepositoryProvider),
-      numbering: ref.watch(documentNumberingProvider),
-      accountCommands: ref.watch(memberAccountCommandsProvider),
-      payments: ref.watch(paymentGatewayRepositoryProvider),
-      eInvoices: ref.watch(eInvoiceTransmissionsProvider));
 
 /// The signed-in member's statement for a period ('yyyy-MM').
 /// #1449 — the decision behind Register payment: the sheet says what was

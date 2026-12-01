@@ -157,7 +157,7 @@ void main() {
     addTearDown(container.dispose);
     container.listen(currentWorkspaceProvider, (_, _) {});
     expect((await container.read(currentWorkspaceProvider.future))?.id, 'ws-1');
-    expect(container.read(moneyRepositoryProvider), same(fixture.money));
+    expect(container.read(expenseRepositoryProvider), same(fixture.money.expenses));
 
     container
         .read(activeWorkspaceIdProvider.notifier)
@@ -167,8 +167,8 @@ void main() {
       demoSecondSpaceId,
     );
     expect(
-      container.read(moneyRepositoryProvider),
-      same(fixture.secondSpace.money),
+      container.read(expenseRepositoryProvider),
+      same(fixture.secondSpace.money.expenses),
     );
     expect(
       container.read(floorPlanRepositoryProvider),
