@@ -5,29 +5,31 @@
 // 1048 (an id that names no business that can be asked is refused one way, a
 // replay answers the same link, only an admin of the business asked decides,
 // either side ends a link).
+import 'dart:async';
+
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 
 class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   FakeBillingPartyLinkRepository({
     required this.businesses,
-    bool Function(String workspaceId)? mayManage,
-    bool Function(String workspaceId)? isAdminOf,
+    FutureOr<bool> Function(String workspaceId)? mayManage,
+    FutureOr<bool> Function(String workspaceId)? isAdminOf,
     this.onRequested,
     DateTime Function()? clock,
   }) : mayManage = mayManage ?? _always,
        isAdminOf = isAdminOf ?? _always,
        _clock = clock ?? DateTime.now;
 
-  static bool _always(String _) => true;
+  static FutureOr<bool> _always(String _) => true;
 
   /// The businesses that exist, by id, with their names.
   final Map<String, String> businesses;
 
   /// Whether the signed-in person manages the billing customers of a business.
-  bool Function(String workspaceId) mayManage;
+  FutureOr<bool> Function(String workspaceId) mayManage;
 
   /// Whether the signed-in person is an admin of a business.
-  bool Function(String workspaceId) isAdminOf;
+  FutureOr<bool> Function(String workspaceId) isAdminOf;
 
   /// Told of each new request: the business asked and the link (the inbox notice).
   final void Function(String targetWorkspaceId, String linkId)? onRequested;
@@ -78,7 +80,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   Future<List<AskedBillingPartyLink>> askedOf(String workspaceId) async {
     calls.add('askedOf');
     _check();
-    if (!isAdminOf(workspaceId)) _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    if (!await isAdminOf(workspaceId)) {
+      _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    }
     return [
       for (final l in _links.reversed)
         if (l.link.targetWorkspaceId == workspaceId)
@@ -103,7 +107,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   ) async {
     calls.add('request');
     _check();
-    if (!mayManage(workspaceId)) _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    if (!await mayManage(workspaceId)) {
+      _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    }
     final replayed = _byRequest['$workspaceId/$requestId'];
     if (replayed != null) {
       final link = _find(replayed).link;
@@ -144,7 +150,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     _check();
     final i = _indexOf(linkId);
     final l = _links[i];
-    if (!isAdminOf(l.link.targetWorkspaceId)) {
+    if (!await isAdminOf(l.link.targetWorkspaceId)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
     final next = accept
@@ -163,7 +169,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     _check();
     final i = _indexOf(linkId);
     final l = _links[i];
-    if (!mayManage(l.seller) && !isAdminOf(l.link.targetWorkspaceId)) {
+    if (!await mayManage(l.seller) && !await isAdminOf(l.link.targetWorkspaceId)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
     if (l.link.state == BillingPartyLinkState.revoked) return;
