@@ -222,18 +222,7 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const UnitsOfMeasureScreen(),
     ),
-    // #4168 — the customer links other businesses asked of this one; its
-    // admin answers (the server reads them to an admin only).
-    GoRoute(
-      path: Routes.settingsCustomerLinks,
-      redirect: env.guard(
-        const RouteAccess(
-          permission: WorkspacePermission.manageMembers,
-          to: '/settings',
-        ),
-      ),
-      builder: (context, state) => const CustomerLinksScreen(),
-    ),
+    _customerLinksRoute(env), // #4168
     GoRoute(
       path: Routes.settingsDevices,
       redirect: env.guard(
@@ -466,3 +455,16 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
     ),
   ];
 }
+
+/// #4168 — the customer links other businesses asked of this one; its admin
+/// answers (the server reads them to an admin only).
+GoRoute _customerLinksRoute(RouteEnv env) => GoRoute(
+  path: Routes.settingsCustomerLinks,
+  redirect: env.guard(
+    const RouteAccess(
+      permission: WorkspacePermission.manageMembers,
+      to: '/settings',
+    ),
+  ),
+  builder: (context, state) => const CustomerLinksScreen(),
+);
