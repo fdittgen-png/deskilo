@@ -37,6 +37,10 @@ final _patched = [
   RegExp(r"proname\s*=\s*'(\w+)'", caseSensitive: false),
   RegExp(r"'public\.(\w+)'\s*::\s*regproc", caseSensitive: false),
   RegExp(r"anchor_replace\(\s*'(?:public\.)?(\w+)'", caseSensitive: false),
+  // #4563: the body a patch reads, and an `alter function` (its volatility,
+  // security or search_path is in the line, and in the body digest too)
+  RegExp(r"pg_get_functiondef\(\s*'public\.(\w+)", caseSensitive: false),
+  RegExp(r'alter\s+function\s+public\.(\w+)', caseSensitive: false),
 ];
 final _alterConstraint = RegExp(
   r'alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?public\.(\w+)[^;]*'
@@ -52,7 +56,13 @@ final _triggerOn = RegExp(
 String _code(String sql) =>
     sql.split('\n').map((l) => l.replaceFirst(RegExp(r'--.*$'), '')).join('\n');
 
-MigrationScope scan(String migration) {
+/// What [migration] determines. With [complete] (#4563: the lines are read in
+/// the same rolled-back transaction as the lane's other migrations) a routine
+/// patched by anchor or altered, and an existing table whose constraints or
+/// triggers change, are owned too: their lines are whatever dev holds after
+/// the migrations. Only a patch loop that names its routines in data stays
+/// unpredicted.
+MigrationScope scan(String migration, {bool complete = false}) {
   final sql = _code(migration);
   final routines = {
     for (final m in _create.allMatches(sql)) m.group(1)!,
@@ -60,32 +70,60 @@ MigrationScope scan(String migration) {
   };
   final tables = {for (final m in _createTable.allMatches(sql)) m.group(1)!};
   final unsafe = <String>[];
+  var named = false;
   for (final re in _patched) {
     for (final m in re.allMatches(sql)) {
       final name = m.group(1)!;
-      routines.remove(name);
-      unsafe.add('routine $name is patched by anchor');
+      named = true;
+      if (complete) {
+        routines.add(name);
+      } else {
+        routines.remove(name);
+        unsafe.add('routine $name is patched by anchor');
+      }
     }
   }
   // A patch loop names its routines in data (`p.proname = v_step.fn`),
   // not in a pattern above: any pg_get_functiondef left unexplained is an
   // anchored patch whose digest only the CI replay knows.
-  if (unsafe.isEmpty &&
-      RegExp('pg_get_functiondef', caseSensitive: false).hasMatch(sql)) {
+  final reads = RegExp(r'pg_get_functiondef\s*\(', caseSensitive: false)
+      .allMatches(sql)
+      .length;
+  // a read is named when it reads 'public.<name>' or picks its routine by a
+  // quoted proname; a proname taken from data names nothing
+  final readsNamed =
+      RegExp(r"pg_get_functiondef\(\s*'public\.\w+", caseSensitive: false)
+          .allMatches(sql)
+          .length +
+      RegExp(r"proname\s*=\s*'\w+'", caseSensitive: false).allMatches(sql).length;
+  if (complete ? reads > readsNamed : !named && reads > 0) {
     unsafe.add('a routine is patched by anchor (names not parsed)');
   }
   for (final m in _alterConstraint.allMatches(sql)) {
-    if (!tables.contains(m.group(1))) {
+    if (tables.contains(m.group(1))) continue;
+    if (complete) {
+      tables.add(m.group(1)!);
+    } else {
       unsafe.add('constraints of existing table ${m.group(1)} change');
     }
   }
   for (final m in _triggerOn.allMatches(sql)) {
-    if (!tables.contains(m.group(1))) {
+    if (tables.contains(m.group(1))) continue;
+    if (complete) {
+      tables.add(m.group(1)!);
+    } else {
       unsafe.add('a trigger on existing table ${m.group(1)} changes');
     }
   }
   return MigrationScope(routines, tables, unsafe.toSet().toList()..sort());
 }
+
+/// The scopes of several migrations as one: what any of them owns.
+MigrationScope union(Iterable<MigrationScope> scopes) => MigrationScope(
+  {for (final s in scopes) ...s.routines},
+  {for (final s in scopes) ...s.tables},
+  ({for (final s in scopes) ...s.unsafe}.toList()..sort()),
+);
 
 /// The contract query (`scripts/contract_check.sh --print-sql`), narrowed to
 /// [scope] and returned as ONE json array, in the file's order.

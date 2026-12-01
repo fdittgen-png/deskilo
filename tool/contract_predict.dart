@@ -15,6 +15,17 @@
 // on dev equal the replay's (verified for 0330 and 0332). An anchored
 // patch is refused: dev's long-patched bodies drift from the replay, so
 // that routine's digest still comes from the CI artifact (exit 2).
+//
+// #4563 -- the lane's whole set, read in one rolled-back step with the function
+// snapshots (tool/migration_predict.sh runs these two):
+//   dart run tool/contract_predict.dart query <migration>...
+//     → the contract select of everything the migrations change: what they
+//       define whole, what they patch by anchor or alter, and every
+//       constraint and trigger of a table they create or change
+//   dart run tool/contract_predict.dart splice <result.json> <migration>...
+//     → splices that answer into assets/instance/contract.txt
+// A patched or altered routine's line is dev's after the migrations: the
+// database job's comparison with the replay stays the proof.
 import 'dart:io';
 
 import 'contract_predict/predict.dart';
@@ -26,10 +37,17 @@ const _script = 'scripts/contract_check.sh';
 void main(List<String> args) => exitCode = run(args);
 
 int run(List<String> args) {
+  if (args.isNotEmpty && args[0] == 'query' && args.length >= 2) {
+    return _query(args.sublist(1));
+  }
+  if (args.isNotEmpty && args[0] == 'splice' && args.length >= 3) {
+    return _splice(args[1], args.sublist(2));
+  }
   if (args.length < 2 || !{'sql', 'apply'}.contains(args[0])) {
     stderr.writeln(
       'usage: contract_predict.dart sql <migration> | '
-      'apply <migration> <result.json>',
+      'apply <migration> <result.json> | query <migration>... | '
+      'splice <result.json> <migration>...',
     );
     return 64;
   }
@@ -61,4 +79,38 @@ int run(List<String> args) {
     );
   }
   return scope.unsafe.isEmpty ? 0 : 2;
+}
+
+MigrationScope _completeScope(List<String> migrations) => union([
+  for (final m in migrations) scan(File(m).readAsStringSync(), complete: true),
+]);
+
+int _report(MigrationScope scope) {
+  for (final u in scope.unsafe) {
+    stderr.writeln('NOT PREDICTED: $u — its digest comes from the CI artifact');
+  }
+  return scope.unsafe.isEmpty ? 0 : 2;
+}
+
+int _query(List<String> migrations) {
+  final scope = _completeScope(migrations);
+  final printed = Process.runSync('bash', [_script, '--print-sql']);
+  if (printed.exitCode != 0) {
+    stderr.writeln('$_script --print-sql failed: ${printed.stderr}');
+    return 1;
+  }
+  stdout.writeln(predictionSql(printed.stdout as String, scope));
+  return _report(scope);
+}
+
+int _splice(String result, List<String> migrations) {
+  final scope = _completeScope(migrations);
+  final entries = parseEntries(File(result).readAsStringSync());
+  final file = File(_contract);
+  file.writeAsStringSync(splice(file.readAsStringSync(), scope, entries));
+  stdout.writeln(
+    'spliced ${entries.length} entries for '
+    '${scope.routines.length} routines, ${scope.tables.length} tables',
+  );
+  return _report(scope);
 }

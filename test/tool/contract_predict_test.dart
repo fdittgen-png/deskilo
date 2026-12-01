@@ -101,4 +101,75 @@ end $m$;
 ''');
     expect(s.unsafe, ['a routine is patched by anchor (names not parsed)']);
   });
+
+  // #4563 -- the lane's one prediction step reads, in the same rolled-back
+  // transaction, what a patch or an alter leaves: those routines and tables
+  // are owned too, and only a patch loop naming its routines in data is not.
+  test('complete: an anchored patch and an alter function are owned', () {
+    final s = scan(r'''
+do $p$ begin
+  v := pg_get_functiondef('public.event_type_view_permissions(text)'::regprocedure);
+  select pg_get_functiondef(p.oid) into w from pg_proc p where proname = 'calendar_items';
+end $p$;
+alter function public.template_walk_payload(jsonb, jsonb) stable;
+''', complete: true);
+    expect(s.routines, {
+      'event_type_view_permissions',
+      'calendar_items',
+      'template_walk_payload',
+    });
+    expect(s.unsafe, isEmpty);
+  });
+
+  test('complete: an existing table whose constraints or triggers change is '
+      'owned whole', () {
+    final s = scan('''
+alter table public.reservations add constraint r_y check (true);
+create trigger links_tell after insert on public.billing_party_links
+  for each row execute function public.f();
+''', complete: true);
+    expect(s.tables, {'reservations', 'billing_party_links'});
+    expect(s.unsafe, isEmpty);
+  });
+
+  test('complete: a patch loop that names its routines in data stays '
+      'unpredicted', () {
+    final s = scan(r'''
+do $m$ begin
+  v := pg_get_functiondef('public.named_one(text)'::regprocedure);
+  for v in select * from (values ('mcp_execute_v1', 'x')) t(fn, a) loop
+    select pg_get_functiondef(p.oid) into d from pg_proc p where p.proname = v.fn;
+  end loop;
+end $m$;
+''', complete: true);
+    expect(s.routines, contains('named_one'));
+    expect(s.unsafe, ['a routine is patched by anchor (names not parsed)']);
+  });
+
+  test('without complete, an alter function is still refused, as before', () {
+    expect(
+      scan('alter function public.template_walk_payload(jsonb, jsonb) stable;')
+          .unsafe,
+      ['routine template_walk_payload is patched by anchor'],
+    );
+  });
+
+  test('complete: the scopes of 1043 to 1048 as one, spliced with the lines '
+      'already there, reproduce the contract byte for byte', () {
+    final scope = union([
+      for (final n in ['1043_', '1044_', '1045_', '1046_', '1047_', '1048_'])
+        scan(migration(n), complete: true),
+    ]);
+    expect(scope.routines, containsAll(['void_invoice', 'template_walk_payload']));
+    final owned = [
+      for (final e in contract.split('\n'))
+        if (scope.routines.any((r) => e.startsWith('routine public.$r(')) ||
+            scope.tables.any(
+              (t) => e.startsWith('constraint $t.') || e.startsWith('trigger $t.'),
+            ))
+          e,
+    ];
+    expect(owned, isNotEmpty);
+    expect(splice(contract, scope, owned), contract);
+  });
 }
