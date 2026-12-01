@@ -58,7 +58,7 @@ void main() {
 
   Future<(StoredBankStatement, StoredBankLine)> matchedLine(
     String invoice,
-    String resolution,
+    MatchResolution resolution,
   ) async {
     final result = await bank.importStatement(
       'ws-1',
@@ -125,7 +125,7 @@ void main() {
 
   testWidgets('a matched movement in is undone with a reason; only whoever '
       'may match has the door', (tester) async {
-    final (statement, line) = await matchedLine('I1', 'exact');
+    final (statement, line) = await matchedLine('I1', MatchResolution.exact);
     final tile = find.byKey(ValueKey('bank-line-tile-${line.id}'));
 
     await pump(tester, statement, canMatch: false);
@@ -160,7 +160,7 @@ void main() {
   testWidgets('a match that issued a credit note says why it is not undone '
       'here, and changes nothing', (tester) async {
     money.invoices.add(_invoice('I3', 8000));
-    final (statement, line) = await matchedLine('I3', 'over_credit_note');
+    final (statement, line) = await matchedLine('I3', MatchResolution.overCreditNote);
     await pump(tester, statement, canMatch: true);
 
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${line.id}')));

@@ -109,6 +109,8 @@ Map<String, Object?> demoTillFrozenLine(TillLine l, int gross, int tax, {require
     'unit': {'code': l.unit, 'label': l.unit},
     'amounts': {'currency': currency, 'net_minor': '${gross - tax}', 'tax_minor': '$tax', 'gross_minor': '$gross', 'rule': 'half_up_per_line'},
   },
+  // #4573 -- as the server freezes it (1053): the age the cashier confirmed, and who did
+  if (l.ageConfirmed != null) 'age_confirmed': {'min_age': l.ageConfirmed, 'by': 'demo-member'},
 };
 
 /// [t] with a new state, reconciliation or provider reference.

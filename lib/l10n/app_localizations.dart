@@ -71428,6 +71428,12 @@ abstract class AppLocalizations {
   /// **'The registry names no counter operation for {country}: nothing is supported, and the till sells nothing.'**
   String tillReadinessUnknownCountry(String country);
 
+  /// #4573 under a receipt line: the customer's minimum age the cashier confirmed at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}+ checked'**
+  String tillReceiptAgeChecked(String age);
+
   /// #4368 the till's receipt printer
   ///
   /// In en, this message translates to:

@@ -9,6 +9,7 @@
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/providers/money_face_controller.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -119,7 +120,7 @@ void main() {
       invoiceId: id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),
-      resolution: 'exact',
+      resolution: MatchResolution.exact,
     );
     await pumpFaces(tester, money: money);
     await face(tester, MoneyFace.invoices);

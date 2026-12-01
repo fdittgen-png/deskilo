@@ -117,14 +117,14 @@ void main() {
     );
     statementId = result.statementId;
     lines = await bank.fetchLines(statementId);
-    Future<void> match(int n, String invoice, String resolution, [String note = '']) =>
+    Future<void> match(int n, String invoice, MatchResolution resolution, [String note = '']) =>
         bank.matchLine(lines[n - 1].id, invoiceId: 'id-$invoice', resolution: resolution, note: note);
-    await match(1, 'I1', 'exact');
-    await match(2, 'I2', 'over_credit_note');
-    await match(3, 'I3', 'under_accepted', 'first part');
-    await match(4, 'I3', 'under_accepted', 'second part');
-    await match(5, 'I4', 'exact');
-    await match(6, 'I5', 'exact');
+    await match(1, 'I1', MatchResolution.exact);
+    await match(2, 'I2', MatchResolution.overCreditNote);
+    await match(3, 'I3', MatchResolution.underAccepted, 'first part');
+    await match(4, 'I3', MatchResolution.underAccepted, 'second part');
+    await match(5, 'I4', MatchResolution.exact);
+    await match(6, 'I5', MatchResolution.exact);
   });
 
   test('undone: the invoice is open again, the payment stays, and the '
@@ -202,7 +202,7 @@ void main() {
     final paymentBefore = money.invoiceMatchesStore['id-I1']!.paymentLedgerId;
     await commands.unmatchIn(await line(1), reason: 'x', requestId: 'r1');
     expect(
-      await bank.matchLine((await line(1)).id, invoiceId: 'id-I1', resolution: 'exact', note: ''),
+      await bank.matchLine((await line(1)).id, invoiceId: 'id-I1', resolution: MatchResolution.exact, note: ''),
       BankLineStatus.matched,
     );
     expect(money.invoiceMatchesStore['id-I1']!.paymentLedgerId, paymentBefore);
@@ -293,7 +293,7 @@ void main() {
       ..invoices.add(_invoice('I6', 10000));
     expect(
       await bank.matchLine((await line(7)).id,
-          invoiceId: 'id-I6', resolution: 'exact', note: ''),
+          invoiceId: 'id-I6', resolution: MatchResolution.exact, note: ''),
       BankLineStatus.pending,
     );
     final seventh = (await line(7)).id;

@@ -23,5 +23,6 @@
   "tillReceiptTotal": "Summe {amount}",
   "tillReceiptIssuedUnder": "Ausgestellt nach: {specification} ({version})",
   "tillReceiptDisagrees": "Die Beträge dieses Belegs stimmen nicht miteinander überein. Er wird gezeigt, wie er festgeschrieben wurde; sagen Sie es Ihrer Verwaltung.",
-  "tillReceiptUnreadable": "Dieser Beleg wurde von einer neueren Version von DesKilo geschrieben: Aktualisieren Sie die App, um ihn zu lesen."
+  "tillReceiptUnreadable": "Dieser Beleg wurde von einer neueren Version von DesKilo geschrieben: Aktualisieren Sie die App, um ihn zu lesen.",
+  "tillReceiptAgeChecked": "Alter {age}+ geprüft"
 }

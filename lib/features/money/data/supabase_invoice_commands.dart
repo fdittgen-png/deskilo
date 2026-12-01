@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/validation/pending_validation.dart';
@@ -134,7 +135,7 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
-    required String resolution,
+    required MatchResolution resolution,
     String note = '',
     int? amountCents,
   }) async {
@@ -143,7 +144,7 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
       params: {
         'p_invoice_id': invoiceId,
         'p_payment_ledger_id': paymentLedgerId,
-        'p_resolution': resolution,
+        'p_resolution': resolution.wire,
         'p_note': note,
         // Only when given: an installation before 0717 has no fifth
         // parameter, and every match there must keep working (#3671).

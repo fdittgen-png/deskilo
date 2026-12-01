@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'billing_rules.dart';
@@ -127,14 +128,13 @@ abstract interface class InvoiceCommands {
 
   /// Matches an open invoice to a REGISTERED payment (RPC
   /// `match_invoice`, 0068): the amount comes from the selected ledger
-  /// payment — never typed. [resolution] ∈ exact | over_forced |
-  /// over_credit_note | under_accepted; the forced paths REQUIRE
-  /// [note]. [amountCents] is the part of the payment this invoice takes
+  /// payment — never typed. A forced [resolution] (over or under) REQUIRES
+  /// [note]; [MatchResolution.unknown] is never sent. [amountCents] is the part of the payment this invoice takes
   /// (#3671, `p_amount_cents`); absent, it takes what is left of it.
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
-    required String resolution,
+    required MatchResolution resolution,
     String note = '',
     int? amountCents,
   });

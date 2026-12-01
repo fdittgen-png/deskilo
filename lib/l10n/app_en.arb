@@ -57825,6 +57825,15 @@
       }
     }
   },
+  "tillReceiptAgeChecked": "Age {age}+ checked",
+  "@tillReceiptAgeChecked": {
+    "description": "#4573 under a receipt line: the customer's minimum age the cashier confirmed at the till",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
   "tillReceiptCash": "Cash",
   "@tillReceiptCash": {
     "description": "#4368 the till's receipt printer"

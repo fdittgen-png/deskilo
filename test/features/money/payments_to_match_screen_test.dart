@@ -45,14 +45,14 @@ class _Repo extends FakeMoneyRepository {
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
-    required String resolution,
+    required MatchResolution resolution,
     String note = '',
     int? amountCents,
   }) async {
     final failure = failWith;
     if (failure != null) throw failure;
     await matching?.future;
-    matched.add('$invoiceId<-$paymentLedgerId:$resolution');
+    matched.add('$invoiceId<-$paymentLedgerId:${resolution.wire}');
     usePayment(
       paymentLedgerId,
       amountCents ??

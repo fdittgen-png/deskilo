@@ -441,7 +441,7 @@ class FakeMoneyRepository with DemoClaimsStore implements MoneyRepository, Accou
   String seedPayment(String memberId, int amountCents, {String description = '', String? period}) => seeds.seedPayment(memberId, amountCents, description: description, period: period);
 
   String seedCreditNote(String memberId, int amountCents, {String description = 'Credit note', String? period}) => seeds.seedCreditNote(memberId, amountCents, description: description, period: period);
-  @override Future<void> matchInvoice({required String invoiceId, required String paymentLedgerId, required String resolution, String note = '', int? amountCents}) => invoiceCommands.matchInvoice(invoiceId: invoiceId, paymentLedgerId: paymentLedgerId, resolution: resolution, note: note, amountCents: amountCents);
+  @override Future<void> matchInvoice({required String invoiceId, required String paymentLedgerId, required MatchResolution resolution, String note = '', int? amountCents}) => invoiceCommands.matchInvoice(invoiceId: invoiceId, paymentLedgerId: paymentLedgerId, resolution: resolution, note: note, amountCents: amountCents);
   UsageRecord seedUsage({required int reservedMinutes, int? actualMinutes, String memberId = 'member-1', String period = '2026-08', String space = 'Desk A1'}) => seeds.seedUsage(reservedMinutes: reservedMinutes, actualMinutes: actualMinutes, memberId: memberId, period: period, space: space);
 
   @override Future<UsageRead> readUsageRecords({required String workspaceId, required String period, String? memberId}) => accountQueries.readUsageRecords(workspaceId: workspaceId, period: period, memberId: memberId);

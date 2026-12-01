@@ -286,7 +286,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
   Future<BankLineStatus?> matchLine(
     String lineId, {
     required String invoiceId,
-    required String resolution,
+    required MatchResolution resolution,
     required String note,
   }) async {
     final line = _line(lineId);

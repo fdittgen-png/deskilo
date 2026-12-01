@@ -43,7 +43,12 @@ typedef _DunningFacts = ({
 });
 
 /// The resolutions that settle an invoice whatever was paid (0331).
-const _settling = {'exact', 'over_forced', 'over_credit_note', 'refunded'};
+const _settling = {
+  MatchResolution.exact,
+  MatchResolution.overForced,
+  MatchResolution.overCreditNote,
+  MatchResolution.refunded,
+};
 
 /// The credit notes that replace [invoice]: what they give back in its
 /// currency, and how many are in another one (0331 `v_credits`, `v_foreign`).
@@ -75,7 +80,7 @@ int _collectible(Invoice invoice, InvoiceMatch? match, int credited) {
   if (invoice.voidedAt != null ||
       invoice.settledByInvoiceId != null ||
       confirmed?.writeoffAt != null ||
-      _settling.contains(confirmed?.resolution)) {
+      _settling.contains(confirmed?.settles)) {
     return 0;
   }
   final left = invoice.totalCents - (confirmed?.paidCents ?? 0) - credited;

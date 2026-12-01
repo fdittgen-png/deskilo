@@ -26352,6 +26352,7 @@
   "tillReadinessUnavailable": "Nicht verfügbar",
   "tillReadinessUnconfirmed": "Noch nicht von einer Steuerberatung bestätigt.",
   "tillReadinessUnknownCountry": "Das Register nennt für {country} keinen Kassenvorgang: nichts ist unterstützt, und die Kasse verkauft nichts.",
+  "tillReceiptAgeChecked": "Alter {age}+ geprüft",
   "tillReceiptCash": "Bar",
   "@tillReceiptCash": {
     "description": "#4368 the till's receipt printer"
