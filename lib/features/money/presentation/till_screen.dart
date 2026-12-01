@@ -335,10 +335,10 @@ class _TillState extends ConsumerState<_Till> {
     });
   }
 
-  /// #4575 -- the last discounted line not yet approved, put to a supervisor.
+  /// #4575 -- the last discounted line, put to a supervisor (again, when its quantity grew past what was approved).
   Future<void> _askApproval() async {
     final approvals = ref.read(tillDiscountApprovalPortProvider);
-    final index = _session.state.value.lines.lastIndexWhere((l) => l.discount != null && l.discountApproval == null);
+    final index = _session.state.value.lines.lastIndexWhere((l) => l.discount != null);
     if (approvals == null || !_session.mayAskApproval(index)) return;
     await showTillDiscountApproval(context, session: _session, approvals: approvals, index: index);
   }

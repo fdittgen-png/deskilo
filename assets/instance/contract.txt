@@ -504,6 +504,7 @@ constraint counter_discount_approvals.counter_discount_approvals_discount_percen
 constraint counter_discount_approvals.counter_discount_approvals_item_id_fkey FOREIGN KEY (item_id) REFERENCES services(id) ON DELETE CASCADE
 constraint counter_discount_approvals.counter_discount_approvals_outcome_check CHECK ((outcome = ANY (ARRAY['approved'::text, 'wrong_pin'::text])))
 constraint counter_discount_approvals.counter_discount_approvals_pkey PRIMARY KEY (id)
+constraint counter_discount_approvals.counter_discount_approvals_quantity_check CHECK ((quantity > (0)::numeric))
 constraint counter_discount_approvals.counter_discount_approvals_receipt_id_fkey FOREIGN KEY (receipt_id) REFERENCES counter_receipts(id) ON DELETE CASCADE
 constraint counter_discount_approvals.counter_discount_approvals_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint counter_discount_approvals.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -3569,7 +3570,7 @@ routine public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_st
 routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:574e10fa7ef5
 routine public.counter_day_report_v1(p_workspace_id uuid, p_day_close_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e7ad269ace0
 routine public.counter_denominations_total(p_denominations jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:fe05c177ae65
-routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:73b0f27fbdb5
+routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ad82b1854fa
 routine public.counter_discount_approvers_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fffb07c5c6f8
 routine public.counter_finance_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:95d8874f4ca3
 routine public.counter_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:e4459a02061f
@@ -3577,7 +3578,7 @@ routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_varian
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:97446c3ccbce
 routine public.counter_item_lots_v1(p_workspace_id uuid, p_item_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e794467544c8
 routine public.counter_line_compute(p_workspace_id uuid, p_line jsonb, p_index integer, p_currency text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:85a67a20c06b
-routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:d599fda1998e
+routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:03eb0bc436e6
 routine public.counter_lines_of(p_workspace_id uuid, p_lines jsonb, p_currency text, p_basis text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:5e6115c10648
 routine public.counter_offline_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:7b010a54dd5a
 routine public.counter_offline_body_total(p_workspace_id uuid, p_body jsonb, p_digits integer) -> bigint | function | definer | stable | exec:service_role | body:2628b4f30ce6

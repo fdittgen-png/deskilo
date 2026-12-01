@@ -2,10 +2,11 @@
 -- #4575 (1055): a till line's discount above the business's limit is approved at the till. A cashier without the right
 -- is refused; a supervisor who holds approveCounterDiscounts approves it with their PIN for this receipt at the revision
 -- the till holds, this item and at most this percent, and the line keeps who approved it; a member without the right, a
--- wrong PIN, a sale that changed meanwhile, another item, a larger percent or another sale are refused; the wrong PINs
+-- wrong PIN, a sale that changed meanwhile, another item, a larger percent, more of the item or another sale are
+-- refused; the wrong PINs
 -- lock the supervisor's approvals; a cashier who holds the right needs no PIN; a body never says who approved. Rolled back.
 begin;
-select plan(18);
+select plan(20);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -38,8 +39,8 @@ create or replace function pg_temp.approve(p_user int, p_receipt uuid, p_rev int
   select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_discount_approve_v1(%L, %L, %L, %L, %L, %L, %L)::text',
     pg_temp.u(101), p_receipt, p_rev, pg_temp.u(p_item), p_pct, pg_temp.u(p_approver), p_pin))
 $f$;
-create or replace function pg_temp.line(p_extra text default '') returns text language sql as $f$
-  select format('{"lines": [{"item_id": "%s", "quantity": "1"%s}]}', pg_temp.u(301), p_extra)
+create or replace function pg_temp.line(p_extra text default '', p_qty text default '1') returns text language sql as $f$
+  select format('{"lines": [{"item_id": "%s", "quantity": "%s"%s}]}', pg_temp.u(301), p_qty, p_extra)
 $f$;
 create or replace function pg_temp.total(p text) returns text language sql immutable as $f$
   select case when p like '{%' then p::jsonb #>> '{totals,gross_minor}' else p end
@@ -103,6 +104,11 @@ select is(pg_temp.draft(2, 905, null, null, pg_temp.line(', "discount_percent": 
           'ERR DKN01 {"max": 10, "reason": "discount_limit"}', 'nor another sale');
 select is(pg_temp.draft(2, 906, null, null, format('{"lines": [{"item_id": "%s", "quantity": "1", "discount_percent": "15", "discount_approval_id": "%s"}]}', pg_temp.u(302), pg_temp.f(current_setting('t.a'), 'approval_id'))),
           'ERR DKN01 {"max": 10, "reason": "discount_limit"}', 'nor another item');
+
+select is(pg_temp.draft(2, 909, pg_temp.rid(), pg_temp.rev(), pg_temp.line(', "discount_percent": "15", "discount_approval_id": "' || pg_temp.f(current_setting('t.a'), 'approval_id') || '"', '2')),
+          'ERR DKN01 {"max": 10, "reason": "discount_limit"}', 'nor more of the item than the sale held when it was approved');
+select is(pg_temp.draft(2, 910, pg_temp.rid(), pg_temp.rev(), format('{"lines": [{"item_id": "%1$s", "quantity": "1", "discount_percent": "15", "discount_approval_id": "%2$s"}, {"item_id": "%1$s", "quantity": "1", "discount_percent": "15", "discount_approval_id": "%2$s"}]}', pg_temp.u(301), pg_temp.f(current_setting('t.a'), 'approval_id'))),
+          'ERR DKN01 {"max": 10, "reason": "discount_limit"}', 'nor the same quantity again on a second line');
 
 -- a body never says who approved
 select set_config('t.b', pg_temp.draft(2, 907, null, null, pg_temp.line(', "discount_percent": "5", "discount_approved_by": "' || pg_temp.u(201) || '"')), false);

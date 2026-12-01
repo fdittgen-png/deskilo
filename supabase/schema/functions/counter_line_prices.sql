@@ -24,6 +24,9 @@ declare
   v_approval uuid;
   v_by uuid;
   v_at timestamptz;
+  v_given numeric;
+  v_qty numeric;
+  v_used jsonb := '{}'::jsonb;
   -- the offline tolerance holds only for the server's own sync (0944), which marks its transaction; a body's word is not enough
   v_offline boolean := p_kind = 'offline_till' and coalesce(current_setting('deskilo.counter_offline_sync', true), '') = 'on';
 begin
@@ -86,11 +89,23 @@ begin
            where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
           v_at := now();
         elsif v_approval is not null then
-          select a.approver_member_id, a.decided_at into v_by, v_at
+          select a.approver_member_id, a.decided_at, a.quantity into v_by, v_at, v_given
             from public.counter_discount_approvals a
            where a.id = v_approval and a.workspace_id = p_workspace_id and a.outcome = 'approved'
              and a.receipt_id::text = coalesce(nullif(current_setting('deskilo.counter_receipt', true), ''), '-')
              and a.item_id = v_item.id and a.discount_percent >= v_pct;
+          -- and for the quantity it was given for, once across the sale's lines
+          begin
+            v_qty := coalesce(nullif(e ->> 'quantity', ''), '1')::numeric;
+          exception when invalid_text_representation or numeric_value_out_of_range then
+            v_qty := null;
+          end;
+          v_qty := v_qty + coalesce((v_used ->> v_approval::text)::numeric, 0);
+          if v_by is not null and (v_qty is null or v_qty > v_given) then
+            v_by := null;
+          elsif v_by is not null then
+            v_used := v_used || jsonb_build_object(v_approval::text, v_qty);
+          end if;
         end if;
         if v_by is null then
           perform public.refuse('DKN01', jsonb_build_object('reason', 'discount_limit', 'max', v_max), 'this discount is beyond what the business allows');

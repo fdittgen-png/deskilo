@@ -19,6 +19,7 @@ declare
   v_hour int;
   v_day int;
   v_id uuid;
+  v_qty numeric;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if coalesce(p_discount_percent, '') !~ '^[0-9]{1,3}(\.[0-9]{1,2})?$' then
@@ -36,7 +37,9 @@ begin
   if p_expected_revision is distinct from v_rec.revision then
     raise exception 'this receipt changed meanwhile' using errcode = 'DKL10';
   end if;
-  if not exists (select 1 from public.counter_receipt_lines l where l.receipt_id = v_rec.id and l.item_id = p_item_id) then
+  -- the approval covers the quantity the sale holds of the item now, never more
+  select sum(l.quantity) into v_qty from public.counter_receipt_lines l where l.receipt_id = v_rec.id and l.item_id = p_item_id;
+  if v_qty is null or v_qty <= 0 then
     perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is taken off an item''s price');
   end if;
   select * into v_approver from public.members m
@@ -48,19 +51,20 @@ begin
   select k.pin_hash into v_pin_hash from public.account_badge_pins k where k.user_id = v_approver.user_id;
   v_ok := coalesce(extensions.crypt(coalesce(p_pin, ''), coalesce(nullif(v_pin_hash, ''),
     '$2a$10$2plMicy7EHI.UoIbbvMoN.1Qo8HHEaVimd3U1x43GzYgUfyETw.H.')) = v_pin_hash, false);
-  -- the wrong PINs of this supervisor lock their approvals as a badge's lock it: the window, twice as many in an hour,
-  -- three times as many in a day
-  perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.id::text, 0));
+  -- the wrong PINs of this person, in every business they approve in, lock their approvals as a badge's lock it: the
+  -- window, twice as many in an hour, three times as many in a day
+  perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.user_id::text, 0));
   select count(*) filter (where a.decided_at > now() - make_interval(mins => v_window)),
          count(*) filter (where a.decided_at > now() - interval '1 hour'), count(*)
-    into v_recent, v_hour, v_day from public.counter_discount_approvals a
-   where a.approver_member_id = v_approver.id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
+    into v_recent, v_hour, v_day
+    from public.counter_discount_approvals a join public.members m on m.id = a.approver_member_id
+   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
   if v_recent >= v_failures or v_hour >= 2 * v_failures or v_day >= 3 * v_failures then
     return jsonb_build_object('ok', false, 'reason', 'locked');
   end if;
   insert into public.counter_discount_approvals (workspace_id, receipt_id, receipt_revision, item_id, discount_percent,
-                                                 approver_member_id, asked_by_member_id, outcome)
-  values (p_workspace_id, v_rec.id, v_rec.revision, p_item_id, v_pct, v_approver.id, v_me,
+                                                 quantity, approver_member_id, asked_by_member_id, outcome)
+  values (p_workspace_id, v_rec.id, v_rec.revision, p_item_id, v_pct, v_qty, v_approver.id, v_me,
           case when v_ok then 'approved' else 'wrong_pin' end)
   returning id into v_id;
   if not v_ok then

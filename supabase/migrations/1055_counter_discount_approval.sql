@@ -10,7 +10,8 @@
 --                                   member_permission_raw restated from their live definitions with it added; the
 --                                   template field rows of the role lists.
 --   counter_discount_approvals      each approval asked at the till: the receipt at its revision, the item, the percent,
---                                   the supervisor and who asked; a wrong PIN is a row too, counted for the lockout
+--                                   the quantity the sale held of it, the supervisor and who asked; a wrong PIN is a row
+--                                   too, counted for the lockout per person across their businesses
 --                                   (security.badge_lockout_failures / _minutes, grown as the badge's: x2 an hour, x3 a day).
 --   counter_discount_approvers_v1   the members a cashier may ask: active, holding the right.
 --   counter_discount_approve_v1     the supervisor's PIN checked (the account badge PIN) for an open draft at the revision
@@ -111,6 +112,7 @@ create table public.counter_discount_approvals (
   receipt_revision int not null,
   item_id uuid not null references public.services(id) on delete cascade,
   discount_percent numeric(5,2) not null check (discount_percent > 0 and discount_percent <= 100),
+  quantity numeric not null check (quantity > 0),
   approver_member_id uuid not null references public.members(id) on delete cascade,
   asked_by_member_id uuid not null references public.members(id) on delete cascade,
   outcome text not null check (outcome in ('approved', 'wrong_pin')),
@@ -168,6 +170,7 @@ declare
   v_hour int;
   v_day int;
   v_id uuid;
+  v_qty numeric;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if coalesce(p_discount_percent, '') !~ '^[0-9]{1,3}(\.[0-9]{1,2})?$' then
@@ -185,7 +188,9 @@ begin
   if p_expected_revision is distinct from v_rec.revision then
     raise exception 'this receipt changed meanwhile' using errcode = 'DKL10';
   end if;
-  if not exists (select 1 from public.counter_receipt_lines l where l.receipt_id = v_rec.id and l.item_id = p_item_id) then
+  -- the approval covers the quantity the sale holds of the item now, never more
+  select sum(l.quantity) into v_qty from public.counter_receipt_lines l where l.receipt_id = v_rec.id and l.item_id = p_item_id;
+  if v_qty is null or v_qty <= 0 then
     perform public.refuse('DKL02', '{"reason": "discount"}'::jsonb, 'a discount is taken off an item''s price');
   end if;
   select * into v_approver from public.members m
@@ -197,19 +202,20 @@ begin
   select k.pin_hash into v_pin_hash from public.account_badge_pins k where k.user_id = v_approver.user_id;
   v_ok := coalesce(extensions.crypt(coalesce(p_pin, ''), coalesce(nullif(v_pin_hash, ''),
     '$2a$10$2plMicy7EHI.UoIbbvMoN.1Qo8HHEaVimd3U1x43GzYgUfyETw.H.')) = v_pin_hash, false);
-  -- the wrong PINs of this supervisor lock their approvals as a badge's lock it: the window, twice as many in an hour,
-  -- three times as many in a day
-  perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.id::text, 0));
+  -- the wrong PINs of this person, in every business they approve in, lock their approvals as a badge's lock it: the
+  -- window, twice as many in an hour, three times as many in a day
+  perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.user_id::text, 0));
   select count(*) filter (where a.decided_at > now() - make_interval(mins => v_window)),
          count(*) filter (where a.decided_at > now() - interval '1 hour'), count(*)
-    into v_recent, v_hour, v_day from public.counter_discount_approvals a
-   where a.approver_member_id = v_approver.id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
+    into v_recent, v_hour, v_day
+    from public.counter_discount_approvals a join public.members m on m.id = a.approver_member_id
+   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
   if v_recent >= v_failures or v_hour >= 2 * v_failures or v_day >= 3 * v_failures then
     return jsonb_build_object('ok', false, 'reason', 'locked');
   end if;
   insert into public.counter_discount_approvals (workspace_id, receipt_id, receipt_revision, item_id, discount_percent,
-                                                 approver_member_id, asked_by_member_id, outcome)
-  values (p_workspace_id, v_rec.id, v_rec.revision, p_item_id, v_pct, v_approver.id, v_me,
+                                                 quantity, approver_member_id, asked_by_member_id, outcome)
+  values (p_workspace_id, v_rec.id, v_rec.revision, p_item_id, v_pct, v_qty, v_approver.id, v_me,
           case when v_ok then 'approved' else 'wrong_pin' end)
   returning id into v_id;
   if not v_ok then
@@ -222,7 +228,7 @@ revoke execute on function public.counter_discount_approve_v1(uuid, uuid, int, u
 grant execute on function public.counter_discount_approve_v1(uuid, uuid, int, uuid, text, uuid, text) to authenticated;
 
 -- ── the line's price ─────────────────────────────────────────────────────────
--- restates 1053: 26 of 144 lines change
+-- restates 1053: 41 of 159 lines change
 -- (its live definition): above the limit, the cashier's right or an approval of this receipt and item
 CREATE OR REPLACE FUNCTION public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
  RETURNS jsonb
@@ -248,6 +254,9 @@ declare
   v_approval uuid;
   v_by uuid;
   v_at timestamptz;
+  v_given numeric;
+  v_qty numeric;
+  v_used jsonb := '{}'::jsonb;
   -- the offline tolerance holds only for the server's own sync (0944), which marks its transaction; a body's word is not enough
   v_offline boolean := p_kind = 'offline_till' and coalesce(current_setting('deskilo.counter_offline_sync', true), '') = 'on';
 begin
@@ -310,11 +319,23 @@ begin
            where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
           v_at := now();
         elsif v_approval is not null then
-          select a.approver_member_id, a.decided_at into v_by, v_at
+          select a.approver_member_id, a.decided_at, a.quantity into v_by, v_at, v_given
             from public.counter_discount_approvals a
            where a.id = v_approval and a.workspace_id = p_workspace_id and a.outcome = 'approved'
              and a.receipt_id::text = coalesce(nullif(current_setting('deskilo.counter_receipt', true), ''), '-')
              and a.item_id = v_item.id and a.discount_percent >= v_pct;
+          -- and for the quantity it was given for, once across the sale's lines
+          begin
+            v_qty := coalesce(nullif(e ->> 'quantity', ''), '1')::numeric;
+          exception when invalid_text_representation or numeric_value_out_of_range then
+            v_qty := null;
+          end;
+          v_qty := v_qty + coalesce((v_used ->> v_approval::text)::numeric, 0);
+          if v_by is not null and (v_qty is null or v_qty > v_given) then
+            v_by := null;
+          elsif v_by is not null then
+            v_used := v_used || jsonb_build_object(v_approval::text, v_qty);
+          end if;
         end if;
         if v_by is null then
           perform public.refuse('DKN01', jsonb_build_object('reason', 'discount_limit', 'max', v_max), 'this discount is beyond what the business allows');
