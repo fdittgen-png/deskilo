@@ -65,6 +65,13 @@ const _mirrors = <Mirror>[
   // #4318 -- the public services a public page carries.
   Mirror('publicPageServiceLimit (public_page_service_limit())', 'lib/features/money/domain/public_page.dart',
       'publicPageServiceLimit', r'function public\.public_page_service_limit\(\)[^$]*\$\$\s*select\s+(\d+)\s*\$\$'),
+  // #4420 -- a customer id an accounting export refuses when longer than the target's field.
+  Mirror('Sage contact reference (accounting_sage.ts)', 'lib/features/money/domain/accounting_targets_sage.dart',
+      '_contactReferenceLength', r'export const CONTACT_REFERENCE_LENGTH = (\d+);',
+      source: 'supabase/functions/_shared/accounting_sage.ts'),
+  Mirror('Business Central party number (accounting_business_central.ts)',
+      'lib/features/money/domain/accounting_targets_business_central.dart', '_partyNumberLength',
+      r'export const PARTY_NUMBER_LENGTH = (\d+);', source: 'supabase/functions/_shared/accounting_business_central.ts'),
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),

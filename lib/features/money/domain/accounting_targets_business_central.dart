@@ -32,8 +32,9 @@ const _journalFormat = AccountingFormat(
   extension: 'xlsx',
 );
 
-/// A customer `number` is a Code[20].
-const _customerIds = CustomerIdRule(maxLength: 20);
+/// A customer `number` is a Code[20] (accounting_business_central.ts `PARTY_NUMBER_LENGTH`).
+const _partyNumberLength = 20;
+const _customerIds = CustomerIdRule(maxLength: _partyNumberLength);
 
 /// An environment takes 600 API calls a minute.
 const _limits = TargetLimits(requestsPerMinute: 600);

@@ -96,9 +96,6 @@ maxLength|lib/features/directory/presentation/setup_public_page_step.dart|1
 maxLength|lib/features/mcp/presentation/widgets/instance_grant_dialog.dart|1
 maxLength|lib/features/me/presentation/group_name_dialog.dart|1
 maxLength|lib/features/members/presentation/widgets/privacy_admin_sheets.dart|1
-maxLength|lib/features/money/domain/accounting_format.dart|2
-maxLength|lib/features/money/domain/accounting_targets_business_central.dart|1
-maxLength|lib/features/money/domain/accounting_targets_sage.dart|1
 maxLength|lib/features/money/presentation/dunning_hold_actions.dart|1
 maxLength|lib/features/money/presentation/invoice_actions.dart|1
 maxLength|lib/features/money/presentation/invoice_followup_actions.dart|1
