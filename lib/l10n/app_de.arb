@@ -6266,6 +6266,7 @@
   "editorToolSelect": "Auswahl",
   "editorWallSaved": "Wand gezeichnet",
   "editorWallUndo": "Rückgängig",
+  "einvoiceCommercialLinesNotYet": "Die Positionen dieses Dokuments lassen sich in diesem E-Rechnungsformat noch nicht angeben; es wurde keine E-Rechnung erstellt. Sein PDF bleibt verfügbar.",
   "einvoiceConfigClear": "Plattform entfernen",
   "einvoiceConfigCleared": "Plattform entfernt.",
   "einvoiceConfigEndpoint": "Upload-URL",

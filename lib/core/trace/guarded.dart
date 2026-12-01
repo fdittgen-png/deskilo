@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
+    show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -202,5 +204,7 @@ String Function(AppLocalizations l10n)? _notReadyText(Object error) =>
     switch (error) {
       WorkspaceContextNotReady() => (l10n) => l10n.workspaceTaxContextNotReady,
       ReferencedInvoiceUnknown() => (l10n) => l10n.invoiceCreditNoteCitedUnknown,
+      // #4162 -- a line an e-invoice format cannot state yet: said, never generic
+      CommercialOutputBlocked() => (l10n) => l10n.einvoiceCommercialLinesNotYet,
       _ => null,
     };

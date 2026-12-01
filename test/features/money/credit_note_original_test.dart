@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4558 -- a credit note of an issued invoice (its lines carry their exact
-// commercial facts) opens as a PDF. Its structured e-invoice cannot be
-// stated yet (a commercial credit-note line, #4162), so the document is
-// drawn without the embedded XML: never an error instead of the PDF, and
-// never an XML that does not cite the credited invoice.
+// commercial facts) opens as a PDF, the original it is kept as. Where an
+// e-invoice format cannot state its lines yet (UBL, the national profiles:
+// #4162), the download and the send say so in words, never the generic error.
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
+import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
+import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
+import 'package:deskilo/core/trace/guarded.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
 import 'package:deskilo/features/money/application/invoice_originals.dart';
+import 'package:deskilo/features/money/domain/invoice_line_text.dart';
 import 'package:deskilo/features/money/presentation/document_policies.dart';
 import 'package:deskilo/features/money/presentation/invoice_original_document.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -20,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
 
@@ -155,5 +161,91 @@ void main() {
     });
     expect(failed, isNull, reason: 'the credit note opens, never an error');
     expect(String.fromCharCodes(document!.bytes.take(5)), '%PDF-');
+  });
+
+  group('an e-invoice that cannot state its lines yet says so', () {
+    const seller = InvoiceParty(
+      name: 'pezenas1',
+      street: '2 Place du Marché',
+      city: 'Pézenas',
+      postalCode: '34120',
+      country: 'FR',
+      vatId: 'FR12812345678',
+      legalId: '812345678',
+      vatRegime: 'vat_registered',
+      endpointScheme: '0009',
+      endpointId: '81234567800012',
+    );
+    const buyer = InvoiceParty(
+      name: 'Ana Martin',
+      street: '1 Rue Test',
+      city: 'Pézenas',
+      postalCode: '34120',
+      country: 'FR',
+      endpointScheme: '0009',
+      endpointId: '81234567800029',
+    );
+    const said =
+        "This document's lines cannot be stated in this e-invoice format yet, so no e-invoice was made. Its PDF is still available.";
+
+    Future<void> expectSaid(
+      WidgetTester tester,
+      String Function(EInvoiceInput input) build,
+    ) async {
+      final (_, credit) = await _credited();
+      final input = EInvoiceInput(
+        paymentReferenceRules: installedPaymentReferenceRules,
+        nationalRules: installedNationalInvoiceRules,
+        invoice: credit,
+        seller: seller,
+        buyer: buyer,
+        lineText: (line) => invoiceLineText(const ReportStrings(), line),
+        reference: ActiveTaxReference.current,
+        preceding: PrecedingInvoice(
+          number: 'F-2026-0042',
+          issuedAt: DateTime(2026, 11, 30),
+        ),
+      );
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: Consumer(
+            builder: (context, ref, _) => TextButton(
+              key: const ValueKey('go'),
+              onPressed: () => runGuarded(
+                context,
+                domain: 'money',
+                message: 'e-invoice export failed',
+                errorText: 'generic',
+                action: () async => build(input),
+              ),
+              child: const Text('go'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('go')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      final snack = tester.widget<SnackBar>(find.byType(SnackBar));
+      expect((snack.content as Text).data, said);
+    }
+
+    testWidgets('the UBL download of a credit note', (tester) async {
+      await expectSaid(tester, buildInvoiceUbl);
+    });
+
+    testWidgets('the channel send of a credit note (Peppol, FatturaPA)', (
+      tester,
+    ) async {
+      await expectSaid(
+        tester,
+        (input) => buildChannelEInvoiceXml(EInvoiceFormat.peppolBis, input),
+      );
+      await expectSaid(
+        tester,
+        (input) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, input),
+      );
+    });
   });
 }
