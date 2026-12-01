@@ -5417,12 +5417,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerLegalId => 'Número de registro mercantil';
 
   @override
+  String get billingCustomerLinkAction => 'Vincular con su empresa';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada.';
 
   @override
+  String get billingCustomerLinkIdField =>
+      'El identificador de empresa que le dio';
+
+  @override
+  String get billingCustomerLinkIntro =>
+      'Si el cliente es una empresa que usa esta aplicación, pídale su identificador de empresa: ella confirma o rechaza. Un vínculo no concede nada a ninguna de las partes.';
+
+  @override
+  String get billingCustomerLinkNone => 'No vinculado a una empresa.';
+
+  @override
+  String get billingCustomerLinkSend => 'Solicitar a la empresa';
+
+  @override
   String get billingCustomerLinkTarget =>
       'Elija otra empresa para vincular: debe existir y ser distinta de la suya. No se ha guardado nada.';
+
+  @override
+  String get billingCustomerLinkVerified => 'Empresa verificada';
 
   @override
   String get billingCustomerNameNeeded => 'Introduzca una empresa o un nombre.';
@@ -6389,6 +6409,80 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get businessKindTitle => '¿Qué tipo de negocio es?';
+
+  @override
+  String get businessLinkAlreadyDecided =>
+      'Esta solicitud ya fue respondida. La lista muestra en qué estado está.';
+
+  @override
+  String businessLinkAskedLine(String seller, String customer) {
+    return '$seller · su cliente «$customer»';
+  }
+
+  @override
+  String businessLinkAskedOn(String date) {
+    return 'Solicitado el $date';
+  }
+
+  @override
+  String get businessLinkConfirm => 'Confirmar';
+
+  @override
+  String get businessLinkEnd => 'Terminar el vínculo';
+
+  @override
+  String get businessLinkFailed =>
+      'El vínculo no se guardó. Vuelva a intentarlo.';
+
+  @override
+  String get businessLinkGone => 'Este vínculo ya no está disponible.';
+
+  @override
+  String get businessLinkIdCopied => 'Identificador de empresa copiado';
+
+  @override
+  String get businessLinkIdCopy => 'Copiar el identificador';
+
+  @override
+  String get businessLinkIdSubtitle =>
+      'Déselo a un proveedor que le factura: le permite pedir que su ficha de cliente se vincule a esta empresa. Usted confirma o rechaza cada solicitud, y un vínculo no concede nada aquí.';
+
+  @override
+  String get businessLinkIdTitle =>
+      'Su identificador de empresa para un proveedor';
+
+  @override
+  String get businessLinkNotAllowed =>
+      'Solo un administrador de la empresa responde o solicita un vínculo.';
+
+  @override
+  String get businessLinkRefuse => 'Rechazar';
+
+  @override
+  String get businessLinkSaved => 'Guardado';
+
+  @override
+  String get businessLinkStateConfirmed => 'Confirmado';
+
+  @override
+  String get businessLinkStateRefused => 'Rechazado';
+
+  @override
+  String get businessLinkStateRequested => 'Esperando respuesta';
+
+  @override
+  String get businessLinkStateRevoked => 'Terminado';
+
+  @override
+  String get businessLinksAskedEmpty => 'Ninguna empresa lo ha solicitado.';
+
+  @override
+  String get businessLinksAskedIntro =>
+      'Una empresa que le factura pide confirmar que su cliente es esta empresa. Confirmar no le concede nada aquí.';
+
+  @override
+  String get businessLinksAskedTitle =>
+      'Vínculos de cliente solicitados a esta empresa';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -11009,6 +11103,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventBillingPartyLinkEnded => 'Respondida';
+
+  @override
+  String get eventBillingPartyLinkRequested =>
+      'Una empresa que le factura pide confirmar que uno de sus clientes es esta empresa.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -11356,6 +11457,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeBadgeSecurityAlert => 'Protección del acceso con tarjeta';
+
+  @override
+  String get eventTypeBillingPartyLinkRequested =>
+      'Solicitud de vínculo de cliente';
 
   @override
   String get eventTypeCommitmentVariance => 'Diferencia de alquiler';

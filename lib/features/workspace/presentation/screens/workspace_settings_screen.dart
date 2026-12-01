@@ -32,6 +32,7 @@ import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
 import '../excel_export.dart';
 import '../widgets/business_kind_sheet.dart';
+import '../widgets/business_link_tiles.dart';
 import '../widgets/local_setup_views.dart';
 import '../widgets/organisation_sheet.dart';
 import '../widgets/workspace_form_group.dart';
@@ -117,6 +118,7 @@ class _WorkspaceSettingsScreenState
                   const HelpHint(HelpHintId.workspaceSettings),
                   const AdminVisibilityTile(),
                   const BusinessKindTile(), // #3549
+                  BusinessLinkTiles(helpTopic: helpTopic), // #4168
                   if((ref.watch(myMemberProvider).value?.actsAsOwner??false)&&ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.organisation)&&ref.watch(currentWorkspaceProvider).value!=null)ListTile(key: const ValueKey('workspace-settings-organisation'), title:Text(l10n.organisationTitle),leading:const Icon(Icons.account_tree_outlined),onTap:()=>OrganisationSheet.openAndEnter(context, ref, ref.read(currentWorkspaceProvider).value!)), // #4006, #4005
                   if(ref.watch(myMemberProvider).value?.actsAsOwner??false)ListTile(key: const ValueKey('workspace-settings-portal-publication'), title:Text(l10n.portalPublication),leading:const Icon(Icons.public),onTap:()=>context.push(Routes.settingsPublicPage)),
                   ...setupReadinessCards(workspace.id), // #1636 #1656

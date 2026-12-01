@@ -389,7 +389,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/stock/units', CoverageStatus.planned, owner: '#1884'),
   // #4442, #4485 -- Settings > Units of measure, and Master data.
   RouteCoverage('/settings/units', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/expense-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/supplier-contact-roles', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/service-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/payment-term-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/master-data', CoverageStatus.planned, owner: '#1884'),

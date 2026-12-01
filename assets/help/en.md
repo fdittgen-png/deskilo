@@ -3035,6 +3035,27 @@ The list shows each invitation as invited, reading, expired or ended. **End acce
 
 **See also:** [Billing customers](help:user.money.customers.billing)
 
+### Link a billing customer to its business
+
+**Audience:** Administrator · Owner
+
+When a customer you invoice is a business that also uses the app, you can ask it to confirm that your customer record is that business. A link tells both sides who is who and grants nothing to either: what the customer reads of your invoices still comes from **Account access**.
+
+**Steps**
+
+1. Ask the customer for its business id. An administrator of that business finds it in **Workspace**, under **Your business id for a supplier**, and copies it with **Copy the id**.
+2. Open **Sales & collections**, then **Billing customers**, and choose the link beside the customer (**Link to its business**). You need the right to manage billing customers.
+3. Paste the id and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
+4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
+
+**Good to know**
+
+- An id that names no business, and your own business's id, are refused with the same words: an id never tells whether a business exists.
+- Pressing **Ask the business** again after a lost answer asks once. After a refusal you can ask again: that is a new request.
+- Either side ends a link with **End the link**. Nothing is erased: the request and its answer stay on record.
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access)
+
 ### A customer invoice without a month
 
 **Audience:** Administrator · Owner

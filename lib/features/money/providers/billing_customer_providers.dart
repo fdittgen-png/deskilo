@@ -5,10 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
+import '../application/billing_party_link_commands.dart';
 import '../data/supabase_billing_access_repository.dart';
 import '../data/supabase_billing_customer_repository.dart';
+import '../data/supabase_billing_party_link_repository.dart';
 import '../domain/billing_access.dart';
 import '../domain/billing_customer.dart';
+import '../domain/billing_party_link.dart';
 import 'credit_providers.dart';
 
 final billingCustomerRepositoryProvider = Provider<BillingCustomerRepository>(
@@ -41,3 +44,30 @@ final billingAccessRepositoryProvider = Provider<BillingAccessRepository>(
 final billingAccessCommandProvider = Provider<BillingAccessCommands>(
   (ref) => BillingAccessCommands(ref.watch(billingAccessRepositoryProvider)),
 );
+
+/// #4168 -- the links of billing customers to the businesses they are (1048).
+final billingPartyLinkRepositoryProvider = Provider<BillingPartyLinkRepository>(
+  (ref) => SupabaseBillingPartyLinkRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Asking, answering and ending a link.
+final billingPartyLinkCommandProvider = Provider<BillingPartyLinkCommands>(
+  (ref) => BillingPartyLinkCommands(ref.watch(billingPartyLinkRepositoryProvider)),
+);
+
+/// The seller's links of its billing customers. No silent retry: a refusal is
+/// shown, never read as "no link".
+final billingPartyLinksProvider = FutureProvider.autoDispose
+    .family<List<BillingPartyLink>, String>(
+      (ref, workspaceId) =>
+          ref.watch(billingPartyLinkRepositoryProvider).linksOf(workspaceId),
+      retry: (_, _) => null,
+    );
+
+/// The links other businesses asked of this one, for its admin.
+final askedBillingPartyLinksProvider = FutureProvider.autoDispose
+    .family<List<AskedBillingPartyLink>, String>(
+      (ref, workspaceId) =>
+          ref.watch(billingPartyLinkRepositoryProvider).askedOf(workspaceId),
+      retry: (_, _) => null,
+    );

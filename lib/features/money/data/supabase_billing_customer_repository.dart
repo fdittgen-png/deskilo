@@ -69,8 +69,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
 
   /// The server's refusals of 0821, by code: the permission refusal DKN01, the
   /// assistant's DKU02, the name DKU03, the unknown subject DKU04 and the stale
-  /// revision DKU05; of 1048 (#4168), the link's business DKU06 and its request
-  /// id DKU07.
+  /// revision DKU05. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
+  /// read with the link itself, by `BillingPartyLinkRefusal`.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
       return await body();
@@ -82,8 +82,6 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku05 => BillingCustomerRefusalKind.stale,
         DkCode.dku04 => BillingCustomerRefusalKind.unknownCustomer,
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
-        DkCode.dku06 => BillingCustomerRefusalKind.linkTarget,
-        DkCode.dku07 => BillingCustomerRefusalKind.linkConflict,
         _ => null,
       };
       if (kind == null) rethrow;

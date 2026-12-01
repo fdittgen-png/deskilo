@@ -143,6 +143,12 @@ enum EventType {
   /// invoices, ended when the transmission changes phase. Nobody decides it.
   einvoiceOutcomeUnknown('einvoice_outcome_unknown'),
 
+  /// #4168 — a business that bills this one asks to confirm that its customer
+  /// is this business: told once per request to those who manage the members,
+  /// ended when the link is answered or withdrawn. It carries the link only;
+  /// who asks is read on the links screen. Nobody decides the event itself.
+  billingPartyLinkRequested('billing_party_link_requested'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

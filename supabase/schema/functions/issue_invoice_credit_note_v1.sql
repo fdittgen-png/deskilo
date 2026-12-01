@@ -168,6 +168,9 @@ begin
          then 'credit_note' else 'invoice' end);
   v_id := gen_random_uuid();
   v_today := public.workspace_today(p_workspace_id);
+  -- #4162: each credit line's legacy label states its own measure, in the credit note's own frozen locale (0753)
+  v_lines := public.invoice_legacy_line_labels(v_lines,
+    public.invoice_issue_format_locale(p_workspace_id, v_inv.member_id, v_inv.parties, v_issued));
   -- algorithm 7, over the facts verify_invoice_signature reads back
   v_signature := encode(extensions.digest(convert_to(concat_ws('|',
       v_id::text, v_number, p_workspace_id::text, v_inv.member_id::text,
