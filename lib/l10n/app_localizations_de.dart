@@ -44239,6 +44239,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung.';
 
   @override
+  String get tillDrawerTillReceipt => 'Beleg nach einem Verkauf';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Wie der Bondrucker dieses Geräts eingestellt ist';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'Der Kassierer kann den Beleg weiterhin drucken oder zeigen.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Nichts von selbst';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Drucken';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Zum Teilen öffnen';
+
+  @override
   String get tillDrawerTillSave => 'Kasse speichern';
 
   @override
@@ -44660,10 +44680,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOfflineReportTitle => 'Offline-Verkäufe gesendet';
 
   @override
+  String get tillOfflineReviewTitle => 'Offline erfasst: zu prüfen';
+
+  @override
   String get tillOfflineSendNow => 'Verbindung jetzt suchen';
 
   @override
   String get tillOfflineSyncing => 'Die Offline-Verkäufe werden gesendet …';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'davon Steuer zu $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

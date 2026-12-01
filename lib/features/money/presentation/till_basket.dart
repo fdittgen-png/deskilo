@@ -15,6 +15,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_drawer.dart' show TillReceiptOffer;
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
 import 'till_keypad_pad.dart';
@@ -40,6 +41,7 @@ class TillBasket extends StatelessWidget {
     this.offline = const TillOfflineStatus(),
     this.onSendOffline,
     this.onDiscardOffline,
+    this.receiptOffer,
     this.onReceipt,
     this.onCard,
     this.onCardAnswer,
@@ -58,6 +60,9 @@ class TillBasket extends StatelessWidget {
   final TillOfflineStatus offline;
   final VoidCallback? onSendOffline;
   final VoidCallback? onDiscardOffline;
+
+  /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
+  final TillReceiptOffer? receiptOffer;
   /// #4184 -- opens the frozen document of the sale just made.
   final void Function(String receiptId)? onReceipt;
 
@@ -139,9 +144,11 @@ class TillBasket extends StatelessWidget {
                     onNext: state.busy ? null : onNext,
                     // a sale recorded offline has no frozen document until the server has received it
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
-                    print: offline.sale != null || state.draft == null
-                        ? null
-                        : TillPrintPanel(sold: sold, draft: state.draft!, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash),
+                    print: switch ((offline.sale, state.draft)) {
+                      (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale, offer: receiptOffer),
+                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId)),
+                      _ => null,
+                    },
                   )
                 : state.unconfirmed
                 ? _Unconfirmed(state: state, onConfirm: onConfirm)
@@ -312,7 +319,7 @@ class _Sold extends StatelessWidget {
   final VoidCallback? onNext;
   final VoidCallback? onReceipt;
 
-  /// #4368 -- the receipt on the till's printer, and the drawer; null for a sale recorded offline (no number yet).
+  /// #4368 -- the receipt on the till's printer, and the drawer; #4373 -- a sale recorded offline prints as one, without a number.
   final Widget? print;
 
   @override

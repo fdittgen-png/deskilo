@@ -680,5 +680,29 @@
   "tillDrawerEntryPurchaseNoneToName": "No purchase in this currency to name.",
   "@tillDrawerEntryPurchaseNoneToName": {
     "description": "#4367 till sessions: a paid-out with no purchase in the currency to name"
+  },
+  "tillDrawerTillReceipt": "Receipt after a sale",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "As this device's receipt printer is set",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Print it",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Open it to share",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Nothing by itself",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "The cashier can still print or show the receipt.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
   }
 }

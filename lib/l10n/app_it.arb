@@ -25933,6 +25933,30 @@
   "tillDrawerTillNewTitle": "Nuova cassa",
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
   "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
+  "tillDrawerTillReceipt": "Scontrino dopo una vendita",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Come è impostata la stampante di scontrini di questo dispositivo",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "Il cassiere può sempre stampare o mostrare lo scontrino.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Niente da sé",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "Stamparlo",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "Aprirlo per condividerlo",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
@@ -26201,6 +26225,10 @@
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
   },
+  "tillOfflineReviewTitle": "Registrato offline: da verificare",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineSendNow": "Cerca subito la connessione",
   "@tillOfflineSendNow": {
     "description": "#4373 look for the connection and send the waiting sales"
@@ -26208,6 +26236,15 @@
   "tillOfflineSyncing": "Invio delle vendite offline…",
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
+  },
+  "tillOfflineTaxAt": "di cui imposta al {rate}",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
   },
   "tillOfflineUnreadable": "I dati offline di questo dispositivo non sono leggibili. Non si vende nulla offline finché un responsabile non decide.",
   "@tillOfflineUnreadable": {

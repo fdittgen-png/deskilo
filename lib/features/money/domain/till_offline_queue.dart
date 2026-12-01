@@ -204,7 +204,7 @@ class TillOfflineQueue {
     for (final b in basket) {
       final price = _prices[b.itemId];
       if (price == null || tillLineAmount(price.grossMinor, b.quantity) == null) return null;
-      lines.add(OfflineLine(itemId: b.itemId, name: price.name, quantity: b.quantity, unitMinor: price.grossMinor));
+      lines.add(OfflineLine(itemId: b.itemId, name: price.name, quantity: b.quantity, unitMinor: price.grossMinor, vatPercent: price.vatPercent));
     }
     return lines;
   }

@@ -2,7 +2,8 @@
 //
 // #4373 (CS11) -- the till when the connection is lost, as a cashier sees it at 390 and 1440: the till says it is offline and cash only,
 // goes on selling from the prices it held, shows the receipt as recorded offline with its number on the till (no receipt number, not
-// signed), and when the connection returns sends the sales and says what the server answered; a send the server refuses because the
+// signed), and when the connection returns sends the sales and says what the server answered, each refused sale with its reason and
+// each missing number; a send the server refuses because the
 // session was closed says the sales stay for a manager, and offline data that cannot be read stops offline selling until a manager
 // drops it after a warning.
 import 'package:deskilo/app/routes/till_route.dart';
@@ -43,6 +44,30 @@ class _ClosedSession implements TillOfflinePort {
   @override
   Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince, required List<OfflineSale> sales, required int minorDigits}) =>
       throw const PostgrestException(message: 'open the till first', code: DkCode.dkl12);
+
+  @override
+  Future<OfflineList> list(String workspaceId, {required String sessionId}) async => const OfflineList(sales: [], gaps: []);
+}
+
+/// A server that takes the first sale, refuses the second for its price and the third for its cash, and finds number 4
+/// missing: what it answers for sales that broke its rules while the till was offline.
+class _Mixed implements TillOfflinePort {
+  @override
+  Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince, required List<OfflineSale> sales, required int minorDigits}) async =>
+      OfflineSyncAnswer(
+        results: [
+          for (final s in sales)
+            OfflineSaleResult(
+              seq: s.seq,
+              requestId: s.requestId,
+              accepted: s.seq == 1,
+              reason: switch (s.seq) { 1 => '', 2 => 'price', _ => 'cash' },
+              number: s.seq == 1 ? 'R-00001' : '',
+              replayed: false,
+            ),
+        ],
+        gaps: const [4],
+      );
 
   @override
   Future<OfflineList> list(String workspaceId, {required String sessionId}) async => const OfflineList(sales: [], gaps: []);
@@ -136,6 +161,24 @@ void main() {
         expect(find.text(_en.tillOfflineReportAccepted(1)), findsOneWidget);
         await _tap(tester, 'till-offline-report-ok');
         expect(find.byKey(const ValueKey('till-offline-banner')), findsNothing);
+      });
+
+      testWidgets('each sale the server refuses is named with its reason, its cash kept in the count, and a missing number is said', (tester) async {
+        final till = await _open(tester, size, offlinePort: _Mixed());
+        till.connected = false;
+        for (var i = 0; i < 3; i++) {
+          await _sellOffline(tester);
+          await _tap(tester, 'till-next');
+        }
+        till.connected = true;
+        await _tap(tester, 'till-offline-send');
+        expect(find.text(_en.tillOfflineReportAccepted(1)), findsOneWidget);
+        expect(find.text(_en.tillOfflineReportRefused(2, _en.tillOfflineReasonPrice)), findsOneWidget);
+        expect(find.text(_en.tillOfflineReportRefused(3, _en.tillOfflineReasonCash)), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-offline-refused-1')), findsNothing, reason: 'an accepted sale is not refused');
+        expect(find.text(_en.tillOfflineGaps('4')), findsOneWidget);
+        await _tap(tester, 'till-offline-report-ok');
+        expect(find.byKey(const ValueKey('till-offline-banner')), findsNothing, reason: 'every sale was answered: none waits on the device');
       });
 
       testWidgets('a send refused because the session was closed says the sales stay for a manager', (tester) async {

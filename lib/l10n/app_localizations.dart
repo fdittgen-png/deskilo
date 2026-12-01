@@ -70416,6 +70416,42 @@ abstract class AppLocalizations {
   /// **'The drawer is counted in these. None switched off: all of the currency\'s.'**
   String get tillDrawerTillNotesHint;
 
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt after a sale'**
+  String get tillDrawerTillReceipt;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'As this device\'s receipt printer is set'**
+  String get tillDrawerTillReceiptDevice;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'The cashier can still print or show the receipt.'**
+  String get tillDrawerTillReceiptHint;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing by itself'**
+  String get tillDrawerTillReceiptNone;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Print it'**
+  String get tillDrawerTillReceiptPrint;
+
+  /// #4366 the till sheet: what the till offers of the receipt once a sale is made
+  ///
+  /// In en, this message translates to:
+  /// **'Open it to share'**
+  String get tillDrawerTillReceiptShare;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -71112,6 +71148,12 @@ abstract class AppLocalizations {
   /// **'Offline sales sent'**
   String get tillOfflineReportTitle;
 
+  /// #4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded offline: to look at'**
+  String get tillOfflineReviewTitle;
+
   /// #4373 look for the connection and send the waiting sales
   ///
   /// In en, this message translates to:
@@ -71123,6 +71165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sending the offline sales…'**
   String get tillOfflineSyncing;
+
+  /// #4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]
+  ///
+  /// In en, this message translates to:
+  /// **'of which tax at {rate}'**
+  String tillOfflineTaxAt(String rate);
 
   /// #4373 the offline data of the device cannot be read
   ///

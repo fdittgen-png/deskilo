@@ -44158,6 +44158,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.';
 
   @override
+  String get tillDrawerTillReceipt => 'Scontrino dopo una vendita';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Come è impostata la stampante di scontrini di questo dispositivo';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'Il cassiere può sempre stampare o mostrare lo scontrino.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Niente da sé';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Stamparlo';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Aprirlo per condividerlo';
+
+  @override
   String get tillDrawerTillSave => 'Salvare la cassa';
 
   @override
@@ -44581,10 +44601,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillOfflineReportTitle => 'Vendite offline inviate';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrato offline: da verificare';
+
+  @override
   String get tillOfflineSendNow => 'Cerca subito la connessione';
 
   @override
   String get tillOfflineSyncing => 'Invio delle vendite offline…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'di cui imposta al $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

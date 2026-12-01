@@ -5,7 +5,7 @@
 -- business's session refused, an assistant refused, the feature off refused, the refused cash kept in the drawer figure. The two concurrent
 -- devices are proven by scripts/stock_transfer_race.sh (section S).
 begin;
-select plan(30);
+select plan(32);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -176,6 +176,11 @@ select is(left(pg_temp.sync(4, current_setting('t.s')::uuid, current_setting('t.
 select is(left(pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale(30, 7130, 5, '1.20', 120, 0) || ']', true), 9), 'ERR DKN01', 'an assistant session is refused');
 select is(left(pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale(30, 7130, 5, '1.20', 120, 0) || ']', false, 106), 9), 'ERR DKG01', 'with the feature off it is refused');
 select is((select count(*)::int from public.counter_offline_sales where seq = 30), 0, 'a refused call records nothing');
+-- ── a sale or an offline period older than the session is refused: the session cannot hold what came before it was opened ──
+select is((pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale(12, 7112, -70, '1.20', 120, 0) || ']')::jsonb #>> '{results,0,reason}'),
+  'before_session', 'a sale made before the session was opened is refused');
+select is((pg_temp.sync(1, current_setting('t.s')::uuid, (now() - interval '7 hours'), '[' || pg_temp.osale(13, 7113, 5, '1.20', 120, 0) || ']')::jsonb #>> '{results,0,reason}'),
+  'before_session', 'a session opened after the offline period began refuses the period''s sales');
 -- ── a session closed before the sync refuses its sales ──
 select set_config('t.cl', pg_temp.sclose(1, 7140, current_setting('t.s')::uuid, 0, 'counting_error'), false);
 select is(left(pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale(40, 7141, 5, '1.20', 120, 0) || ']'), 9)

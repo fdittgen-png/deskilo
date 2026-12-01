@@ -43738,6 +43738,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'The drawer is counted in these. None switched off: all of the currency\'s.';
 
   @override
+  String get tillDrawerTillReceipt => 'Receipt after a sale';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'As this device\'s receipt printer is set';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'The cashier can still print or show the receipt.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Nothing by itself';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Print it';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Open it to share';
+
+  @override
   String get tillDrawerTillSave => 'Save the till';
 
   @override
@@ -44154,10 +44174,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOfflineReportTitle => 'Offline sales sent';
 
   @override
+  String get tillOfflineReviewTitle => 'Recorded offline: to look at';
+
+  @override
   String get tillOfflineSendNow => 'Look for the connection now';
 
   @override
   String get tillOfflineSyncing => 'Sending the offline sales…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'of which tax at $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

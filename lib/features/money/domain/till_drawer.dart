@@ -23,9 +23,25 @@ class DrawerSession {
   final String openedByMemberId;
 }
 
+/// #4366 (1054) -- what a till offers of the receipt once a sale is made; a till without one follows its device's printer
+/// setting.
+enum TillReceiptOffer {
+  /// The receipt prints by itself.
+  print,
+
+  /// The receipt opens to be shared.
+  share,
+
+  /// Nothing by itself: the cashier prints or shows it on demand.
+  none;
+
+  /// The offer named [name], or null for none or a name this app does not know.
+  static TillReceiptOffer? of(String? name) => values.where((o) => o.name == name).firstOrNull;
+}
+
 /// A till of the business and the session open on it, when one is.
 class DrawerTill {
-  const DrawerTill({required this.id, required this.name, required this.active, this.siteId, this.session, this.denominations});
+  const DrawerTill({required this.id, required this.name, required this.active, this.siteId, this.session, this.denominations, this.receiptOffer});
 
   final String id;
   final String name;
@@ -38,6 +54,9 @@ class DrawerTill {
   /// #4511 -- the notes and coins this till's drawer carries, in minor units; null is every current one of the currency.
   final List<int>? denominations;
 
+  /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
+  final TillReceiptOffer? receiptOffer;
+
   bool get isOpen => session != null;
 
   factory DrawerTill.fromJson(Object? json, {DrawerSession? session}) {
@@ -49,6 +68,7 @@ class DrawerTill {
       siteId: r.stringOrNull('site_id'),
       session: session,
       denominations: _values(r.raw('denominations')),
+      receiptOffer: TillReceiptOffer.of(r.stringOrNull('receipt_offer')),
     );
   }
 
@@ -236,6 +256,9 @@ abstract interface class TillDrawerPort {
   /// #4511 -- the notes and coins [tillId]'s drawer carries ([values], minor units; empty is every current one of the
   /// currency). Answers the pick, null for every one.
   Future<List<int>?> setTillDenominations(String workspaceId, {required String tillId, required List<int> values});
+
+  /// #4366 -- what [tillId] offers of the receipt once a sale is made; null gives it back to the device. Answers the offer.
+  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer});
 
   /// #4514 -- the business's cash reasons, archived ones included, in its order.
   Future<List<CashReason>> cashReasons(String workspaceId);

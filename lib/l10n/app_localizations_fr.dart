@@ -44285,6 +44285,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.';
 
   @override
+  String get tillDrawerTillReceipt => 'Ticket après une vente';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Selon l\'imprimante de tickets de cet appareil';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'Le caissier peut toujours imprimer ou montrer le ticket.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Rien de lui-même';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'L\'imprimer';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'L\'ouvrir pour le partager';
+
+  @override
   String get tillDrawerTillSave => 'Enregistrer la caisse';
 
   @override
@@ -44711,10 +44731,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventes hors ligne envoyées';
 
   @override
+  String get tillOfflineReviewTitle => 'Enregistré hors ligne : à vérifier';
+
+  @override
   String get tillOfflineSendNow => 'Chercher la connexion maintenant';
 
   @override
   String get tillOfflineSyncing => 'Envoi des ventes hors ligne…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'dont taxe à $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

@@ -30,6 +30,13 @@ class TillDrawerCommands {
     return picked;
   }
 
+  /// #4366 -- what a till offers of the receipt once a sale is made; null gives it back to the device.
+  Future<TillReceiptOffer?> setTillReceiptOffer({required String tillId, required TillReceiptOffer? offer}) async {
+    final set = await _port.setTillReceiptOffer(workspaceId, tillId: tillId, offer: offer);
+    _ref.invalidate(tillDrawerProvider(workspaceId));
+    return set;
+  }
+
   /// #4514 -- a new reason of the business's own (null [code]) or the edit of one.
   Future<CashReason> saveCashReason({String? code, required String name, required Set<CashReasonProcess> processes, bool? archived}) async {
     final saved = await _port.saveCashReason(workspaceId, code: code, name: name, processes: processes, archived: archived);

@@ -473,7 +473,7 @@ class _TillState extends ConsumerState<_Till> {
               onDiscardOffline: () => unawaited(_discardOffline()),
               onCard: () => unawaited(_session.payCard().then((_) => mounted ? ref.invalidate(tillStockProvider(widget.workspaceId)) : null)),
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
-              onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)),
+              onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)), receiptOffer: widget.till?.receiptOffer,
             ),
           ),
         );

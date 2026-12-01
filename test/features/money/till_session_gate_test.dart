@@ -2,13 +2,15 @@
 //
 // #4367 -- the till of a business that runs till sessions: with no till open it offers to open one instead of selling,
 // with one open it sells on it (the sale goes to that till's session), and with several it asks which. Off, nothing
-// changes (till_screen_test.dart).
+// changes (till_screen_test.dart). #4366: a till set to offer its receipt to share opens it as the sale is made, and
+// one following its device does not.
 import 'package:deskilo/app/routes/till_route.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/features/money/domain/till_drawer.dart' show TillReceiptOffer;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -60,6 +62,24 @@ void main() {
         await _settle(tester);
         expect(find.byKey(const ValueKey('till-total')), findsOneWidget);
       });
+
+      for (final offer in const [TillReceiptOffer.share, null]) {
+        testWidgets('a till ${offer == null ? 'following its device keeps the receipt shut' : 'set to share opens the receipt as the sale is made'}', (tester) async {
+          final drawer = DemoTillDrawer();
+          await drawer.setTillReceiptOffer('ws-1', tillId: 'demo-till-front', offer: offer);
+          await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 1000);
+          await _open(tester, drawer, size);
+          for (final key in ['till-key-demo-item-milk', 'till-pay', 'till-cash-exact']) {
+            await tester.ensureVisible(find.byKey(ValueKey(key)));
+            await tester.pump();
+            await tester.tap(find.byKey(ValueKey(key)));
+            await _settle(tester);
+          }
+          expect(find.byKey(const ValueKey('till-receipt')), findsOneWidget, reason: 'the sale is made');
+          expect(find.byKey(const ValueKey('counter-receipt')), offer == null ? findsNothing : findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
 
       testWidgets('two open tills: the cashier chooses which one sells', (tester) async {
         final drawer = DemoTillDrawer();
