@@ -10148,7 +10148,7 @@
   },
   "invoiceCreditNoteCitesLine": "Abona la línea {line} de la factura {number}",
   "@invoiceCreditNoteCitesLine": {
-    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there; number is the credited invoice's reference [not a count: line]",
     "placeholders": {
       "line": {
         "type": "int"
@@ -22562,14 +22562,14 @@
   "stockChainEmpty": "No hay otro movimiento registrado.",
   "stockChainInvoice": "Factura {label}",
   "stockChainOpen": "Todos los movimientos",
+  "stockChainPaid": "Pagado {amount} el {date}",
+  "stockChainPaymentReversed": "{amount} pagado el {date}, devuelto por el proveedor",
+  "stockChainPaymentsMore": "Hay más pagos registrados en la factura.",
   "stockChainPieceTitle": "Todos los movimientos de esta pieza",
   "stockChainPieces": "{count, plural, one{{count} pieza} other{{count} piezas}}",
   "stockChainReceipt": "Ticket {label}",
-  "stockChainPaid": "Pagado {amount} el {date}",
-  "stockChainPaymentReversed": "{amount} pagado el {date}, devuelto por el proveedor",
-  "stockChainStillDue": "Pendiente: {amount}",
-  "stockChainPaymentsMore": "Hay más pagos registrados en la factura.",
   "stockChainSaleTitle": "Lo que tomó esta venta",
+  "stockChainStillDue": "Pendiente: {amount}",
   "stockChainTitle": "Todos los movimientos de este lote",
   "stockChainTookLot": "Lote {code} · {quantity}",
   "stockChainTookPiece": "Pieza {tag}",

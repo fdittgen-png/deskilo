@@ -33,5 +33,9 @@
   "stockTrackFindTruncated": "Nur die ersten Treffer werden gezeigt.",
   "stockChainSaleTitle": "Was dieser Verkauf genommen hat",
   "stockChainTookLot": "Charge {code} · {quantity}",
-  "stockChainTookPiece": "Stück {tag}"
+  "stockChainTookPiece": "Stück {tag}",
+  "stockChainPaid": "{amount} bezahlt am {date}",
+  "stockChainPaymentReversed": "{amount} bezahlt am {date}, vom Anbieter zurückgebucht",
+  "stockChainStillDue": "Noch offen: {amount}",
+  "stockChainPaymentsMore": "Weitere Zahlungen sind auf der Rechnung erfasst."
 }
