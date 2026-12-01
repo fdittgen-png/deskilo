@@ -23187,6 +23187,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Credits line {line} of invoice {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"

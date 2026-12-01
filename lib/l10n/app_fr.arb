@@ -10146,6 +10146,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Avoir sur la ligne {line} de la facture {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"

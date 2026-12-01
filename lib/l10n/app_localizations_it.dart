@@ -17757,6 +17757,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Storna la riga $line della fattura $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.';
 

@@ -10146,6 +10146,18 @@
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
   },
+  "invoiceCreditNoteCitesLine": "Gutschrift zu Position {line} der Rechnung {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"

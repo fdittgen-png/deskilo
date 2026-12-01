@@ -101,5 +101,13 @@
   "invoiceCreditNoteCitedUnknown": "No se pudo leer la factura que rectifica esta factura rectificativa, así que no se generó su factura electrónica. Vuelva a abrir las facturas e inténtelo de nuevo.",
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteCitesLine": "Abona la línea {line} de la factura {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {"type": "int"},
+      "number": {"type": "String"}
+    }
   }
 }

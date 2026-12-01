@@ -101,5 +101,13 @@
   "invoiceCreditNoteCitedUnknown": "The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.",
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteCitesLine": "Credits line {line} of invoice {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {"type": "int"},
+      "number": {"type": "String"}
+    }
   }
 }

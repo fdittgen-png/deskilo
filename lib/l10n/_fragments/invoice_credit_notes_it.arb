@@ -101,5 +101,13 @@
   "invoiceCreditNoteCitedUnknown": "Non è stato possibile leggere la fattura che questa nota di credito accredita, quindi la sua fattura elettronica non è stata prodotta. Riapra le fatture e riprovi.",
   "@invoiceCreditNoteCitedUnknown": {
     "description": "#4558 a credit note e-invoice refused: the credited invoice it must cite could not be read"
+  },
+  "invoiceCreditNoteCitesLine": "Storna la riga {line} della fattura {number}",
+  "@invoiceCreditNoteCitesLine": {
+    "description": "#4162 the note a credit note line carries in the e-invoice: the line of the credited invoice, by its position there [not a count: line]",
+    "placeholders": {
+      "line": {"type": "int"},
+      "number": {"type": "String"}
+    }
   }
 }

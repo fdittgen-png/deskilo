@@ -17620,6 +17620,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The invoice this credit note credits could not be read, so its e-invoice was not made. Open the invoices again and retry.';
 
   @override
+  String invoiceCreditNoteCitesLine(int line, String number) {
+    return 'Credits line $line of invoice $number';
+  }
+
+  @override
   String get invoiceCreditNoteIntro =>
       'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.';
 
