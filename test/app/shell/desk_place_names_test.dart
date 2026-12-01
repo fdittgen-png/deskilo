@@ -18,9 +18,11 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart';
+import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/core/ui/kit/page_bar.dart';
 import 'package:deskilo/core/ui/kit/page_title.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -59,6 +61,11 @@ Future<GoRouter> _pump(
           ),
         ),
         enabledFeaturesSyncProvider.overrideWithValue(features),
+        // #4168 — the customer links page reads the links other businesses
+        // asked; none here, so the page draws its own bar.
+        billingPartyLinkRepositoryProvider.overrideWith(
+          (ref) => FakeBillingPartyLinkRepository(businesses: const {}),
+        ),
         localeStoreProvider.overrideWithValue(
           InMemoryLocaleStore()..languageCode = locale.languageCode,
         ),

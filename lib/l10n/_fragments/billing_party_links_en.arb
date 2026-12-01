@@ -1,0 +1,135 @@
+{
+  "eventTypeBillingPartyLinkRequested": "Customer link request",
+  "@eventTypeBillingPartyLinkRequested": {
+    "description": "#4168 the type name of the notice in the feed and the validation settings."
+  },
+  "eventBillingPartyLinkRequested": "A business that bills you asks to confirm that one of its customers is this business.",
+  "@eventBillingPartyLinkRequested": {
+    "description": "#4168 the notice in the business asked; who asks is read on the links screen."
+  },
+  "eventBillingPartyLinkEnded": "Answered",
+  "@eventBillingPartyLinkEnded": {
+    "description": "#4168 suffix of a link notice whose request was answered or withdrawn."
+  },
+  "businessLinkIdTitle": "Your business id for a supplier",
+  "@businessLinkIdTitle": {
+    "description": "#4168 title of the settings tile that shows the business id to give a supplier who bills you."
+  },
+  "businessLinkIdSubtitle": "Give it to a supplier who bills you: it lets the supplier ask to link its customer record to this business. You confirm or refuse each request, and a link grants nothing here.",
+  "@businessLinkIdSubtitle": {
+    "description": "#4168 explains the business id tile."
+  },
+  "businessLinkIdCopy": "Copy the id",
+  "@businessLinkIdCopy": {
+    "description": "#4168 button that copies the business id."
+  },
+  "businessLinkIdCopied": "Business id copied",
+  "@businessLinkIdCopied": {
+    "description": "#4168 confirmation after copying the business id."
+  },
+  "businessLinksAskedTitle": "Customer links asked of this business",
+  "@businessLinksAskedTitle": {
+    "description": "#4168 title of the screen where an admin answers link requests."
+  },
+  "businessLinksAskedIntro": "A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.",
+  "@businessLinksAskedIntro": {
+    "description": "#4168 introduction of the link requests screen."
+  },
+  "businessLinksAskedEmpty": "No business has asked.",
+  "@businessLinksAskedEmpty": {
+    "description": "#4168 empty state of the link requests screen."
+  },
+  "businessLinkAskedLine": "{seller} · its customer “{customer}”",
+  "@businessLinkAskedLine": {
+    "description": "#4168 one request: the asking business and the name it holds for this business.",
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "businessLinkAskedOn": "Asked on {date}",
+  "@businessLinkAskedOn": {
+    "description": "#4168 when the request was made.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessLinkConfirm": "Confirm",
+  "@businessLinkConfirm": {
+    "description": "#4168 confirms a link request."
+  },
+  "businessLinkRefuse": "Refuse",
+  "@businessLinkRefuse": {
+    "description": "#4168 refuses a link request."
+  },
+  "businessLinkEnd": "End the link",
+  "@businessLinkEnd": {
+    "description": "#4168 ends a link, from either side."
+  },
+  "businessLinkStateRequested": "Waiting for an answer",
+  "@businessLinkStateRequested": {
+    "description": "#4168 state of a link that is asked."
+  },
+  "businessLinkStateConfirmed": "Confirmed",
+  "@businessLinkStateConfirmed": {
+    "description": "#4168 state of a confirmed link."
+  },
+  "businessLinkStateRefused": "Refused",
+  "@businessLinkStateRefused": {
+    "description": "#4168 state of a refused link."
+  },
+  "businessLinkStateRevoked": "Ended",
+  "@businessLinkStateRevoked": {
+    "description": "#4168 state of an ended link."
+  },
+  "businessLinkSaved": "Saved",
+  "@businessLinkSaved": {
+    "description": "#4168 confirmation after an answer or an end."
+  },
+  "businessLinkAlreadyDecided": "This request was already answered. The list shows where it stands.",
+  "@businessLinkAlreadyDecided": {
+    "description": "#4168 refusal: the link was decided the other way."
+  },
+  "businessLinkGone": "This link is no longer available.",
+  "@businessLinkGone": {
+    "description": "#4168 refusal: the link is unknown to the caller."
+  },
+  "businessLinkNotAllowed": "Only an administrator of the business answers or asks for a link.",
+  "@businessLinkNotAllowed": {
+    "description": "#4168 refusal: no right."
+  },
+  "businessLinkFailed": "The link was not saved. Retry.",
+  "@businessLinkFailed": {
+    "description": "#4168 a failure that is not a refusal."
+  },
+  "billingCustomerLinkAction": "Link to its business",
+  "@billingCustomerLinkAction": {
+    "description": "#4168 tooltip and title: link a billing customer to the business it is."
+  },
+  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for its business id: it confirms or refuses. A link grants nothing to either side.",
+  "@billingCustomerLinkIntro": {
+    "description": "#4168 explains the link dialog."
+  },
+  "billingCustomerLinkIdField": "The business id it gave you",
+  "@billingCustomerLinkIdField": {
+    "description": "#4168 the field for the business id."
+  },
+  "billingCustomerLinkSend": "Ask the business",
+  "@billingCustomerLinkSend": {
+    "description": "#4168 sends the link request."
+  },
+  "billingCustomerLinkVerified": "Verified business",
+  "@billingCustomerLinkVerified": {
+    "description": "#4168 marks a customer whose business confirmed the link."
+  },
+  "billingCustomerLinkNone": "Not linked to a business.",
+  "@billingCustomerLinkNone": {
+    "description": "#4168 the customer has no live link."
+  }
+}

@@ -5416,12 +5416,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerLegalId => 'Numero di iscrizione al registro';
 
   @override
+  String get billingCustomerLinkAction => 'Collega alla sua azienda';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla.';
 
   @override
+  String get billingCustomerLinkIdField =>
+      'L’identificativo aziendale che le ha dato';
+
+  @override
+  String get billingCustomerLinkIntro =>
+      'Se il cliente è un’azienda che usa questa app, gli chieda il suo identificativo aziendale: conferma o rifiuta. Un collegamento non concede nulla a nessuna delle due parti.';
+
+  @override
+  String get billingCustomerLinkNone => 'Non collegato a un’azienda.';
+
+  @override
+  String get billingCustomerLinkSend => 'Chiedi all’azienda';
+
+  @override
   String get billingCustomerLinkTarget =>
       'Scelga un\'altra impresa da collegare: deve esistere ed essere diversa dalla Sua. Non è stato salvato nulla.';
+
+  @override
+  String get billingCustomerLinkVerified => 'Azienda verificata';
 
   @override
   String get billingCustomerNameNeeded => 'Inserire un\'azienda o un nome.';
@@ -6389,6 +6409,80 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessKindTitle => 'Che tipo di attività è?';
+
+  @override
+  String get businessLinkAlreadyDecided =>
+      'A questa richiesta è già stata data una risposta. L’elenco mostra a che punto è.';
+
+  @override
+  String businessLinkAskedLine(String seller, String customer) {
+    return '$seller · il suo cliente «$customer»';
+  }
+
+  @override
+  String businessLinkAskedOn(String date) {
+    return 'Richiesto il $date';
+  }
+
+  @override
+  String get businessLinkConfirm => 'Conferma';
+
+  @override
+  String get businessLinkEnd => 'Termina il collegamento';
+
+  @override
+  String get businessLinkFailed =>
+      'Il collegamento non è stato salvato. Riprovi.';
+
+  @override
+  String get businessLinkGone => 'Questo collegamento non è più disponibile.';
+
+  @override
+  String get businessLinkIdCopied => 'Identificativo aziendale copiato';
+
+  @override
+  String get businessLinkIdCopy => 'Copia l’identificativo';
+
+  @override
+  String get businessLinkIdSubtitle =>
+      'Lo dia a un fornitore che le fattura: gli permette di chiedere di collegare la sua scheda cliente a questa azienda. Lei conferma o rifiuta ogni richiesta, e un collegamento qui non concede nulla.';
+
+  @override
+  String get businessLinkIdTitle =>
+      'Il suo identificativo aziendale per un fornitore';
+
+  @override
+  String get businessLinkNotAllowed =>
+      'Solo un amministratore dell’azienda risponde a una richiesta di collegamento o la invia.';
+
+  @override
+  String get businessLinkRefuse => 'Rifiuta';
+
+  @override
+  String get businessLinkSaved => 'Salvato';
+
+  @override
+  String get businessLinkStateConfirmed => 'Confermato';
+
+  @override
+  String get businessLinkStateRefused => 'Rifiutato';
+
+  @override
+  String get businessLinkStateRequested => 'In attesa di risposta';
+
+  @override
+  String get businessLinkStateRevoked => 'Terminato';
+
+  @override
+  String get businessLinksAskedEmpty => 'Nessuna azienda ha fatto richiesta.';
+
+  @override
+  String get businessLinksAskedIntro =>
+      'Un’azienda che le fattura chiede di confermare che il suo cliente è questa azienda. Confermare non le concede nulla qui.';
+
+  @override
+  String get businessLinksAskedTitle =>
+      'Collegamenti cliente richiesti a questa azienda';
 
   @override
   String get businessMailSenderSubtitle =>
@@ -11014,6 +11108,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get eventBillingPartyLinkEnded => 'Risposta data';
+
+  @override
+  String get eventBillingPartyLinkRequested =>
+      'Un’azienda che le fattura chiede di confermare che uno dei suoi clienti è questa azienda.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -11364,6 +11465,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeBadgeSecurityAlert => 'Protezione dell’accesso con badge';
+
+  @override
+  String get eventTypeBillingPartyLinkRequested =>
+      'Richiesta di collegamento cliente';
 
   @override
   String get eventTypeCommitmentVariance => 'Differenza di affitto';

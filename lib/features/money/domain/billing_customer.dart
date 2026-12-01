@@ -172,12 +172,6 @@ enum BillingCustomerRefusalKind {
   /// The server asked for a name or a company.
   nameNeeded,
 
-  /// #4168: a customer is linked to another business that exists, never to the seller itself.
-  linkTarget,
-
-  /// #4168: the request id was used for another link.
-  linkConflict,
-
   /// Anything else: shown with the screen's own sentence.
   other,
 }

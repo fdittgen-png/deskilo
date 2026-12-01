@@ -39,6 +39,7 @@ import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
+import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
@@ -92,6 +93,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     // #4164 B2 — the grants are the account's: one set, whichever space is open.
     billingAccessRepositoryProvider.overrideWith((ref) => stores.home.billingAccess),
+    // #4168 — the links are between businesses: one set, whichever space is open.
+    billingPartyLinkRepositoryProvider.overrideWith(
+      (ref) => demoBillingPartyLinks(fixture),
+    ),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
       // #4291 — the Demo's quotes are as long-lived as its settings say.

@@ -8465,17 +8465,53 @@ abstract class AppLocalizations {
   /// **'Company registration number'**
   String get billingCustomerLegalId;
 
+  /// #4168 tooltip and title: link a billing customer to the business it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to its business'**
+  String get billingCustomerLinkAction;
+
   /// the billing customers screen and editor: a link to a business (#4168)
   ///
   /// In en, this message translates to:
   /// **'This link request was already sent with other details. Nothing was saved.'**
   String get billingCustomerLinkConflict;
 
+  /// #4168 the field for the business id.
+  ///
+  /// In en, this message translates to:
+  /// **'The business id it gave you'**
+  String get billingCustomerLinkIdField;
+
+  /// #4168 explains the link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'When the customer is a business that uses this app, ask it for its business id: it confirms or refuses. A link grants nothing to either side.'**
+  String get billingCustomerLinkIntro;
+
+  /// #4168 the customer has no live link.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to a business.'**
+  String get billingCustomerLinkNone;
+
+  /// #4168 sends the link request.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the business'**
+  String get billingCustomerLinkSend;
+
   /// the billing customers screen and editor: a link to a business (#4168)
   ///
   /// In en, this message translates to:
   /// **'Choose another business to link: it must exist and be another business than yours. Nothing was saved.'**
   String get billingCustomerLinkTarget;
+
+  /// #4168 marks a customer whose business confirmed the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified business'**
+  String get billingCustomerLinkVerified;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -10012,6 +10048,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What kind of business is it?'**
   String get businessKindTitle;
+
+  /// #4168 refusal: the link was decided the other way.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered. The list shows where it stands.'**
+  String get businessLinkAlreadyDecided;
+
+  /// #4168 one request: the asking business and the name it holds for this business.
+  ///
+  /// In en, this message translates to:
+  /// **'{seller} · its customer “{customer}”'**
+  String businessLinkAskedLine(String seller, String customer);
+
+  /// #4168 when the request was made.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked on {date}'**
+  String businessLinkAskedOn(String date);
+
+  /// #4168 confirms a link request.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get businessLinkConfirm;
+
+  /// #4168 ends a link, from either side.
+  ///
+  /// In en, this message translates to:
+  /// **'End the link'**
+  String get businessLinkEnd;
+
+  /// #4168 a failure that is not a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'The link was not saved. Retry.'**
+  String get businessLinkFailed;
+
+  /// #4168 refusal: the link is unknown to the caller.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is no longer available.'**
+  String get businessLinkGone;
+
+  /// #4168 confirmation after copying the business id.
+  ///
+  /// In en, this message translates to:
+  /// **'Business id copied'**
+  String get businessLinkIdCopied;
+
+  /// #4168 button that copies the business id.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the id'**
+  String get businessLinkIdCopy;
+
+  /// #4168 explains the business id tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to a supplier who bills you: it lets the supplier ask to link its customer record to this business. You confirm or refuse each request, and a link grants nothing here.'**
+  String get businessLinkIdSubtitle;
+
+  /// #4168 title of the settings tile that shows the business id to give a supplier who bills you.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business id for a supplier'**
+  String get businessLinkIdTitle;
+
+  /// #4168 refusal: no right.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator of the business answers or asks for a link.'**
+  String get businessLinkNotAllowed;
+
+  /// #4168 refuses a link request.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuse'**
+  String get businessLinkRefuse;
+
+  /// #4168 confirmation after an answer or an end.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get businessLinkSaved;
+
+  /// #4168 state of a confirmed link.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get businessLinkStateConfirmed;
+
+  /// #4168 state of a refused link.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get businessLinkStateRefused;
+
+  /// #4168 state of a link that is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get businessLinkStateRequested;
+
+  /// #4168 state of an ended link.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get businessLinkStateRevoked;
+
+  /// #4168 empty state of the link requests screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No business has asked.'**
+  String get businessLinksAskedEmpty;
+
+  /// #4168 introduction of the link requests screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A business that bills you asks to confirm that its customer is this business. Confirming grants it nothing here.'**
+  String get businessLinksAskedIntro;
+
+  /// #4168 title of the screen where an admin answers link requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer links asked of this business'**
+  String get businessLinksAskedTitle;
 
   /// #3673 the business's one e-mail sender
   ///
@@ -17559,6 +17721,18 @@ abstract class AppLocalizations {
   /// **'Badge sign-in paused after {failures, plural, one{1 failed attempt} other{{failures} failed attempts}} in {minutes, plural, one{1 minute} other{{minutes} minutes}}. Review the badges and ask members to use email while the lock clears.'**
   String eventBadgeSecurityAlert(int failures, int minutes);
 
+  /// #4168 suffix of a link notice whose request was answered or withdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get eventBillingPartyLinkEnded;
+
+  /// #4168 the notice in the business asked; who asks is read on the links screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A business that bills you asks to confirm that one of its customers is this business.'**
+  String get eventBillingPartyLinkRequested;
+
   /// Events feed (#2575): what the validators decide on
   ///
   /// In en, this message translates to:
@@ -17991,6 +18165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Badge sign-in protection'**
   String get eventTypeBadgeSecurityAlert;
+
+  /// #4168 the type name of the notice in the feed and the validation settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer link request'**
+  String get eventTypeBillingPartyLinkRequested;
 
   /// Validation domain (#2575): a bill above the rent a contract expects
   ///

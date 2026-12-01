@@ -7,6 +7,8 @@ CREATE OR REPLACE FUNCTION public.standalone_invoice_issue_core(p_workspace_id u
  SET search_path TO 'public'
 AS $function$
 declare
+  -- the issue instant, signed as its date (verify_invoice_signature reads issued_at::date), as 1043 does
+  v_issued timestamptz := now();
   v_ws public.workspaces;
   v_subject public.members;
   v_site public.sites;
@@ -107,7 +109,7 @@ begin
     if v_regime <> 'not_subject' then
       begin
         v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
-      exception when others then v_rate := null; end;
+      exception when invalid_text_representation then v_rate := null; end;
       if v_rate is null or not exists (select 1 from public.vat_rates r
                                         where r.id = v_rate and r.workspace_id = p_workspace_id) then
         v_missing := v_missing || ('line_' || v_idx || '_vat_rate');
@@ -218,6 +220,10 @@ begin
   select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
   v_number := public.next_document_number(p_workspace_id, 'invoice');
   v_id := gen_random_uuid();
+  -- #4162: a line an integer reader cannot state truly carries its measure in its legacy label, in the language and
+  -- format locale this invoice is frozen in (0753)
+  v_lines := public.invoice_legacy_line_labels(v_lines,
+    public.invoice_issue_format_locale(p_workspace_id, v_subject.id, v_parties, v_issued));
   -- the signature of algorithm 7, over the same facts; a standalone invoice has no period
   v_signature := encode(extensions.digest(convert_to(concat_ws('|',
       v_id::text, v_number, p_workspace_id::text, v_subject.id::text,
@@ -226,7 +232,7 @@ begin
           then btrim(v_site.street || ', ' || v_site.postal_code || ' ' || v_site.city, ', ')
           else coalesce(v_ws.address, '') end, v_issuer_name,
       null::text, v_lines::text, v_total::text, v_ws.currency_code,
-      now()::date::text, '', '', '',
+      v_issued::date::text, '', '', '',
       v_parties::text, v_vat_totals::text, 'full'),
       'UTF8'), 'sha256'), 'hex');
 
