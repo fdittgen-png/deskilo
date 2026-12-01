@@ -96,6 +96,11 @@ The contract is [`docs/domain/contracts/data-integrity.md`](domain/contracts/dat
   a feature, or changing its default or tier, means a migration carrying the
   rows `dart run tool/build_feature_registry_sql.dart` prints (a few lines,
   between its markers); the function is never restated.
+  The template field registry is rows the same way since 1046:
+  `public.template_field_registry()` reads `template_field_entries`, and a
+  field the configuration transfer carries is added, changed or removed by a
+  migration carrying the rows `dart run tool/build_template_field_registry_sql.dart`
+  prints, never by restating the function.
   `test/lint/feature_registry_sql_test.dart` names the feature until it does.
 
 Every `WorkspaceFeature` also belongs to exactly one primary subprocess in
