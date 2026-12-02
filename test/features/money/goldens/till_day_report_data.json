@@ -58,5 +58,6 @@
   "receipt_change": "",
   "receipt_copy": "",
   "receipt_footer": "",
-  "receipt_note": ""
+  "receipt_note": "",
+  "receipt_customer": ""
 }

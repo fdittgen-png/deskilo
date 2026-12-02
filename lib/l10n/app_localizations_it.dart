@@ -32390,6 +32390,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il segno di una ristampa con il suo numero; vuoto sull\'originale';
 
   @override
+  String get reportFieldMeaningReceiptCustomer =>
+      'Il cliente a cui è fatta la vendita, con la sua etichetta';
+
+  @override
   String get reportFieldMeaningReceiptFooter =>
       'Le parole in fondo a uno scontrino di cassa';
 
@@ -44967,6 +44971,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String tillReceiptCorrects(String number) {
     return 'Corregge lo scontrino $number';
+  }
+
+  @override
+  String tillReceiptCustomer(String name) {
+    return 'Cliente: $name';
   }
 
   @override

@@ -18831,6 +18831,7 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "Le client à qui la vente est faite, précédé de son libellé",
   "reportFieldMeaningReceiptFooter": "Les mots au bas d'un ticket de caisse",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -26441,6 +26442,7 @@
   },
   "tillReceiptCopy": "DUPLICATA {copy} — pas un nouveau ticket",
   "tillReceiptCorrects": "Corrige le ticket {number}",
+  "tillReceiptCustomer": "Client : {name}",
   "tillReceiptDisagrees": "Les montants de ce ticket ne concordent pas entre eux. Il est affiché tel qu'il a été figé ; prévenez votre administrateur.",
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
   "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",

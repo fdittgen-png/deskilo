@@ -101,6 +101,7 @@ class _Rec {
 
   /// #4583 -- the customer's note the receipt prints; empty for none.
   String note = '';
+  String? subjectId; // #4583
   final List<CounterBookTender> tenders = [];
   int refunded = 0;
   final Map<String, int> returned = {};
@@ -265,7 +266,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ..totals = totals
       ..revision = draft.revision
       ..tillId = tillId ?? rec.tillId
-      ..note = draft.note;
+      ..note = draft.note
+      ..subjectId = header.customerId;
     // money accepted for the offer as it was waits for an explicit reconciliation
     for (var i = 0; i < rec.tenders.length; i++) {
       final t = rec.tenders[i];
@@ -354,6 +356,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
         {'percent': vatPercent, 'category': 'S', 'gross_minor': '${t.grossMinor}', 'net_minor': '${t.netMinor}', 'tax_minor': '${t.taxMinor}'},
       ],
       'source': {'kind': 'counter', 'ref': ''},
+      'financial_subject_id': _book[receiptId]?.subjectId,
       'operation': {
         'country': country,
         'operation': 'issue_receipt',

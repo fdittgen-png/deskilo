@@ -337,6 +337,7 @@ Map<String, _Getter> _part0() => {
   'reportDocWorkspaceSubtitle': (l) => l.reportDocWorkspaceSubtitle,
   'reportFieldMeaningBuyerReference': (l) => l.reportFieldMeaningBuyerReference,
   'reportFieldMeaningIssuedBy': (l) => l.reportFieldMeaningIssuedBy,
+  'reportFieldMeaningReceiptCustomer': (l) => l.reportFieldMeaningReceiptCustomer,
   'reportGuideInsertField': (l) => l.reportGuideInsertField,
   'reportLayoutImport': (l) => l.reportLayoutImport,
   'reportLineColumnsSplit': (l) => l.reportLineColumnsSplit,

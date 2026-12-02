@@ -15,7 +15,8 @@ import '../domain/till_offline.dart';
 typedef TillSalePrint = ({String business, TillSold sold, TillDraft draft, List<TillLine> lines, DateTime at, int givenMinor, int changeMinor});
 
 /// What the receipt of [sale] says; [copy] is the copy's number the server counted (#4476), null for the receipt as issued.
-ReceiptPrint tillReceiptOf({required AppLocalizations l10n, required AppFormat fmt, required TillSalePrint sale, required int? copy}) {
+/// #4583 -- it names [customer], the member the sale was made to (empty for nobody named), and prints the customer's note.
+ReceiptPrint tillReceiptOf({required AppLocalizations l10n, required AppFormat fmt, required TillSalePrint sale, required int? copy, String customer = ''}) {
   final (:business, :sold, :draft, :lines, :at, :givenMinor, :changeMinor) = sale;
   final money = fmt.moneyIn(sold.totals.currency);
   final separator = decimalSeparatorOf(fmt.locale);
@@ -41,6 +42,8 @@ ReceiptPrint tillReceiptOf({required AppLocalizations l10n, required AppFormat f
     change: changeMinor > 0 ? money.formatMinor(changeMinor) : '',
     copyMark: copy == null ? '' : l10n.tillReceiptCopy('$copy'),
     footer: l10n.tillReceiptThanks,
+    note: draft.note,
+    customer: customer.isEmpty ? '' : l10n.tillReceiptCustomer(customer),
   );
 }
 
