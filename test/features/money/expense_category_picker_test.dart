@@ -5,7 +5,7 @@ import 'package:deskilo/features/money/providers/expense_category_providers.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
 import '../../helpers/screens/supply_expense.dart' show openExpenseSheet;
 
@@ -18,7 +18,7 @@ Future<void> _own(InMemoryExpenseCategories repo) async {
 
 void main() {
   testWidgets('the sheet offers the active categories, the business\'s own words, and files under the one picked', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final categories = InMemoryExpenseCategories();
     await _own(categories);
     await pumpMoney(tester, money: money, expenseCategories: categories);

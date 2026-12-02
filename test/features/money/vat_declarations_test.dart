@@ -22,7 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 Invoice _invoice(
@@ -308,7 +308,7 @@ void main() {
   });
 
   group('declarations screen (#534)', () {
-    Future<FakeMoneyRepository> pump(
+    Future<DemoMoney> pump(
       WidgetTester tester, {
       String regime = 'vat_registered',
       List<VatDeclaration> declarations = const [],
@@ -316,7 +316,7 @@ void main() {
       final workspace = FakeWorkspaceRepository.withWorkspace();
       workspace.workspaces[0] =
           workspace.workspaces[0].copyWith(vatRegime: regime);
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         // The e-invoicing channel is configured: it still transmits no
         // VAT return (#2357).
         ..einvoiceGateway =
@@ -374,7 +374,7 @@ void main() {
         vatRegime: 'vat_registered',
         invoiceLegal: const {'vat_exigibility': 'payment'},
       );
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..vatReturnBasis = VatTaxPointBasis.receipt;
       final issued = DateTime(kTestNow.year, kTestNow.month, 3);
       final a = _invoice('a', issued, const [
@@ -478,7 +478,7 @@ void main() {
         vatRegime: 'vat_registered',
         invoiceLegal: const {'vat_declaration_period': 'annual'},
       );
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await tester.binding.setSurfaceSize(const Size(900, 1600));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(

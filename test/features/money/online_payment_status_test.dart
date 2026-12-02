@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 PaymentIntent attempt(
@@ -38,7 +38,7 @@ PaymentIntent attempt(
 
 Future<void> pumpMoney(
   WidgetTester tester,
-  FakeMoneyRepository money, {
+  DemoMoney money, {
   FakeWorkspaceRepository? workspace,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
@@ -56,7 +56,7 @@ Future<void> pumpMoney(
 void main() {
   testWidgets('an unconfirmed session is pending, with its reference, and '
       'the balance stays outstanding', (tester) async {
-    final money = FakeMoneyRepository()..paymentIntents.add(attempt('0001', 'created'));
+    final money = DemoMoney()..paymentIntents.add(attempt('0001', 'created'));
     await pumpMoney(tester, money);
 
     expect(find.text('Online payment pending'), findsOneWidget);
@@ -67,7 +67,7 @@ void main() {
   });
 
   testWidgets('a failed session says so and never reads as paid', (tester) async {
-    final money = FakeMoneyRepository()..paymentIntents.add(attempt('0002', 'failed'));
+    final money = DemoMoney()..paymentIntents.add(attempt('0002', 'failed'));
     await pumpMoney(tester, money);
 
     expect(find.text('Online payment failed'), findsOneWidget);
@@ -79,7 +79,7 @@ void main() {
   // #3905 — a payment the provider reversed (a refund or a dispute) is said,
   // and the business corrects the balance.
   testWidgets('a payment the provider reversed says so', (tester) async {
-    final money = FakeMoneyRepository()..paymentIntents.add(attempt('0005', 'reversed'));
+    final money = DemoMoney()..paymentIntents.add(attempt('0005', 'reversed'));
     await pumpMoney(tester, money);
 
     expect(find.text('Online payment reversed'), findsOneWidget);
@@ -89,7 +89,7 @@ void main() {
 
   testWidgets('only the settled statement reads paid, and a capture shows no '
       'attempt card — nor the failed try it superseded', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentIntents.addAll([attempt('0003', 'failed'), attempt('0004', 'captured')]);
     money.statement = money.statement.copyWith(creditsCents: 20000, balanceCents: 0);
     await pumpMoney(tester, money);
@@ -99,7 +99,7 @@ void main() {
   });
 
   testWidgets('another month\'s attempt is not this month\'s news', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentIntents.add(attempt('0005', 'created', period: '2020-01'));
     await pumpMoney(tester, money);
 
@@ -108,7 +108,7 @@ void main() {
 
   testWidgets('switching member drops the previous account\'s attempts',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentIntents.addAll([
         attempt('0006', 'created'),
         attempt('0007', 'created', memberId: 'member-2'),

@@ -6,7 +6,7 @@
 // country, the server's `feature_effective`), the space's row and its
 // invoices, never from the setup code under test. The inventory these rows
 // pin is docs/testing/evidence/demo-audit-3290-features.md.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
@@ -23,7 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 typedef _Space = ({
   String id,
   FakeWorkspaceRepository rows,
-  FakeMoneyRepository money,
+  DemoMoney money,
 });
 
 List<_Space> _spaces(DemoFixture f) => [

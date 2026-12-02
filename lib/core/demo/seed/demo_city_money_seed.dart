@@ -9,7 +9,7 @@ import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/money/domain/service_item.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 
 typedef CityMoneySpec = ({
@@ -49,7 +49,7 @@ String _memberAddress(String currency) => switch (currency) {
 /// [words]: a coworking space's when not given (#3863: a practice names its
 /// own services).
 void seedCityMoney(
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeWorkspaceRepository workspace,
   CityMoneySpec spec, {
   CityMoneyWords? words,
@@ -64,7 +64,7 @@ class _CityMoney {
     this.words,
     this.priceLevelPercent,
   );
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final FakeWorkspaceRepository workspace;
   final CityMoneySpec spec;
   final CityMoneyWords? words;

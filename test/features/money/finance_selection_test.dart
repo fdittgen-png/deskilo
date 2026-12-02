@@ -3,7 +3,7 @@
 // #3556 (1b) — a selection is of one business in one currency, only of
 // invoices a payment may name now, and splits by month, oldest first, each
 // month with what its invoices still owe.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/finance_selection.dart';
@@ -74,8 +74,8 @@ void main() {
   });
 
   test('commands keep the captured host across months and refuse lost access', () async {
-    final own = FakeMoneyRepository();
-    final other = FakeMoneyRepository();
+    final own = DemoMoney();
+    final other = DemoMoney();
     var selected = own;
     var live = true;
     var released = 0;
@@ -100,8 +100,8 @@ void main() {
   });
 
   test('withdrawing a claim targets only the displayed installation', () async {
-    final a = FakeMoneyRepository()..claims['same-payment'] = ['same-invoice'];
-    final b = FakeMoneyRepository()..claims['same-payment'] = ['same-invoice'];
+    final a = DemoMoney()..claims['same-payment'] = ['same-invoice'];
+    final b = DemoMoney()..claims['same-payment'] = ['same-invoice'];
     final commands = FinanceSelectionCommands(enter: (target) async {
       final store = target.installationId == 'B' ? b : a;
       return FinanceCommandTarget(target: target, memberId: 'm', currency: 'EUR',

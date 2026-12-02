@@ -110,16 +110,15 @@ import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
-import 'package:deskilo/features/money/domain/accounting_source_queries.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
-import 'package:deskilo/features/money/domain/money_repository.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart'
     show RecordedPaymentsRepository;
 import 'package:deskilo/features/money/domain/service_category.dart';
+import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart';
@@ -198,13 +197,13 @@ import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/widgets.dart' show Center, Color, ColoredBox, Text, Widget;
 import 'package:flutter_riverpod/misc.dart';
 
+import 'demo_money.dart';
 import 'fake_accessory_repository.dart';
 import 'fake_calendar_repository.dart';
 import 'fake_credit_repository.dart';
 import 'fake_deployment_repository.dart';
 import 'fake_event_repository.dart';
 import 'fake_floor_plan_repository.dart';
-import 'fake_money_repository.dart';
 import 'fake_notification_service.dart';
 import 'fake_pref_stores.dart';
 import 'fake_profile_repository.dart';
@@ -351,7 +350,7 @@ List<Override> standardTestOverrides({
   BookingIntentStore? bookingIntents,
   EventRepository? events,
   CalendarRepository? calendar,
-  MoneyRepository? money,
+  DemoMoney? money,
   CreditRepository? credits,
   NotificationService? notifications,
   ActiveWorkspaceStore? activeWorkspace,
@@ -396,7 +395,7 @@ List<Override> standardTestOverrides({
     return repo;
   }();
   final planRepo = floorPlan ?? FakeFloorPlanRepository();
-  final moneyRepo = money ?? FakeMoneyRepository();
+  final moneyRepo = money ?? DemoMoney();
   return [
     // No disk in a widget test: a recording lives in memory.
     recorderLogBackendProvider.overrideWithValue(MemoryRecorderLogBackend()),
@@ -603,8 +602,7 @@ List<Override> standardTestOverrides({
     // Demo's reader over the same money fake (no server here otherwise).
     if (recordedPayments != null)
       recordedPaymentsRepositoryProvider.overrideWithValue(recordedPayments)
-    else if (moneyRepo is FakeMoneyRepository &&
-        workspaceRepo is FakeWorkspaceRepository)
+    else if (workspaceRepo is FakeWorkspaceRepository)
       recordedPaymentsRepositoryProvider.overrideWithValue(
         DemoRecordedPaymentsRepository(
           money: moneyRepo,
@@ -856,65 +854,30 @@ List<Override> _profileOverrides(ProfileRepository profile) => [
       memberProfileRepositoryProvider.overrideWithValue(profile),
     ];
 
-/// #2591 — one fake serves the whole money boundary and its narrow reads.
+/// #2591, #4569 — the Demo's money store serves each narrow port through its own adapter.
 List<Override> _moneyOverrides(
-  MoneyRepository money,
+  DemoMoney money,
   CreditMoveRepository? creditMoves,
 ) => [
-      invoiceQueriesProvider.overrideWithValue(money),
-      invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money)),
-      memberAccountQueriesProvider.overrideWithValue(money),
-      reportTemplateRepositoryProvider.overrideWithValue(money),
-      invoiceCommandsProvider.overrideWithValue(money),
-      invoiceActionCommandsProvider.overrideWithValue(
-        money is FakeMoneyRepository ? FakeInvoiceActionCommands(money) : _NoActionCommands(),
-      ),
-      taxReportingRepositoryProvider.overrideWithValue(money),
-      commercialTermsProvider.overrideWithValue(money),
-      expenseRepositoryProvider.overrideWithValue(money),
-      memberAccountCommandsProvider.overrideWithValue(money),
-      dunningRepositoryProvider.overrideWithValue(money),
-      billingRulesRepositoryProvider.overrideWithValue(money),
-      documentNumberingProvider.overrideWithValue(money),
-      paymentGatewayRepositoryProvider.overrideWithValue(money),
-      eInvoiceTransmissionsProvider.overrideWithValue(money),
+      invoiceQueriesProvider.overrideWithValue(money.invoiceQueries),
+      invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money.invoiceQueries)),
+      memberAccountQueriesProvider.overrideWithValue(money.accountQueries),
+      reportTemplateRepositoryProvider.overrideWithValue(money.reportTemplates),
+      invoiceCommandsProvider.overrideWithValue(money.invoiceCommands),
+      invoiceActionCommandsProvider.overrideWithValue(FakeInvoiceActionCommands(money)),
+      taxReportingRepositoryProvider.overrideWithValue(money.taxReporting),
+      commercialTermsProvider.overrideWithValue(money.commercialTerms),
+      expenseRepositoryProvider.overrideWithValue(money.expenses),
+      memberAccountCommandsProvider.overrideWithValue(money.accountCommands),
+      dunningRepositoryProvider.overrideWithValue(money.dunning),
+      billingRulesRepositoryProvider.overrideWithValue(money.billing),
+      documentNumberingProvider.overrideWithValue(money.numbering),
+      paymentGatewayRepositoryProvider.overrideWithValue(money.paymentGateway),
+      eInvoiceTransmissionsProvider.overrideWithValue(money.eInvoices),
       // #3349 — the match dialog reads the moved credits.
-      if (creditMoves != null)
-        creditMoveRepositoryProvider.overrideWithValue(creditMoves)
-      else if (money is FakeMoneyRepository)
-        creditMoveRepositoryProvider.overrideWithValue(DemoCreditMoves(money)),
-      accountingSourceQueriesProvider.overrideWithValue(
-        money is AccountingSourceQueries ? money as AccountingSourceQueries : FakeMoneyRepository(),
-      ),
+      creditMoveRepositoryProvider.overrideWithValue(creditMoves ?? DemoCreditMoves(money)),
+      accountingSourceQueriesProvider.overrideWithValue(money.accountingSource),
     ];
-
-/// A money fake that is not the shared one has no void / refund receipts.
-class _NoActionCommands implements InvoiceActionCommands {
-  @override
-  Future<void> voidInvoice(String invoiceId, {required String requestId, String reason = ''}) =>
-      throw UnsupportedError('no void in this fake');
-
-  @override
-  Future<void> settleCreditInvoice(String invoiceId, {required String requestId, String note = ''}) =>
-      throw UnsupportedError('no refund in this fake');
-
-  @override
-  Future<String> replaceInvoiceOnce(InvoiceIssueCommand command) =>
-      throw UnsupportedError('no replacement in this fake');
-
-  @override
-  Future<String> createInvoiceOnce(InvoiceIssueCommand command) =>
-      throw UnsupportedError('no direct issue in this fake');
-
-  @override
-  Future<String> settleInvoicesOnce({
-    required String workspaceId,
-    required String memberId,
-    required List<String> invoiceIds,
-    required String requestId,
-    String note = '',
-  }) => throw UnsupportedError('no settlement in this fake');
-}
 
 /// #3659 — under a pinned clock the business's day never ends: a day
 /// boundary is never scheduled, so no real timer outlives a test. A test of

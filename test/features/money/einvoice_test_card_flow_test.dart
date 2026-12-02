@@ -12,16 +12,16 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 /// The syntax each test document was asked for (#3930).
 final _builtIn = <EInvoiceFormat>[];
 
-Future<FakeMoneyRepository> _pump(WidgetTester tester) async {
+Future<DemoMoney> _pump(WidgetTester tester) async {
   _builtIn.clear();
-  final money = FakeMoneyRepository()
+  final money = DemoMoney()
     ..einvoiceGateway = const EInvoiceGatewayConfig(
       configured: true,
       provider: EInvoiceProvider.itSdi,

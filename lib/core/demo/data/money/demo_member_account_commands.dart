@@ -7,16 +7,15 @@ import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../money_repository.dart';
-import 'demo_payment_gateway_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
-/// from one space's in-memory money store ([FakeMoneyRepository]); every other
+/// from one space's in-memory money store ([DemoMoney]); every other
 /// port of that space reads and writes the same store.
 class DemoMemberAccountCommands implements MemberAccountCommands {
   DemoMemberAccountCommands(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// #3556 — when set, the server's refusal of the next claims (a test's
   /// business already holds the invoices, say): nothing is recorded.
@@ -355,7 +354,7 @@ mixin DemoClaimsStore {
 /// currency, an invoice already in an open claim, an amount other than what
 /// they still owe.
 void checkDemoClaim(
-  FakeMoneyRepository m, {
+  DemoMoney m, {
   required String memberId,
   required InvoiceClaim claim,
   required String currency,

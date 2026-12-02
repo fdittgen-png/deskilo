@@ -7,10 +7,10 @@
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
-FakeMoneyRepository _withUncertain() {
-  final money = FakeMoneyRepository();
+DemoMoney _withUncertain() {
+  final money = DemoMoney();
   money.transmissions['inv-1'] = InvoiceTransmission(
     id: 't-1',
     invoiceId: 'inv-1',
@@ -40,11 +40,11 @@ void main() {
 
   group('the Demo repository mirrors the server', () {
     Future<EInvoiceResolveResult> resolve(
-      FakeMoneyRepository money,
+      DemoMoney money,
       EInvoiceResolution resolution, {
       String reason = 'portal shows it',
       String evidence = 'ref 1',
-    }) => money.resolveEInvoiceTransmission(
+    }) => money.eInvoices.resolveEInvoiceTransmission(
       workspaceId: 'ws-1',
       transmissionId: 't-1',
       resolution: resolution,
@@ -85,7 +85,7 @@ void main() {
     });
 
     test('only an uncertain submission settles', () async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       money.transmissions['inv-1'] = InvoiceTransmission(
         id: 't-1',
         invoiceId: 'inv-1',

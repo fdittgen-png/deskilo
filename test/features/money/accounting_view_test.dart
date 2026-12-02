@@ -13,7 +13,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 Invoice _inv(String id, int total,
         {InvoiceKind kind = InvoiceKind.full,
@@ -114,15 +114,15 @@ void main() {
 
   test('the FEC receives the sources with the allocated payment and never '
       'the settlement document', () async {
-    final money = FakeMoneyRepository();
-    final x = await money.createInvoice(
+    final money = DemoMoney();
+    final x = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-01');
-    final y = await money.createInvoice(
+    final y = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-02');
-    final sid = await money.settleInvoices(
+    final sid = await money.invoiceCommands.settleInvoices(
         workspaceId: 'ws-1', memberId: 'member-1', invoiceIds: [x, y]);
     final settlement = money.invoices.firstWhere((i) => i.id == sid);
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: sid,
       paymentLedgerId: money.seedPayment('member-1', settlement.totalCents,
           period: '2026-01'),

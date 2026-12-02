@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 Finder _k(String key) => find.byKey(ValueKey(key));
@@ -27,8 +27,8 @@ Future<(GoRouter, String)> _pump(WidgetTester tester, Size size) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final money = FakeMoneyRepository();
-  final id = await money.createInvoice(
+  final money = DemoMoney();
+  final id = await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: kTestPeriod,

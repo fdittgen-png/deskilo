@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/test_workspace_context.dart';
 
@@ -59,7 +59,7 @@ Future<void> _pump(
   required List<Invoice> invoices,
   bool enabled = true,
 }) async {
-  final money = FakeMoneyRepository()..invoices.addAll(invoices);
+  final money = DemoMoney()..invoices.addAll(invoices);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -106,7 +106,7 @@ void main() {
     workspace.workspaces[0] = workspace.workspaces[0].copyWith(
       vatRegime: 'vat_registered',
     );
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..invoices.add(_ae(DateTime(kTestNow.year, kTestNow.month, 3)));
     final saved = <({String name, Uint8List bytes})>[];
     await tester.binding.setSurfaceSize(const Size(900, 1600));

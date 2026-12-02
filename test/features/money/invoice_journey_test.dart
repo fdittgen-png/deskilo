@@ -22,8 +22,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show invoicingRow, owedBucketShown;
@@ -333,11 +333,11 @@ void main() {
   group('on screen', () {
     Future<
         ({
-          FakeMoneyRepository money,
+          DemoMoney money,
           FakeEventRepository events,
         })> pump(
       WidgetTester tester, {
-      required FakeMoneyRepository money,
+      required DemoMoney money,
       FakeEventRepository? events,
       Map<String, dynamic> flags = const {},
       bool hub = true,
@@ -376,10 +376,10 @@ void main() {
 
     /// An OPEN invoice for me, issued [ageDays] ago.
     Future<String> openInvoice(
-      FakeMoneyRepository money, {
+      DemoMoney money, {
       int ageDays = 0,
     }) async {
-      final id = await money.createInvoice(
+      final id = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: kTestPeriod,
@@ -402,7 +402,7 @@ void main() {
         'the home: an open invoice is owed, not yet due; its page tells '
         'the story and what is awaited, and has no main action while the '
         'issuer has nothing to do', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       await pump(tester, money: money);
 
@@ -437,7 +437,7 @@ void main() {
     testWidgets(
         'past the term the invoice is overdue: the customer line offers '
         'Remind, and it records the reminder', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money, ageDays: 20);
       await pump(tester, money: money);
 
@@ -463,7 +463,7 @@ void main() {
     testWidgets(
         'a payment the member declared: the home counts it To confirm and '
         'its page offers Confirm and Not received', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       final events = FakeEventRepository()
         ..events.add(_payment(id: 'e1', status: EventStatus.pending));
@@ -485,7 +485,7 @@ void main() {
     testWidgets(
         'a registered payment: Match the payment becomes the main action',
         (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       final events = FakeEventRepository()
         ..events.add(_payment(id: 'e1', status: EventStatus.confirmed));
@@ -502,7 +502,7 @@ void main() {
 
     testWidgets('How invoicing works: four steps, both sides, from the hub',
         (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await pump(tester, money: money);
       await tapInvoicingTool(tester, 'invoice-process-help');
       expect(find.byKey(const ValueKey('invoice-process-sheet')), findsOneWidget);
@@ -519,7 +519,7 @@ void main() {
     testWidgets(
         'the invoice page opens on its number, the story with what is due '
         'now, and the expected action in the bottom bar', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money, ageDays: 20);
       await pump(tester, money: money);
       await openFromHome(tester, id);
@@ -540,7 +540,7 @@ void main() {
     testWidgets(
         'the member\'s Invoices face: the bar and "your move" on the row, '
         'and How it works from the summary card', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       await pump(tester, money: money, hub: false);
 
@@ -557,7 +557,7 @@ void main() {
 
     testWidgets('#3285 — the member\'s detail leads with Pay, which opens '
         'Payments', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       await pump(tester, money: money, hub: false);
       await tester.tap(find.byKey(ValueKey('my-invoice-$id')));
@@ -577,7 +577,7 @@ void main() {
 
     // #3285 — the summary's How it works and Pay now wrap on a phone.
     testWidgets('the invoices summary fits a 390 px phone', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await openInvoice(money);
       await pump(tester, money: money, hub: false, width: 390);
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
@@ -590,7 +590,7 @@ void main() {
 
     testWidgets('the member reads the workspace\'s side after declaring',
         (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await openInvoice(money);
       final events = FakeEventRepository()
         ..events.add(_payment(id: 'e1', status: EventStatus.pending));
@@ -602,7 +602,7 @@ void main() {
 
     testWidgets('flag OFF: the plain chips, no bar, no move, no explainer',
         (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final id = await openInvoice(money);
       await pump(
         tester,

@@ -3,7 +3,7 @@
 // #1449 — the amount decides what answering a scheduled expense MEANS,
 // and the command refuses the write the rule does not allow. The card
 // used to state the rule three times and check it nowhere.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,11 +33,11 @@ ExpenseSchedule _schedule(ScheduleStatus status) => ExpenseSchedule(
       status: status,
     );
 
-FakeMoneyRepository _repo({
+DemoMoney _repo({
   ExpenseOccurrence? occurrence,
   ExpenseSchedule? schedule,
 }) {
-  final repo = FakeMoneyRepository();
+  final repo = DemoMoney();
   if (occurrence != null) repo.expenseOccurrences.add(occurrence);
   if (schedule != null) repo.expenseSchedules.add(schedule);
   return repo;
@@ -48,7 +48,7 @@ void main() {
     test('at the validated amount it is settled on the spot', () async {
       final repo = _repo(occurrence: _occurrence());
       expect(
-        await ExpenseSchedules(repo)
+        await ExpenseSchedules(repo.expenses)
             .answer(occurrence: _occurrence(), amountCents: 5000, reason: ''),
         OccurrenceAnswer.settled,
       );
@@ -59,7 +59,7 @@ void main() {
         () async {
       final repo = _repo(occurrence: _occurrence());
       expect(
-        await ExpenseSchedules(repo).answer(
+        await ExpenseSchedules(repo.expenses).answer(
             occurrence: _occurrence(), amountCents: 6200, reason: '   '),
         OccurrenceAnswer.explanationMissing,
       );
@@ -71,7 +71,7 @@ void main() {
     test('at a different amount WITH one it goes for validation', () async {
       final repo = _repo(occurrence: _occurrence());
       expect(
-        await ExpenseSchedules(repo).answer(
+        await ExpenseSchedules(repo.expenses).answer(
             occurrence: _occurrence(),
             amountCents: 6200,
             reason: ' the invoice rose '),
@@ -87,7 +87,7 @@ void main() {
       final rejected = _occurrence(status: OccurrenceStatus.rejected);
       final repo = _repo(occurrence: rejected);
       expect(
-        await ExpenseSchedules(repo)
+        await ExpenseSchedules(repo.expenses)
             .answer(occurrence: rejected, amountCents: 5000, reason: ''),
         OccurrenceAnswer.explanationMissing,
       );
@@ -97,7 +97,7 @@ void main() {
     test('no amount asks nothing, so nothing is written', () async {
       final repo = _repo(occurrence: _occurrence());
       expect(
-        await ExpenseSchedules(repo)
+        await ExpenseSchedules(repo.expenses)
             .answer(occurrence: _occurrence(), amountCents: null, reason: ''),
         OccurrenceAnswer.noAmount,
       );
@@ -109,7 +109,7 @@ void main() {
     test('an active one can be stopped', () async {
       final repo = _repo(schedule: _schedule(ScheduleStatus.active));
       expect(
-        await ExpenseSchedules(repo).end(_schedule(ScheduleStatus.active)),
+        await ExpenseSchedules(repo.expenses).end(_schedule(ScheduleStatus.active)),
         isTrue,
       );
       expect(repo.expenseSchedules.single.status, ScheduleStatus.ended);
@@ -118,7 +118,7 @@ void main() {
     test('an ended one has nothing left to stop', () async {
       final repo = _repo(schedule: _schedule(ScheduleStatus.ended));
       expect(
-        await ExpenseSchedules(repo).end(_schedule(ScheduleStatus.ended)),
+        await ExpenseSchedules(repo.expenses).end(_schedule(ScheduleStatus.ended)),
         isFalse,
       );
       expect(repo.createdSchedules, isEmpty);
@@ -128,7 +128,7 @@ void main() {
   group('scheduling', () {
     test('a nameless or zero schedule is refused, and writes nothing',
         () async {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
       expect(await _schedules(repo, title: '  ', cents: 900), isFalse);
       expect(await _schedules(repo, title: 'Internet', cents: 0), isFalse);
       expect(await _schedules(repo, title: 'Internet', cents: null), isFalse);
@@ -136,7 +136,7 @@ void main() {
     });
 
     test('a named one with an amount is scheduled', () async {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
       expect(await _schedules(repo, title: ' Internet ', cents: 900), isTrue);
       expect(repo.createdSchedules.single.title, 'Internet');
     });
@@ -144,11 +144,11 @@ void main() {
 }
 
 Future<bool> _schedules(
-  FakeMoneyRepository repo, {
+  DemoMoney repo, {
   required String title,
   required int? cents,
 }) =>
-    ExpenseSchedules(repo).schedule(
+    ExpenseSchedules(repo.expenses).schedule(
       workspaceId: 'ws-1',
       title: title,
       amountCents: cents,

@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 const _finance = BiDrill(
@@ -100,7 +100,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: standardTestOverrides(
-            money: FakeMoneyRepository()
+            money: DemoMoney()
               ..status = const WorkspaceStatus(
                 from: '2026-07',
                 to: '2026-09',

@@ -16,9 +16,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/members_screen.dart' show openSheet, pumpMembers;
@@ -76,7 +76,7 @@ void main() {
 
   testWidgets('the Documents face shows my deal beside the tariff, and who '
       'can see it', (tester) async {
-    final money = FakeMoneyRepository()..negotiations['member-1'] = _deal;
+    final money = DemoMoney()..negotiations['member-1'] = _deal;
     await pumpFaces(tester, money: money);
     await face(tester, MoneyFace.documents);
     final card = find.byKey(const ValueKey('negotiation-card'));
@@ -112,7 +112,7 @@ void main() {
   testWidgets('negotiated amounts stay on one line at 320 dp and doubled text', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final money = FakeMoneyRepository()..negotiations['member-1'] = _deal;
+    final money = DemoMoney()..negotiations['member-1'] = _deal;
     await pumpFaces(tester, money: money, size: const Size(320, 800));
     await face(tester, MoneyFace.documents);
     final card = find.byKey(const ValueKey('negotiation-card'));
@@ -141,7 +141,7 @@ void main() {
 
   testWidgets('the owner proposes a deal from the member sheet; it is '
       'recorded pending', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpMembers(tester, money: money);
     await openSheet(tester, 'Ana');
     final tile = find.byKey(const ValueKey('member-negotiation-member-2'));
@@ -221,7 +221,7 @@ void main() {
   // ---- #744 — services, packages and the occupation
   testWidgets('the card shows the occupation and the negotiated items '
       'against the catalogue', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.negotiations['member-1'] = PriceNegotiation(
       defaultFeeCents: 25000,
       defaultOverageFeeCents: 1200,
@@ -254,7 +254,7 @@ void main() {
 
   testWidgets('a proposal carries the occupation and an item price',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpMembers(tester, money: money);
     await openSheet(tester, 'Ana');
     final tile = find.byKey(const ValueKey('member-negotiation-member-2'));
@@ -280,7 +280,7 @@ void main() {
 
   testWidgets('the consumption sheet prices a service at my deal',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.negotiations['member-1'] = PriceNegotiation(
       defaultFeeCents: 25000,
       defaultOverageFeeCents: 1200,
@@ -334,9 +334,9 @@ void main() {
   });
 
   // ---- #749 — the two permissions
-  Future<FakeMoneyRepository> pumpAsAdmin(WidgetTester tester,
+  Future<DemoMoney> pumpAsAdmin(WidgetTester tester,
       List<String> adminPerms) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace()
       ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'};
     workspace.myMember =

@@ -11,7 +11,7 @@ import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 /// An invoice falling due in the months, in its cohort.
 typedef _Due = ({Invoice invoice, PaymentCohort cohort, DateTime? paidOn});
@@ -45,7 +45,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     this.currency = 'EUR',
   });
 
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final DateTime now;
 
   /// Whether the reader holds `viewPersonalData` (the server's decision).

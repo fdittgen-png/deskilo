@@ -12,7 +12,7 @@ import '../../../features/money/domain/einvoice_gateway.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/money/domain/usage_record.dart';
 import '../../../features/reservations/domain/reservation.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import 'demo_history_seed.dart';
 import 'demo_people_seed.dart';
 
@@ -21,7 +21,7 @@ String _period(DateTime d) => yearMonth(d.year, d.month);
 /// Completes the money of the session; [seedDemoMoney] already issued
 /// last month's two invoices (Ada's and Bruno's).
 void seedDemoMoneyStory(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime now,
   List<Reservation> bookings,
 ) {
@@ -305,7 +305,7 @@ void seedDemoMoneyStory(
 /// plan prices the history invoices (a 50 % plan 90 €, a full plan 180 €,
 /// each with the yearly rise), so a member's last invoice and their current
 /// month agree for the same plan.
-void alignDemoBandsWithPlans(FakeMoneyRepository money, DateTime now) {
+void alignDemoBandsWithPlans(DemoMoney money, DateTime now) {
   for (final (index, base) in [(1, 9000), (2, 18000)]) {
     money.feeBands[index] = money.feeBands[index].copyWith(
       feeCents: demoMonthlyCents(base, now.year, now),

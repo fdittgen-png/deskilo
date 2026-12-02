@@ -7,15 +7,15 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/invoices.dart';
 
-Future<FakeMoneyRepository> _openForm(
+Future<DemoMoney> _openForm(
   WidgetTester tester, {
   required String country,
 }) async {
-  final money = FakeMoneyRepository()..invoiceMissing = ['correction_reason'];
+  final money = DemoMoney()..invoiceMissing = ['correction_reason'];
   money.ledger.add(
     LedgerEntry(
       id: 'ledger-1',

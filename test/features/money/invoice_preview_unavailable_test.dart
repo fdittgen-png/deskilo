@@ -9,11 +9,19 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// The server's answer to `preview_invoice` does not decode.
-class _MalformedPreview extends FakeMoneyRepository {
+class _MalformedPreview extends DemoMoney {
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _MalformedPreviewInvoiceQueries(this);
+}
+
+class _MalformedPreviewInvoiceQueries extends DemoInvoiceQueries {
+  _MalformedPreviewInvoiceQueries(super._m);
+
   @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
     required String workspaceId,

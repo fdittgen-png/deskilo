@@ -16,10 +16,10 @@ import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../seed/demo_setup_status.dart';
 import 'book_profile_repository.dart';
+import 'demo_money.dart';
 import 'event_repository.dart';
 import 'floor_plan_repository.dart';
 import 'local_setup_repository.dart';
-import 'money_repository.dart';
 import 'premises_lease_repository.dart';
 import 'public_directory_repository.dart';
 import 'reservation_repository.dart';
@@ -60,7 +60,7 @@ class DemoSetupSources {
   final FakeWorkspaceRepository space;
   final FakeFloorPlanRepository plan;
   final FakeReservationRepository reservations;
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final FakeEventRepository events;
 
   /// Null for a space that keeps no books of its own.

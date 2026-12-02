@@ -191,9 +191,9 @@ void main() {
   testWidgets('journey: run an expense — a recurring cost is created and '
       'the space carries it afterwards', (tester) async {
     final journey = await pumpDemo(tester, openHub: false);
-    final before = await journey.fixture.money.fetchExpenseSchedules('ws-1');
+    final before = await journey.fixture.money.expenses.fetchExpenseSchedules('ws-1');
 
-    await journey.fixture.money.createExpenseSchedule(
+    await journey.fixture.money.expenses.createExpenseSchedule(
       workspaceId: 'ws-1',
       title: 'Coffee',
       amountCents: 4500,
@@ -201,7 +201,7 @@ void main() {
       unit: ScheduleUnit.month,
     );
 
-    final after = await journey.fixture.money.fetchExpenseSchedules('ws-1');
+    final after = await journey.fixture.money.expenses.fetchExpenseSchedules('ws-1');
     expect(after.length, before.length + 1);
     expect(after.last.title, 'Coffee');
     expect(after.last.amountCents, 4500);

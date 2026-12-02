@@ -28,7 +28,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 const _landTax = ValueKey('legal-identity-land-tax');
@@ -139,7 +139,7 @@ void main() {
         vatRegime: 'vat_registered',
         countryCode: country,
       );
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..vatDeclarations.add(
           VatDeclaration(
             id: 'd1',

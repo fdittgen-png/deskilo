@@ -9,18 +9,18 @@ import 'package:deskilo/features/money/presentation/widgets/einvoice_test_card.d
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
-FakeMoneyRepository _money({EInvoiceProvider provider = EInvoiceProvider.itSdi}) =>
-    FakeMoneyRepository()
+DemoMoney _money({EInvoiceProvider provider = EInvoiceProvider.itSdi}) =>
+    DemoMoney()
       ..einvoiceGateway = EInvoiceGatewayConfig(
         configured: true,
         provider: provider,
       );
 
-Future<void> _pump(WidgetTester tester, FakeMoneyRepository money) async {
+Future<void> _pump(WidgetTester tester, DemoMoney money) async {
   await pumpApp(
     tester,
     const Scaffold(body: SingleChildScrollView(child: EInvoiceTestCard())),

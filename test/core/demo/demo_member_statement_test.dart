@@ -9,7 +9,7 @@
 // recomputed here from that member's seeded records, at four boundary clocks,
 // in Pézenas and in Leipzig; a change to one member's ledger moves their
 // statement by its amount and nobody else's.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -26,7 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 typedef _Space = ({
   String name,
   String workspaceId,
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeWorkspaceRepository workspaces,
   FakeReservationRepository reservations,
 });
@@ -71,7 +71,7 @@ List<_Space> _spaces(DemoFixture f) => [
 ];
 
 /// The period's ledger of [member]: unconsumed credits less charges.
-int _ledgerOf(FakeMoneyRepository m, String member, String period) {
+int _ledgerOf(DemoMoney m, String member, String period) {
   var n = 0;
   for (final e in m.ledger) {
     if (e.memberId != member || e.period != period) continue;
@@ -135,10 +135,10 @@ void main() {
           final other = members.firstWhere((m) => m.id != plain.first.id);
           final period = yearMonth(now.year, now.month);
           fixture.actor.memberId = plain.first.id;
-          expect((await s.money.fetchStatement(plain.first.id, period)).period, period);
-          await expectLater(s.money.fetchStatement(other.id, period), throwsStateError);
+          expect((await s.money.accountQueries.fetchStatement(plain.first.id, period)).period, period);
+          await expectLater(s.money.accountQueries.fetchStatement(other.id, period), throwsStateError);
           asOwner();
-          expect((await s.money.fetchStatement(other.id, period)).period, period);
+          expect((await s.money.accountQueries.fetchStatement(other.id, period)).period, period);
         });
 
         test('${s.name}: each member\'s statement of each period is computed '
@@ -147,7 +147,7 @@ void main() {
           var withLedger = 0;
           for (final member in members) {
             for (final period in periods) {
-              final st = await s.money.fetchStatement(member.id, period);
+              final st = await s.money.accountQueries.fetchStatement(member.id, period);
               final joined = member.joinedAt;
               if (joined != null &&
                   period.compareTo(yearMonth(joined.year, joined.month)) < 0) {
@@ -194,7 +194,7 @@ void main() {
           final period = yearMonth(now.year, now.month);
           Future<Map<String, Statement>> read() async => {
             for (final m in members)
-              m.id: await s.money.fetchStatement(m.id, period),
+              m.id: await s.money.accountQueries.fetchStatement(m.id, period),
           };
           final before = await read();
           final target = members.first.id;

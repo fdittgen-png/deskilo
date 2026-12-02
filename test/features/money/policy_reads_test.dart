@@ -27,18 +27,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override, ProviderBase;
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/test_workspace_context.dart';
 
 const _failed = 'This could not be loaded. Try again.';
 
 /// The business's reminder rules cannot be read; counts the attempts.
-class _RulesDown extends FakeMoneyRepository {
+class _RulesDown extends DemoMoney {
   int reads = 0;
+
+  @override
+  DemoDunning get dunning => _dunning;
+  late final _dunning = _RulesDownDunning(this);
+}
+
+class _RulesDownDunning extends DemoDunning {
+  _RulesDownDunning(this._o) : super(_o);
+  final _RulesDown _o;
+
   @override
   Future<DunningRules> fetchDunningRules(String workspaceId) async {
-    reads++;
+    _o.reads++;
     throw StateError('the rules could not be read');
   }
 }
@@ -56,7 +66,7 @@ void main() {
   test('never saved gives the defaults; could not be read gives the failure, '
       'at once and only once', () async {
     final saved = ProviderContainer(
-      overrides: standardTestOverrides(money: FakeMoneyRepository()),
+      overrides: standardTestOverrides(money: DemoMoney()),
     );
     addTearDown(saved.dispose);
     expect(
@@ -104,7 +114,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         [
-          ...standardTestOverrides(money: FakeMoneyRepository()),
+          ...standardTestOverrides(money: DemoMoney()),
           enabledFeaturesSyncProvider.overrideWithValue({
             WorkspaceFeature.invoicePdfTemplate,
           }),
@@ -136,7 +146,7 @@ void main() {
       'suggesting a run', (tester) async {
     await tester.pumpWidget(
       _app([
-        ...standardTestOverrides(money: FakeMoneyRepository()),
+        ...standardTestOverrides(money: DemoMoney()),
         billingRulesProvider.overrideWith(
           (ref) async =>
               throw StateError('the billing rules could not be read'),
@@ -154,7 +164,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       _app([
-        ...standardTestOverrides(money: FakeMoneyRepository()),
+        ...standardTestOverrides(money: DemoMoney()),
         repartitionRuleProvider.overrideWith(
           (ref) async => throw StateError('the split rule could not be read'),
         ),
@@ -208,8 +218,8 @@ void main() {
 
   testWidgets('(a) the first print of a session waits for the template it '
       'never read, and prints without a message', (tester) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-06',
@@ -228,8 +238,8 @@ void main() {
   testWidgets('(b) a template read that fails once says so; Retry prints', (
     tester,
   ) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-06',
@@ -256,7 +266,7 @@ void main() {
   testWidgets('(c) reminder rules that fail once: Remind says so, the second '
       'tap sends', (tester) async {
     final money = _Reminders();
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-06',
@@ -285,7 +295,7 @@ void main() {
       'again it suggests from the rules', (tester) async {
     var reads = 0;
     final overrides = [
-      ...standardTestOverrides(money: FakeMoneyRepository()),
+      ...standardTestOverrides(money: DemoMoney()),
       billingRulesProvider.overrideWith((ref) async {
         if (reads++ == 0) {
           throw StateError('the billing rules could not be read');
@@ -322,7 +332,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         [
-          ...standardTestOverrides(money: FakeMoneyRepository()),
+          ...standardTestOverrides(money: DemoMoney()),
           enabledFeaturesSyncProvider.overrideWithValue({
             WorkspaceFeature.dunning,
           }),
@@ -345,11 +355,21 @@ void main() {
 }
 
 /// Counts the reminders sent.
-class _Reminders extends FakeMoneyRepository {
+class _Reminders extends DemoMoney {
   final reminded = <String>[];
+
+  @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _RemindersInvoiceCommands(this);
+}
+
+class _RemindersInvoiceCommands extends DemoInvoiceCommands {
+  _RemindersInvoiceCommands(this._o) : super(_o);
+  final _Reminders _o;
+
   @override
   Future<void> remindInvoice(String invoiceId) async {
-    reminded.add(invoiceId);
+    _o.reminded.add(invoiceId);
     return super.remindInvoice(invoiceId);
   }
 }

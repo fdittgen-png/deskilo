@@ -8,15 +8,15 @@ import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../text/collation.dart';
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
-/// answered from one space's in-memory money store ([FakeMoneyRepository]);
+/// answered from one space's in-memory money store ([DemoMoney]);
 /// every other port of that space reads and writes the same store.
 class DemoCommercialTerms implements CommercialTermsRepository {
   DemoCommercialTerms(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<List<FeeBand>> fetchFeeBands(String workspaceId) async =>

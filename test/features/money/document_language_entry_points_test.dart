@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -37,9 +37,9 @@ FakeWorkspaceRepository _business() {
 }
 
 /// An invoice of that business, frozen in French at issue.
-Future<(FakeMoneyRepository, Invoice)> _frozen() async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+Future<(DemoMoney, Invoice)> _frozen() async {
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-11',

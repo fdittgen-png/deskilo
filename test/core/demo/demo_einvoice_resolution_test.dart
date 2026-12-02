@@ -11,21 +11,21 @@ import 'package:deskilo/core/demo/seed/demo_money_seed.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 void main() {
   test('the Demo holds an unsettled submission an issuer can settle once',
       () async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final now = DateTime(2026, 11, 6, 10);
     seedDemoMoneyStory(money, now, const []);
 
-    final before = (await money.fetchInvoiceTransmissions('ws-1'))
+    final before = (await money.eInvoices.fetchInvoiceTransmissions('ws-1'))
         ['demo-invoice-chiara']!;
     expect(before.status, EInvoiceSubmissionStatus.uncertain);
     expect(before.isUnresolved, isTrue);
 
-    final done = await money.resolveEInvoiceTransmission(
+    final done = await money.eInvoices.resolveEInvoiceTransmission(
       workspaceId: 'ws-1',
       transmissionId: before.id,
       resolution: EInvoiceResolution.accepted,
@@ -34,12 +34,12 @@ void main() {
     );
     expect(done.resolved, isTrue);
     expect(
-      (await money.fetchInvoiceTransmissions('ws-1'))['demo-invoice-chiara']!
+      (await money.eInvoices.fetchInvoiceTransmissions('ws-1'))['demo-invoice-chiara']!
           .status,
       EInvoiceSubmissionStatus.accepted,
     );
 
-    final again = await money.resolveEInvoiceTransmission(
+    final again = await money.eInvoices.resolveEInvoiceTransmission(
       workspaceId: 'ws-1',
       transmissionId: before.id,
       resolution: EInvoiceResolution.failed,
@@ -48,7 +48,7 @@ void main() {
     );
     expect(again.resolved, isFalse);
     expect(
-      (await money.fetchInvoiceTransmissions('ws-1'))['demo-invoice-chiara']!
+      (await money.eInvoices.fetchInvoiceTransmissions('ws-1'))['demo-invoice-chiara']!
           .status,
       EInvoiceSubmissionStatus.accepted,
     );

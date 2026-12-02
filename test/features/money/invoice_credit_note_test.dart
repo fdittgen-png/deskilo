@@ -16,7 +16,7 @@ import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 Map<String, Object?> _snapshot(
   String lineId,
@@ -294,14 +294,14 @@ void main() {
   });
 
   group('issuing once', () {
-    late FakeMoneyRepository repo;
+    late DemoMoney repo;
     late _Commands commands;
     late CreditNoteIssuance issuance;
 
     setUp(() {
-      repo = FakeMoneyRepository();
+      repo = DemoMoney();
       commands = _Commands();
-      issuance = CreditNoteIssuance(commands, repo);
+      issuance = CreditNoteIssuance(commands, repo.invoiceQueries);
     });
 
     test('the lines are sent under the attempt\'s request id, and the credit note is the answer', () async {

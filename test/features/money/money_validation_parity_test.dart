@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 WorkspaceEvent _event(EventType type, {String actor = 'admin-2'}) =>
@@ -211,7 +211,7 @@ void main() {
 
     testWidgets('opening Finances runs the billing sweep once, like the '
         'reminder sweep (#802 gets a client clock)', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await tester.pumpWidget(
         ProviderScope(
           overrides: standardTestOverrides(money: money),
@@ -226,7 +226,7 @@ void main() {
 
     test('the sweep is idle for a workspace that bills the whole month',
         () async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final container = ProviderContainer(
         overrides: standardTestOverrides(
           money: money,

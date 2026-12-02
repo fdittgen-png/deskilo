@@ -20,7 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../helpers/fake_money_repository.dart';
+import '../../../helpers/demo_money.dart';
 import '../../../helpers/mock_providers.dart';
 import '../../../helpers/pump_app.dart';
 
@@ -123,7 +123,7 @@ void main() {
 
   group('the demo', () {
     test('keeps the original, reverses it on the wrong member and credits the right one', () async {
-      final money = FakeMoneyRepository()..ledger.add(_entry());
+      final money = DemoMoney()..ledger.add(_entry());
       final moves = DemoCreditMoves(money);
       final move = await moves.moveCredit(
         creditId: 'c-1',
@@ -183,7 +183,7 @@ void main() {
     });
 
     test('refuses a charge and the same member, in words', () async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..ledger.addAll([
           _entry(),
           _entry(id: 'ch-1', kind: LedgerKind.charge),
@@ -259,7 +259,7 @@ void main() {
       Set<WorkspacePermission>? rights,
     }) async {
       final repo = _Recording();
-      final money = FakeMoneyRepository()..ledger.add(_entry());
+      final money = DemoMoney()..ledger.add(_entry());
       final workspace =
           FakeWorkspaceRepository.withWorkspace(
               featureFlags: {if (bankImport) 'bankImport': true},

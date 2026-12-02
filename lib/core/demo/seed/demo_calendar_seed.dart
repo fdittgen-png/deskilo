@@ -7,14 +7,14 @@
 import '../../../features/reservations/domain/reservation.dart';
 import '../../calendar/calendar_item.dart';
 import '../data/calendar_repository.dart';
+import '../data/demo_money.dart';
 import '../data/event_repository.dart';
-import '../data/money_repository.dart';
 import '../data/reservation_repository.dart';
 
 void seedDemoCalendar(
   FakeCalendarRepository calendar, {
   required FakeReservationRepository reservations,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required FakeEventRepository events,
   String currency = 'EUR',
 }) {
@@ -29,7 +29,7 @@ void seedDemoCalendar(
 void _fillDemoCalendar(
   FakeCalendarRepository calendar, {
   required FakeReservationRepository reservations,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required FakeEventRepository events,
   required String currency,
 }) {

@@ -18,10 +18,10 @@ void main() {
     final money = await seededMoney(matched: false);
     final credit = money.invoices.single.copyWith(totalCents: -8000);
     money.invoices[0] = credit;
-    final before = await money.fetchMemberAccount('member-1');
+    final before = await money.accountQueries.fetchMemberAccount('member-1');
     expect(before.refundsDueCents, 8000, reason: 'the refund is still owed');
 
-    await money.settleCreditInvoice(credit.id, note: 'transfer');
+    await money.invoiceCommands.settleCreditInvoice(credit.id, note: 'transfer');
 
     final refund = money.ledger.last;
     expect(refund.category, LedgerCategory.refund);
@@ -29,7 +29,7 @@ void main() {
     final match = money.invoiceMatchesStore[credit.id]!;
     expect(refundedCents(credit, match), 8000);
 
-    final account = await money.fetchMemberAccount('member-1');
+    final account = await money.accountQueries.fetchMemberAccount('member-1');
     expect(account.refundsDueCents, 0, reason: 'settled, no longer owed');
     expect(
       account.creditCents,
@@ -39,7 +39,7 @@ void main() {
 
     final next = yearMonth(kTestNow.year, kTestNow.month + 1);
     for (final period in [yearMonth(kTestNow.year, kTestNow.month), next]) {
-      final preview = await money.previewInvoice(
+      final preview = await money.invoiceQueries.previewInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: period,

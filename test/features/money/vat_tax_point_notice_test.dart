@@ -15,14 +15,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> _pump(
+Future<DemoMoney> _pump(
   WidgetTester tester, {
   Map<String, Object?> invoiceLegal = const {},
   String country = 'FR',
-  void Function(FakeMoneyRepository money)? seed,
+  void Function(DemoMoney money)? seed,
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
   workspace.workspaces[0] = workspace.workspaces[0].copyWith(
@@ -30,7 +30,7 @@ Future<FakeMoneyRepository> _pump(
     vatRegime: 'vat_registered',
     invoiceLegal: invoiceLegal,
   );
-  final money = FakeMoneyRepository();
+  final money = DemoMoney();
   seed?.call(money);
   await tester.binding.setSurfaceSize(const Size(900, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));

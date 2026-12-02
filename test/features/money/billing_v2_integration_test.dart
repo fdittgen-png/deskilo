@@ -21,8 +21,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/fake_realtime_sync.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
@@ -42,13 +42,13 @@ FeeBand band(int fromPct, int toPct, {int feeCents = 1000}) => FeeBand(
       overageFeeCents: 100,
     );
 
-Future<FakeMoneyRepository> pumpMoney(
+Future<DemoMoney> pumpMoney(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeEventRepository? events,
   List<Override>? overrides,
 }) async {
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   // Tall surface: the whole bill plus the action buttons stay in the
   // viewport, so no scrolling choreography between assertions.
   tester.view.physicalSize = const Size(600, 2400);
@@ -192,7 +192,7 @@ void main() {
     // Guards the client-side mirror of the statement SQL's band pick: a
     // member's pct must land in exactly one band, boundaries included
     // upward, never downward.
-    final seeded = FakeMoneyRepository().feeBands;
+    final seeded = DemoMoney().feeBands;
 
     test('pct 1 lands in the first band', () {
       expect(bandFor(1, seeded).fromPct, 0);
@@ -223,30 +223,30 @@ void main() {
     // rejection must leave the stored bands untouched.
     test('a contiguous set replaces the bands, even when sent unsorted',
         () async {
-      final money = FakeMoneyRepository();
-      await money.replaceFeeBands(
+      final money = DemoMoney();
+      await money.commercialTerms.replaceFeeBands(
         'ws-1',
         [band(40, 100), band(0, 40)],
       );
       expect(money.feeBands, hasLength(2));
-      expect(await money.fetchFeeBands('ws-1'), [
+      expect(await money.commercialTerms.fetchFeeBands('ws-1'), [
         money.feeBands.firstWhere((b) => b.fromPct == 0),
         money.feeBands.firstWhere((b) => b.fromPct == 40),
       ]);
     });
 
     test('a single full-width band is a valid set', () async {
-      final money = FakeMoneyRepository();
-      await money.replaceFeeBands('ws-1', [band(0, 100)]);
+      final money = DemoMoney();
+      await money.commercialTerms.replaceFeeBands('ws-1', [band(0, 100)]);
       expect(money.feeBands.single.fromPct, 0);
       expect(money.feeBands.single.toPct, 100);
     });
 
     Future<void> expectRejected(List<FeeBand> bands) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final before = List.of(money.feeBands);
       await expectLater(
-        money.replaceFeeBands('ws-1', bands),
+        money.commercialTerms.replaceFeeBands('ws-1', bands),
         throwsStateError,
       );
       expect(money.feeBands, before, reason: 'a rejection must not mutate');
@@ -276,7 +276,7 @@ void main() {
     testWidgets(
         'a fractional entitlement shows the server ceil: 23 open days at '
         '25% = 12, and full use of it is NOT overage', (tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..statement = statement(
           subscriptionPct: 25,
           feeCents: 0,
@@ -300,7 +300,7 @@ void main() {
     testWidgets(
         'the overage line appears exactly when used exceeds included '
         '(100% subscription across two periods)', (tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..statement = statement(
           subscriptionPct: 100,
           feeCents: 25000,
@@ -348,7 +348,7 @@ void main() {
     testWidgets(
         'a fully closed month (0 open days) shows a zero entitlement and '
         'every use as overage', (tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..statement = statement(
           includedHalfDays: 0,
           openDays: 0,
@@ -372,7 +372,7 @@ void main() {
         'record → open position on the bill → accept on Events → the '
         'confirmed charge lands in Consumed services', (tester) async {
       final events = FakeEventRepository();
-      final money = FakeMoneyRepository(events: events);
+      final money = DemoMoney(events: events);
       final realtime = FakeRealtimeSync();
       final overrides = standardTestOverrides(
           // #720 — the classic bill column.
@@ -580,7 +580,7 @@ void main() {
     // computing its own totals from the raw ledger.
     testWidgets('the on-screen services total is the domain total',
         (tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..ledger.addAll(crossSurfaceLedger(kTestPeriod));
       await pumpMoney(tester, money: money);
 

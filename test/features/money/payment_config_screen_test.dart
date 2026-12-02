@@ -14,15 +14,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> pumpConfig(
+Future<DemoMoney> pumpConfig(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   SettlementReviews? reviews,
 }) async {
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   await tester.binding.setSurfaceSize(const Size(800, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
@@ -60,7 +60,7 @@ void main() {
           workspace: FakeWorkspaceRepository.withWorkspace(
             featureFlags: const {'onlinePayments': false},
           ),
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
         ),
         child: const DeskiloApp(),
       ),
@@ -124,7 +124,7 @@ void main() {
 
   testWidgets('a configured provider shows its chip, a set-secret hint, and '
       'a Remove action', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentStatus[PaymentProvider.stripe] = const PaymentProviderStatus(
         configured: true,
         publicFields: {'return_url': 'https://deskilo.app/paid'},
@@ -145,7 +145,7 @@ void main() {
 
   testWidgets('#3504 only a configured Mollie offers "Fetch payouts", and it '
       'reports how many settlements were recorded', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentStatus[PaymentProvider.mollie] = const PaymentProviderStatus(
         configured: true,
         secretKeysSet: {'api_key'},
@@ -173,7 +173,7 @@ void main() {
       'with why, without a fetch; one is marked handled with a note and '
       'stays readable', (tester) async {
     final reviews = DemoSettlementReviews();
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentStatus[PaymentProvider.mollie] = const PaymentProviderStatus(
         configured: true,
         secretKeysSet: {'api_key'},
@@ -211,7 +211,7 @@ void main() {
     tester,
   ) async {
     final reviews = _FailingReviews();
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentStatus[PaymentProvider.mollie] = const PaymentProviderStatus(
         configured: true,
         secretKeysSet: {'api_key'},

@@ -1,25 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
+import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
-import 'package:deskilo/features/money/domain/money_repository.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../money_repository.dart';
-import 'demo_document_numbering.dart';
+import '../demo_money.dart';
 import 'demo_payment_apply.dart';
 
 /// #2591 — what a person does to an invoice, in the demo: answered from one
-/// space's in-memory money store ([FakeMoneyRepository]); every other port of
+/// space's in-memory money store ([DemoMoney]); every other port of
 /// that space reads and writes the same store.
 class DemoInvoiceCommands implements InvoiceCommands {
   DemoInvoiceCommands(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// The business's currency (the workspace's, on the server): what this
   /// space issues invoices in and the only one a payment settles (#3671).

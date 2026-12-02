@@ -20,11 +20,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// The server commits, then the answer is malformed (or never arrives).
-class _LostAnswer extends FakeMoneyRepository {
+class _LostAnswer extends DemoMoney {
   _LostAnswer({required this.commits});
 
   /// Whether the request reached the server before the answer was lost.
@@ -33,9 +33,22 @@ class _LostAnswer extends FakeMoneyRepository {
   final fetched = <String>[];
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _LostAnswerInvoiceCommands(this);
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _LostAnswerInvoiceQueries(this);
+}
+
+class _LostAnswerInvoiceCommands extends DemoInvoiceCommands {
+  _LostAnswerInvoiceCommands(this._o) : super(_o);
+  final _LostAnswer _o;
+
+  @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
-    writes++;
-    if (commits) await super.issueInvoiceWithReceipt(command);
+    _o.writes++;
+    if (_o.commits) await super.issueInvoiceWithReceipt(command);
     throw const JsonShapeException(
       'request_invoice_issue_v1',
       'invoice_id',
@@ -43,6 +56,11 @@ class _LostAnswer extends FakeMoneyRepository {
       'null',
     );
   }
+}
+
+class _LostAnswerInvoiceQueries extends DemoInvoiceQueries {
+  _LostAnswerInvoiceQueries(this._o) : super(_o);
+  final _LostAnswer _o;
 
   /// #2585 C2 — the form's attempt carries a request id, so the look reads
   /// its receipt (recorded here as the workspace it was read on).
@@ -51,7 +69,7 @@ class _LostAnswer extends FakeMoneyRepository {
     required String workspaceId,
     required String requestId,
   }) {
-    fetched.add(workspaceId);
+    _o.fetched.add(workspaceId);
     return super.invoiceCommandOutcome(
       workspaceId: workspaceId,
       requestId: requestId,
@@ -60,7 +78,7 @@ class _LostAnswer extends FakeMoneyRepository {
 
   @override
   Future<List<Invoice>> fetchInvoices(String workspaceId) {
-    fetched.add(workspaceId);
+    _o.fetched.add(workspaceId);
     return super.fetchInvoices(workspaceId);
   }
 }

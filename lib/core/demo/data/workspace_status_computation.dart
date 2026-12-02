@@ -8,10 +8,10 @@ import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 WorkspaceStatus demoWorkspaceStatus(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String from,
   String to,
 ) {

@@ -9,7 +9,7 @@
 // is still open; it is in the business's currency; a match runs once.
 import 'dart:async';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/ui/kit/kit_card.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -22,7 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
@@ -31,7 +31,7 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 
 /// The money fake that settles what it is asked to match, and whose ledger
 /// read can fail or wait.
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   final List<String> matched = [];
   Exception? failWith;
   Exception? ledgerFails;
@@ -42,6 +42,23 @@ class _Repo extends FakeMoneyRepository {
   List<Receivable> open = [];
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _RepoInvoiceCommands(this);
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _RepoInvoiceQueries(this);
+
+  @override
+  DemoMemberAccountQueries get accountQueries => _accountQueries;
+  late final _accountQueries = _RepoAccountQueries(this);
+}
+
+class _RepoInvoiceCommands extends DemoInvoiceCommands {
+  _RepoInvoiceCommands(this._o) : super(_o);
+  final _Repo _o;
+
+  @override
   Future<void> matchInvoice({
     required String invoiceId,
     required String paymentLedgerId,
@@ -49,45 +66,54 @@ class _Repo extends FakeMoneyRepository {
     String note = '',
     int? amountCents,
   }) async {
-    final failure = failWith;
+    final failure = _o.failWith;
     if (failure != null) throw failure;
-    await matching?.future;
-    matched.add('$invoiceId<-$paymentLedgerId:${resolution.wire}');
-    usePayment(
+    await _o.matching?.future;
+    _o.matched.add('$invoiceId<-$paymentLedgerId:${resolution.wire}');
+    _o.usePayment(
       paymentLedgerId,
       amountCents ??
-          ledger.firstWhere((e) => e.id == paymentLedgerId).amountCents,
+          _o.ledger.firstWhere((e) => e.id == paymentLedgerId).amountCents,
     );
-    open = [
-      for (final r in open)
+    _o.open = [
+      for (final r in _o.open)
         if (r.invoiceId != invoiceId) r,
     ];
   }
-
   /// What the server lists for a payment: each open invoice, all of it due.
   @override
   Future<List<InvoiceCapacity>> paymentInvoiceCapacity({
     required String workspaceId,
     required String paymentLedgerId,
   }) async => [
-    for (final r in open)
+    for (final r in _o.open)
       InvoiceCapacity(
         invoiceId: r.invoiceId,
         stillDueCents: r.openMinor,
         canTake: true,
       ),
   ];
+}
+
+class _RepoInvoiceQueries extends DemoInvoiceQueries {
+  _RepoInvoiceQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<Invoice>> fetchInvoices(String workspaceId) async {
-    final failure = invoicesFail;
+    final failure = _o.invoicesFail;
     if (failure != null) throw failure;
     return super.fetchInvoices(workspaceId);
   }
+}
+
+class _RepoAccountQueries extends DemoMemberAccountQueries {
+  _RepoAccountQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<LedgerEntry>> fetchWorkspaceLedger(String workspaceId) async {
-    final failure = ledgerFails;
+    final failure = _o.ledgerFails;
     if (failure != null) throw failure;
     return super.fetchWorkspaceLedger(workspaceId);
   }
@@ -280,7 +306,7 @@ void main() {
   testWidgets('another amount opens the match dialog on the tapped payment', (
     tester,
   ) async {
-    final id = await repo.createInvoice(
+    final id = await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'anna',
       period: kTestPeriod,
@@ -300,7 +326,7 @@ void main() {
   testWidgets('#3285: the invoices fail to read before the difference '
       'dialog: said with Try again, nothing matched, the lock released; Try '
       'again opens the dialog on the same payment', (tester) async {
-    final id = await repo.createInvoice(
+    final id = await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'anna',
       period: kTestPeriod,

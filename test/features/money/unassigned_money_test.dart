@@ -6,7 +6,7 @@
 // of who holds money, from which the home's count and Payments to match both
 // come.
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/payment_candidates.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -58,30 +58,48 @@ Receivable _inv(
 
 /// The ledger, the junction and the moved credits as the server holds them;
 /// it counts every ledger read.
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   int workspaceReads = 0;
   int memberReads = 0;
   List<(String, int)> junction = [];
 
   @override
+  DemoMemberAccountQueries get accountQueries => _accountQueries;
+  late final _accountQueries = _RepoAccountQueries(this);
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _RepoInvoiceQueries(this);
+}
+
+class _RepoAccountQueries extends DemoMemberAccountQueries {
+  _RepoAccountQueries(this._o) : super(_o);
+  final _Repo _o;
+
+  @override
   Future<List<LedgerEntry>> fetchWorkspaceLedger(String workspaceId) async {
-    workspaceReads++;
-    return List.of(ledger);
+    _o.workspaceReads++;
+    return List.of(_o.ledger);
   }
 
   @override
   Future<List<LedgerEntry>> fetchLedger(String memberId) async {
-    memberReads++;
+    _o.memberReads++;
     return [
-      for (final e in ledger)
+      for (final e in _o.ledger)
         if (e.memberId == memberId) e,
     ];
   }
+}
+
+class _RepoInvoiceQueries extends DemoInvoiceQueries {
+  _RepoInvoiceQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<(String, int)>> fetchConsumedPaymentIds(
     String workspaceId,
-  ) async => junction;
+  ) async => _o.junction;
 }
 
 class _Moves implements CreditMoveRepository {
@@ -121,8 +139,8 @@ void main() {
             dayOf: (DateTime d) => DateTime(d.year, d.month, d.day),
           ),
         ),
-        invoiceQueriesProvider.overrideWithValue(repo),
-        memberAccountQueriesProvider.overrideWithValue(repo),
+        invoiceQueriesProvider.overrideWithValue(repo.invoiceQueries),
+        memberAccountQueriesProvider.overrideWithValue(repo.accountQueries),
         creditMoveRepositoryProvider.overrideWithValue(moves),
       ],
     );

@@ -10,8 +10,8 @@ import 'package:deskilo/features/events/presentation/widgets/validation_trail.da
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/invoices.dart' show openInvoice, pumpInvoices, registeredPayment, seededMoney;
 
@@ -27,7 +27,7 @@ ValidationPolicy _twoValidators() => const ValidationPolicy(
 
 /// An invoice matched under a rule, so the match carries the event that
 /// has to be validated before it stands.
-Future<({FakeMoneyRepository money, FakeEventRepository events, String id})>
+Future<({DemoMoney money, FakeEventRepository events, String id})>
     _governedMatch(WidgetTester tester) async {
   final events = FakeEventRepository()..policies.add(_twoValidators());
   final money = await seededMoney(matched: false, events: events)

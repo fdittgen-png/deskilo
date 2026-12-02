@@ -37,7 +37,7 @@ void main() {
     expect(money.dunningHolds[invoice.id], 'dispute');
 
     // A held invoice is not reminded by hand either.
-    await expectLater(money.remindInvoice(invoice.id), throwsStateError);
+    await expectLater(money.invoiceCommands.remindInvoice(invoice.id), throwsStateError);
 
     await _openOpenInvoice(tester, invoice.id);
     // The page's "now" line says the reminders are held, and why.

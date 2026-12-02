@@ -21,7 +21,7 @@ void main() {
         expect(money.vatDeclared, isNotEmpty);
         expect(prepared.lines.where((l) => l.corrects.isNotEmpty), isEmpty);
 
-        await money.saveVatDeclaration(
+        await money.taxReporting.saveVatDeclaration(
           workspaceId: 'ws-1',
           periodStart: prepared.periodStart,
           periodEnd: prepared.periodEnd,
@@ -56,7 +56,7 @@ void main() {
               )
               .toList(),
         );
-        await money.markVatDeclarationSubmitted(
+        await money.taxReporting.markVatDeclarationSubmitted(
           declarationId: prepared.id,
           channel: 'manual',
           receipt: 'receipt',

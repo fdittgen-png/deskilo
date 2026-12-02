@@ -8,8 +8,8 @@
 // becomes of money still arriving; a received payment and a declared one
 // show where they stand and offer nothing to select.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/invoice_group_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -84,7 +84,7 @@ final _approved = <Uri>[];
 
 final _groups = FakeInvoiceGroupRepository();
 
-Future<FakeMoneyRepository> _show(
+Future<DemoMoney> _show(
   WidgetTester tester, {
   bool enters = true,
   FakeAuthRepository? auth,
@@ -100,7 +100,7 @@ Future<FakeMoneyRepository> _show(
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final money = FakeMoneyRepository();
+  final money = DemoMoney();
   final session = auth ?? FakeAuthRepository.signedIn();
   await tester.pumpWidget(
     ProviderScope(
@@ -600,7 +600,7 @@ void main() {
       'says what was recorded, never "nothing was sent", and Try again '
       'declares only what is still selected', (tester) async {
     var lost = true;
-    late FakeMoneyRepository money;
+    late DemoMoney money;
     money = await _show(
       tester,
       hostLost: () => lost && money.recordedPayments.isNotEmpty,

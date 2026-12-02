@@ -10,8 +10,7 @@ import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 
-import '../money_repository.dart';
-import 'demo_member_account_commands.dart' show checkDemoClaim;
+import '../demo_money.dart';
 
 /// #3961 — what the Demo's stand-in for the provider's page answers.
 enum DemoPaymentOutcome { paid, cancelled, noAnswer }
@@ -29,12 +28,12 @@ String? demoProviderOrderOf(Uri uri) =>
     uri.scheme == 'demo-provider' ? uri.queryParameters['order'] : null;
 
 /// #2591 — the demo's online payments and their provider credentials, answered
-/// from one space's in-memory money store ([FakeMoneyRepository]); every other
+/// from one space's in-memory money store ([DemoMoney]); every other
 /// port of that space reads and writes the same store.
 class DemoPaymentGateway implements PaymentGatewayRepository {
   DemoPaymentGateway(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// #3961 — true where the Demo stands in for a provider: an order opens
   /// the stand-in page and its answer settles the intent. False keeps the
