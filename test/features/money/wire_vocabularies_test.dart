@@ -47,6 +47,8 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/domain/workspace_document.dart';
+import 'package:deskilo/features/workspace/presentation/screens/documents_screen.dart';
 import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -614,6 +616,18 @@ void main() {
       }
       expect(SettingGroup.fromWire('parking_future'), SettingGroup.unknown);
       expect(settingGroupLabel(_en, 'parking_future'), 'parking_future');
+    });
+  });
+
+  group('document library (provider and shelf)', () {
+    test('the offered providers and shelves are the named ones; anything else is a plain link on the other shelf', () {
+      expect(WorkspaceDocument.providers, [for (final p in DocumentProvider.values) p.wire]);
+      expect(WorkspaceDocument.categories, [for (final c in DocumentCategory.values) c.wire]);
+      expect(DocumentProvider.fromWire('box_future'), DocumentProvider.link);
+      expect(DocumentCategory.fromWire('contracts_future'), DocumentCategory.other);
+      expect(DocumentsScreen.providerName('box_future'), 'Link');
+      expect(DocumentsScreen.providerName('gdrive'), 'Google Drive');
+      expect(DocumentsScreen.categoryName(_en, 'contracts_future'), _en.documentsCategoryOther);
     });
   });
 

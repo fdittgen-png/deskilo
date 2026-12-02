@@ -27,33 +27,32 @@ import '../widgets/documents_table.dart';
 class DocumentsScreen extends ConsumerWidget {
   const DocumentsScreen({super.key});
 
-  static IconData providerIcon(String provider) => switch (provider) {
-        'gdrive' => Icons.add_to_drive_outlined,
-        'onedrive' => Icons.cloud_outlined,
-        'sharepoint' => Icons.groups_2_outlined,
-        'dropbox' => Icons.inventory_2_outlined,
-        'nextcloud' => Icons.cloud_sync_outlined,
-        _ => Icons.link_outlined,
+  static IconData providerIcon(String provider) => switch (DocumentProvider.fromWire(provider)) {
+        DocumentProvider.gdrive => Icons.add_to_drive_outlined,
+        DocumentProvider.onedrive => Icons.cloud_outlined,
+        DocumentProvider.sharepoint => Icons.groups_2_outlined,
+        DocumentProvider.dropbox => Icons.inventory_2_outlined,
+        DocumentProvider.nextcloud => Icons.cloud_sync_outlined,
+        DocumentProvider.link => Icons.link_outlined,
       };
 
-  static String providerName(String provider) => switch (provider) {
+  static String providerName(String provider) => switch (DocumentProvider.fromWire(provider)) {
         // Product names — proper nouns, identical in every locale.
-        'gdrive' => 'Google Drive',
-        'onedrive' => 'OneDrive',
-        'sharepoint' => 'SharePoint',
-        'dropbox' => 'Dropbox',
-        'nextcloud' => 'Nextcloud',
-        _ => 'Link',
+        DocumentProvider.gdrive => 'Google Drive',
+        DocumentProvider.onedrive => 'OneDrive',
+        DocumentProvider.sharepoint => 'SharePoint',
+        DocumentProvider.dropbox => 'Dropbox',
+        DocumentProvider.nextcloud => 'Nextcloud',
+        DocumentProvider.link => 'Link',
       };
 
   static String categoryName(AppLocalizations l10n, String category) =>
-      switch (category) {
-        'statutes' => l10n.documentsCategoryStatutes,
-        'guides' => l10n.documentsCategoryGuides,
-        'finance' =>
-          l10n.documentsCategoryFinance,
-        'minutes' => l10n.documentsCategoryMinutes,
-        _ => l10n.documentsCategoryOther,
+      switch (DocumentCategory.fromWire(category)) {
+        DocumentCategory.statutes => l10n.documentsCategoryStatutes,
+        DocumentCategory.guides => l10n.documentsCategoryGuides,
+        DocumentCategory.finance => l10n.documentsCategoryFinance,
+        DocumentCategory.minutes => l10n.documentsCategoryMinutes,
+        DocumentCategory.other => l10n.documentsCategoryOther,
       };
 
   /// One choice of the add form, with the help that explains it beside it.
