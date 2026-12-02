@@ -25,6 +25,7 @@ import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_limits.dart';
 import '../../domain/bi_report_rules.dart';
 import '../../domain/bi_saved_view.dart';
+import '../../domain/bi_visual_choice.dart';
 import '../widgets/bi_toolbar.dart' show biDimensionName;
 import 'bi_report_canvas.dart' show biVisualTitle;
 import 'bi_report_fields.dart';
@@ -282,9 +283,10 @@ class _Binding extends ConsumerWidget {
             label: l10n.biEditorInteraction,
             value: visual.interaction,
             choices: const ['filter', 'none'],
-            name: (i) => i == 'filter'
-                ? l10n.biEditorInteractionFilter
-                : l10n.biEditorInteractionNone,
+            name: (i) => switch (BiVisualInteraction.fromWire(i)) {
+              BiVisualInteraction.filter => l10n.biEditorInteractionFilter,
+              BiVisualInteraction.none => l10n.biEditorInteractionNone,
+            },
             onChanged: (i) =>
                 bind((v) => BiBinding.ok(v.copyWith(interaction: i))),
           ),
@@ -293,18 +295,18 @@ class _Binding extends ConsumerWidget {
     );
   }
 
-  static String _sortName(AppLocalizations l10n, String sort) => switch (sort) {
-    'value_desc' => l10n.biEditorSortHighFirst,
-    'value_asc' => l10n.biEditorSortLowFirst,
-    _ => l10n.biEditorSortNatural,
+  static String _sortName(AppLocalizations l10n, String sort) => switch (BiVisualSort.fromWire(sort)) {
+    BiVisualSort.valueDesc => l10n.biEditorSortHighFirst,
+    BiVisualSort.valueAsc => l10n.biEditorSortLowFirst,
+    BiVisualSort.natural => l10n.biEditorSortNatural,
   };
 
   static String _formatName(AppLocalizations l10n, String format) =>
-      switch (format) {
-        'percent' => l10n.biEditorUnitPercent,
-        'currency' => l10n.biEditorUnitAmount,
-        'number' => l10n.biEditorUnitCount,
-        _ => l10n.biEditorFormatAuto,
+      switch (BiVisualFormat.fromWire(format)) {
+        BiVisualFormat.percent => l10n.biEditorUnitPercent,
+        BiVisualFormat.currency => l10n.biEditorUnitAmount,
+        BiVisualFormat.number => l10n.biEditorUnitCount,
+        BiVisualFormat.auto => l10n.biEditorFormatAuto,
       };
 }
 
@@ -340,13 +342,14 @@ class _Presentation extends StatelessWidget {
           label: l10n.coloursTitle,
           value: style.palette,
           choices: BiVisualStyle.palettes.toList(),
-          name: (p) => switch (p) {
-            'contrast' => l10n.biEditorPaletteContrast,
-            'mono' => l10n.biEditorPaletteMono,
-            _ => l10n.biEditorPaletteStandard,
+          name: (p) => switch (BiVisualPalette.fromWire(p)) {
+            BiVisualPalette.contrast => l10n.biEditorPaletteContrast,
+            BiVisualPalette.mono => l10n.biEditorPaletteMono,
+            BiVisualPalette.standard => l10n.biEditorPaletteStandard,
           },
-          onChanged: (p) =>
-              bind((v) => biSetStyle(v, 'palette', p == 'standard' ? null : p)),
+          onChanged: (p) => bind(
+            (v) => biSetStyle(v, 'palette', BiVisualPalette.fromWire(p) == BiVisualPalette.standard ? null : p),
+          ),
         ),
         if (visual.type == BiVisualType.line)
           BiChoiceField<String>(
@@ -354,10 +357,13 @@ class _Presentation extends StatelessWidget {
             label: l10n.biEditorAxis,
             value: style.axis,
             choices: BiVisualStyle.axes.toList(),
-            name: (a) =>
-                a == 'fit' ? l10n.biEditorAxisFit : l10n.biEditorAxisZero,
-            onChanged: (a) =>
-                bind((v) => biSetStyle(v, 'axis', a == 'zero' ? null : a)),
+            name: (a) => switch (BiVisualAxis.fromWire(a)) {
+              BiVisualAxis.fit => l10n.biEditorAxisFit,
+              BiVisualAxis.zero => l10n.biEditorAxisZero,
+            },
+            onChanged: (a) => bind(
+              (v) => biSetStyle(v, 'axis', BiVisualAxis.fromWire(a) == BiVisualAxis.zero ? null : a),
+            ),
           ),
       ],
     );
