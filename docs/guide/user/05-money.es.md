@@ -1100,7 +1100,7 @@ La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía
 <!-- anchor: user.money.till.keys -->
 #### Teclas rápidas
 
-Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras.
+Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo.
 
 <!-- anchor: user.money.till.weighed -->
 #### Artículos pesados

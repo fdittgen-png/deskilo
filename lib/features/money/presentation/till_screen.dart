@@ -449,7 +449,7 @@ class _TillState extends ConsumerState<_Till> {
       builder: (context, box) {
         final keys = Column(
           children: [
-            if (widget.scan != null) TillScanField(onScan: _scanned),
+            if (widget.scan != null) TillScanField(onScan: _scanned, state: _session.state),
             Expanded(
               child: TillKeysOrLayout(key: const ValueKey('till-keys-area'), workspaceId: widget.workspaceId, tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: () => unawaited(_pay(_session.state.value))),
             ),
