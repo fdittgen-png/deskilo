@@ -1202,7 +1202,6 @@
     {"id":"lib/features/task_recorder/package/storyboard_review.dart#StoryboardReview.parse(String text,{StoryboardLimits limits})","cog":21,"cyc":32,"len":86,"params":2},
     {"id":"lib/features/task_recorder/package/task_package.dart#readTaskPackage(Uint8List bytes,{TaskPackageLimits limits,RecordingLimits recordingLimits})","cog":32,"cyc":20,"len":95,"params":3},
     {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#actionLabel(AppLocalizations l10n,String? action)","cog":1,"cyc":39,"len":75,"params":2},
-    {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#_valueLabel(AppLocalizations l10n,String value)","cog":1,"cyc":57,"len":61,"params":2},
     {"id":"lib/features/task_recorder/presentation/widgets/recording_indicator.dart#_LiveIndicatorState._onRoute()","cog":26,"cyc":27,"len":70,"params":0},
     {"id":"lib/features/task_recorder/storyboard/illustration_renderer.dart#IllustrationRenderer._paintScene(Canvas canvas,Size size,SafeScene scene)","cog":27,"cyc":25,"len":120,"params":3},
     {"id":"lib/features/task_recorder/storyboard/illustration_renderer.dart#IllustrationRenderer._text(Canvas canvas,String text,Offset at,double width,double height,Color color,{bool bold,TextAlign align})","cog":3,"cyc":4,"len":31,"params":8},
