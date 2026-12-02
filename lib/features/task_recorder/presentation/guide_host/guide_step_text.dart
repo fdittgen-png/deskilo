@@ -12,6 +12,7 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
+import '../../domain/booking_field.dart';
 import '../../domain/recording_reference.dart';
 import '../recorder_labels.dart';
 import '../ui_label_words.dart';
@@ -108,13 +109,8 @@ String? guideStepAnchor(GuideStep step) {
     RecorderActions.selectPeriod => 'reserve-window-controls',
     RecorderActions.switchView => 'reserve-seat-view-switch',
     RecorderActions.confirmBooking => 'booking-confirm',
-    RecorderActions.changeBookingField => switch (target) {
-      'for_whom' => 'booking-for-member',
-      'repeat' => 'booking-repeat',
-      'check_in' => 'booking-check-in-now',
-      'time' => 'booking-from-tile',
-      _ => null,
-    },
+    RecorderActions.changeBookingField =>
+      BookingField.fromWire(target)?.anchor,
     _ => null,
   };
 }
