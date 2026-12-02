@@ -7,7 +7,6 @@
 // beans weighed at the scale, a discount above the limit a supervisor approved and one refused (that basket sold at its
 // price), and a card whose answer was lost and read back from the terminal's journal. The day is the Saturday of the week before the Demo's day, so it is past whatever day the Demo
 // opens on.
-import '../../../features/money/domain/till_quantity.dart';
 import 'demo_stock_registry.dart';
 import 'demo_till.dart';
 
@@ -55,15 +54,15 @@ DemoTill seedDemoSaturday(DemoTill till) {
   for (final (i, basket) in _baskets.indexed) {
     final id = 'demo-receipt-saturday-${i + 1}';
     final twist = _twists[i + 1];
-    final lines = <({String label, String quantity, String unit, int gross, bool goods})>[];
+    final lines = <({String label, String quantity, String unit, int each, bool goods})>[];
     void add(String label, int count, String unit, int each, {bool goods = true}) {
-      if (count > 0) lines.add((label: label, quantity: '$count', unit: unit, gross: count * each, goods: goods));
+      if (count > 0) lines.add((label: label, quantity: '$count', unit: unit, each: each, goods: goods));
     }
 
     final weighed = _weighed(twist);
     if (weighed != null) {
-      // weighed at the scale: the exact weight, at the price of a kilogram (tillLineAmount)
-      lines.add((label: 'Coffee beans', quantity: weighed, unit: 'kg', gross: tillLineAmount(price('demo-item-beans'), weighed)!, goods: true));
+      // weighed at the scale: the exact weight, at the price of a kilogram
+      lines.add((label: 'Coffee beans', quantity: weighed, unit: 'kg', each: price('demo-item-beans'), goods: true));
     } else {
       add('Coffee beans', basket.beans, 'kg', price('demo-item-beans'));
     }

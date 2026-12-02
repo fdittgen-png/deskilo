@@ -596,11 +596,12 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   }
 
   /// #4367 -- a sale finalized on [tillId] at [at], in the book and the drawer's session (demo_till_saturday): paid in
-  /// cash, or (#4576, [card]) by a card whose answer was lost and then read back from the terminal's journal.
-  void seedSale(String id, String tillId, DateTime at, List<({String label, String quantity, String unit, int gross, bool goods})> sold, {bool card = false}) {
+  /// cash, or (#4576, [card]) by a card whose answer was lost and then read back from the terminal's journal. Each line is
+  /// priced as a drafted one is: its unit price times its exact quantity.
+  void seedSale(String id, String tillId, DateTime at, List<({String label, String quantity, String unit, int each, bool goods})> sold, {bool card = false}) {
     final lines = [
       for (final (no, l) in sold.indexed)
-        CounterBookLine(id: '$id-line-${no + 1}', lineNo: no + 1, label: l.label, quantity: l.quantity, unit: l.unit, grossMinor: l.gross, goods: l.goods),
+        CounterBookLine(id: '$id-line-${no + 1}', lineNo: no + 1, label: l.label, quantity: l.quantity, unit: l.unit, grossMinor: _times(l.each, l.quantity), goods: l.goods),
     ];
     final gross = lines.fold(0, (a, l) => a + l.grossMinor);
     final tax = _tax(gross);
