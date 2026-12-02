@@ -7,7 +7,7 @@
 // the code that produced them. The evidence matrix is
 // docs/testing/evidence/demo-audit-3292-finance.md.
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
@@ -29,7 +29,7 @@ import '../../helpers/refusal_matchers.dart';
 
 typedef _Space = ({
   String name,
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeWorkspaceRepository workspaces,
   String workspaceId,
 });
@@ -207,7 +207,7 @@ void main() {
           };
           var owing = 0;
           for (final member in members) {
-            final ledger = await s.money.fetchLedger(member);
+            final ledger = await s.money.accountQueries.fetchLedger(member);
             expect(ledger.map((l) => l.id).toSet(), {
               for (final l in s.money.ledger)
                 if (l.memberId == member) l.id,
@@ -223,7 +223,7 @@ void main() {
                   (m.resolution == 'exact' || m.writeoffAt != null);
               if (!closed) expected += i.totalCents - paid;
             }
-            final account = await s.money.fetchMemberAccount(member);
+            final account = await s.money.accountQueries.fetchMemberAccount(member);
             expect(account.openTotalCents, expected, reason: member);
             expect(
               account.openInvoices.fold(0, (int n, o) => n + o.remainingCents),
@@ -270,7 +270,7 @@ void main() {
               l.category == LedgerCategory.refund &&
               l.amountCents == -note.totalCents);
           expect(refunds, hasLength(1), reason: '${note.number}: its refund');
-          final account = await money.fetchMemberAccount(note.memberId);
+          final account = await money.accountQueries.fetchMemberAccount(note.memberId);
           expect(account.refundsDueCents, 0, reason: note.number);
         }
       });
@@ -282,16 +282,16 @@ void main() {
             !i.isVoided &&
             i.totalCents > 0 &&
             !money.invoiceMatchesStore.containsKey(i.id));
-        final before = await money.fetchMemberAccount(unpaid.memberId);
-        await money.voidInvoice(unpaid.id);
+        final before = await money.accountQueries.fetchMemberAccount(unpaid.memberId);
+        await money.invoiceCommands.voidInvoice(unpaid.id);
         final voided = money.invoices.singleWhere((i) => i.id == unpaid.id);
         expect(voided.voidedAt, now);
-        final after = await money.fetchMemberAccount(unpaid.memberId);
+        final after = await money.accountQueries.fetchMemberAccount(unpaid.memberId);
         expect(after.openTotalCents, before.openTotalCents - unpaid.totalCents);
         final paid = money.invoices.firstWhere(
             (i) => money.invoiceMatchesStore[i.id]?.resolution == 'exact');
         await expectLater(
-          money.voidInvoice(paid.id),
+          money.invoiceCommands.voidInvoice(paid.id),
           throwsRefusal(DkCode.dki04),
         );
       });
@@ -303,7 +303,7 @@ void main() {
         Future<Invoice> issue() async {
           for (final member in ['member-1', 'member-2', 'member-3', 'member-4']) {
             try {
-              final id = await money.createInvoice(
+              final id = await money.invoiceCommands.createInvoice(
                 workspaceId: 'ws-1',
                 memberId: member,
                 period: period,
@@ -318,27 +318,27 @@ void main() {
           throw StateError('no member to invoice for $period');
         }
 
-        final preview = await money.previewDocumentNumber('ws-1', 'invoice');
+        final preview = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
         final first = await issue();
         expect(first.issuedAt, now);
         expect(first.number, 'INV-${now.year}-0001');
         expect(first.number, preview);
         // Before any configuration the preview counts on with the issuing.
-        final next = await money.previewDocumentNumber('ws-1', 'invoice');
+        final next = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
         expect(next, 'INV-${now.year}-0002');
         final again = await issue();
         expect(again.number, next);
         // A configured series: its prefix and counter, the Demo's year.
-        await money.setNumberSequence(
+        await money.numbering.setNumberSequence(
           'ws-1',
           NumberSequence.defaultsFor('invoice').copyWith(prefix: 'F-'),
           raiseNextValueTo: 42,
         );
-        final announced = await money.previewDocumentNumber('ws-1', 'invoice');
+        final announced = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
         expect(announced, 'F-${now.year}-0042');
         final second = await issue();
         expect(second.number, announced);
-        expect(await money.previewDocumentNumber('ws-1', 'invoice'),
+        expect(await money.numbering.previewDocumentNumber('ws-1', 'invoice'),
             'F-${now.year}-0043');
       });
 
@@ -351,9 +351,9 @@ void main() {
         final numbers = <String>[];
         for (final member in ['member-1', 'member-2', 'member-3', 'member-4']) {
           if (numbers.length == 2) break;
-          final preview = await money.previewDocumentNumber('ws-1', 'invoice');
+          final preview = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
           try {
-            final id = await money.createInvoice(
+            final id = await money.invoiceCommands.createInvoice(
                 workspaceId: 'ws-1', memberId: member, period: period);
             final issued = money.invoices.singleWhere((i) => i.id == id);
             expect(issued.number, preview);
@@ -363,7 +363,7 @@ void main() {
           }
         }
         expect(numbers, ['INV-${now.year}-0057', 'INV-${now.year}-0058']);
-        expect(await money.previewDocumentNumber('ws-1', 'invoice'),
+        expect(await money.numbering.previewDocumentNumber('ws-1', 'invoice'),
             'INV-${now.year}-0059');
       });
 

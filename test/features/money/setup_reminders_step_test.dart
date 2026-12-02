@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -38,11 +38,11 @@ FakeWorkspaceRepository _repo({String terms = ''}) {
   return repo;
 }
 
-Future<FakeMoneyRepository> _pump(
+Future<DemoMoney> _pump(
   WidgetTester tester, {
   String terms = '',
 }) async {
-  final money = FakeMoneyRepository()..dunningRules = _stored;
+  final money = DemoMoney()..dunningRules = _stored;
   await pumpApp(
     tester,
     const SetupStepScreen(stepId: 'reminders', growPages: setupGrowPages),
@@ -158,7 +158,7 @@ void main() {
       size: _phone,
       overrides: standardTestOverrides(
         workspace: _repo(terms: 'Payable within 30 days.'),
-        money: FakeMoneyRepository()..dunningRules = _stored,
+        money: DemoMoney()..dunningRules = _stored,
       ),
     );
     await tester.pumpAndSettle();

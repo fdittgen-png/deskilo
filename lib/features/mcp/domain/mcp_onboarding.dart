@@ -24,6 +24,26 @@ enum McpClientApproval {
   };
 }
 
+/// #2145 (0359) -- the assistant family a client's redirects were
+/// recognised as (the `family` wire).
+enum McpClientFamily {
+  claude('claude'),
+  chatgpt('chatgpt'),
+  loopback('loopback');
+
+  const McpClientFamily(this.wire);
+
+  final String wire;
+
+  /// The family [raw] names; null for anything else.
+  static McpClientFamily? fromWire(String? raw) {
+    for (final v in values) {
+      if (v.wire == raw) return v;
+    }
+    return null;
+  }
+}
+
 /// The assistant a pending authorization names.
 class ConsentClient {
   const ConsentClient({

@@ -15,11 +15,11 @@ import 'data/city_floor_plan_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_hmrc_repository.dart';
+import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money_repository.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
@@ -110,7 +110,7 @@ class DemoLondonData implements DemoSpaceParts {
       decider: () => space.memberOf(actor()),
     );
     seedCityDecisions(events, 'uk', now);
-    final money = FakeMoneyRepository(events: events)
+    final money = DemoMoney(events: events)
       ..invoiceCommands.currency = 'GBP'
       ..paymentGateway.standIn = true;
     seedCityExpenses(money, demoLondonSpaceId, 'uk', now);
@@ -187,7 +187,7 @@ class DemoLondonData implements DemoSpaceParts {
   @override
   final FakeCalendarRepository calendar;
   @override
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final DemoHmrcRepository hmrc;
 
   /// Isolated stores for capabilities that do not yet have city data.

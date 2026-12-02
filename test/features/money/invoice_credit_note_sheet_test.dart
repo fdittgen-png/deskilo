@@ -23,7 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -176,7 +176,7 @@ Future<_Commands> _pump(
         if (featureOn) WorkspaceFeature.invoiceCreditNotes,
       }),
       creditNoteIssuanceProvider.overrideWithValue(
-        CreditNoteIssuance(commands, FakeMoneyRepository()),
+        CreditNoteIssuance(commands, DemoMoney().invoiceQueries),
       ),
     ],
   );

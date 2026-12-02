@@ -6,12 +6,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/application/jurisdiction/installed_vat_filings.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import 'demo_frozen_capacity.dart';
 import 'demo_people_seed.dart';
 
 /// Seeds the two examples into [money], dated from [lastMonth].
-void seedDemoFrenchReporting(FakeMoneyRepository money, DateTime lastMonth) {
+void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
   // #4163 -- Chiara is a French business with no VAT number: the capacity her
   // invoice froze (not a VAT id) makes it a domestic business sale, reported
   // by its e-invoice and left out of the e-reporting. A private customer's

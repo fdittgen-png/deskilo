@@ -23,7 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/installed_reference_shims.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -38,7 +38,7 @@ FakeWorkspaceRepository _repo(String country) {
 
 List<Override> _overrides({
   String country = 'FR',
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   EInvoiceProviderStatus? status,
 }) => [
   ...standardTestOverrides(workspace: _repo(country), money: money),
@@ -132,7 +132,7 @@ void main() {
 
   testWidgets('a platform that sends, with a test environment ready: the '
       'environment is named instead of an address', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..einvoiceGateway = const EInvoiceGatewayConfig(
         configured: true,
         provider: EInvoiceProvider.peppol,

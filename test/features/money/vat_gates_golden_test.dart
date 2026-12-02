@@ -23,7 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/installed_reference_shims.dart';
 import '../../helpers/mock_providers.dart';
 import 'clause_rules_support.dart';
@@ -177,7 +177,7 @@ void main() {
 
   group('the small-business notice follows the version in force today', () {
     Future<void> pump(WidgetTester tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..invoices.add(Invoice(
           id: 'inv', workspaceId: 'ws-1', memberId: 'member-1', number: 'inv',
           issuedAt: DateTime(kTestNow.year, 3, 4), period: '2026-03', title: 'inv',

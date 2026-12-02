@@ -69,7 +69,7 @@ Future<
 >
 _printed() async {
   final f = DemoFixture.build();
-  final template = await f.money.fetchInvoicePdfTemplate('ws-1');
+  final template = await f.money.reportTemplates.fetchInvoicePdfTemplate('ws-1');
   final invoice = f.money.invoices.firstWhere(
     (i) => i.id == 'demo-invoice-bruno',
   );
@@ -128,7 +128,7 @@ Future<bool> invoiceTemplateState() async {
 Future<bool> reportTextAction() async {
   final p = await _printed();
   const changed = 'À bientôt à l\'Atelier.';
-  await p.f.money.setInvoicePdfTemplate(
+  await p.f.money.reportTemplates.setInvoicePdfTemplate(
     'ws-1',
     InvoicePdfTemplate(
       header: p.template.header,
@@ -139,7 +139,7 @@ Future<bool> reportTextAction() async {
       texts: {...p.template.texts, 'thanks': changed},
     ),
   );
-  final saved = await p.f.money.fetchInvoicePdfTemplate('ws-1');
+  final saved = await p.f.money.reportTemplates.fetchInvoicePdfTemplate('ws-1');
   final report = renderReportBands(
     bands: ReportBands(
       header: saved.header,
@@ -162,7 +162,7 @@ Future<bool> reportTextAction() async {
 /// still renders, and the rendered body shows the edit.
 Future<bool> designerEditAction() async {
   final p = await _printed();
-  final opened = await p.f.money.fetchInvoicePdfTemplate('ws-1');
+  final opened = await p.f.money.reportTemplates.fetchInvoicePdfTemplate('ws-1');
   final edited = opened.body.replaceFirst('Total :', 'Total TTC :');
   final bands = ReportBands(
     header: opened.header,
@@ -170,7 +170,7 @@ Future<bool> designerEditAction() async {
     footer: opened.footer,
   );
   final error = reportBandsError(bands: bands, data: p.data);
-  await p.f.money.setInvoicePdfTemplate(
+  await p.f.money.reportTemplates.setInvoicePdfTemplate(
     'ws-1',
     InvoicePdfTemplate(
       header: bands.header,
@@ -181,7 +181,7 @@ Future<bool> designerEditAction() async {
       texts: opened.texts,
     ),
   );
-  final saved = await p.f.money.fetchInvoicePdfTemplate('ws-1');
+  final saved = await p.f.money.reportTemplates.fetchInvoicePdfTemplate('ws-1');
   final rendered = renderReportBands(
     bands: ReportBands(
       header: saved.header,
@@ -346,7 +346,7 @@ _newYorkInvoice(DemoFixture f) async {
   final workspace = f.workspaces.workspaces.firstWhere(
     (w) => w.id == demoNewYorkSpaceId,
   );
-  final template = await f.newYork.money.fetchInvoicePdfTemplate(
+  final template = await f.newYork.money.reportTemplates.fetchInvoicePdfTemplate(
     demoNewYorkSpaceId,
   );
   final options = InvoicePdfFileOptions(
@@ -508,8 +508,8 @@ _dataRows() async {
   };
   final members = await f.workspaces.fetchMembers(ws.id);
   final reservations = await f.reservations.fetchAllForExport(ws.id);
-  final ledger = await f.money.fetchWorkspaceLedger(ws.id);
-  final invoices = await f.money.fetchInvoices(ws.id);
+  final ledger = await f.money.accountQueries.fetchWorkspaceLedger(ws.id);
+  final invoices = await f.money.invoiceQueries.fetchInvoices(ws.id);
   final buying = seedDemoPurchasing(DateTime(2026, 10, 14, 10), money: f.money);
   final details = WorkspaceExportDetails(
     workspace: ws,
@@ -522,7 +522,7 @@ _dataRows() async {
     invoices: invoices,
     members: members,
     reservations: reservations,
-    invoiceMatches: await f.money.fetchInvoiceMatches(ws.id),
+    invoiceMatches: await f.money.invoiceQueries.fetchInvoiceMatches(ws.id),
   );
   final workbook = [
     ...buildWorkspaceExcelExport(

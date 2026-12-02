@@ -15,8 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/screens/workspace_settings_screen.dart' show pumpWorkspaceSettings;
@@ -120,7 +120,7 @@ void main() {
 
   testWidgets('configuration export uses its saved template and workspace image',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..pdfTemplate = InvoicePdfTemplate.empty.withDoc('workspace_configuration',
           const ReportBands(header: '![company-logo]\n# Custom configuration',
               body: '{{ workspace }}'));

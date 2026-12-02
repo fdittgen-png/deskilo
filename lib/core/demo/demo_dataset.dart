@@ -22,10 +22,10 @@ import '../../features/plan/domain/seat.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/workspace/domain/member.dart';
+import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/fixture_clock.dart';
 import 'data/floor_plan_repository.dart';
-import 'data/money_repository.dart';
 import 'data/profile_repository.dart';
 import 'data/reservation_repository.dart';
 import 'data/workspace_repository.dart';
@@ -375,7 +375,7 @@ void seedDemoEvents(FakeEventRepository events, DateTime now) {
     );
 }
 
-void seedDemoMoney(FakeMoneyRepository money, DateTime now) {
+void seedDemoMoney(DemoMoney money, DateTime now) {
   final lastMonth = DateTime(now.year, now.month - 1, 28);
   final period =
       yearMonth(lastMonth.year, lastMonth.month);
@@ -446,7 +446,7 @@ List<String> validateDemoFixture({
   required FakeWorkspaceRepository workspaces,
   required FakeFloorPlanRepository plan,
   required FakeReservationRepository reservations,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
 }) {
   final problems = <String>[];
   final memberIds = {

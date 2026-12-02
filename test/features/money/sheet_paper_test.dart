@@ -27,7 +27,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart' show tapInvoicingTool;
 import '../../helpers/screens/invoices.dart' show pumpInvoices;
@@ -253,8 +253,8 @@ void main() {
     Workspace house() => demoNewYorkSpace().copyWith(id: 'ws-1');
 
     testWidgets('its invoice\'s quick view is a Letter sheet', (tester) async {
-      final money = FakeMoneyRepository();
-      await money.createInvoice(
+      final money = DemoMoney();
+      await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-11',
@@ -303,7 +303,7 @@ void main() {
         currencyCode: house().currencyCode,
         timezone: house().timezone,
       );
-      await pumpInvoices(tester, money: FakeMoneyRepository(), workspace: repo);
+      await pumpInvoices(tester, money: DemoMoney(), workspace: repo);
       await tapInvoicingTool(tester, 'invoice-template-button');
       await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-mode')),

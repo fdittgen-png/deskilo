@@ -11,7 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 class _Commands implements StandaloneInvoiceCommands {
   final List<String> sent = [];
@@ -58,14 +58,14 @@ const _attempt = StandaloneIssueAttempt(
 );
 
 void main() {
-  late FakeMoneyRepository repo;
+  late DemoMoney repo;
   late _Commands commands;
   late StandaloneIssuance issuance;
 
   setUp(() {
-    repo = FakeMoneyRepository();
+    repo = DemoMoney();
     commands = _Commands();
-    issuance = StandaloneIssuance(commands, repo);
+    issuance = StandaloneIssuance(commands, repo.invoiceQueries);
   });
 
   group('issuing once', () {

@@ -7,7 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/files/file_drop_backend.dart';
 import 'package:deskilo/features/money/domain/bank/bank_import_settings.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart' show BankAccount;
@@ -36,7 +36,7 @@ void main() {
   late FakeFileDrop drop;
 
   setUp(() {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     bank = FakeBankStatementRepository(
       money: money,
       today: DateTime.utc(2026, 10, 26),

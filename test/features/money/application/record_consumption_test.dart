@@ -5,7 +5,7 @@
 // Both rules used to live in the sheet's disabled states, where nothing
 // could state them and a mistyped period wrote nothing without saying
 // so.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/record_consumption.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,11 +20,11 @@ ServiceItem _service({int? stock, bool active = true}) => ServiceItem(
 );
 
 Future<ConsumptionOutcome> _record(
-  FakeMoneyRepository repo, {
+  DemoMoney repo, {
   required ServiceItem service,
   int quantity = 1,
   String period = '2026-09',
-}) => Consumptions(repo).record(
+}) => Consumptions(repo.accountCommands).record(
   workspaceId: 'ws-1',
   subjectMemberId: 'm-1',
   service: service,
@@ -35,7 +35,7 @@ Future<ConsumptionOutcome> _record(
 void main() {
   group('the shelf', () {
     test('an untracked service never runs out', () async {
-      final repo = FakeMoneyRepository()..services.add(_service());
+      final repo = DemoMoney()..services.add(_service());
       expect(
         await _record(repo, service: _service(), quantity: 999),
         ConsumptionOutcome.filed,
@@ -46,7 +46,7 @@ void main() {
     test(
       'more units than the shelf holds is refused, and NOTHING is written',
       () async {
-        final repo = FakeMoneyRepository()..services.add(_service(stock: 2));
+        final repo = DemoMoney()..services.add(_service(stock: 2));
         expect(
           await _record(repo, service: _service(stock: 2), quantity: 3),
           ConsumptionOutcome.insufficientStock,
@@ -60,7 +60,7 @@ void main() {
     );
 
     test('exactly what the shelf holds is allowed', () async {
-      final repo = FakeMoneyRepository()..services.add(_service(stock: 2));
+      final repo = DemoMoney()..services.add(_service(stock: 2));
       expect(
         await _record(repo, service: _service(stock: 2), quantity: 2),
         ConsumptionOutcome.filed,
@@ -72,7 +72,7 @@ void main() {
     });
 
     test('a service off the catalogue cannot be consumed', () async {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
       expect(
         await _record(repo, service: _service(active: false)),
         ConsumptionOutcome.serviceInactive,
@@ -85,7 +85,7 @@ void main() {
     test(
       'a period that is not a month is refused, not silently dropped',
       () async {
-        final repo = FakeMoneyRepository()..services.add(_service());
+        final repo = DemoMoney()..services.add(_service());
         expect(
           await _record(repo, service: _service(), period: 'September'),
           ConsumptionOutcome.periodNotAMonth,
@@ -96,7 +96,7 @@ void main() {
 
     test('a month outside 01-12 names no bill and is refused', () async {
       for (final period in ['2026-00', '2026-13', '2026-99']) {
-        final repo = FakeMoneyRepository()..services.add(_service());
+        final repo = DemoMoney()..services.add(_service());
         expect(
           await _record(repo, service: _service(), period: period),
           ConsumptionOutcome.periodNotAMonth,
@@ -116,7 +116,7 @@ void main() {
     });
 
     test('the month is what lands on the charge, trimmed', () async {
-      final repo = FakeMoneyRepository()..services.add(_service());
+      final repo = DemoMoney()..services.add(_service());
       expect(
         await _record(repo, service: _service(), period: ' 2026-09 '),
         ConsumptionOutcome.filed,
@@ -127,7 +127,7 @@ void main() {
 
   group('the quantity', () {
     test('zero is nothing to record', () async {
-      final repo = FakeMoneyRepository()..services.add(_service());
+      final repo = DemoMoney()..services.add(_service());
       expect(
         await _record(repo, service: _service(), quantity: 0),
         ConsumptionOutcome.quantityOutOfRange,
@@ -136,7 +136,7 @@ void main() {
     });
 
     test('above the RPC ceiling is refused here, not over the wire', () async {
-      final repo = FakeMoneyRepository()..services.add(_service());
+      final repo = DemoMoney()..services.add(_service());
       expect(
         await _record(repo, service: _service(), quantity: 1000),
         ConsumptionOutcome.quantityOutOfRange,
@@ -147,7 +147,16 @@ void main() {
 }
 
 /// The server says no after the local rules passed.
-class _RefusingMoneyRepository extends FakeMoneyRepository {
+class _RefusingMoneyRepository extends DemoMoney {
+
+  @override
+  DemoMemberAccountCommands get accountCommands => _accountCommands;
+  late final _accountCommands = _RefusingMoneyRepositoryAccountCommands(this);
+}
+
+class _RefusingMoneyRepositoryAccountCommands extends DemoMemberAccountCommands {
+  _RefusingMoneyRepositoryAccountCommands(super._m);
+
   @override
   Future<void> recordServiceCharge({
     required String workspaceId,

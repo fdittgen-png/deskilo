@@ -5,22 +5,22 @@
 // usage invoice can have its usage invoice corrected; a correction of
 // another kind is refused (DKI08).
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
-  Future<({FakeMoneyRepository money, String subscription, String usage})>
+  Future<({DemoMoney money, String subscription, String usage})>
   twoInvoices() async {
-    final money = FakeMoneyRepository();
-    final subscription = await money.createInvoice(
+    final money = DemoMoney();
+    final subscription = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-09',
       kind: InvoiceKind.subscription,
     );
-    final usage = await money.createInvoice(
+    final usage = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-09',
@@ -33,7 +33,7 @@ void main() {
     'a correction sent as a full invoice is of the kind it replaces',
     () async {
       final (:money, :subscription, :usage) = await twoInvoices();
-      final id = await money.createInvoice(
+      final id = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-09',
@@ -54,7 +54,7 @@ void main() {
   test('a correction of another kind is refused', () async {
     final (:money, :subscription, :usage) = await twoInvoices();
     await expectLater(
-      money.createInvoice(
+      money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-09',

@@ -138,7 +138,7 @@ void main() {
     final journey = await pumpDemo(tester);
     await _go(tester, '/money/status');
 
-    final status = await journey.fixture.money.fetchWorkspaceStatus(
+    final status = await journey.fixture.money.billing.fetchWorkspaceStatus(
       'ws-1',
       '2026-03',
       '2026-05',
@@ -446,7 +446,7 @@ void main() {
     }
     final period = '${f.seededAt.year}-'
         '${f.seededAt.month.toString().padLeft(2, '0')}';
-    final statement = await f.money.fetchStatement('member-1', period);
+    final statement = await f.money.accountQueries.fetchStatement('member-1', period);
     final others = f.money.ledger
         .where((e) =>
             e.memberId == 'member-1' &&

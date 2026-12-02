@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 const _acme = Supplier(id: 'sup-acme', number: '1', name: 'ACME Sarl');
@@ -28,7 +28,7 @@ const _old = Supplier(
 
 Future<void> _pump(
   WidgetTester tester, {
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required FakeSupplierRepository suppliers,
   bool suppliersOn = true,
 }) async {
@@ -86,7 +86,7 @@ void main() {
     'a new scheduled expense picks an active supplier; once archived it '
     'is no longer offered and the schedule still reads its name',
     (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final suppliers = FakeSupplierRepository()
         ..suppliers.addAll([_acme, _old]);
       await _pump(tester, money: money, suppliers: suppliers);
@@ -131,7 +131,7 @@ void main() {
   );
 
   testWidgets('no supplier picked: the schedule names none', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final suppliers = FakeSupplierRepository()..suppliers.add(_acme);
     await _pump(tester, money: money, suppliers: suppliers);
     await _openNewSchedule(tester);
@@ -144,7 +144,7 @@ void main() {
   testWidgets('with the suppliers switched off the form asks nothing', (
     tester,
   ) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final suppliers = FakeSupplierRepository()..suppliers.add(_acme);
     await _pump(tester, money: money, suppliers: suppliers, suppliersOn: false);
     await _openNewSchedule(tester);
@@ -153,8 +153,8 @@ void main() {
 
   test('the command names the supplier only after the schedule exists, and '
       'a refused schedule names none', () async {
-    final money = FakeMoneyRepository();
-    final command = ExpenseSchedules(money);
+    final money = DemoMoney();
+    final command = ExpenseSchedules(money.expenses);
     expect(
       await command.schedule(
         workspaceId: 'ws-1',

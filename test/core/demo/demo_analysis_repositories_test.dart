@@ -10,11 +10,11 @@ import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/demo_contract_schedules.dart';
 import 'package:deskilo/core/demo/data/demo_cost_allocation_repository.dart';
 import 'package:deskilo/core/demo/data/demo_cost_kpi_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_overview_kpi_repository.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
@@ -866,7 +866,7 @@ void main() {
           event('e3', EventStatus.confirmed),
           event('e4', EventStatus.pending, ws: 'ws-other'),
         ]);
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..invoices.addAll([
           // Overdue since 30 April, 4000 paid: 6000 collectible.
           _invoice('o1', total: 10000, dueOn: DateTime(2026, 4, 30)),
@@ -949,7 +949,7 @@ void main() {
       List<Invoice> invoices, {
       Map<String, InvoiceMatch> matches = const {},
     }) {
-      final money = FakeMoneyRepository()..invoices.addAll(invoices);
+      final money = DemoMoney()..invoices.addAll(invoices);
       money.invoiceMatchesStore.addAll(matches);
       return DemoOverviewKpiRepository(
         workspaces: FakeWorkspaceRepository.withWorkspace(),

@@ -5,8 +5,8 @@
 // business already has, and a save shows the new value back on the item; the rights decide the actions.
 // #4483 -- how the list itself reads per form factor is stock_items_form_factor_test.dart.
 import 'package:deskilo/app/theme.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
@@ -80,7 +80,7 @@ Future<void> _open(
     ..._manage,
     WorkspacePermission.manageServices,
   },
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeItemRegistry? registry,
 }) async {
   tester.view.devicePixelRatio = 1;
@@ -89,7 +89,7 @@ Future<void> _open(
   addTearDown(tester.view.resetDevicePixelRatio);
   final services =
       money ??
-      (FakeMoneyRepository()
+      (DemoMoney()
         ..services.addAll(const [
           ServiceItem(
             id: 'i-Wine',
@@ -201,7 +201,7 @@ void main() {
         testWidgets(
           'the price is edited from the overview, and the item shows the new price',
           (tester) async {
-            final money = FakeMoneyRepository()
+            final money = DemoMoney()
               ..services.add(
                 const ServiceItem(
                   id: 'i-Tea',

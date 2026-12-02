@@ -6,7 +6,7 @@
 // invoice is open again; and a match the server will not undo says why in
 // words (a credit note was issued), changing nothing.
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
@@ -44,11 +44,11 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  late FakeMoneyRepository money;
+  late DemoMoney money;
   late FakeBankStatementRepository bank;
 
   setUp(() {
-    money = FakeMoneyRepository()
+    money = DemoMoney()
       ..invoices.addAll([_invoice('I1', 10000), _invoice('I2', 8000)]);
     bank = FakeBankStatementRepository(
       money: money,

@@ -12,8 +12,8 @@ import '../../../features/events/domain/event_decision.dart';
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/service_item.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
+import '../data/demo_money.dart';
 import '../data/event_repository.dart';
-import '../data/money_repository.dart';
 import 'demo_second_space_seed.dart';
 
 /// The month's fee of each member who has one, in cents.
@@ -29,7 +29,7 @@ const _fees = {
 /// charge (a 50 % plan as Mehmet's, a full plan as Lena's), so a member's
 /// plan, statement and invoice say one amount. The store's default bands
 /// (150 / 250) are another space's prices.
-void _alignLeipzigBandsWithFees(FakeMoneyRepository money) {
+void _alignLeipzigBandsWithFees(DemoMoney money) {
   for (final (index, member) in [(1, 'de-member-mehmet'), (2, 'de-member-lena')]) {
     money.feeBands[index] = money.feeBands[index].copyWith(feeCents: _fees[member]!);
   }
@@ -40,7 +40,7 @@ String _nameOf(String memberId) =>
 
 /// Bills of last month (all paid) and of this month (Ada's open), a
 /// pay-per-use bill of Bruno's, and the space's small service list.
-void seedLeipzigMoney(FakeMoneyRepository money, DateTime now) {
+void seedLeipzigMoney(DemoMoney money, DateTime now) {
   final thisMonth = DateTime(now.year, now.month);
   final lastMonth = DateTime(now.year, now.month - 1);
   _alignLeipzigBandsWithFees(money);
@@ -186,7 +186,7 @@ Invoice _invoice(
   );
 }
 
-void _charge(FakeMoneyRepository money, Invoice invoice, String what) =>
+void _charge(DemoMoney money, Invoice invoice, String what) =>
     money.ledger.add(
       LedgerEntry(
         id: 'de-charge-${invoice.id}',
@@ -202,7 +202,7 @@ void _charge(FakeMoneyRepository money, Invoice invoice, String what) =>
 
 /// The transfer that paid [invoice] five days after it was issued (or
 /// today, when that is still ahead), and its match.
-void _pay(FakeMoneyRepository money, Invoice invoice, DateTime now) {
+void _pay(DemoMoney money, Invoice invoice, DateTime now) {
   final day = invoice.issuedAt.add(const Duration(days: 5));
   final on = day.isAfter(now) ? now : day;
   final ledgerId = 'de-payment-${invoice.id}';

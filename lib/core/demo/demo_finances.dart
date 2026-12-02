@@ -12,7 +12,7 @@ import '../../features/money/domain/account_activity.dart';
 import '../../features/money/domain/billing_rules.dart';
 import '../../features/money/domain/finance_overview.dart';
 import 'data/account_activity_repository.dart';
-import 'data/money_repository.dart';
+import 'data/demo_money.dart';
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -66,7 +66,7 @@ FinanceOverview demoFinanceOverview(DemoFixture fixture) {
 /// no claim), since `my_finance_overview_v2` decides that per invoice, not per
 /// access.
 List<FinanceInvoice> _billedOf(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String subject,
   Map<String, String> names,
   Map<String, String> zones,
@@ -104,7 +104,7 @@ List<FinanceInvoice> _billedOf(
 ];
 
 FinanceOverview _overviewOf(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String me,
   Map<String, String> names,
   Map<String, String> zones,
@@ -176,7 +176,7 @@ FinanceOverview _overviewOf(
 }
 
 /// The latest original payment keeps its outcome after its active claim ends.
-String? _paymentStateOf(FakeMoneyRepository money, Invoice invoice) {
+String? _paymentStateOf(DemoMoney money, Invoice invoice) {
   final prior = money.paymentIntents.where((p) => p.memberId == invoice.memberId &&
       p.claimedInvoiceIds.contains(invoice.id)).toList()
     ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -191,7 +191,7 @@ FakeAccountActivityRepository demoActivityRepository(DemoFixture fixture) =>
       deriveRows: (kind) => _accountActivity(fixture, kind),
     );
 
-typedef _Space = ({String id, String name, String currency, FakeMoneyRepository money});
+typedef _Space = ({String id, String name, String currency, DemoMoney money});
 
 /// #3832 - Me > Activity in the demonstration: the acting persona's own
 /// invoices, payments and usage, in every space they are in, as the server's
@@ -203,7 +203,7 @@ List<AccountActivity> _accountActivity(
 ) {
   final me = fixture.actor.memberId;
   final rows = {for (final w in fixture.workspaces.workspaces) w.id: w};
-  _Space space(String id, FakeMoneyRepository money) => (
+  _Space space(String id, DemoMoney money) => (
     id: id,
     name: rows[id]?.name ?? id,
     currency: rows[id]?.currencyCode ?? '',
@@ -284,12 +284,12 @@ List<AccountActivity> _usageRows(_Space s, String me) => [
 // its order id) or a declared payment's (by its event id), as 0797 holds
 // them; a withdrawn one names nothing, and a declared payment's claim ends
 // when the business decides it.
-String? _claimOf(FakeMoneyRepository money, Invoice i) => money.claims.entries
+String? _claimOf(DemoMoney money, Invoice i) => money.claims.entries
     .where((c) => c.value.contains(i.id) && _claimOpen(money, c.key))
     .map((c) => c.key)
     .firstOrNull;
 
-bool _claimOpen(FakeMoneyRepository money, String claim) =>
+bool _claimOpen(DemoMoney money, String claim) =>
     !claim.startsWith('evt-payment-') ||
     (money.eventRepository?.events
             .where((e) => e.id == claim)

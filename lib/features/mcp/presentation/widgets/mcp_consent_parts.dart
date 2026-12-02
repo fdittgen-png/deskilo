@@ -108,11 +108,11 @@ class ConsentClientFacts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final host = client.redirectHost;
-    final family = switch (client.family) {
-      'claude' => l10n.mcpConsentFamilyClaude,
-      'chatgpt' => l10n.mcpConsentFamilyChatgpt,
-      'loopback' => l10n.mcpConsentFamilyLoopback,
-      _ => null,
+    final family = switch (McpClientFamily.fromWire(client.family)) {
+      McpClientFamily.claude => l10n.mcpConsentFamilyClaude,
+      McpClientFamily.chatgpt => l10n.mcpConsentFamilyChatgpt,
+      McpClientFamily.loopback => l10n.mcpConsentFamilyLoopback,
+      null => null,
     };
     final approved = client.status == McpClientApproval.approved;
     return Column(

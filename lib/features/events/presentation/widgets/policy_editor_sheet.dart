@@ -11,6 +11,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/validation_policy.dart';
+import '../../domain/validator_scope.dart';
 import '../../domain/workspace_event.dart';
 import 'validation_scope_picker.dart';
 
@@ -69,8 +70,9 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
 
   /// #732 — 'admins' | 'listed' | 'members'; without the feature the
   /// rule reads as 'admins' whatever is stored.
-  late String _scope =
-      widget.scopesOn ? widget.initial.validatorScope : 'admins';
+  late ValidatorScope _scope = widget.scopesOn
+      ? ValidatorScope.fromWire(widget.initial.validatorScope)
+      : ValidatorScope.admins;
   late final Set<String> _selectedPeople = {
     for (final id in widget.initial.eligibleAdminIds)
       if (widget.people.any((a) => a.id == id)) id,
@@ -105,8 +107,8 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
   int get _poolSize =>
       widget.ownerCount +
       switch (_scope) {
-        'members' => widget.people.length,
-        'listed' => _selectedPeople.length,
+        ValidatorScope.members => widget.people.length,
+        ValidatorScope.listed => _selectedPeople.length,
         _ => !_adminsMayValidate
             ? 0
             : _selectedAdminIds.isEmpty
@@ -126,13 +128,15 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
         minAmountCents: (int.tryParse(_minAmount.text.trim()) ?? 0) * 100,
         adminsMayValidate: _adminsMayValidate,
         eligibleAdminIds: switch (_scope) {
-          'listed' => _selectedPeople.toList()..sort(),
-          'members' => const [],
+          ValidatorScope.listed => _selectedPeople.toList()..sort(),
+          ValidatorScope.members => const [],
           _ => _adminsMayValidate
               ? (_selectedAdminIds.toList()..sort())
               : const [],
         },
-        validatorScope: _scope,
+        validatorScope: _scope == ValidatorScope.unknown
+            ? widget.initial.validatorScope
+            : _scope.wire,
         ownerRequired: _ownerRequired,
         autoValidateAdmin: _offersAutoValidation && _autoValidateAdmin,
         autoValidateOwner: _offersAutoValidation && _autoValidateOwner,
@@ -227,7 +231,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                     anchor: HelpAnchor.validationWhoMay,
                   ),
                 ]),
-              if (_scope == 'admins')
+              if (_scope == ValidatorScope.admins)
               SwitchListTile(
                 key: const ValueKey('policy-editor-sheet-validation-admins-may'),
                 contentPadding: EdgeInsets.zero,
@@ -247,7 +251,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   _notEnough = false;
                 }),
               ),
-              if (_scope == 'admins' && _adminsMayValidate)
+              if (_scope == ValidatorScope.admins && _adminsMayValidate)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
                   child: Wrap(

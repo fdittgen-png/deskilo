@@ -11,14 +11,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show invoicingOwedFigures;
 
 Future<void> _pump(
   WidgetTester tester, {
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   Map<String, dynamic> flags = const {},
   Set<WorkspacePermission>? permissions,
   bool openMore = true,
@@ -56,8 +56,8 @@ void main() {
   testWidgets('the process remains readable and navigable on a narrow screen', (
     tester,
   ) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: kTestPeriod,
@@ -106,7 +106,7 @@ void main() {
   testWidgets(
     'personal finances opens across spaces and setup stays a workspace action',
     (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await _pump(tester, money: money, flags: const {'setupGuide': true});
       expect(
         find.byKey(const ValueKey('invoicing-setup-guide')),
@@ -137,7 +137,7 @@ void main() {
   testWidgets('setup shortcut opens the guide', (tester) async {
     await _pump(
       tester,
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       flags: const {'setupGuide': true},
     );
     await tester.tap(find.byKey(const ValueKey('invoicing-setup-guide')));
@@ -150,7 +150,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       flags: const {'setupGuide': false},
       permissions: {
         WorkspacePermission.issueInvoices,
@@ -173,7 +173,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       flags: const {'setupGuide': true},
       permissions: {WorkspacePermission.issueInvoices},
     );

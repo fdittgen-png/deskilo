@@ -4,8 +4,8 @@
 // the predicates of kpi_finance_summary (0351), instead of answering
 // "no server in this mode": void and settlement invoices left out,
 // credit notes named apart, collected by the month of the match.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
@@ -55,7 +55,7 @@ InvoiceMatch _match(
 
 void main() {
   test('sums the months with the server predicates', () async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..invoices.addAll([
         _invoice('a', '2026-03', 10000),
         _invoice('b', '2026-03', 5000),

@@ -8,10 +8,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/dunning.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
 /// The space's own invoice footer, and reminders ten days apart.
-void seedDemoInvoiceSettings(FakeMoneyRepository money) {
+void seedDemoInvoiceSettings(DemoMoney money) {
   money
     ..pdfTemplate = const InvoicePdfTemplate(
       footer:

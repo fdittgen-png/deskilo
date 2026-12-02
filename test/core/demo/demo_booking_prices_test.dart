@@ -31,7 +31,7 @@ void main() {
         credits: space.credits,
         passes: () =>
             fixture.stores.at(key).guestPasses.repository.passesSold(key.id),
-        statement: space.money.fetchStatement,
+        statement: space.money.accountQueries.fetchStatement,
         currency: key.currency,
         readsAll: () => all,
         me: () => me,
@@ -84,7 +84,7 @@ void main() {
       )) {
         final r = byId[p.reservationId]!;
         final month = yearMonth(r.startsAt.year, r.startsAt.month);
-        final extra = (await space.money.fetchStatement(
+        final extra = (await space.money.accountQueries.fetchStatement(
           r.memberId,
           month,
         )).extraHalfDays;

@@ -14,7 +14,7 @@ import 'package:deskilo/features/workspace/presentation/screens/setup_step_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -26,7 +26,7 @@ const _none = PaymentTestCheck(
 
 /// Answers [answer] and counts the reads; with [refuseFirst] the first
 /// read is refused, as a server refusing the owner would.
-class _Keys extends FakeMoneyRepository {
+class _Keys extends DemoMoney {
   _Keys(this.answer, {this.refuseFirst = false});
 
   final PaymentTestCheck answer;
@@ -34,13 +34,22 @@ class _Keys extends FakeMoneyRepository {
   int reads = 0;
 
   @override
+  DemoPaymentGateway get paymentGateway => _paymentGateway;
+  late final _paymentGateway = _KeysPaymentGateway(this);
+}
+
+class _KeysPaymentGateway extends DemoPaymentGateway {
+  _KeysPaymentGateway(this._o) : super(_o);
+  final _Keys _o;
+
+  @override
   Future<PaymentTestCheck> testPaymentKeys(String workspaceId) async {
-    if (refuseFirst) {
-      refuseFirst = false;
+    if (_o.refuseFirst) {
+      _o.refuseFirst = false;
       throw StateError('only an owner of this workspace tests');
     }
-    reads++;
-    return answer;
+    _o.reads++;
+    return _o.answer;
   }
 }
 

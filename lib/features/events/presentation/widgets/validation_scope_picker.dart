@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../domain/validator_scope.dart';
 
 /// #732 — who validates a rule: the SCOPE, then — for a listed rule —
 /// the persons. The owner always may; that is said in the hint, not
@@ -17,11 +18,11 @@ class ValidationScopePicker extends StatelessWidget {
     required this.onToggle,
   });
 
-  /// 'admins' | 'listed' | 'members'.
-  final String scope;
+  /// Who validates; an unknown scope selects no segment.
+  final ValidatorScope scope;
   final List<({String id, String name})> people;
   final Set<String> selected;
-  final ValueChanged<String> onScope;
+  final ValueChanged<ValidatorScope> onScope;
   final void Function(String id, {required bool selected}) onToggle;
 
   @override
@@ -38,20 +39,20 @@ class ValidationScopePicker extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          child: SegmentedButton<String>(
+          child: SegmentedButton<ValidatorScope>(
             key: const ValueKey('validation-scope'),
             showSelectedIcon: false,
             segments: [
               ButtonSegment(
-                value: 'admins',
+                value: ValidatorScope.admins,
                 label: Text(l10n.validationScopeAdmins),
               ),
               ButtonSegment(
-                value: 'listed',
+                value: ValidatorScope.listed,
                 label: Text(l10n.validationScopeListed),
               ),
               ButtonSegment(
-                value: 'members',
+                value: ValidatorScope.members,
                 label: Text(l10n.validationScopeMembers),
               ),
             ],
@@ -63,7 +64,7 @@ class ValidationScopePicker extends StatelessWidget {
           l10n.validationScopeHint,
           style: theme.textTheme.bodySmall,
         ),
-        if (scope == 'listed')
+        if (scope == ValidatorScope.listed)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Wrap(

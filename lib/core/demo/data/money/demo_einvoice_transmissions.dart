@@ -6,15 +6,15 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's e-invoice transmission and its channel credentials,
-/// answered from one space's in-memory money store ([FakeMoneyRepository]);
+/// answered from one space's in-memory money store ([DemoMoney]);
 /// every other port of that space reads and writes the same store.
 class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   DemoEInvoiceTransmissions(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// #3883 — the demo's latest sandbox test document.
   EInvoiceTestVerdict testVerdict = EInvoiceTestVerdict.none;

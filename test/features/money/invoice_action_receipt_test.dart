@@ -3,7 +3,7 @@
 // #2585 C2 — void and refund carry a request id. The act is sent once; a lost
 // answer is read back by THAT id (never by "the newest invoice"), and nothing
 // here ever sends it a second time.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
@@ -12,12 +12,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 /// The act commits on the fake, then the answer is lost (or held).
 class _Commands extends FakeInvoiceActionCommands {
   // ignore: use_super_parameters
-  _Commands(FakeMoneyRepository repo) : super(repo);
+  _Commands(DemoMoney repo) : super(repo);
 
   int sends = 0;
   Object? answer = const JsonShapeException(
@@ -41,21 +41,30 @@ class _Commands extends FakeInvoiceActionCommands {
   }
 }
 
-class _Reads extends FakeMoneyRepository {
+class _Reads extends DemoMoney {
   Exception? fails;
   CommandReceipt? forced;
   int reads = 0;
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _ReadsInvoiceQueries(this);
+}
+
+class _ReadsInvoiceQueries extends DemoInvoiceQueries {
+  _ReadsInvoiceQueries(this._o) : super(_o);
+  final _Reads _o;
 
   @override
   Future<CommandReceipt> invoiceCommandOutcome({
     required String workspaceId,
     required String requestId,
   }) {
-    reads++;
-    final f = fails;
+    _o.reads++;
+    final f = _o.fails;
     if (f != null) throw f;
-    return forced != null
-        ? Future.value(forced)
+    return _o.forced != null
+        ? Future.value(_o.forced)
         : super.invoiceCommandOutcome(
             workspaceId: workspaceId,
             requestId: requestId,
@@ -87,13 +96,13 @@ void main() {
         createdAt: DateTime(2026, 9),
       ),
     );
-    invoiceId = await repo.createInvoice(
+    invoiceId = await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-09',
     );
     commands = _Commands(repo);
-    actions = InvoiceReceiptActions(commands, repo);
+    actions = InvoiceReceiptActions(commands, repo.invoiceQueries);
   });
 
   InvoiceActionAttempt attempt(String id, {String? workspace}) =>

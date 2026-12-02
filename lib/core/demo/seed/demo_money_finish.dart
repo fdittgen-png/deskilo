@@ -3,7 +3,7 @@
 // #3601 -- the last steps of the Demo's money, in one place: the year of
 // invoices, their VAT, the register's order and the plan prices the live
 // statement charges.
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import 'demo_money_seed.dart' show alignDemoBandsWithPlans;
 import 'demo_year_seed.dart' show applyDemoVat, seedDemoYearOfMoney;
 
@@ -13,7 +13,7 @@ import 'demo_year_seed.dart' show applyDemoVat, seedDemoYearOfMoney;
 /// herself". The seed issues a month's invoices on one day; the members'
 /// invoices are issued an hour after the owner's, so the register (newest
 /// first) lists them first. No date, amount or figure moves.
-void _orderDemoRegister(FakeMoneyRepository money, {String owner = 'member-1'}) {
+void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
   for (var i = 0; i < money.invoices.length; i++) {
     final invoice = money.invoices[i];
     if (invoice.memberId == owner) continue;
@@ -29,7 +29,7 @@ void _orderDemoRegister(FakeMoneyRepository money, {String owner = 'member-1'}) 
 
 /// The last steps of the Demo's money: the year of invoices, their VAT, the
 /// register's order and the plan prices the live statement charges (#3601).
-void finishDemoMoney(FakeMoneyRepository money, DateTime now) {
+void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
   applyDemoVat(money);
   _orderDemoRegister(money);

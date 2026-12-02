@@ -174,14 +174,14 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
             currency: '${target['currency']}',
           )
         : null;
-    final subject = switch (target['kind']) {
-      'invoice' => [
+    final subject = switch (McpTargetKind.fromWire(target['kind'])) {
+      McpTargetKind.invoice => [
         '${target['number'] ?? ''}',
         ?amount(),
         if (target['period'] != null) '${target['period']}',
       ].where((s) => s.isNotEmpty).join(' · '),
-      'member' => '${target['name'] ?? ''}',
-      'event' => '${target['type'] ?? ''}',
+      McpTargetKind.member => '${target['name'] ?? ''}',
+      McpTargetKind.event => '${target['type'] ?? ''}',
       _ => setup.subject(target) ?? _setupSubject(l10n, target),
     };
     final change = switch (McpOperationId.of(c.operation)) {
@@ -251,9 +251,9 @@ class _McpConfirmationScreenState extends ConsumerState<McpConfirmationScreen> {
 
 /// What a setup request is about: the levels it sets, or the step.
 String _setupSubject(AppLocalizations l10n, Map<String, Object?> target) =>
-    switch (target['kind']) {
-      'setup_levels' => _levelChanges(l10n, target['changes']),
-      'setup_step' => l10n.setupStepTitle('${target['step']}'),
+    switch (McpTargetKind.fromWire(target['kind'])) {
+      McpTargetKind.setupLevels => _levelChanges(l10n, target['changes']),
+      McpTargetKind.setupStep => l10n.setupStepTitle('${target['step']}'),
       _ => '',
     };
 

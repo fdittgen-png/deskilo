@@ -21,7 +21,7 @@ import 'package:deskilo/features/workspace/presentation/screens/setup_step_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -32,7 +32,7 @@ const _phone = Size(360, 3200);
 class _Space {
   final server = FakeLocalSetupRepository();
   final workspace = FakeWorkspaceRepository.withWorkspace();
-  final money = FakeMoneyRepository()
+  final money = DemoMoney()
     ..subscriptionLevels = const SubscriptionLevels(enabledPresets: [50, 100]);
   final directory = FakeDirectoryRepository()
     ..ownName = 'Test Space'

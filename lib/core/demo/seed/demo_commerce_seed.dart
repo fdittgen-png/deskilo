@@ -15,9 +15,9 @@ import '../../../features/money/domain/price_negotiation.dart';
 import '../../../features/money/domain/vat_period_lock.dart';
 import '../data/book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../data/credit_repository.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
-void seedDemoNegotiations(FakeMoneyRepository money, DateTime now) {
+void seedDemoNegotiations(DemoMoney money, DateTime now) {
   money.negotiations['member-2'] = PriceNegotiation(
     defaultFeeCents: 9000,
     defaultOverageFeeCents: 800,
@@ -61,7 +61,7 @@ void seedDemoCarnets(FakeCreditRepository credits) {
 }
 
 /// The last two quarters' declarations, from the session's own bills.
-void seedDemoVatDeclarations(FakeMoneyRepository money, DateTime now) {
+void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
   // French service VAT is due on receipts unless the issuer opted for
   // debits. Keep seeded returns and subsequent preparations on that basis.
   money.vatReturnBasis = vatTaxPointBasis(

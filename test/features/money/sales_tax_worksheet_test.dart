@@ -20,7 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 /// The installed snapshot plus a US gate row in sales-tax mode.
@@ -59,7 +59,7 @@ Future<List<({String name, Uint8List bytes})>> _open(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
           workspace: workspace,
         ),
         salesTaxRepositoryProvider.overrideWithValue(sales),

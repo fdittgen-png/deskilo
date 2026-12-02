@@ -11,21 +11,40 @@
 // of extracting it (#1449). The wizard's own widget test cannot reach
 // this: `_book` returns early when `currentWorkspaceProvider` is null,
 // as it is in that harness, so its Book button writes nothing at all.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/book_repartition.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _RuleRefuses extends FakeMoneyRepository {
+class _RuleRefuses extends DemoMoney {
+
+  @override
+  DemoBillingRules get billing => _billing;
+  late final _billing = _RuleRefusesBilling(this);
+}
+
+class _RuleRefusesBilling extends DemoBillingRules {
+  _RuleRefusesBilling(super._m);
+
   @override
   Future<void> setRepartitionRule(String workspaceId, RepartitionRule rule) {
     throw StateError('the rule could not be saved');
   }
 }
 
-class _DistributionRefuses extends FakeMoneyRepository {
+
+class _DistributionRefuses extends DemoMoney {
+
+  @override
+  DemoExpenses get expenses => _expenses;
+  late final _expenses = _DistributionRefusesExpenses(this);
+}
+
+class _DistributionRefusesExpenses extends DemoExpenses {
+  _DistributionRefusesExpenses(super._m);
+
   @override
   Future<String> distributeExpense({
     required String workspaceId,
@@ -40,6 +59,7 @@ class _DistributionRefuses extends FakeMoneyRepository {
   }
 }
 
+
 const _shares = [
   RepartitionShare(
       memberId: 'm-1', memberName: 'Ana', weight: 1, amountCents: 500),
@@ -50,10 +70,10 @@ const _shares = [
 const _rule = RepartitionRule(method: RepartitionMethod.equal);
 
 Future<CommandOutcome<RepartitionBooked>> _book(
-  FakeMoneyRepository repo, {
+  DemoMoney repo, {
   bool remember = true,
 }) =>
-    Repartitions(repo, repo).book(
+    Repartitions(repo.expenses, repo.billing).book(
       workspaceId: 'ws-1',
       title: 'Internet',
       amountCents: 1000,
@@ -96,7 +116,7 @@ void main() {
   });
 
   test('the happy path saves the rule and distributes once', () async {
-    final repo = FakeMoneyRepository();
+    final repo = DemoMoney();
 
     final outcome = await _book(repo);
 
@@ -126,9 +146,9 @@ void main() {
 void _distributionGroup() {
   group('distribute says whether the shares booked or are waiting', () {
     test('booked, when no validation rule holds them', () async {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
 
-      final done = await Repartitions(repo, repo).distribute(
+      final done = await Repartitions(repo.expenses, repo.billing).distribute(
         workspaceId: 'ws-1',
         title: 'Internet',
         amountCents: 1000,
@@ -144,9 +164,9 @@ void _distributionGroup() {
     });
 
     test('waiting, when one does', () async {
-      final repo = FakeMoneyRepository()..repartitionPolicyConfigured = true;
+      final repo = DemoMoney()..repartitionPolicyConfigured = true;
 
-      final done = await Repartitions(repo, repo).distribute(
+      final done = await Repartitions(repo.expenses, repo.billing).distribute(
         workspaceId: 'ws-1',
         title: 'Internet',
         amountCents: 1000,

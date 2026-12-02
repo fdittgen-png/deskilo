@@ -20,21 +20,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/invoices.dart'
     show openInvoice, openInvoicePageMore, pumpInvoices, showInvoicesByInvoice;
 import '../../helpers/test_workspace_context.dart';
 
 /// Two open invoices of member-1 regrouped into one.
-Future<({FakeMoneyRepository money, String a, String b, String settlement})>
+Future<({DemoMoney money, String a, String b, String settlement})>
     _settledMoney() async {
-  final money = FakeMoneyRepository();
-  final a = await money.createInvoice(
+  final money = DemoMoney();
+  final a = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-01');
-  final b = await money.createInvoice(
+  final b = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-02');
-  final settlement = await money.settleInvoices(
+  final settlement = await money.invoiceCommands.settleInvoices(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     invoiceIds: [a, b],

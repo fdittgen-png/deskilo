@@ -10,7 +10,7 @@
 // says so and is not retried; an e-mail nobody confirmed is decided.
 import 'dart:typed_data';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -23,7 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
@@ -114,16 +114,16 @@ class _Server implements ReminderMail {
 }
 
 void main() {
-  late FakeMoneyRepository repo;
+  late DemoMoney repo;
   late List<String> ids;
   late _Server server;
   final today = kTestNow;
 
   setUp(() async {
-    repo = FakeMoneyRepository();
+    repo = DemoMoney();
     ids = [];
     for (final member in ['member-1', 'member-2', 'member-3']) {
-      final id = await repo.createInvoice(
+      final id = await repo.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: member,
         period: kTestPeriod,

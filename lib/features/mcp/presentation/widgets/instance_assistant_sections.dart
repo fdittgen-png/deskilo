@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/instance_operator.dart';
+import '../../domain/mcp_onboarding.dart';
 import '../../providers/assistant_setup_providers.dart';
 import '../../providers/mcp_providers.dart';
 import 'instance_console_sections.dart' show endpointReady;
@@ -87,10 +88,11 @@ class InstanceRuntimeSection extends ConsumerWidget {
     );
   }
 
-  String _blocker(AppLocalizations l10n, String code) => switch (code) {
-    'no_database_administrator' => l10n.instanceBlockerNoAdmin,
-    _ => code,
-  };
+  String _blocker(AppLocalizations l10n, String code) =>
+      switch (InstanceBlocker.fromWire(code)) {
+        InstanceBlocker.noDatabaseAdministrator => l10n.instanceBlockerNoAdmin,
+        InstanceBlocker.other => code,
+      };
 }
 
 class InstanceAdministratorsSection extends ConsumerWidget {
@@ -185,10 +187,10 @@ class InstanceClientsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final can = o.secondFactor && !busy;
-    String status(InstanceClient c) => switch (c.status) {
-      'active' => l10n.instanceClientApproved,
-      'revoked' => l10n.instanceClientBlocked,
-      _ => l10n.instanceClientWaiting,
+    String status(InstanceClient c) => switch (c.state) {
+      InstanceClientStatus.active => l10n.instanceClientApproved,
+      InstanceClientStatus.revoked => l10n.instanceClientBlocked,
+      InstanceClientStatus.waiting => l10n.instanceClientWaiting,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -240,12 +242,13 @@ class InstanceClientsSection extends ConsumerWidget {
 
   /// #2145 — the family a client was recognised as, by its exact
   /// redirects (0359); null for anything else.
-  String? _family(AppLocalizations l10n, String? family) => switch (family) {
-    'claude' => l10n.instanceFamilyClaude,
-    'chatgpt' => l10n.instanceFamilyChatgpt,
-    'loopback' => l10n.instanceFamilyLoopback,
-    _ => null,
-  };
+  String? _family(AppLocalizations l10n, String? family) =>
+      switch (McpClientFamily.fromWire(family)) {
+        McpClientFamily.claude => l10n.instanceFamilyClaude,
+        McpClientFamily.chatgpt => l10n.instanceFamilyChatgpt,
+        McpClientFamily.loopback => l10n.instanceFamilyLoopback,
+        null => null,
+      };
 }
 
 class InstanceLoopbackSwitch extends ConsumerWidget {

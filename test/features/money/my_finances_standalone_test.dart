@@ -8,8 +8,8 @@
 // said in its own words and keeps the selection, and a payment function that
 // does not take them is said before anything is sent.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/invoice_group_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -60,12 +60,12 @@ final _groups = FakeInvoiceGroupRepository();
 
 final _approved = <Uri>[];
 
-Future<FakeMoneyRepository> _show(WidgetTester tester, Size size) async {
+Future<DemoMoney> _show(WidgetTester tester, Size size) async {
   _approved.clear();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final money = FakeMoneyRepository()
+  final money = DemoMoney()
     ..paymentProviders = [PaymentProvider.stripe]
     ..paymentApprovalUrl = Uri.parse('https://checkout.example/session');
   final session = FakeAuthRepository.signedIn();

@@ -7,8 +7,8 @@
 // selected row's editor, the selection survives the save that reads the list again, the arrows move the selection,
 // Enter and a double click open the item beside the grid, and a heading sorts.
 import 'package:deskilo/app/theme.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
@@ -77,7 +77,7 @@ const _manage = {
 };
 const _all = {..._manage, WorkspacePermission.manageServices};
 
-FakeMoneyRepository _money() => FakeMoneyRepository()
+DemoMoney _money() => DemoMoney()
   ..services.addAll(const [
     ServiceItem(
       id: 'i-Wine',
@@ -100,7 +100,7 @@ Future<void> _open(
   double width, {
   required bool dark,
   Set<WorkspacePermission> held = _all,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = Size(width, 900);

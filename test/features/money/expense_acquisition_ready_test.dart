@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/expense_vat_kind.dart';
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
@@ -29,7 +29,7 @@ FakeWorkspaceRepository _swiss() {
   return workspace;
 }
 
-FakeMoneyRepository _withRates() => FakeMoneyRepository()
+DemoMoney _withRates() => DemoMoney()
   ..vatRates = const [
     VatRate(id: 'std', label: 'Normal', percent: 8.1, isDefault: true),
   ];

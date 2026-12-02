@@ -22,12 +22,12 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> _pump(
+Future<DemoMoney> _pump(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   Size size = const Size(800, 1600),
   List<Override> extra = const [],
   ServiceCategoryRepository? categories,
@@ -35,7 +35,7 @@ Future<FakeMoneyRepository> _pump(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -143,7 +143,7 @@ void main() {
 
   testWidgets('the list groups by category, the uncategorised last, with '
       'durations, and fits a 320 px phone', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.services
       ..clear()
       ..addAll(const [
@@ -193,7 +193,7 @@ void main() {
   });
 
   testWidgets('a service already kept offers its sale unit (#4546)', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.services
       ..clear()
       ..add(const ServiceItem(id: 'a', workspaceId: 'ws-1', name: 'Coffee', priceCents: 150, active: true));
@@ -224,7 +224,7 @@ void main() {
 
   test("the Demo's practice has six services in two categories, its sessions "
       'with their durations', () {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     seedLeipzigMoney(money, DateTime(2026, 5, 13));
     final services = money.services;
     expect(services, hasLength(6));

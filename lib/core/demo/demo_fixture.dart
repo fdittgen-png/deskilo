@@ -22,6 +22,7 @@ import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
+import 'data/demo_money.dart';
 import 'data/deployment_repository.dart';
 import 'data/device_prefs.dart';
 import 'data/event_repository.dart';
@@ -31,7 +32,6 @@ import 'data/guest_participation_repository.dart';
 import 'data/invoice_group_repository.dart';
 import 'data/messenger_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money_repository.dart';
 import 'data/notification_service.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/profile_repository.dart';
@@ -142,7 +142,7 @@ class DemoFixture implements DemoSpaceParts {
       directory,
       (id) => workspaces.target(id) ??
           listings.where((listing) => listing.id == id).firstOrNull?.row,
-      (id) => space(DemoSpaceKey.of(id)).money.fetchServices(id),
+      (id) => space(DemoSpaceKey.of(id)).money.commercialTerms.fetchServices(id),
       (id) {
         final rules = space(DemoSpaceKey.of(id)).workspaces;
         return {
@@ -176,7 +176,7 @@ class DemoFixture implements DemoSpaceParts {
     );
     // #2313 — a service charge or an expense recorded in the demo files
     // its event, as on a server.
-    final money = FakeMoneyRepository(events: events, clock: () => today);
+    final money = DemoMoney(events: events, clock: () => today);
     // #2571 — legal holds; books under retention refuse a reset.
     final holds = seedDemoRetentionHolds(workspaces.workspaces.first.id, today);
     workspaces.booksKept = (id) => demoBooksKept(
@@ -322,7 +322,7 @@ class DemoFixture implements DemoSpaceParts {
   @override
   final FakeCalendarRepository calendar;
   @override
-  final FakeMoneyRepository money;
+  final DemoMoney money;
 
   /// #2571 — the space's legal holds.
   final FakeRetentionHoldRepository holds;

@@ -7,7 +7,7 @@
 // through its dialog, which refuses to send without a reason: the movement
 // is open again, the payment a candidate again, the undoing on record once.
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
@@ -23,7 +23,7 @@ void main() {
 
   setUp(() {
     bank = FakeBankStatementRepository(
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       today: DateTime.utc(2026, 10, 26),
     );
   });

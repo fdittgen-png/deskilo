@@ -6,6 +6,29 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'mcp_context.dart';
 
+/// #4418 -- what a confirmation's target is (its `kind` wire): the record
+/// the screen names, or a setup request. A setup write's own kinds are
+/// `McpSetupKind`'s; anything else is [other].
+enum McpTargetKind {
+  invoice('invoice'),
+  member('member'),
+  event('event'),
+  setupLevels('setup_levels'),
+  setupStep('setup_step'),
+  other('');
+
+  const McpTargetKind(this.wire);
+
+  final String wire;
+
+  static McpTargetKind fromWire(Object? raw) {
+    for (final k in values) {
+      if (k != other && k.wire == raw) return k;
+    }
+    return other;
+  }
+}
+
 enum ConfirmationStatus {
   pending,
   acknowledged,

@@ -11,29 +11,47 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// A validation policy holds the issue request.
-class _Held extends FakeMoneyRepository {
+class _Held extends DemoMoney {
   int writes = 0;
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _HeldInvoiceCommands(this);
+}
+
+class _HeldInvoiceCommands extends DemoInvoiceCommands {
+  _HeldInvoiceCommands(this._o) : super(_o);
+  final _Held _o;
+
+  @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
-    writes++;
+    _o.writes++;
     throw const PendingValidationException('evt-1');
   }
 }
 
 /// The server commits under the request id, the first answer is malformed.
-class _LostOnce extends FakeMoneyRepository {
+class _LostOnce extends DemoMoney {
   final sentIds = <String>[];
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _LostOnceInvoiceCommands(this);
+}
+
+class _LostOnceInvoiceCommands extends DemoInvoiceCommands {
+  _LostOnceInvoiceCommands(this._o) : super(_o);
+  final _LostOnce _o;
+
+  @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
-    sentIds.add(command.requestId);
+    _o.sentIds.add(command.requestId);
     final id = await super.issueInvoiceWithReceipt(command);
-    if (sentIds.length == 1) {
+    if (_o.sentIds.length == 1) {
       throw const JsonShapeException(
         'request_invoice_issue_v1',
         'invoice_id',
@@ -71,7 +89,7 @@ void main() {
     'retained attempt again reuses its request id and the same invoice',
     () async {
       final money = _LostOnce();
-      final issuance = InvoiceIssuance(money, money);
+      final issuance = InvoiceIssuance(money.invoiceCommands, money.invoiceQueries);
       const attempt = InvoiceIssueAttempt(
         workspaceId: 'ws-1',
         memberId: 'member-1',

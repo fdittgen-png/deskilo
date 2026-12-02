@@ -14,7 +14,7 @@ import 'package:deskilo/features/workspace/presentation/screens/setup_step_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -22,7 +22,7 @@ const _phone = Size(360, 2400);
 
 Future<void> _pump(
   WidgetTester tester,
-  FakeMoneyRepository money, {
+  DemoMoney money, {
   Future<int> Function()? openDays,
 }) async {
   await pumpApp(
@@ -39,7 +39,7 @@ Future<void> _pump(
 
 /// The fixture's bands: (0,25] free + €15 a half-day, (25,50] €150 +
 /// €8, (50,100] €250 + nothing; 50 % and 100 % offered, 80 % the owner's.
-FakeMoneyRepository _money() => FakeMoneyRepository()
+DemoMoney _money() => DemoMoney()
   ..subscriptionLevels = const SubscriptionLevels(
     enabledPresets: [50, 100],
     extraLevels: [80],
@@ -98,7 +98,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      FakeMoneyRepository()
+      DemoMoney()
         ..subscriptionLevels = const SubscriptionLevels(enabledPresets: []),
     );
     expect(

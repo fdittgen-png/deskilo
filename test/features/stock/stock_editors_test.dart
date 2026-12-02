@@ -7,7 +7,7 @@
 // revision and a refusal are said, in the sheet, and nothing is shown saved.
 // #4480 -- the item's editors are reached from its page, one worded action per section; the row opens the item.
 // #4483 -- at the desk the toolbar carries the same keys: the page's actions are looked for in the page.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_screen.dart';
@@ -35,7 +35,7 @@ Future<void> _open(
   bool lots = false,
   String? separator,
   FakeItemRegistry? registry,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   Widget screen = const StockItemsScreen(),
 }) async {
   await pumpApp(
@@ -71,7 +71,7 @@ void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets('the price is changed from the item page, and the page shows it (#4470, #4480)', (tester) async {
-        final money = FakeMoneyRepository()
+        final money = DemoMoney()
           ..services.addAll(const [
             ServiceItem(id: 'i-Wine', workspaceId: 'ws-1', name: 'Wine', priceCents: 1250, active: true),
             ServiceItem(id: 'i-Tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true),
@@ -100,7 +100,7 @@ void main() {
       });
 
       testWidgets('a member who manages the stock but not the services has no Edit for the price (#4470)', (tester) async {
-        final money = FakeMoneyRepository()
+        final money = DemoMoney()
           ..services.add(const ServiceItem(id: 'i-Tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true));
         await _open(tester, FakeItemConfig(), size, held: _manage, money: money, registry: FakeItemRegistry(money: money));
         await openStockItem(tester, 'i-Tea');

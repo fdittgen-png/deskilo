@@ -28,11 +28,11 @@ import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../data/business_kind_repository.dart';
+import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';
 import '../data/fake_billing_party_links.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
-import '../data/money_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_dataset.dart';
@@ -230,7 +230,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
 
 /// Two invoices the business already issued, A2 (EUR 60.00, nothing paid) and
 /// A3 (EUR 108.00, paid in full), each a single net line at 20 %.
-void seedFreelancerInvoices(FakeMoneyRepository money, DateTime today) {
+void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // the business's one rate: what its invoices and the quote's conversion read
   money.vatRates = const [VatRate(id: 'kessler-vat-20', label: 'Standard', percent: 20, isDefault: true)];
   money.invoiceQueries.buyers.of = (id) =>

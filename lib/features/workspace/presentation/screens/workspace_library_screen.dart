@@ -73,24 +73,24 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
               title: l10n.libraryYours,
               templates: mine,
               trailingFor: (t) => canPublish
-                  ? PopupMenuButton<String>(
+                  ? PopupMenuButton<_LibraryAction>(
                       key: ValueKey('library-menu-${t.key}'),
                       onSelected: (v) => _menu(context, ref, t, v),
                       itemBuilder: (_) => [
                         PopupMenuItem(
-                            value: 'share',
+                            value: _LibraryAction.share,
                             child: Text(l10n.libraryShare)),
                         PopupMenuItem(
-                            value: 'private',
+                            value: _LibraryAction.private,
                             child: Text(l10n.libraryVisibilityPrivate)),
                         PopupMenuItem(
-                            value: 'shared',
+                            value: _LibraryAction.shared,
                             child: Text(l10n.libraryVisibilityShared)),
                         PopupMenuItem(
-                            value: 'public',
+                            value: _LibraryAction.public,
                             child: Text(l10n.libraryVisibilityPublic)),
                         PopupMenuItem(
-                            value: 'delete',
+                            value: _LibraryAction.delete,
                             child: Text(l10n.libraryDelete)),
                       ],
                     )
@@ -114,16 +114,16 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
   }
 
   Future<void> _menu(BuildContext context, WidgetRef ref,
-      WorkspaceTemplate t, String action) async {
+      WorkspaceTemplate t, _LibraryAction action) async {
     final l10n = context.l10n;
     final repo = ref.read(workspaceRepositoryProvider);
     switch (action) {
-      case 'share':
+      case _LibraryAction.share:
         await showTemplateShareSheet(context, ref, t);
-      case 'private':
-      case 'shared':
-      case 'public':
-        final v = TemplateVisibility.values.byName(action);
+      case _LibraryAction.private ||
+          _LibraryAction.shared ||
+          _LibraryAction.public:
+        final v = action.visibility!;
         // #1658 — reaching more people is confirmed against what the
         // server says the template carries now; narrowing is not.
         if (templateVisibilityReach(v) > templateVisibilityReach(t.visibility)) {
@@ -148,7 +148,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             action: () => repo.setWorkspaceTemplateVisibility(t.id, v))) {
           ref.invalidate(workspaceTemplatesProvider);
         }
-      case 'delete':
+      case _LibraryAction.delete:
         final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
@@ -156,7 +156,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             content: Text(l10n.libraryDeleteConfirm(t.name)),
             actions: [
               TextButton(
-                  key: ValueKey('workspace-library-text-button-$action'),
+                  key: ValueKey('workspace-library-text-button-${action.name}'),
                   onPressed: () => Navigator.of(ctx).pop(false),
                   child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
               FilledButton(
@@ -175,4 +175,19 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
         }
     }
   }
+}
+
+/// #4418 -- what a template's menu offers: share it, give it a reach, or
+/// delete it.
+enum _LibraryAction {
+  share(null),
+  private(TemplateVisibility.private),
+  shared(TemplateVisibility.shared),
+  public(TemplateVisibility.public),
+  delete(null);
+
+  const _LibraryAction(this.visibility);
+
+  /// The reach this choice gives the template; null for share and delete.
+  final TemplateVisibility? visibility;
 }

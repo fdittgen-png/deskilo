@@ -15,25 +15,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 
 Future<
-  ({FakeMoneyRepository money, List<({String name, Uint8List bytes})> saved})
+  ({DemoMoney money, List<({String name, Uint8List bytes})> saved})
 >
 _openPreflight(
   WidgetTester tester, {
   bool failSave = false,
-  Future<void> Function(FakeMoneyRepository money)? prepare,
+  Future<void> Function(DemoMoney money)? prepare,
 }) async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-06',
   );
-  await money.createInvoice(
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-07',
@@ -112,7 +112,7 @@ void main() {
     tester,
   ) async {
     final r = await _openPreflight(tester);
-    await r.money.voidInvoice(r.money.invoices.first.id);
+    await r.money.invoiceCommands.voidInvoice(r.money.invoices.first.id);
     await tester.tap(find.byKey(const ValueKey('handoff-save')));
     await tester.pumpAndSettle();
     expect(r.saved, isEmpty);
@@ -147,7 +147,7 @@ void main() {
   testWidgets('#1885 — the saved file, read back on its own, accounts for '
       'every document once and each currency apart', (tester) async {
     final r = await _openPreflight(tester, prepare: (money) async {
-      await money.createInvoice(
+      await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-08',

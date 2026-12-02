@@ -8,7 +8,7 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
 import '../../helpers/screens/supply_expense.dart' show openExpenseSheet;
 
@@ -62,7 +62,7 @@ void main() {
 
   testWidgets('the consumption sheet shows the shelf and refuses an overdraw',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.services
       ..clear()
       ..addAll(const [

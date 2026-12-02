@@ -8,7 +8,7 @@
 // and 390 px.
 import 'dart:async';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
@@ -37,12 +37,21 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 Future<void> _settle(WidgetTester tester) => tester.pumpAndSettle();
 
 /// The money fake whose dry run says what the test set.
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   final Map<String, List<String>> missing = {};
   final Set<String> failing = {};
 
   /// A read held until the test lets it answer.
   final Map<String, Completer<void>> held = {};
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _RepoInvoiceQueries(this);
+}
+
+class _RepoInvoiceQueries extends DemoInvoiceQueries {
+  _RepoInvoiceQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<String>> invoiceIssueReadiness({
@@ -53,9 +62,9 @@ class _Repo extends FakeMoneyRepository {
     String? replacesId,
     String correctionReason = '',
   }) async {
-    await held[memberId]?.future;
-    if (failing.contains(memberId)) throw StateError('offline');
-    return missing[memberId] ?? const [];
+    await _o.held[memberId]?.future;
+    if (_o.failing.contains(memberId)) throw StateError('offline');
+    return _o.missing[memberId] ?? const [];
   }
 }
 
@@ -250,7 +259,7 @@ void main() {
   testWidgets('a customer the server refused is listed in words, the result '
       'is partial, and the retry is for those only', (tester) async {
     // Anna is invoiced for October already: the server refuses her alone.
-    await repo.createInvoice(
+    await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'anna',
       period: '2026-10',
@@ -374,12 +383,12 @@ void main() {
   testWidgets('nothing issued is the failure tone: "No invoice issued"', (
     tester,
   ) async {
-    await repo.createInvoice(
+    await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'anna',
       period: '2026-10',
     );
-    await repo.createInvoice(
+    await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'ben',
       period: '2026-10',
@@ -423,7 +432,7 @@ void main() {
 
   testWidgets('sheet: a partial result', (tester) async {
     await loadSheetFonts();
-    await repo.createInvoice(
+    await repo.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'anna',
       period: '2026-10',

@@ -23,7 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -41,9 +41,9 @@ FakeWorkspaceRepository _business({String name = 'COWORKONTI'}) {
 
 /// An invoice of that business issued after originals are kept, frozen in
 /// French; [keeps] false makes it one issued before.
-Future<(FakeMoneyRepository, Invoice)> _issued({bool keeps = true}) async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+Future<(DemoMoney, Invoice)> _issued({bool keeps = true}) async {
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-11',
@@ -165,7 +165,7 @@ class _RefusedWhenOpened extends _Refused {
 Future<InvoiceDocument> _open(
   WidgetTester tester, {
   required Invoice invoice,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required InvoiceOriginalRepository store,
   Locale locale = const Locale('it'),
   FakeWorkspaceRepository? workspace,

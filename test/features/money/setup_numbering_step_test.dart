@@ -15,7 +15,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -28,10 +28,10 @@ const _stored = NumberSequence(
   stored: true,
 );
 
-FakeMoneyRepository _money() =>
-    FakeMoneyRepository()..numberSequences['invoice'] = _stored;
+DemoMoney _money() =>
+    DemoMoney()..numberSequences['invoice'] = _stored;
 
-Future<void> _pump(WidgetTester tester, FakeMoneyRepository money) async {
+Future<void> _pump(WidgetTester tester, DemoMoney money) async {
   await pumpApp(
     tester,
     const SetupStepScreen(stepId: 'numbering', growPages: setupGrowPages),

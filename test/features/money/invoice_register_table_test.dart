@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart';
 
@@ -28,10 +28,10 @@ Finder _tick(String id) =>
     find.descendant(of: _k('records-row-$id'), matching: find.byType(Checkbox));
 
 /// Three invoices for three members; the second in Swiss francs.
-Future<FakeMoneyRepository> _money() async {
-  final money = FakeMoneyRepository();
+Future<DemoMoney> _money() async {
+  final money = DemoMoney();
   for (final member in ['member-1', 'member-2', 'member-3']) {
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: member,
       period: kTestPeriod,
@@ -43,7 +43,7 @@ Future<FakeMoneyRepository> _money() async {
 
 Future<List<({String name, String body})>> _pump(
   WidgetTester tester,
-  FakeMoneyRepository money,
+  DemoMoney money,
 ) async {
   SharedPreferences.setMockInitialValues({});
   final saved = <({String name, String body})>[];

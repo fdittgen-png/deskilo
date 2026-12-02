@@ -11,13 +11,13 @@ import 'package:deskilo/features/money/domain/address_window.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
 /// The thank-you the footer quotes (`{{ text.thanks }}`).
 const _thanks = 'Merci de votre confiance, Atelier du Marché.';
 
 /// Saves the invoice template of the reference business.
-void seedDemoInvoiceTemplate(FakeMoneyRepository money) {
+void seedDemoInvoiceTemplate(DemoMoney money) {
   money.pdfTemplate = InvoicePdfTemplate(
     header: '# {{ workspace }}\n{{ workspace_address }}',
     body:

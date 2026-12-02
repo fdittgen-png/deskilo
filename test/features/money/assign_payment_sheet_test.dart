@@ -8,7 +8,7 @@
 // the experience in both postures (a sheet on a phone, a dialog at the desk).
 import 'dart:async';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
@@ -22,7 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart';
 
@@ -47,7 +47,7 @@ bool _confirmEnabled(WidgetTester tester) =>
         .onPressed !=
     null;
 
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   final applied =
       <({String payment, List<PaymentAllocation> parts, String note})>[];
   Exception? failWith;
@@ -65,18 +65,35 @@ class _Repo extends FakeMoneyRepository {
   Exception? capacityFails;
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _RepoInvoiceCommands(this);
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _RepoInvoiceQueries(this);
+
+  @override
+  DemoMemberAccountQueries get accountQueries => _accountQueries;
+  late final _accountQueries = _RepoAccountQueries(this);
+}
+
+class _RepoInvoiceCommands extends DemoInvoiceCommands {
+  _RepoInvoiceCommands(this._o) : super(_o);
+  final _Repo _o;
+
+  @override
   Future<List<InvoiceCapacity>> paymentInvoiceCapacity({
     required String workspaceId,
     required String paymentLedgerId,
   }) async {
-    final failure = capacityFails;
+    final failure = _o.capacityFails;
     if (failure != null) throw failure;
     return [
-      for (final r in open)
+      for (final r in _o.open)
         InvoiceCapacity(
           invoiceId: r.invoiceId,
-          stillDueCents: held.contains(r.invoiceId) ? 0 : r.openMinor,
-          canTake: !held.contains(r.invoiceId),
+          stillDueCents: _o.held.contains(r.invoiceId) ? 0 : r.openMinor,
+          canTake: !_o.held.contains(r.invoiceId),
         ),
     ];
   }
@@ -88,16 +105,16 @@ class _Repo extends FakeMoneyRepository {
     required List<PaymentAllocation> allocations,
     String note = '',
   }) async {
-    applied.add((payment: paymentLedgerId, parts: allocations, note: note));
-    final failure = failWith;
+    _o.applied.add((payment: paymentLedgerId, parts: allocations, note: note));
+    final failure = _o.failWith;
     if (failure != null) throw failure;
-    await gate?.future;
-    final entry = ledger.firstWhere((e) => e.id == paymentLedgerId);
-    final left = remainingOf(entry);
+    await _o.gate?.future;
+    final entry = _o.ledger.firstWhere((e) => e.id == paymentLedgerId);
+    final left = _o.remainingOf(entry);
     final sum = allocations.fold(0, (s, a) => s + a.amountCents);
-    usePayment(paymentLedgerId, sum);
-    open = [
-      for (final r in open)
+    _o.usePayment(paymentLedgerId, sum);
+    _o.open = [
+      for (final r in _o.open)
         if (allocations.where((a) => a.invoiceId == r.invoiceId).firstOrNull
             case final part?)
           if (part.amountCents < r.openMinor)
@@ -109,13 +126,18 @@ class _Repo extends FakeMoneyRepository {
     ];
     return PaymentApplied(invoices: allocations.length, leftCents: left - sum);
   }
+}
+
+class _RepoInvoiceQueries extends DemoInvoiceQueries {
+  _RepoInvoiceQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
     String workspaceId,
   ) async => {
-    if (pending)
-      for (final a in applied.expand((c) => c.parts))
+    if (_o.pending)
+      for (final a in _o.applied.expand((c) => c.parts))
         a.invoiceId: InvoiceMatch(
           invoiceId: a.invoiceId,
           paidCents: a.amountCents,
@@ -124,11 +146,16 @@ class _Repo extends FakeMoneyRepository {
           matchedAt: DateTime(2026, 4),
         ),
   };
+}
+
+class _RepoAccountQueries extends DemoMemberAccountQueries {
+  _RepoAccountQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<LedgerEntry>> fetchWorkspaceLedger(String workspaceId) async {
-    ledgerReads++;
-    final failure = ledgerFails;
+    _o.ledgerReads++;
+    final failure = _o.ledgerFails;
     if (failure != null) throw failure;
     return super.fetchWorkspaceLedger(workspaceId);
   }

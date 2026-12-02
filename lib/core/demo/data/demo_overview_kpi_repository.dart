@@ -26,8 +26,8 @@ import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../demo_clock.dart';
+import 'demo_money.dart';
 import 'event_repository.dart';
-import 'money_repository.dart';
 import 'workspace_repository.dart';
 
 /// Where an invoice stands in the dunning rules (0331), as far as the
@@ -54,7 +54,7 @@ const _settling = {
 /// currency, and how many are in another one (0331 `v_credits`, `v_foreign`).
 ({int credited, int foreign}) _creditsOf(
   Invoice invoice,
-  FakeMoneyRepository money,
+  DemoMoney money,
 ) {
   var credited = 0, foreign = 0;
   for (final c in money.invoices) {
@@ -104,7 +104,7 @@ _DunningPhase _phase(int collectible, DateTime? due, DateTime today) {
 /// currency's credit, else a payment waiting for its validation).
 _DunningFacts _dunningFactsOf(
   Invoice invoice,
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime today,
 ) {
   final (:credited, :foreign) = _creditsOf(invoice, money);
@@ -133,7 +133,7 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
   /// The space's record and its memberships.
   final FakeWorkspaceRepository workspaces;
   final FakeEventRepository events;
-  final FakeMoneyRepository money;
+  final DemoMoney money;
 
   /// The Demo's clock, an instant.
   final DateTime now;
