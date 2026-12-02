@@ -169,6 +169,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.receiptCopy: (l) => l.reportFieldMeaningReceiptCopy,
   ReportPlaceholder.receiptFooter: (l) => l.reportFieldMeaningReceiptFooter,
   ReportPlaceholder.receiptNote: (l) => l.reportFieldMeaningReceiptNote,
+  ReportPlaceholder.receiptCustomer: (l) => l.reportFieldMeaningReceiptCustomer,
 };
 
 /// What a field inserts: a token, or for a loop the scaffold that iterates

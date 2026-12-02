@@ -186,7 +186,7 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
       final settings = await ref.read(tillPrinterSettingsProvider.future);
       final (:workspaceId, :receiptId) = widget.reprint;
       final copy = await ref.read(tillCopyPortProvider)!.copy(workspaceId, requestId: newRequestId(), receiptId: receiptId);
-      final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy);
+      final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy, customer: _customer(workspaceId));
       await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a receipt copy was not printed', error: e, stackTrace: st);
@@ -196,12 +196,23 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
     }
   }
 
+  /// #4583 -- the name of the member the receipt was sold to, from the business's members; empty for nobody named.
+  String _customer(String workspaceId) {
+    final id = widget.document.customerId;
+    if (id == null) return '';
+    final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const [];
+    return members.where((m) => m.id == id).firstOrNull?.name ?? '';
+  }
+
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    key: const ValueKey('counter-receipt-print'),
-    icon: const Icon(Icons.print_outlined),
-    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-    onPressed: _busy ? null : _print,
-    label: Text(context.l10n.tillPrintCopy),
-  );
+  Widget build(BuildContext context) {
+    ref.watch(tillCustomersProvider(widget.reprint.workspaceId)); // #4583 the members are read before a copy is asked
+    return OutlinedButton.icon(
+      key: const ValueKey('counter-receipt-print'),
+      icon: const Icon(Icons.print_outlined),
+      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+      onPressed: _busy ? null : _print,
+      label: Text(context.l10n.tillPrintCopy),
+    );
+  }
 }

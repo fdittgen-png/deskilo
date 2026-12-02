@@ -3508,7 +3508,7 @@ To choose the lot yourself, press **Choose the lot** on the line: the lots on ha
 
 The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
 
-**Name the customer** under the lines picks the member the sale is made to, found by name; the receipt is then theirs. **Customer** changes it until the sale is paid, and **No customer** takes it away. Where the business names a customer on every sale (the counter setting **Sales without a named customer**), the till says so while none is named, and refuses the payment without one. The next customer starts without one. While the till sells offline, a sale keeps no customer.
+**Name the customer** under the lines picks the member the sale is made to, found by name; the receipt is then theirs, and prints their name under the date, as does every copy of it. **Customer** changes it until the sale is paid, and **No customer** takes it away. Where the business names a customer on every sale (the counter setting **Sales without a named customer**), the till says so while none is named, and refuses the payment without one. The next customer starts without one. While the till sells offline, a sale keeps no customer.
 
 **Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
 

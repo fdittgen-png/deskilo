@@ -9,7 +9,8 @@ import '../domain/invoice_pdf_template.dart';
 ReportBands tillReportBands() => const ReportBands(
   header:
       '{% if receipt_copy != "" %}# {{ receipt_copy }}\n{% endif %}'
-      '## {{ workspace }}\n> {{ receipt_title }}\n> {{ issued }}\n---',
+      '## {{ workspace }}\n> {{ receipt_title }}\n> {{ issued }}\n'
+      '{% if receipt_customer != "" %}> {{ receipt_customer }}\n{% endif %}---',
   continuation: '{{ workspace }} — {{ receipt_title }}\n---',
   body:
       '{% for line in lines %}{{ line.label }}{% if line.detail != "" %} · {{ line.detail }}{% endif %}'

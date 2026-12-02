@@ -18831,6 +18831,7 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "Der Kunde, an den verkauft wurde, mit seiner Bezeichnung",
   "reportFieldMeaningReceiptFooter": "Die Worte am Fuß eines Kassenbons",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -26441,6 +26442,7 @@
   },
   "tillReceiptCopy": "KOPIE {copy} — kein neuer Beleg",
   "tillReceiptCorrects": "Berichtigt Beleg {number}",
+  "tillReceiptCustomer": "Kunde: {name}",
   "tillReceiptDisagrees": "Die Beträge dieses Belegs stimmen nicht miteinander überein. Er wird gezeigt, wie er festgeschrieben wurde; sagen Sie es Ihrer Verwaltung.",
   "tillReceiptIssuedUnder": "Ausgestellt nach: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",

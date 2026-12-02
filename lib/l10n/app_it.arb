@@ -18831,6 +18831,7 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "Il cliente a cui è fatta la vendita, con la sua etichetta",
   "reportFieldMeaningReceiptFooter": "Le parole in fondo a uno scontrino di cassa",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -26441,6 +26442,7 @@
   },
   "tillReceiptCopy": "COPIA {copy} — non è un nuovo scontrino",
   "tillReceiptCorrects": "Corregge lo scontrino {number}",
+  "tillReceiptCustomer": "Cliente: {name}",
   "tillReceiptDisagrees": "Gli importi di questo scontrino non concordano tra loro. Viene mostrato così come è stato fissato; ne informi la Sua amministrazione.",
   "tillReceiptIssuedUnder": "Emesso secondo: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",

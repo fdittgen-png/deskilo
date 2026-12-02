@@ -51520,6 +51520,12 @@ abstract class AppLocalizations {
   /// **'The mark of a reprint with its number; empty on the original'**
   String get reportFieldMeaningReceiptCopy;
 
+  /// #4583 report guide: meaning of receipt_customer
+  ///
+  /// In en, this message translates to:
+  /// **'The customer the sale was made to, with its word'**
+  String get reportFieldMeaningReceiptCustomer;
+
   /// #4481 report guide: meaning of receipt_footer
   ///
   /// In en, this message translates to:
@@ -71733,6 +71739,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Corrects receipt {number}'**
   String tillReceiptCorrects(String number);
+
+  /// #4583 the receipt names the customer the sale was made to; name is the member's name
+  ///
+  /// In en, this message translates to:
+  /// **'Customer: {name}'**
+  String tillReceiptCustomer(String name);
 
   /// #4184 the counter receipt document
   ///
