@@ -397,10 +397,13 @@ void main() {
     expect(find.descendant(of: tile, matching: find.text('180 days')), findsOneWidget);
     expect(workspace.bookingPolicies['ws-1'], isNull, reason: 'showing a default must not write it');
 
+    // fixed frames: the menu's open and close animations end well within them
     await tester.tap(find.byKey(const Key('policy-series-dropdown')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('365 days').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(workspace.bookingPolicies['ws-1']?.maxSeriesDays, 365);
     expect(workspace.bookingPolicies['ws-1']?.advanceHorizonDays, 90, reason: 'the horizon is left alone');
   });
