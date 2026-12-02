@@ -10,7 +10,6 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/event_labels.dart';
-import '../../../reservations/domain/reservation.dart';
 import '../../../workspace/domain/member_note_refs.dart';
 import 'calendar_booking_title.dart';
 
@@ -162,13 +161,13 @@ class CalendarItemRow extends ConsumerWidget {
   String? _statusLabel(AppLocalizations l10n, CalendarItem item) {
     if (item.kind == CalendarKind.reservation) {
       final words = l10n;
-      return switch (reservationStatusFromDb(item.status)) {
-        ReservationStatus.reserved => words.a11ySeatReserved,
-        ReservationStatus.checkedIn => words.a11ySeatOccupied,
-        ReservationStatus.completed => words.gettingStartedStateCompleted,
-        ReservationStatus.cancelled => words.gettingStartedStateCancelled,
-        ReservationStatus.released => words.gettingStartedStateReleased,
-        null => null,
+      return switch (item.status) {
+        'reserved' => words.a11ySeatReserved,
+        'checked_in' => words.a11ySeatOccupied,
+        'completed' => words.gettingStartedStateCompleted,
+        'cancelled' => words.gettingStartedStateCancelled,
+        'released' => words.gettingStartedStateReleased,
+        _ => null,
       };
     }
     return switch (EventStatus.fromDb(item.status)) {
