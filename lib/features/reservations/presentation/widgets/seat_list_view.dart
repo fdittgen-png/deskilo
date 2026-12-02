@@ -12,6 +12,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/instant_window.dart';
 import '../../domain/place_feedback.dart';
 import '../../domain/reservation.dart';
 import '../../domain/seat_state_logic.dart';
@@ -180,7 +181,7 @@ class SeatListView extends ConsumerWidget {
   Reservation? _blocking(SpaceKind kind,
       {String? deskId, String? officeId, String? levelId}) {
     // #1825 — the window the rows describe (live: the instant).
-    final windowEnd = windowEndOrNull ?? at.add(const Duration(minutes: 1));
+    final windowEnd = windowEndOrNull ?? at.add(instantWindow);
     return wholeSpaceBlocking(
       kind: kind,
       plan: plan,

@@ -14,6 +14,7 @@ import '../../../core/instance/schema_compatibility.dart';
 import '../../../core/roles/audience_roles.dart';
 import '../../../core/settings/booking_windows.dart';
 import '../../../core/storage/booking_intent_store.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -123,7 +124,7 @@ Future<List<Reservation>> myUpcomingReservations(Ref ref) async {
   final window = await ref.watch(reservationRepositoryProvider).fetchWindow(
         workspace.id,
         from: day,
-        to: day.add(lookahead + const Duration(days: 1)),
+        to: addCalendarDays(day.add(lookahead), 1),
       );
   return window
       .where((r) =>
