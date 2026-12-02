@@ -73,14 +73,8 @@ Future<void> _pump(
           onNext: () {},
           onRetry: () {},
           onConfirm: () {},
-          onAskApproval: () => unawaited(
-            showTillDiscountApproval(
-              context,
-              session: session,
-              approvals: till,
-              index: 0,
-            ),
-          ),
+          onAskApproval: () =>
+              unawaited(askTillDiscountApproval(context, session, till)),
         ),
       ),
     ),

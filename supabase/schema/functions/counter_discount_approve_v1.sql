@@ -55,10 +55,10 @@ begin
   -- window, twice as many in an hour, three times as many in a day
   perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.user_id::text, 0));
   select count(*) filter (where a.decided_at > now() - make_interval(mins => v_window)),
-         count(*) filter (where a.decided_at > now() - interval '1 hour'), count(*)
+         count(*) filter (where a.decided_at > now() - make_interval(hours => 1)), count(*)
     into v_recent, v_hour, v_day
     from public.counter_discount_approvals a join public.members m on m.id = a.approver_member_id
-   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
+   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - make_interval(days => 1);
   if v_recent >= v_failures or v_hour >= 2 * v_failures or v_day >= 3 * v_failures then
     return jsonb_build_object('ok', false, 'reason', 'locked');
   end if;

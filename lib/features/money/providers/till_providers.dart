@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
-import '../domain/till_discount_approval.dart';
 import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
 import '../presentation/till_session.dart';

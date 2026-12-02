@@ -28,7 +28,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' then
-    raise exception 'a draft is made with a request id and its fields' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "request"}'::jsonb, 'a draft is made with a request id and its fields');
   end if;
   v_digest := md5(coalesce(p_receipt_id::text, '') || '|' || coalesce(p_expected_revision::text, '') || '|' || p_body::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_draft', v_digest);
@@ -47,7 +47,7 @@ begin
   if v_basis not in ('gross', 'net') or v_cur !~ '^[A-Z]{3}$' or v_kind !~ '^[a-z_]{1,32}$' or char_length(v_ref) > 200 then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'header';
   end if;
-  begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when others then
+  begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when invalid_text_representation then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'financial_subject';
   end;
   if v_subject is not null and not exists (select 1 from public.members m where m.id = v_subject and m.workspace_id = p_workspace_id) then

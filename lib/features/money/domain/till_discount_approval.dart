@@ -21,6 +21,10 @@ List<TillApprover> tillApproversOf(Object? json) => [
         TillApprover(memberId: r.string('member_id'), name: r.string('name')),
 ];
 
+/// [discount] (an exact decimal with a point, as a till line holds it) as a number of percent, for display; null when
+/// it is not one.
+double? tillDiscountPercent(String discount) => double.tryParse(discount);
+
 /// Why a supervisor's approval was refused.
 enum TillApprovalRefusal {
   /// The person asked does not hold approveCounterDiscounts.

@@ -6,7 +6,6 @@ import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
-import '../domain/till_discount_approval.dart';
 
 /// #4366 -- `counter_readiness_v1`, `counter_receipt_draft_v1` and `counter_receipt_finalize_v1` behind the port; #4185 the
 /// card authorization asked of the terminal and its answer (`counter_tender_request_v1`, `counter_tender_resolve_v1`).

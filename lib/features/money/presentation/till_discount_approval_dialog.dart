@@ -11,17 +11,17 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/form_scroll.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart' show TillDraft;
 import '../domain/till_discount_approval.dart';
-import '../domain/till_keypad.dart';
 import 'till_session.dart';
 import 'till_text.dart';
 
 /// Asks a supervisor to approve line [index]'s discount of [session]; true once approved.
-Future<bool> showTillDiscountApproval(
+Future<bool> _showTillDiscountApproval(
   BuildContext context, {
   required TillSession session,
   required TillDiscountApprovalPort approvals,
@@ -45,7 +45,7 @@ Future<void> askTillDiscountApproval(
     (l) => l.discount != null,
   );
   if (_askable(session, index) == null) return;
-  await showTillDiscountApproval(
+  await _showTillDiscountApproval(
     context,
     session: session,
     approvals: approvals,
@@ -68,6 +68,7 @@ TillDraft? _askable(TillSession s, int index) {
 /// Line [index]'s discount, beyond the business's limit, approved by [approver] with their [pin] for the sale as the
 /// server last priced it: the approval rides on the line and the basket is priced again. Null once approved; otherwise
 /// why not (a sale that changed meanwhile throws, as the server refuses it).
+@visibleForTesting
 Future<TillApprovalRefusal?> approveTillDiscount(
   TillSession s,
   TillDiscountApprovalPort approvals,
@@ -100,7 +101,7 @@ Future<TillApprovalRefusal?> approveTillDiscount(
 }
 
 /// What a refused approval says.
-String tillApprovalRefusalText(AppLocalizations l10n, TillApprovalRefusal r) =>
+String _refusalText(AppLocalizations l10n, TillApprovalRefusal r) =>
     switch (r) {
       TillApprovalRefusal.notAllowed => l10n.tillDiscountApproveNotAllowed,
       TillApprovalRefusal.wrongPin => l10n.tillDiscountApproveWrongPin,
@@ -123,7 +124,7 @@ class _ApprovalDialog extends StatefulWidget {
 }
 
 class _ApprovalDialogState extends State<_ApprovalDialog> {
-  late final Future<List<TillApprover>> _whom = widget.approvals.approvers(
+  late Future<List<TillApprover>> _whom = widget.approvals.approvers(
     widget.session.workspaceId,
   );
   final TextEditingController _pin = TextEditingController();
@@ -158,7 +159,7 @@ class _ApprovalDialogState extends State<_ApprovalDialog> {
         if (mounted) Navigator.of(context).pop(true);
         return;
       }
-      error = tillApprovalRefusalText(l10n, refused);
+      error = _refusalText(l10n, refused);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -185,10 +186,10 @@ class _ApprovalDialogState extends State<_ApprovalDialog> {
     final discount = widget.index < lines.length
         ? lines[widget.index].discount
         : null;
-    final millionths = discount == null ? null : tillMillionths(discount);
-    final percent = millionths == null
+    final number = discount == null ? null : tillDiscountPercent(discount);
+    final percent = number == null
         ? ''
-        : appFormatOf(context).ratePercent(millionths / 1000000);
+        : appFormatOf(context).ratePercent(number);
     return AlertDialog(
       key: const ValueKey('till-discount-approval'),
       title: Text(l10n.tillDiscountApproveTitle(percent)),
@@ -196,9 +197,13 @@ class _ApprovalDialogState extends State<_ApprovalDialog> {
         future: _whom,
         builder: (context, snap) {
           if (snap.hasError) {
-            return Text(
-              tillProblemText(l10n, snap.error!),
-              key: const ValueKey('till-discount-error'),
+            return ReadFailureBanner(
+              error: snap.error!,
+              onRetry: () => setState(
+                () => _whom = widget.approvals.approvers(
+                  widget.session.workspaceId,
+                ),
+              ),
             );
           }
           final whom = snap.data;

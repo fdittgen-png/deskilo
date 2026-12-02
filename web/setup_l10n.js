@@ -1926,7 +1926,8 @@ window.SETUP_L10N={
    "manageBillingCustomers": "Manage billing customers",
    "countStock": "Count stock, blind",
    "configureTill": "Lay out the tills",
-   "overrideTillPrice": "Change a price at the till"
+   "overrideTillPrice": "Change a price at the till",
+   "approveCounterDiscounts": "Approve a discount above the limit at the till"
   },
   "domain": {
    "payment": "Payment",
@@ -4079,7 +4080,8 @@ window.SETUP_L10N={
    "manageBillingCustomers": "Gérer les clients facturés",
    "countStock": "Compter le stock, à l’aveugle",
    "configureTill": "Disposer les caisses",
-   "overrideTillPrice": "Modifier un prix à la caisse"
+   "overrideTillPrice": "Modifier un prix à la caisse",
+   "approveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse"
   },
   "domain": {
    "payment": "Paiement",
@@ -6232,7 +6234,8 @@ window.SETUP_L10N={
    "manageBillingCustomers": "Rechnungskunden verwalten",
    "countStock": "Bestand blind zählen",
    "configureTill": "Kassen gestalten",
-   "overrideTillPrice": "Preis an der Kasse ändern"
+   "overrideTillPrice": "Preis an der Kasse ändern",
+   "approveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben"
   },
   "domain": {
    "payment": "Zahlung",
@@ -8385,7 +8388,8 @@ window.SETUP_L10N={
    "manageBillingCustomers": "Gestionar clientes facturados",
    "countStock": "Contar el stock a ciegas",
    "configureTill": "Organizar las cajas",
-   "overrideTillPrice": "Cambiar un precio en la caja"
+   "overrideTillPrice": "Cambiar un precio en la caja",
+   "approveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja"
   },
   "domain": {
    "payment": "Pago",
@@ -10538,7 +10542,8 @@ window.SETUP_L10N={
    "manageBillingCustomers": "Gestire i clienti fatturati",
    "countStock": "Contare il magazzino alla cieca",
    "configureTill": "Organizzare le casse",
-   "overrideTillPrice": "Modificare un prezzo alla cassa"
+   "overrideTillPrice": "Modificare un prezzo alla cassa",
+   "approveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa"
   },
   "domain": {
    "payment": "Pagamento",

@@ -18,8 +18,8 @@
 --                                   the till holds; refused in words: not_allowed, wrong_pin, locked.
 --   counter_line_prices             restated from its live definition (1053): above the limit, the cashier's own right or an
 --                                   approval of this receipt, item and a percent at least the line's; stamped on the line.
---   counter_receipt_draft_v1        patched at one asserted anchor of its live body (0894 + 0908 + 0965): the receipt it
---                                   drafts is named to the transaction before its lines are priced.
+--   counter_receipt_draft_v1        restated from its live body (0894 + 0908 + 0965): the receipt it drafts is named to
+--                                   the transaction before its lines are priced.
 
 -- ── approveCounterDiscounts ──────────────────────────────────────────────────
 -- restates 0964: its live definition, approveCounterDiscounts appended, nothing else changed
@@ -96,6 +96,10 @@ AS $function$
              or (perm = 'issueInvoices' and public.feature_effective_in(w.feature_flags, 'adminInvoicing'))))
         or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
 $function$;
+-- the restated functions keep the posture they had
+revoke execute on function public.role_permission_catalog() from public, anon;
+revoke execute on function public.has_permission_raw(uuid, text) from public, anon;
+revoke execute on function public.member_permission_raw(uuid, text) from public, anon;
 
 -- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
 insert into public.template_field_entries (field_id, entry) values
@@ -125,14 +129,8 @@ create index counter_discount_approvals_receipt on public.counter_discount_appro
 create index counter_discount_approvals_pin on public.counter_discount_approvals (approver_member_id, decided_at desc)
   where outcome = 'wrong_pin';
 
-alter table public.counter_discount_approvals enable row level security;
-revoke all on public.counter_discount_approvals from public, anon, authenticated;
-grant select on public.counter_discount_approvals to authenticated;
 -- who approved which discount is the finances' to read; the till writes only through counter_discount_approve_v1
-create policy counter_discount_approvals_select on public.counter_discount_approvals for select to authenticated
-  using (workspace_id in (select public.workspaces_permitting(array['viewFinances'])));
-create policy mcp_delegated_deny on public.counter_discount_approvals as restrictive for all to authenticated
-  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
+select public.ensure_table_guards('public.counter_discount_approvals', array['viewFinances']);
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
@@ -208,10 +206,10 @@ begin
   -- window, twice as many in an hour, three times as many in a day
   perform pg_advisory_xact_lock(hashtextextended('counter-discount-pin:' || v_approver.user_id::text, 0));
   select count(*) filter (where a.decided_at > now() - make_interval(mins => v_window)),
-         count(*) filter (where a.decided_at > now() - interval '1 hour'), count(*)
+         count(*) filter (where a.decided_at > now() - make_interval(hours => 1)), count(*)
     into v_recent, v_hour, v_day
     from public.counter_discount_approvals a join public.members m on m.id = a.approver_member_id
-   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - interval '24 hours';
+   where m.user_id = v_approver.user_id and a.outcome = 'wrong_pin' and a.decided_at > now() - make_interval(days => 1);
   if v_recent >= v_failures or v_hour >= 2 * v_failures or v_day >= 3 * v_failures then
     return jsonb_build_object('ok', false, 'reason', 'locked');
   end if;
@@ -394,33 +392,124 @@ $function$;
 revoke execute on function public.counter_line_prices(uuid, text, jsonb) from public, anon, authenticated;
 
 -- ── the draft names its receipt ──────────────────────────────────────────────
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
-returns text
-language plpgsql
-as $f$
-begin
-  if position(p_old in p_def) = 0 then
-    return null;
-  end if;
-  return replace(p_def, p_old, p_new);
-end
-$f$;
-
-do $migration$
+-- restates 0894: 4 of 114 lines change
+-- (its live definition: 0894 with 0908's session and 0965's line prices patched in): the receipt it drafts is named to
+-- the transaction before its lines are priced
+CREATE OR REPLACE FUNCTION public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text;
+  v_me uuid;
+  v_digest text;
+  v_done jsonb;
+  v_ws public.workspaces;
+  v_rec public.counter_receipts;
+  v_cur text;
+  v_basis text;
+  v_subject uuid;
+  v_kind text;
+  v_ref text;
+  v_tp date;
+  v_calc jsonb;
+  r jsonb;
+  v_no int := 0;
+  v_id uuid;
+  v_result jsonb;
+  v_state text;
+  v_session uuid;
 begin
-  select pg_get_functiondef('public.counter_receipt_draft_v1(uuid,uuid,uuid,integer,jsonb)'::regprocedure) into v_def;
-  v_def := pg_temp.anchor_replace(v_def,
-    $a$  v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);$a$,
-    $a$  -- #4575: the receipt a supervisor's discount approval names, for counter_line_prices (a new sale has none yet)
-  perform set_config('deskilo.counter_receipt', coalesce(p_receipt_id::text, ''), true);
-  v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);$a$);
-  if v_def is null then
-    raise exception '%: counter_receipt_draft_v1 anchor missing', '1055' using errcode = 'P0001';
+  v_me := public.counter_actor(p_workspace_id);
+  if p_request_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' then
+    perform public.refuse('DKL02', '{"reason": "request"}'::jsonb, 'a draft is made with a request id and its fields');
   end if;
-  execute v_def;
-end
-$migration$;
+  v_digest := md5(coalesce(p_receipt_id::text, '') || '|' || coalesce(p_expected_revision::text, '') || '|' || p_body::text);
+  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_draft', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
+  end if;
+  select * into v_ws from public.workspaces w where w.id = p_workspace_id;
+  -- the business's own currency: a sale in another one is not a counter sale of this business
+  v_cur := upper(coalesce(nullif(p_body ->> 'currency', ''), v_ws.currency_code));
+  if v_cur is distinct from upper(v_ws.currency_code) then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'currency';
+  end if;
+  v_basis := coalesce(nullif(p_body ->> 'price_basis', ''), 'gross');
+  v_kind := coalesce(nullif(p_body ->> 'source_kind', ''), 'counter');
+  v_ref := coalesce(p_body ->> 'source_ref', '');
+  if v_basis not in ('gross', 'net') or v_cur !~ '^[A-Z]{3}$' or v_kind !~ '^[a-z_]{1,32}$' or char_length(v_ref) > 200 then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'header';
+  end if;
+  begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when invalid_text_representation then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'financial_subject';
+  end;
+  if v_subject is not null and not exists (select 1 from public.members m where m.id = v_subject and m.workspace_id = p_workspace_id) then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'financial_subject';
+  end if;
+  -- with the till sessions on, a sale belongs to the open session of its till
+  if public.feature_effective(p_workspace_id, 'counterTillSessions') then
+    v_session := public.counter_open_session(p_workspace_id, p_body ->> 'till_id');
+  end if;
+  v_tp := public.workspace_today(p_workspace_id);
+  -- #4575: the receipt a supervisor's discount approval names, for counter_line_prices (a new sale has none yet)
+  perform set_config('deskilo.counter_receipt', coalesce(p_receipt_id::text, ''), true);
+  v_calc := public.counter_lines_of(p_workspace_id, public.counter_line_prices(p_workspace_id, v_kind, p_body -> 'lines'), v_cur, v_basis, v_tp);
+  if jsonb_array_length(v_calc -> 'missing') > 0 then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02',
+      detail = (select string_agg(x, ',') from jsonb_array_elements_text(v_calc -> 'missing') x);
+  end if;
+  if p_receipt_id is null then
+    insert into public.counter_receipts (workspace_id, currency, price_basis, financial_subject_id, source_kind, source_ref, created_by_member_id,
+                                         total_minor, tax_minor)
+    values (p_workspace_id, v_cur, v_basis, v_subject, v_kind, v_ref, v_me,
+            (v_calc #>> '{totals,gross_minor}')::bigint, (v_calc #>> '{totals,tax_minor}')::bigint)
+    returning * into v_rec;
+  else
+    select * into v_rec from public.counter_receipts x where x.id = p_receipt_id and x.workspace_id = p_workspace_id for update;
+    if v_rec.id is null or v_rec.state <> 'draft' or v_rec.kind <> 'sale' then
+      raise exception 'this receipt is not an open draft' using errcode = 'DKL04';
+    end if;
+    if p_expected_revision is distinct from v_rec.revision then
+      raise exception 'this receipt changed meanwhile' using errcode = 'DKL10';
+    end if;
+    -- a card authorization of this sale was asked for the offer as it was: the lines may change, but never below what the
+    -- card holds (the sale could not be settled), and money already accepted is flagged for an explicit reconciliation
+    -- (an authorization still out is flagged when its answer comes, 0895)
+    if coalesce((select sum(t.amount_minor) from public.counter_tenders t
+                  where t.receipt_id = v_rec.id and t.kind = 'card' and t.state in ('requested', 'accepted', 'unknown')), 0)
+       > (v_calc #>> '{totals,gross_minor}')::bigint then
+      raise exception 'the card tenders of this sale exceed the new total' using errcode = 'DKL06', detail = 'tender_sum';
+    end if;
+    update public.counter_tenders set reconciliation = 'needed'
+     where receipt_id = v_rec.id and kind = 'card' and state = 'accepted' and reconciliation is null;
+    update public.counter_receipts set currency = v_cur, price_basis = v_basis, financial_subject_id = v_subject,
+           source_kind = v_kind, source_ref = v_ref, revision = revision + 1,
+           total_minor = (v_calc #>> '{totals,gross_minor}')::bigint, tax_minor = (v_calc #>> '{totals,tax_minor}')::bigint
+     where id = v_rec.id returning * into v_rec;
+    delete from public.counter_receipt_lines where receipt_id = v_rec.id;
+  end if;
+  for r in select value from jsonb_array_elements(v_calc -> 'lines') loop
+    v_no := v_no + 1;
+    insert into public.counter_receipt_lines (workspace_id, receipt_id, line_no, item_id, variant_id, quantity, frozen, net_minor, tax_minor, gross_minor)
+    values (p_workspace_id, v_rec.id, v_no, nullif(r ->> 'item_id', '')::uuid, nullif(r ->> 'variant_id', '')::uuid,
+            (r #>> '{line,commercial,quantity}')::numeric, (r -> 'line') || jsonb_build_object('input', r -> 'input'),
+            (r #>> '{line,commercial,amounts,net_minor}')::bigint, (r #>> '{line,commercial,amounts,tax_minor}')::bigint,
+            (r #>> '{line,commercial,amounts,gross_minor}')::bigint);
+  end loop;
+  if v_session is not null then
+    update public.counter_receipts set till_session_id = v_session where id = v_rec.id;
+  end if;
+  v_state := public.counter_operation_state(p_workspace_id, 'issue_receipt');
+  v_result := jsonb_build_object('receipt_id', v_rec.id, 'revision', v_rec.revision, 'state', 'draft',
+    'currency', v_cur, 'price_basis', v_basis, 'totals', v_calc -> 'totals',
+    'lines', (select jsonb_agg(x -> 'line') from jsonb_array_elements(v_calc -> 'lines') x),
+    'issue_receipt', v_state, 'replayed', false);
+  return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_draft', v_digest, v_result);
+end;
+$function$;
+revoke execute on function public.counter_receipt_draft_v1(uuid, uuid, uuid, int, jsonb) from public, anon;
+grant execute on function public.counter_receipt_draft_v1(uuid, uuid, uuid, int, jsonb) to authenticated;
 
 select public.set_deskilo_schema_version(1055);
