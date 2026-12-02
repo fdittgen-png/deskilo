@@ -17,6 +17,7 @@ alter table public.counter_cash_reasons drop constraint counter_cash_reasons_nam
 
 -- A business's reasons: the built-in ones it lacks, then every word of its old setting that is none of them, kept whole
 -- (up to the setting's 200 characters); a word typed twice is one reason, and words alike at the start get codes of their own.
+-- restates 0999: the seed 0999 now carries, every word of the setting kept
 create or replace function public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text)
 returns void language plpgsql volatile security definer set search_path = '' as $fn$
 declare
@@ -54,6 +55,7 @@ revoke execute on function public.counter_cash_reasons_seed(uuid, text) from pub
 
 -- Who configures the tills writes a reason: a new one of the business's own (null [p_code], its code made from its name),
 -- or an existing one's name (its own only), processes, sort_order and archive. Answers the reason's code.
+-- restates 0999: its live definition, with 1025's processes; a long name kept from the setting saves unchanged
 create or replace function public.counter_cash_reason_save_v1(
   p_workspace_id uuid, p_code text, p_name text, p_processes text[], p_sort_order integer, p_archived boolean
 ) returns jsonb language plpgsql volatile security definer set search_path = '' as $fn$
