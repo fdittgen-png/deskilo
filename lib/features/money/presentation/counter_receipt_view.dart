@@ -200,7 +200,7 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
   String _customer(String workspaceId) {
     final id = widget.document.customerId;
     if (id == null) return '';
-    final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const [];
+    final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const []; // empty-ok: unread members only leave the copy unnamed
     return members.where((m) => m.id == id).firstOrNull?.name ?? '';
   }
 
