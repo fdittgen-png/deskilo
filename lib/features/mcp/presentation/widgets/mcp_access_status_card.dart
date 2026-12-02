@@ -113,7 +113,7 @@ class _StatusCard extends ConsumerWidget {
                 title: Text(label),
                 // A fact that waits on an earlier unmet step is not
                 // "unknown": it is decided after that step.
-                trailing: Text(state.name == 'unavailable' &&
+                trailing: Text(_unavailable(state) &&
                         next != McpNextStep.unavailable
                     ? (l10n.mcpStateAfterPrevious)
                     : _mcpStateLabel(l10n, state)),
@@ -247,26 +247,38 @@ String _nextText(AppLocalizations l10n, McpNextStep step) => switch (step) {
     l10n.mcpNextUnavailable,
 };
 
-/// One label per state value, whichever dimension it belongs to.
+/// #4418 -- whether [state] is its dimension's "the server could not say".
+bool _unavailable(Enum state) => switch (state) {
+  McpIdentityState.unavailable ||
+  McpEligibilityState.unavailable ||
+  McpExposureState.unavailable ||
+  McpRoleState.unavailable ||
+  McpConsentState.unavailable ||
+  McpBackendState.unavailable ||
+  McpGoogleState.unavailable => true,
+  _ => false,
+};
+
+/// One label per state value, whichever dimension it belongs to (#4418:
+/// matched on the value itself, never on its name).
 String _mcpStateLabel(AppLocalizations l10n, Enum state) =>
-    switch (state.name) {
-      'verified' => l10n.mcpStateVerified,
-      'unlinked' => l10n.mcpStateUnlinked,
-      'notRequested' => l10n.mcpStateNotRequested,
-      'pending' => l10n.mcpStatePending,
-      'approved' => l10n.mcpStateApproved,
-      'revoked' => l10n.mcpStateRevoked,
-      'disabled' => l10n.mcpStateDisabled,
-      'exposed' => l10n.mcpStateExposed,
-      'allowed' => l10n.mcpStateAllowed,
-      'denied' => l10n.mcpStateDenied,
-      'missing' => l10n.mcpStateMissing,
-      'current' => l10n.mcpStateCurrent,
-      'available' => l10n.mcpStateAvailable,
-      'incompatible' => l10n.mcpStateIncompatible,
-      'ready' => l10n.mcpStateGoogleReady,
-      'signInWithGoogle' =>
-        l10n.mcpStateGoogleOtherSession,
-      'linkGoogle' => l10n.mcpStateGoogleMissing,
+    switch (state) {
+      McpIdentityState.verified => l10n.mcpStateVerified,
+      McpIdentityState.unlinked => l10n.mcpStateUnlinked,
+      McpEligibilityState.notRequested => l10n.mcpStateNotRequested,
+      McpEligibilityState.pending => l10n.mcpStatePending,
+      McpEligibilityState.approved => l10n.mcpStateApproved,
+      McpEligibilityState.revoked => l10n.mcpStateRevoked,
+      McpExposureState.disabled => l10n.mcpStateDisabled,
+      McpExposureState.exposed => l10n.mcpStateExposed,
+      McpRoleState.allowed => l10n.mcpStateAllowed,
+      McpRoleState.denied => l10n.mcpStateDenied,
+      McpConsentState.missing => l10n.mcpStateMissing,
+      McpConsentState.current => l10n.mcpStateCurrent,
+      McpBackendState.available => l10n.mcpStateAvailable,
+      McpBackendState.incompatible => l10n.mcpStateIncompatible,
+      McpGoogleState.ready => l10n.mcpStateGoogleReady,
+      McpGoogleState.signInWithGoogle => l10n.mcpStateGoogleOtherSession,
+      McpGoogleState.linkGoogle => l10n.mcpStateGoogleMissing,
       _ => l10n.compareUnknown,
     };
