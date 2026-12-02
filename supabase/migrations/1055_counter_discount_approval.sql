@@ -23,7 +23,7 @@
 
 -- ── approveCounterDiscounts ──────────────────────────────────────────────────
 -- restates 0964: its live definition, approveCounterDiscounts appended, nothing else changed
-CREATE OR REPLACE FUNCTION public.role_permission_catalog()
+create or replace function public.role_permission_catalog()
  RETURNS text[]
  LANGUAGE sql
  IMMUTABLE
@@ -44,7 +44,7 @@ $function$;
 -- approveCounterDiscounts is an admin default: both readers of the admin defaults, restated from their live definitions
 -- (0964) with it added, nothing else
 -- restates 0964: its live definition, approveCounterDiscounts added to the admin defaults, nothing else
-CREATE OR REPLACE FUNCTION public.has_permission_raw(ws uuid, perm text)
+create or replace function public.has_permission_raw(ws uuid, perm text)
  RETURNS boolean
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -71,7 +71,7 @@ AS $function$
 $function$;
 
 -- restates 0964: its live definition, approveCounterDiscounts added to the admin defaults, nothing else
-CREATE OR REPLACE FUNCTION public.member_permission_raw(p_member_id uuid, perm text)
+create or replace function public.member_permission_raw(p_member_id uuid, perm text)
  RETURNS boolean
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -230,7 +230,7 @@ grant execute on function public.counter_discount_approve_v1(uuid, uuid, int, uu
 -- ── the line's price ─────────────────────────────────────────────────────────
 -- restates 1053: 41 of 159 lines change
 -- (its live definition): above the limit, the cashier's right or an approval of this receipt and item
-CREATE OR REPLACE FUNCTION public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
+create or replace function public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -395,7 +395,7 @@ revoke execute on function public.counter_line_prices(uuid, text, jsonb) from pu
 -- restates 0894: 4 of 114 lines change
 -- (its live definition: 0894 with 0908's session and 0965's line prices patched in): the receipt it drafts is named to
 -- the transaction before its lines are priced
-CREATE OR REPLACE FUNCTION public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb)
+create or replace function public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
