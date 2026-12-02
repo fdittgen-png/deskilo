@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/number_journal_labels.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -159,16 +160,6 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     );
   }
 
-  String _journalLabel(AppLocalizations l10n) => switch (_draft.journal) {
-    'invoice' => l10n.featureInvoicing,
-    'credit_note' => l10n.numberSequenceJournalCreditNote,
-    'vat_declaration' =>
-      l10n.numberSequenceJournalVatDeclaration,
-    'member' => l10n.numberSequenceJournalMember,
-    'payment' => l10n.invoicePdfPayments,
-    _ => _draft.journal,
-  };
-
   /// The series' name, its next number and the credit-note caveat.
   List<Widget> _heading(
     AppLocalizations l10n,
@@ -179,7 +170,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         spacing: AppSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(_journalLabel(l10n), style: theme.textTheme.titleMedium),
+          Text(numberJournalLabel(l10n, _draft.kind), style: theme.textTheme.titleMedium),
           Chip(
             label: Text(
               l10n.numberSequenceGapless,
@@ -199,7 +190,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
       ),
       // #2356 — a credit note draws from its own series only once
       // the series was saved; until then it takes an invoice number.
-      if (_draft.journal == 'credit_note' && !widget.sequence.stored)
+      if (_draft.kind == NumberJournal.creditNote && !widget.sequence.stored)
         Padding(
           key: const ValueKey('number-sequence-credit-note-unsaved'),
           padding: const EdgeInsets.only(top: AppSpacing.xs),

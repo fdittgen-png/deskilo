@@ -376,7 +376,7 @@ Future<void> seedFreelancerEngagement(
   final opened = await engagements.openFromLine(
     demoFreelancerSpaceId,
     requestId: 'kessler-engagement-open',
-    kind: 'quote',
+    kind: CommercialSourceKind.quote,
     id: quote.id,
     lineId: training.lineId!,
   );

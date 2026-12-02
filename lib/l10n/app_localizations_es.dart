@@ -25930,6 +25930,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalMember => 'Socios';
 
   @override
+  String get numberSequenceJournalUnknown => 'Otra serie de numeración';
+
+  @override
   String get numberSequenceJournalVatDeclaration => 'Declaraciones de IVA';
 
   @override
@@ -44102,6 +44105,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.';
 
   @override
+  String get tillDrawerTillReceipt => 'Tique tras una venta';
+
+  @override
+  String get tillDrawerTillReceiptDevice =>
+      'Según la impresora de tiques de este dispositivo';
+
+  @override
+  String get tillDrawerTillReceiptHint =>
+      'El cajero puede seguir imprimiendo o mostrando el tique.';
+
+  @override
+  String get tillDrawerTillReceiptNone => 'Nada por sí solo';
+
+  @override
+  String get tillDrawerTillReceiptPrint => 'Imprimirlo';
+
+  @override
+  String get tillDrawerTillReceiptShare => 'Abrirlo para compartir';
+
+  @override
   String get tillDrawerTillSave => 'Guardar la caja';
 
   @override
@@ -44120,7 +44143,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay nada que vender. Añada primero artículos en el stock.';
 
   @override
-  String get tillKeysTitle => 'Artículos para cobrar';
+  String get tillKeysTitle => 'Teclas rápidas';
 
   @override
   String get tillLayoutAdd => 'Añadir un elemento';
@@ -44525,10 +44548,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOfflineReportTitle => 'Ventas sin conexión enviadas';
 
   @override
+  String get tillOfflineReviewTitle => 'Registrado sin conexión: por revisar';
+
+  @override
   String get tillOfflineSendNow => 'Buscar la conexión ahora';
 
   @override
   String get tillOfflineSyncing => 'Enviando las ventas sin conexión…';
+
+  @override
+  String tillOfflineTaxAt(String rate) {
+    return 'de los cuales impuesto al $rate';
+  }
 
   @override
   String get tillOfflineUnreadable =>

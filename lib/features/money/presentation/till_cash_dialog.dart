@@ -6,6 +6,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies,
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
@@ -51,7 +53,12 @@ class _CashDialogState extends State<_CashDialog> {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(widget.currency);
     return AlertDialog(
-      title: Text(l10n.tillPayCash),
+      title: Row(
+        children: [
+          Expanded(child: Text(l10n.tillPayCash)),
+          HelpDot(l10n.tillPayCash, anchor: HelpAnchor.moneyTillPay),
+        ],
+      ),
       content: ValueListenableBuilder<String?>(
         valueListenable: _error,
         builder: (context, error, _) => Column(

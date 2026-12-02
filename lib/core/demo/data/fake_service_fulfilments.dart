@@ -9,7 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/service_fulfilment.dart';
 
-typedef _Key = ({String kind, String id, String line});
+typedef _Key = ({CommercialSourceKind kind, String id, String line});
 
 class _Source {
   const _Source(this.key, this.subjectId, this.scope, [this.revision]);
@@ -111,7 +111,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   @override
   Future<ServiceFulfilment?> ofLine(
     String workspaceId, {
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   }) async {
@@ -125,15 +125,16 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   Future<FulfilmentOpened> openFromLine(
     String workspaceId, {
     required String requestId,
-    required String kind,
+    required CommercialSourceKind kind,
     required String id,
     required String lineId,
   }) async {
     await _ready();
-    if (kind != 'quote' && kind != 'invoice') {
+    if (kind != CommercialSourceKind.quote &&
+        kind != CommercialSourceKind.invoice) {
       throw _refuse(FulfilmentRefusalKind.incomplete, 'kind');
     }
-    final digest = '$kind|$id|$lineId';
+    final digest = '${kind.wire}|$id|$lineId';
     final replay = await _replay(requestId, digest);
     if (replay != null) return replay;
     final source = await _source(workspaceId, kind, id, lineId);
@@ -171,7 +172,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     }
     final id = 'fulfilment-${_next++}';
     final source = _Source(
-      (kind: 'direct', id: id, line: 'line-$id'),
+      (kind: CommercialSourceKind.direct, id: id, line: 'line-$id'),
       input.subjectId,
       {
         'description': description,
@@ -241,7 +242,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   }) async {
     await _ready();
     final e = _find(fulfilmentId);
-    if (e.source.key.kind != 'direct') {
+    if (e.source.key.kind != CommercialSourceKind.direct) {
       throw _refuse(FulfilmentRefusalKind.state, 'not_direct');
     }
     final invoice = invoices().where((i) => i.id == invoiceId).firstOrNull;
@@ -264,7 +265,12 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
       final quoted = (await quotes.quotes(workspaceId))
           .any((q) => q.invoiceId == invoiceId);
       final own =
-          _byKey((kind: 'invoice', id: invoiceId, line: lineId)) != null;
+          _byKey((
+            kind: CommercialSourceKind.invoice,
+            id: invoiceId,
+            line: lineId,
+          )) !=
+          null;
       if (quoted || own) {
         throw _refuse(FulfilmentRefusalKind.state, 'taken');
       }
@@ -283,11 +289,11 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
 
   Future<_Source> _source(
     String workspaceId,
-    String kind,
+    CommercialSourceKind kind,
     String id,
     String lineId,
   ) async {
-    if (kind == 'quote') return _quoteSource(workspaceId, id, lineId);
+    if (kind == CommercialSourceKind.quote) return _quoteSource(workspaceId, id, lineId);
     final invoice = invoices().where((i) => i.id == id).firstOrNull;
     if (invoice == null) {
       throw _refuse(FulfilmentRefusalKind.unknown, 'invoice');
@@ -319,7 +325,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     if (linked != null) return linked.source;
     final v1 = line.commercial! as CommercialLineV1;
     return _Source(
-      (kind: 'invoice', id: id, line: lineId),
+      (kind: CommercialSourceKind.invoice, id: id, line: lineId),
       invoice.memberId,
       {
         'description': line.label,
@@ -352,7 +358,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
       throw _refuse(FulfilmentRefusalKind.unknown, 'line');
     }
     return _Source(
-      (kind: 'quote', id: id, line: lineId),
+      (kind: CommercialSourceKind.quote, id: id, line: lineId),
       quote.subjectId,
       {
         'description': line.description,
@@ -419,7 +425,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     final qs = await quotes.quotes(workspaceId);
     final billed = <String>{
       for (final q in _quotedInvoices(e, qs)) q,
-      if (e.source.key.kind == 'invoice') e.source.key.id,
+      if (e.source.key.kind == CommercialSourceKind.invoice) e.source.key.id,
       for (final l in e.links) l.invoiceId,
     };
     return ServiceFulfilment.fromJson({
@@ -428,7 +434,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
       'state': e.state.wire,
       'revision': e.revision,
       'source': {
-        'kind': e.source.key.kind,
+        'kind': e.source.key.kind.wire,
         'id': e.source.key.id,
         'revision': e.source.revision,
         'line_id': e.source.key.line,
@@ -472,7 +478,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   }
 
   Map<String, Object?>? _quoteOf(_Engagement e, List<CustomerQuote> qs) {
-    if (e.source.key.kind != 'quote') return null;
+    if (e.source.key.kind != CommercialSourceKind.quote) return null;
     final quote = qs.where((q) => q.id == e.source.key.id).firstOrNull;
     return quote == null
         ? null
@@ -484,7 +490,7 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   }
 
   Iterable<String> _quotedInvoices(_Engagement e, List<CustomerQuote> qs) =>
-      e.source.key.kind == 'quote'
+      e.source.key.kind == CommercialSourceKind.quote
       ? qs
             .where((q) => q.id == e.source.key.id && q.invoiceId != null)
             .map((q) => q.invoiceId!)

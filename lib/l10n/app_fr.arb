@@ -14984,6 +14984,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Une autre série de numérotation",
   "numberSequenceJournalVatDeclaration": "Déclarations de TVA",
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
@@ -25932,12 +25933,39 @@
   "tillDrawerTillNewTitle": "Nouvelle caisse",
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
   "tillDrawerTillNotesHint": "Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.",
+  "tillDrawerTillReceipt": "Ticket après une vente",
+  "@tillDrawerTillReceipt": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptDevice": "Selon l'imprimante de tickets de cet appareil",
+  "@tillDrawerTillReceiptDevice": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptHint": "Le caissier peut toujours imprimer ou montrer le ticket.",
+  "@tillDrawerTillReceiptHint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptNone": "Rien de lui-même",
+  "@tillDrawerTillReceiptNone": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptPrint": "L'imprimer",
+  "@tillDrawerTillReceiptPrint": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillReceiptShare": "L'ouvrir pour le partager",
+  "@tillDrawerTillReceiptShare": {
+    "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
   "tillDrawerTillSave": "Enregistrer la caisse",
   "tillDrawerTitle": "Tiroir-caisse",
   "tillFailed": "La caisse n'a pas pu le faire. Réessayez.",
   "tillKeyInStock": "{quantity} en stock",
   "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
-  "tillKeysTitle": "Articles à encaisser",
+  "tillKeysTitle": "Touches rapides",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillLayoutAdd": "Ajouter un élément",
   "tillLayoutCalcPrice": "Prendre comme prix",
   "@tillLayoutCalcPrice": {
@@ -26197,6 +26225,10 @@
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
   },
+  "tillOfflineReviewTitle": "Enregistré hors ligne : à vérifier",
+  "@tillOfflineReviewTitle": {
+    "description": "#4373 the cash drawer: the heading over a session's sales recorded offline that the server refused or never received"
+  },
   "tillOfflineSendNow": "Chercher la connexion maintenant",
   "@tillOfflineSendNow": {
     "description": "#4373 look for the connection and send the waiting sales"
@@ -26204,6 +26236,15 @@
   "tillOfflineSyncing": "Envoi des ventes hors ligne…",
   "@tillOfflineSyncing": {
     "description": "#4373 the waiting sales are being sent"
+  },
+  "tillOfflineTaxAt": "dont taxe à {rate}",
+  "@tillOfflineTaxAt": {
+    "description": "#4373 the offline receipt: the tax contained in what was sold at one VAT rate [rate: the formatted rate with its sign, e.g. 5,5 %]",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
   },
   "tillOfflineUnreadable": "Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu'un responsable n'a pas décidé.",
   "@tillOfflineUnreadable": {

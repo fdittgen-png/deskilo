@@ -156,6 +156,10 @@
   "@tillCategoryAll": {
     "description": "#4366 the till"
   },
+  "tillKeysTitle": "Touches rapides",
+  "@tillKeysTitle": {
+    "description": "#4366 the till: the quick keys, the name of their help symbol"
+  },
   "tillScanLabel": "Scanner un code",
   "@tillScanLabel": {
     "description": "#4366 the till"

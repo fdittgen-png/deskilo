@@ -88,6 +88,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalUnknown": "Un'altra serie di numerazione",
   "memberNumberLabel": "N. socio",
   "@memberNumberLabel": {
     "description": "#928 number-sequence adopters: memberNumberLabel"

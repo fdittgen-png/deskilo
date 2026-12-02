@@ -256,7 +256,7 @@ void main() {
     final fromInvoice = await demoServiceFulfilments(fixture, DemoSpaceKey.freelancer).openFromLine(
       demoFreelancerSpaceId,
       requestId: 'open-from-invoice',
-      kind: 'invoice',
+      kind: CommercialSourceKind.invoice,
       id: issued.invoiceId,
       lineId: after.source.lineId,
     );

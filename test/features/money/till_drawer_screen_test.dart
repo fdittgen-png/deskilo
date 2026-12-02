@@ -3,13 +3,17 @@
 // #4367 (CS5) -- the cash drawer as a cashier uses it, at a phone and at a desk: a till is opened with its float (or by
 // denomination), cash is paid out with a reason from the business's list, and the drawer is counted and closed. Counted
 // blind, the expected cash is not shown before the count and a difference is closed with its reason once the server asks
-// for it; someone who may see the finances sees the expected cash and the difference as they type.
+// for it; someone who may see the finances sees the expected cash and the difference as they type. #4373 -- an open
+// session lists the sales recorded offline that the server refused, with their reason, and the numbers it never received.
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
+import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
+import 'package:deskilo/features/money/presentation/till_text.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -48,6 +52,7 @@ Future<void> _open(
   Size size, {
   DrawerSettings settings = _blind,
   String currency = 'EUR',
+  TillOfflinePort? offline,
   List<PurchaseSummary> purchases = const [],
   Set<WorkspacePermission>? permissions,
 }) async {
@@ -59,6 +64,7 @@ Future<void> _open(
     overrides: [
       tillDrawerPortProvider.overrideWithValue(drawer),
       drawerSettingsProvider.overrideWith((ref) => settings),
+      if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
       purchasesProvider.overrideWith((ref, id) async => purchases),
       if (permissions != null) ...[
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
@@ -92,6 +98,7 @@ Future<DemoTillDrawer> _openedDrawer({int float = 10000, bool seesFinances = fal
 
 void main() {
   _demoRefusesOutsideThePick();
+  _offlineReview();
   for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
     group('the till drawer at ${size.width.toInt()}', () {
       testWidgets('the tills are listed closed, and a till is opened with its float', (tester) async {
@@ -142,6 +149,29 @@ void main() {
         await _tap(tester, 'drawer-open-demo-till-front');
         expect(find.byKey(ValueKey('drawer-denom-count-${cashValuesOf('EUR').length - 3}')), findsOneWidget);
         expect(find.byKey(ValueKey('drawer-denom-count-${cashValuesOf('EUR').length - 2}')), findsNothing, reason: 'no 1 and 2 cents');
+      });
+
+      // #4366 -- what the till offers of the receipt once a sale is made, set in its sheet and given back to the device
+      testWidgets('a till is set to open its receipt to share, and given back to its device', (tester) async {
+        final drawer = DemoTillDrawer();
+        await _open(tester, drawer, size);
+        Future<TillReceiptOffer?> offer() async => (await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front').receiptOffer;
+        Future<void> pick(String label) async {
+          await _tap(tester, 'drawer-till-receipt');
+          await tester.tap(find.text(label).last);
+          await _settle(tester);
+          await _tap(tester, 'drawer-till-save');
+        }
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillReceiptDevice), findsOneWidget, reason: 'a till follows its device until set');
+        await pick(_en.tillDrawerTillReceiptShare);
+        expect(await offer(), TillReceiptOffer.share);
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillReceiptShare), findsOneWidget);
+        await pick(_en.tillDrawerTillReceiptDevice);
+        expect(await offer(), isNull);
       });
 
       testWidgets('a currency the reference does not list is counted with typed values, as before', (tester) async {
@@ -289,6 +319,46 @@ void main() {
 }
 
 // #4511 -- the Demo refuses what the server refuses: a value the till does not carry
+/// The server's list of a session's offline sales: sale 2 refused for its price, sale 4 never received.
+class _OfflineList implements TillOfflinePort {
+  @override
+  Future<OfflineList> list(String workspaceId, {required String sessionId}) async => OfflineList(
+    sales: [
+      for (final (seq, ok) in const [(1, true), (2, false), (3, true)])
+        OfflineSaleRow(
+          seq: seq,
+          accepted: ok,
+          reason: ok ? '' : 'price',
+          number: ok ? 'R-0000$seq' : '',
+          totalMinor: 250,
+          cashGivenMinor: 500,
+          changeMinor: 250,
+          occurredAt: DateTime.utc(2026, 11, 28, 10),
+        ),
+    ],
+    gaps: const [4],
+  );
+
+  @override
+  Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince, required List<OfflineSale> sales, required int minorDigits}) =>
+      throw UnimplementedError('the drawer only reads the list');
+}
+
+void _offlineReview() {
+  testWidgets('an open session lists the offline sales the server refused, with their reason, and the numbers it never received', (tester) async {
+    await _open(tester, await _openedDrawer(), const Size(1440, 900), offline: _OfflineList());
+    expect(find.text(_en.tillOfflineReviewTitle), findsOneWidget);
+    expect(find.text(_en.tillOfflineReportRefused(2, tillOfflineReasonText(_en, 'price'))), findsOneWidget);
+    expect(find.byKey(const ValueKey('drawer-offline-refused-1')), findsNothing, reason: 'an accepted sale needs no look');
+    expect(find.text(_en.tillOfflineGaps('4')), findsOneWidget);
+  });
+
+  testWidgets('where the offline till is not wired, the drawer says nothing about offline sales', (tester) async {
+    await _open(tester, await _openedDrawer(), const Size(1440, 900));
+    expect(find.text(_en.tillOfflineReviewTitle), findsNothing);
+  });
+}
+
 void _demoRefusesOutsideThePick() {
   test('a float naming a coin the till does not carry is refused; a currency not listed takes any value', () async {
     final drawer = DemoTillDrawer();

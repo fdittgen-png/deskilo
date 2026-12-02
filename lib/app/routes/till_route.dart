@@ -17,7 +17,7 @@ import '../../features/money/presentation/till_drawer/till_day_screen.dart';
 import '../../features/money/presentation/till_drawer/till_drawer_screen.dart';
 import '../../features/money/presentation/till_layout/till_layout_screen.dart';
 import '../../features/money/presentation/till_screen.dart';
-import '../../features/money/providers/money_providers.dart' show servicesProvider;
+import '../../features/money/providers/money_providers.dart' show servicesProvider, vatRatesProvider;
 import '../../features/money/providers/till_drawer_providers.dart' show tillCategoriesProvider;
 import '../../features/money/providers/till_providers.dart' show tillStockProvider;
 import '../../features/stock/domain/stock_code_resolver.dart';
@@ -38,7 +38,11 @@ class TillRoute extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final workspaceId = workspace?.id;
     // the price of each item, gross: what the till falls back on when it sells offline (the server prices every online sale)
-    final prices = {for (final s in ref.watch(servicesProvider).value ?? const <ServiceItem>[]) s.id: s.priceCents}; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
+    final services = ref.watch(servicesProvider).value ?? const <ServiceItem>[]; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
+    final prices = {for (final s in services) s.id: s.priceCents};
+    // #4373 -- the VAT rate in each price, as an offline receipt states it; an item whose rate is not read prints no split
+    final rates = {for (final r in [...?ref.watch(vatRatesProvider).value]) r.id: r.percent}; // empty-ok: the rates only feed the offline receipt's VAT split
+    final vat = {for (final s in services) if (rates[s.vatRateId] case final p?) s.id: _percentText(p)};
     // #4520 -- how many are in stock, for the items that show it; none while it is read or where it is not shown
     final stock = workspaceId == null ? const <String, String>{} : ref.watch(tillStockProvider(workspaceId)).value ?? const <String, String>{}; // empty-ok: the stock is information only, a key without it still sells
     // #4530 -- the business's till categories by code: the name and the place of each chip; a code the list does not have shows as stored
@@ -62,6 +66,7 @@ class TillRoute extends ConsumerWidget {
                       weighed: i.soldByWeight,
                       depositItemId: i.depositItemId,
                       inStock: stock[i.id],
+                      vatPercent: vat[i.id],
                     ),
               ]);
     return TillScreen(
@@ -74,6 +79,9 @@ class TillRoute extends ConsumerWidget {
     );
   }
 }
+
+/// [p] as the decimal text the device keeps: `20`, `5.5`, `7.25` (never shown as it is: the receipt formats it).
+String _percentText(double p) => p == p.roundToDouble() ? p.round().toString() : '$p';
 
 /// #4367 — the cash drawer: the open business, its currency and whether the person manages the sites (they add the tills).
 class _TillDrawerRoute extends ConsumerWidget {

@@ -137,7 +137,7 @@ class _World {
   }) async => (await repo.openFromLine(
     _ws,
     requestId: requestId ?? request(),
-    kind: 'quote',
+    kind: CommercialSourceKind.quote,
     id: (await quote()).id,
     lineId: await lineId(index),
   )).fulfilment;
@@ -187,7 +187,7 @@ void main() {
       expect(opened.revision, 1);
       expect(opened.scope.description, 'Training');
       expect(opened.subjectId, _customer);
-      expect(opened.source.kind, 'quote');
+      expect(opened.source.origin, CommercialSourceKind.quote);
       expect(opened.source.revision, 1);
       expect(opened.invoices, isEmpty, reason: 'nothing was invoiced');
 
@@ -307,13 +307,13 @@ void main() {
       final fromInvoice = await w.repo.openFromLine(
         _ws,
         requestId: w.request(),
-        kind: 'invoice',
+        kind: CommercialSourceKind.invoice,
         id: converted.invoiceId,
         lineId: await w.lineId(1),
       );
       final found = await w.repo.ofLine(
         _ws,
-        kind: 'invoice',
+        kind: CommercialSourceKind.invoice,
         id: converted.invoiceId,
         lineId: await w.lineId(1),
       );
@@ -327,7 +327,7 @@ void main() {
       expect(
         await w.repo.ofLine(
           _ws,
-          kind: 'quote',
+          kind: CommercialSourceKind.quote,
           id: (await w.quote()).id,
           lineId: await w.lineId(0),
         ),
@@ -343,7 +343,7 @@ void main() {
       final replay = await w.repo.openFromLine(
         _ws,
         requestId: 'r-a',
-        kind: 'quote',
+        kind: CommercialSourceKind.quote,
         id: (await w.quote()).id,
         lineId: await w.lineId(0),
       );
@@ -355,7 +355,7 @@ void main() {
         w.repo.openFromLine(
           _ws,
           requestId: 'r-a',
-          kind: 'quote',
+          kind: CommercialSourceKind.quote,
           id: (await w.quote()).id,
           lineId: await w.lineId(1),
         ),
@@ -385,7 +385,7 @@ void main() {
         w.repo.openFromLine(
           _ws,
           requestId: w.request(),
-          kind: 'quote',
+          kind: CommercialSourceKind.quote,
           id: sent.id,
           lineId: sent.revisions.last.lines.first.lineId!,
         ),
@@ -414,7 +414,7 @@ void main() {
       final b = await w.repo.openDirect(_ws, requestId: 'd-2', input: input);
 
       expect(a.created, isTrue);
-      expect(a.fulfilment.source.kind, 'direct');
+      expect(a.fulfilment.source.origin, CommercialSourceKind.direct);
       expect(
         a.fulfilment.source.id,
         a.fulfilment.id,
@@ -500,7 +500,7 @@ void main() {
       final reopened = await w.repo.openFromLine(
         _ws,
         requestId: w.request(),
-        kind: 'invoice',
+        kind: CommercialSourceKind.invoice,
         id: 'inv-1',
         lineId: 'line-x',
       );
@@ -527,7 +527,7 @@ void main() {
       await w.repo.openFromLine(
         _ws,
         requestId: w.request(),
-        kind: 'invoice',
+        kind: CommercialSourceKind.invoice,
         id: 'inv-1',
         lineId: 'line-x',
       );

@@ -4,9 +4,7 @@
 // comes from, its unit, the price it was entered at and its authoritative
 // amounts. Read by `commercialLineFromSnapshot`.
 import 'commercial_decimal.dart';
-
-/// The source kinds this version can act on. Others stay readable.
-const Set<String> _commercialSourceKinds = {'quote', 'commitment', 'invoice'};
+import 'commercial_source_kind.dart';
 
 /// The commercial commitment or document a line comes from, and its frozen
 /// source line: a quote line behind an invoice line, the original line behind
@@ -24,7 +22,11 @@ class CommercialSourceRef {
   final String revision;
   final String lineId;
 
-  bool get known => _commercialSourceKinds.contains(kind);
+  /// [kind] as this app reads it.
+  CommercialSourceKind get origin => CommercialSourceKind.fromWire(kind);
+
+  /// A source this version can act on; others stay readable.
+  bool get known => CommercialSourceKind.lineSources.contains(origin);
 
   Map<String, Object?> toJson() => {
     'kind': kind,
