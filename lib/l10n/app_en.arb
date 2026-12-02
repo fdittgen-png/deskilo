@@ -35370,7 +35370,7 @@
   "@paymentTermProfileNameTaken": {
     "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
   },
-  "paymentTermProfileNet": "Net {days} days",
+  "paymentTermProfileNet": "{days, plural, one{Net 1 day} other{Net {days} days}}",
   "@paymentTermProfileNet": {
     "description": "#4522 the name of a built-in profile made from a supplier's days: due that many days after the bill's date.",
     "placeholders": {

@@ -179,5 +179,5 @@
   "@paymentTermProfileNone": {
     "description": "#4522 payment-term profiles: paymentTermProfileNone"
   },
-  "paymentTermProfileNet": "Netto a {days} giorni"
+  "paymentTermProfileNet": "{days, plural, one{Netto a 1 giorno} other{Netto a {days} giorni}}"
 }

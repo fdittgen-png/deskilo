@@ -27044,7 +27044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String paymentTermProfileNet(int days) {
-    return 'Netto $days Tage';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Netto $days Tage',
+      one: 'Netto 1 Tag',
+    );
+    return '$_temp0';
   }
 
   @override

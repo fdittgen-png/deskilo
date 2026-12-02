@@ -15504,7 +15504,7 @@
   "@paymentTermProfileNameTaken": {
     "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
   },
-  "paymentTermProfileNet": "Netto {days} Tage",
+  "paymentTermProfileNet": "{days, plural, one{Netto 1 Tag} other{Netto {days} Tage}}",
   "paymentTermProfileNewTitle": "Neues Zahlungsprofil",
   "@paymentTermProfileNewTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
