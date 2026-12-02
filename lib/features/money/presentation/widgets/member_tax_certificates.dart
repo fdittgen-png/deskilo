@@ -27,11 +27,11 @@ import '../invoice_actions.dart';
 /// #4501 -- a certificate's state, or that it is multistate.
 String _stateName(AppLocalizations l10n, String state) => state == multistateCertificate ? l10n.taxCertMultistate : state;
 
-String _kindName(AppLocalizations l10n, String kind) => switch (kind) {
-  'resale' => l10n.taxCertKindResale,
-  'nonprofit' => l10n.taxCertKindNonprofit,
-  'government' => l10n.taxCertKindGovernment,
-  _ => l10n.taxCertKindOther,
+String _kindName(AppLocalizations l10n, String kind) => switch (TaxExemptionKind.values.asNameMap()[kind]) {
+  TaxExemptionKind.resale => l10n.taxCertKindResale,
+  TaxExemptionKind.nonprofit => l10n.taxCertKindNonprofit,
+  TaxExemptionKind.government => l10n.taxCertKindGovernment,
+  TaxExemptionKind.other || null => l10n.taxCertKindOther,
 };
 
 final _isoDay = RegExp(r'^\d{4}-\d{2}-\d{2}$');
