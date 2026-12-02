@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4185 -- the counter's receipts screen: what the till made, and the sale whose card answer was lost waiting for someone
-// who may see the finances. It reads from the counter's book, and a failed read says so in words with a retry.
+// who may see the finances. It reads from the counter's book, and a failed read says so in words with a retry. #4576 --
+// the Demo's Saturday morning lists its twenty receipts.
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/demo/data/demo_till_saturday.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
@@ -62,6 +65,18 @@ void main() {
           await tester.pump();
           await tester.scrollUntilVisible(find.byKey(ValueKey('counter-receipt-$id')), 300, scrollable: list);
           expect(find.byKey(ValueKey('counter-receipt-$id')), findsOneWidget);
+        }
+      });
+
+      testWidgets('the Demo Saturday reads on the receipts: the weighed beans, the approved discount, the recovered card', (tester) async {
+        // #4576 -- the twenty baskets of the Demo's Saturday morning, listed newest first
+        final till = seedDemoSaturday(DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, drawer: DemoTillDrawer(), clock: () => DateTime.utc(2026, 12, 2, 10)));
+        await _open(tester, till, size);
+        final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
+        for (final n in const [18, 12, 8, 4, 1]) {
+          final row = find.byKey(ValueKey('counter-receipt-demo-receipt-saturday-$n'));
+          await tester.scrollUntilVisible(row, 300, scrollable: list);
+          expect(row, findsOneWidget);
         }
       });
 

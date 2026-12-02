@@ -27985,6 +27985,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los check-ins espontáneos siguen siendo posibles, incluidas las horas extra vespertinas; reservar por adelantado fuera del horario se rechaza.';
 
   @override
+  String get policySeriesDesc =>
+      'Cuántos días después de su primera reserva puede durar una reserva periódica. Un final posterior se rechaza.';
+
+  @override
+  String get policySeriesTitle => 'Serie más larga';
+
+  @override
   String get policySimultaneousDesc =>
       'Cuántas reservas superpuestas puede tener un miembro. 1 mantiene un solo sitio a la vez.';
 
@@ -43669,6 +43676,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillConfirmSale => 'Confirmar la venta';
 
   @override
+  String get tillCustomerAdd => 'Indicar el cliente';
+
+  @override
+  String get tillCustomerNone => 'Sin cliente';
+
+  @override
+  String get tillCustomerRequired =>
+      'Esta empresa indica un cliente en cada venta';
+
+  @override
+  String get tillCustomerSearch => 'Buscar un miembro';
+
+  @override
   String tillDayAmountLine(String label, String amount) {
     return '$label: $amount';
   }
@@ -44551,7 +44571,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillNoteHint => 'Se imprime en el ticket del cliente';
 
   @override
-  String get tillNoteOffline => 'Sin nota mientras la caja vende sin conexión';
+  String get tillNoteOffline =>
+      'Sin cliente ni nota mientras la caja vende sin conexión';
 
   @override
   String get tillNoteTitle => 'Nota en el ticket';

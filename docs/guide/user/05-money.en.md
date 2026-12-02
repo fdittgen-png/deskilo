@@ -1097,6 +1097,8 @@ To choose the lot yourself, press **Choose the lot** on the line: the lots on ha
 
 The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
 
+**Name the customer** under the lines picks the member the sale is made to, found by name; the receipt is then theirs. **Customer** changes it until the sale is paid, and **No customer** takes it away. Where the business names a customer on every sale (the counter setting **Sales without a named customer**), the till says so while none is named, and refuses the payment without one. The next customer starts without one. While the till sells offline, a sale keeps no customer.
+
 **Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
 
 <!-- anchor: user.money.till.keys -->
@@ -1166,7 +1168,7 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
-**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty cash sales, 12.40 of oat milk paid out for its bill, and 1 012.35 counted against 1 012.85 expected, the 0.50 missing closed with **Coin dropped**.
+**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
 
 <!-- anchor: user.money.till-categories -->
 ### Group the till's keys in categories
@@ -1212,7 +1214,7 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Widgets you can add
 
-**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer's note. An item key asks which item it sells; a function key asks which function it runs.
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer and note. An item key asks which item it sells; a function key asks which function it runs.
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 

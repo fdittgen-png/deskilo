@@ -1097,6 +1097,8 @@ Um die Charge selbst zu wählen, tippen Sie auf der Zeile auf **Charge wählen**
 
 Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; leer sagt er *Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.* Tippen Sie auf eine Zeile, um ihre **Verkaufte Menge** zu ändern, oder nehmen Sie sie mit *… aus dem Warenkorb nehmen* heraus, solange sie nicht bezahlt ist. Der Server preist jede Zeile nach einer Änderung neu, und die Kasse zeigt den **Zu zahlender Betrag** mit Steuer.
 
+**Kunden angeben** unter den Zeilen wählt das Mitglied, an das verkauft wird, nach seinem Namen; der Bon gehört dann ihm. **Kunde** ändert ihn, solange der Verkauf nicht bezahlt ist, und **Kein Kunde** nimmt ihn weg. Wo das Unternehmen bei jedem Verkauf einen Kunden angibt (die Theken-Einstellung **Verkäufe ohne genannten Kunden**), sagt die Kasse das, solange keiner angegeben ist, und lehnt die Zahlung ohne Kunden ab. Der nächste Kunde beginnt ohne. Solange die Kasse offline verkauft, behält ein Verkauf keinen Kunden.
+
 **Notiz hinzufügen** unter den Zeilen schreibt die Notiz des Kunden zum Verkauf: bis zu 500 Zeichen, auf dem Bon unter der Zahlung gedruckt. Ändern Sie sie mit **Notiz auf dem Bon**, solange der Verkauf nicht bezahlt ist; leer gespeichert, verschwindet sie. Der nächste Kunde beginnt ohne Notiz. Solange die Kasse offline verkauft, behält ein Verkauf keine Notiz.
 
 <!-- anchor: user.money.till.keys -->
@@ -1166,7 +1168,7 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
 
-**Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Barverkäufe, 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 1 012,35 gezählt gegen 1 012,85 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
+**Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Verkäufe (neunzehn bar, einer per Karte, deren Antwort verloren ging und aus dem Journal des Terminals gelesen wurde; zwei mit an der Waage gewogenen Bohnen, einer mit einem Rabatt, den eine vorgesetzte Person freigab), 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 952,14 gezählt gegen 952,64 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
 
 <!-- anchor: user.money.till-categories -->
 ### Die Tasten der Kasse in Kategorien gruppieren
@@ -1212,7 +1214,7 @@ Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie 
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Die Elemente zum Hinzufügen
 
-**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld, vorgeschlagene Scheine sowie die Notiz des Kunden. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
+**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld, vorgeschlagene Scheine sowie Kunde und Notiz. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
 
 An der Kasse folgen diese Elemente dem Verkauf. **Summe und Rückgeld** zeigt den zu zahlenden Betrag und, sobald ein Verkauf bar bezahlt ist, das Rückgeld. Der Warenkorb zeigt, wie viele Positionen der Verkauf hat und was sie ergeben; die Positionen ändern Sie im Warenkorb neben den Tasten. **Vorgeschlagene Scheine** bietet die Scheine an, die ein Kunde geben kann: Tippen Sie auf einen, wird der Verkauf damit bar bezahlt, und die Kasse nennt das Rückgeld. Das Scanfeld sitzt in seinem Element; ein Layout ohne dieses behält das Scanfeld über den Tasten.
 

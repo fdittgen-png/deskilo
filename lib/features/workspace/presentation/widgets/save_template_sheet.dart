@@ -71,15 +71,13 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   }
 
   static String neverLabel(AppLocalizations l10n, NeverPublished n) =>
-      switch (n.entity) {
-        'sites' => l10n.libraryNeverSites,
-        'payment_instructions' => l10n.libraryNeverPayment,
-        'document_design' =>
-          l10n.libraryNeverDocumentDesign,
-        'document_links' =>
-          l10n.libraryNeverDocumentLinks,
-        'invitations' => l10n.libraryNeverInvitations,
-        _ => n.reason,
+      switch (n.kind) {
+        TemplateEntity.sites => l10n.libraryNeverSites,
+        TemplateEntity.paymentInstructions => l10n.libraryNeverPayment,
+        TemplateEntity.documentDesign => l10n.libraryNeverDocumentDesign,
+        TemplateEntity.documentLinks => l10n.libraryNeverDocumentLinks,
+        TemplateEntity.invitations => l10n.libraryNeverInvitations,
+        TemplateEntity.identity || TemplateEntity.other => n.reason,
       };
 
   Future<void> _publish(TemplatePublication publication) async {
@@ -134,7 +132,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
           final groups = publication?.groups ?? const <TemplateGroup>[];
           final chosen = _groups ??= groups.toSet();
           final strippedIdentity = publication?.published.any((p) =>
-                  p.entity == 'identity' &&
+                  p.kind == TemplateEntity.identity &&
                   chosen.contains(p.group) &&
                   p.stripped.isNotEmpty) ??
               false;

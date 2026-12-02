@@ -125,7 +125,7 @@ function workHours(){
 }
 function bookingRules(){const w=workHours(),policies=on('bookingPolicies');
  return {granularity:S.granularity,open_weekdays:S.weekdays.map(d=>int(d,1)),legend_profile:S.policies.legendProfile||'full',
-  advance_horizon_days:int(S.horizonDays,90),min_duration_minutes:int(S.minDuration,30),max_duration_minutes:int(S.maxDuration,1440),
+  advance_horizon_days:int(S.horizonDays,90),max_series_days:int(S.seriesDays,180),min_duration_minutes:int(S.minDuration,30),max_duration_minutes:int(S.maxDuration,1440),
   work_start_minutes:w.start,half_boundary_minutes:w.boundary,work_end_minutes:w.end,half_day_hours:w.half,full_day_hours:w.full,
   // Without the booking policies switch, the policies' documented off-values.
   outside_hours_mode:policies?(S.policies.outsideHours||'charged'):'charged',
@@ -336,6 +336,7 @@ function parseBack(text){
 function parseLegacySetup(su,ans){if(!su)return ans;
  const av=su.querySelector('availability');if(av){ans.granularity=av.getAttribute('granularity')||ans.granularity;ans.dayStart=av.getAttribute('day-start')||ans.dayStart;ans.boundary=av.getAttribute('half-boundary')||ans.boundary;ans.dayEnd=av.getAttribute('day-end')||ans.dayEnd;ans.weekdays=(av.getAttribute('open-weekdays')||'1,2,3,4,5').split(',');ans.closures=[...av.querySelectorAll('closure')].map(c=>c.getAttribute('day'));ans.policies={allowPast:av.getAttribute('allow-past-bookings')==='true',adminCheckout:(av.getAttribute('admin-check-out')??av.getAttribute('admin-checkout'))==='true',...(av.hasAttribute('outside-hours-mode')?{outsideHours:av.getAttribute('outside-hours-mode')}:{}),...(av.hasAttribute('grid-within-hours')?{gridHours:av.getAttribute('grid-within-hours')==='true'}:{}),simultaneous:av.getAttribute('simultaneous-reservations')||'1',legendProfile:av.getAttribute('legend-profile')||'full'};
   ans.horizonDays=av.getAttribute('advance-horizon-days')||ans.horizonDays;
+  ans.seriesDays=av.getAttribute('max-series-days')||ans.seriesDays;
   ans.minDuration=av.getAttribute('min-duration-minutes')||ans.minDuration;
   ans.maxDuration=av.getAttribute('max-duration-minutes')||ans.maxDuration;
   const he=av.querySelector('hour-equivalents');if(he){ans.halfDayHours=he.getAttribute('half-day')||ans.halfDayHours;ans.fullDayHours=he.getAttribute('full-day')||ans.fullDayHours}}

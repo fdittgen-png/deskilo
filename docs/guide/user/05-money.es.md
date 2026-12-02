@@ -1097,6 +1097,8 @@ Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lote
 
 La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía, dice *Toque un artículo para empezar una venta.* Toque una línea para cambiar su **Cantidad vendida**, o quítela con *Quitar … de la cesta*, mientras no esté pagada. El servidor vuelve a poner precio a cada línea tras un cambio, y la caja muestra el **Total a pagar** con los impuestos incluidos.
 
+**Indicar el cliente** bajo las líneas elige el miembro al que se hace la venta, buscado por su nombre; el ticket es entonces suyo. **Cliente** lo cambia mientras la venta no esté pagada, y **Sin cliente** lo quita. Donde la empresa indica un cliente en cada venta (el ajuste del mostrador **Ventas sin cliente nombrado**), la caja lo dice mientras no se indique ninguno, y rechaza el pago sin cliente. El siguiente cliente empieza sin él. Mientras la caja vende sin conexión, una venta no guarda ningún cliente.
+
 **Añadir una nota** bajo las líneas escribe la nota del cliente de la venta: hasta 500 caracteres, impresa en el ticket bajo el pago. Cámbiela con **Nota en el ticket** mientras la venta no esté pagada; guardada vacía, desaparece. El siguiente cliente empieza sin nota. Mientras la caja vende sin conexión, una venta no guarda ninguna nota.
 
 <!-- anchor: user.money.till.keys -->
@@ -1166,7 +1168,7 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
 
-**Guardar en A4 para la contabilidad** guarda el informe en PDF en una hoja A4, en cualquier dispositivo y sea cual sea el papel de la caja. En la Demo, el sábado del mostrador ya está cerrado: abierto con 150,00, veinte ventas en efectivo, 12,40 de leche de avena pagados desde el cajón por su factura, y 1 012,35 contados frente a 1 012,85 esperados; los 0,50 que faltan se cerraron con **Coin dropped**.
+**Guardar en A4 para la contabilidad** guarda el informe en PDF en una hoja A4, en cualquier dispositivo y sea cual sea el papel de la caja. En la Demo, el sábado del mostrador ya está cerrado: abierto con 150,00, veinte ventas (diecinueve en efectivo, una con tarjeta cuya respuesta se perdió y se leyó del diario del terminal; dos con café pesado en la balanza, una con un descuento que aprobó un responsable), 12,40 de leche de avena pagados desde el cajón por su factura, y 952,14 contados frente a 952,64 esperados; los 0,50 que faltan se cerraron con **Coin dropped**.
 
 <!-- anchor: user.money.till-categories -->
 ### Agrupar las teclas de la caja en categorías
@@ -1212,7 +1214,7 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Los elementos que puede añadir
 
-**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, billetes sugeridos, y nota del cliente. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, billetes sugeridos, y cliente y nota. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
 
 En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 

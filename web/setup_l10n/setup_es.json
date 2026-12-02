@@ -221,6 +221,8 @@
  "availLimits": "Límites de reserva",
  "availHorizon": "Horizonte de reserva",
  "availHorizonHint": "Más allá, la reserva se rechaza.",
+ "availSeries": "Serie más larga",
+ "availSeriesHint": "Un final posterior de una reserva periódica se rechaza.",
  "availMinDuration": "Duración mínima",
  "availMinDurationHint": "Una llegada a las 11:45 con el límite de las 12:00 se rechaza por demasiado corta.",
  "availMaxDuration": "Duración máxima",

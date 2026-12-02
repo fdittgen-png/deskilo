@@ -16108,6 +16108,8 @@
   "policyOutsideHoursTitle": "Fuori dagli orari di apertura",
   "policyOutsideHoursWalkUp": "Solo spontaneo",
   "policyOutsideHoursWalkUpDesc": "I check-in spontanei restano possibili, straordinari serali compresi; prenotare in anticipo fuori dagli orari viene rifiutato.",
+  "policySeriesDesc": "Quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente. Una fine successiva viene rifiutata.",
+  "policySeriesTitle": "Serie più lunga",
   "policySimultaneousDesc": "Quante prenotazioni sovrapposte può avere un membro. 1 mantiene un solo posto alla volta.",
   "policySimultaneousTitle": "Prenotazioni simultanee per membro",
   "portalActionFailed": "Impossibile salvare la modifica. Riprovi.",
@@ -25809,6 +25811,10 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCustomerAdd": "Indica il cliente",
+  "tillCustomerNone": "Nessun cliente",
+  "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita",
+  "tillCustomerSearch": "Cerca un membro",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Vendite per aliquota",
   "tillDayByTender": "Incassi per mezzo di pagamento",
@@ -26136,7 +26142,7 @@
   "tillNotReadyHint": "Non viene numerato né incassato nulla finché l'operazione del paese non è supportata.",
   "tillNoteAdd": "Aggiungi una nota",
   "tillNoteHint": "Stampata sullo scontrino del cliente",
-  "tillNoteOffline": "Nessuna nota mentre la cassa vende offline",
+  "tillNoteOffline": "Né cliente né nota mentre la cassa vende offline",
   "tillNoteTitle": "Nota sullo scontrino",
   "tillNothingToReprint": "Ancora nessuna vendita da ristampare.",
   "tillOfflineBanner": "Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.",

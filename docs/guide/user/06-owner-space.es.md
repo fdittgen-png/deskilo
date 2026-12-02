@@ -417,10 +417,11 @@ Usted quiere decir con cuánta antelación se puede reservar, cuán corta o larg
 **Pasos**
 
 1. En [Disponibilidad](app:/availability), busque **Reservas simultáneas por miembro** y use los botones de menos y más.
-2. En **Límites de reserva**, fije el **Horizonte de reserva**, la **Duración mínima** y la **Duración máxima**.
+2. En **Límites de reserva**, fije el **Horizonte de reserva**, la **Serie más larga**, la **Duración mínima** y la **Duración máxima**.
 
 **Conviene saber**
 
+- **Serie más larga** es cuántos días después de su primera reserva puede durar una reserva periódica (180 días salvo que lo cambie). Un final posterior se rechaza.
 - **Reservas simultáneas por miembro** es cuántas reservas superpuestas puede tener un miembro. Con 1 solo tiene un lugar a la vez.
 - Una reserva termina el día en que empieza, de modo que un día completo es lo más largo que puede ser.
 - El mínimo no puede superar el máximo; de lo contrario no se aceptaría ninguna reserva. La pantalla se lo advierte.

@@ -133,7 +133,7 @@ class AvailabilityPolicies extends StatelessWidget {
     ),
   ];
 
-  /// The three numeric limits (#649).
+  /// The numeric limits (#649) and the longest series (#4572).
   List<Widget> _limits(BuildContext context, AppLocalizations l10n) => [
     // #649 — the three numeric limits the server has enforced
     // since 0006 but nothing could set. Shown with the values
@@ -166,6 +166,18 @@ class AvailabilityPolicies extends StatelessWidget {
       format: l10n.policyDaysValue,
       onChanged: (v) =>
           actions.setLimit(BookingPolicies.advanceHorizonDaysKey, v),
+    ),
+    // #4572 — how far after its first booking a series may run; create_series refuses a later end.
+    LimitTile(
+      key: const ValueKey('availability-policy-series-title'),
+      keySuffix: 'series',
+      icon: Icons.event_repeat_outlined,
+      title: l10n.policySeriesTitle,
+      description: l10n.policySeriesDesc,
+      value: policies.maxSeriesDays,
+      options: seriesOptions,
+      format: l10n.policyDaysValue,
+      onChanged: (v) => actions.setLimit(BookingPolicies.maxSeriesDaysKey, v),
     ),
     LimitTile(
       key: const ValueKey('availability-policy-min-duration-title'),

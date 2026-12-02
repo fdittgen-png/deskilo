@@ -156,6 +156,7 @@ void main() {
         BookingPolicies.advanceHorizonDaysKey,
         BookingPolicies.minDurationMinutesKey,
         BookingPolicies.maxDurationMinutesKey,
+        BookingPolicies.maxSeriesDaysKey,
       ];
       for (final key in keys) {
         // snake_case key -> kebab-case XML attribute.

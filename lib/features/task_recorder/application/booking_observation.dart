@@ -20,6 +20,7 @@ import 'package:meta/meta.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/trace/trace_logger.dart' show isTransientNetworkFailure;
 import '../domain/action_registry.dart';
+import '../domain/booking_field.dart';
 
 /// One observation to hand to the recorder.
 typedef Observation = ({String outcome, Map<String, Object?> payload});
@@ -30,9 +31,9 @@ Map<String, Object?> bookingAttemptPayload({
   required bool series,
   required bool checkIn,
 }) => {
-  'for_whom': forSomeoneElse ? 'other_member' : 'self',
-  'repeat': series ? 'series' : 'once',
-  'check_in': checkIn ? 'yes' : 'no',
+  BookingField.forWhom.wire: forSomeoneElse ? 'other_member' : 'self',
+  BookingField.repeat.wire: series ? 'series' : 'once',
+  BookingField.checkIn.wire: checkIn ? 'yes' : 'no',
 };
 
 /// What was asked for, as the values a recording that captures values keeps:

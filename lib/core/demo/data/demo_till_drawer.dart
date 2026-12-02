@@ -53,6 +53,9 @@ class _Session {
   int cashSales = 0;
   int cashRefunds = 0;
 
+  /// #4576 -- the card sales of the session: not in the drawer, in the day's sales by tender.
+  int cardSales = 0;
+
   /// #4373 -- the cash of offline sales the server refused: it is in the drawer, so it is in the expected cash.
   int offlineRefused = 0;
   bool closed = false;
@@ -114,6 +117,14 @@ class DemoTillDrawer implements TillDrawerPort {
     final s = _openOn(tillId);
     if (s == null) return;
     s.cashSales += amountMinor;
+    if (number.isNotEmpty) s.receipts.add(number);
+  }
+
+  /// #4576 -- a card sale of [amountMinor] made on [tillId]'s open session: in the day's sales, never in the drawer.
+  void recordCardSale(String tillId, int amountMinor, {String number = ''}) {
+    final s = _openOn(tillId);
+    if (s == null) return;
+    s.cardSales += amountMinor;
     if (number.isNotEmpty) s.receipts.add(number);
   }
 
@@ -407,6 +418,7 @@ class DemoTillDrawer implements TillDrawerPort {
   /// The numbered report of the closed [sessions] on [businessDate].
   DayReport _report(List<_Session> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
+    final card = sessions.fold<int>(0, (a, s) => a + s.cardSales);
     final numbers = [for (final s in sessions) ...s.receipts];
     return DayReport(
       dayCloseId: _id('day'),
@@ -427,8 +439,8 @@ class DemoTillDrawer implements TillDrawerPort {
       ],
       differencesMinor: sessions.fold(0, (a, s) => a + s.counted - s.expected),
       salesByRate: const [],
-      salesByTender: sold == 0 ? const {} : {'cash': sold},
-      salesTotalMinor: sold,
+      salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card},
+      salesTotalMinor: sold + card,
       firstReceipt: numbers.isEmpty ? '' : numbers.first,
       lastReceipt: numbers.isEmpty ? '' : numbers.last,
       correctionsMinor: 0,

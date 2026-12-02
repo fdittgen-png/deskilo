@@ -54,6 +54,9 @@ class TillSession {
   /// #4583 -- the customer's note the receipt prints: kept with the basket and sent with every draft; empty for none.
   final ValueNotifier<String> note = ValueNotifier('');
 
+  /// #4583 -- the member the sale is made to, sent with every draft like the note; null for nobody named.
+  final ValueNotifier<TillCustomer?> customer = ValueNotifier(null);
+
   /// #4373 -- selling offline: what the till shows of it, and what it needs to do it (no kit: the business sells online only).
   late final TillOfflineController _offlineMode = TillOfflineController(_Host(this));
   ValueNotifier<TillOfflineStatus> get offline => _offlineMode.status;
@@ -251,6 +254,13 @@ class TillSession {
     return _now.lines.isEmpty ? Future.value() : _price(_now.lines);
   });
 
+  /// #4583 -- names the sale's customer (null: nobody), under the note's rules: priced again, not once sold, not offline.
+  Future<void> setCustomer(TillCustomer? who) => _serial(() {
+    if (!_open || _offlineMode.status.value.active || who == customer.value) return Future.value();
+    customer.value = who;
+    return _now.lines.isEmpty ? Future.value() : _price(_now.lines);
+  });
+
   /// Prices the basket again as it is: the retry of a pricing that failed, under the request id it already had.
   Future<void> retry() => _serial(() => _open ? _price(_now.lines, again: true) : Future.value());
 
@@ -294,8 +304,8 @@ class TillSession {
 
   Future<TillDraft> _draft(List<TillLine> lines, {String? receiptId, int? revision, _Attempt? reuse}) async {
     Future<TillDraft> call(String? rid, int? rev, {_Attempt? same}) {
-      final header = TillDraftHeader(tillId: tillId, note: note.value);
-      final key = '${_linesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}|${note.value}';
+      final header = TillDraftHeader(tillId: tillId, note: note.value, customerId: customer.value?.id);
+      final key = '${_linesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}|${note.value}|${header.customerId ?? ''}';
       final attempt = same != null && same.key == key ? same : _Attempt(key, _requestIds(), receiptId: rid, revision: rev);
       _draftAttempt = attempt;
       return port.draft(workspaceId, requestId: attempt.requestId, lines: lines, receiptId: rid, expectedRevision: rev, header: header).timeout(callTimeout);
@@ -467,7 +477,10 @@ class TillSession {
     _tenders = null;
     _last = null;
     _offlineMode.clearSale();
-    if (!_disposed) note.value = '';
+    if (!_disposed) {
+      note.value = '';
+      customer.value = null;
+    }
     _set(const TillState());
   }
 
@@ -484,6 +497,7 @@ class TillSession {
     _offlineMode.dispose();
     chosenTill.dispose();
     note.dispose();
+    customer.dispose();
     state.dispose();
   }
 }
