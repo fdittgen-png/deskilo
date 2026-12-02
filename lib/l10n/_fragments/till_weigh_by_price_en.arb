@@ -26,7 +26,7 @@
   },
   "tillAskedRounded": "The weight comes to {amount}, the nearest amount it can.",
   "@tillAskedRounded": {
-    "description": "#4574 a weighed item sold by price",
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -35,7 +35,7 @@
   },
   "tillAskedLine": "{amount} asked",
   "@tillAskedLine": {
-    "description": "#4574 a weighed item sold by price",
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
     "placeholders": {
       "amount": {
         "type": "String"

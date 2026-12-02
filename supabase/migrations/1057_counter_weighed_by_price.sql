@@ -230,4 +230,4 @@ end;
 $function$;
 revoke execute on function public.counter_line_prices(uuid, text, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1058);
+select public.set_deskilo_schema_version(1057);

@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4574/1057 restates counter_line_prices from 1055's body (its newest definition; supabase/schema/functions/ predicted
+  // after 1055) and adds only the amount asked of a weighed item read into the quantity. pgTAP 661, 659, 657 and 656
+  // green on dev with 1055 and 1057, rolled back.
+  'counter_line_prices@1057',
   // #4575/1055 restates counter_line_prices from the LIVE dev body (pg_get_functiondef at schema 1053, 1053's text) and
   // changes only the discount above the limit: the cashier's approveCounterDiscounts or an approval of this receipt, item
   // and percent, stamped on the line; a body's approver taken out. has_permission_raw and member_permission_raw from their

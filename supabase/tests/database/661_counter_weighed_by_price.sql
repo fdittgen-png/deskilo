@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4574 (1058): a weighed item sold by price. The amount asked gives the exact weight at the item's price -- the fewest
+-- #4574 (1057): a weighed item sold by price. The amount asked gives the exact weight at the item's price -- the fewest
 -- decimals whose line comes to it, in a currency of 0, 2 or 3 decimals -- the line holds that quantity and the amount
 -- asked, and the quantity a body sends is never the word; an amount not above zero, or one asked of an item not weighed
 -- or at another price, is refused in words; an item weighed by its group is sold by price too. Rolled back.

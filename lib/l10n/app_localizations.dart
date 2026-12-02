@@ -69518,13 +69518,13 @@ abstract class AppLocalizations {
   /// **'Only a weighed item is sold by price, at its own price.'**
   String get tillAskedItemRefused;
 
-  /// #4574 a weighed item sold by price
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
   ///
   /// In en, this message translates to:
   /// **'{amount} asked'**
   String tillAskedLine(String amount);
 
-  /// #4574 a weighed item sold by price
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
   ///
   /// In en, this message translates to:
   /// **'The weight comes to {amount}, the nearest amount it can.'**
