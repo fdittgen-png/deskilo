@@ -13,9 +13,13 @@ import 'demo_stock_ledger.dart';
 
 /// The Demo's stock reads, for the reference business only.
 class DemoStockQueries implements StockQueries {
-  const DemoStockQueries(this._ledger);
+  const DemoStockQueries(this._ledger, {this.ready});
 
   final DemoStockLedger _ledger;
+
+  /// #4558 -- what the business's seed still writes into [_ledger]: every read waits for it, so the first page
+  /// already holds the seeded movements and a later one never grows on its own.
+  final Future<void>? ready;
 
   /// The business that keeps the shop stock.
   String get workspaceId => _ledger.workspaceId;
@@ -41,6 +45,7 @@ class DemoStockQueries implements StockQueries {
     int limit = 50,
     StockCursor? after,
   }) async {
+    await ready;
     final rows = _mine(workspaceId)
         ? await _ledger.onHand(itemId: itemId, locationId: locationId)
         : <StockOnHandRow>[];
@@ -55,6 +60,7 @@ class DemoStockQueries implements StockQueries {
     int limit = 50,
     StockCursor? after,
   }) async {
+    await ready;
     final rows = [
       if (_mine(workspaceId))
         for (final m in _ledger.movements)
@@ -68,10 +74,12 @@ class DemoStockQueries implements StockQueries {
   }
 
   @override
-  Future<StockMovementRow?> movement(String workspaceId, String movementId) async =>
-      _mine(workspaceId)
-          ? _ledger.movements.where((m) => m.id == movementId).firstOrNull
-          : null;
+  Future<StockMovementRow?> movement(String workspaceId, String movementId) async {
+    await ready;
+    return _mine(workspaceId)
+        ? _ledger.movements.where((m) => m.id == movementId).firstOrNull
+        : null;
+  }
 
   @override
   Future<List<StockPlace>> places(String workspaceId) async =>
