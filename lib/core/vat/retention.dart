@@ -11,7 +11,27 @@ import '../jurisdiction/installed_archives.dart';
 import 'tax_reference_active.dart';
 
 /// The document classes a retention rule is kept for.
-const retentionClasses = ['invoice', 'books', 'correspondence', 'voucher'];
+/// #4418 -- the kinds of record a retention rule is kept for; the name is
+/// the tax reference's key.
+enum RetentionClass { invoice, books, correspondence, voucher }
+
+/// The retention classes as the tax reference keys them, in this order.
+final List<String> retentionClasses = [for (final c in RetentionClass.values) c.name];
+
+/// #4418 -- from when a retention rule counts its years.
+enum RetentionAnchor {
+  documentDate('document_date'),
+  fiscalYearEnd('fiscal_year_end');
+
+  const RetentionAnchor(this.wire);
+
+  /// The value of the rule's `from`.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else counts from the year end.
+  static RetentionAnchor fromWire(String? raw) =>
+      raw == documentDate.wire ? documentDate : fiscalYearEnd;
+}
 
 extension RetentionQueries on TaxReferenceSet {
   /// The row (value, source, confirmed) behind [retentionOf].
@@ -38,7 +58,7 @@ DateTime retentionUntil(
 }) {
   final doc = DateTime.utc(documentDate.year, documentDate.month, documentDate.day);
   DateTime base;
-  if (rule.from == 'document_date') {
+  if (RetentionAnchor.fromWire(rule.from) == RetentionAnchor.documentDate) {
     base = doc;
   } else {
     DateTime opening(int year) {
@@ -100,7 +120,7 @@ List<RetentionRule> retentionRules(String country, {TaxReferenceSet? reference, 
           (
             docClass: docClass,
             years: usYears,
-            from: 'document_date',
+            from: RetentionAnchor.documentDate.wire,
             confirmed: row.confirmed,
             source: row.source,
             bySetting: true,
@@ -135,7 +155,7 @@ String retentionNotice(String country, int year, {TaxReferenceSet? reference}) {
     final rule = row.value as RetentionValue;
     lines
       ..add('$docClass: ${rule.years} years from '
-          '${rule.from == 'document_date' ? 'the document date' : 'the end of the fiscal year'}'
+          '${RetentionAnchor.fromWire(rule.from) == RetentionAnchor.documentDate ? 'the document date' : 'the end of the fiscal year'}'
           ' -> ${isoDay(retentionUntil(rule, DateTime(year, 12, 31)))}'
           '${row.confirmed ? '' : ' (not yet confirmed)'}')
       ..add('  source: ${row.source}');
