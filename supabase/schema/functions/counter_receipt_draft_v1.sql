@@ -50,7 +50,7 @@ begin
   end if;
   -- #4583: the customer's note, printed on the receipt; none is null
   v_note := nullif(btrim(coalesce(p_body ->> 'note', '')), '');
-  if char_length(v_note) > 500 then
+  if char_length(v_note) > 500 or v_note ~ '[\x01-\x08\x0b-\x1f\x7f]' then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'note';
   end if;
   begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when invalid_text_representation then

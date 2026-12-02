@@ -5,11 +5,14 @@
 -- #4583 -- a counter sale carries the customer's note: the till's note cell and its basket set it on the draft, the
 -- receipt prints it. A finalized receipt is never edited (counter_receipts_frozen), so the note it was sold with stays.
 --
---   counter_receipts.note           the note, trimmed; null for none.
---   counter_receipt_draft_v1        restated from 1055: the body's `note` (at most 500 characters, refused in words
---                                   otherwise: receipt_essentials_missing, note) is kept on the receipt and answered back.
+--   counter_receipts.note           the note, trimmed, in plain text (no control character but a line break or a
+--                                   tab); null for none.
+--   counter_receipt_draft_v1        restated from 1055: the body's `note` (at most 500 characters of plain text, refused
+--                                   in words otherwise: receipt_essentials_missing, note) is kept on the receipt and
+--                                   answered back.
 
 alter table public.counter_receipts add column note text;
+-- audience: all row readers
 
 -- ── the draft keeps the note ─────────────────────────────────────────────────
 -- restates 1055: 10 of 120 lines change
@@ -64,7 +67,7 @@ begin
   end if;
   -- #4583: the customer's note, printed on the receipt; none is null
   v_note := nullif(btrim(coalesce(p_body ->> 'note', '')), '');
-  if char_length(v_note) > 500 then
+  if char_length(v_note) > 500 or v_note ~ '[\x01-\x08\x0b-\x1f\x7f]' then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'note';
   end if;
   begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when invalid_text_representation then

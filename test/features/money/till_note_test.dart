@@ -99,6 +99,15 @@ void main() {
       allowInvalid: true,
     );
     expect(withNote, contains('Gift wrap'));
+    final controlled = encodeReceipt(
+      _print(note: 'Gift\x1Bp\x00\x19\x7F'),
+      const EscposProfile(),
+    );
+    expect(
+      latin1.decode(controlled, allowInvalid: true),
+      contains('Gift p   '),
+      reason: 'a control character prints as a space, never as a command',
+    );
     expect(
       withNote.indexOf('Gift wrap'),
       lessThan(withNote.indexOf('Thank you')),

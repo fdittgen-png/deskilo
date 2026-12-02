@@ -222,10 +222,11 @@ class _Bytes {
 
   Uint8List take() => _b.toBytes();
 
+  /// The bytes of [s] as printed text: a control character is a space, never a command to the printer.
   List<int> text(String s) {
     final out = <int>[];
     for (final r in s.runes) {
-      out.add(profile.codePage.byteOf(_plain(r)) ?? 0x3F);
+      out.add(r < 0x20 || r == 0x7F ? 0x20 : profile.codePage.byteOf(_plain(r)) ?? 0x3F);
     }
     return out;
   }

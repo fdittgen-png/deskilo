@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4583 (1058): a counter sale carries the customer's note. The draft keeps it trimmed and answers it back, a draft
--- without one clears it, a note over 500 characters is refused in words, and a finalized receipt keeps the note it was
+-- without one clears it, a note over 500 characters or with a control character is refused in words, and a finalized receipt keeps the note it was
 -- sold with. Rolled back.
 begin;
-select plan(9);
+select plan(10);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -63,6 +63,8 @@ select is(current_setting('t.d3') || ' ' || pg_temp.note(), ' null', 'a note of 
 select is(pg_temp.draft(904, current_setting('t.r')::uuid, 3, repeat('x', 501)), 'ERR DKL02 note',
   'a note over 500 characters is refused in words');
 select is(pg_temp.note(), 'null', 'and changes nothing');
+select is(pg_temp.draft(907, current_setting('t.r')::uuid, 3, 'Gift' || chr(27) || 'p'), 'ERR DKL02 note',
+  'a note with a control character is refused: the receipt prints plain text');
 select is(char_length(pg_temp.f(pg_temp.draft(905, current_setting('t.r')::uuid, 3, repeat('x', 500)), 'note')), 500,
   'a note of 500 characters is kept');
 
