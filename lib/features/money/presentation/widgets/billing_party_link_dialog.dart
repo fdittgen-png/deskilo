@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4168 -- the seller links a billing customer to the business it is: it types
-// the id the business gave it and asks; the business confirms or refuses.
+// the link code the business gave it (#4565) and asks; the business confirms or
+// refuses.
 // While a link is asked or confirmed the dialog shows where it stands and can
 // end it. One request id per intention: pressing Ask again after a lost answer
 // asks once.
@@ -48,14 +49,14 @@ class _BillingPartyLinkDialog extends ConsumerStatefulWidget {
 
 class _BillingPartyLinkDialogState
     extends ConsumerState<_BillingPartyLinkDialog> {
-  final _id = TextEditingController();
+  final _code = TextEditingController();
   String _requestId = newRequestId();
   bool _busy = false;
   String? _problem;
 
   @override
   void dispose() {
-    _id.dispose();
+    _code.dispose();
     super.dispose();
   }
 
@@ -72,7 +73,7 @@ class _BillingPartyLinkDialogState
         .request(
           widget.workspaceId,
           widget.customer.subjectId,
-          _id.text,
+          _code.text,
           _requestId,
         );
     if (!mounted) return;
@@ -83,7 +84,7 @@ class _BillingPartyLinkDialogState
     if (_problem == null) {
       // The next request is another intention.
       _requestId = newRequestId();
-      _id.clear();
+      _code.clear();
       _reload();
     }
   }
@@ -176,10 +177,10 @@ class _BillingPartyLinkDialogState
                           Text(l10n.billingCustomerLinkNone),
                           const FormGap(),
                           AppTextField(
-                            key: const ValueKey('billing-link-id'),
-                            controller: _id,
-                            label: l10n.billingCustomerLinkIdField,
-                            // another id is another intention
+                            key: const ValueKey('billing-link-code'),
+                            controller: _code,
+                            label: l10n.billingCustomerLinkCodeField,
+                            // another code is another intention
                             onChanged: (_) => _requestId = newRequestId(),
                           ),
                         ],

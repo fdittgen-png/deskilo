@@ -5566,16 +5566,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerLinkAction => 'Lier à son entreprise';
 
   @override
+  String get billingCustomerLinkCodeField =>
+      'Le code de liaison qu’elle vous a donné';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Cette demande de liaison a déjà été envoyée avec d\'autres informations. Rien n\'a été enregistré.';
 
   @override
-  String get billingCustomerLinkIdField =>
-      'L’identifiant d’entreprise qu’elle vous a donné';
-
-  @override
   String get billingCustomerLinkIntro =>
-      'Si le client est une entreprise qui utilise cette application, demandez-lui son identifiant d’entreprise : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
+      'Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
 
   @override
   String get billingCustomerLinkNone => 'Non lié à une entreprise.';
@@ -5585,7 +5585,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingCustomerLinkTarget =>
-      'Choisissez une autre entreprise à lier : elle doit exister et être différente de la vôtre. Rien n\'a été enregistré.';
+      'Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.';
 
   @override
   String get billingCustomerLinkVerified => 'Entreprise vérifiée';
@@ -6572,6 +6572,52 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get businessLinkCodeCopied => 'Code copié';
+
+  @override
+  String get businessLinkCodeCopy => 'Copier le code';
+
+  @override
+  String get businessLinkCodeExpired => 'Expiré';
+
+  @override
+  String businessLinkCodeMadeBody(String date) {
+    return 'Donnez ce code au fournisseur. Il n’est affiché que maintenant et sert une fois, jusqu’au $date.';
+  }
+
+  @override
+  String businessLinkCodeMadeOn(String date) {
+    return 'Créé le $date';
+  }
+
+  @override
+  String get businessLinkCodeMadeTitle => 'Le code pour votre fournisseur';
+
+  @override
+  String get businessLinkCodeMake => 'Créer un code';
+
+  @override
+  String businessLinkCodeOpen(String date) {
+    return 'Valable jusqu’au $date';
+  }
+
+  @override
+  String get businessLinkCodeRevoked => 'Révoqué';
+
+  @override
+  String get businessLinkCodeUsed => 'Utilisé';
+
+  @override
+  String get businessLinkCodesEmpty => 'Aucun code créé.';
+
+  @override
+  String get businessLinkCodesSubtitle =>
+      'Créez un code pour un fournisseur qui vous facture : avec lui, le fournisseur demande à lier sa fiche client à cette entreprise. Un code sert une fois, dure deux semaines et peut être révoqué. Vous confirmez ou refusez chaque demande, et un lien n’accorde rien ici.';
+
+  @override
+  String get businessLinkCodesTitle => 'Codes de liaison pour les fournisseurs';
+
+  @override
   String get businessLinkConfirm => 'Confirmer';
 
   @override
@@ -6582,20 +6628,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessLinkGone => 'Ce lien n’est plus disponible.';
-
-  @override
-  String get businessLinkIdCopied => 'Identifiant d’entreprise copié';
-
-  @override
-  String get businessLinkIdCopy => 'Copier l’identifiant';
-
-  @override
-  String get businessLinkIdSubtitle =>
-      'Donnez-le à un fournisseur qui vous facture : il lui permet de demander à lier sa fiche client à cette entreprise. Vous confirmez ou refusez chaque demande, et un lien n’accorde rien ici.';
-
-  @override
-  String get businessLinkIdTitle =>
-      'Votre identifiant d’entreprise pour un fournisseur';
 
   @override
   String get businessLinkNotAllowed =>

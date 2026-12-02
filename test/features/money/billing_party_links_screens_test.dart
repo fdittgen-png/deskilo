@@ -5,11 +5,13 @@
 //   * the business asked reads who asks and for which customer, confirms or
 //     refuses, and ends a confirmed link; a list it may not read says so and
 //     is never "nobody asked";
-//   * the seller asks from the customer's row with the id the business gave
-//     it: an id that is no id is refused before anything is sent, in the same
-//     words as an id of no business; a live link shows where it stands and can
-//     be ended; a confirmed one marks the row "Verified business";
-//   * the business id is shown to an admin only, with its copy button.
+//   * the business makes a link code (#4565): shown once, copied, listed with
+//     the day it stops working, and revoked;
+//   * the seller asks from the customer's row with the code the business gave
+//     it: a text that is no code is refused before anything is sent, in the
+//     same words as a code of no business; a live link shows where it stands
+//     and can be ended; a confirmed one marks the row "Verified business";
+//   * the way to the codes and the requests is shown to an admin only.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -45,6 +47,15 @@ String _workspaceOf(WidgetTester tester, Type screen) =>
     ProviderScope.containerOf(
       tester.element(find.byType(screen)),
     ).read(currentWorkspaceProvider).value!.id;
+
+/// #4565 -- the fake answers in microtasks: a frame for the answer, another for
+/// the reread it causes, then a dialog route's whole transition. Fixed frames, not
+/// a settle, so the screens test keeps its settle budget.
+Future<void> _frames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
 
 void _size(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 1200);
@@ -146,8 +157,64 @@ void main() {
         expect(find.byKey(const ValueKey('customer-links-empty')), findsNothing);
       });
 
-      testWidgets('the seller asks from the customer\'s row; an id that is no '
-          'id is refused before anything is sent', (tester) async {
+      testWidgets('the business makes a code, shown once and copied, then '
+          'revokes it', (tester) async {
+        _size(tester, width);
+        late FakeBillingPartyLinkRepository links;
+        await pumpApp(
+          tester,
+          const CustomerLinksScreen(),
+          overrides: [
+            ...standardTestOverrides(),
+            billingPartyLinkRepositoryProvider.overrideWith(
+              (ref) => links = FakeBillingPartyLinkRepository(businesses: {}),
+            ),
+          ],
+        );
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('customer-link-codes-empty')), findsOneWidget);
+        String? copied;
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+            }
+            return null;
+          },
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger
+              .setMockMethodCallHandler(SystemChannels.platform, null),
+        );
+
+        await tester.tap(find.byKey(const ValueKey('customer-link-code-make')));
+        await _frames(tester);
+        expect(links.calls, contains('makeCode'));
+        final shown = tester
+            .widget<SelectableText>(find.byKey(const ValueKey('customer-link-code-value')))
+            .data!;
+        expect(billingPartyLinkCodeOf(shown), isNotNull, reason: 'a code as the server reads one');
+        await tester.tap(find.byKey(const ValueKey('customer-link-code-copy')));
+        await tester.pump();
+        expect(copied, shown, reason: 'the code shown is the code copied');
+        await tester.tap(find.byKey(const ValueKey('customer-link-code-close')));
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('customer-link-code-value')), findsNothing,
+            reason: 'shown once: the list never shows a code');
+        expect(find.textContaining(_en.businessLinkCodeOpen('')), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'nothing overflows');
+
+        final id = (await links.codesOf(_workspaceOf(tester, CustomerLinksScreen))).single.id;
+        await tester.tap(find.byKey(ValueKey('customer-link-code-revoke-$id')));
+        await _frames(tester);
+        expect(links.calls, contains('revokeCode'));
+        expect(find.text(_en.businessLinkCodeRevoked), findsOneWidget);
+        expect(find.byKey(ValueKey('customer-link-code-revoke-$id')), findsNothing);
+      });
+
+      testWidgets('the seller asks from the customer\'s row; a text that is no '
+          'code is refused before anything is sent', (tester) async {
         _size(tester, width);
         final customers = FakeBillingCustomerRepository();
         late FakeBillingPartyLinkRepository links;
@@ -178,15 +245,16 @@ void main() {
         expect(find.text(_en.billingCustomerLinkIntro), findsOneWidget);
         expect(find.text(_en.billingCustomerLinkNone), findsOneWidget);
 
-        await tester.enterText(find.byKey(const ValueKey('billing-link-id')), 'Lindner');
+        final code = (await links.makeCode(_practice, 'code-1')).text!;
+        await tester.enterText(find.byKey(const ValueKey('billing-link-code')), 'Lindner');
         await tester.tap(find.byKey(const ValueKey('billing-link-ask')));
         await tester.pumpAndSettle();
         expect(find.text(_en.billingCustomerLinkTarget), findsOneWidget);
         expect(links.calls, isNot(contains('request')), reason: 'nothing was sent');
 
         await tester.enterText(
-          find.byKey(const ValueKey('billing-link-id')),
-          ' ${_practice.toUpperCase()} ',
+          find.byKey(const ValueKey('billing-link-code')),
+          ' ${code.toLowerCase()} ',
         );
         await tester.tap(find.byKey(const ValueKey('billing-link-ask')));
         await tester.pumpAndSettle();
@@ -246,8 +314,8 @@ void main() {
 
   for (final admin in const [true, false]) {
     testWidgets(admin
-        ? 'an admin reads the business id, copies it and reaches the requests'
-        : 'a member who is no admin sees no business id', (tester) async {
+        ? 'an admin reaches the link codes and the requests'
+        : 'a member who is no admin sees neither', (tester) async {
       _size(tester, 390);
       await pumpApp(
         tester,
@@ -267,39 +335,10 @@ void main() {
         ],
       );
       await tester.pumpAndSettle();
-      expect(
-        find.byKey(const ValueKey('business-link-id-value')),
-        admin ? findsOneWidget : findsNothing,
-      );
-      expect(
-        find.byKey(const ValueKey('business-links-asked')),
-        admin ? findsOneWidget : findsNothing,
-      );
-      if (!admin) return;
-      expect(find.text(_en.businessLinkIdSubtitle), findsOneWidget);
-      // Clipboard.setData awaits the platform channel, which has no handler
-      // in a widget test: answer it, and keep what was copied.
-      String? copied;
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        (call) async {
-          if (call.method == 'Clipboard.setData') {
-            copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
-          }
-          return null;
-        },
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger
-            .setMockMethodCallHandler(SystemChannels.platform, null),
-      );
-      final shown = tester
-          .widget<SelectableText>(find.byKey(const ValueKey('business-link-id-value')))
-          .data;
-      await tester.tap(find.byKey(const ValueKey('business-link-id-copy')));
-      await tester.pump();
-      expect(copied, shown, reason: 'the id shown is the id copied');
-      expect(find.text(_en.businessLinkIdCopied), findsOneWidget);
+      for (final key in ['business-link-codes', 'business-links-asked']) {
+        expect(find.byKey(ValueKey(key)), admin ? findsOneWidget : findsNothing, reason: key);
+      }
+      if (admin) expect(find.text(_en.businessLinkCodesSubtitle), findsOneWidget);
     });
   }
 }
