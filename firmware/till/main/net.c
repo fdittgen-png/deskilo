@@ -16,6 +16,7 @@
 #include "mbedtls/sha256.h"
 #include "pay_logic.h"
 #include "layout_keys.h"
+#include "board_layout.h"
 #include "text_copy.h"
 #include "esp_crt_bundle.h"
 #include "esp_event.h"
@@ -321,14 +322,15 @@ bool api_leased(char *why_reason, int reason_cap) {
 
 // #4508, #4519 -- the products of the board's till: the items its published layout's keys name, in the keys' order, or
 // the business's first sellable items without a layout (counter_board_catalogue_v1, of the lease's till).
-int api_products(product_t *out, int max, char *why, int cap) {
+int api_products(product_t *out, int max, board_layout_t *layout, char *why, int cap) {
     char ids[MAX_PRODUCTS][40];
     cJSON *args = cJSON_CreateObject();
     cJSON_AddNumberToObject(args, "max", max < MAX_PRODUCTS ? max : MAX_PRODUCTS);
     int st = command("catalogue", args);
     if (st != 200) { say(why, cap, T(S_WHY_PRODUCTS), st); return -1; }
     cJSON *cat = cJSON_Parse(s_resp);
-    int keys = layout_item_ids(cJSON_GetObjectItem(cat, "layout"), ids, max < MAX_PRODUCTS ? max : MAX_PRODUCTS);
+    cJSON *laid = cJSON_DetachItemFromObject(cat, "layout");   // #4589: read once the products are in their order
+    int keys = layout_item_ids(laid, ids, max < MAX_PRODUCTS ? max : MAX_PRODUCTS);
     if (keys > 0) trace("layout: %d item keys", keys);
     cJSON *j = cJSON_GetObjectItem(cat, "items");
     int n = 0;
@@ -361,6 +363,12 @@ int api_products(product_t *out, int max, char *why, int cap) {
         memcpy(out, sorted, sizeof sorted[0] * m);
         n = m;
     }
+    // #4589 -- the layout as the board draws it, its item keys on the products just read
+    if (layout) {
+        board_layout_read(laid, out, n, layout);
+        if (layout->n_pages > 0) trace("layout: %d pages, %s", layout->n_pages, board_layout_sells(layout) ? "drawn" : "nothing to sell");
+    }
+    cJSON_Delete(laid);
     return n;
 }
 

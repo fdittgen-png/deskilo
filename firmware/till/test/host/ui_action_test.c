@@ -35,6 +35,9 @@ static bool rec_raw(int *rx, int *ry) {
 static touch_cal_t saved_cal;
 static int cal_saves;
 static void rec_save_cal(const touch_cal_t *c) { saved_cal = *c; cal_saves++; }
+// #4589 the published layout the port hands the screen
+static board_layout_t test_layout;
+static void rec_layout(board_layout_t *out) { *out = test_layout; }
 static void forget(void) { sent_kind = sent_index = -1; sent_value = 0; sent_count = 0; }
 
 // ---- a display in memory and a pointer ----
@@ -143,12 +146,94 @@ static void link_screens(void) {
     CHECK(find(lv_layer_top(), T(S_ST_CONNECT)) == NULL, "a selling board shows the till, not the link");
 }
 
+// Taps the button whose label starts with [prefix]; false when none is visible.
+static bool press_prefix(const char *prefix) {
+    lv_obj_t *l = find_prefix(lv_scr_act(), prefix);
+    if (!l) return false;
+    lv_area_t a; lv_obj_get_coords(lv_obj_get_parent(l), &a);
+    px = (a.x1 + a.x2) / 2; py = (a.y1 + a.y2) / 2; pressed = 1; pump(60); pressed = 0; pump(60);
+    return true;
+}
+static bl_cell_t cell(bl_kind_t kind, int col, int row, int cs, int rs, int arg, bl_fn_t fn, int label) {
+    return (bl_cell_t){.kind = kind, .col = col, .row = row, .col_span = cs, .row_span = rs, .arg = arg, .fn = fn, .label = label};
+}
+// #4589 -- a published layout of two pages: drawn instead of the fixed keys, its tabs, keys and tools work; gone again,
+// the fixed screen is back.
+static void published_layout(void) {
+    memset(&test_layout, 0, sizeof test_layout);
+    test_layout.n_pages = 2;
+    bl_page_t *d = &test_layout.pages[0], *f = &test_layout.pages[1];
+    snprintf(d->name, sizeof d->name, "Drinks");
+    snprintf(f->name, sizeof f->name, "Food");
+    snprintf(test_layout.labels[0], BL_LABEL, "To the food");
+    test_layout.n_labels = 1;
+    d->cols = 4; d->rows = 3;
+    d->cells[d->n++] = cell(BL_ITEM, 0, 0, 1, 1, 0, BL_FN_OTHER, -1);
+    d->cells[d->n++] = cell(BL_ITEM, 1, 0, 1, 1, -1, BL_FN_OTHER, -1);
+    d->cells[d->n++] = cell(BL_CATEGORY, 2, 0, 1, 1, 1, BL_FN_OTHER, 0);
+    d->cells[d->n++] = cell(BL_TOTAL, 3, 0, 1, 2, -1, BL_FN_OTHER, -1);
+    d->cells[d->n++] = cell(BL_BASKET, 0, 1, 2, 1, -1, BL_FN_OTHER, -1);
+    d->cells[d->n++] = cell(BL_FUNCTION, 2, 1, 1, 1, -1, BL_FN_PAY_CARD, -1);
+    d->cells[d->n++] = cell(BL_FUNCTION, 0, 2, 2, 1, -1, BL_FN_PAY_CASH, -1);
+    d->cells[d->n++] = cell(BL_FUNCTION, 2, 2, 2, 1, -1, BL_FN_NEXT, -1);
+    f->cols = 4; f->rows = 3;
+    f->cells[f->n++] = cell(BL_ITEM, 0, 0, 1, 1, 1, BL_FN_OTHER, -1);
+    f->cells[f->n++] = cell(BL_KEYPAD, 1, 0, 3, 3, -1, BL_FN_OTHER, -1);
+    f->cells[f->n++] = cell(BL_SCAN, 0, 1, 1, 1, -1, BL_FN_OTHER, -1);
+
+    shared_t s = state(PH_SELL, 0);
+    s.layout_rev = 1;
+    ui_refresh(&s); pump(50);
+    CHECK(find(lv_scr_act(), "Drinks") && find(lv_scr_act(), "Food"), "the pages are tabs");
+    CHECK(shown_disabled(T(S_LAY_GONE)), "an item no longer sold is greyed out");
+    CHECK(shown_disabled(T(S_LAY_CARD)), "a card key the board cannot take is greyed out with its name");
+    CHECK(shown_disabled(T(S_BTN_PAY)), "Take cash waits for a priced basket");
+    CHECK(find(lv_scr_act(), T(S_BTN_NEXT)) != NULL, "Next customer at its place");
+    forget();
+    CHECK(press_prefix("Coffee") && sent_kind == CMD_TAP && sent_index == 0, "an item key sells its product");
+
+    s = state(PH_SELL, 1250);
+    s.layout_rev = 1;
+    ui_refresh(&s); pump(50);
+    char want[64];
+    snprintf(want, sizeof want, T(S_TOTAL), "12.50 EUR");
+    CHECK(find(lv_scr_act(), want) != NULL, "the total cell shows the total");
+    forget();
+    CHECK(press(T(S_BTN_PAY)) && sent_kind == CMD_PAY, "Take cash on a priced basket");
+    forget();
+    CHECK(press(T(S_BTN_NEXT)) && sent_kind == CMD_NEXT, "Next customer sends");
+
+    CHECK(press("To the food") && find_prefix(lv_scr_act(), "Cake") && !find_prefix(lv_scr_act(), "Coffee"), "a category key opens its page");
+    CHECK(shown_disabled(T(S_LAY_SCAN)), "a scan field is greyed out with its name");
+    press("2");
+    forget();
+    CHECK(press_prefix("Cake") && sent_kind == CMD_TAP && sent_index == 1 && sent_value == 2, "the keypad cell types the quantity of the next key");
+    CHECK(press("Drinks") && find_prefix(lv_scr_act(), "Coffee"), "a tab brings its page back");
+
+    s = state(PH_PAID, 1250);
+    s.given = 2000;
+    s.layout_rev = 1;
+    ui_refresh(&s); pump(50);
+    char change[64], line[160];
+    snprintf(change, sizeof change, T(S_CHANGE), "7.50 EUR");
+    snprintf(line, sizeof line, T(S_TOTAL), "12.50 EUR");
+    strncat(line, "\n", sizeof line - strlen(line) - 1);
+    strncat(line, change, sizeof line - strlen(line) - 1);
+    CHECK(find(lv_scr_act(), line) != NULL, "once paid, the total cell shows the change");
+
+    memset(&test_layout, 0, sizeof test_layout);
+    s = state(PH_SELL, 0);
+    s.layout_rev = 2;
+    ui_refresh(&s); pump(50);
+    CHECK(!find(lv_scr_act(), "Drinks") && find_prefix(lv_scr_act(), "Coffee") && find(lv_scr_act(), T(S_BTN_PAY)), "no layout: the fixed screen is back");
+}
+
 static void one_language(const char *lang) {
     s_lang = lang;
     strings_set_lang(lang);
     lv_obj_t *scr = lv_obj_create(NULL);
     lv_scr_load(scr);
-    static const ui_port_t port = {.send = rec_send, .factory_reset = rec_reset, .raw_touch = rec_raw, .save_cal = rec_save_cal};
+    static const ui_port_t port = {.send = rec_send, .factory_reset = rec_reset, .raw_touch = rec_raw, .save_cal = rec_save_cal, .layout = rec_layout};
     ui_init(&port);
     ui_build_till();
     link_screens();
@@ -227,6 +312,7 @@ static void one_language(const char *lang) {
     }
     CHECK(sent_kind == CMD_TAP && sent_index == 1 && sent_value == 3, "the next product goes with the quantity typed");
     CHECK(find(lv_scr_act(), T(S_BTN_KEYPAD)) != NULL, "and the quantity is used once");
+    published_layout();
 }
 
 // #4508 -- every object of [o] lies on the [w] x [h] glass and none of its words overlaps [qr]; true when so.

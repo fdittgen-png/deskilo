@@ -6,12 +6,14 @@
 #include "lvgl.h"
 #include "board.h"
 #include "till_types.h"
+#include "board_layout.h"
 
 typedef struct {
     void (*send)(int kind, int index, int64_t value);   // a tap: CMD_* with its key index, or the cash given for CMD_CASH
     void (*factory_reset)(void);                       // the settings' long press
     bool (*raw_touch)(int *rx, int *ry);               // the raw touch, for calibrating
     void (*save_cal)(const touch_cal_t *cal);          // a calibration taken: applied and kept
+    void (*layout)(board_layout_t *out);               // #4589 the published layout the board holds, copied
 } ui_port_t;
 
 void ui_init(const ui_port_t *port);

@@ -30,6 +30,9 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/layout_keys_test.c" "$here/../../main/layout_keys.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/layout_keys_test"
 "$out/layout_keys_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/board_layout_test.c" "$here/../../main/board_layout.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/board_layout_test"
+"$out/board_layout_test"
 "$out/basket_test"
 "$out/text_copy_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
