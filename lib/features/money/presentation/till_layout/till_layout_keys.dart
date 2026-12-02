@@ -423,7 +423,9 @@ class _LaidOutState extends State<_LaidOut> {
         return TillBasketTool(key: key, state: widget.session.state);
       case TillWidgetKind.cashNotes:
         return TillCashNotesTool(key: key, state: widget.session.state, onGiven: widget.onPayCash);
-      case TillWidgetKind.customerNote || TillWidgetKind.studioPasses || TillWidgetKind.unknown:
+      case TillWidgetKind.customerNote:
+        return TillNoteTool(key: key, session: widget.session);
+      case TillWidgetKind.studioPasses || TillWidgetKind.unknown:
         // nothing on the till is behind these yet (TillWidgetKind.onTill): the cell stays empty, never a dead key
         return SizedBox.shrink(key: key);
     }

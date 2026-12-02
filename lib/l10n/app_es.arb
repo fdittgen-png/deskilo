@@ -18833,6 +18833,7 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "La nota del cliente de la venta",
   "reportFieldMeaningReceiptTax": "El impuesto incluido en el total de un documento de caja",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -26133,6 +26134,10 @@
   },
   "tillNotReady": "Aún no está listo en su país: {operation}",
   "tillNotReadyHint": "No se numera ni se cobra nada mientras la operación del país no esté admitida.",
+  "tillNoteAdd": "Añadir una nota",
+  "tillNoteHint": "Se imprime en el ticket del cliente",
+  "tillNoteOffline": "Sin nota mientras la caja vende sin conexión",
+  "tillNoteTitle": "Nota en el ticket",
   "tillNothingToReprint": "Aún no hay ninguna venta que reimprimir.",
   "tillOfflineBanner": "Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.",
   "@tillOfflineBanner": {

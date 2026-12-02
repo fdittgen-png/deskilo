@@ -33,6 +33,7 @@ import 'counter_receipt_view.dart';
 import 'till_basket.dart';
 import 'till_cash_dialog.dart';
 import 'till_layout/till_layout_keys.dart';
+import 'till_note_dialog.dart';
 import 'till_offline_mode.dart';
 import 'till_offline_panel.dart';
 import 'till_offline_report.dart';
@@ -471,6 +472,7 @@ class _TillState extends ConsumerState<_Till> {
               onCard: () => unawaited(_session.payCard().then((_) => mounted ? ref.invalidate(tillStockProvider(widget.workspaceId)) : null)),
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
               onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)), receiptOffer: widget.till?.receiptOffer,
+              note: TillNoteControl(session: _session), // #4583
             ),
           ),
         );

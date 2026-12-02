@@ -407,5 +407,21 @@
         "type": "int"
       }
     }
+  },
+  "tillNoteAdd": "Add a note",
+  "@tillNoteAdd": {
+    "description": "#4583: the basket's and the note cell's action that opens the customer's note"
+  },
+  "tillNoteTitle": "Note on the receipt",
+  "@tillNoteTitle": {
+    "description": "#4583: title of the dialog that edits the customer's note of a sale"
+  },
+  "tillNoteHint": "Printed on the customer's receipt",
+  "@tillNoteHint": {
+    "description": "#4583: helper text under the note field: where the note goes"
+  },
+  "tillNoteOffline": "No note while the till sells offline",
+  "@tillNoteOffline": {
+    "description": "#4583: said in the note cell while the till sells offline, where a sale keeps no note"
   }
 }

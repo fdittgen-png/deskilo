@@ -51514,6 +51514,12 @@ abstract class AppLocalizations {
   /// **'The words at the foot of a till receipt'**
   String get reportFieldMeaningReceiptFooter;
 
+  /// #4583 report guide: meaning of receipt_note
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s note the sale was made with'**
+  String get reportFieldMeaningReceiptNote;
+
   /// #4481 report guide: meaning of receipt_tax
   ///
   /// In en, this message translates to:
@@ -71141,6 +71147,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is numbered and nothing is taken until the country\'s operation is supported.'**
   String get tillNotReadyHint;
+
+  /// #4583: the basket's and the note cell's action that opens the customer's note
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get tillNoteAdd;
+
+  /// #4583: helper text under the note field: where the note goes
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on the customer\'s receipt'**
+  String get tillNoteHint;
+
+  /// #4583: said in the note cell while the till sells offline, where a sale keeps no note
+  ///
+  /// In en, this message translates to:
+  /// **'No note while the till sells offline'**
+  String get tillNoteOffline;
+
+  /// #4583: title of the dialog that edits the customer's note of a sale
+  ///
+  /// In en, this message translates to:
+  /// **'Note on the receipt'**
+  String get tillNoteTitle;
 
   /// #4476 Reprint with no sale yet
   ///

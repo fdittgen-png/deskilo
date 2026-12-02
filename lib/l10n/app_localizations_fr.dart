@@ -32480,6 +32480,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les mots au bas d\'un ticket de caisse';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'La note du client jointe à la vente';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'La taxe comprise dans le total d\'un document de caisse';
 
@@ -44720,6 +44724,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'Rien n\'est numéroté ni encaissé tant que l\'opération du pays n\'est pas prise en charge.';
+
+  @override
+  String get tillNoteAdd => 'Ajouter une note';
+
+  @override
+  String get tillNoteHint => 'Imprimée sur le ticket du client';
+
+  @override
+  String get tillNoteOffline => 'Pas de note pendant la vente hors ligne';
+
+  @override
+  String get tillNoteTitle => 'Note sur le ticket';
 
   @override
   String get tillNothingToReprint =>

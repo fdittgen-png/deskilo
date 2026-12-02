@@ -42103,6 +42103,10 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "The customer's note the sale was made with",
+  "@reportFieldMeaningReceiptNote": {
+    "description": "#4583 report guide: meaning of receipt_note"
+  },
   "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -57594,6 +57598,22 @@
   "tillNotReadyHint": "Nothing is numbered and nothing is taken until the country's operation is supported.",
   "@tillNotReadyHint": {
     "description": "#4366 the till"
+  },
+  "tillNoteAdd": "Add a note",
+  "@tillNoteAdd": {
+    "description": "#4583: the basket's and the note cell's action that opens the customer's note"
+  },
+  "tillNoteHint": "Printed on the customer's receipt",
+  "@tillNoteHint": {
+    "description": "#4583: helper text under the note field: where the note goes"
+  },
+  "tillNoteOffline": "No note while the till sells offline",
+  "@tillNoteOffline": {
+    "description": "#4583: said in the note cell while the till sells offline, where a sale keeps no note"
+  },
+  "tillNoteTitle": "Note on the receipt",
+  "@tillNoteTitle": {
+    "description": "#4583: title of the dialog that edits the customer's note of a sale"
   },
   "tillNothingToReprint": "No sale to print again yet.",
   "@tillNothingToReprint": {

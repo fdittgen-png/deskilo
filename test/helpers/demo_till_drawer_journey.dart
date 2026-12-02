@@ -38,13 +38,13 @@ Future<TillDrawerFacts> tillDrawerFacts() => withDemoSession((fixture, outbox, c
   // a sale needs an open till
   var needed = false;
   try {
-    await till.draft(ws, requestId: 'j-draft-0', lines: milk, tillId: front.id);
+    await till.draft(ws, requestId: 'j-draft-0', lines: milk, header: TillDraftHeader(tillId: front.id));
   } on PostgrestException catch (e) {
     needed = e.code == DkCode.dkl12;
   }
 
   final opened = await drawer.openSession(ws, requestId: 'j-open', tillId: front.id, floatMinor: 10000);
-  final draft = await till.draft(ws, requestId: 'j-draft', lines: milk, tillId: front.id);
+  final draft = await till.draft(ws, requestId: 'j-draft', lines: milk, header: TillDraftHeader(tillId: front.id));
   await till.finalize(
     ws,
     requestId: 'j-sale',

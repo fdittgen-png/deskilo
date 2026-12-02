@@ -49,4 +49,5 @@ Map<String, Object?> tillReportData(ReceiptPrint receipt) => {
   'receipt_change': receipt.change,
   'receipt_copy': receipt.copyMark,
   'receipt_footer': receipt.footer,
+  'receipt_note': receipt.note,
 };

@@ -18833,6 +18833,7 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "La nota del cliente della vendita",
   "reportFieldMeaningReceiptTax": "L'imposta inclusa nel totale di un documento di cassa",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -26133,6 +26134,10 @@
   },
   "tillNotReady": "Non ancora pronto nel Suo paese: {operation}",
   "tillNotReadyHint": "Non viene numerato né incassato nulla finché l'operazione del paese non è supportata.",
+  "tillNoteAdd": "Aggiungi una nota",
+  "tillNoteHint": "Stampata sullo scontrino del cliente",
+  "tillNoteOffline": "Nessuna nota mentre la cassa vende offline",
+  "tillNoteTitle": "Nota sullo scontrino",
   "tillNothingToReprint": "Ancora nessuna vendita da ristampare.",
   "tillOfflineBanner": "Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.",
   "@tillOfflineBanner": {

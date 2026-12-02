@@ -57,9 +57,9 @@ enum TillWidgetKind {
   final int minRows;
 
   /// Whether the till has something behind this kind: the catalogue offers only these, and a saved cell of another
-  /// kind is drawn as nothing on the till. A counter sale carries no customer or note yet, and the studio's passes are
-  /// #3633's: both stay in the server's catalogue for the layouts that name them.
-  bool get onTill => this != customerNote && this != studioPasses && this != unknown;
+  /// kind is drawn as nothing on the till. The studio's passes are #3633's: they stay in the server's catalogue for the
+  /// layouts that name them. The customer's note is the sale's (#4583).
+  bool get onTill => this != studioPasses && this != unknown;
 
   static TillWidgetKind of(String wire) => values.firstWhere((k) => k.wire == wire && k != unknown, orElse: () => unknown);
 }
