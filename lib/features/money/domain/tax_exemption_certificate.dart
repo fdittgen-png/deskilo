@@ -8,13 +8,11 @@
 // certificate is never deleted, an issued invoice cites it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-/// The kinds the server accepts.
-const List<String> taxExemptionKinds = [
-  'resale',
-  'nonprofit',
-  'government',
-  'other',
-];
+/// #4418 -- the kinds of exemption the server accepts; the name is its word.
+enum TaxExemptionKind { resale, nonprofit, government, other }
+
+/// The kinds the server accepts, as its words, in the order offered.
+final List<String> taxExemptionKinds = [for (final k in TaxExemptionKind.values) k.name];
 
 /// #4501 (FIN-11) -- the state of a multistate certificate (SST, MTC), valid in every state that takes one.
 const multistateCertificate = '*';

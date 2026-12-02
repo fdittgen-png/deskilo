@@ -363,10 +363,14 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
   }
 
   static String _statusLabel(AppLocalizations l10n, String status) =>
-      switch (status) {
-        'confirmed' => l10n.repartitionStatusConfirmed,
-        'rejected' => l10n.repartitionStatusRejected,
-        'expired' => l10n.repartitionStatusExpired,
-        _ => l10n.repartitionStatusPending,
+      switch (_ShareStatus.values.asNameMap()[status]) {
+        _ShareStatus.confirmed => l10n.repartitionStatusConfirmed,
+        _ShareStatus.rejected => l10n.repartitionStatusRejected,
+        _ShareStatus.expired => l10n.repartitionStatusExpired,
+        null => l10n.repartitionStatusPending,
       };
 }
+
+/// #4418 -- where a member's share stands, by the server's word; any other
+/// word, `pending` among them, reads as still waiting.
+enum _ShareStatus { confirmed, rejected, expired }
