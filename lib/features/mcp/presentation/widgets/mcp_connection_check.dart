@@ -34,9 +34,12 @@ McpClientUsage? _latestMcpCall(List<McpClientUsage> usage) {
 }
 
 class McpConnectionTest extends ConsumerStatefulWidget {
+  /// How often the check asks whether the assistant has used the connection.
+  static const Duration defaultPollEvery = Duration(seconds: 5);
+
   const McpConnectionTest({
     super.key,
-    this.pollEvery = const Duration(seconds: 5),
+    this.pollEvery = defaultPollEvery,
     this.maxPolls = 36,
   });
 
