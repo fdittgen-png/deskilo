@@ -26,6 +26,7 @@ declare
   v_at timestamptz;
   v_given numeric;
   v_qty numeric;
+  v_asked bigint;
   v_used jsonb := '{}'::jsonb;
   -- the offline tolerance holds only for the server's own sync (0944), which marks its transaction; a body's word is not enough
   v_offline boolean := p_kind = 'offline_till' and coalesce(current_setting('deskilo.counter_offline_sync', true), '') = 'on';
@@ -55,6 +56,23 @@ begin
       select * into v_item from public.services s where s.id = v_item_id and s.workspace_id = p_workspace_id and s.active;
     end if;
     v_list := case when v_item.id is not null then v_item.price_cents::numeric / v_scale end;
+    -- #4574: a weighed item sold by price -- the amount asked gives the exact weight at the item's own price, the one
+    -- computation the till makes too; the body's quantity is never the word
+    if (e -> 'asked_minor') is not null then
+      v_asked := case when (e ->> 'asked_minor') ~ '^[0-9]{1,15}$' then (e ->> 'asked_minor')::bigint end;
+      if v_asked is null or v_asked <= 0 then
+        perform public.refuse('DKL02', '{"reason": "asked_amount"}'::jsonb, 'an amount asked is above zero');
+      end if;
+      if v_item.id is null or not coalesce(public.sold_by_weight_in_force(v_item), false) or e ->> 'returned' = 'true'
+         or coalesce(e ->> 'unit_price', '') <> '' or coalesce(e ->> 'discount_percent', '') <> '' then
+        perform public.refuse('DKL02', '{"reason": "asked_item"}'::jsonb, 'only a weighed item is sold by price, at its own price');
+      end if;
+      v_qty := public.counter_quantity_for_amount(v_item.price_cents, v_asked)::numeric;
+      if v_qty is null then
+        perform public.refuse('DKL02', '{"reason": "asked_amount"}'::jsonb, 'this item has no price to sell it by');
+      end if;
+      e := e || jsonb_build_object('quantity', trim_scale(v_qty)::text, 'asked_minor', v_asked::text);
+    end if;
     -- #4478: a returned deposit is money leaving the sale: the right to change a price, never offline; its price is the
     -- deposit item's, and counter_lines_of refuses any other
     if e ->> 'returned' = 'true' then

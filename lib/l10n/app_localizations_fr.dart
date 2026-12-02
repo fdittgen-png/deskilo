@@ -32480,6 +32480,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les mots au bas d\'un ticket de caisse';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'La note du client jointe à la vente';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'La taxe comprise dans le total d\'un document de caisse';
 
@@ -43710,6 +43714,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Poids : $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'Le montant que le client demande, par exemple 5,00 : la caisse calcule le poids exact.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Saisissez un montant supérieur à zéro que le prix de cet article peut donner.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Seul un article pesé se vend au prix, à son propre prix.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount demandé';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'Ce poids fait $amount, le montant le plus proche possible.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Montant demandé';
+
+  @override
   String get tillBasketEmpty => 'Touchez un article pour commencer une vente.';
 
   @override
@@ -44692,6 +44726,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n\'est numéroté ni encaissé tant que l\'opération du pays n\'est pas prise en charge.';
 
   @override
+  String get tillNoteAdd => 'Ajouter une note';
+
+  @override
+  String get tillNoteHint => 'Imprimée sur le ticket du client';
+
+  @override
+  String get tillNoteOffline => 'Pas de note pendant la vente hors ligne';
+
+  @override
+  String get tillNoteTitle => 'Note sur le ticket';
+
+  @override
   String get tillNothingToReprint =>
       'Aucune vente à réimprimer pour l\'instant.';
 
@@ -45156,6 +45202,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Pièce $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'Au prix';
+
+  @override
+  String get tillWeighByWeight => 'Au poids';
 
   @override
   String get tillWeighFirst => 'Pesez d\'abord cet article.';

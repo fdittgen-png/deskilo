@@ -87,5 +87,9 @@
   "tillReturnedLabel": "Consigne reprise : {item}",
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
   "tillLayoutLoadNew": "Charger la nouvelle disposition",
-  "tillLayoutBasketLines": "{count, plural, =0{Aucune ligne} one{{count} ligne} other{{count} lignes}}"
+  "tillLayoutBasketLines": "{count, plural, =0{Aucune ligne} one{{count} ligne} other{{count} lignes}}",
+  "tillNoteAdd": "Ajouter une note",
+  "tillNoteTitle": "Note sur le ticket",
+  "tillNoteHint": "Imprimée sur le ticket du client",
+  "tillNoteOffline": "Pas de note pendant la vente hors ligne"
 }

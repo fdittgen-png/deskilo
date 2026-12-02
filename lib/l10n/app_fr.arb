@@ -18833,6 +18833,7 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
   "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -25764,6 +25765,13 @@
       }
     }
   },
+  "tillAskedGives": "Poids : {weight}",
+  "tillAskedHint": "Le montant que le client demande, par exemple 5,00 : la caisse calcule le poids exact.",
+  "tillAskedInvalid": "Saisissez un montant supérieur à zéro que le prix de cet article peut donner.",
+  "tillAskedItemRefused": "Seul un article pesé se vend au prix, à son propre prix.",
+  "tillAskedLine": "{amount} demandé",
+  "tillAskedRounded": "Ce poids fait {amount}, le montant le plus proche possible.",
+  "tillAskedTitle": "Montant demandé",
   "tillBasketEmpty": "Touchez un article pour commencer une vente.",
   "tillBasketTitle": "Panier",
   "tillCashExact": "Compte juste",
@@ -26126,6 +26134,10 @@
   },
   "tillNotReady": "Pas encore prêt dans votre pays : {operation}",
   "tillNotReadyHint": "Rien n'est numéroté ni encaissé tant que l'opération du pays n'est pas prise en charge.",
+  "tillNoteAdd": "Ajouter une note",
+  "tillNoteHint": "Imprimée sur le ticket du client",
+  "tillNoteOffline": "Pas de note pendant la vente hors ligne",
+  "tillNoteTitle": "Note sur le ticket",
   "tillNothingToReprint": "Aucune vente à réimprimer pour l'instant.",
   "tillOfflineBanner": "Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.",
   "@tillOfflineBanner": {
@@ -26492,6 +26504,8 @@
       }
     }
   },
+  "tillWeighByPrice": "Au prix",
+  "tillWeighByWeight": "Au poids",
   "tillWeighFirst": "Pesez d'abord cet article.",
   "@tillWeighFirst": {
     "description": "#4366 the till"

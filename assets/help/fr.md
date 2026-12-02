@@ -3351,6 +3351,8 @@ Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : le
 
 Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il dit *Touchez un article pour commencer une vente.* Touchez une ligne pour changer sa **Quantité vendue**, ou retirez-la avec *Retirer … du panier*, tant qu'elle n'est pas payée. Le serveur recalcule le prix de chaque ligne après un changement, et la caisse affiche **Total à payer**, taxes comprises.
 
+**Ajouter une note** sous les lignes écrit la note du client de la vente : jusqu'à 500 caractères, imprimée sur le ticket sous le paiement. Changez-la avec **Note sur le ticket** tant que la vente n'est pas payée ; enregistrée vide, elle disparaît. Le client suivant commence sans note. Pendant la vente hors ligne, une vente ne garde aucune note.
+
 #### Touches rapides
 
 Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil.
@@ -3358,6 +3360,8 @@ Chaque article vendu au comptoir est une touche, dans la couleur que lui donne s
 #### Articles pesés
 
 Un article vendu au poids demande son **Poids en** kg (dans l'unité de l'article) quand on touche sa touche : tapez le poids exact de la balance, par exemple 0,350. Aucun poids, ou un poids de 0, est refusé avec *Pesez d'abord cet article.* Peser de nouveau le même article ajoute exactement ce poids à sa ligne.
+
+Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, par exemple 5,00 de fromage : la caisse affiche le poids exact qu'il donne au prix de l'article et enregistre ce poids, et la ligne garde *5,00 demandé*. Quand aucun poids ne fait exactement le montant, la caisse indique le montant que fait le poids. Un montant de 0 est refusé sous son champ.
 
 #### Encaisser en espèces
 
@@ -3449,7 +3453,7 @@ Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faite
 
 #### Les éléments à ajouter
 
-**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, et billets suggérés. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, billets suggérés, et note du client. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
 
 À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
 

@@ -32437,6 +32437,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Worte am Fuß eines Kassenbons';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'Die Notiz des Kunden zum Verkauf';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer';
 
@@ -43662,6 +43666,36 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Gewicht: $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'Der Betrag, den die Kundschaft möchte, zum Beispiel 5,00: die Kasse berechnet das genaue Gewicht.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Geben Sie einen Betrag über null ein, den der Preis dieses Artikels ergeben kann.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Nur ein gewogener Artikel wird nach Preis verkauft, zu seinem eigenen Preis.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount gewünscht';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'Das Gewicht ergibt $amount, den nächstmöglichen Betrag.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Gewünschter Betrag';
+
+  @override
   String get tillBasketEmpty =>
       'Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.';
 
@@ -44645,6 +44679,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es wird nichts nummeriert und nichts kassiert, solange der Vorgang des Landes nicht unterstützt wird.';
 
   @override
+  String get tillNoteAdd => 'Notiz hinzufügen';
+
+  @override
+  String get tillNoteHint => 'Wird auf den Kundenbon gedruckt';
+
+  @override
+  String get tillNoteOffline =>
+      'Keine Notiz, solange die Kasse offline verkauft';
+
+  @override
+  String get tillNoteTitle => 'Notiz auf dem Bon';
+
+  @override
   String get tillNothingToReprint => 'Noch kein Verkauf zum erneuten Drucken.';
 
   @override
@@ -45106,6 +45153,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Stück $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'Nach Preis';
+
+  @override
+  String get tillWeighByWeight => 'Nach Gewicht';
 
   @override
   String get tillWeighFirst => 'Wiegen Sie diesen Artikel zuerst.';

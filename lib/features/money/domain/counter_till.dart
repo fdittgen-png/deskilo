@@ -212,7 +212,7 @@ class TillPricedLine {
 
 /// The priced basket: nothing numbered, nothing taken.
 class TillDraft {
-  const TillDraft({required this.receiptId, required this.revision, required this.totals, required this.lines, required this.issueReceipt});
+  const TillDraft({required this.receiptId, required this.revision, required this.totals, required this.lines, required this.issueReceipt, this.note = ''});
 
   final String receiptId;
   final int revision;
@@ -221,6 +221,9 @@ class TillDraft {
 
   /// `supported`, `unavailable`, `adapter_missing` or `no_row`.
   final String issueReceipt;
+
+  /// #4583 -- the customer's note the receipt prints, as the server kept it (trimmed); empty for none.
+  final String note;
 
   factory TillDraft.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'counter_receipt_draft');
@@ -235,8 +238,25 @@ class TillDraft {
       totals: TillTotals.fromJson(r.raw('totals')),
       lines: lines,
       issueReceipt: r.stringOr('issue_receipt', 'supported'),
+      note: r.stringOr('note'),
     );
   }
+}
+
+/// #4583 -- the longest customer's note a sale keeps, in characters: the server refuses a longer one.
+const tillNoteMaxLength = 500;
+
+/// What a draft carries besides its lines: the till the sale is made on, and (#4583) the customer's note.
+class TillDraftHeader {
+  const TillDraftHeader({this.tillId, this.note = ''});
+
+  /// The till the sale is made on: a business that runs till sessions needs one with an open session.
+  final String? tillId;
+
+  /// The customer's note the receipt prints; empty for none.
+  final String note;
+
+  Map<String, Object?> toJson() => {'till_id': ?tillId, if (note.trim().isNotEmpty) 'note': note.trim()};
 }
 
 /// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale, named by its [tenderId] (the server knows its amount).
@@ -341,8 +361,8 @@ abstract interface class TillPort {
   Future<TillReadiness> readiness(String workspaceId);
 
   /// Prices [lines]; [receiptId] and [expectedRevision] replace the lines of an open draft, both null make a new one.
-  /// [tillId] names the till the sale is made on: a business that runs till sessions needs one with an open session.
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId});
+  /// [header] names the till the sale is made on and the customer's note.
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()});
 
   Future<TillSold> finalize(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<TillTender> tenders});
 

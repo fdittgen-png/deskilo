@@ -9,7 +9,7 @@
 
       "lib/core/backend/secondary_federation.dart": 528,
 
-      "lib/core/demo/data/demo_till.dart": 675,
+      "lib/core/demo/data/demo_till.dart": 681,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -44,6 +44,8 @@
       "lib/features/money/presentation/report_defaults.dart": 637,
 
       "lib/features/money/presentation/screens/billing_screen.dart": 576,
+
+      "lib/features/money/presentation/till_session.dart": 517,
 
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
@@ -1012,7 +1014,7 @@
 
       "me": 13,
 
-      "money": 326,
+      "money": 327,
 
       "plan": 61,
 

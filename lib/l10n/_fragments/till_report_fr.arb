@@ -42,5 +42,6 @@
   "reportFieldMeaningReceiptFooter": "Les mots au bas d'un ticket de caisse",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
-  }
+  },
+  "reportFieldMeaningReceiptNote": "La note du client jointe à la vente"
 }

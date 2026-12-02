@@ -87,5 +87,9 @@
   "tillReturnedLabel": "Pfand zurück: {item}",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
   "tillLayoutLoadNew": "Neues Layout laden",
-  "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}"
+  "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}",
+  "tillNoteAdd": "Notiz hinzufügen",
+  "tillNoteTitle": "Notiz auf dem Bon",
+  "tillNoteHint": "Wird auf den Kundenbon gedruckt",
+  "tillNoteOffline": "Keine Notiz, solange die Kasse offline verkauft"
 }

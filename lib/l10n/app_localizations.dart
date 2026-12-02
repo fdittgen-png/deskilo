@@ -51514,6 +51514,12 @@ abstract class AppLocalizations {
   /// **'The words at the foot of a till receipt'**
   String get reportFieldMeaningReceiptFooter;
 
+  /// #4583 report guide: meaning of receipt_note
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s note the sale was made with'**
+  String get reportFieldMeaningReceiptNote;
+
   /// #4481 report guide: meaning of receipt_tax
   ///
   /// In en, this message translates to:
@@ -69494,6 +69500,48 @@ abstract class AppLocalizations {
   /// **'Yes, {age} or over'**
   String tillAgeYes(String age);
 
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Weight: {weight}'**
+  String tillAskedGives(String weight);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'The amount the customer asks for, for example 5.00: the till works out the exact weight.'**
+  String get tillAskedHint;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Type an amount above zero that this item\'s price can give.'**
+  String get tillAskedInvalid;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Only a weighed item is sold by price, at its own price.'**
+  String get tillAskedItemRefused;
+
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} asked'**
+  String tillAskedLine(String amount);
+
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
+  ///
+  /// In en, this message translates to:
+  /// **'The weight comes to {amount}, the nearest amount it can.'**
+  String tillAskedRounded(String amount);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Amount asked'**
+  String get tillAskedTitle;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -71100,6 +71148,30 @@ abstract class AppLocalizations {
   /// **'Nothing is numbered and nothing is taken until the country\'s operation is supported.'**
   String get tillNotReadyHint;
 
+  /// #4583: the basket's and the note cell's action that opens the customer's note
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get tillNoteAdd;
+
+  /// #4583: helper text under the note field: where the note goes
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on the customer\'s receipt'**
+  String get tillNoteHint;
+
+  /// #4583: said in the note cell while the till sells offline, where a sale keeps no note
+  ///
+  /// In en, this message translates to:
+  /// **'No note while the till sells offline'**
+  String get tillNoteOffline;
+
+  /// #4583: title of the dialog that edits the customer's note of a sale
+  ///
+  /// In en, this message translates to:
+  /// **'Note on the receipt'**
+  String get tillNoteTitle;
+
   /// #4476 Reprint with no sale yet
   ///
   /// In en, this message translates to:
@@ -71810,6 +71882,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'By price'**
+  String get tillWeighByPrice;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'By weight'**
+  String get tillWeighByWeight;
 
   /// #4366 the till
   ///

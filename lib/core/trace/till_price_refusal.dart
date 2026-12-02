@@ -23,6 +23,11 @@ enum TillPriceRefusal {
   returnOffline,
   returnTracked,
   returnNotDeposit,
+
+  /// #4574 -- a weighed item sold by price: an amount not above zero, or one asked of an item not weighed or at another
+  /// price.
+  askedAmount,
+  askedItem,
 }
 
 /// #4478 -- the lines a draft names as missing (`line_2_returned_tracked`): a deposit return refused, by its key.
@@ -51,6 +56,8 @@ final _returnedKey = RegExp(r'\bline_\d+_returned(_tracked|_price)?\b');
       (DkCode.dkl02, 'discount' || 'price_and_discount') => TillPriceRefusal.discountInvalid,
       (DkCode.dkn01, 'deposit_return') => TillPriceRefusal.returnNotAllowed,
       (DkCode.dkl02, 'deposit_return_offline') => TillPriceRefusal.returnOffline,
+      (DkCode.dkl02, 'asked_amount') => TillPriceRefusal.askedAmount,
+      (DkCode.dkl02, 'asked_item') => TillPriceRefusal.askedItem,
       _ => null,
     };
     return reason == null ? null : (reason: reason, max: r.intOrNull('max') ?? 0);
