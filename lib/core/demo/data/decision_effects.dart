@@ -14,8 +14,8 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_money.dart';
 import 'event_repository.dart';
-import 'money_repository.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -25,7 +25,7 @@ void wireDecisionEffects(
   FakeEventRepository events, {
   required FakeReservationRepository reservations,
   required FakeWorkspaceRepository workspaces,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required DateTime Function() now,
 }) {
   var next = 1;
@@ -104,7 +104,7 @@ void wireDecisionEffects(
 /// #4224 — as 0797 on a server: an approved declared payment that names
 /// invoices is applied to them, what each still owes, and its claim ends.
 Future<void> _applyDeclared(
-  FakeMoneyRepository money,
+  DemoMoney money,
   WorkspaceEvent e,
   String ledgerId,
   String note,

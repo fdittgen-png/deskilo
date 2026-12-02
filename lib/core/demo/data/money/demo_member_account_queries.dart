@@ -6,19 +6,19 @@ import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 import 'demo_member_statement.dart';
 
 /// #2591 — a member's account, statement, ledger and usage reads, in the demo:
-/// answered from one space's in-memory money store ([FakeMoneyRepository]);
+/// answered from one space's in-memory money store ([DemoMoney]);
 /// every other port of that space reads and writes the same store.
 class DemoMemberAccountQueries implements MemberAccountQueries {
   DemoMemberAccountQueries(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// #3305 — set by the Demo: the statement is then each member's own, as the
-  /// server computes it; unset, a test's canned [FakeMoneyRepository.statement].
+  /// server computes it; unset, a test's canned [DemoMoney.statement].
   DemoStatementSource? statementSource;
 
   @override

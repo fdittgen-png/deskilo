@@ -10,7 +10,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
 
@@ -71,7 +71,7 @@ void main() {
       (tester) async {
     final money = await pumpMoney(
       tester,
-      money: FakeMoneyRepository()..expenseOccurrences.add(occurrence()),
+      money: DemoMoney()..expenseOccurrences.add(occurrence()),
     );
     expect(find.byKey(const ValueKey('occurrence-occ-1')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('occurrence-confirm-occ-1')));
@@ -84,7 +84,7 @@ void main() {
       'validation', (tester) async {
     final money = await pumpMoney(
       tester,
-      money: FakeMoneyRepository()..expenseOccurrences.add(occurrence()),
+      money: DemoMoney()..expenseOccurrences.add(occurrence()),
     );
     await tester.enterText(
         find.byKey(const ValueKey('occurrence-amount-occ-1')), '45.99');
@@ -113,7 +113,7 @@ void main() {
       (tester) async {
     final money = await pumpMoney(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..expenseOccurrences.add(occurrence(status: OccurrenceStatus.rejected)),
     );
     expect(
@@ -207,7 +207,7 @@ void main() {
       (tester) async {
     await pumpMoney(
       tester,
-      money: FakeMoneyRepository()..expenseOccurrences.add(occurrence()),
+      money: DemoMoney()..expenseOccurrences.add(occurrence()),
       workspace: FakeWorkspaceRepository.withWorkspace(
         featureFlags: {'scheduledExpenses': false},
       ),

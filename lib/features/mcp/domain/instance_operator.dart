@@ -37,6 +37,45 @@ class InstanceMember {
   }
 }
 
+/// An assistant's OAuth client's state (the `status` wire): waiting
+/// (registered itself, not yet approved), active or revoked.
+enum InstanceClientStatus {
+  waiting('waiting'),
+  active('active'),
+  revoked('revoked');
+
+  const InstanceClientStatus(this.wire);
+
+  final String wire;
+
+  /// Anything else reads as waiting, as the server's default does.
+  static InstanceClientStatus fromWire(String? raw) {
+    for (final v in values) {
+      if (v.wire == raw) return v;
+    }
+    return waiting;
+  }
+}
+
+/// A reason the instance cannot turn its assistant on yet (a
+/// `blockers` code); [other] is said by the server's code itself.
+enum InstanceBlocker {
+  noDatabaseAdministrator('no_database_administrator'),
+  other('');
+
+  const InstanceBlocker(this.wire);
+
+  final String wire;
+
+  /// Any code this build has no words for reads as other.
+  static InstanceBlocker fromWire(String? raw) {
+    for (final v in values) {
+      if (v.wire == raw) return v;
+    }
+    return other;
+  }
+}
+
 /// An assistant's OAuth client: `waiting` (registered itself, not yet
 /// approved), `active` or `revoked`.
 class InstanceClient {
@@ -61,7 +100,10 @@ class InstanceClient {
   /// Where the client's answers go, as hosts (with ports).
   final List<String> redirectHosts;
 
-  bool get approved => status == 'active';
+  /// [status] as a named value.
+  InstanceClientStatus get state => InstanceClientStatus.fromWire(status);
+
+  bool get approved => state == InstanceClientStatus.active;
 
   factory InstanceClient.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'instance_client');

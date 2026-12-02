@@ -8,11 +8,11 @@
 // business's currency; the reversal names its amount and currency.
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
 /// Seeds the intents of the Demo's online payments on [money], and tells its
 /// gateway to stand in for the provider's page.
-void seedDemoOnlinePayments(FakeMoneyRepository money, DateTime now) {
+void seedDemoOnlinePayments(DemoMoney money, DateTime now) {
   money.paymentGateway.standIn = true;
   PaymentIntent intent(
     String invoiceId,

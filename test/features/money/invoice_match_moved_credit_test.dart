@@ -12,11 +12,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// The server refuses the match: the credit was moved after the list was read.
-class _MovedMeanwhile extends FakeMoneyRepository {
+class _MovedMeanwhile extends DemoMoney {
+  @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _MovedMeanwhileInvoiceCommands(this);
+}
+
+class _MovedMeanwhileInvoiceCommands extends DemoInvoiceCommands {
+  _MovedMeanwhileInvoiceCommands(super._m);
+
   @override
   Future<void> matchInvoice({
     required String invoiceId,
@@ -73,7 +81,7 @@ void main() {
   testWidgets('a credit moved after the list was read is refused in its own '
       'words', (tester) async {
     final money = _MovedMeanwhile();
-    final id = await money.createInvoice(
+    final id = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: currentTestPeriod(),

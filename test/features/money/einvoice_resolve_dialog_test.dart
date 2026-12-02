@@ -11,12 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
-FakeMoneyRepository _money(EInvoiceSubmissionStatus status) {
-  final money = FakeMoneyRepository();
+DemoMoney _money(EInvoiceSubmissionStatus status) {
+  final money = DemoMoney();
   money.transmissions['inv-1'] = InvoiceTransmission(
     id: 't-1',
     invoiceId: 'inv-1',
@@ -29,7 +29,7 @@ FakeMoneyRepository _money(EInvoiceSubmissionStatus status) {
 
 Future<void> _pump(
   WidgetTester tester,
-  FakeMoneyRepository money, {
+  DemoMoney money, {
   required bool canIssue,
 }) async {
   await pumpApp(

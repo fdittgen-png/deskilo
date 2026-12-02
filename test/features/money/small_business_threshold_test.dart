@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 Invoice _invoice(
@@ -115,7 +115,7 @@ void main() {
       countryCode: country,
       currencyCode: 'EUR',
     );
-    final money = FakeMoneyRepository()..invoices.add(_invoice(netCents));
+    final money = DemoMoney()..invoices.add(_invoice(netCents));
     await tester.pumpWidget(
       ProviderScope(
         overrides: standardTestOverrides(money: money, workspace: workspace),

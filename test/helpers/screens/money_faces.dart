@@ -10,13 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../fake_money_repository.dart';
+import '../demo_money.dart';
 import '../mock_providers.dart';
 import '../navigation.dart';
 
-Future<FakeMoneyRepository> pumpFaces(
+Future<DemoMoney> pumpFaces(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   Map<String, dynamic> flags = const {},
   bool admin = true,
   // #1339 — the responsive matrix asks for a narrow surface. Every
@@ -29,7 +29,7 @@ Future<FakeMoneyRepository> pumpFaces(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   if (!admin) {
     workspace.myMember =
@@ -56,8 +56,8 @@ Future<void> face(WidgetTester tester, MoneyFace face) async {
 }
 
 /// An OPEN invoice for me, issued [ageDays] ago.
-Future<String> openInvoice(FakeMoneyRepository money, {int ageDays = 0}) async {
-  final id = await money.createInvoice(
+Future<String> openInvoice(DemoMoney money, {int ageDays = 0}) async {
+  final id = await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: currentPeriod(kTestNow),

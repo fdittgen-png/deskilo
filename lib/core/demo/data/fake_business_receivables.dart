@@ -8,18 +8,18 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/business_receivables.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository {
   const FakeBusinessReceivablesRepository(this._moneyOf);
 
   /// The money store of a space, or null when the Demo keeps none for it.
-  final FakeMoneyRepository? Function(String workspaceId) _moneyOf;
+  final DemoMoney? Function(String workspaceId) _moneyOf;
 
   /// The space's money, when the person reads finances there as the server asks
   /// (`viewFinances`, 0830): a business with no store, or one where the person
   /// does not hold it, refuses.
-  FakeMoneyRepository _readable(String workspaceId) {
+  DemoMoney _readable(String workspaceId) {
     final money = _moneyOf(workspaceId);
     final held = money?.eventRepository?.viewerPermissions?.call();
     if (money == null ||
@@ -70,7 +70,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
 
   /// The invoices a payment declared and not withdrawn names: the server buckets
   /// them as declared, not to collect (0830).
-  static Set<String> _claimedInvoiceIds(FakeMoneyRepository money) => {
+  static Set<String> _claimedInvoiceIds(DemoMoney money) => {
     for (final e in money.claims.entries)
       if (!money.withdrawnClaims.contains(e.key)) ...e.value,
   };

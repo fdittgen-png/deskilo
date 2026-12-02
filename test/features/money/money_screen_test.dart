@@ -17,8 +17,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/money_screen.dart' show pumpMoney, workspaceWithInstructions;
 
@@ -73,7 +73,7 @@ void main() {
   testWidgets(
       'a pay-as-you-go member sees the per-day overage rate on the card '
       '(0041)', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       includedHalfDays: 20,
       usedHalfDays: 10,
@@ -103,7 +103,7 @@ void main() {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.myMember =
         workspace.myMember.copyWith(overagePolicy: OveragePolicy.package);
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpMoney(tester, money: money, workspace: workspace);
 
     await tester.scrollUntilVisible(
@@ -135,7 +135,7 @@ void main() {
 
   testWidgets('a bought package shows as a Day packages bill line (0042)',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.ledger.add(
       LedgerEntry(
         id: 'led-pkg',
@@ -162,7 +162,7 @@ void main() {
     workspace.workspaces[0] = workspace.workspaces[0].copyWith(
       featureFlags: const {'onlinePayments': true},
     );
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpMoney(
       tester,
       money: money,
@@ -193,7 +193,7 @@ void main() {
     workspace.workspaces[0] = workspace.workspaces[0].copyWith(
       featureFlags: const {'onlinePayments': true},
     );
-    final money = FakeMoneyRepository(); // owes €16.00 (balance −1600)
+    final money = DemoMoney(); // owes €16.00 (balance −1600)
     await pumpMoney(tester, money: money, workspace: workspace);
 
     await tester.scrollUntilVisible(
@@ -224,7 +224,7 @@ void main() {
     workspace.workspaces[0] = workspace.workspaces[0].copyWith(
       featureFlags: const {'onlinePayments': true},
     );
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..paymentProviders = [
         PaymentProvider.paypal,
         PaymentProvider.stripe,
@@ -265,7 +265,7 @@ void main() {
   testWidgets(
       'a non-zero accessory supplement (#170) renders its own bill line '
       'with the amount', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       accessorySupplementCents: 900,
       balanceCents: -2500,
@@ -279,7 +279,7 @@ void main() {
   testWidgets(
       'a non-zero level supplement (0050) renders its own bill line with '
       'the amount', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       levelSupplementCents: 5000,
       balanceCents: -6600,
@@ -293,7 +293,7 @@ void main() {
   testWidgets(
       'a non-zero OFFICE supplement (0057) renders its own bill line with '
       'the amount', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       officeSupplementCents: 3000,
       balanceCents: -4600,
@@ -305,7 +305,7 @@ void main() {
   });
 
   testWidgets('a settled statement shows the settled state', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       creditsCents: 20000,
       balanceCents: 3400,
@@ -325,7 +325,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final period = kTestPeriod;
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.ledger.addAll([
       LedgerEntry(
         id: 'l-coffee',
@@ -401,7 +401,7 @@ void main() {
       'the period chevrons query the neighbouring month and the forward '
       'chevron stops at the current period', (tester) async {
     final previous = previousPeriod(kTestPeriod);
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statements[previous] = money.statement.copyWith(
       period: previous,
       subscriptionPct: 25,
@@ -705,7 +705,7 @@ void main() {
 
   testWidgets('a settled statement shows NO how-to-pay card (#155)',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       creditsCents: 20000,
       balanceCents: 3400,
@@ -816,7 +816,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(money: FakeMoneyRepository()),
+        overrides: standardTestOverrides(money: DemoMoney()),
         child: const DeskiloApp(),
       ),
     );

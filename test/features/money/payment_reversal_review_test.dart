@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -42,7 +42,7 @@ PaymentIntent _reversed({
 );
 
 Future<List<Attention>> _lines(
-  FakeMoneyRepository money,
+  DemoMoney money,
   Set<WorkspacePermission> permissions,
 ) async {
   final container = ProviderContainer(
@@ -95,7 +95,7 @@ void main() {
     test(
       'tells whoever sees the finances, with the way to the payments',
       () async {
-        final money = FakeMoneyRepository()..paymentIntents.add(_reversed());
+        final money = DemoMoney()..paymentIntents.add(_reversed());
         final lines = await _lines(money, {WorkspacePermission.viewFinances});
         expect(
           [for (final l in lines) (l.count, l.route)],
@@ -107,9 +107,9 @@ void main() {
     test(
       'tells nobody without the finances, and nobody once looked at',
       () async {
-        final money = FakeMoneyRepository()..paymentIntents.add(_reversed());
+        final money = DemoMoney()..paymentIntents.add(_reversed());
         expect(await _lines(money, const {}), isEmpty);
-        final seen = FakeMoneyRepository()
+        final seen = DemoMoney()
           ..paymentIntents.add(
             _reversed(reviewedAt: DateTime.utc(2026, 11, 4)),
           );
@@ -121,7 +121,7 @@ void main() {
   testWidgets('the payments screen lists it until it is marked looked at', (
     tester,
   ) async {
-    final money = FakeMoneyRepository()..paymentIntents.add(_reversed());
+    final money = DemoMoney()..paymentIntents.add(_reversed());
     await pumpApp(
       tester,
       const RecordedPaymentsScreen(),

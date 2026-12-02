@@ -17,7 +17,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../credit_repository.dart';
-import '../money_repository.dart';
+import '../demo_money.dart';
 import '../reservation_repository.dart';
 import '../workspace_repository.dart';
 
@@ -111,7 +111,7 @@ DemoStatementSource demoStatementSource(
 
 /// [memberId]'s statement of [period] over [m]'s money and [source].
 Statement demoMemberStatement(
-  FakeMoneyRepository m,
+  DemoMoney m,
   DemoStatementSource source,
   String memberId,
   String period,

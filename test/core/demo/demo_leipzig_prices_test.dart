@@ -4,13 +4,13 @@
 // (the members' "plan fee" column, the live statement) is the fee that plan
 // is invoiced every month. The store's default bands (150 / 250) stood beside
 // invoices of 95 / 190 before.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_money_seed.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('a plan is invoiced the fee of its band', () {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     seedLeipzigMoney(money, DateTime(2026, 5, 13));
     int band(int pct) => money.feeBands
         .firstWhere((b) => b.fromPct < pct && pct <= b.toPct)

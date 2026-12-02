@@ -17,7 +17,7 @@ import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 Map<String, dynamic> invoiceRow({
   String id = 'i1',
@@ -119,8 +119,8 @@ void main() {
   group('the write path', () {
     test('regrouping asks the server for exactly the chosen invoices',
         () async {
-      final money = FakeMoneyRepository();
-      final id = await money.settleInvoices(
+      final money = DemoMoney();
+      final id = await money.invoiceCommands.settleInvoices(
         workspaceId: 'ws-1',
         memberId: 'm1',
         invoiceIds: ['i-a', 'i-b', 'i-c'],
@@ -133,9 +133,9 @@ void main() {
     test('one invoice is not a regrouping', () async {
       // The word means nothing for a single document, and the server
       // raises 'settle at least two invoices' either way.
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       await expectLater(
-        money.settleInvoices(
+        money.invoiceCommands.settleInvoices(
           workspaceId: 'ws-1',
           memberId: 'm1',
           invoiceIds: ['i-a'],

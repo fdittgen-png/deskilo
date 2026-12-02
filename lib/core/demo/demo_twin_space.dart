@@ -19,12 +19,12 @@ import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
+import 'data/demo_money.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money_repository.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/supplier_repository.dart';
@@ -123,7 +123,7 @@ class DemoTwinData implements DemoSpaceParts {
       clock: () => now,
       decider: () => space.memberOf(actor()),
     );
-    final money = FakeMoneyRepository(events: events);
+    final money = DemoMoney(events: events);
     final calendar = FakeCalendarRepository(actor: actor);
     seedDemoCalendar(calendar, reservations: reservations, money: money, events: events);
     wireDecisionEffects(events, reservations: reservations, workspaces: space, money: money, now: () => now);
@@ -168,7 +168,7 @@ class DemoTwinData implements DemoSpaceParts {
   @override
   final FakeCalendarRepository calendar;
   @override
-  final FakeMoneyRepository money;
+  final DemoMoney money;
 
   /// Its own (empty) suppliers, received invoices and purchases.
   final DemoPurchasing purchasing;

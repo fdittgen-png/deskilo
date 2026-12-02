@@ -21,7 +21,7 @@ import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../../features/workspace/domain/workspace_role.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 import '../data/workspace_roles_repository.dart';
 import '../demo_dataset.dart';
@@ -189,7 +189,7 @@ void seedLondonPeople(FakeWorkspaceRepository space) {
 
 /// Four invoices in the closed quarter: three at 20 % and one zero-rated.
 /// Their figures are fixed so the nine boxes read the same on every day.
-void seedLondonMoney(FakeMoneyRepository money, DateTime now) {
+void seedLondonMoney(DemoMoney money, DateTime now) {
   final quarter = demoLondonQuarter(now);
   Invoice invoice(
     String id,

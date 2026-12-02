@@ -9,13 +9,13 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/money_faces.dart';
 
 void main() {
   testWidgets('at the desk my invoices are a table with their total; on a '
       'phone the list stays', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final id = await openInvoice(money);
     final number = money.invoices.firstWhere((i) => i.id == id).number;
 
@@ -27,7 +27,7 @@ void main() {
   });
 
   testWidgets('on a phone the Invoices face keeps its list', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final id = await openInvoice(money);
     await pumpFaces(tester, money: money, size: const Size(390, 1400));
     await face(tester, MoneyFace.invoices);

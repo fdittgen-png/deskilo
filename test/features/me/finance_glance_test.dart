@@ -4,7 +4,7 @@
 // workspace — the total, the overdue count — and one tap opens Me › Finances.
 // With nothing to pay there is no card at all.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/providers/finance_selection_provider.dart';
@@ -196,7 +196,7 @@ void main() {
       accountActivity: repo,
       extraOverrides: [financeWorkspaceEntryProvider.overrideWith((ref) => (target) async {
         expect(target.installationId, kTestInstallationId);
-        final money = FakeMoneyRepository();
+        final money = DemoMoney();
         return FinanceCommandTarget(target: target, memberId: 'member-1', currency: 'EUR',
           commands: money.accountCommands, gateway: money.paymentGateway,
           isCurrent: () => ref.mounted, release: () {}, open: () async {

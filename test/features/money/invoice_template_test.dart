@@ -15,7 +15,7 @@ import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/navigation.dart' show tapInvoicingTool;
 import '../../helpers/screens/invoices.dart' show openInvoice, openInvoicePageMore, pumpInvoices, seededMoney;
 
@@ -220,7 +220,7 @@ void main() {
       'invoice, no PDF (#474)', (tester) async {
     // A fresh workspace: zero invoices — the old preview refused; the
     // quick preview runs on simulated data instead.
-    await pumpInvoices(tester, money: FakeMoneyRepository());
+    await pumpInvoices(tester, money: DemoMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
     await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
@@ -383,7 +383,7 @@ void main() {
         .readAsStringSync();
     expect(cii, isNot(contains('InvoicePdfTemplate')));
     expect(ubl, isNot(contains('InvoicePdfTemplate')));
-    expect(FakeMoneyRepository().pdfTemplate.isEmpty, isTrue);
+    expect(DemoMoney().pdfTemplate.isEmpty, isTrue);
   });
 }
 

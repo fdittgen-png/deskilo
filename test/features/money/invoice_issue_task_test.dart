@@ -11,12 +11,21 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// A preview that answers only when [answer] is completed.
-class _SlowPreview extends FakeMoneyRepository {
+class _SlowPreview extends DemoMoney {
   final answer = Completer<void>();
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _SlowPreviewInvoiceQueries(this);
+}
+
+class _SlowPreviewInvoiceQueries extends DemoInvoiceQueries {
+  _SlowPreviewInvoiceQueries(this._o) : super(_o);
+  final _SlowPreview _o;
 
   @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
@@ -24,7 +33,7 @@ class _SlowPreview extends FakeMoneyRepository {
     required String memberId,
     required String period,
   }) async {
-    await answer.future;
+    await _o.answer.future;
     return super.previewInvoice(
       workspaceId: workspaceId,
       memberId: memberId,

@@ -8,13 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> _seed() async {
-  final money = FakeMoneyRepository();
+Future<DemoMoney> _seed() async {
+  final money = DemoMoney();
   for (final period in ['2026-05', '2026-06', '2026-07']) {
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: period,
@@ -28,7 +28,7 @@ Future<FakeMoneyRepository> _seed() async {
   return money;
 }
 
-Future<FakeMoneyRepository> _pump(
+Future<DemoMoney> _pump(
   WidgetTester tester, {
   String? from,
   String? to,

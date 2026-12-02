@@ -7,8 +7,7 @@
 // once the access is revoked the card is gone on the next read.
 import 'package:deskilo/core/backend/operation_context.dart' show WorkspaceTarget;
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
-import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
@@ -57,7 +56,7 @@ FinanceInvoice _row(String id, int total) => FinanceInvoice(
 /// The Demo gateway, refusing every claim as the business does for an account without the customer's access.
 class _Refusing extends DemoPaymentGateway {
   // ignore: use_super_parameters -- the Demo's parameter is private (`_m`): a super parameter cannot name it
-  _Refusing(FakeMoneyRepository money) : super(money);
+  _Refusing(DemoMoney money) : super(money);
   int asked = 0;
 
   @override
@@ -81,13 +80,13 @@ void main() {
       late List<String> orderedFor;
       late FakeAccountActivityRepository activity;
 
-      Future<FakeMoneyRepository> pump(WidgetTester tester, {PaymentGatewayRepository? gateway}) async {
+      Future<DemoMoney> pump(WidgetTester tester, {PaymentGatewayRepository? gateway}) async {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
         approved = [];
         orderedFor = [];
-        final money = FakeMoneyRepository()
+        final money = DemoMoney()
           ..paymentProviders = [PaymentProvider.stripe]
           ..paymentApprovalUrl = Uri.parse('https://checkout.example/session');
         activity = FakeAccountActivityRepository()
@@ -132,7 +131,7 @@ void main() {
       });
 
       testWidgets('a refusal of the business is said in its words and nothing is ordered', (tester) async {
-        final money = FakeMoneyRepository();
+        final money = DemoMoney();
         final refusing = _Refusing(money);
         await pump(tester, gateway: refusing);
         await pay(tester);

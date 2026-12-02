@@ -11,7 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart' show invoicingOwedFigures, openInvoicingTodo, pumpInvoices, seededMoney;
 import '../../helpers/screens/money_screen.dart' show pumpMoney, workspaceWithInstructions;
 import '../../helpers/test_clock.dart';
@@ -166,7 +166,7 @@ void main() {
       'its ledger balance (#510)', (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: money.seedPayment('member-1', 5000),
       resolution: MatchResolution.underAccepted,
@@ -196,7 +196,7 @@ void main() {
   testWidgets(
       'an open credit note (#508) reads "the workspace owes you" and the '
       'month is NOT outstanding for the member', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.invoices.add(_invoice('cn', totalCents: -800));
     await pumpMoney(tester, money: money);
 
@@ -219,7 +219,7 @@ void main() {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
     // €50 instalment confirmed → the strip must count the REMAINDER.
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: money.seedPayment('member-1', 5000),
       resolution: MatchResolution.underAccepted,
@@ -251,7 +251,7 @@ void main() {
       // The avoir covers the invoice exactly → resolution 'exact'.
       final avoir =
           money.seedCreditNote('member-1', invoice.totalCents);
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: avoir,
         resolution: MatchResolution.exact,
@@ -261,7 +261,7 @@ void main() {
       // A credit BAKED into an issued invoice (its period covered by a
       // LATER-issued document) cannot settle a second one.
       final money2 = await seededMoney(matched: false);
-      final second = await money2.createInvoice(
+      final second = await money2.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-01',
@@ -275,7 +275,7 @@ void main() {
         createdAt: kTestNow.subtract(const Duration(days: 1)),
       );
       await expectLater(
-        money2.matchInvoice(
+        money2.invoiceCommands.matchInvoice(
           invoiceId: second,
           paymentLedgerId: baked,
           resolution: MatchResolution.underAccepted,
@@ -285,7 +285,7 @@ void main() {
       );
       // The un-baked shape of the same credit IS accepted.
       final fresh = money2.seedCreditNote('member-1', 500);
-      await money2.matchInvoice(
+      await money2.invoiceCommands.matchInvoice(
         invoiceId: second,
         paymentLedgerId: fresh,
         resolution: MatchResolution.underAccepted,
@@ -299,7 +299,7 @@ void main() {
       final money = await seededMoney(matched: false);
       final invoice = money.invoices.single;
       // €50 validated instalment → remaining = total − 5000.
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: money.seedPayment('member-1', 5000),
         resolution: MatchResolution.underAccepted,
@@ -308,7 +308,7 @@ void main() {
       money.seedCreditNote('member-1', 30000); // avoir on account
       money.invoices.add(_invoice('cn', totalCents: -800)); // refund due
 
-      final account = await money.fetchMemberAccount('member-1');
+      final account = await money.accountQueries.fetchMemberAccount('member-1');
       final remaining = invoice.totalCents - 5000;
       expect(account.creditCents, 30000);
       expect(account.openInvoices.single.remainingCents, remaining);
@@ -342,7 +342,7 @@ void main() {
     testWidgets(
         'a month fully before the membership owes NOTHING — no '
         'subscription, no Outstanding (#512)', (tester) async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..memberJoinedPeriod = kTestPeriod;
       await pumpMoney(tester, money: money);
 

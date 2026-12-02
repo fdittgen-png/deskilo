@@ -12,40 +12,40 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/invoices.dart' show invoicePageMore, openInvoice, pumpInvoices;
 
 /// Two invoices of one member, regrouped into a third.
 Future<
     ({
-      FakeMoneyRepository money,
+      DemoMoney money,
       String a,
       String b,
       String settlement,
       String plain,
     })>
     _regrouped() async {
-  final money = FakeMoneyRepository();
-  final a = await money.createInvoice(
+  final money = DemoMoney();
+  final a = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-01');
-  final b = await money.createInvoice(
+  final b = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-02');
-  final settlement = await money.settleInvoices(
+  final settlement = await money.invoiceCommands.settleInvoices(
       workspaceId: 'ws-1', memberId: 'member-1', invoiceIds: [a, b]);
   // Paid, so it is a CLOSED document: the archive is where a regrouping
   // and the invoices behind it live once the money has moved.
   final total =
       money.invoices.firstWhere((i) => i.id == settlement).totalCents;
-  await money.matchInvoice(
+  await money.invoiceCommands.matchInvoice(
     invoiceId: settlement,
     paymentLedgerId: money.seedPayment('member-1', total, period: '2026-01'),
     resolution: MatchResolution.exact,
   );
   // An ordinary closed invoice beside it: nothing to attach, nothing to ask.
-  final plain = await money.createInvoice(
+  final plain = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-03');
-  await money.matchInvoice(
+  await money.invoiceCommands.matchInvoice(
     invoiceId: plain,
     paymentLedgerId: money.seedPayment(
         'member-1',

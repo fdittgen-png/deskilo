@@ -7,7 +7,7 @@
 // at 320 and 390 px.
 import 'dart:typed_data';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
@@ -26,12 +26,21 @@ import '../../ux/experience_guards.dart';
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 /// The money fake whose record of a reminder can fail.
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   Exception? failRecord;
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _RepoInvoiceCommands(this);
+}
+
+class _RepoInvoiceCommands extends DemoInvoiceCommands {
+  _RepoInvoiceCommands(this._o) : super(_o);
+  final _Repo _o;
+
+  @override
   Future<void> remindInvoice(String invoiceId) async {
-    final failure = failRecord;
+    final failure = _o.failRecord;
     if (failure != null) throw failure;
     return super.remindInvoice(invoiceId);
   }
@@ -54,7 +63,7 @@ void main() {
     holdingMoney = {};
     ids = [];
     for (final member in ['member-1', 'member-2']) {
-      final id = await repo.createInvoice(
+      final id = await repo.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: member,
         period: kTestPeriod,

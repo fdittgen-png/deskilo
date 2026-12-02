@@ -25,7 +25,7 @@ void main() {
     final paymentId =
         money.seedPayment(invoice.memberId, invoice.totalCents - 1000);
 
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: paymentId,
       resolution: MatchResolution.exact,
@@ -45,7 +45,7 @@ void main() {
         partialMatch(invoice.id).copyWith(paidCents: 1000);
     final paymentId = money.seedPayment(invoice.memberId, 500);
 
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: invoice.id,
       paymentLedgerId: paymentId,
       resolution: MatchResolution.underAccepted,
@@ -69,7 +69,7 @@ void main() {
         money.seedPayment(invoice.memberId, invoice.totalCents);
 
     await expectLater(
-      money.matchInvoice(
+      money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
         resolution: MatchResolution.exact,
@@ -89,7 +89,7 @@ void main() {
         money.seedPayment(invoice.memberId, invoice.totalCents - 1000);
 
     await expectLater(
-      money.matchInvoice(
+      money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
         resolution: MatchResolution.exact,

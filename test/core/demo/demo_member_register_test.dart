@@ -3,8 +3,7 @@
 // #3060 F5 — the Demo's invoice register answers like the server's
 // `invoices_select` (0131): a member without viewFinances or issueInvoices
 // reads only their own invoices; a finance reader reads them all.
-import 'package:deskilo/core/demo/data/money/demo_invoice_queries.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/features/money/providers/money_queries_providers.dart';
@@ -37,7 +36,7 @@ void main() {
   test(
     'the adapter narrows to one member when asked, and shows all otherwise',
     () async {
-      final money = FakeMoneyRepository()
+      final money = DemoMoney()
         ..invoices.addAll([_invoice('a', 'm-1'), _invoice('b', 'm-2')]);
       expect((await DemoInvoiceQueries(money).fetchInvoices('ws-1')).length, 2);
       final own = await DemoInvoiceQueries(

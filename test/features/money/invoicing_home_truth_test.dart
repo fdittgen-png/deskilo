@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/invoices.dart'
@@ -135,7 +135,7 @@ void main() {
   test('the reader names a status source that failed', () async {
     final container = ProviderContainer(
       overrides: [
-        ...standardTestOverrides(money: FakeMoneyRepository()),
+        ...standardTestOverrides(money: DemoMoney()),
         invoiceMatchesProvider.overrideWith(
           (ref) async => throw StateError('the matches could not be read'),
         ),
@@ -175,7 +175,7 @@ void main() {
       'receivables unread and name the source', () async {
     final container = ProviderContainer(
       overrides: [
-        ...standardTestOverrides(money: FakeMoneyRepository()),
+        ...standardTestOverrides(money: DemoMoney()),
         dunningRulesProvider.overrideWith(
           (ref) async => throw StateError('the rules could not be read'),
         ),
@@ -205,7 +205,7 @@ void main() {
     var answering = true;
     final container = ProviderContainer(
       overrides: [
-        ...standardTestOverrides(money: FakeMoneyRepository()),
+        ...standardTestOverrides(money: DemoMoney()),
         dunningRulesProvider.overrideWith((ref) async {
           if (!answering) throw StateError('offline');
           return DunningRules.defaults; // empty-ok: the fixture's stored rules

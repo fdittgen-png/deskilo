@@ -7,8 +7,8 @@ import '../../../features/plan/domain/charging_station.dart';
 import '../../../features/workspace/domain/member_badge.dart';
 import '../../../features/workspace/domain/workspace_document.dart';
 import '../data/credit_repository.dart';
+import '../data/demo_money.dart';
 import '../data/event_repository.dart';
-import '../data/money_repository.dart';
 import '../data/plan_resource_repository.dart';
 import '../data/workspace_fields_repository.dart';
 import '../data/workspace_repository.dart';
@@ -17,7 +17,7 @@ import 'demo_commerce_seed.dart';
 import 'demo_people_seed.dart';
 
 void seedCityExpenses(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String workspaceId,
   String prefix,
   DateTime now,

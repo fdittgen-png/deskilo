@@ -124,8 +124,8 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
 /// rules, since the Demo has no server to ask.
 CustomerStatementReader demoCustomerStatementReader(DemoSpaceParts space) =>
     _DemoCustomerStatementReader(
-      invoices: space.money,
-      ledgerOf: space.money.fetchWorkspaceLedger,
+      invoices: space.money.invoiceQueries,
+      ledgerOf: space.money.accountQueries.fetchWorkspaceLedger,
       currencyOf: (id) =>
           space.workspaces.workspaces
               .where((w) => w.id == id)

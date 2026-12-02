@@ -6,10 +6,10 @@ import 'package:crypto/crypto.dart';
 
 import '../../../features/money/domain/bank/bank_statement.dart';
 import '../data/bank_statement_repository.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
 FakeBankStatementRepository seedCityBankStatement(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime now,
   String city,
   String currency,

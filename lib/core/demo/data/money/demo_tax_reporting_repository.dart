@@ -6,15 +6,15 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's VAT rates and returns, answered from one space's
-/// in-memory money store ([FakeMoneyRepository]); every other port of that
+/// in-memory money store ([DemoMoney]); every other port of that
 /// space reads and writes the same store.
 class DemoTaxReporting implements TaxReportingRepository {
   DemoTaxReporting(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<List<VatDeclaration>> fetchVatDeclarations(String workspaceId) async =>

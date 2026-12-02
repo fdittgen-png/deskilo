@@ -19,7 +19,7 @@ import '../../../features/workspace/domain/member.dart';
 import '../../failure/app_failure.dart';
 import '../seed/demo_london_seed.dart';
 import 'book_profile_repository.dart' show demoTaxReference;
-import 'money_repository.dart';
+import 'demo_money.dart';
 import 'workspace_repository.dart';
 
 /// A scripted answer for the n-th attempt (tests only; there is no control in
@@ -39,7 +39,7 @@ class DemoHmrcRepository implements HmrcRepository {
     }
   }
 
-  final FakeMoneyRepository _money;
+  final DemoMoney _money;
   final FakeWorkspaceRepository _workspaces;
   final DateTime _today;
   final DemoHmrcScript? script;

@@ -10,7 +10,7 @@ import '../../../features/workspace/domain/site.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 import '../demo_dataset.dart';
 import '../demo_space_ids.dart';
@@ -156,7 +156,7 @@ const _components = <({String level, String name, double percent})>[
 /// month, each issued with its price and its three jurisdictions frozen, paid
 /// by transfer like the rest. Nothing else of the history changes.
 void seedDemoNewYorkSalesTax(
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeWorkspaceRepository space,
   DateTime now,
 ) {

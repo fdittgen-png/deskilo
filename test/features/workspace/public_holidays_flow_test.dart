@@ -34,7 +34,7 @@ Future<FakeWorkspaceRepository> pumpAvailability(
   WidgetTester tester, {
   required FakeWorkspaceRepository workspace,
 }) async {
-  await tester.binding.setSurfaceSize(const Size(800, 2700));
+  await tester.binding.setSurfaceSize(const Size(800, 2900));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(

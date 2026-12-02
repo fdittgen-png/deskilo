@@ -7,10 +7,9 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../../demo_workspace_context.dart' show demoTaxReference;
-import '../money_repository.dart';
+import '../demo_money.dart';
 import '../workspace_repository.dart';
 import 'demo_document_language.dart';
-import 'demo_document_numbering.dart';
 
 /// #4165 -- the standalone invoice commands in the demo, answered from one
 /// space's in-memory money store as the server answers them (0820): exact
@@ -22,7 +21,7 @@ import 'demo_document_numbering.dart';
 class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
   DemoStandaloneInvoiceCommands(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// The goods ledger the invoices sell from; none refuses a goods line as the server does with the ledger off.
   DemoInvoiceGoods? goods;

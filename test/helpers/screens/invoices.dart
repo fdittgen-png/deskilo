@@ -16,19 +16,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../demo_money.dart';
 import '../fake_event_repository.dart';
-import '../fake_money_repository.dart';
 import '../mock_providers.dart';
 import '../navigation.dart';
 
 /// A fake archive seeded with one derived invoice for the current month
 /// (the default fake statement: 150.00 subscription + 16.00 overage).
-Future<FakeMoneyRepository> seededMoney({
+Future<DemoMoney> seededMoney({
   bool matched = true,
   FakeEventRepository? events,
 }) async {
-  final money = FakeMoneyRepository(events: events);
-  final id = await money.createInvoice(
+  final money = DemoMoney(events: events);
+  final id = await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     // The running month — so the seed does not go stale with the calendar.
@@ -38,7 +39,7 @@ Future<FakeMoneyRepository> seededMoney({
   // tests want their seed there, so it ships matched (0068: against a
   // seeded registered payment).
   if (matched) {
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),
@@ -48,9 +49,9 @@ Future<FakeMoneyRepository> seededMoney({
   return money;
 }
 
-Future<FakeMoneyRepository> pumpInvoices(
+Future<DemoMoney> pumpInvoices(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeWorkspaceRepository? workspace,
   FakeEventRepository? events,
   FileSaver? saver,
@@ -69,7 +70,7 @@ Future<FakeMoneyRepository> pumpInvoices(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

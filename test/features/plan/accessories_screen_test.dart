@@ -12,8 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_accessory_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/accessories_screen.dart' show pumpAccessories, useTallViewport;
 
@@ -206,7 +206,7 @@ void main() {
     );
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 20, isDefault: true),

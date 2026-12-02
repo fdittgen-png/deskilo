@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/billing_rules.dart';
+import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
-import 'package:deskilo/features/money/domain/money_repository.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../seed/demo_frozen_capacity.dart';
-import '../money_repository.dart';
+import '../demo_money.dart';
 import 'demo_buyers.dart';
 
 /// #2591 — the demo's invoice reads, answered from one space's in-memory
-/// money store ([FakeMoneyRepository]); every other port of that space reads
+/// money store ([DemoMoney]); every other port of that space reads
 /// and writes the same store.
 class DemoInvoiceQueries implements InvoiceQueries {
   DemoInvoiceQueries(this._m, {this.ownOnlyFor});
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// #3674 — the session's customers (empty in a test fake).
   final buyers = DemoBuyers();

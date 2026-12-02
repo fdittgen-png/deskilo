@@ -19,7 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/read_probe.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -47,9 +47,9 @@ class _Source implements AccountingExportSource {
 }
 
 Future<List<Invoice>> _invoices() async {
-  final money = FakeMoneyRepository();
+  final money = DemoMoney();
   for (final period in ['2026-05', '2026-06']) {
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: period,

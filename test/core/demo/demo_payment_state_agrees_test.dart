@@ -32,7 +32,7 @@ void main() {
     for (final key in DemoSpaceKey.values) {
       final money = fixture.space(key).money;
       final use = paymentUseOf(
-        junction: await money.fetchConsumedPaymentIds(key.id),
+        junction: await money.invoiceQueries.fetchConsumedPaymentIds(key.id),
         moved: const {},
       );
       for (final e in money.ledger) {

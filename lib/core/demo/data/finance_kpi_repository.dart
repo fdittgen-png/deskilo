@@ -6,7 +6,7 @@ import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 import 'workspace_repository.dart';
 
 /// The finance KPIs over the demo's own invoices and matches, with the
@@ -22,7 +22,7 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
     required this.now,
   });
 
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final FakeWorkspaceRepository workspaces;
   final DateTime now;
 
@@ -117,7 +117,7 @@ class DemoRecordedPaymentsRepository implements RecordedPaymentsRepository {
     this.pageSize = SettingDefaults.biDetailPageSize,
   });
 
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final FakeWorkspaceRepository workspaces;
   final int pageSize;
 
@@ -126,7 +126,7 @@ class DemoRecordedPaymentsRepository implements RecordedPaymentsRepository {
   /// One item per part, as the junction keeps them (#3671): a payment split
   /// over two invoices is two items of their own amounts. An invoice with no
   /// part row is read from its one match.
-  static List<InvoiceMatch> _partsOf(FakeMoneyRepository money) => [
+  static List<InvoiceMatch> _partsOf(DemoMoney money) => [
     for (final e in money.invoiceMatchesStore.entries)
       ...(money.invoiceMatchPaymentsStore[e.key] ?? [e.value]),
   ];

@@ -12,7 +12,7 @@ import '../../../features/money/domain/bank/bank_statement.dart';
 import '../../text/collation.dart';
 import 'bank_reconciliation_fixture.dart';
 import 'bank_statement_repository.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 /// The demo's account at its bank (a valid Swiss IBAN of the demo).
 const _demoAccount = 'CH9300762011623852957';
@@ -22,7 +22,7 @@ const _demoAccount = 'CH9300762011623852957';
 /// reference), one transfer whose payer gave neither, and the bank's
 /// monthly fee going out.
 FakeBankStatementRepository seedDemoBankStatements(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime today,
 ) {
   final repo = FakeBankStatementRepository(money: money, today: today);

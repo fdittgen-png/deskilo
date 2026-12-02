@@ -3,8 +3,7 @@
 // #4147 — a fresh Demo client resumes only the original own payment and
 // its persisted money facts; ended claims never create a replacement or
 // a second ledger credit.
-import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
@@ -13,7 +12,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  late FakeMoneyRepository money;
+  late DemoMoney money;
   late Invoice invoice;
   late DateTime now;
   late PaymentOrderStart original;
@@ -33,7 +32,7 @@ void main() {
     invoice = DemoFixture.build().money.invoices.singleWhere(
       (i) => i.id == 'demo-usage-chiara-extra',
     );
-    money = FakeMoneyRepository(clock: () => now);
+    money = DemoMoney(clock: () => now);
     money.invoices.clear();
     money.invoices.add(invoice);
     money.paymentIntents.clear();

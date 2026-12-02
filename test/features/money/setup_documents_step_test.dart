@@ -15,7 +15,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -29,7 +29,7 @@ const _own = InvoicePdfTemplate(
   texts: {'greeting': 'Hello'},
 );
 
-Future<void> _pump(WidgetTester tester, FakeMoneyRepository money) async {
+Future<void> _pump(WidgetTester tester, DemoMoney money) async {
   await pumpApp(
     tester,
     const SetupStepScreen(stepId: 'documents', growPages: setupGrowPages),
@@ -50,7 +50,7 @@ Finder _inSample(Finder f) => find.descendant(
 void main() {
   testWidgets('the owner\'s own design prints the sample: the letterhead, '
       'SAMPLE where the number goes, no series number', (tester) async {
-    final money = FakeMoneyRepository()..pdfTemplate = _own;
+    final money = DemoMoney()..pdfTemplate = _own;
     await _pump(tester, money);
     expect(find.byKey(const ValueKey('setup-documents-own')), findsOneWidget);
     expect(
@@ -69,7 +69,7 @@ void main() {
     tester,
   ) async {
     // Owner texts but no bands of its own: the built-in design prints.
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..pdfTemplate = const InvoicePdfTemplate(texts: {'greeting': 'Hi'});
     await _pump(tester, money);
     expect(
@@ -103,7 +103,7 @@ void main() {
   });
 
   testWidgets('one column on a phone', (tester) async {
-    await _pump(tester, FakeMoneyRepository()..pdfTemplate = _own);
+    await _pump(tester, DemoMoney()..pdfTemplate = _own);
     expect(find.byKey(const ValueKey('setup-step-one-column')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 VatDeclaration _prepared() => VatDeclaration(
@@ -86,7 +86,7 @@ void main() {
         countryCode: entry.key,
         legalId: '21/815/08150',
       );
-      final money = FakeMoneyRepository()..vatDeclarations.add(_prepared());
+      final money = DemoMoney()..vatDeclarations.add(_prepared());
       await tester.binding.setSurfaceSize(const Size(900, 1600));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
@@ -120,7 +120,7 @@ void main() {
       vatRegime: 'vat_registered',
       countryCode: 'AT',
     );
-    final money = FakeMoneyRepository()..vatDeclarations.add(_prepared());
+    final money = DemoMoney()..vatDeclarations.add(_prepared());
     await tester.binding.setSurfaceSize(const Size(900, 1600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(

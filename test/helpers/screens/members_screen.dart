@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../fake_money_repository.dart';
+import '../demo_money.dart';
 import '../go_route.dart';
 import '../mock_providers.dart';
 import '../settings_sections.dart';
@@ -19,7 +19,7 @@ import '../shell_bar.dart';
 
 Future<FakeWorkspaceRepository> pumpMembers(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FileSaver? saver,
   FakeNfcUidReader? nfc,
   Map<String, dynamic> featureFlags = const {},

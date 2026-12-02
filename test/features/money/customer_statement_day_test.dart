@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 final _l10n = AppLocalizationsEn();
@@ -64,7 +64,7 @@ Future<void> _open(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
           clock: FixedClock(_device),
         ),
         customerStatementReaderProvider.overrideWithValue(reader),

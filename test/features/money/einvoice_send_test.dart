@@ -19,7 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/real_async.dart';
@@ -41,9 +41,9 @@ FakeWorkspaceRepository _identified({
   return workspace;
 }
 
-Future<FakeMoneyRepository> _pumpArchive(
+Future<DemoMoney> _pumpArchive(
   WidgetTester tester, {
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   FakeWorkspaceRepository? workspace,
   bool devMode = false,
   bool contextReady = true,
@@ -94,14 +94,14 @@ class _ContextSwitchHandle {
 }
 
 /// A matched (archived) invoice to act on.
-Future<FakeMoneyRepository> _seeded() async {
-  final money = FakeMoneyRepository();
-  final id = await money.createInvoice(
+Future<DemoMoney> _seeded() async {
+  final money = DemoMoney();
+  final id = await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-06',
   );
-  await money.matchInvoice(
+  await money.invoiceCommands.matchInvoice(
     invoiceId: id,
     paymentLedgerId:
         money.seedPayment('member-1', money.invoices.single.totalCents),
@@ -309,7 +309,7 @@ void main() {
   testWidgets(
       'the OWNER configures the platform: the endpoint reads back, the token '
       'never does, and a blank token keeps the stored one', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await tester.binding.setSurfaceSize(const Size(800, 1600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -436,7 +436,7 @@ void main() {
   testWidgets(
       'the platform screen saves the UAT/dev endpoints as suffixed keys — '
       'the shape the function and 0074 read', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     tester.view.physicalSize = const Size(800, 2200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -574,7 +574,7 @@ void main() {
       'the platform screen saves the customer endpoint as customer_-prefixed '
       'keys — the shape the function slices per destination (#568)',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     tester.view.physicalSize = const Size(800, 2600);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);

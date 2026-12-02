@@ -3,21 +3,15 @@
 // #2591 C1 — the invoice and account reads are ports of their own: a
 // consumer of one is built with a fake of that port alone, and the
 // composed repository hands every call to the port it was given.
-import 'package:deskilo/features/money/data/supabase_money_repository.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
-import 'package:deskilo/features/money/domain/member_account.dart';
-import 'package:deskilo/features/money/domain/member_account_queries.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
-import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/reminder_evidence_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _InvoiceReads implements InvoiceQueries {
   final calls = <String>[];
@@ -81,37 +75,6 @@ class _InvoiceReads implements InvoiceQueries {
   ) async => const {};
 }
 
-class _AccountReads implements MemberAccountQueries {
-  final calls = <String>[];
-
-  @override
-  Future<MemberAccount> fetchMemberAccount(String memberId) async {
-    calls.add('account:$memberId');
-    return MemberAccount.empty;
-  }
-
-  @override
-  Future<Statement> fetchStatement(String memberId, String period) =>
-      throw UnimplementedError();
-
-  @override
-  Future<List<LedgerEntry>> fetchLedger(String memberId) async => const [];
-
-  @override
-  Future<List<LedgerEntry>> fetchWorkspaceLedger(String workspaceId) async =>
-      const [];
-
-  @override
-  Future<bool> hasRecordedMoney(String workspaceId) async => false;
-
-  @override
-  Future<UsageRead> readUsageRecords({
-    required String workspaceId,
-    required String period,
-    String? memberId,
-  }) async => const UsageRead(records: []);
-}
-
 void main() {
   test('a reminder-evidence consumer needs the invoice reads alone', () async {
     final reads = _InvoiceReads();
@@ -125,24 +88,4 @@ void main() {
     expect(reads.calls, ['evidence:inv-1']);
   });
 
-  test('the composed repository hands each read to its own port', () async {
-    final invoices = _InvoiceReads();
-    final accounts = _AccountReads();
-    final repo = SupabaseMoneyRepository(
-      SupabaseClient('http://localhost', 'anon'),
-      invoices: invoices,
-      accounts: accounts,
-    );
-
-    await repo.fetchInvoices('w1');
-    await repo.previewInvoice(
-      workspaceId: 'w1',
-      memberId: 'm1',
-      period: '2026-10',
-    );
-    await repo.fetchMemberAccount('m1');
-
-    expect(invoices.calls, ['invoices:w1', 'preview:m1:2026-10']);
-    expect(accounts.calls, ['account:m1']);
-  });
 }

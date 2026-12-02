@@ -14,7 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/members_screen.dart' show openSheet, pumpMembers;
 import '../../helpers/settings_sections.dart';
@@ -197,7 +197,7 @@ void main() {
 
   testWidgets('the owner records a service onto another member\'s bill (#129)',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpMembers(tester, money: money);
 
     await openSheet(tester, 'Ana');

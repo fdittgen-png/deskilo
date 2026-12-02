@@ -2,15 +2,15 @@
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/dunning_repository.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's dunning policy, its sweep and the holds, answered
-/// from one space's in-memory money store ([FakeMoneyRepository]); every other
+/// from one space's in-memory money store ([DemoMoney]); every other
 /// port of that space reads and writes the same store.
 class DemoDunning implements DunningRepository {
   DemoDunning(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<DunningRules> fetchDunningRules(String workspaceId) async =>

@@ -9,7 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_unmatch_in.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 // #4496 -- the Demo's bank accounts are seeded with its statements.
 export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankAccountsOf;
@@ -25,7 +25,7 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 class FakeBankStatementRepository implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final DateTime today;
 
   /// The payments reported as made and not yet reconciled: what a movement
@@ -328,7 +328,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
       return id;
     });
     final before = money.invoiceMatchesStore[invoiceId];
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: invoiceId,
       paymentLedgerId: payment,
       resolution: resolution,

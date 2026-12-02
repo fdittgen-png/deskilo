@@ -11,13 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 void main() {
   testWidgets('the totals, the net and the members come from the status',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..status = const WorkspaceStatus(
         from: '2026-07', to: '2026-09', currency: 'EUR',
         invoicedCents: 185000, creditNotesCents: 12000,
@@ -47,7 +47,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
           workspace: FakeWorkspaceRepository.withWorkspace(),
         ),
         enabledFeaturesSyncProvider.overrideWithValue({

@@ -11,8 +11,8 @@ import '../../../features/money/domain/workspace_asset.dart';
 import '../data/accounting_connection_repository.dart';
 import '../data/book_period_repository.dart';
 import '../data/book_profile_repository.dart';
+import '../data/demo_money.dart';
 import '../data/lease_commitment_repository.dart';
-import '../data/money_repository.dart';
 import '../data/premises_lease_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/workspace_asset_repository.dart';
@@ -28,7 +28,7 @@ typedef CityBooksSpec = ({
 });
 
 FakeBookProfileRepository cityBooks(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime now, {
   required String workspaceId,
   required String siteId,
@@ -46,7 +46,7 @@ FakeBookProfileRepository cityBooks(
 /// #3832 - the book of any city: kept locally or by an external system, in
 /// its country and currency, from [CityBooksSpec.years] years back.
 FakeBookProfileRepository cityBooksOf(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DateTime now,
   CityBooksSpec spec, {
   FakePurchaseRepository? purchases,

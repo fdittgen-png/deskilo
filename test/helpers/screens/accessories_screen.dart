@@ -11,8 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../demo_money.dart';
 import '../fake_accessory_repository.dart';
-import '../fake_money_repository.dart';
 import '../mock_providers.dart';
 
 /// Widget tests default to 800x600 with lazy lists — use a taller
@@ -27,7 +27,7 @@ Future<FakeAccessoryRepository> pumpAccessories(
   WidgetTester tester, {
   FakeAccessoryRepository? accessories,
   FakeWorkspaceRepository? workspace,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   // #1339 — the responsive matrix asks for a narrow surface. Every
   // other caller keeps the tall one this file has always used, so
   // nothing existing changes.
