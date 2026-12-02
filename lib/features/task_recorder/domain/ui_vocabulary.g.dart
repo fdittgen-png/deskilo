@@ -5966,6 +5966,7 @@ const List<String> uiKeyPatterns = [
   'item-group-use-{}',
   'item-group-{}',
   'item-{}',
+  'journal-{}',
   'kessler-engagement-{}',
   'kiosk-device-revoke-{}',
   'kiosk-device-row-{}',

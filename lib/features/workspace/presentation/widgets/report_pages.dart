@@ -16,39 +16,46 @@ import '../../domain/workspace_permission.dart';
 /// The section a report stands under: a tab on a phone, a chip at the desk.
 enum ReportSection { overview, finance, analytics }
 
+/// Which report a page is; its [name] is the page's id (the search keys on
+/// it).
+enum ReportPageKind { overview, register, status, vat, analysis }
+
 /// One report that is a page.
 @immutable
 class ReportPage {
   const ReportPage({
-    required this.id,
+    required this.kind,
     required this.section,
     required this.route,
     required this.icon,
   });
 
-  final String id;
+  final ReportPageKind kind;
   final ReportSection section;
+
+  /// The page's id, as the search and the records table key it.
+  String get id => kind.name;
 
   /// The address it opens.
   final String route;
   final IconData icon;
 
   /// Its name, as the menu and the search say it.
-  String name(AppLocalizations l) => switch (id) {
-    'register' => l.invoiceRegisterTitle,
-    'status' => l.statusTitle,
-    'vat' => l.vatDeclTitle,
-    'overview' => l.overviewTitle,
-    _ => l.biTitle,
+  String name(AppLocalizations l) => switch (kind) {
+    ReportPageKind.register => l.invoiceRegisterTitle,
+    ReportPageKind.status => l.statusTitle,
+    ReportPageKind.vat => l.vatDeclTitle,
+    ReportPageKind.overview => l.overviewTitle,
+    ReportPageKind.analysis => l.biTitle,
   };
 
   /// What it covers: the report's own sentence.
-  String covers(AppLocalizations l) => switch (id) {
-    'register' => l.reportCoversRegister,
-    'status' => l.statusSubtitle,
-    'vat' => l.reportCoversVat,
-    'overview' => l.reportCoversOverview,
-    _ => l.reportCoversAnalysis,
+  String covers(AppLocalizations l) => switch (kind) {
+    ReportPageKind.register => l.reportCoversRegister,
+    ReportPageKind.status => l.statusSubtitle,
+    ReportPageKind.vat => l.reportCoversVat,
+    ReportPageKind.overview => l.reportCoversOverview,
+    ReportPageKind.analysis => l.reportCoversAnalysis,
   };
 }
 
@@ -66,7 +73,7 @@ List<ReportPage> reportPagesFor({
   return [
     if (on(WorkspaceFeature.workspaceOverview))
       const ReportPage(
-        id: 'overview',
+        kind: ReportPageKind.overview,
         section: ReportSection.overview,
         route: '/workspace-overview',
         icon: Icons.dashboard_outlined,
@@ -77,7 +84,7 @@ List<ReportPage> reportPagesFor({
           WorkspacePermission.issueInvoices,
         }))
       const ReportPage(
-        id: 'register',
+        kind: ReportPageKind.register,
         section: ReportSection.finance,
         route: '/invoice-register',
         icon: Icons.table_rows_outlined,
@@ -86,7 +93,7 @@ List<ReportPage> reportPagesFor({
     if (on(WorkspaceFeature.workspaceStatus) &&
         any({WorkspacePermission.viewFinances}))
       const ReportPage(
-        id: 'status',
+        kind: ReportPageKind.status,
         section: ReportSection.finance,
         route: '/money/status',
         icon: Icons.account_balance_outlined,
@@ -97,14 +104,14 @@ List<ReportPage> reportPagesFor({
         (may(WorkspacePermission.manageBilling) ||
             may(WorkspacePermission.viewFinances)))
       const ReportPage(
-        id: 'vat',
+        kind: ReportPageKind.vat,
         section: ReportSection.finance,
         route: '/vat-declarations',
         icon: Icons.receipt_long_outlined,
       ),
     if (biAvailable(features: features, permissions: permissions))
       const ReportPage(
-        id: 'analysis',
+        kind: ReportPageKind.analysis,
         section: ReportSection.analytics,
         route: '/bi',
         icon: Icons.insights_outlined,
