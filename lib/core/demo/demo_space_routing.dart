@@ -94,7 +94,7 @@ import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
-import 'seed/demo_credited_goods_seed.dart';
+import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods;
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -432,7 +432,7 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-    if (key == DemoSpaceKey.home) seedDemoCreditedGoods(money, ledger, id, now()).ignore(); // #4558 a credited cable invoice
+    if (key == DemoSpaceKey.home) seedDemoCreditedGoods(money, ledger, id, now()).ignore(); // #4558
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

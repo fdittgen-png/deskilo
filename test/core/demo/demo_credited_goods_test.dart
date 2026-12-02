@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/seed/demo_credited_goods_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_customer_quote_seed.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
