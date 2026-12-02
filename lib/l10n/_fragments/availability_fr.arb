@@ -55,6 +55,8 @@
   "@policyHorizonDesc": {
     "description": "#649 - advance_horizon_days explanation"
   },
+  "policySeriesTitle": "Série la plus longue",
+  "policySeriesDesc": "Combien de jours après sa première réservation une réservation récurrente peut durer. Une fin plus tardive est refusée.",
   "policyMinDurationTitle": "Durée minimale",
   "@policyMinDurationTitle": {
     "description": "#649 - min_duration_minutes control title"

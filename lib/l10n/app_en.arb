@@ -36616,6 +36616,14 @@
   "@policyOutsideHoursWalkUpDesc": {
     "description": "Shown as the line under a title in availability policies (workspace)."
   },
+  "policySeriesDesc": "How many days after its first booking a repeating booking may run. A later end is refused.",
+  "@policySeriesDesc": {
+    "description": "#4572 - max_series_days explanation"
+  },
+  "policySeriesTitle": "Longest series",
+  "@policySeriesTitle": {
+    "description": "#4572 - max_series_days control title"
+  },
   "policySimultaneousDesc": "How many overlapping bookings one member may hold. 1 keeps one place at a time.",
   "@policySimultaneousDesc": {
     "description": "#628 - subtitle explaining the simultaneous-reservations stepper"

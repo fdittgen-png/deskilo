@@ -28024,6 +28024,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'I check-in spontanei restano possibili, straordinari serali compresi; prenotare in anticipo fuori dagli orari viene rifiutato.';
 
   @override
+  String get policySeriesDesc =>
+      'Quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente. Una fine successiva viene rifiutata.';
+
+  @override
+  String get policySeriesTitle => 'Serie più lunga';
+
+  @override
   String get policySimultaneousDesc =>
       'Quante prenotazioni sovrapposte può avere un membro. 1 mantiene un solo posto alla volta.';
 

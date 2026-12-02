@@ -4335,10 +4335,11 @@ Vous voulez dire jusqu'à quand à l'avance on peut réserver, quelle durée min
 **Étapes**
 
 1. Dans [Disponibilité](https://fdittgen-png.github.io/deskilo/#/availability), trouvez **Réservations simultanées par membre** et utilisez les boutons moins et plus.
-2. Sous **Limites de réservation**, réglez **Horizon de réservation**, **Durée minimale** et **Durée maximale**.
+2. Sous **Limites de réservation**, réglez **Horizon de réservation**, **Série la plus longue**, **Durée minimale** et **Durée maximale**.
 
 **Bon à savoir**
 
+- **Série la plus longue** est le nombre de jours après sa première réservation pendant lesquels une réservation récurrente peut durer (180 jours sauf si vous le changez). Une fin plus tardive est refusée.
 - **Réservations simultanées par membre** est le nombre de réservations qui se chevauchent qu'un membre peut détenir. 1 garde une seule place à la fois.
 - Une réservation se termine le jour où elle commence : une journée entière est donc le maximum.
 - Le minimum ne peut pas dépasser le maximum, sinon aucune réservation ne serait acceptée. L'écran vous avertit.

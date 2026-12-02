@@ -221,6 +221,8 @@
  "availLimits": "Limites de réservation",
  "availHorizon": "Horizon de réservation",
  "availHorizonHint": "Au-delà, la réservation est refusée.",
+ "availSeries": "Série la plus longue",
+ "availSeriesHint": "Une fin plus tardive d'une réservation récurrente est refusée.",
  "availMinDuration": "Durée minimale",
  "availMinDurationHint": "Une arrivée à 11:45 pour la limite de 12:00 est refusée, trop courte.",
  "availMaxDuration": "Durée maximale",

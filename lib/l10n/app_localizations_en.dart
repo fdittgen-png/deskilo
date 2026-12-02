@@ -27783,6 +27783,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Walk-up check-ins stay possible, evening overtime included; booking ahead outside the hours is refused.';
 
   @override
+  String get policySeriesDesc =>
+      'How many days after its first booking a repeating booking may run. A later end is refused.';
+
+  @override
+  String get policySeriesTitle => 'Longest series';
+
+  @override
   String get policySimultaneousDesc =>
       'How many overlapping bookings one member may hold. 1 keeps one place at a time.';
 

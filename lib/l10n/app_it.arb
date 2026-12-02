@@ -16108,6 +16108,8 @@
   "policyOutsideHoursTitle": "Fuori dagli orari di apertura",
   "policyOutsideHoursWalkUp": "Solo spontaneo",
   "policyOutsideHoursWalkUpDesc": "I check-in spontanei restano possibili, straordinari serali compresi; prenotare in anticipo fuori dagli orari viene rifiutato.",
+  "policySeriesDesc": "Quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente. Una fine successiva viene rifiutata.",
+  "policySeriesTitle": "Serie più lunga",
   "policySimultaneousDesc": "Quante prenotazioni sovrapposte può avere un membro. 1 mantiene un solo posto alla volta.",
   "policySimultaneousTitle": "Prenotazioni simultanee per membro",
   "portalActionFailed": "Impossibile salvare la modifica. Riprovi.",

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The limits a member books within — how many places at once, how far
-// ahead, the shortest and the longest booking — written key by key into
+// ahead, the shortest and the longest booking, the longest series (#4572) — written key by key into
 // booking_rules, every other rule kept. Only a limit that changed is sent,
 // so a save never turns the server's own default into a stored value. The
 // setup guide's limits step saves through this class; the availability
@@ -21,7 +21,8 @@ class SaveBookingLimits {
   /// Stores the limits of [to] that differ from [from] for [workspaceId].
   /// A shortest booking longer than the longest would refuse every booking,
   /// and the server compares each bound on its own, so it is refused here
-  /// before anything is sent. Throws whatever the repository throws.
+  /// before anything is sent, as is a longest series outside
+  /// [BookingPolicies.seriesDaysInRange]. Throws whatever the repository throws.
   Future<void> save(
     String workspaceId, {
     required BookingPolicies from,
@@ -33,6 +34,9 @@ class SaveBookingLimits {
         'minDurationMinutes',
         'longer than the longest booking',
       );
+    }
+    if (!BookingPolicies.seriesDaysInRange(to.maxSeriesDays)) {
+      throw ArgumentError.value(to.maxSeriesDays, 'maxSeriesDays', 'outside the longest series a workspace may set');
     }
     if (to.simultaneousReservations != from.simultaneousReservations) {
       await _rules.setSimultaneousReservations(
@@ -56,6 +60,7 @@ class SaveBookingLimits {
         from.maxDurationMinutes,
         to.maxDurationMinutes,
       ),
+      (BookingPolicies.maxSeriesDaysKey, from.maxSeriesDays, to.maxSeriesDays),
     ]) {
       if (before != after) {
         await _rules.setBookingLimit(workspaceId, key, after);

@@ -44450,6 +44450,18 @@ abstract class AppLocalizations {
   /// **'Walk-up check-ins stay possible, evening overtime included; booking ahead outside the hours is refused.'**
   String get policyOutsideHoursWalkUpDesc;
 
+  /// #4572 - max_series_days explanation
+  ///
+  /// In en, this message translates to:
+  /// **'How many days after its first booking a repeating booking may run. A later end is refused.'**
+  String get policySeriesDesc;
+
+  /// #4572 - max_series_days control title
+  ///
+  /// In en, this message translates to:
+  /// **'Longest series'**
+  String get policySeriesTitle;
+
   /// #628 - subtitle explaining the simultaneous-reservations stepper
   ///
   /// In en, this message translates to:
