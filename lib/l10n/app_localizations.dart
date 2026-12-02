@@ -69752,12 +69752,6 @@ abstract class AppLocalizations {
   /// **'Find a member'**
   String get tillCustomerSearch;
 
-  /// #4583: the picker's title, and the action that changes the sale's customer once one is named
-  ///
-  /// In en, this message translates to:
-  /// **'Customer'**
-  String get tillCustomerTitle;
-
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

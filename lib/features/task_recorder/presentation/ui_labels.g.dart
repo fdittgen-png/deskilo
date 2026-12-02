@@ -440,7 +440,6 @@ Map<String, _Getter> _part0() => {
   'tillCashExact': (l) => l.tillCashExact,
   'tillCategoriesArchived': (l) => l.tillCategoriesArchived,
   'tillCategoriesNameTaken': (l) => l.tillCategoriesNameTaken,
-  'tillCustomerTitle': (l) => l.tillCustomerTitle,
   'tillDrawerDifferenceAsked': (l) => l.tillDrawerDifferenceAsked,
   'tillDrawerManage': (l) => l.tillDrawerManage,
   'tillDrawerStateClosed': (l) => l.tillDrawerStateClosed,

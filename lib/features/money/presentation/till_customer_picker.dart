@@ -55,7 +55,7 @@ class _CustomerSheetState extends State<_CustomerSheet> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ListTile(title: Text(l10n.tillCustomerTitle)),
+          ListTile(title: Text(l10n.invoicingColCustomer)),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             child: AppTextField(

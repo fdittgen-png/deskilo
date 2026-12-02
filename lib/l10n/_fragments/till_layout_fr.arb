@@ -93,7 +93,6 @@
   "tillNoteHint": "Imprimée sur le ticket du client",
   "tillNoteOffline": "Ni client ni note pendant la vente hors ligne",
   "tillCustomerAdd": "Nommer le client",
-  "tillCustomerTitle": "Client",
   "tillCustomerSearch": "Trouver un membre",
   "tillCustomerNone": "Aucun client",
   "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente"

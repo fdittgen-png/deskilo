@@ -25813,7 +25813,6 @@
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
   "tillCustomerSearch": "Buscar un miembro",
-  "tillCustomerTitle": "Cliente",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Ventas por tipo de impuesto",
   "tillDayByTender": "Cobros por medio de pago",

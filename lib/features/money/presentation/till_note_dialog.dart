@@ -80,7 +80,7 @@ class TillNoteControl extends ConsumerWidget {
               onPressed: () => unawaited(_pickCustomer(context, customers)),
               icon: const Icon(Icons.person_search_outlined),
               label: Text(
-                who == null ? l10n.tillCustomerAdd : l10n.tillCustomerTitle,
+                who == null ? l10n.tillCustomerAdd : l10n.invoicingColCustomer,
               ),
             ),
           if (note.isNotEmpty)

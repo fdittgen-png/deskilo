@@ -43861,9 +43861,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillCustomerSearch => 'Trouver un membre';
 
   @override
-  String get tillCustomerTitle => 'Client';
-
-  @override
   String tillDayAmountLine(String label, String amount) {
     return '$label : $amount';
   }

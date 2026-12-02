@@ -93,7 +93,6 @@
   "tillNoteHint": "Stampata sullo scontrino del cliente",
   "tillNoteOffline": "Né cliente né nota mentre la cassa vende offline",
   "tillCustomerAdd": "Indica il cliente",
-  "tillCustomerTitle": "Cliente",
   "tillCustomerSearch": "Cerca un membro",
   "tillCustomerNone": "Nessun cliente",
   "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita"

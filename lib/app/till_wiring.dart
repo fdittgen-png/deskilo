@@ -87,6 +87,7 @@ final Override tillCustomersFromApp = tillCustomersProvider.overrideWith((ref, w
     AsyncData(value: final Map<String, String> byId) => AsyncData(
       [for (final e in byId.entries) TillCustomer(id: e.key, name: e.value)]..sort((a, b) => compareNames(a.name, b.name)),
     ),
+    // #4414 kept: the members' read failing is handed on as it is; the picker then offers nobody but "No customer"
     AsyncError(:final error, :final stackTrace) => AsyncError(error, stackTrace),
     _ => const AsyncLoading(),
   };

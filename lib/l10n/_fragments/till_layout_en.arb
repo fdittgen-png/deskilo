@@ -428,10 +428,6 @@
   "@tillCustomerAdd": {
     "description": "#4583: the basket's and the cell's action that opens the customer picker while no customer is named"
   },
-  "tillCustomerTitle": "Customer",
-  "@tillCustomerTitle": {
-    "description": "#4583: the picker's title, and the action that changes the sale's customer once one is named"
-  },
   "tillCustomerSearch": "Find a member",
   "@tillCustomerSearch": {
     "description": "#4583: the picker's search field over the business's members"

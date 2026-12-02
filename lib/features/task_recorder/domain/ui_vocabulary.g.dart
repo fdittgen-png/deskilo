@@ -17538,7 +17538,6 @@ const Set<String> uiLabelKeys = {
   'tillCustomerNone',
   'tillCustomerRequired',
   'tillCustomerSearch',
-  'tillCustomerTitle',
   'tillDayByRate',
   'tillDayByTender',
   'tillDayHelp',

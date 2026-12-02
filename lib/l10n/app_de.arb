@@ -25813,7 +25813,6 @@
   "tillCustomerNone": "Kein Kunde",
   "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an",
   "tillCustomerSearch": "Mitglied suchen",
-  "tillCustomerTitle": "Kunde",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Verkäufe nach Steuersatz",
   "tillDayByTender": "Einnahmen nach Zahlungsart",

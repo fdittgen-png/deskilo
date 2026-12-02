@@ -93,7 +93,6 @@
   "tillNoteHint": "Se imprime en el ticket del cliente",
   "tillNoteOffline": "Sin cliente ni nota mientras la caja vende sin conexión",
   "tillCustomerAdd": "Indicar el cliente",
-  "tillCustomerTitle": "Cliente",
   "tillCustomerSearch": "Buscar un miembro",
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta"
