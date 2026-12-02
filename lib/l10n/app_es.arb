@@ -15631,7 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Entrar en la producción de un par de desarrollo y producción.",
-  "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN en la caja; la línea guarda quién lo aprobó. Sin este derecho, un descuento por encima del límite necesita a alguien que lo tenga.",
+  "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
@@ -25980,6 +25980,7 @@
     "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Añadir un elemento",
+  "tillLayoutBasketLines": "{count, plural, =0{Ninguna línea todavía} one{{count} línea} other{{count} líneas}}",
   "tillLayoutCalcPrice": "Usar como precio",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

@@ -15,7 +15,7 @@ enum TillLayoutTemplate {
   /// Category pages, no scan field.
   cafe('cafe'),
 
-  /// Passes and sessions at the studio desk.
+  /// Sessions at the studio desk: its keys on the right, the cash notes under them.
   studio('studio'),
 
   /// Catalogue goods: the scan field and the keypad first.
@@ -84,10 +84,10 @@ List<TillCell> _cafe(int cols, int rows) => [
   _tool(TillWidgetKind.cashNotes, cols ~/ 2, rows - 2, cols - cols ~/ 2, 1),
 ];
 
+/// The right side stays free for the desk's session keys; the cash notes under them.
 List<TillCell> _studio(int cols, int rows) => [
   ..._payRow(cols, rows),
-  _tool(TillWidgetKind.studioPasses, cols ~/ 2, 0, cols - cols ~/ 2, 2),
-  _tool(TillWidgetKind.customerNote, cols ~/ 2, 2, cols - cols ~/ 2, 1),
+  _tool(TillWidgetKind.cashNotes, cols ~/ 2, rows - 2, cols - cols ~/ 2, 1),
 ];
 
 List<TillCell> _hardware(int cols, int rows) => [

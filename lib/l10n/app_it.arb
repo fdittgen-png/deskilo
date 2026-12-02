@@ -15631,7 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Entrare nella produzione di una coppia sviluppo e produzione.",
-  "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN alla cassa; la riga conserva chi lo ha approvato. Senza questo diritto, uno sconto oltre il limite richiede qualcuno che lo abbia.",
+  "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
@@ -25980,6 +25980,7 @@
     "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Aggiungere un elemento",
+  "tillLayoutBasketLines": "{count, plural, =0{Ancora nessuna riga} one{{count} riga} other{{count} righe}}",
   "tillLayoutCalcPrice": "Usa come prezzo",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

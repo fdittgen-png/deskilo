@@ -27159,7 +27159,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN an der Kasse freigeben; die Zeile hält fest, wer ihn freigegeben hat. Ohne dieses Recht braucht ein Rabatt über der Grenze jemanden, der es hat.';
+      'Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.';
 
   @override
   String get permAllowsApproveExpenses =>
@@ -44332,6 +44332,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillLayoutAdd => 'Element hinzufügen';
+
+  @override
+  String tillLayoutBasketLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Positionen',
+      one: '$count Position',
+      zero: 'Noch keine Position',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillLayoutCalcPrice => 'Als Preis übernehmen';

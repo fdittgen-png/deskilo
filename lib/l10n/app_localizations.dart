@@ -43013,7 +43013,7 @@ abstract class AppLocalizations {
   /// #4575 a discount above the limit approved at the till
   ///
   /// In en, this message translates to:
-  /// **'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.'**
+  /// **'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN.'**
   String get permAllowsApproveCounterDiscounts;
 
   /// #3628 roles at the desk: one line of what the permission allows
@@ -70571,6 +70571,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a widget'**
   String get tillLayoutAdd;
+
+  /// #4448: the basket cell of a till layout, how many lines the sale has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}'**
+  String tillLayoutBasketLines(int count);
 
   /// #4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)
   ///

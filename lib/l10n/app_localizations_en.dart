@@ -26894,7 +26894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.';
+      'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN.';
 
   @override
   String get permAllowsApproveExpenses =>
@@ -43830,6 +43830,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillLayoutAdd => 'Add a widget';
+
+  @override
+  String tillLayoutBasketLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '$count line',
+      zero: 'No line yet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillLayoutCalcPrice => 'Use as price';

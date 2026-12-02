@@ -78,12 +78,11 @@ Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required
     size: _size,
     Scaffold(
       body: TillKeysOrLayout(
-        workspaceId: 'ws-1',
         tillId: _till,
         items: const AsyncValue.data([_milk]),
         session: _session,
         onTap: (k, typed) => calls.add('tap ${k.id} ${typed ?? '-'}'),
-        onPayCash: () => calls.add('pay'),
+        onPayCash: ([given]) => calls.add(given == null ? 'pay' : 'pay $given'),
       ),
     ),
     overrides: [

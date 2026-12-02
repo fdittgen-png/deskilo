@@ -265,7 +265,7 @@ Future<TillPickedWidget?> showTillWidgetPicker(BuildContext context, Future<List
     help: HelpDot(l10n.tillLayoutCatalogueHelp, anchor: HelpAnchor.moneyTillLayoutCatalogue),
     [
     for (final k in TillWidgetKind.values)
-      if (k != TillWidgetKind.unknown && (k != TillWidgetKind.categoryKey || pages.length > 1)) (k, 'till-layout-add-${k.wire}', tillWidgetName(l10n, k)),
+      if (k.onTill && (k != TillWidgetKind.categoryKey || pages.length > 1)) (k, 'till-layout-add-${k.wire}', tillWidgetName(l10n, k)),
   ]);
   if (kind == null || !context.mounted) return null;
   return switch (kind) {
