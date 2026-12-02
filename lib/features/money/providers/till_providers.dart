@@ -114,3 +114,11 @@ final counterDocumentChannelProvider = Provider.family<String, String>((ref, wor
 /// #4184 -- the editor of the counter's settings (`counter.*`), shown beside the readiness: the registry editor every setting is
 /// changed in. The app wires it (`counterSettingsEditorFromApp`), so the money feature does not import the workspace.
 final counterSettingsEditorProvider = Provider<Widget Function(String workspaceId)>((ref) => (_) => const SizedBox.shrink());
+
+/// #4583 -- the members a counter sale may be made to, by name: what the till's customer picker offers. The app wires them
+/// from the business's members (`tillCustomersFromApp`); nobody stands where nothing is wired.
+final tillCustomersProvider = Provider.family<AsyncValue<List<TillCustomer>>, String>((ref, workspaceId) => const AsyncData([]));
+
+/// #4583 -- whether the business names a customer on every counter sale (`counter.customerless_sales` = `refused`): the till
+/// says so before the sale is made. The app wires it (`counterCustomerRequiredFromApp`); not required where nothing is wired.
+final counterCustomerRequiredProvider = Provider.family<bool, String>((ref, workspaceId) => false);

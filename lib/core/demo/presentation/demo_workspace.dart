@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/demo_visit.dart';
 import '../../../app/router.dart';
+import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, tillCustomersFromApp;
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
 import '../demo_entry.dart';
@@ -68,6 +69,8 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
         .adopt(ref.read(localeControllerProvider).value?.languageCode);
     final container = _container = ProviderContainer(overrides: [
       ...demoOverrides(session.fixture),
+      // #4583 — the till names a sale's customer among the Demo's members, under the Demo's settings, as the app does.
+      tillCustomersFromApp, counterCustomerRequiredFromApp,
       // Only the outer router handles a tab reload; the Demo router must not
       // reinterpret its own entry marker as a cold-start request.
       demoReloadMarkerProvider.overrideWithValue(null),

@@ -25811,6 +25811,10 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCustomerAdd": "Indicar el cliente",
+  "tillCustomerNone": "Sin cliente",
+  "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
+  "tillCustomerSearch": "Buscar un miembro",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Ventas por tipo de impuesto",
   "tillDayByTender": "Cobros por medio de pago",
@@ -26138,7 +26142,7 @@
   "tillNotReadyHint": "No se numera ni se cobra nada mientras la operación del país no esté admitida.",
   "tillNoteAdd": "Añadir una nota",
   "tillNoteHint": "Se imprime en el ticket del cliente",
-  "tillNoteOffline": "Sin nota mientras la caja vende sin conexión",
+  "tillNoteOffline": "Sin cliente ni nota mientras la caja vende sin conexión",
   "tillNoteTitle": "Nota en el ticket",
   "tillNothingToReprint": "Aún no hay ninguna venta que reimprimir.",
   "tillOfflineBanner": "Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.",

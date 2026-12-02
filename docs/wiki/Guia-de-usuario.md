@@ -3508,6 +3508,8 @@ Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lote
 
 La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía, dice *Toque un artículo para empezar una venta.* Toque una línea para cambiar su **Cantidad vendida**, o quítela con *Quitar … de la cesta*, mientras no esté pagada. El servidor vuelve a poner precio a cada línea tras un cambio, y la caja muestra el **Total a pagar** con los impuestos incluidos.
 
+**Indicar el cliente** bajo las líneas elige el miembro al que se hace la venta, buscado por su nombre; el ticket es entonces suyo. **Cliente** lo cambia mientras la venta no esté pagada, y **Sin cliente** lo quita. Donde la empresa indica un cliente en cada venta (el ajuste del mostrador **Ventas sin cliente nombrado**), la caja lo dice mientras no se indique ninguno, y rechaza el pago sin cliente. El siguiente cliente empieza sin él. Mientras la caja vende sin conexión, una venta no guarda ningún cliente.
+
 **Añadir una nota** bajo las líneas escribe la nota del cliente de la venta: hasta 500 caracteres, impresa en el ticket bajo el pago. Cámbiela con **Nota en el ticket** mientras la venta no esté pagada; guardada vacía, desaparece. El siguiente cliente empieza sin nota. Mientras la caja vende sin conexión, una venta no guarda ninguna nota.
 
 <!-- anchor: user.money.till.keys -->
@@ -3623,7 +3625,7 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Los elementos que puede añadir
 
-**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, billetes sugeridos, y nota del cliente. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, billetes sugeridos, y cliente y nota. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
 
 En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 

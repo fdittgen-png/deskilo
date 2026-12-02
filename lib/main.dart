@@ -157,6 +157,7 @@ Future<void> main() async {
         tillOfflineStoreFromApp, // #4373
         tillOfflineEnabledFromApp, // #4373
         counterDocumentChannelFromApp, // #4184
+        tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
         counterSettingsEditorFromApp, // #4184
         counterBookPortFromApp, // #4185
         tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, // #4448, #4368
