@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Synthetic New York tenant-run coworking workspace.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart'
@@ -243,10 +244,10 @@ void seedDemoNewYorkSalesTax(
         workspaceAddress: workspace.address,
         issuerName: workspace.name,
         signature: 'demo',
-        dueOn: issued.add(const Duration(days: 14)),
+        dueOn: addCalendarDays(issued, 14),
       ),
     );
-    final paid = issued.add(const Duration(days: 5));
+    final paid = addCalendarDays(issued, 5);
     money.ledger.add(
       LedgerEntry(
         id: '$id-charge',

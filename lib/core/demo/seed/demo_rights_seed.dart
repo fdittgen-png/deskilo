@@ -2,13 +2,15 @@
 //
 // #3278 — two rights requests addressed to the demo space, so the personal
 // data admin's screen has something to record, extend, complete or refuse.
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/profile/domain/rights_request.dart';
 import '../demo_dataset.dart';
 
 /// The two open requests, dated around [now].
 List<RightsRequest> demoRightsRequests(DateTime now) {
-  final asked = now.subtract(const Duration(days: 6));
-  final later = now.subtract(const Duration(days: 2));
+  final asked = addCalendarDays(now, -6);
+  final later = addCalendarDays(now, -2);
   return [
     RightsRequest(
       id: 'demo-rights-1',

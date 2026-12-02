@@ -4,6 +4,8 @@
 // meeting room booked as a whole, a team desk, seat accessories, closure
 // days around the demo's "today". Every date follows the session's
 // seeded instant, never a literal.
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/plan/domain/desk.dart';
 import '../../../features/plan/domain/grid_geometry.dart';
 import '../../../features/plan/domain/level.dart';
@@ -108,13 +110,13 @@ void seedDemoClosures(FakeWorkspaceRepository workspaces, DateTime now) {
     ClosureDay(
       id: 'demo-closure-holiday',
       workspaceId: 'ws-1',
-      day: day.add(const Duration(days: 15)),
+      day: addCalendarDays(day, 15),
       reason: 'Public holiday',
     ),
     ClosureDay(
       id: 'demo-closure-inventory',
       workspaceId: 'ws-1',
-      day: day.add(const Duration(days: 23)),
+      day: addCalendarDays(day, 23),
       reason: 'Inventory',
     ),
   ]);

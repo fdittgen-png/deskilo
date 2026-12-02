@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Synthetic monthly invoices and matched payments for city demos.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -190,7 +191,7 @@ class _CityMoney {
     ].fold<int>(0, (sum, gross) => sum + vatSplit(gross, vatPercent).netCents);
     // The month has finished before its actual usage can be invoiced.
     final issued = DateTime(month.year, month.month + 1, 0);
-    final paid = issued.add(const Duration(days: 5));
+    final paid = addCalendarDays(issued, 5);
     final paymentId = '$id-payment';
     money.invoices.add(
       Invoice(
@@ -263,7 +264,7 @@ class _CityMoney {
             .address,
         issuerName: name,
         signature: 'demo',
-        dueOn: issued.add(const Duration(days: 14)),
+        dueOn: addCalendarDays(issued, 14),
       ),
     );
     _payments((
@@ -334,7 +335,7 @@ class _CityMoney {
     final overdueMonth = DateTime(spec.now.year, spec.now.month - 2);
     final overdue = memberId == 'member-2' &&
         period == yearMonth(overdueMonth.year, overdueMonth.month);
-    final reminded = issued.add(const Duration(days: 20));
+    final reminded = addCalendarDays(issued, 20);
     // #3292 — never a reminder dated after the Demo's now.
     if (overdue && !reminded.isAfter(spec.now)) {
       money.invoiceReminders[id] = [reminded];

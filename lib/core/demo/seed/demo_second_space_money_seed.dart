@@ -5,6 +5,7 @@
 // transfers that paid them, Ada's bill of this month still open — the one
 // Me › Home names beside what she owes nobody at home — and her request
 // for two more half-days, waiting for Jonas.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -182,7 +183,7 @@ Invoice _invoice(
     workspaceAddress: demoSecondSpaceAddress,
     issuerName: 'Jonas Becker',
     signature: 'demo',
-    dueOn: issued.add(const Duration(days: 30)),
+    dueOn: addCalendarDays(issued, 30),
   );
 }
 
@@ -203,7 +204,7 @@ void _charge(DemoMoney money, Invoice invoice, String what) =>
 /// The transfer that paid [invoice] five days after it was issued (or
 /// today, when that is still ahead), and its match.
 void _pay(DemoMoney money, Invoice invoice, DateTime now) {
-  final day = invoice.issuedAt.add(const Duration(days: 5));
+  final day = addCalendarDays(invoice.issuedAt, 5);
   final on = day.isAfter(now) ? now : day;
   final ledgerId = 'de-payment-${invoice.id}';
   money.ledger.add(
@@ -256,8 +257,8 @@ void seedLeipzigRequests(FakeEventRepository events, DateTime now) {
         subjectMemberId: 'member-1',
         payload: const {'reason': 'demo'},
         status: EventStatus.confirmed,
-        createdAt: now.subtract(const Duration(days: 90)),
-        decidedAt: now.subtract(const Duration(days: 89)),
+        createdAt: addCalendarDays(now, -90),
+        decidedAt: addCalendarDays(now, -89),
       ),
     ]);
   events.decisions.add(
@@ -267,7 +268,7 @@ void seedLeipzigRequests(FakeEventRepository events, DateTime now) {
       memberId: 'de-member-jonas',
       accept: true,
       decidedBySystem: false,
-      decidedAt: now.subtract(const Duration(days: 89)),
+      decidedAt: addCalendarDays(now, -89),
     ),
   );
 }

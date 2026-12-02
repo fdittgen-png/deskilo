@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/money/domain/purchase.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
@@ -28,15 +30,15 @@ class FakePurchaseRepository
   factory FakePurchaseRepository.demo({String Function()? actor, DateTime? today, String? workspaceId}) =>
       FakePurchaseRepository(actor: actor, workspaceId: workspaceId)
     ..payables.addAll([
-      _demoClaim('demo-claim-1', 'member-2', 12000, 'cleaning supplies', received: today?.subtract(const Duration(days: 21))),
-      _demoClaim('demo-claim-3', 'member-1', 5400, 'event catering', received: today?.subtract(const Duration(days: 21))),
-      _demoClaim('demo-claim-4', 'member-2', 2850, 'reference books', received: today?.subtract(const Duration(days: 21))),
+      _demoClaim('demo-claim-1', 'member-2', 12000, 'cleaning supplies', received: _threeWeeksBefore(today)),
+      _demoClaim('demo-claim-3', 'member-1', 5400, 'event catering', received: _threeWeeksBefore(today)),
+      _demoClaim('demo-claim-4', 'member-2', 2850, 'reference books', received: _threeWeeksBefore(today)),
       _demoClaim(
         'demo-claim-2',
         'member-3',
         8000,
         'coffee',
-        paid: 3000, received: today?.subtract(const Duration(days: 21)),
+        paid: 3000, received: _threeWeeksBefore(today),
         allocations: [
           SettlementAllocation(
             id: 'demo-allocation-0',
@@ -44,7 +46,7 @@ class FakePurchaseRepository
             amountCents: 3000,
             method: 'bank_transfer',
             reference: 'Demo transfer',
-            paidOn: (today ?? DateTime(2026, 10, 20)).subtract(const Duration(days: 10)),
+            paidOn: addCalendarDays((today ?? DateTime(2026, 10, 20)), -10),
           ),
         ],
       ),
@@ -498,3 +500,6 @@ class FakePurchaseRepository
     return _requests[requestId] = id;
   }
 }
+
+/// The day the demo claims arrived: three weeks before [today], by the calendar.
+DateTime? _threeWeeksBefore(DateTime? today) => today == null ? null : addCalendarDays(today, -21);

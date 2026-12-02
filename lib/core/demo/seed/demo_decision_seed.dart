@@ -4,6 +4,7 @@
 // kinds waiting for a validator, a history of settled ones (confirmed
 // and refused, with who decided), and the validation rules behind them.
 // Dov's request to join stays the first one (demo_dataset.dart).
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/events/domain/event_decision.dart';
@@ -67,7 +68,7 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
       EventType.reservationDelete,
       'member-2',
       {
-        'starts_at': now.subtract(const Duration(days: 1)).toIso8601String(),
+        'starts_at': addCalendarDays(now, -1).toIso8601String(),
         'was_checked_in': false,
       },
       reservationId: 'demo-past',
@@ -80,7 +81,7 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
       'member-2',
       {
         'office_id': 'demo-office-meeting',
-        'starts_at': now.add(const Duration(days: 6)).toIso8601String(),
+        'starts_at': addCalendarDays(now, 6).toIso8601String(),
       },
       action: EventAction.created,
       reservationId: 'demo-room-request',

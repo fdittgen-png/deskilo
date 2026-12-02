@@ -3,6 +3,8 @@
 // #4166 (cut 2) -- the reference organisation's quotes: one sent to Atelier Lumi
 // (1.5 hours of consulting, valid for a month), one draft for Hanna Weiss that
 // was never sent. They are synthetic and belong to the Demo's seller space alone.
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../data/fake_customer_quotes.dart';
@@ -35,8 +37,8 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       workspaceId,
       subjectId: 'demo-customer-lumi',
       lines: const [_consulting],
-      issuedOn: today.subtract(const Duration(days: 5)),
-      validUntil: today.add(const Duration(days: 25)),
+      issuedOn: addCalendarDays(today, -5),
+      validUntil: addCalendarDays(today, 25),
       extras: (notes: 'Payable within 30 days of the invoice.', amendments: const []),
     )
     ..seedDraft(
@@ -52,8 +54,8 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       workspaceId,
       subjectId: 'demo-customer-nordlicht',
       lines: const [_workshop],
-      issuedOn: today.subtract(const Duration(days: 12)),
-      validUntil: today.add(const Duration(days: 18)),
+      issuedOn: addCalendarDays(today, -12),
+      validUntil: addCalendarDays(today, 18),
     )
-    ..seedAccepted(workspaceId, 2, decidedOn: today.subtract(const Duration(days: 3)));
+    ..seedAccepted(workspaceId, 2, decidedOn: addCalendarDays(today, -3));
 }

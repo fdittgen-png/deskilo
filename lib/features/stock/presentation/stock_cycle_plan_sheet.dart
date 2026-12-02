@@ -6,6 +6,7 @@
 // that is no number, a due day that is not a day) are said under their field before anything is sent;
 // the server decides, and its refusal is said under the sheet. One request id per sheet: a retry
 // answers once; the plan's own id is stable, so saving again changes the same plan.
+import 'package:deskilo/core/time/picker_windows.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -265,8 +266,8 @@ class _PlanDraft {
       fieldKey: 'due',
       label: l10n.purchasesDueDate,
       value: DateTime.parse(due),
-      first: DateTime.parse(due).subtract(const Duration(days: 366)),
-      last: DateTime.parse(due).add(const Duration(days: 366 * 5)),
+      first: DateTime.parse(due).subtract(PickerWindows.pastYear),
+      last: DateTime.parse(due).add(PickerWindows.fiveYears),
       onChanged: (read) {
         final day = read.date;
         if (day != null) due = day.toIso8601String().substring(0, 10);

@@ -5,6 +5,7 @@
 // payments behind them, VAT rates, a recurring expense with its due
 // occurrence and the usage the bookings counted. Every date follows the
 // seeded instant.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -34,17 +35,17 @@ void seedDemoMoneyStory(
   final i = money.invoices.indexWhere((x) => x.id == 'demo-invoice-bruno');
   if (i >= 0) {
     money.invoices[i] = money.invoices[i].copyWith(
-      dueOn: lastMonth.add(const Duration(days: 10)),
+      dueOn: addCalendarDays(lastMonth, 10),
     );
     // #3292 — reminded two days after it fell due, and only once that day has
     // come: a Demo opened in the first days of a month has the bill not yet
     // due and no reminder dated in its future.
-    final reminded = lastMonth.add(const Duration(days: 12));
+    final reminded = addCalendarDays(lastMonth, 12);
     if (!reminded.isAfter(now)) {
       money.invoiceReminders['demo-invoice-bruno'] = [reminded];
     }
     // Half of it arrived by transfer yesterday and waits to be matched.
-    final yesterday = now.subtract(const Duration(days: 1));
+    final yesterday = addCalendarDays(now, -1);
     money.ledger.add(
       LedgerEntry(
         id: 'demo-payment-bruno-unmatched',
@@ -89,7 +90,7 @@ void seedDemoMoneyStory(
     signature: 'demo',
     replacesInvoiceId: replaces,
     replacesNumber: replacesNumber,
-    dueOn: issued.add(const Duration(days: 10)),
+    dueOn: addCalendarDays(issued, 10),
   );
 
   // The fee of last month, after the yearly rises of the history.
@@ -112,7 +113,7 @@ void seedDemoMoneyStory(
       'member-1',
       'Ada Lindqvist',
       'AV-${twoMonthsAgo.year}-0001',
-      twoMonthsAgo.add(const Duration(days: 5)),
+      addCalendarDays(twoMonthsAgo, 5),
       before,
       -2000,
       replaces: adaBefore,
@@ -127,7 +128,7 @@ void seedDemoMoneyStory(
     id: 'demo-transmission-chiara',
     invoiceId: 'demo-invoice-chiara',
     status: EInvoiceSubmissionStatus.uncertain,
-    sentAt: lastMonth.add(const Duration(days: 1)),
+    sentAt: addCalendarDays(lastMonth, 1),
     provider: EInvoiceProvider.peppol,
     format: 'peppolBis',
     detail: 'In progress or unresolved - do not resend',
@@ -170,14 +171,14 @@ void seedDemoMoneyStory(
     'demo-invoice-ada',
     'member-1',
     fee(18000),
-    lastMonth.add(const Duration(days: 3)),
+    addCalendarDays(lastMonth, 3),
     last,
   );
   paid(
     'demo-invoice-chiara',
     'member-3',
     fee(18000),
-    lastMonth.add(const Duration(days: 5)),
+    addCalendarDays(lastMonth, 5),
     last,
   );
 

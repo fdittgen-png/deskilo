@@ -15,6 +15,7 @@
 
 import 'dart:async';
 
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -398,7 +399,7 @@ class _ClosedDayBanner extends ConsumerWidget {
     // answer. The next open day is something this screen already knows.
     final next = nextOpenDay(
       // Tomorrow: today is the day being called closed.
-      host.selectedDay.add(const Duration(days: 1)),
+      addCalendarDays(host.selectedDay, 1),
       openWeekdays: ref.watch(openWeekdaysProvider).value ?? const [],
       closures: ref.watch(closureDaysProvider).value ?? const [],
     );

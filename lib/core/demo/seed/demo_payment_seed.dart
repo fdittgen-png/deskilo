@@ -6,6 +6,7 @@
 // reversed by the provider (waiting for someone who sees the finances), one
 // whose order the provider never answered. Amounts are the bills' own, in the
 // business's currency; the reversal names its amount and currency.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 
 import '../data/demo_money.dart';
@@ -60,7 +61,7 @@ void seedDemoOnlinePayments(DemoMoney money, DateTime now) {
       'demo-usage-ada-a',
       'reversed',
       daysAgo: 40,
-      reversedAt: now.subtract(const Duration(days: 3)),
+      reversedAt: addCalendarDays(now, -3),
       reason: 'Chargeback $reversedAmount ${reversed.currency}',
     ),
   );

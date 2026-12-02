@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -224,7 +225,7 @@ class _BookingSheetState extends State<BookingSheet> {
     });
   }
   SeriesPattern? _pattern;
-  late DateTime _until = widget.start.add(const Duration(days: 28));
+  late DateTime _until = addCalendarDays(widget.start, 28);
   // #638 — the subject defaults to me, EXCEPT when the caller offered a
   // roster I am not part of (a delegated admin who may assign a whole
   // level without holding the personal grant): the booking then lands on
@@ -488,7 +489,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 onPicked: (t) {
                   var end = _snap(pickedInstantAt(_day, t.hour, t.minute));
                   if (!end.isAfter(_start)) {
-                    end = end.add(const Duration(days: 1));
+                    end = addCalendarDays(end, 1);
                   }
                   final cap = _cap;
                   if (cap != null && end.isAfter(cap)) end = cap;

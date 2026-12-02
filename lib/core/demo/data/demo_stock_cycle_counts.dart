@@ -7,6 +7,7 @@
 // store its counts page reads, so the approval flow is the one already there; a blind counter is told
 // the line is counted and never what the ledger held; a skip needs a reason; a task is complete when
 // every line is counted or skipped. Nothing leaves the process.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/stock/domain/stock_count_tasks.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -80,10 +81,10 @@ class DemoStockCycleCounts implements StockCycleCounts {
       itemIds: const [],
       highValueMinor: 2000,
       intervalDays: 14,
-      nextDueOn: _day(now.add(const Duration(days: 5))),
+      nextDueOn: _day(addCalendarDays(now, 5)),
       active: true,
     );
-    final due = now.subtract(const Duration(days: 9));
+    final due = addCalendarDays(now, -9);
     final page = await _registry.page(_workspaceId, limit: PageSizes.stockPageMax);
     final costs = {for (final r in page.rows) r.itemId: r.cost};
     final rows = [
@@ -104,7 +105,7 @@ class DemoStockCycleCounts implements StockCycleCounts {
     // what the earlier counts said: the beans were counted three times, twice exactly
     if (rows.any((r) => r.itemId == 'demo-item-beans')) {
       final r = rows.firstWhere((x) => x.itemId == 'demo-item-beans');
-      _book.remember(r.itemId, r.locationId, (at: now.subtract(const Duration(days: 23)), counts: 3, exact: 2));
+      _book.remember(r.itemId, r.locationId, (at: addCalendarDays(now, -23), counts: 3, exact: 2));
     }
   }
 

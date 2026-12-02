@@ -8,6 +8,7 @@
 // would have; revoking the connection closes what still waits. Only the
 // outward edge is the Demo's: the screens are the real ones, and nothing
 // leaves the device.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/auth/domain/identity_binding.dart';
@@ -50,7 +51,7 @@ class _DemoAssistants {
     identity.capabilities = DatabaseCapabilities(
       eligibility: McpEligibility.eligible,
       runtimeEnabled: true,
-      eligibleUntil: now.add(const Duration(days: 365)),
+      eligibleUntil: addCalendarDays(now, 365),
     );
     connections
       ..consent = ConsentOptions(
@@ -67,7 +68,7 @@ class _DemoAssistants {
         McpConnectionInfo(
           clientId: _assistantId,
           clientName: 'Demo assistant',
-          connectedAt: now.subtract(const Duration(days: 9)),
+          connectedAt: addCalendarDays(now, -9),
           workspaces: [
             ConsentWorkspace(
               id: workspace.id,
@@ -110,7 +111,7 @@ class _DemoAssistants {
       clientName: 'Demo assistant',
       arguments: {'event_id': event, 'accept': true},
       target: {'kind': 'event', 'type': type},
-      expiresAt: now.add(const Duration(days: 2)),
+      expiresAt: addCalendarDays(now, 2),
       askedAt: now.subtract(ago),
     );
     confirmations

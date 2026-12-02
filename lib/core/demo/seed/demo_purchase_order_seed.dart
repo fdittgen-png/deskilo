@@ -5,6 +5,8 @@
 // one draft being prepared, and one cancelled, so the list, the print, the
 // edit, a delivery and the cancellation can all be tried. Sending stays in
 // the Demo: nothing is e-mailed.
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../data/purchase_order_repository.dart';
@@ -92,14 +94,14 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       PurchaseOrderState.received,
       lastMonth,
       supplier: 0,
-      expected: lastMonth.add(const Duration(days: 7)),
+      expected: addCalendarDays(lastMonth, 7),
       sent: lastMonth,
       received: {1: 40, 2: 12},
     ),
     order(
       2,
       PurchaseOrderState.cancelled,
-      lastMonth.add(const Duration(days: 2)),
+      addCalendarDays(lastMonth, 2),
       supplier: 1,
     ),
     order(
@@ -107,7 +109,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       PurchaseOrderState.sent,
       thisMonth,
       supplier: 1,
-      expected: thisMonth.add(const Duration(days: 10)),
+      expected: addCalendarDays(thisMonth, 10),
       sent: thisMonth,
     ),
     order(
@@ -115,15 +117,15 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       PurchaseOrderState.draft,
       thisMonth,
       supplier: 0,
-      expected: thisMonth.add(const Duration(days: 14)),
+      expected: addCalendarDays(thisMonth, 14),
     ),
     order(
       5,
       PurchaseOrderState.partlyReceived,
-      lastMonth.add(const Duration(days: 15)),
+      addCalendarDays(lastMonth, 15),
       supplier: 0,
-      expected: lastMonth.add(const Duration(days: 20)),
-      sent: lastMonth.add(const Duration(days: 15)),
+      expected: addCalendarDays(lastMonth, 20),
+      sent: addCalendarDays(lastMonth, 15),
       received: {1: 20},
     ),
   ]);

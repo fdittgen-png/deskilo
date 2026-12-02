@@ -11,6 +11,7 @@
 // months it frees, and the bookings that fall in them. After it, each
 // member's line says the date, a refused date the earliest it can take, and
 // a pause what the server answered.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -329,7 +330,7 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
         label: l.membersPauseUntil,
         helper: l.membersPauseUntilHelper,
         value: _draft.until,
-        first: from.add(const Duration(days: 1)),
+        first: addCalendarDays(from, 1),
         last: DateTime(today.year + 3),
         onChanged: (read) => _edit((d) => d.until = read.date),
       ),

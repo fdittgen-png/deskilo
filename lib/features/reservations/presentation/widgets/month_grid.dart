@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -212,7 +213,7 @@ class MonthGrid extends ConsumerWidget {
       // The +1 day slack keeps the loop bound conservative across time
       // zones; coversRange below is the exact test.
       while (!day.isAfter(last) &&
-          day.isBefore(r.endsAt.add(const Duration(days: 1)))) {
+          day.isBefore(addCalendarDays(r.endsAt, 1))) {
         final window = HalfDayWindows.fullDay(day);
         if (r.holdsRange(window.start, window.end)) {
           (byDay[day] ??= <String>{}).addAll(seatIds);

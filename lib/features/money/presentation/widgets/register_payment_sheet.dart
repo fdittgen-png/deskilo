@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -197,7 +198,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     label: l10n.registerPaymentDate,
                     value: _paidOn.date,
                     first: DateTime(_today.year - 1),
-                    last: _today.add(const Duration(days: 1)),
+                    last: addCalendarDays(_today, 1),
                     isRequired: true,
                     onChanged: (read) => setState(() => _paidOn = read),
                   ),

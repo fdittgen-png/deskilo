@@ -7,6 +7,7 @@
 // nothing to show. The cost figures (contribution, depreciation, unbilled
 // commitments) still need the server's ledger of every source and stay
 // unavailable.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -53,7 +54,7 @@ class DemoCapacityKpiRepository implements KpiRepository {
           DateTime(c.day.year, c.day.month, c.day.day),
     };
     var days = 0, openDays = 0;
-    for (var d = from; d.isBefore(to); d = d.add(const Duration(days: 1))) {
+    for (var d = from; d.isBefore(to); d = addCalendarDays(d, 1)) {
       days++;
       if (d.weekday <= DateTime.friday &&
           !closed.contains(DateTime(d.year, d.month, d.day))) {

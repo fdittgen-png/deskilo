@@ -5,6 +5,7 @@
 // receipts members paid out of pocket -- approved, waiting and refused -- with
 // the claims they leave and a payment already made. Dates follow the seeded
 // instant; a bill is due before the end of the year.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -414,12 +415,12 @@ void _seedSettledCleaning(
 /// A yearly software licence billed in Swiss francs, sent for approval
 /// with the rate it was entered at: the approver confirms the rate.
 void _seedForeignBill(FakePurchaseRepository purchases, DateTime today) {
-  final received = today.subtract(const Duration(days: 5));
+  final received = addCalendarDays(today, -5);
   final licence = _document(
     'demo-bill-licence-chf',
     PurchaseKind.bill,
     PurchaseState.draft,
-    _meta('CH-2026-118', received, dueOn: today.add(const Duration(days: 25))),
+    _meta('CH-2026-118', received, dueOn: addCalendarDays(today, 25)),
     [_bought(1, 'Booking software, yearly licence', 48000, null)],
     currency: 'CHF',
   );
@@ -438,12 +439,12 @@ void _seedForeignBill(FakePurchaseRepository purchases, DateTime today) {
 /// A receipt Chiara paid out of pocket, approved and reimbursed in full:
 /// the end of a member's expense claim.
 void _seedReimbursedReceipt(FakePurchaseRepository purchases, DateTime today) {
-  final paidOn = today.subtract(const Duration(days: 8));
+  final paidOn = addCalendarDays(today, -8);
   final receipt = _document(
     'demo-receipt-ink',
     PurchaseKind.memberReceipt,
     PurchaseState.approved,
-    _meta('', today.subtract(const Duration(days: 14))),
+    _meta('', addCalendarDays(today, -14)),
     [_bought(1, 'Printer ink', 4200, 20)],
   );
   purchases

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/premises_lease.dart';
@@ -162,9 +163,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
             amountCents: t.amountCents,
             everyMonths: t.everyMonths,
             effectiveFrom: t.effectiveFrom,
-            effectiveTo: command.effectiveFrom.subtract(
-              const Duration(days: 1),
-            ),
+            effectiveTo: addCalendarDays(command.effectiveFrom, -1),
           ),
         );
       } else {

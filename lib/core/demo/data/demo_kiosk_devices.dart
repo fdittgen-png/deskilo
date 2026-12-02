@@ -5,6 +5,7 @@
 // device the visitor holds is not the tablet: its enrolment store starts
 // empty and lives in memory, so enrolling it in the Demo writes nothing to
 // the platform's secure storage.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -23,7 +24,7 @@ class DemoKioskDevices implements KioskDeviceRepository {
           id: frontDeskId,
           name: demoKioskDevice.name,
           enrolledBy: demoCast.first.name,
-          enrolledAt: today.subtract(const Duration(days: 30)),
+          enrolledAt: addCalendarDays(today, -30),
           lastUsedAt: DateTime(today.year, today.month, today.day, 8, 40),
         ),
       ];

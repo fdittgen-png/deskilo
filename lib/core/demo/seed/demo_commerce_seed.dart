@@ -6,6 +6,7 @@
 // two quarters — one submitted, one a draft — computed from the bills the
 // session actually holds.
 
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
@@ -109,10 +110,10 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
       totalVatCents: vat,
       currency: 'EUR',
       invoiceCount: count,
-      createdAt: end.add(const Duration(days: 5)).isAfter(now)
+      createdAt: addCalendarDays(end, 5).isAfter(now)
           ? now
-          : end.add(const Duration(days: 5)),
-      submittedAt: submitted ? end.add(const Duration(days: 12)) : null,
+          : addCalendarDays(end, 5),
+      submittedAt: submitted ? addCalendarDays(end, 12) : null,
       submittedChannel: submitted ? 'manual' : '',
       submittedReceipt: submitted ? 'EFI-${start.year}-$label' : '',
       number: submitted ? 'CA3-${start.year}-$label' : '',

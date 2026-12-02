@@ -2,6 +2,7 @@
 //
 // #2494 — what the reservation detail sheet's buttons do, and how far a
 // booking may still be extended or shortened; the sheet decides which show.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -269,7 +270,7 @@ class ReservationDetailActions {
           // affordance, and adding one is its own slice (#1394).
           until: pattern == null
               ? null
-              : picked.start.add(const Duration(days: 28)),
+              : addCalendarDays(picked.start, 28),
         ),
       );
     } on Object catch (e, st) {
@@ -326,7 +327,7 @@ class ReservationDetailActions {
     }
     // Grids, hours, flexible: anything later the same day works — the
     // picker decides; the day's midnight bounds it.
-    final next = day.add(const Duration(days: 1));
+    final next = addCalendarDays(day, 1);
     final midnight = WorkspaceTime.at(next.year, next.month, next.day);
     return r.endsAt.isBefore(midnight) ? midnight : null;
   }

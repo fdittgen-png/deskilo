@@ -18,6 +18,7 @@
 //
 // #4367 -- the oat milk the shop bought on its Saturday and paid in cash out of the front counter's drawer
 // (demo_till_saturday.dart's paid-out names the bill): an approved bill of the coffee supplier, paid the same day.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -128,7 +129,7 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
       purchases,
       id: 'demo-bill-rent-$k',
       reference: 'LOY-${yearMonth(due.year, due.month)}',
-      received: due.subtract(const Duration(days: 5)),
+      received: addCalendarDays(due, -5),
       paidOn: due,
       lines: [
         _line(1, 'Rent of the premises', indexed ? 225000 : 222000, 20),
@@ -146,8 +147,8 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     purchases,
     id: 'demo-purchase-machine',
     reference: 'CM-2026-014',
-    received: inUse.subtract(const Duration(days: 9)),
-    paidOn: inUse.subtract(const Duration(days: 2)),
+    received: addCalendarDays(inUse, -9),
+    paidOn: addCalendarDays(inUse, -2),
     lines: [_line(1, 'Espresso machine, kitchen', 144000, 20, kind: 'asset')],
     supplierName: 'Café du Midi',
   );
@@ -155,8 +156,8 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     purchases,
     id: 'demo-purchase-printer',
     reference: 'BP-8841',
-    received: today.subtract(const Duration(days: 20)),
-    paidOn: today.subtract(const Duration(days: 12)),
+    received: addCalendarDays(today, -20),
+    paidOn: addCalendarDays(today, -12),
     lines: [_line(1, 'Colour printer, reception', 57600, 20, kind: 'asset')],
     supplierName: 'Bureau Plus',
   );
@@ -164,8 +165,8 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     purchases,
     id: 'demo-purchase-ladder',
     reference: 'BP-3320',
-    received: today.subtract(const Duration(days: 10)),
-    paidOn: today.subtract(const Duration(days: 3)),
+    received: addCalendarDays(today, -10),
+    paidOn: addCalendarDays(today, -3),
     lines: [
       _line(1, 'Light bulbs', 2400, 20),
       _line(2, 'Folding ladder', 18900, 20, kind: 'asset'),
@@ -238,7 +239,7 @@ void _seedStudioBills(FakePurchaseRepository purchases, DateTime now) {
       purchases,
       id: 'demo-bill-studio-$month',
       reference: 'IM-${yearMonth(due.year, due.month)}',
-      received: due.subtract(const Duration(days: 5)),
+      received: addCalendarDays(due, -5),
       paidOn: due,
       lines: [_line(1, 'Studio rental, annex', demoStudioRentCents, 20)],
       supplierId: 'demo-supplier-immo',

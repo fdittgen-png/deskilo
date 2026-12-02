@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
@@ -334,14 +335,14 @@ FakeRetentionHoldRepository seedDemoRetentionHolds(String workspaceId, DateTime 
       workspaceId: workspaceId,
       docClass: 'books',
       reason: 'Tax audit of the last two fiscal years',
-      placedAt: today.subtract(const Duration(days: 30)),
+      placedAt: addCalendarDays(today, -30),
     ))
     ..add(RetentionHold(
       id: 'hold-demo-dispute',
       workspaceId: workspaceId,
       reason: 'Dispute with a former member',
-      placedAt: today.subtract(const Duration(days: 200)),
-      releasedAt: today.subtract(const Duration(days: 60)),
+      placedAt: addCalendarDays(today, -200),
+      releasedAt: addCalendarDays(today, -60),
       releaseReason: 'Settled out of court',
     ));
   return repo;

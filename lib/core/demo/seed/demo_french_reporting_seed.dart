@@ -2,6 +2,7 @@
 //
 // #4163 -- what the French Demo shows of the e-reporting: a business with no
 // VAT number and a private customer's goods-and-service invoice.
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -36,7 +37,7 @@ void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
         'tax_facts': {'tax_point': ?on},
         'amounts': {'currency': 'EUR', 'net_minor': '$net', 'tax_minor': '$tax', 'gross_minor': '${net + tax}'},
       });
-  final delivered = lastMonth.subtract(const Duration(days: 3));
+  final delivered = addCalendarDays(lastMonth, -3);
   final deliveredOn = isoDay(delivered);
   money.invoices.add(
     Invoice(
@@ -60,7 +61,7 @@ void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
       signature: 'demo',
       buyerParty: InvoiceParty(name: 'Ada Lindqvist', country: eReportingCountry),
       legalSnapshot: demoFrozenCapacity('consumer'),
-      dueOn: lastMonth.add(const Duration(days: 10)),
+      dueOn: addCalendarDays(lastMonth, 10),
     ),
   );
   // Paid by transfer the day it was issued, so the register's open amounts

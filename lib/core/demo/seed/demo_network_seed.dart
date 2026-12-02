@@ -17,6 +17,8 @@
 // who would read it are invented. Nothing reaches a real space.
 import 'dart:async';
 
+import 'package:deskilo/core/time/calendar_days.dart';
+
 import '../../../features/directory/domain/messenger.dart';
 import '../../../features/directory/domain/public_workspace.dart';
 import '../../../features/visits/domain/guest_participation.dart';
@@ -299,7 +301,7 @@ FakeMessengerRepository demoMessenger(
   String Function()? actingMember,
   String Function()? actingName,
 }) {
-  final yesterday = demoDateOf(now).subtract(const Duration(days: 1));
+  final yesterday = addCalendarDays(demoDateOf(now), -1);
   final asked = demoAt(yesterday.year, yesterday.month, yesterday.day, 18);
   const visitor = 'Noémie Garnier';
   const visitBody =

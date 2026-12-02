@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -208,7 +209,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
         await ref.read(reservationRepositoryProvider).fetchWindow(
               workspace.id,
               from: now,
-              to: now.add(const Duration(days: 7)),
+              to: addCalendarDays(now, 7),
             );
     final spaceNames = await ref.read(targetNamesProvider.future);
     final memberNames = await ref.read(memberNamesProvider.future);
