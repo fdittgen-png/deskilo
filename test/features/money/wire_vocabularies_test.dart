@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/data/supabase_service_fulfilment_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
@@ -22,10 +23,12 @@ import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_missing.dart';
+import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/presentation/engagements/engagement_text.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
+import 'package:deskilo/features/money/presentation/till_text.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.dart';
@@ -390,6 +393,41 @@ void main() {
       }
       expect(accountingFormatName(_en, formats['saft_no']!), _en.invoiceExportSafTNo);
       expect(accountingFormatName(_en, formats['faia_lu']!), _en.invoiceExportFaiaLu);
+    });
+  });
+
+  group('counter operation and offline refusal (the till)', () {
+    TillOperation op(String name, {bool supported = false}) =>
+        TillOperation(operation: name, outcome: supported ? 'supported' : 'unavailable', reason: '', note: '');
+
+    test('every known operation reads back and is worded; one from the future is shown as itself, never needed to sell',
+        () {
+      for (final o in CounterOperation.values) {
+        if (o == CounterOperation.unknown) continue;
+        expect(CounterOperation.fromWire(o.wire), o);
+        expect(tillOperationName(_en, op(o.wire)), isNot(o.wire), reason: o.wire);
+      }
+      expect(op('sign_fiscal_v2').kind, CounterOperation.unknown);
+      expect(tillOperationName(_en, op('sign_fiscal_v2')), 'sign_fiscal_v2');
+      final readiness = TillReadiness(country: 'FR', fiscalObligation: 'none', ready: false, operations: [
+        op('issue_receipt'),
+        op('reconcile_tender', supported: true),
+        op('sign_fiscal'),
+        op('sign_fiscal_v2'),
+      ]);
+      expect(readiness.blocking.map((o) => o.kind), [CounterOperation.issueReceipt]);
+    });
+
+    test('every known offline refusal is worded; any other answer is said plainly', () {
+      for (final r in OfflineSaleReason.values) {
+        if (r == OfflineSaleReason.unknown) continue;
+        expect(OfflineSaleReason.fromWire(r.wire), r);
+        expect(tillOfflineReasonText(_en, r), isNot(_en.tillOfflineReasonOther), reason: r.wire);
+      }
+      for (final raw in ['session', 'refused:DKT01', 'late_future']) {
+        expect(OfflineSaleReason.fromWire(raw), OfflineSaleReason.unknown, reason: raw);
+      }
+      expect(tillOfflineReasonText(_en, OfflineSaleReason.unknown), _en.tillOfflineReasonOther);
     });
   });
 

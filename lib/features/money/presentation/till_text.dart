@@ -15,13 +15,13 @@ import 'till_price_refusal.dart';
 import 'till_session.dart';
 
 /// The name of a counter operation as a country's registry knows it.
-String tillOperationName(AppLocalizations l10n, String operation) => switch (operation) {
-  'issue_receipt' => l10n.tillOpIssueReceipt,
-  'correct_receipt' => l10n.tillOpCorrectReceipt,
-  'reconcile_tender' => l10n.tillOpReconcileTender,
-  'sign_fiscal' => l10n.tillOpSignFiscal,
-  'export_fiscal' => l10n.tillOpExportFiscal,
-  _ => operation,
+String tillOperationName(AppLocalizations l10n, TillOperation operation) => switch (operation.kind) {
+  CounterOperation.issueReceipt => l10n.tillOpIssueReceipt,
+  CounterOperation.correctReceipt => l10n.tillOpCorrectReceipt,
+  CounterOperation.reconcileTender => l10n.tillOpReconcileTender,
+  CounterOperation.signFiscal => l10n.tillOpSignFiscal,
+  CounterOperation.exportFiscal => l10n.tillOpExportFiscal,
+  CounterOperation.unknown => operation.operation,
 };
 
 /// What the last act's [problem] says, in words: the till's own check, the server's refusal, or a plain failure.
@@ -49,13 +49,13 @@ String tillTracksText(AppLocalizations l10n, List<TillTrack> tracks) => [
 ].join(' · ');
 
 /// #4373 -- why the server refused an offline sale, in words (`reason` is what it answered; an unknown one is said plainly).
-String tillOfflineReasonText(AppLocalizations l10n, String reason) => switch (reason) {
-  'too_long' => l10n.tillOfflineReasonTooLong,
-  'price' => l10n.tillOfflineReasonPrice,
-  'item' => l10n.tillOfflineReasonItem,
-  'cash' => l10n.tillOfflineReasonCash,
-  'too_many' => l10n.tillOfflineReasonTooMany,
-  'before_session' => l10n.tillOfflineReasonBeforeSession,
-  'clock' => l10n.tillOfflineReasonClock,
-  _ => l10n.tillOfflineReasonOther,
+String tillOfflineReasonText(AppLocalizations l10n, OfflineSaleReason reason) => switch (reason) {
+  OfflineSaleReason.tooLong => l10n.tillOfflineReasonTooLong,
+  OfflineSaleReason.price => l10n.tillOfflineReasonPrice,
+  OfflineSaleReason.item => l10n.tillOfflineReasonItem,
+  OfflineSaleReason.cash => l10n.tillOfflineReasonCash,
+  OfflineSaleReason.tooMany => l10n.tillOfflineReasonTooMany,
+  OfflineSaleReason.beforeSession => l10n.tillOfflineReasonBeforeSession,
+  OfflineSaleReason.clock => l10n.tillOfflineReasonClock,
+  OfflineSaleReason.unknown => l10n.tillOfflineReasonOther,
 };

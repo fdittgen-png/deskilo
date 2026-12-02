@@ -80,7 +80,7 @@ class _Operation extends StatelessWidget {
             spacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(tillOperationName(l10n, o.operation), style: theme.textTheme.titleSmall),
+              Text(tillOperationName(l10n, o), style: theme.textTheme.titleSmall),
               Chip(
                 key: ValueKey('counter-readiness-${o.operation}-${o.supported ? 'supported' : 'unavailable'}'),
                 avatar: Icon(o.supported ? Icons.check_circle_outline : Icons.block, size: 18),

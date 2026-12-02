@@ -114,7 +114,7 @@ class _Readiness extends ConsumerWidget {
                   text: readiness.unknownCountry
                       ? l10n.tillReadinessUnknownCountry(readiness.country)
                       : l10n.tillNotReady(
-                          [for (final o in readiness.blocking) tillOperationName(l10n, o.operation)].join(', '),
+                          [for (final o in readiness.blocking) tillOperationName(l10n, o)].join(', '),
                         ),
                   hint: l10n.tillNotReadyHint,
                   detail: readiness.unknownCountry ? null : CounterReadinessPanel(readiness: readiness),
