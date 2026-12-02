@@ -18,6 +18,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/setup_draft_form.dart';
 import '../../domain/member.dart';
 import '../../domain/payment_instructions.dart';
+import '../../domain/setup_step_id.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/business_kind_providers.dart';
@@ -98,28 +99,38 @@ class SetupRunPages {
 
   /// The page of [stepId] for [workspace]; null for a step that is not a
   /// Run step with a page here.
-  Widget? pageFor(String stepId, Workspace workspace) => switch (stepId) {
-    'pricing' => _PricingHost(pages: this, workspace: workspace),
-    'payment_methods' => SetupPaymentMethodsStep(
-      workspace: workspace,
-      checkout: checkout,
-    ),
-    'online_payments' => _OnlinePaymentsHost(pages: this, workspace: workspace),
-    'approvals' => _ApprovalsHost(pages: this, workspaceId: workspace.id),
-    'services' => _ServicesHost(pages: this, workspace: workspace),
-    'purchases' || 'lease' || 'assets' => _PurchaseSideHost(
-      pages: this,
-      stepId: stepId,
-      workspace: workspace,
-    ),
-    'public_page' => publicPage(
-      workspaceId: workspace.id,
-      workspaceName: workspace.name,
-      draft: setupDraftFrameFor(workspace.id, stepId),
-    ),
-    'kiosk' => SetupKioskStep(workspace: workspace, greeting: kioskGreeting),
-    _ => null,
-  };
+  Widget? pageFor(String stepId, Workspace workspace) =>
+      switch (SetupStepId.fromWire(stepId)) {
+        SetupStepId.pricing => _PricingHost(pages: this, workspace: workspace),
+        SetupStepId.paymentMethods => SetupPaymentMethodsStep(
+          workspace: workspace,
+          checkout: checkout,
+        ),
+        SetupStepId.onlinePayments => _OnlinePaymentsHost(
+          pages: this,
+          workspace: workspace,
+        ),
+        SetupStepId.approvals => _ApprovalsHost(
+          pages: this,
+          workspaceId: workspace.id,
+        ),
+        SetupStepId.services => _ServicesHost(
+          pages: this,
+          workspace: workspace,
+        ),
+        SetupStepId.purchases || SetupStepId.lease || SetupStepId.assets =>
+          _PurchaseSideHost(pages: this, stepId: stepId, workspace: workspace),
+        SetupStepId.publicPage => publicPage(
+          workspaceId: workspace.id,
+          workspaceName: workspace.name,
+          draft: setupDraftFrameFor(workspace.id, stepId),
+        ),
+        SetupStepId.kiosk => SetupKioskStep(
+          workspace: workspace,
+          greeting: kioskGreeting,
+        ),
+        _ => null,
+      };
 }
 
 /// The purchase side's registers open with the owner's own rights, as on
