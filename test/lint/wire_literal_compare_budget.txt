@@ -4,7 +4,7 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 665 in 150 files
+# total 657 in 149 files
 1 lib/core/demo/presentation/demo_setup_card.dart
 3 lib/features/auth/presentation/screens/linked_accounts_screen.dart
 2 lib/features/calendar/presentation/screens/calendar_screen.dart
@@ -53,7 +53,6 @@
 1 lib/features/money/presentation/screens/customer_quote_editor_screen.dart
 1 lib/features/money/presentation/screens/invoices_screen.dart
 2 lib/features/money/presentation/screens/legal_identity_screen.dart
-8 lib/features/money/presentation/screens/payment_config_screen.dart
 2 lib/features/money/presentation/settlement_texts.dart
 1 lib/features/money/presentation/standalone/line_unit_text.dart
 5 lib/features/money/presentation/standalone/standalone_line_form.dart

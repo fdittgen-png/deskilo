@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
@@ -462,6 +463,20 @@ void main() {
       expect(sent('push').sentByEmail, isFalse);
       expect(sent('email').preparedBy, ReminderOrigin.manual);
       expect(sent('email').delivery, ReminderDelivery.providerAccepted);
+    });
+  });
+
+  group('payment provider config field', () {
+    test('every field is sent under the Edge Function\'s own name, once per provider', () {
+      expect([for (final k in PaymentConfigKey.values) k.wire], [
+        'client_id', 'secret', 'env', 'webhook_id', 'return_url', 'secret_key', 'webhook_secret', 'api_key',
+      ]);
+      for (final MapEntry(key: provider, value: fields) in paymentProviderFields.entries) {
+        expect(fields.map((f) => f.key).toSet(), hasLength(fields.length), reason: provider.name);
+        for (final f in fields) {
+          expect(f.key, f.name.wire);
+        }
+      }
     });
   });
 
