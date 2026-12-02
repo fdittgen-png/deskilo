@@ -29,7 +29,7 @@ class PublicationActions {
         field: null,
     };
     final host = normalized['host_type'];
-    if (host != null && !{'association', 'company', 'person'}.contains(host)) {
+    if (host != null && !PublicHostType.accepts(host is String ? host : null)) {
       throw ArgumentError('invalid host type');
     }
     for (final key in ['website', 'image_url', 'plan_url']) {

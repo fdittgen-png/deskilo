@@ -11,6 +11,7 @@ import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/settings/setting_group.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/directory/domain/message_event_kind.dart';
+import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
@@ -696,6 +697,18 @@ void main() {
       }
       expect(SalesLineKind.fromWire('voucher_future'), SalesLineKind.other);
       expect(SalesLineKind.fromWire(''), SalesLineKind.other);
+    });
+  });
+
+  group('public host type (who runs a public space)', () {
+    test('every type reads back and is accepted; anything else reads as a person', () {
+      for (final t in PublicHostType.values) {
+        expect(PublicHostType.fromWire(t.wire), t);
+        expect(PublicHostType.accepts(t.wire), isTrue);
+      }
+      expect(PublicHostType.fromWire('cooperative'), PublicHostType.person);
+      expect(PublicHostType.accepts('cooperative'), isFalse);
+      expect(PublicHostType.accepts(null), isFalse);
     });
   });
 
