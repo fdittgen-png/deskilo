@@ -81,6 +81,10 @@ class RightsRequest implements SystemStamped {
 
   /// `received`, `extended`, `completed` or `refused`.
   final String status;
+
+  /// [status] as this app reads it; a word it does not know is [RightsRequestStatus.received].
+  RightsRequestStatus get state =>
+      RightsRequestStatus.values.asNameMap()[status] ?? RightsRequestStatus.received;
   final DateTime receivedAt;
   final DateTime dueOn;
   final String details;
@@ -225,4 +229,15 @@ enum ErasureOutcome {
     }
     return failed;
   }
+}
+
+/// #4418 -- where a rights request stands; the name is the stored word.
+enum RightsRequestStatus {
+  received,
+  extended,
+  completed,
+  refused;
+
+  /// Still waiting for an answer.
+  bool get isOpen => this == received || this == extended;
 }
