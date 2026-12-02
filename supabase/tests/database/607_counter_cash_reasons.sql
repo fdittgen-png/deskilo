@@ -2,10 +2,10 @@
 -- #4514 (0999): a business's cash reasons are records: a new business has the built-in ones; a business's old setting
 -- became reasons once, its own words named as it typed them; every member reads them and no one writes the table; who
 -- configures the tills adds a reason (its code made from its name), renames its own ones, changes their processes and
--- archives one, where cash reasons are on; a cash entry and a count's difference take only an active reason of their
+-- archives one, where cash reasons are on (#4554: a name kept whole from the old setting stays when the reason is saved); a cash entry and a count's difference take only an active reason of their
 -- process, whatever door writes them, and a reason stored before stays. Rolled back.
 begin;
-select plan(19);
+select plan(21);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -100,6 +100,14 @@ values (pg_temp.u(602), pg_temp.u(101), pg_temp.u(101), pg_temp.u(402), 0, 'type
 set session_replication_role = origin;
 select is(pg_temp.err(format('update public.counter_till_sessions set banked_minor = 0 where id = %L', pg_temp.u(602))), 'ok',
   'a reason stored before stays');
+
+-- #4554 (1056): a name kept whole from the old setting, longer than a name typed now, stays when the reason is saved
+insert into public.counter_cash_reasons (workspace_id, code, builtin, name, processes, sort_order)
+values (pg_temp.u(101), 'float_topped_up', false, 'Float topped up from the safe after the early bank run: today', '{paid_in}', 200);
+select is(pg_temp.save(1, 'float_topped_up', 'Float topped up from the safe after the early bank run: today', '{paid_in,paid_out}')::jsonb ->> 'name',
+  'Float topped up from the safe after the early bank run: today', 'a name kept from the old setting stays when its processes are saved');
+select is(pg_temp.save(1, 'float_topped_up', 'Float topped up from the safe after the late bank run of today', '{paid_in}'),
+  'ERR DKL13 {"reason": "reason_name"}', 'a new name longer than 60 characters is refused');
 
 select * from finish();
 rollback;

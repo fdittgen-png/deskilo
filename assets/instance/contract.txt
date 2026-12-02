@@ -471,7 +471,7 @@ constraint counter_cash_entries.system_columns_order CHECK ((modified_datetime >
 constraint counter_cash_entries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_cash_reasons.counter_cash_reasons_check CHECK ((builtin = (name IS NULL)))
 constraint counter_cash_reasons.counter_cash_reasons_code_check CHECK ((code ~ '^[a-z0-9_]{1,40}$'::text))
-constraint counter_cash_reasons.counter_cash_reasons_name_check CHECK (((name IS NULL) OR ((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 60))))
+constraint counter_cash_reasons.counter_cash_reasons_name_check CHECK (((name IS NULL) OR ((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 200))))
 constraint counter_cash_reasons.counter_cash_reasons_pkey PRIMARY KEY (id)
 constraint counter_cash_reasons.counter_cash_reasons_processes_check CHECK ((((cardinality(processes) >= 1) AND (cardinality(processes) <= 5)) AND (processes <@ ARRAY['paid_in'::text, 'paid_out'::text, 'count_difference'::text, 'price_override'::text, 'stock_count_difference'::text])))
 constraint counter_cash_reasons.counter_cash_reasons_workspace_id_code_key UNIQUE (workspace_id, code)
@@ -3552,9 +3552,9 @@ routine public.counter_board_receipt_of_till(p_workspace_id uuid, p_till_id uuid
 routine public.counter_cash_entries_reason() -> trigger | function | definer | volatile | exec:service_role | body:e85dc5f68e6b
 routine public.counter_cash_entry_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text, p_purchase_document_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:42339a6f0eda
 routine public.counter_cash_reason_active(p_workspace_id uuid, p_code text, p_process text) -> boolean | function | definer | stable | exec:service_role | body:e5b089ec5b57
-routine public.counter_cash_reason_save_v1(p_workspace_id uuid, p_code text, p_name text, p_processes text[], p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1a27376f90c8
+routine public.counter_cash_reason_save_v1(p_workspace_id uuid, p_code text, p_name text, p_processes text[], p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f68be332c0f3
 routine public.counter_cash_reasons_builtin() -> TABLE(code text, processes text[], sort_order integer) | function | invoker | immutable | exec:service_role | body:aa8005c96b6b
-routine public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text) -> void | function | definer | volatile | exec:service_role | body:d357d6c4b2c1
+routine public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text) -> void | function | definer | volatile | exec:service_role | body:2d8bf868092d
 routine public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_stored jsonb) -> bigint | function | definer | stable | exec:service_role | body:b002311fd1e8
 routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:574e10fa7ef5
 routine public.counter_day_report_v1(p_workspace_id uuid, p_day_close_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e7ad269ace0
