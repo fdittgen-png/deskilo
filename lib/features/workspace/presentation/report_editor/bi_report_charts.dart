@@ -25,6 +25,7 @@ import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/bi_visual_choice.dart';
 import '../../providers/bi_providers.dart';
 import '../widgets/bi_module_section.dart' show BiModuleView;
 import '../widgets/bi_toolbar.dart' show biPeriodLabel;
@@ -49,13 +50,13 @@ class BiAsTable extends StatelessWidget {
 }
 
 /// The colours a palette allows, from the theme's own tokens.
-List<Color> _palette(ColorScheme cs, String palette) => switch (palette) {
-  'contrast' => [cs.onSurface, cs.primary, cs.error, cs.tertiary],
-  'mono' => [
+List<Color> _palette(ColorScheme cs, String palette) => switch (BiVisualPalette.fromWire(palette)) {
+  BiVisualPalette.contrast => [cs.onSurface, cs.primary, cs.error, cs.tertiary],
+  BiVisualPalette.mono => [
     for (final a in const [1.0, 0.75, 0.5, 0.3])
       cs.primary.withValues(alpha: a),
   ],
-  _ => [cs.primary, cs.tertiary, cs.secondary, cs.outline],
+  BiVisualPalette.standard => [cs.primary, cs.tertiary, cs.secondary, cs.outline],
 };
 
 class BiBars extends StatelessWidget {
@@ -294,7 +295,7 @@ class BiLineBody extends ConsumerWidget {
       );
     }
     final values = [for (final p in known) p.value!.toDouble()];
-    final fit = visual.style.axis == 'fit';
+    final fit = BiVisualAxis.fromWire(visual.style.axis) == BiVisualAxis.fit;
     final low = fit
         ? values.reduce(math.min)
         : math.min(0.0, values.reduce(math.min));
