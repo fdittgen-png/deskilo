@@ -7250,15 +7250,15 @@
   "@billingCustomerLinkAction": {
     "description": "#4168 tooltip and title: link a billing customer to the business it is."
   },
+  "billingCustomerLinkCodeField": "The link code it gave you",
+  "@billingCustomerLinkCodeField": {
+    "description": "#4565 the field where the seller types the link code a business gave it."
+  },
   "billingCustomerLinkConflict": "This link request was already sent with other details. Nothing was saved.",
   "@billingCustomerLinkConflict": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
-  "billingCustomerLinkIdField": "The business id it gave you",
-  "@billingCustomerLinkIdField": {
-    "description": "#4168 the field for the business id."
-  },
-  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for its business id: it confirms or refuses. A link grants nothing to either side.",
+  "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.",
   "@billingCustomerLinkIntro": {
     "description": "#4168 explains the link dialog."
   },
@@ -7270,7 +7270,7 @@
   "@billingCustomerLinkSend": {
     "description": "#4168 sends the link request."
   },
-  "billingCustomerLinkTarget": "Choose another business to link: it must exist and be another business than yours. Nothing was saved.",
+  "billingCustomerLinkTarget": "This code opens no request: it may be mistyped, used, expired or revoked, or your own business's. Ask the business for a new code. Nothing was saved.",
   "@billingCustomerLinkTarget": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
@@ -8535,6 +8535,83 @@
       }
     }
   },
+  "businessLinkCodeCopied": "Code copied",
+  "@businessLinkCodeCopied": {
+    "description": "#4565 confirmation after copying the code."
+  },
+  "businessLinkCodeCopy": "Copy the code",
+  "@businessLinkCodeCopy": {
+    "description": "#4565 button that copies the code just made."
+  },
+  "businessLinkCodeExpired": "Expired",
+  "@businessLinkCodeExpired": {
+    "description": "#4565 a code past its two weeks."
+  },
+  "businessLinkCodeMadeBody": "Give this code to the supplier. It is shown only now, and it works once, until {date}.",
+  "@businessLinkCodeMadeBody": {
+    "description": "#4565 the dialog that shows a code just made, once.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "16 Dec 2026",
+        "description": "the date, arrives formatted"
+      }
+    }
+  },
+  "businessLinkCodeMadeOn": "Made on {date}",
+  "@businessLinkCodeMadeOn": {
+    "description": "#4565 a code in the list: the day it was made.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "16 Dec 2026",
+        "description": "the date, arrives formatted"
+      }
+    }
+  },
+  "businessLinkCodeMadeTitle": "The code for your supplier",
+  "@businessLinkCodeMadeTitle": {
+    "description": "#4565 title of the dialog that shows a code just made."
+  },
+  "businessLinkCodeMake": "Make a code",
+  "@businessLinkCodeMake": {
+    "description": "#4565 button that makes a new link code."
+  },
+  "businessLinkCodeOpen": "Works until {date}",
+  "@businessLinkCodeOpen": {
+    "description": "#4565 an open code in the list: the day it stops working.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "16 Dec 2026",
+        "description": "the date, arrives formatted"
+      }
+    }
+  },
+  "businessLinkCodeRevoke": "Revoke",
+  "@businessLinkCodeRevoke": {
+    "description": "#4565 button that revokes an open code."
+  },
+  "businessLinkCodeRevoked": "Revoked",
+  "@businessLinkCodeRevoked": {
+    "description": "#4565 a code its business revoked."
+  },
+  "businessLinkCodeUsed": "Used",
+  "@businessLinkCodeUsed": {
+    "description": "#4565 a code that opened a request."
+  },
+  "businessLinkCodesEmpty": "No code made yet.",
+  "@businessLinkCodesEmpty": {
+    "description": "#4565 the codes part when the business made none."
+  },
+  "businessLinkCodesSubtitle": "Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.",
+  "@businessLinkCodesSubtitle": {
+    "description": "#4565 explains link codes on the settings tile."
+  },
+  "businessLinkCodesTitle": "Link codes for suppliers",
+  "@businessLinkCodesTitle": {
+    "description": "#4565 title of the settings tile and the screen part where an admin makes link codes for suppliers."
+  },
   "businessLinkConfirm": "Confirm",
   "@businessLinkConfirm": {
     "description": "#4168 confirms a link request."
@@ -8550,22 +8627,6 @@
   "businessLinkGone": "This link is no longer available.",
   "@businessLinkGone": {
     "description": "#4168 refusal: the link is unknown to the caller."
-  },
-  "businessLinkIdCopied": "Business id copied",
-  "@businessLinkIdCopied": {
-    "description": "#4168 confirmation after copying the business id."
-  },
-  "businessLinkIdCopy": "Copy the id",
-  "@businessLinkIdCopy": {
-    "description": "#4168 button that copies the business id."
-  },
-  "businessLinkIdSubtitle": "Give it to a supplier who bills you: it lets the supplier ask to link its customer record to this business. You confirm or refuse each request, and a link grants nothing here.",
-  "@businessLinkIdSubtitle": {
-    "description": "#4168 explains the business id tile."
-  },
-  "businessLinkIdTitle": "Your business id for a supplier",
-  "@businessLinkIdTitle": {
-    "description": "#4168 title of the settings tile that shows the business id to give a supplier who bills you."
   },
   "businessLinkNotAllowed": "Only an administrator of the business answers or asks for a link.",
   "@businessLinkNotAllowed": {

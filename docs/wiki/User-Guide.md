@@ -3185,14 +3185,15 @@ When a customer you invoice is a business that also uses the app, you can ask it
 
 **Steps**
 
-1. Ask the customer for its business id. An administrator of that business finds it in **Workspace**, under **Your business id for a supplier**, and copies it with **Copy the id**.
+1. Ask the customer for a link code. An administrator of that business opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
 2. Open **Sales & collections**, then **Billing customers**, and choose the link beside the customer (**Link to its business**). You need the right to manage billing customers.
-3. Paste the id and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
+3. Type or paste the code and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
 4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
 
 **Good to know**
 
-- An id that names no business, and your own business's id, are refused with the same words: an id never tells whether a business exists.
+- A code that is mistyped, used, expired or revoked, and a code of your own business, are refused with the same words: a code never tells whether it existed. Spaces, dashes and the case of the letters do not matter.
+- The business that made a code lists its codes on the same screen, with the day each stops working, and revokes one it no longer wants used with **Revoke**.
 - Pressing **Ask the business** again after a lost answer asks once. After a refusal you can ask again: that is a new request.
 - Either side ends a link with **End the link**. Nothing is erased: the request and its answer stay on record.
 

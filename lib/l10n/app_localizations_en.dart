@@ -5510,15 +5510,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerLinkAction => 'Link to its business';
 
   @override
+  String get billingCustomerLinkCodeField => 'The link code it gave you';
+
+  @override
   String get billingCustomerLinkConflict =>
       'This link request was already sent with other details. Nothing was saved.';
 
   @override
-  String get billingCustomerLinkIdField => 'The business id it gave you';
-
-  @override
   String get billingCustomerLinkIntro =>
-      'When the customer is a business that uses this app, ask it for its business id: it confirms or refuses. A link grants nothing to either side.';
+      'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.';
 
   @override
   String get billingCustomerLinkNone => 'Not linked to a business.';
@@ -5528,7 +5528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingCustomerLinkTarget =>
-      'Choose another business to link: it must exist and be another business than yours. Nothing was saved.';
+      'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.';
 
   @override
   String get billingCustomerLinkVerified => 'Verified business';
@@ -6506,6 +6506,55 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get businessLinkCodeCopied => 'Code copied';
+
+  @override
+  String get businessLinkCodeCopy => 'Copy the code';
+
+  @override
+  String get businessLinkCodeExpired => 'Expired';
+
+  @override
+  String businessLinkCodeMadeBody(String date) {
+    return 'Give this code to the supplier. It is shown only now, and it works once, until $date.';
+  }
+
+  @override
+  String businessLinkCodeMadeOn(String date) {
+    return 'Made on $date';
+  }
+
+  @override
+  String get businessLinkCodeMadeTitle => 'The code for your supplier';
+
+  @override
+  String get businessLinkCodeMake => 'Make a code';
+
+  @override
+  String businessLinkCodeOpen(String date) {
+    return 'Works until $date';
+  }
+
+  @override
+  String get businessLinkCodeRevoke => 'Revoke';
+
+  @override
+  String get businessLinkCodeRevoked => 'Revoked';
+
+  @override
+  String get businessLinkCodeUsed => 'Used';
+
+  @override
+  String get businessLinkCodesEmpty => 'No code made yet.';
+
+  @override
+  String get businessLinkCodesSubtitle =>
+      'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.';
+
+  @override
+  String get businessLinkCodesTitle => 'Link codes for suppliers';
+
+  @override
   String get businessLinkConfirm => 'Confirm';
 
   @override
@@ -6516,19 +6565,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessLinkGone => 'This link is no longer available.';
-
-  @override
-  String get businessLinkIdCopied => 'Business id copied';
-
-  @override
-  String get businessLinkIdCopy => 'Copy the id';
-
-  @override
-  String get businessLinkIdSubtitle =>
-      'Give it to a supplier who bills you: it lets the supplier ask to link its customer record to this business. You confirm or refuse each request, and a link grants nothing here.';
-
-  @override
-  String get businessLinkIdTitle => 'Your business id for a supplier';
 
   @override
   String get businessLinkNotAllowed =>

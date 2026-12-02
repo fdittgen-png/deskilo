@@ -4,8 +4,8 @@
 // performed by its personas. Kessler Conseil's customer Lindner Beratung is
 // the Berlin practice: Bruno, who owns Kessler Conseil, reads the link as
 // verified; Ada, who owns the practice, reads who asked and for which
-// customer. A new request tells the practice once in its inbox and the notice
-// ends with Ada's answer. Bruno answers nothing for the practice and Ada asks
+// customer. Ada makes a link code; Bruno asks with it (#4565). A new request
+// tells the practice once in its inbox and the notice ends with Ada's answer. Bruno answers nothing for the practice and Ada asks
 // nothing for Kessler Conseil. The link grants nothing: what Ada reads of
 // Kessler Conseil is what her billing-access grant gives, link or no link.
 import 'package:deskilo/core/demo/demo_finances.dart';
@@ -57,20 +57,23 @@ void main() {
 
   test('a new request tells the practice once; Ada refuses and the notice '
       'ends; Bruno cannot answer for the practice', () async {
+    fixture.becomePersona(DemoPersona.owner);
+    final code = (await links().makeCode(demoPracticeSpaceId, 'code-chiara')).text!;
     fixture.becomePersona(DemoPersona.member);
     final before = notices().length;
     final link = await links().request(
       demoFreelancerSpaceId,
       demoKesslerChiaraId,
-      demoPracticeSpaceId,
+      code,
       'req-chiara',
     );
     await links().request(
       demoFreelancerSpaceId,
       demoKesslerChiaraId,
-      demoPracticeSpaceId,
+      code,
       'req-chiara',
     );
+    expect(link.targetWorkspaceId, demoPracticeSpaceId, reason: 'the code names the practice');
     expect(notices().length, before + 1, reason: 'told once, however many tries');
     expect(notices().last.payload, {'link': link.id}, reason: 'the link only');
     await expectLater(
@@ -95,7 +98,7 @@ void main() {
       links().request(
         demoFreelancerSpaceId,
         demoKesslerChiaraId,
-        demoPracticeSpaceId,
+        'DK000-00001',
         'req-ada',
       ),
       refused(BillingPartyLinkRefusalKind.notAllowed),
@@ -105,13 +108,25 @@ void main() {
       links().askedOf(demoPracticeSpaceId),
       refused(BillingPartyLinkRefusalKind.notAllowed),
     );
+    await expectLater(
+      links().makeCode(demoPracticeSpaceId, 'code-bruno'),
+      refused(BillingPartyLinkRefusalKind.notAllowed),
+    );
   });
 
-  test('an id of no business and the seller\'s own are refused alike', () async {
+  test('a code of no business, the seller\'s own, a used one and a revoked one '
+      'are refused alike', () async {
     fixture.becomePersona(DemoPersona.member);
-    for (final target in [demoFreelancerSpaceId, 'no-such-business']) {
+    final own = (await links().makeCode(demoFreelancerSpaceId, 'code-own')).text!;
+    fixture.becomePersona(DemoPersona.owner);
+    final used = (await links().makeCode(demoPracticeSpaceId, 'code-used')).text!;
+    final revoked = await links().makeCode(demoPracticeSpaceId, 'code-revoked');
+    await links().revokeCode(revoked.code.id);
+    fixture.becomePersona(DemoPersona.member);
+    await links().request(demoFreelancerSpaceId, demoKesslerChiaraId, used, 'r-used');
+    for (final code in ['ZZZZZ-ZZZZZ', own, used, revoked.text!]) {
       await expectLater(
-        links().request(demoFreelancerSpaceId, demoKesslerChiaraId, target, 'r-$target'),
+        links().request(demoFreelancerSpaceId, demoKesslerChiaraId, code, 'r-$code'),
         refused(BillingPartyLinkRefusalKind.unknownBusiness),
       );
     }
