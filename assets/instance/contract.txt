@@ -324,6 +324,17 @@ constraint billing_parties.billing_parties_vat_id_check CHECK ((char_length(vat_
 constraint billing_parties.billing_parties_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint billing_parties.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint billing_parties.system_company_present CHECK ((company_id IS NOT NULL))
+constraint billing_party_link_codes.billing_party_link_codes_check CHECK (((revoked_by IS NULL) OR (revoked_at IS NOT NULL)))
+constraint billing_party_link_codes.billing_party_link_codes_check1 CHECK (((link_id IS NULL) OR (used_at IS NOT NULL)))
+constraint billing_party_link_codes.billing_party_link_codes_code_hash_key UNIQUE (code_hash)
+constraint billing_party_link_codes.billing_party_link_codes_link_id_fkey FOREIGN KEY (link_id) REFERENCES billing_party_links(id) ON DELETE SET NULL
+constraint billing_party_link_codes.billing_party_link_codes_pkey PRIMARY KEY (id)
+constraint billing_party_link_codes.billing_party_link_codes_workspace_id_created_by_fkey FOREIGN KEY (workspace_id, created_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (created_by)
+constraint billing_party_link_codes.billing_party_link_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint billing_party_link_codes.billing_party_link_codes_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
+constraint billing_party_link_codes.billing_party_link_codes_workspace_id_revoked_by_fkey FOREIGN KEY (workspace_id, revoked_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (revoked_by)
+constraint billing_party_link_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint billing_party_link_codes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint billing_party_link_decisions.billing_party_link_decisions_link_id_fkey FOREIGN KEY (link_id) REFERENCES billing_party_links(id) ON DELETE CASCADE
 constraint billing_party_link_decisions.billing_party_link_decisions_pkey PRIMARY KEY (link_id)
 constraint billing_party_link_decisions.billing_party_link_decisions_workspace_id_decided_by_fkey FOREIGN KEY (workspace_id, decided_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (decided_by)
@@ -3460,6 +3471,8 @@ routine public.billing_party_clean(p_party jsonb) -> jsonb | function | invoker 
 routine public.billing_party_display_name(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:55343f9a3517
 routine public.billing_party_json(p billing_parties) -> jsonb | function | invoker | stable | exec:service_role | body:1cc9d77e8b9c
 routine public.billing_party_link_answer(l billing_party_links, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:67b01457742e
+routine public.billing_party_link_code_answer(c billing_party_link_codes, p_code text, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:5fe44648e6fd
+routine public.billing_party_link_code_hash(p_code text) -> text | function | invoker | immutable | exec:service_role | body:874bde55cb8b
 routine public.billing_party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:bdb74dd75b8a
 routine public.billing_party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:1637d5df420f
 routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17b49d17ce91
@@ -4030,6 +4043,7 @@ routine public.local_workspace_of_ref(p_ref text) -> uuid | function | definer |
 routine public.log_reservation_event() -> trigger | function | definer | volatile | exec:service_role | body:264bceeba808
 routine public.maintenance_finish_v1(p_job text, p_lease_token uuid, p_started_at timestamp with time zone, p_counts jsonb, p_failures jsonb) -> boolean | function | definer | volatile | exec:service_role | body:9499093e4098
 routine public.maintenance_tick(p_job text) -> text | function | definer | volatile | exec:service_role | body:e74f59ce7621
+routine public.make_billing_party_link_code_v1(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6dd1d2d1e3e1
 routine public.managed_identity_clean(p jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:1fe9124b9bab
 routine public.managed_identity_name(p jsonb) -> text | function | invoker | immutable | exec:authenticated,service_role | body:44df5cd43c63
 routine public.managed_identity_of(p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:64e64a8f7eb2
@@ -4624,6 +4638,7 @@ routine public.reorder_levels(p_workspace_id uuid, p_level_ids uuid[], p_expecte
 routine public.replace_fee_bands(p_workspace_id uuid, p_bands jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:5dab0722816c
 routine public.report_image_names(p_workspace_id uuid) -> SETOF text | function | definer | stable | exec:service_role | body:0d0dafdd6573
 routine public.request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:984086a74bc1
+routine public.request_billing_party_link_by_code_v1(p_workspace_id uuid, p_member_id uuid, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d7e7a77bbb6
 routine public.request_billing_party_link_v1(p_workspace_id uuid, p_member_id uuid, p_target_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8e903140c06
 routine public.request_finish(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a2ce239da65b
 routine public.request_guest_visit(p_workspace_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_client_request_id uuid, p_message text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50e24d8f05cb
@@ -4697,6 +4712,7 @@ routine public.reverse_purchase_allocation_v1(p_workspace_id uuid, p_allocation_
 routine public.review_bank_line_v1(p_line_id uuid, p_duplicate boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6386a82bf7d4
 routine public.review_payment_reversal_v1(p_intent_id uuid) -> timestamp with time zone | function | definer | volatile | exec:authenticated,service_role | body:a76574fd6ca6
 routine public.revoke_accounting_connection_v1(p_connection_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad7fded4fe08
+routine public.revoke_billing_party_link_code_v1(p_code_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2c4a54225d3b
 routine public.revoke_billing_party_link_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad77b6b8cc20
 routine public.revoke_database_admin_internal(p_target uuid, p_actor text) -> jsonb | function | definer | volatile | exec:service_role | body:0bfc1190fea1
 routine public.revoke_guest_pass(p_workspace_id uuid, p_pass_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8f32c8e57c8c
@@ -5372,6 +5388,7 @@ trigger bi_views.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp 
 trigger billing_access_grants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_access_grants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_parties.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger billing_parties.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger billing_party_link_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_party_link_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_party_link_decisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_party_link_decisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_party_links.billing_party_links_end_notice CREATE TRIGGER billing_party_links_end_notice AFTER UPDATE OF state ON public.billing_party_links FOR EACH ROW WHEN (((old.state = 'requested'::text) AND (new.state <> 'requested'::text))) EXECUTE FUNCTION billing_party_link_ends_notice()
 trigger billing_party_links.billing_party_links_tell_target CREATE TRIGGER billing_party_links_tell_target AFTER INSERT ON public.billing_party_links FOR EACH ROW WHEN ((new.state = 'requested'::text)) EXECUTE FUNCTION billing_party_link_tells_target()
