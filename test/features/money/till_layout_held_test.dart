@@ -79,12 +79,11 @@ void main() {
       tester,
       Scaffold(
         body: TillKeysOrLayout(
-          workspaceId: 'ws-1',
           tillId: _till,
           items: const AsyncValue.data([_milk]),
           session: session,
           onTap: (_, _) {},
-          onPayCash: () {},
+          onPayCash: ([_]) {},
         ),
       ),
       overrides: [

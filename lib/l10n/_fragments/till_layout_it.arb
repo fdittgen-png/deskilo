@@ -87,6 +87,7 @@
   "tillReturnedLabel": "Vuoto reso: {item}",
   "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
   "tillLayoutLoadNew": "Carichi il nuovo layout",
+  "tillLayoutBasketLines": "{count, plural, =0{Ancora nessuna riga} one{{count} riga} other{{count} righe}}",
   "tillNoteAdd": "Aggiungi una nota",
   "tillNoteTitle": "Nota sullo scontrino",
   "tillNoteHint": "Stampata sullo scontrino del cliente",

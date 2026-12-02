@@ -44379,6 +44379,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillLayoutAdd => 'Ajouter un élément';
 
   @override
+  String tillLayoutBasketLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '$count ligne',
+      zero: 'Aucune ligne',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillLayoutCalcPrice => 'Prendre comme prix';
 
   @override
