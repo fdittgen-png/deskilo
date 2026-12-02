@@ -21,17 +21,17 @@ List<String> _notes(BiMeasure m, AppLocalizations l10n) => [
 ];
 
 /// The name of a kind of invoice line.
-String? _salesKindName(String kind, AppLocalizations l10n) => switch (kind) {
-  'subscription' => l10n.biSalesKindSubscription,
-  'overage' => l10n.biSalesKindOverage,
-  'accessories' => l10n.biSalesKindAccessories,
-  'level' => l10n.biSalesKindLevel,
-  'office' => l10n.biSalesKindOffice,
-  'desk' => l10n.biSalesKindDesk,
-  'service' => l10n.biSalesKindService,
-  'package' => l10n.biSalesKindPackage,
-  'adjustment' => l10n.biSalesKindAdjustment,
-  _ => l10n.biSalesKindOther,
+String? _salesKindName(String kind, AppLocalizations l10n) => switch (SalesLineKind.fromWire(kind)) {
+  SalesLineKind.subscription => l10n.biSalesKindSubscription,
+  SalesLineKind.overage => l10n.biSalesKindOverage,
+  SalesLineKind.accessories => l10n.biSalesKindAccessories,
+  SalesLineKind.level => l10n.biSalesKindLevel,
+  SalesLineKind.office => l10n.biSalesKindOffice,
+  SalesLineKind.desk => l10n.biSalesKindDesk,
+  SalesLineKind.service => l10n.biSalesKindService,
+  SalesLineKind.package => l10n.biSalesKindPackage,
+  SalesLineKind.adjustment => l10n.biSalesKindAdjustment,
+  SalesLineKind.other => l10n.biSalesKindOther,
 };
 
 /// The sales modules' views (#3294 step 3).
