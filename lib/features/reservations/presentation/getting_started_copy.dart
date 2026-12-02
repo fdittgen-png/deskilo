@@ -2,6 +2,7 @@
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/presentation/widgets/workspace_readiness_card.dart';
 import '../application/getting_started_hint.dart';
+import '../domain/reservation.dart';
 
 /// Localized wording for the existing hint model; it creates no business facts.
 abstract final class GettingStartedCopy {
@@ -50,12 +51,12 @@ abstract final class GettingStartedCopy {
   /// The real state name, in the reader's language; an unknown wire
   /// value is shown as it came rather than guessed at.
   static String bookingState(AppLocalizations l10n, String state) =>
-      switch (state) {
-        'reserved' => l10n.gettingStartedStateReserved,
-        'checkedIn' => l10n.gettingStartedStateCheckedIn,
-        'completed' => l10n.gettingStartedStateCompleted,
-        'cancelled' => l10n.gettingStartedStateCancelled,
-        'released' => l10n.gettingStartedStateReleased,
-        _ => state,
+      switch (ReservationStatus.values.asNameMap()[state]) {
+        ReservationStatus.reserved => l10n.gettingStartedStateReserved,
+        ReservationStatus.checkedIn => l10n.gettingStartedStateCheckedIn,
+        ReservationStatus.completed => l10n.gettingStartedStateCompleted,
+        ReservationStatus.cancelled => l10n.gettingStartedStateCancelled,
+        ReservationStatus.released => l10n.gettingStartedStateReleased,
+        null => state,
       };
 }

@@ -8,6 +8,7 @@ import '../../../../core/i18n/reference_when.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -208,7 +209,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
         await ref.read(reservationRepositoryProvider).fetchWindow(
               workspace.id,
               from: now,
-              to: now.add(const Duration(days: 7)),
+              to: addCalendarDays(now, 7),
             );
     final spaceNames = await ref.read(targetNamesProvider.future);
     final memberNames = await ref.read(memberNamesProvider.future);

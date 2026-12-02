@@ -15,6 +15,7 @@ import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../time/calendar_days.dart';
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 import 'reservation_repository.dart';
@@ -53,7 +54,7 @@ class DemoCapacityKpiRepository implements KpiRepository {
           DateTime(c.day.year, c.day.month, c.day.day),
     };
     var days = 0, openDays = 0;
-    for (var d = from; d.isBefore(to); d = d.add(const Duration(days: 1))) {
+    for (var d = from; d.isBefore(to); d = addCalendarDays(d, 1)) {
       days++;
       if (d.weekday <= DateTime.friday &&
           !closed.contains(DateTime(d.year, d.month, d.day))) {

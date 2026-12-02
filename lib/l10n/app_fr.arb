@@ -10481,12 +10481,14 @@
   "invoiceExportJournals": "Journaux et journal centralisateur (PDF, depuis la comptabilité)",
   "invoiceExportSafT": "SAF-T (XML, international)",
   "invoiceExportSafTAt": "SAF-T AT (Autriche)",
+  "invoiceExportSafTDk": "SAF-T Financial (Danemark)",
   "invoiceExportSafTFull": "SAF-T avec le grand livre (XML, international)",
   "invoiceExportSafTNo": "SAF-T Financial (Norvège)",
   "invoiceExportSafTPt": "SAF-T (Portugal)",
   "@invoiceExportSafTPt": {
     "description": "#669 - accounting export formats"
   },
+  "invoiceExportSafTRo": "D406 SAF-T (Roumanie)",
   "invoiceExportSage": "Sage 50 (journal d’audit)",
   "@invoiceExportSage": {
     "description": "#669 - accounting export formats"
@@ -18845,6 +18847,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "La TVA par taux : chaque taux avec sa taxe, quand le ticket en compte plusieurs",
   "reportFieldMeaningReceiptTenders": "Comment il a été payé : chaque moyen avec son montant",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

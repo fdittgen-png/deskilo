@@ -42,6 +42,7 @@
   ],
   "receipt_tax_label": "of which tax",
   "receipt_tax": "31,40 €",
+  "receipt_tax_split": [],
   "receipt_total_label": "Total",
   "total": "342,10 €",
   "receipt_tenders": [

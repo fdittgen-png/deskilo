@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/application/jurisdiction/installed_vat_filings.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_frozen_capacity.dart';
 import 'demo_people_seed.dart';
@@ -36,7 +37,7 @@ void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
         'tax_facts': {'tax_point': ?on},
         'amounts': {'currency': 'EUR', 'net_minor': '$net', 'tax_minor': '$tax', 'gross_minor': '${net + tax}'},
       });
-  final delivered = lastMonth.subtract(const Duration(days: 3));
+  final delivered = addCalendarDays(lastMonth, -3);
   final deliveredOn = isoDay(delivered);
   money.invoices.add(
     Invoice(
@@ -60,7 +61,7 @@ void seedDemoFrenchReporting(DemoMoney money, DateTime lastMonth) {
       signature: 'demo',
       buyerParty: InvoiceParty(name: 'Ada Lindqvist', country: eReportingCountry),
       legalSnapshot: demoFrozenCapacity('consumer'),
-      dueOn: lastMonth.add(const Duration(days: 10)),
+      dueOn: addCalendarDays(lastMonth, 10),
     ),
   );
   // Paid by transfer the day it was issued, so the register's open amounts

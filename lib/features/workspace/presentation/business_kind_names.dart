@@ -4,6 +4,7 @@
 // settings sheet, the public page's preview, Discover. A kind this app does
 // not know yet has no name here: a card shows nothing rather than a code.
 import '../../../l10n/app_localizations.dart';
+import '../domain/business_profile.dart';
 import '../domain/known_business_kind.dart';
 
 /// The name of the kind [code], or null for a kind this app does not know.
@@ -38,10 +39,11 @@ String? businessKindChipLabel(AppLocalizations l10n, String code) =>
     };
 
 /// #4365 -- the name of a type of shop (`grocery`, `bakery`, `butcher`, `florist`, `corner_shop`).
-String shopTypeLabel(AppLocalizations l10n, String type) => switch (type) {
-  'bakery' => l10n.shopTypeBakery,
-  'butcher' => l10n.shopTypeButcher,
-  'florist' => l10n.shopTypeFlorist,
-  'corner_shop' => l10n.shopTypeCornerShop,
-  _ => l10n.shopTypeGrocery,
-};
+String shopTypeLabel(AppLocalizations l10n, String type) =>
+    switch (ShopType.fromWire(type)) {
+      ShopType.bakery => l10n.shopTypeBakery,
+      ShopType.butcher => l10n.shopTypeButcher,
+      ShopType.florist => l10n.shopTypeFlorist,
+      ShopType.cornerShop => l10n.shopTypeCornerShop,
+      ShopType.grocery => l10n.shopTypeGrocery,
+    };

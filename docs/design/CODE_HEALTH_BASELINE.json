@@ -13,7 +13,13 @@
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
-      "lib/core/demo/data/reservation_repository.dart": 760,
+      "lib/core/demo/data/purchase_repository.dart": 504,
+
+      "lib/core/demo/data/reservation_repository.dart": 765,
+
+      "lib/core/demo/demo_dataset.dart": 501,
+
+      "lib/core/demo/seed/demo_purchase_seed.dart": 501,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
@@ -1056,7 +1062,7 @@
     {"id":"lib/core/demo/data/purchase_repository.dart#FakePurchaseRepository._demoClaim(String id,String member,int amount,String category,{int paid,List<SettlementAllocation> allocations,DateTime? received})","cog":0,"cyc":1,"len":32,"params":7},
     {"id":"lib/core/demo/data/reservation_repository.dart#FakeReservationRepository.create({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime startsAt,required DateTime endsAt,bool checkIn,String? requestId})","cog":24,"cyc":19,"len":99,"params":9},
     {"id":"lib/core/demo/data/reservation_repository.dart#FakeReservationRepository.kioskAct({required String workspaceId,required String badgeToken,required String action,String? seatId,String? levelId,DateTime? startsAt,DateTime? endsAt})","cog":11,"cyc":16,"len":53,"params":7},
-    {"id":"lib/core/demo/data/reservation_repository.dart#FakeReservationRepository.createSeries({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime firstStart,required DateTime firstEnd,required SeriesPattern pattern,required DateTime until})","cog":12,"cyc":11,"len":60,"params":9},
+    {"id":"lib/core/demo/data/reservation_repository.dart#FakeReservationRepository.createSeries({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime firstStart,required DateTime firstEnd,required SeriesPattern pattern,required DateTime until})","cog":12,"cyc":11,"len":58,"params":9},
     {"id":"lib/core/demo/demo_dataset.dart#_demoInvoice({required String id,required String memberId,required String memberName,required String number,required DateTime issuedAt,required String period,required int totalCents})","cog":0,"cyc":1,"len":32,"params":7},
     {"id":"lib/core/demo/demo_scope.dart#demoOverrides(DemoFixture fixture)","cog":3,"cyc":3,"len":151,"params":1},
     {"id":"lib/core/demo/seed/demo_decision_seed.dart#seedDemoDecisions(FakeEventRepository events,DateTime now)","cog":2,"cyc":3,"len":150,"params":2},
@@ -1082,7 +1088,7 @@
     {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":164,"params":2},
     {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
-    {"id":"lib/features/directory/presentation/public_page_editor.dart#_EditorState.build(BuildContext context)","cog":38,"cyc":23,"len":103,"params":1},
+    {"id":"lib/features/directory/presentation/public_page_editor.dart#_EditorState.build(BuildContext context)","cog":38,"cyc":23,"len":102,"params":1},
     {"id":"lib/features/editor/presentation/screens/editor_screen.dart#_LevelList.build(BuildContext context,WidgetRef ref)","cog":20,"cyc":10,"len":150,"params":2},
     {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":46,"cyc":21,"len":246,"params":5},
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":103,"params":7},

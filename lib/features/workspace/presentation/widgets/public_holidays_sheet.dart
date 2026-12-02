@@ -26,24 +26,25 @@ import '../../providers/workspace_providers.dart';
 
 /// The localized name of a holiday the SERVER named. The key travels
 /// between the two sides; the word never does.
-String _holidayName(AppLocalizations l10n, String key) => switch (key) {
-      'newYear' => l10n.holidayNewYear,
-      'easterMonday' => l10n.holidayEasterMonday,
-      'labourDay' => l10n.holidayLabourDay,
-      'victory1945' => l10n.holidayVictory1945,
-      'ascension' => l10n.holidayAscension,
-      'whitMonday' => l10n.holidayWhitMonday,
-      'nationalDay' => l10n.holidayNationalDay,
-      'assumption' => l10n.holidayAssumption,
-      'allSaints' => l10n.holidayAllSaints,
-      'armistice' => l10n.holidayArmistice,
-      'christmas' => l10n.holidayChristmas,
-      'goodFriday' => l10n.holidayGoodFriday,
-      'germanUnity' => l10n.holidayGermanUnity,
-      'boxingDay' => l10n.holidayBoxingDay,
+String _holidayName(AppLocalizations l10n, String key) =>
+    switch (_Holiday.values.asNameMap()[key]) {
+      _Holiday.newYear => l10n.holidayNewYear,
+      _Holiday.easterMonday => l10n.holidayEasterMonday,
+      _Holiday.labourDay => l10n.holidayLabourDay,
+      _Holiday.victory1945 => l10n.holidayVictory1945,
+      _Holiday.ascension => l10n.holidayAscension,
+      _Holiday.whitMonday => l10n.holidayWhitMonday,
+      _Holiday.nationalDay => l10n.holidayNationalDay,
+      _Holiday.assumption => l10n.holidayAssumption,
+      _Holiday.allSaints => l10n.holidayAllSaints,
+      _Holiday.armistice => l10n.holidayArmistice,
+      _Holiday.christmas => l10n.holidayChristmas,
+      _Holiday.goodFriday => l10n.holidayGoodFriday,
+      _Holiday.germanUnity => l10n.holidayGermanUnity,
+      _Holiday.boxingDay => l10n.holidayBoxingDay,
       // A key this build does not know is shown as itself rather than
       // hidden: a newer server may name a day this client has no word for.
-      _ => key,
+      null => key,
     };
 
 Future<void> showPublicHolidaysSheet(
@@ -243,4 +244,22 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
       ),
     );
   }
+}
+
+/// #4418 -- the holidays the server names by key; the key is the name.
+enum _Holiday {
+  newYear,
+  easterMonday,
+  labourDay,
+  victory1945,
+  ascension,
+  whitMonday,
+  nationalDay,
+  assumption,
+  allSaints,
+  armistice,
+  christmas,
+  goodFriday,
+  germanUnity,
+  boxingDay,
 }

@@ -19,6 +19,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../codes/dk_code.dart';
 import '../../data/page_sizes.dart';
+import '../../time/calendar_days.dart';
 import '../demo_replay.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
@@ -80,10 +81,10 @@ class DemoStockCycleCounts implements StockCycleCounts {
       itemIds: const [],
       highValueMinor: 2000,
       intervalDays: 14,
-      nextDueOn: _day(now.add(const Duration(days: 5))),
+      nextDueOn: _day(addCalendarDays(now, 5)),
       active: true,
     );
-    final due = now.subtract(const Duration(days: 9));
+    final due = addCalendarDays(now, -9);
     final page = await _registry.page(_workspaceId, limit: PageSizes.stockPageMax);
     final costs = {for (final r in page.rows) r.itemId: r.cost};
     final rows = [
@@ -104,7 +105,7 @@ class DemoStockCycleCounts implements StockCycleCounts {
     // what the earlier counts said: the beans were counted three times, twice exactly
     if (rows.any((r) => r.itemId == 'demo-item-beans')) {
       final r = rows.firstWhere((x) => x.itemId == 'demo-item-beans');
-      _book.remember(r.itemId, r.locationId, (at: now.subtract(const Duration(days: 23)), counts: 3, exact: 2));
+      _book.remember(r.itemId, r.locationId, (at: addCalendarDays(now, -23), counts: 3, exact: 2));
     }
   }
 

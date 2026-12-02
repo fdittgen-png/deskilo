@@ -23843,6 +23843,10 @@
   "@invoiceExportSafTAt": {
     "description": "#2379 the Austrian SAF-T AT 1.01 export (Bundesministerium für Finanzen)"
   },
+  "invoiceExportSafTDk": "SAF-T Financial (Denmark)",
+  "@invoiceExportSafTDk": {
+    "description": "Accounting export sheet (#4582): Denmark's SAF-T Financial"
+  },
   "invoiceExportSafTFull": "SAF-T with the general ledger (XML, international)",
   "@invoiceExportSafTFull": {
     "description": "Accounting export sheet (#2379): the OECD SAF-T tree with the general ledger"
@@ -23854,6 +23858,10 @@
   "invoiceExportSafTPt": "SAF-T (Portugal)",
   "@invoiceExportSafTPt": {
     "description": "#669 - accounting export formats"
+  },
+  "invoiceExportSafTRo": "D406 SAF-T (Romania)",
+  "@invoiceExportSafTRo": {
+    "description": "Accounting export sheet (#4582): Romania's D406 SAF-T declaration"
   },
   "invoiceExportSage": "Sage 50 (audit trail)",
   "@invoiceExportSage": {
@@ -42126,6 +42134,10 @@
   "reportFieldMeaningReceiptTaxLabel": "The words before the tax on a till document",
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTaxSplit": "The tax by VAT rate: each rate with its tax, when the receipt holds more than one",
+  "@reportFieldMeaningReceiptTaxSplit": {
+    "description": "#4373 report guide: meaning of receipt_tax_split"
   },
   "reportFieldMeaningReceiptTenders": "How it was paid: each tender with its amount",
   "@reportFieldMeaningReceiptTenders": {

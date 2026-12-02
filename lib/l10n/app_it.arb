@@ -10481,12 +10481,14 @@
   "invoiceExportJournals": "Giornali e riepilogo (PDF, dalla contabilità)",
   "invoiceExportSafT": "SAF-T (XML, internazionale)",
   "invoiceExportSafTAt": "SAF-T AT (Austria)",
+  "invoiceExportSafTDk": "SAF-T Financial (Danimarca)",
   "invoiceExportSafTFull": "SAF-T con il libro mastro (XML, internazionale)",
   "invoiceExportSafTNo": "SAF-T Financial (Norvegia)",
   "invoiceExportSafTPt": "SAF-T (Portogallo)",
   "@invoiceExportSafTPt": {
     "description": "#669 - accounting export formats"
   },
+  "invoiceExportSafTRo": "D406 SAF-T (Romania)",
   "invoiceExportSage": "Sage 50 (giornale di audit)",
   "@invoiceExportSage": {
     "description": "#669 - accounting export formats"
@@ -18845,6 +18847,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "L'imposta per aliquota IVA: ogni aliquota con la sua imposta, quando lo scontrino ne ha più di una",
   "reportFieldMeaningReceiptTenders": "Come è stato pagato: ogni mezzo con il suo importo",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

@@ -18,6 +18,7 @@ import '../../features/mcp/domain/mcp_admin.dart';
 import '../../features/mcp/domain/mcp_connection.dart';
 import '../../features/mcp/providers/assistant_setup_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
+import '../time/calendar_days.dart';
 import 'data/action_confirmation_repository.dart';
 import 'data/identity_binding_repository.dart';
 import 'data/mcp_admin_repository.dart';
@@ -50,7 +51,7 @@ class _DemoAssistants {
     identity.capabilities = DatabaseCapabilities(
       eligibility: McpEligibility.eligible,
       runtimeEnabled: true,
-      eligibleUntil: now.add(const Duration(days: 365)),
+      eligibleUntil: addCalendarDays(now, 365),
     );
     connections
       ..consent = ConsentOptions(
@@ -67,7 +68,7 @@ class _DemoAssistants {
         McpConnectionInfo(
           clientId: _assistantId,
           clientName: 'Demo assistant',
-          connectedAt: now.subtract(const Duration(days: 9)),
+          connectedAt: addCalendarDays(now, -9),
           workspaces: [
             ConsentWorkspace(
               id: workspace.id,
@@ -110,7 +111,7 @@ class _DemoAssistants {
       clientName: 'Demo assistant',
       arguments: {'event_id': event, 'accept': true},
       target: {'kind': 'event', 'type': type},
-      expiresAt: now.add(const Duration(days: 2)),
+      expiresAt: addCalendarDays(now, 2),
       askedAt: now.subtract(ago),
     );
     confirmations
@@ -119,21 +120,21 @@ class _DemoAssistants {
         ConfirmationStatus.pending,
         'demo-room-request-event',
         'space_reservation',
-        const Duration(minutes: 40),
+        _askedThisMorning,
       )
       ..confirmations['demo-confirm-quota'] = request(
         'demo-confirm-quota',
         ConfirmationStatus.acknowledged,
         'demo-quota-done',
         'quota',
-        const Duration(days: 1),
+        _askedYesterday,
       )
       ..confirmations['demo-confirm-expense'] = request(
         'demo-confirm-expense',
         ConfirmationStatus.declined,
         'demo-expense-refused',
         'expense',
-        const Duration(days: 3),
+        _askedThreeDaysAgo,
       )
       ..onAnswered = (c, {required accept}) async {
         // Confirming approves what the assistant asked to approve; declining
@@ -182,3 +183,9 @@ List<Override> demoAssistantOverrides(DemoFixture fixture) {
     mcpOnboardingRepositoryProvider.overrideWithValue(held.onboarding),
   ];
 }
+
+/// How long ago the Demo's assistant asked: the room this morning, the quota
+/// yesterday, the expense three days ago.
+const Duration _askedThisMorning = Duration(minutes: 40);
+const Duration _askedYesterday = Duration(days: 1);
+const Duration _askedThreeDaysAgo = Duration(days: 3);

@@ -357,14 +357,13 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
                   key: ValueKey('public-page-host-$_host'),
                   initialValue: _host,
                   items: [
-                    for (final type in ['association', 'company', 'person'])
+                    for (final type in PublicHostType.values)
                       DropdownMenuItem(
-                        value: type,
+                        value: type.wire,
                         child: Text(switch (type) {
-                          'association' =>
-                            l.portalAssociation,
-                          'company' => l.portalCompany,
-                          _ => l.portalPerson,
+                          PublicHostType.association => l.portalAssociation,
+                          PublicHostType.company => l.portalCompany,
+                          PublicHostType.person => l.portalPerson,
                         }),
                       ),
                   ],

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/time/picker_windows.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,7 +96,7 @@ class ScheduleEndsTile extends StatelessWidget {
       helper: l10n.scheduleNoEnd,
       value: endsOn,
       first: startsOn,
-      last: startsOn.add(const Duration(days: 3650)),
+      last: startsOn.add(PickerWindows.tenYears),
       showProblem: showProblem,
       onChanged: onChanged,
     );
@@ -121,8 +122,8 @@ class ScheduleStartsField extends StatelessWidget {
   Widget build(BuildContext context) => AppDateField(
     label: context.l10n.scheduleStartsOn,
     value: value,
-    first: now.subtract(const Duration(days: 366)),
-    last: now.add(const Duration(days: 730)),
+    first: now.subtract(PickerWindows.pastYear),
+    last: now.add(PickerWindows.nextTwoYears),
     isRequired: true,
     showProblem: showProblem,
     // recorder-key-exempt: the sheet keys this field (`schedule-starts`).

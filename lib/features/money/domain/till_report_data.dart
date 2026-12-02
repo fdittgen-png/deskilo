@@ -15,7 +15,7 @@ import 'report_placeholder.dart';
 const tillReportKindIds = {'till_receipt', 'till_day_report'};
 
 /// The data fields only the till's documents fill; `workspace`, `issued`, `lines` and `total` are the shared ones.
-/// `receipt_tenders` iterates `{label, amount}`.
+/// `receipt_tenders` and `receipt_tax_split` (#4373) iterate `{label, amount}`.
 final tillReportPlaceholders = [
   for (final p in ReportPlaceholder.values)
     if (p.till) p.key,
@@ -40,6 +40,9 @@ Map<String, Object?> tillReportData(ReceiptPrint receipt) => {
   ],
   'receipt_tax_label': receipt.taxLabel,
   'receipt_tax': receipt.tax,
+  'receipt_tax_split': [
+    for (final t in receipt.taxSplit) {'label': t.label, 'amount': t.amount},
+  ],
   'receipt_total_label': receipt.totalLabel,
   'total': receipt.total,
   'receipt_tenders': [

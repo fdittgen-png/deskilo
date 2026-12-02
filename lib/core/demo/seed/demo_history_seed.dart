@@ -18,6 +18,7 @@ import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';
 import '../data/floor_plan_repository.dart';
@@ -215,7 +216,7 @@ void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
           workspaceAddress: demoSpaceAddress,
           issuerName: 'Ada Lindqvist',
           signature: 'demo',
-          dueOn: issued.add(const Duration(days: 10)),
+          dueOn: addCalendarDays(issued, 10),
         ),
       );
       money.ledger.add(
@@ -256,7 +257,7 @@ void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
         matchedAt: paidOn,
         byName: 'Ada Lindqvist',
       );
-      final reminded = issued.add(const Duration(days: 12));
+      final reminded = addCalendarDays(issued, 12);
       // #3292 — never a reminder dated after the Demo's now.
       if (late && !reminded.isAfter(now)) {
         money.invoiceReminders[id] = [reminded];
@@ -308,7 +309,7 @@ void seedDemoHistoryDecisions(FakeEventRepository events, DateTime now) {
         payload: {'half_days': 2, 'period': _period(month)},
         status: refused ? EventStatus.rejected : EventStatus.confirmed,
         createdAt: month,
-        decidedAt: month.add(const Duration(days: 1)),
+        decidedAt: addCalendarDays(month, 1),
       ),
     );
     events.decisions.add(
@@ -318,7 +319,7 @@ void seedDemoHistoryDecisions(FakeEventRepository events, DateTime now) {
         memberId: 'member-1',
         accept: !refused,
         decidedBySystem: false,
-        decidedAt: month.add(const Duration(days: 1)),
+        decidedAt: addCalendarDays(month, 1),
       ),
     );
   }

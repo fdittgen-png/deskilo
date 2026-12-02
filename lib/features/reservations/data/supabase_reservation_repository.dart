@@ -82,7 +82,7 @@ class SupabaseReservationRepository implements ReservationRepository {
         cache: _cache,
         key: 'resv:$workspaceId:${from.toUtc().toIso8601String()}'
             ':${to.toUtc().toIso8601String()}',
-        ttl: const Duration(minutes: 15),
+        ttl: _windowTtl,
         mode: CacheReadMode.networkFirst,
         fetchRaw: () async {
           // Lazy day-end sweep before reading (#396, the
@@ -466,3 +466,6 @@ class SupabaseReservationRepository implements ReservationRepository {
     return reservationFromRow(map, status);
   }
 }
+
+/// How long a read window of bookings is served from the cache when the network is down.
+const Duration _windowTtl = Duration(minutes: 15);

@@ -18095,6 +18095,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceExportSafTAt => 'SAF-T AT (Austria)';
 
   @override
+  String get invoiceExportSafTDk => 'SAF-T Financial (Denmark)';
+
+  @override
   String get invoiceExportSafTFull =>
       'SAF-T with the general ledger (XML, international)';
 
@@ -18103,6 +18106,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceExportSafTPt => 'SAF-T (Portugal)';
+
+  @override
+  String get invoiceExportSafTRo => 'D406 SAF-T (Romania)';
 
   @override
   String get invoiceExportSage => 'Sage 50 (audit trail)';
@@ -32137,6 +32143,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'The words before the tax on a till document';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'The tax by VAT rate: each rate with its tax, when the receipt holds more than one';
 
   @override
   String get reportFieldMeaningReceiptTenders =>

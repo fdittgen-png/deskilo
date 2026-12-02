@@ -23,6 +23,7 @@ import '../../../features/visits/domain/guest_participation.dart';
 import '../../../features/workspace/domain/bi_query.dart';
 import '../../../features/workspace/domain/bi_report_definition.dart';
 import '../../../features/workspace/domain/bi_saved_view.dart';
+import '../../time/calendar_days.dart';
 import '../data/connected_installations.dart';
 import '../data/guest_participation_repository.dart';
 import '../data/messenger_repository.dart';
@@ -299,7 +300,7 @@ FakeMessengerRepository demoMessenger(
   String Function()? actingMember,
   String Function()? actingName,
 }) {
-  final yesterday = demoDateOf(now).subtract(const Duration(days: 1));
+  final yesterday = addCalendarDays(demoDateOf(now), -1);
   final asked = demoAt(yesterday.year, yesterday.month, yesterday.day, 18);
   const visitor = 'Noémie Garnier';
   const visitBody =

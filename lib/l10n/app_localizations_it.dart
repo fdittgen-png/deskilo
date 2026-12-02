@@ -18240,6 +18240,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceExportSafTAt => 'SAF-T AT (Austria)';
 
   @override
+  String get invoiceExportSafTDk => 'SAF-T Financial (Danimarca)';
+
+  @override
   String get invoiceExportSafTFull =>
       'SAF-T con il libro mastro (XML, internazionale)';
 
@@ -18248,6 +18251,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceExportSafTPt => 'SAF-T (Portogallo)';
+
+  @override
+  String get invoiceExportSafTRo => 'D406 SAF-T (Romania)';
 
   @override
   String get invoiceExportSage => 'Sage 50 (giornale di audit)';
@@ -32408,6 +32414,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'Le parole prima dell\'imposta su un documento di cassa';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'L\'imposta per aliquota IVA: ogni aliquota con la sua imposta, quando lo scontrino ne ha più di una';
 
   @override
   String get reportFieldMeaningReceiptTenders =>

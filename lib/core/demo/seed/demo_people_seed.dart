@@ -15,6 +15,7 @@ import '../../../features/workspace/domain/workspace_document.dart';
 import '../../../features/workspace/domain/workspace_field.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../../features/workspace/domain/workspace_role.dart';
+import '../../time/calendar_days.dart';
 import '../data/workspace_fields_repository.dart';
 import '../data/workspace_repository.dart';
 import '../data/workspace_roles_repository.dart';
@@ -144,7 +145,7 @@ void seedDemoBadges(FakeWorkspaceRepository workspaces, DateTime now) {
       workspaceId: 'ws-1',
       memberId: 'member-1',
       label: 'Ada · QR',
-      createdAt: now.subtract(const Duration(days: 400)),
+      createdAt: addCalendarDays(now, -400),
       authEnabled: true,
     ),
     MemberBadge(
@@ -153,7 +154,7 @@ void seedDemoBadges(FakeWorkspaceRepository workspaces, DateTime now) {
       memberId: 'member-2',
       label: 'Bruno · card',
       kind: BadgeKind.nfc,
-      createdAt: now.subtract(const Duration(days: 300)),
+      createdAt: addCalendarDays(now, -300),
     ),
     MemberBadge(
       id: 'demo-badge-chiara-lost',
@@ -161,15 +162,15 @@ void seedDemoBadges(FakeWorkspaceRepository workspaces, DateTime now) {
       memberId: 'member-3',
       label: 'Chiara · old card',
       kind: BadgeKind.nfc,
-      createdAt: now.subtract(const Duration(days: 200)),
-      revokedAt: now.subtract(const Duration(days: 30)),
+      createdAt: addCalendarDays(now, -200),
+      revokedAt: addCalendarDays(now, -30),
     ),
     MemberBadge(
       id: 'demo-badge-chiara',
       workspaceId: 'ws-1',
       memberId: 'member-3',
       label: 'Chiara · QR',
-      createdAt: now.subtract(const Duration(days: 29)),
+      createdAt: addCalendarDays(now, -29),
     ),
   ]);
 }
