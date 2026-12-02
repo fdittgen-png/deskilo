@@ -4,15 +4,17 @@
 // adapter reads contracts/embedded_till/v1: the same files the Dart producer (test/features/money/embedded_till_contract_test.dart)
 // and the board's C host test read, with the same answers and the same digests.
 import { assert, assertEquals, assertThrows } from "jsr:@std/assert@1";
-import { type ExactValue, parseExact } from "../_shared/exact_json.ts";
+import { type ExactValue, parseExact, stringifyExact } from "../_shared/exact_json.ts";
 import {
   amountOf,
   amountSum,
   CanonicalRefused,
   canonicalDigest,
   canonicalJson,
+  catalogueProfile,
   checkProtocol,
   ContractRefused,
+  enrollmentMajor,
   exponentOk,
   quantityOf,
 } from "./contract.ts";
@@ -67,5 +69,20 @@ Deno.test("terminal_protocol_evolution: each case accepted or refused with its c
     const e = assertThrows(() => checkProtocol(doc, implemented), ContractRefused, undefined, String(c.name));
     assert(e instanceof ContractRefused);
     assertEquals(`${e.outcome}:${e.code}`, c.expect, String(c.name));
+  }
+});
+
+Deno.test("terminal_profile_projection: a catalogue's profile, its capabilities and its digest", async () => {
+  const f = await fixture("profile_cases");
+  for (const c of rows(f.cases)) {
+    assertEquals(stringifyExact(await catalogueProfile(c.catalogue)), stringifyExact(c.profile), String(c.name));
+  }
+});
+
+Deno.test("terminal_protocol_evolution: the protocol a board names at enrollment", async () => {
+  const p = await fixture("protocol_cases");
+  for (const e of rows(p.enrollment)) {
+    const want = e.major === null ? null : Number(e.major);
+    assertEquals(enrollmentMajor(e.protocol), want, stringifyExact(e.protocol));
   }
 });

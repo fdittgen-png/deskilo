@@ -153,6 +153,19 @@ Deno.test("the board reads its lease's till only: the catalogue and the roll car
   }
 });
 
+Deno.test("a catalogue reaches the board with its profile: protocol, what it requires and its digest (#4452)", async () => {
+  const cat = '{"items":[{"id":"t","name":"Tea","price_cents":9007199254740993}],"layout":null}';
+  const d = deps(await lease(), { status: 200, text: cat });
+  const res = await (await handle(post(command("catalogue", { max: 8 })), d.deps)).text();
+  assertEquals(res.includes('"price_cents":9007199254740993'), true, "the price keeps every digit");
+  const profile = JSON.parse(res).result.profile;
+  assertEquals(profile.protocol, { major: 1, minor: 0 });
+  assertEquals(profile.capabilities_required, ["basket", "cash", "next_customer"]);
+  assertEquals(profile.digest, await sha('{"items":[{"id":"t","name":"Tea","price_cents":9007199254740993}]}'));
+  const roll = deps(await lease(), { status: 200, text: "{}" });
+  assertEquals(JSON.parse(await (await handle(post(command("roll", {})), roll.deps)).text()).result, {}, "only the catalogue carries one");
+});
+
 Deno.test("the board names no workspace, no till and no function: anything else is no command", async () => {
   for (
     const bad of [
