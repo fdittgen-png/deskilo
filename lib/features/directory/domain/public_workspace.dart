@@ -26,6 +26,30 @@ class ReachablePerson {
   final String workspaceId, workspaceName, id, name;
 }
 
+/// #4418 -- who runs a public page's space, as the public contract names
+/// it; anything else reads as a [person], the plainest claim.
+enum PublicHostType {
+  association('association'),
+  company('company'),
+  person('person');
+
+  const PublicHostType(this.wire);
+
+  /// The value the public contract carries.
+  final String wire;
+
+  /// Whether [raw] is a value the contract accepts.
+  static bool accepts(String? raw) => values.any((t) => t.wire == raw);
+
+  /// [raw] as this app reads it; anything else is a [person].
+  static PublicHostType fromWire(String? raw) {
+    for (final t in values) {
+      if (t.wire == raw) return t;
+    }
+    return person;
+  }
+}
+
 /// The deliberately public projection, separate from the private workspace.
 ///
 /// [document] is the allow-listed projection the public network adapter
