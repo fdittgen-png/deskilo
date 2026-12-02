@@ -16,6 +16,9 @@ class PublishedEntity {
   final String entity;
   final TemplateGroup group;
   final List<String> stripped;
+
+  /// [entity] as a name this build has words for.
+  TemplateEntity get kind => TemplateEntity.fromWire(entity);
 }
 
 /// An entity that never leaves this workspace, whatever is chosen.
@@ -24,9 +27,36 @@ class NeverPublished {
 
   final String entity;
 
+  /// [entity] as a name this build has words for.
+  TemplateEntity get kind => TemplateEntity.fromWire(entity);
+
   /// The server's own sentence — shown only when this build has no words
   /// of its own for [entity].
   final String reason;
+}
+
+/// The template entities this build names in its own words (the server's
+/// allow-list keys, a subset of the field registry's entities); any other
+/// is [other], said in the server's sentence.
+enum TemplateEntity {
+  identity('identity'),
+  sites('sites'),
+  paymentInstructions('payment_instructions'),
+  documentDesign('document_design'),
+  documentLinks('document_links'),
+  invitations('invitations'),
+  other('');
+
+  const TemplateEntity(this.wire);
+
+  final String wire;
+
+  static TemplateEntity fromWire(String? raw) {
+    for (final e in values) {
+      if (e != other && e.wire == raw) return e;
+    }
+    return other;
+  }
 }
 
 class TemplatePublication {
