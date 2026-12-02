@@ -18845,6 +18845,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "El impuesto por tipo de IVA: cada tipo con su impuesto, cuando el ticket tiene más de uno",
   "reportFieldMeaningReceiptTenders": "Cómo se pagó: cada medio con su importe",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

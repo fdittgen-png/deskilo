@@ -32460,6 +32460,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Worte vor der Steuer auf einem Kassenbeleg';
 
   @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält';
+
+  @override
   String get reportFieldMeaningReceiptTenders =>
       'Wie bezahlt wurde: jedes Zahlungsmittel mit seinem Betrag';
 

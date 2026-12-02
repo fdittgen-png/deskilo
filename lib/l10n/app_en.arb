@@ -42127,6 +42127,10 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "The tax by VAT rate: each rate with its tax, when the receipt holds more than one",
+  "@reportFieldMeaningReceiptTaxSplit": {
+    "description": "#4373 report guide: meaning of receipt_tax_split"
+  },
   "reportFieldMeaningReceiptTenders": "How it was paid: each tender with its amount",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

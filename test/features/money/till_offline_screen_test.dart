@@ -150,6 +150,17 @@ void main() {
         expect(find.text(_en.tillOfflineWaiting(1)), findsOneWidget);
       });
 
+      testWidgets('offline every tender but cash is refused: the card key goes, and the banner says cash only', (tester) async {
+        final till = await _open(tester, size);
+        await _tap(tester, 'till-key-demo-item-milk');
+        expect(find.byKey(const ValueKey('till-pay-card')), findsOneWidget, reason: 'online the card is offered');
+        till.connected = false;
+        await _tap(tester, 'till-key-demo-item-milk');
+        expect(find.text(_en.tillOfflineBanner), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-pay-card')), findsNothing, reason: 'offline only cash is taken');
+        expect(find.byKey(const ValueKey('till-pay')), findsOneWidget);
+      });
+
       testWidgets('when the connection returns the sales are sent and the answer is said', (tester) async {
         final till = await _open(tester, size);
         till.connected = false;

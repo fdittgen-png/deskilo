@@ -32139,6 +32139,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The words before the tax on a till document';
 
   @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'The tax by VAT rate: each rate with its tax, when the receipt holds more than one';
+
+  @override
   String get reportFieldMeaningReceiptTenders =>
       'How it was paid: each tender with its amount';
 

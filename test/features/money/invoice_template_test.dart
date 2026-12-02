@@ -163,6 +163,8 @@ void main() {
         'receipt_change_label', 'receipt_change', 'receipt_copy', 'receipt_footer',
         // #4583 — the customer's note a sale was made with, and the customer it was made to.
         'receipt_note', 'receipt_customer',
+        // #4373 — the tax by VAT rate.
+        'receipt_tax_split',
       ]);
     });
 

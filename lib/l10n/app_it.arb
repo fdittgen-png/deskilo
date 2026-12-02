@@ -18845,6 +18845,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "L'imposta per aliquota IVA: ogni aliquota con la sua imposta, quando lo scontrino ne ha più di una",
   "reportFieldMeaningReceiptTenders": "Come è stato pagato: ogni mezzo con il suo importo",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

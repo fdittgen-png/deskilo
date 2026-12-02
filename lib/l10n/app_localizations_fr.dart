@@ -32503,6 +32503,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les mots avant la taxe sur un document de caisse';
 
   @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'La TVA par taux : chaque taux avec sa taxe, quand le ticket en compte plusieurs';
+
+  @override
   String get reportFieldMeaningReceiptTenders =>
       'Comment il a été payé : chaque moyen avec son montant';
 

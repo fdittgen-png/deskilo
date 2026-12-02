@@ -44,5 +44,6 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
-  "reportFieldMeaningReceiptCustomer": "Der Kunde, an den verkauft wurde, mit seiner Bezeichnung"
+  "reportFieldMeaningReceiptCustomer": "Der Kunde, an den verkauft wurde, mit seiner Bezeichnung",
+  "reportFieldMeaningReceiptTaxSplit": "Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält"
 }
