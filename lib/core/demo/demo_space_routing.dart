@@ -11,6 +11,8 @@
 //
 // No cycle: the current workspace is read from the LIST repository
 // (`workspaceListRepositoryProvider`), which is never routed.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -94,6 +96,7 @@ import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
+import 'seed/demo_credited_goods_seed.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -431,6 +434,9 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
+
+    // #4558 -- the reference business's cable invoice and its credit note, the credited metres back in the store
+    if (key == DemoSpaceKey.home) unawaited(seedDemoCreditedGoods(money, ledger, id, now()));
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.
