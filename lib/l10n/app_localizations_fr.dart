@@ -44384,7 +44384,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count lignes',
-      one: '1 ligne',
+      one: '$count ligne',
       zero: 'Aucune ligne',
     );
     return '$_temp0';

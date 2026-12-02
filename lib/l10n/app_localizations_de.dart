@@ -44339,7 +44339,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Positionen',
-      one: '1 Position',
+      one: '$count Position',
       zero: 'Noch keine Position',
     );
     return '$_temp0';

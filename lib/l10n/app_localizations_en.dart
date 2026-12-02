@@ -43837,7 +43837,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count lines',
-      one: '1 line',
+      one: '$count line',
       zero: 'No line yet',
     );
     return '$_temp0';

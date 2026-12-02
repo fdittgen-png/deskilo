@@ -25980,7 +25980,7 @@
     "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Ajouter un élément",
-  "tillLayoutBasketLines": "{count, plural, =0{Aucune ligne} =1{1 ligne} other{{count} lignes}}",
+  "tillLayoutBasketLines": "{count, plural, =0{Aucune ligne} one{{count} ligne} other{{count} lignes}}",
   "tillLayoutCalcPrice": "Prendre comme prix",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

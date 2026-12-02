@@ -44257,7 +44257,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count righe',
-      one: '1 riga',
+      one: '$count riga',
       zero: 'Ancora nessuna riga',
     );
     return '$_temp0';

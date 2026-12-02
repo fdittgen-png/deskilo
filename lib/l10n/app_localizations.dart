@@ -70575,7 +70575,7 @@ abstract class AppLocalizations {
   /// #4448: the basket cell of a till layout, how many lines the sale has.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No line yet} =1{1 line} other{{count} lines}}'**
+  /// **'{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}'**
   String tillLayoutBasketLines(int count);
 
   /// #4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)
