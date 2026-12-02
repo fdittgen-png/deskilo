@@ -10,9 +10,10 @@ that the others do not test: every rule below has a fixture, and every side runs
 
 | Fixture | What it fixes | Dart (the app) | TypeScript (the edge adapter) | C (the board) |
 |---|---|---|---|---|
-| `canonical_vectors.json` | the canonical form of a payload and its SHA-256 | `test/features/money/embedded_till_contract_test.dart` | `embedded-till/contract_test.ts` | — the board computes no digest yet |
+| `canonical_vectors.json` | the canonical form of a payload and its SHA-256 | `test/features/money/embedded_till_contract_test.dart` | `embedded-till/contract_test.ts` | — the board compares the digest the adapter sends; it computes none |
 | `money_vectors.json` | amounts, quantities, currency exponents, checked sums | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/contract_test.c` (amounts, through the board's own reader `pay_minor_from_json`) |
-| `protocol_cases.json` | the protocol major and the capabilities a profile requires | the same test | `embedded-till/contract_test.ts` | — the board sends `protocol: "v1"` at enrollment (below) |
+| `protocol_cases.json` | the protocol major and the capabilities a profile requires; the protocol a board names at enrollment | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/profile_test.c` (the board's own reader `profile_read`) |
+| `profile_cases.json` | a catalogue answer and the profile the adapter adds to it | — | `embedded-till/contract_test.ts` | `profile_test.c` (every profile spoken, its digest kept) |
 | `profile_inputs.json`, `profile_expected.json` | the generated default profile of a till's keys | the same test | — | — |
 | `layout_cases.json` | a published layout (as the app writes it) and what the board draws of it | the same test, through the app's `TillLayout` | — the adapter passes the layout as it is | `firmware/till/test/host/board_layout_test.c` (the board's own reader `board_layout_read`) |
 
@@ -75,8 +76,27 @@ A refusal is `{ ok: false, reason }` with a stable code. The contract's classes:
 A document names `protocol: {major, minor}` and `capabilities_required`. Another major is refused;
 a higher minor of the same major is read for what this side knows; an optional field this side
 does not know is ignored; a required capability that is unknown, or known but not implemented, is
-refused. The wire's enrollment still sends `protocol: "v1"` (`v` and a number). The `{major, minor}`
-form becomes the board's when its catalogue carries a profile document.
+refused.
+
+At enrollment a board names its protocol as `"v1"` (the boards in the field) or as
+`{major, minor}`; the adapter accepts major 1 in either form and refuses any other major
+(`protocol_unsupported`) before the database. The database is told `v1` either way, so a board and
+the adapter can be updated in any order.
+
+## The catalogue's profile
+
+The adapter adds a `profile` to every catalogue answer: `protocol {major 1, minor 0}`, the
+capabilities its layout needs (basket, cash and next customer always; category pages for a
+category key; the quantity keypad for a keypad or a quantity-times key), and `digest`, the SHA-256
+of the canonical `{items, layout}` (the layout left out when the till has none). The digest is
+absent when the content holds a value the canonical form cannot carry (a float, a null).
+
+The board checks the profile before it takes anything from the catalogue. One it does not speak
+leaves the catalogue it sells from in place and says the till needs a newer board. A catalogue with
+the digest the board holds changes nothing. One with another digest (or none) is taken between
+customers; read during a sale (a basket on the screen, a cash count, a payment), it is kept and taken
+at Next customer, so neither the keys nor the basket change under the cashier's hands. Prices,
+stock, rights and the country's readiness stay the server's at every draft and payment.
 
 ## Ceilings
 
