@@ -85,6 +85,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Change  %s",
         "No longer for sale",
         "This till needs a newer board (%s)",
+        "the answer was for another sale (%s)",
         "Changes apply with the next customer",
     },
     { /* de */
@@ -168,6 +169,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Rückgeld  %s",
         "Nicht mehr im Verkauf",
         "Diese Kasse braucht ein neueres Board (%s)",
+        "Die Antwort galt einem anderen Verkauf (%s)",
         "Änderungen gelten ab dem nächsten Kunden",
     },
     { /* fr */
@@ -251,6 +253,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Rendu  %s",
         "Plus en vente",
         "Cette caisse demande une carte plus récente (%s)",
+        "La réponse concernait une autre vente (%s)",
         "Les changements s'appliquent au client suivant",
     },
     { /* es */
@@ -334,6 +337,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Cambio  %s",
         "Ya no está a la venta",
         "Esta caja necesita una placa más reciente (%s)",
+        "La respuesta era de otra venta (%s)",
         "Los cambios se aplican con el siguiente cliente",
     },
     { /* it */
@@ -417,6 +421,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Resto  %s",
         "Non più in vendita",
         "Questa cassa richiede una scheda più recente (%s)",
+        "La risposta riguardava un'altra vendita (%s)",
         "Le modifiche valgono dal prossimo cliente",
     },
 };
