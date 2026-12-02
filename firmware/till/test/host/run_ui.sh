@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # #4456 host LVGL action tests of the board's screens (main/ui.c) in five languages. Needs the LVGL the board build
-# downloads (managed_components/, after one `idf.py build`). Exit 0 = all passed.
+# downloads (managed_components/, after one `idf.py build`) and the ESP-IDF's cJSON (IDF_PATH, else ~/esp/esp-idf).
+# Exit 0 = all passed.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 till="$here/../.."
 idf=${IDF_PATH:-$HOME/esp/esp-idf}
 lvgl="$till/managed_components/lvgl__lvgl"
 [[ -d "$lvgl/src" ]] || { echo "LVGL not found: run idf.py build once in firmware/till"; exit 2; }
+[[ -f "$idf/components/json/cJSON/cJSON.c" ]] || { echo "cJSON not found under $idf: set IDF_PATH to the ESP-IDF"; exit 2; }
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 objs=()
