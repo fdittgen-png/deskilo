@@ -677,6 +677,16 @@ void main() {
     });
   });
 
+  group('erasure outcome (what a controller recorded for a store)', () {
+    test('every outcome reads back; an unknown category asks for a look', () {
+      for (final o in ErasureOutcome.values) {
+        expect(ErasureOutcome.fromWire(o.wire), o);
+      }
+      expect(ErasureOutcome.fromWire('archived_future'), ErasureOutcome.failed);
+      expect(ErasureOutcome.fromWire(null), ErasureOutcome.failed);
+    });
+  });
+
   group('message history event', () {
     test('every event reads back by its name; one from the future is unknown', () {
       for (final k in MessageEventKind.values) {

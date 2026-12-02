@@ -204,22 +204,13 @@ Future<void> showRefuseSheet(BuildContext context, RightsRequest request) {
   );
 }
 
-const _outcomeKinds = [
-  'removed',
-  'corrected',
-  'restricted',
-  'retained',
-  'pending_external',
-  'failed',
-];
-
-String _outcomeLabel(AppLocalizations l10n, String kind) => switch (kind) {
-  'removed' => l10n.privacyOutcomeRemoved,
-  'corrected' => l10n.privacyOutcomeCorrected,
-  'restricted' => l10n.privacyOutcomeRestricted,
-  'retained' => l10n.privacyOutcomeRetained,
-  'pending_external' => l10n.privacyOutcomePendingExternal,
-  _ => l10n.privacyOutcomeFailed,
+String _outcomeLabel(AppLocalizations l10n, ErasureOutcome kind) => switch (kind) {
+  ErasureOutcome.removed => l10n.privacyOutcomeRemoved,
+  ErasureOutcome.corrected => l10n.privacyOutcomeCorrected,
+  ErasureOutcome.restricted => l10n.privacyOutcomeRestricted,
+  ErasureOutcome.retained => l10n.privacyOutcomeRetained,
+  ErasureOutcome.pendingExternal => l10n.privacyOutcomePendingExternal,
+  ErasureOutcome.failed => l10n.privacyOutcomeFailed,
 };
 
 /// Complete a request: one store and what happened to it (a retained one
@@ -227,7 +218,7 @@ String _outcomeLabel(AppLocalizations l10n, String kind) => switch (kind) {
 Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
   final l10n = context.l10n;
   final fields = FormControllers();
-  var outcome = _outcomeKinds.first;
+  var outcome = ErasureOutcome.values.first;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -237,19 +228,19 @@ Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
       onDispose: fields.dispose,
       validate: () => {
         if (fields.text('store').isEmpty) 'store': l10n.privacyAdminStore,
-        if (outcome == 'retained' && fields.text('basis').isEmpty)
+        if (outcome == ErasureOutcome.retained && fields.text('basis').isEmpty)
           'basis': l10n.privacyAdminBasis,
-        if (outcome == 'retained' && fields.text('period').isEmpty)
+        if (outcome == ErasureOutcome.retained && fields.text('period').isEmpty)
           'period': l10n.privacyAdminPeriod,
       },
       onSubmit: () => _attempt(
         context,
         () => _commands(context)
             .complete(request, outcome: {
-              outcome: [
+              outcome.wire: [
                 {
                   'store': fields.text('store'),
-                  if (outcome == 'retained') ...{
+                  if (outcome == ErasureOutcome.retained) ...{
                     'basis': fields.text('basis'),
                     'period': fields.text('period'),
                   },
@@ -259,13 +250,13 @@ Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
             .then((_) {}),
       ),
       builder: (ctx, refresh) => [
-        DropdownButtonFormField<String>(
+        DropdownButtonFormField<ErasureOutcome>(
           isExpanded: true,
           key: const ValueKey('privacy-admin-outcome'),
           initialValue: outcome,
           decoration: InputDecoration(labelText: l10n.privacyAdminOutcomeKind),
           items: [
-            for (final k in _outcomeKinds)
+            for (final k in ErasureOutcome.values)
               DropdownMenuItem(value: k, child: Text(_outcomeLabel(l10n, k))),
           ],
           onChanged: (v) {
@@ -279,7 +270,7 @@ Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
           fieldKey: 'store',
           label: l10n.privacyAdminStore,
         ),
-        if (outcome == 'retained') ...[
+        if (outcome == ErasureOutcome.retained) ...[
           const FormGap(),
           AppTextField(
             controller: fields['basis'],
