@@ -43,9 +43,12 @@ InstanceRefusal? instanceRefusalOf(Object error) {
 }
 
 class McpOnboardingCommands {
+  /// How long a fresh connection is left to settle before it is probed.
+  static const Duration defaultProbeSettle = Duration(seconds: 2);
+
   const McpOnboardingCommands(
     this._repository, {
-    this.probeSettle = const Duration(seconds: 2),
+    this.probeSettle = defaultProbeSettle,
   });
 
   final McpOnboardingRepository _repository;

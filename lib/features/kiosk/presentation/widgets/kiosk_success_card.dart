@@ -41,7 +41,7 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
   @override
   void initState() {
     super.initState();
-    _dismiss = Timer(const Duration(seconds: 4), () {
+    _dismiss = Timer(_shownFor, () {
       if (mounted) Navigator.of(context).pop();
     });
   }
@@ -99,3 +99,6 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
     );
   }
 }
+
+/// How long the kiosk shows a check-in's confirmation before the pad is free again.
+const Duration _shownFor = Duration(seconds: 4);
