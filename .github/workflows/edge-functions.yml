@@ -28,6 +28,7 @@ on:
     paths:
       - 'supabase/functions/**'
       - 'contracts/mcp/**'
+      - 'contracts/embedded_till/**'  # #4452: the till adapter reads the terminal contract's fixtures
       - '.github/workflows/edge-functions.yml'
   workflow_dispatch:
     inputs:

@@ -14,6 +14,10 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/readable_code_test.c" "$here/../../main/readable_code.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/readable_code_test"
 "$out/readable_code_test" "$here/../../../../test/fixtures/device_pairing_codes.json"
+# #4452 -- the contract's amounts through the board's own reader, the fixture the app and the edge adapter read
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/contract_test.c" "$here/../../main/pay_logic.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/contract_test"
+"$out/contract_test" "$here/../../../../contracts/embedded_till/v1/fixtures/money_vectors.json"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/touch_cal_test.c" "$here/../../main/touch_cal.c" -o "$out/touch_cal_test"
 "$out/touch_cal_test"
