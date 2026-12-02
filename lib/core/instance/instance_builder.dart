@@ -141,7 +141,7 @@ class InstanceBuilder {
     required String name,
     required String region,
     required String databasePassword,
-    Duration poll = provisioningPoll,
+    Duration poll = _provisioningPoll,
     int maxPolls = 120,
     void Function(String status)? onStatus,
   }) async {
@@ -157,7 +157,7 @@ class InstanceBuilder {
 
   Future<SupabaseProject> waitUntilReady(
     String ref, {
-    Duration poll = provisioningPoll,
+    Duration poll = _provisioningPoll,
     int maxPolls = 120,
     void Function(String status)? onStatus,
   }) async {
@@ -481,4 +481,4 @@ on conflict (id) do update
 }
 
 /// How often a project being created is asked whether it is ready.
-const Duration provisioningPoll = Duration(seconds: 5);
+const Duration _provisioningPoll = Duration(seconds: 5);

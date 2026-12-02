@@ -83,7 +83,7 @@ Future<Map<String, Uint8List>> reportPlanPngs(
   required ColorScheme colors,
   required Set<String> photoLevels,
   required Future<ui.Image?> Function(String levelId) background,
-  Duration wait = planImageWait,
+  Duration wait = _planImageWait,
 }) async {
   final pngs = <String, Uint8List>{};
   for (final MapEntry(key: levelId, value: plan) in plansByLevel.entries) {
@@ -136,4 +136,4 @@ Future<({List<({Level level, FloorPlan plan})> levels, Map<String, Uint8List> pn
 }
 
 /// How long a report waits for a plan's background image before it prints without it.
-const Duration planImageWait = Duration(seconds: 15);
+const Duration _planImageWait = Duration(seconds: 15);

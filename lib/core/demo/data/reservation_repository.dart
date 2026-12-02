@@ -7,7 +7,6 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/booking_policies.dart';
 
-import '../../../features/reservations/domain/instant_window.dart';
 import '../../codes/dk_code.dart';
 import '../../time/calendar_days.dart';
 import 'demo_booking_refusal.dart';
@@ -588,7 +587,7 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     final checkedIn = r.checkedInAt;
     if (checkedIn != null && checkedIn.isBefore(start)) start = checkedIn;
     var end = at.isBefore(r.endsAt) ? at : r.endsAt;
-    if (!end.isAfter(start)) end = start.add(instantWindow);
+    if (!end.isAfter(start)) end = start.add(_shortestStay);
     _replace(r.copyWith(
       status: ReservationStatus.completed,
       checkedOutAt: at,
@@ -761,3 +760,6 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
 
 /// A booking's end is exclusive: its last instant is one second before it.
 const Duration _lastInstant = Duration(seconds: 1);
+
+/// A booking checked out the moment it began still lasted a minute.
+const Duration _shortestStay = Duration(minutes: 1);
