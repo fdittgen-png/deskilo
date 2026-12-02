@@ -125,15 +125,28 @@ Future<MySeatAction?> showMySeatSheet(
   );
 }
 
+/// #4418 -- what an admin chose on another member's seat.
+enum OtherSeatAction {
+  checkIn('checkin'),
+  checkOut('checkout'),
+  message('message'),
+  remove('remove');
+
+  const OtherSeatAction(this.wire);
+
+  /// The choice as the plan's trace names it.
+  final String wire;
+}
+
 /// Sheet on another member's seat for admins: check them in when they
 /// are present (#408, window open) and/or OVERRULE — remove the
 /// reservation entirely (#412): "the other will be removed and the user
 /// and all admins/owners will be notified" (the 0007 event trigger is
 /// the notification channel). Since #622 [offerMessage] adds the
-/// message-the-reserver tile on top. Returns 'checkin' / 'remove' /
-/// 'message' / null; the caller performs the calls — everything is
-/// re-checked server-side.
-Future<String?> showCheckInOtherSheet(
+/// message-the-reserver tile on top. Returns the chosen [OtherSeatAction]
+/// or null; the caller performs the calls — everything is re-checked
+/// server-side.
+Future<OtherSeatAction?> showCheckInOtherSheet(
   BuildContext context, {
   required Seat seat,
   required Reservation other,
@@ -144,7 +157,7 @@ Future<String?> showCheckInOtherSheet(
 }) {
   final l10n = context.l10n;
   final reservedBy = l10n.planReservedBy(name);
-  return showAppSheet<String>(
+  return showAppSheet<OtherSeatAction>(
     context: context,
     builder: (context) => SafeArea(
       // Scrolls, never clips: the #622 message tile can push the sheet
@@ -167,7 +180,7 @@ Future<String?> showCheckInOtherSheet(
                 key: const ValueKey('check-in-sheets-check-in-for'),
                 leading: const Icon(Icons.login),
                 title: Text(l10n.planCheckInFor(name)),
-                onTap: () => Navigator.of(context).pop('checkin'),
+                onTap: () => Navigator.of(context).pop(OtherSeatAction.checkIn),
               ),
             // #814 — the `admin_check_out` policy (0116) was enforced
             // server-side and never offered: the tile shows only where
@@ -177,7 +190,7 @@ Future<String?> showCheckInOtherSheet(
                 key: const ValueKey('admin-check-out'),
                 leading: const Icon(Icons.logout),
                 title: Text(l10n.planCheckOutFor(name)),
-                onTap: () => Navigator.of(context).pop('checkout'),
+                onTap: () => Navigator.of(context).pop(OtherSeatAction.checkOut),
               ),
             if (offerMessage)
               ListTile(
@@ -186,7 +199,7 @@ Future<String?> showCheckInOtherSheet(
                 title: Text(
                   l10n.spaceMessageReserver(name),
                 ),
-                onTap: () => Navigator.of(context).pop('message'),
+                onTap: () => Navigator.of(context).pop(OtherSeatAction.message),
               ),
             ListTile(
               key: const ValueKey('check-in-sheets-overrule-remove'),
@@ -197,7 +210,7 @@ Future<String?> showCheckInOtherSheet(
               subtitle: Text(
                 l10n.planOverruleHint(name),
               ),
-              onTap: () => Navigator.of(context).pop('remove'),
+              onTap: () => Navigator.of(context).pop(OtherSeatAction.remove),
             ),
             const SizedBox(height: AppSpacing.sm),
           ],

@@ -45,7 +45,7 @@ Future<void> runAdminSeatActions(
   if (action == null || !context.mounted) return;
   // #622 — the message tile opens the conversation with the holder,
   // seeded with the reservation reference; no repository act follows.
-  if (action == 'message') {
+  if (action == OtherSeatAction.message) {
     await messageReserver(
       context,
       ref,
@@ -55,22 +55,11 @@ Future<void> runAdminSeatActions(
     );
     return;
   }
-  final repo = ref.read(reservationRepositoryProvider);
   try {
-    switch (action) {
-      case 'checkin':
-        await repo.checkIn(other.id);
-      case 'checkout':
-        // #814 — the policy-gated admin check-out (0116 v2 re-checks).
-        await repo.checkOut(other.id);
-      case 'remove':
-        // Overrule (#412): the cancel event notifies the displaced
-        // member and every admin (0007 trigger).
-        await repo.cancel(other.id);
-    }
+    await _writeOnOther(ref, action, other.id);
   } on Object catch (e, st) {
-    debugPrint('admin $action on other failed: $e\n$st');
-    TraceLogger.instance.error('plan', 'admin $action on other failed',
+    debugPrint('admin ${action.wire} on other failed: $e\n$st');
+    TraceLogger.instance.error('plan', 'admin ${action.wire} on other failed',
         error: e, stackTrace: st);
     if (!context.mounted) return;
     AppSnack.error(
@@ -85,7 +74,7 @@ Future<void> runAdminSeatActions(
     );
     return;
   }
-  if (action == 'remove' && context.mounted) {
+  if (action == OtherSeatAction.remove && context.mounted) {
     AppSnack.success(
       context,
       l10n.planOverruleDone(name),
@@ -93,4 +82,23 @@ Future<void> runAdminSeatActions(
     );
   }
   afterWrite();
+}
+
+/// The repository call [action] makes on the reservation [id]; the
+/// message choice makes none (it opened the conversation instead).
+Future<void> _writeOnOther(
+  WidgetRef ref,
+  OtherSeatAction action,
+  String id,
+) {
+  final repo = ref.read(reservationRepositoryProvider);
+  return switch (action) {
+    OtherSeatAction.checkIn => repo.checkIn(id),
+    // #814 — the policy-gated admin check-out (0116 v2 re-checks).
+    OtherSeatAction.checkOut => repo.checkOut(id),
+    // Overrule (#412): the cancel event notifies the displaced member and
+    // every admin (0007 trigger).
+    OtherSeatAction.remove => repo.cancel(id),
+    OtherSeatAction.message => Future<void>.value(),
+  };
 }
