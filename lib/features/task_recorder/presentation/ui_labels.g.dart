@@ -9087,6 +9087,7 @@ Map<String, _Getter> _part19() => {
   'reportDocSpaceCodes': (l) => l.reportDocSpaceCodes,
   'reportExpectedDelivery': (l) => l.reportExpectedDelivery,
   'reportFieldMeaningPayments': (l) => l.reportFieldMeaningPayments,
+  'reportFieldMeaningReceiptTaxSplit': (l) => l.reportFieldMeaningReceiptTaxSplit,
   'reportFieldMeaningReceiptTenders': (l) => l.reportFieldMeaningReceiptTenders,
   'reportFieldMeaningStatusInvoiced': (l) => l.reportFieldMeaningStatusInvoiced,
   'reportFieldMeaningVatBasisNote': (l) => l.reportFieldMeaningVatBasisNote,
