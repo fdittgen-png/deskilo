@@ -18845,6 +18845,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "La TVA par taux : chaque taux avec sa taxe, quand le ticket en compte plusieurs",
   "reportFieldMeaningReceiptTenders": "Comment il a été payé : chaque moyen avec son montant",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"

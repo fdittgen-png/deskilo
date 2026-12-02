@@ -51550,6 +51550,12 @@ abstract class AppLocalizations {
   /// **'The words before the tax on a till document'**
   String get reportFieldMeaningReceiptTaxLabel;
 
+  /// #4373 report guide: meaning of receipt_tax_split
+  ///
+  /// In en, this message translates to:
+  /// **'The tax by VAT rate: each rate with its tax, when the receipt holds more than one'**
+  String get reportFieldMeaningReceiptTaxSplit;
+
   /// #4481 report guide: meaning of receipt_tenders
   ///
   /// In en, this message translates to:

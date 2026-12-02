@@ -32410,6 +32410,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le parole prima dell\'imposta su un documento di cassa';
 
   @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'L\'imposta per aliquota IVA: ogni aliquota con la sua imposta, quando lo scontrino ne ha più di una';
+
+  @override
   String get reportFieldMeaningReceiptTenders =>
       'Come è stato pagato: ogni mezzo con il suo importo';
 

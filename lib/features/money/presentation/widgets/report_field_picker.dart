@@ -170,6 +170,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.receiptFooter: (l) => l.reportFieldMeaningReceiptFooter,
   ReportPlaceholder.receiptNote: (l) => l.reportFieldMeaningReceiptNote,
   ReportPlaceholder.receiptCustomer: (l) => l.reportFieldMeaningReceiptCustomer,
+  ReportPlaceholder.receiptTaxSplit: (l) => l.reportFieldMeaningReceiptTaxSplit,
 };
 
 /// What a field inserts: a token, or for a loop the scaffold that iterates
@@ -198,6 +199,8 @@ const _loopMarkup = <ReportPlaceholder, String>{
       '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
   ReportPlaceholder.receiptTenders:
       '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
+  ReportPlaceholder.receiptTaxSplit:
+      '{% for t in receipt_tax_split %}{{ t.label }} | {{ t.amount }}{% endfor %}',
 };
 
 class _FieldPickerSheet extends StatefulWidget {

@@ -110,6 +110,12 @@ ReceiptPrint counterReceiptPrint(
     ],
     taxLabel: l10n.tillReceiptTax,
     tax: money.formatMinor(doc.totals.taxMinor),
+    // #4373 -- by VAT rate when the receipt holds more than one
+    taxSplit: [
+      if (doc.taxBreakdown.length > 1)
+        for (final t in doc.taxBreakdown)
+          (label: l10n.tillOfflineTaxAt(t.rate == null ? t.percent : fmt.ratePercent(t.rate!)), amount: money.formatMinor(t.taxMinor)),
+    ],
     totalLabel: l10n.tillPrintTotal,
     total: money.formatMinor(doc.totals.grossMinor),
     tenders: const [],

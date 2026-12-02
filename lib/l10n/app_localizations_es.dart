@@ -32375,6 +32375,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las palabras antes del impuesto en un documento de caja';
 
   @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'El impuesto por tipo de IVA: cada tipo con su impuesto, cuando el ticket tiene más de uno';
+
+  @override
   String get reportFieldMeaningReceiptTenders =>
       'Cómo se pagó: cada medio con su importe';
 
