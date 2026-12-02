@@ -28,20 +28,39 @@ import 'line_variant_field.dart';
 
 /// The units the composer offers, by the UN/ECE code the structured invoice
 /// needs: the registry of billing units belongs to the goods work (#4169).
-const List<({String code, String un})> standaloneUnits = [
-  (code: 'hour', un: 'HUR'),
-  (code: 'day', un: 'DAY'),
-  (code: 'piece', un: 'C62'),
-  (code: 'job', un: 'LS'),
-];
+enum StandaloneUnit {
+  hour('hour', 'HUR'),
+  day('day', 'DAY'),
+  piece('piece', 'C62'),
+  job('job', 'LS');
+
+  const StandaloneUnit(this.code, this.un);
+
+  /// The unit's code on a saved line.
+  final String code;
+
+  /// Its UN/ECE Recommendation 20 code.
+  final String un;
+
+  /// The built-in unit [code] names; null for a business's own unit.
+  static StandaloneUnit? fromCode(String code) {
+    for (final u in values) {
+      if (u.code == code) return u;
+    }
+    return null;
+  }
+}
+
+/// The composer's built-in units, in the order it offers them.
+const List<StandaloneUnit> standaloneUnits = StandaloneUnit.values;
 
 String _unitLabel(BuildContext context, String code) {
   final l = context.l10n;
-  return switch (code) {
-    'day' => l.roomOfferUnitDay,
-    'piece' => l.standaloneUnitPiece,
-    'job' => l.standaloneUnitJob,
-    _ => l.standaloneUnitHour,
+  return switch (StandaloneUnit.fromCode(code)) {
+    StandaloneUnit.day => l.roomOfferUnitDay,
+    StandaloneUnit.piece => l.standaloneUnitPiece,
+    StandaloneUnit.job => l.standaloneUnitJob,
+    StandaloneUnit.hour || null => l.standaloneUnitHour,
   };
 }
 
