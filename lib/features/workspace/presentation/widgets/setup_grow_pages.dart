@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ui/setup_draft_form.dart';
+import '../../domain/setup_step_id.dart';
 import '../../domain/site.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
@@ -72,22 +73,28 @@ class SetupGrowPages {
 
   /// The page of [stepId] for [workspace]; null for a step that is not a
   /// Grow step with a page here.
-  Widget? pageFor(String stepId, Workspace workspace) => switch (stepId) {
-    'legal_identity' => _LegalIdentityHost(
+  Widget? pageFor(
+    String stepId,
+    Workspace workspace,
+  ) => switch (SetupStepId.fromWire(stepId)) {
+    SetupStepId.legalIdentity => _LegalIdentityHost(
       pages: this,
       workspaceId: workspace.id,
     ),
-    'vat' => vat(
+    SetupStepId.vat => vat(
       workspaceId: workspace.id,
       countryCode: workspace.countryCode,
       currencyCode: workspace.currencyCode,
       vatRegime: workspace.vatRegime,
     ),
-    'numbering' => numbering(),
-    'documents' => documents(workspaceId: workspace.id),
-    'einvoicing' => einvoicing(countryCode: workspace.countryCode),
-    'accounting' => _AccountingHost(pages: this, workspaceId: workspace.id),
-    'reminders' => _RemindersHost(pages: this, workspace: workspace),
+    SetupStepId.numbering => numbering(),
+    SetupStepId.documents => documents(workspaceId: workspace.id),
+    SetupStepId.einvoicing => einvoicing(countryCode: workspace.countryCode),
+    SetupStepId.accounting => _AccountingHost(
+      pages: this,
+      workspaceId: workspace.id,
+    ),
+    SetupStepId.reminders => _RemindersHost(pages: this, workspace: workspace),
     _ => null,
   };
 }
