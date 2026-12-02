@@ -30,6 +30,7 @@ import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_availability.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/instant_window.dart';
 import '../../domain/reservation.dart';
 import '../../domain/space_code.dart';
 import '../../domain/week_tap_window.dart';
@@ -382,7 +383,7 @@ class ReserveDayView extends ConsumerWidget {
         active,
         seat.slotMinutes == null
             ? host.bookingWindow
-            : (start: at, end: at.add(const Duration(minutes: 1))),
+            : (start: at, end: at.add(instantWindow)),
       ),
     );
   }

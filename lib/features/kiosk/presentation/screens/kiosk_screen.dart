@@ -72,7 +72,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     super.initState();
     // Wall displays live forever — keep seat states following the clock.
     _minuteTick =
-        Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
+        Timer.periodic(_clockTick, (_) => setState(() {}));
     // Lockdown (field request): confirmed kiosk mode owns the pad —
     // hide the system bars and pin the app so nothing else can be
     // opened. Leaving kiosk mode = restarting the pad.
@@ -578,3 +578,6 @@ typedef _WallInputs = ({
   Map<String, String> memberUserIds,
   Map<String, Profile> memberProfiles,
 });
+
+/// A wall display redraws the seat states once a minute, following the clock.
+const Duration _clockTick = Duration(minutes: 1);

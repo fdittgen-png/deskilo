@@ -260,7 +260,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
           childWhenDragging: Opacity(opacity: .3, child: child),
           child: Tooltip(
             message: l10n.reportDesignerDrag,
-            waitDuration: const Duration(seconds: 1),
+            waitDuration: _hoverHint,
             // Hover only: a long-press tooltip would win the long press
             // the drag needs.
             triggerMode: TooltipTriggerMode.manual,
@@ -470,3 +470,6 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     );
   }
 }
+
+/// How long the pointer rests on a field before the drag hint shows.
+const Duration _hoverHint = Duration(seconds: 1);
