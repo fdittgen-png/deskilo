@@ -15,29 +15,19 @@ import '../../domain/rights_request.dart';
 /// A store of an erasure preview or a request outcome in the reader's
 /// language; a store the app does not know reads as the controller wrote it.
 String erasureStoreLabel(AppLocalizations l10n, String store) =>
-    switch (store) {
-      'messages_sent' => l10n.erasureStoreMessages,
-      'custom_answers' =>
-        l10n.erasureStoreAnswers,
-      'profile' =>
-        l10n.erasureStoreProfile,
-      'open_reservations' =>
-        l10n.erasureStoreOpenBookings,
-      'invoices' || 'ledger_entries' =>
-        l10n.erasureStoreAccounts,
-      'past_reservations' =>
-        l10n.erasureStorePastBookings,
-      'membership_row' =>
-        l10n.erasureStoreMembership,
-      'custom_answers_under_hold' =>
-        l10n.erasureStoreHeldAnswers,
-      'other_installations' =>
-        l10n.erasureStoreOtherInstallations,
-      'device_caches' =>
-        l10n.erasureStoreDeviceCaches,
-      'operator_backups' =>
-        l10n.erasureStoreBackups,
-      _ => store,
+    switch (ErasureStoreKind.fromWire(store)) {
+      ErasureStoreKind.messagesSent => l10n.erasureStoreMessages,
+      ErasureStoreKind.customAnswers => l10n.erasureStoreAnswers,
+      ErasureStoreKind.profile => l10n.erasureStoreProfile,
+      ErasureStoreKind.openReservations => l10n.erasureStoreOpenBookings,
+      ErasureStoreKind.invoices || ErasureStoreKind.ledgerEntries => l10n.erasureStoreAccounts,
+      ErasureStoreKind.pastReservations => l10n.erasureStorePastBookings,
+      ErasureStoreKind.membershipRow => l10n.erasureStoreMembership,
+      ErasureStoreKind.customAnswersUnderHold => l10n.erasureStoreHeldAnswers,
+      ErasureStoreKind.otherInstallations => l10n.erasureStoreOtherInstallations,
+      ErasureStoreKind.deviceCaches => l10n.erasureStoreDeviceCaches,
+      ErasureStoreKind.operatorBackups => l10n.erasureStoreBackups,
+      ErasureStoreKind.unknown => store,
     };
 
 class ErasurePreviewView extends StatelessWidget {

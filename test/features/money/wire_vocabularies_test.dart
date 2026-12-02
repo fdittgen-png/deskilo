@@ -46,6 +46,8 @@ import 'package:deskilo/features/money/presentation/widgets/online_payment_statu
 import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart';
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
+import 'package:deskilo/features/profile/domain/rights_request.dart';
+import 'package:deskilo/features/profile/presentation/widgets/erasure_preview_view.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
 import 'package:deskilo/features/workspace/domain/workspace_data_report_values.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
@@ -658,6 +660,19 @@ void main() {
         expect(DataReportRole.fromWire(r.wire), r);
       }
       expect(DataReportRole.fromWire('auditor_future'), DataReportRole.member);
+    });
+  });
+
+  group('erasure store (what an erasure removes or keeps)', () {
+    test('every store reads back and is worded; one from the future reads as the controller wrote it', () {
+      for (final k in ErasureStoreKind.values) {
+        if (k == ErasureStoreKind.unknown) continue;
+        expect(ErasureStoreKind.fromWire(k.wire), k);
+        expect(erasureStoreLabel(_en, k.wire), isNot(k.wire), reason: k.wire);
+      }
+      expect(erasureStoreLabel(_en, 'invoices'), erasureStoreLabel(_en, 'ledger_entries'));
+      expect(ErasureStoreKind.fromWire('analytics_future'), ErasureStoreKind.unknown);
+      expect(erasureStoreLabel(_en, 'analytics_future'), 'analytics_future');
     });
   });
 
