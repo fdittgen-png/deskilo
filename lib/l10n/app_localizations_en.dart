@@ -26783,6 +26783,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Another active profile already has this name.';
 
   @override
+  String paymentTermProfileNet(int days) {
+    return 'Net $days days';
+  }
+
+  @override
   String get paymentTermProfileNewTitle => 'New payment-term profile';
 
   @override

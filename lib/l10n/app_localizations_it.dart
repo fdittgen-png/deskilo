@@ -27010,6 +27010,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un altro profilo attivo ha già questo nome.';
 
   @override
+  String paymentTermProfileNet(int days) {
+    return 'Netto a $days giorni';
+  }
+
+  @override
   String get paymentTermProfileNewTitle => 'Nuovo profilo di pagamento';
 
   @override

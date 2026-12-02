@@ -27043,6 +27043,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein anderes aktives Profil trägt diesen Namen bereits.';
 
   @override
+  String paymentTermProfileNet(int days) {
+    return 'Netto $days Tage';
+  }
+
+  @override
   String get paymentTermProfileNewTitle => 'Neues Zahlungsprofil';
 
   @override

@@ -178,5 +178,6 @@
   "paymentTermProfileNone": "Keines: die Tage unten",
   "@paymentTermProfileNone": {
     "description": "#4522 payment-term profiles: paymentTermProfileNone"
-  }
+  },
+  "paymentTermProfileNet": "Netto {days} Tage"
 }
