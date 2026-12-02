@@ -348,7 +348,7 @@ void _offlineReview() {
   testWidgets('an open session lists the offline sales the server refused, with their reason, and the numbers it never received', (tester) async {
     await _open(tester, await _openedDrawer(), const Size(1440, 900), offline: _OfflineList());
     expect(find.text(_en.tillOfflineReviewTitle), findsOneWidget);
-    expect(find.text(_en.tillOfflineReportRefused(2, tillOfflineReasonText(_en, 'price'))), findsOneWidget);
+    expect(find.text(_en.tillOfflineReportRefused(2, tillOfflineReasonText(_en, OfflineSaleReason.fromWire('price')))), findsOneWidget);
     expect(find.byKey(const ValueKey('drawer-offline-refused-1')), findsNothing, reason: 'an accepted sale needs no look');
     expect(find.text(_en.tillOfflineGaps('4')), findsOneWidget);
   });

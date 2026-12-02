@@ -15631,7 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Entrer dans la production d'une paire développement et production.",
-  "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN à la caisse ; la ligne garde qui l'a approuvée. Sans ce droit, une remise au-delà de la limite demande quelqu'un qui le détient.",
+  "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",

@@ -27088,7 +27088,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN en la caja; la línea guarda quién lo aprobó. Sin este derecho, un descuento por encima del límite necesita a alguien que lo tenga.';
+      'Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.';
 
   @override
   String get permAllowsApproveExpenses =>

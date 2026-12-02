@@ -1,6 +1,6 @@
 {
   "permApproveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja",
-  "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN en la caja; la línea guarda quién lo aprobó. Sin este derecho, un descuento por encima del límite necesita a alguien que lo tenga.",
+  "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "tillDiscountApproveAsk": "Pedir a un responsable",
   "tillDiscountApproveTitle": "Un responsable aprueba {percent} de descuento",
   "tillDiscountApprover": "Responsable",
