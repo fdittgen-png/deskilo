@@ -8,6 +8,7 @@ import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
+import 'package:deskilo/core/settings/setting_group.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
@@ -46,6 +47,7 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -600,6 +602,18 @@ void main() {
       expect(PaymentAttemptEnd.fromWire('archived_future'), PaymentAttemptEnd.open);
       expect(CredentialChange.fromWire('set'), CredentialChange.set);
       expect(CredentialChange.fromWire('rotate_future'), CredentialChange.set);
+    });
+  });
+
+  group('setting group (where a setting is listed)', () {
+    test('every group reads back and has its own words; one from the future is shown by its key', () {
+      for (final g in SettingGroup.values) {
+        if (g == SettingGroup.unknown) continue;
+        expect(SettingGroup.fromWire(g.wire), g);
+        expect(settingGroupLabel(_en, g.wire), isNot(g.wire), reason: g.wire);
+      }
+      expect(SettingGroup.fromWire('parking_future'), SettingGroup.unknown);
+      expect(settingGroupLabel(_en, 'parking_future'), 'parking_future');
     });
   });
 

@@ -5,6 +5,7 @@
 // row carries only the key. A key with no entry here still shows (as its
 // key), so a missing label is visible, never blank -- and
 // `settings_labels_test` fails until a seeded key has one.
+import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -333,24 +334,24 @@ String? _liveUpdateSettingHint(AppLocalizations l10n, String key) => switch (key
       _ => _regionSettingHint(l10n, key),
     };
 
-String settingGroupLabel(AppLocalizations l10n, String group) => switch (group) {
-      'dunning' => l10n.settingGroupDunning,
-      'security' => l10n.settingGroupSecurity,
-      'booking' => l10n.settingGroupBooking,
-      'billing' => l10n.settingGroupBilling,
-      'directory' => l10n.settingGroupDirectory,
-      'presence' => l10n.settingGroupPresence,
-      'messaging' => l10n.settingGroupMessaging,
-      'readiness' => l10n.settingGroupReadiness,
-      'vat' => l10n.settingGroupVat,
-      'kpi' => l10n.settingGroupKpi,
-      'personal' => l10n.settingGroupPersonal,
-      'records' => l10n.settingGroupRecords,
-      'business' => l10n.settingGroupBusiness,
-      'region' => l10n.settingGroupRegion,
-      'compatibility' => l10n.settingGroupCompatibility,
-      'diagnostics' => l10n.settingGroupDiagnostics,
-      _ => group,
+String settingGroupLabel(AppLocalizations l10n, String group) => switch (SettingGroup.fromWire(group)) {
+      SettingGroup.dunning => l10n.settingGroupDunning,
+      SettingGroup.security => l10n.settingGroupSecurity,
+      SettingGroup.booking => l10n.settingGroupBooking,
+      SettingGroup.billing => l10n.settingGroupBilling,
+      SettingGroup.directory => l10n.settingGroupDirectory,
+      SettingGroup.presence => l10n.settingGroupPresence,
+      SettingGroup.messaging => l10n.settingGroupMessaging,
+      SettingGroup.readiness => l10n.settingGroupReadiness,
+      SettingGroup.vat => l10n.settingGroupVat,
+      SettingGroup.kpi => l10n.settingGroupKpi,
+      SettingGroup.personal => l10n.settingGroupPersonal,
+      SettingGroup.records => l10n.settingGroupRecords,
+      SettingGroup.business => l10n.settingGroupBusiness,
+      SettingGroup.region => l10n.settingGroupRegion,
+      SettingGroup.compatibility => l10n.settingGroupCompatibility,
+      SettingGroup.diagnostics => l10n.settingGroupDiagnostics,
+      SettingGroup.unknown => group,
     };
 
 /// The name of each unit a setting is counted in; an unknown unit is shown as the server wrote it.
