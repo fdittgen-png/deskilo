@@ -4,6 +4,7 @@
 // named unknown, and the screen says the neutral wording for it.
 import 'dart:convert';
 
+import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -42,6 +43,7 @@ import 'package:deskilo/features/money/presentation/widgets/online_payment_statu
 import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart';
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
+import 'package:deskilo/features/workspace/domain/deployment.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -542,6 +544,19 @@ void main() {
       expect(PurchasePurpose.fromWire('lease_future'), PurchasePurpose.unresolved);
       expect(PurchasePurpose.fromWire(null), PurchasePurpose.unresolved);
       expect(purchasePurposeLabel(_en, PurchasePurpose.unresolved), _en.purchasesPurposeReview);
+    });
+  });
+
+  group('deployable entity (what a deployment carries)', () {
+    test('every entity the registry offers is named; one from the future is unknown', () {
+      for (final e in DeploymentEntity.values) {
+        if (e == DeploymentEntity.unknown) continue;
+        expect(DeploymentEntity.fromWire(e.wire), e);
+      }
+      for (final entity in FakeDeploymentRepository.defaultRegistry) {
+        expect(DeploymentEntity.fromWire(entity.key), isNot(DeploymentEntity.unknown), reason: entity.key);
+      }
+      expect(DeploymentEntity.fromWire('parking_future'), DeploymentEntity.unknown);
     });
   });
 
