@@ -1,20 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4583 -- the customer's note of a sale: what the receipt prints under the payment. The basket shows it under its
-// lines and a till layout in its note cell, each with the action that changes it; the dialog answers the note as typed
-// (empty takes it away), or null when it was cancelled.
+// #4583 -- the customer of a sale and the customer's note: who the sale is made to, and what the receipt prints under the
+// payment. The basket shows both under its lines and a till layout in its customer-and-note cell, each with the action
+// that changes it; the note's dialog answers the note as typed (empty takes it away), or null when it was cancelled.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
-import '../domain/counter_till.dart' show tillNoteMaxLength;
+import '../domain/counter_till.dart' show TillCustomer, tillNoteMaxLength;
+import '../providers/till_providers.dart' show counterCustomerRequiredProvider, tillCustomersProvider;
+import 'till_customer_picker.dart';
 import 'till_session.dart';
 
-/// The customer's note of the sale on [session]'s screen and the action that changes it, while the sale is open.
-/// Offline, a sale keeps no note and the till says so. [centered] lays it out for a layout's cell.
-class TillNoteControl extends StatelessWidget {
+/// The customer and the customer's note of the sale on [session]'s screen, and the actions that change them while the
+/// sale is open. Offline, a sale keeps neither and the till says so; where the business names a customer on every sale,
+/// the till says so while none is named. [centered] lays it out for a layout's cell.
+class TillNoteControl extends ConsumerWidget {
   const TillNoteControl({
     super.key,
     required this.session,
@@ -25,9 +29,10 @@ class TillNoteControl extends StatelessWidget {
   final bool centered;
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
+  Widget build(BuildContext context, WidgetRef ref) => ListenableBuilder(
     listenable: Listenable.merge([
       session.note,
+      session.customer,
       session.state,
       session.offline,
     ]),
@@ -43,13 +48,41 @@ class TillNoteControl extends StatelessWidget {
       }
       final s = session.state.value;
       final note = session.note.value;
+      final who = session.customer.value;
       final open = s.sold == null && !s.unconfirmed && s.card == null;
+      final required = ref.watch(
+        counterCustomerRequiredProvider(session.workspaceId),
+      );
+      final customers =
+          ref.watch(tillCustomersProvider(session.workspaceId)).value ??
+          const [];
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: centered
             ? CrossAxisAlignment.center
             : CrossAxisAlignment.start,
         children: [
+          if (who != null)
+            Text(
+              key: const ValueKey('till-customer-name'),
+              who.name,
+              textAlign: align,
+            )
+          else if (required)
+            Text(
+              key: const ValueKey('till-customer-required'),
+              l10n.tillCustomerRequired,
+              textAlign: align,
+            ),
+          if (open)
+            TextButton.icon(
+              key: const ValueKey('till-customer-edit'),
+              onPressed: () => unawaited(_pickCustomer(context, customers)),
+              icon: const Icon(Icons.person_search_outlined),
+              label: Text(
+                who == null ? l10n.tillCustomerAdd : l10n.invoicingColCustomer,
+              ),
+            ),
           if (note.isNotEmpty)
             Text(key: const ValueKey('till-note-text'), note, textAlign: align),
           if (open)
@@ -63,6 +96,18 @@ class TillNoteControl extends StatelessWidget {
       );
     },
   );
+
+  Future<void> _pickCustomer(
+    BuildContext context,
+    List<TillCustomer> customers,
+  ) async {
+    final chosen = await pickTillCustomer(
+      context,
+      customers: customers,
+      current: session.customer.value,
+    );
+    if (chosen != null) await session.setCustomer(chosen.$1);
+  }
 
   Future<void> _edit(BuildContext context, String note) async {
     final next = await _askNote(context, initial: note);

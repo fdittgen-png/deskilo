@@ -3508,6 +3508,8 @@ Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti 
 
 Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto, dice *Tocchi un articolo per iniziare una vendita.* Tocchi una riga per cambiare la sua **Quantità venduta**, o la tolga con *Togliere … dal carrello*, finché non è pagata. Il server riprezza ogni riga dopo una modifica, e la cassa mostra il **Totale da pagare** con le imposte incluse.
 
+**Indica il cliente** sotto le righe sceglie il membro a cui è fatta la vendita, cercato per nome; lo scontrino è allora suo. **Cliente** lo cambia finché la vendita non è pagata, e **Nessun cliente** lo toglie. Dove l'attività indica un cliente in ogni vendita (l'impostazione del banco **Vendite senza cliente indicato**), la cassa lo dice finché nessuno è indicato, e rifiuta il pagamento senza cliente. Il cliente successivo comincia senza. Mentre la cassa vende offline, una vendita non tiene alcun cliente.
+
 **Aggiungi una nota** sotto le righe scrive la nota del cliente della vendita: fino a 500 caratteri, stampata sullo scontrino sotto il pagamento. La cambi con **Nota sullo scontrino** finché la vendita non è pagata; salvata vuota, sparisce. Il cliente successivo comincia senza nota. Mentre la cassa vende offline, una vendita non tiene alcuna nota.
 
 <!-- anchor: user.money.till.keys -->
@@ -3623,7 +3625,7 @@ Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Gli elementi che può aggiungere
 
-**Aggiungere un elemento** elenca tutto ciò che una cassa può mostrare: tasti articolo, tasti categoria, tasti funzione, tastierino numerico, calcolatrice, campo di scansione, carrello, totale e resto, banconote suggerite, e nota del cliente. Un tasto articolo chiede quale articolo vende; un tasto funzione chiede quale funzione esegue.
+**Aggiungere un elemento** elenca tutto ciò che una cassa può mostrare: tasti articolo, tasti categoria, tasti funzione, tastierino numerico, calcolatrice, campo di scansione, carrello, totale e resto, banconote suggerite, e cliente e nota. Un tasto articolo chiede quale articolo vende; un tasto funzione chiede quale funzione esegue.
 
 Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il totale da pagare e, una volta pagata la vendita in contanti, il resto. Il carrello mostra quante righe ha la vendita e il loro importo; le righe si modificano nel carrello accanto ai tasti. **Banconote suggerite** propone le banconote che un cliente può dare: ne tocchi una e la vendita viene pagata in contanti con quella, e la cassa indica il resto. Il campo di scansione occupa il suo elemento; una disposizione senza di esso mantiene il campo di scansione sopra i tasti.
 
