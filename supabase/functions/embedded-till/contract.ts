@@ -103,6 +103,60 @@ export function amountSum(a: bigint, b: bigint): bigint | null {
 }
 
 const isInt = (v: ExactValue | undefined): v is bigint => typeof v === "bigint";
+type Obj = { [key: string]: ExactValue };
+const isObj = (v: ExactValue | undefined): v is Obj =>
+  v !== null && v !== undefined && typeof v === "object" && !Array.isArray(v) && !(v instanceof ExactDecimal);
+const listOf = (v: ExactValue | undefined): ExactValue[] => (Array.isArray(v) ? v : []);
+
+/** The protocol major a board names at enrollment: `"v1"` (the boards of today) or `{major, minor}`; null when neither. */
+export function enrollmentMajor(protocol: ExactValue | undefined): number | null {
+  if (typeof protocol === "string") {
+    const m = /^v([0-9]{1,3})$/.exec(protocol);
+    return m ? Number(m[1]) : null;
+  }
+  if (isObj(protocol) && isInt(protocol.major) && isInt(protocol.minor) && protocol.major <= 999n && protocol.major >= 0n) {
+    return Number(protocol.major);
+  }
+  return null;
+}
+
+/** What a catalogue's published layout needs of the board: the checkout's basket, cash and next customer always, its
+ * category pages and quantity keypad when a cell uses them. In [CAPABILITIES]' order. */
+export function requiredCapabilities(layout: ExactValue | undefined): string[] {
+  const need = new Set(["basket", "cash", "next_customer"]);
+  for (const page of listOf(isObj(layout) ? layout.pages : undefined)) {
+    const grids = isObj(page) && isObj(page.grids) ? Object.values(page.grids) : [];
+    for (const grid of grids) {
+      for (const cell of listOf(isObj(grid) ? grid.cells : undefined)) {
+        if (!isObj(cell)) continue;
+        if (cell.kind === "category_key") need.add("category_pages");
+        if (cell.kind === "keypad" || (cell.kind === "function_key" && isObj(cell.params) && cell.params.function === "quantity_times")) {
+          need.add("quantity_keypad");
+        }
+      }
+    }
+  }
+  return CAPABILITIES.filter((c) => need.has(c));
+}
+
+/** The profile a catalogue answer carries for the board: the protocol it is written in, what it requires, and the
+ * digest of its items and layout (absent when they hold a value the canonical form cannot carry). The board sells only
+ * a profile it speaks, and changes to a new digest only between customers. */
+export async function catalogueProfile(catalogue: ExactValue): Promise<Obj> {
+  const cat = isObj(catalogue) ? catalogue : {};
+  const profile: Obj = {
+    protocol: { major: BigInt(PROTOCOL_MAJOR), minor: 0n },
+    capabilities_required: requiredCapabilities(cat.layout),
+  };
+  const content: Obj = { items: cat.items ?? [] };
+  if (cat.layout !== null && cat.layout !== undefined) content.layout = cat.layout;
+  try {
+    profile.digest = await canonicalDigest(content);
+  } catch (e) {
+    if (!(e instanceof CanonicalRefused)) throw e;
+  }
+  return profile;
+}
 
 /** Checks a document's protocol and required capabilities against what the terminal [implemented]. */
 export function checkProtocol(doc: { [key: string]: ExactValue }, implemented: ReadonlySet<string>): void {

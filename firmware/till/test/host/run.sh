@@ -39,5 +39,9 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 "$out/board_layout_test" "$here/../../../../contracts/embedded_till/v1/fixtures/layout_cases.json"
 "$out/basket_test"
 "$out/text_copy_test"
+# #4452 -- a catalogue's profile: the contract's protocol cases and the adapter's profiles, and when a new one is taken
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/profile_test.c" "$here/../../main/profile.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/profile_test"
+"$out/profile_test" "$here/../../../../contracts/embedded_till/v1/fixtures"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"

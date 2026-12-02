@@ -33,6 +33,7 @@ import {
 } from "../_shared/exact_json.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok } from "../_shared/respond.ts";
+import { catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR } from "./contract.ts";
 
 export type Rpc = (
   fn: string,
@@ -89,7 +90,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const HEX64 = /^[0-9a-f]{64}$/;
 const CODE = /^[0-9A-Za-z -]{12,16}$/;
 const FIRMWARE = /^[!-~]{1,40}$/;
-const PROTOCOL = /^v[0-9]{1,3}$/;
 
 function answer(body: unknown, status = 200): Response {
   return ok(body, status, CORS);
@@ -218,8 +218,10 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   switch (body.action) {
     case "enrollment.claim": {
       const code = str(body.code), device = str(body.device_id), hash = str(body.secret_hash);
-      const firmware = str(body.firmware), protocol = str(body.protocol), request = str(body.claim_request_id);
-      if (!PROTOCOL.test(protocol)) return refused("protocol_unsupported", 400);
+      const firmware = str(body.firmware), request = str(body.claim_request_id);
+      // #4452: "v1" (the boards of today) or {major, minor}; another major is not this contract's
+      if (enrollmentMajor(body.protocol) !== PROTOCOL_MAJOR) return refused("protocol_unsupported", 400);
+      const protocol = `v${PROTOCOL_MAJOR}`;
       if (!CODE.test(code) || !UUID.test(device) || !HEX64.test(hash) || !FIRMWARE.test(firmware) || !UUID.test(request)) {
         return refused("pair_proof_invalid", 400);
       }
@@ -338,12 +340,12 @@ async function command(body: { [key: string]: ExactValue }, deps: Deps): Promise
     call.p_tenders = given.tenders;
   }
   logLine("info", "embedded-till", "command", { op, terminal: str(data.terminal_id), member: str(data.member_id) });
-  return await forward(COMMANDS[op].fn, stringifyExact(call), bearer, deps.rest, op === "draft" || op === "finalize");
+  return await forward(COMMANDS[op].fn, stringifyExact(call), bearer, deps.rest, op === "draft" || op === "finalize", op === "catalogue");
 }
 
 /** The till's function called as the cashier; its answer passed on exactly. A refusal keeps its code and detail; a
  * lost, failed or unreadable answer of a financial command is `uncertain`. */
-async function forward(fn: string, body: string, bearer: string, rest: RestCall, financial: boolean): Promise<Response> {
+async function forward(fn: string, body: string, bearer: string, rest: RestCall, financial: boolean, profiled = false): Promise<Response> {
   let status: number, bytes: Uint8Array;
   try {
     ({ status, bytes } = await rest(fn, body, bearer));
@@ -356,6 +358,10 @@ async function forward(fn: string, body: string, bearer: string, rest: RestCall,
     value = bytes.length ? parseExactBytes(bytes, ANSWER_LIMITS) : null;
   } catch (_) { // handled: an unreadable answer is never taken for a refusal
     return refused("uncertain", 502);
+  }
+  // #4452: a catalogue carries the profile the board checks before it sells, and the digest it changes on between customers
+  if (status >= 200 && status < 300 && profiled && value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof ExactDecimal)) {
+    value = { ...value, profile: await catalogueProfile(value) };
   }
   if (status >= 200 && status < 300) return new Response(stringifyExact({ ok: true, result: value }), {
     status: 200,

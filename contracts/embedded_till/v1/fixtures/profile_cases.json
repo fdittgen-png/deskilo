@@ -1,0 +1,265 @@
+{
+  "contract": "embedded_till/v1",
+  "about": "A catalogue answer (counter_board_catalogue_v1) and the profile the adapter adds to it: protocol 1.0; the capabilities its layout needs (basket, cash and next customer always; category pages for a category key; the quantity keypad for a keypad or a quantity-times key), in the contract order; the SHA-256 of the canonical {items, layout} (layout left out when null), absent when they hold a value the canonical form cannot carry. The digests were computed by an independent Python implementation.",
+  "cases": [
+    {
+      "name": "no_layout",
+      "catalogue": {
+        "layout": null,
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000901",
+            "name": "Thé vert",
+            "price_cents": 250
+          }
+        ]
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "cash",
+          "next_customer"
+        ],
+        "digest": "c5f2c9436f44991314f1c582565502ab0c257c5095d06137625c8fa044b00b77"
+      }
+    },
+    {
+      "name": "item_keys_only",
+      "catalogue": {
+        "layout": {
+          "pages": [
+            {
+              "name": "Vente",
+              "grids": {
+                "tablet": {
+                  "cols": 8,
+                  "rows": 6,
+                  "cells": [
+                    {
+                      "col": 0,
+                      "col_span": 1,
+                      "kind": "item_key",
+                      "row": 0,
+                      "row_span": 1,
+                      "params": {
+                        "item_id": "00000000-0000-4000-8000-000000000901",
+                        "label": "Tea"
+                      }
+                    },
+                    {
+                      "col": 1,
+                      "col_span": 1,
+                      "kind": "basket",
+                      "row": 0,
+                      "row_span": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000901",
+            "name": "Thé vert",
+            "price_cents": 250
+          }
+        ]
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "cash",
+          "next_customer"
+        ],
+        "digest": "0862ea13346e2a7ee2da4df293c2b972c6fc8a036410f526da45dc9bdb7939a6"
+      }
+    },
+    {
+      "name": "category_pages_and_keypad",
+      "catalogue": {
+        "layout": {
+          "pages": [
+            {
+              "name": "Vente",
+              "grids": {
+                "tablet": {
+                  "cols": 8,
+                  "rows": 6,
+                  "cells": [
+                    {
+                      "col": 0,
+                      "col_span": 1,
+                      "kind": "category_key",
+                      "row": 0,
+                      "row_span": 1,
+                      "params": {
+                        "label": "Plats",
+                        "page": 0
+                      }
+                    },
+                    {
+                      "col": 1,
+                      "col_span": 1,
+                      "kind": "keypad",
+                      "row": 0,
+                      "row_span": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000901",
+            "name": "Thé vert",
+            "price_cents": 250
+          }
+        ]
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "quantity_keypad",
+          "cash",
+          "next_customer",
+          "category_pages"
+        ],
+        "digest": "01b276f61c58227b10de94a14dc33b104445700e19de56980841ac07a74a05d5"
+      }
+    },
+    {
+      "name": "quantity_function",
+      "catalogue": {
+        "layout": {
+          "pages": [
+            {
+              "name": "Vente",
+              "grids": {
+                "tablet": {
+                  "cols": 8,
+                  "rows": 6,
+                  "cells": [
+                    {
+                      "col": 0,
+                      "col_span": 1,
+                      "kind": "function_key",
+                      "row": 0,
+                      "row_span": 1,
+                      "params": {
+                        "function": "quantity_times"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "items": []
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "quantity_keypad",
+          "cash",
+          "next_customer"
+        ],
+        "digest": "40b5792dbfcbd93238d578e56f6ea94a8fca3b2de7934df766b27c71ea64d669"
+      }
+    },
+    {
+      "name": "price_past_2_53_kept",
+      "catalogue": {
+        "layout": null,
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000902",
+            "name": "Gold",
+            "price_cents": 9007199254740993
+          }
+        ]
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "cash",
+          "next_customer"
+        ],
+        "digest": "daf3ea8f99ddf2accd683734b7ce83634c75a45300ed9eb4a846fa6b4b36b3bb"
+      }
+    },
+    {
+      "name": "a_float_has_no_digest",
+      "catalogue": {
+        "layout": {
+          "pages": [
+            {
+              "name": "Vente",
+              "grids": {
+                "tablet": {
+                  "cols": 8,
+                  "rows": 6,
+                  "cells": [
+                    {
+                      "col": 0,
+                      "col_span": 1,
+                      "kind": "item_key",
+                      "row": 0,
+                      "row_span": 1,
+                      "params": {
+                        "item_id": "00000000-0000-4000-8000-000000000901",
+                        "scale": 0.5
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000901",
+            "name": "Thé vert",
+            "price_cents": 250
+          }
+        ]
+      },
+      "profile": {
+        "protocol": {
+          "major": 1,
+          "minor": 0
+        },
+        "capabilities_required": [
+          "basket",
+          "cash",
+          "next_customer"
+        ]
+      }
+    }
+  ]
+}
