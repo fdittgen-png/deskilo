@@ -4750,6 +4750,7 @@ const Set<String> uiKeys = {
   'till-age-no',
   'till-age-yes',
   'till-asked',
+  'till-asked-field',
   'till-asked-gives',
   'till-asked-rounded',
   'till-basket',

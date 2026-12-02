@@ -98,7 +98,7 @@ class _WeighDialogState extends State<_WeighDialog> {
             const SizedBox(height: AppSpacing.sm),
           ],
           if (_byPrice && price != null)
-            _AskedField(controller: _asked, priceMinor: price, unit: unit, error: _error, onSubmitted: _confirm)
+            _AskedField(key: const ValueKey('till-asked-field'), controller: _asked, priceMinor: price, unit: unit, error: _error, onSubmitted: _confirm)
           else
             AppTextField(
               key: const ValueKey('till-quantity'),
@@ -123,7 +123,7 @@ class _WeighDialogState extends State<_WeighDialog> {
 
 /// The amount asked, and the weight it gives as it is typed; the line's own amount when that weight cannot come to it.
 class _AskedField extends StatelessWidget {
-  const _AskedField({required this.controller, required this.priceMinor, required this.unit, required this.error, required this.onSubmitted});
+  const _AskedField({super.key, required this.controller, required this.priceMinor, required this.unit, required this.error, required this.onSubmitted});
 
   final TextEditingController controller;
   final int priceMinor;
