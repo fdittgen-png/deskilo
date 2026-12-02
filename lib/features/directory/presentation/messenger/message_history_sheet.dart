@@ -9,6 +9,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/message_event_kind.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
 
@@ -41,30 +42,26 @@ class _MessageHistorySheet extends ConsumerWidget {
 
   static String line(AppLocalizations l10n, MessageEvent e) {
     final actor = e.actorName;
-    return switch (e.event) {
-      'sent' => l10n.messengerEventSent(actor),
-      'read' => l10n.messengerEventRead(actor),
-      'forwarded' when e.targetLabel.isEmpty =>
-        l10n.messengerEventForwardedPrivate(actor),
-      'forwarded' =>
-        l10n.messengerEventForwarded(actor, e.targetLabel),
+    return switch (MessageEventKind.fromWire(e.event)) {
+      MessageEventKind.sent => l10n.messengerEventSent(actor),
+      MessageEventKind.read => l10n.messengerEventRead(actor),
+      MessageEventKind.forwarded when e.targetLabel.isEmpty => l10n.messengerEventForwardedPrivate(actor),
+      MessageEventKind.forwarded => l10n.messengerEventForwarded(actor, e.targetLabel),
       // On a copy: where the original was written.
-      'forwarded_from' =>
-        l10n.messengerEventForwardedFrom(actor, e.targetLabel),
-      'deleted' => l10n.messengerEventDeleted(actor),
-      'captured' =>
-        l10n.messengerEventCaptured(actor),
-      _ => l10n.messengerEventOther(e.event, actor),
+      MessageEventKind.forwardedFrom => l10n.messengerEventForwardedFrom(actor, e.targetLabel),
+      MessageEventKind.deleted => l10n.messengerEventDeleted(actor),
+      MessageEventKind.captured => l10n.messengerEventCaptured(actor),
+      MessageEventKind.unknown => l10n.messengerEventOther(e.event, actor),
     };
   }
 
-  static IconData icon(MessageEvent e) => switch (e.event) {
-    'sent' => Icons.send_outlined,
-    'read' => Icons.done_all,
-    'forwarded' || 'forwarded_from' => Icons.shortcut,
-    'deleted' => Icons.delete_outline,
-    'captured' => Icons.screenshot_monitor_outlined,
-    _ => Icons.circle_outlined,
+  static IconData icon(MessageEvent e) => switch (MessageEventKind.fromWire(e.event)) {
+    MessageEventKind.sent => Icons.send_outlined,
+    MessageEventKind.read => Icons.done_all,
+    MessageEventKind.forwarded || MessageEventKind.forwardedFrom => Icons.shortcut,
+    MessageEventKind.deleted => Icons.delete_outline,
+    MessageEventKind.captured => Icons.screenshot_monitor_outlined,
+    MessageEventKind.unknown => Icons.circle_outlined,
   };
 
   @override

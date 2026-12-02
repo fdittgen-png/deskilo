@@ -10,6 +10,7 @@ import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/settings/setting_group.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/directory/domain/message_event_kind.dart';
 import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
@@ -673,6 +674,17 @@ void main() {
       expect(erasureStoreLabel(_en, 'invoices'), erasureStoreLabel(_en, 'ledger_entries'));
       expect(ErasureStoreKind.fromWire('analytics_future'), ErasureStoreKind.unknown);
       expect(erasureStoreLabel(_en, 'analytics_future'), 'analytics_future');
+    });
+  });
+
+  group('message history event', () {
+    test('every event reads back by its name; one from the future is unknown', () {
+      for (final k in MessageEventKind.values) {
+        if (k == MessageEventKind.unknown) continue;
+        expect(MessageEventKind.fromWire(k.wire), k);
+      }
+      expect(MessageEventKind.fromWire('pinned_future'), MessageEventKind.unknown);
+      expect(MessageEventKind.fromWire(''), MessageEventKind.unknown);
     });
   });
 
