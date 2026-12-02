@@ -36616,6 +36616,14 @@
   "@policyOutsideHoursWalkUpDesc": {
     "description": "Shown as the line under a title in availability policies (workspace)."
   },
+  "policySeriesDesc": "How many days after its first booking a repeating booking may run. A later end is refused.",
+  "@policySeriesDesc": {
+    "description": "#4572 - max_series_days explanation"
+  },
+  "policySeriesTitle": "Longest series",
+  "@policySeriesTitle": {
+    "description": "#4572 - max_series_days control title"
+  },
   "policySimultaneousDesc": "How many overlapping bookings one member may hold. 1 keeps one place at a time.",
   "@policySimultaneousDesc": {
     "description": "#628 - subtitle explaining the simultaneous-reservations stepper"
@@ -56376,6 +56384,22 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCustomerAdd": "Name the customer",
+  "@tillCustomerAdd": {
+    "description": "#4583: the basket's and the cell's action that opens the customer picker while no customer is named"
+  },
+  "tillCustomerNone": "No customer",
+  "@tillCustomerNone": {
+    "description": "#4583: the picker's choice of a sale to nobody named"
+  },
+  "tillCustomerRequired": "This business names a customer on every sale",
+  "@tillCustomerRequired": {
+    "description": "#4583: said while no customer is named where the business refuses a sale without one"
+  },
+  "tillCustomerSearch": "Find a member",
+  "@tillCustomerSearch": {
+    "description": "#4583: the picker's search field over the business's members"
+  },
   "tillDayAmountLine": "{label}: {amount}",
   "@tillDayAmountLine": {
     "description": "#4367 till sessions: the cash drawer",
@@ -57607,9 +57631,9 @@
   "@tillNoteHint": {
     "description": "#4583: helper text under the note field: where the note goes"
   },
-  "tillNoteOffline": "No note while the till sells offline",
+  "tillNoteOffline": "No customer or note while the till sells offline",
   "@tillNoteOffline": {
-    "description": "#4583: said in the note cell while the till sells offline, where a sale keeps no note"
+    "description": "#4583: said in the customer-and-note cell while the till sells offline, where a sale keeps neither a customer nor a note"
   },
   "tillNoteTitle": "Note on the receipt",
   "@tillNoteTitle": {

@@ -54,6 +54,10 @@ class WorkTimeTile extends StatelessWidget {
 /// year, two. Bounded by BookingPolicies.minHorizonDays/maxHorizonDays.
 const horizonOptions = <int>[7, 14, 30, 60, 90, 120, 180, 365, 730];
 
+/// #4572 -- the longest-series choices, from a month to the ten years
+/// BookingPolicies.maxSeriesDaysCeiling allows; 180 is the server's default.
+const seriesOptions = <int>[30, 60, 90, 180, 365, 730, 1095, 1825, 3650];
+
 /// The duration choices, in minutes, from the 5-minute floor to a full
 /// day — the ceiling, because a booking ends on the day it starts (#644).
 const durationOptions = <int>[

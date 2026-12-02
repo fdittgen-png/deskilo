@@ -221,6 +221,8 @@
  "availLimits": "Booking limits",
  "availHorizon": "Advance booking horizon",
  "availHorizonHint": "Beyond it, the booking is refused.",
+ "availSeries": "Longest series",
+ "availSeriesHint": "A later end of a repeating booking is refused.",
  "availMinDuration": "Minimum duration",
  "availMinDurationHint": "An arrival at 11:45 with a 12:00 boundary is refused as too short.",
  "availMaxDuration": "Maximum duration",

@@ -2505,6 +2505,7 @@
 <p><strong>Stock on the keys.</strong> An item whose till setting <strong>Show the stock at the till</strong> is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (<strong>12 in stock</strong>). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on <strong>Stock on the till keys</strong> on the <strong>Features</strong> screen first.</p>
 <h4>Basket</h4>
 <p>The <strong>Basket</strong> lists what the customer buys, in the order rung up; empty, it says <em>Tap an item to start a sale.</em> Tap a line to change its <strong>Quantity sold</strong>, or take it out with <em>Take … out of the basket</em>, as long as it is not paid. The server prices each line again after a change, and the till shows <strong>Total to pay</strong> with the tax included.</p>
+<p><strong>Name the customer</strong> under the lines picks the member the sale is made to, found by name; the receipt is then theirs. <strong>Customer</strong> changes it until the sale is paid, and <strong>No customer</strong> takes it away. Where the business names a customer on every sale (the counter setting <strong>Sales without a named customer</strong>), the till says so while none is named, and refuses the payment without one. The next customer starts without one. While the till sells offline, a sale keeps no customer.</p>
 <p><strong>Add a note</strong> under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with <strong>Note on the receipt</strong> until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.</p>
 <h4>Quick keys</h4>
 <p>Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; <strong>All</strong> shows every key. A scanner types into <strong>Scan a code</strong>: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (<strong>Scan with the camera</strong>) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings.</p>
@@ -2548,7 +2549,7 @@
 <h4>The grid</h4>
 <p>Each widget sits on the grid of the width chosen above it. Long press a widget and drag it to another place (with a mouse, press and drag): an outline shows where it lands, in red where it cannot go, and it goes back if you let go there. The handle at the corner of the selected widget makes it larger or smaller. The buttons under the grid do the same one step at a time, and on a keyboard the arrow keys move the selected widget and Shift with an arrow key resizes it. A widget never leaves the grid, never lies on another and never gets smaller than its tool needs.</p>
 <h4>Widgets you can add</h4>
-<p><strong>Add a widget</strong> lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer's note. An item key asks which item it sells; a function key asks which function it runs.</p>
+<p><strong>Add a widget</strong> lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer and note. An item key asks which item it sells; a function key asks which function it runs.</p>
 <p>At the till these follow the sale. <strong>Total and change</strong> shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. <strong>Suggested cash notes</strong> offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.</p>
 <h4>Preview</h4>
 <p>The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, <strong>Show the preview</strong> opens it under the grid.</p>
@@ -3031,11 +3032,12 @@
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/availability">Availability</a>, find <strong>Simultaneous reservations per member</strong> and use the minus and plus buttons.</li>
-<li>Under <strong>Booking limits</strong>, set <strong>Advance booking horizon</strong>, <strong>Minimum duration</strong> and <strong>Maximum duration</strong>.</li>
+<li>Under <strong>Booking limits</strong>, set <strong>Advance booking horizon</strong>, <strong>Longest series</strong>, <strong>Minimum duration</strong> and <strong>Maximum duration</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li><strong>Simultaneous reservations per member</strong> is how many overlapping bookings one member may hold. 1 keeps one place at a time.</li>
+<li><strong>Longest series</strong> is how many days after its first booking a repeating booking may run (180 days unless you change it). A later end is refused.</li>
 <li>A booking ends on the day it starts, so a full day is the longest it can be.</li>
 <li>The minimum cannot exceed the maximum, otherwise no booking would be accepted. The screen warns you.</li>
 <li>Every refusal names the limit and its value.</li>

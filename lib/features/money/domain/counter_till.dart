@@ -246,9 +246,23 @@ class TillDraft {
 /// #4583 -- the longest customer's note a sale keeps, in characters: the server refuses a longer one.
 const tillNoteMaxLength = 500;
 
-/// What a draft carries besides its lines: the till the sale is made on, and (#4583) the customer's note.
+/// #4583 -- the customer a counter sale is made to: one of the business's members, by id and the name the till shows.
+class TillCustomer {
+  const TillCustomer({required this.id, required this.name});
+
+  final String id;
+  final String name;
+
+  @override
+  bool operator ==(Object other) => other is TillCustomer && other.id == id && other.name == name;
+
+  @override
+  int get hashCode => Object.hash(id, name);
+}
+
+/// What a draft carries besides its lines: the till the sale is made on, and (#4583) its customer and the customer's note.
 class TillDraftHeader {
-  const TillDraftHeader({this.tillId, this.note = ''});
+  const TillDraftHeader({this.tillId, this.note = '', this.customerId});
 
   /// The till the sale is made on: a business that runs till sessions needs one with an open session.
   final String? tillId;
@@ -256,7 +270,14 @@ class TillDraftHeader {
   /// The customer's note the receipt prints; empty for none.
   final String note;
 
-  Map<String, Object?> toJson() => {'till_id': ?tillId, if (note.trim().isNotEmpty) 'note': note.trim()};
+  /// #4583 -- the member the sale is made to (the receipt's customer); null for a sale to nobody named.
+  final String? customerId;
+
+  Map<String, Object?> toJson() => {
+    'till_id': ?tillId,
+    if (note.trim().isNotEmpty) 'note': note.trim(),
+    'financial_subject_id': ?customerId,
+  };
 }
 
 /// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale, named by its [tenderId] (the server knows its amount).

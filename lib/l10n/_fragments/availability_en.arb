@@ -194,6 +194,14 @@
   "@policyHorizonDesc": {
     "description": "#649 - advance_horizon_days explanation"
   },
+  "policySeriesTitle": "Longest series",
+  "@policySeriesTitle": {
+    "description": "#4572 - max_series_days control title"
+  },
+  "policySeriesDesc": "How many days after its first booking a repeating booking may run. A later end is refused.",
+  "@policySeriesDesc": {
+    "description": "#4572 - max_series_days explanation"
+  },
   "policyMinDurationTitle": "Minimum duration",
   "@policyMinDurationTitle": {
     "description": "#649 - min_duration_minutes control title"

@@ -55,6 +55,8 @@
   "@policyHorizonDesc": {
     "description": "#649 - advance_horizon_days explanation"
   },
+  "policySeriesTitle": "Längste Serie",
+  "policySeriesDesc": "Wie viele Tage nach ihrer ersten Buchung eine wiederkehrende Buchung laufen darf. Ein späteres Ende wird abgelehnt.",
   "policyMinDurationTitle": "Mindestdauer",
   "@policyMinDurationTitle": {
     "description": "#649 - min_duration_minutes control title"

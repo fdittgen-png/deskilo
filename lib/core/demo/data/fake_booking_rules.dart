@@ -165,6 +165,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
         p.copyWith(minDurationMinutes: value),
       BookingPolicies.maxDurationMinutesKey =>
         p.copyWith(maxDurationMinutes: value),
+      BookingPolicies.maxSeriesDaysKey => p.copyWith(maxSeriesDays: value),
       _ => p,
     };
   }

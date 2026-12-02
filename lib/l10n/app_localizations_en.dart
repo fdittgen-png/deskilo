@@ -27783,6 +27783,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Walk-up check-ins stay possible, evening overtime included; booking ahead outside the hours is refused.';
 
   @override
+  String get policySeriesDesc =>
+      'How many days after its first booking a repeating booking may run. A later end is refused.';
+
+  @override
+  String get policySeriesTitle => 'Longest series';
+
+  @override
   String get policySimultaneousDesc =>
       'How many overlapping bookings one member may hold. 1 keeps one place at a time.';
 
@@ -43304,6 +43311,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
+  String get tillCustomerAdd => 'Name the customer';
+
+  @override
+  String get tillCustomerNone => 'No customer';
+
+  @override
+  String get tillCustomerRequired =>
+      'This business names a customer on every sale';
+
+  @override
+  String get tillCustomerSearch => 'Find a member';
+
+  @override
   String tillDayAmountLine(String label, String amount) {
     return '$label: $amount';
   }
@@ -44180,7 +44200,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillNoteHint => 'Printed on the customer\'s receipt';
 
   @override
-  String get tillNoteOffline => 'No note while the till sells offline';
+  String get tillNoteOffline =>
+      'No customer or note while the till sells offline';
 
   @override
   String get tillNoteTitle => 'Note on the receipt';

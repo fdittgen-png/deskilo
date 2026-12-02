@@ -45,7 +45,7 @@
 
       "lib/features/money/presentation/screens/billing_screen.dart": 576,
 
-      "lib/features/money/presentation/till_session.dart": 517,
+      "lib/features/money/presentation/till_session.dart": 531,
 
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
@@ -1222,7 +1222,6 @@
     {"id":"lib/features/workspace/domain/bi_report_pdf.dart#buildBiReportPdf({required String title,required String workspaceName,required String subtitle,required String producedOn,required String estimateNote,required List<BiDashboardContent> sections,required pw.Font baseFont,required pw.Font boldFont,RenderedReport? report,Map<String, Uint8List> images,String pageLabel,String watermark})","cog":1,"cyc":3,"len":37,"params":12},
     {"id":"lib/features/workspace/domain/bi_report_pdf.dart#_evolution(BiDashboardContent c)","cog":51,"cyc":26,"len":130,"params":1},
     {"id":"lib/features/workspace/domain/bi_view_memory.dart#InMemoryBiViewRepository.save(String workspaceId,{String? id,required BiViewScope scope,required String name,required BiViewDefinition definition,required int expectedRevision,String? requestId})","cog":16,"cyc":20,"len":61,"params":7},
-    {"id":"lib/features/workspace/domain/booking_policies.dart#BookingPolicies.copyWith({bool? allowPastBookings,bool? adminCheckOut,OutsideHoursMode? outsideHoursMode,int? simultaneousReservations,int? advanceHorizonDays,int? minDurationMinutes,int? maxDurationMinutes,LegendProfile? legendProfile})","cog":0,"cyc":9,"len":21,"params":8},
     {"id":"lib/features/workspace/domain/feature_assessment_evidence.dart#validateAssessmentsAgainstLedger({required Map<WorkspaceFeature, FeatureAssessment> assessments,required List<LedgerCapability> ledger})","cog":36,"cyc":20,"len":53,"params":2},
     {"id":"lib/features/workspace/domain/feature_lifecycle.dart#validateFeatureAssessments({required Map<WorkspaceFeature, FeatureAssessment> assessments,required Map<String, FeatureAssessment> retired,required Set<String> evidenceIds})","cog":47,"cyc":29,"len":76,"params":3},
     {"id":"lib/features/workspace/domain/member_sheet_actions.dart#memberSheetActions(MemberSheetFacts f)","cog":37,"cyc":65,"len":50,"params":1},
