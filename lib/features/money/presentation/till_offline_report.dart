@@ -43,7 +43,7 @@ class _OfflineReportBody extends StatelessWidget {
         if (report.accepted > 0) Text(l10n.tillOfflineReportAccepted(report.accepted), key: const ValueKey('till-offline-accepted')),
         for (final r in report.refused) ...[
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.tillOfflineReportRefused(r.seq, tillOfflineReasonText(l10n, r.reason)), key: ValueKey('till-offline-refused-${r.seq}')),
+          Text(l10n.tillOfflineReportRefused(r.seq, tillOfflineReasonText(l10n, r.refusal)), key: ValueKey('till-offline-refused-${r.seq}')),
         ],
         if (report.gaps.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),

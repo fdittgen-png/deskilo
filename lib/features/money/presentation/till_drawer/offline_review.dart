@@ -51,7 +51,7 @@ class TillOfflineReview extends ConsumerWidget {
             Text(
               l10n.tillOfflineReportRefused(
                 r.seq,
-                tillOfflineReasonText(l10n, r.reason),
+                tillOfflineReasonText(l10n, r.refusal),
               ),
               key: ValueKey('drawer-offline-refused-${r.seq}'),
             ),

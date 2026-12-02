@@ -54,11 +54,11 @@ void main() {
         'unknown',
         'legacy_unknown',
       ]) {
-        expect(reminderStatusLabel(l10n, status), isNotEmpty);
+        expect(reminderStatusLabel(l10n, ReminderDelivery.fromWire(status)), isNotEmpty);
       }
       expect(
-        reminderStatusLabel(l10n, 'provider_accepted'),
-        isNot(reminderStatusLabel(l10n, 'declared_delivered')),
+        reminderStatusLabel(l10n, ReminderDelivery.providerAccepted),
+        isNot(reminderStatusLabel(l10n, ReminderDelivery.declaredDelivered)),
       );
     }
   });

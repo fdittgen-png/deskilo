@@ -8,6 +8,7 @@
 // invoice's own currency, never the sender's on a guess; one attempt id per
 // press, reused when the person retries it.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/presentation/reminder_email_actions.dart';
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
@@ -327,11 +328,11 @@ void main() {
 
   test('the history names the e-mail provider for an e-mailed reminder', () {
     expect(
-      reminderStatusLabel(l10n, 'provider_accepted', email: true),
+      reminderStatusLabel(l10n, ReminderDelivery.providerAccepted, email: true),
       l10n.reminderStatusEmailAccepted,
     );
     expect(
-      reminderStatusLabel(l10n, 'provider_accepted'),
+      reminderStatusLabel(l10n, ReminderDelivery.providerAccepted),
       l10n.reminderStatusAccepted,
     );
   });

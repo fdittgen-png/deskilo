@@ -17,6 +17,49 @@ enum DeploymentDirection {
 /// (configuration or master data), what it depends on, and the
 /// workspace keys and tables it owns. The server's registry
 /// (`deployable_entities`) is the source; this is its reading.
+/// #4418 -- a deployable entity as the server names it, decoded once for
+/// its words; an entity a newer server offers is [unknown] and shown by its key.
+enum DeploymentEntity {
+  identity('identity'),
+  vat('vat'),
+  tariffs('tariffs'),
+  services('services'),
+  packages('packages'),
+  accessories('accessories'),
+  sites('sites'),
+  floorPlan('floor_plan'),
+  bookingRules('booking_rules'),
+  validationRules('validation_rules'),
+  roles('roles'),
+  paymentInstructions('payment_instructions'),
+  reminders('reminders'),
+  documentDesign('document_design'),
+  documentLinks('document_links'),
+  closureDays('closure_days'),
+  invitations('invitations'),
+  features('features'),
+  branding('branding'),
+  fieldDefinitions('field_definitions'),
+  workspaceRoles('workspace_roles'),
+  creditProducts('credit_products'),
+
+  /// An entity this app does not name.
+  unknown('');
+
+  const DeploymentEntity(this.wire);
+
+  /// The key the server sends.
+  final String wire;
+
+  /// [raw] as this app reads it; a key it does not know is [unknown].
+  static DeploymentEntity fromWire(String? raw) {
+    for (final e in values) {
+      if (e != unknown && e.wire == raw) return e;
+    }
+    return unknown;
+  }
+}
+
 class DeployableEntity {
   const DeployableEntity({
     required this.key,

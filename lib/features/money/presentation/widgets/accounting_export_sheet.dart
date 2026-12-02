@@ -148,29 +148,26 @@ class _FormatTile extends StatelessWidget {
     );
   }
 
-  IconData get _icon => switch (format.id) {
-        'fec' ||
-        'datev' ||
-        'sage50' ||
-        'xero_invoice_csv' ||
-        'ch_kmu' ||
-        'banana_transactions' ||
-        'business_central_journal_xlsx' ||
-        'sage50_ca' => Icons.table_chart_outlined,
-        'saft' ||
-        'saft_pt' ||
-        'saft_no' ||
-        'saft_dk' ||
-        'saft_ro' ||
-        'saft_at' ||
-        'faia_lu' ||
-        'saft_oecd_full' => Icons.code_outlined,
-        'audit_trail' => Icons.fact_check_outlined,
-        'bundle' || 'gobd' => Icons.archive_outlined,
-        _ => Icons.description_outlined,
+  /// #4418 -- by the writer family the format declares, never by its id.
+  IconData get _icon => switch (format.kind) {
+        ExportKind.fec ||
+        ExportKind.datev ||
+        ExportKind.sage ||
+        ExportKind.xeroInvoices ||
+        ExportKind.swissKmu ||
+        ExportKind.swissBanana ||
+        ExportKind.bcJournal ||
+        ExportKind.sage50CaJournal => Icons.table_chart_outlined,
+        ExportKind.saft || ExportKind.saftPortugal || ExportKind.saftFinancial => Icons.code_outlined,
+        ExportKind.auditTrail => Icons.fact_check_outlined,
+        ExportKind.archiveBundle || ExportKind.gobd => Icons.archive_outlined,
+        ExportKind.accountantCsv ||
+        ExportKind.frEReporting ||
+        ExportKind.bookReport ||
+        ExportKind.genericJournal => Icons.description_outlined,
       };
 
-  String get _name => accountingFormatName(l10n, format.id);
+  String get _name => accountingFormatName(l10n, format);
 
   /// What the file claims. Deliberately blunt: this is the sentence that
   /// stops someone filing an accountant's working file as a tax return.
@@ -181,28 +178,34 @@ class _FormatTile extends StatelessWidget {
       };
 }
 
-/// The name of the format [id] on screen.
-String accountingFormatName(AppLocalizations l10n, String id) => switch (id) {
-  'fec' => l10n.invoiceExportFec,
-  'saft' => l10n.invoiceExportSafT,
-  'saft_pt' => l10n.invoiceExportSafTPt,
+/// The name of [format] on screen: by its writer family (#4418); the SAF-T
+/// Financial family names its country's file, and a format without words of
+/// its own (a book report, a country not worded yet) reads as its id.
+String accountingFormatName(AppLocalizations l10n, AccountingFormat format) => switch (format.kind) {
+  ExportKind.fec => l10n.invoiceExportFec,
+  ExportKind.saft => l10n.invoiceExportSafT,
+  ExportKind.saftPortugal => l10n.invoiceExportSafTPt,
+  ExportKind.saftFinancial => _saftFinancialName(l10n, format.id),
+  ExportKind.datev => l10n.invoiceExportDatev,
+  ExportKind.sage => l10n.invoiceExportSage,
+  ExportKind.xeroInvoices => l10n.invoiceExportXeroInvoiceCsv,
+  ExportKind.swissKmu => l10n.invoiceExportSwissKmu,
+  ExportKind.swissBanana => l10n.invoiceExportBanana,
+  ExportKind.bcJournal => l10n.invoiceExportBcJournal,
+  ExportKind.sage50CaJournal => l10n.invoiceExportSage50Ca,
+  ExportKind.accountantCsv => l10n.invoiceExportAccountantCsv,
+  ExportKind.genericJournal => l10n.invoiceExportGenericJournal,
+  ExportKind.auditTrail => l10n.invoiceExportAuditTrail,
+  ExportKind.frEReporting => l10n.invoiceExportFrEReporting,
+  ExportKind.archiveBundle => l10n.invoiceExportBundle,
+  ExportKind.gobd => l10n.invoiceExportGobd,
+  ExportKind.bookReport => format.id,
+};
+
+String _saftFinancialName(AppLocalizations l10n, String id) => switch (id) {
   'saft_no' => l10n.invoiceExportSafTNo,
   'faia_lu' => l10n.invoiceExportFaiaLu,
   'saft_at' => l10n.invoiceExportSafTAt,
   'saft_oecd_full' => l10n.invoiceExportSafTFull,
-  'datev' => l10n.invoiceExportDatev,
-  'sage50' => l10n.invoiceExportSage,
-  'xero_invoice_csv' => l10n.invoiceExportXeroInvoiceCsv,
-  'ch_kmu' => l10n.invoiceExportSwissKmu,
-  'banana_transactions' => l10n.invoiceExportBanana,
-  'business_central_journal_xlsx' => l10n.invoiceExportBcJournal,
-  'sage50_ca' => l10n.invoiceExportSage50Ca,
-  'accountant_csv' =>
-    l10n.invoiceExportAccountantCsv,
-  'generic_journal_csv' => l10n.invoiceExportGenericJournal,
-  'audit_trail' => l10n.invoiceExportAuditTrail,
-  'fr_ereporting' => l10n.invoiceExportFrEReporting,
-  'bundle' => l10n.invoiceExportBundle,
-  'gobd' => l10n.invoiceExportGobd,
   _ => id,
 };

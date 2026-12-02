@@ -17,6 +17,7 @@ import 'report_defaults_batch.dart';
 import 'report_defaults_books.dart';
 import 'report_defaults_customer_statement.dart';
 import 'report_defaults_trading.dart';
+import 'report_preset_style.dart';
 import 'vat_declaration_report_defaults.dart';
 
 export 'report_defaults_batch.dart';
@@ -49,7 +50,7 @@ String _legalFooter(AppLocalizations l10n) => '''
 /// legally complete (#480).
 @visibleForTesting
 InvoicePdfTemplate defaultInvoiceTemplate(AppLocalizations l10n) {
-  final classic = _invoicePresetBands(l10n, 'classic');
+  final classic = _invoicePresetBands(l10n, ReportPresetStyle.classic);
   return InvoicePdfTemplate(
     header: classic.header,
     body: classic.body,
@@ -57,7 +58,7 @@ InvoicePdfTemplate defaultInvoiceTemplate(AppLocalizations l10n) {
   );
 }
 
-ReportBands _invoicePresetBands(AppLocalizations l10n, String id) {
+ReportBands _invoicePresetBands(AppLocalizations l10n, ReportPresetStyle style) {
   final title =
       '{% if credit_note %}${l10n.invoicePdfCreditNote}{% elsif proforma %}${l10n.invoicePdfProforma}{% else %}${l10n.invoicePdfTitle}{% endif %}';
   // Row 1 of the facture layout (#482): brand left, document title +
@@ -109,8 +110,8 @@ ${l10n.vatPdfNet} | {{ net_total }}
 {% if exemption_reason != "" %}> {{ exemption_reason }}
 {% endif %}{% if vat_exigibility_mention != "" %}> {{ vat_exigibility_mention }}
 {% endif %}> {{ payment_terms }}{% if escompte != "" %} — {{ escompte }}{% endif %}''';
-  switch (id) {
-    case 'simple':
+  switch (style) {
+    case ReportPresetStyle.simple:
       return ReportBands(
         header: '''
 $brandRow
@@ -123,7 +124,7 @@ $totalsBlock
 $mentions''',
         footer: _legalFooter(l10n),
       );
-    case 'verbose':
+    case ReportPresetStyle.verbose:
       return ReportBands(
         header: '''
 $brandRow
@@ -145,7 +146,7 @@ ${l10n.vatPdfNet} | {{ net_total }}
 $mentions''',
         footer: _legalFooter(l10n),
       );
-    case 'formal':
+    case ReportPresetStyle.formal:
       return ReportBands(
         header: '''
 :::
@@ -175,7 +176,7 @@ ${_legalFooter(l10n)}
 ${l10n.reportRegards},
 {{ issued_by }}''',
       );
-    default: // classic — the built-in default, the facture layout.
+    case ReportPresetStyle.classic: // the built-in default, the facture layout.
       return ReportBands(
         header: '''
 $brandRow
@@ -196,7 +197,7 @@ $mentions''',
 /// language over the reminder data — the owner edits any level
 /// independently in the report editor.
 ReportBands defaultReminderBands(int level, AppLocalizations l10n) =>
-    _reminderPresetBands(level, l10n, 'classic');
+    _reminderPresetBands(level, l10n, ReportPresetStyle.classic);
 
 String _reminderTitle(int level, AppLocalizations l10n) => level <= 1
     ? (l10n.reminderPdfTitleFriendly)
@@ -207,7 +208,7 @@ String _reminderOpening(int level, AppLocalizations l10n) => level <= 1
     : (l10n.reminderPdfOpeningFirm);
 
 ReportBands _reminderPresetBands(
-    int level, AppLocalizations l10n, String id) {
+    int level, AppLocalizations l10n, ReportPresetStyle style) {
   final title = _reminderTitle(level, l10n);
   final opening = _reminderOpening(level, l10n);
   final invoiceRecap = '''
@@ -222,8 +223,8 @@ ReportBands _reminderPresetBands(
   const clauses =
       '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
       '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}';
-  switch (id) {
-    case 'simple':
+  switch (style) {
+    case ReportPresetStyle.simple:
       return ReportBands(
         header: '# $title',
         body: '''
@@ -232,7 +233,7 @@ ReportBands _reminderPresetBands(
 = ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
         footer: '$clauses\n$closing',
       );
-    case 'verbose':
+    case ReportPresetStyle.verbose:
       return ReportBands(
         header: '''
 # $title
@@ -252,7 +253,7 @@ $clauses
 = ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
         footer: closing,
       );
-    case 'formal':
+    case ReportPresetStyle.formal:
       return ReportBands(
         header: '''
 ${_sellerBlock(l10n)}
@@ -278,7 +279,7 @@ $closing
 ${l10n.reportRegards},
 {{ workspace }}''',
       );
-    default: // classic
+    case ReportPresetStyle.classic:
       return ReportBands(
         header: '''
 # $title
@@ -302,19 +303,19 @@ $clauses
 /// The built-in member-statement document (#476) as editable bands —
 /// the CLASSIC preset.
 ReportBands _defaultStatementBands(AppLocalizations l10n) =>
-    _statementPresetBands(l10n, 'classic');
+    _statementPresetBands(l10n, ReportPresetStyle.classic);
 
-ReportBands _statementPresetBands(AppLocalizations l10n, String id) {
+ReportBands _statementPresetBands(AppLocalizations l10n, ReportPresetStyle style) {
   const lines = '{% for line in lines %}'
       '{{ line.label }} | {{ line.amount }}\n{% endfor %}';
   final balance = '= ${l10n.bookReportBalance} | {{ total }}';
-  switch (id) {
-    case 'simple':
+  switch (style) {
+    case ReportPresetStyle.simple:
       return ReportBands(
         header: '# {{ member }} — {{ period }}',
         body: [lines, balance].join(),
       );
-    case 'verbose':
+    case ReportPresetStyle.verbose:
       return ReportBands(
         header: '''
 # ${l10n.billPdfTitle} — {{ period }}
@@ -328,7 +329,7 @@ ${l10n.invoicePdfCharges} | {{ charges }}
 ${l10n.invoicePdfPayments} | {{ payments }}
 $balance''',
       );
-    case 'formal':
+    case ReportPresetStyle.formal:
       return ReportBands(
         header: '''
 ${_sellerBlock(l10n)}
@@ -347,7 +348,7 @@ $balance''',
 ${l10n.reportRegards},
 {{ workspace }}''',
       );
-    default: // classic
+    case ReportPresetStyle.classic:
       return ReportBands(
         header: '''
 # ${l10n.billPdfTitle} — {{ period }}
@@ -362,13 +363,13 @@ ${l10n.reportRegards},
 /// The FINANCIAL AGREEMENT document (#494) as editable bands.
 ReportBands _defaultAgreementBands(AppLocalizations l10n) =>
     _simpleDocPresetBands(
-        l10n, 'classic', l10n.reportDocAgreement,
+        l10n, ReportPresetStyle.classic, l10n.reportDocAgreement,
         subtitle: '{{ member }}');
 
 /// The MONTHLY PAYMENTS document (#494) as editable bands.
 ReportBands _defaultPaymentsBands(AppLocalizations l10n) =>
     _simpleDocPresetBands(
-        l10n, 'classic', l10n.reportDocPayments,
+        l10n, ReportPresetStyle.classic, l10n.reportDocPayments,
         subtitle: '{{ member }} — {{ period }}',
         // #955 — the period's payments and the balance are two figures;
         // the template names both, and pending payments apart from
@@ -473,7 +474,7 @@ ReportBands _defaultWorkspaceBands(AppLocalizations l10n) => ReportBands(
 /// footer. [totalsLine] defaults to the plain balance row.
 ReportBands _simpleDocPresetBands(
   AppLocalizations l10n,
-  String id,
+  ReportPresetStyle style,
   String title, {
   required String subtitle,
   String? totalsLine,
@@ -482,13 +483,13 @@ ReportBands _simpleDocPresetBands(
       totalsLine ?? '= ${l10n.bookReportBalance} | {{ total }}';
   const lines = '{% for line in lines %}'
       '{{ line.label }} | {{ line.amount }}\n{% endfor %}';
-  switch (id) {
-    case 'simple':
+  switch (style) {
+    case ReportPresetStyle.simple:
       return ReportBands(
         header: '# $title\n$subtitle',
         body: [lines, totals].join(),
       );
-    case 'verbose':
+    case ReportPresetStyle.verbose:
       return ReportBands(
         header: '''
 # $title
@@ -498,7 +499,7 @@ ${_sellerBlock(l10n)}
         body: '$lines---\n$totals',
         footer: _legalFooter(l10n),
       );
-    case 'formal':
+    case ReportPresetStyle.formal:
       return ReportBands(
         header: '''
 ${_sellerBlock(l10n)}
@@ -517,7 +518,7 @@ $totals''',
 ${l10n.reportRegards},
 {{ workspace }}''',
       );
-    default: // classic
+    case ReportPresetStyle.classic:
       return ReportBands(
         header: '''
 # $title
@@ -544,18 +545,6 @@ class ReportPreset {
   final ReportBands bands;
 }
 
-/// The four preset ids every document ships (#480). The FIRST is the
-/// built-in default the uncustomized document renders with.
-@visibleForTesting
-const List<String> reportPresetIds = ['classic', 'simple', 'verbose', 'formal'];
-
-String _presetName(String id, AppLocalizations l10n) => switch (id) {
-      'simple' => l10n.reportPresetSimple,
-      'verbose' => l10n.reportPresetVerbose,
-      'formal' => l10n.reportPresetFormalLetter,
-      _ => l10n.reportPresetClassic,
-    };
-
 /// Presets for a STRING document id (#476/#480): 'invoice', 'proforma',
 /// 'statement', or 'rN' for reminder level N. Proforma shares the
 /// invoice presets (its `{% if proforma %}` branches flip the title).
@@ -567,13 +556,13 @@ List<ReportPreset> presetsForDoc(String docId, AppLocalizations l10n) {
   // surviving here). An unknown id now gets EMPTY bands, which the
   // designer shows as such, instead of silently editing reminder 1.
   final kind = reportKindById(docId, reminderLevels: kMaxReminderLevels);
-  ReportBands bands(String id) => switch (kind?.slot) {
+  ReportBands bands(ReportPresetStyle style) => switch (kind?.slot) {
         ReportRootSlot() || ReportProformaSlot() =>
-          _invoicePresetBands(l10n, id),
-        ReportStatementSlot() => _statementPresetBands(l10n, id),
+          _invoicePresetBands(l10n, style),
+        ReportStatementSlot() => _statementPresetBands(l10n, style),
         // #494 — the further documents share the letter shape.
         ReportDocSlot(key: 'agreement') => _simpleDocPresetBands(
-            l10n, id, l10n.reportDocAgreement,
+            l10n, style, l10n.reportDocAgreement,
             subtitle: '{{ member }}'),
         ReportDocSlot(key: 'payments') => _defaultPaymentsBands(l10n),
         ReportDocSlot(key: 'usage') => defaultUsageBands(l10n),
@@ -584,7 +573,7 @@ List<ReportPreset> presetsForDoc(String docId, AppLocalizations l10n) {
         // offer ways to break them.
         ReportDocSlot() => defaultBandsForDoc(docId, l10n),
         ReportReminderSlot(:final level) =>
-          _reminderPresetBands(level, l10n, id),
+          _reminderPresetBands(level, l10n, style),
         null => ReportBands.empty,
       };
 
@@ -595,8 +584,8 @@ List<ReportPreset> presetsForDoc(String docId, AppLocalizations l10n) {
         name: l10n.reportPresetProfessional,
         bands: defaultBandsForDoc(docId, l10n),
       ),
-    for (final id in reportPresetIds)
-      ReportPreset(id: id, name: _presetName(id, l10n), bands: bands(id)),
+    for (final style in ReportPresetStyle.values)
+      ReportPreset(id: style.name, name: reportPresetName(style, l10n), bands: bands(style)),
   ];
 }
 

@@ -7,6 +7,60 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+/// #4418 -- what is known about a reminder's delivery, decoded once.
+enum ReminderDelivery {
+  prepared('prepared'),
+  queued('queued'),
+  providerAccepted('provider_accepted'),
+  declaredDelivered('declared_delivered'),
+  failed('failed'),
+
+  /// The push service never answered: said as such, not as a delivery.
+  unanswered('unknown'),
+
+  /// `legacy_unknown`, or a status a newer server sent (#3730): a reminder
+  /// from before the evidence was kept.
+  legacy('');
+
+  const ReminderDelivery(this.wire);
+
+  /// The status the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; a status it does not know is [legacy].
+  static ReminderDelivery fromWire(String? raw) {
+    for (final d in values) {
+      if (d != legacy && d.wire == raw) return d;
+    }
+    return legacy;
+  }
+}
+
+/// #4418 -- who prepared a reminder: by hand, by the daily sweep, or not recorded.
+enum ReminderOrigin {
+  manual('manual'),
+  automatic('automatic'),
+
+  /// `legacy`, or an origin a newer server sent.
+  legacy('');
+
+  const ReminderOrigin(this.wire);
+
+  /// The origin the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; an origin it does not know is [legacy].
+  static ReminderOrigin fromWire(String? raw) {
+    for (final o in values) {
+      if (o != legacy && o.wire == raw) return o;
+    }
+    return legacy;
+  }
+}
+
+/// The channel of an attempt made by e-mail (#3673).
+const _emailChannel = 'email';
+
 /// One delivery attempt of a reminder, as appended on the server.
 class ReminderAttempt {
   const ReminderAttempt({
@@ -73,4 +127,14 @@ class ReminderEvidence {
   final int? collectibleCents;
   final String? currency;
   final List<ReminderAttempt> attempts;
+
+  /// [status] as this app reads it.
+  ReminderDelivery get delivery => ReminderDelivery.fromWire(status);
+
+  /// [origin] as this app reads it.
+  ReminderOrigin get preparedBy => ReminderOrigin.fromWire(origin);
+
+  /// The reminder left by e-mail (#3673): its provider is the e-mail
+  /// provider and a confirmation is a person's.
+  bool get sentByEmail => attempts.any((a) => a.channel == _emailChannel);
 }

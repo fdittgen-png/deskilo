@@ -4,32 +4,52 @@
 // named unknown, and the screen says the neutral wording for it.
 import 'dart:convert';
 
+import 'package:deskilo/core/calendar/calendar_item.dart';
+import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
+import 'package:deskilo/core/settings/setting_group.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
+import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/data/supabase_service_fulfilment_repository.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
+import 'package:deskilo/features/money/domain/accounting_format.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/payment_provider.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_missing.dart';
+import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/presentation/engagements/engagement_text.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/report_kind_labels.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
+import 'package:deskilo/features/money/presentation/till_text.dart';
+import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_provider_section.dart';
 import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.dart';
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sales_tax.dart';
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart';
+import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
+import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/domain/workspace_document.dart';
+import 'package:deskilo/features/workspace/presentation/screens/documents_screen.dart';
+import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -131,6 +151,55 @@ void main() {
       expect(subject, _en.numberSequenceJournalUnknown);
       expect(subject, isNot(_en.featureInvoicing));
       expect(text.subject({'kind': 'number_sequence', 'journal': 'credit_note'}), _en.numberSequenceJournalCreditNote);
+    });
+  });
+
+  group('assistant setup proposal (kind and fields)', () {
+    final text = McpSetupChangeText(_en, AppFormat.fallback);
+    String change(String field, Object? from, Object? to) => text.change({
+          'kind': 'number_sequence',
+          'changes': [
+            {'field': field, 'from': from, 'to': to},
+          ],
+        })!;
+
+    test('every kind and field reads back; one from the future is said nothing about or shown as itself', () {
+      for (final k in McpSetupKind.values) {
+        if (k == McpSetupKind.unknown) continue;
+        expect(McpSetupKind.fromWire(k.wire), k);
+      }
+      for (final f in McpSetupField.values) {
+        if (f == McpSetupField.other) continue;
+        expect(McpSetupField.fromWire(f.wire), f);
+      }
+      expect(text.subject({'kind': 'parking_rules_future'}), isNull);
+      expect(text.change({'kind': 'parking_rules_future'}), isNull);
+      expect(change('colour_future', 'a', 'b'), _en.mcpConfirmFieldChange('colour_future', 'a', 'b'));
+    });
+
+    test('a series field is worded as the series screen words it', () {
+      expect(change('digits', 4, 5), _en.mcpConfirmFieldChange(_en.numberSequenceDigits, '4', '5'));
+      expect(change('date_part', 'year', 'year_month'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceDatePart,
+            _en.numberSequenceDateYear,
+            _en.numberSequenceDateYearMonth,
+          ));
+      expect(change('date_part', 'decade_future', 'none'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceDatePart,
+            _en.numberSequenceDateNone,
+            _en.numberSequenceDateNone,
+          ));
+      expect(change('reset', 'never', 'monthly'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceReset,
+            _en.numberSequenceResetNever,
+            _en.numberSequenceResetMonthly,
+          ));
+      expect(change('address', '', 'Rue 1'), _en.mcpConfirmFieldChange(_en.workspaceAddressLabel, '—', 'Rue 1'));
+      expect(change('prefix', '', 'F-'),
+          _en.mcpConfirmFieldChange(_en.numberSequencePrefix, _en.numberSequenceDateNone, 'F-'));
     });
   });
 
@@ -371,6 +440,194 @@ void main() {
       expect(standaloneMissingList(_en, ['seller_eori_future']), 'seller_eori_future');
       expect(standaloneMissingList(_en, [InvoiceMissing.exemptionReason.wire]),
           invoiceMissingLabel(_en, InvoiceMissing.exemptionReason.wire));
+    });
+  });
+
+  group('accounting export format (named by its writer family)', () {
+    test('every offered format is worded; only a book report or an unworded country reads as its id', () {
+      final formats = {
+        for (final c in ['FR', 'DE', 'PT', 'NO', 'LU', 'AT', 'DK', 'RO', 'CH', 'GB', 'US', 'CA', 'IT', 'ES', 'PL'])
+          for (final f in formatsFor(c, reference: ActiveTaxReference.current)) f.id: f,
+      };
+      expect(formats.keys, containsAll(['fec', 'datev', 'saft_no', 'faia_lu', 'saft_pt', 'audit_trail', 'bundle']));
+      for (final f in formats.values) {
+        final asId = f.kind == ExportKind.bookReport || f.id == 'saft_dk' || f.id == 'saft_ro';
+        expect(accountingFormatName(_en, f), asId ? f.id : isNot(f.id), reason: f.id);
+      }
+      expect(accountingFormatName(_en, formats['saft_no']!), _en.invoiceExportSafTNo);
+      expect(accountingFormatName(_en, formats['faia_lu']!), _en.invoiceExportFaiaLu);
+    });
+  });
+
+  group('counter operation and offline refusal (the till)', () {
+    TillOperation op(String name, {bool supported = false}) =>
+        TillOperation(operation: name, outcome: supported ? 'supported' : 'unavailable', reason: '', note: '');
+
+    test('every known operation reads back and is worded; one from the future is shown as itself, never needed to sell',
+        () {
+      for (final o in CounterOperation.values) {
+        if (o == CounterOperation.unknown) continue;
+        expect(CounterOperation.fromWire(o.wire), o);
+        expect(tillOperationName(_en, op(o.wire)), isNot(o.wire), reason: o.wire);
+      }
+      expect(op('sign_fiscal_v2').kind, CounterOperation.unknown);
+      expect(tillOperationName(_en, op('sign_fiscal_v2')), 'sign_fiscal_v2');
+      final readiness = TillReadiness(country: 'FR', fiscalObligation: 'none', ready: false, operations: [
+        op('issue_receipt'),
+        op('reconcile_tender', supported: true),
+        op('sign_fiscal'),
+        op('sign_fiscal_v2'),
+      ]);
+      expect(readiness.blocking.map((o) => o.kind), [CounterOperation.issueReceipt]);
+    });
+
+    test('every known offline refusal is worded; any other answer is said plainly', () {
+      for (final r in OfflineSaleReason.values) {
+        if (r == OfflineSaleReason.unknown) continue;
+        expect(OfflineSaleReason.fromWire(r.wire), r);
+        expect(tillOfflineReasonText(_en, r), isNot(_en.tillOfflineReasonOther), reason: r.wire);
+      }
+      for (final raw in ['session', 'refused:DKT01', 'late_future']) {
+        expect(OfflineSaleReason.fromWire(raw), OfflineSaleReason.unknown, reason: raw);
+      }
+      expect(tillOfflineReasonText(_en, OfflineSaleReason.unknown), _en.tillOfflineReasonOther);
+    });
+  });
+
+  group('reminder delivery and origin', () {
+    test('every known status reads back; the server\'s own unknown is an unanswered push, a future one is legacy', () {
+      for (final d in ReminderDelivery.values) {
+        if (d == ReminderDelivery.legacy) continue;
+        expect(ReminderDelivery.fromWire(d.wire), d);
+        expect(reminderStatusLabel(_en, d), isNot(_en.reminderStatusLegacy), reason: d.wire);
+      }
+      expect(ReminderDelivery.fromWire('unknown'), ReminderDelivery.unanswered);
+      expect(ReminderDelivery.fromWire('legacy_unknown'), ReminderDelivery.legacy);
+      expect(ReminderDelivery.fromWire('bounced_future'), ReminderDelivery.legacy);
+      expect(reminderStatusLabel(_en, ReminderDelivery.unanswered, email: true), _en.reminderStatusEmailUnknown);
+      expect(ReminderOrigin.fromWire('automatic'), ReminderOrigin.automatic);
+      expect(ReminderOrigin.fromWire('legacy'), ReminderOrigin.legacy);
+      expect(ReminderOrigin.fromWire('api_future'), ReminderOrigin.legacy);
+    });
+
+    test('an e-mailed reminder is known by its attempts', () {
+      ReminderEvidence sent(String channel) => ReminderEvidence(
+            intentId: 'i-1',
+            level: 1,
+            origin: 'manual',
+            status: 'provider_accepted',
+            preparedAt: kTestNow,
+            attempts: [ReminderAttempt(channel: channel, outcome: 'accepted', detail: '', at: kTestNow)],
+          );
+      expect(sent('email').sentByEmail, isTrue);
+      expect(sent('push').sentByEmail, isFalse);
+      expect(sent('email').preparedBy, ReminderOrigin.manual);
+      expect(sent('email').delivery, ReminderDelivery.providerAccepted);
+    });
+  });
+
+  group('payment provider config field', () {
+    test('every field is sent under the Edge Function\'s own name, once per provider', () {
+      expect([for (final k in PaymentConfigKey.values) k.wire], [
+        'client_id', 'secret', 'env', 'webhook_id', 'return_url', 'secret_key', 'webhook_secret', 'api_key',
+      ]);
+      for (final MapEntry(key: provider, value: fields) in paymentProviderFields.entries) {
+        expect(fields.map((f) => f.key).toSet(), hasLength(fields.length), reason: provider.name);
+        for (final f in fields) {
+          expect(f.key, f.name.wire);
+        }
+      }
+    });
+  });
+
+  group('purchase purpose (what a bought line is for)', () {
+    test('every purpose reads back and has its own words; one from the future asks for a review', () {
+      for (final p in PurchasePurpose.values) {
+        expect(PurchasePurpose.fromWire(p.wire), p);
+      }
+      expect({for (final p in PurchasePurpose.values) purchasePurposeLabel(_en, p)},
+          hasLength(PurchasePurpose.values.length));
+      expect(PurchasePurpose.fromWire('lease_future'), PurchasePurpose.unresolved);
+      expect(PurchasePurpose.fromWire(null), PurchasePurpose.unresolved);
+      expect(purchasePurposeLabel(_en, PurchasePurpose.unresolved), _en.purchasesPurposeReview);
+    });
+  });
+
+  group('deployable entity (what a deployment carries)', () {
+    test('every entity the registry offers is named; one from the future is unknown', () {
+      for (final e in DeploymentEntity.values) {
+        if (e == DeploymentEntity.unknown) continue;
+        expect(DeploymentEntity.fromWire(e.wire), e);
+      }
+      for (final entity in FakeDeploymentRepository.defaultRegistry) {
+        expect(DeploymentEntity.fromWire(entity.key), isNot(DeploymentEntity.unknown), reason: entity.key);
+      }
+      expect(DeploymentEntity.fromWire('parking_future'), DeploymentEntity.unknown);
+    });
+  });
+
+  group('calendar row (verb, lease notice, decision)', () {
+    CalendarItem item(CalendarKind kind, String status) =>
+        CalendarItem(kind: kind, id: 'c', at: kTestNow, memberId: 'm', title: 't', status: status);
+
+    test('every verb reads back by its own name; one from the future is unknown', () {
+      for (final v in CalendarVerb.values) {
+        if (v == CalendarVerb.unknown) continue;
+        expect(CalendarVerb.fromWire(v.name), v);
+      }
+      expect(CalendarVerb.fromWire('archived_future'), CalendarVerb.unknown);
+      expect(CalendarVerb.fromWire(''), CalendarVerb.unknown);
+    });
+
+    test('a lease row knows its notice deadline and a decision row its answer', () {
+      expect(item(CalendarKind.lease, 'notice_deadline').isLeaseNotice, isTrue);
+      expect(item(CalendarKind.lease, 'end').isLeaseNotice, isFalse);
+      expect(item(CalendarKind.validation, 'accept').decisionAccepted, isTrue);
+      expect(item(CalendarKind.validation, 'refuse').decisionAccepted, isFalse);
+    });
+  });
+
+  group('event payload values (payment attempt, credentials)', () {
+    test('every known value reads back; one from the future is the neutral one the feed already showed', () {
+      for (final p in PaymentAttemptProblem.values) {
+        if (p == PaymentAttemptProblem.unknown) continue;
+        expect(PaymentAttemptProblem.fromWire(p.wire), p);
+      }
+      for (final e in PaymentAttemptEnd.values) {
+        if (e == PaymentAttemptEnd.open) continue;
+        expect(PaymentAttemptEnd.fromWire(e.wire), e);
+      }
+      expect(CredentialChange.fromWire('clear'), CredentialChange.clear);
+      expect(CredentialChange.fromWire('replace'), CredentialChange.replace);
+      expect(PaymentAttemptProblem.fromWire('timeout_future'), PaymentAttemptProblem.unknown);
+      expect(PaymentAttemptEnd.fromWire(null), PaymentAttemptEnd.open);
+      expect(PaymentAttemptEnd.fromWire('archived_future'), PaymentAttemptEnd.open);
+      expect(CredentialChange.fromWire('set'), CredentialChange.set);
+      expect(CredentialChange.fromWire('rotate_future'), CredentialChange.set);
+    });
+  });
+
+  group('setting group (where a setting is listed)', () {
+    test('every group reads back and has its own words; one from the future is shown by its key', () {
+      for (final g in SettingGroup.values) {
+        if (g == SettingGroup.unknown) continue;
+        expect(SettingGroup.fromWire(g.wire), g);
+        expect(settingGroupLabel(_en, g.wire), isNot(g.wire), reason: g.wire);
+      }
+      expect(SettingGroup.fromWire('parking_future'), SettingGroup.unknown);
+      expect(settingGroupLabel(_en, 'parking_future'), 'parking_future');
+    });
+  });
+
+  group('document library (provider and shelf)', () {
+    test('the offered providers and shelves are the named ones; anything else is a plain link on the other shelf', () {
+      expect(WorkspaceDocument.providers, [for (final p in DocumentProvider.values) p.wire]);
+      expect(WorkspaceDocument.categories, [for (final c in DocumentCategory.values) c.wire]);
+      expect(DocumentProvider.fromWire('box_future'), DocumentProvider.link);
+      expect(DocumentCategory.fromWire('contracts_future'), DocumentCategory.other);
+      expect(DocumentsScreen.providerName('box_future'), 'Link');
+      expect(DocumentsScreen.providerName('gdrive'), 'Google Drive');
+      expect(DocumentsScreen.categoryName(_en, 'contracts_future'), _en.documentsCategoryOther);
     });
   });
 

@@ -25,23 +25,14 @@ String purchaseStateLabel(
       PurchaseState.cancelled => l10n.purchasesStateCancelled,
     };
 
-/// #2576 — what a purchase line is for, in the server's words, in the order
-/// the forms offer it; `unresolved` asks for a review.
-const purchasePurposes = [
-  'operating',
-  'stock',
-  'asset',
-  'prepayment',
-  'deposit',
-  'unresolved',
-];
-
-String purchasePurposeLabel(AppLocalizations l10n, String purpose) =>
+/// #2576 — what a purchase line is for, in plain words; `unresolved` asks
+/// for a review.
+String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>
     switch (purpose) {
-      'operating' => l10n.purchasesPurposeOperating,
-      'stock' => l10n.purchasesPurposeStock,
-      'asset' => l10n.purchasesPurposeAsset,
-      'prepayment' => l10n.purchasesPurposePrepayment,
-      'deposit' => l10n.purchasesPurposeDeposit,
-      _ => l10n.purchasesPurposeReview,
+      PurchasePurpose.operating => l10n.purchasesPurposeOperating,
+      PurchasePurpose.stock => l10n.purchasesPurposeStock,
+      PurchasePurpose.asset => l10n.purchasesPurposeAsset,
+      PurchasePurpose.prepayment => l10n.purchasesPurposePrepayment,
+      PurchasePurpose.deposit => l10n.purchasesPurposeDeposit,
+      PurchasePurpose.unresolved => l10n.purchasesPurposeReview,
     };

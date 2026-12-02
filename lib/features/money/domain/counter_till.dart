@@ -18,6 +18,34 @@ export 'till_stock.dart';
 
 /// One operation of the counter in the business's country, under the case the owner declared, with the evidence the
 /// registry names for it (#4184): its specification, version and effective date, the adapter, the proof, and whether a tax professional confirmed it.
+/// #4418 -- an operation of the counter as a country's registry names it, decoded once.
+enum CounterOperation {
+  issueReceipt('issue_receipt'),
+  correctReceipt('correct_receipt'),
+  reconcileTender('reconcile_tender'),
+  signFiscal('sign_fiscal'),
+  exportFiscal('export_fiscal'),
+
+  /// An operation a newer server names and this app does not know (#3730): shown as its own name, never needed to sell.
+  unknown('');
+
+  const CounterOperation(this.wire);
+
+  /// The name the registry stores.
+  final String wire;
+
+  /// The operations the till needs to sell: issuing a receipt and reconciling a tender.
+  static const Set<CounterOperation> selling = {issueReceipt, reconcileTender};
+
+  /// [raw] as this app reads it; a name it does not know is [unknown].
+  static CounterOperation fromWire(String? raw) {
+    for (final o in values) {
+      if (o != unknown && o.wire == raw) return o;
+    }
+    return unknown;
+  }
+}
+
 class TillOperation {
   const TillOperation({
     required this.operation,
@@ -34,6 +62,9 @@ class TillOperation {
 
   /// `issue_receipt`, `correct_receipt`, `reconcile_tender`, `sign_fiscal`, `export_fiscal`.
   final String operation;
+
+  /// [operation] as this app reads it.
+  CounterOperation get kind => CounterOperation.fromWire(operation);
 
   /// `supported` or `unavailable`.
   final String outcome;
@@ -106,7 +137,7 @@ class TillReadiness {
   /// The operations that block selling: the ones the till needs and the country does not allow.
   List<TillOperation> get blocking => [
     for (final o in operations)
-      if (!o.supported && (o.operation == 'issue_receipt' || o.operation == 'reconcile_tender')) o,
+      if (!o.supported && CounterOperation.selling.contains(o.kind)) o,
   ];
 
   factory TillReadiness.fromJson(Object? json) {

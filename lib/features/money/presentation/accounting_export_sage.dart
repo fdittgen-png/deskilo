@@ -25,16 +25,16 @@ List<String> importNotices(
   required TaxReferenceSet reference,
 }) {
   final offered = {
-    for (final f in formatsFor(country, reference: reference)) f.id,
+    for (final f in formatsFor(country, reference: reference)) f.id: f,
   };
   return [
     for (final MapEntry(key: via, value: products)
         in importRoutesFor(country, reference: reference).entries)
-      if (offered.contains(via))
+      if (offered[via] case final format?)
         l10n.exportImportedVia(
           products.map((t) => t.product).join(', '),
           products.length,
-          accountingFormatName(l10n, via),
+          accountingFormatName(l10n, format),
         ),
   ];
 }
