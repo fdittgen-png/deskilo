@@ -154,7 +154,9 @@ enum ReportPlaceholder {
   receiptCopy('receipt_copy', ReportFieldGroup.document, till: true),
   receiptFooter('receipt_footer', ReportFieldGroup.document, till: true),
   // #4583 — the customer's note a sale was made with.
-  receiptNote('receipt_note', ReportFieldGroup.document, till: true);
+  receiptNote('receipt_note', ReportFieldGroup.document, till: true),
+  // #4583 — the customer the sale was made to, with its word.
+  receiptCustomer('receipt_customer', ReportFieldGroup.document, till: true);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

@@ -35,7 +35,7 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare})
+  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare, this.customer = ''})
     : offline = null;
 
   /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost. The till's
@@ -45,7 +45,8 @@ class TillPrintPanel extends ConsumerStatefulWidget {
       lines = const [],
       changeMinor = offline.changeMinor,
       cash = true,
-      onShare = null;
+      onShare = null,
+      customer = ''; // a sale recorded offline keeps no customer
 
   /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
   /// printer setting.
@@ -66,6 +67,9 @@ class TillPrintPanel extends ConsumerStatefulWidget {
   final OfflineSale? offline;
   final List<TillLine> lines;
   final int changeMinor;
+
+  /// #4583 -- the name of the member the sale was made to; empty for nobody named.
+  final String customer;
 
   @override
   ConsumerState<TillPrintPanel> createState() => _TillPrintPanelState();
@@ -158,6 +162,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
         changeMinor: widget.changeMinor,
       ),
       copy: copy,
+      customer: widget.customer,
     );
     try {
       if (web) {

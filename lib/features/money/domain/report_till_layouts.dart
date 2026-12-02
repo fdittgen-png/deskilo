@@ -30,6 +30,7 @@ String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
     <text style="subheading" align="center" bold="true">{{ workspace }}</text>
     <text style="small" align="center">{{ receipt_title }}</text>
     <text style="small" align="center">{{ issued }}</text>
+    {% if receipt_customer != "" %}<text style="small" align="center">{{ receipt_customer }}</text>{% endif %}
     <rule/>
   </header>
 

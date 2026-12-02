@@ -81,13 +81,15 @@ Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
   return invoicePdfTemplateFor(ref);
 }
 
-/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted.
+/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- [customer]
+/// is the name of the member it was sold to (empty for nobody named).
 ReceiptPrint counterReceiptPrint(
   AppLocalizations l10n,
   AppFormat fmt,
   CounterReceiptDocument doc, {
   required String business,
   required int copy,
+  String customer = '',
 }) {
   final money = fmt.moneyIn(doc.currency);
   final separator = decimalSeparatorOf(fmt.locale);
@@ -114,5 +116,6 @@ ReceiptPrint counterReceiptPrint(
     copyMark: l10n.tillReceiptCopy('$copy'),
     footer: l10n.tillReceiptThanks,
     note: doc.note,
+    customer: customer.isEmpty ? '' : l10n.tillReceiptCustomer(customer),
   );
 }

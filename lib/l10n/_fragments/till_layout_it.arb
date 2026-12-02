@@ -95,5 +95,6 @@
   "tillCustomerAdd": "Indica il cliente",
   "tillCustomerSearch": "Cerca un membro",
   "tillCustomerNone": "Nessun cliente",
-  "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita"
+  "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita",
+  "tillReceiptCustomer": "Cliente: {name}"
 }

@@ -43,5 +43,6 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
-  "reportFieldMeaningReceiptNote": "La note du client jointe à la vente"
+  "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
+  "reportFieldMeaningReceiptCustomer": "Le client à qui la vente est faite, précédé de son libellé"
 }
