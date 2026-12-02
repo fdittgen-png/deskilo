@@ -45,6 +45,8 @@
 
       "lib/features/money/presentation/screens/billing_screen.dart": 576,
 
+      "lib/features/money/presentation/till_screen.dart": 503,
+      "lib/features/money/presentation/till_session.dart": 502,
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
       "lib/features/money/providers/money_providers.dart": 601,

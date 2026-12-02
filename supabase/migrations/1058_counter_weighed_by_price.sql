@@ -49,7 +49,8 @@ $fn$;
 revoke execute on function public.sold_by_weight_in_force(public.services) from public, anon;
 grant execute on function public.sold_by_weight_in_force(public.services) to authenticated;
 
--- restates 1055: its newest definition, the amount asked of a weighed item read into the quantity, nothing else changed
+-- restates 1055: 18 of 177 lines change
+-- (its newest definition; the amount asked of a weighed item read into the quantity, nothing else changed)
 create or replace function public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
