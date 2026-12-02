@@ -312,8 +312,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       isExpanded: true,
       decoration: InputDecoration(labelText: l10n.purchasesPurpose),
       items: [
-        for (final p in purchasePurposes)
-          DropdownMenuItem(value: p, child: Text(purchasePurposeLabel(l10n, p))),
+        for (final p in PurchasePurpose.values)
+          DropdownMenuItem(value: p.wire, child: Text(purchasePurposeLabel(l10n, p))),
       ],
       onChanged: (v) => _purpose = v ?? _purpose,
     ),

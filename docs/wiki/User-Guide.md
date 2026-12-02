@@ -3511,7 +3511,7 @@ The **Basket** lists what the customer buys, in the order rung up; empty, it say
 <!-- anchor: user.money.till.keys -->
 #### Quick keys
 
-Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words.
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings.
 
 <!-- anchor: user.money.till.weighed -->
 #### Weighed goods
@@ -3604,6 +3604,8 @@ At the till, the layout's keys work as you placed them. The **numeric keypad** t
 **Copy to another till** saves the layout as another till's draft, to publish there. **Reset to the generated keys** removes this till's layout and draft after you confirm: the till uses the keys it generates from your items again. In the Demo, the **Bakery counter** shows the Bakery template with its keypad and calculator.
 
 **Change a price** changes the price of the last line: type the new price (or type it on the keypad first) and a **Reason**, which the receipt keeps beside the item's own price. It needs the right **Change a price at the till** (owners and administrators by default); without it the till says so, and the line stays at the item's price. **Discount on a line** takes a percentage off the item's price of the last line, at most **Largest discount at the till** (0 by default, which means no discount at the till); a larger discount is refused with the limit named. A line takes a discount or a changed price, not both. A sale the till sends after selling offline keeps the price it held, within the offline price tolerance. The reasons of your business used for a changed price are offered above the **Reason**: tap one and its name becomes the words, which you may still change; the receipt keeps both.
+
+A discount above **Largest discount at the till** needs someone who holds the right **Approve a discount above the limit at the till** (owners and administrators by default). A cashier who holds it gives the discount; any other taps **Ask a supervisor** under the refusal, picks someone who holds it, and that person types their PIN. The discount then applies to this sale, this item and at most this percentage, and the line names who approved it. A wrong PIN is refused and the line keeps its price; after too many wrong PINs that person's approvals wait, as a badge does; a sale that changed meanwhile is asked again.
 
 **Reprint the last receipt** shows the last sale's receipt again, marked **COPY 1**, **COPY 2** and so on. A copy never takes a new receipt number, and every copy printed is counted.
 

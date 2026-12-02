@@ -1,0 +1,15 @@
+{
+  "permApproveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben",
+  "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
+  "tillDiscountApproveAsk": "Vorgesetzte Person fragen",
+  "tillDiscountApproveTitle": "Eine vorgesetzte Person gibt {percent} Rabatt frei",
+  "tillDiscountApprover": "Vorgesetzte Person",
+  "tillDiscountApprovePin": "Ihre PIN",
+  "tillDiscountApproveConfirm": "Freigeben",
+  "tillDiscountApproveWrongPin": "Diese PIN stimmt für diese Person nicht. Die Zeile behält ihren Preis.",
+  "tillDiscountApproveNotAllowed": "Diese Person darf keinen Rabatt über der Grenze freigeben. Die Zeile behält ihren Preis.",
+  "tillDiscountApproveLocked": "Zu viele falsche PINs für diese Person: später erneut versuchen. Die Zeile behält ihren Preis.",
+  "tillDiscountApproveStale": "Der Verkauf hat sich inzwischen geändert: erneut fragen.",
+  "tillDiscountApproveNobody": "Niemand hier darf einen Rabatt über der Grenze freigeben.",
+  "tillDiscountApprovedBy": "Rabatt freigegeben von {name}"
+}

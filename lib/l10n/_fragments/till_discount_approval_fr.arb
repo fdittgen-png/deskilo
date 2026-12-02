@@ -1,0 +1,15 @@
+{
+  "permApproveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse",
+  "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
+  "tillDiscountApproveAsk": "Demander à un responsable",
+  "tillDiscountApproveTitle": "Un responsable accorde {percent} de remise",
+  "tillDiscountApprover": "Responsable",
+  "tillDiscountApprovePin": "Son code PIN",
+  "tillDiscountApproveConfirm": "Approuver",
+  "tillDiscountApproveWrongPin": "Ce code PIN n'est pas le bon pour cette personne. La ligne garde son prix.",
+  "tillDiscountApproveNotAllowed": "Cette personne ne peut pas accorder une remise au-delà de la limite. La ligne garde son prix.",
+  "tillDiscountApproveLocked": "Trop de codes PIN erronés pour cette personne : réessayez plus tard. La ligne garde son prix.",
+  "tillDiscountApproveStale": "La vente a changé entre-temps : demandez à nouveau.",
+  "tillDiscountApproveNobody": "Personne ici ne peut accorder une remise au-delà de la limite.",
+  "tillDiscountApprovedBy": "Remise accordée par {name}"
+}

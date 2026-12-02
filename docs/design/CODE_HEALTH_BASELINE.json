@@ -39,8 +39,6 @@
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
 
-      "lib/features/money/domain/invoice_pdf_template.dart": 568,
-
       "lib/features/money/presentation/accounting_export_run.dart": 568,
 
       "lib/features/money/presentation/report_defaults.dart": 637,
@@ -1165,7 +1163,6 @@
     {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#NegotiationCard.build(BuildContext context,WidgetRef ref)","cog":30,"cyc":22,"len":169,"params":2},
     {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#showPriceNegotiationSheet(BuildContext context,WidgetRef ref,{required String memberId,required String memberName,required MoneyFormat currency,bool readOnly})","cog":47,"cyc":33,"len":238,"params":6},
     {"id":"lib/features/money/presentation/widgets/purchases_sheet.dart#showPurchasesSheet(BuildContext context,String workspaceId,{required bool canCapture,bool canPay,bool canDecide,bool canOffset,bool toPay})","cog":0,"cyc":1,"len":22,"params":7},
-    {"id":"lib/features/money/presentation/widgets/report_field_picker.dart#reportFieldMeaning(String field,AppLocalizations l10n)","cog":1,"cyc":91,"len":98,"params":2},
     {"id":"lib/features/money/presentation/widgets/settlement_sheet.dart#_SettlementWizardState.build(BuildContext context)","cog":32,"cyc":19,"len":113,"params":1},
     {"id":"lib/features/plan/presentation/widgets/admin_seat_actions.dart#runAdminSeatActions(BuildContext context,WidgetRef ref,{required Seat seat,required Reservation other,required String name,required bool offerCheckIn,required int? stepMinutes,bool offerMessage,bool offerCheckOut,required void Function() afterWrite})","cog":9,"cyc":11,"len":82,"params":10},
     {"id":"lib/features/plan/presentation/widgets/check_in_sheets.dart#showMySeatSheet(BuildContext context,{required Seat seat,required Reservation mine,required DateTime now,required bool cancellable,required bool deletionRequestable,BookingGranularity? granularity})","cog":22,"cyc":10,"len":109,"params":7},
@@ -1205,7 +1202,6 @@
     {"id":"lib/features/task_recorder/package/storyboard_review.dart#StoryboardReview.parse(String text,{StoryboardLimits limits})","cog":21,"cyc":32,"len":86,"params":2},
     {"id":"lib/features/task_recorder/package/task_package.dart#readTaskPackage(Uint8List bytes,{TaskPackageLimits limits,RecordingLimits recordingLimits})","cog":32,"cyc":20,"len":95,"params":3},
     {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#actionLabel(AppLocalizations l10n,String? action)","cog":1,"cyc":39,"len":75,"params":2},
-    {"id":"lib/features/task_recorder/presentation/recorder_labels.dart#_valueLabel(AppLocalizations l10n,String value)","cog":1,"cyc":57,"len":61,"params":2},
     {"id":"lib/features/task_recorder/presentation/widgets/recording_indicator.dart#_LiveIndicatorState._onRoute()","cog":26,"cyc":27,"len":70,"params":0},
     {"id":"lib/features/task_recorder/storyboard/illustration_renderer.dart#IllustrationRenderer._paintScene(Canvas canvas,Size size,SafeScene scene)","cog":27,"cyc":25,"len":120,"params":3},
     {"id":"lib/features/task_recorder/storyboard/illustration_renderer.dart#IllustrationRenderer._text(Canvas canvas,String text,Offset at,double width,double height,Color color,{bool bold,TextAlign align})","cog":3,"cyc":4,"len":31,"params":8},

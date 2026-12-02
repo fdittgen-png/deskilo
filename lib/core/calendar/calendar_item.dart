@@ -105,6 +105,38 @@ class LedgerLink extends CalendarLink {
   final String period;
 }
 
+/// #4418 -- the verb of an event or a decision row's `type.action` title:
+/// what happened to it. A verb a newer server writes is [unknown] and shown
+/// as written.
+enum CalendarVerb {
+  created,
+  modified,
+  cancelled,
+  submitted,
+  approved,
+  rejected,
+
+  /// #843 -- the two verbs a decision can carry.
+  validated,
+  refused,
+
+  unknown;
+
+  /// [raw] as this app reads it (the verb is its own name).
+  static CalendarVerb fromWire(String raw) {
+    for (final v in values) {
+      if (v != unknown && v.name == raw) return v;
+    }
+    return unknown;
+  }
+}
+
+/// A lease row's status when it marks the last day to give notice.
+const _leaseNoticeDeadline = 'notice_deadline';
+
+/// A decision row's status when the decision accepted.
+const _decisionAccepted = 'accept';
+
 /// One dated fact, whatever its source.
 class CalendarItem implements SystemStamped {
   const CalendarItem({
@@ -139,6 +171,12 @@ class CalendarItem implements SystemStamped {
   final String? currency;
   final String category;
   final CalendarLink? link;
+
+  /// A lease row marking the notice deadline, not the lease's end.
+  bool get isLeaseNotice => status == _leaseNoticeDeadline;
+
+  /// A decision row that accepted what it decided.
+  bool get decisionAccepted => status == _decisionAccepted;
 
   factory CalendarItem.fromRow(Map<String, dynamic> row) => CalendarItem(
             system: SystemColumns.fromRow(row),

@@ -43010,6 +43010,12 @@ abstract class AppLocalizations {
   /// **'Enter the production side of a development and production pair.'**
   String get permAllowsAccessProd;
 
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN.'**
+  String get permAllowsApproveCounterDiscounts;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -43255,6 +43261,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit the space\'s identity, booking rules and features.'**
   String get permAllowsWorkspaceSettings;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Approve a discount above the limit at the till'**
+  String get permApproveCounterDiscounts;
 
   /// Permission label (#513)
   ///
@@ -69888,6 +69900,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The deposit of {name} is not for sale at the counter. Nothing was added.'**
   String tillDepositMissing(String name);
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a supervisor'**
+  String get tillDiscountApproveAsk;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get tillDiscountApproveConfirm;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong PINs for this person: try again later. The line keeps its price.'**
+  String get tillDiscountApproveLocked;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody here may approve a discount above the limit.'**
+  String get tillDiscountApproveNobody;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This person may not approve a discount above the limit. The line keeps its price.'**
+  String get tillDiscountApproveNotAllowed;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Their PIN'**
+  String get tillDiscountApprovePin;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'The sale changed meanwhile: ask again.'**
+  String get tillDiscountApproveStale;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A supervisor approves {percent} off'**
+  String tillDiscountApproveTitle(String percent);
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This PIN is not right for this person. The line keeps its price.'**
+  String get tillDiscountApproveWrongPin;
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Discount approved by {name}'**
+  String tillDiscountApprovedBy(String name);
+
+  /// #4575 a discount above the limit approved at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor'**
+  String get tillDiscountApprover;
 
   /// #4476 a discount refused beyond the business's limit
   ///

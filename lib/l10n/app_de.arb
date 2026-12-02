@@ -15631,6 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.",
+  "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
@@ -15672,6 +15673,7 @@
   "permAllowsViewPersonalData": "E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.",
   "permAllowsViewStock": "Das Lager sehen: was wo ist, Chargen und Bewegungen.",
   "permAllowsWorkspaceSettings": "Identität, Buchungsregeln und Funktionen des Space bearbeiten.",
+  "permApproveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben",
   "permApproveExpenses": "Ausgaben genehmigen",
   "@permApproveExpenses": {
     "description": "Permission label (#513)"
@@ -25846,6 +25848,17 @@
       }
     }
   },
+  "tillDiscountApproveAsk": "Vorgesetzte Person fragen",
+  "tillDiscountApproveConfirm": "Freigeben",
+  "tillDiscountApproveLocked": "Zu viele falsche PINs für diese Person: später erneut versuchen. Die Zeile behält ihren Preis.",
+  "tillDiscountApproveNobody": "Niemand hier darf einen Rabatt über der Grenze freigeben.",
+  "tillDiscountApproveNotAllowed": "Diese Person darf keinen Rabatt über der Grenze freigeben. Die Zeile behält ihren Preis.",
+  "tillDiscountApprovePin": "Ihre PIN",
+  "tillDiscountApproveStale": "Der Verkauf hat sich inzwischen geändert: erneut fragen.",
+  "tillDiscountApproveTitle": "Eine vorgesetzte Person gibt {percent} Rabatt frei",
+  "tillDiscountApproveWrongPin": "Diese PIN stimmt für diese Person nicht. Die Zeile behält ihren Preis.",
+  "tillDiscountApprovedBy": "Rabatt freigegeben von {name}",
+  "tillDiscountApprover": "Vorgesetzte Person",
   "tillDiscountBeyond": "Dieser Rabatt liegt über dem, was das Unternehmen an der Kasse erlaubt.",
   "tillDiscountField": "Rabatt (%)",
   "tillDiscountInvalid": "Ein Rabatt ist ein Prozentsatz vom Artikelpreis, auf einer Zeile ohne geänderten Preis.",

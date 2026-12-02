@@ -5,6 +5,7 @@
 // inserts at the caret of the band last edited.
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_markup_guide.dart';
 import 'package:deskilo/l10n/app_localizations.dart';

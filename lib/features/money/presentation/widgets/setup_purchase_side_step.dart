@@ -25,6 +25,19 @@ import 'equipment_sheet.dart';
 import 'premises_lease_sheet.dart';
 import 'suppliers_sheet.dart';
 
+/// #4418 -- the register a purchase-side step shows, read once from its step id.
+enum _Register {
+  suppliers,
+  lease,
+  assets;
+
+  static _Register of(String stepId) => switch (stepId) {
+    'lease' => lease,
+    'assets' => assets,
+    _ => suppliers,
+  };
+}
+
 class SetupPurchaseSideStep extends ConsumerWidget {
   const SetupPurchaseSideStep({
     super.key,
@@ -42,10 +55,12 @@ class SetupPurchaseSideStep extends ConsumerWidget {
   /// The wire names of the permissions the signed-in person holds.
   final Set<String> held;
 
+  _Register get _register => _Register.of(stepId);
+
   /// What is stored, one line each; null while it loads, an error when the
   /// read failed.
-  AsyncValue<List<String>> _stored(WidgetRef ref) => switch (stepId) {
-    'lease' =>
+  AsyncValue<List<String>> _stored(WidgetRef ref) => switch (_register) {
+    _Register.lease =>
       ref
           .watch(premisesLeasesProvider(workspaceId))
           .whenData(
@@ -53,11 +68,11 @@ class SetupPurchaseSideStep extends ConsumerWidget {
               for (final l in rows) '${l.premises} · ${l.supplierName}',
             ],
           ),
-    'assets' =>
+    _Register.assets =>
       ref
           .watch(workspaceAssetsProvider(workspaceId))
           .whenData((rows) => [for (final a in rows) a.description]),
-    _ =>
+    _Register.suppliers =>
       ref
           .watch(suppliersProvider(workspaceId))
           .whenData(
@@ -67,8 +82,8 @@ class SetupPurchaseSideStep extends ConsumerWidget {
 
   Widget _open(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return switch (stepId) {
-      'lease' => OutlinedButton.icon(
+    return switch (_register) {
+      _Register.lease => OutlinedButton.icon(
         key: const ValueKey('setup-lease-open'),
         onPressed: () => showPremisesLeaseSheet(
           context,
@@ -80,8 +95,8 @@ class SetupPurchaseSideStep extends ConsumerWidget {
         icon: const Icon(Icons.apartment_outlined),
         label: Text(l10n.leaseTitle),
       ),
-      'assets' => EquipmentButton(workspaceId: workspaceId, held: held),
-      _ => OutlinedButton.icon(
+      _Register.assets => EquipmentButton(workspaceId: workspaceId, held: held),
+      _Register.suppliers => OutlinedButton.icon(
         key: const ValueKey('setup-purchases-open'),
         onPressed: () => showSuppliersSheet(
           context,
@@ -97,10 +112,10 @@ class SetupPurchaseSideStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final empty = switch (stepId) {
-      'lease' => l10n.leaseEmpty,
-      'assets' => l10n.equipmentEmpty,
-      _ => l10n.suppliersEmpty,
+    final empty = switch (_register) {
+      _Register.lease => l10n.leaseEmpty,
+      _Register.assets => l10n.equipmentEmpty,
+      _Register.suppliers => l10n.suppliersEmpty,
     };
     return switch (_stored(ref)) {
       AsyncValue(hasValue: true, :final value) => SetupStepLayout(

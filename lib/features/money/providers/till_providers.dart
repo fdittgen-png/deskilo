@@ -20,6 +20,12 @@ final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(
   _ => null,
 });
 
+/// #4575 -- whom the till asks to approve a discount above the limit: the till port itself where it can, null where not.
+final tillDiscountApprovalPortProvider = Provider<TillDiscountApprovalPort?>((ref) => switch (ref.watch(tillPortProvider)) {
+  final TillDiscountApprovalPort approvals => approvals,
+  _ => null,
+});
+
 /// #4448 -- whether the cashier holds the right to set a line's price at the till (`overrideTillPrice`); the server checks it again.
 final mayOverrideTillPriceProvider = Provider<bool>((ref) => ref.watch(myPermissionsProvider).any((p) => p.wireName == 'overrideTillPrice'));
 

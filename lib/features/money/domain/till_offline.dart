@@ -193,6 +193,33 @@ String majorText(int minor, int digits) {
   return '$sign${s.substring(0, s.length - digits)}.${s.substring(s.length - digits)}';
 }
 
+/// #4418 -- why the server refused a sale made offline, decoded once from its `reason`.
+enum OfflineSaleReason {
+  tooLong('too_long'),
+  price('price'),
+  item('item'),
+  cash('cash'),
+  tooMany('too_many'),
+  beforeSession('before_session'),
+  clock('clock'),
+
+  /// Any other answer (`session`, `refused:<code>`, one from a newer server): said plainly.
+  unknown('');
+
+  const OfflineSaleReason(this.wire);
+
+  /// The reason as the server answers it.
+  final String wire;
+
+  /// [raw] as this app reads it; a reason it does not word is [unknown].
+  static OfflineSaleReason fromWire(String? raw) {
+    for (final r in values) {
+      if (r != unknown && r.wire == raw) return r;
+    }
+    return unknown;
+  }
+}
+
 /// What the server answered for one sale of a sync.
 class OfflineSaleResult {
   const OfflineSaleResult({required this.seq, required this.requestId, required this.accepted, required this.reason, required this.number, required this.replayed});
@@ -205,6 +232,9 @@ class OfflineSaleResult {
   final String reason;
   final String number;
   final bool replayed;
+
+  /// [reason] as this app words it.
+  OfflineSaleReason get refusal => OfflineSaleReason.fromWire(reason);
 
   factory OfflineSaleResult.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'offline.result');
@@ -253,6 +283,9 @@ class OfflineSaleRow {
 
   /// Cash of a refused sale: it is in the drawer, so it is in the count.
   int get keptMinor => cashGivenMinor - changeMinor;
+
+  /// [reason] as this app words it.
+  OfflineSaleReason get refusal => OfflineSaleReason.fromWire(reason);
 
   factory OfflineSaleRow.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'offline.row');

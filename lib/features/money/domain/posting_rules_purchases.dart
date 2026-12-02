@@ -82,12 +82,12 @@ List<Posting>? _inBookCurrency(
 /// #2573 — what a line is for decides its debit: equipment, stock, a
 /// prepayment or a deposit is not an operating cost, and an unmapped role
 /// blocks; a line nobody classified stays an expense.
-BookRole _debitRole(String recognitionKind) => switch (recognitionKind) {
-  'asset' => BookRole.fixedAssets,
-  'stock' => BookRole.stock,
-  'prepayment' => BookRole.prepayments,
-  'deposit' => BookRole.deposits,
-  _ => BookRole.expenses,
+BookRole _debitRole(PurchasePurpose purpose) => switch (purpose) {
+  PurchasePurpose.asset => BookRole.fixedAssets,
+  PurchasePurpose.stock => BookRole.stock,
+  PurchasePurpose.prepayment => BookRole.prepayments,
+  PurchasePurpose.deposit => BookRole.deposits,
+  PurchasePurpose.operating || PurchasePurpose.unresolved => BookRole.expenses,
 };
 
 AccountingAmount _amount(PurchaseDetail d, int minor) =>
@@ -118,7 +118,7 @@ Posting? _bill(
     final net = l.netCents ?? l.grossCents - tax;
     gross += l.grossCents;
     final group = l.taxRatePercent == null ? null : groupOf(l.taxRatePercent!);
-    final debit = _debitRole(l.recognitionKind);
+    final debit = _debitRole(l.purpose);
     lines.addAll([
       ?postingLine(
         debit,

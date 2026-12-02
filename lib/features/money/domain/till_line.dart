@@ -19,6 +19,8 @@ class TillLine {
     this.priceReason,
     this.priceReasonCode,
     this.discount,
+    this.discountApproval,
+    this.discountApprovedBy,
     this.lot,
     this.returned = false,
   });
@@ -56,12 +58,19 @@ class TillLine {
   /// #4476 -- a discount in percent off the item's price (an exact decimal with a point), within the business's limit.
   final String? discount;
 
+  /// #4575 -- a discount above the limit approved at the till: the approval the server checks (this sale, this item,
+  /// at most this percent), and who gave it, as the till shows it. Any other pricing of the line drops both.
+  final String? discountApproval;
+  final String? discountApprovedBy;
+
   /// The line at the item's price again, or at [price] for [reason], or with [discount] percent off: one of the three.
   TillLine withPricing({
     String? price,
     String? reason,
     String? reasonCode,
     String? discount,
+    String? discountApproval,
+    String? discountApprovedBy,
   }) => TillLine(
     itemId: itemId,
     name: name,
@@ -74,6 +83,8 @@ class TillLine {
     priceReason: price == null ? null : reason,
     priceReasonCode: price == null ? null : reasonCode,
     discount: price == null ? discount : null,
+    discountApproval: price == null && discount != null ? discountApproval : null,
+    discountApprovedBy: price == null && discount != null ? discountApprovedBy : null,
     lot: lot,
     returned: returned,
   );
@@ -97,6 +108,8 @@ class TillLine {
     priceReason: priceReason,
     priceReasonCode: priceReasonCode,
     discount: discount,
+    discountApproval: discountApproval,
+    discountApprovedBy: discountApprovedBy,
     lot: chosen,
     returned: returned,
   );
@@ -116,6 +129,8 @@ class TillLine {
     priceReason: priceReason,
     priceReasonCode: priceReasonCode,
     discount: discount,
+    discountApproval: discountApproval,
+    discountApprovedBy: discountApprovedBy,
     lot: lot,
     returned: returned,
   );
@@ -133,6 +148,8 @@ class TillLine {
     priceReason: priceReason,
     priceReasonCode: priceReasonCode,
     discount: discount,
+    discountApproval: discountApproval,
+    discountApprovedBy: discountApprovedBy,
     returned: returned,
   );
 
@@ -147,6 +164,7 @@ class TillLine {
     'price_reason': ?priceReason,
     'price_reason_code': ?priceReasonCode,
     'discount_percent': ?discount,
+    'discount_approval_id': ?discountApproval,
     if (pieces.isEmpty && lot != null) 'lot_id': lot!.id,
     if (returned) 'returned': true,
     'age_confirmed': ?ageConfirmed,

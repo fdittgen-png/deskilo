@@ -15631,6 +15631,7 @@
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAllowsAccessProd": "Entrare nella produzione di una coppia sviluppo e produzione.",
+  "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
@@ -15672,6 +15673,7 @@
   "permAllowsViewPersonalData": "Consultare e-mail, identità gestite e dati postali dei membri.",
   "permAllowsViewStock": "Vedere il magazzino: cosa è dove, i lotti e i movimenti.",
   "permAllowsWorkspaceSettings": "Modificare l'identità dello spazio, le regole di prenotazione e le funzioni.",
+  "permApproveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa",
   "permApproveExpenses": "Approvare le spese",
   "@permApproveExpenses": {
     "description": "Permission label (#513)"
@@ -25846,6 +25848,17 @@
       }
     }
   },
+  "tillDiscountApproveAsk": "Chiedere a un responsabile",
+  "tillDiscountApproveConfirm": "Approvare",
+  "tillDiscountApproveLocked": "Troppi PIN errati per questa persona: riprovare più tardi. La riga mantiene il suo prezzo.",
+  "tillDiscountApproveNobody": "Nessuno qui può approvare uno sconto oltre il limite.",
+  "tillDiscountApproveNotAllowed": "Questa persona non può approvare uno sconto oltre il limite. La riga mantiene il suo prezzo.",
+  "tillDiscountApprovePin": "Il suo PIN",
+  "tillDiscountApproveStale": "La vendita è cambiata nel frattempo: chiedere di nuovo.",
+  "tillDiscountApproveTitle": "Un responsabile approva {percent} di sconto",
+  "tillDiscountApproveWrongPin": "Questo PIN non è quello di questa persona. La riga mantiene il suo prezzo.",
+  "tillDiscountApprovedBy": "Sconto approvato da {name}",
+  "tillDiscountApprover": "Responsabile",
   "tillDiscountBeyond": "Questo sconto supera quanto l'azienda consente alla cassa.",
   "tillDiscountField": "Sconto (%)",
   "tillDiscountInvalid": "Uno sconto è una percentuale del prezzo dell'articolo, su una riga senza prezzo modificato.",

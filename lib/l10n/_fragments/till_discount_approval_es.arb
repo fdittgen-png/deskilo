@@ -1,0 +1,15 @@
+{
+  "permApproveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja",
+  "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
+  "tillDiscountApproveAsk": "Pedir a un responsable",
+  "tillDiscountApproveTitle": "Un responsable aprueba {percent} de descuento",
+  "tillDiscountApprover": "Responsable",
+  "tillDiscountApprovePin": "Su PIN",
+  "tillDiscountApproveConfirm": "Aprobar",
+  "tillDiscountApproveWrongPin": "Este PIN no es el de esta persona. La línea mantiene su precio.",
+  "tillDiscountApproveNotAllowed": "Esta persona no puede aprobar un descuento por encima del límite. La línea mantiene su precio.",
+  "tillDiscountApproveLocked": "Demasiados PIN erróneos para esta persona: inténtelo más tarde. La línea mantiene su precio.",
+  "tillDiscountApproveStale": "La venta cambió mientras tanto: vuelva a pedirlo.",
+  "tillDiscountApproveNobody": "Nadie aquí puede aprobar un descuento por encima del límite.",
+  "tillDiscountApprovedBy": "Descuento aprobado por {name}"
+}

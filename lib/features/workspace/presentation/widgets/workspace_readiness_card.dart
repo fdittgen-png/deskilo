@@ -69,35 +69,22 @@ String _readinessStateLabel(AppLocalizations l10n, ReadinessState state) =>
 /// Why, in words, for the reasons the server names; null for the rest.
 @visibleForTesting
 String? readinessReasonLabel(AppLocalizations l10n, String? reason) =>
-    switch (reason) {
-      'too_few_validators' =>
-        l10n.readinessReasonTooFewValidators,
-      'members_cannot_book' => l10n
-          .readinessReasonMembersCannotBook,
-      'invoicing_needs_identity' =>
-        l10n
-            .readinessReasonInvoicingNeedsIdentity,
+    switch (ReadinessReason.fromWire(reason)) {
+      ReadinessReason.tooFewValidators => l10n.readinessReasonTooFewValidators,
+      ReadinessReason.membersCannotBook => l10n.readinessReasonMembersCannotBook,
+      ReadinessReason.invoicingNeedsIdentity => l10n.readinessReasonInvoicingNeedsIdentity,
       // #4105 — the region the country's invoices require of the business.
-      'seller_region' => l10n.invoiceMissingSellerRegion,
-      'no_policies' =>
-        l10n.readinessReasonNoPolicies,
-      'no_evidence' =>
-        l10n.readinessReasonNoEvidence,
-      'recent_export' =>
-        l10n.readinessReasonRecentExport,
-      'stale_export' =>
-        l10n.readinessReasonStaleExport,
-      'not_exposed' =>
-        l10n.readinessReasonNotExposed,
-      'eligibility_requested' =>
-        l10n.readinessReasonEligibilityRequested,
-      'eligibility_expired' =>
-        l10n.readinessReasonEligibilityExpired,
-      'eligibility_no_identity' =>
-        l10n.readinessReasonEligibilityNoIdentity,
-      final r? when r.startsWith('eligibility_') =>
-        l10n.readinessReasonEligibilityMissing,
-      _ => null,
+      ReadinessReason.sellerRegion => l10n.invoiceMissingSellerRegion,
+      ReadinessReason.noPolicies => l10n.readinessReasonNoPolicies,
+      ReadinessReason.noEvidence => l10n.readinessReasonNoEvidence,
+      ReadinessReason.recentExport => l10n.readinessReasonRecentExport,
+      ReadinessReason.staleExport => l10n.readinessReasonStaleExport,
+      ReadinessReason.notExposed => l10n.readinessReasonNotExposed,
+      ReadinessReason.eligibilityRequested => l10n.readinessReasonEligibilityRequested,
+      ReadinessReason.eligibilityExpired => l10n.readinessReasonEligibilityExpired,
+      ReadinessReason.eligibilityNoIdentity => l10n.readinessReasonEligibilityNoIdentity,
+      ReadinessReason.eligibilityOther => l10n.readinessReasonEligibilityMissing,
+      ReadinessReason.unknown => null,
     };
 
 String _readinessActorLabel(AppLocalizations l10n, ReadinessActor actor) =>

@@ -14,6 +14,53 @@ Set<DocumentLinkProblem> documentLinkProblems({
   if (!url.trim().startsWith('https://')) DocumentLinkProblem.linkNotHttps,
 };
 
+/// #4418 -- the system a library entry links into, decoded once; any other
+/// value is a plain [link].
+enum DocumentProvider {
+  gdrive('gdrive'),
+  onedrive('onedrive'),
+  sharepoint('sharepoint'),
+  dropbox('dropbox'),
+  nextcloud('nextcloud'),
+  link('link');
+
+  const DocumentProvider(this.wire);
+
+  /// The name the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is a plain [link].
+  static DocumentProvider fromWire(String? raw) {
+    for (final p in values) {
+      if (p.wire == raw) return p;
+    }
+    return link;
+  }
+}
+
+/// #4418 -- the shelf a library entry is filed on, decoded once; any other
+/// value is [other].
+enum DocumentCategory {
+  statutes('statutes'),
+  guides('guides'),
+  finance('finance'),
+  minutes('minutes'),
+  other('other');
+
+  const DocumentCategory(this.wire);
+
+  /// The name the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is [other].
+  static DocumentCategory fromWire(String? raw) {
+    for (final c in values) {
+      if (c.wire == raw) return c;
+    }
+    return other;
+  }
+}
+
 /// One entry of the workspace document library (#500, 0099): a LINK to
 /// a document living in whatever system the workspace already uses.
 /// The provider only decides the icon and the wording — authentication

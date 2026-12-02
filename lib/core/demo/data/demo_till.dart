@@ -125,11 +125,11 @@ class _Rec {
 /// #4436 -- one traced line a sale froze: its receipt, when, and the track IDs it took, as `counter_line_tracks` keeps them.
 typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTime at, List<TillTrack> tracks});
 
-class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
+class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing()});
 
   /// #4476 -- the Demo business's discount limit and its cashier's right to change a price.
-  final DemoTillPricing pricing;
+  @override final DemoTillPricing pricing;
 
   final String country;
   final String currency;
@@ -234,7 +234,7 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
     for (final l in lines) {
       final unit = DemoStockRegistry.catalogue[l.itemId]?.$2 ?? _unstocked[l.itemId];
       if (unit == null) throw _refused(DkCode.dkl02, 'line_${priced.length + 1}_unit_price');
-      final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits), l.quantity), pricing, index: priced.length + 1);
+      final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits, approved: pricing.mayApproveDiscounts || demoApprovalCovers(l, id)), l.quantity), pricing, index: priced.length + 1);
       gross += amount;
       tax += _tax(amount);
       priced.add(TillPricedLine(label: l.name, grossMinor: amount, quantity: l.quantity));
@@ -250,7 +250,7 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
       ));
     }
     final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
-    final draft = TillDraft(receiptId: id, revision: ++_revision, totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable');
+    final draft = TillDraft(receiptId: id, revision: demoDrafted(id, ++_revision), totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable');
     final rec = _book[id] ??= _Rec(id: id, kind: 'sale', lines: booked, totals: totals);
     rec
       ..lines = booked

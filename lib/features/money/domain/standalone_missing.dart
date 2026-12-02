@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4418 -- what the server names as missing from a standalone draft (stable
+// keys, 0820), decoded once: a line's fact (`line_<n>_<fact>`) or a fact of
+// the draft itself. A key this app does not know is [StandaloneLineFact.unknown]
+// or [StandaloneDraftFact.unknown] and is shown as its own text.
+
+/// A fact one line of the draft lacks or breaks.
+enum StandaloneLineFact {
+  description('description'),
+  quantity('quantity'),
+  unit('unit'),
+  unitPrice('unit_price'),
+  baseQuantity('base_quantity'),
+  basis('basis'),
+  supply('supply'),
+  vatRate('vat_rate'),
+  amount('amount'),
+  lineId('line_id'),
+
+  /// #4510 -- a service the business does not offer.
+  service('service'),
+
+  // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
+  item('item'),
+  variant('variant'),
+  lot('lot'),
+  units('units'),
+  goodsOff('goods_off'),
+  goodsCrossBorder('goods_cross_border'),
+  stockNotEnough('stock_not_enough'),
+  stockPieces('stock_pieces'),
+  stockLot('stock_lot'),
+  stockLotExpired('stock_lot_expired'),
+  stock('stock'),
+
+  /// A fact a newer server sent and this app does not know (#3730).
+  unknown('');
+
+  const StandaloneLineFact(this.wire);
+
+  /// The fact as the key names it.
+  final String wire;
+
+  /// [raw] as this app reads it; a fact it does not know is [unknown].
+  static StandaloneLineFact fromWire(String? raw) {
+    for (final f in values) {
+      if (f != unknown && f.wire == raw) return f;
+    }
+    return unknown;
+  }
+}
+
+/// A fact of the draft as a whole: its dates, its lines, its total, its state.
+enum StandaloneDraftFact {
+  serviceDate('service_date'),
+  dueOn('due_on'),
+  dueOnBeforeIssue('due_on_before_issue'),
+  dueOnTooFar('due_on_too_far'),
+  lines('lines'),
+  linesTooMany('lines_too_many'),
+  totalAmount('total_amount'),
+  totalNotPositive('total_not_positive'),
+  totalMismatch('total_mismatch'),
+  currency('currency'),
+  unknownSubject('unknown_subject'),
+  stockSalePlace('stock_sale_place'),
+  goodsOff('goods_off'),
+  draftStale('draft_stale'),
+  draftUnknown('draft_unknown'),
+  draftClosed('draft_closed'),
+  approvalRequired('approval_required'),
+  salesTaxUnsupported('sales_tax_unsupported'),
+
+  /// A key this list does not have: an invoice essential (0365) or one from a
+  /// newer server, worded by the invoice's own missing labels.
+  unknown('');
+
+  const StandaloneDraftFact(this.wire);
+
+  /// The key the server sends.
+  final String wire;
+
+  /// [raw] as this app reads it; a key it does not know is [unknown].
+  static StandaloneDraftFact fromWire(String? raw) {
+    for (final f in values) {
+      if (f != unknown && f.wire == raw) return f;
+    }
+    return unknown;
+  }
+}
+
+final _lineKey = RegExp(r'^line_(\d+)_(.+)$');
+
+/// A missing key that names one line: its position as the server counts it,
+/// the fact decoded, and the fact as sent (kept for a fact this app does not know).
+typedef StandaloneLineMissing = ({String position, StandaloneLineFact fact, String raw});
+
+/// [key] read as a line's fact, or null when it names the draft.
+StandaloneLineMissing? standaloneLineMissing(String key) {
+  final m = _lineKey.firstMatch(key);
+  if (m == null) return null;
+  final raw = m.group(2)!;
+  return (position: m.group(1)!, fact: StandaloneLineFact.fromWire(raw), raw: raw);
+}

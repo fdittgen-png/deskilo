@@ -114,7 +114,7 @@ class _Readiness extends ConsumerWidget {
                   text: readiness.unknownCountry
                       ? l10n.tillReadinessUnknownCountry(readiness.country)
                       : l10n.tillNotReady(
-                          [for (final o in readiness.blocking) tillOperationName(l10n, o.operation)].join(', '),
+                          [for (final o in readiness.blocking) tillOperationName(l10n, o)].join(', '),
                         ),
                   hint: l10n.tillNotReadyHint,
                   detail: readiness.unknownCountry ? null : CounterReadinessPanel(readiness: readiness),
@@ -449,7 +449,7 @@ class _TillState extends ConsumerState<_Till> {
       builder: (context, box) {
         final keys = Column(
           children: [
-            if (widget.scan != null) TillScanField(onScan: _scanned),
+            if (widget.scan != null) TillScanField(onScan: _scanned, state: _session.state),
             Expanded(
               child: TillKeysOrLayout(key: const ValueKey('till-keys-area'), workspaceId: widget.workspaceId, tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: () => unawaited(_pay(_session.state.value))),
             ),
@@ -466,7 +466,7 @@ class _TillState extends ConsumerState<_Till> {
               onRemove: (i) => unawaited(_session.remove(i)), onLot: (i) => unawaited(chooseTillLot(context, ref.read(tillLotsPortProvider), _session, i)),
               onPay: () => unawaited(_pay(state)),
               onNext: _session.next,
-              onRetry: () => unawaited(_session.retry()),
+              onRetry: () => unawaited(_session.retry()), onAskApproval: switch (ref.watch(tillDiscountApprovalPortProvider)) { final a? => () => unawaited(askTillDiscountApproval(context, _session, a)), null => null },
               onConfirm: () => unawaited(_session.confirmSale()),
               offline: offline,
               onSendOffline: () => unawaited(_session.reconnect(force: true)),

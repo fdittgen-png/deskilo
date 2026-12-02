@@ -461,36 +461,28 @@ class _PreviewSheet extends StatelessWidget {
 
 /// #988 — the entity's name in the reader's language.
 String _deploymentEntityName(AppLocalizations l10n, String key) =>
-    switch (key) {
-      'identity' => l10n.deployEntityIdentity,
-      'vat' => l10n.deployEntityVat,
-      'tariffs' => l10n.deployEntityTariffs,
-      'services' => l10n.deployEntityServices,
-      'packages' => l10n.biSalesKindPackage,
-      'accessories' => l10n.accessoriesTitle,
-      'sites' => l10n.featureMultiSite,
-      'floor_plan' =>
-        l10n.deployEntityFloorPlan,
-      'booking_rules' => l10n.deployEntityBookingRules,
-      'validation_rules' =>
-        l10n.deployEntityValidationRules,
-      'roles' => l10n.deployEntityRoles,
-      'payment_instructions' =>
-        l10n.deployEntityPaymentInstructions,
-      'reminders' => l10n.deployEntityReminders,
-      'document_design' =>
-        l10n.deployEntityDocumentDesign,
-      'document_links' =>
-        l10n.deployEntityDocumentLinks,
-      'closure_days' => l10n.availabilityClosureDays,
-      'invitations' => l10n.deployEntityInvitations,
-      'features' => l10n.deployEntityFeatures,
-      'branding' => l10n.coloursTitle,
-      'field_definitions' =>
-        l10n.deployEntityFieldDefinitions,
-      'workspace_roles' =>
-        l10n.deployEntityWorkspaceRoles,
-      'credit_products' =>
-        l10n.deployEntityCreditProducts,
-      _ => key,
+    switch (DeploymentEntity.fromWire(key)) {
+      DeploymentEntity.identity => l10n.deployEntityIdentity,
+      DeploymentEntity.vat => l10n.deployEntityVat,
+      DeploymentEntity.tariffs => l10n.deployEntityTariffs,
+      DeploymentEntity.services => l10n.deployEntityServices,
+      DeploymentEntity.packages => l10n.biSalesKindPackage,
+      DeploymentEntity.accessories => l10n.accessoriesTitle,
+      DeploymentEntity.sites => l10n.featureMultiSite,
+      DeploymentEntity.floorPlan => l10n.deployEntityFloorPlan,
+      DeploymentEntity.bookingRules => l10n.deployEntityBookingRules,
+      DeploymentEntity.validationRules => l10n.deployEntityValidationRules,
+      DeploymentEntity.roles => l10n.deployEntityRoles,
+      DeploymentEntity.paymentInstructions => l10n.deployEntityPaymentInstructions,
+      DeploymentEntity.reminders => l10n.deployEntityReminders,
+      DeploymentEntity.documentDesign => l10n.deployEntityDocumentDesign,
+      DeploymentEntity.documentLinks => l10n.deployEntityDocumentLinks,
+      DeploymentEntity.closureDays => l10n.availabilityClosureDays,
+      DeploymentEntity.invitations => l10n.deployEntityInvitations,
+      DeploymentEntity.features => l10n.deployEntityFeatures,
+      DeploymentEntity.branding => l10n.coloursTitle,
+      DeploymentEntity.fieldDefinitions => l10n.deployEntityFieldDefinitions,
+      DeploymentEntity.workspaceRoles => l10n.deployEntityWorkspaceRoles,
+      DeploymentEntity.creditProducts => l10n.deployEntityCreditProducts,
+      DeploymentEntity.unknown => key,
     };

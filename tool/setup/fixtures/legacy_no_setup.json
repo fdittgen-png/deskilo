@@ -401,6 +401,7 @@
    "viewAnalytics",
    "configureTill",
    "overrideTillPrice",
+   "approveCounterDiscounts",
    "useMessages",
    "makeReservations",
    "viewCalendar",
@@ -450,7 +451,8 @@
    "manageBillingCustomers",
    "countStock",
    "configureTill",
-   "overrideTillPrice"
+   "overrideTillPrice",
+   "approveCounterDiscounts"
   ],
   "member": [
    "useMessages",

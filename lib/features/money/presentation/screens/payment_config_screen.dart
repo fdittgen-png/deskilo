@@ -145,17 +145,15 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
     super.dispose();
   }
 
-  String _fieldLabel(AppLocalizations l10n, String key) => switch (key) {
-        'client_id' => l10n.payFieldClientId,
-        'secret' => l10n.payFieldSecret,
-        'env' => l10n.payFieldEnv,
-        'webhook_id' => l10n.payFieldWebhookId,
-        'return_url' => l10n.payFieldReturnUrl,
-        'secret_key' => l10n.payFieldSecretKey,
-        'webhook_secret' =>
-          l10n.payFieldWebhookSecret,
-        'api_key' => l10n.payFieldApiKey,
-        _ => key,
+  String _fieldLabel(AppLocalizations l10n, PaymentConfigKey name) => switch (name) {
+        PaymentConfigKey.clientId => l10n.payFieldClientId,
+        PaymentConfigKey.secret => l10n.payFieldSecret,
+        PaymentConfigKey.env => l10n.payFieldEnv,
+        PaymentConfigKey.webhookId => l10n.payFieldWebhookId,
+        PaymentConfigKey.returnUrl => l10n.payFieldReturnUrl,
+        PaymentConfigKey.secretKey => l10n.payFieldSecretKey,
+        PaymentConfigKey.webhookSecret => l10n.payFieldWebhookSecret,
+        PaymentConfigKey.apiKey => l10n.payFieldApiKey,
       };
 
   Future<void> _save() async {
@@ -292,7 +290,7 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
                             ? field.options!.first
                             : _controllers[field.key]!.text,
                         decoration: InputDecoration(
-                          labelText: _fieldLabel(l10n, field.key),
+                          labelText: _fieldLabel(l10n, field.name),
                         ),
                         items: [
                           for (final option in field.options!)
@@ -311,7 +309,7 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
                         controller: _controllers[field.key],
                         obscureText: field.secret,
                         decoration: InputDecoration(
-                          labelText: _fieldLabel(l10n, field.key),
+                          labelText: _fieldLabel(l10n, field.name),
                           helperText: field.secret &&
                                   widget.status.secretKeysSet
                                       .contains(field.key)

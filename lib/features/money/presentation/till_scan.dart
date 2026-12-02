@@ -2,20 +2,29 @@
 //
 // #4366 -- the till's scan: a hardware scanner types the code and presses Enter into this field, which stays ready for
 // the next one (a repeat scan adds one more). What a code names is the stock's to resolve; the till only rings up the
-// item it names, or says in words why it cannot.
+// item it names, or says in words why it cannot. #4577: on a phone or a tablet the camera scans into the same path.
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/scan/qr_scan_widget.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import 'till_camera_scan.dart';
 import 'till_keypad_pad.dart';
+import 'till_state.dart';
 
 class TillScanField extends StatefulWidget {
-  const TillScanField({super.key, required this.onScan});
+  const TillScanField({super.key, required this.onScan, this.state});
 
   /// Handles a scanned code; the field is emptied and kept focused afterwards.
   final Future<void> Function(String code) onScan;
+
+  /// What the till made of the last code, said under the camera.
+  final ValueListenable<TillState>? state;
 
   @override
   State<TillScanField> createState() => _TillScanFieldState();
@@ -69,14 +78,27 @@ class _TillScanFieldState extends State<TillScanField> {
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
       child: KeyedSubtree(
         key: ValueKey('till-scan-$_scans'),
-        child: AppTextField(
-          key: const ValueKey('till-scan'),
-          controller: _text,
-          focusNode: _focus,
-          label: l10n.tillScanLabel,
-          autofocus: true,
-          textInputAction: TextInputAction.done,
-          onSubmitted: _submit,
+        child: Row(
+          children: [
+            Expanded(
+              child: AppTextField(
+                key: const ValueKey('till-scan'),
+                controller: _text,
+                focusNode: _focus,
+                label: l10n.tillScanLabel,
+                autofocus: true,
+                textInputAction: TextInputAction.done,
+                onSubmitted: _submit,
+              ),
+            ),
+            if (qrScanSupported)
+              IconButton(
+                key: const ValueKey('till-camera'),
+                tooltip: l10n.stockCameraOpen,
+                icon: const Icon(Icons.photo_camera_outlined),
+                onPressed: () => unawaited(showTillCameraScan(context, onScan: widget.onScan, state: widget.state)),
+              ),
+          ],
         ),
       ),
     );

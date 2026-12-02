@@ -102,17 +102,37 @@ class PaymentGatewayException implements Exception {
   String toString() => 'PaymentGatewayException($status): $detail';
 }
 
+/// #4418 -- a config field of a payment provider, under the name sent to
+/// `set_payment_credentials` (the Edge Function's field names).
+enum PaymentConfigKey {
+  clientId('client_id'),
+  secret('secret'),
+  env('env'),
+  webhookId('webhook_id'),
+  returnUrl('return_url'),
+  secretKey('secret_key'),
+  webhookSecret('webhook_secret'),
+  apiKey('api_key');
+
+  const PaymentConfigKey(this.wire);
+
+  /// The name the Edge Function reads.
+  final String wire;
+}
+
 /// One editable field of a provider's server config (owner UI).
 class PaymentField {
   const PaymentField({
-    required this.key,
+    required this.name,
     required this.secret,
     this.options,
   });
 
-  /// The config key sent to `set_payment_credentials` (matches the Edge
-  /// Function's field names).
-  final String key;
+  /// Which field it is: the screen words it by this.
+  final PaymentConfigKey name;
+
+  /// The config key sent to `set_payment_credentials`.
+  String get key => name.wire;
 
   /// Secret fields render obscured and are never read back — the status
   /// only reports whether they are set.
@@ -123,29 +143,29 @@ class PaymentField {
 }
 
 /// The config fields each provider needs, in display order. Labels are
-/// resolved in the UI from the [PaymentField.key].
+/// resolved in the UI from the [PaymentField.name].
 const Map<PaymentProvider, List<PaymentField>> paymentProviderFields = {
   PaymentProvider.paypal: [
-    PaymentField(key: 'client_id', secret: true),
-    PaymentField(key: 'secret', secret: true),
-    PaymentField(key: 'env', secret: false, options: ['sandbox', 'live']),
-    PaymentField(key: 'webhook_id', secret: true),
-    PaymentField(key: 'return_url', secret: false),
+    PaymentField(name: PaymentConfigKey.clientId, secret: true),
+    PaymentField(name: PaymentConfigKey.secret, secret: true),
+    PaymentField(name: PaymentConfigKey.env, secret: false, options: ['sandbox', 'live']),
+    PaymentField(name: PaymentConfigKey.webhookId, secret: true),
+    PaymentField(name: PaymentConfigKey.returnUrl, secret: false),
   ],
   PaymentProvider.stripe: [
-    PaymentField(key: 'secret_key', secret: true),
-    PaymentField(key: 'webhook_secret', secret: true),
-    PaymentField(key: 'return_url', secret: false),
+    PaymentField(name: PaymentConfigKey.secretKey, secret: true),
+    PaymentField(name: PaymentConfigKey.webhookSecret, secret: true),
+    PaymentField(name: PaymentConfigKey.returnUrl, secret: false),
   ],
   PaymentProvider.mollie: [
-    PaymentField(key: 'api_key', secret: true),
-    PaymentField(key: 'return_url', secret: false),
+    PaymentField(name: PaymentConfigKey.apiKey, secret: true),
+    PaymentField(name: PaymentConfigKey.returnUrl, secret: false),
   ],
   // Wero rides Mollie: same credentials (a Mollie API key with Wero
   // enabled) + return URL.
   PaymentProvider.wero: [
-    PaymentField(key: 'api_key', secret: true),
-    PaymentField(key: 'return_url', secret: false),
+    PaymentField(name: PaymentConfigKey.apiKey, secret: true),
+    PaymentField(name: PaymentConfigKey.returnUrl, secret: false),
   ],
 };
 
