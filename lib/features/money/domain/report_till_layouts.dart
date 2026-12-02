@@ -47,6 +47,9 @@ String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
       <col w="60%"/>
       <col w="40%" align="right"/>
       <row><cell>{{ receipt_tax_label }}</cell><cell>{{ receipt_tax }}</cell></row>
+      {% for t in receipt_tax_split %}
+      <row><cell>  {{ t.label }}</cell><cell>{{ t.amount }}</cell></row>
+      {% endfor %}
       <row bold="true"><cell>{{ receipt_total_label }}</cell><cell>{{ total }}</cell></row>
       {% for t in receipt_tenders %}
       <row><cell>{{ t.label }}</cell><cell>{{ t.amount }}</cell></row>

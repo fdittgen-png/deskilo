@@ -14,6 +14,7 @@ import '../../../features/money/domain/posting_rules_purchases.dart';
 import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/retention_hold.dart';
 import '../../../features/money/domain/vat_input.dart';
+import '../../time/calendar_days.dart';
 import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
@@ -334,14 +335,14 @@ FakeRetentionHoldRepository seedDemoRetentionHolds(String workspaceId, DateTime 
       workspaceId: workspaceId,
       docClass: 'books',
       reason: 'Tax audit of the last two fiscal years',
-      placedAt: today.subtract(const Duration(days: 30)),
+      placedAt: addCalendarDays(today, -30),
     ))
     ..add(RetentionHold(
       id: 'hold-demo-dispute',
       workspaceId: workspaceId,
       reason: 'Dispute with a former member',
-      placedAt: today.subtract(const Duration(days: 200)),
-      releasedAt: today.subtract(const Duration(days: 60)),
+      placedAt: addCalendarDays(today, -200),
+      releasedAt: addCalendarDays(today, -60),
       releaseReason: 'Settled out of court',
     ));
   return repo;

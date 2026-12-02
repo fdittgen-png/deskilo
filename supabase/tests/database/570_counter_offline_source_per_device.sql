@@ -4,7 +4,7 @@
 -- and one shared lane. Replay, a held sequence number, changed content, another business's session and the cash figure are
 -- proven beside the positive case. The concurrent form of two devices at sequence 1 is scripts/stock_transfer_race.sh (section S).
 begin;
-select plan(16);
+select plan(21);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -143,6 +143,25 @@ select set_config('t.rl', pg_temp.sync(1, current_setting('t.s')::uuid, current_
 select is(pg_temp.f(current_setting('t.rl'), 'accepted'), '1', 'a caller naming no device is accepted');
 select is((select r.source_ref from public.counter_receipts r join public.counter_offline_sales o on o.receipt_id = r.id where o.request_id = pg_temp.u(7120)), current_setting('t.s') || ':1', 'with the source of before: session and number');
 select is(left(pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(1, 7121, 9, '1.20', 2000, 1880, '00000000-0000-0000-0000-000000000000'::uuid) || ']'), 9), 'ERR DKL16', 'the all-zero device is that same lane: its sale 1 is held');
+-- ── the upgrade: a named device's sale accepted before the per-device source keeps its receipt and replays it ──
+select set_config('t.till2', pg_temp.f(pg_temp.till(1, 7201, null, 'Till 2'), 'till_id'), false);
+select set_config('t.s2', pg_temp.f(pg_temp.sopen(1, 7202, current_setting('t.till2')::uuid, 10000), 'session_id'), false);
+select set_config('t.dev_c', pg_temp.u(9003)::text, false);
+select set_config('t.dev_d', pg_temp.u(9004)::text, false);
+select pg_temp.sync(1, current_setting('t.s2')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(1, 7210, 5, '1.20', 2000, 1880, current_setting('t.dev_c')::uuid) || ']');
+-- its receipt as the function recorded it before 0957: session and number alone
+alter table public.counter_receipts disable trigger counter_receipts_frozen;
+update public.counter_receipts r set source_ref = current_setting('t.s2') || ':1'
+  from public.counter_offline_sales o where o.receipt_id = r.id and o.request_id = pg_temp.u(7210);
+alter table public.counter_receipts enable trigger counter_receipts_frozen;
+select set_config('t.rc', (select o.receipt_id::text from public.counter_offline_sales o where o.request_id = pg_temp.u(7210)), false);
+select set_config('t.n', (select count(*)::text from public.counter_receipts where till_session_id = current_setting('t.s2')::uuid), false);
+select is(pg_temp.sync(1, current_setting('t.s2')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(1, 7210, 5, '1.20', 2000, 1880, current_setting('t.dev_c')::uuid) || ']')::jsonb #>> '{results,0,replayed}', 'true', 'the sale accepted before replays');
+select is((select count(*)::text from public.counter_receipts where till_session_id = current_setting('t.s2')::uuid), current_setting('t.n'), 'and its replay makes no receipt');
+select is((select source_ref from public.counter_receipts where id = current_setting('t.rc')::uuid), current_setting('t.s2') || ':1', 'its receipt keeps the source of before');
+select is(pg_temp.f(pg_temp.sync(1, current_setting('t.s2')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(1, 7220, 6, '1.20', 2000, 1880, current_setting('t.dev_d')::uuid) || ']'), 'accepted'), '1', 'another device''s sale 1 of that session is accepted');
+select is((select r.source_ref from public.counter_receipts r join public.counter_offline_sales o on o.receipt_id = r.id where o.request_id = pg_temp.u(7220)),
+  current_setting('t.s2') || ':' || current_setting('t.dev_d') || ':1', 'under a source of its own device');
 -- ── isolation ──
 select is(left(pg_temp.sync(4, current_setting('t.s')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(2, 7130, 10, '1.20', 2000, 1880, current_setting('t.dev_a')::uuid) || ']', false, 105), 3), 'ERR', 'another business cannot send into this session');
 select * from finish();

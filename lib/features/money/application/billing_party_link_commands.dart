@@ -1,37 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4168 -- the one door for a billing customer's link to its business. An id
-// that is not an id is refused here, with the words the server gives an id of
-// no business (nothing is sent); the server decides the rest. The answer is a
-// closed outcome a screen words.
+// #4168 -- the one door for a billing customer's link to its business. A code
+// that cannot be a link code is refused here, with the words the server gives a
+// code of no business (nothing is sent); the server decides the rest (#4565).
+// The answer is a closed outcome a screen words.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/billing_party_link.dart';
-
-final _uuid = RegExp(
-  r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
-);
-
-/// [text] as a business id, or null when it cannot be one.
-String? _businessIdOf(String text) {
-  final id = text.trim().toLowerCase();
-  return _uuid.hasMatch(id) ? id : null;
-}
 
 class BillingPartyLinkCommands {
   const BillingPartyLinkCommands(this._repository);
 
   final BillingPartyLinkRepository _repository;
 
-  /// The seller asks to link [subjectId] to the business whose id was typed.
+  /// The seller asks to link [subjectId] to the business whose code was typed.
   Future<CommandOutcome<BillingPartyLink>> request(
     String workspaceId,
     String subjectId,
-    String typedBusinessId,
+    String typedCode,
     String requestId,
   ) {
-    final target = _businessIdOf(typedBusinessId);
-    if (target == null) {
+    final code = billingPartyLinkCodeOf(typedCode);
+    if (code == null) {
       return Future.value(
         const CommandRefused(
           Refusal(
@@ -43,7 +33,7 @@ class BillingPartyLinkCommands {
       );
     }
     return runCommand(
-      () => _repository.request(workspaceId, subjectId, target, requestId),
+      () => _repository.request(workspaceId, subjectId, code, requestId),
       what: 'billing customer link not asked',
     );
   }
@@ -59,6 +49,21 @@ class BillingPartyLinkCommands {
   Future<CommandOutcome<void>> revoke(String linkId) => runCommand(
     () => _repository.revoke(linkId),
     what: 'billing customer link not ended',
+  );
+
+  /// An admin of the business makes a link code for a supplier.
+  Future<CommandOutcome<MadeBillingPartyLinkCode>> makeCode(
+    String workspaceId,
+    String requestId,
+  ) => runCommand(
+    () => _repository.makeCode(workspaceId, requestId),
+    what: 'link code not made',
+  );
+
+  /// An admin of the business revokes a code it made.
+  Future<CommandOutcome<void>> revokeCode(String codeId) => runCommand(
+    () => _repository.revokeCode(codeId),
+    what: 'link code not revoked',
   );
 }
 

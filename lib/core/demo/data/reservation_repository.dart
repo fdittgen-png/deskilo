@@ -8,6 +8,7 @@ import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/booking_policies.dart';
 
 import '../../codes/dk_code.dart';
+import '../../time/calendar_days.dart';
 import 'demo_booking_refusal.dart';
 import 'fixture_clock.dart';
 
@@ -86,7 +87,7 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     // #600: past means the booking's workspace-local DAY already ended,
     // not its instant — a window earlier the same day stays legal.
     final lastDay =
-        WorkspaceTime.dateOf(endsAt.subtract(const Duration(seconds: 1)));
+        WorkspaceTime.dateOf(endsAt.subtract(_lastInstant));
     if (lastDay.isBefore(WorkspaceTime.dateOf(now())) && !allowPastBookings) {
       throw StateError('the booking lies entirely in the past');
     }
@@ -586,7 +587,7 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     final checkedIn = r.checkedInAt;
     if (checkedIn != null && checkedIn.isBefore(start)) start = checkedIn;
     var end = at.isBefore(r.endsAt) ? at : r.endsAt;
-    if (!end.isAfter(start)) end = start.add(const Duration(minutes: 1));
+    if (!end.isAfter(start)) end = start.add(_shortestStay);
     _replace(r.copyWith(
       status: ReservationStatus.completed,
       checkedOutAt: at,
@@ -648,9 +649,7 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     final seriesId = 'series-${_nextId++}';
     final booked = <DateTime>[];
     final skipped = <DateTime>[];
-    final step = pattern == SeriesPattern.weekly
-        ? const Duration(days: 7)
-        : const Duration(days: 1);
+    final step = pattern == SeriesPattern.weekly ? DateTime.daysPerWeek : 1;
     var start = firstStart;
     var end = firstEnd;
     while (!start.isAfter(until)) {
@@ -688,8 +687,8 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
           booked.add(start);
         }
       }
-      start = start.add(step);
-      end = end.add(step);
+      start = addCalendarDays(start, step);
+      end = addCalendarDays(end, step);
     }
     return SeriesResult(seriesId: seriesId, booked: booked, skipped: skipped);
   }
@@ -758,3 +757,9 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     return count;
   }
 }
+
+/// A booking's end is exclusive: its last instant is one second before it.
+const Duration _lastInstant = Duration(seconds: 1);
+
+/// A booking checked out the moment it began still lasted a minute.
+const Duration _shortestStay = Duration(minutes: 1);

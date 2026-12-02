@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/act_trace.dart';
@@ -269,7 +270,7 @@ class ReservationDetailActions {
           // affordance, and adding one is its own slice (#1394).
           until: pattern == null
               ? null
-              : picked.start.add(const Duration(days: 28)),
+              : addCalendarDays(picked.start, 28),
         ),
       );
     } on Object catch (e, st) {
@@ -326,7 +327,7 @@ class ReservationDetailActions {
     }
     // Grids, hours, flexible: anything later the same day works — the
     // picker decides; the day's midnight bounds it.
-    final next = day.add(const Duration(days: 1));
+    final next = addCalendarDays(day, 1);
     final midnight = WorkspaceTime.at(next.year, next.month, next.day);
     return r.endsAt.isBefore(midnight) ? midnight : null;
   }

@@ -2,9 +2,10 @@
 //
 // #4168 -- the in-memory links of billing customers to the businesses they
 // are: the Demo and the widget tests read this, with the server's rules of
-// 1048 (an id that names no business that can be asked is refused one way, a
-// replay answers the same link, only an admin of the business asked decides,
-// either side ends a link).
+// 1048 and 1059 (a code that names no business that can be asked -- unknown,
+// used, expired, revoked or the seller's own -- is refused one way, a replay
+// answers the same link, only an admin of the business asked decides, either
+// side ends a link, only an admin makes or revokes a code).
 import 'dart:async';
 
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
@@ -47,6 +48,12 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   _links = DemoTable((l) => l.link.id);
   final Map<String, String> _byRequest = {};
   int _next = 1;
+
+  /// Each code by its text, with the business that made it and the request
+  /// it was made by; a code's link once it is used.
+  final Map<String, ({String workspaceId, BillingPartyLinkCode code})> _codes = {};
+  final Map<String, String> _codeByRequest = {};
+  final Map<String, String> _codeOfLink = {};
 
   /// An error the next call raises, once.
   Object? failNext;
@@ -131,7 +138,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   Future<BillingPartyLink> request(
     String workspaceId,
     String subjectId,
-    String targetWorkspaceId,
+    String code,
     String requestId,
   ) async {
     calls.add('request');
@@ -139,10 +146,11 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     if (!await mayManage(workspaceId)) {
       _refuse(BillingPartyLinkRefusalKind.notAllowed);
     }
+    final typed = billingPartyLinkCodeOf(code) ?? '';
     final replayed = _byRequest['$workspaceId/$requestId'];
     if (replayed != null) {
       final link = _find(replayed).link;
-      if (link.subjectId != subjectId || link.targetWorkspaceId != targetWorkspaceId) {
+      if (link.subjectId != subjectId || _codeOfLink[link.id] != typed) {
         _refuse(BillingPartyLinkRefusalKind.conflict);
       }
       return link;
@@ -150,9 +158,13 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     if (!customerNames.containsKey(subjectId)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
-    if (targetWorkspaceId == workspaceId || !businesses.containsKey(targetWorkspaceId)) {
+    final made = _codes[typed];
+    if (made == null ||
+        made.workspaceId == workspaceId ||
+        made.code.stateAt(_clock()) != BillingPartyLinkCodeState.open) {
       _refuse(BillingPartyLinkRefusalKind.unknownBusiness);
     }
+    final targetWorkspaceId = made.workspaceId;
     for (final l in _links) {
       if (l.link.subjectId == subjectId &&
           l.link.targetWorkspaceId == targetWorkspaceId &&
@@ -169,6 +181,8 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     );
     _links.add((seller: workspaceId, customer: customerNames[subjectId]!, link: link));
     _byRequest['$workspaceId/$requestId'] = link.id;
+    _codeOfLink[link.id] = typed;
+    _codes[typed] = (workspaceId: made.workspaceId, code: _with(made.code, usedAt: _clock()));
     onRequested?.call(targetWorkspaceId, link.id);
     return link;
   }
@@ -215,6 +229,68 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
       onEnded?.call(linkId, BillingPartyLinkState.revoked);
     }
   }
+
+  @override
+  Future<List<BillingPartyLinkCode>> codesOf(String workspaceId) async {
+    calls.add('codesOf');
+    _check();
+    if (!await isAdminOf(workspaceId)) {
+      _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    }
+    return [
+      for (final c in _codes.values.toList().reversed)
+        if (c.workspaceId == workspaceId) c.code,
+    ];
+  }
+
+  @override
+  Future<MadeBillingPartyLinkCode> makeCode(
+    String workspaceId,
+    String requestId,
+  ) async {
+    calls.add('makeCode');
+    _check();
+    if (!await isAdminOf(workspaceId)) {
+      _refuse(BillingPartyLinkRefusalKind.notAllowed);
+    }
+    final known = _codeByRequest['$workspaceId/$requestId'];
+    if (known != null) return (code: _codes[known]!.code, text: null);
+    final text = 'DK${(_next++).toString().padLeft(8, '0')}';
+    final now = _clock();
+    final code = BillingPartyLinkCode(
+      id: 'code-$text',
+      createdAt: now,
+      expiresAt: now.add(codeLifetime),
+    );
+    _codes[text] = (workspaceId: workspaceId, code: code);
+    _codeByRequest['$workspaceId/$requestId'] = text;
+    return (code: code, text: '${text.substring(0, 5)}-${text.substring(5)}');
+  }
+
+  @override
+  Future<void> revokeCode(String codeId) async {
+    calls.add('revokeCode');
+    _check();
+    final entry = _codes.entries.where((e) => e.value.code.id == codeId).firstOrNull;
+    if (entry == null || !await isAdminOf(entry.value.workspaceId)) {
+      _refuse(BillingPartyLinkRefusalKind.unknown);
+    }
+    final c = entry.value.code;
+    if (c.revokedAt != null || c.usedAt != null) return;
+    _codes[entry.key] = (workspaceId: entry.value.workspaceId, code: _with(c, revokedAt: _clock()));
+  }
+
+  /// How long a code lives, as the server makes it (1059).
+  static const codeLifetime = Duration(days: 14);
+
+  static BillingPartyLinkCode _with(BillingPartyLinkCode c, {DateTime? usedAt, DateTime? revokedAt}) =>
+      BillingPartyLinkCode(
+        id: c.id,
+        createdAt: c.createdAt,
+        expiresAt: c.expiresAt,
+        revokedAt: revokedAt ?? c.revokedAt,
+        usedAt: usedAt ?? c.usedAt,
+      );
 
   ({String seller, String customer, BillingPartyLink link}) _find(String id) =>
       _links[_indexOf(id)];

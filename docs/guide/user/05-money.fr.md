@@ -774,14 +774,15 @@ Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'applic
 
 **Étapes**
 
-1. Demandez au client son identifiant d'entreprise. Un administrateur de cette entreprise le trouve dans **Espace de coworking**, sous **Votre identifiant d'entreprise pour un fournisseur**, et le copie avec **Copier l'identifiant**.
+1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
 2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, et choisissez le lien à côté du client (**Lier à son entreprise**). Il vous faut le droit de gérer les clients facturés.
-3. Collez l'identifiant et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
+3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
 4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
 
 **Bon à savoir**
 
-- Un identifiant qui ne désigne aucune entreprise et celui de votre propre entreprise sont refusés avec les mêmes mots : un identifiant ne dit jamais si une entreprise existe.
+- Un code mal saisi, utilisé, expiré ou révoqué, et un code de votre propre entreprise, sont refusés avec les mêmes mots : un code ne dit jamais s'il a existé. Les espaces, les tirets et la casse des lettres ne comptent pas.
+- L'entreprise qui a créé un code liste ses codes sur le même écran, avec le jour où chacun cesse de servir, et révoque celui qu'elle ne veut plus voir utilisé avec **Révoquer**.
 - Choisir de nouveau **Demander à l'entreprise** après une réponse perdue ne demande qu'une fois. Après un refus, vous pouvez redemander : c'est une nouvelle demande.
 - Chaque partie met fin à un lien avec **Mettre fin au lien**. Rien n'est effacé : la demande et sa réponse restent enregistrées.
 

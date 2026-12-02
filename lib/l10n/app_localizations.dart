@@ -8663,22 +8663,22 @@ abstract class AppLocalizations {
   /// **'Link to its business'**
   String get billingCustomerLinkAction;
 
+  /// #4565 the field where the seller types the link code a business gave it.
+  ///
+  /// In en, this message translates to:
+  /// **'The link code it gave you'**
+  String get billingCustomerLinkCodeField;
+
   /// the billing customers screen and editor: a link to a business (#4168)
   ///
   /// In en, this message translates to:
   /// **'This link request was already sent with other details. Nothing was saved.'**
   String get billingCustomerLinkConflict;
 
-  /// #4168 the field for the business id.
-  ///
-  /// In en, this message translates to:
-  /// **'The business id it gave you'**
-  String get billingCustomerLinkIdField;
-
   /// #4168 explains the link dialog.
   ///
   /// In en, this message translates to:
-  /// **'When the customer is a business that uses this app, ask it for its business id: it confirms or refuses. A link grants nothing to either side.'**
+  /// **'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.'**
   String get billingCustomerLinkIntro;
 
   /// #4168 the customer has no live link.
@@ -8696,7 +8696,7 @@ abstract class AppLocalizations {
   /// the billing customers screen and editor: a link to a business (#4168)
   ///
   /// In en, this message translates to:
-  /// **'Choose another business to link: it must exist and be another business than yours. Nothing was saved.'**
+  /// **'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.'**
   String get billingCustomerLinkTarget;
 
   /// #4168 marks a customer whose business confirmed the link.
@@ -10259,6 +10259,84 @@ abstract class AppLocalizations {
   /// **'Asked on {date}'**
   String businessLinkAskedOn(String date);
 
+  /// #4565 confirmation after copying the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get businessLinkCodeCopied;
+
+  /// #4565 button that copies the code just made.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessLinkCodeCopy;
+
+  /// #4565 a code past its two weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get businessLinkCodeExpired;
+
+  /// #4565 the dialog that shows a code just made, once.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the supplier. It is shown only now, and it works once, until {date}.'**
+  String businessLinkCodeMadeBody(String date);
+
+  /// #4565 a code in the list: the day it was made.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on {date}'**
+  String businessLinkCodeMadeOn(String date);
+
+  /// #4565 title of the dialog that shows a code just made.
+  ///
+  /// In en, this message translates to:
+  /// **'The code for your supplier'**
+  String get businessLinkCodeMadeTitle;
+
+  /// #4565 button that makes a new link code.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a code'**
+  String get businessLinkCodeMake;
+
+  /// #4565 an open code in the list: the day it stops working.
+  ///
+  /// In en, this message translates to:
+  /// **'Works until {date}'**
+  String businessLinkCodeOpen(String date);
+
+  /// #4565 a code its business revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get businessLinkCodeRevoked;
+
+  /// #4565 a code that opened a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get businessLinkCodeUsed;
+
+  /// #4565 the codes part when the business made none.
+  ///
+  /// In en, this message translates to:
+  /// **'No code made yet.'**
+  String get businessLinkCodesEmpty;
+
+  /// #4565 explains link codes on the settings tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a code for a supplier who bills you: with it, the supplier asks to link its customer record to this business. A code works once, lasts two weeks and can be revoked. You confirm or refuse each request, and a link grants nothing here.'**
+  String get businessLinkCodesSubtitle;
+
+  /// #4565 title of the settings tile and the screen part where an admin makes link codes for suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Link codes for suppliers'**
+  String get businessLinkCodesTitle;
+
   /// #4168 confirms a link request.
   ///
   /// In en, this message translates to:
@@ -10282,30 +10360,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This link is no longer available.'**
   String get businessLinkGone;
-
-  /// #4168 confirmation after copying the business id.
-  ///
-  /// In en, this message translates to:
-  /// **'Business id copied'**
-  String get businessLinkIdCopied;
-
-  /// #4168 button that copies the business id.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the id'**
-  String get businessLinkIdCopy;
-
-  /// #4168 explains the business id tile.
-  ///
-  /// In en, this message translates to:
-  /// **'Give it to a supplier who bills you: it lets the supplier ask to link its customer record to this business. You confirm or refuse each request, and a link grants nothing here.'**
-  String get businessLinkIdSubtitle;
-
-  /// #4168 title of the settings tile that shows the business id to give a supplier who bills you.
-  ///
-  /// In en, this message translates to:
-  /// **'Your business id for a supplier'**
-  String get businessLinkIdTitle;
 
   /// #4168 refusal: no right.
   ///
@@ -28987,6 +29041,12 @@ abstract class AppLocalizations {
   /// **'SAF-T AT (Austria)'**
   String get invoiceExportSafTAt;
 
+  /// Accounting export sheet (#4582): Denmark's SAF-T Financial
+  ///
+  /// In en, this message translates to:
+  /// **'SAF-T Financial (Denmark)'**
+  String get invoiceExportSafTDk;
+
   /// Accounting export sheet (#2379): the OECD SAF-T tree with the general ledger
   ///
   /// In en, this message translates to:
@@ -29004,6 +29064,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SAF-T (Portugal)'**
   String get invoiceExportSafTPt;
+
+  /// Accounting export sheet (#4582): Romania's D406 SAF-T declaration
+  ///
+  /// In en, this message translates to:
+  /// **'D406 SAF-T (Romania)'**
+  String get invoiceExportSafTRo;
 
   /// #669 - accounting export formats
   ///
@@ -51549,6 +51615,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The words before the tax on a till document'**
   String get reportFieldMeaningReceiptTaxLabel;
+
+  /// #4373 report guide: meaning of receipt_tax_split
+  ///
+  /// In en, this message translates to:
+  /// **'The tax by VAT rate: each rate with its tax, when the receipt holds more than one'**
+  String get reportFieldMeaningReceiptTaxSplit;
 
   /// #4481 report guide: meaning of receipt_tenders
   ///

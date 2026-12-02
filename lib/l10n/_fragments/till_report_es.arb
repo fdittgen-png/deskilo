@@ -44,5 +44,6 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La nota del cliente de la venta",
-  "reportFieldMeaningReceiptCustomer": "El cliente al que se hizo la venta, con su rótulo"
+  "reportFieldMeaningReceiptCustomer": "El cliente al que se hizo la venta, con su rótulo",
+  "reportFieldMeaningReceiptTaxSplit": "El impuesto por tipo de IVA: cada tipo con su impuesto, cuando el ticket tiene más de uno"
 }

@@ -37,6 +37,6 @@
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerSaveFailed": "No se pudo guardar el cliente. Inténtelo de nuevo.",
-  "billingCustomerLinkTarget": "Elija otra empresa para vincular: debe existir y ser distinta de la suya. No se ha guardado nada.",
+  "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
   "billingCustomerLinkConflict": "Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada."
 }

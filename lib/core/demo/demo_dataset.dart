@@ -22,6 +22,7 @@ import '../../features/plan/domain/seat.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/workspace/domain/member.dart';
+import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/fixture_clock.dart';
@@ -323,8 +324,8 @@ void seedDemoReservations(
         workspaceId: 'ws-1',
         seatId: seatId,
         memberId: 'member-2',
-        startsAt: morning.subtract(const Duration(days: 1)),
-        endsAt: morning.subtract(const Duration(days: 1)).add(const Duration(hours: 8)),
+        startsAt: addCalendarDays(morning, -1),
+        endsAt: addCalendarDays(morning, -1).add(const Duration(hours: 8)),
         status: ReservationStatus.completed,
       ),
       Reservation(
@@ -341,7 +342,7 @@ void seedDemoReservations(
         workspaceId: 'ws-1',
         seatId: seatId,
         memberId: 'member-1',
-        startsAt: morning.add(const Duration(days: 7)),
+        startsAt: addCalendarDays(morning, 7),
         endsAt: morning.add(const Duration(days: 7, hours: 8)),
         status: ReservationStatus.reserved,
       ),
@@ -370,7 +371,7 @@ void seedDemoEvents(FakeEventRepository events, DateTime now) {
         subjectMemberId: 'member-4',
         payload: const {'reason': 'demo'},
         status: EventStatus.pending,
-        createdAt: now.subtract(const Duration(days: 2)),
+        createdAt: addCalendarDays(now, -2),
       ),
     );
 }

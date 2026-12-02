@@ -3043,14 +3043,15 @@ Wenn ein Kunde, dem Sie Rechnungen stellen, ein Unternehmen ist, das die App ebe
 
 **Schritte**
 
-1. Bitten Sie den Kunden um seine Unternehmens-ID. Ein Administrator dieses Unternehmens findet sie unter **Workspace** bei **Ihre Unternehmens-ID für einen Lieferanten** und kopiert sie mit **ID kopieren**.
+1. Bitten Sie den Kunden um einen Verknüpfungscode. Ein Administrator dieses Unternehmens öffnet **Workspace** und dann **Verknüpfungscodes für Lieferanten**, wählt **Code erstellen** und kopiert ihn mit **Code kopieren**. Der Code wird nur dann angezeigt; er gilt einmal, zwei Wochen lang.
 2. Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**, und wählen Sie die Verknüpfung neben dem Kunden (**Mit seinem Unternehmen verknüpfen**). Sie brauchen das Recht, Rechnungskunden zu verwalten.
-3. Fügen Sie die ID ein und wählen Sie **Unternehmen anfragen**. Sobald das Unternehmen bestätigt, zeigt der Kunde **Bestätigtes Unternehmen**.
+3. Geben Sie den Code ein oder fügen Sie ihn ein und wählen Sie **Unternehmen anfragen**. Sobald das Unternehmen bestätigt, zeigt der Kunde **Bestätigtes Unternehmen**.
 4. Im angefragten Unternehmen wird der Inhaber im Posteingang informiert. Ein Administrator öffnet **Workspace** und dann **Angefragte Kundenverknüpfungen**, liest, wer für welchen Kunden anfragt, und wählt **Bestätigen** oder **Ablehnen**.
 
 **Gut zu wissen**
 
-- Eine ID, die kein Unternehmen nennt, und die ID Ihres eigenen Unternehmens werden mit denselben Worten abgelehnt: Eine ID verrät nie, ob ein Unternehmen existiert.
+- Ein falsch eingegebener, verwendeter, abgelaufener oder widerrufener Code und ein Code Ihres eigenen Unternehmens werden mit denselben Worten abgelehnt: Ein Code verrät nie, ob es ihn gab. Leerzeichen, Bindestriche und Groß- oder Kleinschreibung spielen keine Rolle.
+- Das Unternehmen, das einen Code erstellt hat, sieht seine Codes auf demselben Bildschirm, mit dem Tag, an dem jeder abläuft, und widerruft einen nicht mehr gewünschten mit **Widerrufen**.
 - Wenn Sie nach einer verlorenen Antwort erneut **Unternehmen anfragen** wählen, wird nur einmal angefragt. Nach einer Ablehnung können Sie erneut anfragen: Das ist eine neue Anfrage.
 - Jede Seite beendet eine Verknüpfung mit **Verknüpfung beenden**. Nichts wird gelöscht: Die Anfrage und ihre Antwort bleiben erhalten.
 

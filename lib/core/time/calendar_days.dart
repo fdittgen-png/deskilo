@@ -24,16 +24,21 @@ typedef BusinessMoment = ({DateTime now, DateTime today});
 /// — so the fix is to go through the constructor and never through a
 /// `Duration`. Time of day is preserved, which is what a term of
 /// payment means: thirty days from this moment, at this moment.
-DateTime addCalendarDays(DateTime date, int days) => DateTime(
-      date.year,
-      date.month,
-      date.day + days,
-      date.hour,
-      date.minute,
-      date.second,
-      date.millisecond,
-      date.microsecond,
-    );
+///
+/// A UTC date stays UTC: UTC has no clock change, so there a calendar day
+/// and `Duration(days: 1)` are the same step.
+DateTime addCalendarDays(DateTime date, int days) => (date.isUtc
+    ? DateTime.utc
+    : DateTime.new)(
+  date.year,
+  date.month,
+  date.day + days,
+  date.hour,
+  date.minute,
+  date.second,
+  date.millisecond,
+  date.microsecond,
+);
 
 /// Whole days between two dates, counted as CALENDAR days.
 ///

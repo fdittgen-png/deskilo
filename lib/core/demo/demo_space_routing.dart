@@ -94,6 +94,7 @@ import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
+import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods;
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -313,7 +314,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
   ),
   // #4161 — the reference business keeps a small shop stock, and so does the shop (#4365): each its own goods ledger in memory,
   // made when first read and kept for the session; the reference business's purchase orders, deliveries and cycle counts stay its own.
-  stockQueriesProvider.overrideWith((ref) => DemoStockQueries(stocks.of(ref).ledger)),
+  stockQueriesProvider.overrideWith((ref) => DemoStockQueries(stocks.of(ref).ledger, ready: stocks.of(ref).seeded)),
   // #4169 — and edits its units, codes and places in memory.
   stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
   supplierTermsReaderProvider.overrideWith((ref) => stocks.of(ref).config), // #4521
@@ -431,12 +432,14 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
+    seeded = key == DemoSpaceKey.home ? seedDemoCreditedGoods(money, ledger, id, now()) : Future.value(); // #4558
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.
   late final String id;
   late final DemoStockConfigCommands config;
   late final DemoStockLedger ledger;
+  late final Future<void> seeded; // what the business's seed still writes into the ledger; the reads wait for it
   late final DemoStockRegistry registry;
   late final DemoStockReorder reorder;
   late final DemoStockOperations operations;

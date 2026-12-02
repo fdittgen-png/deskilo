@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/events/domain/event_decision.dart';
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/service_item.dart';
+import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';
@@ -182,7 +183,7 @@ Invoice _invoice(
     workspaceAddress: demoSecondSpaceAddress,
     issuerName: 'Jonas Becker',
     signature: 'demo',
-    dueOn: issued.add(const Duration(days: 30)),
+    dueOn: addCalendarDays(issued, 30),
   );
 }
 
@@ -203,7 +204,7 @@ void _charge(DemoMoney money, Invoice invoice, String what) =>
 /// The transfer that paid [invoice] five days after it was issued (or
 /// today, when that is still ahead), and its match.
 void _pay(DemoMoney money, Invoice invoice, DateTime now) {
-  final day = invoice.issuedAt.add(const Duration(days: 5));
+  final day = addCalendarDays(invoice.issuedAt, 5);
   final on = day.isAfter(now) ? now : day;
   final ledgerId = 'de-payment-${invoice.id}';
   money.ledger.add(
@@ -256,8 +257,8 @@ void seedLeipzigRequests(FakeEventRepository events, DateTime now) {
         subjectMemberId: 'member-1',
         payload: const {'reason': 'demo'},
         status: EventStatus.confirmed,
-        createdAt: now.subtract(const Duration(days: 90)),
-        decidedAt: now.subtract(const Duration(days: 89)),
+        createdAt: addCalendarDays(now, -90),
+        decidedAt: addCalendarDays(now, -89),
       ),
     ]);
   events.decisions.add(
@@ -267,7 +268,7 @@ void seedLeipzigRequests(FakeEventRepository events, DateTime now) {
       memberId: 'de-member-jonas',
       accept: true,
       decidedBySystem: false,
-      decidedAt: now.subtract(const Duration(days: 89)),
+      decidedAt: addCalendarDays(now, -89),
     ),
   );
 }

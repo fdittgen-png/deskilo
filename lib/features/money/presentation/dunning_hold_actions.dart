@@ -20,16 +20,35 @@ import '../application/dunning_hold.dart';
 import '../providers/money_providers.dart';
 
 /// #1913 — the reasons a reminder may be held, as the server knows them.
-const _dunningHoldReasons = ['dispute', 'identity_error', 'insolvency', 'other'];
+enum _HoldReason {
+  dispute('dispute'),
+  identityError('identity_error'),
+  insolvency('insolvency'),
+
+  /// Also any reason this app has no word for.
+  other('other');
+
+  const _HoldReason(this.wire);
+
+  final String wire;
+
+  static _HoldReason fromWire(String raw) {
+    for (final r in values) {
+      if (r.wire == raw) return r;
+    }
+    return other;
+  }
+}
+
+/// The hold reasons as the server stores them, in the order offered.
+final _dunningHoldReasons = [for (final r in _HoldReason.values) r.wire];
 
 String dunningHoldReasonLabel(AppLocalizations l10n, String reason) =>
-    switch (reason) {
-      'dispute' => l10n.invoiceHoldReasonDispute,
-      'identity_error' =>
-        l10n.invoiceHoldReasonIdentity,
-      'insolvency' =>
-        l10n.invoiceHoldReasonInsolvency,
-      _ => l10n.invoiceHoldReasonOther,
+    switch (_HoldReason.fromWire(reason)) {
+      _HoldReason.dispute => l10n.invoiceHoldReasonDispute,
+      _HoldReason.identityError => l10n.invoiceHoldReasonIdentity,
+      _HoldReason.insolvency => l10n.invoiceHoldReasonInsolvency,
+      _HoldReason.other => l10n.invoiceHoldReasonOther,
     };
 
 /// #1913 — places a dunning hold with its reason, or releases the active

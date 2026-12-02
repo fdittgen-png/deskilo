@@ -5552,16 +5552,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerLinkAction => 'Mit seinem Unternehmen verknüpfen';
 
   @override
+  String get billingCustomerLinkCodeField =>
+      'Der Verknüpfungscode, den es Ihnen gegeben hat';
+
+  @override
   String get billingCustomerLinkConflict =>
       'Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.';
 
   @override
-  String get billingCustomerLinkIdField =>
-      'Die Unternehmens-ID, die es Ihnen gegeben hat';
-
-  @override
   String get billingCustomerLinkIntro =>
-      'Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um seine Unternehmens-ID: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.';
+      'Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um einen Verknüpfungscode: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.';
 
   @override
   String get billingCustomerLinkNone =>
@@ -5572,7 +5572,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingCustomerLinkTarget =>
-      'Wählen Sie ein anderes Unternehmen zum Verknüpfen: Es muss existieren und ein anderes als Ihres sein. Es wurde nichts gespeichert.';
+      'Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.';
 
   @override
   String get billingCustomerLinkVerified => 'Bestätigtes Unternehmen';
@@ -6562,6 +6562,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get businessLinkCodeCopied => 'Code kopiert';
+
+  @override
+  String get businessLinkCodeCopy => 'Code kopieren';
+
+  @override
+  String get businessLinkCodeExpired => 'Abgelaufen';
+
+  @override
+  String businessLinkCodeMadeBody(String date) {
+    return 'Geben Sie diesen Code dem Lieferanten. Er wird nur jetzt angezeigt und gilt einmal, bis $date.';
+  }
+
+  @override
+  String businessLinkCodeMadeOn(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String get businessLinkCodeMadeTitle => 'Der Code für Ihren Lieferanten';
+
+  @override
+  String get businessLinkCodeMake => 'Code erstellen';
+
+  @override
+  String businessLinkCodeOpen(String date) {
+    return 'Gilt bis $date';
+  }
+
+  @override
+  String get businessLinkCodeRevoked => 'Widerrufen';
+
+  @override
+  String get businessLinkCodeUsed => 'Verwendet';
+
+  @override
+  String get businessLinkCodesEmpty => 'Noch kein Code erstellt.';
+
+  @override
+  String get businessLinkCodesSubtitle =>
+      'Erstellen Sie einen Code für einen Lieferanten, der Ihnen Rechnungen stellt: Damit fragt er an, seinen Kundendatensatz mit diesem Unternehmen zu verknüpfen. Ein Code gilt einmal, zwei Wochen lang, und kann widerrufen werden. Sie bestätigen oder lehnen jede Anfrage ab, und eine Verknüpfung gewährt hier nichts.';
+
+  @override
+  String get businessLinkCodesTitle => 'Verknüpfungscodes für Lieferanten';
+
+  @override
   String get businessLinkConfirm => 'Bestätigen';
 
   @override
@@ -6573,20 +6619,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get businessLinkGone => 'Diese Verknüpfung ist nicht mehr verfügbar.';
-
-  @override
-  String get businessLinkIdCopied => 'Unternehmens-ID kopiert';
-
-  @override
-  String get businessLinkIdCopy => 'ID kopieren';
-
-  @override
-  String get businessLinkIdSubtitle =>
-      'Geben Sie sie einem Lieferanten, der Ihnen Rechnungen stellt: Damit kann er anfragen, seinen Kundendatensatz mit diesem Unternehmen zu verknüpfen. Sie bestätigen oder lehnen jede Anfrage ab, und eine Verknüpfung gewährt hier nichts.';
-
-  @override
-  String get businessLinkIdTitle =>
-      'Ihre Unternehmens-ID für einen Lieferanten';
 
   @override
   String get businessLinkNotAllowed =>
@@ -18277,6 +18309,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceExportSafTAt => 'SAF-T AT (Österreich)';
 
   @override
+  String get invoiceExportSafTDk => 'SAF-T Financial (Dänemark)';
+
+  @override
   String get invoiceExportSafTFull =>
       'SAF-T mit Hauptbuch (XML, international)';
 
@@ -18285,6 +18320,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceExportSafTPt => 'SAF-T (Portugal)';
+
+  @override
+  String get invoiceExportSafTRo => 'D406 SAF-T (Rumänien)';
 
   @override
   String get invoiceExportSage => 'Sage 50 (Audit-Journal)';
@@ -32458,6 +32496,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'Die Worte vor der Steuer auf einem Kassenbeleg';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält';
 
   @override
   String get reportFieldMeaningReceiptTenders =>

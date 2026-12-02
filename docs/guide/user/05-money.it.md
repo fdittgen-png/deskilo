@@ -774,14 +774,15 @@ Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, pu
 
 **Passaggi**
 
-1. Chieda al cliente il suo identificativo aziendale. Un amministratore di quell'azienda lo trova in **Spazio di coworking**, alla voce **Il suo identificativo aziendale per un fornitore**, e lo copia con **Copia l'identificativo**.
+1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
 2. Apra **Vendite e incassi** e poi **Clienti fatturati**, e scelga il collegamento accanto al cliente (**Collega alla sua azienda**). Le serve il diritto di gestire i clienti fatturati.
-3. Incolli l'identificativo e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
+3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
 4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
 
 **Da sapere**
 
-- Un identificativo che non indica alcuna azienda e quello della sua stessa azienda sono rifiutati con le stesse parole: un identificativo non dice mai se un'azienda esiste.
+- Un codice scritto male, usato, scaduto o revocato, e un codice della sua stessa azienda, sono rifiutati con le stesse parole: un codice non dice mai se è esistito. Spazi, trattini e maiuscole o minuscole non contano.
+- L'azienda che ha creato un codice vede i suoi codici nella stessa schermata, con il giorno in cui ciascuno smette di valere, e revoca quello che non vuole più far usare con **Revoca**.
 - Scegliere di nuovo **Chiedi all'azienda** dopo una risposta persa chiede una sola volta. Dopo un rifiuto può chiedere di nuovo: è una nuova richiesta.
 - Ciascuna parte termina un collegamento con **Termina il collegamento**. Nulla viene cancellato: la richiesta e la sua risposta restano registrate.
 
