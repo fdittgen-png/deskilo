@@ -3508,6 +3508,8 @@ Um die Charge selbst zu wählen, tippen Sie auf der Zeile auf **Charge wählen**
 
 Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; leer sagt er *Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.* Tippen Sie auf eine Zeile, um ihre **Verkaufte Menge** zu ändern, oder nehmen Sie sie mit *… aus dem Warenkorb nehmen* heraus, solange sie nicht bezahlt ist. Der Server preist jede Zeile nach einer Änderung neu, und die Kasse zeigt den **Zu zahlender Betrag** mit Steuer.
 
+**Notiz hinzufügen** unter den Zeilen schreibt die Notiz des Kunden zum Verkauf: bis zu 500 Zeichen, auf dem Bon unter der Zahlung gedruckt. Ändern Sie sie mit **Notiz auf dem Bon**, solange der Verkauf nicht bezahlt ist; leer gespeichert, verschwindet sie. Der nächste Kunde beginnt ohne Notiz. Solange die Kasse offline verkauft, behält ein Verkauf keine Notiz.
+
 <!-- anchor: user.money.till.keys -->
 #### Schnelltasten
 
@@ -3621,7 +3623,7 @@ Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie 
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Die Elemente zum Hinzufügen
 
-**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld sowie vorgeschlagene Scheine. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
+**Element hinzufügen** zeigt alles, was eine Kasse anzeigen kann: Artikeltasten, Kategorietasten, Funktionstasten, Ziffernblock, Rechner, Scanfeld, Warenkorb, Summe und Rückgeld, vorgeschlagene Scheine sowie die Notiz des Kunden. Eine Artikeltaste fragt, welchen Artikel sie verkauft; eine Funktionstaste fragt, welche Funktion sie ausführt.
 
 An der Kasse folgen diese Elemente dem Verkauf. **Summe und Rückgeld** zeigt den zu zahlenden Betrag und, sobald ein Verkauf bar bezahlt ist, das Rückgeld. Der Warenkorb zeigt, wie viele Positionen der Verkauf hat und was sie ergeben; die Positionen ändern Sie im Warenkorb neben den Tasten. **Vorgeschlagene Scheine** bietet die Scheine an, die ein Kunde geben kann: Tippen Sie auf einen, wird der Verkauf damit bar bezahlt, und die Kasse nennt das Rückgeld. Das Scanfeld sitzt in seinem Element; ein Layout ohne dieses behält das Scanfeld über den Tasten.
 

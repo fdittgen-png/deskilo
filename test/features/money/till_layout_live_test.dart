@@ -132,17 +132,13 @@ Future<void> _open(
 }
 
 void main() {
-  test('the catalogue offers only what the till has behind it; the Studio template places neither passes nor a customer note', () {
+  test('the catalogue offers only what the till has behind it; the Studio template places no passes', () {
     expect(
       [
         for (final k in TillWidgetKind.values)
           if (!k.onTill) k,
       ],
-      [
-        TillWidgetKind.customerNote,
-        TillWidgetKind.studioPasses,
-        TillWidgetKind.unknown,
-      ],
+      [TillWidgetKind.studioPasses, TillWidgetKind.unknown],
     );
     final studio = TillLayoutTemplate.studio.build(
       'Desk',
@@ -215,7 +211,7 @@ void main() {
       );
 
       testWidgets(
-        'the scan field sits in the layout\'s scan cell; a customer note or passes cell stays empty',
+        'the scan field sits in the layout\'s scan cell; the note cell sets the customer\'s note, a passes cell stays empty',
         (tester) async {
           await _open(
             tester,
@@ -238,8 +234,28 @@ void main() {
             findsOneWidget,
             reason: 'in its cell',
           );
-          expect(find.text(_en.tillLayoutKindCustomer), findsNothing);
           expect(find.text(_en.tillLayoutKindPasses), findsNothing);
+
+          // #4583 -- the note cell: its action opens the note, saved it goes with the sale's draft
+          await tester.tap(find.text('Oat milk'));
+          await _settle(tester);
+          final edit = find.byKey(const ValueKey('till-note-edit'));
+          expect(edit, findsOneWidget);
+          await tester.ensureVisible(edit);
+          await tester.tap(edit);
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.descendant(
+              of: find.byKey(const ValueKey('till-note-field')),
+              matching: find.byType(TextField),
+            ),
+            'Gift wrap',
+          );
+          await tester.tap(find.byKey(const ValueKey('till-note-save')));
+          await tester.pumpAndSettle();
+          await _settle(tester);
+          expect(_session.state.value.draft!.note, 'Gift wrap');
+          expect(find.byKey(const ValueKey('till-note-text')), findsOneWidget);
         },
       );
 

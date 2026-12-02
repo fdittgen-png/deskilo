@@ -49,7 +49,7 @@ class _Server implements TillPort, TillOfflinePort {
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) => throw UnimplementedError();
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) async {
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async {
     if (down) throw StateError('no connection');
     final gross = 100 * lines.length;
     return TillDraft(

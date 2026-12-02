@@ -42,5 +42,6 @@
   "reportFieldMeaningReceiptFooter": "Le parole in fondo a uno scontrino di cassa",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
-  }
+  },
+  "reportFieldMeaningReceiptNote": "La nota del cliente della vendita"
 }

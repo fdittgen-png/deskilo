@@ -7,4 +7,4 @@ lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileShee
 lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context) :: #3680: one guard that shows the failed or waiting read instead of an empty list
 lib/features/money/presentation/widgets/negotiation_card.dart#NegotiationCard.build(BuildContext context,WidgetRef ref) :: #3680: one guard that shows the failed or waiting read instead of an empty list
 lib/core/mcp/mcp_operations.dart :: #3937: the generated contract grows by one spec per operation: the four dated plan-change operations of the assistant (one read, two scheduled writes and a cancel), 47 lines, as the budget's reason already says
-lib/core/demo/data/demo_till.dart :: #4574: a line sold by price is read as the server reads it, its weight from the amount asked (+1), as the budget's reason says
+lib/core/demo/data/demo_till.dart :: #4574: a line sold by price is read as the server reads it, its weight from the amount asked (+1); #4583: the Demo's receipt keeps the customer's note, as the server's does; the budget's reason says why the Demo till is one file

@@ -95,22 +95,22 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) async {
     final row = await _client
         .from(counterReceiptsTable)
-        .select('frozen')
+        .select('frozen, note')
         .eq('workspace_id', workspaceId)
         .eq('id', receiptId)
         .eq('state', 'finalized')
         .single();
-    return CounterReceiptDocument.decode(row['frozen']);
+    return CounterReceiptDocument.decode(row['frozen'], note: row['note'] as String? ?? '');
   }
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) async =>
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async =>
       TillDraft.fromJson(await _call('counter_receipt_draft_v1', {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
         'p_receipt_id': receiptId,
         'p_expected_revision': expectedRevision,
-        'p_body': {'lines': [for (final l in lines) l.toJson()], 'till_id': ?tillId},
+        'p_body': {'lines': [for (final l in lines) l.toJson()], ...header.toJson()},
       }));
 
   @override
