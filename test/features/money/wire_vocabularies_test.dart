@@ -50,6 +50,7 @@ import 'package:deskilo/features/money/presentation/widgets/report_field_picker.
 import 'package:deskilo/features/profile/domain/rights_request.dart';
 import 'package:deskilo/features/profile/presentation/widgets/erasure_preview_view.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/workspace_data_report_values.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
 import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
@@ -684,6 +685,17 @@ void main() {
       }
       expect(ErasureOutcome.fromWire('archived_future'), ErasureOutcome.failed);
       expect(ErasureOutcome.fromWire(null), ErasureOutcome.failed);
+    });
+  });
+
+  group('sales line kind (the BI sales figures)', () {
+    test('every kind reads back; one this app does not name is other', () {
+      for (final k in SalesLineKind.values) {
+        if (k == SalesLineKind.other) continue;
+        expect(SalesLineKind.fromWire(k.wire), k);
+      }
+      expect(SalesLineKind.fromWire('voucher_future'), SalesLineKind.other);
+      expect(SalesLineKind.fromWire(''), SalesLineKind.other);
     });
   });
 
