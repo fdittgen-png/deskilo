@@ -39,10 +39,19 @@ class _ServerInvoiceCommands extends DemoInvoiceCommands {
   _ServerInvoiceCommands(this._o) : super(_o);
   final _Server _o;
 
+  /// The receipt path creates the invoice itself; only a call from outside
+  /// it is a legacy call.
+  bool _issuing = false;
+
   @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
     _o.issueCalls++;
-    await super.issueInvoiceWithReceipt(command);
+    _issuing = true;
+    try {
+      await super.issueInvoiceWithReceipt(command);
+    } finally {
+      _issuing = false;
+    }
     if (!_o.loseAnswer) return 'seeded';
     throw const JsonShapeException(
       'request_invoice_issue_v1',
@@ -64,7 +73,7 @@ class _ServerInvoiceCommands extends DemoInvoiceCommands {
     String purchaseOrder = '',
     String correctionReason = '',
   }) {
-    _o.legacyCalls++;
+    if (!_issuing) _o.legacyCalls++;
     return super.createInvoice(
       workspaceId: workspaceId,
       memberId: memberId,
