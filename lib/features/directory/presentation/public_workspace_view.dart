@@ -376,10 +376,10 @@ class PublicWorkspaceView extends ConsumerWidget {
           );
     final withdrawn = live is AsyncData<PublicWorkspace?> && live.value == null;
     final workspace = live?.value ?? this.workspace;
-    final runBy = switch (workspace.text('host_type')) {
-      'association' => l.spaceRunByAssociation,
-      'company' => l.spaceRunByCompany,
-      _ => l.spaceRunByPerson,
+    final runBy = switch (PublicHostType.fromWire(workspace.text('host_type'))) {
+      PublicHostType.association => l.spaceRunByAssociation,
+      PublicHostType.company => l.spaceRunByCompany,
+      PublicHostType.person => l.spaceRunByPerson,
     };
     final page = Scaffold(
       appBar: AppBar(

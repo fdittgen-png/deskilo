@@ -34,8 +34,23 @@ import '../domain/publication_draft.dart';
 import '../providers/directory_providers.dart';
 import '../providers/discovery_listing_providers.dart';
 
-/// The fields this step edits, in the order the page shows them.
-const _edited = ['description', 'email', 'phone', 'website'];
+/// The fields this step edits, in the order the page shows them, and how
+/// each is typed; [name] is the field the page stores.
+enum _PageField {
+  description(lines: 3),
+  email(keyboard: TextInputType.emailAddress, hints: [AutofillHints.email]),
+  phone(keyboard: TextInputType.phone, hints: [AutofillHints.telephoneNumber]),
+  website(keyboard: TextInputType.url, hints: [AutofillHints.url]);
+
+  const _PageField({this.lines = 1, this.keyboard, this.hints});
+
+  final int lines;
+  final TextInputType? keyboard;
+  final List<String>? hints;
+}
+
+/// The stored names of [_PageField], in its order.
+final _edited = [for (final f in _PageField.values) f.name];
 
 class SetupPublicPageStep extends ConsumerStatefulWidget {
   const SetupPublicPageStep({
@@ -222,26 +237,16 @@ class _SetupPublicPageStepState extends ConsumerState<SetupPublicPageStep> {
               title: Text(l10n.portalPublished),
             ),
           ),
-          for (final field in _edited)
+          for (final field in _PageField.values)
             AppTextField(
-              key: ValueKey('setup-public-page-$field'),
-              controller: _controllers[field]!,
-              label: labels[field]!,
+              key: ValueKey('setup-public-page-${field.name}'),
+              controller: _controllers[field.name]!,
+              label: labels[field.name]!,
               enabled: !busy,
               maxLength: TextLimits.publicPageField,
-              maxLines: field == 'description' ? 3 : 1,
-              keyboardType: switch (field) {
-                'email' => TextInputType.emailAddress,
-                'phone' => TextInputType.phone,
-                'website' => TextInputType.url,
-                _ => null,
-              },
-              autofillHints: switch (field) {
-                'email' => const [AutofillHints.email],
-                'phone' => const [AutofillHints.telephoneNumber],
-                'website' => const [AutofillHints.url],
-                _ => null,
-              },
+              maxLines: field.lines,
+              keyboardType: field.keyboard,
+              autofillHints: field.hints,
             ),
           Wrap(
             spacing: AppSpacing.sm,
@@ -280,10 +285,10 @@ class _Preview extends StatelessWidget {
 
   String _text(String field) => draft.text(field) ?? '';
 
-  static String _host(AppLocalizations l10n, String type) => switch (type) {
-    'association' => l10n.portalAssociation,
-    'company' => l10n.portalCompany,
-    _ => l10n.portalPerson,
+  static String _host(AppLocalizations l10n, String? type) => switch (PublicHostType.fromWire(type)) {
+    PublicHostType.association => l10n.portalAssociation,
+    PublicHostType.company => l10n.portalCompany,
+    PublicHostType.person => l10n.portalPerson,
   };
 
   @override
@@ -307,7 +312,7 @@ class _Preview extends StatelessWidget {
         ),
         Padding(
           padding: AppSpacing.smAll,
-          child: Text(_host(l10n, draft.hostType ?? '')),
+          child: Text(_host(l10n, draft.hostType)),
         ),
         for (final field in _edited)
           if (_text(field).isNotEmpty)
