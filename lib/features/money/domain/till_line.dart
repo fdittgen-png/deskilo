@@ -23,6 +23,7 @@ class TillLine {
     this.discountApprovedBy,
     this.lot,
     this.returned = false,
+    this.askedMinor,
   });
 
   final String itemId;
@@ -95,6 +96,11 @@ class TillLine {
   /// #4478 -- a deposit brought back: the deposit item at this quantity, taken off the sale (the server negates it).
   final bool returned;
 
+  /// #4574 -- a weighed item sold by price: the amount the customer asked for (minor units), which gave [quantity] at the
+  /// item's price; the server works the quantity out again from it. Null for a line weighed or counted. Another price,
+  /// discount or quantity on the line drops it: the weight stays what it was.
+  final int? askedMinor;
+
   /// The line sold from [chosen], or (null) from the lot that expires first again.
   TillLine withLot(TillLot? chosen) => TillLine(
     itemId: itemId,
@@ -112,6 +118,7 @@ class TillLine {
     discountApprovedBy: discountApprovedBy,
     lot: chosen,
     returned: returned,
+    askedMinor: askedMinor,
   );
 
   /// The line at quantity [q]. Named pieces stay only when [q] is exactly their number: any other quantity (a tap on the item's key, a
@@ -168,5 +175,6 @@ class TillLine {
     if (pieces.isEmpty && lot != null) 'lot_id': lot!.id,
     if (returned) 'returned': true,
     'age_confirmed': ?ageConfirmed,
+    'asked_minor': ?askedMinor,
   };
 }

@@ -43167,6 +43167,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Weight: $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'The amount the customer asks for, for example 5.00: the till works out the exact weight.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Type an amount above zero that this item\'s price can give.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Only a weighed item is sold by price, at its own price.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount asked';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'The weight comes to $amount, the nearest amount it can.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Amount asked';
+
+  @override
   String get tillBasketEmpty => 'Tap an item to start a sale.';
 
   @override
@@ -44584,6 +44614,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Piece $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'By price';
+
+  @override
+  String get tillWeighByWeight => 'By weight';
 
   @override
   String get tillWeighFirst => 'Weigh this item first.';
