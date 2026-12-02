@@ -166,3 +166,37 @@ class ErasurePreview {
   final List<ErasureStore> retained;
   final List<ErasureStore> pendingExternal;
 }
+
+/// #4418 -- a store an erasure preview or a request outcome names, decoded
+/// once for its words; a store this app does not know is [unknown] and reads
+/// as the controller wrote it.
+enum ErasureStoreKind {
+  messagesSent('messages_sent'),
+  customAnswers('custom_answers'),
+  profile('profile'),
+  openReservations('open_reservations'),
+  invoices('invoices'),
+  ledgerEntries('ledger_entries'),
+  pastReservations('past_reservations'),
+  membershipRow('membership_row'),
+  customAnswersUnderHold('custom_answers_under_hold'),
+  otherInstallations('other_installations'),
+  deviceCaches('device_caches'),
+  operatorBackups('operator_backups'),
+
+  /// A store this app does not name.
+  unknown('');
+
+  const ErasureStoreKind(this.wire);
+
+  /// The store as the controller names it.
+  final String wire;
+
+  /// [raw] as this app reads it; a store it does not know is [unknown].
+  static ErasureStoreKind fromWire(String? raw) {
+    for (final s in values) {
+      if (s != unknown && s.wire == raw) return s;
+    }
+    return unknown;
+  }
+}
