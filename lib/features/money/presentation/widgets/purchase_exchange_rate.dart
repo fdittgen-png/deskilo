@@ -34,12 +34,13 @@ bool _foreignOn(WidgetRef ref) => featureOn(
 
 /// The words of a rate source of the reference list; an unknown code is
 /// shown as it is.
-String _sourceLabel(AppLocalizations l10n, String code) => switch (code) {
-  'tax_authority' => l10n.purchasesFxSourceTaxAuthority,
-  'bank' => l10n.purchasesFxSourceBank,
-  'manual' => l10n.purchasesFxSourceManual,
-  _ => code,
-};
+String _sourceLabel(AppLocalizations l10n, String code) =>
+    switch (_RateSource.fromWire(code)) {
+      _RateSource.taxAuthority => l10n.purchasesFxSourceTaxAuthority,
+      _RateSource.bank => l10n.purchasesFxSourceBank,
+      _RateSource.manual => l10n.purchasesFxSourceManual,
+      null => code,
+    };
 
 /// The currency a bill is captured in and, when it is not the space's, its
 /// rate: null currency is the space's.
@@ -408,5 +409,23 @@ class ApprovalExchangeRateTile extends StatelessWidget {
         ),
       }),
     );
+  }
+}
+
+/// #4418 -- the rate sources the reference list names by code.
+enum _RateSource {
+  taxAuthority('tax_authority'),
+  bank('bank'),
+  manual('manual');
+
+  const _RateSource(this.wire);
+
+  final String wire;
+
+  static _RateSource? fromWire(String code) {
+    for (final s in values) {
+      if (s.wire == code) return s;
+    }
+    return null;
   }
 }
