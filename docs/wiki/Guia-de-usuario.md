@@ -3621,7 +3621,9 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Los elementos que puede añadir
 
-**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, nota del cliente y las demás herramientas. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, y billetes sugeridos. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+
+En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Vista previa

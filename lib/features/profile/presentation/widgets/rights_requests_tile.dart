@@ -44,9 +44,9 @@ String _rightsRequestLines(
       else
         erasureStoreLabel(l10n, s.store),
   ].join('; ');
-  final kept = request.outcomeStores('retained');
-  final pending = request.outcomeStores('pending_external');
-  final failed = request.outcomeStores('failed');
+  final kept = request.outcomeStores(ErasureOutcome.retained);
+  final pending = request.outcomeStores(ErasureOutcome.pendingExternal);
+  final failed = request.outcomeStores(ErasureOutcome.failed);
   final space = spaceNames[request.workspaceId];
   return [
     if (space != null)

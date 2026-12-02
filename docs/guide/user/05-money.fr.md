@@ -1210,7 +1210,9 @@ Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faite
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Les éléments à ajouter
 
-**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, note client et les autres outils. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, et billets suggérés. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+
+À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Aperçu

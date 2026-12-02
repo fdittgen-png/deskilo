@@ -31,6 +31,7 @@ import '../till_keys.dart';
 import '../till_selection.dart';
 import '../till_session.dart';
 import '../till_text.dart';
+import 'till_layout_live.dart';
 import 'till_layout_tools.dart';
 import 'till_layout_words.dart';
 import 'till_price_dialogs.dart';
@@ -41,24 +42,31 @@ const double _rowHeight = 72;
 class TillKeysOrLayout extends ConsumerStatefulWidget {
   const TillKeysOrLayout({
     super.key,
-    required this.workspaceId,
     required this.tillId,
     required this.items,
     required this.session,
     required this.onTap,
     required this.onPayCash,
+    this.scan,
   });
 
-  final String workspaceId;
   final String? tillId;
   final AsyncValue<List<TillKey>> items;
 
-  /// The till's own commands: the card, the next customer, a line taken out or given a quantity.
+  /// The till's own commands: the card, the next customer, a line taken out or given a quantity. Its business is the
+  /// one whose layout is read.
   final TillSession session;
 
   /// An item key: rung up like a generated key, with the quantity typed on the keypad when there is one.
   final void Function(TillKey key, String? typed) onTap;
-  final VoidCallback onPayCash;
+
+  /// Pays in cash: the cash window, or straight away with the amount a suggested note handed over (minor units).
+  final void Function([int? givenMinor]) onPayCash;
+
+  /// The till's scan field: in the layout's scan cell on a page that has one, else above the keys.
+  final Widget? scan;
+
+  String get workspaceId => session.workspaceId;
 
   @override
   ConsumerState<TillKeysOrLayout> createState() => _TillKeysOrLayoutState();
@@ -92,7 +100,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   Widget build(BuildContext context) {
     final generated = TillKeys(key: const ValueKey('till-keys'), items: widget.items, onTap: (k) => widget.onTap(k, null));
     final till = widget.tillId;
-    if (till == null || !ref.watch(tillLayoutsOnProvider)) return generated;
+    if (till == null || !ref.watch(tillLayoutsOnProvider)) return _framed(generated);
     final read = ref.watch(tillPublishedLayoutProvider((workspaceId: widget.workspaceId, tillId: till)));
     final hold = ref.watch(tillLayoutHoldsProvider.select((m) => m[till] ?? const TillLayoutHold()));
     // the first layout this device meets is the one it shows, once it is read
@@ -102,38 +110,53 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
       });
     }
     final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
-    final keys = _keysOf(shown.layout, generated);
-    if (!shown.offerNew) return keys;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        MaterialBanner(
-          key: const ValueKey('till-layout-new'),
-          content: Text(context.l10n.tillLayoutNewPublished),
-          actions: [
-            TextButton(
-              key: const ValueKey('till-layout-load-new'),
-              onPressed: () => ref.read(tillLayoutHoldsProvider.notifier).take(till, read.value),
-              child: Text(context.l10n.tillLayoutLoadNew),
+    final laid = _laidOf(shown.layout);
+    return _framed(
+      laid ?? generated,
+      scanInside: laid != null && _hasScanCell(laid.layout),
+      banner: !shown.offerNew
+          ? null
+          : MaterialBanner(
+              key: const ValueKey('till-layout-new'),
+              content: Text(context.l10n.tillLayoutNewPublished),
+              actions: [
+                TextButton(
+                  key: const ValueKey('till-layout-load-new'),
+                  onPressed: () => ref.read(tillLayoutHoldsProvider.notifier).take(till, read.value),
+                  child: Text(context.l10n.tillLayoutLoadNew),
+                ),
+              ],
             ),
-          ],
-        ),
-        Expanded(child: keys),
-      ],
     );
   }
 
-  Widget _keysOf(TillLayout? layout, Widget generated) {
+  /// The keys under the scan field (unless the layout places it) and the new-layout banner.
+  Widget _framed(Widget keys, {bool scanInside = false, Widget? banner}) {
+    final scan = scanInside ? null : widget.scan;
+    if (scan == null && banner == null) return keys;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [?scan, ?banner, Expanded(child: keys)],
+    );
+  }
+
+  static bool _hasScanCell(TillLayout layout) =>
+      layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));
+
+  _LaidOut? _laidOf(TillLayout? layout) {
     final sold = widget.items.value;
     // no layout, one with nothing to sell (#4543), or the items not read yet (or not readable): the generated keys stand
-    if (layout == null || layout.pages.isEmpty || !layout.sells || sold == null) return generated;
+    if (layout == null || layout.pages.isEmpty || !layout.sells || sold == null) return null;
     return _LaidOut(
       key: const ValueKey('till-layout-laid-out'),
       layout: layout,
       items: sold,
       session: widget.session,
-      copies: ref.watch(tillCopyPortProvider),
-      onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
+      extras: (
+        copies: ref.watch(tillCopyPortProvider),
+        onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
+        scan: widget.scan,
+      ),
       onTap: widget.onTap,
       onPayCash: widget.onPayCash,
     );
@@ -159,14 +182,15 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   }
 }
 
+typedef _Extras = ({TillCopyPort? copies, VoidCallback? onOpenDrawer, Widget? scan});
+
 class _LaidOut extends StatefulWidget {
   const _LaidOut({
     super.key,
     required this.layout,
     required this.items,
     required this.session,
-    required this.copies,
-    this.onOpenDrawer,
+    required this.extras,
     required this.onTap,
     required this.onPayCash,
   });
@@ -175,13 +199,11 @@ class _LaidOut extends StatefulWidget {
   final List<TillKey> items;
   final TillSession session;
 
-  /// #4476 -- where the till prints copies of a receipt; null where it does not.
-  final TillCopyPort? copies;
-
-  /// #4368 -- opens the drawer the till's printer drives; null where the business prints no receipts.
-  final VoidCallback? onOpenDrawer;
+  /// #4476 -- where the till prints copies of a receipt (null where it does not); #4368 -- opens the drawer the till's
+  /// printer drives (null where the business prints no receipts); the till's scan field for a scan cell.
+  final _Extras extras;
   final void Function(TillKey key, String? typed) onTap;
-  final VoidCallback onPayCash;
+  final void Function([int? givenMinor]) onPayCash;
 
   @override
   State<_LaidOut> createState() => _LaidOutState();
@@ -229,7 +251,7 @@ class _LaidOutState extends State<_LaidOut> {
   }
 
   VoidCallback? _function(TillFunction f) => switch (f) {
-    TillFunction.payCash => widget.onPayCash,
+    TillFunction.payCash => () => widget.onPayCash(),
     TillFunction.payCard => () => unawaited(widget.session.payCard()),
     TillFunction.nextCustomer => widget.session.next,
     TillFunction.voidLine => () {
@@ -243,7 +265,7 @@ class _LaidOutState extends State<_LaidOut> {
     TillFunction.priceOverride => () => unawaited(_pricing(discount: false)),
     TillFunction.lineDiscount => () => unawaited(_pricing(discount: true)),
     TillFunction.reprintLast => () => unawaited(_reprint()),
-    TillFunction.openDrawer => widget.onOpenDrawer,
+    TillFunction.openDrawer => widget.extras.onOpenDrawer,
     TillFunction.depositReturn => _depositReturn,
     _ => null,
   };
@@ -267,7 +289,7 @@ class _LaidOutState extends State<_LaidOut> {
   Future<void> _reprint() async {
     final l10n = context.l10n;
     final receipt = widget.session.lastSold;
-    final copies = widget.copies;
+    final copies = widget.extras.copies;
     if (receipt == null || copies == null) {
       AppSnack.info(context, l10n.tillNothingToReprint);
       return;
@@ -393,9 +415,17 @@ class _LaidOutState extends State<_LaidOut> {
               ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator)))
               : (_) => AppSnack.info(context, l10n.tillPriceNotAllowed),
         );
-      default:
-        // the basket, its total and the scan field have their place beside the keys
-        return Card(key: key, child: Center(child: Text(tillWidgetName(l10n, c.kind), textAlign: TextAlign.center)));
+      case TillWidgetKind.scanField:
+        return SingleChildScrollView(key: key, child: widget.extras.scan ?? const SizedBox.shrink());
+      case TillWidgetKind.totalDisplay:
+        return TillTotalTool(key: key, state: widget.session.state);
+      case TillWidgetKind.basket:
+        return TillBasketTool(key: key, state: widget.session.state);
+      case TillWidgetKind.cashNotes:
+        return TillCashNotesTool(key: key, state: widget.session.state, onGiven: widget.onPayCash);
+      case TillWidgetKind.customerNote || TillWidgetKind.studioPasses || TillWidgetKind.unknown:
+        // nothing on the till is behind these yet (TillWidgetKind.onTill): the cell stays empty, never a dead key
+        return SizedBox.shrink(key: key);
     }
   }
 }

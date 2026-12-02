@@ -86,5 +86,6 @@
   "tillReturnNotDeposit": "Este artículo no es el envase de ningún artículo vendido.",
   "tillReturnedLabel": "Envase devuelto: {item}",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
-  "tillLayoutLoadNew": "Cargar el nuevo diseño"
+  "tillLayoutLoadNew": "Cargar el nuevo diseño",
+  "tillLayoutBasketLines": "{count, plural, =0{Ninguna línea todavía} one{{count} línea} other{{count} líneas}}"
 }

@@ -3621,7 +3621,9 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Widgets you can add
 
-**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the customer note and the other tools. An item key asks which item it sells; a function key asks which function it runs.
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, and the suggested cash notes. An item key asks which item it sells; a function key asks which function it runs.
+
+At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Preview

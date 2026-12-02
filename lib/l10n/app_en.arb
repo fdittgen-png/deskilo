@@ -57182,6 +57182,15 @@
   "@tillLayoutAdd": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutBasketLines": "{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}",
+  "@tillLayoutBasketLines": {
+    "description": "#4448: the basket cell of a till layout, how many lines the sale has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutCalcPrice": "Use as price",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

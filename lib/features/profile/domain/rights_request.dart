@@ -95,14 +95,13 @@ class RightsRequest implements SystemStamped {
   /// The date the answer is due now: the extended one when extended.
   DateTime get answerBy => extendedDueOn ?? dueOn;
 
-  /// The stores the controller recorded under [category] of [outcome]
-  /// (`retained`, `pending_external`, `failed`, ...), in its order; an
-  /// entry without a store name is skipped.
-  List<ErasureStore> outcomeStores(String category) => [
+  /// The stores the controller recorded under [category] of [outcome], in
+  /// its order; an entry without a store name is skipped.
+  List<ErasureStore> outcomeStores(ErasureOutcome category) => [
     for (final store in JsonReader(
       outcome,
       context: 'rights_request.outcome',
-    ).objects(category, ErasureStore._read))
+    ).objects(category.wire, ErasureStore._read))
       if (store.store.trim().isNotEmpty) store,
   ];
 }
@@ -198,5 +197,32 @@ enum ErasureStoreKind {
       if (s != unknown && s.wire == raw) return s;
     }
     return unknown;
+  }
+}
+
+/// #4418 -- what a controller recorded for one store of a request, as the
+/// outcome's category names it; a category this app does not know is
+/// [failed], the outcome that asks for a look.
+enum ErasureOutcome {
+  removed('removed'),
+  corrected('corrected'),
+  restricted('restricted'),
+
+  /// Kept: the controller also says why and for how long.
+  retained('retained'),
+  pendingExternal('pending_external'),
+  failed('failed');
+
+  const ErasureOutcome(this.wire);
+
+  /// The category as the outcome stores it.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is [failed].
+  static ErasureOutcome fromWire(String? raw) {
+    for (final o in values) {
+      if (o.wire == raw) return o;
+    }
+    return failed;
   }
 }

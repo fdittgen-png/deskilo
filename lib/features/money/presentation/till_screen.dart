@@ -356,10 +356,10 @@ class _TillState extends ConsumerState<_Till> {
     if (go == true && context.mounted) Navigator.of(context).pop();
   }
 
-  Future<void> _pay(TillState state) async {
+  Future<void> _pay(TillState state, [int? note]) async { // #4448 a layout's suggested note pays without the cash window
     final draft = state.draft;
     if (draft == null) return;
-    final given = await showTillCashDialog(context, totalMinor: draft.totals.grossMinor, currency: draft.totals.currency);
+    final given = note ?? await showTillCashDialog(context, totalMinor: draft.totals.grossMinor, currency: draft.totals.currency);
     if (given != null) await _session.payCash(given);
     if (mounted) ref.invalidate(tillStockProvider(widget.workspaceId)); // #4520 a sale took goods out: the keys read the stock again
   }
@@ -450,14 +450,8 @@ class _TillState extends ConsumerState<_Till> {
       ),
       child: LayoutBuilder(
       builder: (context, box) {
-        final keys = Column(
-          children: [
-            if (widget.scan != null) TillScanField(onScan: _scanned, state: _session.state),
-            Expanded(
-              child: TillKeysOrLayout(key: const ValueKey('till-keys-area'), workspaceId: widget.workspaceId, tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: () => unawaited(_pay(_session.state.value))),
-            ),
-          ],
-        );
+        final keys = TillKeysOrLayout(key: const ValueKey('till-keys-area'), tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: ([note]) => unawaited(_pay(_session.state.value, note)),
+          scan: widget.scan == null ? null : TillScanField(onScan: _scanned, state: _session.state)); // above the keys, or in a layout's scan cell
         final basket = ValueListenableBuilder<TillState>(
           valueListenable: _session.state,
           builder: (context, state, _) => ValueListenableBuilder<TillOfflineStatus>(
