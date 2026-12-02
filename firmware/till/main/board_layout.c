@@ -62,13 +62,31 @@ static bool read_cell(const cJSON *c, int cols, int rows, const product_t *produ
     return true;
 }
 
+// Whether any page's grid of [size] holds a key that sells: an item key or a category key.
+static bool size_sells(const cJSON *pages, const char *size) {
+    const cJSON *page, *cell;
+    cJSON_ArrayForEach(page, pages) {
+        const cJSON *grid = cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItemCaseSensitive(page, "grids"), size);
+        cJSON_ArrayForEach(cell, cJSON_GetObjectItemCaseSensitive(grid, "cells")) {
+            const char *kind = str_of(cell, "kind");
+            if (kind && (!strcmp(kind, "item_key") || !strcmp(kind, "category_key"))) return true;
+        }
+    }
+    return false;
+}
+
 int board_layout_read(const cJSON *layout, const product_t *products, int n, board_layout_t *out) {
     memset(out, 0, sizeof *out);
     const cJSON *pages = cJSON_GetObjectItemCaseSensitive(layout, "pages"), *page;
+    // the board's width first; a size laid out with nothing to sell gives way to the first one that sells (an owner who
+    // lays out the phone only still sees the keys on the board)
+    int first = 0;
+    for (int s = 0; s < 3; s++)
+        if (size_sells(pages, SIZES[s])) { first = s; break; }
     cJSON_ArrayForEach(page, pages) {
         if (out->n_pages >= BL_MAX_PAGES) break;
         const cJSON *grids = cJSON_GetObjectItemCaseSensitive(page, "grids"), *grid = NULL;
-        for (int s = 0; s < 3 && !cJSON_IsObject(grid); s++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[s]);
+        for (int k = 0; k < 3 && !cJSON_IsObject(grid); k++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[(first + k) % 3]);
         int cols = int_of(grid, "cols", 0), rows = int_of(grid, "rows", 0);
         if (cols < 1 || rows < 1 || cols > BL_MAX_GRID || rows > BL_MAX_GRID) continue;
         bl_page_t *p = &out->pages[out->n_pages++];

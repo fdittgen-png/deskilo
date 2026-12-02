@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4589 host tests of the layout the board draws (main/board_layout.c):
-//   grid      -- each page takes the tablet grid, else the phone's, else the desk's
+//   grid      -- each page takes the tablet grid, else the phone's, else the desk's; a size with nothing to sell gives way to one that sells
 //   cells     -- every cell at its place, with its span and kind; a function key's function; unknown kinds kept, greyed
 //   items     -- an item key maps to the board's product, one no longer sold to none
 //   pages     -- a page's name and a category key's page and label; a page not read is opened by none
@@ -54,6 +54,19 @@ static void grid_and_cells(void) {
     read_layout("{\"pages\":[{\"grids\":{\"phone\":{\"cols\":4,\"rows\":8,\"cells\":["
         "{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"tea\"}}]}}}]}");
     CHECK(L.n_pages == 1 && L.pages[0].cols == 4, "the phone grid without a tablet one");
+
+    // the owner laid out keys on the phone only: the tablet grid sells nothing, so every page takes the phone's
+    read_layout("{\"pages\":["
+        "{\"name\":\"Boissons\",\"grids\":{\"tablet\":{\"cols\":8,\"rows\":6,\"cells\":["
+        "{\"kind\":\"basket\",\"col\":0,\"row\":0,\"col_span\":4,\"row_span\":4}]},"
+        "\"phone\":{\"cols\":4,\"rows\":8,\"cells\":["
+        "{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"tea\"}},"
+        "{\"kind\":\"item_key\",\"col\":1,\"row\":0,\"params\":{\"item_id\":\"cake\"}}]}}},"
+        "{\"name\":\"Plats\",\"grids\":{\"tablet\":{\"cols\":8,\"rows\":6,\"cells\":[]},"
+        "\"phone\":{\"cols\":4,\"rows\":8,\"cells\":[]}}}]}");
+    CHECK(L.n_pages == 2 && L.pages[0].cols == 4 && L.pages[1].cols == 4, "a grid that sells nothing gives way to the phone's");
+    CHECK(L.pages[0].n == 2 && L.pages[0].cells[1].arg == 1, "the phone's keys, on their products");
+    CHECK(board_layout_sells(&L), "the phone's keys sell: the layout is drawn");
 }
 
 static void items_and_pages(void) {
