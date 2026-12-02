@@ -47,9 +47,12 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/domain/workspace_data_report_values.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
+import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
 import 'package:deskilo/features/workspace/presentation/screens/documents_screen.dart';
 import 'package:deskilo/features/workspace/presentation/settings_labels.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/workspace_readiness_card.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -628,6 +631,33 @@ void main() {
       expect(DocumentsScreen.providerName('box_future'), 'Link');
       expect(DocumentsScreen.providerName('gdrive'), 'Google Drive');
       expect(DocumentsScreen.categoryName(_en, 'contracts_future'), _en.documentsCategoryOther);
+    });
+  });
+
+  group('workspace readiness reason and data report values', () {
+    test('every readiness reason reads back and is worded; another eligibility reason is the general one', () {
+      for (final r in ReadinessReason.values) {
+        if (r == ReadinessReason.unknown || r == ReadinessReason.eligibilityOther) continue;
+        expect(ReadinessReason.fromWire(r.wire), r);
+        expect(readinessReasonLabel(_en, r.wire), isNotNull, reason: r.wire);
+      }
+      expect(ReadinessReason.fromWire('eligibility_paused_future'), ReadinessReason.eligibilityOther);
+      expect(readinessReasonLabel(_en, 'eligibility_paused_future'), _en.readinessReasonEligibilityMissing);
+      expect(ReadinessReason.fromWire('quota_future'), ReadinessReason.unknown);
+      expect(readinessReasonLabel(_en, 'quota_future'), isNull);
+      expect(readinessReasonLabel(_en, null), isNull);
+    });
+
+    test('a data report row value reads back; anything else is the workbook word or a member', () {
+      for (final w in DataReportPurchaseWord.values) {
+        if (w == DataReportPurchaseWord.other) continue;
+        expect(DataReportPurchaseWord.fromWire(w.wire), w);
+      }
+      expect(DataReportPurchaseWord.fromWire('disputed_future'), DataReportPurchaseWord.other);
+      for (final r in DataReportRole.values) {
+        expect(DataReportRole.fromWire(r.wire), r);
+      }
+      expect(DataReportRole.fromWire('auditor_future'), DataReportRole.member);
     });
   });
 

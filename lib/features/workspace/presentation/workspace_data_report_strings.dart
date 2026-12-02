@@ -10,6 +10,7 @@ import '../../../core/i18n/rate_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/dictionary_labels.dart';
 import '../domain/workspace_data_report_pdf.dart';
+import '../domain/workspace_data_report_values.dart';
 import 'workspace_configuration_report_strings.dart';
 
 /// The sheet whose name titles a table of the report.
@@ -25,17 +26,17 @@ String Function(String) _first(
   return word == key ? fallback(key) : word;
 };
 
-String _purchaseWord(AppLocalizations l10n, String key) => switch (key) {
-  'bill' => l10n.purchasesKindBill,
-  'credit_note' => l10n.purchasesKindCreditNote,
-  'member_receipt' => l10n.purchasesKindReceipt,
-  'draft' => l10n.purchasesStateDraft,
-  'pending' => l10n.purchasesStatePending,
-  'approved' => l10n.purchasesStateApproved,
-  'rejected' => l10n.purchasesStateRejected,
-  'cancelled' => l10n.purchasesStateCancelled,
-  'archived' => l10n.dataReportArchived,
-  _ => l10n.exportValueName(key),
+String _purchaseWord(AppLocalizations l10n, String key) => switch (DataReportPurchaseWord.fromWire(key)) {
+  DataReportPurchaseWord.bill => l10n.purchasesKindBill,
+  DataReportPurchaseWord.creditNote => l10n.purchasesKindCreditNote,
+  DataReportPurchaseWord.memberReceipt => l10n.purchasesKindReceipt,
+  DataReportPurchaseWord.draft => l10n.purchasesStateDraft,
+  DataReportPurchaseWord.pending => l10n.purchasesStatePending,
+  DataReportPurchaseWord.approved => l10n.purchasesStateApproved,
+  DataReportPurchaseWord.rejected => l10n.purchasesStateRejected,
+  DataReportPurchaseWord.cancelled => l10n.purchasesStateCancelled,
+  DataReportPurchaseWord.archived => l10n.dataReportArchived,
+  DataReportPurchaseWord.other => l10n.exportValueName(key),
 };
 
 /// The report's strings in [l10n], amounts in [currency].
@@ -64,11 +65,11 @@ WorkspaceDataReportStrings workspaceDataReportStrings(
     table: (key) => l10n.exportSheetName(_tableSheets[key] ?? key),
     column: _first(l10n.dataReportColumn, l10n.exportColumnName),
     word: (key) => _purchaseWord(l10n, key),
-    role: (key) => switch (key) {
-      'owner' => l10n.memberRoleOwner,
-      'admin' => l10n.memberRoleAdmin,
-      'kiosk' => l10n.exportColumnName('kiosk'),
-      _ => l10n.memberRoleMember,
+    role: (key) => switch (DataReportRole.fromWire(key)) {
+      DataReportRole.owner => l10n.memberRoleOwner,
+      DataReportRole.admin => l10n.memberRoleAdmin,
+      DataReportRole.kiosk => l10n.exportColumnName('kiosk'),
+      DataReportRole.member => l10n.memberRoleMember,
     },
     wholeLevel: workspaceConfigurationStrings(l10n).levelBookable,
     money: money.formatMinor,

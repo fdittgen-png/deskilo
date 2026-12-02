@@ -226,3 +226,41 @@ ReadinessSection? nextReadinessStep(List<ReadinessSection> sections) {
   }
   return null;
 }
+
+/// #4418 -- why a readiness step is in its state, as the server names it,
+/// decoded once for its words. Another `eligibility_` reason is
+/// [eligibilityOther]; any other reason has no words of its own ([unknown]).
+enum ReadinessReason {
+  tooFewValidators('too_few_validators'),
+  membersCannotBook('members_cannot_book'),
+  invoicingNeedsIdentity('invoicing_needs_identity'),
+  sellerRegion('seller_region'),
+  noPolicies('no_policies'),
+  noEvidence('no_evidence'),
+  recentExport('recent_export'),
+  staleExport('stale_export'),
+  notExposed('not_exposed'),
+  eligibilityRequested('eligibility_requested'),
+  eligibilityExpired('eligibility_expired'),
+  eligibilityNoIdentity('eligibility_no_identity'),
+
+  /// An eligibility reason this app does not name one by one.
+  eligibilityOther('eligibility_'),
+
+  /// No reason, or one this app does not word.
+  unknown('');
+
+  const ReadinessReason(this.wire);
+
+  /// The reason as the server sends it ([eligibilityOther]: its prefix).
+  final String wire;
+
+  /// [raw] as this app reads it.
+  static ReadinessReason fromWire(String? raw) {
+    for (final r in values) {
+      if (r != unknown && r != eligibilityOther && r.wire == raw) return r;
+    }
+    if (raw != null && raw.startsWith(eligibilityOther.wire)) return eligibilityOther;
+    return unknown;
+  }
+}
