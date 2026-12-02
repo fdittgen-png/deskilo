@@ -12,6 +12,7 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
+import 'package:deskilo/features/money/presentation/report_preset_style.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -162,7 +163,7 @@ void main() {
   group('the shipped invoice presets are legally complete (#480)', () {
     final data = sampleReportData(englishL10n);
 
-    for (final id in reportPresetIds) {
+    for (final id in [for (final s in ReportPresetStyle.values) s.name]) {
       test('preset $id carries the mandatory mentions', () {
         final bands = presetsForDoc('invoice', englishL10n)
             .firstWhere((p) => p.id == id)
@@ -389,7 +390,7 @@ Client SARL
 
   test('reminder letters cite the statutory late-payment clauses (#480)',
       () {
-    for (final id in reportPresetIds) {
+    for (final id in [for (final s in ReportPresetStyle.values) s.name]) {
       final bands =
           presetsForDoc('r2', englishL10n).firstWhere((p) => p.id == id).bands;
       final report =

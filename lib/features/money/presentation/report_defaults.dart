@@ -545,10 +545,6 @@ class ReportPreset {
   final ReportBands bands;
 }
 
-/// The four preset ids every document ships (#480).
-@visibleForTesting
-final List<String> reportPresetIds = [for (final s in ReportPresetStyle.values) s.name];
-
 /// Presets for a STRING document id (#476/#480): 'invoice', 'proforma',
 /// 'statement', or 'rN' for reminder level N. Proforma shares the
 /// invoice presets (its `{% if proforma %}` branches flip the title).
