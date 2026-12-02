@@ -18,19 +18,35 @@ import '../../providers/customer_quote_providers.dart';
 import 'quote_text.dart';
 
 /// The sources the issuer can name, by the server's own words.
-const List<String> _decisionSources = [
-  'received_outside_app',
-  'verbal',
-  'email',
-  'other',
-];
+enum _QuoteSource {
+  receivedOutsideApp('received_outside_app'),
+  verbal('verbal'),
+  email('email'),
+
+  /// Also any source this app has no word for.
+  other('other');
+
+  const _QuoteSource(this.wire);
+
+  final String wire;
+
+  static _QuoteSource fromWire(String raw) {
+    for (final s in values) {
+      if (s.wire == raw) return s;
+    }
+    return other;
+  }
+}
+
+/// The sources as the server stores them, in the order offered.
+final List<String> _decisionSources = [for (final s in _QuoteSource.values) s.wire];
 
 /// What a source is called on screen.
-String quoteSourceLabel(AppLocalizations l10n, String source) => switch (source) {
-  'received_outside_app' => l10n.quoteSourceReceived,
-  'verbal' => l10n.quoteSourceVerbal,
-  'email' => l10n.quoteSourceEmail,
-  _ => l10n.quoteSourceOther,
+String quoteSourceLabel(AppLocalizations l10n, String source) => switch (_QuoteSource.fromWire(source)) {
+  _QuoteSource.receivedOutsideApp => l10n.quoteSourceReceived,
+  _QuoteSource.verbal => l10n.quoteSourceVerbal,
+  _QuoteSource.email => l10n.quoteSourceEmail,
+  _QuoteSource.other => l10n.quoteSourceOther,
 };
 
 /// The sheet that records the customer's answer to a sent quote.
