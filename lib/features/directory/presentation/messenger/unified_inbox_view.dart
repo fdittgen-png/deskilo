@@ -330,19 +330,19 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
     final flags = entry.flags;
     final pinned = flags?.pinned ?? marks.pinned.contains(entry.key);
     final archived = flags?.archived ?? marks.archived.contains(entry.key);
-    Future<void> apply(String choice) => _applyMark(context, entry,
+    Future<void> apply(_Mark choice) => _applyMark(context, entry,
         choice: choice, pinned: pinned, archived: archived);
     return [
       RowAction(
-        id: 'pin',
+        id: _Mark.pin.name,
         label: pinned ? l10n.conversationUnpin : l10n.conversationPin,
         icon: Icons.push_pin_outlined,
         // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-        onSelected: () => apply('pin'),
+        onSelected: () => apply(_Mark.pin),
       ),
       if (flags != null) ...[
         RowAction(
-          id: 'mute',
+          id: _Mark.mute.name,
           label: flags.muted
               ? l10n.conversationUnmute
               : l10n.conversationMute,
@@ -350,25 +350,25 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
               ? Icons.notifications_active_outlined
               : Icons.notifications_off_outlined,
           // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-          onSelected: () => apply('mute'),
+          onSelected: () => apply(_Mark.mute),
         ),
         if (entry.unread == 0)
           RowAction(
-            id: 'unread',
+            id: _Mark.unread.name,
             label: l10n.conversationMarkUnread,
             icon: Icons.mark_chat_unread_outlined,
             // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-            onSelected: () => apply('unread'),
+            onSelected: () => apply(_Mark.unread),
           ),
       ],
       RowAction(
-        id: 'archive',
+        id: _Mark.archive.name,
         label: archived
             ? l10n.conversationUnarchive
             : l10n.conversationArchive,
         icon: Icons.archive_outlined,
         // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-        onSelected: () => apply('archive'),
+        onSelected: () => apply(_Mark.archive),
       ),
     ];
   }
@@ -377,7 +377,7 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
   Future<void> _applyMark(
     BuildContext context,
     InboxEntry entry, {
-    required String choice,
+    required _Mark choice,
     required bool pinned,
     required bool archived,
   }) async {
@@ -392,18 +392,25 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
         domain: 'messages',
         message: 'conversation flags failed',
         action: () => switch (choice) {
-          'pin' => actions.setConversationFlags(id, pinned: !pinned),
-          'mute' => actions.setConversationFlags(id, muted: !flags.muted),
-          'archive' => actions.setConversationFlags(id, archived: !archived),
-          _ => actions.markConversationUnread(id),
+          _Mark.pin => actions.setConversationFlags(id, pinned: !pinned),
+          _Mark.mute => actions.setConversationFlags(id, muted: !flags.muted),
+          _Mark.archive =>
+            actions.setConversationFlags(id, archived: !archived),
+          _Mark.unread => actions.markConversationUnread(id),
         },
       );
       ref.invalidate(messengerInboxProvider);
       return;
     }
-    if (choice == 'pin') ref.read(inboxMarksProvider.notifier).togglePin(entry.key);
-    if (choice == 'archive') {
+    if (choice == _Mark.pin) {
+      ref.read(inboxMarksProvider.notifier).togglePin(entry.key);
+    }
+    if (choice == _Mark.archive) {
       ref.read(inboxMarksProvider.notifier).toggleArchive(entry.key);
     }
   }
 }
+
+/// #4418 -- a mark chosen from a conversation row's menu; its name is the
+/// row action's id.
+enum _Mark { pin, mute, unread, archive }
