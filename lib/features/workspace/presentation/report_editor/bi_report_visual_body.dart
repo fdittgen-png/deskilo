@@ -30,6 +30,7 @@ import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_rules.dart';
 import '../../domain/bi_report_selection.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/bi_visual_choice.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_module_section.dart' show BiModuleView, biModuleViews;
@@ -216,13 +217,10 @@ class _ResultBody extends StatelessWidget {
             style: theme.textTheme.bodySmall,
           )
         : null;
-    switch (visual.sort) {
-      case 'value_desc':
-        groups.sort((a, b) => (valueOf(b) ?? 0).compareTo(valueOf(a) ?? 0));
-      case 'value_asc':
-        groups.sort((a, b) => (valueOf(a) ?? 0).compareTo(valueOf(b) ?? 0));
-    }
-    final pickable = visual.interaction == 'filter' && visual.dimension != null;
+    _sortByValue(groups, BiVisualSort.fromWire(visual.sort), valueOf);
+    final pickable =
+        BiVisualInteraction.fromWire(visual.interaction) == BiVisualInteraction.filter &&
+        visual.dimension != null;
     final rows = _Rows(
       visualId: visual.id,
       rows: [if (visual.dimension != null) ...groups, total],
@@ -314,4 +312,16 @@ class _Rows extends StatelessWidget {
         ),
     ],
   );
+}
+
+/// Orders [groups] by their value as [sort] asks; [BiVisualSort.natural]
+/// keeps the source order.
+void _sortByValue(List<BiRow> groups, BiVisualSort sort, num? Function(BiRow) valueOf) {
+  final sign = switch (sort) {
+    BiVisualSort.valueDesc => -1,
+    BiVisualSort.valueAsc => 1,
+    BiVisualSort.natural => 0,
+  };
+  if (sign == 0) return;
+  groups.sort((a, b) => sign * (valueOf(a) ?? 0).compareTo(valueOf(b) ?? 0));
 }
