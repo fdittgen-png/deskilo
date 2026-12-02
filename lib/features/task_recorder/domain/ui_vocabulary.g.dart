@@ -1198,6 +1198,8 @@ const Set<String> uiKeys = {
   'demo-seat-2',
   'demo-seat-s1',
   'demo-seat-s2',
+  'demo-seed-goods-credit',
+  'demo-seed-goods-invoice',
   'demo-series-bruno',
   'demo-service-charge',
   'demo-service-day-desk',

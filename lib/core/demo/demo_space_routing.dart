@@ -11,8 +11,6 @@
 //
 // No cycle: the current workspace is read from the LIST repository
 // (`workspaceListRepositoryProvider`), which is never routed.
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -434,9 +432,7 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-
-    // #4558 -- the reference business's cable invoice and its credit note, the credited metres back in the store
-    if (key == DemoSpaceKey.home) unawaited(seedDemoCreditedGoods(money, ledger, id, now()));
+    if (key == DemoSpaceKey.home) seedDemoCreditedGoods(money, ledger, id, now()).ignore(); // #4558 a credited cable invoice
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.
