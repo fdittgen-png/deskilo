@@ -8,6 +8,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
 
@@ -20,7 +21,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
   final supplier = orders.suppliers().where((s) => s.id == order.supplierId).firstOrNull;
   const gross = 3600;
   final vat = vatSplit(gross, 20);
-  final received = now.subtract(const Duration(days: 8));
+  final received = addCalendarDays(now, -8);
   purchases.addApprovedBill(
     PurchaseDetail(
       summary: PurchaseSummary(
@@ -49,7 +50,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
       ],
       sources: const [],
       supplierName: supplier?.name ?? order.supplierName,
-      dueOn: received.add(const Duration(days: 30)),
+      dueOn: addCalendarDays(received, 30),
     ),
     order.supplierId,
     payments: [
@@ -59,7 +60,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
         amountCents: 2000,
         method: 'bank_transfer',
         reference: 'Wire CI-${now.year}-0412 (part)',
-        paidOn: now.subtract(const Duration(days: 3)),
+        paidOn: addCalendarDays(now, -3),
       ),
     ],
   );

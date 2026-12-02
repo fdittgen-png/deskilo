@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
@@ -212,7 +213,7 @@ class MonthGrid extends ConsumerWidget {
       // The +1 day slack keeps the loop bound conservative across time
       // zones; coversRange below is the exact test.
       while (!day.isAfter(last) &&
-          day.isBefore(r.endsAt.add(const Duration(days: 1)))) {
+          day.isBefore(addCalendarDays(r.endsAt, 1))) {
         final window = HalfDayWindows.fullDay(day);
         if (r.holdsRange(window.start, window.end)) {
           (byDay[day] ??= <String>{}).addAll(seatIds);

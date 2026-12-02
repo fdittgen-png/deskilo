@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
+import 'package:deskilo/core/net/net_timeouts.dart';
 import 'package:dio/dio.dart';
 
 /// A Supabase organisation the token can create projects in.
@@ -96,8 +97,8 @@ class DioSupabaseManagement implements SupabaseManagement {
             Dio(BaseOptions(
               baseUrl: baseUrl,
               headers: {'Authorization': 'Bearer $accessToken'},
-              connectTimeout: const Duration(seconds: 20),
-              receiveTimeout: const Duration(minutes: 3),
+              connectTimeout: NetTimeouts.request,
+              receiveTimeout: NetTimeouts.provisioning,
             ));
 
   static const baseUrl = 'https://api.supabase.com';

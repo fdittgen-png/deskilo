@@ -18,6 +18,7 @@ import '../../features/mcp/domain/mcp_admin.dart';
 import '../../features/mcp/domain/mcp_connection.dart';
 import '../../features/mcp/providers/assistant_setup_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
+import '../time/calendar_days.dart';
 import 'data/action_confirmation_repository.dart';
 import 'data/identity_binding_repository.dart';
 import 'data/mcp_admin_repository.dart';
@@ -50,7 +51,7 @@ class _DemoAssistants {
     identity.capabilities = DatabaseCapabilities(
       eligibility: McpEligibility.eligible,
       runtimeEnabled: true,
-      eligibleUntil: now.add(const Duration(days: 365)),
+      eligibleUntil: addCalendarDays(now, 365),
     );
     connections
       ..consent = ConsentOptions(
@@ -67,7 +68,7 @@ class _DemoAssistants {
         McpConnectionInfo(
           clientId: _assistantId,
           clientName: 'Demo assistant',
-          connectedAt: now.subtract(const Duration(days: 9)),
+          connectedAt: addCalendarDays(now, -9),
           workspaces: [
             ConsentWorkspace(
               id: workspace.id,
@@ -110,7 +111,7 @@ class _DemoAssistants {
       clientName: 'Demo assistant',
       arguments: {'event_id': event, 'accept': true},
       target: {'kind': 'event', 'type': type},
-      expiresAt: now.add(const Duration(days: 2)),
+      expiresAt: addCalendarDays(now, 2),
       askedAt: now.subtract(ago),
     );
     confirmations

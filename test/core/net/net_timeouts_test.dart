@@ -13,6 +13,8 @@ void main() {
     expect(NetTimeouts.request, const Duration(seconds: 20));
     expect(NetTimeouts.fileSave, const Duration(seconds: 30));
     expect(NetTimeouts.platformRead, const Duration(seconds: 3));
+    expect(NetTimeouts.publicService, const Duration(seconds: 10));
+    expect(NetTimeouts.provisioning, const Duration(minutes: 3));
   });
 
   test('a start-up probe gives up before a read a person waits on', () {

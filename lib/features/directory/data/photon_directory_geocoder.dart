@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/net/net_timeouts.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
@@ -24,7 +25,7 @@ class PhotonDirectoryGeocoder implements DirectoryGeocoder {
   /// sets its own and a page may not replace it.
   final bool identified;
   static const cacheLimit = 128;
-  static const requestTimeout = Duration(seconds: 10);
+  static const requestTimeout = NetTimeouts.publicService;
   final _cache = <String, Future<DirectoryLocation?>>{};
 
   @override

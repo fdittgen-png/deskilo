@@ -10,6 +10,7 @@ import '../../../features/plan/domain/office.dart';
 import '../../../features/plan/domain/plan_image.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/reservations/domain/reservation.dart';
+import '../../time/calendar_days.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 
@@ -267,11 +268,11 @@ void seedCityBookings(
     localNow.month,
     localNow.day,
   );
-  final end = DateTime.utc(
+  final end = addCalendarDays(DateTime.utc(
     localNow.year,
     localNow.month,
     localNow.day,
-  ).add(const Duration(days: 31));
+  ), 31);
   final levelByOffice = {
     for (final office in plan.offices) office.id: office.levelId,
   };
@@ -283,7 +284,7 @@ void seedCityBookings(
   for (
     var day = start;
     day.isBefore(end);
-    day = day.add(const Duration(days: 1))
+    day = addCalendarDays(day, 1)
   ) {
     if (day.weekday >= DateTime.saturday) continue;
     // Part-time members visit on the first three weekdays. There are enough
