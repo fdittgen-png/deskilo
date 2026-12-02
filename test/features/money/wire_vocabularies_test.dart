@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
 import 'package:deskilo/features/money/data/supabase_service_fulfilment_repository.dart';
@@ -142,6 +143,55 @@ void main() {
       expect(subject, _en.numberSequenceJournalUnknown);
       expect(subject, isNot(_en.featureInvoicing));
       expect(text.subject({'kind': 'number_sequence', 'journal': 'credit_note'}), _en.numberSequenceJournalCreditNote);
+    });
+  });
+
+  group('assistant setup proposal (kind and fields)', () {
+    final text = McpSetupChangeText(_en, AppFormat.fallback);
+    String change(String field, Object? from, Object? to) => text.change({
+          'kind': 'number_sequence',
+          'changes': [
+            {'field': field, 'from': from, 'to': to},
+          ],
+        })!;
+
+    test('every kind and field reads back; one from the future is said nothing about or shown as itself', () {
+      for (final k in McpSetupKind.values) {
+        if (k == McpSetupKind.unknown) continue;
+        expect(McpSetupKind.fromWire(k.wire), k);
+      }
+      for (final f in McpSetupField.values) {
+        if (f == McpSetupField.other) continue;
+        expect(McpSetupField.fromWire(f.wire), f);
+      }
+      expect(text.subject({'kind': 'parking_rules_future'}), isNull);
+      expect(text.change({'kind': 'parking_rules_future'}), isNull);
+      expect(change('colour_future', 'a', 'b'), _en.mcpConfirmFieldChange('colour_future', 'a', 'b'));
+    });
+
+    test('a series field is worded as the series screen words it', () {
+      expect(change('digits', 4, 5), _en.mcpConfirmFieldChange(_en.numberSequenceDigits, '4', '5'));
+      expect(change('date_part', 'year', 'year_month'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceDatePart,
+            _en.numberSequenceDateYear,
+            _en.numberSequenceDateYearMonth,
+          ));
+      expect(change('date_part', 'decade_future', 'none'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceDatePart,
+            _en.numberSequenceDateNone,
+            _en.numberSequenceDateNone,
+          ));
+      expect(change('reset', 'never', 'monthly'),
+          _en.mcpConfirmFieldChange(
+            _en.numberSequenceReset,
+            _en.numberSequenceResetNever,
+            _en.numberSequenceResetMonthly,
+          ));
+      expect(change('address', '', 'Rue 1'), _en.mcpConfirmFieldChange(_en.workspaceAddressLabel, '—', 'Rue 1'));
+      expect(change('prefix', '', 'F-'),
+          _en.mcpConfirmFieldChange(_en.numberSequencePrefix, _en.numberSequenceDateNone, 'F-'));
     });
   });
 
