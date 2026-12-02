@@ -11,6 +11,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
+import '../../../task_recorder/domain/booking_field.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/picked_time.dart';
@@ -257,7 +258,7 @@ class _BookingSheetState extends State<BookingSheet> {
       _start = w.start;
       _end = w.end;
     });
-    widget.onFieldCommitted?.call('time');
+    widget.onFieldCommitted?.call(BookingField.time.wire);
   }
 
   /// #574 — minute-grid workspaces get the SLIDER: the duration in the
@@ -444,7 +445,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   final minutes = (v / gridStep).round() * gridStep;
                   setState(() =>
                       _end = _start.add(Duration(minutes: minutes)));
-                  widget.onFieldCommitted?.call('time');
+                  widget.onFieldCommitted?.call(BookingField.time.wire);
                 },
               ),
             ];
@@ -464,7 +465,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   // for someone else is a reservation.
                   if (id != widget.myMemberId) _setMode(false);
                   setState(() => _forMemberId = id);
-                  widget.onFieldCommitted?.call('for_whom');
+                  widget.onFieldCommitted?.call(BookingField.forWhom.wire);
                 },
               );
 
@@ -476,7 +477,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 value: _checkInNow,
                 onChanged: (v) {
                   setState(() => _checkInNow = v);
-                  widget.onFieldCommitted?.call('check_in');
+                  widget.onFieldCommitted?.call(BookingField.checkIn.wire);
                 },
               );
 
@@ -493,7 +494,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   final cap = _cap;
                   if (cap != null && end.isAfter(cap)) end = cap;
                   setState(() => _end = end);
-                  widget.onFieldCommitted?.call('time');
+                  widget.onFieldCommitted?.call(BookingField.time.wire);
                 },
               );
 
@@ -509,7 +510,7 @@ class _BookingSheetState extends State<BookingSheet> {
                     _start = start;
                     _end = end;
                   });
-                  widget.onFieldCommitted?.call('time');
+                  widget.onFieldCommitted?.call(BookingField.time.wire);
                 },
               );
 
@@ -559,7 +560,7 @@ class _BookingSheetState extends State<BookingSheet> {
                       ],
                       onChanged: (p) {
                         setState(() => _pattern = p);
-                        widget.onFieldCommitted?.call('repeat');
+                        widget.onFieldCommitted?.call(BookingField.repeat.wire);
                       },
                     ),
                     if (_pattern != null)
@@ -570,7 +571,7 @@ class _BookingSheetState extends State<BookingSheet> {
                         lastDays: widget.maxSeriesDays ?? seriesDaysWhenUnread,
                         onPicked: (d) {
                           setState(() => _until = d);
-                          widget.onFieldCommitted?.call('repeat');
+                          widget.onFieldCommitted?.call(BookingField.repeat.wire);
                         },
                       ),
                   ],
