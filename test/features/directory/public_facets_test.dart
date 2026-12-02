@@ -206,4 +206,11 @@ void main() {
     final incomplete = directory.cards.firstWhere((c) => c.id == 'demo-halles');
     expect((await directory.detail(incomplete))?.accessibility, isNull);
   });
+
+  test('#4418 every facet id the contract offers has a named facet, and no other', () {
+    final contract = {for (final f in PublicFacets.fields) ...PublicFacets.ids(f)};
+    expect({for (final f in PublicFacet.values) if (f != PublicFacet.unknown) f.wire}, contract);
+    expect(PublicFacet.fromWire('sauna'), PublicFacet.unknown);
+    expect(PublicFacet.fromWire(''), PublicFacet.unknown);
+  });
 }

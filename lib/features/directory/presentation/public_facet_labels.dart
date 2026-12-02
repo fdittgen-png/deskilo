@@ -7,17 +7,17 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/public_facets.dart';
 
-String publicFacetLabel(AppLocalizations l, String id) => switch (id) {
-  'wifi' => l.discoveryFacetAmenityWifi,
-  'meeting_room' => l.discoveryFacetAmenityMeetingRoom,
-  'kitchen' => l.discoveryFacetAmenityKitchen,
-  'printer' => l.discoveryFacetAmenityPrinter,
-  'parking' => l.discoveryFacetAmenityParking,
-  'bike_parking' => l.discoveryFacetAmenityBikeParking,
-  'step_free_entrance' => l.discoveryFacetAccessibilityStepFreeEntrance,
-  'accessible_toilet' => l.discoveryFacetAccessibilityAccessibleToilet,
-  'lift' => l.discoveryFacetAccessibilityLift,
-  _ => l.discoveryFieldNotPublished,
+String publicFacetLabel(AppLocalizations l, String id) => switch (PublicFacet.fromWire(id)) {
+  PublicFacet.wifi => l.discoveryFacetAmenityWifi,
+  PublicFacet.meetingRoom => l.discoveryFacetAmenityMeetingRoom,
+  PublicFacet.kitchen => l.discoveryFacetAmenityKitchen,
+  PublicFacet.printer => l.discoveryFacetAmenityPrinter,
+  PublicFacet.parking => l.discoveryFacetAmenityParking,
+  PublicFacet.bikeParking => l.discoveryFacetAmenityBikeParking,
+  PublicFacet.stepFreeEntrance => l.discoveryFacetAccessibilityStepFreeEntrance,
+  PublicFacet.accessibleToilet => l.discoveryFacetAccessibilityAccessibleToilet,
+  PublicFacet.lift => l.discoveryFacetAccessibilityLift,
+  PublicFacet.unknown => l.discoveryFieldNotPublished,
 };
 
 String publicOpeningHoursLine(BuildContext context, PublicOpeningHours? hours) {
