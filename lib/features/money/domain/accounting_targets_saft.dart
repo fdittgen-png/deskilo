@@ -263,3 +263,26 @@ List<String> registeredSystemsFor(
 
 /// The registered systems among the targets.
 const _registeredSystems = {'economic_api', 'dinero_api', 'billy_api'};
+
+/// #4582 -- which country's file a SAF-T Financial format writes, read once
+/// from its id so a screen names it by a switch the compiler checks; a format
+/// from the future reads as [unknown].
+enum SaftFinancialFile {
+  norway,
+  luxembourg,
+  austria,
+  oecdFull,
+  denmark,
+  romania,
+  unknown;
+
+  static SaftFinancialFile of(String formatId) => switch (formatId) {
+    'saft_no' => norway,
+    'faia_lu' => luxembourg,
+    'saft_at' => austria,
+    'saft_oecd_full' => oecdFull,
+    'saft_dk' => denmark,
+    'saft_ro' => romania,
+    _ => unknown,
+  };
+}
