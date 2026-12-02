@@ -86,5 +86,6 @@
   "tillReturnNotDeposit": "Dieser Artikel ist kein Pfand eines verkauften Artikels.",
   "tillReturnedLabel": "Pfand zurück: {item}",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
-  "tillLayoutLoadNew": "Neues Layout laden"
+  "tillLayoutLoadNew": "Neues Layout laden",
+  "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}"
 }
