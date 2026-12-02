@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 TaxReferenceSet _withUsGate(TaxReferenceSet base) => TaxReferenceSet([
@@ -53,7 +53,7 @@ Future<FakeSalesTaxRepository> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
           workspace: workspace,
         ),
         salesTaxRepositoryProvider.overrideWithValue(repo),

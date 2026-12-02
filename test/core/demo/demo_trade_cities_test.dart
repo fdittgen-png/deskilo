@@ -366,7 +366,7 @@ void main() {
         expect(container.read(floorPlanRepositoryProvider), same(data.floorPlan));
         expect(container.read(reservationRepositoryProvider), same(data.reservations));
         expect(container.read(expenseRepositoryProvider), same(data.money.expenses));
-        final status = await data.money.fetchWorkspaceStatus(facts.id, '2024-11', '2026-10');
+        final status = await data.money.billing.fetchWorkspaceStatus(facts.id, '2024-11', '2026-10');
         expect(status.currency, facts.currency);
         final purchase = await container
             .read(purchaseKpiRepositoryProvider)
@@ -384,12 +384,12 @@ void main() {
   // was accepted and the setup guide's card says the workspace issues; Zurich
   // routes nothing through a national channel and shows no card.
   test('Milan issues through the SdI, its test document accepted', () async {
-    final milan = await fixture.milan.money.fetchEInvoiceTest('ws-6');
+    final milan = await fixture.milan.money.eInvoices.fetchEInvoiceTest('ws-6');
     expect(milan.available, isTrue);
     expect(milan.verdict, EInvoiceTestVerdict.accepted);
     expect(fixture.milan.money.invoices, isNotEmpty,
         reason: 'the accepted test is what lets it issue');
-    final zurich = await fixture.zurich.money.fetchEInvoiceTest('ws-5');
+    final zurich = await fixture.zurich.money.eInvoices.fetchEInvoiceTest('ws-5');
     expect(zurich.available, isFalse);
   });
 

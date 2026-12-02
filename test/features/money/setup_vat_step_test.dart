@@ -16,7 +16,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -34,7 +34,7 @@ FakeWorkspaceRepository _repo({
   return repo;
 }
 
-FakeMoneyRepository _registeredRates() => FakeMoneyRepository()
+DemoMoney _registeredRates() => DemoMoney()
   ..vatRates = const [
     VatRate(id: 'v-19', label: 'Standard', percent: 19, isDefault: true),
     VatRate(id: 'v-7', label: 'Reduced', percent: 7),
@@ -43,7 +43,7 @@ FakeMoneyRepository _registeredRates() => FakeMoneyRepository()
 Future<void> _pump(
   WidgetTester tester, {
   required FakeWorkspaceRepository repo,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
 }) async {
   await pumpApp(
     tester,
@@ -62,7 +62,7 @@ void main() {
       'data are offered, and offering stores them, standard first', (
     tester,
   ) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await _pump(tester, repo: _repo(), money: money);
     expect(find.byKey(const ValueKey('setup-vat-empty')), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-vat-regime-hint')), findsOneWidget);

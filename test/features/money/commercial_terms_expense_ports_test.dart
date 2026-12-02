@@ -5,110 +5,10 @@
 // alone, and the composed repository hands every call to the port it was
 // given.
 import 'package:deskilo/features/money/application/submit_expense.dart';
-import 'package:deskilo/features/money/data/supabase_money_repository.dart';
-import 'package:deskilo/features/money/domain/commercial_terms_repository.dart';
 import 'package:deskilo/features/money/domain/expense_repository.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
-import 'package:deskilo/features/money/domain/fee_band.dart';
-import 'package:deskilo/features/money/domain/package.dart';
-import 'package:deskilo/features/money/domain/price_negotiation.dart';
-import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/money/domain/subscription_levels.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-/// Answers only what the test below asks; every other member throws, so a
-/// consumer that reaches past its port fails loudly.
-class _Terms implements CommercialTermsRepository {
-  final calls = <String>[];
-
-  @override
-  Future<List<FeeBand>> fetchFeeBands(String workspaceId) async {
-    calls.add('bands:$workspaceId');
-    return const [];
-  }
-
-  @override
-  Future<List<Package>> fetchPackages(
-    String workspaceId, {
-    bool includeInactive = false,
-  }) async {
-    calls.add('packages:$workspaceId:$includeInactive');
-    return const [];
-  }
-
-  @override
-  Future<PriceNegotiation> fetchPriceNegotiation(String memberId) =>
-      throw UnimplementedError();
-
-  @override
-  Future<void> replaceFeeBands(String workspaceId, List<FeeBand> bands) =>
-      throw UnimplementedError();
-
-  @override
-  Future<SubscriptionLevels> fetchSubscriptionLevels(String workspaceId) =>
-      throw UnimplementedError();
-
-  @override
-  Future<void> setSubscriptionLevels(
-    String workspaceId,
-    SubscriptionLevels levels,
-  ) => throw UnimplementedError();
-
-  @override
-  Future<List<ServiceItem>> fetchServices(
-    String workspaceId, {
-    bool includeInactive = false,
-  }) => throw UnimplementedError();
-
-  @override
-  Future<ServiceItem> createService(
-    String workspaceId, {
-    required String name,
-    required int priceCents,
-    String? vatRateId,
-    SupplyClass supplyClass = SupplyClass.property,
-    ServiceDetails details = const ServiceDetails(),
-    String? requestId,
-  }) => throw UnimplementedError();
-
-  @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) =>
-      throw UnimplementedError();
-
-  @override
-  Future<Package> createPackage(
-    String workspaceId, {
-    required String name,
-    required int days,
-    required int priceCents,
-    String? vatRateId,
-  }) => throw UnimplementedError();
-
-  @override
-  Future<Package> updatePackage(
-    String packageId, {
-    String? name,
-    int? days,
-    int? priceCents,
-    bool? active,
-    String? vatRateId,
-  }) => throw UnimplementedError();
-
-  @override
-  Future<void> proposePriceNegotiation({
-    required String memberId,
-    int? feeCents,
-    int? overageFeeCents,
-    double? discountPercent,
-    String note = '',
-    DateTime? validFrom,
-    int? subscriptionPct,
-    Map<String, Map<String, int>> items = const {},
-  }) => throw UnimplementedError();
-}
 
 class _Expenses implements ExpenseRepository {
   final calls = <String>[];
@@ -197,28 +97,6 @@ class _Expenses implements ExpenseRepository {
 }
 
 void main() {
-  test('the composed repository hands each call to its own port', () async {
-    final terms = _Terms();
-    final expenses = _Expenses();
-    final repo = SupabaseMoneyRepository(
-      SupabaseClient('http://localhost', 'anon'),
-      terms: terms,
-      expenses: expenses,
-    );
-
-    await repo.fetchFeeBands('w1');
-    await repo.fetchPackages('w1', includeInactive: true);
-    await repo.fetchExpenseSchedules('w1');
-    await repo.submitExpense(
-      workspaceId: 'w1',
-      amountCents: 500,
-      category: 'supplies',
-    );
-
-    expect(terms.calls, ['bands:w1', 'packages:w1:true']);
-    expect(expenses.calls, ['schedules:w1', 'submit:w1:500']);
-  });
-
   test('submitting an expense needs the expense port alone', () async {
     final expenses = _Expenses();
     final outcome = await Expenses(

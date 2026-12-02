@@ -9,13 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 void main() {
   testWidgets('cost → rule (shares by subscription share) → book, rule remembered',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await tester.pumpWidget(ProviderScope(
       overrides: standardTestOverrides(money: money, workspace: workspace),
@@ -57,7 +57,7 @@ void main() {
 
   testWidgets('#3487 a custom weight typed as 0,5 under a German locale is 0.5',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await tester.pumpWidget(ProviderScope(
       overrides: standardTestOverrides(money: money, workspace: workspace),

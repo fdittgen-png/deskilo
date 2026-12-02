@@ -24,7 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
@@ -69,11 +69,11 @@ Map<String, Object?> _line(
 
 /// The sale of three mugs and the credit note of one, both issued after
 /// originals are kept.
-Future<(FakeMoneyRepository, Invoice)> _credited({
+Future<(DemoMoney, Invoice)> _credited({
   String unitCode = 'C62',
 }) async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-11',

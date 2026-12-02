@@ -9,7 +9,7 @@ import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// What [DemoInvoiceCommands.matchInvoice] takes.
 typedef DemoMatch = Future<void> Function({
@@ -23,7 +23,7 @@ typedef DemoMatch = Future<void> Function({
 /// Applies [paymentLedgerId] to [allocations] on the money store [m], one
 /// [match] per part; a refused part undoes the parts before it.
 Future<PaymentApplied> applyPaymentInDemo(
-  FakeMoneyRepository m,
+  DemoMoney m,
   DemoMatch match, {
   required String paymentLedgerId,
   required List<PaymentAllocation> allocations,
@@ -110,7 +110,7 @@ Future<PaymentApplied> applyPaymentInDemo(
 /// What is still due on [invoice] in the demo, as `invoice_still_due_cents`
 /// (0718): the total, less what its match paid, less the further parts that
 /// await approval (a pending match's first part is already its paid amount).
-int _demoStillDue(FakeMoneyRepository m, Invoice invoice) {
+int _demoStillDue(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
   final held = match?.pending ?? false;
   final waiting = held
@@ -124,7 +124,7 @@ int _demoStillDue(FakeMoneyRepository m, Invoice invoice) {
 /// The open invoices of [paymentLedgerId]'s payer and what each can take of
 /// it now, as `payment_invoice_capacity_v1` (0718), oldest issued first.
 List<InvoiceCapacity> paymentCapacityInDemo(
-  FakeMoneyRepository m,
+  DemoMoney m,
   String paymentLedgerId,
 ) {
   final payment = m.ledger.where((e) => e.id == paymentLedgerId).firstOrNull;

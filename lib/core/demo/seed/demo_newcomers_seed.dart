@@ -18,7 +18,7 @@ import '../../../features/money/domain/statement.dart';
 import '../../../features/profile/domain/personal_info.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
@@ -46,7 +46,7 @@ String _period(DateTime d) => yearMonth(d.year, d.month);
 /// of theirs.
 void seedDemoNewcomers(
   FakeWorkspaceRepository workspaces,
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeReservationRepository reservations,
   DateTime now,
 ) {
@@ -120,7 +120,7 @@ void _bookings(FakeReservationRepository reservations, DateTime now) {
 /// were charged and paid, and what stops an invoice: the customer's own
 /// details.
 void _money(
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeWorkspaceRepository workspaces,
   DateTime now,
 ) {

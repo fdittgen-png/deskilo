@@ -4,15 +4,15 @@ import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's expenses, schedules and repartitions, answered from one
-/// space's in-memory money store ([FakeMoneyRepository]); every other port of
+/// space's in-memory money store ([DemoMoney]); every other port of
 /// that space reads and writes the same store.
 class DemoExpenses implements ExpenseRepository {
   DemoExpenses(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<String> distributeExpense({

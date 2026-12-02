@@ -9,7 +9,7 @@
 // read again and shows the written state, never a failure.
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/money/application/bank_reconciliation_reader.dart';
 import 'package:deskilo/features/money/data/bank_rows.dart';
@@ -48,7 +48,7 @@ Map<String, Object?> _statement(String id, String format) => {
 /// the write is done all the same.
 class _NewerServer extends FakeBankStatementRepository {
   _NewerServer()
-    : super(money: FakeMoneyRepository(), today: DateTime.utc(2026, 10, 26));
+    : super(money: DemoMoney(), today: DateTime.utc(2026, 10, 26));
 
   @override
   Future<BankLineStatus?> reconcileOut(
@@ -167,7 +167,7 @@ void main() {
   test('a reconciliation report is refused when a movement or a statement '
       'was left out, never made without it', () async {
     final bank = FakeBankStatementRepository(
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       today: DateTime.utc(2026, 10, 26),
     );
     final statement = await _imported(bank);
@@ -191,7 +191,7 @@ void main() {
 
   testWidgets('the movements left out are said under the list', (tester) async {
     final bank = FakeBankStatementRepository(
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       today: DateTime.utc(2026, 10, 26),
     );
     final statement = await _imported(bank);

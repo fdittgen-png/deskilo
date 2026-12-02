@@ -12,7 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_import_settings.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
@@ -46,12 +46,12 @@ List<int> _fixture(String name) =>
     File('test/features/money/fixtures/bank/$name').readAsBytesSync();
 
 void main() {
-  late FakeMoneyRepository money;
+  late DemoMoney money;
   late FakeBankStatementRepository bank;
   late BankImportCommands commands;
 
   setUp(() {
-    money = FakeMoneyRepository();
+    money = DemoMoney();
     // The fixture's QR reference 210000000003139471430009017 and RF
     // reference RF18539007547034 are these numbers' own references.
     money.invoices.addAll([
@@ -345,7 +345,7 @@ void main() {
       'for a movement that reconciles nothing; the same request id undoes '
       'once', () async {
     final bank = FakeBankStatementRepository(
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       today: DateTime.utc(2026, 10, 26),
     );
     final commands = BankImportCommands(bank);

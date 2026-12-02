@@ -238,7 +238,7 @@ void main() {
         occurredOn: today,
       ),
     );
-    await space.money.matchInvoice(
+    await space.money.invoiceCommands.matchInvoice(
       invoiceId: issued.invoiceId,
       paymentLedgerId: 'ledger-engagement-300',
       resolution: MatchResolution.underAccepted,
@@ -319,7 +319,7 @@ void main() {
         occurredOn: today,
       ),
     );
-    await space.money.matchInvoice(
+    await space.money.invoiceCommands.matchInvoice(
       invoiceId: issued.invoiceId,
       paymentLedgerId: 'ledger-aires-300',
       resolution: MatchResolution.underAccepted,
@@ -366,7 +366,7 @@ void main() {
     final money = space.money;
     final events = space.events.events;
     final reader = ReceivablesReader(
-      matches: await money.fetchInvoiceMatches(demoFreelancerSpaceId),
+      matches: await money.invoiceQueries.fetchInvoiceMatches(demoFreelancerSpaceId),
       reminders: const {},
       rules: DunningRules.defaults,
       now: today,

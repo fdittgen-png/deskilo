@@ -27,8 +27,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/demo_money.dart';
 import '../helpers/fake_event_repository.dart';
-import '../helpers/fake_money_repository.dart';
 import '../helpers/mock_providers.dart';
 import '../helpers/screens/events.dart' show event, pumpEvents;
 import '../helpers/screens/money_faces.dart' show openInvoice, pumpFaces;
@@ -186,7 +186,7 @@ void main() {
   testWidgets('app open to an invoice explained: the member sees its lines '
       'and total', (tester) async {
     const explainBudget = 3;
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final id = await openInvoice(money, ageDays: 3);
     // pumpFaces boots the app AND taps the Money destination; that tap is
     // part of this journey, so it is counted by hand.

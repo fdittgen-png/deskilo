@@ -22,7 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -59,12 +59,12 @@ class _TooLarge extends DemoInvoiceOriginalRepository {
 /// Runs [run] on the invoice's document flow once its button is tapped.
 Future<void> _go(
   WidgetTester tester,
-  FakeMoneyRepository money,
+  DemoMoney money,
   DemoInvoiceOriginalRepository store,
   Future<void> Function(InvoiceDocumentFlow flow, Invoice invoice) run,
 ) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
-  await money.createInvoice(
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-11',
@@ -117,12 +117,12 @@ Future<void> _go(
 void main() {
   testWidgets('a header and a footer picture added at 4000 x 3000: the '
       'invoice is kept as its original and is under 1 MB', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await tester.runAsync(() async {
       final large = _large();
       for (final name in ['header', 'footer']) {
         final picture = await reportPictureForPrint(large);
-        await money.uploadReportImage(
+        await money.reportTemplates.uploadReportImage(
           'ws-1',
           name: name,
           bytes: picture.bytes,
@@ -159,7 +159,7 @@ void main() {
       'opens the picture library', (tester) async {
     await _go(
       tester,
-      FakeMoneyRepository(),
+      DemoMoney(),
       _TooLarge(),
       (flow, invoice) => flow.fileFor(invoice, const []),
     );

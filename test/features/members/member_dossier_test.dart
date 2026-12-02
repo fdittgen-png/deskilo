@@ -17,7 +17,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -66,7 +66,7 @@ Future<void> _pump(
   // Seeded through the fake's OWN stores, so the account is computed
   // the way member_account computes it rather than asserted into
   // existence.
-  final money = FakeMoneyRepository()
+  final money = DemoMoney()
     ..invoices.add(_invoice(id: 'inv-1', number: 'F-2026-07'))
     ..ledger.add(
       LedgerEntry(
@@ -149,7 +149,7 @@ void main() {
     // and the card simply vanished: indistinguishable from a member
     // with no money history, which is the one conclusion an admin must
     // not draw from a network blip.
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..accountFailure = Exception('not your account');
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await pumpApp(tester, const Scaffold(
@@ -200,7 +200,7 @@ void main() {
   testWidgets('a settled member gets a sentence, not three zeroes',
       (tester) async {
     // Nothing seeded at all: no invoice, no ledger movement.
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await pumpApp(tester, const Scaffold(
             body: MemberMoneyCard(memberId: 'member-2', isSelf: true),

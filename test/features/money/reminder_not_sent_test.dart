@@ -25,7 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show openInvoice;
@@ -41,8 +41,8 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    final money = FakeMoneyRepository();
-    final id = await money.createInvoice(
+    final money = DemoMoney();
+    final id = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: kTestPeriod,

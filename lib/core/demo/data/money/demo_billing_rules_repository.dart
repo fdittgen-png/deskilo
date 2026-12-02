@@ -4,16 +4,16 @@ import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/billing_rules_repository.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the demo's billing rules, the repartition rule and the workspace
 /// status, answered from one space's in-memory money store
-/// ([FakeMoneyRepository]); every other port of that space reads and writes the
+/// ([DemoMoney]); every other port of that space reads and writes the
 /// same store.
 class DemoBillingRules implements BillingRulesRepository {
   DemoBillingRules(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<BillingRules> fetchBillingRules(String workspaceId) async =>

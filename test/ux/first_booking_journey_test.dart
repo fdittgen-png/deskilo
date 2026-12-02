@@ -28,10 +28,10 @@ import 'dart:collection';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_setup_repository.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/week_grid.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -83,7 +83,7 @@ class _Space {
   // What a device keeps between two starts: the space last used.
   final activeWorkspace = InMemoryActiveWorkspaceStore();
   final defaultWorkspace = InMemoryDefaultWorkspaceStore();
-  late final money = FakeMoneyRepository(events: events);
+  late final money = DemoMoney(events: events);
   String bookingMember = 'member-1';
   late final reservations = FakeReservationRepository(
     actor: () => bookingMember,

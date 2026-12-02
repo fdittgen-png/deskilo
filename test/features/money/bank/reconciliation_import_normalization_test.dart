@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/application/bank_reconciliation_reader.dart';
 import 'package:deskilo/features/money/domain/bank/bank_import_settings.dart';
@@ -30,7 +30,7 @@ void main() {
           .replaceFirst('CH5604835012345678009', 'CH${'1' * 40}')
           .replaceFirst('Invoice 2026-0042', 'R' * 1200);
       final bank = FakeBankStatementRepository(
-        money: FakeMoneyRepository(),
+        money: DemoMoney(),
         today: DateTime.utc(2026),
       );
       const settings = BankImportSettings(maxBytes: 100000, maxLines: 100);

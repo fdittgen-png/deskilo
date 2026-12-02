@@ -130,8 +130,8 @@ void main() {
       };
       final members = await fixture.workspaces.fetchMembers(ws.id);
       final reservations = await fixture.reservations.fetchAllForExport(ws.id);
-      final ledger = await fixture.money.fetchWorkspaceLedger(ws.id);
-      final invoices = await fixture.money.fetchInvoices(ws.id);
+      final ledger = await fixture.money.accountQueries.fetchWorkspaceLedger(ws.id);
+      final invoices = await fixture.money.invoiceQueries.fetchInvoices(ws.id);
       final buying = seedDemoPurchasing(now, money: fixture.money);
       details = WorkspaceExportDetails(
         workspace: ws,
@@ -144,7 +144,7 @@ void main() {
         invoices: invoices,
         members: members,
         reservations: reservations,
-        invoiceMatches: await fixture.money.fetchInvoiceMatches(ws.id),
+        invoiceMatches: await fixture.money.invoiceQueries.fetchInvoiceMatches(ws.id),
       );
       purchases = [
         for (final p in await buying.purchases.fetchPurchases(ws.id))

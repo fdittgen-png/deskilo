@@ -14,8 +14,8 @@ import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/site.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
+import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
-import '../data/money_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
@@ -126,7 +126,7 @@ void seedDemoYearOfResources(
 /// The sales and purchases money of the year: room and parking invoices in
 /// every payment state at the French rates, the rent and the utilities the
 /// space pays.
-void seedDemoYearOfMoney(FakeMoneyRepository money, DateTime now) {
+void seedDemoYearOfMoney(DemoMoney money, DateTime now) {
   _seedUsageInvoices(money, now);
   _seedRefund(money, now);
   _seedOwnCosts(money, now);
@@ -174,7 +174,7 @@ Invoice _usageInvoice(
 );
 
 void _pay(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String invoiceId,
   int cents,
   DateTime on,
@@ -210,7 +210,7 @@ void _pay(
 
 /// Chiara's rooms, Ada's electric slot, Bruno's slot: paid, paid in part,
 /// written off and unpaid, with every rate on the page.
-void _seedUsageInvoices(FakeMoneyRepository money, DateTime now) {
+void _seedUsageInvoices(DemoMoney money, DateTime now) {
   final lastMonth = DateTime(now.year, now.month - 1, 28);
   final twoAgo = DateTime(now.year, now.month - 2, 28);
   final threeAgo = DateTime(now.year, now.month - 3, 28);
@@ -306,7 +306,7 @@ void _seedUsageInvoices(FakeMoneyRepository money, DateTime now) {
 }
 
 /// The credit note of two months ago was refunded by bank transfer.
-void _seedRefund(FakeMoneyRepository money, DateTime now) {
+void _seedRefund(DemoMoney money, DateTime now) {
   const refundId = 'demo-credit-ada';
   if (!money.invoices.any((i) => i.id == refundId)) return;
   final refunded = DateTime(
@@ -338,7 +338,7 @@ void _seedRefund(FakeMoneyRepository money, DateTime now) {
 
 /// The space's own costs: the rent, the internet and the coffee, advanced by
 /// the members who pay them and confirmed every month.
-void _seedOwnCosts(FakeMoneyRepository money, DateTime now) {
+void _seedOwnCosts(DemoMoney money, DateTime now) {
   final first = DateTime(now.year, now.month);
   void schedule(
     String id,
@@ -449,7 +449,7 @@ void seedDemoSites(
 /// France's rates on every sales document the other seeds issued: a
 /// subscription period is taxed at 20 %, and each invoice states its VAT per
 /// rate, exactly as the server freezes it.
-void applyDemoVat(FakeMoneyRepository money) {
+void applyDemoVat(DemoMoney money) {
   final period = RegExp(r'^\d{4}-\d{2}$');
   InvoiceLine taxed(InvoiceLine l) =>
       l.vatPercent == 0 && l.vatCategory.isEmpty && period.hasMatch(l.label)

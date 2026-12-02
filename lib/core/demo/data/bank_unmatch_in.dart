@@ -12,7 +12,7 @@ import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 
 /// A match undone, as the server records it.
 typedef DemoUnmatch = ({
@@ -68,7 +68,7 @@ bool demoUnmatchIsReplay(
 /// (null for the first payment), a standing match without rows being its one
 /// earlier payment. The new row is what the aggregate grew by.
 void demoRecordMatchPayment(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String invoiceId,
   InvoiceMatch? before,
 ) {
@@ -85,7 +85,7 @@ void demoRecordMatchPayment(
 /// refusal the server would answer: DKB05 when the rows do not add up to
 /// the match, DKB07 when the first payment would go before a later one.
 ({InvoiceMatch row, List<InvoiceMatch> rest}) _paymentRows(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String invoiceId,
   InvoiceMatch match,
   String paymentId,
@@ -113,7 +113,7 @@ void demoRecordMatchPayment(
 
 /// The match [line] holds, or the refusal the server would answer.
 DemoUnmatchTarget demoUnmatchTarget({
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required StoredBankLine line,
   required String? paymentId,
   required DateTime? closedThrough,
@@ -173,7 +173,7 @@ DemoUnmatchTarget demoUnmatchTarget({
 
 /// The match goes, the credit stays, the undoing is put on the timeline.
 void demoApplyUnmatch(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DemoUnmatchTarget target,
   String actorMemberId,
   DateTime today, {

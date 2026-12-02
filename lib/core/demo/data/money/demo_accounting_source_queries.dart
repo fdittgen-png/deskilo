@@ -2,15 +2,15 @@
 import 'package:deskilo/features/money/domain/accounting_source_queries.dart';
 import 'package:deskilo/features/money/domain/accounting_source_snapshot.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — the one fiscal source an accounting export reads, in the demo:
-/// answered from one space's in-memory money store ([FakeMoneyRepository]);
+/// answered from one space's in-memory money store ([DemoMoney]);
 /// every other port of that space reads and writes the same store.
 class DemoAccountingSource implements AccountingSourceQueries {
   DemoAccountingSource(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// The year's books in one call from the same memory (#2365): the
   /// matches of the year's invoices and of the settlements that regroup

@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -35,7 +35,7 @@ Future<void> _pump(
   WidgetTester tester,
   String stepId, {
   FakeWorkspaceRepository? repo,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
 }) async {
   await pumpApp(
     tester,
@@ -114,7 +114,7 @@ void main() {
   });
 
   group('online payments', () {
-    FakeMoneyRepository connected() => FakeMoneyRepository()
+    DemoMoney connected() => DemoMoney()
       ..paymentStatus[PaymentProvider.stripe] = const PaymentProviderStatus(
         configured: true,
         secretKeysSet: {'secret_key'},

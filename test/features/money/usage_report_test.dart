@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 String _text(ReportBlock block) => switch (block) {
@@ -43,7 +43,7 @@ void main() {
 
   testWidgets('the Usage face offers the month report and opens it',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..seedUsage(reservedMinutes: 240, actualMinutes: 200);
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;

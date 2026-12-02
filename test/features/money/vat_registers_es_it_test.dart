@@ -27,7 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:xml/xml.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import 'es_register_support.dart';
 
@@ -416,7 +416,7 @@ void main() {
     WidgetTester tester,
     Map<String, List<int>> saved,
     Workspace Function(Workspace) change,
-    FakeMoneyRepository money,
+    DemoMoney money,
   ) async {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.workspaces[0] = change(
@@ -450,7 +450,7 @@ void main() {
   ) async {
     final saved = <String, List<int>>{};
     final now = kTestNow;
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..invoices.add(
         _invoice(
           'F-1',
@@ -497,7 +497,7 @@ void main() {
     final saved = <String, List<int>>{};
     final now = kTestNow;
     final quarter = DateTime(now.year, ((now.month - 1) ~/ 3) * 3 + 1);
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..invoices.add(
         _invoice(
           'FT-1',

@@ -9,12 +9,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/screens/invoices.dart';
 
 /// The money fake whose dry run says what the test set.
-class _Repo extends FakeMoneyRepository {
+class _Repo extends DemoMoney {
   final Map<String, List<String>> missing = {};
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _RepoInvoiceQueries(this);
+}
+
+class _RepoInvoiceQueries extends DemoInvoiceQueries {
+  _RepoInvoiceQueries(this._o) : super(_o);
+  final _Repo _o;
 
   @override
   Future<List<String>> invoiceIssueReadiness({
@@ -24,7 +33,7 @@ class _Repo extends FakeMoneyRepository {
     InvoiceKind kind = InvoiceKind.full,
     String? replacesId,
     String correctionReason = '',
-  }) async => missing[memberId] ?? const [];
+  }) async => _o.missing[memberId] ?? const [];
 }
 
 void main() {

@@ -11,9 +11,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/einvoice_inbox.dart';
 import '../../../features/money/domain/purchase.dart';
+import '../data/demo_money.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/floor_plan_repository.dart';
-import '../data/money_repository.dart';
 import '../data/purchase_exchange_rates.dart';
 import '../data/purchase_receipt_line.dart';
 import '../data/purchase_repository.dart';
@@ -37,7 +37,7 @@ class DemoPurchasing {
 
 DemoPurchasing seedDemoPurchasing(
   DateTime now, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   (FakeWorkspaceRepository, FakeFloorPlanRepository)? plan,
   String Function()? actor,
   String? workspaceId,
@@ -479,7 +479,7 @@ void _seedReimbursedReceipt(FakePurchaseRepository purchases, DateTime today) {
 
 /// An offset settles an invoice: a standing partial until the last cent.
 void _settle(
-  FakeMoneyRepository money,
+  DemoMoney money,
   String invoiceId,
   int cents,
   DateTime now,

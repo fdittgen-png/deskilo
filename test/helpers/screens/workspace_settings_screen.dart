@@ -12,8 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../demo_money.dart';
 import '../fake_floor_plan_repository.dart';
-import '../fake_money_repository.dart';
 import '../go_route.dart';
 import '../mock_providers.dart';
 import '../section_jump.dart';
@@ -26,7 +26,7 @@ Future<FakeWorkspaceRepository> pumpWorkspaceSettings(
   FileSaver? saver,
   FakeFloorPlanRepository? floorPlan,
   FakeWorkspaceRepository? repository,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeDirectoryRepository? directory,
   bool settle = true,
   bool expand = true,

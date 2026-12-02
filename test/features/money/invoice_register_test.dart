@@ -14,19 +14,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 
 /// Three invoices across three months for two members, in a deliberately
 /// unsorted issue order.
-Future<FakeMoneyRepository> _seed() async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+Future<DemoMoney> _seed() async {
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-05');
-  await money.createInvoice(
+  await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-2', period: '2026-06');
-  await money.createInvoice(
+  await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1', memberId: 'member-1', period: '2026-07');
   // The oldest issue date belongs to the FIRST created one; the fake
   // stamps issuedAt with now(), so nudge them apart explicitly.
@@ -38,9 +38,9 @@ Future<FakeMoneyRepository> _seed() async {
   return money;
 }
 
-Future<FakeMoneyRepository> _pumpRegister(
+Future<DemoMoney> _pumpRegister(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeWorkspaceRepository? workspace,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
@@ -99,10 +99,10 @@ void main() {
   testWidgets(
       'ACCOUNTING EXPORT (0074): the SAF-T file covers exactly what the '
       'register shows — the picked year, nothing else', (tester) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2025-11');
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
     money.invoices[0] =
         money.invoices[0].copyWith(issuedAt: DateTime(2025, 12));
@@ -176,8 +176,8 @@ void main() {
   testWidgets(
       'FEC (0075): a FRENCH workspace chooses its format, states the '
       'accounts, and gets the file named after its SIREN', (tester) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
     money.invoices[0] =
         money.invoices[0].copyWith(issuedAt: DateTime(2026, 7));
@@ -274,9 +274,9 @@ void main() {
       'payment for what it is', (tester) async {
     final money = await _seed();
     final wrong = money.invoices.first.id;
-    await money.voidInvoice(wrong);
+    await money.invoiceCommands.voidInvoice(wrong);
     final partial = money.invoices.last.id;
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: partial,
       // #512 — a payment declared for the month it was RECORDED in
       // (the seed invoice's period was baked long before): cross-month

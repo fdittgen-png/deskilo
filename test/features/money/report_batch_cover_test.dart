@@ -15,7 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pdf_geometry.dart';
 
@@ -23,7 +23,7 @@ void main() {
   testWidgets('badge covers embed the selected shared workspace image', (
     tester,
   ) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..pdfTemplate = InvoicePdfTemplate.empty.withDoc(
         'badges',
         const ReportBands(header: '![shared-logo]', body: 'Cover'),

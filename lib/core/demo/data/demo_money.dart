@@ -1,0 +1,415 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/money/domain/billing_rules.dart' show BillingRules;
+import 'package:deskilo/features/money/domain/dunning.dart';
+import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
+import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/fee_band.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/package.dart';
+import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/payment_method.dart';
+import 'package:deskilo/features/money/domain/payment_provider.dart';
+import 'package:deskilo/features/money/domain/price_negotiation.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/features/money/domain/subscription_levels.dart';
+import 'package:deskilo/features/money/domain/usage_record.dart';
+import 'package:deskilo/features/money/domain/vat_period_lock.dart';
+import 'package:deskilo/features/money/domain/workspace_status.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
+
+import 'event_repository.dart';
+import 'fixture_clock.dart';
+import 'money/demo_accounting_source_queries.dart';
+import 'money/demo_billing_rules_repository.dart';
+import 'money/demo_commercial_terms_repository.dart';
+import 'money/demo_document_numbering.dart';
+import 'money/demo_dunning_repository.dart';
+import 'money/demo_einvoice_transmissions.dart';
+import 'money/demo_expense_repository.dart';
+import 'money/demo_invoice_commands.dart';
+import 'money/demo_invoice_queries.dart';
+import 'money/demo_member_account_commands.dart';
+import 'money/demo_member_account_queries.dart';
+import 'money/demo_money_seeds.dart';
+import 'money/demo_payment_gateway_repository.dart';
+import 'money/demo_report_template_repository.dart';
+import 'money/demo_standalone_invoice_commands.dart';
+import 'money/demo_tax_reporting_repository.dart';
+
+// #4569 -- the port adapters a test narrows to serve one port its own way.
+export 'money/demo_accounting_source_queries.dart';
+export 'money/demo_billing_rules_repository.dart';
+export 'money/demo_commercial_terms_repository.dart';
+export 'money/demo_document_numbering.dart';
+export 'money/demo_dunning_repository.dart';
+export 'money/demo_einvoice_transmissions.dart';
+export 'money/demo_expense_repository.dart';
+export 'money/demo_invoice_action_commands.dart';
+export 'money/demo_invoice_commands.dart';
+export 'money/demo_invoice_queries.dart';
+export 'money/demo_member_account_commands.dart';
+export 'money/demo_member_account_queries.dart';
+export 'money/demo_payment_gateway_repository.dart';
+export 'money/demo_report_template_repository.dart';
+export 'money/demo_standalone_invoice_commands.dart';
+export 'money/demo_tax_reporting_repository.dart';
+
+/// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
+/// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
+class DemoMoney with DemoClaimsStore {
+  /// VAT declarations (0107), newest period first on read.
+  final List<VatDeclaration> vatDeclarations = [];
+
+  /// #2357 — the basis the fake prepares on (the server reads the space's).
+  VatTaxPointBasis vatReturnBasis = VatTaxPointBasis.invoiceDate;
+  /// #2357 (0406) — what each filed return declared (`vat_return_entries`).
+  final List<VatDeclaredAmount> vatDeclared = [];
+
+  /// #488 — the in-memory report-image library.
+  final Map<String, List<int>> reportImages = {};
+
+  /// The immutable archive (0060); [createInvoice] mirrors the server's
+  /// numbering + fingerprint contract.
+  final invoices = <Invoice>[];
+  int nextInvoiceNumber = 1;
+
+  /// #454 — per-workspace invoice-PDF template.
+  InvoicePdfTemplate pdfTemplate = InvoicePdfTemplate.empty;
+
+  /// #472 — per-workspace dunning policy.
+  DunningRules dunningRules = DunningRules.defaults;
+
+  /// #739 — per member: the deal the fake serves; proposals recorded.
+  final negotiations = <String, PriceNegotiation>{};
+  final proposedNegotiations = <({String memberId, int? feeCents, int? overageFeeCents, double? discountPercent, String note, int? subscriptionPct, Map<String, Map<String, int>> items})>[];
+  int negotiationReads = 0;
+  int sweeps = 0;
+
+  /// #925 — the series as the fake holds them.
+  final numberSequences = <String, NumberSequence>{
+    'invoice': const NumberSequence(journal: 'invoice', prefix: 'INV-'),
+  };
+  NumberSequence? lastNumberSequence;
+
+  /// #956 — what the fake answers for an invoice's fingerprint.
+  final integrity = <String, String>{};
+
+  /// #804 — settlements requested, in order.
+  final List<({String memberId, List<String> invoiceIds})> settlements = [];
+
+  /// The id [settleInvoices] hands back.
+  String nextSettlementId = 'INV-2026-9999';
+
+  /// #922 — what the last issue carried, for assertions.
+  String lastBuyerReference = '';
+
+  /// #2440 — the correction reason of the last issue, for tests.
+  String lastCorrectionReason = '';
+  String lastPurchaseOrder = '';
+
+  /// #802 — when the two automatic invoice runs happen.
+  BillingRules billingRules = BillingRules.defaults;
+
+  /// Workspaces passed to [sweepBillingInvoices], in order.
+  final List<String> billingSweeps = [];
+
+  /// #934 — the status the fake answers with (#2327: else computed).
+  WorkspaceStatus? status;
+  RepartitionRule repartitionRule = const RepartitionRule();
+
+  /// Tests seed what the server would report missing.
+  List<String> invoiceMissing = const [];
+
+  /// Annex attendance rows the fake snapshots on detailed invoices —
+  /// tests seed these (the money fake has no reservations access).
+  List<InvoiceAttendance> attendanceSeed = [];
+
+  /// invoiceId → reminder instants (0066).
+  final invoiceReminders = <String, List<DateTime>>{};
+
+  /// #1913 — invoiceId → reason of its active hold.
+  final Map<String, String> dunningHolds = {};
+
+  /// invoiceId → its match (0067). Mirrors the server contract:
+  /// resolution/amount/note validation, pending while a validation
+  /// policy is simulated, credit note as a ledger credit adjustment.
+  final invoiceMatchesStore = <String, InvoiceMatch>{};
+
+  /// #3671 — payment id -> cents its junction rows used.
+  final usedPaymentCents = <String, int>{};
+  void usePayment(String id, int cents) => usedPaymentCents[id] = (usedPaymentCents[id] ?? 0) + cents;
+  int remainingOf(LedgerEntry e) => e.amountCents > (usedPaymentCents[e.id] ?? 0) ? e.amountCents - (usedPaymentCents[e.id] ?? 0) : 0;
+
+  /// #2380 (0657) — invoiceId → one row per payment of its match, oldest
+  /// first, as invoice_match_payments keeps them: [InvoiceMatch.paidCents]
+  /// is that payment's amount. The aggregate stays [invoiceMatchesStore].
+  final invoiceMatchPaymentsStore = <String, List<InvoiceMatch>>{};
+
+  /// #2355 — the instalments recorded one by one; tests seed them here.
+  final invoiceInstalmentsStore = <String, List<TaxPointPayment>>{};
+
+  /// When true, matches land PENDING (a validation policy exists).
+  bool matchPolicyConfigured = false;
+
+  /// #833 — the month's usage records, keyed by reservation like the
+  /// server's table. The fake mirrors the server's rules: a correction
+  /// may only be asked for by the member concerned, only once, and only
+  /// when there is something to reduce.
+  final usageRecords = <UsageRecord>[];
+  bool usagePolicyConfigured = false;
+  String usageMemberId = 'member-1';
+  int nextUsageNumber = 1;
+  DemoMoney({FakeEventRepository? events, DateTime Function()? clock})
+      : eventRepository = events, clock = clock ?? (() => kTestNow);
+  final DateTime Function() clock; // #3292: the Demo's now, for filed returns.
+
+  /// When wired, [recordServiceCharge] also files the pending
+  /// service_charge event the real RPC creates (#134), so tests can drive
+  /// the record → validate → bill flow through both fakes.
+  final FakeEventRepository? eventRepository;
+
+  // Not const: the period follows the pinned test clock, so the screen
+  // (which asks for the clock's month) and the fake agree. It used to be
+  // the literal '2026-07', which made every bill test pass only during
+  // July 2026.
+  Statement statement = Statement(
+    period: kTestPeriod,
+    subscriptionPct: 50,
+    feeCents: 15000,
+    includedHalfDays: 22,
+    openDays: 22,
+    usedHalfDays: 24,
+    extraHalfDays: 2,
+    overageCents: 1600,
+    creditsCents: 15000,
+    balanceCents: -1600,
+  );
+
+  /// Per-period statements (#132); unseeded periods fall back to
+  /// [statement] re-labelled with the requested period.
+  final statements = <String, Statement>{};
+
+  /// Every period the screen asked for, in order — lets tests assert the
+  /// period chevrons change the query (#132).
+  final fetchedPeriods = <String>[];
+
+  final ledger = <LedgerEntry>[];
+  final recordedPayments = <({
+    int amountCents,
+    String note,
+    PaymentMethod? method,
+    DateTime? paidOn,
+    String? period,
+  })>[];
+
+  /// #512 — when set, [fetchStatement] zeroes any earlier month, like
+  /// member_statement does from the member's joined_at.
+  String? memberJoinedPeriod;
+
+  /// When set, [fetchMemberAccount] throws it — models a refused RPC
+  /// (`not your account`) or a dead network, so a screen's error state
+  /// can be exercised.
+  Exception? accountFailure;
+
+  /// Online-payment attempts the fake reports for the export (#395).
+  final paymentIntents = <PaymentIntent>[];
+
+  /// #828 — the distributions filed; [repartitionPolicyConfigured] makes
+  /// them land pending (no ledger rows until a decision), else the
+  /// shares book at once as adjustment rows the derived lines pick up.
+  final repartitions = <ExpenseRepartition>[];
+  bool repartitionPolicyConfigured = false;
+  int nextRepartitionNumber = 1;
+
+  // ── e-invoice transmission (0071/0073) ──────────────────────────────
+
+  /// What the fake platform answers. Unconfigured by default, so tests
+  /// that do not care never see a Send button.
+  EInvoiceGatewayConfig einvoiceGateway = EInvoiceGatewayConfig.notConfigured;
+
+  /// The next submission's outcome, and what was actually posted.
+  EInvoiceSubmissionStatus einvoiceOutcome =
+      EInvoiceSubmissionStatus.accepted;
+  final sentEInvoices = <({
+    String invoiceId,
+    String fileName,
+    int bytes,
+    String environment,
+    String destination,
+  })>[];
+  final transmissions = <String, InvoiceTransmission>{};
+  final einvoiceConfig = <String, String>{};
+
+  /// Mirrors the migration's default seed: (0,25] Flex-like, (25,50]
+  /// Half-like, (50,100] Full-like (#128).
+  final feeBands = <FeeBand>[
+    const FeeBand(
+      id: 'band-1',
+      workspaceId: 'ws-1',
+      fromPct: 0,
+      toPct: 25,
+      feeCents: 0,
+      overageFeeCents: 1500,
+    ),
+    const FeeBand(
+      id: 'band-2',
+      workspaceId: 'ws-1',
+      fromPct: 25,
+      toPct: 50,
+      feeCents: 15000,
+      overageFeeCents: 800,
+    ),
+    const FeeBand(
+      id: 'band-3',
+      workspaceId: 'ws-1',
+      fromPct: 50,
+      toPct: 100,
+      feeCents: 25000,
+      overageFeeCents: 0,
+    ),
+  ];
+
+  SubscriptionLevels subscriptionLevels = const SubscriptionLevels();
+
+  final services = <ServiceItem>[
+    const ServiceItem(
+      id: 'service-coffee',
+      workspaceId: 'ws-1',
+      name: 'Coffee',
+      priceCents: 150,
+      active: true,
+    ),
+    const ServiceItem(
+      id: 'service-locker',
+      workspaceId: 'ws-1',
+      name: 'Locker',
+      priceCents: 500,
+      active: false,
+    ),
+    const ServiceItem(
+      id: 'service-printing',
+      workspaceId: 'ws-1',
+      name: 'Printing',
+      priceCents: 20,
+      active: true,
+    ),
+  ];
+
+  /// The workspace's rates (0072); empty models a workspace that has not
+  /// turned VAT on — which is every workspace before this migration.
+  List<VatRate> vatRates = [];
+
+  /// Captured like [recordedPayments]: the real RPC only creates a pending
+  /// event — nothing hits [ledger] until confirmation.
+  final recordedServiceCharges = <({
+    String workspaceId,
+    String subjectMemberId,
+    String serviceId,
+    int quantity,
+    String? period,
+  })>[];
+
+  final submittedExpenses = <({
+    int amountCents,
+    String category,
+    String description,
+    Map<String, Object?>? supply,
+  })>[];
+
+  /// #2357 — the VAT each submitted expense carried, in order.
+  final submittedExpenseVat = <Map<String, Object?>?>[];
+
+  /// #2357 — the VAT each schedule's occurrences carry.
+  final expenseScheduleVat = <String, Map<String, Object?>?>{};
+  /// The supplier each schedule was told it pays (schedule id → supplier id).
+  final expenseScheduleSuppliers = <String, String?>{};
+
+  /// #767 — seeded schedules/occurrences; the fake mirrors the server's
+  /// two-lane rule: matching amount → added, deviation → needs a reason
+  /// and goes pending; a rejected one resends the same way.
+  final expenseSchedules = <ExpenseSchedule>[];
+  final expenseOccurrences = <ExpenseOccurrence>[];
+  final createdSchedules =
+      <({String title, int amountCents, ScheduleUnit unit, int every,
+         int? repeatCount, DateTime? endsOn})>[];
+  final confirmedOccurrences =
+      <({String occurrenceId, int amountCents, String reason})>[];
+  int sweptSchedules = 0;
+
+  /// Owner-defined packages; seeded with one 5-day pack by default.
+  final packages = <Package>[
+    const Package(
+      id: 'package-5',
+      workspaceId: 'ws-1',
+      name: '5-day pack',
+      days: 5,
+      priceCents: 4000,
+    ),
+  ];
+
+  /// (workspaceId, packageId) of buy_package calls.
+  final boughtPackages = <(String, String)>[];
+
+  /// Providers the fake deployment offers; empty models "not configured".
+  List<PaymentProvider> paymentProviders = [PaymentProvider.paypal];
+
+  /// Per-provider missing env vars reported by the config probe.
+  Map<String, List<String>> paymentMissing = const {};
+
+  /// (provider, amountCents) of createPaymentOrder calls.
+  final paymentOrders = <(PaymentProvider, int)>[];
+
+  /// Approval URL the fake returns; null models an unconfigured provider.
+  Uri? paymentApprovalUrl;
+
+  /// Per-provider server config the owner UI reads back.
+  final Map<PaymentProvider, PaymentProviderStatus> paymentStatus = {};
+  /// (provider, config) of setPaymentCredentials calls.
+  final savedPaymentConfigs = <(PaymentProvider, Map<String, String>)>[];
+  final clearedProviders = <PaymentProvider>[];
+
+  /// What [recordServiceCharge] and [buyPackage] stamp when the item has no
+  /// rate of its own — the fake's `workspace_default_vat_percent`.
+  double get defaultVatPercent => vatRates
+      .where((r) => r.active && r.isDefault)
+      .map((r) => r.percent)
+      .firstOrNull ??
+      0;
+
+  /// #2585 C2 — the demo's receipts: `workspaceId|requestId` → invoice id,
+  /// written with the invoice like the server's same-transaction receipt.
+  final invoiceReceipts = <String, String>{};
+
+  /// #2591 — one demo adapter per money port, all over this one store; the
+  /// demo wires each port to its own adapter, the tests keep this facade.
+  late final invoiceQueries = DemoInvoiceQueries(this);
+  late final accountQueries = DemoMemberAccountQueries(this);
+  @override
+  late final accountCommands = DemoMemberAccountCommands(this);
+  late final reportTemplates = DemoReportTemplates(this);
+  late final invoiceCommands = DemoInvoiceCommands(this);
+  late final standaloneInvoiceCommands = DemoStandaloneInvoiceCommands(this); // #4165
+  late final taxReporting = DemoTaxReporting(this);
+  late final commercialTerms = DemoCommercialTerms(this);
+  late final expenses = DemoExpenses(this);
+  late final accountingSource = DemoAccountingSource(this);
+  late final dunning = DemoDunning(this);
+  late final billing = DemoBillingRules(this);
+  late final numbering = DemoDocumentNumbering(this);
+  @override
+  late final paymentGateway = DemoPaymentGateway(this);
+  late final eInvoices = DemoEInvoiceTransmissions(this);
+  late final seeds = DemoMoneySeeds(this);
+
+  List<InvoiceLine> derivedLines(String memberId, String period) => invoiceQueries.derivedLines(memberId, period);
+
+  String seedPayment(String memberId, int amountCents, {String description = '', String? period}) => seeds.seedPayment(memberId, amountCents, description: description, period: period);
+
+  String seedCreditNote(String memberId, int amountCents, {String description = 'Credit note', String? period}) => seeds.seedCreditNote(memberId, amountCents, description: description, period: period);
+  UsageRecord seedUsage({required int reservedMinutes, int? actualMinutes, String memberId = 'member-1', String period = '2026-08', String space = 'Desk A1'}) => seeds.seedUsage(reservedMinutes: reservedMinutes, actualMinutes: actualMinutes, memberId: memberId, period: period, space: space);
+
+
+}

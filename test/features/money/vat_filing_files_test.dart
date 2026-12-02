@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:xml/xml.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import 'support/filing_product.dart';
 
@@ -407,7 +407,7 @@ void main() {
       countryCode: 'DE',
       legalId: '21/815/08150',
     );
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatDeclarations.add(
         _declaration(DateTime(2026, 9), DateTime(2026, 9, 30), _german),
       );
@@ -456,7 +456,7 @@ void main() {
       countryCode: 'GB',
       vatId: 'GB123456789',
     );
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatDeclarations.add(
         _declaration(DateTime(2026, 9), DateTime(2026, 9, 30), _british),
       );

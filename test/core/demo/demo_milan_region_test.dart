@@ -55,7 +55,7 @@ void main() {
       period: '2026-10',
     );
     final gaps = channelGapsFor(
-      await money.fetchEInvoiceGateway(demoMilanSpaceId),
+      await money.eInvoices.fetchEInvoiceGateway(demoMilanSpaceId),
       seller: draft.seller!,
       buyer: draft.buyer!,
     );
@@ -72,7 +72,7 @@ void main() {
         period: '2026-10',
       );
       final gaps = channelGapsFor(
-        await money.fetchEInvoiceGateway(demoMilanSpaceId),
+        await money.eInvoices.fetchEInvoiceGateway(demoMilanSpaceId),
         seller: draft.seller!,
         buyer: draft.buyer!,
       );

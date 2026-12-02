@@ -11,13 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../demo_money.dart';
 import '../fake_event_repository.dart';
-import '../fake_money_repository.dart';
 import '../mock_providers.dart';
 
-Future<FakeMoneyRepository> pumpMoney(
+Future<DemoMoney> pumpMoney(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeEventRepository? events,
   FakeWorkspaceRepository? workspace,
   List<Override> extraOverrides = const [],
@@ -33,7 +33,7 @@ Future<FakeMoneyRepository> pumpMoney(
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   // #720 — these tests exercise the CLASSIC column (every card and
   // button on one page); the faces have their own file.
   workspace ??= FakeWorkspaceRepository.withWorkspace();

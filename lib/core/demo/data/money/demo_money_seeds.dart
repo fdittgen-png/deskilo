@@ -4,7 +4,7 @@ import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2591 — what the demo and the tests put in one space's money store
 /// before a screen reads it: a confirmed payment, a credit note, a usage
@@ -13,7 +13,7 @@ import '../money_repository.dart';
 class DemoMoneySeeds {
   DemoMoneySeeds(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   /// Seeds a CONFIRMED registered payment (0068) — what record_payment
   /// or an online settlement leaves on the ledger; returns its id.

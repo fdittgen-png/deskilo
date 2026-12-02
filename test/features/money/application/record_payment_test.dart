@@ -6,7 +6,7 @@ import 'package:deskilo/features/money/application/record_payment.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../helpers/fake_money_repository.dart';
+import '../../../helpers/demo_money.dart';
 
 void main() {
   test('a payment belongs to the month it was PAID in, not the month it '
@@ -21,8 +21,8 @@ void main() {
 
   test('a recorded payment reports the month it landed in and the claim to '
       'confirm', () async {
-    final money = FakeMoneyRepository();
-    final outcome = await Payments(money).record(
+    final money = DemoMoney();
+    final outcome = await Payments(money.accountCommands).record(
       workspaceId: 'ws-1',
       memberId: 'm-1',
       amountCents: 5000,
@@ -40,8 +40,8 @@ void main() {
   });
 
   test('what is missing is named, and nothing is sent', () async {
-    final money = FakeMoneyRepository();
-    final payments = Payments(money);
+    final money = DemoMoney();
+    final payments = Payments(money.accountCommands);
     String what(CommandOutcome<PaymentRecorded> o) =>
         ((o as CommandRefused<PaymentRecorded>).refusal.cause!
                 as PaymentIncomplete)

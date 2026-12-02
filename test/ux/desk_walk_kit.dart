@@ -60,7 +60,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers/fake_money_repository.dart';
+import '../helpers/demo_money.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
 import 'experience_guards.dart';
@@ -120,8 +120,8 @@ Future<void> openWalkPage(
 ]) async {
   final features = WorkspaceFeature.values.toSet();
   // A records page is guarded with records on it: one issued invoice.
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: kTestPeriod,

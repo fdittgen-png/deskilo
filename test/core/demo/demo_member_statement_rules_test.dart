@@ -33,15 +33,15 @@ void main() {
     final boss = members.firstWhere((m) => m.isAdmin || m.isOwner);
 
     f.actor.memberId = plain.id;
-    expect(await f.money.fetchStatement(plain.id, '2026-05'), isNotNull);
+    expect(await f.money.accountQueries.fetchStatement(plain.id, '2026-05'), isNotNull);
     await expectLater(
-      f.money.fetchStatement(other.id, '2026-05'),
+      f.money.accountQueries.fetchStatement(other.id, '2026-05'),
       throwsA(isA<StateError>().having((e) => e.message, 'message', 'not your statement')),
     );
 
     f.actor.memberId = boss.id;
-    expect((await f.money.fetchStatement(plain.id, '2026-05')).period, '2026-05');
-    expect((await f.money.fetchStatement(other.id, '2026-05')).period, '2026-05');
+    expect((await f.money.accountQueries.fetchStatement(plain.id, '2026-05')).period, '2026-05');
+    expect((await f.money.accountQueries.fetchStatement(other.id, '2026-05')).period, '2026-05');
   });
 
   group('half-days on the space\'s clock, as member_statement counts them', () {

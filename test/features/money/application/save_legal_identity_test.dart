@@ -16,7 +16,7 @@
 // it was to pump a widget — and `legal_identity_atomic_test.dart` next
 // door tests the repository's half while saying nothing about the
 // order. This is the other half.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/money/application/save_legal_identity.dart';
 import 'package:deskilo/features/money/domain/address_window.dart';
@@ -61,9 +61,9 @@ class _IdentityRefuses extends FakeWorkspaceRepository {
 void main() {
   test('the template is written first, so a refused identity leaves only '
       'a window', () async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = _IdentityRefuses();
-    final command = LegalIdentity(money, workspace);
+    final command = LegalIdentity(money.reportTemplates, workspace);
 
     await expectLater(
       command.save(_request, currentTemplate: InvoicePdfTemplate.empty),
@@ -81,10 +81,10 @@ void main() {
   });
 
   test('the happy path writes both', () async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
-    await LegalIdentity(money, workspace)
+    await LegalIdentity(money.reportTemplates, workspace)
         .save(_request, currentTemplate: InvoicePdfTemplate.empty);
 
     expect(money.pdfTemplate.addressWindow,
@@ -96,14 +96,14 @@ void main() {
   });
 
   test('the template is read-modify-written, not replaced', () async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace();
 
     // #869 — a design saved from the report editor must survive a screen
     // that only means to move the envelope window.
     const existing = InvoicePdfTemplate(header: 'Association Pézenas');
 
-    await LegalIdentity(money, workspace)
+    await LegalIdentity(money.reportTemplates, workspace)
         .save(_request, currentTemplate: existing);
 
     final written = money.pdfTemplate;

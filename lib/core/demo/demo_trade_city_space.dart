@@ -15,11 +15,11 @@ import 'data/calendar_repository.dart';
 import 'data/city_floor_plan_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
+import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money_repository.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
@@ -102,7 +102,7 @@ class DemoTradeCityData implements DemoSpaceParts {
       decider: () => space.memberOf(actor()),
     );
     seedCityDecisions(events, city.prefix, now);
-    final money = FakeMoneyRepository(events: events, clock: () => now)
+    final money = DemoMoney(events: events, clock: () => now)
       ..invoiceCommands.currency = city.currency;
     // #3883 — Milan issues through the SdI: its channel is set up
     // and its sandbox test document was accepted, so its issuing gate is open
@@ -194,7 +194,7 @@ class DemoTradeCityData implements DemoSpaceParts {
   @override
   final FakeCalendarRepository calendar;
   @override
-  final FakeMoneyRepository money;
+  final DemoMoney money;
 
   /// Isolated stores for capabilities that do not yet have city data.
   @override
@@ -216,7 +216,7 @@ class DemoTradeCityData implements DemoSpaceParts {
 /// province, and the parties an issue would store let the channel's gaps be
 /// warned about (Milan: a customer in Switzerland without a VAT number).
 void _tellBeforeIssuing(
-  FakeMoneyRepository money,
+  DemoMoney money,
   DemoTradeCity city,
   DemoSpaceListing listing,
 ) {

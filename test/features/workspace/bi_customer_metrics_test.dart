@@ -7,7 +7,7 @@
 // with dunning; names only for a reader of personal data. The Demo
 // computes the same figures from pgTAP 352's month.
 import 'package:deskilo/core/demo/data/customer_kpi_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
@@ -194,8 +194,8 @@ InvoiceVatTotal _vat(
   vatCents: gross - net,
 );
 
-FakeMoneyRepository _march({bool settlementPaid = false}) {
-  final money = FakeMoneyRepository();
+DemoMoney _march({bool settlementPaid = false}) {
+  final money = DemoMoney();
   void pay(String id, String member, int cents, String resolution,
       DateTime paidOn, DateTime matchedAt) {
     money.ledger.add(
@@ -263,7 +263,7 @@ FakeMoneyRepository _march({bool settlementPaid = false}) {
 }
 
 Future<CustomerQualityKpi> _demo(
-  FakeMoneyRepository money, {
+  DemoMoney money, {
   bool names = true,
 }) => DemoCustomerKpiRepository(
   money: money,

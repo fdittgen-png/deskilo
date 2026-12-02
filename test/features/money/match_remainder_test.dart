@@ -102,7 +102,7 @@ void main() {
       final payment = money.ledger.firstWhere((e) => e.id == paymentId);
 
       await expectLater(
-        money.matchInvoice(
+        money.invoiceCommands.matchInvoice(
           invoiceId: invoice.id,
           paymentLedgerId: paymentId,
           resolution: MatchResolution.exact,
@@ -110,7 +110,7 @@ void main() {
         ),
         throwsA(isA<StateError>()),
       );
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
         resolution: MatchResolution.exact,
@@ -119,7 +119,7 @@ void main() {
       expect(money.usedPaymentCents[paymentId], invoice.totalCents);
       expect(money.remainingOf(payment), 10000);
       await expectLater(
-        money.matchInvoice(
+        money.invoiceCommands.matchInvoice(
           invoiceId: invoice.id,
           paymentLedgerId: paymentId,
           resolution: MatchResolution.exact,
@@ -134,7 +134,7 @@ void main() {
       final money = await seededMoney(matched: false);
       final invoice = money.invoices.single;
       final paymentId = money.seedPayment(invoice.memberId, invoice.totalCents);
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId: paymentId,
         resolution: MatchResolution.exact,

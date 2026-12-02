@@ -7,7 +7,7 @@
 // it. A member's bill says the rows that were left out.
 
 import 'package:deskilo/core/data/unreadable_rows.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -26,7 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -57,7 +57,7 @@ Future<void> _pump(WidgetTester tester, Widget page) => pumpApp(
   size: const Size(390, 1600),
   overrides: [
     ...standardTestOverrides(
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
       auth: FakeAuthRepository.signedIn(),
       workspace: FakeWorkspaceRepository.withWorkspace(),
     ),
@@ -76,7 +76,7 @@ void main() {
   test('the money not assigned refuses when the workspace ledger left a row '
       'out, never a smaller figure', () async {
     // The ledger read counts through this registry (ledgerArea).
-    await _OneUnreadable().fetchWorkspaceLedger('ws-1');
+    await _OneUnreadable().accountQueries.fetchWorkspaceLedger('ws-1');
     expect(
       () => refuseUnreadableLedger('ws-1'),
       throwsA(isA<LedgerRowsUnreadable>()),
@@ -181,7 +181,15 @@ void main() {
 
 /// The workspace ledger read with one row this version cannot read: counted
 /// through the same registry the real read records into.
-class _OneUnreadable extends FakeMoneyRepository {
+class _OneUnreadable extends DemoMoney {
+  @override
+  DemoMemberAccountQueries get accountQueries => _accountQueries;
+  late final _accountQueries = _OneUnreadableAccountQueries(this);
+}
+
+class _OneUnreadableAccountQueries extends DemoMemberAccountQueries {
+  _OneUnreadableAccountQueries(super._m);
+
   @override
   Future<List<LedgerEntry>> fetchWorkspaceLedger(String workspaceId) async {
     final rows = await super.fetchWorkspaceLedger(workspaceId);

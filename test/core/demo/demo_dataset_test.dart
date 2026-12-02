@@ -2,8 +2,8 @@
 //
 // #1374 — the session a visitor lands in is coherent, and says so when
 // it is not.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart';
@@ -130,7 +130,7 @@ void main() {
       workspaces: workspaces,
       plan: plan,
       reservations: FakeReservationRepository(),
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
     );
     expect(problems.join(' '), contains('distinct ids'));
     expect(problems.join(' '), contains(plan.seats.first.id));
@@ -140,7 +140,7 @@ void main() {
     final workspaces = FakeWorkspaceRepository.withWorkspace();
     final plan = FakeFloorPlanRepository()..seedSmallPlan();
     final reservations = FakeReservationRepository();
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     seedDemoPeople(workspaces);
 
     reservations.reservations.add(
@@ -174,7 +174,7 @@ void main() {
       workspaces: FakeWorkspaceRepository.withWorkspace(),
       plan: FakeFloorPlanRepository(),
       reservations: FakeReservationRepository(),
-      money: FakeMoneyRepository(),
+      money: DemoMoney(),
     ), isNotEmpty);
     expect(DemoFixture.build, returnsNormally);
   });

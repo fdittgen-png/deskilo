@@ -19,12 +19,12 @@ import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
+import 'data/demo_money.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/lease_commitment_repository.dart';
 import 'data/money/demo_customer_statement.dart';
-import 'data/money_repository.dart';
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_order_repository.dart';
 import 'data/purchase_repository.dart';
@@ -152,7 +152,7 @@ DemoSpaceStores _empty(
   DemoSpaceKey key,
   DemoPurchasing buying,
   _EmptySpaceStores books,
-  FakeMoneyRepository money,
+  DemoMoney money,
 ) => DemoSpaceStores(
   fixture: fixture,
   key: key,
@@ -261,7 +261,7 @@ DemoSpaceStores _twin(DemoFixture fixture) => _empty(
 typedef _Orders =
     FakePurchaseOrderRepository Function(
       DemoPurchasing buying,
-      FakeMoneyRepository money,
+      DemoMoney money,
       String currency, {
       bool seeded,
     });

@@ -13,7 +13,7 @@ import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../data/business_kind_repository.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 import '../demo_dataset.dart';
 import '../demo_persona.dart';
@@ -116,7 +116,7 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
 
 /// Publish the two timed consultations from the practice's existing catalogue.
 /// Their names, prices and tax treatment stay those of its own invoices.
-void seedPracticePublicServices(FakeMoneyRepository money) {
+void seedPracticePublicServices(DemoMoney money) {
   const minutes = {'practice-service-0': 60, 'practice-service-4': 15};
   for (var i = 0; i < money.services.length; i++) {
     final duration = minutes[money.services[i].id];

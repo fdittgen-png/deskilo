@@ -6,7 +6,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/purchase_order_providers.dart';
-import 'data/money_repository.dart';
+import 'data/demo_money.dart';
 import 'data/purchase_order_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
@@ -23,7 +23,7 @@ typedef DemoPurchaseOrderSpaces = DemoSpaces<FakePurchaseOrderRepository>;
 FakePurchaseOrderRepository demoPurchaseOrders(
   DemoFixture fixture,
   DemoPurchasing purchasing,
-  FakeMoneyRepository money,
+  DemoMoney money,
   String currency, {
   bool seeded = false,
 }) {

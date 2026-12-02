@@ -14,15 +14,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> pumpServices(
+Future<DemoMoney> pumpServices(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeWorkspaceRepository? workspace,
 }) async {
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   await tester.pumpWidget(
     ProviderScope(
       overrides:
@@ -56,7 +56,7 @@ void main() {
       (tester) async {
     await pumpServices(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..services.clear()
         ..services.addAll(const [
           ServiceItem(id: 's-1', workspaceId: 'ws-1', name: 'Massage', priceCents: 6000, active: true),
@@ -97,7 +97,7 @@ void main() {
     addTearDown(tester.view.reset);
     await pumpServices(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..services.clear()
         ..services.addAll(publicServices(publicPageServiceLimit + 1)),
     );
@@ -133,7 +133,7 @@ void main() {
       (tester) async {
     await pumpServices(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..services.clear()
         ..services.addAll(publicServices(publicPageServiceLimit)),
     );
@@ -147,7 +147,7 @@ void main() {
   });
 
   testWidgets('an empty catalog shows the empty state', (tester) async {
-    await pumpServices(tester, money: FakeMoneyRepository()..services.clear());
+    await pumpServices(tester, money: DemoMoney()..services.clear());
 
     expect(find.text('No services yet.'), findsOneWidget);
   });
@@ -238,7 +238,7 @@ void main() {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 20, isDefault: true),
@@ -275,12 +275,12 @@ void main() {
   // #2354 — where a service is supplied for VAT: the owner marks mail
   // handling a general service; a desk-like service stays with the
   // premises. Only a VAT-charging workspace with the flag on is asked.
-  Future<FakeMoneyRepository> pumpVatServices(WidgetTester tester,
+  Future<DemoMoney> pumpVatServices(WidgetTester tester,
       {Map<String, dynamic> flags = const {}}) async {
     final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 20, isDefault: true),
@@ -330,7 +330,7 @@ void main() {
   }
 
   Future<ServiceItem> createDayPass(
-      WidgetTester tester, FakeMoneyRepository money,
+      WidgetTester tester, DemoMoney money,
       {String? expectShown}) async {
     await tester.tap(find.byKey(const ValueKey('services-new')));
     await tester.pumpAndSettle();
@@ -408,7 +408,7 @@ void main() {
         featureFlags: const {'placeBooking': false});
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 20, isDefault: true),

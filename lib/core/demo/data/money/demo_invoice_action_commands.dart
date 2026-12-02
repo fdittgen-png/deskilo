@@ -2,15 +2,15 @@
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2585 C2 — void / refund under a request id for the demo and the tests:
 /// the act runs on the fake repository once, and its receipt is read back by
-/// the same id through [FakeMoneyRepository.invoiceCommandOutcome].
+/// the same id through [DemoMoney.invoiceCommandOutcome].
 class FakeInvoiceActionCommands implements InvoiceActionCommands {
   FakeInvoiceActionCommands(this._repo);
 
-  final FakeMoneyRepository _repo;
+  final DemoMoney _repo;
 
   Future<void> _once(
     String invoiceId,
@@ -34,7 +34,7 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     final key = '${c.workspaceId}|${c.requestId}';
     final known = receipts[key];
     if (known != null) return known;
-    final id = await _repo.createInvoice(
+    final id = await _repo.invoiceCommands.createInvoice(
       workspaceId: c.workspaceId,
       memberId: c.memberId,
       period: c.period,
@@ -49,7 +49,7 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     final key = '${c.workspaceId}|${c.requestId}';
     final known = receipts[key];
     if (known != null) return known;
-    final id = await _repo.createInvoice(
+    final id = await _repo.invoiceCommands.createInvoice(
       workspaceId: c.workspaceId,
       memberId: c.memberId,
       period: c.period,
@@ -75,7 +75,7 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     final key = '$workspaceId|$requestId';
     final known = receipts[key];
     if (known != null) return known;
-    final id = await _repo.settleInvoices(
+    final id = await _repo.invoiceCommands.settleInvoices(
       workspaceId: workspaceId,
       memberId: memberId,
       invoiceIds: invoiceIds,
@@ -89,7 +89,7 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String reason = '',
-  }) => _once(invoiceId, requestId, () => _repo.voidInvoice(invoiceId));
+  }) => _once(invoiceId, requestId, () => _repo.invoiceCommands.voidInvoice(invoiceId));
 
   @override
   Future<void> settleCreditInvoice(
@@ -99,6 +99,6 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
   }) => _once(
     invoiceId,
     requestId,
-    () => _repo.settleCreditInvoice(invoiceId, note: note),
+    () => _repo.invoiceCommands.settleCreditInvoice(invoiceId, note: note),
   );
 }

@@ -13,16 +13,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> pumpVat(
+Future<DemoMoney> pumpVat(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeWorkspaceRepository? workspace,
   String route = '/vat',
 }) async {
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   await tester.binding.setSurfaceSize(const Size(900, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
@@ -115,7 +115,7 @@ void main() {
       (tester) async {
     final money = await pumpVat(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..vatRates = [
           const VatRate(
               id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -136,7 +136,7 @@ void main() {
       'server deactivates it rather than deleting it', (tester) async {
     final money = await pumpVat(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..vatRates = [
           const VatRate(
               id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -176,7 +176,7 @@ void main() {
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
     await pumpVat(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..vatRates = [
           const VatRate(
               id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -202,7 +202,7 @@ void main() {
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
     final money = await pumpVat(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..vatRates = [
           const VatRate(
               id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -245,7 +245,7 @@ void main() {
       (tester) async {
     await pumpVat(
       tester,
-      money: FakeMoneyRepository()
+      money: DemoMoney()
         ..vatRates = [
           const VatRate(
               id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -268,7 +268,7 @@ void main() {
     );
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
@@ -298,7 +298,7 @@ void main() {
     );
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard 20 %', percent: 20, isDefault: true),
@@ -347,7 +347,7 @@ void main() {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard 20 %', percent: 20, isDefault: true),

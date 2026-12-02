@@ -9,8 +9,7 @@
 // never paid while pending, and the credit is posted once, in the month it
 // arrived, spent only by the invoices that named it.
 import 'package:deskilo/core/backend/operation_context.dart';
-import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -29,7 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late DemoFixture fixture;
-  late FakeMoneyRepository money;
+  late DemoMoney money;
   late String subject;
 
   setUp(() {

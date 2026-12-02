@@ -11,7 +11,8 @@ import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/core/instance/schema_compatibility.dart';
 import 'package:deskilo/features/auth/data/supabase_auth_repository.dart';
 import 'package:deskilo/features/auth/domain/auth_outcome.dart';
-import 'package:deskilo/features/money/data/supabase_money_repository.dart';
+import 'package:deskilo/features/money/data/supabase_invoice_queries.dart';
+import 'package:deskilo/features/money/data/supabase_member_account_queries.dart';
 import 'package:deskilo/features/reservations/data/supabase_reservation_repository.dart';
 import 'package:deskilo/features/workspace/data/supabase_workspace_files.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_bundle.dart';
@@ -112,20 +113,21 @@ void main() {
             isEmpty,
             reason: 'cross_tenant_booking',
           );
-          final money = SupabaseMoneyRepository(client);
-          expect(await money.fetchInvoices(other), isEmpty,
+          final invoices = SupabaseInvoiceQueries(client);
+          final accounts = SupabaseMemberAccountQueries(client);
+          expect(await invoices.fetchInvoices(other), isEmpty,
               reason: 'cross_tenant_invoices');
           await expectLater(
-            money.fetchStatement(users[1 - index]['member'] as String,
+            accounts.fetchStatement(users[1 - index]['member'] as String,
                 user['period'] as String),
             throwsA(isA<PostgrestException>()),
             reason: 'cross_tenant_statement',
           );
           expect(
-            (await money.fetchInvoices(workspace)).length,
+            (await invoices.fetchInvoices(workspace)).length,
             index == 0 ? 1 : 0,
           );
-          final statement = await money.fetchStatement(
+          final statement = await accounts.fetchStatement(
             user['member'] as String,
             user['period'] as String,
           );

@@ -4,7 +4,7 @@
 // request id per constituent. A constituent that committed and lost its
 // answer is recovered by its own id; "issue again" with that id replays it,
 // it neither fails on "already invoiced" nor issues a second document.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
 import 'package:deskilo/features/money/application/settle_invoices.dart';
@@ -13,12 +13,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 /// Commits, then loses the answer — once per armed call.
 class _Lossy extends FakeInvoiceActionCommands {
   // ignore: use_super_parameters
-  _Lossy(FakeMoneyRepository repo) : super(repo);
+  _Lossy(DemoMoney repo) : super(repo);
 
   bool lose = true;
   int sends = 0;
@@ -56,7 +56,7 @@ class _Lossy extends FakeInvoiceActionCommands {
 }
 
 void main() {
-  late FakeMoneyRepository repo;
+  late DemoMoney repo;
   late _Lossy actions;
   late InvoiceIssuance issuance;
 
@@ -83,11 +83,11 @@ void main() {
       );
 
   setUp(() {
-    repo = FakeMoneyRepository();
+    repo = DemoMoney();
     charge('2026-09');
     charge('2026-08');
     actions = _Lossy(repo);
-    issuance = InvoiceIssuance(repo, repo, actions);
+    issuance = InvoiceIssuance(repo.invoiceCommands, repo.invoiceQueries, actions);
   });
 
   group('batch issue', () {
@@ -146,7 +146,7 @@ void main() {
       await issuance.issue(attempt('a'));
       await issuance.issue(attempt('b', period: '2026-08'));
       actions.lose = true;
-      settlements = Settlements(actions, repo);
+      settlements = Settlements(actions, repo.invoiceQueries);
       settle = SettleAttempt(
         workspaceId: 'ws-1',
         memberId: 'member-1',

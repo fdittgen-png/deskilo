@@ -18,19 +18,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/invoices.dart' show pumpInvoices, seededMoney;
 
-Future<FakeMoneyRepository> _pumpSheet(
+Future<DemoMoney> _pumpSheet(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
 }) async {
   tester.view.physicalSize = const Size(800, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final m = money ?? FakeMoneyRepository();
+  final m = money ?? DemoMoney();
   final workspace = FakeWorkspaceRepository.withWorkspace()
     ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana', 'member-3': 'Ben'}
     ..otherMembers.addAll([
@@ -130,7 +130,7 @@ void main() {
 
     // The period's USAGE invoice carries the share as a line.
     final period = money.repartitions.single.period;
-    final id = await money.createInvoice(
+    final id = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-2',
       period: period,
@@ -190,7 +190,7 @@ void main() {
 
   testWidgets('with a validation rule the distribution waits: nothing is '
       'booked, the history shows it pending', (tester) async {
-    final money = FakeMoneyRepository()..repartitionPolicyConfigured = true;
+    final money = DemoMoney()..repartitionPolicyConfigured = true;
     await _pumpSheet(tester, money: money);
     await tester.enterText(
         find.byKey(const ValueKey('repartition-title')), 'Chair');
