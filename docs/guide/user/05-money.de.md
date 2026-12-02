@@ -1109,6 +1109,8 @@ Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine
 
 Ein nach Gewicht verkaufter Artikel fragt beim Tippen auf seine Taste nach dem **Gewicht in** kg (in der Einheit des Artikels): geben Sie das genaue Gewicht der Waage ein, zum Beispiel 0,350. Kein Gewicht oder ein Gewicht von 0 wird mit *Wiegen Sie diesen Artikel zuerst.* abgelehnt. Wird derselbe Artikel erneut gewogen, kommt genau dieses Gewicht zu seiner Zeile hinzu.
 
+Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld **Gewünschter Betrag** den Betrag ein, zum Beispiel 5,00 Käse: die Kasse zeigt das genaue Gewicht, das er zum Preis des Artikels ergibt, bucht dieses Gewicht, und die Zeile behält *5,00 gewünscht*. Ergibt kein Gewicht den Betrag genau, nennt die Kasse den Betrag, den das Gewicht ergibt. Ein Betrag von 0 wird unter seinem Feld abgelehnt.
+
 <!-- anchor: user.money.till.pay -->
 #### Bar kassieren
 

@@ -25765,6 +25765,13 @@
       }
     }
   },
+  "tillAskedGives": "Peso: {weight}",
+  "tillAskedHint": "L'importo che il cliente chiede, per esempio 5,00: la cassa calcola il peso esatto.",
+  "tillAskedInvalid": "Inserisca un importo maggiore di zero che il prezzo di questo articolo può dare.",
+  "tillAskedItemRefused": "Solo un articolo pesato si vende a prezzo, al suo prezzo.",
+  "tillAskedLine": "{amount} richiesto",
+  "tillAskedRounded": "Questo peso fa {amount}, l'importo più vicino possibile.",
+  "tillAskedTitle": "Importo richiesto",
   "tillBasketEmpty": "Tocchi un articolo per iniziare una vendita.",
   "tillBasketTitle": "Carrello",
   "tillCashExact": "Importo esatto",
@@ -26497,6 +26504,8 @@
       }
     }
   },
+  "tillWeighByPrice": "A prezzo",
+  "tillWeighByWeight": "A peso",
   "tillWeighFirst": "Pesi prima questo articolo.",
   "@tillWeighFirst": {
     "description": "#4366 the till"

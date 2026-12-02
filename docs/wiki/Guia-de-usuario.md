@@ -3520,6 +3520,8 @@ Cada artículo vendido en el mostrador es una tecla, del color que le da su grup
 
 Un artículo vendido al peso pide su **Peso en** kg (en la unidad del artículo) al pulsar su tecla: escriba el peso exacto de la balanza, por ejemplo 0,350. Sin peso, o con un peso de 0, se rechaza con *Pese primero este artículo.* Pesar otra vez el mismo artículo añade exactamente ese peso a su línea.
 
+Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**, por ejemplo 5,00 de queso: la caja muestra el peso exacto que da al precio del artículo y registra ese peso, y la línea guarda *5,00 pedido*. Cuando ningún peso da el importe exacto, la caja indica el importe que da el peso. Un importe de 0 se rechaza bajo su campo.
+
 <!-- anchor: user.money.till.pay -->
 #### Cobrar en efectivo
 

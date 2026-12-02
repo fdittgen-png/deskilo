@@ -69500,6 +69500,48 @@ abstract class AppLocalizations {
   /// **'Yes, {age} or over'**
   String tillAgeYes(String age);
 
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Weight: {weight}'**
+  String tillAskedGives(String weight);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'The amount the customer asks for, for example 5.00: the till works out the exact weight.'**
+  String get tillAskedHint;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Type an amount above zero that this item\'s price can give.'**
+  String get tillAskedInvalid;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Only a weighed item is sold by price, at its own price.'**
+  String get tillAskedItemRefused;
+
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} asked'**
+  String tillAskedLine(String amount);
+
+  /// #4574 a weighed item sold by price; amount arrives formatted in the till's currency
+  ///
+  /// In en, this message translates to:
+  /// **'The weight comes to {amount}, the nearest amount it can.'**
+  String tillAskedRounded(String amount);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'Amount asked'**
+  String get tillAskedTitle;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -71840,6 +71882,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'By price'**
+  String get tillWeighByPrice;
+
+  /// #4574 a weighed item sold by price
+  ///
+  /// In en, this message translates to:
+  /// **'By weight'**
+  String get tillWeighByWeight;
 
   /// #4366 the till
   ///

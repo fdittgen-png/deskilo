@@ -190,6 +190,8 @@ class _Line extends StatelessWidget {
     final text = Text(
       [
         '${line.quantity} ${line.unit}'.trim(),
+        if (line.askedMinor case final asked?) l10n.tillAskedLine(money.formatMinor(asked)),
+        if (line.askedMinor case final asked? when priced != null && priced!.grossMinor != asked) l10n.tillAskedRounded(money.formatMinor(priced!.grossMinor)),
         if (line.ageConfirmed != null) l10n.tillAgeConfirmedLine('${line.ageConfirmed}'),
         if (line.depositFor != null) l10n.tillDepositLine,
         if (line.returned) l10n.tillReturnedLine,
@@ -378,17 +380,15 @@ class _Sold extends StatelessWidget {
   }
 }
 
-/// Asks the quantity of [current]'s line as an exact decimal; answers what was typed, or null when cancelled.
-///
-/// [weigh] asks the weight of a weighed item in its unit, from nothing: no weight is not a quantity.
-Future<String?> showTillQuantityDialog(BuildContext context, {required TillLine current, bool weigh = false}) =>
-    showDialog<String>(context: context, builder: (_) => _QuantityDialog(current: current, weigh: weigh));
+/// Asks the quantity of [current]'s line as an exact decimal; answers what was typed, or null when cancelled. A weighed
+/// item's weight is asked by `showTillWeighDialog`.
+Future<String?> showTillQuantityDialog(BuildContext context, {required TillLine current}) =>
+    showDialog<String>(context: context, builder: (_) => _QuantityDialog(current: current));
 
 class _QuantityDialog extends StatefulWidget {
-  const _QuantityDialog({required this.current, required this.weigh});
+  const _QuantityDialog({required this.current});
 
   final TillLine current;
-  final bool weigh;
 
   @override
   State<_QuantityDialog> createState() => _QuantityDialogState();
@@ -408,22 +408,15 @@ class _QuantityDialogState extends State<_QuantityDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       scrollable: true,
-      title: widget.weigh
-          ? Row(
-              children: [
-                Expanded(child: Text(widget.current.name)),
-                HelpDot(l10n.tillWeightTitle(widget.current.unit), anchor: HelpAnchor.moneyTillWeighed),
-              ],
-            )
-          : Text(widget.current.name),
+      title: Text(widget.current.name),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           AppTextField(
             key: const ValueKey('till-quantity'),
             controller: _text,
-            label: widget.weigh ? l10n.tillWeightTitle(widget.current.unit) : l10n.tillQuantityTitle,
-            helper: widget.weigh ? l10n.tillWeightHint : l10n.tillQuantityHint,
+            label: l10n.tillQuantityTitle,
+            helper: l10n.tillQuantityHint,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
             autofocus: true,

@@ -235,9 +235,10 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     final priced = <TillPricedLine>[];
     final frozen = <Map<String, Object?>>[];
     final booked = <CounterBookLine>[];
-    for (final l in lines) {
-      final unit = DemoStockRegistry.catalogue[l.itemId]?.$2 ?? _unstocked[l.itemId];
+    for (final sent in lines) {
+      final unit = DemoStockRegistry.catalogue[sent.itemId]?.$2 ?? _unstocked[sent.itemId];
       if (unit == null) throw _refused(DkCode.dkl02, 'line_${priced.length + 1}_unit_price');
+      final l = demoTillAskedLine(sent, unit);
       final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits, approved: pricing.mayApproveDiscounts || demoApprovalCovers(l, id)), l.quantity), pricing, index: priced.length + 1);
       gross += amount;
       tax += _tax(amount);

@@ -3520,6 +3520,8 @@ Chaque article vendu au comptoir est une touche, dans la couleur que lui donne s
 
 Un article vendu au poids demande son **Poids en** kg (dans l'unité de l'article) quand on touche sa touche : tapez le poids exact de la balance, par exemple 0,350. Aucun poids, ou un poids de 0, est refusé avec *Pesez d'abord cet article.* Peser de nouveau le même article ajoute exactement ce poids à sa ligne.
 
+Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, par exemple 5,00 de fromage : la caisse affiche le poids exact qu'il donne au prix de l'article et enregistre ce poids, et la ligne garde *5,00 demandé*. Quand aucun poids ne fait exactement le montant, la caisse indique le montant que fait le poids. Un montant de 0 est refusé sous son champ.
+
 <!-- anchor: user.money.till.pay -->
 #### Encaisser en espèces
 

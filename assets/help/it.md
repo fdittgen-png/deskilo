@@ -3361,6 +3361,8 @@ Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo
 
 Un articolo venduto a peso chiede il suo **Peso in** kg (nell'unità dell'articolo) quando si tocca il suo tasto: digiti il peso esatto della bilancia, per esempio 0,350. Nessun peso, o un peso di 0, è rifiutato con *Pesi prima questo articolo.* Pesare di nuovo lo stesso articolo aggiunge esattamente quel peso alla sua riga.
 
+Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**, per esempio 5,00 di formaggio: la cassa mostra il peso esatto che dà al prezzo dell'articolo e registra quel peso, e la riga conserva *5,00 richiesto*. Quando nessun peso fa esattamente l'importo, la cassa indica l'importo che fa il peso. Un importo di 0 è rifiutato sotto il suo campo.
+
 #### Incassare in contanti
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
