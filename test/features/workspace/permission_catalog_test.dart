@@ -21,9 +21,10 @@ void main() {
   // 39→40 (2026-11-22): #4295 countStock — the blind count of a cycle count task.
   // 40→41 (2026-11-25): #4448 configureTill — lay out the tills.
   // 41→42 (2026-11-25): #4476 overrideTillPrice — a till price other than the item's, with a reason.
-  test('the catalog carries 42 permissions, wire names equal to Dart names',
+  // 42→43 (2026-12-01): #4575 approveCounterDiscounts — a discount above the limit approved at the till.
+  test('the catalog carries 43 permissions, wire names equal to Dart names',
       () {
-    expect(WorkspacePermission.values, hasLength(42));
+    expect(WorkspacePermission.values, hasLength(43));
     for (final p in WorkspacePermission.values) {
       expect(p.wireName, p.name);
     }

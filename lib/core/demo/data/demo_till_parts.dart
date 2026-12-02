@@ -26,7 +26,12 @@ const _million = 1000 * 1000;
 /// The Demo business's `counter.max_discount_percent`, and whether its cashier holds the right to change a price at the
 /// till (the Demo's owner does).
 class DemoTillPricing {
-  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}, this.priceReasons = const {'other', 'goodwill', 'damaged'}});
+  const DemoTillPricing({this.maxDiscountPercent = demoMaxDiscountPercent, this.mayChangePrice = true, this.deposits = const {'demo-item-bottle'}, this.priceReasons = const {'other', 'goodwill', 'damaged'}, this.mayApproveDiscounts = false, this.approvers = const []});
+
+  /// #4575 -- whether the cashier holds approveCounterDiscounts (a discount above the limit without asking anyone), and
+  /// whom they may ask otherwise, each with the PIN that approves.
+  final bool mayApproveDiscounts;
+  final List<DemoApprover> approvers;
 
   /// #4537 -- the codes of the reasons a changed price may name: the built-in ones of that use (kBuiltinCashReasons).
   final Set<String> priceReasons;
@@ -56,14 +61,15 @@ int demoTillLineAmount(TillLine l, int unitPrice, int amount, DemoTillPricing pr
   return -amount;
 }
 
-int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing, {required int minorDigits}) {
+int demoTillUnitPrice(TillLine l, int listed, DemoTillPricing pricing,
+    {required int minorDigits, bool approved = false}) {
   final maxDiscountPercent = pricing.maxDiscountPercent;
   final discount = l.discount;
   if (discount != null) {
     if (l.price != null) throw demoTillRefused(DkCode.dkl02, 'a discount or a price, not both', reason: 'price_and_discount');
     final pct = tillMillionths(discount);
     if (pct == null || pct <= 0 || pct > 100 * _million) throw demoTillRefused(DkCode.dkl02, 'a discount is a percentage', reason: 'discount');
-    if (pct > maxDiscountPercent * _million) {
+    if (pct > maxDiscountPercent * _million && !approved) {
       throw demoTillRefused(DkCode.dkn01, 'beyond the limit', reason: 'discount_limit', max: maxDiscountPercent);
     }
     return (listed * (100 * _million - pct) / (100 * _million)).round();
@@ -130,4 +136,73 @@ List<int> demoOfflineGaps(List<OfflineSaleRow> rows) {
   final seen = {for (final r in rows) r.seq};
   final top = seen.fold<int>(0, (a, b) => a > b ? a : b);
   return [for (var n = 1; n <= top; n++) if (!seen.contains(n)) n];
+}
+
+// #4575 -- the Demo till's approvals of a discount above the limit, as counter_discount_approve_v1 gives them (1055): a
+// supervisor who holds the right and types their PIN approves this sale at the revision the till shows, this item and
+// at most this percent; a wrong PIN is counted, and five of them lock that supervisor's approvals.
+/// Whom the Demo cashier may ask, each with the PIN that approves.
+typedef DemoApprover = ({TillApprover who, String pin});
+
+/// The approvals a Demo till gives: its pricing's approvers and, as the till drafts its sales, the revision of each.
+mixin DemoApprovals implements TillDiscountApprovalPort {
+  DemoTillPricing get pricing;
+
+  /// The Demo's lockout: the default of `security.badge_lockout_failures`.
+  static const lockAfter = 5;
+
+  final Map<String, int> _revisions = {};
+  final Map<String, ({String receiptId, String itemId, int percent})> _given =
+      {};
+  final Map<String, int> _wrong = {};
+
+  /// [revision], drafted for the sale [receiptId]: what an approval of it must name.
+  int demoDrafted(String receiptId, int revision) =>
+      _revisions[receiptId] = revision;
+
+  @override
+  Future<List<TillApprover>> approvers(String workspaceId) async => [
+    for (final a in pricing.approvers) a.who,
+  ];
+
+  @override
+  Future<TillApproval> approve(String workspaceId, TillApprovalAsk ask) async {
+    if (_revisions[ask.receiptId] != ask.revision) {
+      throw const PostgrestException(
+        message: 'this receipt changed meanwhile',
+        code: DkCode.dkl10,
+      );
+    }
+    final asked = pricing.approvers
+        .where((a) => a.who.memberId == ask.approverMemberId)
+        .firstOrNull;
+    if (asked == null) {
+      return const TillApprovalRefused(TillApprovalRefusal.notAllowed);
+    }
+    if ((_wrong[ask.approverMemberId] ?? 0) >= lockAfter) {
+      return const TillApprovalRefused(TillApprovalRefusal.locked);
+    }
+    if (ask.pin != asked.pin) {
+      _wrong[ask.approverMemberId] = (_wrong[ask.approverMemberId] ?? 0) + 1;
+      return const TillApprovalRefused(TillApprovalRefusal.wrongPin);
+    }
+    final id = 'demo-approval-${_given.length + 1}';
+    _given[id] = (
+      receiptId: ask.receiptId,
+      itemId: ask.itemId,
+      percent: tillMillionths(ask.percent) ?? 0,
+    );
+    return TillApproved(id);
+  }
+
+  /// Whether [line]'s approval covers its discount in the sale [receiptId].
+  bool demoApprovalCovers(TillLine line, String receiptId) {
+    final given = _given[line.discountApproval];
+    final pct = line.discount == null ? null : tillMillionths(line.discount!);
+    return given != null &&
+        pct != null &&
+        given.receiptId == receiptId &&
+        given.itemId == line.itemId &&
+        given.percent >= pct;
+  }
 }

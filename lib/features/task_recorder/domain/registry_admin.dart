@@ -61,6 +61,7 @@ const Set<String> workspacePermissionKeys = {
   'countStock',
   'configureTill',
   'overrideTillPrice',
+  'approveCounterDiscounts',
 };
 
 /// The event types a validation rule can be for (EventType.dbName, the
