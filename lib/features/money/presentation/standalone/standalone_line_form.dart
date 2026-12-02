@@ -28,13 +28,13 @@ import 'line_variant_field.dart';
 
 /// The units the composer offers, by the UN/ECE code the structured invoice
 /// needs: the registry of billing units belongs to the goods work (#4169).
-enum StandaloneUnit {
+enum _StandaloneUnit {
   hour('hour', 'HUR'),
   day('day', 'DAY'),
   piece('piece', 'C62'),
   job('job', 'LS');
 
-  const StandaloneUnit(this.code, this.un);
+  const _StandaloneUnit(this.code, this.un);
 
   /// The unit's code on a saved line.
   final String code;
@@ -43,7 +43,7 @@ enum StandaloneUnit {
   final String un;
 
   /// The built-in unit [code] names; null for a business's own unit.
-  static StandaloneUnit? fromCode(String code) {
+  static _StandaloneUnit? fromCode(String code) {
     for (final u in values) {
       if (u.code == code) return u;
     }
@@ -51,16 +51,13 @@ enum StandaloneUnit {
   }
 }
 
-/// The composer's built-in units, in the order it offers them.
-const List<StandaloneUnit> standaloneUnits = StandaloneUnit.values;
-
 String _unitLabel(BuildContext context, String code) {
   final l = context.l10n;
-  return switch (StandaloneUnit.fromCode(code)) {
-    StandaloneUnit.day => l.roomOfferUnitDay,
-    StandaloneUnit.piece => l.standaloneUnitPiece,
-    StandaloneUnit.job => l.standaloneUnitJob,
-    StandaloneUnit.hour || null => l.standaloneUnitHour,
+  return switch (_StandaloneUnit.fromCode(code)) {
+    _StandaloneUnit.day => l.roomOfferUnitDay,
+    _StandaloneUnit.piece => l.standaloneUnitPiece,
+    _StandaloneUnit.job => l.standaloneUnitJob,
+    _StandaloneUnit.hour || null => l.standaloneUnitHour,
   };
 }
 
@@ -175,7 +172,7 @@ class StandaloneLineForm {
   StandaloneLine toLine(BuildContext context) {
     final locale = appFormatOf(context).locale;
     final from = _from;
-    final listed = standaloneUnits.where((u) => u.code == unit);
+    final listed = _StandaloneUnit.values.where((u) => u.code == unit);
     final own = extraUnits.where((u) => u.code == unit).firstOrNull;
     // The unit the line was opened with, if it is still the chosen one, is saved as it was stored (its label in the
     // language it was written in, its UN/ECE code): only a unit the person changes is read from the table.
@@ -259,8 +256,8 @@ class StandaloneLineEditor extends StatelessWidget {
         value: form.unit,
         required: true,
         enabled: enabled,
-        builtIn: [for (final u in standaloneUnits) LineUnit(code: u.code, unEceCode: u.un), ...form.extraUnits, ?form.storedUnit],
-        wordOf: (u) => u.label == null && standaloneUnits.any((b) => b.code == u.code) ? _unitLabel(context, u.code) : lineUnitName(l, code: u.code, label: u.label),
+        builtIn: [for (final u in _StandaloneUnit.values) LineUnit(code: u.code, unEceCode: u.un), ...form.extraUnits, ?form.storedUnit],
+        wordOf: (u) => u.label == null && _StandaloneUnit.values.any((b) => b.code == u.code) ? _unitLabel(context, u.code) : lineUnitName(l, code: u.code, label: u.label),
         onChanged: (code) {
           form.unit = code.isEmpty ? form.unit : code;
           onChanged();
