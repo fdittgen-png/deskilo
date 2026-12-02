@@ -14,6 +14,7 @@ that the others do not test: every rule below has a fixture, and every side runs
 | `money_vectors.json` | amounts, quantities, currency exponents, checked sums | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/contract_test.c` (amounts, through the board's own reader `pay_minor_from_json`) |
 | `protocol_cases.json` | the protocol major and the capabilities a profile requires | the same test | `embedded-till/contract_test.ts` | — the board sends `protocol: "v1"` at enrollment (below) |
 | `profile_inputs.json`, `profile_expected.json` | the generated default profile of a till's keys | the same test | — | — |
+| `layout_cases.json` | a published layout (as the app writes it) and what the board draws of it | the same test, through the app's `TillLayout` | — the adapter passes the layout as it is | `firmware/till/test/host/board_layout_test.c` (the board's own reader `board_layout_read`) |
 
 The Dart reference reader lives in `test/helpers/embedded_till/` until an app screen previews a
 profile (E04); the TypeScript one is `embedded-till/contract.ts`. CI runs the TypeScript tests in
@@ -90,7 +91,18 @@ projected profile counts what it left out (`omitted`).
 
 A till with a published layout (#4448, `till_layouts`) sends it as it is in the catalogue; the
 board draws its pages, each key at its place, and greys out with its name what it cannot do
-(#4589). A till without one gets the generated default profile from its keys: the keys without a
+(#4589). `layout_cases.json` fixes what it draws:
+
+- the tablet grid, else the phone's, else the desk's; a size laid out with nothing to sell gives
+  way to the first size that sells, for every page;
+- at most 6 pages, a grid of at most 12 × 12, 24 cells a page; a page past those is left out, and a
+  cell outside its grid or of no readable shape too;
+- an item key sells the product it names, or nothing when the till no longer sells it;
+- a category key opens the page it names **as the board drew it**: a page left out before it moves
+  the others up, and a key naming a page not drawn opens none. Its label is cut to 23 bytes at a
+  whole character;
+- a kind or a function the board does not know is kept and drawn greyed out (`other`);
+- a layout where nothing sells leaves the board's own fixed screen. A till without one gets the generated default profile from its keys: the keys without a
 category first, then one page per category, in the till's order, with the fixed quantities kept. An
 item that needs what the board does not do yet (an age check, a deposit) is shown as unavailable
 with its reason, never sold as an ordinary item.
