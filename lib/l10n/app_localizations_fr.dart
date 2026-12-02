@@ -27199,7 +27199,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Accorder à une ligne de caisse une remise au-delà de la limite de l\'entreprise, ou l\'approuver pour un autre caissier avec son code PIN à la caisse ; la ligne garde qui l\'a approuvée. Sans ce droit, une remise au-delà de la limite demande quelqu\'un qui le détient.';
+      'Accorder à une ligne de caisse une remise au-delà de la limite de l\'entreprise, ou l\'approuver pour un autre caissier avec son code PIN.';
 
   @override
   String get permAllowsApproveExpenses =>

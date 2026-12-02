@@ -43013,7 +43013,7 @@ abstract class AppLocalizations {
   /// #4575 a discount above the limit approved at the till
   ///
   /// In en, this message translates to:
-  /// **'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.'**
+  /// **'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN.'**
   String get permAllowsApproveCounterDiscounts;
 
   /// #3628 roles at the desk: one line of what the permission allows

@@ -27159,7 +27159,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN an der Kasse freigeben; die Zeile hält fest, wer ihn freigegeben hat. Ohne dieses Recht braucht ein Rabatt über der Grenze jemanden, der es hat.';
+      'Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.';
 
   @override
   String get permAllowsApproveExpenses =>

@@ -38,7 +38,8 @@ begin
     if v_row.id is null then
       perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'no such reason in this business');
     end if;
-    if not v_row.builtin and (v_name is null or char_length(v_name) > 60) then
+    -- a name kept whole from the old setting (up to 200 characters) stays as it is; a name typed now has up to 60
+    if not v_row.builtin and (v_name is null or (char_length(v_name) > 60 and v_name is distinct from v_row.name)) then
       perform public.refuse('DKL13', '{"reason": "reason_name"}'::jsonb, 'a reason of the business has a name');
     end if;
     update public.counter_cash_reasons

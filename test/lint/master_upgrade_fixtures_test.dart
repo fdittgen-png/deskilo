@@ -138,8 +138,12 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   '1038_vat_filing_profiles.sql': _NoOwnerRows(
     '#4533 a new table; its writes are the save and retire commands',
-  ),  '1054_counter_till_receipt_offer.sql': _NoOwnerRows(
+  ),
+  '1054_counter_till_receipt_offer.sql': _NoOwnerRows(
     '#4366 a new column on the tills, empty; its write is the receipt-offer command',
+  ),
+  '1056_counter_cash_reasons_keep_every_word.sql': _NoOwnerRows(
+    '#4554 a check widened and the seed restated; the words it keeps are carried by 0999, proven by 635',
   ),
 };
 

@@ -29,7 +29,7 @@ create table public.counter_cash_reasons (
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
   code text not null check (code ~ '^[a-z0-9_]{1,40}$'),
   builtin boolean not null default false,
-  name text check (name is null or char_length(btrim(name)) between 1 and 60),
+  name text check (name is null or char_length(btrim(name)) between 1 and 200),
   processes text[] not null check (cardinality(processes) between 1 and 3
     and processes <@ array['paid_in', 'paid_out', 'count_difference']),
   archived boolean not null default false,
@@ -61,12 +61,16 @@ returns table (code text, processes text[], sort_order integer) language sql imm
 $fn$;
 revoke execute on function public.counter_cash_reasons_builtin() from public, anon, authenticated;
 
--- A business's reasons: the built-in ones it lacks, then the words of its old setting that are none of them.
+-- A business's reasons: the built-in ones it lacks, then every word of its old setting that is none of them, kept whole
+-- (up to the setting's 200 characters); a word typed twice is one reason, and words alike at the start get codes of their own.
 create or replace function public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text)
 returns void language plpgsql volatile security definer set search_path = '' as $fn$
 declare
   v_word text;
+  v_slug text;
+  v_base text;
   v_code text;
+  v_n integer;
   v_position integer := 100;
 begin
   insert into public.counter_cash_reasons (workspace_id, code, builtin, processes, sort_order)
@@ -74,9 +78,18 @@ begin
   on conflict (workspace_id, code) do nothing;
   foreach v_word in array coalesce(string_to_array(p_words, ','), '{}') loop
     v_word := btrim(v_word);
-    continue when v_word = '' or char_length(v_word) > 60;
-    v_code := left(coalesce(nullif(btrim(regexp_replace(lower(v_word), '[^a-z0-9]+', '_', 'g'), '_'), ''), 'reason_' || v_position), 36);
-    continue when exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and r.code = v_code);
+    continue when v_word = '';
+    v_slug := coalesce(nullif(btrim(regexp_replace(lower(v_word), '[^a-z0-9]+', '_', 'g'), '_'), ''), 'reason_' || v_position);
+    -- a built-in code typed in any case is that reason; a word typed twice is the reason it already is
+    continue when exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id
+                            and ((r.builtin and r.code = v_slug) or lower(r.name) = lower(v_word)));
+    v_base := rtrim(left(v_slug, 36), '_');
+    v_code := v_base;
+    v_n := 1;
+    while exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and r.code = v_code) loop
+      v_n := v_n + 1;
+      v_code := v_base || '_' || v_n;
+    end loop;
     insert into public.counter_cash_reasons (workspace_id, code, builtin, name, processes, sort_order)
     values (p_workspace_id, v_code, false, v_word, array['paid_in', 'paid_out'], v_position);
     v_position := v_position + 10;

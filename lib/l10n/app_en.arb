@@ -35502,7 +35502,7 @@
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsApproveCounterDiscounts": "Give a till line a discount above the business's limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.",
+  "permAllowsApproveCounterDiscounts": "Give a till line a discount above the business's limit, or approve one for another cashier with your PIN.",
   "@permAllowsApproveCounterDiscounts": {
     "description": "#4575 a discount above the limit approved at the till"
   },
