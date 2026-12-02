@@ -62,5 +62,6 @@
   "receipt_change_label": "Change",
   "receipt_change": "5,90 €",
   "receipt_copy": "",
-  "receipt_footer": "Thank you"
+  "receipt_footer": "Thank you",
+  "receipt_note": ""
 }
