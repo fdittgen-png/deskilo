@@ -3573,7 +3573,7 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
-**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty cash sales, 12.40 of oat milk paid out for its bill, and 1 012.35 counted against 1 012.85 expected, the 0.50 missing closed with **Coin dropped**.
+**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
 
 <!-- anchor: user.money.till-categories -->
 ### Group the till's keys in categories
