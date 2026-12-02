@@ -88,6 +88,36 @@ const salesKpis = <KpiDefinition>[
   _roomMarginKpi,
 ];
 
+/// #4418 -- the kind of an invoice line the sales figures group by,
+/// decoded once for its name; a kind this app does not name is [other].
+enum SalesLineKind {
+  subscription('subscription'),
+  overage('overage'),
+  accessories('accessories'),
+  level('level'),
+  office('office'),
+  desk('desk'),
+  service('service'),
+  package('package'),
+  adjustment('adjustment'),
+
+  /// A kind this app does not name.
+  other('');
+
+  const SalesLineKind(this.wire);
+
+  /// The kind as the figures carry it.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is [other].
+  static SalesLineKind fromWire(String? raw) {
+    for (final k in values) {
+      if (k != other && k.wire == raw) return k;
+    }
+    return other;
+  }
+}
+
 /// One kind of invoice line in the months: its lines, net and gross.
 typedef SalesKind = ({String kind, int lines, int? netMinor, int? grossMinor});
 
