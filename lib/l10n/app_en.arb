@@ -56190,6 +56190,49 @@
       }
     }
   },
+  "tillAskedGives": "Weight: {weight}",
+  "@tillAskedGives": {
+    "description": "#4574 a weighed item sold by price",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedHint": "The amount the customer asks for, for example 5.00: the till works out the exact weight.",
+  "@tillAskedHint": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedInvalid": "Type an amount above zero that this item's price can give.",
+  "@tillAskedInvalid": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedItemRefused": "Only a weighed item is sold by price, at its own price.",
+  "@tillAskedItemRefused": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedLine": "{amount} asked",
+  "@tillAskedLine": {
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedRounded": "The weight comes to {amount}, the nearest amount it can.",
+  "@tillAskedRounded": {
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedTitle": "Amount asked",
+  "@tillAskedTitle": {
+    "description": "#4574 a weighed item sold by price"
+  },
   "tillBasketEmpty": "Tap an item to start a sale.",
   "@tillBasketEmpty": {
     "description": "#4366 the till"
@@ -58192,6 +58235,14 @@
         "type": "String"
       }
     }
+  },
+  "tillWeighByPrice": "By price",
+  "@tillWeighByPrice": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillWeighByWeight": "By weight",
+  "@tillWeighByWeight": {
+    "description": "#4574 a weighed item sold by price"
   },
   "tillWeighFirst": "Weigh this item first.",
   "@tillWeighFirst": {

@@ -47,6 +47,28 @@ int? tillLineAmount(int unitMinor, String quantity) {
   return (scaled + _scale ~/ 2) ~/ _scale;
 }
 
+/// #4574 -- the quantity [unitMinor] (minor units of one unit) sells at for [askedMinor], the amount a customer asks of a
+/// weighed item: the fewest decimals, up to six, whose line ([tillLineAmount]) comes to the amount asked, else the
+/// six-decimal one (its line within a minor unit of it, which the till states). Null when either is not above zero or no
+/// quantity holds it. The server computes the same (`counter_quantity_for_amount`).
+String? tillQuantityForAmount(int unitMinor, int askedMinor) {
+  if (unitMinor <= 0 || askedMinor <= 0) return null;
+  final unit = BigInt.from(unitMinor);
+  final asked = BigInt.from(askedMinor);
+  final two = BigInt.two;
+  var q = BigInt.zero;
+  var scale = BigInt.one;
+  for (var d = 0; d <= 6; d++) {
+    scale = BigInt.from(10).pow(d);
+    q = (asked * scale * two + unit) ~/ (unit * two); // asked / unit at d decimals, half up
+    if (q > BigInt.zero && (unit * q * two + scale) ~/ (scale * two) == asked) break;
+  }
+  if (q <= BigInt.zero) return null;
+  final units = q * BigInt.from(_scale) ~/ scale;
+  if (units >= _ceiling) return null;
+  return _text(units.toInt());
+}
+
 /// The cash a customer may hand over for [totalMinor], from the currency's own decimal structure and not a table of
 /// notes: the amount itself, then the total rounded up to the next whole 1, 2, 5, 10, 20, 50, 100... units of the
 /// currency, the nearest first, without repeats; at most [count] amounts. [minorDigits] is the currency's decimals.

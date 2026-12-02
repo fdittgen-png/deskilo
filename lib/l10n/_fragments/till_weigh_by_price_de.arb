@@ -1,0 +1,11 @@
+{
+  "tillWeighByWeight": "Nach Gewicht",
+  "tillWeighByPrice": "Nach Preis",
+  "tillAskedTitle": "Gewünschter Betrag",
+  "tillAskedHint": "Der Betrag, den die Kundschaft möchte, zum Beispiel 5,00: die Kasse berechnet das genaue Gewicht.",
+  "tillAskedGives": "Gewicht: {weight}",
+  "tillAskedRounded": "Das Gewicht ergibt {amount}, den nächstmöglichen Betrag.",
+  "tillAskedLine": "{amount} gewünscht",
+  "tillAskedInvalid": "Geben Sie einen Betrag über null ein, den der Preis dieses Artikels ergeben kann.",
+  "tillAskedItemRefused": "Nur ein gewogener Artikel wird nach Preis verkauft, zu seinem eigenen Preis."
+}

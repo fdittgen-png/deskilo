@@ -25764,6 +25764,13 @@
       }
     }
   },
+  "tillAskedGives": "Poids : {weight}",
+  "tillAskedHint": "Le montant que le client demande, par exemple 5,00 : la caisse calcule le poids exact.",
+  "tillAskedInvalid": "Saisissez un montant supérieur à zéro que le prix de cet article peut donner.",
+  "tillAskedItemRefused": "Seul un article pesé se vend au prix, à son propre prix.",
+  "tillAskedLine": "{amount} demandé",
+  "tillAskedRounded": "Ce poids fait {amount}, le montant le plus proche possible.",
+  "tillAskedTitle": "Montant demandé",
   "tillBasketEmpty": "Touchez un article pour commencer une vente.",
   "tillBasketTitle": "Panier",
   "tillCashExact": "Compte juste",
@@ -26492,6 +26499,8 @@
       }
     }
   },
+  "tillWeighByPrice": "Au prix",
+  "tillWeighByWeight": "Au poids",
   "tillWeighFirst": "Pesez d'abord cet article.",
   "@tillWeighFirst": {
     "description": "#4366 the till"

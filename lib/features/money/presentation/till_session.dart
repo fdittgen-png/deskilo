@@ -99,18 +99,20 @@ class TillSession {
   bool get _open => _now.sold == null && !_now.unconfirmed && _now.card == null;
 
   String _linesKey(List<TillLine> lines) => [
-    for (final l in lines) '${l.itemId}:${l.quantity}:${l.pieces.join('+')}:${l.price ?? ''}:${l.priceReason ?? ''}:${l.priceReasonCode ?? ''}:${l.discount ?? ''}:${l.discountApproval ?? ''}:${l.lot?.id ?? ''}:${l.returned ? 'r' : ''}',
+    for (final l in lines) '${l.itemId}:${l.quantity}:${l.pieces.join('+')}:${l.price ?? ''}:${l.priceReason ?? ''}:${l.priceReasonCode ?? ''}:${l.discount ?? ''}:${l.discountApproval ?? ''}:${l.lot?.id ?? ''}:${l.returned ? 'r' : ''}:${l.askedMinor ?? ''}',
   ].join(',');
 
   /// Rings up [quantity] (one by default) of [itemId]: a new line, or more on the line it already has. [ageConfirmed] is
   /// the age the operator confirmed for the line; [deposit] is the item whose deposit goes with it, as a line that
-  /// follows this one's quantity. A quantity that is not exact and above zero rings up nothing and says so.
+  /// follows this one's quantity. A quantity that is not exact and above zero rings up nothing and says so. #4574: a
+  /// weighed item sold by price keeps the amount asked ([askedMinor]) on its new line; added to a line it is more weight.
   Future<void> add({
     required String itemId,
     required String name,
     required String unit,
     String quantity = '1',
     int? ageConfirmed,
+    int? askedMinor,
     ({String itemId, String name, String unit})? deposit,
   }) => _serial(() {
     final q = tillQuantityOf(quantity);
@@ -122,7 +124,7 @@ class TillSession {
     final lines = [..._now.lines];
     final at = lines.indexWhere((l) => l.itemId == itemId && l.depositFor == null && !l.returned);
     if (at < 0) {
-      lines.add(TillLine(itemId: itemId, name: name, quantity: q, unit: unit, ageConfirmed: ageConfirmed));
+      lines.add(TillLine(itemId: itemId, name: name, quantity: q, unit: unit, ageConfirmed: ageConfirmed, askedMinor: askedMinor));
     } else {
       final more = tillQuantitySum(lines[at].quantity, q);
       if (more == null) return Future.value();

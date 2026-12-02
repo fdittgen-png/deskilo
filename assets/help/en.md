@@ -3359,6 +3359,8 @@ Every item sold at the counter is a key, in the colour its item group gives it. 
 
 An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
 
+To sell it **By price**, tap that choice and type the **Amount asked**, for example 5.00 of cheese: the till shows the exact weight it gives at the item's price and rings that weight up, and the line keeps *5.00 asked*. When no weight comes to the amount exactly, the till says the amount the weight comes to. An amount of 0 is refused under its field.
+
 #### Take cash
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.

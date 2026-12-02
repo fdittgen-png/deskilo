@@ -43534,6 +43534,36 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Peso: $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'El importe que pide el cliente, por ejemplo 5,00: la caja calcula el peso exacto.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Introduzca un importe mayor que cero que el precio de este artículo pueda dar.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Solo un artículo pesado se vende por precio, a su propio precio.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount pedido';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'Ese peso da $amount, el importe más cercano posible.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Importe pedido';
+
+  @override
   String get tillBasketEmpty => 'Toque un artículo para empezar una venta.';
 
   @override
@@ -44970,6 +45000,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Pieza $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'Por precio';
+
+  @override
+  String get tillWeighByWeight => 'Por peso';
 
   @override
   String get tillWeighFirst => 'Pese primero este artículo.';

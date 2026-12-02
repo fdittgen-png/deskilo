@@ -40,6 +40,7 @@ import 'till_prompts.dart';
 import 'till_scan.dart';
 import 'till_session.dart';
 import 'till_text.dart';
+import 'till_weigh_dialog.dart';
 
 /// What a code scanned at the till rings up, as the route reads it from the stock (#4436).
 typedef TillScanReader = Future<TillScan> Function(String code);
@@ -368,10 +369,12 @@ class _TillState extends ConsumerState<_Till> {
   Future<void> _ring(TillKey key, {String? typed}) async {
     final l10n = context.l10n;
     var quantity = typed ?? '1';   // #4448 a quantity typed on the layout's keypad stands for the weight too
+    int? asked;   // #4574 sold by price: the amount asked, whose weight the server works out again
     if (key.weighed && typed == null) {
-      final typed = await showTillQuantityDialog(context, current: TillLine(itemId: key.id, name: key.name, quantity: '', unit: key.unit), weigh: true);
-      if (typed == null) return;
-      final exact = tillQuantityOf(typed);
+      final weighed = await showTillWeighDialog(context, current: TillLine(itemId: key.id, name: key.name, quantity: '', unit: key.unit), priceMinor: key.grossMinor);
+      if (weighed == null) return;
+      asked = weighed.askedMinor;
+      final exact = tillQuantityOf(weighed.typed);
       if (exact == null) {
         _session.reject(l10n.tillWeighFirst);
         return;
@@ -393,7 +396,7 @@ class _TillState extends ConsumerState<_Till> {
       }
       deposit = (itemId: item.id, name: item.name, unit: item.unit);
     }
-    await _session.add(itemId: key.id, name: key.name, unit: key.unit, quantity: quantity, ageConfirmed: min, deposit: deposit);
+    await _session.add(itemId: key.id, name: key.name, unit: key.unit, quantity: quantity, ageConfirmed: min, askedMinor: asked, deposit: deposit);
   }
 
   Future<void> _setQuantity(int index) async {
