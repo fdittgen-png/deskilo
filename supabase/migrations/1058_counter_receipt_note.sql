@@ -12,7 +12,8 @@
 alter table public.counter_receipts add column note text;
 
 -- ── the draft keeps the note ─────────────────────────────────────────────────
--- restates 1055: its definition, the note read, kept and answered back, nothing else changed
+-- restates 1055: 10 of 120 lines change
+-- (its definition: the note read, kept and answered back, nothing else changed)
 create or replace function public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

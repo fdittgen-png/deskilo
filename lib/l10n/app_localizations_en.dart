@@ -32116,6 +32116,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The words at the foot of a till receipt';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'The customer\'s note the sale was made with';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'The tax included in a till document\'s total';
 
@@ -44138,6 +44142,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'Nothing is numbered and nothing is taken until the country\'s operation is supported.';
+
+  @override
+  String get tillNoteAdd => 'Add a note';
+
+  @override
+  String get tillNoteHint => 'Printed on the customer\'s receipt';
+
+  @override
+  String get tillNoteOffline => 'No note while the till sells offline';
+
+  @override
+  String get tillNoteTitle => 'Note on the receipt';
 
   @override
   String get tillNothingToReprint => 'No sale to print again yet.';

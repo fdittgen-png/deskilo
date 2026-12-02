@@ -32437,6 +32437,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Worte am Fuß eines Kassenbons';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'Die Notiz des Kunden zum Verkauf';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer';
 
@@ -44643,6 +44647,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'Es wird nichts nummeriert und nichts kassiert, solange der Vorgang des Landes nicht unterstützt wird.';
+
+  @override
+  String get tillNoteAdd => 'Notiz hinzufügen';
+
+  @override
+  String get tillNoteHint => 'Wird auf den Kundenbon gedruckt';
+
+  @override
+  String get tillNoteOffline =>
+      'Keine Notiz, solange die Kasse offline verkauft';
+
+  @override
+  String get tillNoteTitle => 'Notiz auf dem Bon';
 
   @override
   String get tillNothingToReprint => 'Noch kein Verkauf zum erneuten Drucken.';

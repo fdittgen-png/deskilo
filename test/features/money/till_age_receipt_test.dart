@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
-import 'package:deskilo/features/money/domain/counter_till.dart' show TillDraft;
+import 'package:deskilo/features/money/domain/counter_till.dart' show TillDraft, TillDraftHeader;
 import 'package:deskilo/features/money/domain/till_line.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';

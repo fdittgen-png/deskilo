@@ -32387,6 +32387,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le parole in fondo a uno scontrino di cassa';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'La nota del cliente della vendita';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'L\'imposta inclusa nel totale di un documento di cassa';
 
@@ -44561,6 +44565,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'Non viene numerato né incassato nulla finché l\'operazione del paese non è supportata.';
+
+  @override
+  String get tillNoteAdd => 'Aggiungi una nota';
+
+  @override
+  String get tillNoteHint => 'Stampata sullo scontrino del cliente';
+
+  @override
+  String get tillNoteOffline => 'Nessuna nota mentre la cassa vende offline';
+
+  @override
+  String get tillNoteTitle => 'Nota sullo scontrino';
 
   @override
   String get tillNothingToReprint => 'Ancora nessuna vendita da ristampare.';

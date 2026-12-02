@@ -32353,6 +32353,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las palabras al pie de un ticket de caja';
 
   @override
+  String get reportFieldMeaningReceiptNote => 'La nota del cliente de la venta';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'El impuesto incluido en el total de un documento de caja';
 
@@ -44510,6 +44513,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'No se numera ni se cobra nada mientras la operación del país no esté admitida.';
+
+  @override
+  String get tillNoteAdd => 'Añadir una nota';
+
+  @override
+  String get tillNoteHint => 'Se imprime en el ticket del cliente';
+
+  @override
+  String get tillNoteOffline => 'Sin nota mientras la caja vende sin conexión';
+
+  @override
+  String get tillNoteTitle => 'Nota en el ticket';
 
   @override
   String get tillNothingToReprint => 'Aún no hay ninguna venta que reimprimir.';

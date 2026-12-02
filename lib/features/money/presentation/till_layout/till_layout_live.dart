@@ -12,7 +12,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/till_quantity.dart';
-import '../till_state.dart';
+import '../till_note_dialog.dart';
+import '../till_session.dart';
 
 /// A tool's cell: its content centred, scrolled when the cell is smaller than it.
 Widget _panel(Widget child, {Key? key}) => Card(
@@ -64,6 +65,17 @@ class TillTotalTool extends StatelessWidget {
       );
     },
   );
+}
+
+/// #4583 -- the customer's note of the sale and the action that changes it, as the basket offers them.
+class TillNoteTool extends StatelessWidget {
+  const TillNoteTool({super.key, required this.session});
+
+  final TillSession session;
+
+  @override
+  Widget build(BuildContext context) =>
+      _panel(TillNoteControl(session: session, centered: true));
 }
 
 /// The basket at a glance: how many lines and what they come to. The lines themselves are changed in the basket.

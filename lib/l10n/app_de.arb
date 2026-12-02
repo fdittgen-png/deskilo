@@ -18833,6 +18833,7 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
   "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -26126,6 +26127,10 @@
   },
   "tillNotReady": "In Ihrem Land noch nicht bereit: {operation}",
   "tillNotReadyHint": "Es wird nichts nummeriert und nichts kassiert, solange der Vorgang des Landes nicht unterstützt wird.",
+  "tillNoteAdd": "Notiz hinzufügen",
+  "tillNoteHint": "Wird auf den Kundenbon gedruckt",
+  "tillNoteOffline": "Keine Notiz, solange die Kasse offline verkauft",
+  "tillNoteTitle": "Notiz auf dem Bon",
   "tillNothingToReprint": "Noch kein Verkauf zum erneuten Drucken.",
   "tillOfflineBanner": "Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.",
   "@tillOfflineBanner": {

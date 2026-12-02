@@ -25,6 +25,7 @@ declare
   v_result jsonb;
   v_state text;
   v_session uuid;
+  v_note text;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' then
@@ -47,6 +48,11 @@ begin
   if v_basis not in ('gross', 'net') or v_cur !~ '^[A-Z]{3}$' or v_kind !~ '^[a-z_]{1,32}$' or char_length(v_ref) > 200 then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'header';
   end if;
+  -- #4583: the customer's note, printed on the receipt; none is null
+  v_note := nullif(btrim(coalesce(p_body ->> 'note', '')), '');
+  if char_length(v_note) > 500 then
+    raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'note';
+  end if;
   begin v_subject := nullif(p_body ->> 'financial_subject_id', '')::uuid; exception when invalid_text_representation then
     raise exception 'receipt_essentials_missing' using errcode = 'DKL02', detail = 'financial_subject';
   end;
@@ -67,9 +73,9 @@ begin
   end if;
   if p_receipt_id is null then
     insert into public.counter_receipts (workspace_id, currency, price_basis, financial_subject_id, source_kind, source_ref, created_by_member_id,
-                                         total_minor, tax_minor)
+                                         total_minor, tax_minor, note)
     values (p_workspace_id, v_cur, v_basis, v_subject, v_kind, v_ref, v_me,
-            (v_calc #>> '{totals,gross_minor}')::bigint, (v_calc #>> '{totals,tax_minor}')::bigint)
+            (v_calc #>> '{totals,gross_minor}')::bigint, (v_calc #>> '{totals,tax_minor}')::bigint, v_note)
     returning * into v_rec;
   else
     select * into v_rec from public.counter_receipts x where x.id = p_receipt_id and x.workspace_id = p_workspace_id for update;
@@ -90,7 +96,7 @@ begin
     update public.counter_tenders set reconciliation = 'needed'
      where receipt_id = v_rec.id and kind = 'card' and state = 'accepted' and reconciliation is null;
     update public.counter_receipts set currency = v_cur, price_basis = v_basis, financial_subject_id = v_subject,
-           source_kind = v_kind, source_ref = v_ref, revision = revision + 1,
+           source_kind = v_kind, source_ref = v_ref, note = v_note, revision = revision + 1,
            total_minor = (v_calc #>> '{totals,gross_minor}')::bigint, tax_minor = (v_calc #>> '{totals,tax_minor}')::bigint
      where id = v_rec.id returning * into v_rec;
     delete from public.counter_receipt_lines where receipt_id = v_rec.id;
@@ -108,7 +114,7 @@ begin
   end if;
   v_state := public.counter_operation_state(p_workspace_id, 'issue_receipt');
   v_result := jsonb_build_object('receipt_id', v_rec.id, 'revision', v_rec.revision, 'state', 'draft',
-    'currency', v_cur, 'price_basis', v_basis, 'totals', v_calc -> 'totals',
+    'currency', v_cur, 'price_basis', v_basis, 'note', coalesce(v_note, ''), 'totals', v_calc -> 'totals',
     'lines', (select jsonb_agg(x -> 'line') from jsonb_array_elements(v_calc -> 'lines') x),
     'issue_receipt', v_state, 'replayed', false);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_draft', v_digest, v_result);

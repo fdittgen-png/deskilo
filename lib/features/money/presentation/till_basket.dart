@@ -49,6 +49,7 @@ class TillBasket extends StatelessWidget {
     this.onCardAnswer,
     this.onLot,
     this.onAskApproval,
+    this.note,
   });
 
   final TillState state;
@@ -80,6 +81,9 @@ class TillBasket extends StatelessWidget {
 
   /// #4366 -- chooses the lot line [index] is sold from; null where the till reads no lots.
   final void Function(int index)? onLot;
+
+  /// #4583 -- the customer's note of the sale and its action, under the lines; null where the till takes no note.
+  final Widget? note;
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +131,7 @@ class TillBasket extends StatelessWidget {
                     onRemove: sold == null && !state.unconfirmed ? () => onRemove(i) : null,
                     onLot: sold == null && !state.unconfirmed && onLot != null && state.lines[i].pieces.isEmpty ? () => onLot!(i) : null,
                   ),
+              if (note != null) Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm), child: note),
             ],
           ),
         ),
