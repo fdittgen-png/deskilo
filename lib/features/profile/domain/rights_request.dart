@@ -82,9 +82,10 @@ class RightsRequest implements SystemStamped {
   /// `received`, `extended`, `completed` or `refused`.
   final String status;
 
-  /// [status] as this app reads it; a word it does not know is [RightsRequestStatus.received].
+  /// [status] as this app reads it; a word it does not know is
+  /// [RightsRequestStatus.unknown], which allows no action.
   RightsRequestStatus get state =>
-      RightsRequestStatus.values.asNameMap()[status] ?? RightsRequestStatus.received;
+      RightsRequestStatus.values.asNameMap()[status] ?? RightsRequestStatus.unknown;
   final DateTime receivedAt;
   final DateTime dueOn;
   final String details;
@@ -236,7 +237,10 @@ enum RightsRequestStatus {
   received,
   extended,
   completed,
-  refused;
+  refused,
+
+  /// A word this app does not know; [status] keeps it.
+  unknown;
 
   /// Still waiting for an answer.
   bool get isOpen => this == received || this == extended;
