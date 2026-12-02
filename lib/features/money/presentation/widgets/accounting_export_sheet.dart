@@ -207,5 +207,7 @@ String _saftFinancialName(AppLocalizations l10n, String id) => switch (id) {
   'faia_lu' => l10n.invoiceExportFaiaLu,
   'saft_at' => l10n.invoiceExportSafTAt,
   'saft_oecd_full' => l10n.invoiceExportSafTFull,
+  'saft_dk' => l10n.invoiceExportSafTDk,
+  'saft_ro' => l10n.invoiceExportSafTRo,
   _ => id,
 };

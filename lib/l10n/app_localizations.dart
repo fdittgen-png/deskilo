@@ -28987,6 +28987,12 @@ abstract class AppLocalizations {
   /// **'SAF-T AT (Austria)'**
   String get invoiceExportSafTAt;
 
+  /// Accounting export sheet (#4582): Denmark's SAF-T Financial
+  ///
+  /// In en, this message translates to:
+  /// **'SAF-T Financial (Denmark)'**
+  String get invoiceExportSafTDk;
+
   /// Accounting export sheet (#2379): the OECD SAF-T tree with the general ledger
   ///
   /// In en, this message translates to:
@@ -29004,6 +29010,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SAF-T (Portugal)'**
   String get invoiceExportSafTPt;
+
+  /// Accounting export sheet (#4582): Romania's D406 SAF-T declaration
+  ///
+  /// In en, this message translates to:
+  /// **'D406 SAF-T (Romania)'**
+  String get invoiceExportSafTRo;
 
   /// #669 - accounting export formats
   ///

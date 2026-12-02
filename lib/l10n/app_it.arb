@@ -10481,12 +10481,14 @@
   "invoiceExportJournals": "Giornali e riepilogo (PDF, dalla contabilità)",
   "invoiceExportSafT": "SAF-T (XML, internazionale)",
   "invoiceExportSafTAt": "SAF-T AT (Austria)",
+  "invoiceExportSafTDk": "SAF-T Financial (Danimarca)",
   "invoiceExportSafTFull": "SAF-T con il libro mastro (XML, internazionale)",
   "invoiceExportSafTNo": "SAF-T Financial (Norvegia)",
   "invoiceExportSafTPt": "SAF-T (Portogallo)",
   "@invoiceExportSafTPt": {
     "description": "#669 - accounting export formats"
   },
+  "invoiceExportSafTRo": "D406 SAF-T (Romania)",
   "invoiceExportSage": "Sage 50 (giornale di audit)",
   "@invoiceExportSage": {
     "description": "#669 - accounting export formats"

@@ -77,6 +77,14 @@
   "@invoiceExportSafTAt": {
     "description": "#2379 the Austrian SAF-T AT 1.01 export (Bundesministerium für Finanzen)"
   },
+  "invoiceExportSafTDk": "SAF-T Financial (Denmark)",
+  "@invoiceExportSafTDk": {
+    "description": "Accounting export sheet (#4582): Denmark's SAF-T Financial"
+  },
+  "invoiceExportSafTRo": "D406 SAF-T (Romania)",
+  "@invoiceExportSafTRo": {
+    "description": "Accounting export sheet (#4582): Romania's D406 SAF-T declaration"
+  },
   "saftProfitBasisLabel": "How the profit is determined",
   "@saftProfitBasisLabel": {
     "description": "#2379 the Austrian SAF-T AT header facts asked at export"

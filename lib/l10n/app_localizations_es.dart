@@ -18230,6 +18230,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceExportSafTAt => 'SAF-T AT (Austria)';
 
   @override
+  String get invoiceExportSafTDk => 'SAF-T Financial (Dinamarca)';
+
+  @override
   String get invoiceExportSafTFull =>
       'SAF-T con el libro mayor (XML, internacional)';
 
@@ -18238,6 +18241,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceExportSafTPt => 'SAF-T (Portugal)';
+
+  @override
+  String get invoiceExportSafTRo => 'D406 SAF-T (Rumanía)';
 
   @override
   String get invoiceExportSage => 'Sage 50 (registro de auditoría)';
