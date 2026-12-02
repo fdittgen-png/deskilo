@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 #include "till_types.h"
+#include "board_layout.h"
 
 esp_err_t net_connect(const char *ssid, const char *pass);   // Wi-Fi and the time (TLS needs it)
 bool net_online(void);
@@ -26,7 +27,8 @@ bool api_ask_cashier(char *why_reason, int reason_cap);
 bool api_leased(char *why_reason, int reason_cap);
 // The server's reason of the last refused command (operator_expired, operator_revoked, ...), consumed; empty when none.
 const char *api_take_link_reason(void);
-int api_products(product_t *out, int max, char *why, int cap);
+// #4589 [layout] (may be NULL): the published layout as the board draws it, its item keys mapped to [out]
+int api_products(product_t *out, int max, board_layout_t *layout, char *why, int cap);
 // Sends the basket as a draft (a new one, or the open one at [receipt_id]/[revision]); fills [out] with the server's priced lines.
 bool api_draft(const basket_line_t *b, int n, roll_t *out, char *why, int cap);
 void api_reset_draft(void);                                   // the next customer: the next basket starts a new draft

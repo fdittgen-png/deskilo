@@ -60,5 +60,22 @@
   "st_ask": "Esperando un cajero: en Deskilo > Cajón de caja, elija Vender en este terminal a mi nombre.",
   "st_lease_ended": "El tiempo del cajero en este terminal terminó. Esperando un cajero.",
   "why_claim": "conexión rechazada (%d)",
-  "btn_connect": "OK"
+  "btn_connect": "OK",
+  "lay_card": "Cobrar con tarjeta",
+  "lay_void": "Anular una línea",
+  "lay_discount": "Descuento en una línea",
+  "lay_quantity": "Cantidad ×",
+  "lay_price": "Cambiar un precio",
+  "lay_deposit": "Devolución de envase",
+  "lay_drawer": "Abrir el cajón",
+  "lay_reprint": "Reimprimir el último ticket",
+  "lay_calculator": "Calculadora",
+  "lay_scan": "Escanear un código",
+  "lay_customer": "Cliente y nota",
+  "lay_passes": "Bonos del estudio",
+  "lay_cash_notes": "Billetes sugeridos",
+  "lay_unknown": "No en este terminal",
+  "lay_basket": "Cesta",
+  "change": "Cambio  %s",
+  "lay_gone": "Ya no está a la venta"
 }

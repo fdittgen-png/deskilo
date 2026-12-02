@@ -60,5 +60,22 @@
   "st_ask": "En attente d'un caissier : dans Deskilo > Tiroir-caisse, choisissez Vendre sur ce terminal en mon nom.",
   "st_lease_ended": "Le temps du caissier sur ce terminal est écoulé. En attente d'un caissier.",
   "why_claim": "liaison refusée (%d)",
-  "btn_connect": "OK"
+  "btn_connect": "OK",
+  "lay_card": "Prendre une carte",
+  "lay_void": "Annuler une ligne",
+  "lay_discount": "Remise sur une ligne",
+  "lay_quantity": "Quantité ×",
+  "lay_price": "Changer un prix",
+  "lay_deposit": "Retour de consigne",
+  "lay_drawer": "Ouvrir le tiroir",
+  "lay_reprint": "Réimprimer le dernier ticket",
+  "lay_calculator": "Calculatrice",
+  "lay_scan": "Scanner un code",
+  "lay_customer": "Client et note",
+  "lay_passes": "Abonnements du studio",
+  "lay_cash_notes": "Billets suggérés",
+  "lay_unknown": "Pas sur ce terminal",
+  "lay_basket": "Panier",
+  "change": "Rendu  %s",
+  "lay_gone": "Plus en vente"
 }
