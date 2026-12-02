@@ -8,6 +8,7 @@
 //   sells     -- only a layout with an item still sold or a category key replaces the fixed screen
 // Run: ./run.sh (exit 0 = all passed).
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "cJSON.h"
 #include "board_layout.h"
@@ -123,10 +124,96 @@ static void bounded(void) {
     CHECK(board_layout_read(NULL, P, 2, &L) == 0, "a missing layout: no page");
 }
 
-int main(void) {
+// #4452 (E01B) -- the contract's published layouts (contracts/embedded_till/v1/fixtures/layout_cases.json, which the app's
+// Dart reference reads too): what the board read, written in the fixture's words, is the case's `board`.
+static const char *const KIND_WIRE[] = {
+    [BL_ITEM] = "item_key", [BL_CATEGORY] = "category_key", [BL_FUNCTION] = "function_key", [BL_KEYPAD] = "keypad",
+    [BL_BASKET] = "basket", [BL_TOTAL] = "total_display", [BL_CALCULATOR] = "calculator", [BL_SCAN] = "scan_field",
+    [BL_CUSTOMER] = "customer_note", [BL_PASSES] = "studio_passes", [BL_CASH_NOTES] = "cash_notes", [BL_OTHER] = "other",
+};
+static const char *const FN_WIRE[] = {
+    [BL_FN_PAY_CASH] = "pay_cash", [BL_FN_PAY_CARD] = "pay_card", [BL_FN_NEXT] = "next_customer", [BL_FN_VOID] = "void_line",
+    [BL_FN_DISCOUNT] = "line_discount", [BL_FN_QUANTITY] = "quantity_times", [BL_FN_PRICE] = "price_override",
+    [BL_FN_DEPOSIT] = "deposit_return", [BL_FN_DRAWER] = "open_drawer", [BL_FN_REPRINT] = "reprint_last", [BL_FN_OTHER] = "other",
+};
+
+static cJSON *board_view(const board_layout_t *l, const product_t *products) {
+    cJSON *view = cJSON_CreateObject(), *pages = cJSON_AddArrayToObject(view, "pages");
+    cJSON_AddBoolToObject(view, "sells", board_layout_sells(l));
+    for (int i = 0; i < l->n_pages; i++) {
+        const bl_page_t *p = &l->pages[i];
+        cJSON *page = cJSON_CreateObject(), *cells = cJSON_CreateArray();
+        cJSON_AddStringToObject(page, "name", p->name);
+        cJSON_AddNumberToObject(page, "cols", p->cols);
+        cJSON_AddNumberToObject(page, "rows", p->rows);
+        for (int k = 0; k < p->n; k++) {
+            const bl_cell_t *c = &p->cells[k];
+            cJSON *cell = cJSON_CreateObject();
+            cJSON_AddStringToObject(cell, "kind", KIND_WIRE[c->kind]);
+            cJSON_AddNumberToObject(cell, "col", c->col);
+            cJSON_AddNumberToObject(cell, "row", c->row);
+            cJSON_AddNumberToObject(cell, "col_span", c->col_span);
+            cJSON_AddNumberToObject(cell, "row_span", c->row_span);
+            if (c->kind == BL_ITEM) {
+                if (c->arg >= 0) cJSON_AddStringToObject(cell, "item", products[c->arg].id); else cJSON_AddNullToObject(cell, "item");
+            } else if (c->kind == BL_CATEGORY) {
+                if (c->arg >= 0) cJSON_AddNumberToObject(cell, "page", c->arg); else cJSON_AddNullToObject(cell, "page");
+                if (c->label >= 0) cJSON_AddStringToObject(cell, "label", l->labels[c->label]); else cJSON_AddNullToObject(cell, "label");
+            } else if (c->kind == BL_FUNCTION) {
+                cJSON_AddStringToObject(cell, "function", FN_WIRE[c->fn]);
+            }
+            cJSON_AddItemToArray(cells, cell);
+        }
+        cJSON_AddItemToObject(page, "cells", cells);
+        cJSON_AddItemToArray(pages, page);
+    }
+    return view;
+}
+
+static void contract_cases(const char *path) {
+    FILE *f = fopen(path, "rb");
+    CHECK(f != NULL, "the contract's layout fixture is readable");
+    if (!f) return;
+    static char text[65536];
+    size_t n = fread(text, 1, sizeof text - 1, f);
+    fclose(f);
+    CHECK(n < sizeof text - 1, "the fixture fits the reader");
+    text[n] = 0;
+    cJSON *doc = cJSON_Parse(text);
+    product_t products[MAX_PRODUCTS];
+    int np = 0;
+    const cJSON *pr, *c;
+    cJSON_ArrayForEach(pr, cJSON_GetObjectItem(doc, "products")) {
+        if (np >= MAX_PRODUCTS) break;
+        memset(&products[np], 0, sizeof products[np]);
+        snprintf(products[np].id, sizeof products[np].id, "%s", cJSON_GetObjectItem(pr, "id")->valuestring);
+        snprintf(products[np].name, sizeof products[np].name, "%s", cJSON_GetObjectItem(pr, "name")->valuestring);
+        products[np].price_minor = atoi(cJSON_GetObjectItem(pr, "price_minor")->valuestring);
+        np++;
+    }
+    int cases = 0;
+    cJSON_ArrayForEach(c, cJSON_GetObjectItem(doc, "cases")) {
+        board_layout_read(cJSON_GetObjectItem(c, "layout"), products, np, &L);
+        cJSON *view = board_view(&L, products);
+        bool same = cJSON_Compare(view, cJSON_GetObjectItem(c, "board"), true);
+        if (!same) {
+            char *got = cJSON_PrintUnformatted(view);
+            printf("  %s drew %s\n", cJSON_GetObjectItem(c, "name")->valuestring, got);
+            free(got);
+        }
+        CHECK(same, cJSON_GetObjectItem(c, "name")->valuestring);
+        cJSON_Delete(view);
+        cases++;
+    }
+    CHECK(cases > 0, "the fixture names cases");
+    cJSON_Delete(doc);
+}
+
+int main(int argc, char **argv) {
     grid_and_cells();
     items_and_pages();
     bounded();
+    contract_cases(argc > 1 ? argv[1] : "contracts/embedded_till/v1/fixtures/layout_cases.json");
     printf("board_layout: %d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

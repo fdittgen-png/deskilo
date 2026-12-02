@@ -7,8 +7,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/embedded_till/embedded_till_board_view.dart';
 import '../../helpers/embedded_till/embedded_till_canonical.dart';
 import '../../helpers/embedded_till/embedded_till_contract.dart';
 import '../../helpers/embedded_till/embedded_till_profile.dart';
@@ -57,6 +59,20 @@ void main() {
         expect(terminalAmountSum(terminalAmountOf(s['a'] as String)!, terminalAmountOf(s['b'] as String)!) != null, s['ok']);
       }
     });
+  });
+
+  group('terminal_profile_projection: a published layout as the board draws it', () {
+    final doc = _fixture('layout_cases');
+    final products = [for (final p in (doc['products']! as List).cast<Map<String, Object?>>()) p['id']! as String];
+    for (final c in (doc['cases']! as List).cast<Map<String, Object?>>()) {
+      final layout = TillLayout.fromJson(c['layout'], name: '${c['name']}', status: TillLayoutStatus.published);
+      test('${c['name']} is the layout as the app writes it', () {
+        expect(jsonDecode(jsonEncode(layout.toJson())), c['layout']);
+      });
+      test('${c['name']} draws as the board draws it', () {
+        expect(jsonDecode(jsonEncode(boardView(layout, products))), c['board']);
+      });
+    }
   });
 
   group('terminal_protocol_evolution', () {
