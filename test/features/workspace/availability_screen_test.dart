@@ -389,6 +389,22 @@ void main() {
         reason: 'the horizon written a moment ago must survive');
   });
 
+  testWidgets('#4572 — the longest series shows the server default and a pick stores its key, the rest kept',
+      (tester) async {
+    final workspace = await pumpAvailability(tester);
+    final tile = find.byKey(const Key('policy-series'));
+    await tester.ensureVisible(tile);
+    expect(find.descendant(of: tile, matching: find.text('180 days')), findsOneWidget);
+    expect(workspace.bookingPolicies['ws-1'], isNull, reason: 'showing a default must not write it');
+
+    await tester.tap(find.byKey(const Key('policy-series-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('365 days').last);
+    await tester.pumpAndSettle();
+    expect(workspace.bookingPolicies['ws-1']?.maxSeriesDays, 365);
+    expect(workspace.bookingPolicies['ws-1']?.advanceHorizonDays, 90, reason: 'the horizon is left alone');
+  });
+
   testWidgets('#649 — a minimum above the maximum is called out, because '
       'the server would silently refuse every booking', (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace();

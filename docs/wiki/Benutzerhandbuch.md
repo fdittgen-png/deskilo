@@ -4335,10 +4335,11 @@ Sie möchten festlegen, wie weit im Voraus gebucht werden darf, wie kurz oder la
 **Schritte**
 
 1. Suchen Sie in [Verfügbarkeit](https://fdittgen-png.github.io/deskilo/#/availability) **Gleichzeitige Reservierungen pro Mitglied** und nutzen Sie die Schaltflächen Minus und Plus.
-2. Legen Sie unter **Buchungsgrenzen** den **Vorausbuchungs-Horizont**, die **Mindestdauer** und die **Höchstdauer** fest.
+2. Legen Sie unter **Buchungsgrenzen** den **Vorausbuchungs-Horizont**, die **Längste Serie**, die **Mindestdauer** und die **Höchstdauer** fest.
 
 **Gut zu wissen**
 
+- **Längste Serie** ist, wie viele Tage nach ihrer ersten Buchung eine wiederkehrende Buchung laufen darf (180 Tage, solange Sie es nicht ändern). Ein späteres Ende wird abgelehnt.
 - **Gleichzeitige Reservierungen pro Mitglied** ist die Zahl überlappender Buchungen, die ein Mitglied halten darf. Bei 1 bleibt es bei einem Platz zur Zeit.
 - Eine Buchung endet an dem Tag, an dem sie beginnt, also ist ein ganzer Tag das Längste.
 - Die Mindestdauer darf die Höchstdauer nicht überschreiten, sonst würde keine Buchung angenommen. Der Bildschirm warnt Sie.

@@ -144,7 +144,7 @@ const STEPS=[
    input(T('availSimultaneous'),'policies.simultaneous',T('availSimultaneousHint'),'number','1','booking'))}
   else k.push(needs('bookingPolicies'),h('p',{class:'hint'},T('availNoPoliciesHint')));
   k.push(lbl(T('availLimits'),'limits'),help('limits'),
-   h('div',{class:'row'},selectEl(T('availHorizon'),'horizonDays',opts(HORIZON),T('availHorizonHint'),null,'limits'),selectEl(T('availMinDuration'),'minDuration',opts(DURATIONS),T('availMinDurationHint'),null,'limits'),selectEl(T('availMaxDuration'),'maxDuration',opts(DURATIONS),T('availMaxDurationHint'),null,'limits')),
+   h('div',{class:'row'},selectEl(T('availHorizon'),'horizonDays',opts(HORIZON),T('availHorizonHint'),null,'limits'),selectEl(T('availSeries'),'seriesDays',opts(SERIES),T('availSeriesHint'),null,'limits'),selectEl(T('availMinDuration'),'minDuration',opts(DURATIONS),T('availMinDurationHint'),null,'limits'),selectEl(T('availMaxDuration'),'maxDuration',opts(DURATIONS),T('availMaxDurationHint'),null,'limits')),
    h('details',{},h('summary',{},T('availMatrixSummary')),
     h('div',{class:'matrix',html:T('availMatrixBookingHtml')}),
     h('div',{class:'matrix',html:T('availMatrixCheckinHtml')})));

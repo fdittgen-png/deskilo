@@ -4335,10 +4335,11 @@ Vuole stabilire con quanto anticipo si può prenotare, quanto può essere breve 
 **Passaggi**
 
 1. In [Disponibilità](https://fdittgen-png.github.io/deskilo/#/availability), trovi **Prenotazioni simultanee per membro** e usi i pulsanti meno e più.
-2. Sotto **Limiti di prenotazione**, imposti **Orizzonte di prenotazione**, **Durata minima** e **Durata massima**.
+2. Sotto **Limiti di prenotazione**, imposti **Orizzonte di prenotazione**, **Serie più lunga**, **Durata minima** e **Durata massima**.
 
 **Da sapere**
 
+- **Serie più lunga** è quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente (180 giorni se non lo cambia). Una fine successiva viene rifiutata.
 - **Prenotazioni simultanee per membro** è il numero di prenotazioni sovrapposte che un membro può avere. Con 1 si ha un solo posto alla volta.
 - Una prenotazione termina nel giorno in cui inizia, quindi una giornata intera è il massimo possibile.
 - Il minimo non può superare il massimo, altrimenti nessuna prenotazione verrebbe accettata. La schermata la avvisa.

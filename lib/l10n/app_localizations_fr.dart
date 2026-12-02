@@ -28101,6 +28101,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les check-ins spontanés restent possibles, heures supplémentaires du soir comprises ; réserver à l\'avance en dehors des heures est refusé.';
 
   @override
+  String get policySeriesDesc =>
+      'Combien de jours après sa première réservation une réservation récurrente peut durer. Une fin plus tardive est refusée.';
+
+  @override
+  String get policySeriesTitle => 'Série la plus longue';
+
+  @override
   String get policySimultaneousDesc =>
       'Combien de réservations qui se chevauchent un membre peut détenir. 1 garde une seule place à la fois.';
 

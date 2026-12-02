@@ -16108,6 +16108,8 @@
   "policyOutsideHoursTitle": "Außerhalb der Öffnungszeiten",
   "policyOutsideHoursWalkUp": "Nur spontan",
   "policyOutsideHoursWalkUpDesc": "Spontane Check-ins bleiben möglich, Abend-Überstunden eingeschlossen; im Voraus außerhalb der Zeiten zu buchen wird abgelehnt.",
+  "policySeriesDesc": "Wie viele Tage nach ihrer ersten Buchung eine wiederkehrende Buchung laufen darf. Ein späteres Ende wird abgelehnt.",
+  "policySeriesTitle": "Längste Serie",
   "policySimultaneousDesc": "Wie viele sich überschneidende Buchungen ein Mitglied halten darf. 1 bedeutet ein Platz zur selben Zeit.",
   "policySimultaneousTitle": "Gleichzeitige Reservierungen pro Mitglied",
   "portalActionFailed": "Die Änderung konnte nicht gespeichert werden. Bitte erneut versuchen.",

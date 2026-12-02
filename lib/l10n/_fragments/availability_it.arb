@@ -55,6 +55,8 @@
   "@policyHorizonDesc": {
     "description": "#649 - advance_horizon_days explanation"
   },
+  "policySeriesTitle": "Serie più lunga",
+  "policySeriesDesc": "Quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente. Una fine successiva viene rifiutata.",
   "policyMinDurationTitle": "Durata minima",
   "@policyMinDurationTitle": {
     "description": "#649 - min_duration_minutes control title"

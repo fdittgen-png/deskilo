@@ -178,6 +178,22 @@ void main() {
       );
       expect(r.bookingPolicies['ws-1']!.minDurationMinutes, 45);
     });
+
+    test('#4572: a longest series round-trips, and one outside its bounds is refused before the save', () async {
+      final r = repo();
+      const from = BookingPolicies();
+      await SaveBookingLimits(r).save('ws-1', from: from, to: from.copyWith(maxSeriesDays: 365));
+      expect(r.bookingPolicies['ws-1']!.maxSeriesDays, 365);
+      expect(BookingPolicies.fromRules(const {'max_series_days': 365}).maxSeriesDays, 365);
+
+      for (final days in [0, BookingPolicies.maxSeriesDaysCeiling + 1]) {
+        await expectLater(
+          SaveBookingLimits(r).save('ws-1', from: from, to: from.copyWith(maxSeriesDays: days)),
+          throwsArgumentError,
+        );
+      }
+      expect(r.bookingPolicies['ws-1']!.maxSeriesDays, 365, reason: 'nothing was sent');
+    });
   });
 
   group('notifications', () {

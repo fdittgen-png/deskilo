@@ -221,6 +221,8 @@
  "availLimits": "Buchungsgrenzen",
  "availHorizon": "Vorausbuchungs-Horizont",
  "availHorizonHint": "Darüber hinaus wird die Buchung abgelehnt.",
+ "availSeries": "Längste Serie",
+ "availSeriesHint": "Ein späteres Ende einer wiederkehrenden Buchung wird abgelehnt.",
  "availMinDuration": "Mindestdauer",
  "availMinDurationHint": "Eine Ankunft um 11:45 bei einer Grenze von 12:00 wird als zu kurz abgelehnt.",
  "availMaxDuration": "Höchstdauer",

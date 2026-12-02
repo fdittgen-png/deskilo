@@ -16108,6 +16108,8 @@
   "policyOutsideHoursTitle": "Fuera del horario de apertura",
   "policyOutsideHoursWalkUp": "Solo espontáneo",
   "policyOutsideHoursWalkUpDesc": "Los check-ins espontáneos siguen siendo posibles, incluidas las horas extra vespertinas; reservar por adelantado fuera del horario se rechaza.",
+  "policySeriesDesc": "Cuántos días después de su primera reserva puede durar una reserva periódica. Un final posterior se rechaza.",
+  "policySeriesTitle": "Serie más larga",
   "policySimultaneousDesc": "Cuántas reservas superpuestas puede tener un miembro. 1 mantiene un solo sitio a la vez.",
   "policySimultaneousTitle": "Reservas simultáneas por miembro",
   "portalActionFailed": "No se pudo guardar el cambio. Inténtelo de nuevo.",

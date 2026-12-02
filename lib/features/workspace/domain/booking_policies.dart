@@ -128,8 +128,7 @@ class BookingPolicies {
   final LegendProfile legendProfile;
 
   /// `max_series_days` — how far after its first booking a series may run. The server's `create_series`
-  /// refuses a later end (0079); it has no control on the settings screens yet, so this only reads it
-  /// and [copyWith] keeps it.
+  /// refuses a later end (0079). Set beside the booking horizon (#4572), within [minSeriesDays]..[maxSeriesDaysCeiling].
   final int maxSeriesDays;
 
   static const maxSeriesDaysKey = 'max_series_days';
@@ -139,6 +138,12 @@ class BookingPolicies {
 
   // not-mirrored: the server holds no ceiling; a date picker needs a last day, ten years
   static const maxSeriesDaysCeiling = 3650;
+
+  /// A series runs at least the day after its first booking.
+  static const minSeriesDays = 1;
+
+  /// #4572 -- whether [days] is a longest series the settings may store.
+  static bool seriesDaysInRange(int days) => days >= minSeriesDays && days <= maxSeriesDaysCeiling;
 
   static const allowPastBookingsKey = 'allow_past_bookings';
   static const legendProfileKey = 'legend_profile';
@@ -221,7 +226,7 @@ class BookingPolicies {
       maxSeriesDays: intFromWire(
         rules?[maxSeriesDaysKey],
         fallback: defaultMaxSeriesDays,
-        min: 1,
+        min: minSeriesDays,
         max: maxSeriesDaysCeiling,
       ),
     );
@@ -285,6 +290,7 @@ class BookingPolicies {
     int? advanceHorizonDays,
     int? minDurationMinutes,
     int? maxDurationMinutes,
+    int? maxSeriesDays,
     LegendProfile? legendProfile,
   }) =>
       BookingPolicies(
@@ -296,6 +302,6 @@ class BookingPolicies {
         advanceHorizonDays: advanceHorizonDays ?? this.advanceHorizonDays,
         minDurationMinutes: minDurationMinutes ?? this.minDurationMinutes,
         maxDurationMinutes: maxDurationMinutes ?? this.maxDurationMinutes,
-        maxSeriesDays: maxSeriesDays,
+        maxSeriesDays: maxSeriesDays ?? this.maxSeriesDays,
       );
 }

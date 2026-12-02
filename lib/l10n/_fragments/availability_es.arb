@@ -55,6 +55,8 @@
   "@policyHorizonDesc": {
     "description": "#649 - advance_horizon_days explanation"
   },
+  "policySeriesTitle": "Serie más larga",
+  "policySeriesDesc": "Cuántos días después de su primera reserva puede durar una reserva periódica. Un final posterior se rechaza.",
   "policyMinDurationTitle": "Duración mínima",
   "@policyMinDurationTitle": {
     "description": "#649 - min_duration_minutes control title"

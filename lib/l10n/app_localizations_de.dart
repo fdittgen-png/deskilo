@@ -28057,6 +28057,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Spontane Check-ins bleiben möglich, Abend-Überstunden eingeschlossen; im Voraus außerhalb der Zeiten zu buchen wird abgelehnt.';
 
   @override
+  String get policySeriesDesc =>
+      'Wie viele Tage nach ihrer ersten Buchung eine wiederkehrende Buchung laufen darf. Ein späteres Ende wird abgelehnt.';
+
+  @override
+  String get policySeriesTitle => 'Längste Serie';
+
+  @override
   String get policySimultaneousDesc =>
       'Wie viele sich überschneidende Buchungen ein Mitglied halten darf. 1 bedeutet ein Platz zur selben Zeit.';
 

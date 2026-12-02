@@ -4335,11 +4335,12 @@ You want to say how far ahead people may book, how short or long a booking may b
 **Steps**
 
 1. In [Availability](https://fdittgen-png.github.io/deskilo/#/availability), find **Simultaneous reservations per member** and use the minus and plus buttons.
-2. Under **Booking limits**, set **Advance booking horizon**, **Minimum duration** and **Maximum duration**.
+2. Under **Booking limits**, set **Advance booking horizon**, **Longest series**, **Minimum duration** and **Maximum duration**.
 
 **Good to know**
 
 - **Simultaneous reservations per member** is how many overlapping bookings one member may hold. 1 keeps one place at a time.
+- **Longest series** is how many days after its first booking a repeating booking may run (180 days unless you change it). A later end is refused.
 - A booking ends on the day it starts, so a full day is the longest it can be.
 - The minimum cannot exceed the maximum, otherwise no booking would be accepted. The screen warns you.
 - Every refusal names the limit and its value.

@@ -27985,6 +27985,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los check-ins espontáneos siguen siendo posibles, incluidas las horas extra vespertinas; reservar por adelantado fuera del horario se rechaza.';
 
   @override
+  String get policySeriesDesc =>
+      'Cuántos días después de su primera reserva puede durar una reserva periódica. Un final posterior se rechaza.';
+
+  @override
+  String get policySeriesTitle => 'Serie más larga';
+
+  @override
   String get policySimultaneousDesc =>
       'Cuántas reservas superpuestas puede tener un miembro. 1 mantiene un solo sitio a la vez.';
 

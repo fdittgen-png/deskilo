@@ -34,6 +34,7 @@ const FORMAT_LOCALES=['de_DE','de_AT','de_CH','en_GB','en_US','en_CA','en_IE','e
 const REGION_CURRENCIES=()=>[...new Set(COUNTRIES.map(c=>c[1]))];
 const CURRENCIES=['AUD','BGN','BRL','CAD','CHF','CNY','CZK','DKK','EUR','GBP','HKD','HRK','HUF','ILS','INR','ISK','JPY','KRW','MXN','NOK','NZD','PLN','RON','SEK','SGD','TRY','USD','ZAR'];
 const TIMEZONES=[...new Set(COUNTRIES.map(c=>c[2]).concat(['America/Los_Angeles','America/Chicago','America/Denver','America/Vancouver','America/Montreal','Australia/Sydney','Asia/Tokyo','Asia/Singapore','Europe/Dublin','Atlantic/Canary','UTC']))].sort();
+const SERIES=[['30','optDays',{n:30}],['60','optDays',{n:60}],['90','optDays',{n:90}],['180','optDaysDefault',{n:180}],['365','optOneYear'],['730','optYears',{n:2}],['1095','optYears',{n:3}],['1825','optYears',{n:5}],['3650','optYears',{n:10}]];
 const HORIZON=[['7','optDays',{n:7}],['14','optDays',{n:14}],['30','optDays',{n:30}],['60','optDays',{n:60}],['90','optDaysDefault',{n:90}],['120','optDays',{n:120}],['180','optDays',{n:180}],['365','optOneYear'],['730','optYears',{n:2}]];
 const DURATIONS=[['5','optMinutes',{n:5}],['10','optMinutes',{n:10}],['15','optMinutes',{n:15}],['30','optMinutesDefaultMin',{n:30}],['45','optMinutes',{n:45}],['60','optOneHour'],['90','optHourAndHalf'],['120','optHours',{n:2}],['180','optHours',{n:3}],['240','optHours',{n:4}],['300','optHours',{n:5}],['360','optHours',{n:6}],['480','optHours',{n:8}],['600','optHours',{n:10}],['720','optHours',{n:12}],['1440','optHoursDefaultMax',{n:24}]];
 const VATPERIOD=[['month','vatPeriodMonth'],['quarter','vatPeriodQuarter'],['annual','vatPeriodAnnual']];
@@ -250,7 +251,7 @@ const PARAM_META=[
  ['dayStart','availDayStart','time'],['boundary','availBoundary','time'],['dayEnd','availDayEnd','time'],['closures','availClosures','dates'],
  ['halfDayHours','availHalfDayHours','num',{min:0}],['fullDayHours','availFullDayHours','num',{min:0}],
  ['deskOpacity','planDeskOpacity','int',{min:20,max:100}],
- ['horizonDays','availHorizon','enum',()=>HORIZON.map(x=>x[0])],['minDuration','availMinDuration','enum',()=>DURATIONS.map(x=>x[0])],['maxDuration','availMaxDuration','enum',()=>DURATIONS.map(x=>x[0])],
+ ['horizonDays','availHorizon','enum',()=>HORIZON.map(x=>x[0])],['seriesDays','availSeries','enum',()=>SERIES.map(x=>x[0])],['minDuration','availMinDuration','enum',()=>DURATIONS.map(x=>x[0])],['maxDuration','availMaxDuration','enum',()=>DURATIONS.map(x=>x[0])],
  ['policies.allowPast','availAllowPast','bool',null,{needs:'bookingPolicies'}],['policies.adminCheckout','availAdminCheckout','bool',null,{needs:'bookingPolicies'}],
  ['policies.outsideHours','availOutsideHours','enum',()=>OUTSIDE.map(x=>x[0]),{needs:'bookingPolicies'}],
  ['policies.simultaneous','availSimultaneous','int',{min:1},{needs:'bookingPolicies'}],
