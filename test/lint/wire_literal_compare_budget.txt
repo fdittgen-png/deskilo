@@ -32,7 +32,6 @@
 2 lib/features/money/presentation/counter_readiness_panel.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
 2 lib/features/money/presentation/einvoice_submission_announce.dart
-3 lib/features/money/presentation/quotes/quote_decision_sheet.dart
 2 lib/features/money/presentation/report_actions.dart
 2 lib/features/money/presentation/screens/billing_customers_screen.dart
 1 lib/features/money/presentation/screens/billing_screen.dart
@@ -46,7 +45,6 @@
 2 lib/features/money/presentation/till_drawer/day_report_view.dart
 1 lib/features/money/presentation/till_drawer/drawer_text.dart
 1 lib/features/money/presentation/widgets/accountant_handoff_preflight.dart
-3 lib/features/money/presentation/widgets/accounting_journals_sheet.dart
 2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
 2 lib/features/money/presentation/widgets/einvoice_environment_picker.dart
 1 lib/features/money/presentation/widgets/einvoice_resolve_dialog.dart

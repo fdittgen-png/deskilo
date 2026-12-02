@@ -1,0 +1,937 @@
+{
+  "contract": "embedded_till/v1",
+  "about": "A published till layout (till_layouts.layout, as the app writes it) and the products the board sells, and what the board draws: its pages (at most 6, a grid of at most 12 x 12; the tablet grid, else the phone, else the desk, and a size with nothing to sell gives way to the first that sells), each cell at its place; a kind or function it does not know is \"other\"; an item key names the product it sells or null; a category key the page it opens as the board read it, or null, and its label cut to 23 bytes at a whole character.",
+  "products": [
+    {
+      "id": "tea",
+      "name": "Tea",
+      "price_minor": "250"
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "price_minor": "400"
+    }
+  ],
+  "cases": [
+    {
+      "name": "cafe_tablet",
+      "layout": {
+        "pages": [
+          {
+            "name": "Boissons",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "basket",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 4,
+                    "row_span": 4
+                  },
+                  {
+                    "kind": "total_display",
+                    "col": 0,
+                    "row": 4,
+                    "col_span": 4,
+                    "row_span": 1
+                  },
+                  {
+                    "kind": "function_key",
+                    "col": 0,
+                    "row": 5,
+                    "col_span": 2,
+                    "row_span": 1,
+                    "params": {
+                      "function": "pay_cash"
+                    }
+                  },
+                  {
+                    "kind": "function_key",
+                    "col": 2,
+                    "row": 5,
+                    "col_span": 2,
+                    "row_span": 1,
+                    "params": {
+                      "function": "pay_card"
+                    }
+                  },
+                  {
+                    "kind": "function_key",
+                    "col": 4,
+                    "row": 5,
+                    "col_span": 4,
+                    "row_span": 1,
+                    "params": {
+                      "function": "next_customer"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 6,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "item_id": "scone",
+                      "label": "Scone"
+                    }
+                  },
+                  {
+                    "kind": "category_key",
+                    "col": 4,
+                    "row": 2,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "label": "Gâteaux",
+                      "page": 1
+                    }
+                  },
+                  {
+                    "kind": "keypad",
+                    "col": 6,
+                    "row": 2,
+                    "col_span": 2,
+                    "row_span": 3
+                  }
+                ]
+              },
+              "phone": {
+                "cols": 4,
+                "rows": 8,
+                "cells": []
+              }
+            }
+          },
+          {
+            "name": "Gâteaux",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "item_id": "cake",
+                      "label": "Cake"
+                    }
+                  },
+                  {
+                    "kind": "category_key",
+                    "col": 2,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "label": "Boissons",
+                      "page": 0
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Boissons",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "basket",
+                "col": 0,
+                "row": 0,
+                "col_span": 4,
+                "row_span": 4
+              },
+              {
+                "kind": "total_display",
+                "col": 0,
+                "row": 4,
+                "col_span": 4,
+                "row_span": 1
+              },
+              {
+                "kind": "function_key",
+                "col": 0,
+                "row": 5,
+                "col_span": 2,
+                "row_span": 1,
+                "function": "pay_cash"
+              },
+              {
+                "kind": "function_key",
+                "col": 2,
+                "row": 5,
+                "col_span": 2,
+                "row_span": 1,
+                "function": "pay_card"
+              },
+              {
+                "kind": "function_key",
+                "col": 4,
+                "row": 5,
+                "col_span": 4,
+                "row_span": 1,
+                "function": "next_customer"
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 6,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "item": null
+              },
+              {
+                "kind": "category_key",
+                "col": 4,
+                "row": 2,
+                "col_span": 2,
+                "row_span": 2,
+                "page": 1,
+                "label": "Gâteaux"
+              },
+              {
+                "kind": "keypad",
+                "col": 6,
+                "row": 2,
+                "col_span": 2,
+                "row_span": 3
+              }
+            ]
+          },
+          {
+            "name": "Gâteaux",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "item": "cake"
+              },
+              {
+                "kind": "category_key",
+                "col": 2,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "page": 0,
+                "label": "Boissons"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phone_only_sells",
+      "layout": {
+        "pages": [
+          {
+            "name": "Vente",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "basket",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 4,
+                    "row_span": 4
+                  }
+                ]
+              },
+              "phone": {
+                "cols": 4,
+                "rows": 8,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "basket",
+                    "col": 0,
+                    "row": 1,
+                    "col_span": 4,
+                    "row_span": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Plus",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": []
+              },
+              "phone": {
+                "cols": 4,
+                "rows": 8,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "cake",
+                      "label": "Cake"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Vente",
+            "cols": 4,
+            "rows": 8,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "basket",
+                "col": 0,
+                "row": 1,
+                "col_span": 4,
+                "row_span": 3
+              }
+            ]
+          },
+          {
+            "name": "Plus",
+            "cols": 4,
+            "rows": 8,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 1,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "cake"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "page_left_out_keeps_targets",
+      "layout": {
+        "pages": [
+          {
+            "name": "Accueil",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "category_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "label": "Desserts",
+                      "page": 2
+                    }
+                  },
+                  {
+                    "kind": "category_key",
+                    "col": 2,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "label": "Grand",
+                      "page": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Grand",
+            "grids": {
+              "tablet": {
+                "cols": 20,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Desserts",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 2,
+                    "params": {
+                      "item_id": "cake",
+                      "label": "Cake"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Accueil",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "category_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "page": 1,
+                "label": "Desserts"
+              },
+              {
+                "kind": "category_key",
+                "col": 2,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "page": null,
+                "label": "Grand"
+              }
+            ]
+          },
+          {
+            "name": "Desserts",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 2,
+                "item": "cake"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown_kept_outside_left_out",
+      "layout": {
+        "pages": [
+          {
+            "name": "Vente",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "hologram",
+                    "col": 7,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1
+                  },
+                  {
+                    "kind": "function_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "function": "teleport"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 7,
+                    "row": 5,
+                    "col_span": 2,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "studio_passes",
+                    "col": 0,
+                    "row": 1,
+                    "col_span": 2,
+                    "row_span": 2
+                  },
+                  {
+                    "kind": "category_key",
+                    "col": 2,
+                    "row": 1,
+                    "col_span": 2,
+                    "row_span": 1,
+                    "params": {
+                      "label": "Pâtisseries fines maison",
+                      "page": 0
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Vente",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "other",
+                "col": 7,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1
+              },
+              {
+                "kind": "function_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "function": "other"
+              },
+              {
+                "kind": "studio_passes",
+                "col": 0,
+                "row": 1,
+                "col_span": 2,
+                "row_span": 2
+              },
+              {
+                "kind": "category_key",
+                "col": 2,
+                "row": 1,
+                "col_span": 2,
+                "row_span": 1,
+                "page": 0,
+                "label": "Pâtisseries fines mais"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "six_pages_at_most",
+      "layout": {
+        "pages": [
+          {
+            "name": "P0",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P1",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P2",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P3",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P4",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P5",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P6",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "P0",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P1",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P2",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P3",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P4",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P5",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing_to_sell",
+      "layout": {
+        "pages": [
+          {
+            "name": "Vide",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "basket",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 4,
+                    "row_span": 4
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "gone",
+                      "label": "Gone"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": false,
+        "pages": [
+          {
+            "name": "Vide",
+            "cols": 8,
+            "rows": 6,
+            "cells": [
+              {
+                "kind": "basket",
+                "col": 0,
+                "row": 0,
+                "col_span": 4,
+                "row_span": 4
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
