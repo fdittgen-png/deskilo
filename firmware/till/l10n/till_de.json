@@ -60,5 +60,22 @@
   "st_ask": "Warten auf einen Kassierer: in Deskilo > Kassenschublade Auf diesem Terminal in meinem Namen verkaufen wählen.",
   "st_lease_ended": "Die Zeit des Kassierers auf diesem Terminal ist abgelaufen. Warten auf einen Kassierer.",
   "why_claim": "Verbindung abgelehnt (%d)",
-  "btn_connect": "OK"
+  "btn_connect": "OK",
+  "lay_card": "Karte annehmen",
+  "lay_void": "Zeile stornieren",
+  "lay_discount": "Rabatt auf eine Zeile",
+  "lay_quantity": "Menge ×",
+  "lay_price": "Preis ändern",
+  "lay_deposit": "Pfandrückgabe",
+  "lay_drawer": "Schublade öffnen",
+  "lay_reprint": "Letzten Beleg nachdrucken",
+  "lay_calculator": "Rechner",
+  "lay_scan": "Code scannen",
+  "lay_customer": "Kunde und Notiz",
+  "lay_passes": "Studiokarten",
+  "lay_cash_notes": "Vorgeschlagene Scheine",
+  "lay_unknown": "Nicht auf diesem Gerät",
+  "lay_basket": "Warenkorb",
+  "change": "Rückgeld  %s",
+  "lay_gone": "Nicht mehr im Verkauf"
 }

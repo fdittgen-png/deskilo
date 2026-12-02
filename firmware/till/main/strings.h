@@ -65,6 +65,23 @@ typedef enum {
     S_ST_LEASE_ENDED,
     S_WHY_CLAIM,
     S_BTN_CONNECT,
+    S_LAY_CARD,
+    S_LAY_VOID,
+    S_LAY_DISCOUNT,
+    S_LAY_QUANTITY,
+    S_LAY_PRICE,
+    S_LAY_DEPOSIT,
+    S_LAY_DRAWER,
+    S_LAY_REPRINT,
+    S_LAY_CALCULATOR,
+    S_LAY_SCAN,
+    S_LAY_CUSTOMER,
+    S_LAY_PASSES,
+    S_LAY_CASH_NOTES,
+    S_LAY_UNKNOWN,
+    S_LAY_BASKET,
+    S_CHANGE,
+    S_LAY_GONE,
     S__COUNT
 } str_id_t;
 
