@@ -51,6 +51,9 @@ class TillSession {
   final ValueNotifier<String?> chosenTill = ValueNotifier(null);
   String? tillId;
 
+  /// #4583 -- the customer's note the receipt prints: kept with the basket and sent with every draft; empty for none.
+  final ValueNotifier<String> note = ValueNotifier('');
+
   /// #4373 -- selling offline: what the till shows of it, and what it needs to do it (no kit: the business sells online only).
   late final TillOfflineController _offlineMode = TillOfflineController(_Host(this));
   ValueNotifier<TillOfflineStatus> get offline => _offlineMode.status;
@@ -237,6 +240,15 @@ class TillSession {
     ]);
   });
 
+  /// #4583 -- sets the customer's note: the basket is priced again with it, so the receipt carries it. Not once the
+  /// basket is sold or sent, and not while the till sells offline (an offline sale keeps no note).
+  Future<void> setNote(String text) => _serial(() {
+    final next = text.trim();
+    if (!_open || _offlineMode.status.value.active || next == note.value) return Future.value();
+    note.value = next;
+    return _now.lines.isEmpty ? Future.value() : _price(_now.lines);
+  });
+
   /// Prices the basket again as it is: the retry of a pricing that failed, under the request id it already had.
   Future<void> retry() => _serial(() => _open ? _price(_now.lines, again: true) : Future.value());
 
@@ -280,10 +292,11 @@ class TillSession {
 
   Future<TillDraft> _draft(List<TillLine> lines, {String? receiptId, int? revision, _Attempt? reuse}) async {
     Future<TillDraft> call(String? rid, int? rev, {_Attempt? same}) {
-      final key = '${_linesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}';
+      final header = TillDraftHeader(tillId: tillId, note: note.value);
+      final key = '${_linesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}|${note.value}';
       final attempt = same != null && same.key == key ? same : _Attempt(key, _requestIds(), receiptId: rid, revision: rev);
       _draftAttempt = attempt;
-      return port.draft(workspaceId, requestId: attempt.requestId, lines: lines, receiptId: rid, expectedRevision: rev, tillId: tillId).timeout(callTimeout);
+      return port.draft(workspaceId, requestId: attempt.requestId, lines: lines, receiptId: rid, expectedRevision: rev, header: header).timeout(callTimeout);
     }
 
     try {
@@ -452,6 +465,7 @@ class TillSession {
     _tenders = null;
     _last = null;
     _offlineMode.clearSale();
+    if (!_disposed) note.value = '';
     _set(const TillState());
   }
 
@@ -467,6 +481,7 @@ class TillSession {
     _disposed = true;
     _offlineMode.dispose();
     chosenTill.dispose();
+    note.dispose();
     state.dispose();
   }
 }

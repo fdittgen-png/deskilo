@@ -86,5 +86,9 @@
   "tillReturnNotDeposit": "Cet article n'est la consigne d'aucun article vendu.",
   "tillReturnedLabel": "Consigne reprise : {item}",
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
-  "tillLayoutLoadNew": "Charger la nouvelle disposition"
+  "tillLayoutLoadNew": "Charger la nouvelle disposition",
+  "tillNoteAdd": "Ajouter une note",
+  "tillNoteTitle": "Note sur le ticket",
+  "tillNoteHint": "Imprimée sur le ticket du client",
+  "tillNoteOffline": "Pas de note pendant la vente hors ligne"
 }

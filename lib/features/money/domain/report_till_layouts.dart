@@ -52,6 +52,7 @@ String defaultTillLayoutXml(String kindId, {Paper paper = Paper.roll80}) {
       {% endfor %}
       {% if receipt_change != "" %}<row><cell>{{ receipt_change_label }}</cell><cell>{{ receipt_change }}</cell></row>{% endif %}
     </table>
+    {% if receipt_note != "" %}<text>{{ receipt_note }}</text>{% endif %}
   </body>
 
   <footer>

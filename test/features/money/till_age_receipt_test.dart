@@ -43,11 +43,11 @@ class _Sent extends DemoTill {
   final sent = <TillLine>[];
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) {
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) {
     sent
       ..clear()
       ..addAll(lines);
-    return super.draft(workspaceId, requestId: requestId, lines: lines, receiptId: receiptId, expectedRevision: expectedRevision, tillId: tillId);
+    return super.draft(workspaceId, requestId: requestId, lines: lines, receiptId: receiptId, expectedRevision: expectedRevision, header: header);
   }
 }
 

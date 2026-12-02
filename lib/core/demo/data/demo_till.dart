@@ -98,6 +98,9 @@ class _Rec {
   final String? correctsId;
   final String reason;
   String? tillId;
+
+  /// #4583 -- the customer's note the receipt prints; empty for none.
+  String note = '';
   final List<CounterBookTender> tenders = [];
   int refunded = 0;
   final Map<String, int> returned = {};
@@ -214,7 +217,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   int _tax(int gross) => gross - (gross * 100 / (100 + vatPercent)).round();
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) async {
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async {
+    final tillId = header.tillId;
     _line();
     final replay = _answered[requestId];
     if (replay != null) return replay;
@@ -250,13 +254,14 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ));
     }
     final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
-    final draft = TillDraft(receiptId: id, revision: demoDrafted(id, ++_revision), totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable');
+    final draft = TillDraft(receiptId: id, revision: demoDrafted(id, ++_revision), totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable', note: header.note.trim());
     final rec = _book[id] ??= _Rec(id: id, kind: 'sale', lines: booked, totals: totals);
     rec
       ..lines = booked
       ..totals = totals
       ..revision = draft.revision
-      ..tillId = tillId ?? rec.tillId;
+      ..tillId = tillId ?? rec.tillId
+      ..note = draft.note;
     // money accepted for the offer as it was waits for an explicit reconciliation
     for (var i = 0; i < rec.tenders.length; i++) {
       final t = rec.tenders[i];
@@ -419,7 +424,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     _line();
     final frozen = _frozen[receiptId];
     if (frozen == null) throw _refused(DkCode.dkl04, 'this receipt is not finalized');
-    return CounterReceiptDocument.decode(frozen);
+    return CounterReceiptDocument.decode(frozen, note: _book[receiptId]?.note ?? '');
   }
 
   @override

@@ -36,6 +36,7 @@ class _Port implements TillPort {
   Completer<void>? holdDrafts;
   int shortBy = 0;
   String? lastTillId;
+  String lastNote = '';
   String? quantityAs;
   int _revision = 0;
   int _sold = 0;
@@ -57,8 +58,9 @@ class _Port implements TillPort {
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) => throw UnimplementedError();
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) async {
-    lastTillId = tillId;
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async {
+    lastTillId = header.tillId;
+    lastNote = header.note;
     drafts.add(_Call(requestId, receiptId, expectedRevision, lines.length));
     await holdDrafts?.future;
     final seen = _answered[requestId];
@@ -381,7 +383,7 @@ class _OnceLost implements TillPort {
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) => _inner.receipt(workspaceId, receiptId);
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) async {
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async {
     if (receiptId == null && _inner.drafts.isNotEmpty && !_lost()) {
       _markLost();
       _inner.drafts.add(_Call(requestId, null, null, lines.length));

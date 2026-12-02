@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4583 (1057): a counter sale carries the customer's note. The draft keeps it trimmed and answers it back, a draft
+-- #4583 (1058): a counter sale carries the customer's note. The draft keeps it trimmed and answers it back, a draft
 -- without one clears it, a note over 500 characters is refused in words, and a finalized receipt keeps the note it was
 -- sold with. Rolled back.
 begin;
