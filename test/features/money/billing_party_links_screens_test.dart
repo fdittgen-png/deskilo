@@ -48,6 +48,15 @@ String _workspaceOf(WidgetTester tester, Type screen) =>
       tester.element(find.byType(screen)),
     ).read(currentWorkspaceProvider).value!.id;
 
+/// #4565 -- the fake answers in microtasks: a frame for the answer, another for
+/// the reread it causes, then a dialog route's whole transition. Fixed frames, not
+/// a settle, so the screens test keeps its settle budget.
+Future<void> _frames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 void _size(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 1200);
   tester.view.devicePixelRatio = 1;
@@ -162,7 +171,7 @@ void main() {
             ),
           ],
         );
-        await tester.pumpAndSettle();
+        await _frames(tester);
         expect(find.byKey(const ValueKey('customer-link-codes-empty')), findsOneWidget);
         String? copied;
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -180,7 +189,7 @@ void main() {
         );
 
         await tester.tap(find.byKey(const ValueKey('customer-link-code-make')));
-        await tester.pumpAndSettle();
+        await _frames(tester);
         expect(links.calls, contains('makeCode'));
         final shown = tester
             .widget<SelectableText>(find.byKey(const ValueKey('customer-link-code-value')))
@@ -190,7 +199,7 @@ void main() {
         await tester.pump();
         expect(copied, shown, reason: 'the code shown is the code copied');
         await tester.tap(find.byKey(const ValueKey('customer-link-code-close')));
-        await tester.pumpAndSettle();
+        await _frames(tester);
         expect(find.byKey(const ValueKey('customer-link-code-value')), findsNothing,
             reason: 'shown once: the list never shows a code');
         expect(find.textContaining(_en.businessLinkCodeOpen('')), findsOneWidget);
@@ -198,7 +207,7 @@ void main() {
 
         final id = (await links.codesOf(_workspaceOf(tester, CustomerLinksScreen))).single.id;
         await tester.tap(find.byKey(ValueKey('customer-link-code-revoke-$id')));
-        await tester.pumpAndSettle();
+        await _frames(tester);
         expect(links.calls, contains('revokeCode'));
         expect(find.text(_en.businessLinkCodeRevoked), findsOneWidget);
         expect(find.byKey(ValueKey('customer-link-code-revoke-$id')), findsNothing);
