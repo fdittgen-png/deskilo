@@ -84,6 +84,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Basket",
         "Change  %s",
         "No longer for sale",
+        "This till needs a newer board (%s)",
+        "Changes apply with the next customer",
     },
     { /* de */
         "DesKilo Kasse",
@@ -165,6 +167,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Warenkorb",
         "Rückgeld  %s",
         "Nicht mehr im Verkauf",
+        "Diese Kasse braucht ein neueres Board (%s)",
+        "Änderungen gelten ab dem nächsten Kunden",
     },
     { /* fr */
         "Caisse DesKilo",
@@ -246,6 +250,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Panier",
         "Rendu  %s",
         "Plus en vente",
+        "Cette caisse demande une carte plus récente (%s)",
+        "Les changements s'appliquent au client suivant",
     },
     { /* es */
         "Caja DesKilo",
@@ -327,6 +333,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Cesta",
         "Cambio  %s",
         "Ya no está a la venta",
+        "Esta caja necesita una placa más reciente (%s)",
+        "Los cambios se aplican con el siguiente cliente",
     },
     { /* it */
         "Cassa DesKilo",
@@ -408,6 +416,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Carrello",
         "Resto  %s",
         "Non più in vendita",
+        "Questa cassa richiede una scheda più recente (%s)",
+        "Le modifiche valgono dal prossimo cliente",
     },
 };
 
