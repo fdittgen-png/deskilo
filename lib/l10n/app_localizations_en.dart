@@ -26894,7 +26894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permAllowsApproveCounterDiscounts =>
-      'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.';
+      'Give a till line a discount above the business\'s limit, or approve one for another cashier with your PIN.';
 
   @override
   String get permAllowsApproveExpenses =>
