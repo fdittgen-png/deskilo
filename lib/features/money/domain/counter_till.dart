@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'counter_receipt_document.dart';
 import 'till_line.dart';
 
+export 'till_discount_approval.dart';
 export 'till_line.dart';
 export 'till_lots.dart';
 export 'till_returns.dart';

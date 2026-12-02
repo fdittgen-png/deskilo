@@ -13,7 +13,7 @@ import '../domain/counter_till.dart';
 /// The table of the counter's receipts, read by this file and by the counter's book.
 const String counterReceiptsTable = 'counter_receipts';
 
-class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort {
+class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
   SupabaseCounterTill(this._client);
 
   final SupabaseClient _client;
@@ -64,6 +64,23 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
   Future<int> copy(String workspaceId, {required String requestId, required String receiptId}) async => tillCopyNumberOf(
     await _call('counter_receipt_copy_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_receipt_id': receiptId}),
   );
+
+  /// #4575 (1055).
+  @override
+  Future<List<TillApprover>> approvers(String workspaceId) async =>
+      tillApproversOf(await _call('counter_discount_approvers_v1', {'p_workspace_id': workspaceId}));
+
+  /// #4575 (1055): a wrong PIN, a member without the right or a locked one is an answer; a sale that changed is a refusal.
+  @override
+  Future<TillApproval> approve(String workspaceId, TillApprovalAsk ask) async => tillApprovalOf(await _call('counter_discount_approve_v1', {
+    'p_workspace_id': workspaceId,
+    'p_receipt_id': ask.receiptId,
+    'p_expected_revision': ask.revision,
+    'p_item_id': ask.itemId,
+    'p_discount_percent': ask.percent,
+    'p_approver_member_id': ask.approverMemberId,
+    'p_pin': ask.pin,
+  }));
 
   /// #4520 (1010).
   @override

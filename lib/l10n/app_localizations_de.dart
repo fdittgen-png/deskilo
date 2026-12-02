@@ -27158,6 +27158,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.';
 
   @override
+  String get permAllowsApproveCounterDiscounts =>
+      'Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN an der Kasse freigeben; die Zeile hält fest, wer ihn freigegeben hat. Ohne dieses Recht braucht ein Rabatt über der Grenze jemanden, der es hat.';
+
+  @override
   String get permAllowsApproveExpenses =>
       'Von Mitgliedern eingereichte Ausgaben genehmigen.';
 
@@ -27318,6 +27322,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Identität, Buchungsregeln und Funktionen des Space bearbeiten.';
+
+  @override
+  String get permApproveCounterDiscounts =>
+      'Rabatt über der Grenze an der Kasse freigeben';
 
   @override
   String get permApproveExpenses => 'Ausgaben genehmigen';
@@ -43911,6 +43919,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillDepositMissing(String name) {
     return 'Das Pfand von $name ist an der Kasse nicht verkäuflich. Nichts wurde hinzugefügt.';
   }
+
+  @override
+  String get tillDiscountApproveAsk => 'Vorgesetzte Person fragen';
+
+  @override
+  String get tillDiscountApproveConfirm => 'Freigeben';
+
+  @override
+  String get tillDiscountApproveLocked =>
+      'Zu viele falsche PINs für diese Person: später erneut versuchen. Die Zeile behält ihren Preis.';
+
+  @override
+  String get tillDiscountApproveNobody =>
+      'Niemand hier darf einen Rabatt über der Grenze freigeben.';
+
+  @override
+  String get tillDiscountApproveNotAllowed =>
+      'Diese Person darf keinen Rabatt über der Grenze freigeben. Die Zeile behält ihren Preis.';
+
+  @override
+  String get tillDiscountApprovePin => 'Ihre PIN';
+
+  @override
+  String get tillDiscountApproveStale =>
+      'Der Verkauf hat sich inzwischen geändert: erneut fragen.';
+
+  @override
+  String tillDiscountApproveTitle(String percent) {
+    return 'Eine vorgesetzte Person gibt $percent Rabatt frei';
+  }
+
+  @override
+  String get tillDiscountApproveWrongPin =>
+      'Diese PIN stimmt für diese Person nicht. Die Zeile behält ihren Preis.';
+
+  @override
+  String tillDiscountApprovedBy(String name) {
+    return 'Rabatt freigegeben von $name';
+  }
+
+  @override
+  String get tillDiscountApprover => 'Vorgesetzte Person';
 
   @override
   String get tillDiscountBeyond =>

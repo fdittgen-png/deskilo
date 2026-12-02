@@ -73,9 +73,9 @@ class TillSession {
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
-  /// The last draft the server answered: the receipt a new pricing continues.
+  /// The last draft the server answered: the receipt a new pricing continues, and (#4575) the one a discount approval names.
   TillDraft? _last;
-
+  TillDraft? get lastDraft => _last;
   TillState get _now => state.value;
 
   void _set(TillState next) {
@@ -99,7 +99,7 @@ class TillSession {
   bool get _open => _now.sold == null && !_now.unconfirmed && _now.card == null;
 
   String _linesKey(List<TillLine> lines) => [
-    for (final l in lines) '${l.itemId}:${l.quantity}:${l.pieces.join('+')}:${l.price ?? ''}:${l.priceReason ?? ''}:${l.priceReasonCode ?? ''}:${l.discount ?? ''}:${l.lot?.id ?? ''}:${l.returned ? 'r' : ''}',
+    for (final l in lines) '${l.itemId}:${l.quantity}:${l.pieces.join('+')}:${l.price ?? ''}:${l.priceReason ?? ''}:${l.priceReasonCode ?? ''}:${l.discount ?? ''}:${l.discountApproval ?? ''}:${l.lot?.id ?? ''}:${l.returned ? 'r' : ''}',
   ].join(',');
 
   /// Rings up [quantity] (one by default) of [itemId]: a new line, or more on the line it already has. [ageConfirmed] is
@@ -128,7 +128,7 @@ class TillSession {
       if (more == null) return Future.value();
       final had = lines[at];
       lines[at] = TillLine(itemId: itemId, name: name, quantity: more, unit: unit, ageConfirmed: ageConfirmed ?? had.ageConfirmed)
-          .withPricing(price: had.price, reason: had.priceReason, reasonCode: had.priceReasonCode, discount: had.discount);
+          .withPricing(price: had.price, reason: had.priceReason, reasonCode: had.priceReasonCode, discount: had.discount, discountApproval: had.discountApproval, discountApprovedBy: had.discountApprovedBy);
     }
     if (deposit != null) _followDeposit(lines, itemId, deposit);
     return _price(lines);
@@ -187,8 +187,8 @@ class TillSession {
     return true;
   }
 
-  /// #4476 -- line [index] at [price] for [reason], or [discount] % off, or (both null) at the item's price; false if not exact.
-  Future<bool> setPricing(int index, {String? price, String? reason, String? reasonCode, String? discount}) async {
+  /// #4476 -- line [index] at [price] for [reason], or [discount] % off (#4575: approved above the limit), or (both null) at the item's price; false if not exact.
+  Future<bool> setPricing(int index, {String? price, String? reason, String? reasonCode, String? discount, ({String id, String by})? approval}) async {
     final p = price == null ? null : tillMillionths(price);
     final d = discount == null ? null : tillMillionths(discount);
     if ((price != null && (p == null || p < 0)) || (discount != null && (d == null || d <= 0)) || index < 0 || index >= _now.lines.length) {
@@ -199,8 +199,8 @@ class TillSession {
       final lines = [..._now.lines];
       lines[index] = lines[index].withPricing(
         price: p == null ? null : tillDecimalText(p),
-        reason: reason?.trim(), reasonCode: reasonCode,
-        discount: d == null ? null : tillDecimalText(d),
+        reason: reason?.trim(), reasonCode: reasonCode, discount: d == null ? null : tillDecimalText(d),
+        discountApproval: approval?.id, discountApprovedBy: approval?.by,
       );
       return _price(lines);
     });
