@@ -4,7 +4,7 @@
 // amount; a supply needs a name, at least one unit and, if typed, a
 // valid unit price. A refusal writes nothing, and a server refusal
 // propagates so no success is shown.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/submit_expense.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,7 +28,15 @@ ExpenseDraft _draft({
   supplyUnitPrice: unit,
 );
 
-class _Refusing extends FakeMoneyRepository {
+class _Refusing extends DemoMoney {
+  @override
+  DemoExpenses get expenses => _expenses;
+  late final _expenses = _RefusingExpenses(this);
+}
+
+class _RefusingExpenses extends DemoExpenses {
+  _RefusingExpenses(super._m);
+
   @override
   Future<String> submitExpense({
     required String workspaceId,
@@ -42,9 +50,9 @@ class _Refusing extends FakeMoneyRepository {
 
 void main() {
   test('an ordinary expense is filed with its trimmed description', () async {
-    final repo = FakeMoneyRepository();
+    final repo = DemoMoney();
     expect(
-      await Expenses(repo).submit('ws', _draft()),
+      await Expenses(repo.expenses).submit('ws', _draft()),
       ExpenseOutcome.submitted,
     );
     final e = repo.submittedExpenses.single;
@@ -54,9 +62,9 @@ void main() {
 
   test('no positive amount: refused, nothing written', () async {
     for (final amount in ['', '0', '-3', 'abc']) {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
       expect(
-        await Expenses(repo).submit('ws', _draft(amount: amount)),
+        await Expenses(repo.expenses).submit('ws', _draft(amount: amount)),
         ExpenseOutcome.invalidAmount,
         reason: amount,
       );
@@ -88,7 +96,7 @@ void main() {
   test(
     'an existing supply is named by the shelf, and its payload is exact',
     () async {
-      final repo = FakeMoneyRepository();
+      final repo = DemoMoney();
       final draft = _draft(
         isSupply: true,
         itemId: 'svc-1',
@@ -97,7 +105,7 @@ void main() {
         unit: '0.50',
       );
       expect(
-        await Expenses(repo).submit('ws', draft),
+        await Expenses(repo.expenses).submit('ws', draft),
         ExpenseOutcome.submitted,
       );
       expect(draft.supply, {
@@ -121,7 +129,7 @@ void main() {
 
   test('a server refusal propagates: no success', () async {
     await expectLater(
-      Expenses(_Refusing()).submit('ws', _draft()),
+      Expenses(_Refusing().expenses).submit('ws', _draft()),
       throwsStateError,
     );
   });

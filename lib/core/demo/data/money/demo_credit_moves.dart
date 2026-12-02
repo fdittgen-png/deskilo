@@ -4,7 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../../features/money/domain/credit_move.dart';
 import '../../../codes/pg_code.dart';
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #2380 — move_payment_credit_v1 (0688) in the demo: over one space's
 /// in-memory ledger, the original credit stays, the wrong member gets a
@@ -13,7 +13,7 @@ import '../money_repository.dart';
 class DemoCreditMoves implements CreditMoveRepository {
   DemoCreditMoves(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
   final _done = <String, ({String creditId, CreditMove move})>{};
 
   static PostgrestException _refusal(String message) =>

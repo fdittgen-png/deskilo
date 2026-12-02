@@ -67,7 +67,7 @@ void main() {
       '(#3587 R1-d)', (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
-    await money.remindInvoice(invoice.id);
+    await money.invoiceCommands.remindInvoice(invoice.id);
     await pumpInvoices(tester, money: money);
     await openInvoice(tester, invoice.id);
 
@@ -85,7 +85,7 @@ void main() {
       (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
-    await money.remindInvoice(invoice.id);
+    await money.invoiceCommands.remindInvoice(invoice.id);
     await pumpInvoices(tester, money: money);
     await openInvoice(tester, invoice.id);
     // The history sits collapsed under the story; it opens in place.

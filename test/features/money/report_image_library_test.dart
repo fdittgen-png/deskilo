@@ -19,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:pdf/widgets.dart' as pw;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 final _png = base64Decode(
@@ -29,10 +29,19 @@ final _png = base64Decode(
 /// A small JPEG made here: within print size, so it is stored as it is.
 final _jpeg = img.encodeJpg(img.Image(width: 8, height: 8), quality: 80);
 
-class _Images extends FakeMoneyRepository {
+class _Images extends DemoMoney {
   String? workspace;
   String? type;
   int reads = 0;
+
+  @override
+  DemoReportTemplates get reportTemplates => _reportTemplates;
+  late final _reportTemplates = _ImagesReportTemplates(this);
+}
+
+class _ImagesReportTemplates extends DemoReportTemplates {
+  _ImagesReportTemplates(this._o) : super(_o);
+  final _Images _o;
 
   @override
   Future<void> uploadReportImage(
@@ -41,8 +50,8 @@ class _Images extends FakeMoneyRepository {
     required List<int> bytes,
     required String contentType,
   }) async {
-    workspace = workspaceId;
-    type = contentType;
+    _o.workspace = workspaceId;
+    _o.type = contentType;
     await super.uploadReportImage(
       workspaceId,
       name: name,
@@ -53,7 +62,7 @@ class _Images extends FakeMoneyRepository {
 
   @override
   Future<Uint8List?> fetchReportImage(String workspaceId, String name) {
-    reads++;
+    _o.reads++;
     return super.fetchReportImage(workspaceId, name);
   }
 }

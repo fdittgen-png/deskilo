@@ -2,12 +2,12 @@
 import 'package:deskilo/features/money/domain/document_numbering.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../money_repository.dart';
+import '../demo_money.dart';
 
 /// #3292 — the series [journal] numbers by: the configured (stored) one, else
 /// the default whose next value is, for invoices, the counter issuing uses, so
 /// the preview always announces the number the next invoice gets.
-NumberSequence demoSeriesOf(FakeMoneyRepository m, String journal) {
+NumberSequence demoSeriesOf(DemoMoney m, String journal) {
   final held = m.numberSequences[journal];
   if (held != null && held.stored) return held;
   final series = held ?? NumberSequence.defaultsFor(journal);
@@ -23,12 +23,12 @@ NumberSequence demoSeriesOf(FakeMoneyRepository m, String journal) {
 }
 
 /// #2591 — the demo's number series and the invoice fingerprint, answered
-/// from one space's in-memory money store ([FakeMoneyRepository]); every other
+/// from one space's in-memory money store ([DemoMoney]); every other
 /// port of that space reads and writes the same store.
 class DemoDocumentNumbering implements DocumentNumbering {
   DemoDocumentNumbering(this._m);
 
-  final FakeMoneyRepository _m;
+  final DemoMoney _m;
 
   @override
   Future<List<NumberSequence>> fetchNumberSequences(String workspaceId) async =>

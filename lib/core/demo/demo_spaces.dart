@@ -13,9 +13,9 @@ import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/credit_repository.dart';
+import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/floor_plan_repository.dart';
-import 'data/money_repository.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
@@ -77,7 +77,7 @@ abstract interface class DemoSpaceParts {
   RightsCheckedReservationRepository get reservations;
   FakeEventRepository get events;
   FakeCalendarRepository get calendar;
-  FakeMoneyRepository get money;
+  DemoMoney get money;
   FakeCreditRepository get credits;
   FakeAccessoryRepository get accessories;
   FakeChargingStationRepository get chargingStations;
@@ -132,7 +132,7 @@ extension DemoFixtureSpaces on DemoFixture {
   DemoSpaces<FakeWorkspaceRepository> get spaceWorkspaces =>
       DemoSpaces((key) => space(key).workspaces);
 
-  DemoSpaces<FakeMoneyRepository> get spaceMoney =>
+  DemoSpaces<DemoMoney> get spaceMoney =>
       DemoSpaces((key) => space(key).money);
 
   DemoSpaces<FakeFloorPlanRepository> get spaceFloorPlans =>

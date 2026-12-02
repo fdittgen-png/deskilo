@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 /// A noisy picture of [w] x [h] as a JPEG: heavy, and no encoder shrinks it.
@@ -32,11 +32,20 @@ Uint8List _heavyJpeg(int w, int h) {
   return img.encodeJpg(p, quality: 92);
 }
 
-class _Library extends FakeMoneyRepository {
+class _Library extends DemoMoney {
   _Library({this.refuseUpload = false});
 
   final bool refuseUpload;
   String? lastType;
+
+  @override
+  DemoReportTemplates get reportTemplates => _reportTemplates;
+  late final _reportTemplates = _LibraryReportTemplates(this);
+}
+
+class _LibraryReportTemplates extends DemoReportTemplates {
+  _LibraryReportTemplates(this._o) : super(_o);
+  final _Library _o;
 
   @override
   Future<void> uploadReportImage(
@@ -45,8 +54,8 @@ class _Library extends FakeMoneyRepository {
     required List<int> bytes,
     required String contentType,
   }) async {
-    if (refuseUpload) throw StateError('storage refused the write');
-    lastType = contentType;
+    if (_o.refuseUpload) throw StateError('storage refused the write');
+    _o.lastType = contentType;
     await super.uploadReportImage(
       workspaceId,
       name: name,

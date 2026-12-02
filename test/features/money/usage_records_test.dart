@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 UsageRecord _record({
@@ -47,7 +47,7 @@ Future<void> _pumpCard(
   UsageRecord record, {
   bool mine = true,
   bool mayRemove = false,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
 }) async {
   tester.view.physicalSize = const Size(1000, 1600);
   tester.view.devicePixelRatio = 1.0;
@@ -151,7 +151,7 @@ void main() {
 
     testWidgets('asking reduces the billed time and says somebody else '
         'decides', (tester) async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final seeded =
           money.seedUsage(reservedMinutes: 480, actualMinutes: 180);
       await _pumpCard(tester, seeded, money: money);
@@ -170,7 +170,7 @@ void main() {
 
     testWidgets('with a rule configured the ask changes nothing yet',
         (tester) async {
-      final money = FakeMoneyRepository()..usagePolicyConfigured = true;
+      final money = DemoMoney()..usagePolicyConfigured = true;
       final seeded =
           money.seedUsage(reservedMinutes: 480, actualMinutes: 180);
       await _pumpCard(tester, seeded, money: money);
@@ -184,11 +184,11 @@ void main() {
 
     testWidgets('somebody else cannot ask on the member\'s behalf',
         (tester) async {
-      final money = FakeMoneyRepository()..usageMemberId = 'member-9';
+      final money = DemoMoney()..usageMemberId = 'member-9';
       final seeded =
           money.seedUsage(reservedMinutes: 480, actualMinutes: 180);
       await expectLater(
-        money.requestUsageCorrection(seeded.id),
+        money.accountCommands.requestUsageCorrection(seeded.id),
         throwsA(isA<StateError>()),
       );
     });
@@ -204,12 +204,12 @@ void main() {
   });
 
   test('the fake refuses what the server refuses', () async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final noShow = money.seedUsage(reservedMinutes: 480);
-    await expectLater(money.requestUsageCorrection(noShow.id),
+    await expectLater(money.accountCommands.requestUsageCorrection(noShow.id),
         throwsA(isA<StateError>()));
     final full = money.seedUsage(reservedMinutes: 480, actualMinutes: 480);
-    await expectLater(money.requestUsageCorrection(full.id),
+    await expectLater(money.accountCommands.requestUsageCorrection(full.id),
         throwsA(isA<StateError>()));
   });
 }

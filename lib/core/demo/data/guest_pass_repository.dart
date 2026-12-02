@@ -21,8 +21,7 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../text/collation.dart';
 import '../demo_clock.dart';
-import 'money/demo_member_account_commands.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -44,7 +43,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
   final String currency;
   final FakeReservationRepository reservations;
   final FakeWorkspaceRepository workspaces;
-  final FakeMoneyRepository money;
+  final DemoMoney money;
   final DateTime Function() now;
   final bool Function() maySell;
   final bool Function() mayPrice;

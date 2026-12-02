@@ -4,7 +4,7 @@
 // works out and the Demo's answer: `apply_payment_to_invoices` as the SQL
 // says it (0718): every part exact or under_accepted, all or nothing, each
 // refusal in the server's words, and the junction keeps one row per part.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/assign_payment_plan.dart';
 import 'package:deskilo/features/money/application/payment_candidates.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -30,7 +30,7 @@ Receivable _inv(String id, int open, {DateTime? due, DateTime? issued}) =>
     );
 
 /// Two invoices of one member (a: 100.00, b: 50.00) and a payment of 200.00.
-Future<(FakeMoneyRepository, String, String, String)> _fixture() async {
+Future<(DemoMoney, String, String, String)> _fixture() async {
   final money = await seededMoney(matched: false);
   final first = money.invoices.single;
   final a = first.copyWith(id: 'inv-a', number: 'A', totalCents: 10000);
@@ -47,7 +47,7 @@ void main() {
     test('exact parts: one match per part, the rest stays on the payment, '
         'the junction has one row per part', () async {
       final (money, a, b, payment) = await _fixture();
-      final answer = await money.applyPaymentToInvoices(
+      final answer = await money.invoiceCommands.applyPaymentToInvoices(
         workspaceId: 'ws-1',
         paymentLedgerId: payment,
         allocations: [
@@ -72,7 +72,7 @@ void main() {
         (invoiceId: a, amountCents: 4000),
       ];
       await expectLater(
-        money.applyPaymentToInvoices(
+        money.invoiceCommands.applyPaymentToInvoices(
           workspaceId: 'ws-1',
           paymentLedgerId: payment,
           allocations: parts,
@@ -89,7 +89,7 @@ void main() {
       expect(money.usedPaymentCents[payment], isNull);
       expect(money.invoiceMatchPaymentsStore, isEmpty);
 
-      await money.applyPaymentToInvoices(
+      await money.invoiceCommands.applyPaymentToInvoices(
         workspaceId: 'ws-1',
         paymentLedgerId: payment,
         allocations: parts,
@@ -109,7 +109,7 @@ void main() {
           String id = '',
         }) async {
           try {
-            await money.applyPaymentToInvoices(
+            await money.invoiceCommands.applyPaymentToInvoices(
               workspaceId: 'ws-1',
               paymentLedgerId: id.isEmpty ? payment : id,
               allocations: parts,
@@ -159,14 +159,14 @@ void main() {
     test('an invoice that already holds a part of the payment is refused '
         'as used', () async {
       final (money, a, _, payment) = await _fixture();
-      await money.applyPaymentToInvoices(
+      await money.invoiceCommands.applyPaymentToInvoices(
         workspaceId: 'ws-1',
         paymentLedgerId: payment,
         allocations: [(invoiceId: a, amountCents: 4000)],
         note: 'Partly paid',
       );
       await expectLater(
-        money.applyPaymentToInvoices(
+        money.invoiceCommands.applyPaymentToInvoices(
           workspaceId: 'ws-1',
           paymentLedgerId: payment,
           allocations: [(invoiceId: a, amountCents: 6000)],

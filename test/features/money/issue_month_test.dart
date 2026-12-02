@@ -3,7 +3,7 @@
 // #3587 R1-e -- the month is issued customer by customer, each ONCE; the
 // report says what each one ended as, and a retry touches only those that
 // did not end well.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
 import 'package:deskilo/features/money/application/issue_month.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
@@ -11,12 +11,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 /// Commits, then loses the answer — for the members it is armed for.
 class _Lossy extends FakeInvoiceActionCommands {
   // ignore: use_super_parameters
-  _Lossy(FakeMoneyRepository repo) : super(repo);
+  _Lossy(DemoMoney repo) : super(repo);
 
   final Set<String> lose = {};
   final List<String> sent = [];
@@ -33,7 +33,7 @@ class _Lossy extends FakeInvoiceActionCommands {
 }
 
 void main() {
-  late FakeMoneyRepository repo;
+  late DemoMoney repo;
   late _Lossy actions;
   late InvoiceIssuance issuance;
   var counter = 0;
@@ -54,9 +54,9 @@ void main() {
 
   setUp(() {
     counter = 0;
-    repo = FakeMoneyRepository();
+    repo = DemoMoney();
     actions = _Lossy(repo);
-    issuance = InvoiceIssuance(repo, repo, actions);
+    issuance = InvoiceIssuance(repo.invoiceCommands, repo.invoiceQueries, actions);
     charge('anna');
     charge('ben');
   });

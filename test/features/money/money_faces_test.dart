@@ -15,7 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/money_faces.dart';
 
@@ -80,7 +80,7 @@ void main() {
 
   testWidgets('an open invoice inside the term is due, not overdue',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..dunningRules = const DunningRules();
     final id = await openInvoice(money, ageDays: 3);
     await pumpFaces(tester, money: money);
@@ -99,7 +99,7 @@ void main() {
 
   testWidgets('overdue detail is retained without a duplicate invoice banner',
       (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..dunningRules = const DunningRules();
     await openInvoice(money, ageDays: 20);
     await pumpFaces(tester, money: money);
@@ -114,9 +114,9 @@ void main() {
   });
 
   testWidgets('a paid invoice is neither due nor overdue', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final id = await openInvoice(money, ageDays: 40);
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),
@@ -179,7 +179,7 @@ void main() {
   });
 
   testWidgets('the account summary discloses unchanged credit and past-invoice details', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await openInvoice(money);
     money.invoices[0] = money.invoices[0].copyWith(period: '2026-04');
     money.seedCreditNote('member-1', 30000);
@@ -226,7 +226,7 @@ void main() {
   // because the handler never ran.
   testWidgets('an invoice row\'s buttons actually DO something here',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final id = await openInvoice(money, ageDays: 3);
     await pumpFaces(tester, money: money);
     await face(tester, MoneyFace.invoices);

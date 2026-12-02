@@ -7,8 +7,8 @@
 // received payment is the business's own. A refusal frees the invoices and
 // applies nothing. Nothing is added across currencies or businesses. The
 // practice (EUR), the head (EUR) and a house in another currency (GBP).
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -18,23 +18,23 @@ import 'package:flutter_test/flutter_test.dart';
 typedef _House = ({
   String name,
   String workspace,
-  FakeMoneyRepository money,
+  DemoMoney money,
   FakeEventRepository events,
   FakeWorkspaceRepository space,
 });
 
-int _paid(FakeMoneyRepository m, String invoice) =>
+int _paid(DemoMoney m, String invoice) =>
     m.invoiceMatchesStore[invoice]?.paidCents ?? 0;
 
 /// What a person still owes on invoices of one currency.
-int _owed(FakeMoneyRepository m, String member) => [
+int _owed(DemoMoney m, String member) => [
   for (final i in m.invoices)
     if (i.memberId == member && !i.isVoided && i.totalCents > 0)
       i.totalCents - _paid(m, i.id),
 ].fold(0, (a, b) => a + b);
 
 /// What the business is owed: the same sum over every customer.
-int _receivable(FakeMoneyRepository m) => [
+int _receivable(DemoMoney m) => [
   for (final i in m.invoices)
     if (!i.isVoided && i.totalCents > 0) i.totalCents - _paid(m, i.id),
 ].fold(0, (a, b) => a + b);
@@ -47,7 +47,7 @@ int _waiting(FakeEventRepository e) => e.events
 
 /// A member with an open invoice of [m], and that invoice.
 ({String member, String id, String period, int due})? _open(
-  FakeMoneyRepository m,
+  DemoMoney m,
 ) {
   for (final i in m.invoices) {
     final period = i.period;

@@ -20,7 +20,7 @@ void main() {
     final journey = DemoJourney.start();
     addTearDown(journey.dispose);
     final money = journey.fixture.money;
-    final invoices = await money.fetchInvoices('ws-1');
+    final invoices = await money.invoiceQueries.fetchInvoices('ws-1');
     final goods = invoices.singleWhere((i) => i.id == 'demo-invoice-goods');
     final chiara = invoices.singleWhere((i) => i.id == 'demo-invoice-chiara');
     final month = WorkspaceTime.dateOf(goods.issuedAt);

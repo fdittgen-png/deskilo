@@ -18,9 +18,9 @@ import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/closure_day.dart';
+import '../data/demo_money.dart';
 import '../data/event_repository.dart';
 import '../data/floor_plan_repository.dart';
-import '../data/money_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
@@ -185,7 +185,7 @@ String demoInvoiceNumber(DateTime issued, int memberIndex) =>
 
 /// A monthly bill per member for every month of the history before last
 /// month (which the story issues), each paid a few days after issue.
-void seedDemoHistoryMoney(FakeMoneyRepository money, DateTime now) {
+void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
   final lastMonth = DateTime(now.year, now.month - 1);
   for (final (index, regular) in _regulars(now, '').indexed) {
     for (

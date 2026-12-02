@@ -22,8 +22,8 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -74,7 +74,7 @@ Future<String?> _code(Future<Object?> Function() call) async {
 
 void main() {
   late FakeEventRepository events;
-  late FakeMoneyRepository money;
+  late DemoMoney money;
   late FakeBankStatementRepository bank;
   late BankImportCommands commands;
   late List<StoredBankLine> lines;
@@ -85,7 +85,7 @@ void main() {
 
   setUp(() async {
     events = FakeEventRepository();
-    money = FakeMoneyRepository(events: events);
+    money = DemoMoney(events: events);
     money.invoices.addAll([
       _invoice('I1', 10000),
       _invoice('I2', 8000),

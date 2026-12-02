@@ -12,16 +12,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
-Future<FakeMoneyRepository> pumpBilling(
+Future<DemoMoney> pumpBilling(
   WidgetTester tester, {
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   FakeWorkspaceRepository? workspace,
   Size size = const Size(800, 1400),
 }) async {
-  money ??= FakeMoneyRepository();
+  money ??= DemoMoney();
   // The editor stacks both sections; a taller surface keeps every control
   // hit-testable without scrolling choreography.
   await tester.binding.setSurfaceSize(size);
@@ -302,7 +302,7 @@ void main() {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.workspaces[0] =
         workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..vatRates = [
         const VatRate(
             id: 'vat-1', label: 'Standard', percent: 20, isDefault: true),

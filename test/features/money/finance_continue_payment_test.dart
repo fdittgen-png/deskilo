@@ -7,8 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
-import 'package:deskilo/core/demo/data/money/demo_payment_gateway_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -53,7 +52,7 @@ FinanceInvoice _invoice(
 class _Gateway extends DemoPaymentGateway {
   // The superclass parameter is private to its library.
   // ignore: use_super_parameters
-  _Gateway(FakeMoneyRepository money, this.host) : super(money);
+  _Gateway(DemoMoney money, this.host) : super(money);
   final String host;
   final calls = <(String, String, String)>[];
   Completer<PaymentOrderStart>? pending;
@@ -78,7 +77,7 @@ class _Gateway extends DemoPaymentGateway {
 
 class _Harness {
   final auth = FakeAuthRepository.signedIn();
-  final money = FakeMoneyRepository();
+  final money = DemoMoney();
   late final a = _Gateway(money, 'a');
   late final b = _Gateway(money, 'b');
   final opened = <Uri>[];

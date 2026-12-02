@@ -6,8 +6,8 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/money/data/supabase_recorded_payments_repository.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
@@ -222,7 +222,7 @@ void main() {
   group('the demo read', () {
     test('lists the matches that consumed a payment in the window, newest '
         'first, every row once across pages', () async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final workspaces = FakeWorkspaceRepository.withWorkspace();
       final ws = workspaces.workspaces.first.id;
       money.invoices.add(
@@ -296,7 +296,7 @@ void main() {
 
     test('a payment split over two invoices is two items whose amounts add '
         'up to the payment (#3671)', () async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final workspaces = FakeWorkspaceRepository.withWorkspace();
       final ws = workspaces.workspaces.first.id;
       Invoice invoice(String id, int total) => Invoice(
@@ -330,7 +330,7 @@ void main() {
           createdAt: DateTime.utc(2025, 4, 28),
         ),
       );
-      await money.applyPaymentToInvoices(
+      await money.invoiceCommands.applyPaymentToInvoices(
         workspaceId: ws,
         paymentLedgerId: 'pay',
         allocations: [

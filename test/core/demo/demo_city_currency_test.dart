@@ -31,7 +31,7 @@ void main() {
       expect(money.invoices, isNotEmpty);
       expect({for (final i in money.invoices) i.currency}, {currency});
 
-      final status = await money.fetchWorkspaceStatus(workspace.id, '${fixture.seededAt.year - 3}-01', _month(fixture.seededAt));
+      final status = await money.billing.fetchWorkspaceStatus(workspace.id, '${fixture.seededAt.year - 3}-01', _month(fixture.seededAt));
       expect(status.currency, currency, reason: 'the workspace status reads in the space currency');
 
       final container = ProviderContainer(

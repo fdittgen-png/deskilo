@@ -56,6 +56,7 @@ import '../time/clock.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_item_groups.dart';
+import 'data/demo_money.dart';
 import 'data/demo_stock_candidates.dart';
 import 'data/demo_stock_code_resolver.dart';
 import 'data/demo_stock_config_commands.dart';
@@ -84,7 +85,6 @@ import 'data/money/demo_invoice_goods_catalogue.dart';
 import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
 import 'data/money/demo_settlement_reviews.dart';
-import 'data/money_repository.dart';
 import 'data/my_reservations_repository.dart';
 import 'data/purchase_order_repository.dart';
 import 'data/purchase_repository.dart';
@@ -121,7 +121,7 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
   }
 }
 
-DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, FakeMoneyRepository money) =>
+DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money) =>
     DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt);
 
 /// Whether [me] is an active administrator or owner of the space.
@@ -133,7 +133,7 @@ bool _administers(Member? me) =>
 /// first read (#3846): nothing here builds the others.
 List<Override> demoSpaceOverrides(DemoFixture fixture) {
   DemoSpaceParts open(Ref ref) => fixture.space(demoOpenSpace(ref));
-  FakeMoneyRepository money(Ref ref) => open(ref).money;
+  DemoMoney money(Ref ref) => open(ref).money;
   // One of each per space, made when the space is first read in this scope.
   final actions = demoSpacesOf(
     (key) => FakeInvoiceActionCommands(fixture.space(key).money),
@@ -249,7 +249,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
         plan: space.floorPlan,
         credits: space.credits,
         passes: () => ref.read(guestPassRepositoryProvider).passesSold(key.id),
-        statement: space.money.fetchStatement,
+        statement: space.money.accountQueries.fetchStatement,
         currency: key.currency,
         readsAll: () => ref
             .read(myPermissionsProvider)
@@ -274,7 +274,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
 
 /// The money ports of the space the scope is looking at: each has its own
 /// demo adapter over that space's one in-memory store (#2591).
-List<Override> _moneyPortOverrides(FakeMoneyRepository Function(Ref ref) money, _DemoStocks stocks) => [
+List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStocks stocks) => [
   memberAccountQueriesProvider.overrideWith(
     (ref) => money(ref).accountQueries,
   ),
@@ -412,13 +412,13 @@ class _DemoStock {
     id = key.id;
     final (now, money) = (ref.watch(clockProvider).now, fixture.space(key).money);
     final candidates = DemoStockCandidates(() async => [
-      for (final s in await money.fetchServices(id))
+      for (final s in await money.commercialTerms.fetchServices(id))
         if (s.active) (id: s.id, name: s.name),
     ]);
     config = DemoStockConfigCommands(id, candidates: candidates);
     ledger = DemoStockLedger(id, config, now, candidates, ref.read(unitConversionsProvider));
     registry = DemoStockRegistry(id, ledger, config);
-    config.newItems = (service: (name, price, vat, request) async => (await money.createService(id, name: name, priceCents: price, vatRateId: vat, requestId: request)).id,
+    config.newItems = (service: (name, price, vat, request) async => (await money.commercialTerms.createService(id, name: name, priceCents: price, vatRateId: vat, requestId: request)).id,
         home: (item, place, request) => registry.setHome(id, itemId: item, variantId: null, placeId: place, requestId: request));
     reorder = DemoStockReorder(id, ledger, config);
     operations = DemoStockOperations(ledger);

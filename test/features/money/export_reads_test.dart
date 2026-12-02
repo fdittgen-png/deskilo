@@ -10,7 +10,10 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:deskilo/core/files/file_saver_io.dart';
-import 'package:deskilo/features/money/data/supabase_money_repository.dart';
+import 'package:deskilo/features/money/data/supabase_einvoice_transmissions.dart';
+import 'package:deskilo/features/money/data/supabase_invoice_queries.dart';
+import 'package:deskilo/features/money/data/supabase_member_account_queries.dart';
+import 'package:deskilo/features/money/data/supabase_payment_gateway_repository.dart';
 import 'package:deskilo/features/money/domain/archive_bundle.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -64,7 +67,7 @@ void main() {
     'cap 2: all three payment matches arrive, once, ordered by invoice',
     () async {
       final seen = <Uri>[];
-      final repo = SupabaseMoneyRepository(
+      final repo = SupabaseInvoiceQueries(
         _client([_match('i1'), _match('i2'), _match('i3')], seen),
       );
       final matches = await repo.fetchInvoiceMatches('ws-1');
@@ -79,15 +82,15 @@ void main() {
   );
 
   for (final read
-      in <String, Future<Object?> Function(SupabaseMoneyRepository)>{
-        'invoices': (r) => r.fetchInvoices('ws-1'),
-        'ledger': (r) => r.fetchWorkspaceLedger('ws-1'),
-        'payment intents': (r) => r.fetchPaymentIntents('ws-1'),
-        'invoice transmissions': (r) => r.fetchInvoiceTransmissions('ws-1'),
+      in <String, Future<Object?> Function(SupabaseClient)>{
+        'invoices': (c) => SupabaseInvoiceQueries(c).fetchInvoices('ws-1'),
+        'ledger': (c) => SupabaseMemberAccountQueries(c).fetchWorkspaceLedger('ws-1'),
+        'payment intents': (c) => SupabasePaymentGatewayRepository(c).fetchPaymentIntents('ws-1'),
+        'invoice transmissions': (c) => SupabaseEInvoiceTransmissions(c).fetchInvoiceTransmissions('ws-1'),
       }.entries) {
     test('${read.key} are ordered by a unique tie-breaker', () async {
       final seen = <Uri>[];
-      await read.value(SupabaseMoneyRepository(_client(const [], seen)));
+      await read.value(_client(const [], seen));
       expect(seen.first.queryParameters['order'], contains(',id.asc'));
     });
   }

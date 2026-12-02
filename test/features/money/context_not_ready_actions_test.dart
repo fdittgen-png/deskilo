@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/test_workspace_context.dart';
@@ -30,12 +30,12 @@ const _said = 'The workspace is still loading its tax settings';
 
 /// A button that runs [action] with a context and ref, under a world whose
 /// workspace context is not ready.
-Future<FakeMoneyRepository> _pump(
+Future<DemoMoney> _pump(
   WidgetTester tester,
   Future<void> Function(BuildContext context, WidgetRef ref) action,
 ) async {
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: '2026-06',
@@ -94,7 +94,7 @@ void main() {
   });
 
   testWidgets('sharing a proforma answers instead of throwing', (tester) async {
-    late FakeMoneyRepository money;
+    late DemoMoney money;
     money = await _pump(
       tester,
       (context, ref) => shareProforma(context, ref, money.invoices.single),
@@ -105,7 +105,7 @@ void main() {
   testWidgets('the quick view of an invoice answers instead of throwing', (
     tester,
   ) async {
-    late FakeMoneyRepository money;
+    late DemoMoney money;
     money = await _pump(
       tester,
       (context, ref) => quickViewInvoice(context, ref, money.invoices.single),
@@ -176,7 +176,7 @@ void main() {
   testWidgets('the VAT report keeps the reference it started with when the '
       'context goes away while it loads: no uncaught error', (tester) async {
     final gate = Completer<Map<String, InvoiceMatch>>();
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

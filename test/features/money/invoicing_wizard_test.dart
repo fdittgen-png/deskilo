@@ -16,8 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/invoices.dart' show pumpInvoices, seededMoney;
 
@@ -78,12 +78,12 @@ WorkspaceEvent _payment(String id, {String actor = 'member-2'}) =>
 
 Future<
     ({
-      FakeMoneyRepository money,
+      DemoMoney money,
       FakeEventRepository events,
     })> _pumpWizard(
   WidgetTester tester, {
   WizardRun run = WizardRun.startOfMonth,
-  FakeMoneyRepository? money,
+  DemoMoney? money,
   List<WorkspaceEvent> events = const [],
   Map<String, bool> featureFlags = const {},
 }) async {
@@ -377,7 +377,7 @@ void main() {
 
   testWidgets('REMIND: an overdue invoice is listed with its level and one '
       'tap records every reminder', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.invoices.add(_invoice('inv-old',
         issuedAt: kTestNow.subtract(const Duration(days: 20))));
     final r = await _pumpWizard(tester, run: WizardRun.endOfMonth, money: money);
@@ -424,7 +424,7 @@ void main() {
   testWidgets('MATCH and CLOSE: an open invoice with credit on the account '
       'is ready to match; a member with two open invoices can regroup; the '
       'summary names whose move is left', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.invoices.addAll([
       _invoice('inv-a', member: 'member-2', total: 3000),
       _invoice('inv-b', member: 'member-2', total: 2000),
@@ -447,7 +447,7 @@ void main() {
 
   testWidgets('#2521 — CLOSE offers no regrouping while invoiceSettlement '
       'is off', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.invoices.addAll([
       _invoice('inv-a', member: 'member-2', total: 3000),
       _invoice('inv-b', member: 'member-2', total: 2000),

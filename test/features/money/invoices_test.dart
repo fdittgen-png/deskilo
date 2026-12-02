@@ -18,8 +18,8 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
-import '../../helpers/fake_money_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/screens/invoices.dart';
@@ -65,7 +65,7 @@ void main() {
   testWidgets(
       '#1916 an invoice whose essentials are missing says which, and cannot '
       'be issued until they are there', (tester) async {
-    final money = FakeMoneyRepository()
+    final money = DemoMoney()
       ..invoiceMissing = ['seller_address', 'buyer_name'];
     money.ledger.add(LedgerEntry(
       id: 'ledger-1',
@@ -126,7 +126,7 @@ void main() {
       'the OWNER issues an invoice: member + month → the DERIVED preview '
       'shows the tracked positions and the issued invoice carries exactly '
       'those', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     // A consumed service AND a confirmed payment booked to the current
     // month join the statement's subscription + overage — the invoice
     // nets them into the solde (0063).
@@ -209,7 +209,7 @@ void main() {
   testWidgets(
       'an EMPTY month cannot be invoiced: the preview says so and Issue '
       'stays disabled', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.statement = money.statement.copyWith(
       feeCents: 0,
       overageCents: 0,
@@ -238,7 +238,7 @@ void main() {
   testWidgets(
       'the sheet opens on the COMPLETED month and the chevron re-derives '
       'the preview for the picked period', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     // Last month tracked nothing — and last month is where the sheet
     // lands, because that is the month whose numbers no longer move.
     final now = kTestNow;
@@ -434,13 +434,13 @@ void main() {
       'a voided-and-replaced invoice offers NO issuer actions — its page '
       'keeps only the file exports (0066)', (tester) async {
     final money = await seededMoney();
-    final replacementId = await money.createInvoice(
+    final replacementId = await money.invoiceCommands.createInvoice(
       workspaceId: 'ws-1',
       memberId: 'member-1',
       period: '2026-07',
       replacesId: 'inv-1',
     );
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: replacementId,
       paymentLedgerId: money.seedPayment(
           'member-1',
@@ -527,17 +527,17 @@ void main() {
   testWidgets(
       'ARCHIVE FILTERS: member and month narrow the list; sort by month '
       'reorders it', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     // Flo: June + May; Ana (member-2): July — all matched (the archive
     // shows closed invoices, 0067).
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-05');
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-2', period: '2026-07');
     for (final invoice in List.of(money.invoices)) {
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId:
             money.seedPayment(invoice.memberId, invoice.totalCents),
@@ -609,7 +609,7 @@ void main() {
   testWidgets(
       'the DETAILED toggle (0064) snapshots the annex into the issued '
       'invoice', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     money.ledger.add(LedgerEntry(
       id: 'ledger-1',
       memberId: 'member-1',
@@ -809,7 +809,7 @@ void main() {
       'THE MONTH: the To do opens the month\'s flow, which lists last '
       'month\'s uninvoiced members; Issue invoices the month and the member '
       'leaves the list', (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await pumpInvoices(tester, money: money);
     final prev = DateTime(kTestNow.year, kTestNow.month - 1);
     final prevPeriod =
@@ -840,7 +840,7 @@ void main() {
   testWidgets(
       'HUB sweep: Invoice all issues one invoice per listed member',
       (tester) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     final workspace = FakeWorkspaceRepository.withWorkspace()
       ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'};
     workspace.otherMembers.add(workspace.myMember.copyWith(
@@ -1194,13 +1194,13 @@ void main() {
   testWidgets(
       'FILTERED EMPTY: filters that match nothing say so — and Clear '
       'filters brings the archive back', (tester) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
-    await money.createInvoice(
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-2', period: '2026-07');
     for (final invoice in List.of(money.invoices)) {
-      await money.matchInvoice(
+      await money.invoiceCommands.matchInvoice(
         invoiceId: invoice.id,
         paymentLedgerId:
             money.seedPayment(invoice.memberId, invoice.totalCents),
@@ -1235,19 +1235,19 @@ void main() {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     workspace.myMember =
         workspace.myMember.copyWith(isOwner: false, isAdmin: false);
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     // One partially paid, one tagged erroneous.
-    final partial = await money.createInvoice(
+    final partial = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-05');
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: partial,
       paymentLedgerId: money.seedPayment('member-1', 5000),
       resolution: MatchResolution.underAccepted,
       note: 'Rest next month',
     );
-    final wrong = await money.createInvoice(
+    final wrong = await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
-    await money.voidInvoice(wrong);
+    await money.invoiceCommands.voidInvoice(wrong);
 
     final shared = <Uint8List>[];
     await pumpInvoices(
@@ -1282,10 +1282,10 @@ void main() {
   testWidgets(
       'a NARROW phone renders the archive row without overflowing — number, '
       'status, month, amount and the download button', (tester) async {
-    final money = FakeMoneyRepository();
-    await money.createInvoice(
+    final money = DemoMoney();
+    await money.invoiceCommands.createInvoice(
         workspaceId: 'ws-1', memberId: 'member-1', period: '2026-06');
-    await money.matchInvoice(
+    await money.invoiceCommands.matchInvoice(
       invoiceId: money.invoices.single.id,
       paymentLedgerId:
           money.seedPayment('member-1', money.invoices.single.totalCents),

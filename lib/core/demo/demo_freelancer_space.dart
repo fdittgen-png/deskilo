@@ -9,11 +9,11 @@ import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
+import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money_repository.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
@@ -57,7 +57,7 @@ class DemoFreelancerData implements DemoSpaceParts {
       clock: () => now,
       decider: () => space.memberOf(actor()),
     );
-    final money = FakeMoneyRepository(events: events, clock: () => now)
+    final money = DemoMoney(events: events, clock: () => now)
       ..invoiceCommands.currency = 'EUR'
       ..standaloneInvoiceCommands.currency = 'EUR'
       ..paymentGateway.standIn = true;
@@ -106,7 +106,7 @@ class DemoFreelancerData implements DemoSpaceParts {
   @override
   final FakeCalendarRepository calendar;
   @override
-  final FakeMoneyRepository money;
+  final DemoMoney money;
 
   /// What a freelancer's business does not have stays empty.
   @override

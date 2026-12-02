@@ -6,95 +6,15 @@
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/declare_vat.dart';
 import 'package:deskilo/features/money/application/settle_invoices.dart';
-import 'package:deskilo/features/money/data/supabase_money_repository.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
-import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/tax_reporting_repository.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-class _Commands implements InvoiceCommands {
-  final calls = <String>[];
-
-  @override
-  Future<String> createInvoice({
-    required String workspaceId,
-    required String memberId,
-    required String period,
-    String? replacesId,
-    bool detailed = false,
-    InvoiceKind kind = InvoiceKind.full,
-    String buyerReference = '',
-    String purchaseOrder = '',
-    String correctionReason = '',
-  }) async {
-    calls.add('create:$memberId:$period');
-    return 'inv-1';
-  }
-
-  @override
-  Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
-    calls.add('issue:${command.memberId}:${command.period}:${command.requestId}');
-    return 'inv-1';
-  }
-
-  @override
-  Future<void> voidInvoice(String invoiceId) async =>
-      calls.add('void:$invoiceId');
-
-  @override
-  Future<void> remindInvoice(String invoiceId) async =>
-      calls.add('remind:$invoiceId');
-
-  @override
-  Future<void> settleCreditInvoice(
-    String invoiceId, {
-    String note = '',
-  }) async => calls.add('credit:$invoiceId');
-
-  @override
-  Future<String> settleInvoices({
-    required String workspaceId,
-    required String memberId,
-    required List<String> invoiceIds,
-    String note = '',
-  }) async {
-    calls.add('settle:${invoiceIds.join(',')}');
-    return 'settlement-1';
-  }
-
-  @override
-  Future<void> matchInvoice({
-    required String invoiceId,
-    required String paymentLedgerId,
-    required MatchResolution resolution,
-    String note = '',
-    int? amountCents,
-  }) async => calls.add('match:$invoiceId:${resolution.wire}');
-
-  @override
-  Future<PaymentApplied> applyPaymentToInvoices({
-    required String workspaceId,
-    required String paymentLedgerId,
-    required List<PaymentAllocation> allocations,
-    String note = '',
-  }) async {
-    calls.add('apply:$paymentLedgerId:${allocations.length}');
-    return const PaymentApplied(invoices: 1, leftCents: 0);
-  }
-
-  @override
-  Future<List<InvoiceCapacity>> paymentInvoiceCapacity({
-    required String workspaceId,
-    required String paymentLedgerId,
-  }) async => const [];
-}
 
 class _Tax implements TaxReportingRepository {
   final calls = <String>[];
@@ -260,45 +180,4 @@ void main() {
     },
   );
 
-  test('the composed repository hands each call to its own port', () async {
-    final commands = _Commands();
-    final tax = _Tax();
-    final repo = SupabaseMoneyRepository(
-      SupabaseClient('http://localhost', 'anon'),
-      commands: commands,
-      tax: tax,
-    );
-
-    await repo.createInvoice(
-      workspaceId: 'w1',
-      memberId: 'm1',
-      period: '2026-10',
-    );
-    await repo.voidInvoice('i1');
-    await repo.remindInvoice('i1');
-    await repo.settleCreditInvoice('i2');
-    await repo.matchInvoice(
-      invoiceId: 'i1',
-      paymentLedgerId: 'p1',
-      resolution: MatchResolution.exact,
-    );
-    await repo.applyPaymentToInvoices(
-      workspaceId: 'w1',
-      paymentLedgerId: 'p1',
-      allocations: [(invoiceId: 'i1', amountCents: 100)],
-    );
-    await repo.fetchVatDeclarations('w1');
-    await repo.fetchVatRates('w1');
-    await repo.setVatRates('w1', const []);
-
-    expect(commands.calls, [
-      'create:m1:2026-10',
-      'void:i1',
-      'remind:i1',
-      'credit:i2',
-      'match:i1:exact',
-      'apply:p1:1',
-    ]);
-    expect(tax.calls, ['declarations:w1', 'rates:w1', 'setRates:w1']);
-  });
 }

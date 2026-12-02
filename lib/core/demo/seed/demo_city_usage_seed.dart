@@ -4,9 +4,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/usage_record.dart';
 import '../../../features/reservations/domain/reservation.dart';
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
-void seedCityUsage(FakeMoneyRepository money, Iterable<Reservation> bookings) {
+void seedCityUsage(DemoMoney money, Iterable<Reservation> bookings) {
   for (final booking in bookings) {
     if (booking.status != ReservationStatus.completed || booking.seatId == null) {
       continue;

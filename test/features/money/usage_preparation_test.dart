@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 
 class _Preparation implements UsagePreparation {
@@ -30,9 +30,18 @@ class _Preparation implements UsagePreparation {
   }
 }
 
-class _Money extends FakeMoneyRepository {
+class _Money extends DemoMoney {
   int unprepared = 2;
   int readCalls = 0;
+
+  @override
+  DemoMemberAccountQueries get accountQueries => _accountQueries;
+  late final _accountQueries = _MoneyAccountQueries(this);
+}
+
+class _MoneyAccountQueries extends DemoMemberAccountQueries {
+  _MoneyAccountQueries(this._o) : super(_o);
+  final _Money _o;
 
   @override
   Future<UsageRead> readUsageRecords({
@@ -40,8 +49,8 @@ class _Money extends FakeMoneyRepository {
     required String period,
     String? memberId,
   }) async {
-    readCalls++;
-    return UsageRead(records: const [], unpreparedReservations: unprepared);
+    _o.readCalls++;
+    return UsageRead(records: const [], unpreparedReservations: _o.unprepared);
   }
 }
 

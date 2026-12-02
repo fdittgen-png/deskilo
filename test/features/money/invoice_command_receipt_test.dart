@@ -4,7 +4,7 @@
 // recovered by reading THAT request's receipt: the original invoice id comes
 // back, nothing is written again, and an invoice that merely looks like the
 // attempt (same member and month) is never taken for it.
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
@@ -14,10 +14,10 @@ import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 
 /// The server commits under the request id, then the answer is lost.
-class _Server extends FakeMoneyRepository {
+class _Server extends DemoMoney {
   CommandReceipt? receiptOnRead;
   Exception? readFails;
   bool loseAnswer = true;
@@ -27,10 +27,23 @@ class _Server extends FakeMoneyRepository {
   final readIds = <String>[];
 
   @override
+  DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
+  late final _invoiceCommands = _ServerInvoiceCommands(this);
+
+  @override
+  DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
+  late final _invoiceQueries = _ServerInvoiceQueries(this);
+}
+
+class _ServerInvoiceCommands extends DemoInvoiceCommands {
+  _ServerInvoiceCommands(this._o) : super(_o);
+  final _Server _o;
+
+  @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
-    issueCalls++;
+    _o.issueCalls++;
     await super.issueInvoiceWithReceipt(command);
-    if (!loseAnswer) return 'seeded';
+    if (!_o.loseAnswer) return 'seeded';
     throw const JsonShapeException(
       'request_invoice_issue_v1',
       'invoice_id',
@@ -51,7 +64,7 @@ class _Server extends FakeMoneyRepository {
     String purchaseOrder = '',
     String correctionReason = '',
   }) {
-    legacyCalls++;
+    _o.legacyCalls++;
     return super.createInvoice(
       workspaceId: workspaceId,
       memberId: memberId,
@@ -61,18 +74,23 @@ class _Server extends FakeMoneyRepository {
       kind: kind,
     );
   }
+}
+
+class _ServerInvoiceQueries extends DemoInvoiceQueries {
+  _ServerInvoiceQueries(this._o) : super(_o);
+  final _Server _o;
 
   @override
   Future<CommandReceipt> invoiceCommandOutcome({
     required String workspaceId,
     required String requestId,
   }) {
-    outcomeReads++;
-    readIds.add('$workspaceId|$requestId');
-    final fail = readFails;
+    _o.outcomeReads++;
+    _o.readIds.add('$workspaceId|$requestId');
+    final fail = _o.readFails;
     if (fail != null) throw fail;
-    return receiptOnRead != null
-        ? Future.value(receiptOnRead)
+    return _o.receiptOnRead != null
+        ? Future.value(_o.receiptOnRead)
         : super.invoiceCommandOutcome(
             workspaceId: workspaceId,
             requestId: requestId,
@@ -95,7 +113,7 @@ InvoiceIssueAttempt _attempt(
 /// Commits the replacement, then loses the answer.
 class _LossyReplace extends FakeInvoiceActionCommands {
   // ignore: use_super_parameters
-  _LossyReplace(FakeMoneyRepository repo) : super(repo);
+  _LossyReplace(DemoMoney repo) : super(repo);
 
   int sends = 0;
 
@@ -121,7 +139,7 @@ void main() {
   late InvoiceIssuance issuance;
   setUp(() {
     server = _Server();
-    issuance = InvoiceIssuance(server, server);
+    issuance = InvoiceIssuance(server.invoiceCommands, server.invoiceQueries);
   });
 
   test(
@@ -135,14 +153,14 @@ void main() {
         unknown as CommandUnreached<String>,
       );
       expect(found, isA<CommandDone<String>>());
-      final original = (await server.fetchInvoices('ws-1')).single.id;
+      final original = (await server.invoiceQueries.fetchInvoices('ws-1')).single.id;
       expect((found as CommandDone<String>).value, original);
       // Looking twice reads again and never writes again.
       await issuance.look(attempt, unknown);
       expect(server.issueCalls, 1);
       expect(server.legacyCalls, 0);
       expect(server.outcomeReads, 2);
-      expect(await server.fetchInvoices('ws-1'), hasLength(1));
+      expect(await server.invoiceQueries.fetchInvoices('ws-1'), hasLength(1));
     },
   );
 
@@ -151,7 +169,7 @@ void main() {
     () async {
       // A different attempt (another actor, another id) already issued it.
       server.loseAnswer = false;
-      await server.issueInvoiceWithReceipt(
+      await server.invoiceCommands.issueInvoiceWithReceipt(
         const InvoiceIssueCommand(
           workspaceId: 'ws-1',
           memberId: 'member-1',
@@ -167,7 +185,7 @@ void main() {
 
   test('equal request ids in two workspaces never meet', () async {
     server.loseAnswer = false;
-    await server.issueInvoiceWithReceipt(
+    await server.invoiceCommands.issueInvoiceWithReceipt(
       const InvoiceIssueCommand(
         workspaceId: 'ws-2',
         memberId: 'member-1',
@@ -224,13 +242,13 @@ void main() {
     'a replacement under a request id is recovered by it after a lost answer',
     () async {
       server.loseAnswer = false;
-      final erroneous = await server.createInvoice(
+      final erroneous = await server.invoiceCommands.createInvoice(
         workspaceId: 'ws-1',
         memberId: 'member-1',
         period: '2026-09',
       );
       final lossy = _LossyReplace(server);
-      final withActions = InvoiceIssuance(server, server, lossy);
+      final withActions = InvoiceIssuance(server.invoiceCommands, server.invoiceQueries, lossy);
       final attempt = InvoiceIssueAttempt(
         workspaceId: 'ws-1',
         memberId: 'member-1',

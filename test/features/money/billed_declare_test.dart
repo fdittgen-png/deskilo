@@ -7,8 +7,7 @@
 // recorded, and a lost answer that is declared again.
 import 'package:deskilo/core/backend/operation_context.dart' show WorkspaceTarget;
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
-import 'package:deskilo/core/demo/data/money/demo_member_account_commands.dart';
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/finance_selection.dart';
@@ -53,7 +52,7 @@ FinanceInvoice _row(String id, int total, {String subject = _subject, bool bille
 /// answer (a network failure after sending).
 class _Recording extends DemoMemberAccountCommands {
   // ignore: use_super_parameters -- the Demo's parameter is private (`_m`): a super parameter cannot name it
-  _Recording(FakeMoneyRepository money, {this.refuse, this.lose = false}) : super(money);
+  _Recording(DemoMoney money, {this.refuse, this.lose = false}) : super(money);
   final ClaimRefusal? refuse;
   bool lose;
   final declared = <({String memberId, InvoiceClaim claim})>[];
@@ -72,13 +71,13 @@ class _Recording extends DemoMemberAccountCommands {
 
 FinanceCommandTarget _target(WorkspaceTarget target, String subject, _Recording commands) => FinanceCommandTarget(
   target: target, memberId: subject, currency: 'EUR', businessName: 'Kessler Conseil',
-  commands: commands, gateway: FakeMoneyRepository().paymentGateway,
+  commands: commands, gateway: DemoMoney().paymentGateway,
   isCurrent: () => true, release: () {}, open: () async => false);
 
 void main() {
   group('the commands', () {
     test('a billed selection enters through the billed entry and acts for its subject', () async {
-      final money = FakeMoneyRepository();
+      final money = DemoMoney();
       final commands = _Recording(money);
       final entered = <String>[];
       final selection = FinanceSelection([_row('a', 12000), _row('b', 3000)]);
@@ -98,7 +97,7 @@ void main() {
     });
 
     test('without a billed entry, or with a member invoice mixed in, nothing is sent', () async {
-      final commands = _Recording(FakeMoneyRepository());
+      final commands = _Recording(DemoMoney());
       final none = FinanceSelectionCommands(enter: (_) async => null);
       expect(await none.declare(FinanceSelection([_row('a', 12000)])), isFalse);
       final mixed = FinanceSelectionCommands(
@@ -117,7 +116,7 @@ void main() {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        final commands = _Recording(FakeMoneyRepository(), refuse: refuse, lose: lose);
+        final commands = _Recording(DemoMoney(), refuse: refuse, lose: lose);
         await pumpApp(
           tester,
           const MyFinancesScreen(),

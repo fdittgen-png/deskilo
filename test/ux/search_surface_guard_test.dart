@@ -14,14 +14,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers/fake_money_repository.dart';
+import '../helpers/demo_money.dart';
 import '../helpers/mock_providers.dart';
 import 'experience_guards.dart';
 
 Future<void> _open(WidgetTester tester, Size size, {bool menu = false}) async {
   final features = WorkspaceFeature.values.toSet();
-  final money = FakeMoneyRepository();
-  await money.createInvoice(
+  final money = DemoMoney();
+  await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
     period: kTestPeriod,

@@ -17,7 +17,7 @@ import '../../../features/money/domain/vat_input.dart';
 import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
-import 'money_repository.dart';
+import 'demo_money.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_repository.dart';
 
@@ -36,7 +36,7 @@ class FakeBookProfileRepository implements BookProfileRepository {
 
   /// #2365 — the demo's invoices and matches the books are posted from; none
   /// in tests that only read profiles and charts.
-  final FakeMoneyRepository? money;
+  final DemoMoney? money;
 
   /// The demo's supplier bills and what was paid on them (0519).
   final PurchaseRepository? purchases;
@@ -213,10 +213,10 @@ class FakeBookProfileRepository implements BookProfileRepository {
     ];
     final sold = postingsOf(
       invoices: [
-        for (final i in await m.fetchInvoices(workspaceId))
+        for (final i in await m.invoiceQueries.fetchInvoices(workspaceId))
           if (inPeriod(i.issuedAt)) i,
       ],
-      matches: await m.fetchInvoiceMatches(workspaceId),
+      matches: await m.invoiceQueries.fetchInvoiceMatches(workspaceId),
       book: book,
       groupOf: (t) =>
           ActiveTaxReference.current.groupOfRate(country, t.percent, t.category),
@@ -256,7 +256,7 @@ class FakeBookProfileRepository implements BookProfileRepository {
     if (m == null) return const {};
     final wanted = documentIds.toSet();
     return {
-      for (final i in await m.fetchInvoices(workspaceId))
+      for (final i in await m.invoiceQueries.fetchInvoices(workspaceId))
         if (wanted.contains(i.id))
           i.id: PostingParty(
             kind: 'member',

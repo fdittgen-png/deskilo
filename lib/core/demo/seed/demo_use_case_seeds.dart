@@ -6,9 +6,9 @@
 // channel, the customer who has no address, and the configuration a file carries. One function, called once by
 // the fixture after its money is complete, so a use case added here never
 // lengthens the fixture's own build.
+import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/money/demo_outbox.dart' show demoMemberWithoutAddress;
-import '../data/money_repository.dart';
 import '../data/stores.dart' show InMemoryWorkspaceImport;
 import '../data/workspace_repository.dart';
 import 'demo_documents_seed.dart';
@@ -21,7 +21,7 @@ import 'demo_whatsapp_seed.dart';
 void seedDemoUseCases({
   required FakeWorkspaceRepository workspaces,
   required FakeFloorPlanRepository floorPlan,
-  required FakeMoneyRepository money,
+  required DemoMoney money,
   required DateTime now,
 }) {
   seedDemoWhatsappGroup(workspaces); // #3963
@@ -40,7 +40,7 @@ void seedDemoUseCases({
 /// #4028 — each business's export states its currency and country, and a
 /// file from a business counting in another currency is fenced on import.
 InMemoryWorkspaceImport demoConfigurationImport(
-        FakeMoneyRepository money, FakeWorkspaceRepository workspaces) =>
+        DemoMoney money, FakeWorkspaceRepository workspaces) =>
     InMemoryWorkspaceImport(placeOf: (id) {
       for (final w in workspaces.workspaces) {
         if (w.id == id) return (currency: w.currencyCode, country: w.countryCode);

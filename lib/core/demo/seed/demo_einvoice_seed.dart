@@ -9,10 +9,10 @@
 // reserved `.test` domain: it can never reach anybody.
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 
-import '../data/money_repository.dart';
+import '../data/demo_money.dart';
 
 /// Configures the channel and records the invoice of Ada that already went.
-void seedDemoEInvoiceChannel(FakeMoneyRepository money, DateTime now) {
+void seedDemoEInvoiceChannel(DemoMoney money, DateTime now) {
   money
     ..einvoiceGateway = const EInvoiceGatewayConfig(configured: true)
     ..einvoiceConfig['endpoint'] = 'https://einvoice.example.test/inbox';

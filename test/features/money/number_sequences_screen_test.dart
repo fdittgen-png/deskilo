@@ -8,15 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
 
-Future<FakeMoneyRepository> pumpSettings(
+Future<DemoMoney> pumpSettings(
   WidgetTester tester, {
   Map<String, dynamic> featureFlags = const {},
 }) async {
-  final money = FakeMoneyRepository();
+  final money = DemoMoney();
   final workspace = FakeWorkspaceRepository.withWorkspace(
     featureFlags: featureFlags,
   );

@@ -12,13 +12,13 @@ import 'package:deskilo/features/workspace/presentation/screens/setup_step_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 const _phone = Size(360, 2400);
 
-Future<void> _pump(WidgetTester tester, FakeMoneyRepository money) async {
+Future<void> _pump(WidgetTester tester, DemoMoney money) async {
   await pumpApp(
     tester,
     const SetupStepScreen(stepId: 'services', runPages: setupRunPages),
@@ -36,7 +36,7 @@ Finder _inPreview(Finder f) => find.descendant(
 void main() {
   testWidgets('the catalogue as stored; the preview lists only what a '
       'member can add, with its price', (tester) async {
-    await _pump(tester, FakeMoneyRepository());
+    await _pump(tester, DemoMoney());
     for (final id in ['coffee', 'locker', 'printing']) {
       expect(
         find.byKey(ValueKey('setup-services-stored-service-$id')),
@@ -66,7 +66,7 @@ void main() {
       'stored and the field says why; with one it joins the preview', (
     tester,
   ) async {
-    final money = FakeMoneyRepository();
+    final money = DemoMoney();
     await _pump(tester, money);
     final before = money.services.length;
 
@@ -96,7 +96,7 @@ void main() {
 
   testWidgets('no active service: members have nothing to add; one column '
       'on a phone', (tester) async {
-    final money = FakeMoneyRepository()..services.removeWhere((s) => s.active);
+    final money = DemoMoney()..services.removeWhere((s) => s.active);
     await _pump(tester, money);
     expect(
       find.byKey(const ValueKey('setup-services-preview-empty')),

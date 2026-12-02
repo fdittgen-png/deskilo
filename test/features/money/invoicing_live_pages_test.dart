@@ -7,7 +7,7 @@
 // "check first", never in the share lines.
 import 'dart:async';
 
-import 'package:deskilo/core/demo/data/money_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/payment_candidates.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/fake_money_repository.dart';
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -126,7 +126,7 @@ void main() {
       size: const Size(390, 1600),
       overrides: [
         ...standardTestOverrides(
-          money: FakeMoneyRepository(),
+          money: DemoMoney(),
           auth: FakeAuthRepository.signedIn(),
           workspace: FakeWorkspaceRepository.withWorkspace(),
         ),
