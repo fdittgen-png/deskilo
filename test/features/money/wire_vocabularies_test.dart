@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/events/domain/event_payload_values.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';
@@ -579,6 +580,26 @@ void main() {
       expect(item(CalendarKind.lease, 'end').isLeaseNotice, isFalse);
       expect(item(CalendarKind.validation, 'accept').decisionAccepted, isTrue);
       expect(item(CalendarKind.validation, 'refuse').decisionAccepted, isFalse);
+    });
+  });
+
+  group('event payload values (payment attempt, credentials)', () {
+    test('every known value reads back; one from the future is the neutral one the feed already showed', () {
+      for (final p in PaymentAttemptProblem.values) {
+        if (p == PaymentAttemptProblem.unknown) continue;
+        expect(PaymentAttemptProblem.fromWire(p.wire), p);
+      }
+      for (final e in PaymentAttemptEnd.values) {
+        if (e == PaymentAttemptEnd.open) continue;
+        expect(PaymentAttemptEnd.fromWire(e.wire), e);
+      }
+      expect(CredentialChange.fromWire('clear'), CredentialChange.clear);
+      expect(CredentialChange.fromWire('replace'), CredentialChange.replace);
+      expect(PaymentAttemptProblem.fromWire('timeout_future'), PaymentAttemptProblem.unknown);
+      expect(PaymentAttemptEnd.fromWire(null), PaymentAttemptEnd.open);
+      expect(PaymentAttemptEnd.fromWire('archived_future'), PaymentAttemptEnd.open);
+      expect(CredentialChange.fromWire('set'), CredentialChange.set);
+      expect(CredentialChange.fromWire('rotate_future'), CredentialChange.set);
     });
   });
 

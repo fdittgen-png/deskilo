@@ -8,6 +8,7 @@ import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
+import '../domain/event_payload_values.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
@@ -201,7 +202,7 @@ String _recordOrLeaseLine(
     );
   }
   final premises = p['premises'] as String? ?? '';
-  if (p['fn'] == 'notice') {
+  if (event.leaseNotice) {
     return l10n.eventLeaseNoticeLine(actor, premises, p['effective_end'] as String? ?? '');
   }
   return l10n.eventLeaseRentLine(
@@ -306,7 +307,7 @@ String _untilEnded(WorkspaceEvent event, String line, String ended) =>
 /// #4325 — an e-invoice attempt that stopped half-way: unknown outcome, or
 /// prepared and never sent; once the transmission moved on, says so.
 String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) {
-  final line = event.payload['phase'] == 'prepared'
+  final line = event.einvoicePreparedOnly
       ? l10n.eventEinvoiceStuckPrepared
       : l10n.eventEinvoiceOutcomeUncertain;
   return _untilEnded(event, line, l10n.eventEinvoiceNoticeEnded);
@@ -347,7 +348,7 @@ String _noticeOrFallbackLine(
   EventType.invoiceIssued => l10n.eventInvoiceIssuedLine(
     '${event.payload['number'] ?? ''}',
   ),
-  EventType.kioskDevice => event.payload['change'] == 'revoked'
+  EventType.kioskDevice => event.kioskRevoked
       ? l10n.eventKioskDeviceRevoked(actor, '${event.payload['device_name'] ?? ''}')
       : l10n.eventKioskDeviceEnrolled(actor, '${event.payload['device_name'] ?? ''}'),
   EventType.settlementReview => l10n.eventSettlementReview(
@@ -366,7 +367,7 @@ String _noticeOrFallbackLine(
   // #4008 — a member of another house of the organisation: from where,
   // and whether this house's welcome decided it.
   EventType.memberJoin when event.payload['from_workspace_name'] is String =>
-    event.payload['by'] == 'house_welcome'
+    event.houseWelcomed
         ? l10n.eventHouseJoinWelcomed(
             actor,
             '${event.payload['from_workspace_name']}',
@@ -385,7 +386,7 @@ String _credentialChangeLine(
   WorkspaceEvent event,
   String actor,
 ) {
-  final area = event.payload['area'] == 'einvoice'
+  final area = event.einvoiceCredentials
       ? l10n.eventCredentialAreaEinvoice
       : l10n.eventCredentialAreaPayment;
   final provider = '${event.payload['provider'] ?? ''}';
@@ -393,10 +394,10 @@ String _credentialChangeLine(
     if (event.payload['keys'] case final List<Object?> keys)
       for (final k in keys) '$k',
   ].join(', ');
-  return switch (event.payload['change']) {
-    'clear' => l10n.eventCredentialCleared(actor, provider, area, keys),
-    'replace' => l10n.eventCredentialReplaced(actor, provider, area, keys),
-    _ => l10n.eventCredentialSet(actor, provider, area, keys),
+  return switch (event.credentialChange) {
+    CredentialChange.clear => l10n.eventCredentialCleared(actor, provider, area, keys),
+    CredentialChange.replace => l10n.eventCredentialReplaced(actor, provider, area, keys),
+    CredentialChange.set => l10n.eventCredentialSet(actor, provider, area, keys),
   };
 }
 
@@ -416,16 +417,16 @@ String _paymentAttemptUnreadableLine(
   final cents = (event.payload['amount_cents'] as num?)?.toInt();
   final amount = cents == null ? '' : currency.formatMinor(cents);
   final provider = '${event.payload['provider'] ?? ''}';
-  final reason = switch (event.payload['reason']) {
-    'unreachable' => l10n.paymentAttemptReasonUnreachable,
-    'refused' => l10n.paymentAttemptReasonRefused,
-    'not_configured' => l10n.paymentAttemptReasonNotConfigured,
-    'unknown_order' => l10n.paymentAttemptReasonUnknownOrder,
-    'mismatch' => l10n.paymentAttemptReasonMismatch,
-    'unexpected_answer' => l10n.paymentAttemptReasonUnexpectedAnswer,
-    'record_failed' => l10n.paymentAttemptReasonRecordFailed,
-    'approved_not_captured' => l10n.paymentAttemptReasonApprovedNotCaptured,
-    final other => '${other ?? ''}',
+  final reason = switch (event.paymentAttemptProblem) {
+    PaymentAttemptProblem.unreachable => l10n.paymentAttemptReasonUnreachable,
+    PaymentAttemptProblem.refused => l10n.paymentAttemptReasonRefused,
+    PaymentAttemptProblem.notConfigured => l10n.paymentAttemptReasonNotConfigured,
+    PaymentAttemptProblem.unknownOrder => l10n.paymentAttemptReasonUnknownOrder,
+    PaymentAttemptProblem.mismatch => l10n.paymentAttemptReasonMismatch,
+    PaymentAttemptProblem.unexpectedAnswer => l10n.paymentAttemptReasonUnexpectedAnswer,
+    PaymentAttemptProblem.recordFailed => l10n.paymentAttemptReasonRecordFailed,
+    PaymentAttemptProblem.approvedNotCaptured => l10n.paymentAttemptReasonApprovedNotCaptured,
+    PaymentAttemptProblem.unknown => '${event.payload['reason'] ?? ''}',
   };
   final line = l10n.eventPaymentAttemptUnreadable(
     '${event.payload['reference'] ?? ''}',
@@ -434,11 +435,11 @@ String _paymentAttemptUnreadableLine(
     _providerNames[provider] ?? provider,
     reason,
   );
-  return switch (event.payload['ended']) {
-    'read' => '$line · ${l10n.eventPaymentAttemptNoticeRead}',
-    'settled' => '$line · ${l10n.eventPaymentAttemptNoticeSettled}',
-    'ended' => '$line · ${l10n.eventPaymentAttemptNoticeEnded}',
-    _ => line,
+  return switch (event.paymentAttemptEnd) {
+    PaymentAttemptEnd.read => '$line · ${l10n.eventPaymentAttemptNoticeRead}',
+    PaymentAttemptEnd.settled => '$line · ${l10n.eventPaymentAttemptNoticeSettled}',
+    PaymentAttemptEnd.ended => '$line · ${l10n.eventPaymentAttemptNoticeEnded}',
+    PaymentAttemptEnd.open => line,
   };
 }
 
