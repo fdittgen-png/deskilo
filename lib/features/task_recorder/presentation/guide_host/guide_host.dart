@@ -171,7 +171,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
       _attentionRevision++;
       _revealStep = step.id;
       _revealTimer?.cancel();
-      _revealTimer = Timer(const Duration(seconds: 5), () {
+      _revealTimer = Timer(_revealFor, () {
         _revealStep = null;
         _revealTimer = null;
       });
@@ -425,3 +425,6 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     );
   }
 }
+
+/// How long a guide step stays highlighted after it is shown.
+const Duration _revealFor = Duration(seconds: 5);

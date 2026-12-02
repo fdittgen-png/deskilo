@@ -38,7 +38,7 @@ class _ThreadState extends ConsumerState<WorkspaceApplicationThread> {
     super.initState();
     // Private admission threads are RPC-only, not a broadly readable table.
     // Refresh only this visible thread; no account-wide background polling.
-    _refresh = Timer.periodic(const Duration(seconds: 15), (_) {
+    _refresh = Timer.periodic(_threadRefresh, (_) {
       if (_pages.isEmpty &&
           ref.read(authStateProvider).value == widget.account) {
         ref
@@ -227,3 +227,6 @@ class _ThreadState extends ConsumerState<WorkspaceApplicationThread> {
     );
   }
 }
+
+/// How often the open admission thread is read again while it is on screen.
+const Duration _threadRefresh = Duration(seconds: 15);

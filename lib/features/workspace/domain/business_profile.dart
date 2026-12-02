@@ -15,7 +15,29 @@ const String businessKindKey = 'business.kind';
 const String businessShopTypeKey = 'business.shop_type';
 
 /// The types of shop, in the order the owner is offered them.
-const List<String> shopTypes = ['grocery', 'bakery', 'butcher', 'florist', 'corner_shop'];
+enum ShopType {
+  grocery('grocery'),
+  bakery('bakery'),
+  butcher('butcher'),
+  florist('florist'),
+  cornerShop('corner_shop');
+
+  const ShopType(this.wire);
+
+  /// The value of [businessShopTypeKey].
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is a [grocery], the default.
+  static ShopType fromWire(String? raw) {
+    for (final t in values) {
+      if (t.wire == raw) return t;
+    }
+    return grocery;
+  }
+}
+
+/// The types of shop as their setting values, in the order offered.
+final List<String> shopTypes = [for (final t in ShopType.values) t.wire];
 
 /// The setting holding the further kinds, comma-separated.
 const String businessMoreKindsKey = 'business.more_kinds';

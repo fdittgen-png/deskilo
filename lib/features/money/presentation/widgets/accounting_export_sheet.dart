@@ -10,6 +10,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_capability.dart';
 import '../../domain/accounting_format.dart';
+import '../../domain/accounting_targets_saft.dart';
 
 /// Picks the accounting export (#669).
 ///
@@ -202,10 +203,12 @@ String accountingFormatName(AppLocalizations l10n, AccountingFormat format) => s
   ExportKind.bookReport => format.id,
 };
 
-String _saftFinancialName(AppLocalizations l10n, String id) => switch (id) {
-  'saft_no' => l10n.invoiceExportSafTNo,
-  'faia_lu' => l10n.invoiceExportFaiaLu,
-  'saft_at' => l10n.invoiceExportSafTAt,
-  'saft_oecd_full' => l10n.invoiceExportSafTFull,
-  _ => id,
+String _saftFinancialName(AppLocalizations l10n, String id) => switch (SaftFinancialFile.of(id)) {
+  SaftFinancialFile.norway => l10n.invoiceExportSafTNo,
+  SaftFinancialFile.luxembourg => l10n.invoiceExportFaiaLu,
+  SaftFinancialFile.austria => l10n.invoiceExportSafTAt,
+  SaftFinancialFile.oecdFull => l10n.invoiceExportSafTFull,
+  SaftFinancialFile.denmark => l10n.invoiceExportSafTDk,
+  SaftFinancialFile.romania => l10n.invoiceExportSafTRo,
+  SaftFinancialFile.unknown => id,
 };

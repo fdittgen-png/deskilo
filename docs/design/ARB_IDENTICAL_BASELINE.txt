@@ -563,6 +563,7 @@ it instanceStepSchema
 it invitationServerRow
 it invoiceExportDatev
 it invoiceExportSafTAt
+it invoiceExportSafTRo
 it invoicePdfProforma
 it invoicePdfProformaNamed
 it invoiceSentTestChip

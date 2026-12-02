@@ -12,6 +12,8 @@
   "taxRefSafTKeys": "SAF-T Financial (formato saf_t): la clave saf_t/<rol> asigna las cuentas de un rol contable a su código estándar, introducido como cuenta (Noruega: el GroupingCode, con su GroupingCategory como etiqueta; Luxemburgo: el StandardAccountID); la clave saf_t/tax:<output|input>:<grupo> indica el código de IVA estándar de un grupo de tipos como código de impuesto (Noruega).",
   "journalOpeningRefused": "Los saldos de apertura (del {from} al {to}) no se han podido contabilizar: {reason}",
   "invoiceExportSafTAt": "SAF-T AT (Austria)",
+  "invoiceExportSafTDk": "SAF-T Financial (Dinamarca)",
+  "invoiceExportSafTRo": "D406 SAF-T (Rumanía)",
   "saftProfitBasisLabel": "Forma de determinar el beneficio",
   "saftProfitBasisHelper": "La disposición de la ley austriaca del impuesto sobre la renta que siguen los libros, tal como la indica la cabecera del SAF-T AT.",
   "saftIndustryCodeLabel": "Código de sector (Branchenkennzahl)",

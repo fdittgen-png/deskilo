@@ -120,21 +120,21 @@ class _DemoAssistants {
         ConfirmationStatus.pending,
         'demo-room-request-event',
         'space_reservation',
-        const Duration(minutes: 40),
+        _askedThisMorning,
       )
       ..confirmations['demo-confirm-quota'] = request(
         'demo-confirm-quota',
         ConfirmationStatus.acknowledged,
         'demo-quota-done',
         'quota',
-        const Duration(days: 1),
+        _askedYesterday,
       )
       ..confirmations['demo-confirm-expense'] = request(
         'demo-confirm-expense',
         ConfirmationStatus.declined,
         'demo-expense-refused',
         'expense',
-        const Duration(days: 3),
+        _askedThreeDaysAgo,
       )
       ..onAnswered = (c, {required accept}) async {
         // Confirming approves what the assistant asked to approve; declining
@@ -183,3 +183,9 @@ List<Override> demoAssistantOverrides(DemoFixture fixture) {
     mcpOnboardingRepositoryProvider.overrideWithValue(held.onboarding),
   ];
 }
+
+/// How long ago the Demo's assistant asked: the room this morning, the quota
+/// yesterday, the expense three days ago.
+const Duration _askedThisMorning = Duration(minutes: 40);
+const Duration _askedYesterday = Duration(days: 1);
+const Duration _askedThreeDaysAgo = Duration(days: 3);

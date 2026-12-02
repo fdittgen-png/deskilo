@@ -11,7 +11,10 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/search_result.dart';
 
 class SearchRun {
-  SearchRun({this.perSource = 6, this.timeout = const Duration(seconds: 4)});
+  SearchRun({this.perSource = 6, this.timeout = sourceWait});
+
+  /// How long one source may take before the search shows the others without it.
+  static const Duration sourceWait = Duration(seconds: 4);
 
   /// The most results one source gives.
   final int perSource;
