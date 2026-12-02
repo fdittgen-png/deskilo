@@ -13,7 +13,13 @@
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
+      "lib/core/demo/data/purchase_repository.dart": 504,
+
       "lib/core/demo/data/reservation_repository.dart": 760,
+
+      "lib/core/demo/demo_dataset.dart": 501,
+
+      "lib/core/demo/seed/demo_purchase_seed.dart": 501,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 

@@ -2,7 +2,6 @@
 //
 // #2494 — what the reservation detail sheet's buttons do, and how far a
 // booking may still be extended or shortened; the sheet decides which show.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/act_trace.dart';

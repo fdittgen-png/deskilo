@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
 import 'purchase_receipt_line.dart';

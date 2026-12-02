@@ -5,10 +5,10 @@
 // part-paid by a transfer recorded against its payable. It is what the stock's trace follows from a
 // delivery to its bill and its payment, and from the bill back to the goods; nothing here is a
 // provider's acceptance or a bank reconciliation.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
 

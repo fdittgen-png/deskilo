@@ -7,13 +7,13 @@
 // full, paid in part, written off and refunded, and the rent and the utilities
 // the space itself pays every month. Everything is placed relative to the
 // seeded instant (ADR 0028).
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/site.dart';
+import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';

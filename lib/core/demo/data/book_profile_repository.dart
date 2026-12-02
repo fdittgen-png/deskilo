@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
@@ -15,6 +14,7 @@ import '../../../features/money/domain/posting_rules_purchases.dart';
 import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/retention_hold.dart';
 import '../../../features/money/domain/vat_input.dart';
+import '../../time/calendar_days.dart';
 import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Synthetic monthly invoices and matched payments for city demos.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -10,6 +9,7 @@ import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/money/domain/service_item.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 

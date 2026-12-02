@@ -6,9 +6,9 @@
 // reversed by the provider (waiting for someone who sees the finances), one
 // whose order the provider never answered. Amounts are the bills' own, in the
 // business's currency; the reversal names its amount and currency.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 
 /// Seeds the intents of the Demo's online payments on [money], and tells its

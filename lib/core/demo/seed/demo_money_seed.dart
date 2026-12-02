@@ -5,7 +5,6 @@
 // payments behind them, VAT rates, a recurring expense with its due
 // occurrence and the usage the bookings counted. Every date follows the
 // seeded instant.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -13,6 +12,7 @@ import '../../../features/money/domain/einvoice_gateway.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/money/domain/usage_record.dart';
 import '../../../features/reservations/domain/reservation.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_history_seed.dart';
 import 'demo_people_seed.dart';

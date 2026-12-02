@@ -5,10 +5,9 @@
 // one draft being prepared, and one cancelled, so the list, the print, the
 // edit, a delivery and the cancellation can all be tried. Sending stays in
 // the Demo: nothing is e-mailed.
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
+import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 
 /// The Demo shop's own items, by order number (the shop keeps them in stock).

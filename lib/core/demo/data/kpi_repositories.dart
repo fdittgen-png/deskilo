@@ -7,7 +7,6 @@
 // nothing to show. The cost figures (contribution, depreciation, unbilled
 // commitments) still need the server's ledger of every source and stay
 // unavailable.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -16,6 +15,7 @@ import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../time/calendar_days.dart';
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 import 'reservation_repository.dart';

@@ -6,7 +6,6 @@
 // and their answers, badges (one revoked), shared documents, and the
 // conversations of the week. Every value is invented, every link points
 // at example.test (RFC 2606), every date follows the seeded instant.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/workspace/domain/conversation.dart';
@@ -16,6 +15,7 @@ import '../../../features/workspace/domain/workspace_document.dart';
 import '../../../features/workspace/domain/workspace_field.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../../features/workspace/domain/workspace_role.dart';
+import '../../time/calendar_days.dart';
 import '../data/workspace_fields_repository.dart';
 import '../data/workspace_repository.dart';
 import '../data/workspace_roles_repository.dart';

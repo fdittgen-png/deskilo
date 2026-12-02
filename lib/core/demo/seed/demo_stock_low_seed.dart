@@ -3,8 +3,8 @@
 // #4294 -- the shop's two items below their reorder point (the coffee beans and the syrup) have told
 // the owner once each, as the server tells it: the inbox row names the item and the site, what is on
 // hand and the point, and opens the Reorder page.
-import 'package:deskilo/core/time/calendar_days.dart';
 import '../../../features/events/domain/workspace_event.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_stock_ids.dart';
 import '../data/event_repository.dart';
 

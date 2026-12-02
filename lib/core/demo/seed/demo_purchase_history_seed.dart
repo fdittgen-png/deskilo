@@ -18,11 +18,11 @@
 //
 // #4367 -- the oat milk the shop bought on its Saturday and paid in cash out of the front counter's drawer
 // (demo_till_saturday.dart's paid-out names the bill): an approved bill of the coffee supplier, paid the same day.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_till_saturday.dart';
 import '../data/purchase_repository.dart';
 import 'demo_lease_seed.dart';

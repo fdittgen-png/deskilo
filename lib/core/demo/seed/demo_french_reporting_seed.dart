@@ -2,11 +2,11 @@
 //
 // #4163 -- what the French Demo shows of the e-reporting: a business with no
 // VAT number and a private customer's goods-and-service invoice.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/application/jurisdiction/installed_vat_filings.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_frozen_capacity.dart';
 import 'demo_people_seed.dart';

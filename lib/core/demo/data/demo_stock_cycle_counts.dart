@@ -7,7 +7,6 @@
 // store its counts page reads, so the approval flow is the one already there; a blind counter is told
 // the line is counted and never what the ledger held; a skip needs a reason; a task is complete when
 // every line is counted or skipped. Nothing leaves the process.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/stock/domain/stock_count_tasks.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -20,6 +19,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../codes/dk_code.dart';
 import '../../data/page_sizes.dart';
+import '../../time/calendar_days.dart';
 import '../demo_replay.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';

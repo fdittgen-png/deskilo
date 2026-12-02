@@ -13,7 +13,6 @@
 // net + 20 % VAT = EUR 642.00. A2 is EUR 60.00 and nothing is paid; A3 is
 // EUR 108.00 and paid; the printer's bill is EUR 120.00 and unpaid. They are
 // arithmetic fixtures, not a tax treatment of any jurisdiction.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay, yearMonth;
 import 'package:meta/meta.dart';
@@ -28,6 +27,7 @@ import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
+import '../../time/calendar_days.dart';
 import '../data/business_kind_repository.dart';
 import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';

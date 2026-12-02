@@ -143,3 +143,6 @@ demoFeatureImports reservations // #4404 the Demo mirrors the features by design
 demoFeatureImports stock // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports visits // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports workspace // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
+fileLength lib/core/demo/data/purchase_repository.dart // #4420 the demo claims' arrival is three weeks before today by the calendar (_threeWeeksBefore), not 21 days of 24 hours; the file stood at 500
+fileLength lib/core/demo/demo_dataset.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500
+fileLength lib/core/demo/seed/demo_purchase_seed.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500

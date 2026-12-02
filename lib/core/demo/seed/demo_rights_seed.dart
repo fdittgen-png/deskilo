@@ -2,9 +2,8 @@
 //
 // #3278 — two rights requests addressed to the demo space, so the personal
 // data admin's screen has something to record, extend, complete or refuse.
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/profile/domain/rights_request.dart';
+import '../../time/calendar_days.dart';
 import '../demo_dataset.dart';
 
 /// The two open requests, dated around [now].

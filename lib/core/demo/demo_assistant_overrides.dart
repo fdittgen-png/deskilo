@@ -8,7 +8,6 @@
 // would have; revoking the connection closes what still waits. Only the
 // outward edge is the Demo's: the screens are the real ones, and nothing
 // leaves the device.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/auth/domain/identity_binding.dart';
@@ -19,6 +18,7 @@ import '../../features/mcp/domain/mcp_admin.dart';
 import '../../features/mcp/domain/mcp_connection.dart';
 import '../../features/mcp/providers/assistant_setup_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
+import '../time/calendar_days.dart';
 import 'data/action_confirmation_repository.dart';
 import 'data/identity_binding_repository.dart';
 import 'data/mcp_admin_repository.dart';

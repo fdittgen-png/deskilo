@@ -17,14 +17,13 @@
 // who would read it are invented. Nothing reaches a real space.
 import 'dart:async';
 
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/directory/domain/messenger.dart';
 import '../../../features/directory/domain/public_workspace.dart';
 import '../../../features/visits/domain/guest_participation.dart';
 import '../../../features/workspace/domain/bi_query.dart';
 import '../../../features/workspace/domain/bi_report_definition.dart';
 import '../../../features/workspace/domain/bi_saved_view.dart';
+import '../../time/calendar_days.dart';
 import '../data/connected_installations.dart';
 import '../data/guest_participation_repository.dart';
 import '../data/messenger_repository.dart';

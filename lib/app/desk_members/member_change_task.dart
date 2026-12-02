@@ -11,7 +11,6 @@
 // months it frees, and the bookings that fall in them. After it, each
 // member's line says the date, a refused date the earliest it can take, and
 // a pause what the server answered.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +19,7 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/ids/request_id.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/calendar_days.dart';
 import '../../core/time/clock.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';

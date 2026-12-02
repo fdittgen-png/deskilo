@@ -5,13 +5,13 @@
 // device the visitor holds is not the tablet: its enrolment store starts
 // empty and lives in memory, so enrolling it in the Demo writes nothing to
 // the platform's secure storage.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../../features/workspace/domain/kiosk_device.dart';
 import '../../../features/workspace/providers/kiosk_device_providers.dart';
 import '../../backend/kiosk_credential_store.dart';
+import '../../time/calendar_days.dart';
 import '../demo_dataset.dart';
 import '../demo_fixture.dart';
 

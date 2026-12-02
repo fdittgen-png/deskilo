@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Synthetic plans and booking history for the London and New York demos.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -11,6 +10,7 @@ import '../../../features/plan/domain/office.dart';
 import '../../../features/plan/domain/plan_image.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/reservations/domain/reservation.dart';
+import '../../time/calendar_days.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 

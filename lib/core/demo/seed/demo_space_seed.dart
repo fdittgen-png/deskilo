@@ -4,14 +4,13 @@
 // meeting room booked as a whole, a team desk, seat accessories, closure
 // days around the demo's "today". Every date follows the session's
 // seeded instant, never a literal.
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/plan/domain/desk.dart';
 import '../../../features/plan/domain/grid_geometry.dart';
 import '../../../features/plan/domain/level.dart';
 import '../../../features/plan/domain/office.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../time/calendar_days.dart';
 import '../data/accessory_repository.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/workspace_repository.dart';

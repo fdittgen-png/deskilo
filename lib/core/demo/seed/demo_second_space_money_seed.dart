@@ -5,13 +5,13 @@
 // transfers that paid them, Ada's bill of this month still open — the one
 // Me › Home names beside what she owes nobody at home — and her request
 // for two more half-days, waiting for Jonas.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/events/domain/event_decision.dart';
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/service_item.dart';
+import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';

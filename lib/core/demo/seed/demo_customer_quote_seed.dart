@@ -3,10 +3,9 @@
 // #4166 (cut 2) -- the reference organisation's quotes: one sent to Atelier Lumi
 // (1.5 hours of consulting, valid for a month), one draft for Hanna Weiss that
 // was never sent. They are synthetic and belong to the Demo's seller space alone.
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
+import '../../time/calendar_days.dart';
 import '../data/fake_customer_quotes.dart';
 
 const _consulting = StandaloneLine(

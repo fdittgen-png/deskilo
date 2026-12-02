@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Synthetic purchases; no vendor is contacted.
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/supplier_repository.dart';

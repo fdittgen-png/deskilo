@@ -12,7 +12,6 @@
 // literal date. The demo's "today" is fixed on one day (13 May 2026, see
 // fixture_clock.dart) whatever the real date, so the story always has a
 // booking for today; the Demo bar names that date (ADR 0028, #3601).
-import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
@@ -23,6 +22,7 @@ import '../../features/plan/domain/seat.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/workspace/domain/member.dart';
+import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/fixture_clock.dart';

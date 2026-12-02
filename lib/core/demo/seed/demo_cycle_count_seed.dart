@@ -3,9 +3,8 @@
 // #4295 -- the Demo's high-value shelf plan made its task nine days ago and it is still open past the
 // business's overdue days, so the owner has been told once, as the server tells it: the inbox row names
 // the plan and opens the cycle counts, where the open task is.
-import 'package:deskilo/core/time/calendar_days.dart';
-
 import '../../../features/events/domain/workspace_event.dart';
+import '../../time/calendar_days.dart';
 import '../data/event_repository.dart';
 
 /// Adds the overdue notice of the Demo's open cycle count task to [events].
