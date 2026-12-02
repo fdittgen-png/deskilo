@@ -466,7 +466,7 @@ class _TillState extends ConsumerState<_Till> {
               onRemove: (i) => unawaited(_session.remove(i)), onLot: (i) => unawaited(chooseTillLot(context, ref.read(tillLotsPortProvider), _session, i)),
               onPay: () => unawaited(_pay(state)),
               onNext: _session.next,
-              onRetry: () => unawaited(_session.retry()),
+              onRetry: () => unawaited(_session.retry()), onAskApproval: switch (ref.watch(tillDiscountApprovalPortProvider)) { final a? => () => unawaited(askTillDiscountApproval(context, _session, a)), null => null },
               onConfirm: () => unawaited(_session.confirmSale()),
               offline: offline,
               onSendOffline: () => unawaited(_session.reconnect(force: true)),

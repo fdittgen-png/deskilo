@@ -35502,6 +35502,10 @@
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsApproveCounterDiscounts": "Give a till line a discount above the business's limit, or approve one for another cashier with your PIN at the till; the line keeps who approved it. Without it, a discount above the limit needs someone who holds this right.",
+  "@permAllowsApproveCounterDiscounts": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
   "permAllowsApproveExpenses": "Approve the expenses members submit.",
   "@permAllowsApproveExpenses": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -35665,6 +35669,10 @@
   "permAllowsWorkspaceSettings": "Edit the space's identity, booking rules and features.",
   "@permAllowsWorkspaceSettings": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permApproveCounterDiscounts": "Approve a discount above the limit at the till",
+  "@permApproveCounterDiscounts": {
+    "description": "#4575 a discount above the limit approved at the till"
   },
   "permApproveExpenses": "Approve expenses",
   "@permApproveExpenses": {
@@ -56581,6 +56589,60 @@
         "type": "String"
       }
     }
+  },
+  "tillDiscountApproveAsk": "Ask a supervisor",
+  "@tillDiscountApproveAsk": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveConfirm": "Approve",
+  "@tillDiscountApproveConfirm": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveLocked": "Too many wrong PINs for this person: try again later. The line keeps its price.",
+  "@tillDiscountApproveLocked": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveNobody": "Nobody here may approve a discount above the limit.",
+  "@tillDiscountApproveNobody": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveNotAllowed": "This person may not approve a discount above the limit. The line keeps its price.",
+  "@tillDiscountApproveNotAllowed": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApprovePin": "Their PIN",
+  "@tillDiscountApprovePin": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveStale": "The sale changed meanwhile: ask again.",
+  "@tillDiscountApproveStale": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApproveTitle": "A supervisor approves {percent} off",
+  "@tillDiscountApproveTitle": {
+    "description": "#4575 a discount above the limit approved at the till",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDiscountApproveWrongPin": "This PIN is not right for this person. The line keeps its price.",
+  "@tillDiscountApproveWrongPin": {
+    "description": "#4575 a discount above the limit approved at the till"
+  },
+  "tillDiscountApprovedBy": "Discount approved by {name}",
+  "@tillDiscountApprovedBy": {
+    "description": "#4575 a discount above the limit approved at the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDiscountApprover": "Supervisor",
+  "@tillDiscountApprover": {
+    "description": "#4575 a discount above the limit approved at the till"
   },
   "tillDiscountBeyond": "This discount is beyond what the business allows at the till.",
   "@tillDiscountBeyond": {

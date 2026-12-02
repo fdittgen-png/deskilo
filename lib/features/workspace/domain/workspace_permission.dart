@@ -169,7 +169,11 @@ enum WorkspacePermission {
 
   /// #4476 — sell a till line at a price other than the item's, with a reason the receipt keeps. Without it a till line
   /// is sold at the item's price. An admin default.
-  overrideTillPrice;
+  overrideTillPrice,
+
+  /// #4575 — approve a till line's discount above the business's limit: at the till with their PIN for another cashier,
+  /// or by giving it themselves. The line keeps who approved it. An admin default.
+  approveCounterDiscounts;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
@@ -223,6 +227,8 @@ Set<WorkspacePermission> defaultPermissionsFor(PermissionRole role) =>
           WorkspacePermission.configureTill,
           // #4476 — admins change a price at the till, with a reason.
           WorkspacePermission.overrideTillPrice,
+          // #4575 — admins approve a discount above the limit at the till.
+          WorkspacePermission.approveCounterDiscounts,
         },
       PermissionRole.member => <WorkspacePermission>{},
     };

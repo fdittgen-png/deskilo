@@ -27087,6 +27087,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Entrar en la producción de un par de desarrollo y producción.';
 
   @override
+  String get permAllowsApproveCounterDiscounts =>
+      'Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN en la caja; la línea guarda quién lo aprobó. Sin este derecho, un descuento por encima del límite necesita a alguien que lo tenga.';
+
+  @override
   String get permAllowsApproveExpenses =>
       'Aprobar los gastos que presentan los miembros.';
 
@@ -27247,6 +27251,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Editar la identidad del espacio, sus reglas de reserva y sus funciones.';
+
+  @override
+  String get permApproveCounterDiscounts =>
+      'Aprobar un descuento por encima del límite en la caja';
 
   @override
   String get permApproveExpenses => 'Aprobar gastos';
@@ -43779,6 +43787,48 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillDepositMissing(String name) {
     return 'El depósito de $name no está a la venta en el mostrador. No se ha añadido nada.';
   }
+
+  @override
+  String get tillDiscountApproveAsk => 'Pedir a un responsable';
+
+  @override
+  String get tillDiscountApproveConfirm => 'Aprobar';
+
+  @override
+  String get tillDiscountApproveLocked =>
+      'Demasiados PIN erróneos para esta persona: inténtelo más tarde. La línea mantiene su precio.';
+
+  @override
+  String get tillDiscountApproveNobody =>
+      'Nadie aquí puede aprobar un descuento por encima del límite.';
+
+  @override
+  String get tillDiscountApproveNotAllowed =>
+      'Esta persona no puede aprobar un descuento por encima del límite. La línea mantiene su precio.';
+
+  @override
+  String get tillDiscountApprovePin => 'Su PIN';
+
+  @override
+  String get tillDiscountApproveStale =>
+      'La venta cambió mientras tanto: vuelva a pedirlo.';
+
+  @override
+  String tillDiscountApproveTitle(String percent) {
+    return 'Un responsable aprueba $percent de descuento';
+  }
+
+  @override
+  String get tillDiscountApproveWrongPin =>
+      'Este PIN no es el de esta persona. La línea mantiene su precio.';
+
+  @override
+  String tillDiscountApprovedBy(String name) {
+    return 'Descuento aprobado por $name';
+  }
+
+  @override
+  String get tillDiscountApprover => 'Responsable';
 
   @override
   String get tillDiscountBeyond =>
