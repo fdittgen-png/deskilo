@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
@@ -37,6 +38,7 @@ import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sales_tax.dart';
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_labels.dart';
 import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -477,6 +479,19 @@ void main() {
           expect(f.key, f.name.wire);
         }
       }
+    });
+  });
+
+  group('purchase purpose (what a bought line is for)', () {
+    test('every purpose reads back and has its own words; one from the future asks for a review', () {
+      for (final p in PurchasePurpose.values) {
+        expect(PurchasePurpose.fromWire(p.wire), p);
+      }
+      expect({for (final p in PurchasePurpose.values) purchasePurposeLabel(_en, p)},
+          hasLength(PurchasePurpose.values.length));
+      expect(PurchasePurpose.fromWire('lease_future'), PurchasePurpose.unresolved);
+      expect(PurchasePurpose.fromWire(null), PurchasePurpose.unresolved);
+      expect(purchasePurposeLabel(_en, PurchasePurpose.unresolved), _en.purchasesPurposeReview);
     });
   });
 

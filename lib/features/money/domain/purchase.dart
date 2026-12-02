@@ -55,6 +55,33 @@ enum PurchaseState {
 
 /// One line of a document. A null `taxCents` is "the document did not say",
 /// never zero; a stated zero is a different, valid value.
+/// #2576/#4418 -- what a purchase line is for, decoded once from its
+/// `recognition_kind`, in the order the forms offer it.
+enum PurchasePurpose {
+  operating('operating'),
+  stock('stock'),
+  asset('asset'),
+  prepayment('prepayment'),
+  deposit('deposit'),
+
+  /// Nobody classified it yet, or a newer server named a purpose this app
+  /// does not know (#3730): it asks for a review and books as an expense.
+  unresolved('unresolved');
+
+  const PurchasePurpose(this.wire);
+
+  /// The name the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; a purpose it does not know is [unresolved].
+  static PurchasePurpose fromWire(String? raw) {
+    for (final p in values) {
+      if (p.wire == raw) return p;
+    }
+    return unresolved;
+  }
+}
+
 class PurchaseLine {
   const PurchaseLine({
     required this.lineNo,
@@ -103,6 +130,9 @@ class PurchaseLine {
   final double? taxRatePercent;
   final int? recoverableTaxCents;
   final String recognitionKind;
+
+  /// [recognitionKind] as this app reads it.
+  PurchasePurpose get purpose => PurchasePurpose.fromWire(recognitionKind);
 
   /// #2573 — where the cost belongs: a site of the space, and/or one of its
   /// levels, offices, desks or seats (a resource names its site); null when

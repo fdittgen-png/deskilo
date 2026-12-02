@@ -301,9 +301,9 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
         isExpanded: true,
         decoration: InputDecoration(labelText: l10n.purchasesPurpose),
         items: [
-          for (final p in purchasePurposes)
+          for (final p in PurchasePurpose.values)
             DropdownMenuItem(
-              value: p,
+              value: p.wire,
               child: Text(purchasePurposeLabel(l10n, p)),
             ),
         ],

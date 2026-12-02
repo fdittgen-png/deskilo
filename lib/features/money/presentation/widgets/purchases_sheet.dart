@@ -437,7 +437,7 @@ class _PurchaseDetailView extends ConsumerWidget {
                 else
                   l10n.purchasesTaxNotStated,
                 // #2573 — what it is for and where its cost belongs.
-                purchasePurposeLabel(l10n, line.recognitionKind),
+                purchasePurposeLabel(l10n, line.purpose),
                 if (line.placeName.isNotEmpty) line.placeName,
               ].join(' · '),
             ),
