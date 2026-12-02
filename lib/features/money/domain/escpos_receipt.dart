@@ -96,6 +96,7 @@ class ReceiptPrint {
     this.copyMark = '',
     this.footer = '',
     this.qr = '',
+    this.note = '',
   });
 
   final String business;
@@ -118,6 +119,9 @@ class ReceiptPrint {
   /// The word that marks a reprint (`COPY`); empty on the original. A copy prints the same document under it.
   final String copyMark;
   final String footer;
+
+  /// #4583 -- the customer's note the sale was made with, printed under the payment; empty for none.
+  final String note;
 
   /// What the QR code carries (for instance the address that shows the receipt); empty for none.
   final String qr;
@@ -157,6 +161,7 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
     out.pair(t.label, t.amount, cols);
   }
   if (receipt.change.isNotEmpty) out.pair(receipt.changeLabel, receipt.change, cols);
+  if (receipt.note.isNotEmpty) out.line('\n${receipt.note}');
   if (receipt.footer.isNotEmpty || receipt.qr.isNotEmpty) out.align(1);
   if (receipt.footer.isNotEmpty) out.line('\n${receipt.footer}');
   if (receipt.qr.isNotEmpty) out.qr(receipt.qr);
@@ -217,10 +222,11 @@ class _Bytes {
 
   Uint8List take() => _b.toBytes();
 
+  /// The bytes of [s] as printed text: a control character is a space, never a command to the printer.
   List<int> text(String s) {
     final out = <int>[];
     for (final r in s.runes) {
-      out.add(profile.codePage.byteOf(_plain(r)) ?? 0x3F);
+      out.add(r < 0x20 || r == 0x7F ? 0x20 : profile.codePage.byteOf(_plain(r)) ?? 0x3F);
     }
     return out;
   }

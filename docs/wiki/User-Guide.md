@@ -3508,6 +3508,8 @@ To choose the lot yourself, press **Choose the lot** on the line: the lots on ha
 
 The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
 
+**Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
+
 <!-- anchor: user.money.till.keys -->
 #### Quick keys
 
@@ -3517,6 +3519,8 @@ Every item sold at the counter is a key, in the colour its item group gives it. 
 #### Weighed goods
 
 An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
+
+To sell it **By price**, tap that choice and type the **Amount asked**, for example 5.00 of cheese: the till shows the exact weight it gives at the item's price and rings that weight up, and the line keeps *5.00 asked*. When no weight comes to the amount exactly, the till says the amount the weight comes to. An amount of 0 is refused under its field.
 
 <!-- anchor: user.money.till.pay -->
 #### Take cash
@@ -3619,7 +3623,9 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Widgets you can add
 
-**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the customer note and the other tools. An item key asks which item it sells; a function key asks which function it runs.
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer's note. An item key asks which item it sells; a function key asks which function it runs.
+
+At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Preview

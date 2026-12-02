@@ -32116,6 +32116,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The words at the foot of a till receipt';
 
   @override
+  String get reportFieldMeaningReceiptNote =>
+      'The customer\'s note the sale was made with';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'The tax included in a till document\'s total';
 
@@ -43167,6 +43171,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Weight: $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'The amount the customer asks for, for example 5.00: the till works out the exact weight.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Type an amount above zero that this item\'s price can give.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Only a weighed item is sold by price, at its own price.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount asked';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'The weight comes to $amount, the nearest amount it can.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Amount asked';
+
+  @override
   String get tillBasketEmpty => 'Tap an item to start a sale.';
 
   @override
@@ -43832,6 +43866,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLayoutAdd => 'Add a widget';
 
   @override
+  String tillLayoutBasketLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '$count line',
+      zero: 'No line yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillLayoutCalcPrice => 'Use as price';
 
   @override
@@ -44126,6 +44172,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'Nothing is numbered and nothing is taken until the country\'s operation is supported.';
+
+  @override
+  String get tillNoteAdd => 'Add a note';
+
+  @override
+  String get tillNoteHint => 'Printed on the customer\'s receipt';
+
+  @override
+  String get tillNoteOffline => 'No note while the till sells offline';
+
+  @override
+  String get tillNoteTitle => 'Note on the receipt';
 
   @override
   String get tillNothingToReprint => 'No sale to print again yet.';
@@ -44584,6 +44642,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Piece $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'By price';
+
+  @override
+  String get tillWeighByWeight => 'By weight';
 
   @override
   String get tillWeighFirst => 'Weigh this item first.';

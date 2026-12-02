@@ -53,9 +53,10 @@ const _mirrors = <Mirror>[
   Mirror('ServiceLimits.categoryMaxLength (0711)', _service, 'categoryMaxLength', r'char_length\(category\) between 1 and (\d+)'),
   Mirror('kTillNameMaxLength (0907)', _drawer, 'kTillNameMaxLength', r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)',
       migration: '0907'),
-  // #4514 -- a business's own cash reason is a name of at most this many characters; a difference names a reason.
-  Mirror('kCashReasonNameMaxLength (0999)', 'lib/features/money/domain/cash_reason.dart', 'kCashReasonNameMaxLength',
-      r'name text check \(name is null or char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '0999'),
+  // #4514 -- a business's own cash reason is a name of at most this many characters; a difference names a reason. #4554:
+  // the column keeps an old setting's longer words, so the bound a typed name meets is the save's (1056).
+  Mirror('kCashReasonNameMaxLength (1056)', 'lib/features/money/domain/cash_reason.dart', 'kCashReasonNameMaxLength',
+      r'if v_name is null or char_length\(v_name\) > (\d+) then', migration: '1056'),
   // #4530 -- a till category's name is at most this many characters, checked before the save.
   Mirror('kTillCategoryNameMaxLength (1019)', 'lib/features/money/domain/till_category.dart', 'kTillCategoryNameMaxLength',
       r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '1019'),

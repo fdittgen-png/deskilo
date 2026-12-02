@@ -18833,6 +18833,7 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
   "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -25764,6 +25765,13 @@
       }
     }
   },
+  "tillAskedGives": "Gewicht: {weight}",
+  "tillAskedHint": "Der Betrag, den die Kundschaft möchte, zum Beispiel 5,00: die Kasse berechnet das genaue Gewicht.",
+  "tillAskedInvalid": "Geben Sie einen Betrag über null ein, den der Preis dieses Artikels ergeben kann.",
+  "tillAskedItemRefused": "Nur ein gewogener Artikel wird nach Preis verkauft, zu seinem eigenen Preis.",
+  "tillAskedLine": "{amount} gewünscht",
+  "tillAskedRounded": "Das Gewicht ergibt {amount}, den nächstmöglichen Betrag.",
+  "tillAskedTitle": "Gewünschter Betrag",
   "tillBasketEmpty": "Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.",
   "tillBasketTitle": "Warenkorb",
   "tillCashExact": "Passend",
@@ -25980,6 +25988,7 @@
     "description": "#4366 the till: the quick keys, the name of their help symbol"
   },
   "tillLayoutAdd": "Element hinzufügen",
+  "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}",
   "tillLayoutCalcPrice": "Als Preis übernehmen",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
@@ -26125,6 +26134,10 @@
   },
   "tillNotReady": "In Ihrem Land noch nicht bereit: {operation}",
   "tillNotReadyHint": "Es wird nichts nummeriert und nichts kassiert, solange der Vorgang des Landes nicht unterstützt wird.",
+  "tillNoteAdd": "Notiz hinzufügen",
+  "tillNoteHint": "Wird auf den Kundenbon gedruckt",
+  "tillNoteOffline": "Keine Notiz, solange die Kasse offline verkauft",
+  "tillNoteTitle": "Notiz auf dem Bon",
   "tillNothingToReprint": "Noch kein Verkauf zum erneuten Drucken.",
   "tillOfflineBanner": "Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.",
   "@tillOfflineBanner": {
@@ -26491,6 +26504,8 @@
       }
     }
   },
+  "tillWeighByPrice": "Nach Preis",
+  "tillWeighByWeight": "Nach Gewicht",
   "tillWeighFirst": "Wiegen Sie diesen Artikel zuerst.",
   "@tillWeighFirst": {
     "description": "#4366 the till"

@@ -11,6 +11,7 @@ import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/settings/setting_group.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/directory/domain/message_event_kind.dart';
+import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
@@ -50,6 +51,7 @@ import 'package:deskilo/features/money/presentation/widgets/report_field_picker.
 import 'package:deskilo/features/profile/domain/rights_request.dart';
 import 'package:deskilo/features/profile/presentation/widgets/erasure_preview_view.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
+import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/workspace_data_report_values.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
 import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
@@ -674,6 +676,39 @@ void main() {
       expect(erasureStoreLabel(_en, 'invoices'), erasureStoreLabel(_en, 'ledger_entries'));
       expect(ErasureStoreKind.fromWire('analytics_future'), ErasureStoreKind.unknown);
       expect(erasureStoreLabel(_en, 'analytics_future'), 'analytics_future');
+    });
+  });
+
+  group('erasure outcome (what a controller recorded for a store)', () {
+    test('every outcome reads back; an unknown category asks for a look', () {
+      for (final o in ErasureOutcome.values) {
+        expect(ErasureOutcome.fromWire(o.wire), o);
+      }
+      expect(ErasureOutcome.fromWire('archived_future'), ErasureOutcome.failed);
+      expect(ErasureOutcome.fromWire(null), ErasureOutcome.failed);
+    });
+  });
+
+  group('sales line kind (the BI sales figures)', () {
+    test('every kind reads back; one this app does not name is other', () {
+      for (final k in SalesLineKind.values) {
+        if (k == SalesLineKind.other) continue;
+        expect(SalesLineKind.fromWire(k.wire), k);
+      }
+      expect(SalesLineKind.fromWire('voucher_future'), SalesLineKind.other);
+      expect(SalesLineKind.fromWire(''), SalesLineKind.other);
+    });
+  });
+
+  group('public host type (who runs a public space)', () {
+    test('every type reads back and is accepted; anything else reads as a person', () {
+      for (final t in PublicHostType.values) {
+        expect(PublicHostType.fromWire(t.wire), t);
+        expect(PublicHostType.accepts(t.wire), isTrue);
+      }
+      expect(PublicHostType.fromWire('cooperative'), PublicHostType.person);
+      expect(PublicHostType.accepts('cooperative'), isFalse);
+      expect(PublicHostType.accepts(null), isFalse);
     });
   });
 

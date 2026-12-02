@@ -12,6 +12,7 @@ import '../../../features/money/domain/counter_book.dart';
 import '../../../features/money/domain/counter_till.dart';
 import '../../../features/money/domain/till_keypad.dart';
 import '../../../features/money/domain/till_offline.dart';
+import '../../../features/money/domain/till_quantity.dart';
 import '../../codes/dk_code.dart';
 
 /// A refusal as the server words it: its code, and its reason (and limit) as the JSON detail.
@@ -42,6 +43,19 @@ class DemoTillPricing {
   static const demoMaxDiscountPercent = 10;
   final int maxDiscountPercent;
   final bool mayChangePrice;
+}
+
+/// #4574 -- a weighed item sold by price, as the server reads it: the quantity the amount asked gives at the item's own
+/// price ([listed]), never the one sent; an amount not above zero, or one asked at another price or brought back, refused.
+TillLine demoTillAskedLine(TillLine l, int listed) {
+  final asked = l.askedMinor;
+  if (asked == null) return l;
+  if (l.price != null || l.discount != null || l.returned) {
+    throw demoTillRefused(DkCode.dkl02, 'only a weighed item is sold by price, at its own price', reason: 'asked_item');
+  }
+  final quantity = tillQuantityForAmount(listed, asked);
+  if (quantity == null) throw demoTillRefused(DkCode.dkl02, 'an amount asked is above zero', reason: 'asked_amount');
+  return l.withQuantity(quantity);
 }
 
 /// The unit price of [l] in minor units: the item's [listed] one, another with the right and a reason, or a discount

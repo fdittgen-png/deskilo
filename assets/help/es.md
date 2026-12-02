@@ -3351,6 +3351,8 @@ Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lote
 
 La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía, dice *Toque un artículo para empezar una venta.* Toque una línea para cambiar su **Cantidad vendida**, o quítela con *Quitar … de la cesta*, mientras no esté pagada. El servidor vuelve a poner precio a cada línea tras un cambio, y la caja muestra el **Total a pagar** con los impuestos incluidos.
 
+**Añadir una nota** bajo las líneas escribe la nota del cliente de la venta: hasta 500 caracteres, impresa en el ticket bajo el pago. Cámbiela con **Nota en el ticket** mientras la venta no esté pagada; guardada vacía, desaparece. El siguiente cliente empieza sin nota. Mientras la caja vende sin conexión, una venta no guarda ninguna nota.
+
 #### Teclas rápidas
 
 Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo.
@@ -3358,6 +3360,8 @@ Cada artículo vendido en el mostrador es una tecla, del color que le da su grup
 #### Artículos pesados
 
 Un artículo vendido al peso pide su **Peso en** kg (en la unidad del artículo) al pulsar su tecla: escriba el peso exacto de la balanza, por ejemplo 0,350. Sin peso, o con un peso de 0, se rechaza con *Pese primero este artículo.* Pesar otra vez el mismo artículo añade exactamente ese peso a su línea.
+
+Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**, por ejemplo 5,00 de queso: la caja muestra el peso exacto que da al precio del artículo y registra ese peso, y la línea guarda *5,00 pedido*. Cuando ningún peso da el importe exacto, la caja indica el importe que da el peso. Un importe de 0 se rechaza bajo su campo.
 
 #### Cobrar en efectivo
 
@@ -3449,7 +3453,9 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 
 #### Los elementos que puede añadir
 
-**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, nota del cliente y las demás herramientas. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+**Añadir un elemento** muestra todo lo que una caja puede mostrar: teclas de artículo, teclas de categoría, teclas de función, teclado numérico, calculadora, campo de escaneo, cesta, total y cambio, billetes sugeridos, y nota del cliente. Una tecla de artículo pregunta qué artículo vende; una tecla de función pregunta qué función ejecuta.
+
+En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 
 #### Vista previa
 

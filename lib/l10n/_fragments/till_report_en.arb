@@ -42,5 +42,9 @@
   "reportFieldMeaningReceiptFooter": "The words at the foot of a till receipt",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
+  },
+  "reportFieldMeaningReceiptNote": "The customer's note the sale was made with",
+  "@reportFieldMeaningReceiptNote": {
+    "description": "#4583 report guide: meaning of receipt_note"
   }
 }

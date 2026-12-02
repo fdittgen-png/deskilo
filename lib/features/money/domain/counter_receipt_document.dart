@@ -170,6 +170,7 @@ class CounterReceiptDocument {
     required this.taxBreakdown,
     required this.operation,
     this.corrects,
+    this.note = '',
   });
 
   /// The one version this reader reads.
@@ -193,8 +194,12 @@ class CounterReceiptDocument {
 
   bool get isCorrection => corrects != null;
 
-  /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read.
-  factory CounterReceiptDocument.decode(Object? frozen) {
+  /// #4583 -- the customer's note the sale was made with, kept on the receipt beside its document; empty for none.
+  final String note;
+
+  /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read. [note] is the
+  /// customer's note the receipt keeps beside its document.
+  factory CounterReceiptDocument.decode(Object? frozen, {String note = ''}) {
     if (frozen is! Map) throw const CounterReceiptUnreadable('document');
     final r = JsonReader.of(frozen, context: 'counter_receipt');
     final version = r.raw('version');
@@ -227,6 +232,7 @@ class CounterReceiptDocument {
               number: corrects.textOrAbsent('number') ?? '',
               reason: corrects.textOrAbsent('reason') ?? '',
             ),
+      note: note,
     );
   }
 

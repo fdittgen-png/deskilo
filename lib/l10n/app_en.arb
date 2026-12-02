@@ -42103,6 +42103,10 @@
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
   },
+  "reportFieldMeaningReceiptNote": "The customer's note the sale was made with",
+  "@reportFieldMeaningReceiptNote": {
+    "description": "#4583 report guide: meaning of receipt_note"
+  },
   "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -56190,6 +56194,49 @@
       }
     }
   },
+  "tillAskedGives": "Weight: {weight}",
+  "@tillAskedGives": {
+    "description": "#4574 a weighed item sold by price",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedHint": "The amount the customer asks for, for example 5.00: the till works out the exact weight.",
+  "@tillAskedHint": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedInvalid": "Type an amount above zero that this item's price can give.",
+  "@tillAskedInvalid": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedItemRefused": "Only a weighed item is sold by price, at its own price.",
+  "@tillAskedItemRefused": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillAskedLine": "{amount} asked",
+  "@tillAskedLine": {
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedRounded": "The weight comes to {amount}, the nearest amount it can.",
+  "@tillAskedRounded": {
+    "description": "#4574 a weighed item sold by price; amount arrives formatted in the till's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillAskedTitle": "Amount asked",
+  "@tillAskedTitle": {
+    "description": "#4574 a weighed item sold by price"
+  },
   "tillBasketEmpty": "Tap an item to start a sale.",
   "@tillBasketEmpty": {
     "description": "#4366 the till"
@@ -57139,6 +57186,15 @@
   "@tillLayoutAdd": {
     "description": "#4448 the till layout editor"
   },
+  "tillLayoutBasketLines": "{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}",
+  "@tillLayoutBasketLines": {
+    "description": "#4448: the basket cell of a till layout, how many lines the sale has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tillLayoutCalcPrice": "Use as price",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"
@@ -57542,6 +57598,22 @@
   "tillNotReadyHint": "Nothing is numbered and nothing is taken until the country's operation is supported.",
   "@tillNotReadyHint": {
     "description": "#4366 the till"
+  },
+  "tillNoteAdd": "Add a note",
+  "@tillNoteAdd": {
+    "description": "#4583: the basket's and the note cell's action that opens the customer's note"
+  },
+  "tillNoteHint": "Printed on the customer's receipt",
+  "@tillNoteHint": {
+    "description": "#4583: helper text under the note field: where the note goes"
+  },
+  "tillNoteOffline": "No note while the till sells offline",
+  "@tillNoteOffline": {
+    "description": "#4583: said in the note cell while the till sells offline, where a sale keeps no note"
+  },
+  "tillNoteTitle": "Note on the receipt",
+  "@tillNoteTitle": {
+    "description": "#4583: title of the dialog that edits the customer's note of a sale"
   },
   "tillNothingToReprint": "No sale to print again yet.",
   "@tillNothingToReprint": {
@@ -58183,6 +58255,14 @@
         "type": "String"
       }
     }
+  },
+  "tillWeighByPrice": "By price",
+  "@tillWeighByPrice": {
+    "description": "#4574 a weighed item sold by price"
+  },
+  "tillWeighByWeight": "By weight",
+  "@tillWeighByWeight": {
+    "description": "#4574 a weighed item sold by price"
   },
   "tillWeighFirst": "Weigh this item first.",
   "@tillWeighFirst": {

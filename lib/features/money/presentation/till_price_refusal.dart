@@ -15,5 +15,7 @@ String? tillPriceRefusalText(AppLocalizations l10n, Object error) => switch (til
   (reason: TillPriceRefusal.returnOffline, max: _) => l10n.tillReturnOffline,
   (reason: TillPriceRefusal.returnTracked, max: _) => l10n.tillReturnTracked,
   (reason: TillPriceRefusal.returnNotDeposit, max: _) => l10n.tillReturnNotDeposit,
+  (reason: TillPriceRefusal.askedAmount, max: _) => l10n.tillAskedInvalid,
+  (reason: TillPriceRefusal.askedItem, max: _) => l10n.tillAskedItemRefused,
   null => null,
 };

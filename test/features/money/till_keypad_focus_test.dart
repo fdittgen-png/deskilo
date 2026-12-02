@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/presentation/till_basket.dart';
 import 'package:deskilo/features/money/presentation/till_keypad_pad.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_tools.dart';
 import 'package:deskilo/features/money/presentation/till_scan.dart';
+import 'package:deskilo/features/money/presentation/till_weigh_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,7 +59,7 @@ void main() {
           key: const ValueKey('open'),
           onPressed: () async {
             ref.read(tillKeypadSeparatorProvider).value = ',';
-            answer = await showTillQuantityDialog(context, current: const TillLine(itemId: 'i', name: 'Beans', quantity: '', unit: 'kg'), weigh: true);
+            answer = (await showTillWeighDialog(context, current: const TillLine(itemId: 'i', name: 'Beans', quantity: '', unit: 'kg')))?.typed;
           },
           child: const Text('open'),
         ),

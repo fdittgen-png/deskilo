@@ -113,5 +113,6 @@ ReceiptPrint counterReceiptPrint(
     tenders: const [],
     copyMark: l10n.tillReceiptCopy('$copy'),
     footer: l10n.tillReceiptThanks,
+    note: doc.note,
   );
 }

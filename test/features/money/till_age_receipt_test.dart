@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
-import 'package:deskilo/features/money/domain/counter_till.dart' show TillDraft;
+import 'package:deskilo/features/money/domain/counter_till.dart' show TillDraft, TillDraftHeader;
 import 'package:deskilo/features/money/domain/till_line.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -43,11 +43,11 @@ class _Sent extends DemoTill {
   final sent = <TillLine>[];
 
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, String? tillId}) {
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) {
     sent
       ..clear()
       ..addAll(lines);
-    return super.draft(workspaceId, requestId: requestId, lines: lines, receiptId: receiptId, expectedRevision: expectedRevision, tillId: tillId);
+    return super.draft(workspaceId, requestId: requestId, lines: lines, receiptId: receiptId, expectedRevision: expectedRevision, header: header);
   }
 }
 

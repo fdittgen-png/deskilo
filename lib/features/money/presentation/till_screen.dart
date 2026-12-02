@@ -33,6 +33,7 @@ import 'counter_receipt_view.dart';
 import 'till_basket.dart';
 import 'till_cash_dialog.dart';
 import 'till_layout/till_layout_keys.dart';
+import 'till_note_dialog.dart';
 import 'till_offline_mode.dart';
 import 'till_offline_panel.dart';
 import 'till_offline_report.dart';
@@ -40,6 +41,7 @@ import 'till_prompts.dart';
 import 'till_scan.dart';
 import 'till_session.dart';
 import 'till_text.dart';
+import 'till_weigh_dialog.dart';
 
 /// What a code scanned at the till rings up, as the route reads it from the stock (#4436).
 typedef TillScanReader = Future<TillScan> Function(String code);
@@ -355,10 +357,10 @@ class _TillState extends ConsumerState<_Till> {
     if (go == true && context.mounted) Navigator.of(context).pop();
   }
 
-  Future<void> _pay(TillState state) async {
+  Future<void> _pay(TillState state, [int? note]) async { // #4448 a layout's suggested note pays without the cash window
     final draft = state.draft;
     if (draft == null) return;
-    final given = await showTillCashDialog(context, totalMinor: draft.totals.grossMinor, currency: draft.totals.currency);
+    final given = note ?? await showTillCashDialog(context, totalMinor: draft.totals.grossMinor, currency: draft.totals.currency);
     if (given != null) await _session.payCash(given);
     if (mounted) ref.invalidate(tillStockProvider(widget.workspaceId)); // #4520 a sale took goods out: the keys read the stock again
   }
@@ -368,10 +370,12 @@ class _TillState extends ConsumerState<_Till> {
   Future<void> _ring(TillKey key, {String? typed}) async {
     final l10n = context.l10n;
     var quantity = typed ?? '1';   // #4448 a quantity typed on the layout's keypad stands for the weight too
+    int? asked;   // #4574 sold by price: the amount asked, whose weight the server works out again
     if (key.weighed && typed == null) {
-      final typed = await showTillQuantityDialog(context, current: TillLine(itemId: key.id, name: key.name, quantity: '', unit: key.unit), weigh: true);
-      if (typed == null) return;
-      final exact = tillQuantityOf(typed);
+      final weighed = await showTillWeighDialog(context, current: TillLine(itemId: key.id, name: key.name, quantity: '', unit: key.unit), priceMinor: key.grossMinor);
+      if (weighed == null) return;
+      asked = weighed.askedMinor;
+      final exact = tillQuantityOf(weighed.typed);
       if (exact == null) {
         _session.reject(l10n.tillWeighFirst);
         return;
@@ -393,7 +397,7 @@ class _TillState extends ConsumerState<_Till> {
       }
       deposit = (itemId: item.id, name: item.name, unit: item.unit);
     }
-    await _session.add(itemId: key.id, name: key.name, unit: key.unit, quantity: quantity, ageConfirmed: min, deposit: deposit);
+    await _session.add(itemId: key.id, name: key.name, unit: key.unit, quantity: quantity, ageConfirmed: min, askedMinor: asked, deposit: deposit);
   }
 
   Future<void> _setQuantity(int index) async {
@@ -447,14 +451,8 @@ class _TillState extends ConsumerState<_Till> {
       ),
       child: LayoutBuilder(
       builder: (context, box) {
-        final keys = Column(
-          children: [
-            if (widget.scan != null) TillScanField(onScan: _scanned, state: _session.state),
-            Expanded(
-              child: TillKeysOrLayout(key: const ValueKey('till-keys-area'), workspaceId: widget.workspaceId, tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: () => unawaited(_pay(_session.state.value))),
-            ),
-          ],
-        );
+        final keys = TillKeysOrLayout(key: const ValueKey('till-keys-area'), tillId: widget.till?.id, items: widget.keys, session: _session, onTap: (i, typed) => unawaited(_ring(i, typed: typed)), onPayCash: ([note]) => unawaited(_pay(_session.state.value, note)),
+          scan: widget.scan == null ? null : TillScanField(onScan: _scanned, state: _session.state)); // above the keys, or in a layout's scan cell
         final basket = ValueListenableBuilder<TillState>(
           valueListenable: _session.state,
           builder: (context, state, _) => ValueListenableBuilder<TillOfflineStatus>(
@@ -474,6 +472,7 @@ class _TillState extends ConsumerState<_Till> {
               onCard: () => unawaited(_session.payCard().then((_) => mounted ? ref.invalidate(tillStockProvider(widget.workspaceId)) : null)),
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
               onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)), receiptOffer: widget.till?.receiptOffer,
+              note: TillNoteControl(session: _session), // #4583
             ),
           ),
         );

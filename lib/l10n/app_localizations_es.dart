@@ -32353,6 +32353,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las palabras al pie de un ticket de caja';
 
   @override
+  String get reportFieldMeaningReceiptNote => 'La nota del cliente de la venta';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'El impuesto incluido en el total de un documento de caja';
 
@@ -43534,6 +43537,36 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillAskedGives(String weight) {
+    return 'Peso: $weight';
+  }
+
+  @override
+  String get tillAskedHint =>
+      'El importe que pide el cliente, por ejemplo 5,00: la caja calcula el peso exacto.';
+
+  @override
+  String get tillAskedInvalid =>
+      'Introduzca un importe mayor que cero que el precio de este artículo pueda dar.';
+
+  @override
+  String get tillAskedItemRefused =>
+      'Solo un artículo pesado se vende por precio, a su propio precio.';
+
+  @override
+  String tillAskedLine(String amount) {
+    return '$amount pedido';
+  }
+
+  @override
+  String tillAskedRounded(String amount) {
+    return 'Ese peso da $amount, el importe más cercano posible.';
+  }
+
+  @override
+  String get tillAskedTitle => 'Importe pedido';
+
+  @override
   String get tillBasketEmpty => 'Toque un artículo para empezar una venta.';
 
   @override
@@ -44199,6 +44232,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillLayoutAdd => 'Añadir un elemento';
 
   @override
+  String tillLayoutBasketLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas',
+      one: '$count línea',
+      zero: 'Ninguna línea todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillLayoutCalcPrice => 'Usar como precio';
 
   @override
@@ -44498,6 +44543,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillNotReadyHint =>
       'No se numera ni se cobra nada mientras la operación del país no esté admitida.';
+
+  @override
+  String get tillNoteAdd => 'Añadir una nota';
+
+  @override
+  String get tillNoteHint => 'Se imprime en el ticket del cliente';
+
+  @override
+  String get tillNoteOffline => 'Sin nota mientras la caja vende sin conexión';
+
+  @override
+  String get tillNoteTitle => 'Nota en el ticket';
 
   @override
   String get tillNothingToReprint => 'Aún no hay ninguna venta que reimprimir.';
@@ -44958,6 +45015,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Pieza $code';
   }
+
+  @override
+  String get tillWeighByPrice => 'Por precio';
+
+  @override
+  String get tillWeighByWeight => 'Por peso';
 
   @override
   String get tillWeighFirst => 'Pese primero este artículo.';

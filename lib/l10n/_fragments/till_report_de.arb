@@ -42,5 +42,6 @@
   "reportFieldMeaningReceiptFooter": "Die Worte am Fuß eines Kassenbons",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
-  }
+  },
+  "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf"
 }
