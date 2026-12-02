@@ -26,7 +26,10 @@ final _kinds = <({String name, RegExp pattern, RegExp? except})>[
   (name: 'timeout', pattern: RegExp(r'\.timeout\(\s*const\s+Duration\('), except: null),
   (
     name: 'duration',
-    pattern: RegExp(r'(?<!\.timeout\(\s*const\s+)Duration\(\s*(days|seconds|minutes):\s*\d+\s*\)'),
+    // A literal that is the whole value of a named constant is named where its owner lives.
+    pattern: RegExp(
+      r'(?<!\.timeout\(\s*const\s+)(?<!\bconst\s+(?:Duration\s+)?\w+\s*=\s*)Duration\(\s*(days|seconds|minutes):\s*\d+\s*\)',
+    ),
     except: RegExp(r'/domain/|_constants\.dart$|text_limits\.dart$|net_timeouts\.dart$|page_sizes\.dart$'),
   ),
   (name: 'limit', pattern: RegExp(r'\blimit:\s*\d{2,}'), except: null),
@@ -69,7 +72,8 @@ void main() {
       final ui = File('${dir.path}/lib/x/b.dart')
         ..createSync(recursive: true)
         ..writeAsStringSync(
-          "// maxLength: 300\nTextField(maxLength: 300);\nfoo.timeout(const Duration(seconds: 12));\nwait(Duration(minutes: 5)); final n = 1000000; final m = 21000000;\nq(limit: 100);",
+          "// maxLength: 300\nTextField(maxLength: 300);\nfoo.timeout(const Duration(seconds: 12));\nwait(Duration(minutes: 5)); final n = 1000000; final m = 21000000;\nq(limit: 100);\n"
+          "static const Duration grace = Duration(seconds: 30);\nconst pause = Duration(seconds: 1);",
         );
       final rendered = File('${dir.path}/lib/x/ops.dart')
         ..createSync(recursive: true)
@@ -80,7 +84,7 @@ void main() {
       String key(String kind, File f) => '$kind|${f.path}';
       expect(out[key('maxLength', ui)], 1);
       expect(out[key('timeout', ui)], 1);
-      expect(out[key('duration', ui)], 1);
+      expect(out[key('duration', ui)], 1, reason: 'a named constant\'s whole value is named where its owner lives');
       expect(out[key('limit', ui)], 1);
       expect(out[key('ceiling', ui)], 1);
       expect(out.keys.where((k) => k.endsWith(domain.path)), isEmpty, reason: 'a domain Duration is the domain\'s own');

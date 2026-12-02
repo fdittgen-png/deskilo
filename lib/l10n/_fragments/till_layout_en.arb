@@ -439,5 +439,14 @@
   "tillCustomerRequired": "This business names a customer on every sale",
   "@tillCustomerRequired": {
     "description": "#4583: said while no customer is named where the business refuses a sale without one"
+  },
+  "tillReceiptCustomer": "Customer: {name}",
+  "@tillReceiptCustomer": {
+    "description": "#4583 the receipt names the customer the sale was made to; name is the member's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

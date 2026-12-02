@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../../features/workspace/domain/kiosk_device.dart';
 import '../../../features/workspace/providers/kiosk_device_providers.dart';
 import '../../backend/kiosk_credential_store.dart';
+import '../../time/calendar_days.dart';
 import '../demo_dataset.dart';
 import '../demo_fixture.dart';
 
@@ -23,7 +24,7 @@ class DemoKioskDevices implements KioskDeviceRepository {
           id: frontDeskId,
           name: demoKioskDevice.name,
           enrolledBy: demoCast.first.name,
-          enrolledAt: today.subtract(const Duration(days: 30)),
+          enrolledAt: addCalendarDays(today, -30),
           lastUsedAt: DateTime(today.year, today.month, today.day, 8, 40),
         ),
       ];

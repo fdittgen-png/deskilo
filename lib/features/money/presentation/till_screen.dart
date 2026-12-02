@@ -473,6 +473,7 @@ class _TillState extends ConsumerState<_Till> {
               onCardAnswer: (outcome) => unawaited(_session.cardAnswer(outcome)),
               onReceipt: (id) => unawaited(showCounterReceiptSheet(context, workspaceId: widget.workspaceId, receiptId: id)), receiptOffer: widget.till?.receiptOffer,
               note: TillNoteControl(session: _session), // #4583
+              customer: _session.customer.value?.name ?? '', // #4583 the receipt names the sale's customer
             ),
           ),
         );

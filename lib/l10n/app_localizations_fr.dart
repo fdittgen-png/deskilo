@@ -32483,6 +32483,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La mention d\'une réimpression avec son numéro ; vide sur l\'original';
 
   @override
+  String get reportFieldMeaningReceiptCustomer =>
+      'Le client à qui la vente est faite, précédé de son libellé';
+
+  @override
   String get reportFieldMeaningReceiptFooter =>
       'Les mots au bas d\'un ticket de caisse';
 
@@ -32497,6 +32501,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'Les mots avant la taxe sur un document de caisse';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'La TVA par taux : chaque taux avec sa taxe, quand le ticket en compte plusieurs';
 
   @override
   String get reportFieldMeaningReceiptTenders =>
@@ -45094,6 +45102,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String tillReceiptCorrects(String number) {
     return 'Corrige le ticket $number';
+  }
+
+  @override
+  String tillReceiptCustomer(String name) {
+    return 'Client : $name';
   }
 
   @override

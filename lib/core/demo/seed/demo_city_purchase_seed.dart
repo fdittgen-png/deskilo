@@ -4,6 +4,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/purchase.dart';
+import '../../time/calendar_days.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/supplier_repository.dart';
@@ -143,7 +144,7 @@ void _foreignBill(
   Supplier supplier,
   FakePurchaseRepository purchases,
 ) {
-  final received = now.subtract(const Duration(days: 5));
+  final received = addCalendarDays(now, -5);
   final id = '${city.prefix}-bill-abroad';
   final summary = PurchaseSummary(
     id: id,
@@ -179,7 +180,7 @@ void _foreignBill(
             grossCents: 48000,
           ),
         ],
-        dueOn: now.add(const Duration(days: 25)),
+        dueOn: addCalendarDays(now, 25),
       ),
     );
 }
@@ -322,7 +323,7 @@ void _recordBill(FakePurchaseRepository purchases, _Bill bill, DateTime now) {
   // then; one in four is paid after its due date (never after today).
   final seed = id.codeUnits.fold<int>(0, (sum, c) => sum + c);
   final received = month.add(Duration(days: seed % 6));
-  final due = month.add(const Duration(days: 30));
+  final due = addCalendarDays(month, 30);
   final paidOn = month.add(Duration(days: seed % 4 == 0 ? 34 : 25));
   final summary = PurchaseSummary(
     id: id,

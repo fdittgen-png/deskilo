@@ -95,5 +95,6 @@
   "tillCustomerAdd": "Nommer le client",
   "tillCustomerSearch": "Trouver un membre",
   "tillCustomerNone": "Aucun client",
-  "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente"
+  "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente",
+  "tillReceiptCustomer": "Client : {name}"
 }

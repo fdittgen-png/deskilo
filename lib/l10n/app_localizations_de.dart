@@ -32440,6 +32440,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Vermerk eines Nachdrucks mit seiner Nummer; leer auf dem Original';
 
   @override
+  String get reportFieldMeaningReceiptCustomer =>
+      'Der Kunde, an den verkauft wurde, mit seiner Bezeichnung';
+
+  @override
   String get reportFieldMeaningReceiptFooter =>
       'Die Worte am Fuß eines Kassenbons';
 
@@ -32454,6 +32458,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'Die Worte vor der Steuer auf einem Kassenbeleg';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält';
 
   @override
   String get reportFieldMeaningReceiptTenders =>
@@ -45045,6 +45053,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillReceiptCorrects(String number) {
     return 'Berichtigt Beleg $number';
+  }
+
+  @override
+  String tillReceiptCustomer(String name) {
+    return 'Kunde: $name';
   }
 
   @override

@@ -6,6 +6,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -224,7 +225,7 @@ class _BookingSheetState extends State<BookingSheet> {
     });
   }
   SeriesPattern? _pattern;
-  late DateTime _until = widget.start.add(const Duration(days: 28));
+  late DateTime _until = addCalendarDays(widget.start, 28);
   // #638 — the subject defaults to me, EXCEPT when the caller offered a
   // roster I am not part of (a delegated admin who may assign a whole
   // level without holding the personal grant): the booking then lands on
@@ -488,7 +489,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 onPicked: (t) {
                   var end = _snap(pickedInstantAt(_day, t.hour, t.minute));
                   if (!end.isAfter(_start)) {
-                    end = end.add(const Duration(days: 1));
+                    end = addCalendarDays(end, 1);
                   }
                   final cap = _cap;
                   if (cap != null && end.isAfter(cap)) end = cap;

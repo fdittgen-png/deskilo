@@ -32119,6 +32119,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The mark of a reprint with its number; empty on the original';
 
   @override
+  String get reportFieldMeaningReceiptCustomer =>
+      'The customer the sale was made to, with its word';
+
+  @override
   String get reportFieldMeaningReceiptFooter =>
       'The words at the foot of a till receipt';
 
@@ -32133,6 +32137,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptTaxLabel =>
       'The words before the tax on a till document';
+
+  @override
+  String get reportFieldMeaningReceiptTaxSplit =>
+      'The tax by VAT rate: each rate with its tax, when the receipt holds more than one';
 
   @override
   String get reportFieldMeaningReceiptTenders =>
@@ -44535,6 +44543,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReceiptCorrects(String number) {
     return 'Corrects receipt $number';
+  }
+
+  @override
+  String tillReceiptCustomer(String name) {
+    return 'Customer: $name';
   }
 
   @override

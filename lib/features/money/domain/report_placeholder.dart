@@ -154,7 +154,11 @@ enum ReportPlaceholder {
   receiptCopy('receipt_copy', ReportFieldGroup.document, till: true),
   receiptFooter('receipt_footer', ReportFieldGroup.document, till: true),
   // #4583 — the customer's note a sale was made with.
-  receiptNote('receipt_note', ReportFieldGroup.document, till: true);
+  receiptNote('receipt_note', ReportFieldGroup.document, till: true),
+  // #4583 — the customer the sale was made to, with its word.
+  receiptCustomer('receipt_customer', ReportFieldGroup.document, till: true),
+  // #4373 — the tax by VAT rate under the tax, each a label and its amount; empty when one rate holds the whole tax.
+  receiptTaxSplit('receipt_tax_split', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list, till: true);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

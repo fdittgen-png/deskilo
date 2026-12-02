@@ -46,5 +46,13 @@
   "reportFieldMeaningReceiptNote": "The customer's note the sale was made with",
   "@reportFieldMeaningReceiptNote": {
     "description": "#4583 report guide: meaning of receipt_note"
+  },
+  "reportFieldMeaningReceiptCustomer": "The customer the sale was made to, with its word",
+  "@reportFieldMeaningReceiptCustomer": {
+    "description": "#4583 report guide: meaning of receipt_customer"
+  },
+  "reportFieldMeaningReceiptTaxSplit": "The tax by VAT rate: each rate with its tax, when the receipt holds more than one",
+  "@reportFieldMeaningReceiptTaxSplit": {
+    "description": "#4373 report guide: meaning of receipt_tax_split"
   }
 }

@@ -51,6 +51,7 @@
   ],
   "receipt_tax_label": "of which tax",
   "receipt_tax": "7,35 €",
+  "receipt_tax_split": [],
   "receipt_total_label": "Total",
   "total": "44,10 €",
   "receipt_tenders": [
@@ -63,5 +64,6 @@
   "receipt_change": "5,90 €",
   "receipt_copy": "",
   "receipt_footer": "Thank you",
-  "receipt_note": ""
+  "receipt_note": "",
+  "receipt_customer": ""
 }

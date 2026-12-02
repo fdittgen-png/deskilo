@@ -171,6 +171,7 @@ class CounterReceiptDocument {
     required this.operation,
     this.corrects,
     this.note = '',
+    this.customerId,
   });
 
   /// The one version this reader reads.
@@ -196,6 +197,9 @@ class CounterReceiptDocument {
 
   /// #4583 -- the customer's note the sale was made with, kept on the receipt beside its document; empty for none.
   final String note;
+
+  /// #4583 -- the member the sale was made to (the document's `financial_subject_id`); null for a sale to nobody named.
+  final String? customerId;
 
   /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read. [note] is the
   /// customer's note the receipt keeps beside its document.
@@ -233,6 +237,7 @@ class CounterReceiptDocument {
               reason: corrects.textOrAbsent('reason') ?? '',
             ),
       note: note,
+      customerId: r.textOrAbsent('financial_subject_id'),
     );
   }
 

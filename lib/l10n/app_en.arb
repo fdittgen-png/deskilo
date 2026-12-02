@@ -42107,6 +42107,10 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "The customer the sale was made to, with its word",
+  "@reportFieldMeaningReceiptCustomer": {
+    "description": "#4583 report guide: meaning of receipt_customer"
+  },
   "reportFieldMeaningReceiptFooter": "The words at the foot of a till receipt",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -42122,6 +42126,10 @@
   "reportFieldMeaningReceiptTaxLabel": "The words before the tax on a till document",
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
+  },
+  "reportFieldMeaningReceiptTaxSplit": "The tax by VAT rate: each rate with its tax, when the receipt holds more than one",
+  "@reportFieldMeaningReceiptTaxSplit": {
+    "description": "#4373 report guide: meaning of receipt_tax_split"
   },
   "reportFieldMeaningReceiptTenders": "How it was paid: each tender with its amount",
   "@reportFieldMeaningReceiptTenders": {
@@ -58075,6 +58083,15 @@
     "description": "#4184 the counter receipt document; the number is a reference",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReceiptCustomer": "Customer: {name}",
+  "@tillReceiptCustomer": {
+    "description": "#4583 the receipt names the customer the sale was made to; name is the member's name",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }

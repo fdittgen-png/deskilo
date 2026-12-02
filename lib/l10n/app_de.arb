@@ -18831,6 +18831,7 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "Der Kunde, an den verkauft wurde, mit seiner Bezeichnung",
   "reportFieldMeaningReceiptFooter": "Die Worte am Fuß eines Kassenbons",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -18844,6 +18845,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält",
   "reportFieldMeaningReceiptTenders": "Wie bezahlt wurde: jedes Zahlungsmittel mit seinem Betrag",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"
@@ -26441,6 +26443,7 @@
   },
   "tillReceiptCopy": "KOPIE {copy} — kein neuer Beleg",
   "tillReceiptCorrects": "Berichtigt Beleg {number}",
+  "tillReceiptCustomer": "Kunde: {name}",
   "tillReceiptDisagrees": "Die Beträge dieses Belegs stimmen nicht miteinander überein. Er wird gezeigt, wie er festgeschrieben wurde; sagen Sie es Ihrer Verwaltung.",
   "tillReceiptIssuedUnder": "Ausgestellt nach: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",

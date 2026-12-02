@@ -10,6 +10,7 @@ import '../../../features/workspace/domain/site.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
 import '../demo_dataset.dart';
@@ -243,10 +244,10 @@ void seedDemoNewYorkSalesTax(
         workspaceAddress: workspace.address,
         issuerName: workspace.name,
         signature: 'demo',
-        dueOn: issued.add(const Duration(days: 14)),
+        dueOn: addCalendarDays(issued, 14),
       ),
     );
-    final paid = issued.add(const Duration(days: 5));
+    final paid = addCalendarDays(issued, 5);
     money.ledger.add(
       LedgerEntry(
         id: '$id-charge',

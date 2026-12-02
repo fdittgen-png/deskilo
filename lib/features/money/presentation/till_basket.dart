@@ -50,6 +50,7 @@ class TillBasket extends StatelessWidget {
     this.onLot,
     this.onAskApproval,
     this.note,
+    this.customer = '',
   });
 
   final TillState state;
@@ -84,6 +85,9 @@ class TillBasket extends StatelessWidget {
 
   /// #4583 -- the customer's note of the sale and its action, under the lines; null where the till takes no note.
   final Widget? note;
+
+  /// #4583 -- the name of the member the sale is made to, which its receipt prints; empty for nobody named.
+  final String customer;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +161,7 @@ class TillBasket extends StatelessWidget {
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
                     print: switch ((offline.sale, state.draft)) {
                       (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale, offer: receiptOffer),
-                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId)),
+                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId), customer: customer),
                       _ => null,
                     },
                   )

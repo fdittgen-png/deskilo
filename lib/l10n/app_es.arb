@@ -18831,6 +18831,7 @@
   "@reportFieldMeaningReceiptCopy": {
     "description": "#4481 report guide: meaning of receipt_copy"
   },
+  "reportFieldMeaningReceiptCustomer": "El cliente al que se hizo la venta, con su rótulo",
   "reportFieldMeaningReceiptFooter": "Las palabras al pie de un ticket de caja",
   "@reportFieldMeaningReceiptFooter": {
     "description": "#4481 report guide: meaning of receipt_footer"
@@ -18844,6 +18845,7 @@
   "@reportFieldMeaningReceiptTaxLabel": {
     "description": "#4481 report guide: meaning of receipt_tax_label"
   },
+  "reportFieldMeaningReceiptTaxSplit": "El impuesto por tipo de IVA: cada tipo con su impuesto, cuando el ticket tiene más de uno",
   "reportFieldMeaningReceiptTenders": "Cómo se pagó: cada medio con su importe",
   "@reportFieldMeaningReceiptTenders": {
     "description": "#4481 report guide: meaning of receipt_tenders"
@@ -26441,6 +26443,7 @@
   },
   "tillReceiptCopy": "COPIA {copy} — no es un tique nuevo",
   "tillReceiptCorrects": "Corrige el ticket {number}",
+  "tillReceiptCustomer": "Cliente: {name}",
   "tillReceiptDisagrees": "Los importes de este ticket no concuerdan entre sí. Se muestra tal como se fijó; avise a su administración.",
   "tillReceiptIssuedUnder": "Emitido según: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
