@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4554/1056 restates counter_cash_reason_save_v1 from the LIVE dev body (pg_get_functiondef at schema 1053: 0999 with
+  // 1025's processes price_override and stock_count_difference) and changes only the update branch: a long name kept from
+  // the old setting saves unchanged. pgTAP 607, 623 and 635 green on dev with it, rolled back.
+  'counter_cash_reason_save_v1@1056',
   // #4575/1055 restates counter_line_prices from the LIVE dev body (pg_get_functiondef at schema 1053, 1053's text) and
   // changes only the discount above the limit: the cashier's approveCounterDiscounts or an approval of this receipt, item
   // and percent, stamped on the line; a body's approver taken out. has_permission_raw and member_permission_raw from their
