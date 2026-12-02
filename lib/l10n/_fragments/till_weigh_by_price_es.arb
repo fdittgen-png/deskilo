@@ -1,0 +1,11 @@
+{
+  "tillWeighByWeight": "Por peso",
+  "tillWeighByPrice": "Por precio",
+  "tillAskedTitle": "Importe pedido",
+  "tillAskedHint": "El importe que pide el cliente, por ejemplo 5,00: la caja calcula el peso exacto.",
+  "tillAskedGives": "Peso: {weight}",
+  "tillAskedRounded": "Ese peso da {amount}, el importe más cercano posible.",
+  "tillAskedLine": "{amount} pedido",
+  "tillAskedInvalid": "Introduzca un importe mayor que cero que el precio de este artículo pueda dar.",
+  "tillAskedItemRefused": "Solo un artículo pesado se vende por precio, a su propio precio."
+}

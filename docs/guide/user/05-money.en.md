@@ -1107,6 +1107,8 @@ Every item sold at the counter is a key, in the colour its item group gives it. 
 
 An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
 
+To sell it **By price**, tap that choice and type the **Amount asked**, for example 5.00 of cheese: the till shows the exact weight it gives at the item's price and rings that weight up, and the line keeps *5.00 asked*. When no weight comes to the amount exactly, the till says the amount the weight comes to. An amount of 0 is refused under its field.
+
 <!-- anchor: user.money.till.pay -->
 #### Take cash
 

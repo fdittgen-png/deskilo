@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4574/1057 restates counter_line_prices from 1055's body (its newest definition; supabase/schema/functions/ predicted
+  // after 1055) and adds only the amount asked of a weighed item read into the quantity. pgTAP 661, 659, 657 and 656
+  // green on dev with 1055 and 1057, rolled back.
+  'counter_line_prices@1057',
   // #4554/1056 restates counter_cash_reason_save_v1 from the LIVE dev body (pg_get_functiondef at schema 1053: 0999 with
   // 1025's processes price_override and stock_count_difference) and changes only the update branch: a long name kept from
   // the old setting saves unchanged. pgTAP 607, 623 and 635 green on dev with it, rolled back.
