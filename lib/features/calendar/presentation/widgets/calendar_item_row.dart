@@ -10,6 +10,7 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/event_labels.dart';
+import '../../../reservations/domain/reservation.dart';
 import '../../../workspace/domain/member_note_refs.dart';
 import 'calendar_booking_title.dart';
 
@@ -70,7 +71,7 @@ class CalendarItemRow extends ConsumerWidget {
       CalendarKind.due =>
         l10n.calendarDueTitle(item.title),
       CalendarKind.scheduled => l10n.calendarScheduledTitle(item.title),
-      CalendarKind.lease => item.status == 'notice_deadline'
+      CalendarKind.lease => item.isLeaseNotice
           ? l10n.calendarLeaseNotice(item.title)
           : l10n.calendarLeaseEnd(item.title),
       _ => item.title.isEmpty ? calendarKindLabel(l10n, item.kind) : item.title,
@@ -127,17 +128,16 @@ class CalendarItemRow extends ConsumerWidget {
     final typeLabel =
         type == null ? parts.first : eventTypeLabel(l10n, type);
     final action = parts.length > 1 ? parts[1] : '';
-    final actionLabel = switch (action) {
-      'created' => l10n.calendarEventActionCreated,
-      'modified' => l10n.calendarEventActionModified,
-      'cancelled' => l10n.calendarEventActionCancelled,
-      'submitted' => l10n.calendarEventActionSubmitted,
-      'approved' => l10n.calendarEventActionApproved,
-      'rejected' => l10n.calendarEventActionRejected,
-      // #843 — the two verbs a decision can carry.
-      'validated' => l10n.calendarEventActionValidated,
-      'refused' => l10n.calendarEventActionRefused,
-      _ => action,
+    final actionLabel = switch (CalendarVerb.fromWire(action)) {
+      CalendarVerb.created => l10n.calendarEventActionCreated,
+      CalendarVerb.modified => l10n.calendarEventActionModified,
+      CalendarVerb.cancelled => l10n.calendarEventActionCancelled,
+      CalendarVerb.submitted => l10n.calendarEventActionSubmitted,
+      CalendarVerb.approved => l10n.calendarEventActionApproved,
+      CalendarVerb.rejected => l10n.calendarEventActionRejected,
+      CalendarVerb.validated => l10n.calendarEventActionValidated,
+      CalendarVerb.refused => l10n.calendarEventActionRefused,
+      CalendarVerb.unknown => action,
     };
     final label = actionLabel.isEmpty ? typeLabel : '$typeLabel · $actionLabel';
     return l10n.calendarEventTitle(label);
@@ -152,8 +152,7 @@ class CalendarItemRow extends ConsumerWidget {
         .firstOrNull;
     final typeLabel =
         type == null ? parts.first : eventTypeLabel(l10n, type);
-    final accepted = item.status == 'accept';
-    return accepted
+    return item.decisionAccepted
         ? (l10n.calendarValidationValidated(typeLabel))
         : (l10n.calendarValidationRefused(typeLabel));
   }
@@ -163,19 +162,19 @@ class CalendarItemRow extends ConsumerWidget {
   String? _statusLabel(AppLocalizations l10n, CalendarItem item) {
     if (item.kind == CalendarKind.reservation) {
       final words = l10n;
-      return switch (item.status) {
-        'reserved' => words.a11ySeatReserved,
-        'checked_in' => words.a11ySeatOccupied,
-        'completed' => words.gettingStartedStateCompleted,
-        'cancelled' => words.gettingStartedStateCancelled,
-        'released' => words.gettingStartedStateReleased,
-        _ => null,
+      return switch (reservationStatusFromDb(item.status)) {
+        ReservationStatus.reserved => words.a11ySeatReserved,
+        ReservationStatus.checkedIn => words.a11ySeatOccupied,
+        ReservationStatus.completed => words.gettingStartedStateCompleted,
+        ReservationStatus.cancelled => words.gettingStartedStateCancelled,
+        ReservationStatus.released => words.gettingStartedStateReleased,
+        null => null,
       };
     }
-    return switch (item.status) {
-      'pending' => l10n.calendarEventStatusPending,
-      'rejected' => l10n.calendarEventStatusRejected,
-      'expired' => l10n.calendarEventStatusExpired,
+    return switch (EventStatus.fromDb(item.status)) {
+      EventStatus.pending => l10n.calendarEventStatusPending,
+      EventStatus.rejected => l10n.calendarEventStatusRejected,
+      EventStatus.expired => l10n.calendarEventStatusExpired,
       _ => null,
     };
   }

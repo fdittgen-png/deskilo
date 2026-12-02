@@ -4,6 +4,7 @@
 // named unknown, and the screen says the neutral wording for it.
 import 'dart:convert';
 
+import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
@@ -557,6 +558,27 @@ void main() {
         expect(DeploymentEntity.fromWire(entity.key), isNot(DeploymentEntity.unknown), reason: entity.key);
       }
       expect(DeploymentEntity.fromWire('parking_future'), DeploymentEntity.unknown);
+    });
+  });
+
+  group('calendar row (verb, lease notice, decision)', () {
+    CalendarItem item(CalendarKind kind, String status) =>
+        CalendarItem(kind: kind, id: 'c', at: kTestNow, memberId: 'm', title: 't', status: status);
+
+    test('every verb reads back by its own name; one from the future is unknown', () {
+      for (final v in CalendarVerb.values) {
+        if (v == CalendarVerb.unknown) continue;
+        expect(CalendarVerb.fromWire(v.name), v);
+      }
+      expect(CalendarVerb.fromWire('archived_future'), CalendarVerb.unknown);
+      expect(CalendarVerb.fromWire(''), CalendarVerb.unknown);
+    });
+
+    test('a lease row knows its notice deadline and a decision row its answer', () {
+      expect(item(CalendarKind.lease, 'notice_deadline').isLeaseNotice, isTrue);
+      expect(item(CalendarKind.lease, 'end').isLeaseNotice, isFalse);
+      expect(item(CalendarKind.validation, 'accept').decisionAccepted, isTrue);
+      expect(item(CalendarKind.validation, 'refuse').decisionAccepted, isFalse);
     });
   });
 
