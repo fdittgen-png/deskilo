@@ -8,6 +8,7 @@
 // business's currency; the reversal names its amount and currency.
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 
+import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 
 /// Seeds the intents of the Demo's online payments on [money], and tells its
@@ -60,7 +61,7 @@ void seedDemoOnlinePayments(DemoMoney money, DateTime now) {
       'demo-usage-ada-a',
       'reversed',
       daysAgo: 40,
-      reversedAt: now.subtract(const Duration(days: 3)),
+      reversedAt: addCalendarDays(now, -3),
       reason: 'Chargeback $reversedAmount ${reversed.currency}',
     ),
   );

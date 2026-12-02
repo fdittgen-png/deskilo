@@ -11,6 +11,7 @@ import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../time/calendar_days.dart';
 import 'demo_money.dart';
 
 /// An invoice falling due in the months, in its cohort.
@@ -178,10 +179,10 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
       int.parse(fromMonth.substring(0, 4)),
       int.parse(fromMonth.substring(5)),
     );
-    final cut = DateTime(
+    final cut = addCalendarDays(DateTime(
       int.parse(toMonth.substring(0, 4)),
       int.parse(toMonth.substring(5)) + 1,
-    ).subtract(const Duration(days: 1));
+    ), -1);
     bool inMonths(Invoice i) =>
         _month(i).compareTo(fromMonth) >= 0 &&
         _month(i).compareTo(toMonth) <= 0;

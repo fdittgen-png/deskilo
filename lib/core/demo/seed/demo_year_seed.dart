@@ -13,6 +13,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/site.dart';
+import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
@@ -170,7 +171,7 @@ Invoice _usageInvoice(
   workspaceAddress: demoSpaceAddress,
   issuerName: 'Ada Lindqvist',
   signature: 'demo',
-  dueOn: issued.add(const Duration(days: 10)),
+  dueOn: addCalendarDays(issued, 10),
 );
 
 void _pay(
@@ -244,7 +245,7 @@ void _seedUsageInvoices(DemoMoney money, DateTime now) {
     // #3556 1c — two invoices of one month paid by one payment.
     _usageInvoice(
       'demo-usage-chiara-extra', 'member-3', 'Chiara Rossi',
-      lastMonth.subtract(const Duration(days: 1)),
+      addCalendarDays(lastMonth, -1),
       [_line('Meeting room, 1 h', 4000, 20)], 4,
     ),
     _usageInvoice(
@@ -271,7 +272,7 @@ void _seedUsageInvoices(DemoMoney money, DateTime now) {
     money,
     'demo-usage-chiara-a',
     roomsTotal,
-    threeAgo.add(const Duration(days: 4)),
+    addCalendarDays(threeAgo, 4),
     'exact',
   );
   // Two months ago she paid 200.00 of 226.55 and the owner wrote the rest off.
@@ -279,27 +280,27 @@ void _seedUsageInvoices(DemoMoney money, DateTime now) {
     money,
     'demo-usage-chiara-b',
     20000,
-    twoAgo.add(const Duration(days: 6)),
+    addCalendarDays(twoAgo, 6),
     'under_accepted',
-    writeoffAt: twoAgo.add(const Duration(days: 20)),
+    writeoffAt: addCalendarDays(twoAgo, 20),
   );
   // Last month she paid half so far.
   _pay(
     money,
     'demo-usage-chiara-c',
     roomsTotal ~/ 2,
-    lastMonth.add(const Duration(days: 5)),
+    addCalendarDays(lastMonth, 5),
     'under_accepted',
   );
   _pay(
     money,
     'demo-usage-ada-a',
     6970,
-    twoAgo.add(const Duration(days: 3)),
+    addCalendarDays(twoAgo, 3),
     'exact',
   );
   // #3292 — never a reminder dated after the Demo's now.
-  final reminded = lastMonth.add(const Duration(days: 12));
+  final reminded = addCalendarDays(lastMonth, 12);
   if (!reminded.isAfter(now)) {
     money.invoiceReminders['demo-usage-bruno'] = [reminded];
   }
@@ -309,11 +310,11 @@ void _seedUsageInvoices(DemoMoney money, DateTime now) {
 void _seedRefund(DemoMoney money, DateTime now) {
   const refundId = 'demo-credit-ada';
   if (!money.invoices.any((i) => i.id == refundId)) return;
-  final refunded = DateTime(
+  final refunded = addCalendarDays(DateTime(
     now.year,
     now.month - 2,
     28,
-  ).add(const Duration(days: 9));
+  ), 9);
   money.ledger.add(
     LedgerEntry(
       id: 'demo-refund-ada',

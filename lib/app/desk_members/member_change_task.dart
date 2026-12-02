@@ -19,6 +19,7 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/ids/request_id.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/calendar_days.dart';
 import '../../core/time/clock.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
@@ -329,7 +330,7 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
         label: l.membersPauseUntil,
         helper: l.membersPauseUntilHelper,
         value: _draft.until,
-        first: from.add(const Duration(days: 1)),
+        first: addCalendarDays(from, 1),
         last: DateTime(today.year + 3),
         onChanged: (read) => _edit((d) => d.until = read.date),
       ),

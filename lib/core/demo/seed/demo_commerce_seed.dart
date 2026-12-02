@@ -13,6 +13,7 @@ import '../../../features/money/domain/accounting_view.dart';
 import '../../../features/money/domain/credit_product.dart';
 import '../../../features/money/domain/price_negotiation.dart';
 import '../../../features/money/domain/vat_period_lock.dart';
+import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../data/credit_repository.dart';
 import '../data/demo_money.dart';
@@ -109,10 +110,10 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
       totalVatCents: vat,
       currency: 'EUR',
       invoiceCount: count,
-      createdAt: end.add(const Duration(days: 5)).isAfter(now)
+      createdAt: addCalendarDays(end, 5).isAfter(now)
           ? now
-          : end.add(const Duration(days: 5)),
-      submittedAt: submitted ? end.add(const Duration(days: 12)) : null,
+          : addCalendarDays(end, 5),
+      submittedAt: submitted ? addCalendarDays(end, 12) : null,
       submittedChannel: submitted ? 'manual' : '',
       submittedReceipt: submitted ? 'EFI-${start.year}-$label' : '',
       number: submitted ? 'CA3-${start.year}-$label' : '',

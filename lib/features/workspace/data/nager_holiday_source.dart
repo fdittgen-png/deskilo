@@ -11,6 +11,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/net/net_timeouts.dart';
 import 'package:http/http.dart' as http;
 
 import '../domain/holiday_import.dart';
@@ -18,7 +19,7 @@ import '../domain/holiday_import.dart';
 class NagerHolidaySource implements HolidaySource {
   NagerHolidaySource({
     http.Client Function()? transport,
-    this.timeout = const Duration(seconds: 10),
+    this.timeout = NetTimeouts.publicService,
   }) : _transport = transport ?? http.Client.new;
 
   final http.Client Function() _transport;

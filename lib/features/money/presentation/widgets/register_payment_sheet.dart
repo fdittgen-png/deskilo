@@ -6,6 +6,7 @@ import '../../../../core/failure/outcome_or_throw.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -197,7 +198,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     label: l10n.registerPaymentDate,
                     value: _paidOn.date,
                     first: DateTime(_today.year - 1),
-                    last: _today.add(const Duration(days: 1)),
+                    last: addCalendarDays(_today, 1),
                     isRequired: true,
                     onChanged: (read) => setState(() => _paidOn = read),
                   ),

@@ -15,6 +15,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('addCalendarDays', () {
+    test('a UTC date stays UTC, the same step as a day of 24 hours', () {
+      final at = DateTime.utc(2026, 10, 24, 9, 30);
+      final out = addCalendarDays(at, 7);
+      expect(out.isUtc, isTrue);
+      expect(out, at.add(const Duration(days: 7)));
+    });
     test('crosses a month boundary backwards by the calendar', () {
       expect(
         addCalendarDays(DateTime(2026, 11), -7),

@@ -29,4 +29,12 @@ abstract final class NetTimeouts {
   /// A local platform read that has a fallback (the app version in a
   /// support bundle).
   static const Duration platformRead = Duration(seconds: 3);
+
+  /// A free public service the feature works without (public holidays,
+  /// a street address's place on the map): asked once, then left.
+  static const Duration publicService = Duration(seconds: 10);
+
+  /// An answer from the platform's management API while it provisions a
+  /// server: creating a project or a function can take minutes.
+  static const Duration provisioning = Duration(minutes: 3);
 }

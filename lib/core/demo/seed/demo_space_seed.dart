@@ -10,6 +10,7 @@ import '../../../features/plan/domain/level.dart';
 import '../../../features/plan/domain/office.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/workspace/domain/closure_day.dart';
+import '../../time/calendar_days.dart';
 import '../data/accessory_repository.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/workspace_repository.dart';
@@ -108,13 +109,13 @@ void seedDemoClosures(FakeWorkspaceRepository workspaces, DateTime now) {
     ClosureDay(
       id: 'demo-closure-holiday',
       workspaceId: 'ws-1',
-      day: day.add(const Duration(days: 15)),
+      day: addCalendarDays(day, 15),
       reason: 'Public holiday',
     ),
     ClosureDay(
       id: 'demo-closure-inventory',
       workspaceId: 'ws-1',
-      day: day.add(const Duration(days: 23)),
+      day: addCalendarDays(day, 23),
       reason: 'Inventory',
     ),
   ]);

@@ -26,6 +26,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -398,7 +399,7 @@ class _ClosedDayBanner extends ConsumerWidget {
     // answer. The next open day is something this screen already knows.
     final next = nextOpenDay(
       // Tomorrow: today is the day being called closed.
-      host.selectedDay.add(const Duration(days: 1)),
+      addCalendarDays(host.selectedDay, 1),
       openWeekdays: ref.watch(openWeekdaysProvider).value ?? const [],
       closures: ref.watch(closureDaysProvider).value ?? const [],
     );

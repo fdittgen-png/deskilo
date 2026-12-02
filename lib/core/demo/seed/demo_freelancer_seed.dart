@@ -27,6 +27,7 @@ import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
+import '../../time/calendar_days.dart';
 import '../data/business_kind_repository.dart';
 import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';
@@ -210,7 +211,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
   DateTime today,
   StandaloneInvoiceCommands invoicing,
 ) {
-  final issued = today.subtract(const Duration(days: 12));
+  final issued = addCalendarDays(today, -12);
   return FakeCustomerQuoteRepository(clock: () => today)
     ..invoicing = invoicing
     ..seedSent(
@@ -219,12 +220,12 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
       lines: const [_lesson],
       extras: (notes: '', amendments: const [[_lesson, _training]]),
       issuedOn: issued,
-      validUntil: today.add(const Duration(days: 18)),
+      validUntil: addCalendarDays(today, 18),
     )
     ..seedAccepted(
       demoFreelancerSpaceId,
       0,
-      decidedOn: today.subtract(const Duration(days: 4)),
+      decidedOn: addCalendarDays(today, -4),
     );
 }
 
@@ -305,7 +306,7 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // `evt-payment-` the Demo's own declarations take), so Me reads it as the
   // event she may take back and drops the claim once Bruno decides it.
   const declaredId = 'evt-payment-kessler-a2';
-  final declaredOn = today.subtract(const Duration(days: 2));
+  final declaredOn = addCalendarDays(today, -2);
   money.eventRepository?.events.add(
     WorkspaceEvent(
       id: declaredId,
@@ -330,7 +331,7 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
 
 /// What the business owes: the printer's bill, EUR 120.00, unpaid.
 void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
-  final received = today.subtract(const Duration(days: 6));
+  final received = addCalendarDays(today, -6);
   purchases.addApprovedBill(
     PurchaseDetail(
       summary: PurchaseSummary(
@@ -358,7 +359,7 @@ void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
       ],
       sources: const [],
       supplierName: 'Imprimerie du Pays d’Oc',
-      dueOn: today.add(const Duration(days: 24)),
+      dueOn: addCalendarDays(today, 24),
     ),
     'kessler-supplier-printer',
   );
