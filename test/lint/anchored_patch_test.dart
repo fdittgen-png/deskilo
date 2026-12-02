@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4583/1058 restates counter_receipt_draft_v1 from 1055's text (itself the LIVE dev body at schema 1053 with the
+  // receipt named to the transaction) and adds only the customer's note: read, refused when longer than 500 characters or
+  // holding a control character, kept on the receipt and answered back. pgTAP 660 green on dev with it, rolled back
+  // (10 of 10); the predicted snapshot differs from 1055's by the note's lines only.
+  'counter_receipt_draft_v1@1058',
   // #4575/1055 restates counter_line_prices from the LIVE dev body (pg_get_functiondef at schema 1053, 1053's text) and
   // changes only the discount above the limit: the cashier's approveCounterDiscounts or an approval of this receipt, item
   // and percent, stamped on the line; a body's approver taken out. has_permission_raw and member_permission_raw from their

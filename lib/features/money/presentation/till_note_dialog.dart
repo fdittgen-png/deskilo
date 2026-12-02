@@ -65,19 +65,17 @@ class TillNoteControl extends StatelessWidget {
   );
 
   Future<void> _edit(BuildContext context, String note) async {
-    final next = await showTillNoteDialog(context, initial: note);
+    final next = await _askNote(context, initial: note);
     if (next != null) await session.setNote(next);
   }
 }
 
 /// Asks the customer's note, starting from [initial].
-Future<String?> showTillNoteDialog(
-  BuildContext context, {
-  required String initial,
-}) => showDialog<String>(
-  context: context,
-  builder: (_) => _NoteDialog(initial: initial),
-);
+Future<String?> _askNote(BuildContext context, {required String initial}) =>
+    showDialog<String>(
+      context: context,
+      builder: (_) => _NoteDialog(initial: initial),
+    );
 
 class _NoteDialog extends StatefulWidget {
   const _NoteDialog({required this.initial});

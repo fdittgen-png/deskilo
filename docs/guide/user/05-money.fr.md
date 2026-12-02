@@ -1097,7 +1097,7 @@ Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : le
 
 Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il dit *Touchez un article pour commencer une vente.* Touchez une ligne pour changer sa **Quantité vendue**, ou retirez-la avec *Retirer … du panier*, tant qu'elle n'est pas payée. Le serveur recalcule le prix de chaque ligne après un changement, et la caisse affiche **Total à payer**, taxes comprises.
 
-**Ajouter une note** sous les lignes écrit la note du client de la vente (#4583) : jusqu'à 500 caractères, imprimée sur le ticket sous le paiement. Changez-la avec **Note sur le ticket** tant que la vente n'est pas payée ; enregistrée vide, elle disparaît. Le client suivant commence sans note. Pendant la vente hors ligne, une vente ne garde aucune note.
+**Ajouter une note** sous les lignes écrit la note du client de la vente : jusqu'à 500 caractères, imprimée sur le ticket sous le paiement. Changez-la avec **Note sur le ticket** tant que la vente n'est pas payée ; enregistrée vide, elle disparaît. Le client suivant commence sans note. Pendant la vente hors ligne, une vente ne garde aucune note.
 
 <!-- anchor: user.money.till.keys -->
 #### Touches rapides

@@ -3508,7 +3508,7 @@ To choose the lot yourself, press **Choose the lot** on the line: the lots on ha
 
 The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
 
-**Add a note** under the lines writes the customer's note of the sale (#4583): up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
+**Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
 
 <!-- anchor: user.money.till.keys -->
 #### Quick keys

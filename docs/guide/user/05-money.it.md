@@ -1097,7 +1097,7 @@ Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti 
 
 Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto, dice *Tocchi un articolo per iniziare una vendita.* Tocchi una riga per cambiare la sua **Quantità venduta**, o la tolga con *Togliere … dal carrello*, finché non è pagata. Il server riprezza ogni riga dopo una modifica, e la cassa mostra il **Totale da pagare** con le imposte incluse.
 
-**Aggiungi una nota** sotto le righe scrive la nota del cliente della vendita (#4583): fino a 500 caratteri, stampata sullo scontrino sotto il pagamento. La cambi con **Nota sullo scontrino** finché la vendita non è pagata; salvata vuota, sparisce. Il cliente successivo comincia senza nota. Mentre la cassa vende offline, una vendita non tiene alcuna nota.
+**Aggiungi una nota** sotto le righe scrive la nota del cliente della vendita: fino a 500 caratteri, stampata sullo scontrino sotto il pagamento. La cambi con **Nota sullo scontrino** finché la vendita non è pagata; salvata vuota, sparisce. Il cliente successivo comincia senza nota. Mentre la cassa vende offline, una vendita non tiene alcuna nota.
 
 <!-- anchor: user.money.till.keys -->
 #### Tasti rapidi
