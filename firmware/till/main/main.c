@@ -70,6 +70,10 @@ static void set_status(const char *t) { with_lock(set_status_fn, (void *)t); }
 // ---- the network task ----
 static void roll_set_fn(void *a) { S.roll = *(roll_t *)a; S.has_roll = S.roll.n > 0; }
 static void products_set_fn(void *a) { S.n_products = 0; }
+// #4589 -- the published layout the board draws (guarded by s_lock): read with the products, copied by the screen when
+// S.layout_rev moves
+static board_layout_t s_layout;
+static board_layout_t s_layout_read;   // the network task's, before it is taken under the lock
 
 // What the screen shows of the basket, from s_local (under s_lock).
 static void show_basket(void) {
@@ -238,9 +242,9 @@ static void net_task(void *arg) {
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
     if (!strcmp(g_cfg.role, "till")) {
-        int n = api_products(prods, MAX_PRODUCTS, why, sizeof why);
+        int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, why, sizeof why);
         xSemaphoreTake(s_lock, portMAX_DELAY);
-        if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; }
+        if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++; }
         snprintf(S.status, sizeof S.status, "%s", n < 0 ? why : (n == 0 ? T(S_ST_NO_PRODUCTS) : T(S_ST_CHOOSE)));
         S.version++;
         xSemaphoreGive(s_lock);
@@ -331,9 +335,9 @@ static void net_task(void *arg) {
         }
         if (c.kind == CMD_RETRY) continue;
         if (c.kind == CMD_REFRESH) {   // the products read again: added ones appear without a restart
-            int n = api_products(prods, MAX_PRODUCTS, why, sizeof why);
+            int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, why, sizeof why);
             xSemaphoreTake(s_lock, portMAX_DELAY);
-            if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; snprintf(S.status, sizeof S.status, T(S_ST_UPDATED), n); }
+            if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++; snprintf(S.status, sizeof S.status, T(S_ST_UPDATED), n); }
             else snprintf(S.status, sizeof S.status, "%s", why);
             S.version++;
             xSemaphoreGive(s_lock);
@@ -405,6 +409,7 @@ static void ui_send(int kind, int index, int64_t value) {
     xQueueSend(s_cmd, &c, 0);
 }
 static void ui_reset(void) { cfg_erase(); esp_restart(); }
+static void ui_layout(board_layout_t *out) { xSemaphoreTake(s_lock, portMAX_DELAY); *out = s_layout; xSemaphoreGive(s_lock); }
 static void save_cal(const touch_cal_t *cal) {
     board_touch_set_cal(cal);
     if (touch_cal_save(cal) != ESP_OK) trace("touch calibration not kept: it holds until the next restart");
@@ -465,7 +470,7 @@ void app_main(void) {
     ESP_ERROR_CHECK(esp_timer_create(&t, &h));
     ESP_ERROR_CHECK(esp_timer_start_periodic(h, 2000));
     s_lock = xSemaphoreCreateMutex();
-    static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal};
+    static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal, .layout = ui_layout};
     ui_init(&port);
     s_cmd = xQueueCreate(8, sizeof(cmd_t));
     // a board without touch has no till or roll screen: until its own roles (price tag #4472, seat #4473) it shows its code

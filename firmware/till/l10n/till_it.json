@@ -60,5 +60,22 @@
   "st_ask": "In attesa di un cassiere: in Deskilo > Cassetto di cassa, scelga Vendere su questo terminale a mio nome.",
   "st_lease_ended": "Il tempo del cassiere su questo terminale è finito. In attesa di un cassiere.",
   "why_claim": "collegamento rifiutato (%d)",
-  "btn_connect": "OK"
+  "btn_connect": "OK",
+  "lay_card": "Incassare con carta",
+  "lay_void": "Annullare una riga",
+  "lay_discount": "Sconto su una riga",
+  "lay_quantity": "Quantità ×",
+  "lay_price": "Cambiare un prezzo",
+  "lay_deposit": "Reso cauzione",
+  "lay_drawer": "Aprire il cassetto",
+  "lay_reprint": "Ristampare l'ultimo scontrino",
+  "lay_calculator": "Calcolatrice",
+  "lay_scan": "Scansiona un codice",
+  "lay_customer": "Cliente e nota",
+  "lay_passes": "Abbonamenti dello studio",
+  "lay_cash_notes": "Banconote suggerite",
+  "lay_unknown": "Non su questo terminale",
+  "lay_basket": "Carrello",
+  "change": "Resto  %s",
+  "lay_gone": "Non più in vendita"
 }
