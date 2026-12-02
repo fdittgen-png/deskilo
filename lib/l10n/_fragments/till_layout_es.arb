@@ -91,5 +91,10 @@
   "tillNoteAdd": "Añadir una nota",
   "tillNoteTitle": "Nota en el ticket",
   "tillNoteHint": "Se imprime en el ticket del cliente",
-  "tillNoteOffline": "Sin nota mientras la caja vende sin conexión"
+  "tillNoteOffline": "Sin cliente ni nota mientras la caja vende sin conexión",
+  "tillCustomerAdd": "Indicar el cliente",
+  "tillCustomerTitle": "Cliente",
+  "tillCustomerSearch": "Buscar un miembro",
+  "tillCustomerNone": "Sin cliente",
+  "tillCustomerRequired": "Esta empresa indica un cliente en cada venta"
 }

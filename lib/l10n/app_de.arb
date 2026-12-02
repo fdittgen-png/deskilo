@@ -25809,6 +25809,11 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCustomerAdd": "Kunden angeben",
+  "tillCustomerNone": "Kein Kunde",
+  "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an",
+  "tillCustomerSearch": "Mitglied suchen",
+  "tillCustomerTitle": "Kunde",
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Verkäufe nach Steuersatz",
   "tillDayByTender": "Einnahmen nach Zahlungsart",
@@ -26136,7 +26141,7 @@
   "tillNotReadyHint": "Es wird nichts nummeriert und nichts kassiert, solange der Vorgang des Landes nicht unterstützt wird.",
   "tillNoteAdd": "Notiz hinzufügen",
   "tillNoteHint": "Wird auf den Kundenbon gedruckt",
-  "tillNoteOffline": "Keine Notiz, solange die Kasse offline verkauft",
+  "tillNoteOffline": "Weder Kunde noch Notiz, solange die Kasse offline verkauft",
   "tillNoteTitle": "Notiz auf dem Bon",
   "tillNothingToReprint": "Noch kein Verkauf zum erneuten Drucken.",
   "tillOfflineBanner": "Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.",

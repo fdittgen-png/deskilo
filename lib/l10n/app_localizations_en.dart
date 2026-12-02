@@ -43304,6 +43304,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
+  String get tillCustomerAdd => 'Name the customer';
+
+  @override
+  String get tillCustomerNone => 'No customer';
+
+  @override
+  String get tillCustomerRequired =>
+      'This business names a customer on every sale';
+
+  @override
+  String get tillCustomerSearch => 'Find a member';
+
+  @override
+  String get tillCustomerTitle => 'Customer';
+
+  @override
   String tillDayAmountLine(String label, String amount) {
     return '$label: $amount';
   }
@@ -44180,7 +44196,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillNoteHint => 'Printed on the customer\'s receipt';
 
   @override
-  String get tillNoteOffline => 'No note while the till sells offline';
+  String get tillNoteOffline =>
+      'No customer or note while the till sells offline';
 
   @override
   String get tillNoteTitle => 'Note on the receipt';

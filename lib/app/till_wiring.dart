@@ -3,19 +3,21 @@
 // #4366 -- the till talks to the open workspace's server. Composed here, where both features are, so the money feature
 // does not import the workspace for it.
 import 'package:flutter/widgets.dart' show Key;
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncError, AsyncLoading, Consumer;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/backend/auth_secret_store.dart';
 import '../core/devices/connected_boards_provider.dart';
 import '../core/devices/data/supabase_device_boards.dart';
 import '../core/settings/settings.dart' show SettingScope;
+import '../core/text/collation.dart' show compareNames;
 import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_layouts.dart';
+import '../features/money/domain/counter_till.dart' show TillCustomer;
 import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/counter_book_providers.dart';
 import '../features/money/providers/till_drawer_providers.dart';
@@ -29,7 +31,7 @@ import '../features/workspace/providers/active_workspace_providers.dart' show ac
 import '../features/workspace/providers/operation_context_providers.dart';
 import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, myMemberProvider, myPermissionsProvider;
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
 
 /// Puts the live till in a scope's overrides (main.dart).
 final Override tillPortFromApp = tillPortProvider.overrideWith(
@@ -77,6 +79,23 @@ final Override counterDocumentChannelFromApp = counterDocumentChannelProvider.ov
   final value = ref.watch(settingsSetProvider(workspaceId)).value?.effective['counter.document_channel'];
   return value is String ? value : 'share';
 });
+
+/// #4583 -- the business's members the till may name as a sale's customer, by name, sorted as names sort.
+final Override tillCustomersFromApp = tillCustomersProvider.overrideWith((ref, workspaceId) {
+  final names = ref.watch(memberNamesProvider);
+  return switch (names) {
+    AsyncData(value: final Map<String, String> byId) => AsyncData(
+      [for (final e in byId.entries) TillCustomer(id: e.key, name: e.value)]..sort((a, b) => compareNames(a.name, b.name)),
+    ),
+    AsyncError(:final error, :final stackTrace) => AsyncError(error, stackTrace),
+    _ => const AsyncLoading(),
+  };
+});
+
+/// #4583 -- whether the business names a customer on every counter sale, read from its settings (`counter.customerless_sales`).
+final Override counterCustomerRequiredFromApp = counterCustomerRequiredProvider.overrideWith(
+  (ref, workspaceId) => ref.watch(settingsSetProvider(workspaceId)).value?.effective['counter.customerless_sales'] == 'refused',
+);
 
 /// #4184 -- the counter's settings are edited in the registry editor, by whoever may change the workspace's settings.
 final Override counterSettingsEditorFromApp = counterSettingsEditorProvider.overrideWithValue(

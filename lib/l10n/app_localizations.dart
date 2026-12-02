@@ -69728,6 +69728,36 @@ abstract class AppLocalizations {
   /// **'Confirm the sale'**
   String get tillConfirmSale;
 
+  /// #4583: the basket's and the cell's action that opens the customer picker while no customer is named
+  ///
+  /// In en, this message translates to:
+  /// **'Name the customer'**
+  String get tillCustomerAdd;
+
+  /// #4583: the picker's choice of a sale to nobody named
+  ///
+  /// In en, this message translates to:
+  /// **'No customer'**
+  String get tillCustomerNone;
+
+  /// #4583: said while no customer is named where the business refuses a sale without one
+  ///
+  /// In en, this message translates to:
+  /// **'This business names a customer on every sale'**
+  String get tillCustomerRequired;
+
+  /// #4583: the picker's search field over the business's members
+  ///
+  /// In en, this message translates to:
+  /// **'Find a member'**
+  String get tillCustomerSearch;
+
+  /// #4583: the picker's title, and the action that changes the sale's customer once one is named
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get tillCustomerTitle;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -71160,10 +71190,10 @@ abstract class AppLocalizations {
   /// **'Printed on the customer\'s receipt'**
   String get tillNoteHint;
 
-  /// #4583: said in the note cell while the till sells offline, where a sale keeps no note
+  /// #4583: said in the customer-and-note cell while the till sells offline, where a sale keeps neither a customer nor a note
   ///
   /// In en, this message translates to:
-  /// **'No note while the till sells offline'**
+  /// **'No customer or note while the till sells offline'**
   String get tillNoteOffline;
 
   /// #4583: title of the dialog that edits the customer's note of a sale

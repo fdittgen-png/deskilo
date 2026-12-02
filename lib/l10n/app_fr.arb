@@ -25809,6 +25809,11 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCustomerAdd": "Nommer le client",
+  "tillCustomerNone": "Aucun client",
+  "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente",
+  "tillCustomerSearch": "Trouver un membre",
+  "tillCustomerTitle": "Client",
   "tillDayAmountLine": "{label} : {amount}",
   "tillDayByRate": "Ventes par taux de taxe",
   "tillDayByTender": "Encaissements par moyen de paiement",
@@ -26136,7 +26141,7 @@
   "tillNotReadyHint": "Rien n'est numéroté ni encaissé tant que l'opération du pays n'est pas prise en charge.",
   "tillNoteAdd": "Ajouter une note",
   "tillNoteHint": "Imprimée sur le ticket du client",
-  "tillNoteOffline": "Pas de note pendant la vente hors ligne",
+  "tillNoteOffline": "Ni client ni note pendant la vente hors ligne",
   "tillNoteTitle": "Note sur le ticket",
   "tillNothingToReprint": "Aucune vente à réimprimer pour l'instant.",
   "tillOfflineBanner": "Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.",

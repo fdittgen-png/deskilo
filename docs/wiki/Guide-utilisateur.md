@@ -3508,6 +3508,8 @@ Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : le
 
 Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il dit *Touchez un article pour commencer une vente.* Touchez une ligne pour changer sa **Quantité vendue**, ou retirez-la avec *Retirer … du panier*, tant qu'elle n'est pas payée. Le serveur recalcule le prix de chaque ligne après un changement, et la caisse affiche **Total à payer**, taxes comprises.
 
+**Nommer le client** sous les lignes choisit le membre à qui la vente est faite, trouvé par son nom ; le ticket est alors le sien. **Client** le change tant que la vente n'est pas payée, et **Aucun client** le retire. Là où l'entreprise nomme un client à chaque vente (le réglage du comptoir **Ventes sans client nommé**), la caisse le dit tant qu'aucun n'est nommé, et refuse le paiement sans client. Le client suivant commence sans. Pendant la vente hors ligne, une vente ne garde aucun client.
+
 **Ajouter une note** sous les lignes écrit la note du client de la vente : jusqu'à 500 caractères, imprimée sur le ticket sous le paiement. Changez-la avec **Note sur le ticket** tant que la vente n'est pas payée ; enregistrée vide, elle disparaît. Le client suivant commence sans note. Pendant la vente hors ligne, une vente ne garde aucune note.
 
 <!-- anchor: user.money.till.keys -->
@@ -3623,7 +3625,7 @@ Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faite
 <!-- anchor: user.money.till-layout.catalogue -->
 #### Les éléments à ajouter
 
-**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, billets suggérés, et note du client. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, billets suggérés, et client et note. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
 
 À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
 

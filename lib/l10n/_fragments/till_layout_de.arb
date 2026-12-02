@@ -91,5 +91,10 @@
   "tillNoteAdd": "Notiz hinzufügen",
   "tillNoteTitle": "Notiz auf dem Bon",
   "tillNoteHint": "Wird auf den Kundenbon gedruckt",
-  "tillNoteOffline": "Keine Notiz, solange die Kasse offline verkauft"
+  "tillNoteOffline": "Weder Kunde noch Notiz, solange die Kasse offline verkauft",
+  "tillCustomerAdd": "Kunden angeben",
+  "tillCustomerTitle": "Kunde",
+  "tillCustomerSearch": "Mitglied suchen",
+  "tillCustomerNone": "Kein Kunde",
+  "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an"
 }
