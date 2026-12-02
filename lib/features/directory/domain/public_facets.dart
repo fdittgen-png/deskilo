@@ -24,6 +24,36 @@ abstract final class PublicFacets {
   }
 }
 
+/// #4418 -- one amenity or accessibility fact a public page may state,
+/// decoded once for its words; an id this app does not know is [unknown].
+enum PublicFacet {
+  wifi('wifi'),
+  meetingRoom('meeting_room'),
+  kitchen('kitchen'),
+  printer('printer'),
+  parking('parking'),
+  bikeParking('bike_parking'),
+  stepFreeEntrance('step_free_entrance'),
+  accessibleToilet('accessible_toilet'),
+  lift('lift'),
+
+  /// An id this app does not word.
+  unknown('');
+
+  const PublicFacet(this.wire);
+
+  /// The id the public contract names.
+  final String wire;
+
+  /// [raw] as this app reads it; anything else is [unknown].
+  static PublicFacet fromWire(String? raw) {
+    for (final f in values) {
+      if (f != unknown && f.wire == raw) return f;
+    }
+    return unknown;
+  }
+}
+
 /// Regular hours in the business's timezone, not live availability.
 class PublicOpeningHours {
   const PublicOpeningHours._(
