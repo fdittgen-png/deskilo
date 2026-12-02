@@ -11,17 +11,18 @@ import '../../../../l10n/app_localizations.dart';
 import 'retention_holds_section.dart';
 
 /// The name of the document class [docClass] a retention rule is kept for.
-String retentionClassName(AppLocalizations l10n, String docClass) => switch (docClass) {
-  'invoice' => l10n.featureInvoicing,
-  'books' => l10n.retentionClassBooks,
-  'correspondence' => l10n.retentionClassCorrespondence,
-  _ => l10n.retentionClassVoucher,
-};
+String retentionClassName(AppLocalizations l10n, String docClass) =>
+    switch (RetentionClass.values.asNameMap()[docClass]) {
+      RetentionClass.invoice => l10n.featureInvoicing,
+      RetentionClass.books => l10n.retentionClassBooks,
+      RetentionClass.correspondence => l10n.retentionClassCorrespondence,
+      RetentionClass.voucher || null => l10n.retentionClassVoucher,
+    };
 
 /// How long [r] keeps a record and from when, in words.
 String retentionRuleText(AppLocalizations l10n, RetentionRule r) => r.bySetting
     ? l10n.retentionExtendedBySetting(r.years)
-    : r.from == 'document_date'
+    : RetentionAnchor.fromWire(r.from) == RetentionAnchor.documentDate
     ? l10n.retentionFromDocument(r.years)
     : l10n.retentionFromYearEnd(r.years);
 
