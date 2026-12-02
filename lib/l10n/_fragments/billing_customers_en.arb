@@ -148,7 +148,7 @@
   "@billingCustomerSaveFailed": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerLinkTarget": "Choose another business to link: it must exist and be another business than yours. Nothing was saved.",
+  "billingCustomerLinkTarget": "This code opens no request: it may be mistyped, used, expired or revoked, or your own business's. Ask the business for a new code. Nothing was saved.",
   "@billingCustomerLinkTarget": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
