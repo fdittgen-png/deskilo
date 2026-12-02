@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/domain/invoice_missing.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
@@ -35,6 +36,7 @@ import 'package:deskilo/features/money/presentation/widgets/finance_claim_state.
 import 'package:deskilo/features/money/presentation/widgets/host_activity.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_sales_tax.dart';
 import 'package:deskilo/features/money/presentation/widgets/online_payment_status_card.dart';
+import 'package:deskilo/features/money/presentation/widgets/reminder_evidence_list.dart';
 import 'package:deskilo/features/money/presentation/widgets/report_field_picker.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -428,6 +430,38 @@ void main() {
         expect(OfflineSaleReason.fromWire(raw), OfflineSaleReason.unknown, reason: raw);
       }
       expect(tillOfflineReasonText(_en, OfflineSaleReason.unknown), _en.tillOfflineReasonOther);
+    });
+  });
+
+  group('reminder delivery and origin', () {
+    test('every known status reads back; the server\'s own unknown is an unanswered push, a future one is legacy', () {
+      for (final d in ReminderDelivery.values) {
+        if (d == ReminderDelivery.legacy) continue;
+        expect(ReminderDelivery.fromWire(d.wire), d);
+        expect(reminderStatusLabel(_en, d), isNot(_en.reminderStatusLegacy), reason: d.wire);
+      }
+      expect(ReminderDelivery.fromWire('unknown'), ReminderDelivery.unanswered);
+      expect(ReminderDelivery.fromWire('legacy_unknown'), ReminderDelivery.legacy);
+      expect(ReminderDelivery.fromWire('bounced_future'), ReminderDelivery.legacy);
+      expect(reminderStatusLabel(_en, ReminderDelivery.unanswered, email: true), _en.reminderStatusEmailUnknown);
+      expect(ReminderOrigin.fromWire('automatic'), ReminderOrigin.automatic);
+      expect(ReminderOrigin.fromWire('legacy'), ReminderOrigin.legacy);
+      expect(ReminderOrigin.fromWire('api_future'), ReminderOrigin.legacy);
+    });
+
+    test('an e-mailed reminder is known by its attempts', () {
+      ReminderEvidence sent(String channel) => ReminderEvidence(
+            intentId: 'i-1',
+            level: 1,
+            origin: 'manual',
+            status: 'provider_accepted',
+            preparedAt: kTestNow,
+            attempts: [ReminderAttempt(channel: channel, outcome: 'accepted', detail: '', at: kTestNow)],
+          );
+      expect(sent('email').sentByEmail, isTrue);
+      expect(sent('push').sentByEmail, isFalse);
+      expect(sent('email').preparedBy, ReminderOrigin.manual);
+      expect(sent('email').delivery, ReminderDelivery.providerAccepted);
     });
   });
 

@@ -21,31 +21,27 @@ import '../../providers/reminder_evidence_providers.dart';
 @visibleForTesting
 String reminderStatusLabel(
   AppLocalizations l10n,
-  String status, {
+  ReminderDelivery status, {
   bool email = false,
 }) =>
     switch (status) {
-      'provider_accepted' when email => l10n.reminderStatusEmailAccepted,
-      'unknown' when email => l10n.reminderStatusEmailUnknown,
-      'declared_delivered' when email => l10n.reminderStatusEmailDeclared,
-      'prepared' => l10n.reminderStatusPrepared,
-      'queued' => l10n.reminderStatusQueued,
-      'provider_accepted' =>
-        l10n.reminderStatusAccepted,
-      'declared_delivered' =>
-        l10n.reminderStatusDeclared,
-      'failed' => l10n.reminderStatusFailed,
-      'unknown' =>
-        l10n.reminderStatusUnknown,
-      _ =>
-        l10n.reminderStatusLegacy,
+      ReminderDelivery.providerAccepted when email => l10n.reminderStatusEmailAccepted,
+      ReminderDelivery.unanswered when email => l10n.reminderStatusEmailUnknown,
+      ReminderDelivery.declaredDelivered when email => l10n.reminderStatusEmailDeclared,
+      ReminderDelivery.prepared => l10n.reminderStatusPrepared,
+      ReminderDelivery.queued => l10n.reminderStatusQueued,
+      ReminderDelivery.providerAccepted => l10n.reminderStatusAccepted,
+      ReminderDelivery.declaredDelivered => l10n.reminderStatusDeclared,
+      ReminderDelivery.failed => l10n.reminderStatusFailed,
+      ReminderDelivery.unanswered => l10n.reminderStatusUnknown,
+      ReminderDelivery.legacy => l10n.reminderStatusLegacy,
     };
 
-String _reminderOriginLabel(AppLocalizations l10n, String origin) =>
+String _reminderOriginLabel(AppLocalizations l10n, ReminderOrigin origin) =>
     switch (origin) {
-      'manual' => l10n.reminderOriginManual,
-      'automatic' => l10n.reminderOriginAutomatic,
-      _ => l10n.reminderOriginLegacy,
+      ReminderOrigin.manual => l10n.reminderOriginManual,
+      ReminderOrigin.automatic => l10n.reminderOriginAutomatic,
+      ReminderOrigin.legacy => l10n.reminderOriginLegacy,
     };
 
 /// The reminder history of [invoiceId]; nothing when it has none.
@@ -87,8 +83,8 @@ class ReminderEvidenceList extends ConsumerWidget {
             key: ValueKey('invoice-reminder-evidence-${item.intentId}'),
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(
-              '${l10n.reminderHistoryLine(item.level, _reminderOriginLabel(l10n, item.origin), date.format(item.preparedAt))}\n'
-              '${reminderStatusLabel(l10n, item.status, email: item.attempts.any((a) => a.channel == 'email'))}',
+              '${l10n.reminderHistoryLine(item.level, _reminderOriginLabel(l10n, item.preparedBy), date.format(item.preparedAt))}\n'
+              '${reminderStatusLabel(l10n, item.delivery, email: item.sentByEmail)}',
               style: theme.textTheme.bodySmall,
             ),
           ),
