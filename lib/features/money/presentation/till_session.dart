@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../core/ids/request_id.dart';
+import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_book.dart' show TenderKind, TenderState;
@@ -33,7 +34,7 @@ class _Attempt {
 }
 
 class TillSession {
-  TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = const Duration(seconds: 20)})
+  TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = NetTimeouts.request})
     : _requestIds = requestIds ?? newRequestId;
 
   final TillPort port;

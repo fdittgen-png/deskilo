@@ -3,10 +3,15 @@
 // #4366 -- a quantity at the till is an exact decimal: up to twelve whole digits and six decimals, above zero, kept as
 // TEXT so a weighed 0.350 kg is never a float. The server reads the same shape (`^[0-9]{1,12}(\.[0-9]{1,6})?$`).
 
+import 'dart:math' as math;
+
 import '../../../core/format/decimal_input.dart';
 
 final RegExp _quantityShape = RegExp(r'^[0-9]{1,12}(\.[0-9]{1,6})?$');
-const int _scale = 1000000;
+
+/// The decimals a till quantity keeps, and one whole unit in that many places (millionths).
+const int tillQuantityDecimals = 6;
+final int tillQuantityScale = math.pow(10, tillQuantityDecimals).toInt();
 
 /// [typed] as the exact quantity text the server takes (a comma reads as the point), or null when it is not above
 /// zero or has more than six decimals.
@@ -17,7 +22,7 @@ String? tillQuantityOf(String typed) {
 }
 
 /// Twelve whole digits, the most a quantity holds.
-final BigInt _ceiling = BigInt.from(10).pow(12) * BigInt.from(_scale);
+final BigInt _ceiling = BigInt.from(10).pow(12) * BigInt.from(tillQuantityScale);
 
 /// [a] plus [b], both quantity texts, exactly; null when either is not a quantity.
 String? tillQuantitySum(String a, String b) {
@@ -29,13 +34,13 @@ String? tillQuantitySum(String a, String b) {
 int _units(String text) {
   final parts = text.split('.');
   final fraction = parts.length == 2 ? parts[1].padRight(6, '0') : '000000';
-  return int.parse(parts[0]) * _scale + int.parse(fraction);
+  return int.parse(parts[0]) * tillQuantityScale + int.parse(fraction);
 }
 
 /// The shortest exact text of [units]: `1`, `0.35`, `12.5`.
 String _text(int units) {
-  final whole = units ~/ _scale;
-  final fraction = (units % _scale).toString().padLeft(6, '0').replaceFirst(RegExp(r'0+$'), '');
+  final whole = units ~/ tillQuantityScale;
+  final fraction = (units % tillQuantityScale).toString().padLeft(tillQuantityDecimals, '0').replaceFirst(RegExp(r'0+$'), '');
   return fraction.isEmpty ? '$whole' : '$whole.$fraction';
 }
 
@@ -44,7 +49,7 @@ String _text(int units) {
 int? tillLineAmount(int unitMinor, String quantity) {
   if (!_quantityShape.hasMatch(quantity)) return null;
   final scaled = unitMinor * _units(quantity);
-  return (scaled + _scale ~/ 2) ~/ _scale;
+  return (scaled + tillQuantityScale ~/ 2) ~/ tillQuantityScale;
 }
 
 /// #4574 -- the quantity [unitMinor] (minor units of one unit) sells at for [askedMinor], the amount a customer asks of a
@@ -64,7 +69,7 @@ String? tillQuantityForAmount(int unitMinor, int askedMinor) {
     if (q > BigInt.zero && (unit * q * two + scale) ~/ (scale * two) == asked) break;
   }
   if (q <= BigInt.zero) return null;
-  final units = q * BigInt.from(_scale) ~/ scale;
+  final units = q * BigInt.from(tillQuantityScale) ~/ scale;
   if (units >= _ceiling) return null;
   return _text(units.toInt());
 }
