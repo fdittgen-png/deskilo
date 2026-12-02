@@ -125,6 +125,9 @@ class _Rec {
 /// #4436 -- one traced line a sale froze: its receipt, when, and the track IDs it took, as `counter_line_tracks` keeps them.
 typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTime at, List<TillTrack> tracks});
 
+/// #4576 -- a line of a seeded sale: its label, exact quantity and unit, its unit price (minor units) and whether it is goods.
+typedef DemoSeededLine = ({String label, String quantity, String unit, int each, bool goods});
+
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing()});
 
@@ -598,10 +601,18 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   /// #4367 -- a sale finalized on [tillId] at [at], in the book and the drawer's session (demo_till_saturday): paid in
   /// cash, or (#4576, [card]) by a card whose answer was lost and then read back from the terminal's journal. Each line is
   /// priced as a drafted one is: its unit price times its exact quantity.
-  void seedSale(String id, String tillId, DateTime at, List<({String label, String quantity, String unit, int each, bool goods})> sold, {bool card = false}) {
+  void seedSale(String id, String tillId, DateTime at, List<DemoSeededLine> sold, {bool card = false}) {
     final lines = [
       for (final (no, l) in sold.indexed)
-        CounterBookLine(id: '$id-line-${no + 1}', lineNo: no + 1, label: l.label, quantity: l.quantity, unit: l.unit, grossMinor: _times(l.each, l.quantity), goods: l.goods),
+        CounterBookLine(
+          id: '$id-line-${no + 1}',
+          lineNo: no + 1,
+          label: l.label,
+          quantity: l.quantity,
+          unit: l.unit,
+          grossMinor: _times(l.each, l.quantity),
+          goods: l.goods,
+        ),
     ];
     final gross = lines.fold(0, (a, l) => a + l.grossMinor);
     final tax = _tax(gross);
@@ -610,7 +621,15 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ..tillId = tillId..finalizedAt = at;
     final tender = 'demo-tender-${++_tenderSeq}';
     sale.tenders.add(card
-        ? CounterBookTender(id: tender, part: 1, kind: 'card', amountMinor: gross, state: 'accepted', providerKey: 'dk-$tender', providerRef: 'journal-$tender')
+        ? CounterBookTender(
+            id: tender,
+            part: 1,
+            kind: 'card',
+            amountMinor: gross,
+            state: 'accepted',
+            providerKey: 'dk-$tender',
+            providerRef: 'journal-$tender',
+          )
         : CounterBookTender(id: tender, part: 1, kind: 'cash', amountMinor: gross, state: 'accepted'));
     _book[id] = sale;
     (card ? drawer?.recordCardSale : drawer?.recordCashSale)?.call(tillId, gross, number: sale.number);

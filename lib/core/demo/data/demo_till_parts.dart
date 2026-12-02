@@ -158,12 +158,29 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
 
   /// #4576 -- every approval asked of a supervisor, as the server keeps them: the sale, the item, the percent, who was
   /// asked and whether it was given.
-  final List<({String receiptId, String itemId, String percent, String approverMemberId, bool given})> demoApprovalLog = [];
+  final List<({String receiptId, String itemId, String percent, String approverMemberId, bool given})>
+      demoApprovalLog = [];
 
   /// #4576 -- an approval [given] or refused by [approverMemberId] for [receiptId]'s [itemId] at [percent], as the Demo's
   /// Saturday seeds it.
-  void seedApproval({required String receiptId, required String itemId, required String percent, required String approverMemberId, required bool given}) =>
-      demoApprovalLog.add((receiptId: receiptId, itemId: itemId, percent: percent, approverMemberId: approverMemberId, given: given));
+  void seedApproval({
+    required String receiptId,
+    required String itemId,
+    required String percent,
+    required String approverMemberId,
+    required bool given,
+  }) =>
+      demoApprovalLog.add(
+        (receiptId: receiptId, itemId: itemId, percent: percent, approverMemberId: approverMemberId, given: given),
+      );
+
+  void _logAsk(TillApprovalAsk ask, {required bool given}) => seedApproval(
+    receiptId: ask.receiptId,
+    itemId: ask.itemId,
+    percent: ask.percent,
+    approverMemberId: ask.approverMemberId,
+    given: given,
+  );
 
   /// [revision], drafted for the sale [receiptId]: what an approval of it must name.
   int demoDrafted(String receiptId, int revision) =>
@@ -193,7 +210,7 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
     }
     if (ask.pin != asked.pin) {
       _wrong[ask.approverMemberId] = (_wrong[ask.approverMemberId] ?? 0) + 1;
-      seedApproval(receiptId: ask.receiptId, itemId: ask.itemId, percent: ask.percent, approverMemberId: ask.approverMemberId, given: false);
+      _logAsk(ask, given: false);
       return const TillApprovalRefused(TillApprovalRefusal.wrongPin);
     }
     final id = 'demo-approval-${_given.length + 1}';
@@ -202,7 +219,7 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
       itemId: ask.itemId,
       percent: tillMillionths(ask.percent) ?? 0,
     );
-    seedApproval(receiptId: ask.receiptId, itemId: ask.itemId, percent: ask.percent, approverMemberId: ask.approverMemberId, given: true);
+    _logAsk(ask, given: true);
     return TillApproved(id);
   }
 

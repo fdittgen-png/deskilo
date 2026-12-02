@@ -27,13 +27,19 @@ const String kDemoSaturdayMilkBill = 'demo-bill-milk-saturday';
 const int _coffeeToGoMinor = 235;
 
 /// #4576 -- the supervisor asked for the discounts above the limit, and the percent asked.
-const String kDemoSaturdaySupervisor = 'demo-member';
+const String _supervisor = 'demo-member';
 const String _discountPercent = '20';
 
 /// #4576 -- what a basket carries beside its goods, by its number in the morning.
 enum _Twist { weighedSmall, weighedLarge, approved, refused, card }
 
-const Map<int, _Twist> _twists = {4: _Twist.weighedSmall, 8: _Twist.approved, 12: _Twist.weighedLarge, 16: _Twist.refused, 18: _Twist.card};
+const Map<int, _Twist> _twists = {
+  4: _Twist.weighedSmall,
+  8: _Twist.approved,
+  12: _Twist.weighedLarge,
+  16: _Twist.refused,
+  18: _Twist.card,
+};
 
 /// The weight of beans a weighed basket took from the scale.
 String? _weighed(_Twist? twist) => switch (twist) {
@@ -54,26 +60,28 @@ DemoTill seedDemoSaturday(DemoTill till) {
   for (final (i, basket) in _baskets.indexed) {
     final id = 'demo-receipt-saturday-${i + 1}';
     final twist = _twists[i + 1];
-    final lines = <({String label, String quantity, String unit, int each, bool goods})>[];
-    void add(String label, int count, String unit, int each, {bool goods = true}) {
-      if (count > 0) lines.add((label: label, quantity: '$count', unit: unit, each: each, goods: goods));
+    final lines = <DemoSeededLine>[];
+    void add(String label, String quantity, String unit, int each, {bool goods = true}) {
+      if (quantity != '0') lines.add((label: label, quantity: quantity, unit: unit, each: each, goods: goods));
     }
 
-    final weighed = _weighed(twist);
-    if (weighed != null) {
-      // weighed at the scale: the exact weight, at the price of a kilogram
-      lines.add((label: 'Coffee beans', quantity: weighed, unit: 'kg', each: price('demo-item-beans'), goods: true));
-    } else {
-      add('Coffee beans', basket.beans, 'kg', price('demo-item-beans'));
-    }
+    // a weighed basket takes the exact weight from the scale, at the price of a kilogram
+    add('Coffee beans', _weighed(twist) ?? '${basket.beans}', 'kg', price('demo-item-beans'));
     if (twist == _Twist.approved || twist == _Twist.refused) {
-      till.seedApproval(receiptId: id, itemId: 'demo-item-milk', percent: _discountPercent, approverMemberId: kDemoSaturdaySupervisor, given: twist == _Twist.approved);
+      till.seedApproval(
+        receiptId: id,
+        itemId: 'demo-item-milk',
+        percent: _discountPercent,
+        approverMemberId: _supervisor,
+        given: twist == _Twist.approved,
+      );
     }
     // the approved discount is taken off each litre, as the server prices it; a refused one leaves the price
     final milk = price('demo-item-milk');
-    add('Oat milk', basket.milk, 'l', twist == _Twist.approved ? (milk * (100 - int.parse(_discountPercent)) / 100).round() : milk);
-    add('Mug', basket.mugs, 'unit', price('demo-item-mugs'));
-    add('Coffee to go', basket.coffees, 'unit', _coffeeToGoMinor, goods: false);
+    final approved = (milk * (100 - int.parse(_discountPercent)) / 100).round();
+    add('Oat milk', '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
+    add('Mug', '${basket.mugs}', 'unit', price('demo-item-mugs'));
+    add('Coffee to go', '${basket.coffees}', 'unit', _coffeeToGoMinor, goods: false);
     till.seedSale(id, front, saturday.add(Duration(minutes: 30 * i)), lines, card: twist == _Twist.card);
   }
   drawer.seedClosedDay(
