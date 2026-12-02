@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/data/deployment_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/l10n/number_journal_labels.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
-import 'package:deskilo/features/events/domain/event_payload_values.dart';
+import 'package:deskilo/features/events/domain/event_payload_from_json.dart';
 import 'package:deskilo/features/mcp/domain/mcp_setup_change.dart';
 import 'package:deskilo/features/mcp/presentation/mcp_setup_change_text.dart';
 import 'package:deskilo/features/money/application/issue_month_readiness.dart';

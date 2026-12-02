@@ -8,7 +8,7 @@ import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
-import '../domain/event_payload_values.dart';
+import '../domain/event_payload_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
