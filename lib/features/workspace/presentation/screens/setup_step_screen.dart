@@ -20,6 +20,7 @@ import '../../../../core/ui/wizard_navigation.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../application/setup_draft_autosave.dart';
 import '../../application/setup_step_timing_recorder.dart';
+import '../../domain/setup_step_id.dart';
 import '../../domain/setup_steps.dart';
 import '../../domain/site.dart';
 import '../../domain/workspace.dart';
@@ -134,27 +135,30 @@ class SetupStepScreen extends ConsumerWidget {
   bool _moneyRecorded(WidgetRef ref, String workspaceId) =>
       moneyRecorded?.call(ref, workspaceId) ?? false;
 
-  Widget _page(WidgetRef ref, Workspace workspace) => switch (stepId) {
-    'basics' => SetupBasicsStep(
-      workspace: workspace,
-      moneyLocaleLocked: _moneyRecorded(ref, workspace.id),
-    ),
-    'hours' => const SetupHoursStep(),
-    'places' => switch (placesStep) {
-      final page? => _PlacesHost(page: page),
-      null => _Elsewhere(stepId: stepId),
-    },
-    'member_rights' => SetupMemberRightsStep(workspace: workspace),
-    'invite' => SetupInviteStep(workspace: workspace),
-    'new_members' => SetupNewMembersStep(workspace: workspace),
-    'notifications' => SetupNotificationsStep(workspace: workspace),
-    'limits' => SetupLimitsStep(workspace: workspace),
-    'look' => SetupLookStep(workspace: workspace),
-    _ =>
-      runPages?.pageFor(stepId, workspace) ??
-          growPages?.pageFor(stepId, workspace) ??
-          _Elsewhere(stepId: stepId),
-  };
+  Widget _page(WidgetRef ref, Workspace workspace) =>
+      switch (SetupStepId.fromWire(stepId)) {
+        SetupStepId.basics => SetupBasicsStep(
+          workspace: workspace,
+          moneyLocaleLocked: _moneyRecorded(ref, workspace.id),
+        ),
+        SetupStepId.hours => const SetupHoursStep(),
+        SetupStepId.places => switch (placesStep) {
+          final page? => _PlacesHost(page: page),
+          null => _Elsewhere(stepId: stepId),
+        },
+        SetupStepId.memberRights => SetupMemberRightsStep(workspace: workspace),
+        SetupStepId.invite => SetupInviteStep(workspace: workspace),
+        SetupStepId.newMembers => SetupNewMembersStep(workspace: workspace),
+        SetupStepId.notifications => SetupNotificationsStep(
+          workspace: workspace,
+        ),
+        SetupStepId.limits => SetupLimitsStep(workspace: workspace),
+        SetupStepId.look => SetupLookStep(workspace: workspace),
+        _ =>
+          runPages?.pageFor(stepId, workspace) ??
+              growPages?.pageFor(stepId, workspace) ??
+              _Elsewhere(stepId: stepId),
+      };
 }
 
 /// Watches whether the space [workspaceId] has recorded money.
