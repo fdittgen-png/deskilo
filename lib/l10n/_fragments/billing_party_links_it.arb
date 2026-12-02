@@ -36,7 +36,6 @@
   "businessLinkCodeUsed": "Usato",
   "businessLinkCodeRevoked": "Revocato",
   "businessLinkCodeExpired": "Scaduto",
-  "businessLinkCodeRevoke": "Revoca",
   "businessLinkCodesEmpty": "Nessun codice creato.",
   "billingCustomerLinkCodeField": "Il codice di collegamento che le ha dato"
 }

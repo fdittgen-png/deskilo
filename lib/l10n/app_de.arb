@@ -3708,7 +3708,6 @@
   "businessLinkCodeMadeTitle": "Der Code für Ihren Lieferanten",
   "businessLinkCodeMake": "Code erstellen",
   "businessLinkCodeOpen": "Gilt bis {date}",
-  "businessLinkCodeRevoke": "Widerrufen",
   "businessLinkCodeRevoked": "Widerrufen",
   "businessLinkCodeUsed": "Verwendet",
   "businessLinkCodesEmpty": "Noch kein Code erstellt.",

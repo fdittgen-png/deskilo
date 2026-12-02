@@ -9023,7 +9023,6 @@ const Set<String> uiLabelKeys = {
   'businessLinkCodeExpired',
   'businessLinkCodeMadeTitle',
   'businessLinkCodeMake',
-  'businessLinkCodeRevoke',
   'businessLinkCodeRevoked',
   'businessLinkCodeUsed',
   'businessLinkCodesEmpty',

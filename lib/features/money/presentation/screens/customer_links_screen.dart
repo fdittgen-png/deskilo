@@ -112,6 +112,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
       context: context,
       builder: (dialog) => AlertDialog(
         key: const ValueKey('customer-link-code-made'),
+        scrollable: true,
         title: Text(l10n.businessLinkCodeMadeTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -209,7 +210,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
                     );
                     ref.invalidate(billingPartyLinkCodesProvider(workspaceId));
                   },
-            child: Text(l10n.businessLinkCodeRevoke),
+            child: Text(l10n.badgeRevoke),
           )
         : null,
   );

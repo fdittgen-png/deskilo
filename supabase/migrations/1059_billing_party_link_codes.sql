@@ -96,7 +96,7 @@ begin
                            where code_hash = public.billing_party_link_code_hash(v_code));
   end loop;
   insert into public.billing_party_link_codes (workspace_id, code_hash, request_id, created_by, expires_at)
-  values (p_workspace_id, public.billing_party_link_code_hash(v_code), p_request_id, v_me, now() + interval '14 days')
+  values (p_workspace_id, public.billing_party_link_code_hash(v_code), p_request_id, v_me, now() + make_interval(days => 14))
   returning * into c;
   return public.billing_party_link_code_answer(c, substr(v_code, 1, 5) || '-' || substr(v_code, 6, 5), false);
 end;

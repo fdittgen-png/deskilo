@@ -9304,7 +9304,6 @@ Map<String, _Getter> _part20() => {
   'bootSlowBody': (l) => l.bootSlowBody,
   'businessEntryNewInvoice': (l) => l.businessEntryNewInvoice,
   'businessLinkCodeMake': (l) => l.businessLinkCodeMake,
-  'businessLinkCodeRevoke': (l) => l.businessLinkCodeRevoke,
   'businessLinkEnd': (l) => l.businessLinkEnd,
   'calendarCancelFollowing': (l) => l.calendarCancelFollowing,
   'calendarDeskNew': (l) => l.calendarDeskNew,

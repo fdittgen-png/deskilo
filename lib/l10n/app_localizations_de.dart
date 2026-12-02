@@ -6592,9 +6592,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get businessLinkCodeRevoke => 'Widerrufen';
-
-  @override
   String get businessLinkCodeRevoked => 'Widerrufen';
 
   @override

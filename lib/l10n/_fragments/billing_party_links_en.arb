@@ -181,10 +181,6 @@
   "@businessLinkCodeExpired": {
     "description": "#4565 a code past its two weeks."
   },
-  "businessLinkCodeRevoke": "Revoke",
-  "@businessLinkCodeRevoke": {
-    "description": "#4565 button that revokes an open code."
-  },
   "businessLinkCodesEmpty": "No code made yet.",
   "@businessLinkCodesEmpty": {
     "description": "#4565 the codes part when the business made none."

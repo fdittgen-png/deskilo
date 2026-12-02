@@ -10307,12 +10307,6 @@ abstract class AppLocalizations {
   /// **'Works until {date}'**
   String businessLinkCodeOpen(String date);
 
-  /// #4565 button that revokes an open code.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoke'**
-  String get businessLinkCodeRevoke;
-
   /// #4565 a code its business revoked.
   ///
   /// In en, this message translates to:
