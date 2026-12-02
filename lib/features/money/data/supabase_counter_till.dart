@@ -73,16 +73,15 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
 
   /// #4575 (1055): a wrong PIN, a member without the right or a locked one is an answer; a sale that changed is a refusal.
   @override
-  Future<TillApproval> approve(String workspaceId, {required String receiptId, required int revision, required String itemId, required String percent, required String approverMemberId, required String pin}) async =>
-      tillApprovalOf(await _call('counter_discount_approve_v1', {
-        'p_workspace_id': workspaceId,
-        'p_receipt_id': receiptId,
-        'p_expected_revision': revision,
-        'p_item_id': itemId,
-        'p_discount_percent': percent,
-        'p_approver_member_id': approverMemberId,
-        'p_pin': pin,
-      }));
+  Future<TillApproval> approve(String workspaceId, TillApprovalAsk ask) async => tillApprovalOf(await _call('counter_discount_approve_v1', {
+    'p_workspace_id': workspaceId,
+    'p_receipt_id': ask.receiptId,
+    'p_expected_revision': ask.revision,
+    'p_item_id': ask.itemId,
+    'p_discount_percent': ask.percent,
+    'p_approver_member_id': ask.approverMemberId,
+    'p_pin': ask.pin,
+  }));
 
   /// #4520 (1010).
   @override

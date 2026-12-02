@@ -12,7 +12,6 @@
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
-import 'package:deskilo/features/money/domain/till_discount_approval.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -20,7 +19,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../jurisdiction/installed_invoice_mentions.dart';
 import 'demo_stock_registry.dart';
-import 'demo_till_discount_approvals.dart';
 import 'demo_till_drawer.dart';
 import 'demo_till_lots.dart';
 import 'demo_till_parts.dart';
@@ -127,11 +125,11 @@ class _Rec {
 /// #4436 -- one traced line a sale froze: its receipt, when, and the track IDs it took, as `counter_line_tracks` keeps them.
 typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTime at, List<TillTrack> tracks});
 
-class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource, TillDiscountApprovalPort {
+class DemoTill with DemoTillApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing()});
 
   /// #4476 -- the Demo business's discount limit and its cashier's right to change a price.
-  final DemoTillPricing pricing;
+  @override final DemoTillPricing pricing;
 
   final String country;
   final String currency;
@@ -236,7 +234,7 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
     for (final l in lines) {
       final unit = DemoStockRegistry.catalogue[l.itemId]?.$2 ?? _unstocked[l.itemId];
       if (unit == null) throw _refused(DkCode.dkl02, 'line_${priced.length + 1}_unit_price');
-      final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits, approved: pricing.mayApproveDiscounts || _approvals.covers(l, id)), l.quantity), pricing, index: priced.length + 1);
+      final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits, approved: pricing.mayApproveDiscounts || demoApprovalCovers(l, id)), l.quantity), pricing, index: priced.length + 1);
       gross += amount;
       tax += _tax(amount);
       priced.add(TillPricedLine(label: l.name, grossMinor: amount, quantity: l.quantity));
@@ -252,7 +250,7 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
       ));
     }
     final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
-    final draft = TillDraft(receiptId: id, revision: ++_revision, totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable');
+    final draft = TillDraft(receiptId: id, revision: demoDrafted(id, ++_revision), totals: totals, lines: priced, issueReceipt: _supported ? 'supported' : 'unavailable');
     final rec = _book[id] ??= _Rec(id: id, kind: 'sale', lines: booked, totals: totals);
     rec
       ..lines = booked
@@ -409,22 +407,6 @@ class DemoTill implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPo
   }
 
   final _copies = DemoTillCopies();
-
-  late final _approvals = DemoDiscountApprovals(pricing.approvers);
-
-  @override
-  Future<List<TillApprover>> approvers(String workspaceId) async {
-    _line();
-    return _approvals.whom;
-  }
-
-  @override
-  Future<TillApproval> approve(String workspaceId, {required String receiptId, required int revision, required String itemId, required String percent, required String approverMemberId, required String pin}) async {
-    _line();
-    final rec = _book[receiptId];
-    if (rec == null || rec.revision != revision) throw _refused(DkCode.dkl10, 'this receipt changed meanwhile');
-    return _approvals.approve(receiptId: receiptId, itemId: itemId, percent: percent, approverMemberId: approverMemberId, pin: pin);
-  }
 
   @override
   Future<int> copy(String workspaceId, {required String requestId, required String receiptId}) async {

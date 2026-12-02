@@ -14,6 +14,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/form_scroll.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/counter_till.dart' show TillDraft;
 import '../domain/till_discount_approval.dart';
 import '../domain/till_keypad.dart';
 import 'till_session.dart';
@@ -32,6 +33,71 @@ Future<bool> showTillDiscountApproval(
           _ApprovalDialog(session: session, approvals: approvals, index: index),
     ) ??
     false;
+
+/// #4575 -- the last discounted line of [session], put to a supervisor (again, when its quantity grew past what was
+/// approved).
+Future<void> askTillDiscountApproval(
+  BuildContext context,
+  TillSession session,
+  TillDiscountApprovalPort approvals,
+) async {
+  final index = session.state.value.lines.lastIndexWhere(
+    (l) => l.discount != null,
+  );
+  if (_askable(session, index) == null) return;
+  await showTillDiscountApproval(
+    context,
+    session: session,
+    approvals: approvals,
+    index: index,
+  );
+}
+
+/// The draft an approval of line [index] names (the sale the server last priced, at its revision), or null when the
+/// line has no discount or the basket can no longer change.
+TillDraft? _askable(TillSession s, int index) {
+  final now = s.state.value;
+  final open = now.sold == null && !now.unconfirmed && now.card == null;
+  final discounted =
+      index >= 0 &&
+      index < now.lines.length &&
+      now.lines[index].discount != null;
+  return open && discounted ? s.lastDraft : null;
+}
+
+/// Line [index]'s discount, beyond the business's limit, approved by [approver] with their [pin] for the sale as the
+/// server last priced it: the approval rides on the line and the basket is priced again. Null once approved; otherwise
+/// why not (a sale that changed meanwhile throws, as the server refuses it).
+Future<TillApprovalRefusal?> approveTillDiscount(
+  TillSession s,
+  TillDiscountApprovalPort approvals,
+  int index, {
+  required TillApprover approver,
+  required String pin,
+}) async {
+  final last = _askable(s, index);
+  if (last == null) return TillApprovalRefusal.notAllowed;
+  final line = s.state.value.lines[index];
+  final ask = TillApprovalAsk(
+    receiptId: last.receiptId,
+    revision: last.revision,
+    itemId: line.itemId,
+    percent: line.discount!,
+    approverMemberId: approver.memberId,
+    pin: pin,
+  );
+  switch (await approvals.approve(s.workspaceId, ask).timeout(s.callTimeout)) {
+    case TillApprovalRefused(:final reason):
+      return reason;
+    case TillApproved(:final approvalId):
+      await s.setPricing(
+        index,
+        discount: line.discount,
+        approval: (id: approvalId, by: approver.name),
+      );
+      return null;
+  }
+}
 
 /// What a refused approval says.
 String tillApprovalRefusalText(AppLocalizations l10n, TillApprovalRefusal r) =>
@@ -81,9 +147,10 @@ class _ApprovalDialogState extends State<_ApprovalDialog> {
     });
     String? error;
     try {
-      final refused = await widget.session.approveDiscount(
-        widget.index,
+      final refused = await approveTillDiscount(
+        widget.session,
         widget.approvals,
+        widget.index,
         approver: who,
         pin: _pin.text,
       );

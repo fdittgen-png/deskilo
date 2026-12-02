@@ -13,7 +13,6 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_book.dart' show TenderKind, TenderState;
 import '../domain/counter_till.dart';
-import '../domain/till_discount_approval.dart';
 import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
 import 'till_offline_controller.dart';
@@ -74,9 +73,9 @@ class TillSession {
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
-  /// The last draft the server answered: the receipt a new pricing continues.
+  /// The last draft the server answered: the receipt a new pricing continues, and (#4575) the one a discount approval names.
   TillDraft? _last;
-
+  TillDraft? get lastDraft => _last;
   TillState get _now => state.value;
 
   void _set(TillState next) {
@@ -129,14 +128,7 @@ class TillSession {
       if (more == null) return Future.value();
       final had = lines[at];
       lines[at] = TillLine(itemId: itemId, name: name, quantity: more, unit: unit, ageConfirmed: ageConfirmed ?? had.ageConfirmed)
-          .withPricing(
-            price: had.price,
-            reason: had.priceReason,
-            reasonCode: had.priceReasonCode,
-            discount: had.discount,
-            discountApproval: had.discountApproval,
-            discountApprovedBy: had.discountApprovedBy,
-          );
+          .withPricing(price: had.price, reason: had.priceReason, reasonCode: had.priceReasonCode, discount: had.discount, discountApproval: had.discountApproval, discountApprovedBy: had.discountApprovedBy);
     }
     if (deposit != null) _followDeposit(lines, itemId, deposit);
     return _price(lines);
@@ -195,8 +187,8 @@ class TillSession {
     return true;
   }
 
-  /// #4476 -- line [index] at [price] for [reason], or [discount] % off, or (both null) at the item's price; false if not exact.
-  Future<bool> setPricing(int index, {String? price, String? reason, String? reasonCode, String? discount}) async {
+  /// #4476 -- line [index] at [price] for [reason], or [discount] % off (#4575: approved above the limit), or (both null) at the item's price; false if not exact.
+  Future<bool> setPricing(int index, {String? price, String? reason, String? reasonCode, String? discount, ({String id, String by})? approval}) async {
     final p = price == null ? null : tillMillionths(price);
     final d = discount == null ? null : tillMillionths(discount);
     if ((price != null && (p == null || p < 0)) || (discount != null && (d == null || d <= 0)) || index < 0 || index >= _now.lines.length) {
@@ -207,46 +199,12 @@ class TillSession {
       final lines = [..._now.lines];
       lines[index] = lines[index].withPricing(
         price: p == null ? null : tillDecimalText(p),
-        reason: reason?.trim(), reasonCode: reasonCode,
-        discount: d == null ? null : tillDecimalText(d),
+        reason: reason?.trim(), reasonCode: reasonCode, discount: d == null ? null : tillDecimalText(d),
+        discountApproval: approval?.id, discountApprovedBy: approval?.by,
       );
       return _price(lines);
     });
     return true;
-  }
-
-  /// #4575 -- whether line [index]'s discount may be put to a supervisor: the sale has its receipt on the server, and the
-  /// line a discount.
-  bool mayAskApproval(int index) =>
-      _open && _last != null && index >= 0 && index < _now.lines.length && _now.lines[index].discount != null;
-
-  /// #4575 -- line [index]'s discount, beyond the business's limit, approved by [approver] with their [pin] for this sale
-  /// as the server last priced it: the approval rides on the line and the basket is priced again. Null once approved;
-  /// otherwise why not (a sale that changed meanwhile throws, as the server refuses it).
-  Future<TillApprovalRefusal?> approveDiscount(
-    int index,
-    TillDiscountApprovalPort approvals, {
-    required TillApprover approver,
-    required String pin,
-  }) async {
-    final last = _last;
-    if (!mayAskApproval(index) || last == null) return TillApprovalRefusal.notAllowed;
-    final line = _now.lines[index];
-    final answer = await approvals
-        .approve(workspaceId, receiptId: last.receiptId, revision: last.revision, itemId: line.itemId, percent: line.discount!, approverMemberId: approver.memberId, pin: pin)
-        .timeout(callTimeout);
-    switch (answer) {
-      case TillApprovalRefused(:final reason):
-        return reason;
-      case TillApproved(:final approvalId):
-        await _serial(() {
-          if (!_open || index >= _now.lines.length || _now.lines[index].itemId != line.itemId) return Future.value();
-          final lines = [..._now.lines];
-          lines[index] = lines[index].withPricing(discount: lines[index].discount, discountApproval: approvalId, discountApprovedBy: approver.name);
-          return _price(lines);
-        });
-        return null;
-    }
   }
 
   /// #4366 -- line [index] sold from [lot], or (null) the first to expire; a line of named pieces keeps their lots.

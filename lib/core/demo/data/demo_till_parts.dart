@@ -10,10 +10,12 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/counter_book.dart';
 import '../../../features/money/domain/counter_till.dart';
-import '../../../features/money/domain/till_discount_approval.dart';
 import '../../../features/money/domain/till_keypad.dart';
 import '../../../features/money/domain/till_offline.dart';
 import '../../codes/dk_code.dart';
+import 'demo_till_discount_approvals.dart';
+
+export 'demo_till_discount_approvals.dart' show DemoTillApprovals;
 
 /// A refusal as the server words it: its code, and its reason (and limit) as the JSON detail.
 PostgrestException demoTillRefused(String code, String message, {String? reason, int? max}) => PostgrestException(
@@ -32,7 +34,7 @@ class DemoTillPricing {
   /// #4575 -- whether the cashier holds approveCounterDiscounts (a discount above the limit without asking anyone), and
   /// whom they may ask otherwise, each with the PIN that approves.
   final bool mayApproveDiscounts;
-  final List<({TillApprover who, String pin})> approvers;
+  final List<DemoApprover> approvers;
 
   /// #4537 -- the codes of the reasons a changed price may name: the built-in ones of that use (kBuiltinCashReasons).
   final Set<String> priceReasons;

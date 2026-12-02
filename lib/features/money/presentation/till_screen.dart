@@ -32,7 +32,6 @@ import 'counter_readiness_panel.dart';
 import 'counter_receipt_view.dart';
 import 'till_basket.dart';
 import 'till_cash_dialog.dart';
-import 'till_discount_approval_dialog.dart';
 import 'till_layout/till_layout_keys.dart';
 import 'till_offline_mode.dart';
 import 'till_offline_panel.dart';
@@ -335,14 +334,6 @@ class _TillState extends ConsumerState<_Till> {
     });
   }
 
-  /// #4575 -- the last discounted line, put to a supervisor (again, when its quantity grew past what was approved).
-  Future<void> _askApproval() async {
-    final approvals = ref.read(tillDiscountApprovalPortProvider);
-    final index = _session.state.value.lines.lastIndexWhere((l) => l.discount != null);
-    if (approvals == null || !_session.mayAskApproval(index)) return;
-    await showTillDiscountApproval(context, session: _session, approvals: approvals, index: index);
-  }
-
   Future<void> _discardOffline() async {
     if (await confirmDiscardOffline(context)) await _session.discardOfflineStore();
   }
@@ -475,8 +466,7 @@ class _TillState extends ConsumerState<_Till> {
               onRemove: (i) => unawaited(_session.remove(i)), onLot: (i) => unawaited(chooseTillLot(context, ref.read(tillLotsPortProvider), _session, i)),
               onPay: () => unawaited(_pay(state)),
               onNext: _session.next,
-              onRetry: () => unawaited(_session.retry()),
-              onAskApproval: ref.watch(tillDiscountApprovalPortProvider) == null ? null : () => unawaited(_askApproval()),
+              onRetry: () => unawaited(_session.retry()), onAskApproval: switch (ref.watch(tillDiscountApprovalPortProvider)) { final a? => () => unawaited(askTillDiscountApproval(context, _session, a)), null => null },
               onConfirm: () => unawaited(_session.confirmSale()),
               offline: offline,
               onSendOffline: () => unawaited(_session.reconnect(force: true)),

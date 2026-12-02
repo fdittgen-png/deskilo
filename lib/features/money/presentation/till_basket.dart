@@ -27,6 +27,7 @@ import 'till_selection.dart';
 import 'till_session.dart';
 import 'till_text.dart';
 
+export 'till_discount_approval_dialog.dart' show askTillDiscountApproval;
 export 'till_lot_choice.dart' show chooseTillLot;
 
 class TillBasket extends StatelessWidget {

@@ -22,7 +22,7 @@
 --                                   drafts is named to the transaction before its lines are priced.
 
 -- ── approveCounterDiscounts ──────────────────────────────────────────────────
--- restates the live definition (0964): approveCounterDiscounts appended, nothing else changed
+-- restates 0964: its live definition, approveCounterDiscounts appended, nothing else changed
 CREATE OR REPLACE FUNCTION public.role_permission_catalog()
  RETURNS text[]
  LANGUAGE sql
@@ -43,6 +43,7 @@ $function$;
 
 -- approveCounterDiscounts is an admin default: both readers of the admin defaults, restated from their live definitions
 -- (0964) with it added, nothing else
+-- restates 0964: its live definition, approveCounterDiscounts added to the admin defaults, nothing else
 CREATE OR REPLACE FUNCTION public.has_permission_raw(ws uuid, perm text)
  RETURNS boolean
  LANGUAGE sql
@@ -69,6 +70,7 @@ AS $function$
         or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
 $function$;
 
+-- restates 0964: its live definition, approveCounterDiscounts added to the admin defaults, nothing else
 CREATE OR REPLACE FUNCTION public.member_permission_raw(p_member_id uuid, perm text)
  RETURNS boolean
  LANGUAGE sql

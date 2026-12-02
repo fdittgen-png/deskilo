@@ -61,20 +61,31 @@ TillApproval tillApprovalOf(Object? json) {
   });
 }
 
+/// What a supervisor is asked: [percent] off [itemId] in the sale [receiptId] at [revision], by [approverMemberId]
+/// with their [pin].
+class TillApprovalAsk {
+  const TillApprovalAsk({
+    required this.receiptId,
+    required this.revision,
+    required this.itemId,
+    required this.percent,
+    required this.approverMemberId,
+    required this.pin,
+  });
+
+  final String receiptId;
+  final int revision;
+  final String itemId;
+  final String percent;
+  final String approverMemberId;
+  final String pin;
+}
+
 /// #4575 -- the till asks for a discount above the limit to be approved.
 abstract interface class TillDiscountApprovalPort {
   /// Whom the cashier may ask.
   Future<List<TillApprover>> approvers(String workspaceId);
 
-  /// [approverMemberId]'s [pin] approving [percent] off [itemId] in the sale [receiptId] at [revision]. A sale that
-  /// changed meanwhile is refused as the server refuses it (DKL10).
-  Future<TillApproval> approve(
-    String workspaceId, {
-    required String receiptId,
-    required int revision,
-    required String itemId,
-    required String percent,
-    required String approverMemberId,
-    required String pin,
-  });
+  /// The supervisor's answer to [ask]. A sale that changed meanwhile is refused as the server refuses it (DKL10).
+  Future<TillApproval> approve(String workspaceId, TillApprovalAsk ask);
 }

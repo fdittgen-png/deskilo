@@ -164,9 +164,13 @@ void main() {
       receiptId: first.receiptId,
       expectedRevision: first.revision,
     );
-    final stale = await s
-        .approveDiscount(0, till, approver: _sam, pin: '4821')
-        .then<Object?>((r) => r, onError: (Object e) => e);
+    final stale = await approveTillDiscount(
+      s,
+      till,
+      0,
+      approver: _sam,
+      pin: '4821',
+    ).then<Object?>((r) => r, onError: (Object e) => e);
     expect(
       stale,
       isNot(isA<TillApprovalRefusal>()),
@@ -178,16 +182,16 @@ void main() {
     final t = again.port as DemoTill;
     for (var i = 0; i < 5; i++) {
       expect(
-        await again.approveDiscount(0, t, approver: _olive, pin: '0000'),
+        await approveTillDiscount(again, t, 0, approver: _olive, pin: '0000'),
         TillApprovalRefusal.wrongPin,
       );
     }
     expect(
-      await again.approveDiscount(0, t, approver: _olive, pin: '1357'),
+      await approveTillDiscount(again, t, 0, approver: _olive, pin: '1357'),
       TillApprovalRefusal.locked,
     );
     expect(
-      await again.approveDiscount(0, t, approver: _sam, pin: '4821'),
+      await approveTillDiscount(again, t, 0, approver: _sam, pin: '4821'),
       isNull,
       reason: 'another supervisor is not locked',
     );
