@@ -11,15 +11,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
 
@@ -36,7 +37,7 @@ class SessionPractitionersScreen extends ConsumerWidget {
           ? null
           : FloatingActionButton.extended(
               key: const ValueKey('session-practitioner-add'),
-              onPressed: () => _openPractitioner(context, ref, workspace.id, null),
+              onPressed: () => _Editor.open(context, ref, workspace.id, null),
               icon: const Icon(Icons.add),
               label: Text(l10n.sessionPractitionerAdd),
             ),
@@ -71,29 +72,32 @@ List<ServiceItem> _givable(List<ServiceItem> services, Set<String> held) =>
     [for (final s in services) if ((s.active && s.session.offered) || held.contains(s.id)) s]
       ..sort((a, b) => compareNames(a.name, b.name));
 
-/// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write.
-Future<void> _openPractitioner(BuildContext context, WidgetRef ref, String workspaceId, SessionPractitioner? held) async {
-  final l10n = context.l10n;
-  final repository = ref.read(sessionResourceRepositoryProvider);
-  final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? ''});
-  final given = {...?held?.serviceIds};
-  await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: held == null ? l10n.sessionPractitionerNew : l10n.sessionPractitionerEdit,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
-      submitKey: const ValueKey('session-practitioner-save'),
-      onDispose: fields.dispose,
-      validate: () => {
-        if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
-      },
-      onSubmit: () async {
-        final saved = await runGuarded(
-          context,
-          domain: 'sessions',
-          message: 'session practitioner save failed',
-          errorText: l10n.sessionSaveFailed,
-          action: () => repository.savePractitioner(
+/// What the page does: the sheet of a practitioner, and the changes the cards make.
+abstract final class _Editor {
+  /// Says what the server refused, and reads the list again.
+  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionResourceProblem? problem) {
+    ref.invalidate(sessionPractitionersProvider(workspaceId));
+    if (problem != null && context.mounted) AppSnack.error(context, context.l10n.sessionSaveFailed);
+  }
+
+  /// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write.
+  static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionPractitioner? held) async {
+    final l10n = context.l10n;
+    final commands = ref.read(sessionResourceCommandsProvider);
+    final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? ''});
+    final given = {...?held?.serviceIds};
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: held == null ? l10n.sessionPractitionerNew : l10n.sessionPractitionerEdit,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-practitioner-save'),
+        onDispose: fields.dispose,
+        validate: () => {
+          if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
+        },
+        onSubmit: () async {
+          final problem = await commands.savePractitioner(
             workspaceId,
             PractitionerDraft(
               displayName: fields.text('practitionerName').trim(),
@@ -103,62 +107,58 @@ Future<void> _openPractitioner(BuildContext context, WidgetRef ref, String works
               hours: held?.hours ?? const [],
             ),
             id: held?.id,
+          );
+          ref.invalidate(sessionPractitionersProvider(workspaceId));
+          return problem == null || !context.mounted ? null : context.l10n.sessionSaveFailed;
+        },
+        builder: (context, refresh) => [
+          AppTextField(
+            key: const ValueKey('session-practitioner-name'),
+            controller: fields['practitionerName'],
+            fieldKey: 'practitionerName',
+            label: l10n.sessionPractitionerName,
+            maxLength: SessionResourceLimits.nameMaxLength,
+            autofocus: held == null,
           ),
-        );
-        ref.invalidate(sessionPractitionersProvider(workspaceId));
-        return saved ? null : l10n.sessionSaveFailed;
-      },
-      builder: (context, refresh) => [
-        AppTextField(
-          key: const ValueKey('session-practitioner-name'),
-          controller: fields['practitionerName'],
-          fieldKey: 'practitionerName',
-          label: l10n.sessionPractitionerName,
-          maxLength: SessionResourceLimits.nameMaxLength,
-          autofocus: held == null,
-        ),
-        AppTextField(
-          key: const ValueKey('session-practitioner-lines'),
-          controller: fields['practitionerLines'],
-          fieldKey: 'practitionerLines',
-          label: l10n.sessionPractitionerPublicLines,
-          helper: l10n.sessionPractitionerPublicLinesHint,
-          maxLines: 3,
-          maxLength: SessionResourceLimits.publicLinesMaxLength,
-        ),
-        const FormGap(),
-        Text(l10n.sessionPractitionerServices, style: Theme.of(context).textTheme.titleSmall),
-        const FormGap.small(),
-        Consumer(
-          builder: (context, ref, _) => AsyncReadBody<List<ServiceItem>>.part(
-            value: ref.watch(allServicesProvider),
-            onRetry: () => ref.invalidate(allServicesProvider),
-            data: (services) {
-              final givable = _givable(services, given);
-              if (givable.isEmpty) {
-                return Text(l10n.sessionPractitionerNoOfferedServices, key: const ValueKey('session-practitioner-no-services'));
-              }
-              return Wrap(
-                spacing: AppSpacing.sm,
-                children: [
-                  for (final s in givable)
-                    FilterChip(
-                      key: ValueKey('session-practitioner-service-${s.id}'),
-                      label: Text(s.name),
-                      selected: given.contains(s.id),
-                      onSelected: (on) {
-                        on ? given.add(s.id) : given.remove(s.id);
-                        refresh();
-                      },
-                    ),
-                ],
-              );
-            },
+          AppTextField(
+            key: const ValueKey('session-practitioner-lines'),
+            controller: fields['practitionerLines'],
+            fieldKey: 'practitionerLines',
+            label: l10n.sessionPractitionerPublicLines,
+            helper: l10n.sessionPractitionerPublicLinesHint,
+            maxLines: 3,
+            maxLength: SessionResourceLimits.publicLinesMaxLength,
           ),
-        ),
-      ],
-    ),
-  );
+          const FormGap(),
+          Text(l10n.sessionPractitionerServices, style: Theme.of(context).textTheme.titleSmall),
+          const FormGap.small(),
+          Consumer(
+            builder: (context, ref, _) => AsyncReadBody<List<ServiceItem>>.part(
+              value: ref.watch(allServicesProvider),
+              onRetry: () => ref.invalidate(allServicesProvider),
+              data: (services) {
+                final givable = _givable(services, given);
+                if (givable.isEmpty) {
+                  return Text(l10n.sessionPractitionerNoOfferedServices, key: const ValueKey('session-practitioner-no-services'));
+                }
+                return AppFilterChips<String>(
+                  choices: [
+                    for (final s in givable)
+                      AppChoice(value: s.id, label: s.name, key: ValueKey('session-practitioner-service-${s.id}')),
+                  ],
+                  selected: given,
+                  onToggled: (id) {
+                    given.contains(id) ? given.remove(id) : given.add(id);
+                    refresh();
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Practitioners extends ConsumerWidget {
@@ -174,16 +174,9 @@ class _Practitioners extends ConsumerWidget {
     final retired = [for (final p in all) if (p.retired) p];
     if (all.isEmpty) return Text(l10n.sessionPractitionersEmpty, key: const ValueKey('session-practitioners-none'));
     Future<void> retire(SessionPractitioner p, {required bool retired}) async {
-      final repository = ref.read(sessionResourceRepositoryProvider);
-      final at = retired ? ref.read(clockProvider).now() : null;
-      await runGuarded(
-        context,
-        domain: 'sessions',
-        message: 'session practitioner retire failed',
-        errorText: l10n.sessionSaveFailed,
-        action: () => repository.setPractitionerRetired(workspaceId, p.id, retiredAt: at),
-      );
-      ref.invalidate(sessionPractitionersProvider(workspaceId));
+      final problem =
+          await ref.read(sessionResourceCommandsProvider).setPractitionerRetired(workspaceId, p.id, retired: retired);
+      if (context.mounted) _Editor.done(context, ref, workspaceId, problem);
     }
 
     return Column(
@@ -196,7 +189,7 @@ class _Practitioners extends ConsumerWidget {
               key: ValueKey('session-practitioner-open-${p.id}'),
               title: Text(p.displayName),
               subtitle: Text(l10n.sessionPractitionerServiceCount(p.serviceIds.length)),
-              onTap: () => _openPractitioner(context, ref, workspaceId, p),
+              onTap: () => _Editor.open(context, ref, workspaceId, p),
               trailing: IconButton(
                 key: ValueKey('session-practitioner-retire-${p.id}'),
                 tooltip: l10n.sessionRetire,

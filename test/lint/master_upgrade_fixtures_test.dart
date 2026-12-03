@@ -42,6 +42,8 @@ const Map<String, List<String>> _masterTables = {
   'customers': ['members'],
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
+  'sessionRooms': ['session_rooms'], // #3630
+  'sessionPractitioners': ['session_practitioners', 'session_practitioner_services', 'session_practitioner_hours'], // #3630
   'accountingExportProfiles': ['accounting_export_profiles'],
   'retentionPolicies': ['retention_policies'],
   'dataStores': ['privacy_data_stores'],

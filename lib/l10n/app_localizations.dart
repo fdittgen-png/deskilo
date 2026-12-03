@@ -54990,7 +54990,7 @@ abstract class AppLocalizations {
   /// **'Usual capacity'**
   String get servicesUsualCapacity;
 
-  /// #3630 the bound of a usual capacity [not a count: max]
+  /// #3630 the bound of a usual capacity
   ///
   /// In en, this message translates to:
   /// **'A capacity from 1 to {max}.'**
@@ -55047,7 +55047,7 @@ abstract class AppLocalizations {
   /// #3630 the rooms and practitioners editors: sessionPractitionerServiceCount
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No service} =1{1 service} other{{count} services}}'**
+  /// **'{count, plural, =0{No service} one{{count} service} other{{count} services}}'**
   String sessionPractitionerServiceCount(int count);
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerServices
@@ -55107,7 +55107,7 @@ abstract class AppLocalizations {
   /// #3630 the rooms and practitioners editors: sessionRoomCapacityLine
   ///
   /// In en, this message translates to:
-  /// **'{kind} · {capacity} people'**
+  /// **'{kind} · {capacity, plural, one{{capacity} person} other{{capacity} people}}'**
   String sessionRoomCapacityLine(String kind, int capacity);
 
   /// #3630 the rooms and practitioners editors: sessionRoomCapacityRange
@@ -55134,11 +55134,11 @@ abstract class AppLocalizations {
   /// **'Matched with the kind a service asks for; leave empty for any.'**
   String get sessionRoomKindHint;
 
-  /// #3630 the rooms and practitioners editors: sessionRoomName
+  /// #3630 a room's name is unique among the rooms in use
   ///
   /// In en, this message translates to:
-  /// **'Name'**
-  String get sessionRoomName;
+  /// **'Another room in use already has this name.'**
+  String get sessionRoomNameTaken;
 
   /// #3630 the rooms and practitioners editors: sessionRoomNew
   ///
@@ -55161,7 +55161,7 @@ abstract class AppLocalizations {
   /// #3630 the rooms and practitioners editors: sessionRoomsTitle
   ///
   /// In en, this message translates to:
-  /// **'Rooms'**
+  /// **'Session rooms'**
   String get sessionRoomsTitle;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed

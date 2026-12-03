@@ -4,7 +4,9 @@
 // overrides the repository.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../application/session_resource_commands.dart';
 import '../data/supabase_session_resources.dart';
 import '../domain/session_resources.dart';
 
@@ -23,4 +25,9 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
 /// The practitioners of [workspaceId], retired ones included, by name.
 final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
+);
+
+/// What the editors of rooms and practitioners do.
+final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
+  (ref) => SessionResourceCommands(ref.watch(sessionResourceRepositoryProvider), ref.watch(clockProvider)),
 );

@@ -4,17 +4,18 @@
 // for and the number of people it holds. Whoever manages the services adds one, changes it, and retires one no longer used
 // (it stays on the sessions it held, and can be brought back). Nothing is deleted; every rule is the server's (1065).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
 
@@ -31,7 +32,7 @@ class SessionRoomsScreen extends ConsumerWidget {
           ? null
           : FloatingActionButton.extended(
               key: const ValueKey('session-room-add'),
-              onPressed: () => _openRoom(context, ref, workspace.id, null),
+              onPressed: () => _Editor.open(context, ref, workspace.id, null),
               icon: const Icon(Icons.add),
               label: Text(l10n.sessionRoomAdd),
             ),
@@ -61,72 +62,82 @@ class SessionRoomsScreen extends ConsumerWidget {
   }
 }
 
-/// The sheet of a room: its name, kind and capacity; saved as one write.
-Future<void> _openRoom(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room) async {
-  final l10n = context.l10n;
-  final repository = ref.read(sessionResourceRepositoryProvider);
-  final fields = FormControllers({
-    'roomName': room?.name ?? '',
-    'roomKind': room?.kind ?? '',
-    'roomCapacity': '${room?.capacity ?? 1}',
-  });
-  int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
-  await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: room == null ? l10n.sessionRoomNew : l10n.sessionRoomEdit,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
-      submitKey: const ValueKey('session-room-save'),
-      onDispose: fields.dispose,
-      validate: () => {
-        if (fields.text('roomName').trim().isEmpty) 'roomName': l10n.sessionNameRequired,
-        if (capacity() case final c when c == null || c < 1 || c > SessionResourceLimits.maxCapacity)
-          'roomCapacity': l10n.sessionRoomCapacityRange('${SessionResourceLimits.maxCapacity}'),
-      },
-      onSubmit: () async {
-        final saved = await runGuarded(
-          context,
-          domain: 'sessions',
-          message: 'session room save failed',
-          errorText: l10n.sessionSaveFailed,
-          action: () => repository.saveRoom(
+/// What the refusal of a change says.
+String _problemText(BuildContext context, SessionResourceProblem problem) => switch (problem) {
+  SessionResourceProblem.nameTaken => context.l10n.sessionRoomNameTaken,
+  SessionResourceProblem.failed => context.l10n.sessionSaveFailed,
+};
+
+/// What the page does: the sheet of a room, and the changes the cards make.
+abstract final class _Editor {
+  /// Says what the server refused, and reads the list again.
+  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionResourceProblem? problem) {
+    ref.invalidate(sessionRoomsProvider(workspaceId));
+    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context, problem));
+  }
+
+  /// The sheet of a room: its name, kind and capacity; saved as one write.
+  static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room) async {
+    final l10n = context.l10n;
+    final commands = ref.read(sessionResourceCommandsProvider);
+    final fields = FormControllers({
+      'roomName': room?.name ?? '',
+      'roomKind': room?.kind ?? '',
+      'roomCapacity': '${room?.capacity ?? 1}',
+    });
+    int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: room == null ? l10n.sessionRoomNew : l10n.sessionRoomEdit,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-room-save'),
+        onDispose: fields.dispose,
+        validate: () => {
+          if (fields.text('roomName').trim().isEmpty) 'roomName': l10n.sessionNameRequired,
+          if (capacity() case final c when c == null || c < 1 || c > SessionResourceLimits.maxCapacity)
+            'roomCapacity': l10n.sessionRoomCapacityRange('${SessionResourceLimits.maxCapacity}'),
+        },
+        onSubmit: () async {
+          final problem = await commands.saveRoom(
             workspaceId,
             id: room?.id,
-            name: fields.text('roomName').trim(),
-            kind: fields.text('roomKind').trim(),
+            name: fields.text('roomName'),
+            kind: fields.text('roomKind'),
             capacity: capacity()!,
+          );
+          ref.invalidate(sessionRoomsProvider(workspaceId));
+          return problem == null || !context.mounted ? null : _problemText(context, problem);
+        },
+        builder: (context, refresh) => [
+          AppTextField(
+            key: const ValueKey('session-room-name'),
+            controller: fields['roomName'],
+            fieldKey: 'roomName',
+            label: l10n.servicesName,
+            maxLength: SessionResourceLimits.nameMaxLength,
+            autofocus: room == null,
           ),
-        );
-        ref.invalidate(sessionRoomsProvider(workspaceId));
-        return saved ? null : l10n.sessionSaveFailed;
-      },
-      builder: (context, refresh) => [
-        AppTextField(
-          key: const ValueKey('session-room-name'),
-          controller: fields['roomName'],
-          fieldKey: 'roomName',
-          label: l10n.sessionRoomName,
-          maxLength: SessionResourceLimits.nameMaxLength,
-          autofocus: room == null,
-        ),
-        AppTextField(
-          key: const ValueKey('session-room-kind'),
-          controller: fields['roomKind'],
-          fieldKey: 'roomKind',
-          label: l10n.sessionRoomKind,
-          helper: l10n.sessionRoomKindHint,
-          maxLength: SessionResourceLimits.kindMaxLength,
-        ),
-        AppTextField(
-          key: const ValueKey('session-room-capacity'),
-          controller: fields['roomCapacity'],
-          fieldKey: 'roomCapacity',
-          label: l10n.sessionRoomCapacity,
-          keyboardType: TextInputType.number,
-        ),
-      ],
-    ),
-  );
+          AppTextField(
+            key: const ValueKey('session-room-kind'),
+            controller: fields['roomKind'],
+            fieldKey: 'roomKind',
+            label: l10n.sessionRoomKind,
+            helper: l10n.sessionRoomKindHint,
+            maxLength: SessionResourceLimits.kindMaxLength,
+          ),
+          AppTextField(
+            key: const ValueKey('session-room-capacity'),
+            controller: fields['roomCapacity'],
+            fieldKey: 'roomCapacity',
+            label: l10n.sessionRoomCapacity,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Rooms extends ConsumerWidget {
@@ -142,16 +153,8 @@ class _Rooms extends ConsumerWidget {
     final retired = [for (final r in all) if (r.retired) r];
     if (all.isEmpty) return Text(l10n.sessionRoomsEmpty, key: const ValueKey('session-rooms-none'));
     Future<void> retire(SessionRoom r, {required bool retired}) async {
-      final repository = ref.read(sessionResourceRepositoryProvider);
-      final at = retired ? ref.read(clockProvider).now() : null;
-      await runGuarded(
-        context,
-        domain: 'sessions',
-        message: 'session room retire failed',
-        errorText: l10n.sessionSaveFailed,
-        action: () => repository.setRoomRetired(workspaceId, r.id, retiredAt: at),
-      );
-      ref.invalidate(sessionRoomsProvider(workspaceId));
+      final problem = await ref.read(sessionResourceCommandsProvider).setRoomRetired(workspaceId, r.id, retired: retired);
+      if (context.mounted) _Editor.done(context, ref, workspaceId, problem);
     }
 
     String line(SessionRoom r) => l10n.sessionRoomCapacityLine(r.kind.isEmpty ? '—' : r.kind, r.capacity);
@@ -165,7 +168,7 @@ class _Rooms extends ConsumerWidget {
               key: ValueKey('session-room-open-${r.id}'),
               title: Text(r.name),
               subtitle: Text(line(r)),
-              onTap: () => _openRoom(context, ref, workspaceId, r),
+              onTap: () => _Editor.open(context, ref, workspaceId, r),
               trailing: IconButton(
                 key: ValueKey('session-room-retire-${r.id}'),
                 tooltip: l10n.sessionRetire,

@@ -34804,7 +34804,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count prestations',
-      one: '1 prestation',
+      one: '$count prestation',
       zero: 'Aucune prestation',
     );
     return '$_temp0';
@@ -34840,7 +34840,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sessionRoomCapacityLine(String kind, int capacity) {
-    return '$kind · $capacity personnes';
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity personnes',
+      one: '$capacity personne',
+    );
+    return '$kind · $_temp0';
   }
 
   @override
@@ -34859,7 +34865,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comparé au type demandé par une prestation ; vide pour tous.';
 
   @override
-  String get sessionRoomName => 'Nom';
+  String get sessionRoomNameTaken =>
+      'Une autre salle en service porte déjà ce nom.';
 
   @override
   String get sessionRoomNew => 'Nouvelle salle';
@@ -34872,7 +34879,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les salles où les séances ont lieu, avec leur type et le nombre de personnes qu\'elles accueillent.';
 
   @override
-  String get sessionRoomsTitle => 'Salles';
+  String get sessionRoomsTitle => 'Salles des séances';
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';

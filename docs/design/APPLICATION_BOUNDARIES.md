@@ -21,7 +21,6 @@ A repository read from `presentation/` is **not** a defect by itself. What #1234
 | — | `auth` | 4 |
 | — | `events` | 1 |
 | — | `kiosk` | 1 |
-| — | `sessions` | 2 |
 
 `test/lint/layering_test.dart` holds each feature's number as a ceiling that may only fall.
 

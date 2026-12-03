@@ -89,7 +89,7 @@
   },
   "servicesUsualCapacityRange": "A capacity from 1 to {max}.",
   "@servicesUsualCapacityRange": {
-    "description": "#3630 the bound of a usual capacity [not a count: max]",
+    "description": "#3630 the bound of a usual capacity",
     "placeholders": {
       "max": {
         "type": "String",
@@ -97,7 +97,7 @@
       }
     }
   },
-  "sessionRoomsTitle": "Rooms",
+  "sessionRoomsTitle": "Session rooms",
   "@sessionRoomsTitle": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomsTitle"
   },
@@ -116,10 +116,6 @@
   "sessionRoomEdit": "Edit the room",
   "@sessionRoomEdit": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomEdit"
-  },
-  "sessionRoomName": "Name",
-  "@sessionRoomName": {
-    "description": "#3630 the rooms and practitioners editors: sessionRoomName"
   },
   "sessionRoomKind": "Kind of room",
   "@sessionRoomKind": {
@@ -143,7 +139,7 @@
       }
     }
   },
-  "sessionRoomCapacityLine": "{kind} · {capacity} people",
+  "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} person} other{{capacity} people}}",
   "@sessionRoomCapacityLine": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomCapacityLine",
     "placeholders": {
@@ -221,7 +217,7 @@
   "@sessionPractitionerNoOfferedServices": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerNoOfferedServices"
   },
-  "sessionPractitionerServiceCount": "{count, plural, =0{No service} =1{1 service} other{{count} services}}",
+  "sessionPractitionerServiceCount": "{count, plural, =0{No service} one{{count} service} other{{count} services}}",
   "@sessionPractitionerServiceCount": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerServiceCount",
     "placeholders": {
@@ -242,5 +238,9 @@
   "masterDataSessionPractitionersDesc": "Who gives the sessions.",
   "@masterDataSessionPractitionersDesc": {
     "description": "#3630 the rooms and practitioners editors: masterDataSessionPractitionersDesc"
+  },
+  "sessionRoomNameTaken": "Another room in use already has this name.",
+  "@sessionRoomNameTaken": {
+    "description": "#3630 a room's name is unique among the rooms in use"
   }
 }
