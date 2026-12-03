@@ -34,7 +34,7 @@ Future<void> runReportActions(
   String logMessage = 'report pdf failed',
 }) async {
   final l10n = context.l10n;
-  final choice = await showAppSheet<String>(
+  final choice = await showAppSheet<_ReportOutput>(
     context: context,
     builder: (sheetContext) => SafeArea(
       child: Column(
@@ -45,19 +45,19 @@ Future<void> runReportActions(
               key: ValueKey('$keyPrefix-quick'),
               leading: const Icon(Icons.bolt_outlined),
               title: Text(l10n.reportQuickView),
-              onTap: () => Navigator.of(sheetContext).pop('quick'),
+              onTap: () => Navigator.of(sheetContext).pop(_ReportOutput.quick),
             ),
           ListTile(
             key: ValueKey('$keyPrefix-download'),
             leading: const Icon(Icons.download_outlined),
             title: Text(l10n.invoiceTemplateDownload),
-            onTap: () => Navigator.of(sheetContext).pop('download'),
+            onTap: () => Navigator.of(sheetContext).pop(_ReportOutput.download),
           ),
           ListTile(
             key: ValueKey('$keyPrefix-share'),
             leading: const Icon(Icons.share_outlined),
             title: Text(l10n.invoiceTemplateShare),
-            onTap: () => Navigator.of(sheetContext).pop('share'),
+            onTap: () => Navigator.of(sheetContext).pop(_ReportOutput.share),
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
@@ -65,7 +65,7 @@ Future<void> runReportActions(
     ),
   );
   if (choice == null || !context.mounted) return;
-  if (choice == 'quick') {
+  if (choice == _ReportOutput.quick) {
     final InvoiceReport? report;
     try {
       report = render!();
@@ -95,7 +95,7 @@ Future<void> runReportActions(
     action: () async {
       final pdf = await buildPdf();
       if (!context.mounted) return;
-      if (choice == 'download') {
+      if (choice == _ReportOutput.download) {
         await savePdfToDownloads(context, ref,
             bytes: pdf.bytes, fileName: pdf.fileName);
       } else {
@@ -108,3 +108,6 @@ Future<void> runReportActions(
     },
   );
 }
+
+/// #4418 -- what the report sheet offers to do with a document.
+enum _ReportOutput { quick, download, share }
