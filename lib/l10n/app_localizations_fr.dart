@@ -9441,6 +9441,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet appareil n\'attend plus d\'approbation.';
 
   @override
+  String get devicePairingPreview => 'Aperçu sur le terminal';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'Grisées sur le terminal, seulement à la caisse de l\'application : $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count touches vendent des articles qui ne sont plus vendus : grisées',
+      one: '$count touche vend un article qui n\'est plus vendu : grisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count touches de catégorie ouvrent une page que le terminal n\'affiche pas : grisées',
+      one:
+          '$count touche de catégorie ouvre une page que le terminal n\'affiche pas : grisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'Cette caisse n\'a pas de disposition publiée : le terminal affiche des touches faites à partir de vos articles.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Rien dans cette disposition ne vend sur le terminal : il affiche à la place des touches faites à partir de vos articles.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'Sur le terminal : $till';
+  }
+
+  @override
   String get devicePairingRefusedAlphabet =>
       'Le code d\'un terminal ne contient jamais 0, O, 1, I ou L, ni d\'autres signes : vérifiez le caractère sur le terminal.';
 
