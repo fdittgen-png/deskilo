@@ -24646,9 +24646,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Steuernummer (USt-IdNr. mit Länderpräfix)",
+  "suppliersFieldTaxId": "Steuernummer",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -24753,6 +24757,18 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
+  "suppliersSectionAddress": "Adresse",
+  "@suppliersSectionAddress": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionCompany": "Unternehmen",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Steuer",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Letzte Rechnung am {date} · {amount} in diesem Jahr",
   "suppliersTaxUnverified": "Steuernummer nicht geprüft",
   "@suppliersTaxUnverified": {

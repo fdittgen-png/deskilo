@@ -41259,8 +41259,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Postal code';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Tax identifier (VAT number with country prefix)';
+  String get suppliersFieldTaxId => 'Tax identifier';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41332,6 +41334,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
+
+  @override
+  String get suppliersSectionAddress => 'Address';
+
+  @override
+  String get suppliersSectionCompany => 'Company';
+
+  @override
+  String get suppliersSectionTax => 'Tax';
 
   @override
   String suppliersStanding(String date, String amount) {

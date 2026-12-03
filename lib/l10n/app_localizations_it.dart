@@ -41643,8 +41643,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersFieldPostalCode => 'CAP';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identificativo fiscale (partita IVA con prefisso paese)';
+  String get suppliersFieldTaxId => 'Identificativo fiscale';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'Partita IVA con prefisso paese.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41716,6 +41718,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Cerca per nome, numero o codice fiscale';
+
+  @override
+  String get suppliersSectionAddress => 'Indirizzo';
+
+  @override
+  String get suppliersSectionCompany => 'Azienda';
+
+  @override
+  String get suppliersSectionTax => 'Imposte';
 
   @override
   String suppliersStanding(String date, String amount) {

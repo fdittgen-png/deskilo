@@ -66115,8 +66115,14 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'Tax identifier (VAT number with country prefix)'**
+  /// **'Tax identifier'**
   String get suppliersFieldTaxId;
+
+  /// #4608 the supplier form: what the tax identifier is, under its field
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number with its country prefix.'**
+  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -66231,6 +66237,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get suppliersSectionAddress;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get suppliersSectionCompany;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get suppliersSectionTax;
 
   /// #3070 supplier list: the date of the last bill and what the supplier cost this year
   ///

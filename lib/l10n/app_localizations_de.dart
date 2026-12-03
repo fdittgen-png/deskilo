@@ -41716,7 +41716,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Postleitzahl';
 
   @override
-  String get suppliersFieldTaxId => 'Steuernummer (USt-IdNr. mit Länderpräfix)';
+  String get suppliersFieldTaxId => 'Steuernummer';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'USt-IdNr. mit Länderpräfix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41789,6 +41792,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Nach Name, Nummer oder Steuer-ID suchen';
+
+  @override
+  String get suppliersSectionAddress => 'Adresse';
+
+  @override
+  String get suppliersSectionCompany => 'Unternehmen';
+
+  @override
+  String get suppliersSectionTax => 'Steuer';
 
   @override
   String suppliersStanding(String date, String amount) {

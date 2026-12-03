@@ -24646,9 +24646,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identifiant fiscal (n° de TVA avec préfixe pays)",
+  "suppliersFieldTaxId": "Identifiant fiscal",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En attente : {amount}",
   "@suppliersHeld": {
@@ -24753,6 +24757,18 @@
   },
   "suppliersSavedOpen": "Ouvrir",
   "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
+  "suppliersSectionAddress": "Adresse",
+  "@suppliersSectionAddress": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionCompany": "Entreprise",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Fiscalité",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Dernière facture le {date} · {amount} cette année",
   "suppliersTaxUnverified": "Identifiant fiscal non vérifié",
   "@suppliersTaxUnverified": {

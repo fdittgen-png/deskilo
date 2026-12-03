@@ -53735,9 +53735,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Tax identifier (VAT number with country prefix)",
+  "suppliersFieldTaxId": "Tax identifier",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "VAT number with its country prefix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "On hold: {amount}",
   "@suppliersHeld": {
@@ -53850,6 +53854,18 @@
   "suppliersSearch": "Search by name, number or tax ID",
   "@suppliersSearch": {
     "description": "#3070 the search field of the suppliers screen"
+  },
+  "suppliersSectionAddress": "Address",
+  "@suppliersSectionAddress": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionCompany": "Company",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Tax",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersStanding": "Last bill {date} · {amount} this year",
   "@suppliersStanding": {

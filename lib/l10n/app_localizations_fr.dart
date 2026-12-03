@@ -41768,8 +41768,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Code postal';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identifiant fiscal (n° de TVA avec préfixe pays)';
+  String get suppliersFieldTaxId => 'Identifiant fiscal';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'N° de TVA avec préfixe pays.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41841,6 +41843,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Rechercher par nom, numéro ou numéro fiscal';
+
+  @override
+  String get suppliersSectionAddress => 'Adresse';
+
+  @override
+  String get suppliersSectionCompany => 'Entreprise';
+
+  @override
+  String get suppliersSectionTax => 'Fiscalité';
 
   @override
   String suppliersStanding(String date, String amount) {

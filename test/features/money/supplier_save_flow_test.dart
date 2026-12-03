@@ -437,4 +437,65 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  // The form is a task, not a narrow dialog: it takes the container of the
+  // window, names its groups of fields and uses the width it is given.
+  for (final (name, size, container) in [
+    ('a phone', const Size(390, 844), 'task-sheet'),
+    ('the desk', const Size(1440, 900), 'task-side-panel'),
+  ]) {
+    testWidgets('on $name the form opens as $container with its fields in '
+        'three named groups', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      await _openForm(tester, _World());
+      expect(find.byKey(ValueKey(container)), findsOneWidget);
+      expect(find.byType(AlertDialog), findsNothing);
+      for (final title in [
+        l10n.suppliersSectionCompany,
+        l10n.suppliersSectionTax,
+        l10n.suppliersSectionAddress,
+      ]) {
+        expect(find.text(title), findsOneWidget, reason: title);
+      }
+      double top(String key) =>
+          tester.getTopLeft(find.byKey(ValueKey('supplier-$key'))).dy;
+      // name, number, contact; the identifier; then the address
+      expect(top('name'), lessThan(top('number')));
+      expect(top('number'), lessThan(top('contact')));
+      expect(top('contact'), lessThan(top('tax-id')));
+      expect(top('tax-id'), lessThan(top('street')));
+      final paired = top('postal') == top('city');
+      expect(
+        paired,
+        size.width > 600,
+        reason: 'the postal code and the city share a line where the form '
+            'holds both, and follow each other on a phone',
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('what was typed is not left without a question; an untouched '
+      'form closes at once', (tester) async {
+    await _openForm(tester, _World());
+    await tester.tap(find.byKey(const ValueKey('supplier-cancel')));
+    await _settle(tester);
+    expect(find.byKey(_save), findsNothing, reason: 'nothing typed: closed');
+
+    await tester.tap(find.byKey(_add));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('supplier-name')));
+    await _type(tester, 'name', 'Atelier');
+    await tester.tap(find.byKey(const ValueKey('supplier-cancel')));
+    await _settle(tester);
+    expect(find.byKey(_save), findsOneWidget, reason: 'the form is kept');
+    expect(
+      find.byKey(const ValueKey('unsaved-changes-dialog')),
+      findsOneWidget,
+      reason: 'the one question before typed work is left',
+    );
+  });
 }

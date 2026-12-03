@@ -41605,8 +41605,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Código postal';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identificador fiscal (NIF-IVA con prefijo de país)';
+  String get suppliersFieldTaxId => 'Identificador fiscal';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'NIF-IVA con prefijo de país.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41678,6 +41680,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Buscar por nombre, número o NIF';
+
+  @override
+  String get suppliersSectionAddress => 'Dirección';
+
+  @override
+  String get suppliersSectionCompany => 'Empresa';
+
+  @override
+  String get suppliersSectionTax => 'Impuestos';
 
   @override
   String suppliersStanding(String date, String amount) {
