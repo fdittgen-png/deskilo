@@ -91,7 +91,7 @@ class _EligibilityReviewScreenState
       },
     );
     if (!mounted) return;
-    form.decided(status?.name);
+    form.decided(status);
     ref.invalidate(eligibilityRequestsProvider);
   }
 
@@ -231,21 +231,25 @@ class _EligibilityReviewScreenState
     ],
   );
 
-  Widget _outcomeBanner(AppLocalizations l10n, String outcome) {
+  Widget _outcomeBanner(
+    AppLocalizations l10n,
+    EligibilityDecisionStatus outcome,
+  ) {
     final (text, severity) = switch (outcome) {
-      'decided' || 'replayed' => (
+      EligibilityDecisionStatus.decided ||
+      EligibilityDecisionStatus.replayed => (
         l10n.mcpReviewDone,
         InlineBannerSeverity.info,
       ),
-      'changed' => (
+      EligibilityDecisionStatus.changed => (
         l10n.mcpReviewChanged,
         InlineBannerSeverity.error,
       ),
-      'secondFactorRequired' => (
+      EligibilityDecisionStatus.secondFactorRequired => (
         l10n.mcpReviewSecondFactor,
         InlineBannerSeverity.error,
       ),
-      _ => (
+      EligibilityDecisionStatus.refused => (
         l10n.mcpReviewRefused,
         InlineBannerSeverity.error,
       ),
@@ -253,7 +257,7 @@ class _EligibilityReviewScreenState
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: InlineBanner(
-        key: ValueKey('mcp-review-outcome-$outcome'),
+        key: ValueKey('mcp-review-outcome-${outcome.name}'),
         icon: Icons.info_outline,
         severity: severity,
         text: text,
