@@ -1,0 +1,46 @@
+{
+  "featureSessionsTitle": "Classes and appointments",
+  "@featureSessionsTitle": {
+    "description": "#3630 the name of the feature: services offered as classes, appointments or courses."
+  },
+  "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
+  "@featureSessionsDesc": {
+    "description": "#3630 what the feature does, on the features screen."
+  },
+  "refusalSessionRule": "This change breaks a rule of the classes and appointments.",
+  "@refusalSessionRule": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
+  },
+  "refusalSessionRoomRequired": "A session on site needs its room.",
+  "@refusalSessionRoomRequired": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomRequired"
+  },
+  "refusalSessionAppointmentCapacity": "An appointment is for one person.",
+  "@refusalSessionAppointmentCapacity": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
+  },
+  "refusalSessionPractitionerService": "This practitioner does not give this service.",
+  "@refusalSessionPractitionerService": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerService"
+  },
+  "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
+  "@refusalSessionServiceNotOffered": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
+  },
+  "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
+  "@refusalSessionMemberLink": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
+  "@refusalSessionConsent": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
+  },
+  "refusalSessionPractitionerTaken": "The practitioner is already busy at that time.",
+  "@refusalSessionPractitionerTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerTaken"
+  },
+  "refusalSessionRoomTaken": "The room is already taken at that time.",
+  "@refusalSessionRoomTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
+  }
+}

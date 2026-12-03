@@ -1,0 +1,13 @@
+{
+  "featureSessionsTitle": "Lezioni e appuntamenti",
+  "featureSessionsDesc": "Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell'azienda nelle sue sale.",
+  "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
+  "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
+  "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
+  "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
+  "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
+  "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
+  "refusalSessionConsent": "Solo il professionista può acconsentire a comparire nella pagina pubblica.",
+  "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
+  "refusalSessionRoomTaken": "La sala è già occupata a quell'ora."
+}

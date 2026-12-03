@@ -135,6 +135,7 @@ const workspaceProcesses = <WorkspaceProcess>[
     WorkspaceSubprocess('pricing', [
       WorkspaceFeature.services,
       WorkspaceFeature.serviceCategories, // #4529
+      WorkspaceFeature.sessions, // #3630
       WorkspaceFeature.accessorySupplements,
       WorkspaceFeature.priceNegotiations,
       WorkspaceFeature.memberPaymentTerms,

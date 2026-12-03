@@ -788,6 +788,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "sessions",
+   false
+  ],
+  [
    "counterTagSales",
    false
   ]
@@ -934,6 +938,7 @@ window.SETUP_REGISTRY={
   "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations",
   "invoiceCreditNotes": "standaloneInvoicing",
+  "sessions": "services",
   "counterTagSales": "counterTillSessions"
  },
  "availableIn": {
@@ -2004,6 +2009,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "services",
      "serviceCategories",
+     "sessions",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",

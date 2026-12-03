@@ -144,6 +144,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
         .from(ServerTable.services)
         .update({
           ...?change.details?.toRow(),
+          ...?change.session?.toRow(), // #3630
           'supply_class': ?change.supplyClass?.wire,
           'name': ?change.name,
           'price_cents': ?change.priceCents,
@@ -274,5 +275,6 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     sortOrder: row['sort_order'] as int? ?? 0,
     stockable: row['stockable'] as bool? ?? false,
     sellable: row['sellable'] as bool? ?? true,
+    session: ServiceSessionFacts.fromRow(row),
   );
 }

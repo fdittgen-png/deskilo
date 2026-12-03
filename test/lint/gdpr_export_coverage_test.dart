@@ -53,6 +53,12 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  // #3630 (S1) -- the studio's session model has no writer of a person's rows yet: S3 brings the booking and enrolment
+  // commands and adds a person's bookings and enrolments to export_my_data with them; a practitioner's member link is
+  // written by #3855's link editor, which adds it there.
+  'session_bookings': 'no booking is written yet (S3 adds them to export_my_data)',
+  'session_enrolments': 'no enrolment is written yet (S3 adds them to export_my_data)',
+  'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
   'till_terminal_leases':
       '#4454 -- a cashier\'s authorization of a till board: the hash of the board\'s lease token and the '
       'cashier\'s sign-in, sealed and erased when it ends; a security record, not the subject\'s data -- '

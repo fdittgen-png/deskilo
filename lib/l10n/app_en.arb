@@ -18357,6 +18357,14 @@
   "@featureServicesDesc": {
     "description": "One-line description under the Services switch"
   },
+  "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
+  "@featureSessionsDesc": {
+    "description": "#3630 what the feature does, on the features screen."
+  },
+  "featureSessionsTitle": "Classes and appointments",
+  "@featureSessionsTitle": {
+    "description": "#3630 the name of the feature: services offered as classes, appointments or courses."
+  },
   "featureSettlementFoldDesc": "Invoices regrouped into one disappear from the lists as peers and nest under the regrouping invoice, which carries all their lines. On a regrouped invoice every operation is off; the one thing left is its PDF, stamped with the number it was regrouped in. Off: the regrouped invoices stay listed beside the regrouping one.",
   "@featureSettlementFoldDesc": {
     "description": "Shown as a text in feature copy (workspace)."
@@ -41056,6 +41064,42 @@
   "refusalSession": "Your session has ended. Sign in again, then retry.",
   "@refusalSession": {
     "description": "#1305 Shown when the session expired during an action"
+  },
+  "refusalSessionAppointmentCapacity": "An appointment is for one person.",
+  "@refusalSessionAppointmentCapacity": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
+  },
+  "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
+  "@refusalSessionConsent": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
+  },
+  "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
+  "@refusalSessionMemberLink": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionPractitionerService": "This practitioner does not give this service.",
+  "@refusalSessionPractitionerService": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerService"
+  },
+  "refusalSessionPractitionerTaken": "The practitioner is already busy at that time.",
+  "@refusalSessionPractitionerTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerTaken"
+  },
+  "refusalSessionRoomRequired": "A session on site needs its room.",
+  "@refusalSessionRoomRequired": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomRequired"
+  },
+  "refusalSessionRoomTaken": "The room is already taken at that time.",
+  "@refusalSessionRoomTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
+  },
+  "refusalSessionRule": "This change breaks a rule of the classes and appointments.",
+  "@refusalSessionRule": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
+  },
+  "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
+  "@refusalSessionServiceNotOffered": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {

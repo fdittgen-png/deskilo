@@ -2323,6 +2323,12 @@
       "capabilities": []
     },
     {
+      "key": "sessions",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "settlementFold",
       "maturity": "beta",
       "lifecycle": "active",
