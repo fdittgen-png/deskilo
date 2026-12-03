@@ -15,10 +15,12 @@ import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/core/scan/front_camera.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/domain/till_layout_port.dart';
 import 'package:deskilo/features/money/presentation/screens/devices_screen.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -136,6 +138,9 @@ Future<_Boards> _pump(
     overrides: [
       tillBoardPortProvider.overrideWithValue(port),
       tillLayoutPortProvider.overrideWithValue(_Published(published)),
+      servicesProvider.overrideWith(
+        (ref) async => const [ServiceItem(id: 'tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true)],
+      ),
       tillDrawerProvider('ws-1').overrideWith(
         (ref) async => const [
           DrawerTill(id: 't1', name: 'Front counter', active: true),
@@ -244,6 +249,41 @@ void main() {
         expect(find.text(_l10n.devicePairingLayoutOver(6, 24)), findsOneWidget);
       });
 
+      testWidgets("#4455 a board's card previews its till's layout: keys it runs, and what it greys out and why", (tester) async {
+        const layout = TillLayout(
+          name: 'Front counter',
+          pages: [
+            TillPage(
+              name: 'Sale',
+              grids: {
+                TillLayoutSize.tablet: TillGrid(
+                  cols: 4,
+                  rows: 2,
+                  cells: [
+                    TillCell(kindWire: 'item_key', col: 0, row: 0, params: {'item_id': 'tea'}),
+                    TillCell(kindWire: 'item_key', col: 1, row: 0, params: {'item_id': 'gone'}),
+                    TillCell(kindWire: 'function_key', col: 2, row: 0, params: {'function': 'pay_card'}),
+                  ],
+                ),
+              },
+            ),
+          ],
+        );
+        await _pump(tester, size, boards: [_waiting], published: layout);
+        await _tap(tester, const ValueKey('device-board-preview-22222222'));
+        expect(find.text(_l10n.devicePairingPreviewTitle('Front counter')), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-board-preview-page-0')), findsOneWidget);
+        expect(find.text('Tea'), findsOneWidget, reason: 'an item key named by its item');
+        expect(find.text(_l10n.devicePairingPreviewAppOnly(_l10n.tillLayoutFnCard)), findsOneWidget);
+        expect(find.text(_l10n.devicePairingPreviewGone(1)), findsOneWidget);
+      });
+
+      testWidgets('#4455 a till with no published layout: the board makes its keys from the items', (tester) async {
+        await _pump(tester, size, boards: [_waiting], owner: false);
+        await _tap(tester, const ValueKey('device-board-preview-22222222'));
+        expect(find.text(_l10n.devicePairingPreviewNone), findsOneWidget);
+      });
+
       testWidgets('#4452 a layout a board draws whole is not mentioned', (tester) async {
         await _pump(tester, size, boards: [_waiting], published: _pages(6));
         expect(find.byKey(const ValueKey('device-board-layout-over-22222222')), findsNothing);
@@ -257,11 +297,16 @@ void main() {
         expect(find.text(_l10n.devicePairingFingerprint('AB12-CD34')), findsOneWidget);
         final getCode = tester.widget<FilledButton>(find.byKey(const ValueKey('device-pairing-get-code')));
         expect(getCode.onPressed, isNull, reason: 'no code before a till is chosen');
+        expect(find.byKey(const ValueKey('device-pairing-preview')), findsNothing, reason: 'no preview before a till is chosen');
 
         await _tap(tester, const ValueKey('device-pairing-till'));
         expect(find.text('Old counter'), findsNothing, reason: 'an inactive till takes no board');
         await tester.tap(find.text('Front counter').last);
         await tester.pumpAndSettle();
+        // #4455 -- what the board will draw of the chosen till, before it is connected
+        await _tap(tester, const ValueKey('device-pairing-preview'));
+        expect(find.text(_l10n.devicePairingPreviewNone), findsOneWidget);
+        await _tap(tester, const ValueKey('till-board-preview-close'));
         await _tap(tester, const ValueKey('device-pairing-get-code'));
         expect(port.calls, ['code t1 11111111-1111-4111-8111-111111111111 ab12cd34${'0' * 56}']);
         expect(find.text(_l10n.devicePairingCode('K7M2-9QXR-4TNB')), findsOneWidget);

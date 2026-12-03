@@ -16,6 +16,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_board_bounds.dart';
 import '../../providers/till_layout_providers.dart';
+import '../till_layout/till_board_preview.dart';
 import 'till_board_cashier.dart';
 
 /// The words for a refusal of a board command, or for a server that did not answer.
@@ -123,11 +124,17 @@ class _BoardCard extends ConsumerWidget {
               Text(boardLeaseText(context, lease), key: ValueKey('device-board-lease-${board.shortId}'))
             else if (board.cashierAsked)
               Text(l10n.boardCashierAsks, key: ValueKey('device-board-asks-${board.shortId}')),
-            if (owner)
-              OverflowBar(
-                alignment: MainAxisAlignment.end,
-                spacing: AppSpacing.sm,
-                children: [
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: AppSpacing.sm,
+              children: [
+                // #4455 -- what the board draws of its till's layout, for whoever sees the list
+                TextButton(
+                  key: ValueKey('device-board-preview-${board.shortId}'),
+                  onPressed: () => showTillBoardPreview(context, workspaceId: workspaceId, tillId: board.tillId, tillName: board.tillName),
+                  child: Text(l10n.devicePairingPreview),
+                ),
+                if (owner) ...[
                   TextButton(
                     key: ValueKey('device-board-revoke-${board.shortId}'),
                     onPressed: () async {
@@ -157,7 +164,8 @@ class _BoardCard extends ConsumerWidget {
                       child: Text(l10n.devicePairingApprove),
                     ),
                 ],
-              ),
+              ],
+            ),
           ],
         ),
       ),

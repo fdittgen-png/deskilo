@@ -9402,6 +9402,51 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este dispositivo ya no está pendiente de aprobación.';
 
   @override
+  String get devicePairingPreview => 'Vista previa en el terminal';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'En gris en el terminal, solo en la caja de la aplicación: $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teclas venden artículos que ya no se venden: en gris',
+      one: '$count tecla vende un artículo que ya no se vende: en gris',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count teclas de categoría abren una página que el terminal no muestra: en gris',
+      one:
+          '$count tecla de categoría abre una página que el terminal no muestra: en gris',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'Esta caja no tiene un diseño publicado: el terminal muestra teclas hechas a partir de sus artículos.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Nada de este diseño vende en el terminal: muestra en su lugar teclas hechas a partir de sus artículos.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'En el terminal: $till';
+  }
+
+  @override
   String get devicePairingRefusedAlphabet =>
       'El código de un terminal nunca contiene 0, O, 1, I ni L, ni otros signos: compruebe el carácter en el terminal.';
 
