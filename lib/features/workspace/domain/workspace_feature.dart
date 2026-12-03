@@ -455,9 +455,7 @@ enum WorkspaceFeature {
   invoiceCreditNotes,
   sessions,
   counterTagSales,
-
-  /// #4369 -- the business's cloud TSE in Germany (fiskaly SIGN DE): the owner connects it, the till has each sale signed.
-  counterTseDe;
+  counterTseDe; // #4369 the business's cloud TSE in Germany
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
