@@ -7,15 +7,16 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/set_member_customer_capacity.dart';
+import '../domain/customer_capacity.dart';
 import '../domain/member.dart';
 import '../providers/workspace_providers.dart';
 
 /// #1916 — the name of a customer capacity wire ('' / null = not stated).
 String customerCapacityName(AppLocalizations l10n, String? wire) =>
-    switch (wire) {
-      'business' => l10n.customerCapacityBusiness,
-      'consumer' => l10n.customerCapacityConsumer,
-      _ => l10n.customerCapacityNotStated,
+    switch (CustomerCapacity.fromWire(wire)) {
+      CustomerCapacity.business => l10n.customerCapacityBusiness,
+      CustomerCapacity.consumer => l10n.customerCapacityConsumer,
+      null => l10n.customerCapacityNotStated,
     };
 
 /// #1916 (migration 0349) — whether [member] acts as a business or a
