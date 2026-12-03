@@ -3556,6 +3556,8 @@ Aprire **Cassetto di cassa** nel menu delle vendite (richiede la funzione sessio
 
 **Scontrino dopo una vendita**, nella scheda di una cassa, stabilisce cosa fa la cassa dello scontrino una volta fatta la vendita: **Stamparlo** lo stampa da sé sulla stampante di scontrini della cassa, **Aprirlo per condividerlo** lo apre per condividerlo, **Niente da sé** lo lascia al cassiere. **Come è impostata la stampante di scontrini di questo dispositivo** segue l'impostazione **Stampante di scontrini** del dispositivo. Qualunque sia la scelta, il cassiere può sempre stampare o mostrare lo scontrino.
 
+**Il cassetto si apre con**, nella scheda di una cassa, indica cosa apre il cassetto della cassa, una sola scelta per cassa perché stampante e terminale non aprano mai lo stesso cassetto: **La stampante di scontrini** lo apre dopo una vendita in contanti, **Il terminale di cassa** lo lascia al terminale della cassa e nessuna stampante lo apre, **Niente: si apre a mano** non lo apre niente. **Come è impostata la stampante di questo dispositivo** lo lascia all'impostazione **Stampante di scontrini** del dispositivo, come prima. Stampante e terminale sono proposti solo se l'azienda li usa. Il tasto **Aprire il cassetto** lo dice quando il cassetto della cassa non è quello della sua stampante.
+
 <!-- anchor: user.money.till-drawer.open -->
 #### Aprire la cassa
 

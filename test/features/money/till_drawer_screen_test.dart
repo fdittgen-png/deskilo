@@ -174,6 +174,30 @@ void main() {
         expect(await offer(), isNull);
       });
 
+      // #4368 -- what opens the till's cash drawer, set in its sheet and given back to the device
+      testWidgets("a till's drawer is set to open by hand only, and given back to its device", (tester) async {
+        final drawer = DemoTillDrawer();
+        await _open(tester, drawer, size);
+        Future<TillDrawerTransport?> transport() async =>
+            (await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front').drawerTransport;
+        Future<void> pick(String label) async {
+          await _tap(tester, 'drawer-till-drawer');
+          await tester.tap(find.text(label).last);
+          await _settle(tester);
+          await _tap(tester, 'drawer-till-save');
+        }
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillDrawerDevice), findsOneWidget, reason: 'a till leaves its drawer to its device until set');
+        await pick(_en.tillDrawerTillDrawerNone);
+        expect(await transport(), TillDrawerTransport.none);
+
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.text(_en.tillDrawerTillDrawerNone), findsOneWidget);
+        await pick(_en.tillDrawerTillDrawerDevice);
+        expect(await transport(), isNull);
+      });
+
       testWidgets('a currency the reference does not list is counted with typed values, as before', (tester) async {
         const settings = DrawerSettings(blindCount: true, byDenomination: true, paidOutLimitMinor: 0);
         await _open(tester, DemoTillDrawer(currency: 'THB'), size, settings: settings, currency: 'THB');

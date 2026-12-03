@@ -20,9 +20,12 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../workspace/domain/workspace_feature.dart';
+import '../../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
+import '../../domain/till_drawer_transport.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
@@ -210,7 +213,16 @@ class _TillCard extends ConsumerWidget {
                     key: ValueKey('drawer-edit-${till.id}'),
                     tooltip: l10n.tillDrawerEditTill,
                     icon: const Icon(Icons.edit_outlined),
-                    onPressed: () => showTillEditSheet(context, ref.read(tillDrawerCommandsProvider(workspaceId)), till: till, currency: currency),
+                    onPressed: () => showTillEditSheet(
+                      context,
+                      ref.read(tillDrawerCommandsProvider(workspaceId)),
+                      till: till,
+                      currency: currency,
+                      drawers: drawerTransportsOffered(
+                        printer: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceiptPrinter),
+                        terminal: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterEmbeddedTerminal),
+                      ),
+                    ),
                   ),
               ],
             ),

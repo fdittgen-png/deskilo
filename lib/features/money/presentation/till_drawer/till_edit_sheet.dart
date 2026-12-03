@@ -10,6 +10,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
@@ -18,7 +19,13 @@ import 'drawer_text.dart';
 
 /// Opens the sheet for a new till (null [till]) or an existing one; true when it was saved. #4511: an existing till of a
 /// [currency] the reference lists picks the notes and coins its drawer carries.
-Future<bool> showTillEditSheet(BuildContext context, TillDrawerCommands commands, {DrawerTill? till, String currency = ''}) {
+Future<bool> showTillEditSheet(
+  BuildContext context,
+  TillDrawerCommands commands, {
+  DrawerTill? till,
+  String currency = '',
+  List<TillDrawerTransport> drawers = const [TillDrawerTransport.none],
+}) {
   final l10n = context.l10n;
   final fields = FormControllers({'name': till?.name ?? ''});
   final intent = SameIntent();
@@ -29,6 +36,9 @@ Future<bool> showTillEditSheet(BuildContext context, TillDrawerCommands commands
   // #4366 -- what the till offers of the receipt; 'device' is none of its own
   final offerBefore = till?.receiptOffer?.name ?? _device;
   var offer = offerBefore;
+  // #4368 -- what opens the till's cash drawer; 'device' is none of its own
+  final drawerBefore = till?.drawerTransport?.name ?? _device;
+  var drawer = drawerBefore;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -54,6 +64,9 @@ Future<bool> showTillEditSheet(BuildContext context, TillDrawerCommands commands
           }
           if (till != null && offer != offerBefore) {
             await commands.setTillReceiptOffer(tillId: till.id, offer: TillReceiptOffer.of(offer));
+          }
+          if (till != null && drawer != drawerBefore) {
+            await commands.setTillDrawerTransport(tillId: till.id, transport: TillDrawerTransport.of(drawer));
           }
           return null;
         } on Object catch (e, st) {
@@ -98,6 +111,21 @@ Future<bool> showTillEditSheet(BuildContext context, TillDrawerCommands commands
             },
           ),
           Text(l10n.tillDrawerTillReceiptHint, style: Theme.of(context).textTheme.bodySmall),
+          const FormGap(),
+          AppDropdownField<String>(
+            key: const ValueKey('drawer-till-drawer'),
+            label: l10n.tillDrawerTillDrawer,
+            value: drawer,
+            items: [
+              (_device, l10n.tillDrawerTillDrawerDevice),
+              for (final t in {...drawers, ?TillDrawerTransport.of(drawerBefore)}) (t.name, _drawerName(l10n, t)),
+            ],
+            onChanged: (v) {
+              drawer = v ?? _device;
+              refresh();
+            },
+          ),
+          Text(l10n.tillDrawerTillDrawerHint, style: Theme.of(context).textTheme.bodySmall),
         ],
         if (till != null && all.isNotEmpty) ..._carriedRows(context, currency, all, carried, refresh),
       ],
@@ -105,8 +133,14 @@ Future<bool> showTillEditSheet(BuildContext context, TillDrawerCommands commands
   );
 }
 
-/// The receipt picker's choice of none of the till's own: the device's printer setting decides.
+/// The receipt and drawer pickers' choice of none of the till's own: the device's printer setting decides.
 const _device = 'device';
+
+String _drawerName(AppLocalizations l10n, TillDrawerTransport t) => switch (t) {
+  TillDrawerTransport.none => l10n.tillDrawerTillDrawerNone,
+  TillDrawerTransport.printer => l10n.tillDrawerTillDrawerPrinter,
+  TillDrawerTransport.terminal => l10n.tillDrawerTillDrawerTerminal,
+};
 
 bool _same(Set<int> a, List<int> b) => a.length == b.length && b.every(a.contains);
 

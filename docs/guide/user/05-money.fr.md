@@ -1145,6 +1145,8 @@ Ouvrez **Tiroir-caisse** dans le menu des ventes (il demande la fonction session
 
 **Ticket après une vente**, dans la fiche d'une caisse, fixe ce que la caisse fait du ticket une fois la vente faite : **L'imprimer** l'imprime de lui-même sur l'imprimante de tickets de la caisse, **L'ouvrir pour le partager** l'ouvre pour être partagé, **Rien de lui-même** le laisse au caissier. **Selon l'imprimante de tickets de cet appareil** s'en remet au réglage **Imprimante de tickets** de l'appareil. Quel que soit le choix, le caissier peut toujours imprimer ou montrer le ticket.
 
+**Le tiroir s'ouvre par**, dans la fiche d'une caisse, désigne ce qui ouvre le tiroir de la caisse, un seul choix par caisse pour qu'une imprimante et un terminal n'ouvrent jamais le même tiroir : **L'imprimante de tickets** l'ouvre après une vente en espèces, **Le terminal de caisse** le laisse au terminal de la caisse et aucune imprimante ne l'ouvre, **Rien : il s'ouvre à la main** ne l'ouvre par rien. **Selon l'imprimante de cet appareil** le laisse au réglage **Imprimante de tickets** de l'appareil, comme avant. L'imprimante et le terminal ne sont proposés que si l'entreprise les utilise. La touche **Ouvrir le tiroir** le dit quand le tiroir de la caisse n'est pas celui de son imprimante.
+
 <!-- anchor: user.money.till-drawer.open -->
 #### Ouvrir la caisse
 
