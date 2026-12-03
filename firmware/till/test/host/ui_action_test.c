@@ -21,7 +21,12 @@ static const char *s_lang = "en";
 static int sent_kind = -1, sent_index = -1, sent_count;
 static int64_t sent_value;
 static void rec_send(int kind, int index, int64_t value) { sent_kind = kind; sent_index = index; sent_value = value; sent_count++; }
-static void rec_reset(void) {}
+static int resets, reset_refuses;
+static bool rec_reset(char *why, int cap) {
+    if (reset_refuses) { snprintf(why, cap, "kept: a payment is not settled"); return false; }
+    resets++;
+    return true;
+}
 // the raw touch for the calibration test: four presses at the corners, raw Y following the screen's X right to left
 static int raw_step = -1, raw_ticks;
 static const int RAW_X[5] = {3500, 3500, 600, 600, 2050}, RAW_Y[5] = {3600, 700, 700, 3600, 2150};   // the corners, then the centre
@@ -79,6 +84,17 @@ static bool press(const char *text) {
     lv_obj_get_coords(b, &a);
     px = (a.x1 + a.x2) / 2; py = (a.y1 + a.y2) / 2;
     pressed = 1; pump(60);
+    pressed = 0; pump(60);
+    return true;
+}
+// Holds the button that carries [text] long enough for a long press, then lets go.
+static bool hold(const char *text) {
+    lv_obj_t *l = find(lv_scr_act(), text);
+    if (!l) return false;
+    lv_area_t a;
+    lv_obj_get_coords(lv_obj_get_parent(l), &a);
+    px = (a.x1 + a.x2) / 2; py = (a.y1 + a.y2) / 2;
+    pressed = 1; pump(900);
     pressed = 0; pump(60);
     return true;
 }
@@ -390,6 +406,25 @@ static void portrait_pairing(void) {
     lv_disp_set_default(was);
 }
 
+// #4455 terminal_pending_record_guard: the settings' Clear setup erases nothing while a payment is not settled, and says so
+static void reset_guard(void) {
+    s_lang = "reset_guard";
+    strings_set_lang("en");
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_scr_load(scr);
+    static const ui_port_t port = {.send = rec_send, .factory_reset = rec_reset, .raw_touch = rec_raw, .save_cal = rec_save_cal, .layout = rec_layout};
+    ui_init(&port);
+    ui_build_till();
+    shared_t s = state(PH_SELL, 0);
+    ui_refresh(&s); pump(50);
+    CHECK(hold(LV_SYMBOL_SETTINGS), "the settings open on a long press");
+    resets = 0; reset_refuses = 1;
+    CHECK(hold(T(S_BTN_CLEAR)), "Clear setup is there");
+    CHECK(resets == 0 && find(lv_scr_act(), "kept: a payment is not settled"), "a payment not settled: the setup is kept, and the panel says why");
+    reset_refuses = 0;
+    CHECK(hold(T(S_BTN_CLEAR)) && resets == 1, "nothing pending: the setup is cleared");
+}
+
 static void calibration(void) {
     s_lang = "calibration";
     strings_set_lang("en");
@@ -414,6 +449,7 @@ int main(void) {
     lv_indev_drv_register(&indev);
     const char *langs[] = {"en", "de", "fr", "es", "it"};
     for (int i = 0; i < 5; i++) one_language(langs[i]);
+    reset_guard();
     calibration();
     pairing();
     portrait_pairing();
