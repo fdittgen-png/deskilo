@@ -79,5 +79,8 @@
   "change": "Rendu  %s",
   "lay_gone": "Plus en vente",
   "why_profile": "Cette caisse demande une carte plus récente (%s)",
+  "why_scope": "La réponse concernait une autre vente (%s)",
+  "why_layout_pages": "La disposition de cette caisse a plus de %d pages : la carte n'en affiche rien",
+  "why_layout_keys": "Une page de la disposition de cette caisse a plus de %d touches : la carte n'en affiche rien",
   "st_staged": "Les changements s'appliquent au client suivant"
 }

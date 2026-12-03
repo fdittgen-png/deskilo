@@ -15,6 +15,7 @@ that the others do not test: every rule below has a fixture, and every side runs
 | `protocol_cases.json` | the protocol major and the capabilities a profile requires; the protocol a board names at enrollment | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/profile_test.c` (the board's own reader `profile_read`) |
 | `profile_cases.json` | a catalogue answer and the profile the adapter adds to it | — | `embedded-till/contract_test.ts` | `profile_test.c` (every profile spoken, its digest kept) |
 | `profile_inputs.json`, `profile_expected.json` | the generated default profile of a till's keys | the same test | — | — |
+| `scope_cases.json` | the scope the adapter writes into a draft or finalize answer, and which answers the board takes as its own | — | `embedded-till/operator_test.ts` (the scope of each call) | `firmware/till/test/host/scope_test.c` (the board's own check `pay_scope_ok`, `pay_classify`) |
 | `layout_cases.json` | a published layout (as the app writes it) and what the board draws of it | the same test, through the app's `TillLayout` | — the adapter passes the layout as it is | `firmware/till/test/host/board_layout_test.c` (the board's own reader `board_layout_read`) |
 
 The Dart reference reader lives in `test/helpers/embedded_till/` until an app screen previews a
@@ -71,6 +72,18 @@ A refusal is `{ ok: false, reason }` with a stable code. The contract's classes:
 - **unsupported**: the two sides do not speak the same protocol, or a profile requires a capability
   the board lacks. This is refused before any payment.
 
+### What an answer was for
+
+A draft or finalize answer carries a `scope` that the adapter writes: the lease's `workspace_id`,
+the board's `device_id`, and the `request_id`, `receipt_id` and `expected_revision` the board sent
+(`null` when it sent none, as on a first draft). The answer's own `receipt_id` and `currency` come
+from the database. The board takes a draft answer only when the scope is its own basket's; only
+that answer unlocks Pay. A finalize answer counts as paid only when the scope, the receipt and the
+currency are the payment's own and the receipt has a number. Any other success, a malformed one
+included, is **uncertain**: the board asks again with the same request and never starts the next
+customer on it. A refusal carries no scope. The adapter goes live before boards that check the scope:
+such a board takes no draft answer without one.
+
 ## Protocol evolution
 
 A document names `protocol: {major, minor}` and `capabilities_required`. Another major is refused;
@@ -103,8 +116,13 @@ stock, rights and the country's readiness stay the server's at every draft and p
 Memory ceilings of one exchange, not business limits: 8 KiB request, 16 KiB response, 24 catalogue
 entries per page, 8 keys per page, 12 profile pages, 48 bytes per label (cut at a character
 boundary, marked as shortened). The edge function's own request ceiling for a board command is
-16 KiB (`MAX_COMMAND_BYTES`). The board's drawing ceilings for a published layout are in
-`firmware/till/main/board_layout.h`. Anything past a ceiling is named, never dropped silently: a
+16 KiB (`MAX_COMMAND_BYTES`), and it reads a database answer up to 64 KiB (`ANSWER_MAX_BYTES`):
+one byte more is uncertain for a draft or finalize, and nothing of it reaches the board. The board
+reads an answer up to its buffer (`RESP_MAX` in `net.c`) and treats a longer one as no answer: it
+never takes part of one. The board's drawing ceilings for a published layout are in
+`firmware/till/main/board_layout.h`: 6 pages, 24 keys a page. A layout past either is refused
+whole, never drawn in part: the board keeps the catalogue it holds and says which ceiling
+(`layout_cases.json`, the `over` cases). Anything past a ceiling is named, never dropped silently: a
 projected profile counts what it left out (`omitted`).
 
 ## The layout

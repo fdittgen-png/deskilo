@@ -51,11 +51,14 @@ static void cash_confirmation(void) {
 
 static void uncertain_http(void) {
     char n[32], why[96];
-    const char *rid = "r-1";
-    CHECK(pay_classify(200, "{\"receipt_id\":\"r-1\",\"number\":\"R-00012\"}", rid, n, sizeof n, why, sizeof why) == PAY_DONE && !strcmp(n, "R-00012"),
-          "a success naming this receipt and its number is done");
-    CHECK(pay_classify(200, "{\"number\":\"R-00012\"}", rid, n, sizeof n, why, sizeof why) == PAY_DONE, "a success with a number and no receipt id is done");
-    CHECK(pay_classify(200, "{\"receipt_id\":\"r-2\",\"number\":\"R-9\"}", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a success for another receipt proves nothing");
+    // #4454: a success is this payment's own only with its scope (scope_test.c reads the contract's every case)
+    const pay_scope_t want = {"w-1", "d-1", "q-1", "r-1", 2, "EUR"}, *rid = &want;
+#define SCOPE "\"scope\":{\"workspace_id\":\"w-1\",\"device_id\":\"d-1\",\"request_id\":\"q-1\",\"receipt_id\":\"r-1\",\"expected_revision\":2}"
+    CHECK(pay_classify(200, "{\"receipt_id\":\"r-1\",\"number\":\"R-00012\",\"currency\":\"EUR\"," SCOPE "}", rid, n, sizeof n, why, sizeof why) == PAY_DONE && !strcmp(n, "R-00012"),
+          "a success naming this receipt, its number and this payment's scope is done");
+    CHECK(pay_classify(200, "{\"number\":\"R-00012\",\"currency\":\"EUR\"," SCOPE "}", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a success with a number and no receipt id proves nothing");
+    CHECK(pay_classify(200, "{\"receipt_id\":\"r-1\",\"number\":\"R-00012\",\"currency\":\"EUR\"}", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a success without its scope proves nothing");
+    CHECK(pay_classify(200, "{\"receipt_id\":\"r-2\",\"number\":\"R-9\",\"currency\":\"EUR\"," SCOPE "}", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a success for another receipt proves nothing");
     CHECK(pay_classify(200, "{\"receipt_id\":\"r-1\"", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a truncated success is uncertain");
     CHECK(pay_classify(200, "{}", rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "a success without a number is uncertain");
     CHECK(pay_classify(-1, NULL, rid, n, sizeof n, why, sizeof why) == PAY_UNCERTAIN, "no answer (timeout) is uncertain");

@@ -79,5 +79,8 @@
   "change": "Resto  %s",
   "lay_gone": "Non più in vendita",
   "why_profile": "Questa cassa richiede una scheda più recente (%s)",
+  "why_scope": "La risposta riguardava un'altra vendita (%s)",
+  "why_layout_pages": "Il layout di questa cassa ha più di %d pagine: la scheda non ne mostra nulla",
+  "why_layout_keys": "Una pagina del layout di questa cassa ha più di %d tasti: la scheda non ne mostra nulla",
   "st_staged": "Le modifiche valgono dal prossimo cliente"
 }

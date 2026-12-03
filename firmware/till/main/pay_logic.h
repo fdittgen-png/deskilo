@@ -11,8 +11,23 @@ typedef enum { PAY_DONE, PAY_REFUSED, PAY_UNCERTAIN, PAY_NOT_STARTED } pay_resul
 // A decimal string ("1250", "-30") or an exact integer JSON number as minor units; anything else is refused.
 bool pay_minor_from_json(const void *cjson_item, int64_t *out);
 
-// What a finalize answer proves: [status] the HTTP status (-1: none), [body] the answer, [receipt_id] the sale it paid.
-pay_result_t pay_classify(int status, const char *body, const char *receipt_id, char *number, int number_cap, char *why, int why_cap);
+// #4454 terminal_response_scope -- what an answer must name to be this board's own: the adapter writes the call's `scope`
+// (the lease's workspace, the board, the request, the receipt and the revision it expected) into every draft and finalize
+// answer, and the answer's own receipt and currency come from the database. [receipt_id] NULL or "" when none was sent (a
+// first draft), [revision] -1 when none was sent, [currency] NULL when the board does not know it yet.
+typedef struct {
+    const char *workspace, *device, *request_id, *receipt_id;
+    int revision;
+    const char *currency;
+} pay_scope_t;
+
+// True when [result] (a cJSON answer) is the answer to [want]; otherwise what differs into [why]: scope, workspace, device,
+// request, receipt, revision or currency.
+bool pay_scope_ok(const void *result, const pay_scope_t *want, char *why, int why_cap);
+
+// What a finalize answer proves: [status] the HTTP status (-1: none), [body] the answer, [want] the payment asked for.
+// Done only for a number in an answer whose scope, receipt and currency are the payment's; any other success is uncertain.
+pay_result_t pay_classify(int status, const char *body, const pay_scope_t *want, char *number, int number_cap, char *why, int why_cap);
 
 // Enough cash for the total, both in minor units of one currency; the change into [change].
 bool pay_cash_enough(int64_t due, int64_t given, int64_t *change);

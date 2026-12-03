@@ -79,5 +79,8 @@
   "change": "Change  %s",
   "lay_gone": "No longer for sale",
   "why_profile": "This till needs a newer board (%s)",
+  "why_scope": "The answer was for another sale (%s)",
+  "why_layout_pages": "This till's layout has more than %d pages: the board draws none of it",
+  "why_layout_keys": "A page of this till's layout has more than %d keys: the board draws none of it",
   "st_staged": "Changes apply with the next customer"
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "board_layout.h"
 #include "cJSON.h"
+#include <stdio.h>
 #include <string.h>
 #include "text_copy.h"
 
@@ -86,11 +87,19 @@ int board_layout_read(const cJSON *layout, const product_t *products, int n, boa
         if (size_sells(pages, SIZES[s])) { first = s; break; }
     cJSON_ArrayForEach(page, pages) {
         at++;
-        if (out->n_pages >= BL_MAX_PAGES || at > INT8_MAX) break;
+        if (at > INT8_MAX) break;
         const cJSON *grids = cJSON_GetObjectItemCaseSensitive(page, "grids"), *grid = NULL;
         for (int k = 0; k < 3 && !cJSON_IsObject(grid); k++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[(first + k) % 3]);
         int cols = int_of(grid, "cols", 0), rows = int_of(grid, "rows", 0);
         if (cols < 1 || rows < 1 || cols > BL_MAX_GRID || rows > BL_MAX_GRID) continue;
+        // #4452 terminal_bounds -- one page or one key past the ceiling: the layout is refused whole, never drawn in part
+        const char *over = out->n_pages >= BL_MAX_PAGES ? "pages"
+                         : cJSON_GetArraySize(cJSON_GetObjectItemCaseSensitive(grid, "cells")) > BL_MAX_CELLS ? "keys" : NULL;
+        if (over) {
+            memset(out, 0, sizeof *out);
+            snprintf(out->over, sizeof out->over, "%s", over);
+            return -1;
+        }
         src[out->n_pages] = (int8_t)at;
         bl_page_t *p = &out->pages[out->n_pages++];
         const char *name = str_of(page, "name");

@@ -145,6 +145,15 @@ static int http(esp_http_client_method_t m, const char *path, const char *body) 
         int total = 0, r;
         while (total < RESP_MAX - 1 && (r = esp_http_client_read(h, s_resp + total, RESP_MAX - 1 - total)) > 0) total += r;
         s_resp[total] = 0;
+        // #4454 terminal_bounds -- an answer past the board's buffer is never read in part: no answer, never sent again
+        char more;
+        if (total == RESP_MAX - 1 && esp_http_client_read(h, &more, 1) > 0) {
+            trace("%.40s: answer past %d bytes, not read", path, RESP_MAX - 1);
+            s_resp[0] = 0;
+            conn_drop();
+            status = -1;
+            break;
+        }
         int rest = 0;
         if (esp_http_client_flush_response(h, &rest) != ESP_OK || !esp_http_client_is_complete_data_received(h)) conn_drop();
         if (status >= 400) remember_refusal(status, path);
@@ -373,6 +382,14 @@ int api_products(product_t *out, int max, board_layout_t *layout, profile_t *pro
     // #4589 -- the layout as the board draws it, its item keys on the products just read
     if (layout) {
         board_layout_read(laid, out, n, layout);
+        // #4452 -- a layout past the board's ceiling is not sold from: the catalogue the board holds stays
+        if (layout->over[0]) {
+            if (why) snprintf(why, cap, T(!strcmp(layout->over, "pages") ? S_WHY_LAYOUT_PAGES : S_WHY_LAYOUT_KEYS),
+                              !strcmp(layout->over, "pages") ? BL_MAX_PAGES : BL_MAX_CELLS);
+            trace("layout: past the board's %s ceiling, not taken", layout->over);
+            cJSON_Delete(laid);
+            return -1;
+        }
         if (layout->n_pages > 0) trace("layout: %d pages, %s", layout->n_pages, board_layout_sells(layout) ? "drawn" : "nothing to sell");
     }
     cJSON_Delete(laid);
@@ -423,6 +440,18 @@ bool api_draft(const basket_line_t *b, int n, roll_t *out, char *why, int cap) {
         const cJSON *code = j ? cJSON_GetObjectItem(j, "code") : NULL;
         if (why) snprintf(why, cap, T(S_WHY_DRAFT), cJSON_IsString(code) ? code->valuestring : "", cJSON_IsString(msg) ? msg->valuestring : "");
         if (code && cJSON_IsString(code) && strcmp(code->valuestring, "DKL10") == 0) { s_receipt[0] = 0; }   // the receipt moved: start the draft again
+        cJSON_Delete(j);
+        return false;
+    }
+    // #4454 -- the answer to this basket only: another business's, board's, request's, receipt's or revision's never unlocks Pay
+    device_t d;
+    if (device_identity(&d) != ESP_OK) d.id[0] = 0;
+    const pay_scope_t want = {g_cfg.workspace, d.id, req, s_receipt, s_receipt[0] ? s_revision : -1, NULL};
+    char bad[16];
+    if (!pay_scope_ok(j, &want, bad, sizeof bad)) {
+        if (why) snprintf(why, cap, T(S_WHY_SCOPE), bad);
+        trace("draft: answer for another %s, not taken", bad);
+        s_draft_total = -1;
         cJSON_Delete(j);
         return false;
     }
@@ -492,5 +521,9 @@ pay_result_t api_finalize_cash(const pending_t *p, char *number, int number_cap,
     cJSON_AddNumberToObject(t, "amount_minor", (double)p->total_minor);
     cJSON_AddItemToArray(tenders, t);
     int st = command("finalize", args);
-    return pay_classify(st, st > 0 ? s_resp : NULL, p->receipt_id, number, number_cap, why, cap);
+    // #4454 -- done only for this payment's own answer: its business, this board, its request, receipt, revision and currency
+    device_t d;
+    if (device_identity(&d) != ESP_OK) d.id[0] = 0;
+    const pay_scope_t want = {p->workspace, d.id, p->request_id, p->receipt_id, p->revision, p->currency};
+    return pay_classify(st, st > 0 ? s_resp : NULL, &want, number, number_cap, why, cap);
 }
