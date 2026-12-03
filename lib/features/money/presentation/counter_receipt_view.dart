@@ -151,7 +151,7 @@ class _CounterReceiptView extends ConsumerWidget {
             onPressed: () => ref.read(textSharerProvider)(counterReceiptText(l10n, format, document)),
             label: Text(l10n.tillReceiptShare),
           ),
-          if (channel != 'share')
+          if (counterChannelPrints(channel))
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
               child: ref.watch(pdfPrintAvailableProvider) && ref.watch(tillCopyPortProvider) != null

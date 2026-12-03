@@ -100,3 +100,6 @@ class PaidOutPurchases {
   final bool readable;
   final List<PurchaseSummary> choices;
 }
+
+/// #4418 -- the reason of a refused close (DKL12/DKL13) when the count differs and the difference needs its reason.
+const drawerRefusalDifferenceReason = 'difference_reason';
