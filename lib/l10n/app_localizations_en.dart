@@ -44307,6 +44307,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?';
 
   @override
+  String get tillLayoutOrientationTall => 'Tall';
+
+  @override
+  String get tillLayoutOrientationWide => 'Wide';
+
+  @override
   String get tillLayoutPageDesk => 'Desk';
 
   @override
@@ -44410,6 +44416,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Till layout';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Not laid out this way yet: it starts from the $size grid, turned, and is kept once you change it.';
+  }
 
   @override
   String get tillLeaveBody =>

@@ -26134,6 +26134,8 @@
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNothingToSell": "Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?",
+  "tillLayoutOrientationTall": "Hoch",
+  "tillLayoutOrientationWide": "Quer",
   "tillLayoutPageDesk": "Theke",
   "tillLayoutPageDrinks": "Getränke",
   "tillLayoutPageFood": "Speisen",
@@ -26176,6 +26178,7 @@
   "tillLayoutTemplateRetail": "Einzelhandel: Scanfeld, Warenkorb und Bezahltasten",
   "tillLayoutTemplateStudio": "Studiotheke: Karten und Sitzungen",
   "tillLayoutTitle": "Kassenlayout",
+  "tillLayoutTurnedNote": "So noch nicht angeordnet: es beginnt mit dem Raster „{size}“, gedreht, und wird gespeichert, sobald Sie es ändern.",
   "tillLeaveBody": "Der Verkauf wurde gesendet, die Antwort blieb aus. Beim Verlassen bleibt er offen: Öffnen Sie die Kasse erneut und bestätigen Sie ihn. Buchen Sie ihn nicht noch einmal.",
   "@tillLeaveBody": {
     "description": "#4366 the till: what leaving with a sale waiting to be confirmed does"

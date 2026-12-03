@@ -44727,6 +44727,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?';
 
   @override
+  String get tillLayoutOrientationTall => 'Verticale';
+
+  @override
+  String get tillLayoutOrientationWide => 'Orizzontale';
+
+  @override
   String get tillLayoutPageDesk => 'Banco';
 
   @override
@@ -44833,6 +44839,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Layout della cassa';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Non ancora disposto così: parte dalla griglia «$size», ruotata, e viene tenuto appena la modifica.';
+  }
 
   @override
   String get tillLeaveBody =>
