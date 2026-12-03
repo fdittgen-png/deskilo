@@ -479,4 +479,4 @@ update public.counter_country_operations
        evidence = 'pgTAP 671 (a German sale under a register obligation is final signed, or with its outage recorded; never unsigned)'
  where country_code = 'DE' and regime = 'register_required' and operation in ('issue_receipt', 'reconcile_tender', 'sign_fiscal');
 
-select public.set_deskilo_schema_version(1068);
+select public.set_deskilo_schema_version(1067);

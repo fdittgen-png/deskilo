@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4369 (1068): in Germany, under a cash-register obligation, a till sale is final once a TSE signed it, or with its
+-- #4369 (1067): in Germany, under a cash-register obligation, a till sale is final once a TSE signed it, or with its
 -- outage recorded (AEAO zu § 146a Nr. 1.14), never unsigned. The owner connects the business's TSS (its secrets in Vault,
 -- never read back by a member); the cashier's till asks for the sale's transaction before the finalize, once per draft
 -- revision; the edge function (here: the test, as the service role) records what the TSE answered. A signed or a failed
