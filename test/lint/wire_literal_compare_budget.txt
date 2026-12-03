@@ -13,9 +13,9 @@
 2 lib/features/mcp/presentation/widgets/mcp_consent_parts.dart
 2 lib/features/mcp/presentation/widgets/mcp_policy_form_view.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
-2 lib/features/money/presentation/screens/legal_identity_screen.dart
-2 lib/features/money/presentation/standalone/standalone_line_form.dart
+2 lib/features/money/presentation/screens/billing_customers_screen.dart
 1 lib/features/money/presentation/till_drawer/drawer_text.dart
+2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
 2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
 2 lib/features/workspace/presentation/widgets/bi_dashboard_content.dart
