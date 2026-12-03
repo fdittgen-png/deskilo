@@ -23,6 +23,7 @@ import '../../application/pending_invitation.dart';
 import '../../application/start_workspace.dart';
 import '../../domain/invitation_answer.dart';
 import '../../domain/invite_uri.dart';
+import '../../domain/workspace.dart' show WorkspaceEnvironment;
 import '../../providers/workspace_providers.dart';
 import '../onboarding_handoff.dart';
 import 'onboarding_join_form.dart';
@@ -233,10 +234,12 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
       profile?.identity.email ?? '',
       profile?.fullName ?? '',
     ].firstWhere((s) => s.trim().isNotEmpty, orElse: () => '');
-    final environment = switch (answer.environment) {
-      'dev' => l10n.invitationEnvironmentTest,
-      'prod' => l10n.invitationEnvironmentProduction,
-      _ => null,
+    final environment = switch (WorkspaceEnvironment.tryWire(
+      answer.environment,
+    )) {
+      WorkspaceEnvironment.development => l10n.invitationEnvironmentTest,
+      WorkspaceEnvironment.production => l10n.invitationEnvironmentProduction,
+      null => null,
     };
     return Card(
       key: const ValueKey('invitation-review'),

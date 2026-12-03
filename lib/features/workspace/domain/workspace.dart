@@ -191,6 +191,11 @@ enum WorkspaceEnvironment {
   static WorkspaceEnvironment fromWire(String? wire) =>
       values.where((e) => e.wire == wire).firstOrNull ?? development;
 
+  /// [wire] as a named side; null where it names neither (an invitation
+  /// that does not say says nothing, rather than "development").
+  static WorkspaceEnvironment? tryWire(String? wire) =>
+      values.where((e) => e.wire == wire).firstOrNull;
+
   bool get isDevelopment => this == WorkspaceEnvironment.development;
 
   bool get isProduction => this == WorkspaceEnvironment.production;
