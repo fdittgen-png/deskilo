@@ -256,3 +256,7 @@ class CounterReceiptDocument {
     ];
   }
 }
+
+/// #4418 -- whether a receipt's document channel (`counter.document_channel`: `share`, `print` or `both`) prints it too.
+bool counterChannelPrints(String channel) => channel != _shareOnly;
+const _shareOnly = 'share';
