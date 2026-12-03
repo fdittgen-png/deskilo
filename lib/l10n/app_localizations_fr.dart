@@ -8225,6 +8225,20 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Cette pièce n\'a pas été vendue sur cette ligne, ou elle est déjà revenue : $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Cochez autant de pièces qu\'il en revient.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label : les pièces remises en stock (au plus $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Reprendre';
 
   @override
@@ -13098,6 +13112,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Stock sur les touches de caisse';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La caisse lit les étiquettes : le lecteur NFC du téléphone se trouve à côté du champ de scan, et l\'étiquette d\'un lot enregistre un article de ce lot. Une pièce se vend et se reprend par son étiquette, que ce soit activé ou non.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Étiquettes en caisse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Disposez chaque caisse selon votre métier : quelles touches où, ses pages et des outils à côté du panier comme un pavé numérique, une calculatrice ou un champ de scan. Partez d\'un modèle, publiez-le, et une caisse le prend à sa prochaine session. Désactivé, chaque caisse garde ses touches générées.';
 
@@ -14014,6 +14035,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogue de services et suivi des consommations.';
+
+  @override
+  String get featureSessionsDesc =>
+      'Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l\'entreprise dans ses salles.';
+
+  @override
+  String get featureSessionsTitle => 'Cours et rendez-vous';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -31554,6 +31582,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSession =>
       'Votre session a expiré. Reconnectez-vous, puis réessayez.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Un rendez-vous est pour une seule personne.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Seul l\'intervenant peut accepter de figurer sur la page publique.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Cet intervenant ne propose pas cette prestation.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'L\'intervenant est déjà pris à ce moment-là.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Une séance sur place a besoin de sa salle.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'La salle est déjà prise à ce moment-là.';
+
+  @override
+  String get refusalSessionRule =>
+      'Cette modification enfreint une règle des cours et rendez-vous.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
 
   @override
   String get refusalStockConfig =>

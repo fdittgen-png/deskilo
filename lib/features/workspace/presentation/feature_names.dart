@@ -66,6 +66,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.privacyRecords => l10n.featurePrivacyRecordsTitle,
       WorkspaceFeature.vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
       WorkspaceFeature.invoiceCreditNotes => l10n.featureInvoiceCreditNotesTitle,
+      WorkspaceFeature.sessions => l10n.featureSessionsTitle,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesTitle,
       WorkspaceFeature.validationChain => l10n.featureValidationChainTitle,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsTitle,
@@ -201,5 +202,6 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.stockLabels => l10n.featureStockLabelsTitle,
       WorkspaceFeature.counterStockOnKeys => l10n.featureCounterStockOnKeysTitle,
       WorkspaceFeature.tillCategories => l10n.featureTillCategoriesTitle,
+      WorkspaceFeature.counterTagSales => l10n.featureCounterTagSalesTitle,
       WorkspaceFeature.stockCountReasons => l10n.featureStockCountReasonsTitle,
 };

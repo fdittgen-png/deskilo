@@ -8144,6 +8144,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'This piece was not sold on this line, or is back already: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Tick as many pieces as come back.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: the pieces back in stock (at most $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Take back';
 
   @override
@@ -12950,6 +12964,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Tags at the till';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.';
 
@@ -13852,6 +13873,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
+
+  @override
+  String get featureSessionsDesc =>
+      'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
+
+  @override
+  String get featureSessionsTitle => 'Classes and appointments';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -31201,6 +31229,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSession =>
       'Your session has ended. Sign in again, then retry.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'An appointment is for one person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Only the practitioner can agree to appear on the public page.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'This practitioner does not give this service.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRoomRequired => 'A session on site needs its room.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'The room is already taken at that time.';
+
+  @override
+  String get refusalSessionRule =>
+      'This change breaks a rule of the classes and appointments.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'This service is not offered as a class, an appointment or a course.';
 
   @override
   String get refusalStockConfig =>

@@ -76,7 +76,8 @@ class TillRoute extends ConsumerWidget {
       keys: keys,
       scan: workspaceId == null || !ref.watch(stockScanningProvider)
           ? null
-          : (code) async => tillScanOf(await ref.read(stockCodeResolverProvider).resolve(workspaceId, code)),
+          : (code) async => tillScanOf(await ref.read(stockCodeResolverProvider).resolve(workspaceId, code),
+              lotTags: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTagSales)),
     );
   }
 }
@@ -156,14 +157,18 @@ class _TillCategoriesRoute extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => TillCategoriesScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
 }
 
-/// #4436 -- what a scanned code rings up at the till: an item by its own code or its tag, one piece by its tag.
-/// A variant, a lot, a package unit or a place is not something the till rings up yet: it names nothing here.
+/// #4436 -- what a scanned code rings up at the till: an item by its own code or its tag, one piece by its tag; #4372:
+/// where the till reads tags ([lotTags]), a tag on a batch rings up one of its item from that batch. A variant, a package
+/// unit or a place is not something the till rings up: it names nothing here.
 @visibleForTesting
-TillScan tillScanOf(StockCodeResolution r) {
+TillScan tillScanOf(StockCodeResolution r, {bool lotTags = false}) {
   final item = r.item;
   if (item == null || item.id.isEmpty || r.unit != null || r.variantId != null) return TillScanUnknown(r.code);
   final key = TillKey(id: item.id, name: item.name, unit: item.unit);
   if (r.isPieceTag) return TillScanPiece(key, r.code);
+  if (lotTags && r.kind == ScannedKind.tag && r.tagBound && r.tagOwnerKind == 'lot' && r.lotId != null) {
+    return TillScanLot(key, lotId: r.lotId!, lotCode: r.lotCode ?? r.code);
+  }
   if (r.kind == ScannedKind.item || (r.kind == ScannedKind.tag && r.tagBound && r.tagOwnerKind == 'item')) return TillScanItem(key);
   return TillScanUnknown(r.code);
 }

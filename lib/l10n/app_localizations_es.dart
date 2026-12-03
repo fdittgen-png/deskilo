@@ -8191,6 +8191,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Esta pieza no se vendió en esta línea, o ya ha vuelto: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Marque tantas piezas como vuelvan.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: las piezas devueltas al stock (como máximo $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Recoger';
 
   @override
@@ -13042,6 +13056,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Existencias en las teclas de caja';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiquetas en caja';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.';
 
@@ -13953,6 +13974,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catálogo de servicios y registro de consumos.';
+
+  @override
+  String get featureSessionsDesc =>
+      'Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.';
+
+  @override
+  String get featureSessionsTitle => 'Clases y citas';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -31431,6 +31459,41 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSession =>
       'Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Una cita es para una sola persona.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Solo el profesional puede aceptar aparecer en la página pública.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Este profesional no ofrece este servicio.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Una sesión presencial necesita su sala.';
+
+  @override
+  String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
+
+  @override
+  String get refusalSessionRule =>
+      'Este cambio incumple una regla de las clases y citas.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Este servicio no se ofrece como clase, cita ni curso.';
 
   @override
   String get refusalStockConfig =>

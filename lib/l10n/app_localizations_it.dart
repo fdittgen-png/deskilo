@@ -8194,6 +8194,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Questo pezzo non è stato venduto su questa riga, o è già tornato: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Spuntate tanti pezzi quanti ne tornano.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: i pezzi rimessi in magazzino (al massimo $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Riprendere';
 
   @override
@@ -13049,6 +13063,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Giacenza sui tasti di cassa';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l\'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etichette alla cassa';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.';
 
@@ -13960,6 +13981,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogo dei servizi e registrazione dei consumi.';
+
+  @override
+  String get featureSessionsDesc =>
+      'Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell\'azienda nelle sue sale.';
+
+  @override
+  String get featureSessionsTitle => 'Lezioni e appuntamenti';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -31465,6 +31493,41 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSession =>
       'La sua sessione è scaduta. Acceda di nuovo, poi riprovi.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Un appuntamento è per una sola persona.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Solo il professionista può acconsentire a comparire nella pagina pubblica.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un professionista si collega a un membro dalla scheda del membro.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Questo professionista non offre questo servizio.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'Il professionista è già impegnato a quell\'ora.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Una sessione in sede ha bisogno della sua sala.';
+
+  @override
+  String get refusalSessionRoomTaken => 'La sala è già occupata a quell\'ora.';
+
+  @override
+  String get refusalSessionRule =>
+      'Questa modifica viola una regola di lezioni e appuntamenti.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Questo servizio non è offerto come lezione, appuntamento o corso.';
 
   @override
   String get refusalStockConfig =>

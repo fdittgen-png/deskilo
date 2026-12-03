@@ -38,6 +38,10 @@ const _switches = <WorkspaceFeature>{
   // #4178 — service fulfilment: its screens are where an engagement is opened
   // and followed, in the money area; the switch sets nothing up.
   WorkspaceFeature.serviceFulfilment,
+  // #3630 — the sessions: the rooms and the practitioners are kept on Master
+  // data and a service is offered as a session in its sheet; the switch sets
+  // nothing up.
+  WorkspaceFeature.sessions,
   // #4523 — shelf labels and price tags: the format is chosen on a group or an
   // item and the labels are printed from the items; the switch sets nothing up.
   WorkspaceFeature.stockLabels,
@@ -93,6 +97,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterStockOnKeys,
   // #4530 — the till categories are named on Master data, beside the tills.
   WorkspaceFeature.tillCategories,
+  // #4372 — the till reads the tags the stock already binds; nothing to set up.
+  WorkspaceFeature.counterTagSales,
   // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
   WorkspaceFeature.stockCountReasons,
   // #4534 — the retention policies and data stores are kept on Master data, each optional; nothing to set up.

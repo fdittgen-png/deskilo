@@ -12845,6 +12845,24 @@ abstract class AppLocalizations {
   /// **'{label}: quantity back in stock (at most {left})'**
   String counterSaleReturnLineLabel(String label, String left);
 
+  /// #4372 a counter return refused for a piece tag it named
+  ///
+  /// In en, this message translates to:
+  /// **'This piece was not sold on this line, or is back already: {tag}'**
+  String counterSaleReturnPieceRefused(String tag);
+
+  /// #4372 a counter return whose ticked pieces are not as many as come back
+  ///
+  /// In en, this message translates to:
+  /// **'Tick as many pieces as come back.'**
+  String get counterSaleReturnPiecesCount;
+
+  /// #4372 the counter return: the tags of the pieces a line sold, ticked when they come back
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: the pieces back in stock (at most {left})'**
+  String counterSaleReturnPiecesLabel(String label, String left);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -20946,6 +20964,18 @@ abstract class AppLocalizations {
   /// **'Stock on the till keys'**
   String get featureCounterStockOnKeysTitle;
 
+  /// #4372 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.'**
+  String get featureCounterTagSalesDesc;
+
+  /// #4372 the feature: tags read at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Tags at the till'**
+  String get featureCounterTagSalesTitle;
+
   /// #4448 feature description: the till layout editor
   ///
   /// In en, this message translates to:
@@ -22475,6 +22505,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
+
+  /// #3630 what the feature does, on the features screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.'**
+  String get featureSessionsDesc;
+
+  /// #3630 the name of the feature: services offered as classes, appointments or courses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and appointments'**
+  String get featureSessionsTitle;
 
   /// Shown as a text in feature copy (workspace).
   ///
@@ -49913,6 +49955,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session has ended. Sign in again, then retry.'**
   String get refusalSession;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is for one person.'**
+  String get refusalSessionAppointmentCapacity;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionConsent
+  ///
+  /// In en, this message translates to:
+  /// **'Only the practitioner can agree to appear on the public page.'**
+  String get refusalSessionConsent;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner is linked to a member from the member\'s own record.'**
+  String get refusalSessionMemberLink;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not give this service.'**
+  String get refusalSessionPractitionerService;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionPractitionerTaken
+  ///
+  /// In en, this message translates to:
+  /// **'The practitioner is already busy at that time.'**
+  String get refusalSessionPractitionerTaken;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
+  ///
+  /// In en, this message translates to:
+  /// **'A session on site needs its room.'**
+  String get refusalSessionRoomRequired;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
+  ///
+  /// In en, this message translates to:
+  /// **'The room is already taken at that time.'**
+  String get refusalSessionRoomTaken;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRule
+  ///
+  /// In en, this message translates to:
+  /// **'This change breaks a rule of the classes and appointments.'**
+  String get refusalSessionRule;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not offered as a class, an appointment or a course.'**
+  String get refusalSessionServiceNotOffered;
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///

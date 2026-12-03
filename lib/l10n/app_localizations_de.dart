@@ -8209,6 +8209,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Dieses Stück wurde nicht auf dieser Zeile verkauft oder ist schon zurück: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Kreuzen Sie so viele Stücke an, wie zurückkommen.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: die Stücke zurück im Lager (höchstens $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Zurücknehmen';
 
   @override
@@ -13072,6 +13086,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Bestand auf den Kassentasten';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiketten an der Kasse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.';
 
@@ -13981,6 +14002,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
+
+  @override
+  String get featureSessionsDesc =>
+      'Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.';
+
+  @override
+  String get featureSessionsTitle => 'Kurse und Termine';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -31514,6 +31542,42 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSession =>
       'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Ein Termin ist für eine Person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Diese Fachkraft bietet diese Leistung nicht an.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'Die Fachkraft ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Eine Sitzung vor Ort braucht ihren Raum.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'Der Raum ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRule =>
+      'Diese Änderung verstößt gegen eine Regel der Kurse und Termine.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
 
   @override
   String get refusalStockConfig =>

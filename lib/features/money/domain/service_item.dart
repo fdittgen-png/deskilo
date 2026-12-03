@@ -3,6 +3,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../core/text/collation.dart';
+import 'service_session_facts.dart';
+
+export 'service_session_facts.dart';
 
 part 'service_item.freezed.dart';
 
@@ -42,6 +45,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(false) bool stockable,
     /// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
     @Default(true) bool sellable,
+    /// #3630 -- how it is offered as a session; [ServiceSessionFacts.none] when it is not.
+    @Default(ServiceSessionFacts.none) ServiceSessionFacts session,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;
@@ -120,6 +125,7 @@ class ServiceChange {
     this.vatRateId,
     this.supplyClass,
     this.details,
+    this.session,
   });
 
   final String? name;
@@ -130,6 +136,9 @@ class ServiceChange {
   final String? vatRateId;
   final SupplyClass? supplyClass;
   final ServiceDetails? details;
+
+  /// #3630 -- how it is offered as a session; null leaves it as it is.
+  final ServiceSessionFacts? session;
 }
 
 /// #3552 — services grouped by their category, categories in alphabetical

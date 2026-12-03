@@ -1,0 +1,4 @@
+{
+  "featureCounterTagSalesTitle": "Etichette alla cassa",
+  "featureCounterTagSalesDesc": "La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no."
+}

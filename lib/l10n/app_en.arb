@@ -10751,6 +10751,31 @@
       }
     }
   },
+  "counterSaleReturnPieceRefused": "This piece was not sold on this line, or is back already: {tag}",
+  "@counterSaleReturnPieceRefused": {
+    "description": "#4372 a counter return refused for a piece tag it named",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSaleReturnPiecesCount": "Tick as many pieces as come back.",
+  "@counterSaleReturnPiecesCount": {
+    "description": "#4372 a counter return whose ticked pieces are not as many as come back"
+  },
+  "counterSaleReturnPiecesLabel": "{label}: the pieces back in stock (at most {left})",
+  "@counterSaleReturnPiecesLabel": {
+    "description": "#4372 the counter return: the tags of the pieces a line sold, ticked when they come back",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "counterSaleReturnSubmit": "Take back",
   "@counterSaleReturnSubmit": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -17247,6 +17272,14 @@
   "@featureCounterStockOnKeysTitle": {
     "description": "#4520 stock at the till: featureCounterStockOnKeysTitle"
   },
+  "featureCounterTagSalesDesc": "The till reads tags: the phone's NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.",
+  "@featureCounterTagSalesDesc": {
+    "description": "#4372 what the feature does"
+  },
+  "featureCounterTagSalesTitle": "Tags at the till",
+  "@featureCounterTagSalesTitle": {
+    "description": "#4372 the feature: tags read at the till"
+  },
   "featureCounterTillLayoutDesc": "Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.",
   "@featureCounterTillLayoutDesc": {
     "description": "#4448 feature description: the till layout editor"
@@ -18323,6 +18356,14 @@
   "featureServicesDesc": "Service catalog and consumption tracking.",
   "@featureServicesDesc": {
     "description": "One-line description under the Services switch"
+  },
+  "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
+  "@featureSessionsDesc": {
+    "description": "#3630 what the feature does, on the features screen."
+  },
+  "featureSessionsTitle": "Classes and appointments",
+  "@featureSessionsTitle": {
+    "description": "#3630 the name of the feature: services offered as classes, appointments or courses."
   },
   "featureSettlementFoldDesc": "Invoices regrouped into one disappear from the lists as peers and nest under the regrouping invoice, which carries all their lines. On a regrouped invoice every operation is off; the one thing left is its PDF, stamped with the number it was regrouped in. Off: the regrouped invoices stay listed beside the regrouping one.",
   "@featureSettlementFoldDesc": {
@@ -41023,6 +41064,42 @@
   "refusalSession": "Your session has ended. Sign in again, then retry.",
   "@refusalSession": {
     "description": "#1305 Shown when the session expired during an action"
+  },
+  "refusalSessionAppointmentCapacity": "An appointment is for one person.",
+  "@refusalSessionAppointmentCapacity": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
+  },
+  "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
+  "@refusalSessionConsent": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
+  },
+  "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
+  "@refusalSessionMemberLink": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionPractitionerService": "This practitioner does not give this service.",
+  "@refusalSessionPractitionerService": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerService"
+  },
+  "refusalSessionPractitionerTaken": "The practitioner is already busy at that time.",
+  "@refusalSessionPractitionerTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerTaken"
+  },
+  "refusalSessionRoomRequired": "A session on site needs its room.",
+  "@refusalSessionRoomRequired": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomRequired"
+  },
+  "refusalSessionRoomTaken": "The room is already taken at that time.",
+  "@refusalSessionRoomTaken": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
+  },
+  "refusalSessionRule": "This change breaks a rule of the classes and appointments.",
+  "@refusalSessionRule": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
+  },
+  "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
+  "@refusalSessionServiceNotOffered": {
+    "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {

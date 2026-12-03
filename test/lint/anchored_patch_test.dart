@@ -95,6 +95,10 @@ const _reviewed = {
   // What differs is the return itself: the sale's own movements, lot by lot, bounded by what is still out, recorded as
   // a reversal. pgTAP 587, 525, 580 and 581 green on the replay with it (Tools · Database preview).
   'counter_goods_return_v1@0976',
+  // #4372/1066 restates counter_goods_return_v1 from 0976's text: the live dev body (pg_get_functiondef at schema 1063)
+  // is 0976's, with 0973's returned-deposit condition carried; 1066 adds only the pieces a line names. pgTAP 669 green on
+  // dev with 1066, rolled back.
+  'counter_goods_return_v1@1066',
   // #4476/0965 patches counter_receipt_draft_v1 at one asserted anchor of its live dev body (0894 + 0908): its lines pass
   // counter_line_prices first. pgTAP 573 green, and every counter suite (520-532, 553-570) unchanged with it, rolled back.
   'counter_receipt_draft_v1@0965',

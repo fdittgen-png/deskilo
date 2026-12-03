@@ -1736,6 +1736,14 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Credit notes for invoices",
     "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous."
+   ],
+   "sessions": [
+    "Classes and appointments",
+    "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms."
+   ],
+   "counterTagSales": [
+    "Tags at the till",
+    "The till reads tags: the phone's NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off."
    ]
   },
   "process": {
@@ -3892,6 +3900,14 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Avoirs sur factures",
     "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée."
+   ],
+   "sessions": [
+    "Cours et rendez-vous",
+    "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles."
+   ],
+   "counterTagSales": [
+    "Étiquettes en caisse",
+    "La caisse lit les étiquettes : le lecteur NFC du téléphone se trouve à côté du champ de scan, et l'étiquette d'un lot enregistre un article de ce lot. Une pièce se vend et se reprend par son étiquette, que ce soit activé ou non."
    ]
   },
   "process": {
@@ -6048,6 +6064,14 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Gutschriften zu Rechnungen",
     "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden."
+   ],
+   "sessions": [
+    "Kurse und Termine",
+    "Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen."
+   ],
+   "counterTagSales": [
+    "Etiketten an der Kasse",
+    "Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen."
    ]
   },
   "process": {
@@ -8204,6 +8228,14 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Facturas rectificativas",
     "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea."
+   ],
+   "sessions": [
+    "Clases y citas",
+    "Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas."
+   ],
+   "counterTagSales": [
+    "Etiquetas en caja",
+    "La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no."
    ]
   },
   "process": {
@@ -10360,6 +10392,14 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Note di credito sulle fatture",
     "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata."
+   ],
+   "sessions": [
+    "Lezioni e appuntamenti",
+    "Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell'azienda nelle sue sale."
+   ],
+   "counterTagSales": [
+    "Etichette alla cassa",
+    "La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no."
    ]
   },
   "process": {

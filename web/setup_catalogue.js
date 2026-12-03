@@ -786,6 +786,14 @@ window.SETUP_REGISTRY={
   [
    "invoiceCreditNotes",
    false
+  ],
+  [
+   "sessions",
+   false
+  ],
+  [
+   "counterTagSales",
+   false
   ]
  ],
  "requires": {
@@ -929,7 +937,9 @@ window.SETUP_REGISTRY={
   "accountingExportProfiles": "accountingConnectors",
   "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations",
-  "invoiceCreditNotes": "standaloneInvoicing"
+  "invoiceCreditNotes": "standaloneInvoicing",
+  "sessions": "services",
+  "counterTagSales": "counterTillSessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1999,6 +2009,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "services",
      "serviceCategories",
+     "sessions",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
@@ -2012,7 +2023,8 @@ window.SETUP_PROCESSES=[
      "counterEmbeddedTerminal",
      "counterCashReasons",
      "counterStockOnKeys",
-     "tillCategories"
+     "tillCategories",
+     "counterTagSales"
     ]
    }
   ]
@@ -2451,7 +2463,8 @@ window.SETUP_LEVELS={
       "customerQuotes",
       "serviceFulfilment",
       "paymentTermProfiles",
-      "invoiceCreditNotes"
+      "invoiceCreditNotes",
+      "sessions"
      ],
      "needs": {}
     }
@@ -2577,7 +2590,8 @@ window.SETUP_LEVELS={
       "stockLabels",
       "counterStockOnKeys",
       "tillCategories",
-      "stockCountReasons"
+      "stockCountReasons",
+      "counterTagSales"
      ],
      "needs": {
       "money": "invoices"
