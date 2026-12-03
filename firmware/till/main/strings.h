@@ -84,6 +84,8 @@ typedef enum {
     S_LAY_GONE,
     S_WHY_PROFILE,
     S_WHY_SCOPE,
+    S_WHY_LAYOUT_PAGES,
+    S_WHY_LAYOUT_KEYS,
     S_ST_STAGED,
     S__COUNT
 } str_id_t;

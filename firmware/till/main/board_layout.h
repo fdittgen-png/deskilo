@@ -46,10 +46,13 @@ typedef struct {
     bl_page_t pages[BL_MAX_PAGES];
     char labels[BL_MAX_CELLS][BL_LABEL];
     uint8_t n_labels;
+    char over[8];        // #4452 terminal_bounds: "pages" or "keys" when the layout is past the board's ceiling, else ""
 } board_layout_t;
 
 // Reads [layout] (the catalogue's `layout`, may be NULL) into [out], mapping item keys to [products] (n of them).
 // A page without a readable grid, a cell of unknown shape, or one that leaves its grid is left out. Answers the pages read.
+// A layout of more than BL_MAX_PAGES drawable pages, or a page whose grid holds more than BL_MAX_CELLS cells, is past the
+// board's ceiling: nothing of it is read (no page), out->over names which, and the answer is -1.
 int board_layout_read(const struct cJSON *layout, const product_t *products, int n, board_layout_t *out);
 
 // Whether the board draws [l] instead of its fixed screen: a key sells something on it (an item still sold, or a

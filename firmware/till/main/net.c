@@ -382,6 +382,14 @@ int api_products(product_t *out, int max, board_layout_t *layout, profile_t *pro
     // #4589 -- the layout as the board draws it, its item keys on the products just read
     if (layout) {
         board_layout_read(laid, out, n, layout);
+        // #4452 -- a layout past the board's ceiling is not sold from: the catalogue the board holds stays
+        if (layout->over[0]) {
+            if (why) snprintf(why, cap, T(!strcmp(layout->over, "pages") ? S_WHY_LAYOUT_PAGES : S_WHY_LAYOUT_KEYS),
+                              !strcmp(layout->over, "pages") ? BL_MAX_PAGES : BL_MAX_CELLS);
+            trace("layout: past the board's %s ceiling, not taken", layout->over);
+            cJSON_Delete(laid);
+            return -1;
+        }
         if (layout->n_pages > 0) trace("layout: %d pages, %s", layout->n_pages, board_layout_sells(layout) ? "drawn" : "nothing to sell");
     }
     cJSON_Delete(laid);
