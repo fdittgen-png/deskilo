@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/devices/device_code.dart' show BoardProfile;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -22,12 +23,16 @@ import 'till_layout_words.dart';
 /// The board's own width in pixels: the preview is drawn at it where the window has the room.
 const double _boardWidth = 480;
 
-/// Shows what a board draws of [tillName]'s published layout.
+/// #4600 -- the shape a page is drawn at: [profile]'s screen, or the E32R40T's 480 x 320 before a board is known.
+double _aspectOf(BoardProfile? profile) => (profile ?? BoardProfile.e32r40t).screenWidth / (profile ?? BoardProfile.e32r40t).screenHeight;
+
+/// Shows what a board draws of [tillName]'s published layout, at [profile]'s screen shape.
 Future<void> showTillBoardPreview(
   BuildContext context, {
   required String workspaceId,
   required String tillId,
   required String tillName,
+  BoardProfile? profile,
 }) => showDialog<void>(
   context: context,
   builder: (context) => AlertDialog(
@@ -36,7 +41,7 @@ Future<void> showTillBoardPreview(
     content: SizedBox(
       width: _boardWidth,
       child: SingleChildScrollView(
-        child: _Read(workspaceId: workspaceId, tillId: tillId),
+        child: _Read(workspaceId: workspaceId, tillId: tillId, aspect: _aspectOf(profile)),
       ),
     ),
     actions: [
@@ -50,10 +55,11 @@ Future<void> showTillBoardPreview(
 );
 
 class _Read extends ConsumerWidget {
-  const _Read({required this.workspaceId, required this.tillId});
+  const _Read({required this.workspaceId, required this.tillId, required this.aspect});
 
   final String workspaceId;
   final String tillId;
+  final double aspect;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,6 +76,7 @@ class _Read extends ConsumerWidget {
               value: ref.watch(servicesProvider),
               onRetry: () => ref.invalidate(servicesProvider),
               data: (items) => _Preview(
+                aspect: aspect,
                 view: tillBoardViewOf(layout, {
                   for (final i in items)
                     // what the board's catalogue sells (counter_board_catalogue_v1): active and sellable
@@ -84,9 +91,10 @@ class _Read extends ConsumerWidget {
 
 /// The pages of [view] at a board's proportions, then what the board does not run.
 class _Preview extends StatelessWidget {
-  const _Preview({required this.view, this.names = const {}});
+  const _Preview({required this.view, required this.aspect, this.names = const {}});
 
   final TillBoardView view;
+  final double aspect;
 
   /// The items' names, for an item key that names none.
   final Map<String, String> names;
@@ -138,6 +146,7 @@ class _Preview extends StatelessWidget {
             page: page,
             l10n: l10n,
             names: names,
+            aspect: aspect,
           ),
         ],
         if (appOnly.isNotEmpty)
@@ -177,11 +186,15 @@ class _Page extends StatelessWidget {
     required this.page,
     required this.l10n,
     required this.names,
+    required this.aspect,
   });
 
   final TillBoardPage page;
   final AppLocalizations l10n;
   final Map<String, String> names;
+
+  /// The board's screen, width over height.
+  final double aspect;
 
   String _label(TillBoardCell c) {
     final cell = c.cell;
@@ -198,7 +211,7 @@ class _Page extends StatelessWidget {
     final text = Theme.of(context).textTheme.bodySmall;
     return IgnorePointer(
       child: AspectRatio(
-        aspectRatio: 3 / 2,
+        aspectRatio: aspect,
         child: LayoutBuilder(
           builder: (context, box) {
             final w = box.maxWidth / page.cols, h = box.maxHeight / page.rows;

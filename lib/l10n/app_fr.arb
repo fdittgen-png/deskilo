@@ -26123,6 +26123,8 @@
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
+  "tillLayoutOrientationTall": "Portrait",
+  "tillLayoutOrientationWide": "Paysage",
   "tillLayoutPageDesk": "Accueil",
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",
@@ -26165,6 +26167,7 @@
   "tillLayoutTemplateRetail": "Commerce : champ de scan, panier et touches de paiement",
   "tillLayoutTemplateStudio": "Accueil de studio : abonnements et séances",
   "tillLayoutTitle": "Disposition de la caisse",
+  "tillLayoutTurnedNote": "Pas encore disposé ainsi : il part de la grille « {size} », tournée, et est gardé dès que vous la modifiez.",
   "tillLeaveBody": "La vente a été envoyée et la réponse n'est pas venue. En quittant, elle reste en attente : rouvrez la caisse et confirmez-la. Ne la ressaisissez pas.",
   "@tillLeaveBody": {
     "description": "#4366 the till: what leaving with a sale waiting to be confirmed does"

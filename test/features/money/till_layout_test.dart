@@ -80,7 +80,7 @@ void main() {
       final l = t.build('Till 1', pageName: _named);
       expect(_codes(l), isEmpty);
       for (final p in l.pages) {
-        expect(p.grids.keys.toSet(), TillLayoutSize.values.toSet());
+        expect(p.grids.keys.toSet(), TillLayoutSize.classes.toSet(), reason: 'a template lays out the three sizes; the turned ones follow them (#4600)');
       }
       // every template can take the money and start the next sale
       final functions = {for (final p in l.pages) for (final g in p.grids.values) for (final c in g.cells) c.function};

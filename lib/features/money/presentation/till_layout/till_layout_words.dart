@@ -52,10 +52,11 @@ String tillTemplatePageName(AppLocalizations l10n, TillTemplatePage p) => switch
   TillTemplatePage.desk => l10n.tillLayoutPageDesk,
 };
 
-String tillSizeName(AppLocalizations l10n, TillLayoutSize s) => switch (s) {
+/// A size's name; a turned size is named as the size it is turned from (#4600: the orientation is said beside it).
+String tillSizeName(AppLocalizations l10n, TillLayoutSize s) => switch (s.base) {
   TillLayoutSize.phone => l10n.tillLayoutSizePhone,
   TillLayoutSize.tablet => l10n.tillLayoutSizeTablet,
-  TillLayoutSize.desk => l10n.tillLayoutSizeDesk,
+  _ => l10n.tillLayoutSizeDesk,
 };
 
 /// Each step's words and icon, in the order the toolbar shows them.

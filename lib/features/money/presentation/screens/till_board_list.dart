@@ -154,7 +154,7 @@ class _BoardCard extends ConsumerWidget {
                 // #4455 -- what the board draws of its till's layout, for whoever sees the list
                 TextButton(
                   key: ValueKey('device-board-preview-${board.shortId}'),
-                  onPressed: () => showTillBoardPreview(context, workspaceId: workspaceId, tillId: board.tillId, tillName: board.tillName),
+                  onPressed: () => showTillBoardPreview(context, workspaceId: workspaceId, tillId: board.tillId, tillName: board.tillName, profile: board.profile),
                   child: Text(l10n.devicePairingPreview),
                 ),
                 if (owner) ...[

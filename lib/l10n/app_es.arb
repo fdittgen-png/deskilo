@@ -26123,6 +26123,8 @@
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
   "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
+  "tillLayoutOrientationTall": "Vertical",
+  "tillLayoutOrientationWide": "Horizontal",
   "tillLayoutPageDesk": "Mostrador",
   "tillLayoutPageDrinks": "Bebidas",
   "tillLayoutPageFood": "Comida",
@@ -26165,6 +26167,7 @@
   "tillLayoutTemplateRetail": "Comercio: campo de escaneo, cesta y teclas de pago",
   "tillLayoutTemplateStudio": "Recepción de estudio: bonos y sesiones",
   "tillLayoutTitle": "Diseño de la caja",
+  "tillLayoutTurnedNote": "Aún no está dispuesto así: parte de la cuadrícula «{size}», girada, y se guarda en cuanto la cambia.",
   "tillLeaveBody": "La venta se envió y no llegó la respuesta. Al salir queda en espera: abra la caja de nuevo y confírmela. No la registre otra vez.",
   "@tillLeaveBody": {
     "description": "#4366 the till: what leaving with a sale waiting to be confirmed does"
