@@ -19,7 +19,7 @@ Future<void> _photoSheet(
   Profile profile,
 ) async {
   final l10n = context.l10n;
-  final choice = await showAppSheet<String>(
+  final choice = await showAppSheet<_PhotoChoice>(
     context: context,
     builder: (sheetContext) => SafeArea(
       child: Column(
@@ -29,14 +29,14 @@ Future<void> _photoSheet(
             key: const ValueKey('account-settings-tiles-profile-photo-choose'),
             leading: const Icon(Icons.add_a_photo_outlined),
             title: Text(l10n.profilePhotoChoose),
-            onTap: () => Navigator.of(sheetContext).pop('choose'),
+            onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.choose),
           ),
           if (profile.hasAvatar)
             ListTile(
               key: const ValueKey('account-settings-tiles-profile-photo-remove'),
               leading: const Icon(Icons.delete_outline),
               title: Text(l10n.profilePhotoRemove),
-              onTap: () => Navigator.of(sheetContext).pop('remove'),
+              onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.remove),
             ),
           const SizedBox(height: AppSpacing.sm),
         ],
@@ -44,7 +44,7 @@ Future<void> _photoSheet(
     ),
   );
   if (choice == null || !context.mounted) return;
-  if (choice == 'choose') {
+  if (choice == _PhotoChoice.choose) {
     await _pickPhoto(context, ref, profile.id);
   } else {
     await _removePhoto(context, ref, profile.id);
@@ -394,9 +394,9 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
     if (overrides[PersonalPreference.theme] case final mode?)
       l10n.labelWithValue(
         l10n.themeTitle,
-        switch (mode) {
-          'light' => l10n.themeLight,
-          'dark' => l10n.themeDark,
+        switch (ThemeMode.values.asNameMap()[mode]) {
+          ThemeMode.light => l10n.themeLight,
+          ThemeMode.dark => l10n.themeDark,
           _ => l10n.themeSystem,
         },
       ),
@@ -436,3 +436,6 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
     ],
   ];
 }
+
+/// #4418 -- what the profile photo's sheet answers.
+enum _PhotoChoice { choose, remove }
