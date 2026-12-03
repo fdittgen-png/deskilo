@@ -290,6 +290,7 @@
     }
   },
   "tillDrawerNotSet": "Am Drucker dieser Kasse ist keine Kassenlade eingestellt.",
+  "tillDrawerNotPrinter": "Die Kassenlade dieser Kasse wird nicht von ihrem Drucker geöffnet: siehe die Einstellungen der Kasse unter Kassenschublade.",
   "tillDrawerOpened": "Die Kassenlade ist offen.",
   "tillDrawerKickFailed": "Die Kassenlade ging nicht auf. Prüfen Sie den Drucker, an dem sie hängt.",
   "tillDayReportNotPrinted": "Der Tagesbericht wurde nicht gedruckt. Prüfen Sie den Drucker und versuchen Sie es erneut.",

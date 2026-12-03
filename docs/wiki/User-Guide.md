@@ -3556,6 +3556,8 @@ Open **Till drawer** in the sales menu (it needs the till sessions feature and t
 
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
+**Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
+
 <!-- anchor: user.money.till-drawer.open -->
 #### Open the till
 

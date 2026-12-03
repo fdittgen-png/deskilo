@@ -38,7 +38,7 @@ import 'till_edit_sheet.dart';
 
 /// The drawer screen. [canManage] is whether the person may add and edit tills (the sites' managers).
 class TillDrawerScreen extends ConsumerWidget {
-  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false});
+  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none]});
 
   /// The open business; null while it is being read.
   final String? workspaceId;
@@ -50,6 +50,9 @@ class TillDrawerScreen extends ConsumerWidget {
 
   /// #4517 -- whether the till boards are listed for the person to sell on: where till boards are on, to whom may sell.
   final bool showBoards;
+
+  /// #4368 -- what a till's sheet offers to open its cash drawer, by the business's features.
+  final List<TillDrawerTransport> drawerTransports;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,18 +74,19 @@ class TillDrawerScreen extends ConsumerWidget {
               label: Text(l10n.tillDrawerAddTill),
             )
           : null,
-      body: workspaceId == null ? const LoadingView() : _Tills(workspaceId: workspaceId, currency: currency, canManage: canManage, showBoards: showBoards),
+      body: workspaceId == null ? const LoadingView() : _Tills(workspaceId: workspaceId, currency: currency, canManage: canManage, showBoards: showBoards, drawerTransports: drawerTransports),
     );
   }
 }
 
 class _Tills extends ConsumerWidget {
-  const _Tills({required this.workspaceId, required this.currency, required this.canManage, required this.showBoards});
+  const _Tills({required this.workspaceId, required this.currency, required this.canManage, required this.showBoards, required this.drawerTransports});
 
   final String workspaceId;
   final String currency;
   final bool canManage;
   final bool showBoards;
+  final List<TillDrawerTransport> drawerTransports;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -112,7 +116,7 @@ class _Tills extends ConsumerWidget {
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
-                  for (final t in tills) _TillCard(workspaceId: workspaceId, currency: currency, till: t, canManage: canManage),
+                  for (final t in tills) _TillCard(workspaceId: workspaceId, currency: currency, till: t, canManage: canManage, drawerTransports: drawerTransports),
                 ],
               ),
             ),
@@ -122,12 +126,13 @@ class _Tills extends ConsumerWidget {
 }
 
 class _TillCard extends ConsumerWidget {
-  const _TillCard({required this.workspaceId, required this.currency, required this.till, required this.canManage});
+  const _TillCard({required this.workspaceId, required this.currency, required this.till, required this.canManage, required this.drawerTransports});
 
   final String workspaceId;
   final String currency;
   final DrawerTill till;
   final bool canManage;
+  final List<TillDrawerTransport> drawerTransports;
 
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     final settings = await ref.read(drawerSettingsProvider.future);
@@ -210,7 +215,13 @@ class _TillCard extends ConsumerWidget {
                     key: ValueKey('drawer-edit-${till.id}'),
                     tooltip: l10n.tillDrawerEditTill,
                     icon: const Icon(Icons.edit_outlined),
-                    onPressed: () => showTillEditSheet(context, ref.read(tillDrawerCommandsProvider(workspaceId)), till: till, currency: currency),
+                    onPressed: () => showTillEditSheet(
+                      context,
+                      ref.read(tillDrawerCommandsProvider(workspaceId)),
+                      till: till,
+                      currency: currency,
+                      drawers: drawerTransports,
+                    ),
                   ),
               ],
             ),

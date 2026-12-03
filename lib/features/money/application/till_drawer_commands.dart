@@ -37,6 +37,13 @@ class TillDrawerCommands {
     return set;
   }
 
+  /// #4368 -- what opens a till's cash drawer; null gives it back to the device's printer setting.
+  Future<TillDrawerTransport?> setTillDrawerTransport({required String tillId, required TillDrawerTransport? transport}) async {
+    final set = await _port.setTillDrawerTransport(workspaceId, tillId: tillId, transport: transport);
+    _ref.invalidate(tillDrawerProvider(workspaceId));
+    return set;
+  }
+
   /// #4514 -- a new reason of the business's own (null [code]) or the edit of one.
   Future<CashReason> saveCashReason({String? code, required String name, required Set<CashReasonProcess> processes, bool? archived}) async {
     final saved = await _port.saveCashReason(workspaceId, code: code, name: name, processes: processes, archived: archived);
