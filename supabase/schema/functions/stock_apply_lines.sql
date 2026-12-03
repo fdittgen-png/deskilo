@@ -123,7 +123,12 @@ begin
       when 'adjustment' then (v_from.kind = 'loss' and not v_tv) or (v_to.kind = 'loss' and not v_fv)
       when 'opening' then (v_from.kind = 'opening' and not v_tv) or (v_to.kind = 'opening' and not v_fv)
       when 'sale' then not v_fv and v_to.kind = 'customer' and (p_links ? 'event_id' or p_links ? 'invoice_id' or p_links ? 'counter_receipt_id'
-                                                               or p_links ? 'goods_delivery_id')
+                                                               -- a delivery: only the delivery command names one, and it exists here
+                                                               or (p_links ? 'goods_delivery_id'
+                                                                   and coalesce(current_setting('deskilo.delivery_links', true), '') = 'on'
+                                                                   and exists (select 1 from public.goods_deliveries g
+                                                                                where g.workspace_id = p_workspace_id
+                                                                                  and g.id = nullif(p_links ->> 'goods_delivery_id', '')::uuid)))
       when 'return_in' then v_from.kind = 'customer' and not v_tv and (p_links ? 'invoice_id' or p_links ? 'counter_receipt_id')
       when 'return_out' then not v_fv and v_to.kind = 'supplier' and (p_links ? 'receipt_line_id' or p_links ? 'purchase_line_id')
       else false end;

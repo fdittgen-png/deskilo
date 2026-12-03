@@ -36,7 +36,8 @@ const _reviewed = {
   'standalone_invoice_goods_post@1068',
   // #4561/1068 restates stock_apply_lines from the LIVE dev body (pg_get_functiondef at schema 1066, md5
   // f3bd637701b075bd3a82dc966412b15f: 0847's text with its seven anchored patches carried) and adds only a delivery as a
-  // sale's document (`p_links ? 'goods_delivery_id'`); its two catch-all handlers now name the four piece refusals they
+  // sale's document, counted only when the delivery command set `deskilo.delivery_links` and the delivery exists in the
+  // space (pgTAP 670 shows stock_move_v1 refused with one); its two catch-all handlers now name the four piece refusals they
   // rewrite (DKG22/23/25/26), the same behaviour. The predicted snapshot differs from the live body by those lines only;
   // pgTAP 670 and the stock suites ran on dev with it, rolled back.
   'stock_apply_lines@1068',

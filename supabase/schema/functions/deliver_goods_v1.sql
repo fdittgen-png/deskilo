@@ -154,11 +154,14 @@ begin
     insert into public.goods_delivery_lines (workspace_id, delivery_id, line_id, quantity)
     values (p_workspace_id, v_delivery, v_line_id, v_qty) returning id into v_dl;
     perform set_config('deskilo.invoice_links', case when v_invoice is not null then 'on' else 'off' end, true);
+    -- the one place a delivery is named as a sale's document (stock_apply_lines refuses it from anyone else)
+    perform set_config('deskilo.delivery_links', case when v_invoice is null then 'on' else 'off' end, true);
     v_moved := public.stock_apply_lines(p_workspace_id, v_actor.id,
       md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', now(),
       case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
            else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
     perform set_config('deskilo.invoice_links', 'off', true);
+    perform set_config('deskilo.delivery_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)
     select p_workspace_id, v_dl, (mv ->> 'id')::uuid from jsonb_array_elements(v_moved) mv;
     v_out := v_out || jsonb_build_array(jsonb_build_object(

@@ -5,7 +5,7 @@
 -- and voiding that invoice brings back what its quote's delivery took. With the feature off a delivery is refused (DKJ01).
 -- Stock is read as the movements leave it: what MAIN holds is the signed sum of the moves through it. Rolled back.
 begin;
-select plan(17);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00045610' || lpad(n::text, 4, '0'))::uuid;
@@ -152,6 +152,12 @@ select set_config('q.b', pg_temp.accepted(2)::text, false);
 select set_config('d.q', pg_temp.deliver('quote', current_setting('q.b')::uuid, '2', 931), false);
 select is(pg_temp.code(current_setting('d.q')), 'ok', 'the 2 mugs of a second accepted quote are delivered before any invoice: ' || current_setting('d.q'));
 select is(pg_temp.moves(), '4 moves|receipt,sale,sale,sale|MAIN 1', 'the quote''s delivery takes them out');
+-- a delivery is named as a sale's document by the delivery command only: the stock path refuses it from anyone else
+select ok(pg_temp.run_as(1, format('select public.stock_move_v1(%L, %L, %L::jsonb, %L, null, %L::jsonb)::text',
+  pg_temp.u(101), pg_temp.u(941),
+  jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(401), 'quantity', '1', 'from', pg_temp.loc('MAIN'), 'to', pg_temp.place('customer'))),
+  'sale', jsonb_build_object('goods_delivery_id', current_setting('d.q')::jsonb ->> 'delivery_id'))) like 'ERR DKG11%reason_places%',
+  'a sale citing a real delivery is refused when it does not come from the delivery command');
 select set_config('c.b', pg_temp.convert(current_setting('q.b')::uuid, 932), false);
 select is(pg_temp.moves(), '4 moves|receipt,sale,sale,sale|MAIN 1', 'its invoice takes nothing out again: ' || current_setting('c.b'));
 select is(pg_temp.code(pg_temp.deliver('invoice', pg_temp.inv('c.b'), '1', 933)), 'DKJ03', 'and has nothing left to deliver');

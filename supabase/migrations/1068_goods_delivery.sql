@@ -270,7 +270,7 @@ revoke execute on function public.invoice_sale_movements(uuid, uuid) from public
 -- The one stock path takes a delivery as a sale's document, beside an event, an invoice and a counter receipt: a
 -- delivery from an accepted quote leaves before any invoice exists. It had seven anchored patches since 0847, so it is
 -- stated whole, from the live body; its two catch-all handlers name the four piece refusals they rewrite instead.
--- restates 0847: 10 of 271 lines change
+-- restates 0847: 15 of 276 lines change
 create or replace function public.stock_apply_lines(
   p_workspace_id uuid, p_actor uuid, p_request_id uuid, p_lines jsonb, p_reason text,
   p_at timestamptz, p_links jsonb, p_mode text
@@ -392,7 +392,12 @@ begin
       when 'adjustment' then (v_from.kind = 'loss' and not v_tv) or (v_to.kind = 'loss' and not v_fv)
       when 'opening' then (v_from.kind = 'opening' and not v_tv) or (v_to.kind = 'opening' and not v_fv)
       when 'sale' then not v_fv and v_to.kind = 'customer' and (p_links ? 'event_id' or p_links ? 'invoice_id' or p_links ? 'counter_receipt_id'
-                                                               or p_links ? 'goods_delivery_id')
+                                                               -- a delivery: only the delivery command names one, and it exists here
+                                                               or (p_links ? 'goods_delivery_id'
+                                                                   and coalesce(current_setting('deskilo.delivery_links', true), '') = 'on'
+                                                                   and exists (select 1 from public.goods_deliveries g
+                                                                                where g.workspace_id = p_workspace_id
+                                                                                  and g.id = nullif(p_links ->> 'goods_delivery_id', '')::uuid)))
       when 'return_in' then v_from.kind = 'customer' and not v_tv and (p_links ? 'invoice_id' or p_links ? 'counter_receipt_id')
       when 'return_out' then not v_fv and v_to.kind = 'supplier' and (p_links ? 'receipt_line_id' or p_links ? 'purchase_line_id')
       else false end;
@@ -701,11 +706,14 @@ begin
     insert into public.goods_delivery_lines (workspace_id, delivery_id, line_id, quantity)
     values (p_workspace_id, v_delivery, v_line_id, v_qty) returning id into v_dl;
     perform set_config('deskilo.invoice_links', case when v_invoice is not null then 'on' else 'off' end, true);
+    -- the one place a delivery is named as a sale's document (stock_apply_lines refuses it from anyone else)
+    perform set_config('deskilo.delivery_links', case when v_invoice is null then 'on' else 'off' end, true);
     v_moved := public.stock_apply_lines(p_workspace_id, v_actor.id,
       md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', now(),
       case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
            else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
     perform set_config('deskilo.invoice_links', 'off', true);
+    perform set_config('deskilo.delivery_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)
     select p_workspace_id, v_dl, (mv ->> 'id')::uuid from jsonb_array_elements(v_moved) mv;
     v_out := v_out || jsonb_build_array(jsonb_build_object(
