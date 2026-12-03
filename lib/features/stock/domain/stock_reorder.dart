@@ -254,18 +254,23 @@ abstract interface class StockReorder {
 /// The mistakes of a reorder point that need no server to see (the server's own rules, said under
 /// the field it names): a level that is not a quantity, a quantity or a level to order up to that is
 /// not one, a level to order up to that is not above the point. [value] empty: the point only flags.
+/// The fields [checkReorderPoint] names a mistake under, as the server names them.
+const reorderFieldPoint = 'reorder_point';
+const reorderFieldQuantity = 'reorder_quantity';
+const reorderFieldTarget = 'target_quantity';
+
 Map<String, StockRefusal> checkReorderPoint({required String point, required String value, required bool upTo}) {
   // #4393 -- the kernel's quantity grammar, not a copy of it: a number of at most six decimals, never negative.
   bool isQuantity(String t) => !t.startsWith('-') && ExactQuantity.tryParse(t).value != null;
   final errors = <String, StockRefusal>{};
   final level = point.trim();
-  if (!isQuantity(level)) errors['reorder_point'] = StockRefusal.quantityInvalid;
+  if (!isQuantity(level)) errors[reorderFieldPoint] = StockRefusal.quantityInvalid;
   final v = value.trim();
-  final field = upTo ? 'target_quantity' : 'reorder_quantity';
+  final field = upTo ? reorderFieldTarget : reorderFieldQuantity;
   if (v.isNotEmpty) {
     if (!isQuantity(v)) {
       errors[field] = StockRefusal.quantityInvalid;
-    } else if (upTo && errors['reorder_point'] == null && ExactQuantity.parse(v).compareTo(ExactQuantity.parse(level)) <= 0) {
+    } else if (upTo && errors[reorderFieldPoint] == null && ExactQuantity.parse(v).compareTo(ExactQuantity.parse(level)) <= 0) {
       errors[field] = StockRefusal.targetBelowPoint;
     } else if (!upTo && ExactQuantity.parse(v).compareTo(ExactQuantity.zero) <= 0) {
       errors[field] = StockRefusal.quantityInvalid;

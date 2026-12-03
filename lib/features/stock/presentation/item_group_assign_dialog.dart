@@ -300,7 +300,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       children: [
         Text(l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, param.value))),
         Text(_source(context, l10n, param), key: ValueKey('item-group-source-$p'), style: Theme.of(context).textTheme.bodySmall),
-        if (p == 'tag_mode')
+        if (ItemGroupParam.of(p) == ItemGroupParam.tagMode)
           Row(
             children: [
               Expanded(
