@@ -12845,6 +12845,24 @@ abstract class AppLocalizations {
   /// **'{label}: quantity back in stock (at most {left})'**
   String counterSaleReturnLineLabel(String label, String left);
 
+  /// #4372 a counter return refused for a piece tag it named
+  ///
+  /// In en, this message translates to:
+  /// **'This piece was not sold on this line, or is back already: {tag}'**
+  String counterSaleReturnPieceRefused(String tag);
+
+  /// #4372 a counter return whose ticked pieces are not as many as come back
+  ///
+  /// In en, this message translates to:
+  /// **'Tick as many pieces as come back.'**
+  String get counterSaleReturnPiecesCount;
+
+  /// #4372 the counter return: the tags of the pieces a line sold, ticked when they come back
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: the pieces back in stock (at most {left})'**
+  String counterSaleReturnPiecesLabel(String label, String left);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:

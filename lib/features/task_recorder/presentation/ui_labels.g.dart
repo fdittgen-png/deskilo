@@ -3782,6 +3782,7 @@ Map<String, _Getter> _part8() => {
   'consumptionRecorded': (l) => l.consumptionRecorded,
   'conversationSendUnconfirmed': (l) => l.conversationSendUnconfirmed,
   'counterSaleCardDeclined': (l) => l.counterSaleCardDeclined,
+  'counterSaleReturnPiecesCount': (l) => l.counterSaleReturnPiecesCount,
   'counterSaleTenderOther': (l) => l.counterSaleTenderOther,
   'countryNameSK': (l) => l.countryNameSK,
   'creditMoveFailed': (l) => l.creditMoveFailed,

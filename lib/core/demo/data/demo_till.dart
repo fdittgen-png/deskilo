@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
+import 'package:deskilo/features/money/domain/till_quantity.dart' show tillQuantityScale;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -189,6 +190,9 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   /// The basket each open draft priced: what its sale takes.
   final Map<String, List<TillLine>> _lines = {};
   final Map<String, Object?> _replayed = {};
+
+  /// #4372 -- the tags of the pieces taken back at the counter: a piece comes back once.
+  final Set<String> _piecesBack = {};
   final Map<String, _Rec> _book = {};
 
   @override
@@ -255,7 +259,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
         quantity: l.quantity,
         unit: l.unit,
         grossMinor: amount,
-        goods: DemoStockRegistry.catalogue.containsKey(l.itemId),
+        goods: DemoStockRegistry.catalogue.containsKey(l.itemId) || l.pieces.isNotEmpty,
+        pieces: l.pieces,
       ));
     }
     final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
@@ -567,6 +572,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     if (_replayed.containsKey(requestId)) return;
     final rec = _correction(correctionId);
     final moves = <String, int>{};
+    final back = <String>{};
     for (final q in lines) {
       final line = rec.lines.where((l) => l.id == q.lineId && l.goods).firstOrNull;
       if (line == null || moves.containsKey(line.id)) throw _refused(DkCode.dkl08, '{"reason":"line_unknown"}');
@@ -574,11 +580,24 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       if (units <= 0 || units > counterQuantityUnits(line.quantity) - (rec.returned[line.id] ?? 0)) {
         throw _refused(DkCode.dkl08, '{"reason":"return_beyond"}');
       }
+      // #4372 -- a line that sold pieces takes back the pieces named, each one it sold and still out, as many as come back
+      final sale = _book[rec.correctsId]?.lines.where((o) => o.id == line.correctsLineId).firstOrNull;
+      final sold = sale?.pieces ?? const <String>[];
+      if (sold.isNotEmpty && q.pieces.isEmpty) throw _refused(DkCode.dkg25, 'name the pieces that come back');
+      for (final t in q.pieces) {
+        if (!sold.contains(t) || _piecesBack.contains(t) || !back.add(t)) {
+          throw _refused(DkCode.dkl08, '{"reason":"piece","tag":"$t"}');
+        }
+      }
+      if (q.pieces.isNotEmpty && q.pieces.length * tillQuantityScale != units) {
+        throw _refused(DkCode.dkl08, '{"reason":"piece"}');
+      }
       moves[line.id] = units;
     }
     for (final e in moves.entries) {
       rec.returned[e.key] = (rec.returned[e.key] ?? 0) + e.value;
     }
+    _piecesBack.addAll(back);
     _replayed[requestId] = true;
   }
 

@@ -158,6 +158,7 @@ class _Receipt extends ConsumerWidget {
     final ok = await showCounterReturnSheet(
       context,
       correction: receipt,
+      sale: book.byId(receipt.correctsId ?? ''),
       takeBack: (id, lines) => _port(ref).returnGoods(workspaceId, requestId: id, correctionId: receipt.id, lines: lines),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleReturnDone);

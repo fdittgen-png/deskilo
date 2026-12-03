@@ -8194,6 +8194,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Questo pezzo non è stato venduto su questa riga, o è già tornato: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Spuntate tanti pezzi quanti ne tornano.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: i pezzi rimessi in magazzino (al massimo $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Riprendere';
 
   @override

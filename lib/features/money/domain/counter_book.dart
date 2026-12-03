@@ -44,6 +44,7 @@ class CounterBookLine {
     required this.grossMinor,
     required this.goods,
     this.correctsLineId,
+    this.pieces = const [],
   });
 
   final String id;
@@ -61,6 +62,9 @@ class CounterBookLine {
   /// The original line a correction line credits.
   final String? correctsLineId;
 
+  /// #4372 -- the tags of the pieces the line sold, as the receipt froze them; a piece comes back by its tag.
+  final List<String> pieces;
+
   factory CounterBookLine.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'counter_receipt_lines');
     final frozen = r.objectOrAbsent('frozen');
@@ -75,6 +79,11 @@ class CounterBookLine {
       // #4478: a returned deposit is goods that came back, not goods to take back again
       goods: frozen.stringOr('supply') == 'goods' && !frozen.isTrue('returned'),
       correctsLineId: r.stringOrNull('corrects_line_id'),
+      pieces: [
+        for (final t in frozen.listOrAbsent('tracks'))
+          if (JsonReader.of(t, context: 'counter_receipt_lines.tracks') case final tr when tr.stringOr('kind') == 'piece' && tr.stringOr('code').isNotEmpty)
+            tr.stringOr('code'),
+      ],
     );
   }
 }
@@ -322,12 +331,19 @@ class CounterBook {
 
 /// One line of a correction or a return: the line it names and the exact quantity.
 class CounterBookQuantity {
-  const CounterBookQuantity({required this.lineId, required this.quantity});
+  const CounterBookQuantity({required this.lineId, required this.quantity, this.pieces = const []});
 
   final String lineId;
   final String quantity;
 
-  Map<String, Object?> toJson() => {'corrects_line_id': lineId, 'quantity': quantity};
+  /// #4372 -- the tags of the pieces that come back; a line of pieces names as many as its quantity.
+  final List<String> pieces;
+
+  Map<String, Object?> toJson() => {
+    'corrects_line_id': lineId,
+    'quantity': quantity,
+    if (pieces.isNotEmpty) 'units': [for (final t in pieces) {'tag': t}],
+  };
 }
 
 /// One part of a refund: `cash` (out of a drawer: the till where sessions run) or `other`.

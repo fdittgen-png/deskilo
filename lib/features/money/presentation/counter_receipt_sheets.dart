@@ -166,15 +166,20 @@ Future<bool> showCounterRefundSheet(
   );
 }
 
-/// Goods of [correction] taken back into stock: per goods line, the quantity (never above what it still credits).
+/// Goods of [correction] taken back into stock: per goods line, the quantity (never above what it still credits). A line
+/// of [sale] that sold pieces (#4372) is taken back by the tags of the pieces that came back: one chip per piece sold.
 Future<bool> showCounterReturnSheet(
   BuildContext context, {
   required CounterBookReceipt correction,
+  CounterBookReceipt? sale,
   required Future<void> Function(String requestId, List<CounterBookQuantity> lines) takeBack,
 }) {
   final l10n = context.l10n;
   final open = [for (final l in correction.lines) if (l.goods && counterQuantityUnits(correction.returnLeft(l)) > 0) l];
-  final fields = FormControllers({for (final l in open) l.id: ''});
+  List<String> piecesOf(CounterBookLine l) => [for (final o in sale?.lines ?? const <CounterBookLine>[]) if (o.id == l.correctsLineId) ...o.pieces];
+  final typed = [for (final l in open) if (piecesOf(l).isEmpty) l];
+  final ticked = {for (final l in open) if (piecesOf(l).isNotEmpty) l.id: <String>{}};
+  final fields = FormControllers({for (final l in typed) l.id: ''});
   final ids = _RequestIds();
   return showAppFormSheet(
     context,
@@ -184,24 +189,41 @@ Future<bool> showCounterReturnSheet(
       submitKey: const ValueKey('counter-return-submit'),
       onDispose: fields.dispose,
       validate: () => {
-        for (final l in open)
+        for (final l in typed)
           l.id: ?_quantityError(l10n, fields[l.id].text, correction.returnLeft(l)),
       },
       onSubmit: () {
-        final lines = _typed(fields, open);
+        final lines = [
+          ..._typed(fields, typed),
+          for (final e in ticked.entries)
+            if (e.value.isNotEmpty) CounterBookQuantity(lineId: e.key, quantity: '${e.value.length}', pieces: [...e.value]),
+        ];
         if (lines.isEmpty) return Future.value(l10n.counterSaleCorrectNothing);
-        return _run(l10n, 'return', () => takeBack(ids.of([for (final l in lines) '${l.lineId}:${l.quantity}'].join(',')), lines));
+        return _run(l10n, 'return', () => takeBack(ids.of([for (final l in lines) '${l.lineId}:${l.quantity}:${l.pieces.join('+')}'].join(',')), lines));
       },
       builder: (context, refresh) => [
         for (final l in open) ...[
-          AppTextField(
-            key: ValueKey('counter-return-qty-${l.id}'),
-            controller: fields[l.id],
-            fieldKey: l.id,
-            label: l10n.counterSaleReturnLineLabel(l.label, '${correction.returnLeft(l)} ${l.unit}'.trim()),
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: _quantityChars,
-          ),
+          if (ticked[l.id] case final chosen?) ...[
+            Text(l10n.counterSaleReturnPiecesLabel(l.label, correction.returnLeft(l))),
+            const SizedBox(height: 4),
+            AppFilterChips<String>(
+              key: ValueKey('counter-return-pieces-${l.id}'),
+              choices: [for (final t in piecesOf(l)) AppChoice(value: t, label: t, key: ValueKey('counter-return-piece-$t'))],
+              selected: chosen,
+              onToggled: (t) {
+                if (!chosen.remove(t)) chosen.add(t);
+                refresh();
+              },
+            ),
+          ] else
+            AppTextField(
+              key: ValueKey('counter-return-qty-${l.id}'),
+              controller: fields[l.id],
+              fieldKey: l.id,
+              label: l10n.counterSaleReturnLineLabel(l.label, '${correction.returnLeft(l)} ${l.unit}'.trim()),
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: _quantityChars,
+            ),
           const FormGap(),
         ],
       ],
