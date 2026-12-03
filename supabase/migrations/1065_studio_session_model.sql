@@ -27,8 +27,10 @@
 --   * session_course_series and session_enrolments: a course's series identity and its frozen sold occurrences; S3/S4 book and
 --     sell all of them or none.
 --   * Who writes: rooms, practitioners, their services and hours are written by whoever manages the services, while the
---     feature is on; sessions and bookings have no direct writer (S2 and S3 bring their commands). Every row is read by the
---     business's members; an assistant session is denied (the table guards).
+--     feature is on; sessions and bookings have no direct writer (S2 and S3 bring their commands). Rooms, sessions and courses
+--     are read by the business's members; practitioners, bookings and enrolments by whoever manages the services, and a
+--     person reads their own bookings and enrolments. No row moves to another business. A practitioner linked to a member
+--     shows on the public page only by that member's consent. An assistant session is denied (the table guards).
 --   * The studio, salon and practice kinds propose the feature.
 -- Refusals: DKO01 a session model row breaks a rule (the detail names it); DKO02 a practitioner or a room is already occupied
 -- for that range; DKN01 the feature is off.
@@ -220,6 +222,9 @@ create unique index session_bookings_one_live on public.session_bookings (sessio
 create or replace function public.session_model_rules()
 returns trigger language plpgsql set search_path = public as $fn$
 begin
+  if tg_op = 'UPDATE' and new.workspace_id <> old.workspace_id then
+    raise exception 'a session model row stays with its business' using errcode = 'DKO01', detail = 'business_fixed';
+  end if;
   if auth.uid() is not null
      and not public.feature_effective(case when tg_op = 'DELETE' then old.workspace_id else new.workspace_id end, 'sessions') then
     raise exception 'the sessions are off' using errcode = 'DKN01';
@@ -249,8 +254,33 @@ begin
 end;
 $fn$;
 revoke execute on function public.session_rooms_seat_rule() from public, anon, authenticated;
-create trigger session_rooms_seat before insert or update of seat_id on public.session_rooms
+create trigger session_rooms_seat before insert or update on public.session_rooms
   for each row execute function public.session_rooms_seat_rule();
+
+-- a practitioner linked to a member shows on the public page only by that member's own consent: whoever else writes the
+-- row cannot give it, and changing the lines the page shows withdraws it until the member gives it again
+create or replace function public.session_practitioners_consent_rule()
+returns trigger language plpgsql set search_path = public as $fn$
+declare
+  v_self boolean := new.member_id is not null and exists (
+    select 1 from public.members m where m.workspace_id = new.workspace_id and m.id = new.member_id and m.user_id = auth.uid());
+begin
+  if new.member_id is null or auth.uid() is null then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and not v_self
+     and (new.public_lines is distinct from old.public_lines or new.member_id is distinct from old.member_id) then
+    new.public_consent := false;
+  end if;
+  if new.public_consent and not v_self and (tg_op = 'INSERT' or not old.public_consent) then
+    raise exception 'only the practitioner gives their consent to the public page' using errcode = 'DKO01', detail = 'consent_self_only';
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.session_practitioners_consent_rule() from public, anon, authenticated;
+create trigger session_practitioners_consent before insert or update on public.session_practitioners
+  for each row execute function public.session_practitioners_consent_rule();
 
 -- a practitioner gives services offered as sessions only
 create or replace function public.session_practitioner_services_rule()
@@ -312,13 +342,18 @@ create trigger sessions_rules before insert or update on public.sessions
 
 -- ── who reads and writes ───────────────────────────────────────────────────────────────────────────────
 select public.ensure_table_guards('public.session_rooms', null, array['manageServices']);
-select public.ensure_table_guards('public.session_practitioners', null, array['manageServices']);
+select public.ensure_table_guards('public.session_practitioners', array['manageServices'], array['manageServices']);
 select public.ensure_table_guards('public.session_practitioner_services', null, array['manageServices']);
 select public.ensure_table_guards('public.session_practitioner_hours', null, array['manageServices']);
 select public.ensure_table_guards('public.session_course_series', null, null);
 select public.ensure_table_guards('public.sessions', null, null);
-select public.ensure_table_guards('public.session_enrolments', null, null);
-select public.ensure_table_guards('public.session_bookings', null, null);
+select public.ensure_table_guards('public.session_enrolments', array['manageServices'], null);
+select public.ensure_table_guards('public.session_bookings', array['manageServices'], null);
+-- a person reads their own bookings and enrolments, whoever else reads the business's
+create policy session_enrolments_own on public.session_enrolments for select to authenticated
+  using (member_id in (select m.id from public.members m where m.user_id = auth.uid()));
+create policy session_bookings_own on public.session_bookings for select to authenticated
+  using (member_id in (select m.id from public.members m where m.user_id = auth.uid()));
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values

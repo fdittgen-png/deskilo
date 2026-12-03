@@ -6,7 +6,7 @@
 -- occupies nothing; an online service needs no room, one on site does; an appointment holds one person; a course is one series
 -- with its enrolment. Rolled back.
 begin;
-select plan(24);
+select plan(28);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003630' || lpad(n::text, 4, '0'))::uuid;
@@ -125,6 +125,18 @@ values (pg_temp.u(701), pg_temp.u(101), pg_temp.u(301), 'Yoga for beginners', 3)
 insert into public.session_enrolments (workspace_id, course_series_id, member_id) values (pg_temp.u(101), pg_temp.u(701), pg_temp.u(202));
 select is((select count(*)::int from public.session_enrolments where course_series_id = pg_temp.u(701)), 1,
           'a course is one series of three occurrences with its enrolment');
+
+-- ── privacy and the business ──
+insert into public.session_bookings (workspace_id, session_id, member_id) values (pg_temp.u(101), pg_temp.u(601), pg_temp.u(202));
+select is(pg_temp.run_as(2, format($s$select count(*)::text from public.session_bookings where workspace_id = %L$s$, pg_temp.u(101))), '1',
+          'a person reads their own booking');
+select is(pg_temp.run_as(2, format($s$select count(*)::text from public.session_practitioners where workspace_id = %L$s$, pg_temp.u(101))), '0',
+          'but a plain member reads no practitioner record');
+select is(pg_temp.run_as(1, format($s$update public.session_rooms set workspace_id = %L where id = %L returning 'x'$s$, pg_temp.u(103), pg_temp.u(401))),
+          'ERR DKO01 business_fixed', 'a room never moves to another business');
+select is(pg_temp.run_as(1, format($s$insert into public.session_practitioners (workspace_id, display_name, member_id, public_consent)
+          values (%L, 'Bo', %L, true) returning 'ok'$s$, pg_temp.u(101), pg_temp.u(202))), 'ERR DKO01 consent_self_only',
+          'only a linked practitioner gives their consent to the public page');
 
 -- ── the feature ──
 select ok(exists (select 1 from public.feature_registry_entries where feature_key = 'sessions' and parent = 'services'),
