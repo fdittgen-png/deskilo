@@ -6,6 +6,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
+import '../../../core/text/collation.dart';
 import '../domain/session_resources.dart';
 
 class InMemorySessionResources implements SessionResourceRepository {
@@ -21,11 +23,11 @@ class InMemorySessionResources implements SessionResourceRepository {
       PostgrestException(message: 'session model: $detail', code: DkCode.dko01, details: detail);
 
   // a constraint of the table: a name required, within its bounds
-  PostgrestException _check(String what) => PostgrestException(message: 'check: $what', code: '23514', details: what);
+  PostgrestException _check(String what) => PostgrestException(message: 'check: $what', code: PgCode.checkViolation, details: what);
 
   @override
   Future<List<SessionRoom>> rooms(String workspaceId) async =>
-      [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => a.name.compareTo(b.name));
+      [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
   Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1}) async {
@@ -34,7 +36,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (trimmed.isEmpty || trimmed.length > SessionResourceLimits.nameMaxLength) throw _check('name');
     if (capacity < 1 || capacity > SessionResourceLimits.maxCapacity) throw _check('capacity');
     if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
-      throw const PostgrestException(message: 'session_rooms_active_name', code: '23505', details: 'name_taken');
+      throw const PostgrestException(message: 'session_rooms_active_name', code: PgCode.uniqueViolation, details: 'name_taken');
     }
     final room = SessionRoom(id: id ?? '$workspaceId-room-${_next++}', name: trimmed, kind: kind.trim(), capacity: capacity);
     final at = id == null ? -1 : all.indexWhere((r) => r.id == id);
@@ -57,7 +59,7 @@ class InMemorySessionResources implements SessionResourceRepository {
 
   @override
   Future<List<SessionPractitioner>> practitioners(String workspaceId) async =>
-      [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => a.displayName.compareTo(b.displayName));
+      [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.displayName, b.displayName));
 
   @override
   Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) async {

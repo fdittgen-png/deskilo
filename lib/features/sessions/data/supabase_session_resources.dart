@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../domain/session_resources.dart';
 
 const _rooms = 'session_rooms';
@@ -19,7 +20,9 @@ class SupabaseSessionResources implements SessionResourceRepository {
 
   @override
   Future<List<SessionRoom>> rooms(String workspaceId) async {
-    final rows = await _client.from(_rooms).select().eq('workspace_id', workspaceId).order('name');
+    final rows = await fetchAllPages(
+        table: _rooms,
+        build: () => _client.from(_rooms).select().eq('workspace_id', workspaceId).order('name', ascending: true));
     return [for (final row in rows) SessionRoom.fromRow(row)];
   }
 
@@ -41,15 +44,26 @@ class SupabaseSessionResources implements SessionResourceRepository {
 
   @override
   Future<List<SessionPractitioner>> practitioners(String workspaceId) async {
-    final rows = await _client.from(_practitioners).select().eq('workspace_id', workspaceId).order('display_name');
-    final services = await _client.from(_services).select('practitioner_id, service_id').eq('workspace_id', workspaceId);
-    final hours = await _client
-        .from(_hours)
-        .select('practitioner_id, weekday, starts, ends')
-        .eq('workspace_id', workspaceId)
-        .not('weekday', 'is', null)
-        .order('weekday')
-        .order('starts');
+    final rows = await fetchAllPages(
+        table: _practitioners,
+        build: () => _client.from(_practitioners).select().eq('workspace_id', workspaceId).order('display_name', ascending: true));
+    final services = await fetchAllPages(
+        table: _services,
+        build: () => _client
+            .from(_services)
+            .select('practitioner_id, service_id')
+            .eq('workspace_id', workspaceId)
+            .order('practitioner_id', ascending: true)
+            .order('service_id', ascending: true));
+    final hours = await fetchAllPages(
+        table: _hours,
+        build: () => _client
+            .from(_hours)
+            .select('practitioner_id, weekday, starts, ends')
+            .eq('workspace_id', workspaceId)
+            .not('weekday', 'is', null)
+            .order('weekday', ascending: true)
+            .order('starts', ascending: true));
     final servicesOf = <String, Set<String>>{};
     for (final s in services) {
       final r = JsonReader.of(s, context: _services);

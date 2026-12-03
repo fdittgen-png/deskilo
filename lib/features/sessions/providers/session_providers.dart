@@ -4,7 +4,7 @@
 // with the editors.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../money/providers/credit_providers.dart' show moneyClientProvider;
+import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../data/supabase_session_resources.dart';
 import '../domain/session_resources.dart';
 
@@ -12,5 +12,5 @@ export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(
-  (ref) => SupabaseSessionResources(ref.watch(moneyClientProvider)),
+  (ref) => SupabaseSessionResources(ref.watch(selectedWorkspaceClientProvider)),
 );

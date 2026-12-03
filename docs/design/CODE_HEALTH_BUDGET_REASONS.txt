@@ -149,3 +149,4 @@ fileLength lib/core/demo/demo_dataset.dart // #4420 its day steps go through the
 fileLength lib/core/demo/seed/demo_purchase_seed.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500
 fileLength lib/core/demo/data/demo_till_drawer.dart // #4368 the Demo keeps a till's drawer transport like the server (its set command, two wrapped signatures); the file stood at 500
 fileLength lib/features/workspace/domain/workspace_feature.dart // #3630 the enum gains `sessions`, one value a line (the scale tool reads the enum line by line); the file stood at 567
+demoFeatureImports sessions // #3630 the Demo keeps the studio's rooms and practitioners in memory (InMemorySessionResources), one import of the new sessions domain (the owner's standing allowance for a new domain's Demo fake)

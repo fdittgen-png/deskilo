@@ -29,6 +29,9 @@ abstract final class PgCode {
   /// `unique_violation`.
   static const uniqueViolation = '23505';
 
+  /// `check_violation`: a CHECK constraint refused the row (a name left empty, a bound passed).
+  static const checkViolation = '23514';
+
   /// `exclusion_violation`: an exclusion constraint (two bookings of one
   /// place that overlap) refused the row.
   static const exclusionViolation = '23P01';
