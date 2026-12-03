@@ -87,10 +87,10 @@ class BusinessKindCommands {
         flags: flags,
         expected: expected,
       );
-      if (applied.kindStage == 'refused') {
+      if (applied.kindRefused) {
         throw BusinessKindProfileChanged(kind);
       }
-      return applied.flagsStage == 'refused'
+      return applied.flagsRefused
           ? BusinessKindOutcome.kindSavedFlagsRefused
           : BusinessKindOutcome.applied;
     } on BusinessKindApplyUnsupported catch (e, st) {
