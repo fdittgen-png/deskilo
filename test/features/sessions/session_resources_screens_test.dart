@@ -34,9 +34,8 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money),
+        ...standardTestOverrides(money: money, sessionResources: resources),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
-        sessionResourceRepositoryProvider.overrideWithValue(resources),
       ],
       child: const DeskiloApp(),
     ),
