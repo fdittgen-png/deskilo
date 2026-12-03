@@ -57,7 +57,6 @@
 2 lib/features/money/presentation/widgets/setup_purchase_side_step.dart
 1 lib/features/money/presentation/widgets/supplier_dialogs.dart
 1 lib/features/money/presentation/widgets/uk_land_taxation_fields.dart
-3 lib/features/profile/presentation/widgets/account_settings_tiles.dart
 1 lib/features/profile/presentation/widgets/instance_network_field.dart
 1 lib/features/profile/presentation/widgets/privacy_notice_view.dart
 1 lib/features/profile/presentation/widgets/regional_formats_section.dart
