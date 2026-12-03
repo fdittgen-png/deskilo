@@ -14,12 +14,13 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
 
-String paymentMethodLabel(AppLocalizations l10n, String wire) => switch (wire) {
-  'bank_transfer' => l10n.purchasesMethodBank,
-  'cash' => l10n.purchasesMethodCash,
-  'card' => l10n.purchasesMethodCard,
-  _ => l10n.purchasesMethodOther,
-};
+String paymentMethodLabel(AppLocalizations l10n, String wire) =>
+    switch (PaymentMethod.fromWire(wire)) {
+      PaymentMethod.bankTransfer => l10n.purchasesMethodBank,
+      PaymentMethod.cash => l10n.purchasesMethodCash,
+      PaymentMethod.card => l10n.purchasesMethodCard,
+      PaymentMethod.other || null => l10n.purchasesMethodOther,
+    };
 
 /// Records cash paid against [claim]. True once the server has it; a refusal
 /// keeps the dialog and every entry, and a retry of the same entries sends
