@@ -64,6 +64,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.vatFilingProfiles,
   // #4558 — crediting an issued invoice without a month is asked for.
   WorkspaceFeature.invoiceCreditNotes,
+  // #4561 — goods leaving on a delivery of their own is asked for; off, they leave at issue.
+  WorkspaceFeature.goodsDelivery,
   // #2380 — reading the bank's statements is asked for.
   WorkspaceFeature.bankImport,
   // #2470 — filing a VAT return with the tax authority is asked for.
@@ -315,6 +317,7 @@ void main() {
       'privacyRecords': true,
       'vatFilingProfiles': true,
       'invoiceCreditNotes': true,
+      'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

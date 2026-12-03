@@ -95,6 +95,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.tillCategories,
   // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
   WorkspaceFeature.stockCountReasons,
+  // #4561 — a delivery is made from its invoice or quote; nothing to set up.
+  WorkspaceFeature.goodsDelivery,
   // #4534 — the retention policies and data stores are kept on Master data, each optional; nothing to set up.
   WorkspaceFeature.privacyRecords,
   // Booking and the plan read what is already set up.

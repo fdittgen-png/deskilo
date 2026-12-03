@@ -13289,6 +13289,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureFormHelpHintsTitle => 'Hilfe-Hinweise';
 
   @override
+  String get featureGoodsDeliveryDesc =>
+      'Eine Rechnung kann ausgestellt werden, bevor ihre Waren ausgehen: Waren gehen mit einer eigenen Lieferung aus, eine Lieferung kann einen Teil einer Zeile umfassen, und die Rechnung zu einem angenommenen Angebot bucht bereits gelieferte Waren nicht erneut aus. Aus: Waren gehen bei der Ausstellung ihrer Rechnung aus.';
+
+  @override
+  String get featureGoodsDeliveryTitle => 'Warenlieferungen';
+
+  @override
   String get featureGuestParticipationDesc =>
       'Erlaubt einer Person, die kein Mitglied ist, um einen Besuch dieses Spaces zu bitten, und jemandem, der Reservierungen verwaltet, sie zuzulassen oder abzulehnen. Ein Besuch erzeugt weder Mitgliedschaft noch Abonnement noch Rolle. Aus: niemand fragt an oder wird hier zugelassen.';
 

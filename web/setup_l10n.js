@@ -1736,6 +1736,10 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Credit notes for invoices",
     "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous."
+   ],
+   "goodsDelivery": [
+    "Goods deliveries",
+    "An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued."
    ]
   },
   "process": {
@@ -3892,6 +3896,10 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Avoirs sur factures",
     "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée."
+   ],
+   "goodsDelivery": [
+    "Livraisons de marchandises",
+    "Une facture peut être émise avant que ses marchandises ne sortent : elles sortent sur une livraison qui leur est propre, une livraison peut ne prendre qu'une partie d'une ligne, et la facture d'un devis accepté ne ressort pas les marchandises déjà livrées. Désactivé, les marchandises sortent à l'émission de leur facture."
    ]
   },
   "process": {
@@ -6048,6 +6056,10 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Gutschriften zu Rechnungen",
     "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden."
+   ],
+   "goodsDelivery": [
+    "Warenlieferungen",
+    "Eine Rechnung kann ausgestellt werden, bevor ihre Waren ausgehen: Waren gehen mit einer eigenen Lieferung aus, eine Lieferung kann einen Teil einer Zeile umfassen, und die Rechnung zu einem angenommenen Angebot bucht bereits gelieferte Waren nicht erneut aus. Aus: Waren gehen bei der Ausstellung ihrer Rechnung aus."
    ]
   },
   "process": {
@@ -8204,6 +8216,10 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Facturas rectificativas",
     "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea."
+   ],
+   "goodsDelivery": [
+    "Entregas de mercancías",
+    "Una factura puede emitirse antes de que salgan sus mercancías: salen en una entrega propia, una entrega puede tomar parte de una línea, y la factura de un presupuesto aceptado no vuelve a sacar lo ya entregado. Desactivado, las mercancías salen al emitirse su factura."
    ]
   },
   "process": {
@@ -10360,6 +10376,10 @@ window.SETUP_L10N={
    "invoiceCreditNotes": [
     "Note di credito sulle fatture",
     "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata."
+   ],
+   "goodsDelivery": [
+    "Consegne di merci",
+    "Una fattura può essere emessa prima che le sue merci escano: escono con una consegna propria, una consegna può prendere parte di una riga e la fattura di un preventivo accettato non scarica di nuovo quanto già consegnato. Disattivato, le merci escono all'emissione della fattura."
    ]
   },
   "process": {

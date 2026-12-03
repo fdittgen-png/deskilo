@@ -7895,6 +7895,8 @@
   "featureForeignCurrencyPurchasesTitle": "Einkäufe in anderer Währung",
   "featureFormHelpHintsDesc": "Ein ausblendbares Tipp-Karussell auf jedem Hauptbildschirm und ein kleines ? neben jedem Parameter und Eingabefeld — ein Tipp öffnet das Handbuch am richtigen Abschnitt. In den Einstellungen wiederherstellbar.",
   "featureFormHelpHintsTitle": "Hilfe-Hinweise",
+  "featureGoodsDeliveryDesc": "Eine Rechnung kann ausgestellt werden, bevor ihre Waren ausgehen: Waren gehen mit einer eigenen Lieferung aus, eine Lieferung kann einen Teil einer Zeile umfassen, und die Rechnung zu einem angenommenen Angebot bucht bereits gelieferte Waren nicht erneut aus. Aus: Waren gehen bei der Ausstellung ihrer Rechnung aus.",
+  "featureGoodsDeliveryTitle": "Warenlieferungen",
   "featureGuestParticipationDesc": "Erlaubt einer Person, die kein Mitglied ist, um einen Besuch dieses Spaces zu bitten, und jemandem, der Reservierungen verwaltet, sie zuzulassen oder abzulehnen. Ein Besuch erzeugt weder Mitgliedschaft noch Abonnement noch Rolle. Aus: niemand fragt an oder wird hier zugelassen.",
   "@featureGuestParticipationDesc": {
     "description": "#1835 guest participation: the feature's description"

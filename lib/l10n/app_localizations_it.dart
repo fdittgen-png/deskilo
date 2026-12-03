@@ -13266,6 +13266,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureFormHelpHintsTitle => 'Suggerimenti di aiuto';
 
   @override
+  String get featureGoodsDeliveryDesc =>
+      'Una fattura può essere emessa prima che le sue merci escano: escono con una consegna propria, una consegna può prendere parte di una riga e la fattura di un preventivo accettato non scarica di nuovo quanto già consegnato. Disattivato, le merci escono all\'emissione della fattura.';
+
+  @override
+  String get featureGoodsDeliveryTitle => 'Consegne di merci';
+
+  @override
   String get featureGuestParticipationDesc =>
       'Permette a una persona che non è membro di chiedere di visitare questo spazio, e a chi gestisce le prenotazioni di ammetterla o rifiutarla. Una visita non crea iscrizione, abbonamento né ruolo. Disattivato: nessuno chiede né viene ammesso qui.';
 

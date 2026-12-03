@@ -786,6 +786,10 @@ window.SETUP_REGISTRY={
   [
    "invoiceCreditNotes",
    false
+  ],
+  [
+   "goodsDelivery",
+   false
   ]
  ],
  "requires": {
@@ -929,7 +933,8 @@ window.SETUP_REGISTRY={
   "accountingExportProfiles": "accountingConnectors",
   "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations",
-  "invoiceCreditNotes": "standaloneInvoicing"
+  "invoiceCreditNotes": "standaloneInvoicing",
+  "goodsDelivery": "stockManagement"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2084,6 +2089,7 @@ window.SETUP_PROCESSES=[
      "numberSequences",
      "standaloneInvoicing",
      "invoiceCreditNotes",
+     "goodsDelivery",
      "billingCustomers",
      "customerQuotes",
      "serviceFulfilment"
@@ -2451,7 +2457,8 @@ window.SETUP_LEVELS={
       "customerQuotes",
       "serviceFulfilment",
       "paymentTermProfiles",
-      "invoiceCreditNotes"
+      "invoiceCreditNotes",
+      "goodsDelivery"
      ],
      "needs": {}
     }
