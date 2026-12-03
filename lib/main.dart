@@ -150,8 +150,7 @@ Future<void> main() async {
         financeBilledEntryFromApp, // #4165
         businessWorkspacesFromApp, // #4167
         tillPortFromApp, // #4366
-        tillDrawerPortFromApp, // #4367
-        tseConnectionPortFromApp, // #4369
+        tillDrawerPortFromApp, tseConnectionPortFromApp, // #4367, #4369
         tillSessionsFromApp, // #4367
         tillTagReaderFromApp, // #4372
         drawerSettingsFromApp, // #4367

@@ -376,7 +376,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
         'confirmed': false,
       },
       'corrects': null,
-      'tse': ?tse?.sign(number: sold.number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: t.grossMinor),
+      'tse': _signedAtTse(sold.number, at, t.grossMinor),
     };
     rec
       ..state = 'finalized'
@@ -387,6 +387,10 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     if (till != null) drawer?.recordCashSale(till, tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor), number: sold.number);
     return _done[requestId] = sold;
   }
+
+  /// What the till's TSE signed for a sale (#4369): null when the till has none, its outage when it is out of reach.
+  Map<String, Object?>? _signedAtTse(String number, DateTime? at, int grossMinor) =>
+      tse?.sign(number: number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: grossMinor);
 
   // #4373 -- the offline sales: the server's rules in memory (cash only, an item's price as it is now, each request once, a gap reported).
   final Map<String, OfflineSaleResult> _offlineByRequest = {};
