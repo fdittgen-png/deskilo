@@ -27157,6 +27157,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentTermProfilesTitle => 'Zahlungsprofile';
 
   @override
+  String paymentTermsClauseDiscount(String pct, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$pct Skonto bei Zahlung innerhalb von $days Tagen.',
+      one: '$pct Skonto bei Zahlung innerhalb von $days Tag.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Zahlbar $days Tage nach Rechnungsdatum.',
+      one: 'Zahlbar $days Tag nach Rechnungsdatum.',
+      zero: 'Zahlbar sofort nach Erhalt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Zahlbar $days Tage nach Rechnungsdatum, zum Monatsende.',
+      one: 'Zahlbar $days Tag nach Rechnungsdatum, zum Monatsende.',
+      zero: 'Zahlbar zum Ende des Rechnungsmonats.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseLatePenalty(String rate) {
+    return 'Verzugszinsen: $rate pro Jahr.';
+  }
+
+  @override
+  String paymentTermsClauseRecovery(String amount) {
+    return 'Pauschale für Beitreibungskosten: $amount.';
+  }
+
+  @override
   String get paymentTermsEdit => 'Änderung beantragen';
 
   @override

@@ -27122,6 +27122,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paymentTermProfilesTitle => 'Profili di pagamento';
 
   @override
+  String paymentTermsClauseDiscount(String pct, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sconto del $pct per pagamento entro $days giorni.',
+      one: 'Sconto del $pct per pagamento entro $days giorno.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Pagamento a $days giorni dalla data della fattura.',
+      one: 'Pagamento a $days giorno dalla data della fattura.',
+      zero: 'Pagamento al ricevimento.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Pagamento a $days giorni dalla data della fattura, fine mese.',
+      one: 'Pagamento a $days giorno dalla data della fattura, fine mese.',
+      zero: 'Pagamento a fine mese della fattura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseLatePenalty(String rate) {
+    return 'Interessi di mora: $rate annui.';
+  }
+
+  @override
+  String paymentTermsClauseRecovery(String amount) {
+    return 'Indennizzo forfettario per le spese di recupero: $amount.';
+  }
+
+  @override
   String get paymentTermsEdit => 'Richiedi una modifica';
 
   @override

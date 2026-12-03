@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/i18n/country_names.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/money_format.dart';
+import '../../../core/i18n/rate_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -51,6 +53,15 @@ ReportStrings reportStringsOf(
     creditedLine: l10n.invoiceCreditNoteCitesLine,
     daysOpen: l10n.reminderPdfDaysOpenLine,
     countryName: (code) => localizedCountryName(l10n, code),
+    termsDue: (days, endOfMonth) => endOfMonth
+        ? l10n.paymentTermsClauseDueEndOfMonth(days)
+        : l10n.paymentTermsClauseDue(days),
+    termsDiscount: (pct, days) => l10n.paymentTermsClauseDiscount(pct, days),
+    termsLatePenalty: l10n.paymentTermsClauseLatePenalty,
+    termsRecovery: l10n.paymentTermsClauseRecovery,
+    percentText: (pct) => ratePercentText(pct, locale: formatLocale),
+    moneyText: (minor, currency) =>
+        documentMoneyFormat(currency, locale: formatLocale).formatMinor(minor),
   );
 }
 

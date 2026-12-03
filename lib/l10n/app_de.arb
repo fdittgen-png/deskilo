@@ -15562,6 +15562,11 @@
   "@paymentTermProfilesTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
   },
+  "paymentTermsClauseDiscount": "{days, plural, one{{pct} Skonto bei Zahlung innerhalb von {days} Tag.} other{{pct} Skonto bei Zahlung innerhalb von {days} Tagen.}}",
+  "paymentTermsClauseDue": "{days, plural, =0{Zahlbar sofort nach Erhalt.} one{Zahlbar {days} Tag nach Rechnungsdatum.} other{Zahlbar {days} Tage nach Rechnungsdatum.}}",
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Zahlbar zum Ende des Rechnungsmonats.} one{Zahlbar {days} Tag nach Rechnungsdatum, zum Monatsende.} other{Zahlbar {days} Tage nach Rechnungsdatum, zum Monatsende.}}",
+  "paymentTermsClauseLatePenalty": "Verzugszinsen: {rate} pro Jahr.",
+  "paymentTermsClauseRecovery": "Pauschale für Beitreibungskosten: {amount}.",
   "paymentTermsEdit": "Änderung beantragen",
   "@paymentTermsEdit": {
     "description": "#881 member payment conditions: paymentTermsEdit"

@@ -179,5 +179,10 @@
   "@paymentTermProfileNone": {
     "description": "#4522 payment-term profiles: paymentTermProfileNone"
   },
-  "paymentTermProfileNet": "{days, plural, one{Neto a 1 día} other{Neto a {days} días}}"
+  "paymentTermProfileNet": "{days, plural, one{Neto a 1 día} other{Neto a {days} días}}",
+  "paymentTermsClauseDue": "{days, plural, =0{Pago a la recepción.} one{Pago a {days} día de la fecha de factura.} other{Pago a {days} días de la fecha de factura.}}",
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Pago al final del mes de la factura.} one{Pago a {days} día de la fecha de factura, fin de mes.} other{Pago a {days} días de la fecha de factura, fin de mes.}}",
+  "paymentTermsClauseDiscount": "{days, plural, one{Descuento del {pct} por pago en {days} día.} other{Descuento del {pct} por pago en {days} días.}}",
+  "paymentTermsClauseLatePenalty": "Interés de demora: {rate} anual.",
+  "paymentTermsClauseRecovery": "Indemnización fija por costes de cobro: {amount}."
 }
