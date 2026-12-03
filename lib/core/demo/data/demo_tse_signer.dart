@@ -8,7 +8,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 /// How long the Demo's TSE takes from a transaction's start to its finish.
-const demoTseSigningTime = Duration(seconds: 2);
+const _signingTime = Duration(seconds: 2);
 
 /// The Demo's TSE for a till in [country]: where the TSE is offered (the feature's countries); null elsewhere.
 DemoTseSigner? demoTseSignerFor(String? country) {
@@ -46,7 +46,7 @@ class DemoTseSigner {
     if (out) return {'state': 'failed', 'tx_id': tx, 'failure': 'unreachable'};
     final n = ++_transactions;
     _signatures += 2; // the start and the finish are each signed
-    final start = at.toUtc().subtract(demoTseSigningTime);
+    final start = at.toUtc().subtract(_signingTime);
     final end = at.toUtc();
     final amount = minorToText(grossMinor, currency);
     return {
