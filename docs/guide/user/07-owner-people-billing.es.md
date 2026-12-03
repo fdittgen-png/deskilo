@@ -515,6 +515,11 @@ Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor po
 
 Al editar un servicio, el interruptor **Activo** decide si todavía se puede vender. Desactívelo para algo que ya no se ofrece; la lista lo atenúa y escribe **Inactivo**.
 
+<!-- anchor: user.money.services.session -->
+#### Ofrecido como sesión
+
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
+
 <!-- anchor: user.money.accessories -->
 ### Accesorios
 

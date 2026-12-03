@@ -75,8 +75,10 @@ class InMemorySessionResources implements SessionResourceRepository {
     for (final s in draft.serviceIds) {
       if (!await offered(workspaceId, s)) throw _refused('service_not_offered');
     }
-    for (final h in draft.hours) {
-      if (h.startMinute >= h.endMinute) throw _check('hours');
+    // the table's check: a span starts before it ends (1065)
+    if (draft.hours.any((h) => h.startMinute >= h.endMinute) ||
+        draft.exceptions.any((e) => e.startMinute >= e.endMinute)) {
+      throw _check('hours');
     }
     final all = _practitioners.putIfAbsent(workspaceId, () => []);
     final at = id == null ? -1 : all.indexWhere((p) => p.id == id);
@@ -90,8 +92,8 @@ class InMemorySessionResources implements SessionResourceRepository {
           before.publicLines == draft.publicLines.trim(),
       linkedToMember: before?.linkedToMember ?? false,
       serviceIds: {...draft.serviceIds},
-      hours: [...draft.hours]..sort((a, b) =>
-          a.weekday != b.weekday ? a.weekday.compareTo(b.weekday) : a.startMinute.compareTo(b.startMinute)),
+      hours: PractitionerHours.sortedWeekly(draft.hours),
+      exceptions: PractitionerHours.sortedExceptions(draft.exceptions),
     );
     if (at >= 0) {
       all[at] = saved;
@@ -115,6 +117,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       linkedToMember: p.linkedToMember,
       serviceIds: p.serviceIds,
       hours: p.hours,
+      exceptions: p.exceptions,
       retired: retiredAt != null,
     );
   }
