@@ -12,7 +12,7 @@
 -- A line of an item tracked piece by piece that names no pieces is refused by the stock path as before (DKG25). A line
 -- that names none of any other item is unchanged: an app of the last release calls it with the same arguments and reads
 -- the same answer.
--- restates 0976: 60 of 231 lines change
+-- restates 0976: 69 of 240 lines change
 create or replace function public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -138,7 +138,16 @@ begin
                join public.stock_tagged_units t on t.id = mu.unit_id and t.workspace_id = p_workspace_id
               where mu.workspace_id = p_workspace_id and mu.unit_id = v_pid
                 and m.counter_receipt_id = v_rec.corrects_receipt_id and m.counter_line_id = v_line.corrects_line_id
-                and m.reason = 'sale' and t.state = 'sold' and t.location_id = m.to_location_id) then
+                and m.reason = 'sale' and t.state = 'sold' and t.location_id = m.to_location_id
+                -- the sale of this line is where the piece is now: no door brought it back from that sale (a piece back
+                -- and sold again is at the customer by another sale), and it left the customer by no later movement
+                and not exists (select 1 from public.stock_reversals r
+                                   join public.stock_movement_units mr on mr.movement_id = r.movement_id and mr.workspace_id = p_workspace_id
+                                  where r.workspace_id = p_workspace_id and r.source_movement_id = m.id and mr.unit_id = v_pid)
+                and not exists (select 1 from public.stock_movement_units ml
+                                   join public.stock_movements l on l.id = ml.movement_id and l.workspace_id = p_workspace_id
+                                  where ml.workspace_id = p_workspace_id and ml.unit_id = v_pid
+                                    and l.from_location_id = m.to_location_id and l.created_datetime > m.created_datetime)) then
           raise exception 'this piece was not sold on this line, or is back already' using errcode = 'DKL08',
             detail = jsonb_build_object('line', v_idx, 'reason', 'piece', 'tag', coalesce(v_code, u ->> 'piece_id'))::text;
         end if;

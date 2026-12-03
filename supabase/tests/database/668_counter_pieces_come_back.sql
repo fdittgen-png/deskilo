@@ -121,12 +121,14 @@ select is(left(pg_temp.take_back(1113, pg_temp.rec('r.c1'), '1', null), 9), 'ERR
 select is(pg_temp.take_back(1114, pg_temp.rec('r.c1'), '1', array[1]) || ' ' || pg_temp.piece(1) || ' ' || pg_temp.piece(2),
   'returned 1 in_stock@warehouse sold@customer', 'the basket named comes back into stock, and only it');
 select is(pg_temp.take_back(1114, pg_temp.rec('r.c1'), '1', array[1]), 'returned 1', 'the same request answers the same');
+-- the basket back is sold again: it is at the customer by the new sale, not by the first
+do $d$ begin perform set_config('r.b', pg_temp.sale(1300, array[1]), false); end $d$;
+select is(pg_temp.piece(1), 'sold@customer', 'a basket that came back is sold again: ' || current_setting('r.b'));
 do $d$ begin perform set_config('r.c2', pg_temp.credit(1200, pg_temp.rec('r.a'), '1')::text, false); end $d$;
 select is(pg_temp.take_back(1210, pg_temp.rec('r.c2'), '1', array[1]),
-  format('ERR DKL08 {"tag": "%s", "line": 1, "reason": "piece"}', pg_temp.tag(1)), 'a basket back already is not taken back twice');
+  format('ERR DKL08 {"tag": "%s", "line": 1, "reason": "piece"}', pg_temp.tag(1)), 'a basket back once, and sold again, is not taken back on the first sale');
 select is(pg_temp.take_back(1211, pg_temp.rec('r.c2'), '1', array[2]) || ' ' || pg_temp.piece(2), 'returned 1 in_stock@warehouse',
-  'the other basket of the sale comes back on the next correction');
-select ok(pg_temp.sale(1300, array[1]) ~ '^[0-9a-f-]{36}$', 'a basket that came back is sold again');
+  'the other basket of the first sale comes back on the next correction');
 
 select * from finish();
 rollback;
