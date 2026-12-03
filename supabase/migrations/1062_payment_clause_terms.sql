@@ -14,7 +14,8 @@
 --     (`exemption_text` rows `late_penalty` and `recovery_indemnity`: France, Germany, and the Union's Directive 2011/7/EU for
 --     every other member state).
 
--- restates 0794 (its live definition at 1061): the legal facts of an invoice as frozen at issue, now with the profile in force
+-- restates 0794: 20 of 114 lines change
+-- the legal facts of an invoice as frozen at issue, now with the profile in force (its live definition at 1061)
 create or replace function public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

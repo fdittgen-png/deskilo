@@ -259,7 +259,6 @@ class LegalClauseSnapshot {
     PaymentTerms? memberTerms,
     String? memberCapacity,
     required TaxReferenceSet reference,
-    ClauseTerms? terms,
   }) {
     final member = CustomerCapacity.fromWire(memberCapacity);
     final fallback = CustomerCapacity.fromWire(legal.customerCapacity);
@@ -281,7 +280,6 @@ class LegalClauseSnapshot {
       insurance: legal.insurance,
       specialMentions: legal.specialMentions,
       vatExigibility: exigibilityOf(legal, sellerCountry, reference: reference),
-      terms: terms,
     );
   }
 }
