@@ -44745,6 +44745,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?';
 
   @override
+  String get tillLayoutOrientationTall => 'Hoch';
+
+  @override
+  String get tillLayoutOrientationWide => 'Quer';
+
+  @override
   String get tillLayoutPageDesk => 'Theke';
 
   @override
@@ -44850,6 +44856,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Kassenlayout';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'So noch nicht angeordnet: es beginnt mit dem Raster „$size“, gedreht, und wird gespeichert, sobald Sie es ändern.';
+  }
 
   @override
   String get tillLeaveBody =>

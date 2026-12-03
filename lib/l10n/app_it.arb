@@ -26098,6 +26098,8 @@
   "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
+  "tillLayoutOrientationTall": "Verticale",
+  "tillLayoutOrientationWide": "Orizzontale",
   "tillLayoutPageDesk": "Banco",
   "tillLayoutPageDrinks": "Bevande",
   "tillLayoutPageFood": "Cibo",
@@ -26140,6 +26142,7 @@
   "tillLayoutTemplateRetail": "Negozio: campo di scansione, carrello e tasti di pagamento",
   "tillLayoutTemplateStudio": "Reception dello studio: abbonamenti e sessioni",
   "tillLayoutTitle": "Layout della cassa",
+  "tillLayoutTurnedNote": "Non ancora disposto così: parte dalla griglia «{size}», ruotata, e viene tenuto appena la modifica.",
   "tillLeaveBody": "La vendita è stata inviata e la risposta non è arrivata. Uscendo resta in attesa: riapra la cassa e la confermi. Non la registri di nuovo.",
   "@tillLeaveBody": {
     "description": "#4366 the till: what leaving with a sale waiting to be confirmed does"

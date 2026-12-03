@@ -59,3 +59,42 @@ bool _fits(TillGrid g, TillCell c, {required int except}) {
   }
   return true;
 }
+
+/// #4600 -- [g] laid out the other way: its columns become rows, and its cells, in the order a turned reading meets them
+/// (column by column), each take the first free place at their own span (narrowed to the grid), else at their kind's
+/// smallest. A cell with no room left is not carried. What it answers is always a grid the server takes.
+TillGrid turnTillGrid(TillGrid g) {
+  var out = TillGrid(cols: g.rows, rows: g.cols);
+  final order = [...g.cells]..sort((a, b) => a.col != b.col ? a.col.compareTo(b.col) : a.row.compareTo(b.row));
+  for (final c in order) {
+    final k = c.kind;
+    final spans = {
+      (c.colSpan.clamp(k.minCols, out.cols), c.rowSpan.clamp(k.minRows, out.rows)),
+      (k.minCols, k.minRows),
+    };
+    out = _placed(out, c, spans) ?? out;
+  }
+  return out;
+}
+
+/// [g] with [c] at the first free place, reading row by row, at the first of [spans] that fits; null when none does.
+TillGrid? _placed(TillGrid g, TillCell c, Set<(int, int)> spans) {
+  for (final (cs, rs) in spans) {
+    for (var row = 0; row + rs <= g.rows; row++) {
+      for (var col = 0; col + cs <= g.cols; col++) {
+        final at = TillCell(kindWire: c.kindWire, col: col, row: row, colSpan: cs, rowSpan: rs, params: c.params);
+        if (_fits(g, at, except: -1)) return g.withCells([...g.cells, at]);
+      }
+    }
+  }
+  return null;
+}
+
+/// #4600 -- the grid the editor shows of [page] at [size]: its own, or for a turned size it has none of yet, its usual
+/// grid turned (stored only once it is edited); null for a size the page has no grid of.
+TillGrid? tillEditGrid(TillPage page, TillLayoutSize size) {
+  final own = page.grids[size];
+  if (own != null || size == size.base) return own;
+  final usual = page.grids[size.base];
+  return usual == null ? null : turnTillGrid(usual);
+}
