@@ -1173,6 +1173,13 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Verkäufe (neunzehn bar, einer per Karte, deren Antwort verloren ging und aus dem Journal des Terminals gelesen wurde; zwei mit an der Waage gewogenen Bohnen, einer mit einem Rabatt, den eine vorgesetzte Person freigab), 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 952,14 gezählt gegen 952,64 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
 
+<!-- anchor: user.money.till-drawer.tse -->
+#### TSE (Deutschland)
+
+In Deutschland ist ein Verkauf an der Kasse abgeschlossen, sobald eine TSE (technische Sicherheitseinrichtung) ihn signiert. Mit **TSE an der Kasse (Deutschland)** verbindet ein deutscher Betrieb seine Cloud-TSE von fiskaly SIGN DE: Die Kassenschublade bietet **TSE (Deutschland)** an, wer die Standorte verwaltet, und nur der Inhaber verbindet sie (#4369). Der Inhaber gibt die **TSS-ID** ein, die fiskaly für die TSS anzeigt, wählt **Test** oder **Live** und gibt **API-Schlüssel**, **API-Geheimnis** und **Admin-PIN der TSS** einmal ein: Sie bleiben auf dem Server und werden nie wieder angezeigt. Beim erneuten Öffnen zeigt jedes Feld, dass es gesetzt ist; leer gelassen bleibt der gesetzte Wert. Wer sonst die Standorte verwaltet, sieht, ob die TSE verbunden ist, wie viele Kassen signieren und wie viele TSE-Ausfälle offen sind, und erfährt, dass nur der Inhaber sie verbindet.
+
+Jeder Verkauf einer deutschen Kasse wird dann beim Abschließen signiert; hat die Kasse die TSE noch nicht erreicht, fragt sie sie ein weiteres Mal, bevor sie den Verkauf verweigert, nie in einer Schleife. Der Beleg druckt die TSE-Transaktion, ihren Start und ihr Ende, den Signaturzähler, die Signatur, die Seriennummer der TSE und die der Kasse sowie den QR-Code der TSE. Ist die TSE nicht erreichbar, ist der Verkauf trotzdem abgeschlossen, der Ausfall wird festgehalten, und der Beleg druckt **TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert**. In der Demo verkauft die Praxis in Berlin Pflegeprodukte am Empfang: eine Handcreme, von der TSE signiert, und eine zweite, verkauft, während die TSE nicht erreichbar war.
+
 <!-- anchor: user.money.till-categories -->
 ### Die Tasten der Kasse in Kategorien gruppieren
 

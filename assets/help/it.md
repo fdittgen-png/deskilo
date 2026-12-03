@@ -3418,6 +3418,12 @@ Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo
 
 **Salvare in A4 per la contabilità** salva il rapporto in PDF su un foglio A4, su ogni dispositivo e qualunque sia la carta della cassa. Nella Demo, il sabato del bancone è già chiuso: aperto con 150,00, venti vendite (diciannove in contanti, una con carta la cui risposta era andata persa ed è stata riletta dal giornale del terminale; due con caffè pesato sulla bilancia, una con uno sconto approvato da un responsabile), 12,40 di latte d'avena pagati dal cassetto per la sua fattura, e 952,14 contati contro 952,64 attesi; gli 0,50 mancanti sono stati chiusi con **Coin dropped**.
 
+#### TSE (Germania)
+
+In Germania una vendita alla cassa è definitiva appena una TSE (dispositivo tecnico di sicurezza) la firma. Con **TSE alla cassa (Germania)** attiva, un'attività tedesca collega la sua TSE cloud di fiskaly SIGN DE: il cassetto di cassa offre **TSE (Germania)** a chi gestisce le sedi, e solo il titolare la collega (#4369). Il titolare inserisce l'**ID della TSS** che fiskaly mostra per la TSS, sceglie **Test** o **Produzione**, e inserisce una volta la **Chiave API**, il **Segreto API** e il **PIN di amministrazione della TSS**: restano sul server e non vengono più mostrati. Riaperto, ognuno indica che è impostato; lasciato vuoto, mantiene quello impostato. Chi altro gestisce le sedi vede se la TSE è collegata, quante casse firmano e quanti guasti della TSE sono aperti, e gli viene detto che solo il titolare la collega.
+
+Ogni vendita di una cassa tedesca viene allora firmata alla chiusura; se la cassa non ha ancora raggiunto la TSE, la interroga un'altra volta prima di rifiutare la vendita, mai in un ciclo. Lo scontrino stampa la transazione TSE, il suo inizio e la sua fine, il contatore delle firme, la firma, il numero di serie della TSE e quello della cassa, e il codice QR della TSE. Quando la TSE non è raggiungibile la vendita resta definitiva, il guasto viene registrato e lo scontrino stampa **Guasto della TSE: questo scontrino non è firmato dalla TSE**. Nella Demo, lo studio di Berlino vende prodotti per la cura alla reception: una Handcreme firmata dalla TSE e una seconda venduta mentre la TSE non era raggiungibile.
+
 ### Raggruppare i tasti della cassa in categorie
 
 **Destinatari:** Amministratore · Proprietario

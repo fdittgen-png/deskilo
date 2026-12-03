@@ -6,6 +6,8 @@
 // what is set. Only the owner connects; who manages the sites sees the status.
 import 'package:flutter/material.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -70,11 +72,21 @@ Future<bool> showTseConnectionSheet(
         }
       },
       builder: (context, refresh) => [
-        Text(
-          key: const ValueKey('tse-status'),
-          status.connected
-              ? l10n.tillTseConnected(status.clients, status.openOutages)
-              : l10n.tillTseNotConnected,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                key: const ValueKey('tse-status'),
+                status.connected
+                    ? l10n.tillTseConnected(status.clients, status.openOutages)
+                    : l10n.tillTseNotConnected,
+              ),
+            ),
+            HelpDot(
+              l10n.tillTseConnectionTitle,
+              anchor: HelpAnchor.moneyTillDrawerTse,
+            ),
+          ],
         ),
         const FormGap(),
         AppTextField(
