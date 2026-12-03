@@ -14841,6 +14841,12 @@ abstract class AppLocalizations {
   /// **'Fingerprint {fingerprint}: compare it with the board\'s screen.'**
   String devicePairingFingerprint(String fingerprint);
 
+  /// #4455 Settings › Devices: the firmware version a till board runs
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware {version}'**
+  String devicePairingFirmware(String version);
+
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
   /// In en, this message translates to:
@@ -14853,6 +14859,12 @@ abstract class AppLocalizations {
   /// **'Get a connection code'**
   String get devicePairingGetCode;
 
+  /// #4455 Settings › Devices: when the server last heard from a till board; when arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Last contact: {when}'**
+  String devicePairingLastContact(String when);
+
   /// #4452 Settings › Devices: a board whose till's published layout is past what a board draws
   ///
   /// In en, this message translates to:
@@ -14864,6 +14876,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This board needs the new firmware before it can be connected.'**
   String get devicePairingNeedsFirmware;
+
+  /// #4455 Settings › Devices: a till board the server has not heard from yet
+  ///
+  /// In en, this message translates to:
+  /// **'No contact yet'**
+  String get devicePairingNoContact;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///

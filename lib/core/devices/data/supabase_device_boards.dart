@@ -73,6 +73,7 @@ class SupabaseTillBoards implements TillBoardPort {
     final profileKey = r.stringOrNull('board_profile');
     final lease = r.objectOrNull('lease');
     final pending = r.objectOrNull('pending');
+    final lastSeen = r.stringOrNull('last_seen_at');
     return TillBoard(
       id: r.string('id'),
       tillId: r.string('till_id'),
@@ -100,6 +101,7 @@ class SupabaseTillBoards implements TillBoardPort {
               currency: pending.string('currency'),
               since: DateTime.parse(pending.string('since')),
             ),
+      lastSeen: lastSeen == null ? null : DateTime.parse(lastSeen),
     );
   }
 
