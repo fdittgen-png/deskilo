@@ -198,7 +198,7 @@ GenericJournal journalFileOf(GenericJournal read, {FecJournals? journals}) {
 
 /// The FEC target's rule for a party's client code.
 final CustomerIdRule _fecPartyRule = accountingTargets
-    .firstWhere((t) => t.id == 'fec')
+    .firstWhere((t) => t.id == accountingTargetFec)
     .customerIdRule;
 
 /// #2365 — the FEC of the postings, on the book's own chart; #2376 the

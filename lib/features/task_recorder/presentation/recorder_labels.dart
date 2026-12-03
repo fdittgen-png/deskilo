@@ -278,7 +278,7 @@ String endReasonLabel(AppLocalizations l10n, RecordingEndReason? r) =>
             vocabulary: vocabulary,
           ),
     for (final e in step.payload.toJson().entries)
-      if (e.key != 'label') _valueLabel(l10n, e.value),
+      if (e.key != _labelField) _valueLabel(l10n, e.value),
   ];
   final detail = details.isEmpty ? null : details.join(' · ');
   return switch (step.kind) {
@@ -421,3 +421,6 @@ String? _uiTargetText(AppLocalizations l10n, String? action, String target) =>
       RecorderActions.uiOpenScreen => target,
       _ => null,
     };
+
+/// The payload field that names a control by its label, worded apart from the values.
+const _labelField = 'label';

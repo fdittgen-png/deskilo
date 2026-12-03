@@ -7,7 +7,9 @@
 // supplier register, and the contact person asked at export.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+
 import '../application/generic_journal_export.dart';
+import '../domain/accounting_targets_saft.dart' show accountingTargetJpkPoland;
 import '../providers/supplier_providers.dart';
 import 'accounting_export_journal.dart';
 import 'accounting_export_run.dart';
@@ -37,7 +39,7 @@ extension SafTFinancialExports on AccountingExportRun {
       context,
       () async => switch (posted) {
         final JournalPosted books => _written(books, answers,
-            format.id == 'jpk_kr_pl' ? const <String, SafTParty>{} : read ?? await _parties(books),
+            format.id == accountingTargetJpkPoland ? const <String, SafTParty>{} : read ?? await _parties(books),
             confirmed),
         final other? => other,
         null => const JournalNeedsLocalBook(),

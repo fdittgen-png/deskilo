@@ -248,7 +248,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     controller: _fields[key],
     label: label,
     helper: _helper(l10n, key, otherwise: helper),
-    error: key == 'name' ? _step.value.nameError : null,
+    error: key == _nameField ? _step.value.nameError : null,
     autofocus: autofocus,
     enabled: !_step.value.busy,
     maxLength: maxLength,
@@ -466,3 +466,6 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     );
   }
 }
+
+/// The supplier form's name field: where the name's own error shows.
+const _nameField = 'name';
