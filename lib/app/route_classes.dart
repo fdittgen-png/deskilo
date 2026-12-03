@@ -361,7 +361,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/deployment', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/vat-declarations', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work),
   RouteRule('/vat-declarations/:id', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work), // #3616: a long task
-  RouteRule('/vat', RouteClass.workspace, namesRole: true, place: 'drawer-vat', measure: PageMeasure.form), // #3948: a settings form
+  RouteRule('/vat', RouteClass.workspace, namesRole: true, place: 'drawer-vat', measure: PageMeasure.work), // #3948: a settings form
   RouteRule('/services', RouteClass.workspace, place: 'drawer-services', measure: PageMeasure.work), // #3614
   RouteRule('/accessories', RouteClass.workspace, place: 'drawer-accessories', measure: PageMeasure.work),
   RouteRule('/features', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),

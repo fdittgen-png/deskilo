@@ -45,11 +45,18 @@ Widget _app() => MaterialApp(
           ],
         ),
       ],
-      footer: FilledButton(
-        key: const ValueKey('save'),
-        onPressed: () {},
-        child: const Text('Save'),
-      ),
+      actions: [
+        OutlinedButton(
+          key: const ValueKey('other'),
+          onPressed: () {},
+          child: const Text('Other'),
+        ),
+        FilledButton(
+          key: const ValueKey('save'),
+          onPressed: () {},
+          child: const Text('Save'),
+        ),
+      ],
     ),
   ),
 );
@@ -123,7 +130,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the header is above the sections, the footer under the scroll', (
+  testWidgets('the header is above the sections, the actions under the scroll', (
     tester,
   ) async {
     await _pump(tester, const Size(1440, 400));
@@ -134,6 +141,19 @@ void main() {
     final scroll = _rect(tester, 't-sections');
     expect(_rect(tester, 'save').top, greaterThanOrEqualTo(scroll.bottom));
     expect(_rect(tester, 'save').bottom, lessThanOrEqualTo(400));
+    // In a wide room the main action ends the page's width, as wide as its
+    // word; in a narrow one the actions share the width.
+    final page = _rect(tester, 't-section-a');
+    expect(_rect(tester, 'save').right, page.right);
+    expect(_rect(tester, 'other').right, lessThan(_rect(tester, 'save').left));
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    expect(
+      _rect(tester, 'save').width,
+      moreOrLessEquals(_rect(tester, 'other').width, epsilon: 1),
+    );
+    expect(_rect(tester, 'save').width, greaterThan(150));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a section\'s action stands under its name and is pressed', (

@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/page_measures.dart';
+import 'bottom_action_bar.dart';
 import 'form_scroll.dart';
 import 'kit_card.dart';
 import 'kit_metrics.dart';
@@ -82,14 +83,14 @@ class PageSection {
 }
 
 /// [sections] as a settings page. [header] is drawn above them, in the
-/// page's width (a notice, a hint); [footer] is pinned under the scroll (a
-/// bar with Save).
+/// page's width (a notice, a hint); [actions] are the page's buttons (Save),
+/// pinned under the scroll.
 class SectionedPage extends StatelessWidget {
   const SectionedPage({
     required this.id,
     required this.sections,
     this.header = const [],
-    this.footer,
+    this.actions = const [],
     this.controller,
     super.key,
   });
@@ -98,7 +99,10 @@ class SectionedPage extends StatelessWidget {
   final String id;
   final List<PageSection> sections;
   final List<Widget> header;
-  final Widget? footer;
+
+  /// The page's buttons, the main one last: they share the width in a narrow
+  /// room and stand at the end of the page's width in a wide one.
+  final List<Widget> actions;
 
   /// The scroll controller, when the page drives its scrolling.
   final ScrollController? controller;
@@ -149,7 +153,9 @@ class SectionedPage extends StatelessWidget {
               ],
             ),
           ),
-          ?footer,
+          if (actions.isNotEmpty && beside)
+            _PageActions(gutter: gutter, width: width, actions: actions),
+          if (actions.isNotEmpty && !beside) BottomActionBar(actions: actions),
         ],
       );
     },
@@ -290,4 +296,50 @@ class _SectionCard extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The page's buttons in a wide room: at the end of the page's width, each
+/// as wide as its words.
+class _PageActions extends StatelessWidget {
+  const _PageActions({
+    required this.gutter,
+    required this.width,
+    required this.actions,
+  });
+
+  final double gutter;
+  final double width;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: gutter,
+            vertical: KitMetrics.gap,
+          ),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: width,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: KitMetrics.buttonGap,
+                runSpacing: KitMetrics.buttonGap,
+                children: actions,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -82,7 +82,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/legal-identity', _form, '/legal-identity'),
   ('/deployment', _form, ''),
   ('/vat-declarations', _work, '/vat-declarations'),
-  ('/vat', _form, '/vat'),
+  ('/vat', _work, '/vat'),
   ('/accessories', _work, '/accessories'),
   ('/features', _work, '/features'),
   ('/workspace-settings', _work, '/workspace-settings'),
