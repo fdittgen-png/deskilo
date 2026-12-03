@@ -634,8 +634,9 @@ class _OnePassSold implements GuestPassRepository {
 /// The desk walk of [pages]: the desk guards at the four desk sizes, the
 /// sheets of the pictured pages, and the persona walk of what the router
 /// opens for an administrator and a member. The walk is one; the lists it
-/// runs on are in walked_routes.dart, and two test files each run one list
-/// (a single process cannot hold every case in memory).
+/// runs on are in walked_routes.dart, and each test file runs one list or one
+/// part of the first (desk_guard_parts.dart): a single process cannot hold
+/// every case in memory.
 void runDeskWalk(List<DeskWalkPage> pages, {required bool pictures}) {
   for (final (path, pageKind, module, screen) in pages) {
     final pictured = pictures;
@@ -759,7 +760,7 @@ void runDeskWalk(List<DeskWalkPage> pages, {required bool pictures}) {
             );
           }
           final landedKind = forwarded
-              ? pages.firstWhere((p) => p.$1 == landed).$2
+              ? deskWalkAllPages.firstWhere((p) => p.$1 == landed).$2
               : kind;
           final details = <String>[];
           expect(

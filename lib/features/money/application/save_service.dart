@@ -23,6 +23,7 @@ class ServiceDraft {
     this.supplyClass = SupplyClass.property,
     this.details = const ServiceDetails(),
     this.durationIsMinutes = true,
+    this.session,
   });
 
   final String name;
@@ -39,10 +40,13 @@ class ServiceDraft {
   /// False when the typed duration is not a whole number of minutes (the
   /// range of [ServiceDetails.durationMinutes] is checked here, not there).
   final bool durationIsMinutes;
+
+  /// #3630 -- how it is offered as a session; null leaves it as it is (the sessions are off, or the sheet did not show it).
+  final ServiceSessionFacts? session;
 }
 
 /// A field of the draft that cannot be saved as it is.
-enum ServiceProblem { name, price, duration }
+enum ServiceProblem { name, price, duration, offeredWithoutDuration, usualCapacity }
 
 /// The problems of [draft], none when it can be saved.
 Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
@@ -51,6 +55,12 @@ Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
   if (!draft.durationIsMinutes ||
       !ServiceLimits.durationAccepted(draft.details.durationMinutes))
     ServiceProblem.duration,
+  // #3630 -- a service offered as a session has a duration (1065), and its usual capacity is one the server keeps
+  if (draft.session?.offered ?? false) ...{
+    if (draft.details.durationMinutes == null) ServiceProblem.offeredWithoutDuration,
+    if (draft.session!.usualCapacity case final c? when c < 1 || c > ServiceSessionFacts.maxUsualCapacity)
+      ServiceProblem.usualCapacity,
+  },
 };
 
 class SaveService {
@@ -76,27 +86,39 @@ class SaveService {
     if (serviceId == null && known == null) {
       throw ArgumentError('a service is not created with an unknown supply class');
     }
-    return serviceId == null
-        ? _terms.createService(
-            workspaceId,
-            name: draft.name.trim(),
-            priceCents: draft.priceCents!,
-            vatRateId: vat,
-            supplyClass: known!,
-            details: draft.details,
-            requestId: requestId,
-          )
-        : _terms.updateService(
-            serviceId,
-            ServiceChange(
-              name: draft.name.trim(),
-              priceCents: draft.priceCents,
-              active: draft.active,
-              vatRateId: draft.vatRateId,
-              supplyClass: known,
-              details: draft.details,
-            ),
-          );
+    if (serviceId != null) {
+      return _terms.updateService(
+        serviceId,
+        ServiceChange(
+          name: draft.name.trim(),
+          priceCents: draft.priceCents,
+          active: draft.active,
+          vatRateId: draft.vatRateId,
+          supplyClass: known,
+          details: draft.details,
+          session: draft.session,
+        ),
+      );
+    }
+    return _create(workspaceId, draft, vat: vat, supplyClass: known!, requestId: requestId);
+  }
+
+  /// A new service, then (#3630) how it is offered as a session: the create keeps its replayed request id, and the session
+  /// facts are one update of the service it answered.
+  Future<ServiceItem> _create(String workspaceId, ServiceDraft draft,
+      {required String? vat, required SupplyClass supplyClass, required String? requestId}) async {
+    final made = await _terms.createService(
+      workspaceId,
+      name: draft.name.trim(),
+      priceCents: draft.priceCents!,
+      vatRateId: vat,
+      supplyClass: supplyClass,
+      details: draft.details,
+      requestId: requestId,
+    );
+    final session = draft.session;
+    if (session == null || !session.offered) return made;
+    return _terms.updateService(made.id, ServiceChange(session: session));
   }
 }
 

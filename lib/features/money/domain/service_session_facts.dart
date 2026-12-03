@@ -47,6 +47,12 @@ class ServiceSessionFacts {
 
   static const none = ServiceSessionFacts();
 
+  /// The bound 1065 checks on `services.usual_capacity`.
+  static const int maxUsualCapacity = 1000;
+
+  /// The bound 1065 checks on `services.level` and `services.room_kind`.
+  static const int labelMaxLength = 40;
+
   factory ServiceSessionFacts.fromRow(Map<String, Object?> row) {
     final r = JsonReader.of(row, context: 'services');
     return ServiceSessionFacts(
