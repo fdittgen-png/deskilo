@@ -27,9 +27,10 @@ void announceEInvoiceSubmission(
   if (submission.accepted) {
     AppSnack.success(
       context,
-      environment != 'prod'
+      EInvoiceEnvironment.fromWire(environment) != EInvoiceEnvironment.prod
           ? (l10n.invoiceSendAcceptedTest(environment.toUpperCase()))
-          : destination == 'customer'
+          : EInvoiceRecipient.values.asNameMap()[destination] ==
+                EInvoiceRecipient.customer
           ? (l10n.invoiceSendCustomerAccepted)
           : (l10n.invoiceSendAccepted),
     );
