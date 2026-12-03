@@ -171,6 +171,17 @@ class TillScanPiece extends TillScan {
   final String tag;
 }
 
+/// #4372 -- a tag on a batch: one of its item, sold from that batch.
+class TillScanLot extends TillScan {
+  const TillScanLot(this.key, {required this.lotId, required this.lotCode});
+
+  final TillKey key;
+  final String lotId;
+
+  /// The batch's code, as the basket names it.
+  final String lotCode;
+}
+
 /// A code that names nothing the till sells.
 class TillScanUnknown extends TillScan {
   const TillScanUnknown(this.code);

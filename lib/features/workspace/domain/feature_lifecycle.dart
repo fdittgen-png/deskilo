@@ -273,6 +273,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.stockLabels: _ownerBeta,
   WorkspaceFeature.counterStockOnKeys: _ownerBeta,
   WorkspaceFeature.tillCategories: _ownerBeta,
+  WorkspaceFeature.counterTagSales: _ownerBeta,
   WorkspaceFeature.organisation: _ownerBeta,
   WorkspaceFeature.standaloneInvoicing: _ownerBeta,
   WorkspaceFeature.billingCustomers: _ownerBeta,

@@ -8144,6 +8144,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'This piece was not sold on this line, or is back already: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Tick as many pieces as come back.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: the pieces back in stock (at most $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Take back';
 
   @override
@@ -12948,6 +12962,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
+
+  @override
+  String get featureCounterTagSalesDesc =>
+      'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Tags at the till';
 
   @override
   String get featureCounterTillLayoutDesc =>
