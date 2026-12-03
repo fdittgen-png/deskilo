@@ -147,3 +147,4 @@ demoFeatureImports workspace // #4404 the Demo mirrors the features by design un
 fileLength lib/core/demo/data/purchase_repository.dart // #4420 the demo claims' arrival is three weeks before today by the calendar (_threeWeeksBefore), not 21 days of 24 hours; the file stood at 500
 fileLength lib/core/demo/demo_dataset.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500
 fileLength lib/core/demo/seed/demo_purchase_seed.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500
+fileLength lib/core/demo/data/demo_till_drawer.dart // #4368 the Demo keeps a till's drawer transport like the server (its set command, two wrapped signatures); the file stood at 500

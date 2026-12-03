@@ -86,7 +86,13 @@ class _McpConsentScreenState extends ConsumerState<McpConsentScreen> {
     if (!mounted) return;
     final refusal = failure == null ? null : mcpConsentRefusal(failure!);
     form.finish(
-      outcome: result?.outcome.name,
+      outcome: switch (result?.outcome) {
+        ConnectOutcome.connected => ConsentOutcome.connected,
+        ConnectOutcome.nothingChosen => ConsentOutcome.nothingChosen,
+        ConnectOutcome.approvedNotFinalized =>
+          ConsentOutcome.approvedNotFinalized,
+        null => null,
+      },
       refusal: refusal,
       failed: failure != null && refusal == null,
     );
@@ -110,7 +116,7 @@ class _McpConsentScreenState extends ConsumerState<McpConsentScreen> {
       },
     );
     if (!mounted) return;
-    form.finish(outcome: redirect == null ? null : 'denied');
+    form.finish(outcome: redirect == null ? null : ConsentOutcome.denied);
     await _go(redirect);
   }
 
@@ -122,7 +128,9 @@ class _McpConsentScreenState extends ConsumerState<McpConsentScreen> {
       action: () => ref.read(connectAssistantProvider).requestEligibility(),
     );
     if (mounted) {
-      ref.read(mcpConsentFormProvider.notifier).setOutcome('eligibilityRequested');
+      ref
+          .read(mcpConsentFormProvider.notifier)
+          .setOutcome(ConsentOutcome.eligibilityRequested);
     }
   }
   @override
@@ -217,7 +225,7 @@ class _McpConsentScreenState extends ConsumerState<McpConsentScreen> {
                 const SizedBox(height: AppSpacing.md),
                 OutlinedButton(
                   key: const ValueKey('mcp-consent-request-eligibility'),
-                  onPressed: form.outcome == 'eligibilityRequested'
+                  onPressed: form.outcome == ConsentOutcome.eligibilityRequested
                       ? null
                       : _requestEligibility,
                   child: Text(

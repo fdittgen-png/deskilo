@@ -11,6 +11,7 @@ import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/counter_till.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/domain/till_category.dart';
+import '../../features/money/domain/till_drawer_transport.dart';
 import '../../features/money/presentation/till_drawer/cash_reasons_screen.dart';
 import '../../features/money/presentation/till_drawer/till_categories_screen.dart';
 import '../../features/money/presentation/till_drawer/till_day_screen.dart';
@@ -100,6 +101,11 @@ class _TillDrawerRoute extends ConsumerWidget {
       canManage: manages,
       canCloseDay: held.contains(WorkspacePermission.viewFinances),
       showBoards: boards,
+      // #4368 -- the printer and the board are offered to open a till's drawer only where the business uses them
+      drawerTransports: drawerTransportsOffered(
+        printer: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceiptPrinter),
+        terminal: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterEmbeddedTerminal),
+      ),
     );
   }
 }

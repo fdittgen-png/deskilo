@@ -5,14 +5,17 @@ export 'mcp_operation_text.g.dart';
 
 /// #1809 — what each optional field discloses, in the person's language.
 String mcpOptionalFieldLabel(AppLocalizations l10n, String field) =>
-    switch (field) {
-      'name' => l10n.mcpFieldName,
-      _ => field,
+    switch (_OptionalField.values.asNameMap()[field]) {
+      _OptionalField.name => l10n.mcpFieldName,
+      null => field,
     };
 
 /// #1809 — a fictional value for a field in the disclosure preview.
 String mcpOptionalFieldSample(AppLocalizations l10n, String field) =>
-    switch (field) {
-      'name' => l10n.mcpFieldNameSample,
-      _ => '…',
+    switch (_OptionalField.values.asNameMap()[field]) {
+      _OptionalField.name => l10n.mcpFieldNameSample,
+      null => '…',
     };
+
+/// #4418 -- the optional fields this build words (mcpOptionalFields).
+enum _OptionalField { name }

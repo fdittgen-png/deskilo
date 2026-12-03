@@ -9,9 +9,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'cash_reason.dart';
 import 'till_category.dart';
 import 'till_day.dart';
+import 'till_drawer_transport.dart';
 
 export 'cash_reason.dart';
 export 'till_category.dart';
+export 'till_drawer_transport.dart' show TillDrawerTransport;
 
 /// One session of a till, open: the float it started with and who opened it.
 class DrawerSession {
@@ -41,7 +43,7 @@ enum TillReceiptOffer {
 
 /// A till of the business and the session open on it, when one is.
 class DrawerTill {
-  const DrawerTill({required this.id, required this.name, required this.active, this.siteId, this.session, this.denominations, this.receiptOffer});
+  const DrawerTill({required this.id, required this.name, required this.active, this.siteId, this.session, this.denominations, this.receiptOffer, this.drawerTransport});
 
   final String id;
   final String name;
@@ -57,7 +59,22 @@ class DrawerTill {
   /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
   final TillReceiptOffer? receiptOffer;
 
+  /// #4368 -- what opens this till's cash drawer; null leaves it to the device's printer setting.
+  final TillDrawerTransport? drawerTransport;
+
   bool get isOpen => session != null;
+
+  /// The same till with other drawer settings; a till's session is the drawer's view, never copied.
+  DrawerTill withSettings({List<int>? Function()? denominations, TillReceiptOffer? Function()? receiptOffer, TillDrawerTransport? Function()? drawerTransport}) =>
+      DrawerTill(
+        id: id,
+        name: name,
+        active: active,
+        siteId: siteId,
+        denominations: denominations == null ? this.denominations : denominations(),
+        receiptOffer: receiptOffer == null ? this.receiptOffer : receiptOffer(),
+        drawerTransport: drawerTransport == null ? this.drawerTransport : drawerTransport(),
+      );
 
   factory DrawerTill.fromJson(Object? json, {DrawerSession? session}) {
     final r = JsonReader.of(json, context: 'counter_tills');
@@ -69,6 +86,7 @@ class DrawerTill {
       session: session,
       denominations: _values(r.raw('denominations')),
       receiptOffer: TillReceiptOffer.of(r.stringOrNull('receipt_offer')),
+      drawerTransport: TillDrawerTransport.of(r.stringOrNull('drawer_transport')),
     );
   }
 
@@ -259,6 +277,9 @@ abstract interface class TillDrawerPort {
 
   /// #4366 -- what [tillId] offers of the receipt once a sale is made; null gives it back to the device. Answers the offer.
   Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer});
+
+  /// #4368 -- what opens [tillId]'s cash drawer; null gives it back to the device. Answers the transport.
+  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport});
 
   /// #4514 -- the business's cash reasons, archived ones included, in its order.
   Future<List<CashReason>> cashReasons(String workspaceId);
