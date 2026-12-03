@@ -283,7 +283,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
 
   /// A line as the server freezes it: the `commercial` v1 facts, amounts as decimal strings of minor units.
   /// [unit] (minor units of one inventory unit) times [quantity] (an exact decimal text), half away from zero.
-  int _times(int unit, String quantity) => (unit * counterQuantityUnits(quantity) / 1000000).round();
+  int _times(int unit, String quantity) => (unit * counterQuantityUnits(quantity) / counterQuantityUnits('1')).round();
 
 
   ({_Rec rec, int at}) _tender(String tenderId) {

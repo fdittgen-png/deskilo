@@ -71,3 +71,11 @@ final askedBillingPartyLinksProvider = FutureProvider.autoDispose
           ref.watch(billingPartyLinkRepositoryProvider).askedOf(workspaceId),
       retry: (_, _) => null,
     );
+
+/// #4565 -- the link codes this business made for its suppliers, for its admin.
+final billingPartyLinkCodesProvider = FutureProvider.autoDispose
+    .family<List<BillingPartyLinkCode>, String>(
+      (ref, workspaceId) =>
+          ref.watch(billingPartyLinkRepositoryProvider).codesOf(workspaceId),
+      retry: (_, _) => null,
+    );

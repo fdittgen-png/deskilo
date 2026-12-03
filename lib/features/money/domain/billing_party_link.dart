@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4168 -- a billing customer linked to the business it is (1048). The seller
-// asks with the id the business gave it; an admin of that business confirms
-// or refuses; either side ends the link. A link grants nothing.
+// asks with the link code the business gave it (#4565, 1059); an admin of that
+// business confirms or refuses; either side ends the link. A link grants
+// nothing.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
 
@@ -88,13 +89,62 @@ class AskedBillingPartyLink {
   final DateTime? revokedAt;
 }
 
+/// #4565 -- where a link code stands.
+enum BillingPartyLinkCodeState { open, used, revoked, expired }
+
+/// A link code a business made for a supplier, as its admin reads it. The
+/// code itself is never read back: it is shown once, when it is made.
+class BillingPartyLinkCode {
+  const BillingPartyLinkCode({
+    required this.id,
+    required this.createdAt,
+    required this.expiresAt,
+    this.revokedAt,
+    this.usedAt,
+  });
+
+  final String id;
+  final DateTime createdAt;
+  final DateTime expiresAt;
+  final DateTime? revokedAt;
+  final DateTime? usedAt;
+
+  /// Where the code stands at [now]: used or revoked first, then expired.
+  BillingPartyLinkCodeState stateAt(DateTime now) => usedAt != null
+      ? BillingPartyLinkCodeState.used
+      : revokedAt != null
+      ? BillingPartyLinkCodeState.revoked
+      : !expiresAt.isAfter(now)
+      ? BillingPartyLinkCodeState.expired
+      : BillingPartyLinkCodeState.open;
+}
+
+/// A code just made: the row, and the code to give the supplier ([text] is
+/// null when a replay answered a code that was already shown).
+typedef MadeBillingPartyLinkCode = ({BillingPartyLinkCode code, String? text});
+
+/// The ten characters of base-32 a typed code stands for, as the server reads
+/// it (1059): spaces and dashes left out, either case, I and L as 1, O as 0;
+/// null when the text cannot be a code.
+String? billingPartyLinkCodeOf(String typed) {
+  final code = typed
+      .replaceAll(RegExp(r'[\s-]'), '')
+      .toUpperCase()
+      .replaceAll(RegExp('[IL]'), '1')
+      .replaceAll('O', '0');
+  return _linkCode.hasMatch(code) ? code : null;
+}
+
+final _linkCode = RegExp(r'^[0-9A-HJKMNP-TV-Z]{10}$');
+
 /// Why the server refused a link, as a screen can say it.
 enum BillingPartyLinkRefusalKind {
   /// No right, or an assistant: nothing was written.
   notAllowed,
 
-  /// The id names no business that can be asked (the seller's own, or none):
-  /// one answer for both, so an id never tells whether a business exists.
+  /// The code names no business that can be asked (unknown, used, expired,
+  /// revoked, or the seller's own): one answer for all, so a code never tells
+  /// whether it existed.
   unknownBusiness,
 
   /// The customer or the link is unknown to the caller.
@@ -140,14 +190,24 @@ abstract class BillingPartyLinkRepository {
   /// The links other businesses asked of [workspaceId] (its admin only).
   Future<List<AskedBillingPartyLink>> askedOf(String workspaceId);
 
-  /// The seller asks to link [subjectId] to the business [targetWorkspaceId];
+  /// The seller asks to link [subjectId] to the business that gave it [code];
   /// the same [requestId] again answers the same link.
   Future<BillingPartyLink> request(
     String workspaceId,
     String subjectId,
-    String targetWorkspaceId,
+    String code,
     String requestId,
   );
+
+  /// The link codes [workspaceId] made, newest first (who manages its members).
+  Future<List<BillingPartyLinkCode>> codesOf(String workspaceId);
+
+  /// An admin of [workspaceId] makes a code; the same [requestId] again
+  /// answers the same code, without its text.
+  Future<MadeBillingPartyLinkCode> makeCode(String workspaceId, String requestId);
+
+  /// An admin of the business revokes one of its codes.
+  Future<void> revokeCode(String codeId);
 
   /// An admin of the business asked confirms ([accept]) or refuses.
   Future<void> decide(String linkId, {required bool accept});

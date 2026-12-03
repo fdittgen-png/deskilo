@@ -21,8 +21,15 @@ LV_FONT_DECLARE(till_font_28)
 static ui_port_t s_port;
 
 static lv_obj_t *s_status, *s_total, *s_roll_list, *s_basket_label;
-static lv_obj_t *s_keys[MAX_PRODUCTS];
-static lv_obj_t *s_pay, *s_retry, *s_cash, *s_cash_text, *s_cash_ok;
+#define FIXED_KEYS 8   // the fixed screen's product keys; a published layout may sell more (#4589)
+static lv_obj_t *s_keys[FIXED_KEYS];
+static lv_obj_t *s_pay, *s_retry, *s_next, *s_cash, *s_cash_text, *s_cash_ok;
+static lv_obj_t *s_lay_tabs, *s_lay_area;   // #4589
+static board_layout_t s_lay;
+static uint32_t s_lay_rev = UINT32_MAX;
+static int s_page;
+static const shared_t *s_last;   // the state last shown: the caller's static copy
+static lv_obj_t *s_lay_pay, *s_lay_basket, *s_lay_total;   // the cells the state moves, on the page shown
 static int64_t s_typed;   // the cash typed on the keypad, in minor units
 static int64_t s_cash_due;
 static char s_cash_cur[4];
@@ -47,9 +54,10 @@ static void qty_show(void) {
     }
 }
 static void keys_visible(bool show);
+static bool s_lay_on;   // #4589: the published layout is drawn instead of the fixed keys
 static void switch_cb(lv_event_t *e) {
     s_keypad_on = !s_keypad_on;
-    if (s_keypad_on) lv_obj_clear_flag(s_keypad, LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(s_keypad, LV_OBJ_FLAG_HIDDEN);
+    if (s_keypad_on) { lv_obj_clear_flag(s_keypad, LV_OBJ_FLAG_HIDDEN); lv_obj_move_foreground(s_keypad); } else lv_obj_add_flag(s_keypad, LV_OBJ_FLAG_HIDDEN);
     keys_visible(!s_keypad_on);
     qty_show();
 }
@@ -60,8 +68,8 @@ static void qty_key_cb(lv_event_t *e) {
     qty_show();
 }
 static void keys_visible(bool show) {
-    for (int i = 0; i < MAX_PRODUCTS; i++) {
-        if (show && i < s_products) lv_obj_clear_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
+    for (int i = 0; i < FIXED_KEYS; i++) {
+        if (show && !s_lay_on && i < s_products) lv_obj_clear_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
     }
 }
 static void key_cb(lv_event_t *e) {
@@ -485,8 +493,12 @@ static void cash_close(void) { if (s_cash) { lv_obj_del(s_cash); s_cash = NULL; 
 
 void ui_build_till(void) {
     build_common(T(S_TITLE_TILL));
+    s_lay_rev = UINT32_MAX;   // #4589: a new screen draws the layout it is given again
+    s_lay_on = false;
+    s_page = 0;
+    s_lay_pay = s_lay_basket = s_lay_total = NULL;
     lv_obj_t *scr = lv_scr_act();
-    for (int i = 0; i < MAX_PRODUCTS; i++) {
+    for (int i = 0; i < FIXED_KEYS; i++) {
         s_keys[i] = lv_btn_create(scr);
         lv_obj_set_size(s_keys[i], 112, 70);
         lv_obj_align(s_keys[i], LV_ALIGN_TOP_LEFT, 6 + (i % 4) * 118, 46 + (i / 4) * 76);
@@ -530,6 +542,7 @@ void ui_build_till(void) {
     lv_obj_align(s_basket_label, LV_ALIGN_BOTTOM_LEFT, 12, -14);
     lv_label_set_text(s_basket_label, "");
     lv_obj_t *n = lv_btn_create(scr);
+    s_next = n;
     lv_obj_set_size(n, 150, 50);
     lv_obj_align(n, LV_ALIGN_BOTTOM_RIGHT, -8, -8);
     lv_obj_add_event_cb(n, next_cb, LV_EVENT_CLICKED, NULL);
@@ -547,6 +560,18 @@ void ui_build_till(void) {
     lv_obj_add_event_cb(s_retry, retry_cb, LV_EVENT_CLICKED, NULL);
     lv_label_set_text(lv_label_create(s_retry), T(S_BTN_RETRY));
     lv_obj_add_flag(s_retry, LV_OBJ_FLAG_HIDDEN);
+    // #4589 -- the published layout's place, under the title row; the status line opens the traces while it is drawn
+    s_lay_tabs = lv_obj_create(scr);
+    s_lay_area = lv_obj_create(scr);
+    for (lv_obj_t *o = s_lay_tabs; o; o = o == s_lay_tabs ? s_lay_area : NULL) {
+        lv_obj_set_style_bg_opa(o, LV_OPA_TRANSP, 0);
+        lv_obj_set_style_border_width(o, 0, 0);
+        lv_obj_set_style_pad_all(o, 0, 0);
+        lv_obj_clear_flag(o, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+    }
+    lv_obj_add_flag(s_status, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(s_status, open_traces_cb, LV_EVENT_CLICKED, NULL);
 }
 
 void ui_build_roll(void) {
@@ -566,56 +591,263 @@ void ui_build_roll(void) {
     lv_label_set_text(s_total, "");
 }
 
+// ---- #4589 the published layout: its pages as tabs, each cell at its place on the page's grid ----
+
+static const char *fn_name(int fn) {
+    switch (fn) {
+    case BL_FN_PAY_CASH: return T(S_BTN_PAY);
+    case BL_FN_PAY_CARD: return T(S_LAY_CARD);
+    case BL_FN_NEXT: return T(S_BTN_NEXT);
+    case BL_FN_VOID: return T(S_LAY_VOID);
+    case BL_FN_DISCOUNT: return T(S_LAY_DISCOUNT);
+    case BL_FN_QUANTITY: return T(S_LAY_QUANTITY);
+    case BL_FN_PRICE: return T(S_LAY_PRICE);
+    case BL_FN_DEPOSIT: return T(S_LAY_DEPOSIT);
+    case BL_FN_DRAWER: return T(S_LAY_DRAWER);
+    case BL_FN_REPRINT: return T(S_LAY_REPRINT);
+    default: return T(S_LAY_UNKNOWN);
+    }
+}
+static const char *kind_name(int kind) {
+    switch (kind) {
+    case BL_CALCULATOR: return T(S_LAY_CALCULATOR);
+    case BL_SCAN: return T(S_LAY_SCAN);
+    case BL_CUSTOMER: return T(S_LAY_CUSTOMER);
+    case BL_PASSES: return T(S_LAY_PASSES);
+    case BL_CASH_NOTES: return T(S_LAY_CASH_NOTES);
+    default: return T(S_LAY_UNKNOWN);
+    }
+}
+
+static lv_obj_t *lay_btn(lv_obj_t *parent, const char *text, lv_event_cb_t cb, intptr_t arg, bool enabled) {
+    lv_obj_t *b = lv_btn_create(parent);
+    lv_obj_set_style_pad_all(b, 2, 0);
+    if (cb) lv_obj_add_event_cb(b, cb, LV_EVENT_CLICKED, (void *)arg);
+    if (!enabled) lv_obj_add_state(b, LV_STATE_DISABLED);
+    lv_obj_t *l = lv_label_create(b);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
+    lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(l, &till_font_14, 0);
+    lv_label_set_text(l, text);
+    return b;
+}
+static void lay_page(int page);
+static void page_cb(lv_event_t *e) { lay_page((int)(intptr_t)lv_event_get_user_data(e)); }
+static void quantity_cb(lv_event_t *e) { switch_cb(e); }
+
+// The keypad cell: the quantity digits, as the keypad behind the switch types them.
+static void lay_keypad(lv_obj_t *cell, int w, int h) {
+    static const char *digits[] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "C"};
+    int bw = (w - 8) / 4, bh = (h - 6) / 3;
+    for (int i = 0; i < 11; i++) {
+        lv_obj_t *b = lay_btn(cell, digits[i], qty_key_cb, i == 10 ? -1 : (i == 9 ? 0 : i + 1), true);
+        lv_obj_set_size(b, bw - 2, bh - 2);
+        lv_obj_set_pos(b, (i % 4) * bw, (i / 4) * bh);
+    }
+}
+
+static void lay_page(int page) {
+    if (page < 0 || page >= s_lay.n_pages) return;
+    s_page = page;
+    lv_obj_clean(s_lay_area);
+    s_lay_pay = s_lay_basket = s_lay_total = NULL;
+    // the tabs: the page shown is checked
+    for (uint32_t i = 0; i < lv_obj_get_child_cnt(s_lay_tabs); i++) {
+        lv_obj_t *t = lv_obj_get_child(s_lay_tabs, i);
+        if ((int)i == page) lv_obj_add_state(t, LV_STATE_CHECKED); else lv_obj_clear_state(t, LV_STATE_CHECKED);
+    }
+    const bl_page_t *p = &s_lay.pages[page];
+    int W = lv_obj_get_width(s_lay_area), H = lv_obj_get_height(s_lay_area);
+    int cw = W / p->cols, rh = H / p->rows;
+    for (int k = 0; k < p->n; k++) {
+        const bl_cell_t *c = &p->cells[k];
+        int w = c->col_span * cw - 4, h = c->row_span * rh - 4;
+        lv_obj_t *o;
+        char text[96];
+        switch (c->kind) {
+        case BL_ITEM:
+            if (c->arg >= 0 && s_last && c->arg < s_last->n_products) {
+                const product_t *pr = &s_last->products[(int)c->arg];
+                char a[24];
+                money(a, sizeof a, pr->price_minor, "");
+                snprintf(text, sizeof text, "%s\n%s", pr->name, a);
+                o = lay_btn(s_lay_area, text, key_cb, c->arg, true);
+            } else o = lay_btn(s_lay_area, T(S_LAY_GONE), NULL, 0, false);
+            break;
+        case BL_CATEGORY:
+            o = lay_btn(s_lay_area, c->label >= 0 ? s_lay.labels[(int)c->label] : (c->arg >= 0 ? s_lay.pages[(int)c->arg].name : ""),
+                        c->arg >= 0 ? page_cb : NULL, c->arg, c->arg >= 0);
+            break;
+        case BL_FUNCTION:
+            if (c->fn == BL_FN_PAY_CASH) {
+                o = s_lay_pay = lay_btn(s_lay_area, fn_name(c->fn), pay_cb, 0, false);
+                lv_obj_set_style_bg_color(o, lv_color_hex(0x1B7F3B), 0);
+            } else if (c->fn == BL_FN_NEXT) o = lay_btn(s_lay_area, fn_name(c->fn), next_cb, 0, true);
+            else if (c->fn == BL_FN_QUANTITY) o = lay_btn(s_lay_area, fn_name(c->fn), quantity_cb, 0, true);
+            else o = lay_btn(s_lay_area, fn_name(c->fn), NULL, 0, false);
+            break;
+        case BL_KEYPAD:
+            o = lv_obj_create(s_lay_area);
+            lv_obj_set_style_pad_all(o, 2, 0);
+            lv_obj_clear_flag(o, LV_OBJ_FLAG_SCROLLABLE);
+            lay_keypad(o, w, h);
+            break;
+        case BL_BASKET:
+        case BL_TOTAL:
+            o = lv_obj_create(s_lay_area);
+            lv_obj_set_style_pad_all(o, 3, 0);
+            lv_obj_set_style_bg_color(o, lv_color_hex(0x0B0F14), 0);
+            lv_obj_set_style_border_color(o, lv_color_hex(0x334455), 0);
+            {
+                lv_obj_t *l = lv_label_create(o);
+                lv_obj_set_width(l, w - 10);
+                lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
+                lv_obj_set_style_text_color(l, lv_color_white(), 0);
+                lv_obj_set_style_text_font(l, c->kind == BL_TOTAL ? &till_font_20 : &till_font_14, 0);
+                lv_label_set_text(l, "");
+                if (c->kind == BL_BASKET) s_lay_basket = l; else s_lay_total = l;
+            }
+            break;
+        default:
+            o = lay_btn(s_lay_area, kind_name(c->kind), NULL, 0, false);
+        }
+        lv_obj_set_size(o, w, h);
+        lv_obj_set_pos(o, c->col * cw + 2, c->row * rh + 2);
+    }
+}
+
+// Draws the layout [rev] holds when it sells, or brings the fixed screen back.
+static void lay_apply(const shared_t *c) {
+    if (c->layout_rev == s_lay_rev || !s_port.layout) return;
+    s_lay_rev = c->layout_rev;
+    s_port.layout(&s_lay);
+    s_lay_on = s_lay.n_pages > 0 && board_layout_sells(&s_lay);
+    lv_obj_clean(s_lay_tabs);
+    lv_obj_t *fixed[] = {s_pay, s_next, s_basket_label, s_trace_box};
+    for (size_t i = 0; i < sizeof fixed / sizeof fixed[0]; i++) {
+        if (!fixed[i]) continue;
+        if (s_lay_on) lv_obj_add_flag(fixed[i], LV_OBJ_FLAG_HIDDEN); else lv_obj_clear_flag(fixed[i], LV_OBJ_FLAG_HIDDEN);
+    }
+    if (!s_lay_on) {
+        lv_obj_add_flag(s_lay_tabs, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_lay_area, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_clean(s_lay_area);
+        s_lay_pay = s_lay_basket = s_lay_total = NULL;
+        keys_visible(!s_keypad_on);
+        return;
+    }
+    keys_visible(false);
+    int W = lv_disp_get_hor_res(NULL), H = lv_disp_get_ver_res(NULL), top = 44;
+    if (s_lay.n_pages > 1) {
+        lv_obj_clear_flag(s_lay_tabs, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_size(s_lay_tabs, W - 8, 30);
+        lv_obj_set_pos(s_lay_tabs, 4, top);
+        int tw = (W - 8) / s_lay.n_pages;
+        for (int i = 0; i < s_lay.n_pages; i++) {
+            lv_obj_t *t = lay_btn(s_lay_tabs, s_lay.pages[i].name[0] ? s_lay.pages[i].name : "-", page_cb, i, true);
+            lv_obj_set_size(t, tw - 4, 28);
+            lv_obj_set_pos(t, i * tw, 0);
+        }
+        top += 32;
+    } else lv_obj_add_flag(s_lay_tabs, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_clear_flag(s_lay_area, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_size(s_lay_area, W - 8, H - top - 4);
+    lv_obj_set_pos(s_lay_area, 4, top);
+    lv_obj_update_layout(s_lay_area);
+    lay_page(s_page < s_lay.n_pages ? s_page : 0);
+}
+
+// What the state moves on the page shown: Take cash only on a priced basket, the basket's lines, the total and change.
+static void lay_refresh(const shared_t *c, bool payable) {
+    if (s_lay_pay) { if (payable) lv_obj_clear_state(s_lay_pay, LV_STATE_DISABLED); else lv_obj_add_state(s_lay_pay, LV_STATE_DISABLED); }
+    char m[40];
+    if (s_lay_basket) {
+        static char text[MAX_LINES * 72 + 80];
+        text[0] = 0;
+        if (c->has_roll)
+            for (int i = 0; i < c->roll.n; i++) {
+                char a[24], row[96];
+                money(a, sizeof a, c->roll.lines[i].gross_minor, c->roll.currency);
+                snprintf(row, sizeof row, "%s x %s  %s\n", c->roll.lines[i].qty, c->roll.lines[i].label, a);
+                strncat(text, row, sizeof text - strlen(text) - 1);
+            }
+        if (c->unconfirmed) {
+            money(m, sizeof m, c->shown_total, c->roll.currency);
+            char tt[88]; snprintf(tt, sizeof tt, T(S_BASKET), c->shown_items, m);
+            strncat(text, tt, sizeof text - strlen(text) - 1);
+            strncat(text, " ...", sizeof text - strlen(text) - 1);
+        }
+        lv_label_set_text(s_lay_basket, text[0] ? text : T(S_LAY_BASKET));
+    }
+    if (s_lay_total) {
+        char tt[120] = "";
+        int64_t total = c->unconfirmed ? c->shown_total : (c->has_roll ? c->roll.total_minor : 0);
+        money(m, sizeof m, total, c->roll.currency);
+        snprintf(tt, sizeof tt, T(S_TOTAL), m);
+        if (c->phase == PH_PAID && c->given >= c->due) {
+            char ch[40], line[64];
+            money(ch, sizeof ch, c->given - c->due, c->roll.currency);
+            snprintf(line, sizeof line, T(S_CHANGE), ch);
+            strncat(tt, "\n", sizeof tt - strlen(tt) - 1);
+            strncat(tt, line, sizeof tt - strlen(tt) - 1);
+        }
+        lv_label_set_text(s_lay_total, tt);
+    }
+}
+
 void ui_refresh(const shared_t *cp) {
-    const shared_t copy = *cp;
-    link_refresh(&copy);   // #4519
-    lv_label_set_text(s_status, copy.status);
+    // #4589: [cp] is the caller's own static copy (refresh_cb, ui_send): read in place, never copied onto this stack
+    s_last = cp;
+    link_refresh(cp);   // #4519
+    lv_label_set_text(s_status, cp->status);
     char m[40];
     if (s_roll_list) {   // roll
         lv_obj_clean(s_roll_list);
-        if (copy.has_roll) {
-            for (int i = 0; i < copy.roll.n; i++) {
+        if (cp->has_roll) {
+            for (int i = 0; i < cp->roll.n; i++) {
                 char a[24], row[120];
-                money(a, sizeof a, copy.roll.lines[i].gross_minor, copy.roll.currency);
-                snprintf(row, sizeof row, "%s x %s   %s", copy.roll.lines[i].qty, copy.roll.lines[i].label, a);
+                money(a, sizeof a, cp->roll.lines[i].gross_minor, cp->roll.currency);
+                snprintf(row, sizeof row, "%s x %s   %s", cp->roll.lines[i].qty, cp->roll.lines[i].label, a);
                 lv_obj_t *l = lv_label_create(s_roll_list);
                 lv_obj_set_style_text_font(l, &till_font_16, 0);
                 lv_label_set_text(l, row);
             }
-            money(m, sizeof m, copy.roll.total_minor, copy.roll.currency);
+            money(m, sizeof m, cp->roll.total_minor, cp->roll.currency);
             char tt[64]; snprintf(tt, sizeof tt, T(S_TOTAL), m);
             lv_label_set_text(s_total, tt);
         } else lv_label_set_text(s_total, "");
         return;
     }
-    s_products = cp->n_products;
-    for (int i = 0; i < MAX_PRODUCTS; i++) {   // till
-        if (i < copy.n_products) {
+    lay_apply(cp);   // #4589
+    s_products = cp->n_products < FIXED_KEYS ? cp->n_products : FIXED_KEYS;
+    for (int i = 0; i < FIXED_KEYS; i++) {   // till
+        if (i < cp->n_products) {
             char a[24];
-            money(a, sizeof a, copy.products[i].price_minor, "");
-            char txt[96]; snprintf(txt, sizeof txt, "%s\n%d.%02d", copy.products[i].name, copy.products[i].price_minor / 100, copy.products[i].price_minor % 100);
+            money(a, sizeof a, cp->products[i].price_minor, "");
+            char txt[96]; snprintf(txt, sizeof txt, "%s\n%d.%02d", cp->products[i].name, cp->products[i].price_minor / 100, cp->products[i].price_minor % 100);
             lv_label_set_text(lv_obj_get_child(s_keys[i], 0), txt);
-            if (!s_keypad_on) lv_obj_clear_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
+            if (!s_keypad_on && !s_lay_on) lv_obj_clear_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
         } else lv_obj_add_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
     }
-    if (copy.unconfirmed) {   // #4508: the keys pressed, at once, from the board's prices; "..." until the server confirms
-        money(m, sizeof m, copy.shown_total, copy.roll.currency);
-        char tt[88]; snprintf(tt, sizeof tt, T(S_BASKET), copy.shown_items, m);
+    if (cp->unconfirmed) {   // #4508: the keys pressed, at once, from the board's prices; "..." until the server confirms
+        money(m, sizeof m, cp->shown_total, cp->roll.currency);
+        char tt[88]; snprintf(tt, sizeof tt, T(S_BASKET), cp->shown_items, m);
         strncat(tt, " ...", sizeof tt - strlen(tt) - 1);
         lv_label_set_text(s_basket_label, tt);
-    } else if (copy.has_roll) {
-        money(m, sizeof m, copy.roll.total_minor, copy.roll.currency);
+    } else if (cp->has_roll) {
+        money(m, sizeof m, cp->roll.total_minor, cp->roll.currency);
         int items = 0;
-        for (int i = 0; i < copy.roll.n; i++) items += atoi(copy.roll.lines[i].qty);
+        for (int i = 0; i < cp->roll.n; i++) items += atoi(cp->roll.lines[i].qty);
         char tt[80]; snprintf(tt, sizeof tt, T(S_BASKET), items, m);
         lv_label_set_text(s_basket_label, tt);
     } else lv_label_set_text(s_basket_label, "");
     // the payment: Pay only on a priced basket while selling; the cash count while counting; Ask again while uncertain
-    bool payable = copy.phase == PH_SELL && copy.has_roll && copy.roll.total_minor > 0 && !copy.unconfirmed;
+    bool payable = cp->phase == PH_SELL && cp->has_roll && cp->roll.total_minor > 0 && !cp->unconfirmed;
     if (payable) lv_obj_clear_state(s_pay, LV_STATE_DISABLED); else lv_obj_add_state(s_pay, LV_STATE_DISABLED);
-    if (copy.phase == PH_UNCERTAIN) { lv_obj_add_flag(s_pay, LV_OBJ_FLAG_HIDDEN); lv_obj_clear_flag(s_retry, LV_OBJ_FLAG_HIDDEN); }
-    else { lv_obj_clear_flag(s_pay, LV_OBJ_FLAG_HIDDEN); lv_obj_add_flag(s_retry, LV_OBJ_FLAG_HIDDEN); }
-    if (copy.phase == PH_CASH) cash_open(copy.due, copy.roll.currency); else cash_close();
+    if (cp->phase == PH_UNCERTAIN) { lv_obj_add_flag(s_pay, LV_OBJ_FLAG_HIDDEN); lv_obj_clear_flag(s_retry, LV_OBJ_FLAG_HIDDEN); lv_obj_move_foreground(s_retry); }
+    else { if (!s_lay_on) lv_obj_clear_flag(s_pay, LV_OBJ_FLAG_HIDDEN); lv_obj_add_flag(s_retry, LV_OBJ_FLAG_HIDDEN); }
+    if (s_lay_on) lay_refresh(cp, payable);
+    if (cp->phase == PH_CASH) cash_open(cp->due, cp->roll.currency); else cash_close();
 }
 
 

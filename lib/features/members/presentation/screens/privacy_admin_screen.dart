@@ -183,7 +183,7 @@ class RightsRequestCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final open = request.status == 'received' || request.status == 'extended';
+    final open = request.state.isOpen;
     final title = who.isEmpty
         ? rightsKindLabel(l10n, request.kind)
         : '$who — ${rightsKindLabel(l10n, request.kind)}';
@@ -212,7 +212,7 @@ class RightsRequestCard extends ConsumerWidget {
               Wrap(
                 spacing: AppSpacing.sm,
                 children: [
-                  if (request.status == 'received')
+                  if (request.state == RightsRequestStatus.received)
                     TextButton(
                       key: ValueKey('privacy-admin-extend-${request.id}'),
                       onPressed: () => showExtendSheet(context, request),

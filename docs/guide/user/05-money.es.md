@@ -774,14 +774,15 @@ Cuando un cliente al que factura es una empresa que también usa la aplicación,
 
 **Pasos**
 
-1. Pida al cliente su identificador de empresa. Un administrador de esa empresa lo encuentra en **Espacio de coworking**, en **Su identificador de empresa para un proveedor**, y lo copia con **Copiar el identificador**.
+1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio de coworking** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
 2. Abra **Ventas y cobros** y después **Clientes facturados**, y elija el vínculo junto al cliente (**Vincular con su empresa**). Necesita el derecho de gestionar los clientes facturados.
-3. Pegue el identificador y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
+3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
 4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio de coworking** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
 
 **Conviene saber**
 
-- Un identificador que no designa ninguna empresa y el de su propia empresa se rechazan con las mismas palabras: un identificador nunca dice si una empresa existe.
+- Un código mal escrito, usado, caducado o revocado, y un código de su propia empresa, se rechazan con las mismas palabras: un código nunca dice si existió. Los espacios, los guiones y las mayúsculas o minúsculas no importan.
+- La empresa que creó un código ve sus códigos en la misma pantalla, con el día en que cada uno deja de servir, y revoca el que ya no quiere que se use con **Revocar**.
 - Elegir de nuevo **Solicitar a la empresa** tras una respuesta perdida solicita una sola vez. Tras un rechazo puede volver a solicitar: es una nueva solicitud.
 - Cualquiera de las partes termina un vínculo con **Terminar el vínculo**. No se borra nada: la solicitud y su respuesta quedan registradas.
 

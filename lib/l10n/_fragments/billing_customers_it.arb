@@ -37,6 +37,6 @@
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
   "billingCustomerSaveFailed": "Non è stato possibile salvare il cliente. Riprovare.",
-  "billingCustomerLinkTarget": "Scelga un'altra impresa da collegare: deve esistere ed essere diversa dalla Sua. Non è stato salvato nulla.",
+  "billingCustomerLinkTarget": "Questo codice non apre alcuna richiesta: potrebbe essere scritto male, usato, scaduto o revocato, oppure essere della Sua azienda. Chieda un nuovo codice all’azienda. Non è stato salvato nulla.",
   "billingCustomerLinkConflict": "Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla."
 }

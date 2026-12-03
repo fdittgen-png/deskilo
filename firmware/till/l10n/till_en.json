@@ -60,5 +60,22 @@
   "st_ask": "Waiting for a cashier: in Deskilo > Till drawer, choose Sell on this board as me.",
   "st_lease_ended": "The cashier's time on this board ended. Waiting for a cashier.",
   "why_claim": "connection refused (%d)",
-  "btn_connect": "OK"
+  "btn_connect": "OK",
+  "lay_card": "Take a card",
+  "lay_void": "Void a line",
+  "lay_discount": "Discount on a line",
+  "lay_quantity": "Quantity ×",
+  "lay_price": "Change a price",
+  "lay_deposit": "Deposit return",
+  "lay_drawer": "Open the drawer",
+  "lay_reprint": "Reprint the last receipt",
+  "lay_calculator": "Calculator",
+  "lay_scan": "Scan a code",
+  "lay_customer": "Customer and note",
+  "lay_passes": "Studio passes",
+  "lay_cash_notes": "Suggested cash notes",
+  "lay_unknown": "Not on this board",
+  "lay_basket": "Basket",
+  "change": "Change  %s",
+  "lay_gone": "No longer for sale"
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4168 -- the billing customer's link to the business it is, over the RPCs of
-// 1048. A refusal reaches the caller as the server raised it: the command door
+// 1048 and the link codes of 1059 (#4565). A refusal reaches the caller as the server raised it: the command door
 // (runCommand) reads its code, and nothing is retried here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -73,27 +73,71 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
     ];
   }
 
+  static BillingPartyLinkCode _codeOf(JsonReader r) => BillingPartyLinkCode(
+    id: r.stringOrNull('code_id') ?? r.string('id'),
+    createdAt: r.dateTime('created_at'),
+    expiresAt: r.dateTime('expires_at'),
+    revokedAt: r.dateTimeOrNull('revoked_at'),
+    usedAt: r.dateTimeOrNull('used_at'),
+  );
+
   @override
   Future<BillingPartyLink> request(
     String workspaceId,
     String subjectId,
-    String targetWorkspaceId,
+    String code,
     String requestId,
   ) async {
     final answer = await _client.rpc<Object?>(
-      'request_billing_party_link_v1',
+      'request_billing_party_link_by_code_v1',
       params: {
         'p_workspace_id': workspaceId,
         'p_member_id': subjectId,
-        'p_target_workspace_id': targetWorkspaceId,
+        'p_code': code,
         'p_request_id': requestId,
       },
     );
     return _linkOf(
-      JsonReader.of(answer, context: 'request_billing_party_link_v1'),
+      JsonReader.of(answer, context: 'request_billing_party_link_by_code_v1'),
       subjectId: subjectId,
     );
   }
+
+  @override
+  Future<List<BillingPartyLinkCode>> codesOf(String workspaceId) async {
+    final rows = await fetchAllPages(
+      table: 'billing_party_link_codes',
+      build: () => _client
+          .from('billing_party_link_codes')
+          .select('id, created_at, expires_at, revoked_at, used_at')
+          .eq('workspace_id', workspaceId)
+          .order('created_at', ascending: false)
+          .order('id', ascending: true),
+    );
+    return [
+      for (final row in rows)
+        _codeOf(JsonReader(row, context: 'billing_party_link_codes')),
+    ];
+  }
+
+  @override
+  Future<MadeBillingPartyLinkCode> makeCode(
+    String workspaceId,
+    String requestId,
+  ) async {
+    final answer = await _client.rpc<Object?>(
+      'make_billing_party_link_code_v1',
+      params: {'p_workspace_id': workspaceId, 'p_request_id': requestId},
+    );
+    final r = JsonReader.of(answer, context: 'make_billing_party_link_code_v1');
+    return (code: _codeOf(r), text: r.stringOrNull('code'));
+  }
+
+  @override
+  Future<void> revokeCode(String codeId) => _client.rpc<Object?>(
+    'revoke_billing_party_link_code_v1',
+    params: {'p_code_id': codeId},
+  );
 
   @override
   Future<void> decide(String linkId, {required bool accept}) => _client.rpc<Object?>(

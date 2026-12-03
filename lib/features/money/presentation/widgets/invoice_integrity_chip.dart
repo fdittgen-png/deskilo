@@ -21,16 +21,17 @@ class InvoiceIntegrityChip extends ConsumerWidget {
     return FutureBuilder<String>(
       future: ref.read(documentNumberingProvider).verifyInvoiceSignature(invoiceId),
       builder: (context, snapshot) {
-        final status = snapshot.data;
-        if (status == null) return const SizedBox.shrink();
+        final raw = snapshot.data;
+        if (raw == null) return const SizedBox.shrink();
+        final status = _Integrity.values.asNameMap()[raw] ?? _Integrity.unverifiable;
         final (label, color) = switch (status) {
-          'verified' => (l10n.invoiceIntegrityVerified, AppEnvironmentColors.productionOf(Theme.of(context).brightness)),
-          'altered' => (l10n.invoiceIntegrityAltered, Theme.of(context).colorScheme.error),
-          _ => (l10n.invoiceIntegrityUnverifiable, Theme.of(context).colorScheme.outline),
+          _Integrity.verified => (l10n.invoiceIntegrityVerified, AppEnvironmentColors.productionOf(Theme.of(context).brightness)),
+          _Integrity.altered => (l10n.invoiceIntegrityAltered, Theme.of(context).colorScheme.error),
+          _Integrity.unverifiable => (l10n.invoiceIntegrityUnverifiable, Theme.of(context).colorScheme.outline),
         };
         return Chip(
           key: ValueKey('invoice-integrity-$invoiceId'),
-          avatar: Icon(status == 'altered' ? Icons.warning_amber_outlined : Icons.verified_outlined, size: 16, color: color),
+          avatar: Icon(status == _Integrity.altered ? Icons.warning_amber_outlined : Icons.verified_outlined, size: 16, color: color),
           label: Text(label),
           visualDensity: VisualDensity.compact,
         );
@@ -38,3 +39,7 @@ class InvoiceIntegrityChip extends ConsumerWidget {
     );
   }
 }
+
+/// #4418 -- what the signature check answers; the name is the RPC's word,
+/// and any other word reads as [unverifiable].
+enum _Integrity { verified, altered, unverifiable }

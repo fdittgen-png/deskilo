@@ -37,6 +37,6 @@
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
   "billingCustomerSaveFailed": "Le client n'a pas pu être enregistré. Réessayez.",
-  "billingCustomerLinkTarget": "Choisissez une autre entreprise à lier : elle doit exister et être différente de la vôtre. Rien n'a été enregistré.",
+  "billingCustomerLinkTarget": "Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.",
   "billingCustomerLinkConflict": "Cette demande de liaison a déjà été envoyée avec d'autres informations. Rien n'a été enregistré."
 }

@@ -26,6 +26,17 @@ code, so the app knows which board it reads.
 **Keep a cash drawer and its relay physically disconnected.** A pull-down on an input cannot set the state of an
 unknown external circuit; the drawer's pinout, drive stage and pulse are not yet measured (E10, #4461).
 
+## What the till screen shows
+
+With a published layout that sells something (#4589), the board draws it:
+- its pages as tabs, from the tablet grid (else the phone's, else the desk's), each cell at its place and span;
+- item keys at the board's prices, category keys opening their page, the keypad, the basket, and the total with the change once paid;
+- **Take cash**, **Next customer** and **Quantity ×**.
+
+What the board cannot do is drawn greyed out with its name: card, the other function keys, the calculator, the scan field, cash notes, customer note and studio passes. The status line opens the traces.
+
+Without a layout, or with one that sells nothing, the board shows its own screen: the first eight products, the quantity keypad, Pay cash and Next customer. At most 6 pages, 24 cells a page and 24 products are kept (`main/board_layout.h`).
+
 ## What a board keeps
 
 - The settings (`nvs`): Wi-Fi, the Deskilo server and its public key, the role and the language. Written by

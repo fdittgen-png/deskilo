@@ -70,7 +70,7 @@ jobs:
           idf.py -B build-e32r28t size > build-e32r28t/size-report.txt
           git diff --exit-code -- dependencies.lock
       - name: Host tests of the screens in five languages
-        run: bash firmware/till/test/host/run_ui.sh
+        run: IDF_PATH="$RUNNER_TEMP/esp-idf" bash firmware/till/test/host/run_ui.sh
       - name: Keep the images
         uses: actions/upload-artifact@v4
         with:

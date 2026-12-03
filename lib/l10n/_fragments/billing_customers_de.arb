@@ -37,6 +37,6 @@
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerSaveFailed": "Der Kunde konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-  "billingCustomerLinkTarget": "Wählen Sie ein anderes Unternehmen zum Verknüpfen: Es muss existieren und ein anderes als Ihres sein. Es wurde nichts gespeichert.",
+  "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert."
 }

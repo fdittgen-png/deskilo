@@ -4,7 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define MAX_PRODUCTS 8
+// #4589: a published layout may name more products than the fixed screen shows (8): its keys sell up to 24
+#define MAX_PRODUCTS 24
 #define MAX_LINES 24
 
 typedef struct { char id[40]; char name[40]; int price_minor; } product_t;
@@ -45,5 +46,7 @@ typedef struct {
     // #4519 where the board stands with the server (link_t, enroll.h) and the fingerprint the owner compares
     int link;
     char fingerprint[10];
+    // #4589 the published layout's version the board holds (the layout itself is read through the screen's port)
+    uint32_t layout_rev;
     uint32_t version;
 } shared_t;
