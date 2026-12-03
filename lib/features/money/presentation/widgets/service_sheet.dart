@@ -24,10 +24,12 @@ import '../../../../core/ui/form_kit.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_category.dart';
 import '../../domain/service_item.dart';
+import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_category_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
+import 'service_session_fields.dart';
 import 'vat_rate_field.dart';
 
 /// Opens and saves the service editor.
@@ -119,6 +121,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   late bool _public;
   late String _vatRateId;
   late SupplyClass _supplyClass;
+  // #3630 -- how it is offered as a session, while the sessions are on
+  late final ServiceSessionDraft _sessionDraft;
   /// #3552 — each problem under its own field.
   Set<ServiceProblem> _problems = const {};
 
@@ -140,7 +144,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _vatRateId = service?.vatRateId ?? '';
     // #3864 — a new service starts from the business's own switches.
     _supplyClass = service?.supplyClass ?? newServiceSupplyClassIn(ref);
+    _sessionDraft = ServiceSessionDraft(service?.session ?? ServiceSessionFacts.none);
   }
+
+  bool get _sessionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
+
+  /// What the sheet says of the session columns; null while the sessions are off (the row keeps its own).
+  ServiceSessionFacts? get _session => _sessionsOn ? _sessionDraft.facts : null;
 
   @override
   void dispose() {
@@ -149,6 +159,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _description.dispose();
     _duration.dispose();
     _category.dispose();
+    _sessionDraft.dispose();
     super.dispose();
   }
 
@@ -170,6 +181,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
         categoryId: _category.value.id,
         isPublic: _public,
       ),
+      session: _session,
     );
     final problems = serviceProblems(draft);
     setState(() => _problems = problems);
@@ -262,6 +274,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                       '${ServiceLimits.minMinutes}',
                       '${ServiceLimits.maxMinutes}',
                     )
+                  : _problems.contains(ServiceProblem.offeredWithoutDuration)
+                  ? l10n.servicesOfferedNeedsDuration
                   : null,
               keyboardType: TextInputType.number,
             ),
@@ -278,6 +292,12 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 workspaceId: widget.workspaceId,
                 serviceId: widget.service!.id,
                 picked: widget.saleUnit,
+              ),
+            if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions))
+              ServiceSessionFields(
+                key: const ValueKey('services-session-fields'),
+                draft: _sessionDraft,
+                capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
               ),
             SwitchListTile(
               key: const ValueKey('services-public'),

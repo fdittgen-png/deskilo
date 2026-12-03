@@ -22582,6 +22582,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataServicesDesc => 'I servizi in vendita';
 
   @override
+  String get masterDataSessionPractitionersDesc => 'Chi tiene le sessioni.';
+
+  @override
+  String get masterDataSessionRoomsDesc => 'Le sale delle sessioni.';
+
+  @override
   String get masterDataSitesDesc => 'Gli indirizzi e i piani di ciascuno';
 
   @override
@@ -34576,6 +34582,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get servicesInactive => 'Inattivo';
 
   @override
+  String get servicesLevel => 'Livello';
+
+  @override
   String get servicesName => 'Nome';
 
   @override
@@ -34583,6 +34592,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesNotOnPublicPage => 'Non sulla pagina pubblica';
+
+  @override
+  String get servicesOfferedAppointment => 'Un appuntamento';
+
+  @override
+  String get servicesOfferedAs => 'Offerto come';
+
+  @override
+  String get servicesOfferedClass => 'Una lezione';
+
+  @override
+  String get servicesOfferedCourse => 'Un corso';
+
+  @override
+  String get servicesOfferedNeedsDuration =>
+      'Un servizio offerto come sessione ha una durata.';
+
+  @override
+  String get servicesOfferedNone => 'Non è una sessione';
+
+  @override
+  String get servicesOfferedUnknown => 'Offerto in altro modo';
+
+  @override
+  String get servicesOnline => 'Erogato online';
 
   @override
   String get servicesOtherCategory => 'Altri servizi';
@@ -34622,6 +34656,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get servicesRoomKind => 'Tipo di sala';
+
+  @override
   String get servicesSaleUnit => 'Unità di vendita';
 
   @override
@@ -34630,6 +34667,126 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesTitle => 'Servizi';
+
+  @override
+  String get servicesUsualCapacity => 'Capienza abituale';
+
+  @override
+  String servicesUsualCapacityRange(String max) {
+    return 'Una capienza da 1 a $max.';
+  }
+
+  @override
+  String get sessionNameRequired => 'Dagli un nome.';
+
+  @override
+  String get sessionPractitionerAdd => 'Aggiungi un professionista';
+
+  @override
+  String get sessionPractitionerEdit => 'Modifica il professionista';
+
+  @override
+  String get sessionPractitionerName => 'Nome mostrato';
+
+  @override
+  String get sessionPractitionerNew => 'Nuovo professionista';
+
+  @override
+  String get sessionPractitionerNoOfferedServices =>
+      'Nessun servizio è ancora offerto come sessione: sceglilo nella sua scheda.';
+
+  @override
+  String get sessionPractitionerPublicLines => 'Qualche riga di presentazione';
+
+  @override
+  String get sessionPractitionerPublicLinesHint =>
+      'Mostrate sulla pagina pubblica solo con il loro consenso.';
+
+  @override
+  String sessionPractitionerServiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servizi',
+      one: '$count servizio',
+      zero: 'Nessun servizio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPractitionerServices => 'Servizi offerti';
+
+  @override
+  String get sessionPractitionersEmpty => 'Ancora nessun professionista.';
+
+  @override
+  String get sessionPractitionersSubtitle =>
+      'Chi tiene le sessioni e quali servizi offre ciascuno.';
+
+  @override
+  String get sessionPractitionersTitle => 'Professionisti';
+
+  @override
+  String get sessionRestore => 'Ripristina';
+
+  @override
+  String get sessionRetire => 'Ritira';
+
+  @override
+  String get sessionRetiredSection => 'Ritirati';
+
+  @override
+  String get sessionRoomAdd => 'Aggiungi una sala';
+
+  @override
+  String get sessionRoomCapacity => 'Capienza';
+
+  @override
+  String sessionRoomCapacityLine(String kind, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity persone',
+      one: '$capacity persona',
+    );
+    return '$kind · $_temp0';
+  }
+
+  @override
+  String sessionRoomCapacityRange(String max) {
+    return 'Una capienza da 1 a $max.';
+  }
+
+  @override
+  String get sessionRoomEdit => 'Modifica la sala';
+
+  @override
+  String get sessionRoomKind => 'Tipo di sala';
+
+  @override
+  String get sessionRoomKindHint =>
+      'Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.';
+
+  @override
+  String get sessionRoomNameTaken =>
+      'Un\'altra sala in uso ha già questo nome.';
+
+  @override
+  String get sessionRoomNew => 'Nuova sala';
+
+  @override
+  String get sessionRoomsEmpty => 'Ancora nessuna sala.';
+
+  @override
+  String get sessionRoomsSubtitle =>
+      'Le sale in cui si tengono le sessioni, con il loro tipo e il numero di persone che accolgono.';
+
+  @override
+  String get sessionRoomsTitle => 'Sale delle sessioni';
+
+  @override
+  String get sessionSaveFailed => 'Non è stato possibile salvare.';
 
   @override
   String get settingCouldNotSave => 'Impossibile salvare l\'impostazione';

@@ -20,6 +20,7 @@ import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
 import '../../features/money/providers/vat_filing_profile_providers.dart';
 import '../../features/profile/providers/profile_providers.dart' show privacyDataStoresProvider, retentionPoliciesProvider;
+import '../../features/sessions/providers/session_providers.dart' show sessionPractitionersProvider, sessionRoomsProvider;
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -51,5 +52,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.retentionPolicies => retentionPoliciesProvider(workspaceId),
   MasterDataKind.dataStores => privacyDataStoresProvider(workspaceId),
   MasterDataKind.vatFilingProfiles => vatFilingProfilesProvider(workspaceId),
+  MasterDataKind.sessionRooms => sessionRoomsProvider(workspaceId),
+  MasterDataKind.sessionPractitioners => sessionPractitionersProvider(workspaceId),
   MasterDataKind.sites => sitesProvider,
 };

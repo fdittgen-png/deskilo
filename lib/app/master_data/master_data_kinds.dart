@@ -101,6 +101,13 @@ enum MasterDataKind {
     Icons.developer_board_outlined,
     [WorkspaceFeature.counterEmbeddedTerminal],
   ),
+  // #3630 -- the rooms sessions are given in
+  sessionRooms(
+    MasterDataGroup.placesAndStock,
+    Routes.sessionRooms,
+    Icons.meeting_room_outlined,
+    [WorkspaceFeature.sessions],
+  ),
   suppliers(
     MasterDataGroup.partners,
     Routes.moneySuppliers,
@@ -167,6 +174,13 @@ enum MasterDataKind {
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
   ),
+  // #3630 -- who gives the sessions
+  sessionPractitioners(
+    MasterDataGroup.organisation,
+    Routes.sessionPractitioners,
+    Icons.badge_outlined,
+    [WorkspaceFeature.sessions],
+  ),
   sites(
     MasterDataGroup.organisation,
     Routes.settingsSites,
@@ -208,6 +222,8 @@ enum MasterDataKind {
     retentionPolicies => l10n.retentionPoliciesTitle,
     dataStores => l10n.dataStoresTitle,
     vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
+    sessionRooms => l10n.sessionRoomsTitle,
+    sessionPractitioners => l10n.sessionPractitionersTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -234,6 +250,8 @@ enum MasterDataKind {
     retentionPolicies => l10n.masterDataRetentionPoliciesDesc,
     dataStores => l10n.masterDataDataStoresDesc,
     vatFilingProfiles => l10n.vatFilingProfilesSubtitle,
+    sessionRooms => l10n.masterDataSessionRoomsDesc,
+    sessionPractitioners => l10n.masterDataSessionPractitionersDesc,
     sites => l10n.masterDataSitesDesc,
   };
 
