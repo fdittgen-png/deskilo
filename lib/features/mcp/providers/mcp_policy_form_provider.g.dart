@@ -41,7 +41,7 @@ final class McpPolicyFormProvider
   }
 }
 
-String _$mcpPolicyFormHash() => r'cd69adfd5febd1cfa1654199eab49a73c70fea97';
+String _$mcpPolicyFormHash() => r'f9de660d6c534d599ac1eb534d2946e0c2b4a072';
 
 abstract class _$McpPolicyForm extends $Notifier<McpPolicyFormState> {
   McpPolicyFormState build();

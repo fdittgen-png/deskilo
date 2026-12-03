@@ -48,9 +48,9 @@ List<BiShare>? seatTimeComposition(SeatCapacityKpi k, SeatTimeLabels labels) {
   if (reservedWithin < -0.005 || free < -0.005 || closed < -0.005) return null;
   double part(double v) => v < 0 ? 0 : v;
   final parts = [
-    ('reserved', labels.reserved, part(reservedWithin)),
-    ('free', labels.free, part(free)),
-    ('closed', labels.closed, part(closed)),
+    (BiPart.reserved.name, labels.reserved, part(reservedWithin)),
+    (BiPart.free.name, labels.free, part(free)),
+    (BiPart.closed.name, labels.closed, part(closed)),
   ];
   final whole = parts.fold<double>(0, (a, p) => a + p.$3);
   if (whole <= 0) return null;
@@ -74,17 +74,21 @@ List<BiShare>? collectionComposition({
   return [
     if (collected > 0)
       BiShare(
-        key: 'collected',
+        key: BiPart.collected.name,
         label: collectedLabel,
         value: collected,
         share: collected / invoiced,
       ),
     if (outstanding > 0)
       BiShare(
-        key: 'outstanding',
+        key: BiPart.outstanding.name,
         label: outstandingLabel,
         value: outstanding,
         share: outstanding / invoiced,
       ),
   ];
 }
+
+/// #4418 -- the parts a composition splits a figure into; each name is its
+/// share's key.
+enum BiPart { reserved, free, closed, collected, outstanding }

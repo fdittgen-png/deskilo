@@ -15,6 +15,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/vat/mandate_duty.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/setup_obligations.dart';
 import '../../providers/workspace_providers.dart';
@@ -85,13 +86,13 @@ class SetupObligationsCard extends ConsumerWidget {
         format.moneyIn(o.currency).formatMinor(o.cents!),
       );
     }
-    final duty = switch (o.detail) {
-      'receive_all' => l10n.eInvoiceMandateReceiveAll,
-      'issue_large' => l10n.eInvoiceMandateIssueLarge,
-      'issue_all' => l10n.eInvoiceMandateIssueAll,
-      'e_reporting' => l10n.eInvoiceMandateEReporting,
-      'invoice_records' => l10n.eInvoiceMandateInvoiceRecords,
-      _ => o.detail,
+    final duty = switch (MandateDuty.fromWire(o.detail)) {
+      MandateDuty.receiveAll => l10n.eInvoiceMandateReceiveAll,
+      MandateDuty.issueLarge => l10n.eInvoiceMandateIssueLarge,
+      MandateDuty.issueAll => l10n.eInvoiceMandateIssueAll,
+      MandateDuty.eReporting => l10n.eInvoiceMandateEReporting,
+      MandateDuty.invoiceRecords => l10n.eInvoiceMandateInvoiceRecords,
+      null => o.detail,
     };
     final from = o.from!;
     final date = format.dates(DateShape.date).format(DateTime.parse(from));

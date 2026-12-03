@@ -57350,6 +57350,10 @@
   "@tillDrawerNoTillsPerson": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerNotPrinter": "This till's cash drawer is not opened by its printer: see the till's settings in Till drawer.",
+  "@tillDrawerNotPrinter": {
+    "description": "#4368 till: the Open drawer key on a till whose drawer is set to open from nothing or from its till board"
+  },
   "tillDrawerNotSet": "No cash drawer is set on this till's printer.",
   "@tillDrawerNotSet": {
     "description": "#4368 the Open drawer key"
@@ -57435,6 +57439,30 @@
   "tillDrawerTillActive": "In use",
   "@tillDrawerTillActive": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerTillDrawer": "Cash drawer opens from",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "As this device's printer is set",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "One choice for the till, so a printer and a board never open the same drawer.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Nothing: it is opened by hand",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "The receipt printer",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "The till board",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
   },
   "tillDrawerTillName": "Name of the till",
   "@tillDrawerTillName": {

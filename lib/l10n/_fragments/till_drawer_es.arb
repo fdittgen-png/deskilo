@@ -142,5 +142,29 @@
   "tillDrawerTillReceiptHint": "El cajero puede seguir imprimiendo o mostrando el tique.",
   "@tillDrawerTillReceiptHint": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillDrawer": "El cajón se abre con",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Según la impresora de este dispositivo",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Nada: se abre a mano",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "La impresora de tiques",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "El terminal de caja",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Una sola elección por caja: una impresora y un terminal nunca abren el mismo cajón.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
   }
 }

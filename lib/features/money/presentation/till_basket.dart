@@ -16,7 +16,7 @@ import '../../../core/trace/till_price_refusal.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
-import '../domain/till_drawer.dart' show TillReceiptOffer;
+import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
 import 'till_keypad_pad.dart';
@@ -44,6 +44,7 @@ class TillBasket extends StatelessWidget {
     this.onSendOffline,
     this.onDiscardOffline,
     this.receiptOffer,
+    this.drawerTransport,
     this.onReceipt,
     this.onCard,
     this.onCardAnswer,
@@ -68,6 +69,9 @@ class TillBasket extends StatelessWidget {
 
   /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
   final TillReceiptOffer? receiptOffer;
+
+  /// #4368 -- what opens this till's cash drawer; null leaves it to the device's printer setting.
+  final TillDrawerTransport? drawerTransport;
   /// #4184 -- opens the frozen document of the sale just made.
   final void Function(String receiptId)? onReceipt;
 
@@ -160,8 +164,8 @@ class TillBasket extends StatelessWidget {
                     // a sale recorded offline has no frozen document until the server has received it
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
                     print: switch ((offline.sale, state.draft)) {
-                      (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale, offer: receiptOffer),
-                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId), customer: customer),
+                      (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale, offer: receiptOffer, drawer: drawerTransport),
+                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, drawer: drawerTransport, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId), customer: customer),
                       _ => null,
                     },
                   )

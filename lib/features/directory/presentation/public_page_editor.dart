@@ -252,7 +252,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
                           controller: _controllers[field]!,
                           enabled: !_busy,
                           maxLength: TextLimits.publicPageField,
-                          maxLines: field == 'description' || field == 'plans'
+                          maxLines: publicLongTextFields.contains(field)
                               ? 3
                               : 1,
                           onChanged: (_) => _override(field),

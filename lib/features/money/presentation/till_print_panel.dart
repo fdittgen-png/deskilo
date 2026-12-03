@@ -22,7 +22,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
-import '../domain/till_drawer.dart' show TillReceiptOffer;
+import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
+import '../domain/till_drawer_transport.dart' show printerOpensDrawer;
 import '../domain/till_offline.dart';
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
@@ -35,12 +36,12 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.onShare, this.customer = ''})
+  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.drawer, this.onShare, this.customer = ''})
     : offline = null;
 
   /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost. The till's
   /// [offer] holds offline too; such a sale has no document to share until the server has it, so it has no [onShare].
-  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer})
+  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer, this.drawer})
     : draft = null,
       lines = const [],
       changeMinor = offline.changeMinor,
@@ -51,6 +52,9 @@ class TillPrintPanel extends ConsumerStatefulWidget {
   /// #4366 -- what the till offers of the receipt: printed by itself, or not (shared or nothing); null is the device's
   /// printer setting.
   final TillReceiptOffer? offer;
+
+  /// #4368 -- what opens the till's cash drawer; this device's printer kicks it only for the printer or none named.
+  final TillDrawerTransport? drawer;
 
   /// Opens the receipt to be shared: called once, as the sale is made, when [offer] is to share it.
   final VoidCallback? onShare;
@@ -104,7 +108,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
     };
     if (printNow) {
       await _print();
-    } else if (settings.drawer && widget.cash) {
+    } else if (widget.cash && printerOpensDrawer(widget.drawer, settings)) {
       await _kick(settings);
     }
   }
@@ -168,7 +172,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
       if (web) {
         await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
       } else {
-        await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings, kickDrawer: widget.cash && !_drawerKicked));
+        await ref.read(receiptSenderProvider(settings)).send(tillPrintJob(receipt: receipt, settings: settings, kickDrawer: widget.cash && !_drawerKicked && printerOpensDrawer(widget.drawer, settings)));
       }
       _drawerKicked = true;
       _sent++;

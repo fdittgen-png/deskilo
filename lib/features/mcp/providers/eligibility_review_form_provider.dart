@@ -19,8 +19,8 @@ class EligibilityReviewFormState {
 
   final bool busy;
 
-  /// The last decision's status name; null before one.
-  final String? outcome;
+  /// The last decision's status; null before one, or when it failed.
+  final EligibilityDecisionStatus? outcome;
 
   /// #1809 — the maximum being edited; null until the server's is read.
   final Set<String>? maximum;
@@ -36,7 +36,7 @@ class EligibilityReviewForm extends _$EligibilityReviewForm {
 
   void _set({
     bool? busy,
-    String? Function()? outcome,
+    EligibilityDecisionStatus? Function()? outcome,
     Set<String>? Function()? maximum,
     MaximumOutcome? maximumOutcome,
   }) => state = EligibilityReviewFormState(
@@ -56,8 +56,8 @@ class EligibilityReviewForm extends _$EligibilityReviewForm {
   /// Ends the running request without changing what the page says.
   void release() => _set(busy: false);
 
-  /// Ends a decision; [outcome] is its status name, null when it failed.
-  void decided(String? outcome) => _set(busy: false, outcome: () => outcome);
+  /// Ends a decision; [outcome] is its status, null when it failed.
+  void decided(EligibilityDecisionStatus? outcome) => _set(busy: false, outcome: () => outcome);
 
   /// Ends a save of the maximum: a saved one starts again from the server's.
   void maximumSaved({required bool saved}) => _set(

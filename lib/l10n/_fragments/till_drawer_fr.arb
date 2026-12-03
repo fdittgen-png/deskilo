@@ -142,5 +142,29 @@
   "tillDrawerTillReceiptHint": "Le caissier peut toujours imprimer ou montrer le ticket.",
   "@tillDrawerTillReceiptHint": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillDrawer": "Le tiroir s'ouvre par",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Selon l'imprimante de cet appareil",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Rien : il s'ouvre à la main",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "L'imprimante de tickets",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "Le terminal de caisse",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Un seul choix par caisse : une imprimante et un terminal n'ouvrent jamais le même tiroir.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
   }
 }

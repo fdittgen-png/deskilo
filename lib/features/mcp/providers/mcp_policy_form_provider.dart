@@ -24,14 +24,14 @@ class McpPolicyFormState {
   final McpPolicy? base;
   final bool busy;
 
-  /// The last save's status name, shown as a banner.
-  final String? outcome;
+  /// The last save's status, shown as a banner.
+  final PolicySaveStatus? outcome;
 
   McpPolicyFormState _with({
     McpPolicyDraft? draft,
     McpPolicy? base,
     bool? busy,
-    String? outcome,
+    PolicySaveStatus? outcome,
     bool restart = false,
   }) => McpPolicyFormState(
     draft: restart ? null : draft ?? this.draft,
@@ -72,7 +72,7 @@ class McpPolicyForm extends _$McpPolicyForm {
   void endSave(PolicySaveResult? result) {
     state = state._with(
       busy: false,
-      outcome: result?.status.name,
+      outcome: result?.status,
       restart: result != null,
     );
   }

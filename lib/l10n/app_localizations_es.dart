@@ -44364,6 +44364,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no se ha creado ninguna caja. La añade quien gestiona las sedes.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'El cajón de esta caja no lo abre su impresora: vea los ajustes de la caja en Cajón de caja.';
+
+  @override
   String get tillDrawerNotSet =>
       'No hay cajón configurado en la impresora de esta caja.';
 
@@ -44433,6 +44437,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'En uso';
+
+  @override
+  String get tillDrawerTillDrawer => 'El cajón se abre con';
+
+  @override
+  String get tillDrawerTillDrawerDevice =>
+      'Según la impresora de este dispositivo';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'Una sola elección por caja: una impresora y un terminal nunca abren el mismo cajón.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Nada: se abre a mano';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'La impresora de tiques';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'El terminal de caja';
 
   @override
   String get tillDrawerTillName => 'Nombre de la caja';
