@@ -92,14 +92,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   /// #3283 — the groups unfold and each question takes the focus, for the
   /// error summary's way to the first unresolved one.
   static const _questionGroups = {
-    _QuestionGroup.bookings: ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
-    _QuestionGroup.money: [
+    SetupQuestionArea.bookings: ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
+    SetupQuestionArea.money: [
       'members_owe_money',
       'issue_invoices',
       'pay_online',
       'vat_registered',
     ],
-    _QuestionGroup.operations: [
+    SetupQuestionArea.operations: [
       'association',
       'keep_books',
       'tracks_purchases',
@@ -202,17 +202,18 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                 for (final MapEntry(key: id, value: questions)
                     in _questionGroups.entries)
                   SetupQuestionGroup(
-                    id: id.name,
+                    id: id,
                     title: switch (id) {
-                      _QuestionGroup.bookings => l10n.setupChoicesBookings,
-                      _QuestionGroup.money => l10n.setupChoicesMoney,
-                      _QuestionGroup.operations => l10n.setupChoicesOperations,
+                      SetupQuestionArea.bookings => l10n.setupChoicesBookings,
+                      SetupQuestionArea.money => l10n.setupChoicesMoney,
+                      SetupQuestionArea.operations =>
+                        l10n.setupChoicesOperations,
                     },
                     questions: questions,
                     answers: _answers,
                     unknown: _unknown,
                     busy: _busy,
-                    open: id == _QuestionGroup.bookings,
+                    open: id == SetupQuestionArea.bookings,
                     controller: _groups[id]!,
                     focusOf: (q) => _focus.putIfAbsent(q, FocusNode.new),
                     onAnswer: _answer,
@@ -489,6 +490,3 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       ) ??
       false;
 }
-
-/// #4418 -- the groups the setup questions unfold in.
-enum _QuestionGroup { bookings, money, operations }
