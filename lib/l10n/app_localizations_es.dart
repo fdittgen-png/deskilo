@@ -15437,6 +15437,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Versión del software';
 
   @override
+  String get goodsDeliverAction => 'Entregar';
+
+  @override
+  String get goodsDeliverDone => 'Entregado.';
+
+  @override
+  String get goodsDeliverMalformed => 'Escriba una cantidad, como 2 o 1,5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'Quedan como máximo $left por entregar.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'Una cantidad entregada no es negativa.';
+
+  @override
+  String get goodsDeliverNothing =>
+      'Escriba una cantidad en al menos una línea.';
+
+  @override
+  String get goodsDeliverQuantity => 'Cantidad entregada ahora';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Entregar mercancías';
+
+  @override
+  String get goodsDeliveriesTitle => 'Entregas';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'Más de lo que queda por entregar en una línea, quizá entregado entretanto: vuelva a leer las líneas.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'Este documento o una de sus líneas no se puede entregar: solo las mercancías de una factura emitida o de un presupuesto aceptado.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Las entregas de mercancías están desactivadas en esta empresa: la factura sacó sus mercancías al emitirse.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'Una línea cuyas piezas están nombradas se entrega entera.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    return '$date: $count líneas';
+  }
+
+  @override
+  String get goodsLineDone => 'Entregado por completo';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return 'Quedan $left de $ordered por entregar';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'Por entregar';
+
+  @override
   String get groupAnnounceOnly => 'Solo los admins pueden escribir';
 
   @override

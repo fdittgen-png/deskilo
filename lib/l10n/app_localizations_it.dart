@@ -15448,6 +15448,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Versione del software';
 
   @override
+  String get goodsDeliverAction => 'Consegnare';
+
+  @override
+  String get goodsDeliverDone => 'Consegnato.';
+
+  @override
+  String get goodsDeliverMalformed => 'Inserisca una quantità, come 2 o 1,5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'Restano al massimo $left da consegnare.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'Una quantità consegnata non è negativa.';
+
+  @override
+  String get goodsDeliverNothing =>
+      'Inserisca una quantità su almeno una riga.';
+
+  @override
+  String get goodsDeliverQuantity => 'Quantità consegnata ora';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Consegnare merci';
+
+  @override
+  String get goodsDeliveriesTitle => 'Consegne';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'Questo documento o una sua riga non può essere consegnato: solo le merci di una fattura emessa o di un preventivo accettato.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Le consegne di merci sono disattivate in questa attività: la fattura ha scaricato le merci all\'emissione.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'Una riga i cui pezzi sono nominati si consegna per intero.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    return '$date: $count righe';
+  }
+
+  @override
+  String get goodsLineDone => 'Consegnato per intero';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left di $ordered ancora da consegnare';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'Da consegnare';
+
+  @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
 
   @override

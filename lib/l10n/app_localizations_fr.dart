@@ -15506,6 +15506,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Version du logiciel';
 
   @override
+  String get goodsDeliverAction => 'Livrer';
+
+  @override
+  String get goodsDeliverDone => 'Livré.';
+
+  @override
+  String get goodsDeliverMalformed =>
+      'Saisissez une quantité, par exemple 2 ou 1,5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'Il reste au plus $left à livrer.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'Une quantité livrée n\'est pas négative.';
+
+  @override
+  String get goodsDeliverNothing =>
+      'Saisissez une quantité sur au moins une ligne.';
+
+  @override
+  String get goodsDeliverQuantity => 'Quantité livrée maintenant';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Livrer des marchandises';
+
+  @override
+  String get goodsDeliveriesTitle => 'Livraisons';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'Plus que ce qui reste à livrer sur une ligne, peut-être livré entre-temps : relisez les lignes.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'Ce document ou l\'une de ses lignes ne peut pas être livré : seules les marchandises d\'une facture émise ou d\'un devis accepté le sont.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Les livraisons de marchandises sont désactivées dans cette entreprise : la facture a sorti ses marchandises à son émission.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'Une ligne dont les pièces sont nommées se livre en entier.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    return '$date : $count lignes';
+  }
+
+  @override
+  String get goodsLineDone => 'Entièrement livré';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left sur $ordered restent à livrer';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'À livrer';
+
+  @override
   String get groupAnnounceOnly => 'Seuls les admins peuvent écrire';
 
   @override
