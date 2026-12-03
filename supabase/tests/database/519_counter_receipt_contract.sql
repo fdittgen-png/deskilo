@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4184 (0891-0893, CS1): the counter's contract. The registry of country operations says supported only with an
--- adapter and never for Italy or for a case that declares a fiscal register; the readiness of a business is what
+-- adapter and never for Italy or for a case that declares a fiscal register (#4369, 1067: but Germany's, where the cloud
+-- TSE adapter signs issue_receipt, reconcile_tender and sign_fiscal); the readiness of a business is what
 -- the registry says AND an implemented adapter (a registry row alone opens nothing); the gate refuses an
 -- unsupported operation (DKL01) with its reason; a finalized receipt, its lines and a tender's amount are never
 -- edited; a correction is a new receipt that cites the original; the same source finalizes once; the tables take
@@ -61,7 +62,9 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 select is((select count(*)::int from public.counter_country_operations), 32, 'the registry has 8 rows for each of the four countries');
 select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR',
   'only FR, DE and ES have a supported operation: Italy has none');
-select is((select count(*)::int from public.counter_country_operations where outcome = 'supported' and regime <> 'none'), 0, 'and none is supported under a declared fiscal register');
+select is((select string_agg(country_code || ':' || operation || ':' || adapter, ',' order by operation) from public.counter_country_operations where outcome = 'supported' and regime <> 'none'),
+  'DE:issue_receipt:fiskaly_sign_de_v2,DE:reconcile_tender:fiskaly_sign_de_v2,DE:sign_fiscal:fiskaly_sign_de_v2',
+  'under a declared fiscal register only an adapter that signs serves: Germany''s cloud TSE (1067), nothing else');
 select is((select count(*)::int from public.counter_country_operations where outcome = 'supported' and (adapter is null or evidence = '')), 0, 'a supported row names its adapter and its evidence');
 select is((select count(*)::int from public.counter_country_operations where confirmed), 0, 'no row claims a confirmation no tax professional gave');
 
