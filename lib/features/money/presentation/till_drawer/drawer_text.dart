@@ -39,7 +39,7 @@ String _drawerRefusalName(Object error) {
 }
 
 /// Whether [error] says the count differs and needs its reason.
-bool drawerAsksDifferenceReason(Object error) => refusalCodeOf(error).code == DkCode.dkl13 && _drawerRefusalReason(error) == 'difference_reason';
+bool drawerAsksDifferenceReason(Object error) => refusalCodeOf(error).code == DkCode.dkl13 && _drawerRefusalReason(error) == drawerRefusalDifferenceReason;
 
 /// The specific words of a till refusal, or null when the code and reason have none of their own.
 String? drawerRefusalText(AppLocalizations l10n, Object error) {
@@ -59,7 +59,7 @@ String? drawerRefusalText(AppLocalizations l10n, Object error) {
     (DkCode.dkl13, 'category_name_taken') => l10n.tillCategoriesNameTaken,
     (DkCode.dkg04, 'till_category') => l10n.tillCategoriesUnknown,
     (DkCode.dkl13, 'above_limit') => l10n.tillDrawerRefusalAboveLimit,
-    (DkCode.dkl13, 'difference_reason') => l10n.tillDrawerRefusalDifference,
+    (DkCode.dkl13, drawerRefusalDifferenceReason) => l10n.tillDrawerRefusalDifference,
     (DkCode.dkl14, 'till_open') => l10n.tillDayRefusalTillOpen(_drawerRefusalName(error)),
     (DkCode.dkl14, 'day_closed') => l10n.tillDayRefusalClosed,
     (DkCode.dkl14, 'nothing_to_close') => l10n.tillDayRefusalNothing,
