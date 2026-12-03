@@ -72,7 +72,8 @@ class _Read extends ConsumerWidget {
               data: (items) => _Preview(
                 view: tillBoardViewOf(layout, {
                   for (final i in items)
-                    if (i.active) i.id,
+                    // what the board's catalogue sells (counter_board_catalogue_v1): active and sellable
+                    if (i.active && i.sellable) i.id,
                 }),
                 names: {for (final i in items) i.id: i.name},
               ),
