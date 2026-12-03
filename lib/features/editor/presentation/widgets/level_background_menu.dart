@@ -20,14 +20,17 @@ class LevelBackgroundMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PopupMenuButton<String>(
+    return PopupMenuButton<_BackgroundAction>(
       key: const ValueKey('level-canvas-editor-background-image'),
       icon: const Icon(Icons.image_outlined),
       tooltip: l10n.editorBackgroundImage,
-      onSelected: (v) => v == 'set' ? onSet() : onRemove(),
+      onSelected: (v) => switch (v) {
+        _BackgroundAction.set => onSet(),
+        _BackgroundAction.remove => onRemove(),
+      },
       itemBuilder: (context) => [
         PopupMenuItem(
-          value: 'set',
+          value: _BackgroundAction.set,
           child: Text(
             hasBackground
                 ? l10n.editorBackgroundReplace
@@ -36,10 +39,12 @@ class LevelBackgroundMenu extends StatelessWidget {
         ),
         if (hasBackground)
           PopupMenuItem(
-            value: 'remove',
+            value: _BackgroundAction.remove,
             child: Text(l10n.editorBackgroundRemove),
           ),
       ],
     );
   }
 }
+
+enum _BackgroundAction { set, remove }

@@ -99,7 +99,7 @@ class _KioskSigninWhereCardState extends ConsumerState<KioskSigninWhereCard> {
     final editable =
         definition != null &&
         definition.editable &&
-        widget.settings.revision != 'defaults' &&
+        !widget.settings.holdsDefaultsOnly &&
         !_busy;
     final value = definition == null
         ? _kiosksOnly

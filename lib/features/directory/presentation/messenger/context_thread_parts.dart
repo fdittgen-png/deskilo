@@ -180,7 +180,7 @@ class ThreadRefsWorkspacePicker extends StatelessWidget {
                   value: w.id,
                   child: EnvironmentLabel(
                     w.name,
-                    isProd: w.environment == 'prod',
+                    isProd: w.env.isProduction,
                   ),
                 ),
             ],
