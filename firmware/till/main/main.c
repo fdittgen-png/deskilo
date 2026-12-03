@@ -25,6 +25,7 @@
 #include "boot_button.h"
 #include "money_text.h"
 #include "pending.h"
+#include "pending_report.h"
 #include "trace.h"
 #include "strings.h"
 #include "basket.h"
@@ -97,12 +98,11 @@ static void set_phase(int phase, const char *status) {
     xSemaphoreGive(s_lock);
 }
 
-// #4455 -- whether the server has yet to hear the payment the board keeps (or that it keeps none): set at start and
-// whenever the kept payment changes, cleared once the server took the report
-static bool s_report_due = true;
+// #4455 -- whether the server has yet to hear the payment the board keeps (or that it keeps none): pending_report.h
+static pending_report_t s_report = {.due = true};
 static int save_attempt(const void *a) {
     if (pending_save((const pending_t *)a) != ESP_OK) return 1;
-    s_report_due = true;
+    pending_report_changed(&s_report);
     return 0;
 }
 
@@ -112,20 +112,15 @@ static pay_result_t send_attempt(const void *a, char *number, int ncap, char *wh
     return api_finalize_cash((const pending_t *)a, number, ncap, why, cap);
 }
 
-// #4455 -- the kept payment told to the server when it changed: one try now and then (every [ticks] idle seconds), never
-// more; a payment of another business is not this binding's to report
+// #4455 -- the kept payment told to the server when it changed: one try now and then, never more (pending_report.h)
 static bool pending_here(const pending_t *p);
 static void report_pending(void) {
-    static int wait;
-    if (!s_report_due || wait-- > 0) return;
-    wait = 30;
+    if (!pending_report_tick(&s_report)) return;
     pending_t p;
     bool kept = pending_load(&p);
-    if (kept && !pending_here(&p)) { s_report_due = false; return; }
-    if (api_report_pending(kept ? p.request_id : NULL, kept ? p.receipt_id : NULL, kept ? p.total_minor : 0, kept ? p.currency : NULL)) {
-        s_report_due = false;
-        wait = 0;
-    }
+    if (kept && !pending_here(&p)) { pending_report_done(&s_report, true, false); return; }
+    pending_report_done(&s_report, false,
+                        api_report_pending(kept ? p.request_id : NULL, kept ? p.receipt_id : NULL, kept ? p.total_minor : 0, kept ? p.currency : NULL));
 }
 
 // ---- #4519: the board's link with the server: connected by the owner's code, approved, asking for a cashier, selling ----
@@ -162,6 +157,7 @@ static void link_until_selling(void) {
             enroll_code_unpack(c.value, code);
             set_status(T(S_ST_SENDING));
             if (api_claim(code, status, sizeof status, why, sizeof why)) { trace("connection code taken: %s", status); set_link(link_of_status(status)); }
+            else if (claim_refusal_of(why) == CLAIM_PENDING_PAYMENT) { set_status(T(S_ST_CODE_PENDING)); trace("connection code refused: %s", why); }
             else { char t[96]; snprintf(t, sizeof t, T(S_ST_CODE_REFUSED), why); set_status(t); trace("connection code refused: %s", why); }
             continue;
         }
@@ -217,7 +213,7 @@ static void conclude(const pending_t *p, pay_result_t r, const char *number, con
         snprintf(paid.number, sizeof paid.number, "%s", number);
         snprintf(paid.currency, sizeof paid.currency, "%s", p->currency);
         if (pending_settle(&paid) != ESP_OK) trace("paid %s, but the answer is not kept yet", number);   // a replay finds it again
-        s_report_due = true;
+        pending_report_changed(&s_report);
         char ch[40], st[120];
         money(ch, sizeof ch, p->given_minor - p->total_minor, p->currency);
         snprintf(st, sizeof st, T(S_ST_PAID), number, ch);
@@ -230,7 +226,7 @@ static void conclude(const pending_t *p, pay_result_t r, const char *number, con
         set_phase(PH_PAID, st);
     } else if (r == PAY_REFUSED) {
         pending_drop();
-        s_report_due = true;
+        pending_report_changed(&s_report);
         fail("pay", why);
         char st[120];
         snprintf(st, sizeof st, T(S_ST_NOT_PAID), why);

@@ -27,3 +27,8 @@ typedef enum { LINK_SELLING, LINK_ENROLL, LINK_PENDING, LINK_ASKING } link_t;   
 link_t link_on(link_t now, const char *reason);
 // The link an enrollment status of [status] ("pending_approval", "paired") gives.
 link_t link_of_status(const char *status);
+
+// #4455 -- what the board says of a connection code the server did not take: a board that keeps a payment it has not
+// settled stays with its till and business until it is (the server's reason pending_payment); the rest names the reason.
+typedef enum { CLAIM_REFUSED, CLAIM_PENDING_PAYMENT } claim_refusal_t;
+claim_refusal_t claim_refusal_of(const char *reason);

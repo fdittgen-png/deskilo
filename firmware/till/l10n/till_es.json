@@ -57,6 +57,7 @@
   "st_connect": "Conecte este terminal: escriba el código de Deskilo > Dispositivos.",
   "st_code_bad": "Un código tiene 12 símbolos: 0–9 y A–Z sin I, L, O ni U.",
   "st_code_refused": "El código no se aceptó (%s). Pida uno nuevo en Deskilo > Dispositivos.",
+  "st_code_pending": "Un pago de este terminal no está cerrado: conéctelo a su caja y ciérrelo primero.",
   "st_approve": "Esperando al propietario: apruebe este terminal en Deskilo > Dispositivos. Huella %s.",
   "st_ask": "Esperando un cajero: en Deskilo > Cajón de caja, elija Vender en este terminal a mi nombre.",
   "st_lease_ended": "El tiempo del cajero en este terminal terminó. Esperando un cajero.",
