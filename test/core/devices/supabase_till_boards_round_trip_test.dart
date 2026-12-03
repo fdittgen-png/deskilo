@@ -65,14 +65,15 @@ void main() {
   ];
   final code0 = owners.first['params']! as Map<String, Object?>;
 
-  test('the recorded run is the round trip: the board claims the code once, its second claim is refused', () {
-    final claims = [
+  test('the recorded run is the round trip: the board claims the code once, its second claim is refused, it reports a payment', () {
+    final board = [
       for (final s in all)
-        if (s['by'] == 'board') s['answer']! as Map<String, Object?>,
+        if (s['by'] == 'board') (fn: s['fn'], answer: s['answer']! as Map<String, Object?>),
     ];
-    expect(claims.map((c) => c['ok'] == true ? c['status'] : c['reason']), [
+    expect(board.map((b) => b.answer['ok'] == true ? b.answer['status'] ?? b.fn : b.answer['reason']), [
       'pending_approval',
       'pair_used',
+      'till_terminal_pending_report_v1',
     ]);
   });
 
@@ -96,7 +97,7 @@ void main() {
     );
     expect(
       [code.code, code.expiresAt],
-      ['9559-FC12-VDF8', DateTime.utc(2026, 12, 3, 5, 35, 37, 147, 764)],
+      ['MNF8-PD0N-DEVH', DateTime.utc(2026, 12, 3, 8, 7, 50, 504, 315)],
     );
 
     final waiting = (await boards.boards(ws)).single;
@@ -128,7 +129,13 @@ void main() {
       ),
     );
     await boards.approve(waiting.id, waiting.fingerprint);
-    expect((await boards.boards(ws)).single.status, TillBoardStatus.paired);
+    // the board then reports the payment it keeps: the owner's list names it, and when the board was last heard
+    final paired = (await boards.boards(ws)).single;
+    expect(paired.status, TillBoardStatus.paired);
+    final p = paired.pending!;
+    expect([p.amountMinor, p.currency, p.requestId], ['1250', 'EUR', '00000000-0000-4000-8000-445500000701']);
+    expect(paired.lastSeen, DateTime.utc(2026, 12, 3, 8, 2, 50, 504, 315));
+    expect(waiting.pending, isNull, reason: 'before the report it kept none');
 
     await expectLater(
       boards.revoke(waiting.id),
@@ -141,7 +148,7 @@ void main() {
       ),
       reason: 'another business\'s owner',
     );
-    expect(await boards.revoke(waiting.id), isTrue);
+    expect(await boards.revoke(waiting.id), isTrue, reason: 'a board that keeps a payment stays removable');
     expect(await boards.boards(ws), isEmpty);
     expect(
       await boards.revoke(waiting.id),
