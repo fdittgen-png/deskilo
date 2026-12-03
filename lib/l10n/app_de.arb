@@ -26104,6 +26104,27 @@
   "tillDrawerTillSave": "Kasse speichern",
   "tillDrawerTitle": "Kassenschublade",
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
+  "tillJournalKept": "Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Für dieses Unternehmen gilt in Frankreich eine Kassenpflicht: Schalten Sie das Kassenjournal (Frankreich) unter Einstellungen › Funktionen ein, bevor die Kasse verkauft, zählt oder abschließt.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Ein Monat wird als JJJJ-MM abgeschlossen, ein Jahr als JJJJ.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries} Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillKeysTitle": "Schnelltasten",
@@ -26542,6 +26563,10 @@
   "tillReadinessCase": "Land {country}, erklärter Fall: {declaration}",
   "tillReadinessConfirmed": "Von einer Steuerberatung bestätigt.",
   "tillReadinessEvidence": "Nachweis: {evidence}",
+  "tillReadinessNotCertified": "Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Ein Verkauf braucht eine Verbindung: Die Kasse verkauft nicht offline, und ein Verkauf, dessen Antwort verloren ging, wartet auf seine Bestätigung.",
   "tillReadinessOpen": "Kassenbereitschaft und Einstellungen",
   "tillReadinessSettings": "Kasseneinstellungen",

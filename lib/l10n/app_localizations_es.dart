@@ -44679,6 +44679,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
 
   @override
+  String get tillJournalKept =>
+      'El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.';
+
+  @override
+  String get tillJournalOff =>
+      'Esta empresa tiene en Francia la obligación de caja registradora: active el diario de caja (Francia) en Ajustes › Funciones antes de que la caja venda, cuente o cierre.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mes se cierra como AAAA-MM y un año como AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    return '$entries asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity en existencias';
   }
@@ -45322,6 +45339,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Prueba: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.';
 
   @override
   String get tillReadinessOffline =>

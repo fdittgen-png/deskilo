@@ -26104,6 +26104,27 @@
   "tillDrawerTillSave": "Guardar la caja",
   "tillDrawerTitle": "Cajón de caja",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
+  "tillJournalKept": "El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Esta empresa tiene en Francia la obligación de caja registradora: active el diario de caja (Francia) en Ajustes › Funciones antes de que la caja venda, cuente o cierre.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Un mes se cierra como AAAA-MM y un año como AAAA.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries} asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
   "tillKeyInStock": "{quantity} en existencias",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Teclas rápidas",
@@ -26542,6 +26563,10 @@
   "tillReadinessCase": "País {country}, caso declarado: {declaration}",
   "tillReadinessConfirmed": "Confirmada por un profesional fiscal.",
   "tillReadinessEvidence": "Prueba: {evidence}",
+  "tillReadinessNotCertified": "Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Una venta necesita conexión: la caja no vende sin conexión, y una venta cuya respuesta se perdió espera a ser confirmada.",
   "tillReadinessOpen": "Disponibilidad y ajustes de la caja",
   "tillReadinessSettings": "Ajustes de la caja",

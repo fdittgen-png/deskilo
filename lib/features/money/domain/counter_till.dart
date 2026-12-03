@@ -480,11 +480,28 @@ enum FiscalObligation {
 /// #4418 -- why the registry gives an operation as unavailable.
 enum TillUnavailableReason {
   unavailable('unavailable'),
-  adapterMissing('adapter_missing');
+  adapterMissing('adapter_missing'),
+
+  /// #4371 -- the adapter exists but what it needs is off in this business (the French journal, `counterIscaFr`).
+  adapterOff('adapter_off');
 
   const TillUnavailableReason(this.wire);
   final String wire;
 
   static TillUnavailableReason? fromWire(String raw) =>
       values.where((r) => r.wire == raw).firstOrNull;
+}
+
+/// #4371 -- the adapters the registry names (`counter_adapters()`); one the app does not know is null.
+enum TillAdapter {
+  counterReceipt('counter_receipt_v1'),
+  fiskalySignDe('fiskaly_sign_de_v2'),
+
+  /// The French till journal: the technical conditions of an unalterable journal, never a certification.
+  iscaFr('isca_fr_v1');
+
+  const TillAdapter(this.wire);
+  final String wire;
+
+  static TillAdapter? fromWire(String raw) => values.where((a) => a.wire == raw).firstOrNull;
 }

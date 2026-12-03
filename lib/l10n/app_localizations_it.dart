@@ -44734,6 +44734,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
 
   @override
+  String get tillJournalKept =>
+      'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String get tillJournalOff =>
+      'Questa attività ha in Francia l\'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mese si chiude come AAAA-MM e un anno come AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    return '$entries registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in giacenza';
   }
@@ -45381,6 +45398,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Prova: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).';
 
   @override
   String get tillReadinessOffline =>

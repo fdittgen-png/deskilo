@@ -44864,6 +44864,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
 
   @override
+  String get tillJournalKept =>
+      'Le journal de caisse est conservé tel qu\'il a été écrit : rien n\'y est modifié ni supprimé.';
+
+  @override
+  String get tillJournalOff =>
+      'Cette entreprise est soumise à l\'obligation de caisse sécurisée en France : activez le journal de caisse (France) dans Paramètres › Fonctions avant que la caisse vende, compte ou clôture.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mois se clôture au format AAAA-MM et une année au format AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    return '$entries écritures de cette période attendent encore leur signature. Elles sont signées en une ou deux minutes ; clôturez la période ensuite.';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity en stock';
   }
@@ -45511,6 +45528,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Preuve : $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Conditions techniques d\'un journal de caisse inaltérable (France) : les enregistrements sont chaînés, signés et clôturés par période. Non certifié : aucun certificat (NF 525 ou équivalent) n\'existe pour ce logiciel.';
 
   @override
   String get tillReadinessOffline =>

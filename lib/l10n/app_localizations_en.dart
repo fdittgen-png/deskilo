@@ -44314,6 +44314,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillFailed => 'The till could not do that. Try again.';
 
   @override
+  String get tillJournalKept =>
+      'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String get tillJournalOff =>
+      'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'A month is closed as YYYY-MM and a year as YYYY.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    return '$entries entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in stock';
   }
@@ -44949,6 +44966,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Proof: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
   @override
   String get tillReadinessOffline =>
