@@ -35,9 +35,9 @@ class ComposerAttachMenu extends StatelessWidget {
   final VoidCallback onMention;
   final ValueChanged<NoteRecordKind> onRecord;
 
-  PopupMenuItem<String> _item(
+  PopupMenuItem<Object> _item(
     String key,
-    String value,
+    Object value,
     IconData icon,
     String label,
   ) => PopupMenuItem(
@@ -53,41 +53,42 @@ class ComposerAttachMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PopupMenuButton<String>(
+    return PopupMenuButton<Object>(
       key: const ValueKey('composer-attach'),
       tooltip: l10n.composerAttach,
       icon: const Icon(Icons.add_circle_outline),
       onSelected: (value) => switch (value) {
-        'reservation' => onReservation(),
-        'space' => onSpace(),
-        'mention' => onMention(),
+        _Attach.reservation => onReservation(),
+        _Attach.space => onSpace(),
+        _Attach.mention => onMention(),
         // #842 — the four new kinds share one picker.
-        _ => onRecord(NoteRecordKind.values.byName(value)),
+        final NoteRecordKind kind => onRecord(kind),
+        _ => null,
       },
       itemBuilder: (context) => [
         _item(
           'member-note-ref-reservation',
-          'reservation',
+          _Attach.reservation,
           Icons.event_available_outlined,
           l10n.noteRefReservation,
         ),
         _item(
           'member-note-ref-space',
-          'space',
+          _Attach.space,
           Icons.chair_outlined,
           l10n.noteRefSpace,
         ),
         for (final kind in kinds)
           _item(
             'member-note-ref-${kind.name}',
-            kind.name,
+            kind,
             noteRecordIcon(kind),
             labelOf(kind),
           ),
         if (withMention)
           _item(
             'member-note-mention',
-            'mention',
+            _Attach.mention,
             Icons.alternate_email,
             l10n.composerMention,
           ),
@@ -95,3 +96,6 @@ class ComposerAttachMenu extends StatelessWidget {
     );
   }
 }
+
+/// #4418 -- what the attach menu offers besides a record kind.
+enum _Attach { reservation, space, mention }

@@ -61,6 +61,26 @@ enum DocumentCategory {
   }
 }
 
+/// #4418 -- the lowest role that reads a library entry.
+enum DocumentAudience {
+  member('member'),
+  admin('admin'),
+  owner('owner');
+
+  const DocumentAudience(this.wire);
+
+  /// The name the server stores.
+  final String wire;
+
+  /// [raw] as this app reads it; null: an audience it does not know.
+  static DocumentAudience? fromWire(String? raw) {
+    for (final a in values) {
+      if (a.wire == raw) return a;
+    }
+    return null;
+  }
+}
+
 /// One entry of the workspace document library (#500, 0099): a LINK to
 /// a document living in whatever system the workspace already uses.
 /// The provider only decides the icon and the wording — authentication
@@ -115,7 +135,9 @@ class WorkspaceDocument implements SystemStamped {
     'link',
   ];
 
-  static const List<String> roles = ['member', 'admin', 'owner'];
+  static final List<String> roles = [
+    for (final a in DocumentAudience.values) a.wire,
+  ];
 
   factory WorkspaceDocument.fromRow(Map<String, dynamic> row) =>
       WorkspaceDocument(
