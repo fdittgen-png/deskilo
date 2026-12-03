@@ -5,7 +5,7 @@
 // invoices print; it is stated, never inferred.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../domain/customer_capacity.dart';
+import '../../../core/parties/customer_capacity.dart';
 import '../domain/member.dart';
 import '../domain/workspace_repository.dart';
 import '../providers/workspace_providers.dart';
