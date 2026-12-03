@@ -58,3 +58,7 @@ int board_layout_read(const struct cJSON *layout, const product_t *products, int
 // Whether the board draws [l] instead of its fixed screen: a key sells something on it (an item still sold, or a
 // category key).
 bool board_layout_sells(const board_layout_t *l);
+
+// The widths of a row of [n] tabs: each as wide as its label needs ([content], padding included), and all of them with
+// their [gap]s never wider than [avail]; when the labels do not fit, each gives up width in proportion to its own.
+void board_layout_tab_widths(const int *content, int n, int avail, int gap, int *out);
