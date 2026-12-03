@@ -44652,6 +44652,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?';
 
   @override
+  String get tillLayoutOrientationTall => 'Vertical';
+
+  @override
+  String get tillLayoutOrientationWide => 'Horizontal';
+
+  @override
   String get tillLayoutPageDesk => 'Mostrador';
 
   @override
@@ -44758,6 +44764,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Diseño de la caja';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Aún no está dispuesto así: parte de la cuadrícula «$size», girada, y se guarda en cuanto la cambia.';
+  }
 
   @override
   String get tillLeaveBody =>

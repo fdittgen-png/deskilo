@@ -4,18 +4,21 @@ import 'package:meta/meta.dart' show immutable;
 /// #4466 — the till boards this app knows, in the order of the profile number the readable code carries (the board's
 /// `BOARD_PROFILE_CODE`, firmware/till/main/board.h).
 enum BoardProfile {
-  e32r40t('lcdwiki_e32r40t_v1', 'LCDwiki E32R40T'),
-  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789'),
+  e32r40t('lcdwiki_e32r40t_v1', 'LCDwiki E32R40T', 480, 320),
+  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789', 170, 320),
   // #4474 -- the 2.8 in board (ESP32-32E, ILI9341)
-  e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T');
+  e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T', 320, 240);
 
-  const BoardProfile(this.key, this.model);
+  const BoardProfile(this.key, this.model, this.screenWidth, this.screenHeight);
 
   /// The profile's name in the QR (`board=`).
   final String key;
 
   /// The board's model, as printed on it.
   final String model;
+
+  /// #4600 -- its screen as the firmware holds it, in pixels (`BOARD_LCD_W` x `BOARD_LCD_H`, board.h): wide or tall.
+  final int screenWidth, screenHeight;
 }
 
 /// Why a scanned or typed code is not a board's code.

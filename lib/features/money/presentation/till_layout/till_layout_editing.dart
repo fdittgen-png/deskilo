@@ -41,7 +41,10 @@ class TillLayoutEditing extends ChangeNotifier {
     notifyListeners();
   }
 
-  TillGrid? get grid => layout?.pages[page].grids[size];
+  TillGrid? get grid => layout == null ? null : tillEditGrid(layout!.pages[page], size);
+
+  /// #4600 -- whether the grid shown is a turned one the page does not have yet: it is stored once edited.
+  bool get turnedUnsaved => layout != null && size != size.base && layout!.pages[page].grids[size] == null;
 
   void replaceGrid(TillGrid g, {int? select}) {
     final l = layout!;

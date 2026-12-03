@@ -351,7 +351,7 @@ class _Editor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final grid = layout.pages[page].grids[size];
+    final grid = tillEditGrid(layout.pages[page], size);
     final sel = selected;
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, kFabSafeBottom),
@@ -361,14 +361,32 @@ class _Editor extends StatelessWidget {
             Expanded(
               child: SegmentedButton<TillLayoutSize>(
                 key: const ValueKey('till-layout-size'),
-                segments: [for (final s in TillLayoutSize.values) ButtonSegment(value: s, label: Text(tillSizeName(l10n, s)))],
-                selected: {size},
+                segments: [for (final s in TillLayoutSize.classes) ButtonSegment(value: s, label: Text(tillSizeName(l10n, s)))],
+                selected: {size.base},
+                // #4600 -- another size opens held its usual way: the phone tall, the tablet and the desk wide
                 onSelectionChanged: (s) => onSize(s.single),
               ),
+            ),
+            // #4600 -- wide or tall: the phone and the tablet are laid out both ways, the desk only wide
+            IconButton(
+              key: const ValueKey('till-layout-orientation'),
+              tooltip: size.orientation == TillOrientation.wide ? l10n.tillLayoutOrientationTall : l10n.tillLayoutOrientationWide,
+              isSelected: size.orientation == TillOrientation.tall,
+              icon: const Icon(Icons.stay_current_landscape),
+              selectedIcon: const Icon(Icons.stay_current_portrait),
+              onPressed: size.base.held(TillOrientation.tall) == size.base.held(TillOrientation.wide)
+                  ? null
+                  : () => onSize(size.base.held(size.orientation == TillOrientation.wide ? TillOrientation.tall : TillOrientation.wide)),
             ),
             HelpDot(l10n.tillLayoutCanvasHelp, anchor: HelpAnchor.moneyTillLayoutCanvas),
           ],
         ),
+        if (size != size.base && layout.pages[page].grids[size] == null)
+          Text(
+            l10n.tillLayoutTurnedNote(tillSizeName(l10n, size.base)),
+            key: const ValueKey('till-layout-turned-note'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         if (layout.pages.length > 1) ...[
           const SizedBox(height: AppSpacing.sm),
           Wrap(
