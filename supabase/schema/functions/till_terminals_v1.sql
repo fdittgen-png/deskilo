@@ -16,7 +16,9 @@ begin
              'status', d.status, 'claimed_at', d.claimed_at, 'approved_at', d.approved_at,
              'last_seen_at', d.last_seen_at,
              'cashier_asked', d.status = 'paired' and public.till_terminal_cashier_asked(d.id),
-             'lease', public.till_terminal_lease_shown(public.till_terminal_current_lease(d.id))) order by d.claimed_at desc, d.id)
+             'lease', public.till_terminal_lease_shown(public.till_terminal_current_lease(d.id)),
+             'pending', case when d.pending_payment is null then null
+                             else d.pending_payment || jsonb_build_object('since', d.pending_since) end) order by d.claimed_at desc, d.id)
       from public.till_terminals d
       join public.counter_tills t on t.workspace_id = d.workspace_id and t.id = d.till_id
      where d.workspace_id = p_workspace_id and d.status <> 'revoked'), '[]'::jsonb);
