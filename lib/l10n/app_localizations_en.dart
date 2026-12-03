@@ -9351,6 +9351,51 @@ class AppLocalizationsEn extends AppLocalizations {
       'This board is no longer waiting for approval.';
 
   @override
+  String get devicePairingPreview => 'Preview on the board';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'Greyed out on the board, at the app\'s till only: $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys sell items no longer sold: greyed out',
+      one: '$count key sells an item no longer sold: greyed out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count category keys open a page the board does not draw: greyed out',
+      one:
+          '$count category key opens a page the board does not draw: greyed out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'This till has no published layout: the board shows keys made from your items.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Nothing on this layout sells on the board: it shows keys made from your items instead.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'On the board: $till';
+  }
+
+  @override
   String get devicePairingRefusedAlphabet =>
       'A board\'s code never holds 0, O, 1, I or L, nor other signs: check the character on the board.';
 

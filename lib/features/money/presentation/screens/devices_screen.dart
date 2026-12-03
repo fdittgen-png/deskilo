@@ -27,6 +27,7 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_drawer.dart';
 import '../../providers/till_drawer_providers.dart';
+import '../till_layout/till_board_preview.dart';
 import 'till_board_list.dart';
 
 class DevicesScreen extends ConsumerStatefulWidget {
@@ -289,13 +290,23 @@ class _TillChoice extends ConsumerWidget {
               onChanged: onTill,
             ),
             const FormGap.small(),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(
-                key: const ValueKey('device-pairing-get-code'),
-                onPressed: onGetCode,
-                child: Text(l10n.devicePairingGetCode),
-              ),
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: AppSpacing.sm,
+              children: [
+                // #4455 -- what a board will draw of the chosen till's layout, before it is connected
+                if (active.where((t) => t.id == tillId).firstOrNull case final till?)
+                  TextButton(
+                    key: const ValueKey('device-pairing-preview'),
+                    onPressed: () => showTillBoardPreview(context, workspaceId: workspaceId, tillId: till.id, tillName: till.name),
+                    child: Text(l10n.devicePairingPreview),
+                  ),
+                FilledButton(
+                  key: const ValueKey('device-pairing-get-code'),
+                  onPressed: onGetCode,
+                  child: Text(l10n.devicePairingGetCode),
+                ),
+              ],
             ),
           ],
         );
