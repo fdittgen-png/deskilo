@@ -65,7 +65,7 @@ void main() {
             home: Scaffold(
               body: SingleChildScrollView(
                 child: SetupQuestionGroup(
-                  id: 'bookings',
+                  id: SetupQuestionArea.bookings,
                   title: 'Bookings',
                   questions: const ['several_rooms_or_sites'],
                   answers: const SetupAnswers(),
