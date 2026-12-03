@@ -26,6 +26,7 @@ import 'billing_rules.dart';
 
 /// A sum of documents in one currency and one lifecycle.
 class HandoffTotals {
+  static const issued = 'issued', voided = 'voided'; // #4418: the two sides a currency's totals are kept under
   int count = 0;
   int netMinor = 0;
   int vatMinor = 0;
@@ -345,7 +346,7 @@ AccountantHandoff buildAccountantHandoff({
     }
     final t = totals
         .putIfAbsent(currency, () => {})
-        .putIfAbsent(invoice.isVoided ? handoffTotalsVoided : handoffTotalsIssued, HandoffTotals.new);
+        .putIfAbsent(invoice.isVoided ? HandoffTotals.voided : HandoffTotals.issued, HandoffTotals.new);
     try {
       final net = add(t.netMinor, invoice.netCents);
       final vat = add(t.vatMinor, invoice.vatCents);
@@ -497,7 +498,3 @@ Uint8List accountantHandoffArchive({
   add('report.json', utf8.encode(report.toPrettyJson()));
   return Uint8List.fromList(ZipEncoder().encode(archive));
 }
-
-/// #4418 -- the two sides a handoff's totals are kept under, per currency: issued invoices and voided ones.
-const handoffTotalsIssued = 'issued';
-const handoffTotalsVoided = 'voided';
