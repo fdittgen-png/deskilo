@@ -1257,7 +1257,7 @@ Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vent
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous vendez des marchandises qui portent une étiquette, une par pièce ou une par lot, et voulez que la caisse les enregistre par leur étiquette et les reprenne de la même façon (#4372).
+Vous vendez des marchandises qui portent une étiquette, une par pièce ou une par lot, et voulez que la caisse les enregistre par leur étiquette et les reprenne de la même façon.
 
 - **Une pièce par son étiquette.** En caisse, l'étiquette d'une pièce enregistre cette pièce : une ligne de son article, qui la nomme. Une deuxième pièce du même article rejoint la ligne. La même étiquette lue deux fois est refusée, car une pièce se vend une fois. Une fois la vente payée, la pièce sort du stock comme vendue. Une pièce qui n'est pas en stock, ou qu'une autre caisse a vendue avant, est refusée et la caisse le dit.
 - **Un lot par son étiquette.** Avec *Étiquettes en caisse* activé (Paramètres → Fonctionnalités, sous les sessions de caisse), l'étiquette d'un lot enregistre un article de ce lot ; chaque nouvelle lecture en ajoute un à la même ligne.

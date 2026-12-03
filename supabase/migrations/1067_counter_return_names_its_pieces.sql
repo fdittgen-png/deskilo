@@ -15,7 +15,7 @@
 -- the same answer.
 -- The feature `counterTagSales` (under till sessions, off by default) is the till's reading of tags: the phone's NFC
 -- reader and a tag on a batch. Selling and taking back a piece by its tag never waits for it.
--- restates 0976: 69 of 240 lines change
+-- restates 0976: 65 of 236 lines change
 create or replace function public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -125,12 +125,8 @@ begin
       end if;
       for u in select value from jsonb_array_elements(v_units) loop
         v_code := public.stock_tag_normalize(u ->> 'tag');
-        v_pid := null;
-        begin
-          v_pid := nullif(u ->> 'piece_id', '')::uuid;
-        exception when others then
-          v_pid := null;
-        end;
+        v_pid := case when u ->> 'piece_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                      then (u ->> 'piece_id')::uuid end;
         if v_pid is null and v_code is not null then
           select t.piece_id into v_pid from public.stock_tags t
            where t.workspace_id = p_workspace_id and t.code = v_code and t.state = 'active' and t.owner_kind = 'piece';
@@ -266,6 +262,13 @@ insert into public.feature_registry_entries (feature_key, parent, default_on, co
 ('counterTagSales', 'counterTillSessions', false, false, null)
 on conflict (feature_key) do update set parent = excluded.parent, default_on = excluded.default_on, core = excluded.core, countries = excluded.countries;
 -- END FEATURE REGISTRY ROWS
+
+-- the configuration transfer carries the flag (dart run tool/build_template_field_registry_sql.dart)
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('workspace.feature_flags.counterTagSales', '{"entity":"features","type":"boolean","portability":"literal","absent":"registry_default","depends_on":["workspace.feature_flags.counterTillSessions"],"process":"membershipCommerce"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
 
 -- ── 3. the builtin association template writes the feature flags: it names every feature of the tree, counterTagSales among them (dart run tool/build_builtin_templates.dart) ──
 -- restates 1043

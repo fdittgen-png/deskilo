@@ -13,7 +13,6 @@ import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
-import 'package:deskilo/features/money/domain/till_quantity.dart' show tillQuantityScale;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -580,7 +579,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       if (units <= 0 || units > counterQuantityUnits(line.quantity) - (rec.returned[line.id] ?? 0)) {
         throw _refused(DkCode.dkl08, '{"reason":"return_beyond"}');
       }
-      // #4372 -- a line that sold pieces takes back the pieces named, each one it sold and still out, as many as come back
+      // #4372 -- a line that sold pieces takes back the pieces named: each one it sold and still out, as many as come
+      // back
       final sale = _book[rec.correctsId]?.lines.where((o) => o.id == line.correctsLineId).firstOrNull;
       final sold = sale?.pieces ?? const <String>[];
       if (sold.isNotEmpty && q.pieces.isEmpty) throw _refused(DkCode.dkg25, 'name the pieces that come back');
@@ -589,7 +589,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
           throw _refused(DkCode.dkl08, '{"reason":"piece","tag":"$t"}');
         }
       }
-      if (q.pieces.isNotEmpty && q.pieces.length * tillQuantityScale != units) {
+      if (q.pieces.isNotEmpty && counterQuantityUnits('${q.pieces.length}') != units) {
         throw _refused(DkCode.dkl08, '{"reason":"piece"}');
       }
       moves[line.id] = units;
@@ -708,11 +708,11 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     TillTotals totals(int gross) =>
         TillTotals(netMinor: gross - _tax(gross), taxMinor: _tax(gross), grossMinor: gross, currency: currency);
     CounterBookLine line(String id, String quantity, int gross, {List<String> pieces = const [], String? corrects}) =>
-        CounterBookLine(id: id, lineNo: 1, label: 'Gift basket', quantity: quantity, unit: 'piece', grossMinor: gross,
+        CounterBookLine(id: id, lineNo: 1, label: _basketName, quantity: quantity, unit: 'piece', grossMinor: gross,
             goods: true, pieces: pieces, correctsLineId: corrects);
     const sold = 'demo-receipt-baskets';
     final sale = _Rec(id: sold, kind: 'sale', totals: totals(2 * each),
-        lines: [line('$sold-line-1', '2', 2 * each, pieces: demoGiftBasketTags.take(2).toList())])
+        lines: [line('$sold-line-1', '2', 2 * each, pieces: _giftBasketTags.take(2).toList())])
       ..state = 'finalized'
       ..number = _number()
       ..finalizedAt = DateTime.utc(2026, 11, 23, 11);
@@ -726,14 +726,15 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ..state = 'finalized'
       ..number = _number()
       ..finalizedAt = DateTime.utc(2026, 11, 23, 12);
-    correction.returned['$back-line-1'] = tillQuantityScale;
+    correction.returned['$back-line-1'] = counterQuantityUnits('1');
     _book[back] = correction;
-    _piecesBack.add(demoGiftBasketTags.first);
+    _piecesBack.add(_giftBasketTags.first);
   }
 }
 
-/// #4372 -- the tags of the Demo's gift baskets, as the stock binds them (`DemoStockTags`).
-const demoGiftBasketTags = [
+/// #4372 -- the Demo's gift basket and the tags of its pieces, as the stock binds them (`DemoStockTags`).
+const _basketName = 'Gift basket';
+const _giftBasketTags = [
   'E2801160600002054AF3E000',
   'E2801160600002054AF3E001',
   'E2801160600002054AF3E002',

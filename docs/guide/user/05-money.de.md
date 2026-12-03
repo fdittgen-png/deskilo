@@ -1257,7 +1257,7 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Sie verkaufen Waren mit einem Etikett, eines pro Stück oder eines pro Charge, und möchten, dass die Kasse sie über ihr Etikett bucht und genauso zurücknimmt (#4372).
+Sie verkaufen Waren mit einem Etikett, eines pro Stück oder eines pro Charge, und möchten, dass die Kasse sie über ihr Etikett bucht und genauso zurücknimmt.
 
 - **Ein Stück über sein Etikett.** An der Kasse bucht das Etikett eines Stücks genau dieses Stück: eine Zeile seines Artikels, die es nennt. Ein zweites Stück desselben Artikels kommt auf dieselbe Zeile. Dasselbe Etikett zweimal gelesen wird abgelehnt, denn ein Stück wird einmal verkauft. Ist der Verkauf bezahlt, verlässt das Stück das Lager als verkauft. Ein Stück, das nicht im Lager ist oder das eine andere Kasse zuerst verkauft hat, wird abgelehnt, und die Kasse sagt es.
 - **Eine Charge über ihr Etikett.** Ist *Etiketten an der Kasse* eingeschaltet (Einstellungen → Funktionen, unter den Kassensitzungen), bucht das Etikett einer Charge einen Artikel aus dieser Charge; jedes weitere Lesen fügt der Zeile einen hinzu.

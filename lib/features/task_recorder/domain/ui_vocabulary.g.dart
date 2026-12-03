@@ -5579,6 +5579,7 @@ const List<String> uiKeyPatterns = [
   'counter-receipt-{}',
   'counter-reconcile-{}',
   'counter-refund-{}',
+  'counter-return-line-{}',
   'counter-return-piece-{}',
   'counter-return-pieces-{}',
   'counter-return-qty-{}',

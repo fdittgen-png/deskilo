@@ -113,12 +113,8 @@ begin
       end if;
       for u in select value from jsonb_array_elements(v_units) loop
         v_code := public.stock_tag_normalize(u ->> 'tag');
-        v_pid := null;
-        begin
-          v_pid := nullif(u ->> 'piece_id', '')::uuid;
-        exception when others then
-          v_pid := null;
-        end;
+        v_pid := case when u ->> 'piece_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                      then (u ->> 'piece_id')::uuid end;
         if v_pid is null and v_code is not null then
           select t.piece_id into v_pid from public.stock_tags t
            where t.workspace_id = p_workspace_id and t.code = v_code and t.state = 'active' and t.owner_kind = 'piece';

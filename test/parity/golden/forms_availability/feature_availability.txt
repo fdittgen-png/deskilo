@@ -195,3 +195,4 @@ accountingExportProfiles | everywhere | y y y y y y y y y y
 privacyRecords | everywhere | y y y y y y y y y y
 vatFilingProfiles | everywhere | y y y y y y y y y y
 invoiceCreditNotes | everywhere | y y y y y y y y y y
+counterTagSales | everywhere | y y y y y y y y y y

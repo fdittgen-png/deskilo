@@ -1257,7 +1257,7 @@ Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare qu
 
 **Destinatari:** Amministratore · Proprietario
 
-Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete che la cassa le registri dalla loro etichetta e le riprenda allo stesso modo (#4372).
+Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete che la cassa le registri dalla loro etichetta e le riprenda allo stesso modo.
 
 - **Un pezzo dalla sua etichetta.** Alla cassa, l'etichetta di un pezzo registra quel pezzo: una riga del suo articolo che lo nomina. Un secondo pezzo dello stesso articolo si aggiunge alla riga. La stessa etichetta letta due volte è rifiutata, perché un pezzo si vende una volta. Pagata la vendita, il pezzo esce dal magazzino come venduto. Un pezzo che non è in magazzino, o che un'altra cassa ha venduto prima, è rifiutato e la cassa lo dice.
 - **Un lotto dalla sua etichetta.** Con *Etichette alla cassa* attivo (Impostazioni → Funzioni, sotto le sessioni di cassa), l'etichetta di un lotto registra un articolo di quel lotto; ogni nuova lettura ne aggiunge uno alla stessa riga.

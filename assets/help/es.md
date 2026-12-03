@@ -3494,7 +3494,7 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Público:** Administrador/a · Propietario
 
-Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quiere que la caja las registre por su etiqueta y las recoja de la misma forma (#4372).
+Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quiere que la caja las registre por su etiqueta y las recoja de la misma forma.
 
 - **Una pieza por su etiqueta.** En caja, la etiqueta de una pieza registra esa pieza: una línea de su artículo que la nombra. Una segunda pieza del mismo artículo se une a la línea. La misma etiqueta leída dos veces se rechaza, porque una pieza se vende una vez. Pagada la venta, la pieza sale del stock como vendida. Una pieza que no está en stock, o que otra caja vendió antes, se rechaza y la caja lo dice.
 - **Un lote por su etiqueta.** Con *Etiquetas en caja* activado (Ajustes → Funciones, bajo las sesiones de caja), la etiqueta de un lote registra un artículo de ese lote; cada nueva lectura añade uno a la misma línea.

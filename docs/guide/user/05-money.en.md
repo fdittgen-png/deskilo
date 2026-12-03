@@ -1257,7 +1257,7 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **Audience:** Administrator · Owner
 
-You sell goods that carry a tag, one per piece or one per batch, and want the till to ring them up from the tag and take them back the same way (#4372).
+You sell goods that carry a tag, one per piece or one per batch, and want the till to ring them up from the tag and take them back the same way.
 
 - **A piece by its tag.** At the till, a piece's tag rings up that piece: one line of its item, naming it. A second piece of the same item joins the line. The same tag read twice is refused, because a piece is sold once. When the sale is paid, the piece leaves stock as sold. A piece that is not in stock, or that another till sold first, is refused and the till says so.
 - **A batch by its tag.** With *Tags at the till* on (Settings → Features, under till sessions), a tag on a batch rings up one of its item from that batch; each further read adds one more to the same line.

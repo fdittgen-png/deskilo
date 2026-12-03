@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
@@ -201,6 +202,7 @@ Future<bool> showCounterReturnSheet(
         for (final l in open) ...[
           if (ticked[l.id] case final chosen?)
             _ReturnPieces(
+              key: ValueKey('counter-return-line-${l.id}'),
               line: l,
               left: correction.returnLeft(l),
               pieces: pieces[l.id]!,
@@ -235,7 +237,7 @@ List<CounterBookQuantity> _tickedLines(Map<String, Set<String>> ticked) => [
 
 /// #4372 -- a line of pieces in the return sheet: its words and a chip per piece sold, ticked when it came back.
 class _ReturnPieces extends StatelessWidget {
-  const _ReturnPieces({required this.line, required this.left, required this.pieces, required this.chosen, required this.onChanged});
+  const _ReturnPieces({super.key, required this.line, required this.left, required this.pieces, required this.chosen, required this.onChanged});
 
   final CounterBookLine line;
   final String left;
@@ -248,7 +250,7 @@ class _ReturnPieces extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(context.l10n.counterSaleReturnPiecesLabel(line.label, left)),
-      const SizedBox(height: 4),
+      const SizedBox(height: AppSpacing.xs),
       AppFilterChips<String>(
         key: ValueKey('counter-return-pieces-${line.id}'),
         choices: [for (final t in pieces) AppChoice(value: t, label: t, key: ValueKey('counter-return-piece-$t'))],
