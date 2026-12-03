@@ -456,7 +456,7 @@ enum WorkspaceFeature {
   sessions,
   counterTagSales,
   goodsDelivery,
-  counterTseDe; // #4369 the business's cloud TSE in Germany
+  counterTseDe;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

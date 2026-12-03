@@ -6,7 +6,7 @@
 // the practice's kind applied on top, as the kind sheet applies it: no place
 // booking, no floor plan, no seat. Its people are the cast's first three and
 // a few clients; its money is three years of monthly invoices for its own
-// services, in euros with German VAT. #4369 -- and it sells care products at its desk, on a German till its TSE signs.
+// services, in euros with German VAT.
 import '../../../features/workspace/domain/business_kind_proposal.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/workspace.dart';
@@ -38,8 +38,6 @@ Map<String, bool> _practiceFlags() {
       country: demoPracticeCountry,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
-    // #4369 -- the practice sells care products at its desk: a German till, signed by the TSE
-    for (final f in [WorkspaceFeature.counterTseDe, ...requirementChain(WorkspaceFeature.counterTseDe)]) f.dbKey: true,
   };
 }
 

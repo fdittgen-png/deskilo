@@ -24,7 +24,6 @@ import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
-import 'package:deskilo/core/demo/data/demo_practice_counter.dart';
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -42,6 +41,7 @@ import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
 import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
+import 'package:deskilo/core/demo/data/demo_tse_counter.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
@@ -329,8 +329,8 @@ const Map<WorkspaceFeature, String> _elsewhere = {
       "the United States' sales tax: stated by the New York house (US, "
           'dollars), where a state and a city levy it',
   WorkspaceFeature.counterTseDe:
-      "Germany's TSE at the till: the Berlin practice (DE) sells care "
-          'products at its desk; the head is a French business',
+      "Germany's TSE at the till: on in the Leipzig house (DE), whose till "
+          'it signs; the head is a French business',
 };
 
 /// The switch-only scenarios (kind toggle) the file holds today. It only
@@ -2169,24 +2169,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return refused && (await till.book(demoFirstSpaceId)).byId(again.id)!.returned[again.lines.single.id] == '1';
     },
   ),
-  // #4369 — the Berlin practice's desk till: its TSE is connected by the owner (the secrets kept, never shown again); the
-  // practice's book holds a hand cream signed by the TSE and one sold while it was out, final with its outage.
+  // #4369 — the Leipzig house's till: its TSE is connected by the owner (the secrets kept, never shown again); its book
+  // holds a mug signed by the TSE and one sold while it was out, final with its outage.
   WorkspaceFeature.counterTseDe: _action(
     _owner,
-    'the owner connects the practice\'s TSE with its three secrets; the hand cream sold at the desk is signed, and the one '
+    'the owner connects the Leipzig house\'s TSE with its three secrets; the mug sold at its till is signed, and the one '
     'sold while the TSE was out is final with its outage and no number',
     (_) async {
       final connection = DemoTseConnection();
-      final status = await connection.connect(demoPracticeSpaceId, tssId: '9b1c4a52-1d7e-4f43-8f0a-3c2d1e0f9a87',
+      final status = await connection.connect(demoSecondSpaceId, tssId: '9b1c4a52-1d7e-4f43-8f0a-3c2d1e0f9a87',
           environment: TseEnvironment.test, secrets: {for (final k in TseSecret.values) k.wire: 'demo-${k.wire}'});
-      final till = seedDemoPracticeCounter(DemoTill(country: 'DE', currency: 'EUR', vatPercent: 19, tse: demoTseSignerFor('DE')));
+      final till = seedDemoTseCounter(DemoTill(country: 'DE', currency: 'EUR', vatPercent: 19, tse: demoTseSignerFor('DE')));
       await pumpEventQueue();
-      final receipts = (await till.book(demoPracticeSpaceId)).receipts;
-      final tse = [for (final r in receipts) (await till.receipt(demoPracticeSpaceId, r.id)).tse];
-      return status.complete && tse.length == 2 && tse.first!.signed && tse.first!.number == 1 &&
-          !tse.last!.signed && tse.last!.number == null;
+      final receipts = (await till.book(demoSecondSpaceId)).receipts;
+      final tse = [for (final r in receipts) (await till.receipt(demoSecondSpaceId, r.id)).tse];
+      // the book lists the newest first: the outage, then the sale signed as transaction 1
+      return status.complete && tse.length == 2 && tse.any((t) => t!.signed && t.number == 1) &&
+          tse.any((t) => !t!.signed && t.number == null);
     },
-    business: demoPracticeSpaceId,
+    business: demoSecondSpaceId,
   ),
   // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.
   WorkspaceFeature.tillCategories: _action(

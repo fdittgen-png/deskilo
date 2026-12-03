@@ -58,7 +58,6 @@ import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_item_groups.dart';
 import 'data/demo_money.dart';
-import 'data/demo_practice_counter.dart';
 import 'data/demo_stock_candidates.dart';
 import 'data/demo_stock_code_resolver.dart';
 import 'data/demo_stock_config_commands.dart';
@@ -81,6 +80,7 @@ import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/demo_till_lots.dart' show DemoTillStock;
 import 'data/demo_till_saturday.dart' show seedDemoSaturday;
+import 'data/demo_tse_counter.dart';
 import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
@@ -503,7 +503,7 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
   );
   return switch (key) {
     DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372
-    DemoSpaceKey.practice => seedDemoPracticeCounter(till), // #4369 -- care products at the desk
+    DemoSpaceKey.leipzig => seedDemoTseCounter(till), // #4369 -- a sale signed, one during an outage
     _ => till,
   };
 });
