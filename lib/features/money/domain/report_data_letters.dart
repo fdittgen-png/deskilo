@@ -15,27 +15,21 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
-import '../../workspace/domain/workspace.dart';
 import 'fee_band.dart';
 import 'invoice_line_text.dart';
 import 'report_data.dart';
 import 'report_facts.dart';
-import 'statement.dart';
 
 /// The statement data model (#476): the member's monthly summary as
 /// report lines — subscription, overage, supplements, services,
 /// packages and credits, with the balance as the total. Zero rows are
 /// skipped so the document reads like the bill.
 Map<String, Object?> statementReportData(
-  ReportStrings strings, {
-  required Statement statement,
-  required String workspaceName,
-  required String memberName,
-  required String periodLabel,
-  required String currencyCode,
+  ReportStrings strings,
+  StatementFacts facts, {
   required TaxReferenceSet reference,
-  Workspace? workspace,
 }) {
+  final StatementFacts(:statement, :workspaceName, :memberName, :periodLabel, :currencyCode, :workspace) = facts;
   final currency = documentMoneyFormat(currencyCode, locale: strings.formatLocale);
   // #870 — the seller kind decides what the recurring position is
   // called; it must read the same here as on the invoice itself.
@@ -110,7 +104,8 @@ Map<String, Object?> statementReportData(
     'has_vat': false,
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference),
+    // #4522 -- the member's conditions: their own texts, the profile in force.
+    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.memberTerms),
   };
 }
 
@@ -125,6 +120,7 @@ Map<String, Object?> agreementReportData(
   required String memberName,
   required int subscriptionPct,
   required TaxReferenceSet reference,
+  PaymentTerms? memberTerms,
 }) {
   final workspace = facts.workspace;
   final currency = moneyFormat(requireCurrency(workspace?.currencyCode, where: 'letter'), locale: strings.formatLocale);
@@ -194,7 +190,7 @@ Map<String, Object?> agreementReportData(
     'has_vat': false,
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference),
+    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
   };
 }
 
@@ -207,6 +203,7 @@ Map<String, Object?> paymentsReportData(
   required String period,
   required String memberName,
   required TaxReferenceSet reference,
+  PaymentTerms? memberTerms,
 }) {
   final workspace = facts.workspace;
   final me = facts.me;
@@ -284,7 +281,7 @@ Map<String, Object?> paymentsReportData(
         },
     ],
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference),
+    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
   };
 }
 
