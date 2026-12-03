@@ -166,9 +166,11 @@ class _ThreadState extends ConsumerState<WorkspaceApplicationThread> {
                                     : message.authorName,
                                 style: Theme.of(context).textTheme.labelLarge,
                               ),
-                              if (message.kind != 'discussion')
+                              if (message.knownKind !=
+                                  ApplicationMessageKind.discussion)
                                 Text(
-                                  message.kind == 'accepted'
+                                  message.knownKind ==
+                                          ApplicationMessageKind.accepted
                                       ? (l10n.applicationAcceptedVote)
                                       : (l10n.applicationRefusedVote),
                                 ),
