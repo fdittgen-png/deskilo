@@ -246,3 +246,6 @@ enum TemplateApplyStatus {
 
   bool get tookEffect => this == TemplateApplyStatus.applied || this == TemplateApplyStatus.replayed;
 }
+
+/// #4418 -- the key of the template a new business starts from when it picks none: the smallest.
+const smallestTemplateKey = 'tiny';

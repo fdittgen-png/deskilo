@@ -177,6 +177,10 @@ class PurchaseSource {
   final String id;
   final String role;
   final String reference;
+
+  /// #4418 -- a received supplier invoice from the e-invoicing inbox, rather than an expense.
+  bool get fromInbox => kind == _inbox;
+  static const _inbox = 'inbox';
 }
 
 /// A document as the list shows it.

@@ -38,7 +38,7 @@ class PublicProfileFacts extends StatelessWidget {
         value: _names(context, workspace.accessibility),
       ),
       (
-        id: 'hours',
+        id: _hoursFact,
         label: l.publicPageFieldHours,
         value: publicOpeningHoursLine(context, workspace.openingHours),
       ),
@@ -72,7 +72,7 @@ class PublicProfileFacts extends StatelessWidget {
             fact.id,
             fact.label,
             fact.value,
-            note: fact.id == 'hours' ? l.publicProfileRegularHours : null,
+            note: fact.id == _hoursFact ? l.publicProfileRegularHours : null,
           ),
         if (workspace.text('plans').isNotEmpty)
           _section(
@@ -115,3 +115,6 @@ class PublicProfileFacts extends StatelessWidget {
     ),
   );
 }
+
+/// The fact of the opening hours, which carries the regular-hours note.
+const _hoursFact = 'hours';

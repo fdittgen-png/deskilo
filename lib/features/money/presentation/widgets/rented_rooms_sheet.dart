@@ -247,7 +247,7 @@ class _RoomCard extends StatelessWidget {
                   ),
                 ),
                 if (r != null &&
-                    r.costKind == 'fixed_per_period' &&
+                    r.fixedPerPeriod &&
                     r.costCents > 0)
                   TextButton(
                     key: ValueKey('room-commitments-${room.officeId}'),

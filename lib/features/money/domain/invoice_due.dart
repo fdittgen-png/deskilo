@@ -41,5 +41,10 @@ InvoiceDue invoiceDue({
 }
 
 /// Whether a frozen [dueOn] has been reached by [now] (the due day counts).
+/// #4418 -- whether an invoice's due date ([basis], `invoice_maturities.basis`) is one nobody agreed to: set, and not the
+/// document's own term.
+bool maturityNeedsReview(String? basis) => basis != null && basis != _documentTerm;
+const _documentTerm = 'document_term';
+
 bool isOverdueOn(DateTime dueOn, DateTime now) =>
     calendarDaysBetween(now, dueOn) <= 0;
