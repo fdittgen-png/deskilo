@@ -191,8 +191,8 @@ String? memberCapacityFor(WidgetRef ref, String memberId) => ref
 PaymentTerms? memberTermsFor(WidgetRef ref, String memberId) {
   final member = ref.read(workspaceMembersProvider).value?.where((m) => m.id == memberId).firstOrNull;
   final texts = member?.paymentTerms;
-  final profiles = ref.read(documentPaymentTermProfilesProvider).value ?? const <PaymentTermProfile>[];
-  final profile = profileInForce(profiles, member?.paymentTermProfileId);
+  final profiles = ref.read(documentPaymentTermProfilesProvider).value;
+  final profile = profiles == null ? null : profileInForce(profiles, member?.paymentTermProfileId);
   if (profile == null) return texts;
   final terms = profile.clauseTerms(ref.read(currentWorkspaceProvider).value?.currencyCode ?? '');
   return texts?.withProfile(terms) ?? PaymentTerms.ofProfile(terms);
