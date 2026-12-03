@@ -136,6 +136,10 @@ class BiDrill {
 }
 
 /// The registered modules. A new dashboard adds itself here.
+/// #4418 -- the collected-payments card, the one whose composition sets what
+/// was collected against what was invoiced.
+const biCollectedModuleId = 'finance.collected';
+
 const biModules = <BiModule>[
   BiModule(
     id: 'capacity.seat_utilisation',
@@ -172,7 +176,7 @@ const biModules = <BiModule>[
     ),
   ),
   BiModule(
-    id: 'finance.collected',
+    id: biCollectedModuleId,
     area: BiArea.finance,
     feature: WorkspaceFeature.workspaceStatus,
     permissions: {
