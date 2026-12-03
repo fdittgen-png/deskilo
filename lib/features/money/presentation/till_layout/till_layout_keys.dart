@@ -18,10 +18,12 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/counter_till.dart';
+import '../../domain/till_drawer_transport.dart';
 import '../../domain/till_keypad.dart';
 import '../../domain/till_layout.dart';
 import '../../domain/till_layout_hold.dart';
 import '../../domain/till_print_job.dart';
+import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_printer_providers.dart';
 import '../../providers/till_providers.dart';
@@ -163,12 +165,25 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   }
 
   /// #4368 / #4476 -- the Open drawer key: the drawer the till's printer drives opens, outside a sale. Said in words when
-  /// no drawer is set on this device's printer, or when it did not open.
+  /// the till's drawer is not its printer's, when no drawer is set on this device's printer, or when it did not open.
   Future<void> _openDrawer(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final settings = await ref.read(tillPrinterSettingsProvider.future);
+    final TillDrawerTransport? transport;
+    try {
+      transport = (await ref.read(tillDrawerProvider(widget.workspaceId).future)).where((t) => t.id == widget.tillId).firstOrNull?.drawerTransport;
+    } on Object catch (e, st) {
+      // what opens the drawer is not known: no printer kicks it on a guess
+      TraceLogger.instance.warn('money', 'the till\'s drawer transport was not read', error: e, stackTrace: st);
+      if (context.mounted) AppSnack.error(context, l10n.tillDrawerKickFailed);
+      return;
+    }
     if (!context.mounted) return;
-    if (!settings.configured || !settings.drawer) {
+    if (transport == TillDrawerTransport.none || transport == TillDrawerTransport.terminal) {
+      AppSnack.info(context, l10n.tillDrawerNotPrinter);
+      return;
+    }
+    if (!printerOpensDrawer(transport, settings)) {
       AppSnack.info(context, l10n.tillDrawerNotSet);
       return;
     }

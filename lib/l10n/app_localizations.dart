@@ -70646,6 +70646,12 @@ abstract class AppLocalizations {
   /// **'No till has been set up yet. Someone who manages the sites adds it.'**
   String get tillDrawerNoTillsPerson;
 
+  /// #4368 till: the Open drawer key on a till whose drawer is set to open from nothing or from its till board
+  ///
+  /// In en, this message translates to:
+  /// **'This till\'s cash drawer is not opened by its printer: see the till\'s settings in Till drawer.'**
+  String get tillDrawerNotPrinter;
+
   /// #4368 the Open drawer key
   ///
   /// In en, this message translates to:
@@ -70759,6 +70765,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In use'**
   String get tillDrawerTillActive;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Cash drawer opens from'**
+  String get tillDrawerTillDrawer;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'As this device\'s printer is set'**
+  String get tillDrawerTillDrawerDevice;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'One choice for the till, so a printer and a board never open the same drawer.'**
+  String get tillDrawerTillDrawerHint;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: it is opened by hand'**
+  String get tillDrawerTillDrawerNone;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt printer'**
+  String get tillDrawerTillDrawerPrinter;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'The till board'**
+  String get tillDrawerTillDrawerTerminal;
 
   /// #4367 till sessions: the cash drawer
   ///

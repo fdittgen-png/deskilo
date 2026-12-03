@@ -25970,6 +25970,7 @@
   "tillDrawerNameMissing": "Indicare un nome per la cassa.",
   "tillDrawerNoTills": "Non c'è ancora nessuna cassa. Aggiungere la prima per iniziare a contare un cassetto.",
   "tillDrawerNoTillsPerson": "Nessuna cassa è ancora stata creata. La aggiunge chi gestisce le sedi.",
+  "tillDrawerNotPrinter": "Il cassetto di questa cassa non è aperto dalla sua stampante: veda le impostazioni della cassa in Cassetto di cassa.",
   "tillDrawerNotSet": "Nessun cassetto è impostato sulla stampante di questa cassa.",
   "tillDrawerOpenAction": "Aprire la cassa",
   "tillDrawerOpenFirstBody": "Aprire una cassa con il suo fondo prima di vendere.",
@@ -25989,6 +25990,30 @@
   "tillDrawerStateOff": "Disattivata",
   "tillDrawerStateOpen": "Aperta · fondo cassa {float}",
   "tillDrawerTillActive": "In uso",
+  "tillDrawerTillDrawer": "Il cassetto si apre con",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Come è impostata la stampante di questo dispositivo",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Una sola scelta per cassa: stampante e terminale non aprono mai lo stesso cassetto.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Niente: si apre a mano",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "La stampante di scontrini",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "Il terminale di cassa",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
   "tillDrawerTillName": "Nome della cassa",
   "tillDrawerTillNewTitle": "Nuova cassa",
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",

@@ -25970,6 +25970,7 @@
   "tillDrawerNameMissing": "Dé un nombre a la caja.",
   "tillDrawerNoTills": "Todavía no hay ninguna caja. Añada la primera para empezar a contar un cajón.",
   "tillDrawerNoTillsPerson": "Todavía no se ha creado ninguna caja. La añade quien gestiona las sedes.",
+  "tillDrawerNotPrinter": "El cajón de esta caja no lo abre su impresora: vea los ajustes de la caja en Cajón de caja.",
   "tillDrawerNotSet": "No hay cajón configurado en la impresora de esta caja.",
   "tillDrawerOpenAction": "Abrir la caja",
   "tillDrawerOpenFirstBody": "Abra una caja con su fondo antes de vender.",
@@ -25989,6 +25990,30 @@
   "tillDrawerStateOff": "Desactivada",
   "tillDrawerStateOpen": "Abierta · fondo {float}",
   "tillDrawerTillActive": "En uso",
+  "tillDrawerTillDrawer": "El cajón se abre con",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Según la impresora de este dispositivo",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Una sola elección por caja: una impresora y un terminal nunca abren el mismo cajón.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Nada: se abre a mano",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "La impresora de tiques",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "El terminal de caja",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
   "tillDrawerTillName": "Nombre de la caja",
   "tillDrawerTillNewTitle": "Caja nueva",
   "tillDrawerTillNotes": "Billetes y monedas de este cajón",
