@@ -11,12 +11,18 @@ import '../../../core/text/collation.dart';
 import '../domain/session_resources.dart';
 
 class InMemorySessionResources implements SessionResourceRepository {
-  /// [offered] says whether a service of a business is offered as a session (what the server reads on `services`).
-  InMemorySessionResources({required this.offered});
+  /// [offered] says whether a service of a business is offered as a session (what the server reads on `services`); [rooms]
+  /// and [practitioners] are those each business starts with (the Demo's), by business.
+  InMemorySessionResources({
+    required this.offered,
+    Map<String, List<SessionRoom>> rooms = const {},
+    Map<String, List<SessionPractitioner>> practitioners = const {},
+  }) : _rooms = {for (final e in rooms.entries) e.key: [...e.value]},
+       _practitioners = {for (final e in practitioners.entries) e.key: [...e.value]};
 
   final Future<bool> Function(String workspaceId, String serviceId) offered;
-  final Map<String, List<SessionRoom>> _rooms = {};
-  final Map<String, List<SessionPractitioner>> _practitioners = {};
+  final Map<String, List<SessionRoom>> _rooms;
+  final Map<String, List<SessionPractitioner>> _practitioners;
   int _next = 0;
 
   PostgrestException _refused(String detail) =>

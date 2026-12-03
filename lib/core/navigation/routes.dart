@@ -76,6 +76,9 @@ abstract final class Routes {
 
   /// #4533 -- who files the VAT returns, dated per country.
   static const moneyVatFilingProfiles = '/money/vat-filing-profiles';
+  // #3630 -- the rooms and the practitioners of a business that gives sessions (Master data)
+  static const sessionRooms = '/sessions/rooms';
+  static const sessionPractitioners = '/sessions/practitioners';
   /// #4518 -- the roles of a supplier's contacts.
   static const moneySupplierContactRoles = '/money/supplier-contact-roles';
   static const nfcConfig = '/nfc-config';
