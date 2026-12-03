@@ -433,7 +433,21 @@ static void ui_send(int kind, int index, int64_t value) {
     cmd_t c = {kind, index, value};
     xQueueSend(s_cmd, &c, 0);
 }
-static void ui_reset(void) { cfg_erase(); esp_restart(); }
+// #4455 terminal_pending_record_guard -- a payment kept and not settled keeps the board's setup: erased, the board could
+// no longer ask again for it under the business it was made in. Its reconciliation goes on as before.
+static bool ui_reset(char *why, int cap) {
+    pending_t p;
+    if (pending_load(&p)) {
+        char amount[40];
+        money(amount, sizeof amount, p.total_minor, p.currency);
+        snprintf(why, cap, T(S_ST_RESET_PENDING), amount, p.request_id);
+        trace("setup kept: payment %.8s of %s not settled", p.request_id, amount);
+        return false;
+    }
+    cfg_erase();
+    esp_restart();
+    return true;
+}
 static void ui_layout(board_layout_t *out) { xSemaphoreTake(s_lock, portMAX_DELAY); *out = s_layout; xSemaphoreGive(s_lock); }
 static void save_cal(const touch_cal_t *cal) {
     board_touch_set_cal(cal);
