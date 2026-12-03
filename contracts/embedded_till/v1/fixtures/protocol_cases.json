@@ -110,5 +110,54 @@
       },
       "expect": "unsupported:capabilities_missing"
     }
+  ],
+  "enrollment": [
+    {
+      "protocol": "v1",
+      "major": 1
+    },
+    {
+      "protocol": {
+        "major": 1,
+        "minor": 0
+      },
+      "major": 1
+    },
+    {
+      "protocol": {
+        "major": 1,
+        "minor": 3
+      },
+      "major": 1
+    },
+    {
+      "protocol": "v2",
+      "major": 2
+    },
+    {
+      "protocol": {
+        "major": 2,
+        "minor": 0
+      },
+      "major": 2
+    },
+    {
+      "protocol": "1",
+      "major": null
+    },
+    {
+      "protocol": {
+        "major": 1
+      },
+      "major": null
+    },
+    {
+      "protocol": null,
+      "major": null
+    },
+    {
+      "protocol": "v1.0",
+      "major": null
+    }
   ]
 }

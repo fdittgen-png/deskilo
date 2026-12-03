@@ -21,11 +21,11 @@ import '../screens/money_view_data.dart';
 
 // The name of a journal's role, as the form says it.
 String _role(AppLocalizations l10n, String role) =>
-    switch (role) {
-      'sales' => l10n.accountingJournalSales,
-      'bank' => l10n.accountingJournalBank,
-      'purchases' => l10n.accountingJournalPurchases,
-      _ => l10n.accountingJournalMisc,
+    switch (JournalRole.values.asNameMap()[role]) {
+      JournalRole.sales => l10n.accountingJournalSales,
+      JournalRole.bank => l10n.accountingJournalBank,
+      JournalRole.purchases => l10n.accountingJournalPurchases,
+      JournalRole.misc || null => l10n.accountingJournalMisc,
     };
 
 String _problemText(AppLocalizations l10n, JournalProblem p) => switch (p) {

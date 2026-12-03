@@ -322,13 +322,20 @@ bool api_leased(char *why_reason, int reason_cap) {
 
 // #4508, #4519 -- the products of the board's till: the items its published layout's keys name, in the keys' order, or
 // the business's first sellable items without a layout (counter_board_catalogue_v1, of the lease's till).
-int api_products(product_t *out, int max, board_layout_t *layout, char *why, int cap) {
+int api_products(product_t *out, int max, board_layout_t *layout, profile_t *profile, char *why, int cap) {
     char ids[MAX_PRODUCTS][40];
     cJSON *args = cJSON_CreateObject();
     cJSON_AddNumberToObject(args, "max", max < MAX_PRODUCTS ? max : MAX_PRODUCTS);
     int st = command("catalogue", args);
     if (st != 200) { say(why, cap, T(S_WHY_PRODUCTS), st); return -1; }
     cJSON *cat = cJSON_Parse(s_resp);
+    // #4452 -- a catalogue whose profile this board does not speak is not sold from: nothing of it is taken
+    if (!profile_read(cJSON_GetObjectItem(cat, "profile"), profile)) {
+        if (why) snprintf(why, cap, T(S_WHY_PROFILE), profile->refusal);
+        trace("catalogue: profile not spoken (%s)", profile->refusal);
+        cJSON_Delete(cat);
+        return -1;
+    }
     cJSON *laid = cJSON_DetachItemFromObject(cat, "layout");   // #4589: read once the products are in their order
     int keys = layout_item_ids(laid, ids, max < MAX_PRODUCTS ? max : MAX_PRODUCTS);
     if (keys > 0) trace("layout: %d item keys", keys);

@@ -22,6 +22,9 @@ FecJournals accountingJournalsOf(Map<String, Object?> stored) =>
 String Function(PostingJournal)? journalCodeOf(FecJournals? journals) =>
     journals == null ? null : (j) => journalFor(journals, j).code;
 
+/// #4418 -- the roles a journal plays; the name is the declaration's key.
+enum JournalRole { sales, bank, purchases, misc }
+
 /// What is wrong with a journal of a value.
 enum JournalProblem {
   /// The code is empty.
@@ -74,10 +77,10 @@ FecJournals _installedFecJournals() {
     null => throw StateError('the FEC declaration has no $role journal'),
   };
   return FecJournals(
-    sales: of('sales'),
-    bank: of('bank'),
-    purchases: of('purchases'),
-    misc: of('misc'),
+    sales: of(JournalRole.sales.name),
+    bank: of(JournalRole.bank.name),
+    purchases: of(JournalRole.purchases.name),
+    misc: of(JournalRole.misc.name),
   );
 }
 

@@ -77,5 +77,7 @@
   "lay_unknown": "Pas sur ce terminal",
   "lay_basket": "Panier",
   "change": "Rendu  %s",
-  "lay_gone": "Plus en vente"
+  "lay_gone": "Plus en vente",
+  "why_profile": "Cette caisse demande une carte plus récente (%s)",
+  "st_staged": "Les changements s'appliquent au client suivant"
 }

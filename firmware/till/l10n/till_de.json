@@ -77,5 +77,7 @@
   "lay_unknown": "Nicht auf diesem Gerät",
   "lay_basket": "Warenkorb",
   "change": "Rückgeld  %s",
-  "lay_gone": "Nicht mehr im Verkauf"
+  "lay_gone": "Nicht mehr im Verkauf",
+  "why_profile": "Diese Kasse braucht ein neueres Board (%s)",
+  "st_staged": "Änderungen gelten ab dem nächsten Kunden"
 }
