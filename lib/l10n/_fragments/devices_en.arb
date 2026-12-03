@@ -262,5 +262,39 @@
         "type": "int"
       }
     }
+  },
+  "devicePairingPendingPayment": "Keeps a payment not settled: {amount}, receipt {receipt}, since {since}",
+  "@devicePairingPendingPayment": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingRevokePendingBody": "This board keeps a payment not settled: {amount}, receipt {receipt}, since {since}. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?",
+  "@devicePairingRevokePendingBody": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPendingRefused": "This board keeps a payment not settled: it is connected to another till once that payment is settled.",
+  "@devicePairingPendingRefused": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
   }
 }

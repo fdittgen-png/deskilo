@@ -9426,6 +9426,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Gerät wartet nicht mehr auf eine Freigabe.';
 
   @override
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Hält eine nicht geklärte Zahlung: $amount, Beleg $receipt, seit $since';
+  }
+
+  @override
+  String get devicePairingPendingRefused =>
+      'Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.';
+
+  @override
   String get devicePairingPreview => 'Vorschau auf dem Terminal';
 
   @override
@@ -9494,6 +9507,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingRevokeBody =>
       'Dieses Gerät ist dann nicht mehr mit dem Unternehmen verbunden. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.';
+
+  @override
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Dieses Terminal hält eine nicht geklärte Zahlung: $amount, Beleg $receipt, seit $since. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?';
+  }
 
   @override
   String get devicePairingScanHint =>

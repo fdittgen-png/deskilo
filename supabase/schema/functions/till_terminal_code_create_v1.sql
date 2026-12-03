@@ -22,6 +22,11 @@ begin
      or coalesce(p_secret_hash, '') !~ '^[0-9a-f]{64}$' then
     raise exception 'not a till board''s QR code' using errcode = 'DKL02', detail = '{"reason": "board"}';
   end if;
+  if exists (select 1 from public.till_terminals d
+              where d.workspace_id = p_workspace_id and d.device_id = p_device_id and d.status <> 'revoked'
+                and d.pending_payment is not null and d.till_id <> p_till_id) then
+    raise exception 'this board keeps a payment not settled' using errcode = 'DKL02', detail = '{"reason": "pending_payment"}';
+  end if;
   v_minutes := least(15, greatest(1, coalesce((public.setting_value(p_workspace_id, 'counter.terminal_pair_minutes') #>> '{}')::int, 5)));
   v_attempts := least(10, greatest(1, coalesce((public.setting_value(p_workspace_id, 'counter.terminal_pair_attempts') #>> '{}')::int, 5)));
   update public.till_terminal_codes c

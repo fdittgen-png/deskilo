@@ -37,6 +37,14 @@ class DemoTillBoards implements TillBoardPort {
       firmware: scanned.code.firmware ?? '',
       status: TillBoardStatus.paired,
       cashierAsked: true, // #4517 -- the simulated board asks for a cashier from the start
+      // #4455 -- and keeps one payment it has not settled: Remove names it, and a code for another till waits for it
+      pending: TillBoardPending(
+        requestId: '00000000-0000-4000-8000-000000004455',
+        receiptId: 'd3e0c4a1-0000-4000-8000-000000004455',
+        amountMinor: '1250',
+        currency: 'EUR',
+        since: _now().subtract(const Duration(minutes: 20)),
+      ),
     );
   }
 
@@ -46,6 +54,9 @@ class DemoTillBoards implements TillBoardPort {
   @override
   Future<TillBoardCode> code(String workspaceId, String tillId, DeviceCode scanned) async {
     if (!scanned.connectable) throw const TillBoardRefused(TillBoardRefusal.proof);
+    if (_boards.values.any((b) => b.deviceId == scanned.id && b.pending != null && b.tillId != tillId)) {
+      throw const TillBoardRefused(TillBoardRefusal.pending);
+    }
     final id = 'demo-code-${_next++}';
     final expires = _now().add(const Duration(minutes: SettingDefaults.counterTerminalPairMinutes));
     _codes[id] = expires;

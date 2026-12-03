@@ -9351,6 +9351,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'This board is no longer waiting for approval.';
 
   @override
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Keeps a payment not settled: $amount, receipt $receipt, since $since';
+  }
+
+  @override
+  String get devicePairingPendingRefused =>
+      'This board keeps a payment not settled: it is connected to another till once that payment is settled.';
+
+  @override
   String get devicePairingPreview => 'Preview on the board';
 
   @override
@@ -9417,6 +9430,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingRevokeBody =>
       'This board will no longer be connected to the business. To use it again, connect it with a new code.';
+
+  @override
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'This board keeps a payment not settled: $amount, receipt $receipt, since $since. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?';
+  }
 
   @override
   String get devicePairingScanHint =>

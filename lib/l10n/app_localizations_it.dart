@@ -9407,6 +9407,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo dispositivo non è più in attesa di approvazione.';
 
   @override
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Tiene un pagamento non risolto: $amount, scontrino $receipt, dal $since';
+  }
+
+  @override
+  String get devicePairingPendingRefused =>
+      'Questo terminale tiene un pagamento non risolto: si collega a un\'altra cassa una volta risolto quel pagamento.';
+
+  @override
   String get devicePairingPreview => 'Anteprima sul terminale';
 
   @override
@@ -9473,6 +9486,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicePairingRevokeBody =>
       'Questo dispositivo non sarà più collegato all\'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.';
+
+  @override
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Questo terminale tiene un pagamento non risolto: $amount, scontrino $receipt, dal $since. Una volta rimosso, non chiede più a Deskilo: controlli quello scontrino alla cassa. Rimuoverlo comunque?';
+  }
 
   @override
   String get devicePairingScanHint =>
