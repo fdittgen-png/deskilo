@@ -2105,6 +2105,31 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
     },
   ),
+  // #4372 — the Demo shop sold two gift baskets by their tags and took one back by its tag: the other comes back by its
+  // own tag, the one back already does not come back twice.
+  WorkspaceFeature.counterTagSales: _action(
+    _owner,
+    'the owner takes back the second gift basket of the sale by its tag; the first, back already, is refused',
+    (_) async {
+      final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20)..seedGiftBaskets();
+      final book = await till.book(demoFirstSpaceId);
+      final sale = book.receipts.firstWhere((r) => r.lines.any((l) => l.pieces.length == 2));
+      final tags = sale.lines.single.pieces;
+      await till.correct(demoFirstSpaceId, requestId: 'scenario-baskets', originalId: sale.id,
+          lines: [CounterBookQuantity(lineId: sale.lines.single.id, quantity: '1')], reason: 'The second basket came back');
+      final again = (await till.book(demoFirstSpaceId)).receipts.lastWhere((r) => r.isCorrection && r.correctsId == sale.id);
+      var refused = false;
+      try {
+        await till.returnGoods(demoFirstSpaceId, requestId: 'scenario-baskets-twice', correctionId: again.id,
+            lines: [CounterBookQuantity(lineId: again.lines.single.id, quantity: '1', pieces: [tags.first])]);
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl08;
+      }
+      await till.returnGoods(demoFirstSpaceId, requestId: 'scenario-baskets-back', correctionId: again.id,
+          lines: [CounterBookQuantity(lineId: again.lines.single.id, quantity: '1', pieces: [tags.last])]);
+      return refused && (await till.book(demoFirstSpaceId)).byId(again.id)!.returned[again.lines.single.id] == '1';
+    },
+  ),
   // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.
   WorkspaceFeature.tillCategories: _action(
     _owner,
