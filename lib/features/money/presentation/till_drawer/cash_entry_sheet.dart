@@ -56,14 +56,14 @@ class _EntryForm {
   final AppFormat _format;
   final FormControllers _fields = FormControllers();
   final SameIntent _intent = SameIntent();
-  String _kind = 'paid_out';
+  CashReasonProcess _kind = CashReasonProcess.paidOut;
   String? _reason;
   String? _purchase;
 
-  bool get _paysOut => _kind == 'paid_out';
+  bool get _paysOut => _kind == CashReasonProcess.paidOut;
   String get _currency => _input.currency;
   String? get _linked => _paysOut ? _purchase : null;
-  List<CashReason> _offered() => cashReasonsFor(_input.reasons, CashReasonProcess.ofEntryKind(_kind));
+  List<CashReason> _offered() => cashReasonsFor(_input.reasons, _kind);
   int? _amount() => _format.readAmount(_fields.text('amount'), currency: _currency, allowNegative: false).minor;
 
   AppFormSheet sheet() => AppFormSheet(
@@ -79,9 +79,9 @@ class _EntryForm {
   Future<String?> _submit() async {
     try {
       await _commands.cashEntry(
-        requestId: _intent.idFor('${_input.session.id}|$_kind|${_amount()}|$_reason|$_linked'),
+        requestId: _intent.idFor('${_input.session.id}|${_kind.wire}|${_amount()}|$_reason|$_linked'),
         sessionId: _input.session.id,
-        entry: DrawerEntry(kind: _kind, amountMinor: _amount()!, reason: _reason!, purchaseDocumentId: _linked),
+        entry: DrawerEntry(kind: _kind.wire, amountMinor: _amount()!, reason: _reason!, purchaseDocumentId: _linked),
       );
       return null;
     } on Object catch (e, st) {
@@ -93,14 +93,14 @@ class _EntryForm {
   List<Widget> _body(BuildContext context, VoidCallback refresh) {
     final limit = _input.settings.paidOutLimitMinor;
     return [
-      AppChoiceChips<String>(
+      AppChoiceChips<CashReasonProcess>(
         key: const ValueKey('drawer-entry-kinds'),
         choices: [
-          for (final k in const ['paid_in', 'paid_out'])
+          for (final k in const [CashReasonProcess.paidIn, CashReasonProcess.paidOut])
             AppChoice(
               value: k,
-              key: ValueKey('drawer-entry-$k'),
-              label: k == 'paid_in' ? _l10n.tillDrawerEntryPaidIn : _l10n.tillDrawerEntryPaidOut,
+              key: ValueKey('drawer-entry-${k.wire}'),
+              label: k == CashReasonProcess.paidIn ? _l10n.tillDrawerEntryPaidIn : _l10n.tillDrawerEntryPaidOut,
             ),
         ],
         selected: _kind,
