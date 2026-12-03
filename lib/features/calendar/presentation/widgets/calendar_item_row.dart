@@ -161,13 +161,13 @@ class CalendarItemRow extends ConsumerWidget {
   String? _statusLabel(AppLocalizations l10n, CalendarItem item) {
     if (item.kind == CalendarKind.reservation) {
       final words = l10n;
-      return switch (item.status) {
-        'reserved' => words.a11ySeatReserved,
-        'checked_in' => words.a11ySeatOccupied,
-        'completed' => words.gettingStartedStateCompleted,
-        'cancelled' => words.gettingStartedStateCancelled,
-        'released' => words.gettingStartedStateReleased,
-        _ => null,
+      return switch (item.bookingState) {
+        CalendarBookingState.reserved => words.a11ySeatReserved,
+        CalendarBookingState.checkedIn => words.a11ySeatOccupied,
+        CalendarBookingState.completed => words.gettingStartedStateCompleted,
+        CalendarBookingState.cancelled => words.gettingStartedStateCancelled,
+        CalendarBookingState.released => words.gettingStartedStateReleased,
+        CalendarBookingState.unknown => null,
       };
     }
     return switch (EventStatus.fromDb(item.status)) {

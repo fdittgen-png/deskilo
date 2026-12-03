@@ -175,19 +175,22 @@ class MeGroupHeader extends StatelessWidget {
               child: Text(l10n.organisationOverviewTitle),
             ),
           if (own)
-            PopupMenuButton<String>(
+            PopupMenuButton<_GroupAction>(
               key: ValueKey('me-group-menu-$id'),
               style: IconButton.styleFrom(side: BorderSide.none),
-              onSelected: (v) => v == 'rename' ? onRename() : onDelete(),
+              onSelected: (v) => switch (v) {
+                _GroupAction.rename => onRename(),
+                _GroupAction.delete => onDelete(),
+              },
               itemBuilder: (_) => [
                 PopupMenuItem(
                   key: ValueKey('me-group-rename-$id'),
-                  value: 'rename',
+                  value: _GroupAction.rename,
                   child: Text(l10n.meGroupRename),
                 ),
                 PopupMenuItem(
                   key: ValueKey('me-group-delete-$id'),
-                  value: 'delete',
+                  value: _GroupAction.delete,
                   child: Text(l10n.meGroupDelete),
                 ),
               ],
@@ -197,3 +200,5 @@ class MeGroupHeader extends StatelessWidget {
     );
   }
 }
+
+enum _GroupAction { rename, delete }

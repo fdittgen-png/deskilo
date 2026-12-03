@@ -266,7 +266,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
             ),
             _option(
               sheetContext,
-              key: 'auto',
+              key: _autoLocale,
               label: l10n.vatTreatmentAuto,
               selected: prefs.formatLocale.isEmpty,
             ),
@@ -282,7 +282,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
       ),
     );
     if (picked == null) return;
-    await save(prefs.copyWith(formatLocale: picked == 'auto' ? '' : picked));
+    await save(prefs.copyWith(formatLocale: picked == _autoLocale ? '' : picked));
   }
 
   Widget _option(
@@ -301,3 +301,6 @@ class RegionalFormatsScreen extends ConsumerWidget {
         onTap: () => Navigator.of(sheetContext).pop(key),
       );
 }
+
+/// The sheet's choice of no format locale of one's own: the device's.
+const _autoLocale = 'auto';

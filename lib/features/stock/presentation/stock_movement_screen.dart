@@ -207,10 +207,10 @@ class _Reversals extends ConsumerWidget {
     );
   }
 
-  String _kindText(AppLocalizations l10n, String kind) => switch (kind) {
-    'customer' => l10n.stockReversalKindCustomer,
-    'supplier' => l10n.stockReversalKindSupplier,
-    _ => l10n.stockReversalKindCorrection,
+  String _kindText(AppLocalizations l10n, String kind) => switch (StockReturnKind.of(kind)) {
+    StockReturnKind.customer => l10n.stockReversalKindCustomer,
+    StockReturnKind.supplier => l10n.stockReversalKindSupplier,
+    StockReturnKind.correction || null => l10n.stockReversalKindCorrection,
   };
 
   Future<void> _open(BuildContext context, WidgetRef ref, StockReversible allows, StockReturnKind kind) => StockSheetOpener(ref).open(

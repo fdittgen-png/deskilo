@@ -325,7 +325,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
             .watch(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.memberEnvironments) &&
         widget.workspace.pairId.isNotEmpty &&
-        widget.workspace.environment == 'dev';
+        widget.workspace.env.isDevelopment;
     return SheetShell(
       title: l10n.inviteSectionTitle,
       children: [

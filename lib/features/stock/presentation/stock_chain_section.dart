@@ -17,21 +17,22 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_trace_chain.dart';
+import '../domain/stock_vocabularies.dart';
 import '../providers/stock_providers.dart';
 import 'stock_read_failed.dart';
 
 /// The words of a movement's reason; an unknown reason is shown as it came.
-String stockMoveReasonText(AppLocalizations l10n, String reason) => switch (reason) {
-  'receipt' => l10n.stockMoveReasonReceipt,
-  'transfer' => l10n.stockMoveReasonTransfer,
-  'sale' => l10n.stockMoveReasonSale,
-  'loss' => l10n.stockMoveReasonLoss,
-  'consumption' => l10n.stockMoveReasonConsumption,
-  'adjustment' => l10n.stockMoveReasonAdjustment,
-  'opening' => l10n.stockMoveReasonOpening,
-  'return_in' => l10n.stockMoveReasonReturnIn,
-  'return_out' => l10n.stockMoveReasonReturnOut,
-  _ => reason,
+String stockMoveReasonText(AppLocalizations l10n, String reason) => switch (StockMoveReason.of(reason)) {
+  StockMoveReason.receipt => l10n.stockMoveReasonReceipt,
+  StockMoveReason.transfer => l10n.stockMoveReasonTransfer,
+  StockMoveReason.sale => l10n.stockMoveReasonSale,
+  StockMoveReason.loss => l10n.stockMoveReasonLoss,
+  StockMoveReason.consumption => l10n.stockMoveReasonConsumption,
+  StockMoveReason.adjustment => l10n.stockMoveReasonAdjustment,
+  StockMoveReason.opening => l10n.stockMoveReasonOpening,
+  StockMoveReason.returnIn => l10n.stockMoveReasonReturnIn,
+  StockMoveReason.returnOut => l10n.stockMoveReasonReturnOut,
+  StockMoveReason.unknown => reason,
 };
 
 String? _documentText(AppLocalizations l10n, TraceDocument? d) {
@@ -179,7 +180,7 @@ class _TookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final piece = track.kind == 'piece';
+    final piece = track.isPiece;
     return ListTile(
       key: ValueKey('stock-chain-took-$index'),
       contentPadding: EdgeInsets.zero,

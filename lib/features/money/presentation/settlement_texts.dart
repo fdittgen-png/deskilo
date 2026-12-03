@@ -31,16 +31,29 @@ String? _factsText(
   if (facts == null || facts['version'] != 1) return null;
   final values = facts['values'];
   if (values is! Map) return null;
-  switch (facts['kind']) {
-    case 'settlement_period':
+  switch (_FactsKind.of(facts['kind'])) {
+    case _FactsKind.settlementPeriod:
       final from = DateTime.tryParse('${values['from']}');
       final to = DateTime.tryParse('${values['to']}');
       if (from == null || to == null) return null;
       return l10n.leaseSettlementPeriod(dates(from), dates(to));
-    case 'service_charge_settlement':
+    case _FactsKind.serviceChargeSettlement:
       final supplier = values['supplier'];
       if (supplier is! String) return null;
       return l10n.serviceChargeSettlementOf(supplier);
+    case null:
+      return null;
   }
-  return null;
+}
+
+/// #4418 -- the kinds of document facts a settlement line words.
+enum _FactsKind {
+  settlementPeriod('settlement_period'),
+  serviceChargeSettlement('service_charge_settlement');
+
+  const _FactsKind(this.wire);
+  final String wire;
+
+  static _FactsKind? of(Object? raw) =>
+      values.where((k) => k.wire == raw).firstOrNull;
 }

@@ -12,6 +12,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/calendar_repository.dart' show DataAccessCategory;
 import '../../providers/calendar_providers.dart';
 
 /// "Who can see this — and who did" (#719).
@@ -146,12 +147,12 @@ class _AccessSheet extends ConsumerWidget {
                         title: Text(
                           l10n.accessLogRow(
                                 names[e.actorMemberId] ?? '',
-                                switch (e.category) {
-                                  'negotiations' =>
+                                switch (e.kind) {
+                                  DataAccessCategory.negotiations =>
                                     l10n.accessKindNegotiations,
                                   // #914 — a read of a managed profile.
-                                  'profile' => l10n.accessKindProfile,
-                                  _ => e.category,
+                                  DataAccessCategory.profile => l10n.accessKindProfile,
+                                  DataAccessCategory.unknown => e.category,
                                 },
                                 names[e.subjectMemberId] ?? '',
                               ),

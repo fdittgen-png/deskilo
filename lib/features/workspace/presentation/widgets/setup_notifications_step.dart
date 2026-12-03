@@ -94,7 +94,7 @@ class _SetupNotificationsStepState
     final editable =
         definition != null &&
         definition.editable &&
-        settings!.revision != 'defaults';
+        !settings!.holdsDefaultsOnly;
     final placesOff = !ref.watch(businessShapeProvider).places;
     final stored = definition == null
         ? SettingDefaults.bookingCheckInReminderLeadMinutes

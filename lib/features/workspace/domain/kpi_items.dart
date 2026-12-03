@@ -180,6 +180,10 @@ class ItemMarginsKpi {
   /// `average` or `last` (`purchase.item_cost_method`).
   final String costMethod;
 
+  /// Whether the cost is the last purchase price (`last`) rather than the average.
+  bool get costsAtLastPrice => costMethod == _costLast;
+  static const _costLast = 'last';
+
   final int itemCount;
   final int itemLines;
 
