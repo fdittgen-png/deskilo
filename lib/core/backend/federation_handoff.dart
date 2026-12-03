@@ -67,21 +67,54 @@ class FederationStartFailure implements Exception {
 /// Maps an Auth error CODE (never its prose) to the person's next action.
 /// Codes as documented by Supabase Auth (`error_code` on a redirect,
 /// `code` on an API error).
-FederationFailure federationFailureFromCode(String? code) => switch (code) {
-  'provider_disabled' ||
-  'oauth_provider_not_supported' ||
-  'manual_linking_disabled' => FederationFailure.providerMissing,
-  'identity_already_exists' ||
-  'email_exists' ||
-  'user_already_exists' ||
-  'email_conflict_identity_not_deletable' => FederationFailure.unlinkedAccount,
-  'flow_state_expired' ||
-  'flow_state_not_found' ||
-  'bad_oauth_state' ||
-  'bad_code_verifier' => FederationFailure.expired,
-  'request_timeout' || 'unexpected_failure' => FederationFailure.network,
-  _ => FederationFailure.refused,
-};
+FederationFailure federationFailureFromCode(String? code) =>
+    switch (AuthErrorCode.fromWire(code)) {
+      AuthErrorCode.providerDisabled ||
+      AuthErrorCode.oauthProviderNotSupported ||
+      AuthErrorCode.manualLinkingDisabled => FederationFailure.providerMissing,
+      AuthErrorCode.identityAlreadyExists ||
+      AuthErrorCode.emailExists ||
+      AuthErrorCode.userAlreadyExists ||
+      AuthErrorCode.emailConflictIdentityNotDeletable =>
+        FederationFailure.unlinkedAccount,
+      AuthErrorCode.flowStateExpired ||
+      AuthErrorCode.flowStateNotFound ||
+      AuthErrorCode.badOauthState ||
+      AuthErrorCode.badCodeVerifier => FederationFailure.expired,
+      AuthErrorCode.requestTimeout ||
+      AuthErrorCode.unexpectedFailure => FederationFailure.network,
+      null => FederationFailure.refused,
+    };
+
+/// #4418 -- the Supabase Auth error codes the app tells apart (`error_code`
+/// on a redirect, `code` on an API error).
+enum AuthErrorCode {
+  providerDisabled('provider_disabled'),
+  oauthProviderNotSupported('oauth_provider_not_supported'),
+  manualLinkingDisabled('manual_linking_disabled'),
+  identityAlreadyExists('identity_already_exists'),
+  emailExists('email_exists'),
+  userAlreadyExists('user_already_exists'),
+  emailConflictIdentityNotDeletable('email_conflict_identity_not_deletable'),
+  flowStateExpired('flow_state_expired'),
+  flowStateNotFound('flow_state_not_found'),
+  badOauthState('bad_oauth_state'),
+  badCodeVerifier('bad_code_verifier'),
+  requestTimeout('request_timeout'),
+  unexpectedFailure('unexpected_failure');
+
+  const AuthErrorCode(this.wire);
+
+  final String wire;
+
+  /// The code [raw] names; null: none, or one the app does not tell apart.
+  static AuthErrorCode? fromWire(String? raw) {
+    for (final c in values) {
+      if (c.wire == raw) return c;
+    }
+    return null;
+  }
+}
 
 /// What `finalize_identity_binding` (0269) answered, as a next action.
 /// Null for a verified binding.
