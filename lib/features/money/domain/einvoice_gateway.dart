@@ -430,3 +430,22 @@ class EInvoiceTestSent {
 
   bool get sent => refusal == EInvoiceTestRefusal.none;
 }
+
+/// #4418 -- the platform environment an e-invoice send targets (#393).
+enum EInvoiceEnvironment {
+  prod('prod'),
+  uat('uat'),
+  dev('dev');
+
+  const EInvoiceEnvironment(this.wire);
+
+  final String wire;
+
+  /// [raw] as a named environment; null: one this build does not know.
+  static EInvoiceEnvironment? fromWire(String raw) {
+    for (final e in values) {
+      if (e.wire == raw) return e;
+    }
+    return null;
+  }
+}

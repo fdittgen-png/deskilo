@@ -44,7 +44,6 @@
 1 lib/features/money/presentation/till_drawer/drawer_text.dart
 1 lib/features/money/presentation/widgets/accountant_handoff_preflight.dart
 2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
-2 lib/features/money/presentation/widgets/einvoice_environment_picker.dart
 1 lib/features/money/presentation/widgets/einvoice_resolve_dialog.dart
 1 lib/features/money/presentation/widgets/legal_identity_sections.dart
 1 lib/features/money/presentation/widgets/purchase_link_inbox.dart
