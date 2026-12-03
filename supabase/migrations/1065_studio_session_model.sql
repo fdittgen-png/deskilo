@@ -258,7 +258,7 @@ create trigger session_rooms_seat before insert or update on public.session_room
   for each row execute function public.session_rooms_seat_rule();
 
 -- a practitioner linked to a member shows on the public page only by that member's own consent: whoever else writes the
--- row cannot give it, and changing the lines the page shows withdraws it until the member gives it again
+-- row cannot give it, and changing what the page shows (the name, the lines, the member) withdraws it until the member gives it again
 create or replace function public.session_practitioners_consent_rule()
 returns trigger language plpgsql set search_path = public as $fn$
 declare
@@ -269,7 +269,8 @@ begin
     return new;
   end if;
   if tg_op = 'UPDATE' and not v_self
-     and (new.public_lines is distinct from old.public_lines or new.member_id is distinct from old.member_id) then
+     and (new.display_name is distinct from old.display_name or new.public_lines is distinct from old.public_lines
+          or new.member_id is distinct from old.member_id) then
     new.public_consent := false;
   end if;
   if new.public_consent and not v_self and (tg_op = 'INSERT' or not old.public_consent) then
@@ -358,13 +359,13 @@ create policy session_bookings_own on public.session_bookings for select to auth
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
 ('session_rooms', null),
-('session_practitioners', null),
+('session_practitioners', 'manageServices'),
 ('session_practitioner_services', null),
 ('session_practitioner_hours', null),
 ('session_course_series', null),
 ('sessions', null),
-('session_enrolments', null),
-('session_bookings', null);
+('session_enrolments', 'manageServices'),
+('session_bookings', 'manageServices');
 -- END EXPORT TABLE ROWS
 
 select public.set_deskilo_schema_version(1065);
