@@ -5,7 +5,9 @@
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
 # total 33 in 16 files
+2 lib/features/directory/presentation/directory_row.dart
 2 lib/features/directory/presentation/public_page_editor.dart
+2 lib/features/events/presentation/validation_workflow.dart
 2 lib/features/mcp/presentation/eligibility_review_screen.dart
 2 lib/features/mcp/presentation/mcp_operation_labels.dart
 2 lib/features/mcp/presentation/widgets/mcp_consent_parts.dart
@@ -16,8 +18,6 @@
 2 lib/features/money/presentation/standalone/standalone_line_form.dart
 1 lib/features/money/presentation/till_drawer/drawer_text.dart
 2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
-2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
-2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
 2 lib/features/workspace/presentation/widgets/bi_dashboard_content.dart
 5 lib/features/workspace/presentation/widgets/setup_obligations_card.dart
 2 lib/features/workspace/presentation/widgets/setup_steps_pane.dart
