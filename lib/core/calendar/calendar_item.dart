@@ -137,6 +137,24 @@ const _leaseNoticeDeadline = 'notice_deadline';
 /// A decision row's status when the decision accepted.
 const _decisionAccepted = 'accept';
 
+/// #4418 -- a booking row's state (`reservations.status`), as a booking's calendar row names it.
+enum CalendarBookingState {
+  reserved('reserved'),
+  checkedIn('checked_in'),
+  completed('completed'),
+  cancelled('cancelled'),
+  released('released'),
+
+  /// Not a booking state: another kind of row, or a state a newer server sent.
+  unknown('');
+
+  const CalendarBookingState(this.wire);
+  final String wire;
+
+  static CalendarBookingState of(String? wire) =>
+      values.firstWhere((s) => s != unknown && s.wire == wire, orElse: () => unknown);
+}
+
 /// One dated fact, whatever its source.
 class CalendarItem implements SystemStamped {
   const CalendarItem({
@@ -177,6 +195,9 @@ class CalendarItem implements SystemStamped {
 
   /// A decision row that accepted what it decided.
   bool get decisionAccepted => status == _decisionAccepted;
+
+  /// A booking row's state.
+  CalendarBookingState get bookingState => CalendarBookingState.of(status);
 
   factory CalendarItem.fromRow(Map<String, dynamic> row) => CalendarItem(
             system: SystemColumns.fromRow(row),

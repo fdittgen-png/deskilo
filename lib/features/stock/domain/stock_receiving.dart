@@ -239,3 +239,6 @@ List<String> putAwayUnits(StockItemConfig item, String lineUnit, {String? receiv
   for (final u in item.units) u.unit,
   ?receive,
 }.toList();
+
+/// What a put-away line's cost is, as a person chooses it: not known, a total entered, or the order's price asserted.
+enum PutAwayCostChoice { unknown, entered, order }

@@ -129,6 +129,10 @@ class TraceTrack {
   /// The quantity taken from a lot; null for a piece.
   final ExactQuantity? quantity;
 
+  /// Whether the track is one piece (its tag) rather than a lot.
+  bool get isPiece => kind == _piece;
+  static const _piece = 'piece';
+
   factory TraceTrack.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'stock_trace_chain.took.tracks');
     final q = r.stringOrNull('quantity');

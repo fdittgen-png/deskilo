@@ -9,6 +9,9 @@
 // SQL gains a reason that is not here, or when a value here is no longer
 // raised.
 
+/// The scope a short-stock refusal names when the goods are short in the business's main store (DKG03 / DKG15 detail).
+const stockRefusalScopeMainStore = 'main_store';
+
 /// A reason of `StockConfigRefused`, by its wire name.
 enum StockRefusal {
   codeDuplicate('code_duplicate'),

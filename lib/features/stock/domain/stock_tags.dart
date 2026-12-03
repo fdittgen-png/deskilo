@@ -93,6 +93,20 @@ class TagBound {
 /// The reasons offered to take a tag out of use.
 const stockTagRetireReasons = ['lost', 'damaged', 'replaced'];
 
+/// Why a tag was taken out of use, on the wire as [stockTagRetireReasons] names it.
+enum StockTagRetireReason {
+  lost,
+  damaged,
+
+  replaced,
+
+  /// A reason a newer server sent.
+  unknown;
+
+  static StockTagRetireReason of(String? wire) =>
+      values.firstWhere((r) => r != unknown && r.name == wire, orElse: () => unknown);
+}
+
 abstract interface class StockTags {
   Future<List<StockTag>> tags(String workspaceId, TagOwner owner);
 

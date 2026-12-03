@@ -110,8 +110,8 @@ class _PointDraft {
       if (site == null) 'site': l10n.stockRequiredSite,
       for (final e in checkReorderPoint(point: _dot('level'), value: _dot('value'), upTo: upTo).entries)
         switch (e.key) {
-          'reorder_point' => 'level',
-          'reorder_quantity' || 'target_quantity' => 'value',
+          reorderFieldPoint => 'level',
+          reorderFieldQuantity || reorderFieldTarget => 'value',
           final k => k,
         }: stockRefusalText(l10n, e.value),
     };

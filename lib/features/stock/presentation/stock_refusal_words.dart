@@ -12,6 +12,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/stock_refusal.dart' show stockRefusalScopeMainStore;
 
 /// Registers the goods ledger's words and the main store's link.
 void registerStockRefusals() =>
@@ -81,7 +82,7 @@ String? _stockLink(String code, String? details) {
   if (details == null) return null;
   try {
     final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg03);
-    if (r.stringOrNull('scope') != 'main_store') return null;
+    if (r.stringOrNull('scope') != stockRefusalScopeMainStore) return null;
     final item = r.stringOrNull('item_id');
     final held = r.stringOrNull('held');
     final asked = r.stringOrNull('asked');
