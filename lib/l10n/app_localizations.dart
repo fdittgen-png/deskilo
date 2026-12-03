@@ -62951,6 +62951,24 @@ abstract class AppLocalizations {
   /// **'Add a place'**
   String get stockPlacesAdd;
 
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get stockPlacesColAddress;
+
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get stockPlacesColKind;
+
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'No place yet. Start with a site, then add what is inside it.'**
+  String get stockPlacesEmpty;
+
   /// #4293 the places of the stock: a label, a message or a setting
   ///
   /// In en, this message translates to:
@@ -62962,12 +62980,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print labels'**
   String get stockPlacesPrintLabels;
-
-  /// #4293 the places of the stock: a label, a message or a setting
-  ///
-  /// In en, this message translates to:
-  /// **'Find a place by address, name or barcode'**
-  String get stockPlacesSearch;
 
   /// #4169 the stock editors: a label or message
   ///

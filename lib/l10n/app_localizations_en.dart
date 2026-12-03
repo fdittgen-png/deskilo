@@ -39310,13 +39310,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlacesAdd => 'Add a place';
 
   @override
+  String get stockPlacesColAddress => 'Address';
+
+  @override
+  String get stockPlacesColKind => 'Kind';
+
+  @override
+  String get stockPlacesEmpty =>
+      'No place yet. Start with a site, then add what is inside it.';
+
+  @override
   String get stockPlacesLabelsNone => 'There is no place to print a label for.';
 
   @override
   String get stockPlacesPrintLabels => 'Print labels';
-
-  @override
-  String get stockPlacesSearch => 'Find a place by address, name or barcode';
 
   @override
   String get stockPlacesTitle => 'Places';

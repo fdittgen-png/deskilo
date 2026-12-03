@@ -13,15 +13,20 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/i18n/capitalize.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/scan_scope.dart';
-import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
@@ -34,6 +39,7 @@ import '../domain/stock_tags.dart';
 import '../domain/stock_vocabularies.dart';
 import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
+import 'stock_page_shell.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
 import 'stock_tags_dialog.dart';
@@ -54,45 +60,47 @@ String _placeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} �
 String _roleLabel(AppLocalizations l10n, String role) =>
     StockPlaceRole.of(role) == StockPlaceRole.reserve ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;
 
-/// One place of the list: its address (as the person reads it), then its kind, name, whether
-/// a site receives from suppliers, and its use.
-Widget _placeTile(AppLocalizations l10n, StockPlaceConfig p, String separator, VoidCallback? onTap, {VoidCallback? onTags}) {
+/// A place as a person reads it in the list: its address, a system place its code and name.
+String _placeAddress(StockPlaceConfig p, String separator) => p.virtual ? _placeTitle(p) : stockAddress(p, separator);
+
+/// A place no longer in use is struck through, in the table as on a phone.
+TextStyle? _placeStyle(StockPlaceConfig p) => p.active ? null : const TextStyle(decoration: TextDecoration.lineThrough);
+
+String _placeKind(AppLocalizations l10n, StockPlaceConfig p) => p.virtual ? l10n.stockPlaceVirtual : _kindLabel(l10n, p.kind);
+
+/// What a place is used for: whether a site receives from suppliers, and the role of a place below one.
+String _placeUse(AppLocalizations l10n, StockPlaceConfig p) {
+  if (p.virtual) return '';
   final site = stockKindLevel(p.kind) == 1;
+  return [
+    if (site && p.receivesFromSuppliers) l10n.stockPlaceReceivesYes,
+    if (site && !p.receivesFromSuppliers) l10n.stockPlaceReceivesNo,
+    if (p.pickRole != null) _roleLabel(l10n, p.pickRole!),
+  ].join(' · ');
+}
+
+/// One place on a phone: its address, then its kind, name and use on a second line.
+Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {VoidCallback? onTags}) {
+  final use = _placeUse(l10n, p);
   return ListTile(
     key: ValueKey('stock-place-${p.id}'),
-    title: Text(
-      p.virtual ? _placeTitle(p) : stockAddress(p, separator),
-      style: p.active ? null : const TextStyle(decoration: TextDecoration.lineThrough),
-    ),
+    title: Text(_placeAddress(p, separator), style: _placeStyle(p)),
     subtitle: Text(
-      p.virtual
-          ? l10n.stockPlaceVirtual
-          : [
-              _kindLabel(l10n, p.kind),
-              if (p.name.isNotEmpty) p.name,
-              if (site && p.receivesFromSuppliers) l10n.stockPlaceReceivesYes,
-              if (site && !p.receivesFromSuppliers) l10n.stockPlaceReceivesNo,
-              if (p.pickRole != null) _roleLabel(l10n, p.pickRole!),
-            ].join(' · '),
+      [
+        _placeKind(l10n, p),
+        if (!p.virtual && p.name.isNotEmpty) p.name,
+        if (use.isNotEmpty) use,
+      ].join(' · '),
     ),
-    onTap: onTap,
     trailing: onTags == null
         ? null
         : IconButton(key: ValueKey('stock-place-tags-${p.id}'), icon: const Icon(Icons.nfc), tooltip: l10n.stockTagsOpen, onPressed: onTags),
   );
 }
 
-/// What a place is found by: its address (as the person reads it), name, code and barcode.
-bool _placeMatches(StockPlaceConfig p, String separator, String query) {
-  final q = foldForSearch(query.trim());
-  if (q.isEmpty) return true;
-  return foldForSearch(stockAddress(p, separator)).contains(q) ||
-      foldForSearch(p.name).contains(q) ||
-      foldForSearch(p.barcode ?? '').contains(q);
-}
-
-/// The places of [workspaceId] as the body of the Places page, each opening
-/// its editor; a place is added from the button.
+/// The Places page of [workspaceId]: the places as a table at the desk (address, name, kind, use, barcode;
+/// filtered, sorted, its columns chosen) and as two-line cards on a phone. A place opens its editor; one is
+/// added from the page's bar, where the labels of the places shown are printed too.
 class StockPlacesBody extends ConsumerStatefulWidget {
   const StockPlacesBody({
     super.key,
@@ -116,25 +124,34 @@ class StockPlacesBody extends ConsumerStatefulWidget {
 }
 
 class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
-  late Future<List<StockPlaceConfig>> _places = _read();
-  String _query = '';
-  final _search = TextEditingController();
+  AsyncValue<List<StockPlaceConfig>> _places = const AsyncLoading();
+
+  /// The ids of the places the table shows, in its order: what Print labels prints.
+  List<String> _shown = const [];
 
   @override
   void initState() {
     super.initState();
-    if (widget.addFirst && widget.canEdit) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final all = await _places;
-        if (mounted) await _edit(all, null);
-      });
-    }
+    unawaited(_open());
   }
 
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
+  /// The first read; then, for the first-run link (#4350), the editor of a new place.
+  Future<void> _open() async {
+    await _load();
+    final all = _places.value;
+    if (all != null && mounted && widget.addFirst && widget.canEdit) await _edit(all, null);
+  }
+
+  /// Reads the places. What is shown stays until the answer is there, so the filter and the sort a person
+  /// set are kept across a save.
+  Future<void> _load() async {
+    final read = await AsyncValue.guard(_read);
+    if (mounted) setState(() => _places = read);
+  }
+
+  void _retry() {
+    setState(() => _places = const AsyncLoading());
+    unawaited(_load());
   }
 
   /// The labels of the places shown (the real ones, in use) as a PDF, handed to the file saver.
@@ -189,9 +206,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
     );
     if (saved && mounted) {
       widget.onChanged();
-      setState(() {
-        _places = _read();
-      });
+      await _load();
     }
   }
 
@@ -199,91 +214,135 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
   Future<void> _fromScanner(String code) async {
     final answer = await StockScreenScan(ref).resolve(context, widget.workspaceId, code);
     final scanned = answer?.place;
-    if (scanned == null || !mounted || !widget.canEdit) return;
-    final all = await _places;
+    final all = _places.value;
+    if (scanned == null || all == null || !mounted || !widget.canEdit) return;
     final place = all.where((p) => p.id == scanned.id).firstOrNull;
-    if (place != null && mounted) await _edit(all, place);
+    if (place != null) await _edit(all, place);
+  }
+
+  /// The places the table shows, in its order.
+  List<StockPlaceConfig> _shownOf(List<StockPlaceConfig> all) {
+    final byId = {for (final p in all) p.id: p};
+    return [
+      for (final id in _shown) ?byId[id],
+    ];
   }
 
   @override
-  Widget build(BuildContext context) => ScanScope(
-    enabled: StockScreenScan(ref).on,
-    onScan: (code) => unawaited(_fromScanner(code)),
-    child: _content(context),
-  );
-
-  Widget _content(BuildContext context) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final all = _places.value;
+    final separator = ref.watch(stockAddressSeparatorProvider);
+    return StockPageShell(
+      title: l10n.stockPlacesTitle,
+      anchor: HelpAnchor.moneyStockPlaces,
+      helpTopic: l10n.permModuleStock,
+      actions: (context, _) => [
+        _printButton(context, all, separator),
+        if (widget.canEdit)
+          pageBarAction(
+            key: const ValueKey('stock-place-add'),
+            label: l10n.stockPlacesAdd,
+            onPressed: all == null ? null : () => _edit(all, null),
+          ),
+      ],
+      body: (context, _, _) => ScanScope(
+        enabled: StockScreenScan(ref).on,
+        onScan: (code) => unawaited(_fromScanner(code)),
+        child: _content(context, separator),
+      ),
+    );
+  }
+
+  /// Worded where the bar holds two worded buttons; on a phone the printer alone, named for a reader.
+  Widget _printButton(BuildContext context, List<StockPlaceConfig>? all, String separator) {
+    final l10n = context.l10n;
+    final onPressed = all == null ? null : () => _printLabels(_shownOf(all), separator);
+    const key = ValueKey('stock-places-print');
+    const icon = Icon(Icons.print_outlined);
+    if (WindowClass.of(context) == WindowClass.compact) {
+      return IconButton(key: key, icon: icon, tooltip: l10n.stockPlacesPrintLabels, onPressed: onPressed);
+    }
     return Padding(
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+      child: OutlinedButton.icon(key: key, icon: icon, label: Text(l10n.stockPlacesPrintLabels), onPressed: onPressed),
+    );
+  }
+
+  Widget _content(BuildContext context, String separator) {
+    final l10n = context.l10n;
+    final all = _places.value;
+    if (all == null) {
+      final error = _places.error;
+      if (error == null) return const LoadingView();
+      return Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
-        child: FutureBuilder<List<StockPlaceConfig>>(
-          future: _places,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return StockReadFailed(
-                keyName: 'stock-places',
-                error: snapshot.error!,
-                onRetry: () => setState(() {
-                  _places = _read();
-                }),
-              );
-            }
-            final all = snapshot.data;
-            if (all == null) return const LoadingView();
-            final separator = ref.watch(stockAddressSeparatorProvider);
-            final shown = [
-              for (final p in all)
-                if (_placeMatches(p, separator, _query)) p,
-            ]..sort((a, b) => a.addressPath.compareTo(b.addressPath));
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppTextField(
-                  key: const ValueKey('stock-places-search'),
-                  controller: _search,
-                  fieldKey: 'search',
-                  label: l10n.stockPlacesSearch,
-                  onChanged: (v) => setState(() => _query = v),
-                ),
-                const FormGap.small(),
-                Expanded(
-                  child: ListView(
-                    children: [
-                      for (final p in shown)
-                        _placeTile(
-                          l10n,
-                          p,
-                          separator,
-                          p.virtual || !widget.canEdit ? null : () => _edit(all, p),
-                          onTags: p.virtual || !widget.canEdit || !ref.watch(stockTagsProvider)
-                              ? null
-                              : () => showStockTagsDialog(
-                                  context,
-                                  workspaceId: widget.workspaceId,
-                                  owner: TagOwner.place(p.id),
-                                  name: _placeTitle(p),
-                                ),
-                        ),
-                    ],
-                  ),
-                ),
-                TextButton.icon(
-                  key: const ValueKey('stock-places-print'),
-                  icon: const Icon(Icons.print_outlined),
-                  label: Text(l10n.stockPlacesPrintLabels),
-                  onPressed: () => _printLabels(shown, separator),
-                ),
-                if (widget.canEdit)
-                  TextButton.icon(
-                  key: const ValueKey('stock-place-add'),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.stockPlacesAdd),
-                  onPressed: () => _edit(all, null),
-                ),
-              ],
-            );
-          },
+        child: StockReadFailed(keyName: 'stock-places', error: error, onRetry: _retry),
+      );
+    }
+    final tags = widget.canEdit && ref.watch(stockTagsProvider);
+    void openTags(StockPlaceConfig p) => unawaited(
+      showStockTagsDialog(context, workspaceId: widget.workspaceId, owner: TagOwner.place(p.id), name: _placeTitle(p)),
+    );
+    return RecordsTable<StockPlaceConfig>(
+      tableId: 'stock-places',
+      rows: all,
+      keyOf: (p) => p.id,
+      // found by its address (as the person reads it), name and barcode
+      searchText: (p) => '${stockAddress(p, separator)} ${p.name} ${p.barcode ?? ''}',
+      initialQuery: const RecordsQuery(sortColumn: 'address'),
+      onShown: (keys) => _shown = keys,
+      // the system's own places are shown, not edited; nor is any by a person who may only look
+      onOpen: (p) {
+        if (!p.virtual && widget.canEdit) unawaited(_edit(all, p));
+      },
+      empty: EmptyState(icon: Icons.warehouse_outlined, title: l10n.stockPlacesEmpty),
+      rowActions: (p) => [
+        if (tags && !p.virtual)
+          RecordAction(id: 'tags', label: l10n.stockTagsOpen, icon: Icons.nfc, onRun: openTags),
+      ],
+      columns: [
+        RecordColumn(
+          id: 'address',
+          label: l10n.stockPlacesColAddress,
+          flex: 3,
+          hideable: false,
+          sortKey: (p) => p.addressPath,
+          cell: (_, p) => Text(_placeAddress(p, separator), key: ValueKey('stock-place-${p.id}'), style: _placeStyle(p)),
         ),
+        RecordColumn(
+          id: 'name',
+          label: l10n.stockPlaceName,
+          flex: 3,
+          sortKey: (p) => p.name,
+          cell: (_, p) => Text(p.virtual ? '' : p.name),
+        ),
+        RecordColumn(
+          id: 'kind',
+          label: l10n.stockPlacesColKind,
+          flex: 2,
+          sortKey: (p) => _placeKind(l10n, p),
+          cell: (_, p) => Text(_placeKind(l10n, p)),
+        ),
+        RecordColumn(
+          id: 'use',
+          label: l10n.stockPlaceRole,
+          flex: 3,
+          staysBeside: false,
+          shownFrom: WindowClass.expanded,
+          // a column stands alone: its first word starts as a sentence does
+          cell: (_, p) => Text(capitalizeFirst(_placeUse(l10n, p), locale: l10n.localeName)),
+        ),
+        RecordColumn(
+          id: 'barcode',
+          label: l10n.stockPlaceBarcode,
+          flex: 2,
+          staysBeside: false,
+          shownFrom: WindowClass.large,
+          cell: (_, p) => Text(p.barcode ?? ''),
+        ),
+      ],
+      cardBuilder: (context, p) => _placeCard(l10n, p, separator, onTags: tags && !p.virtual ? () => openTags(p) : null),
     );
   }
 }

@@ -23311,9 +23311,11 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColAddress": "Adresse",
+  "stockPlacesColKind": "Type",
+  "stockPlacesEmpty": "Aucun emplacement pour l’instant. Commencez par un site, puis ajoutez ce qu’il contient.",
   "stockPlacesLabelsNone": "Il n’y a aucun emplacement pour lequel imprimer une étiquette.",
   "stockPlacesPrintLabels": "Imprimer les étiquettes",
-  "stockPlacesSearch": "Trouver un emplacement par adresse, nom ou code-barres",
   "stockPlacesTitle": "Emplacements",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"

@@ -11,10 +11,6 @@
   "@stockPlaceKindBay": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
-  "stockPlacesSearch": "Find a place by address, name or barcode",
-  "@stockPlacesSearch": {
-    "description": "#4293 the places of the stock: a label, a message or a setting"
-  },
   "stockPlaceReceives": "Receives from suppliers",
   "@stockPlaceReceives": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
@@ -78,5 +74,17 @@
   "stockPlacesLabelsNone": "There is no place to print a label for.",
   "@stockPlacesLabelsNone": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
+  },
+  "stockPlacesColAddress": "Address",
+  "@stockPlacesColAddress": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
+  "stockPlacesColKind": "Kind",
+  "@stockPlacesColKind": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
+  "stockPlacesEmpty": "No place yet. Start with a site, then add what is inside it.",
+  "@stockPlacesEmpty": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
   }
 }

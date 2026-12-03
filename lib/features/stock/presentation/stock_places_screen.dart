@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/stock_providers.dart';
@@ -22,21 +23,26 @@ class StockPlacesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return StockPageShell(
-      title: context.l10n.stockPlacesTitle,
-      anchor: HelpAnchor.moneyStockPlaces,
-      helpTopic: context.l10n.permModuleStock,
-      reading: true,
-      body: (context, ref, workspaceId) => StockPlacesBody(
-        workspaceId: workspaceId,
-        addFirst: addFirst,
-        canEdit: ref
-            .watch(myPermissionsProvider)
-            .contains(WorkspacePermission.manageStock),
-        // recorder-key-exempt: a data callback, not a control
-        onChanged: () =>
-            ref.invalidate(stockPlacesProvider(workspaceId)),
-      ),
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null) {
+      // the bar and the wait for the open business, as on every stock page
+      return StockPageShell(
+        title: context.l10n.stockPlacesTitle,
+        anchor: HelpAnchor.moneyStockPlaces,
+        helpTopic: context.l10n.permModuleStock,
+        body: (_, _, _) => const LoadingView(),
+      );
+    }
+    return StockPlacesBody(
+      // another business is another list, read anew
+      key: ValueKey(workspaceId),
+      workspaceId: workspaceId,
+      addFirst: addFirst,
+      canEdit: ref
+          .watch(myPermissionsProvider)
+          .contains(WorkspacePermission.manageStock),
+      // recorder-key-exempt: a data callback, not a control
+      onChanged: () => ref.invalidate(stockPlacesProvider(workspaceId)),
     );
   }
 }

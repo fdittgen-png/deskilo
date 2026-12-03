@@ -51133,16 +51133,24 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColAddress": "Address",
+  "@stockPlacesColAddress": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
+  "stockPlacesColKind": "Kind",
+  "@stockPlacesColKind": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
+  "stockPlacesEmpty": "No place yet. Start with a site, then add what is inside it.",
+  "@stockPlacesEmpty": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
   "stockPlacesLabelsNone": "There is no place to print a label for.",
   "@stockPlacesLabelsNone": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
   "stockPlacesPrintLabels": "Print labels",
   "@stockPlacesPrintLabels": {
-    "description": "#4293 the places of the stock: a label, a message or a setting"
-  },
-  "stockPlacesSearch": "Find a place by address, name or barcode",
-  "@stockPlacesSearch": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
   "stockPlacesTitle": "Places",

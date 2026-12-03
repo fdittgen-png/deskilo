@@ -353,7 +353,7 @@ void main() {
         await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen());
         await _settle(tester);
         expect(find.text('MAIN-SALES-A03-B02-S4'), findsOneWidget, reason: 'site, zone, aisle, bay and shelf, joined');
-        await tester.enterText(find.byKey(const ValueKey('stock-places-search')), 'sales-a03-b02-s4');
+        await tester.enterText(find.byKey(const ValueKey('records-filter')), 'sales-a03-b02-s4');
         await _settle(tester);
         expect(find.byKey(const ValueKey('stock-place-p-S4')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-place-p-MAIN')), findsNothing, reason: 'the others are filtered out');
@@ -363,7 +363,7 @@ void main() {
         await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen(), separator: '.');
         await _settle(tester);
         expect(find.text('MAIN.SALES.A03.B02.S4'), findsOneWidget);
-        await tester.enterText(find.byKey(const ValueKey('stock-places-search')), 'MAIN.SALES.A03');
+        await tester.enterText(find.byKey(const ValueKey('records-filter')), 'MAIN.SALES.A03');
         await _settle(tester);
         expect(find.byKey(const ValueKey('stock-place-p-B02')), findsOneWidget, reason: 'found by the address as it is written');
       });

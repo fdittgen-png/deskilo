@@ -39675,15 +39675,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlacesAdd => 'Aggiungere un’ubicazione';
 
   @override
+  String get stockPlacesColAddress => 'Indirizzo';
+
+  @override
+  String get stockPlacesColKind => 'Tipo';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Non c’è nessuna ubicazione per cui stampare un’etichetta.';
 
   @override
   String get stockPlacesPrintLabels => 'Stampa le etichette';
-
-  @override
-  String get stockPlacesSearch =>
-      'Cerchi un’ubicazione per indirizzo, nome o codice a barre';
 
   @override
   String get stockPlacesTitle => 'Ubicazioni';

@@ -39735,15 +39735,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlacesAdd => 'Lagerort hinzufügen';
 
   @override
+  String get stockPlacesColAddress => 'Adresse';
+
+  @override
+  String get stockPlacesColKind => 'Art';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Noch kein Lagerort. Beginnen Sie mit einem Standort und fügen Sie dann hinzu, was darin liegt.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Es gibt keinen Lagerort, für den ein Etikett gedruckt werden kann.';
 
   @override
   String get stockPlacesPrintLabels => 'Etiketten drucken';
-
-  @override
-  String get stockPlacesSearch =>
-      'Lagerort nach Adresse, Name oder Barcode suchen';
 
   @override
   String get stockPlacesTitle => 'Lagerorte';

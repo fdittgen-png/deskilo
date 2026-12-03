@@ -2,7 +2,6 @@
   "stockPlaceKindSite": "Site",
   "stockPlaceKindAisle": "Allée",
   "stockPlaceKindBay": "Travée",
-  "stockPlacesSearch": "Trouver un emplacement par adresse, nom ou code-barres",
   "stockPlaceReceives": "Reçoit des fournisseurs",
   "stockPlaceReceivesHelp": "Désactivé : les marchandises n'arrivent ici que par transfert depuis un autre site.",
   "stockPlaceReceivesYes": "reçoit des fournisseurs",
@@ -18,5 +17,8 @@
   "settingLabelStockAddressSeparator": "Séparateur dans l'adresse d'un emplacement",
   "settingHintStockAddressSeparator": "Le caractère entre les niveaux d'une adresse d'emplacement (site, zone, allée, travée, étagère) : MAG1-SALES-A03-B02-S4 avec un tiret, MAG1.SALES.A03.B02.S4 avec un point. Seule l'écriture de l'adresse change.",
   "stockPlacesPrintLabels": "Imprimer les étiquettes",
-  "stockPlacesLabelsNone": "Il n’y a aucun emplacement pour lequel imprimer une étiquette."
+  "stockPlacesLabelsNone": "Il n’y a aucun emplacement pour lequel imprimer une étiquette.",
+  "stockPlacesColAddress": "Adresse",
+  "stockPlacesColKind": "Type",
+  "stockPlacesEmpty": "Aucun emplacement pour l’instant. Commencez par un site, puis ajoutez ce qu’il contient."
 }

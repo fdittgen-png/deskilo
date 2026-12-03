@@ -39799,15 +39799,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlacesAdd => 'Ajouter un emplacement';
 
   @override
+  String get stockPlacesColAddress => 'Adresse';
+
+  @override
+  String get stockPlacesColKind => 'Type';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Aucun emplacement pour l’instant. Commencez par un site, puis ajoutez ce qu’il contient.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Il n’y a aucun emplacement pour lequel imprimer une étiquette.';
 
   @override
   String get stockPlacesPrintLabels => 'Imprimer les étiquettes';
-
-  @override
-  String get stockPlacesSearch =>
-      'Trouver un emplacement par adresse, nom ou code-barres';
 
   @override
   String get stockPlacesTitle => 'Emplacements';
