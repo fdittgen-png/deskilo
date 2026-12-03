@@ -44814,6 +44814,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette disposition n\'a aucune touche d\'article ni de catégorie : la caisse et son boîtier gardent les touches qu\'ils font de vos articles. La publier quand même ?';
 
   @override
+  String get tillLayoutOrientationTall => 'Portrait';
+
+  @override
+  String get tillLayoutOrientationWide => 'Paysage';
+
+  @override
   String get tillLayoutPageDesk => 'Accueil';
 
   @override
@@ -44920,6 +44926,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Disposition de la caisse';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Pas encore disposé ainsi : il part de la grille « $size », tournée, et est gardé dès que vous la modifiez.';
+  }
 
   @override
   String get tillLeaveBody =>

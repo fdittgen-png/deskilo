@@ -97,5 +97,8 @@
   "tillCustomerNone": "Aucun client",
   "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente",
   "tillReceiptCustomer": "Client : {name}",
-  "tillLayoutBoardOver": "Plus grand que ce qu'un terminal de caisse affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : le terminal de cette caisse garde sa dernière disposition jusqu'à ce que celle-ci tienne."
+  "tillLayoutBoardOver": "Plus grand que ce qu'un terminal de caisse affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : le terminal de cette caisse garde sa dernière disposition jusqu'à ce que celle-ci tienne.",
+  "tillLayoutOrientationWide": "Paysage",
+  "tillLayoutOrientationTall": "Portrait",
+  "tillLayoutTurnedNote": "Pas encore disposé ainsi : il part de la grille « {size} », tournée, et est gardé dès que vous la modifiez."
 }

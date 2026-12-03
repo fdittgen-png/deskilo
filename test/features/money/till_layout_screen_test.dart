@@ -90,6 +90,45 @@ void main() {
         expect((await store.published('ws-1', _till))?.version, 1);
       });
 
+      // #4600 -- the tablet laid out tall: the turned grid starts from the tablet's, and is kept once it is changed
+      testWidgets('the tablet is laid out tall from its wide grid turned; the desk is only wide', (tester) async {
+        final store = DemoTillLayouts();
+        await _open(tester, store, size);
+        await _tap(tester, const ValueKey('till-layout-template-retail'));
+        await _tap(tester, const ValueKey('till-layout-size'));
+        await tester.tap(find.text(_en.tillLayoutSizeTablet));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byKey(const ValueKey('till-layout-turned-note')), findsNothing, reason: 'the tablet held wide is its own grid');
+        await _tap(tester, const ValueKey('till-layout-orientation'));
+        expect(find.byKey(const ValueKey('till-layout-turned-note')), findsOneWidget, reason: 'not laid out tall yet');
+
+        // a cell of the turned grid taken off: the grid is the page's own now
+        await _tap(tester, const ValueKey('till-layout-cell-0'));
+        // on a phone the cell's tools sit at the bottom of the list: brought up from under the add button first
+        await tester.ensureVisible(find.byKey(const ValueKey('till-layout-remove')));
+        await tester.drag(find.byType(ListView).first, const Offset(0, -200));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(find.byKey(const ValueKey('till-layout-remove')));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.byKey(const ValueKey('till-layout-turned-note')), findsNothing, reason: 'changed: it is the page\'s own now');
+        await _tap(tester, const ValueKey('till-layout-save'));
+        await tester.pump(const Duration(milliseconds: 300));
+        final page = (await store.draft('ws-1', _till))!.pages.first;
+        final tall = page.grids[TillLayoutSize.tabletTall]!;
+        final wide = page.grids[TillLayoutSize.tablet]!;
+        expect([tall.cols, tall.rows], [wide.rows, wide.cols], reason: 'the wide grid turned');
+        expect(tall.cells, hasLength(wide.cells.length - 1), reason: 'the turned grid lost one cell, the wide one none');
+        expect(page.grids.containsKey(TillLayoutSize.phoneWide), isFalse, reason: 'a turned grid never edited is not stored');
+
+        // the desk is only wide
+        await _tap(tester, const ValueKey('till-layout-size'));
+        await tester.tap(find.text(_en.tillLayoutSizeDesk));
+        await tester.pump(const Duration(milliseconds: 300));
+        final orientation = tester.widget<IconButton>(find.byKey(const ValueKey('till-layout-orientation')));
+        expect(orientation.isSelected, isFalse, reason: 'held wide');
+        expect(orientation.onPressed, isNull, reason: 'the desk is not laid out tall');
+      });
+
       testWidgets('a save over a version another editor moved is refused in words', (tester) async {
         final store = DemoTillLayouts();
         await _open(tester, store, size);

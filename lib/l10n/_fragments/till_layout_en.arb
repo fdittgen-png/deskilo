@@ -460,5 +460,23 @@
         "type": "int"
       }
     }
+  },
+  "tillLayoutOrientationWide": "Wide",
+  "@tillLayoutOrientationWide": {
+    "description": "#4600 the till layout editor: the way a grid is held"
+  },
+  "tillLayoutOrientationTall": "Tall",
+  "@tillLayoutOrientationTall": {
+    "description": "#4600 the till layout editor: the way a grid is held"
+  },
+  "tillLayoutTurnedNote": "Not laid out this way yet: it starts from the {size} grid, turned, and is kept once you change it.",
+  "@tillLayoutTurnedNote": {
+    "description": "#4600 the till layout editor: a turned grid not laid out yet; size is the size name, a reference",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "Phone width"
+      }
+    }
   }
 }

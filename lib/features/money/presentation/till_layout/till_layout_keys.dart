@@ -347,12 +347,9 @@ class _LaidOutState extends State<_LaidOut> {
         // the size the WINDOW reaches, or the largest one the page has below it (#4448: beside the basket the keys area of
         // a 1440 desk is about 860 wide, and measured there the desk and tablet grids were never laid out); the columns
         // still share the width the keys have
-        final window = MediaQuery.sizeOf(context).width;
-        final size = TillLayoutSize.values.reversed.firstWhere(
-          (s) => s.width <= TillLayoutSize.forWidth(window).width && grids.containsKey(s),
-          orElse: () => grids.keys.first,
-        );
-        final grid = grids[size]!;
+        // #4600 -- held tall or wide, a page's turned grid where it has one
+        final window = MediaQuery.sizeOf(context);
+        final grid = tillWindowGrid(grids, width: window.width, height: window.height);
         final colWidth = box.maxWidth / grid.cols;
         return SingleChildScrollView(
           key: const ValueKey('till-layout-keys'),

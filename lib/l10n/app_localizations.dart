@@ -71144,6 +71144,18 @@ abstract class AppLocalizations {
   /// **'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?'**
   String get tillLayoutNothingToSell;
 
+  /// #4600 the till layout editor: the way a grid is held
+  ///
+  /// In en, this message translates to:
+  /// **'Tall'**
+  String get tillLayoutOrientationTall;
+
+  /// #4600 the till layout editor: the way a grid is held
+  ///
+  /// In en, this message translates to:
+  /// **'Wide'**
+  String get tillLayoutOrientationWide;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -71341,6 +71353,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till layout'**
   String get tillLayoutTitle;
+
+  /// #4600 the till layout editor: a turned grid not laid out yet; size is the size name, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Not laid out this way yet: it starts from the {size} grid, turned, and is kept once you change it.'**
+  String tillLayoutTurnedNote(String size);
 
   /// #4366 the till: what leaving with a sale waiting to be confirmed does
   ///

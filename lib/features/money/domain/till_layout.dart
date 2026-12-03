@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4448 -- a till's layout: the pages (tabs) of a till, each a grid for three screen sizes, each cell one widget from the
+// #4448 -- a till's layout: the pages (tabs) of a till, each a grid for three screen sizes (and two of them turned), each cell one widget from the
 // catalogue with its span. The layout only arranges what the till already does (#4366, #4185): a key calls an existing
 // command, a tool is an existing panel. A till without a layout keeps the generated one of #4366.
 //
@@ -10,18 +10,48 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
-/// The three sizes a till is laid out for, by the width it is drawn at.
-enum TillLayoutSize {
-  phone('phone', 390),
-  tablet('tablet', 1024),
-  desk('desk', 1440);
+/// #4600 -- whether a grid is wider than tall or taller than wide.
+enum TillOrientation { wide, tall }
 
-  const TillLayoutSize(this.wire, this.width);
+/// The sizes a till is laid out for: three by the width it is drawn at (the phone tall, the tablet and the desk wide),
+/// and the phone and the tablet turned. A turned grid is optional: a page without one shows its size's usual grid.
+enum TillLayoutSize {
+  phone('phone', 390, TillOrientation.tall),
+  tablet('tablet', 1024, TillOrientation.wide),
+  desk('desk', 1440, TillOrientation.wide),
+
+  /// The phone held wide.
+  phoneWide('phone_wide', 390, TillOrientation.wide),
+
+  /// The tablet held tall.
+  tabletTall('tablet_tall', 1024, TillOrientation.tall);
+
+  const TillLayoutSize(this.wire, this.width, this.orientation);
 
   final String wire;
 
   /// The width this size stands for, in logical pixels.
   final double width;
+
+  /// How its grid is held.
+  final TillOrientation orientation;
+
+  /// The three sizes a window is measured by, smallest first.
+  static const classes = [phone, tablet, desk];
+
+  /// The size this one is turned from: itself for the three.
+  TillLayoutSize get base => switch (this) {
+    phoneWide => phone,
+    tabletTall => tablet,
+    _ => this,
+  };
+
+  /// This size held [orientation]: its turned grid where it has one (the desk is only wide).
+  TillLayoutSize held(TillOrientation orientation) => switch ((base, orientation)) {
+    (phone, TillOrientation.wide) => phoneWide,
+    (tablet, TillOrientation.tall) => tabletTall,
+    (final b, _) => b,
+  };
 
   /// The size a window of [width] is laid out with: the largest one it reaches.
   static TillLayoutSize forWidth(double width) => width >= desk.width
@@ -31,6 +61,15 @@ enum TillLayoutSize {
       : phone;
 
   static TillLayoutSize? of(String wire) => values.where((s) => s.wire == wire).firstOrNull;
+}
+
+/// The grid of [grids] a window of [width] x [height] shows: the largest size the window reaches that the page has (or
+/// its first grid), held the way the window is when the page has that turned grid, else as it is.
+TillGrid tillWindowGrid(Map<TillLayoutSize, TillGrid> grids, {required double width, required double height}) {
+  final reach = TillLayoutSize.forWidth(width).width;
+  final size = TillLayoutSize.classes.reversed.where((s) => s.width <= reach && grids.containsKey(s)).firstOrNull ?? grids.keys.first;
+  final turned = size.held(height > width ? TillOrientation.tall : TillOrientation.wide);
+  return grids[turned] ?? grids[size]!;
 }
 
 /// What a cell holds: a key or a tool. [minCols] x [minRows] is the smallest span it is usable at.
