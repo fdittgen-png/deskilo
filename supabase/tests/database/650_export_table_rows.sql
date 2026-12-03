@@ -39,13 +39,14 @@ select ok((select bool_and(ord > lag_ord) from (select ord, lag(ord) over (order
           and (select count(*) from public.export_tables) > 100, 'the rows hold the whole list (119 at 1047), in a strict order');
 select is((select string_agg(required_permission || ':' || table_name, ' ' order by required_permission, table_name)
              from public.export_tables where required_permission is not null),
-  'viewFinances:counter_cash_entries viewFinances:counter_day_closes viewFinances:counter_discount_approvals viewFinances:counter_offline_sales viewFinances:counter_till_sessions '
+  'manageServices:session_bookings manageServices:session_enrolments manageServices:session_practitioners '
+  || 'viewFinances:counter_cash_entries viewFinances:counter_day_closes viewFinances:counter_discount_approvals viewFinances:counter_offline_sales viewFinances:counter_till_sessions '
   || 'viewFinances:invoice_line_tracks workspaceSettings:privacy_data_stores workspaceSettings:retention_policies workspaceSettings:vat_filing_profiles',
-  'nine tables need a right beyond exportData: the till''s cash, its discount approvals and the track IDs, the filing profiles and the privacy records');
+  'twelve tables need a right beyond exportData: the studio''s practitioners, bookings and enrolments (#3630), the till''s cash, its discount approvals and the track IDs, the filing profiles and the privacy records');
 select is(pg_temp.exported(1), (select array_agg(table_name order by ord) from public.export_tables),
   'the owner''s export answers every table, in the rows'' order');
 select is(pg_temp.exported(2), (select array_agg(table_name order by ord) from public.export_tables where required_permission is null),
-  'a member who may only export reads every table but the eight');
+  'a member who may only export reads every table but the twelve');
 
 -- a table appended later is written last
 create table public.zz_export_probe (id uuid primary key default gen_random_uuid(), workspace_id uuid, created_datetime timestamptz default now());

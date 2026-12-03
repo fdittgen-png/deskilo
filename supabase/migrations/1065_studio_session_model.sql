@@ -368,9 +368,9 @@ select public.ensure_table_guards('public.session_enrolments', array['manageServ
 select public.ensure_table_guards('public.session_bookings', array['manageServices'], null);
 -- a person reads their own bookings and enrolments, whoever else reads the business's
 create policy session_enrolments_own on public.session_enrolments for select to authenticated
-  using (member_id in (select m.id from public.members m where m.user_id = auth.uid()));
+  using (member_id in (select m.id from public.members m where m.user_id = (select auth.uid())));
 create policy session_bookings_own on public.session_bookings for select to authenticated
-  using (member_id in (select m.id from public.members m where m.user_id = auth.uid()));
+  using (member_id in (select m.id from public.members m where m.user_id = (select auth.uid())));
 
 -- the builtin association template writes the feature flags: it names every feature of the tree, sessions among them
 -- (dart run tool/build_builtin_templates.dart)
