@@ -449,3 +449,6 @@ enum EInvoiceEnvironment {
     return null;
   }
 }
+
+/// #4418 -- who received an e-invoice (#568).
+enum EInvoiceRecipient { government, customer }

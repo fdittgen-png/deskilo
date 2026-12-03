@@ -5,6 +5,7 @@
 // invoices print; it is stated, never inferred.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../domain/customer_capacity.dart';
 import '../domain/member.dart';
 import '../domain/workspace_repository.dart';
 import '../providers/workspace_providers.dart';
@@ -12,7 +13,10 @@ import '../providers/workspace_providers.dart';
 part 'set_member_customer_capacity.g.dart';
 
 /// The capacities a member can be given; '' is "not stated".
-const List<String> customerCapacityWires = ['', 'business', 'consumer'];
+final List<String> customerCapacityWires = [
+  '',
+  for (final c in CustomerCapacity.values) c.name,
+];
 
 class MemberCustomerCapacities {
   const MemberCustomerCapacities(this._workspaces);
