@@ -71,6 +71,10 @@ class KpiDefinition {
   final int version;
   final String unit;
 
+  /// #4418 -- the figure is a percentage (`unit: percent`).
+  bool get isPercent => unit == _percent;
+  static const _percent = 'percent';
+
   /// What the interval means: `[from, to)` in UTC, buckets in the
   /// workspace's time zone.
   final String timeBasis;

@@ -44,6 +44,10 @@ class McpPolicy {
   /// 'own' (a member's own records) or 'workspace'.
   final String targetCeiling;
 
+  /// #4418 -- the assistant acts on the business's own records only (`own`), the narrowest ceiling.
+  bool get ownRecordsOnly => targetCeiling == _ownCeiling;
+  static const _ownCeiling = 'own';
+
   /// The workspace's `mcpAccess` flag: a policy cannot be switched on
   /// while it is off, but can always be narrowed or switched off.
   final bool featureEnabled;

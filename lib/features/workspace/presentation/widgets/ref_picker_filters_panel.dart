@@ -150,7 +150,7 @@ class _PanelState<T extends RefFilterable> extends State<_Panel<T>> {
     if (options.isEmpty) return const SizedBox.shrink();
     // Months and the like read best newest first; names alphabetically.
     options.sort(
-      (a, b) => facet.key == 'month'
+      (a, b) => facet.isMonth
           ? b.value.id.compareTo(a.value.id)
           : compareNames(a.value.label, b.value.label),
     );
