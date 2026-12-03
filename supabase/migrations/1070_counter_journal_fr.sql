@@ -91,7 +91,7 @@ declare
   v_loose text[];
 begin
   if tg_op in ('DELETE', 'TRUNCATE') then
-    raise exception '% rows are kept', tg_table_name using errcode = 'P0001';
+    perform public.refuse('DKL17', jsonb_build_object('reason', 'kept', 'table', tg_table_name), 'these rows are kept');
   end if;
   v_loose := case tg_table_name
     when 'counter_journal_entries' then array['key_id', 'signature', 'signature_algo', 'signed_at']
@@ -99,22 +99,22 @@ begin
     when 'counter_grand_totals' then array['sales_minor', 'corrections_minor', 'receipts']
   end;
   if (to_jsonb(new) - public.system_column_names() - v_loose) is distinct from (to_jsonb(old) - public.system_column_names() - v_loose) then
-    raise exception '% rows are immutable', tg_table_name using errcode = 'P0001';
+    perform public.refuse('DKL17', jsonb_build_object('reason', 'immutable', 'table', tg_table_name), 'these rows are never changed');
   end if;
   if tg_table_name = 'counter_journal_entries' and to_jsonb(old) ->> 'signature' <> ''
      and (to_jsonb(new) ->> 'signature', to_jsonb(new) ->> 'key_id', to_jsonb(new) ->> 'signed_at')
          is distinct from (to_jsonb(old) ->> 'signature', to_jsonb(old) ->> 'key_id', to_jsonb(old) ->> 'signed_at') then
-    raise exception 'a journal entry is signed once' using errcode = 'P0001';
+    perform public.refuse('DKL17', '{"reason": "signed_once"}'::jsonb, 'a journal entry is signed once');
   end if;
   if tg_table_name = 'counter_journal_keys' and (to_jsonb(old) ->> 'retired_at') is not null
      and (to_jsonb(new) ->> 'retired_at') is distinct from (to_jsonb(old) ->> 'retired_at') then
-    raise exception 'a retired key stays retired' using errcode = 'P0001';
+    perform public.refuse('DKL17', '{"reason": "retired"}'::jsonb, 'a retired key stays retired');
   end if;
   if tg_table_name = 'counter_grand_totals'
      and ((to_jsonb(new) ->> 'sales_minor')::bigint < (to_jsonb(old) ->> 'sales_minor')::bigint
        or (to_jsonb(new) ->> 'corrections_minor')::bigint < (to_jsonb(old) ->> 'corrections_minor')::bigint
        or (to_jsonb(new) ->> 'receipts')::bigint < (to_jsonb(old) ->> 'receipts')::bigint) then
-    raise exception 'a perpetual total only grows' using errcode = 'P0001';
+    perform public.refuse('DKL17', '{"reason": "grows"}'::jsonb, 'a perpetual total only grows');
   end if;
   return new;
 end;
@@ -180,9 +180,12 @@ declare
   v_stream text;
   v_kind text;
 begin
-  if not (old.state = 'draft' and new.state = 'finalized') then return new; end if;
+  -- a sale is finalised from its draft; a correction is written final at once
+  if not (new.state = 'finalized' and (tg_op = 'INSERT' or old.state = 'draft')) then return new; end if;
   if not public.feature_effective(new.workspace_id, 'counterIscaFr') then return new; end if;
-  v_stream := public.counter_journal_stream(new.till_session_id);
+  -- a correction is on the till of the sale it corrects
+  v_stream := public.counter_journal_stream(coalesce(new.till_session_id,
+    (select r.till_session_id from public.counter_receipts r where r.id = new.corrects_receipt_id)));
   v_kind := case when new.kind = 'correction' then 'correction' else 'receipt' end;
   perform public.counter_journal_append(new.workspace_id, v_stream, v_kind, new.id, jsonb_build_object(
     'receipt_id', new.id, 'number', new.number, 'kind', new.kind, 'currency', new.currency,
@@ -201,7 +204,7 @@ begin
 end;
 $fn$;
 revoke execute on function public.counter_journal_on_receipt() from public, anon, authenticated;
-create trigger counter_journal_on_receipt after update on public.counter_receipts
+create trigger counter_journal_on_receipt after insert or update on public.counter_receipts
   for each row execute function public.counter_journal_on_receipt();
 
 create or replace function public.counter_journal_on_event()
@@ -282,6 +285,52 @@ create trigger counter_journal_on_setting after insert on public.setting_values
 create trigger counter_journal_on_day_close after insert on public.counter_day_closes
   for each row execute function public.counter_journal_on_event();
 
+-- The journal turned on or off is itself journalled, on the business stream: a gap in a till's stream is then explained
+-- by the entry that turned it off, never silent.
+create or replace function public.counter_journal_on_switch()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_was boolean := public.feature_effective_in(old.feature_flags, 'counterIscaFr') and public.feature_available_in(old.country_code, 'counterIscaFr');
+  v_is boolean := public.feature_effective_in(new.feature_flags, 'counterIscaFr') and public.feature_available_in(new.country_code, 'counterIscaFr');
+begin
+  if v_was is distinct from v_is then
+    perform public.counter_journal_append(new.id, 'business', 'parameter_changed', null,
+      jsonb_build_object('feature', 'counterIscaFr', 'on', v_is, 'country', new.country_code));
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.counter_journal_on_switch() from public, anon, authenticated;
+create trigger counter_journal_on_switch after update of feature_flags, country_code on public.workspaces
+  for each row execute function public.counter_journal_on_switch();
+
+-- Under a French register obligation the till does nothing the journal would not see: with the journal off, opening a
+-- till, a cash entry, a reprint and a day close are refused as a sale is (DKL01 adapter_off).
+create or replace function public.counter_journal_required()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid := (to_jsonb(new) ->> 'workspace_id')::uuid;
+begin
+  if (select w.country_code from public.workspaces w where w.id = v_ws) is distinct from 'FR'
+     or coalesce(public.setting_value(v_ws, 'counter.fiscal_obligation') #>> '{}', 'register_required') <> 'register_required'
+     or public.feature_effective(v_ws, 'counterIscaFr') then
+    return new;
+  end if;
+  perform public.refuse('DKL01', jsonb_build_object('reason', 'adapter_off', 'operation', tg_table_name, 'country', 'FR'),
+                        'the till journal is off where a fiscal register is required');
+  return new;
+end;
+$fn$;
+revoke execute on function public.counter_journal_required() from public, anon, authenticated;
+create trigger counter_journal_required before insert on public.counter_till_sessions
+  for each row execute function public.counter_journal_required();
+create trigger counter_journal_required before insert on public.counter_cash_entries
+  for each row execute function public.counter_journal_required();
+create trigger counter_journal_required before insert on public.counter_receipt_copies
+  for each row execute function public.counter_journal_required();
+create trigger counter_journal_required before insert on public.counter_day_closes
+  for each row execute function public.counter_journal_required();
+
 -- ── 7. the month and year closes: once each, after the period, every entry of it signed ─────────────────────────
 create or replace function public.counter_period_close_v1(p_workspace_id uuid, p_request_id uuid, p_kind text, p_period text)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -300,13 +349,13 @@ begin
   v_me := public.counter_finance_actor(p_workspace_id);
   if p_request_id is null or p_kind not in ('month', 'year')
      or (p_kind = 'month' and p_period !~ '^\d{4}-(0[1-9]|1[0-2])$') or (p_kind = 'year' and p_period !~ '^\d{4}$') then
-    raise exception 'a period is closed with a request id, month or year, and its period' using errcode = '22023';
+    perform public.refuse('DKL14', '{"reason": "period"}'::jsonb, 'a period is closed with a request id, month or year, and its period');
   end if;
   if not public.feature_effective(p_workspace_id, 'counterIscaFr') then
     perform public.refuse('DKL14', jsonb_build_object('reason', 'journal_off'));
   end if;
   v_from := case p_kind when 'month' then (p_period || '-01')::date else (p_period || '-01-01')::date end;
-  v_to := case p_kind when 'month' then (v_from + interval '1 month')::date else (v_from + interval '1 year')::date end;
+  v_to := case p_kind when 'month' then (v_from + make_interval(months => 1))::date else (v_from + make_interval(years => 1))::date end;
   if v_to > public.workspace_today(p_workspace_id) then
     perform public.refuse('DKL14', jsonb_build_object('reason', 'future'));
   end if;
@@ -401,12 +450,12 @@ declare
   v_key uuid;
 begin
   if p_signature !~ '^[A-Za-z0-9+/]{86}==$' then
-    raise exception 'a signature is base64 of r and s (64 bytes)' using errcode = '22023';
+    perform public.refuse('DKL17', '{"reason": "signature_format"}'::jsonb, 'a signature is base64 of r and s (64 bytes)');
   end if;
   select k.id into v_key from public.counter_journal_keys k join public.counter_journal_entries e on e.workspace_id = k.workspace_id
    where e.id = p_entry_id and k.retired_at is null;
   if v_key is null then
-    raise exception 'no signing key for this business' using errcode = 'P0001';
+    perform public.refuse('DKL17', '{"reason": "no_key"}'::jsonb, 'no signing key for this business');
   end if;
   update public.counter_journal_entries
      set signature = p_signature, signature_algo = 1, key_id = v_key, signed_at = now()
@@ -522,7 +571,7 @@ revoke execute on function public.counter_adapters() from public, anon, authenti
 
 update public.counter_country_operations
    set adapter = 'isca_fr_v1', outcome = 'supported', reason = '', confirmed = false,
-       evidence = 'pgTAP 672 (a French sale under a register obligation is journalled, chained and totalled; the journal is kept '
+       evidence = 'pgTAP 673 (a French sale under a register obligation is journalled, chained and totalled; the journal is kept '
                   'as every role; technical conditions only, not certified)'
  where country_code = 'FR' and regime = 'register_required' and operation in ('issue_receipt', 'correct_receipt', 'reconcile_tender');
 

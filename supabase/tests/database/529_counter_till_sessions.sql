@@ -69,6 +69,8 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"member": ["issueInvoices"], "admin": ["issueInvoices", "viewFinances", "recordOutgoingPayments"], "co_owner": ["exportData"]}'),
   (pg_temp.u(105), 'Till other', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}', '{}');
+-- #4371: a French till under a register obligation needs its journal; these businesses declare none.
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(105), 'counter.fiscal_obligation', '"none"'::jsonb);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),

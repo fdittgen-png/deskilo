@@ -4,7 +4,7 @@
 -- a signature written once); the totals only grow; a month is closed once, after it ended, with every entry signed;
 -- its archive holds the chain. Without the journal a French sale under the obligation is refused. Rolled back.
 begin;
-select plan(32);
+select plan(35);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -107,14 +107,19 @@ select pg_temp.entry(2, 7003, current_setting('t.s')::uuid, 'paid_in', 500, 'cha
 select set_config('t.r1', pg_temp.sale(1, 7004, current_setting('t.till')::uuid, 'R1', '12.50', 1250), false);
 select set_config('t.r2', pg_temp.sale(1, 7006, current_setting('t.till')::uuid, 'R2', '3.00', 300), false);
 select pg_temp.copy(1, 7008, pg_temp.f(current_setting('t.r1'), 'receipt_id')::uuid);
-select is(string_agg(e.kind, ',' order by e.position), 'parameter_changed,till_opened,cash_entry,receipt,receipt,duplicata',
-          'the till saved, opened, a paid-in, two sales and a reprint are its stream, in order')
+select pg_temp.run_as(pg_temp.u(1), format('select public.counter_receipt_correct_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(7009),
+  pg_temp.f(current_setting('t.r2'), 'receipt_id'), format('{"reason": "not sold", "lines": [{"corrects_line_id": "%s", "quantity": "1"}]}',
+  (select l.id from public.counter_receipt_lines l where l.receipt_id = pg_temp.f(current_setting('t.r2'), 'receipt_id')::uuid))));
+select is(string_agg(e.kind, ',' order by e.position), 'parameter_changed,till_opened,cash_entry,receipt,receipt,duplicata,correction',
+          'the till saved, opened, a paid-in, two sales, a reprint and a correction are its stream, in order')
   from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101) and e.stream = current_setting('t.stream');
 select is(pg_temp.chain_faults(pg_temp.u(101)), 0::bigint, 'each entry hashes what it states and chains on the one before');
 select is((select e.body::jsonb ->> 'copy_no' from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101) and e.kind = 'duplicata'),
           '1', 'a reprint is a duplicata with its copy number');
 select is((select (g.sales_minor, g.receipts)::text from public.counter_grand_totals g where g.workspace_id = pg_temp.u(101) and g.stream = current_setting('t.stream')),
-          '(1550,2)', 'the perpetual total holds both sales');
+          '(1550,3)', 'the perpetual total holds both sales; the correction is counted with them');
+select is((select (g.corrections_minor, g.receipts)::text from public.counter_grand_totals g where g.workspace_id = pg_temp.u(101) and g.stream = current_setting('t.stream')),
+          '(300,3)', 'a correction, written final at once, is journalled and totalled apart, in absolute value');
 select is((select e.body::jsonb ->> 'total_minor' from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101) and e.kind = 'receipt' and e.position = 4),
           '1250', 'a receipt entry states its total');
 
@@ -137,28 +142,28 @@ select is(pg_temp.run_as(pg_temp.u(1), format('update public.counter_journal_ent
           'ERR 42501 ', 'the owner changes nothing: no member may write the journal');
 select is(pg_temp.run_as(pg_temp.u(1), format('delete from public.counter_journal_entries where workspace_id = %L returning 1', pg_temp.u(101))),
           'ERR 42501 ', 'the owner deletes nothing');
-select is((select count(*) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101)), 9::bigint, 'and every entry is still there');
-select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set body = %L where workspace_id = %L', '{}', pg_temp.u(101))), 'P0001',
+select is((select count(*) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101)), 10::bigint, 'and every entry is still there');
+select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set body = %L where workspace_id = %L', '{}', pg_temp.u(101))), 'DKL17',
           'the database owner cannot change an entry');
-select is(pg_temp.sqlstate_of(format('delete from public.counter_journal_entries where workspace_id = %L', pg_temp.u(101))), 'P0001',
+select is(pg_temp.sqlstate_of(format('delete from public.counter_journal_entries where workspace_id = %L', pg_temp.u(101))), 'DKL17',
           'nor delete one');
-select is(pg_temp.sqlstate_of('truncate public.counter_journal_entries'), 'P0001', 'nor empty the journal');
+select is(pg_temp.sqlstate_of('truncate public.counter_journal_entries'), 'DKL17', 'nor empty the journal');
 set local role service_role;
-select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set position = position + 100 where workspace_id = %L', pg_temp.u(101))), 'P0001',
+select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set position = position + 100 where workspace_id = %L', pg_temp.u(101))), 'DKL17',
           'nor the service role');
 reset role;
-select is(pg_temp.sqlstate_of(format('update public.counter_grand_totals set sales_minor = 0 where workspace_id = %L', pg_temp.u(101))), 'P0001',
+select is(pg_temp.sqlstate_of(format('update public.counter_grand_totals set sales_minor = 0 where workspace_id = %L', pg_temp.u(101))), 'DKL17',
           'a perpetual total never goes down');
 
 -- ── a signature, once ──
 select set_config('t.key', public.counter_journal_key_store_v1(pg_temp.u(101),
   'BC3LUNTLpzOrGzdbLxfR6f4eGMDzPx8F+86jSAJfn4p6ZluKzoHbep1nkyMP+ySGpSRttF7Au0al4Jg4QFGjTiU=', 'private-key-pkcs8')::text, false);
 select is(public.counter_journal_private_key_v1(pg_temp.u(101)), 'private-key-pkcs8', 'the private key is kept in Vault');
-select is((select count(*) from public.counter_journal_unsigned_v1(1000) u where u.workspace_id = pg_temp.u(101)), 9::bigint, 'every entry waits for its signature');
+select is((select count(*) from public.counter_journal_unsigned_v1(1000) u where u.workspace_id = pg_temp.u(101)), 10::bigint, 'every entry waits for its signature');
 select public.counter_journal_sign_v1(u.entry_id, repeat('A', 86) || '==') from public.counter_journal_unsigned_v1(1000) u where u.workspace_id = pg_temp.u(101);
 select is((select count(*) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101) and e.signature <> '' and e.key_id = current_setting('t.key')::uuid),
-          9::bigint, 'the signer signs each entry with the active key');
-select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set signature = %L where workspace_id = %L', repeat('B', 86) || '==', pg_temp.u(101))), 'P0001',
+          10::bigint, 'the signer signs each entry with the active key');
+select is(pg_temp.sqlstate_of(format('update public.counter_journal_entries set signature = %L where workspace_id = %L', repeat('B', 86) || '==', pg_temp.u(101))), 'DKL17',
           'a signature is written once');
 select is(pg_temp.run_as(pg_temp.u(2), 'select count(*)::text from public.counter_journal_entries'), '0', 'a member without the finance right reads no journal');
 select is(pg_temp.run_as(pg_temp.u(2), 'select count(*)::text from public.counter_journal_keys'), '1', 'but reads the public key');
@@ -184,15 +189,18 @@ select is(pg_temp.run_as(pg_temp.u(1), format('select jsonb_array_length(public.
 
 -- ── without the journal, a French sale under the obligation is refused ──
 select set_config('t.till5', pg_temp.f(pg_temp.run_as(pg_temp.u(4), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text', pg_temp.u(105), pg_temp.u(7101), 'Till X')), 'till_id'), false);
-select pg_temp.run_as(pg_temp.u(4), format('select public.counter_session_open_v1(%L, %L, %L, 0, null)::text', pg_temp.u(105), pg_temp.u(7102), current_setting('t.till5')));
 select is(pg_temp.run_as(pg_temp.u(4), format('select (r ->> %L) || %L || (r -> %L -> 0 ->> %L) from public.counter_readiness_v1(%L) r', 'ready', ' ', 'operations', 'reason', pg_temp.u(105))),
           'false adapter_off', 'without the journal, a French business under a register obligation is not ready, and readiness says why');
-select set_config('t.d5', pg_temp.f(pg_temp.run_as(pg_temp.u(4), format('select public.counter_receipt_draft_v1(%L, %L, null, null, %L::jsonb)::text', pg_temp.u(105), pg_temp.u(7103),
-  '{"source_ref": "X1", "till_id": "' || current_setting('t.till5') || '", "lines": [{"description": "Item", "quantity": "1", "unit_price": "2.00", "supply": "general", "unit": {"code": "unit", "label": "unit", "un_ece_code": "C62"}}]}')), 'receipt_id'), false);
-select matches(pg_temp.run_as(pg_temp.u(4), format('select public.counter_receipt_finalize_v1(%L, %L, %L, 1, %L::jsonb)::text', pg_temp.u(105), pg_temp.u(7104),
-            current_setting('t.d5'), '[{"kind": "cash", "amount_minor": 200}]')),
-  '^ERR DKL01 .*"adapter_off"', 'and its sale is not final, naming the journal that is off');
+select matches(pg_temp.run_as(pg_temp.u(4), format('select public.counter_session_open_v1(%L, %L, %L, 0, null)::text', pg_temp.u(105), pg_temp.u(7105), current_setting('t.till5'))),
+  '^ERR DKL01 .*"adapter_off"', 'and its till does not open: nothing happens at it that the journal would not see');
 select is((select count(*) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(105)), 0::bigint, 'and a business without the journal writes none');
+
+update public.workspaces set feature_flags = feature_flags || '{"counterIscaFr": true}'::jsonb where id = pg_temp.u(105);
+select is((select e.body::jsonb ->> 'on' from public.counter_journal_entries e where e.workspace_id = pg_temp.u(105) and e.stream = 'business'),
+          'true', 'turning the journal on is its first entry');
+update public.workspaces set feature_flags = feature_flags || '{"counterIscaFr": false}'::jsonb where id = pg_temp.u(105);
+select is((select string_agg(e.body::jsonb ->> 'on', ',' order by e.position) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(105) and e.stream = 'business'),
+          'true,false', 'and turning it off is journalled before it stops');
 
 select * from finish();
 rollback;
