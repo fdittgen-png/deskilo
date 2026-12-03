@@ -273,7 +273,7 @@ class LegalClauseSnapshot {
           : capacity == CustomerCapacity.unknown
           ? 'none'
           : 'workspace',
-      termsSource: memberTerms == null || memberTerms.inherited ? 'workspace' : 'member',
+      termsSource: PaymentTerms.sourceOf(memberTerms),
       clauses: PaymentTerms.ofLegal(legal).mergedWith(memberTerms),
       legalForm: legal.legalForm,
       registration: legal.registration,

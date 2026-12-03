@@ -37,6 +37,10 @@ class PaymentTerms {
   /// Whether these conditions are the business's, carrying only its profile (no text of the member's own).
   final bool inherited;
 
+  /// Whose conditions [memberTerms] are -- `member` or `workspace` (the snapshot's `terms_source`).
+  static String sourceOf(PaymentTerms? memberTerms) =>
+      memberTerms == null || memberTerms.inherited ? 'workspace' : 'member';
+
   /// These texts with [profile] in force.
   PaymentTerms withProfile(ClauseTerms? profile) => PaymentTerms(
         paymentTerms: paymentTerms,
