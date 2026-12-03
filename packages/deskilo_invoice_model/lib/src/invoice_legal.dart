@@ -89,7 +89,15 @@ class InvoiceLegal {
       };
 
   /// Whether this seller is a non-profit association.
-  bool get isAssociation => sellerKind == 'association';
+  bool get isAssociation => isAssociationKind(sellerKind);
+
+  /// #4418 -- whether the seller kind [kind] (`invoice_legal.seller_kind`) is an association.
+  static bool isAssociationKind(String kind) => kind == _association;
+  static const _association = 'association';
+
+  /// Whether a Swiss letting is bare (`letting_kind`), not a package (art. 21 / 22 MWSTG).
+  bool get isBareLetting => lettingKind == _bareLetting;
+  static const _bareLetting = 'bare';
 
   /// #895 — whether intra-EU B2B supplies are reverse-charged. On by
   /// law for a VAT-registered seller; a workspace that never invoices
