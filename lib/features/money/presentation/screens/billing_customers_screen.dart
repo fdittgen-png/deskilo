@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/customer_capacity.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -193,10 +194,12 @@ class _BillingCustomersScreenState
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        switch (p.capacity) {
-                          'business' => Text(l10n.billingCustomerBusiness),
-                          'consumer' => Text(l10n.billingCustomerConsumer),
-                          _ => const SizedBox.shrink(),
+                        switch (CustomerCapacity.fromWire(p.capacity)) {
+                          CustomerCapacity.business =>
+                            Text(l10n.billingCustomerBusiness),
+                          CustomerCapacity.consumer =>
+                            Text(l10n.billingCustomerConsumer),
+                          null => const SizedBox.shrink(),
                         },
                         // #4168 — the link to the business the customer is.
                         if (canManage)

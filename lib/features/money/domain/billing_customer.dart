@@ -9,6 +9,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
+import '../../../core/parties/customer_capacity.dart';
 
 /// What a customer is billed under, and how to reach them.
 class BillingPartyDraft {
@@ -78,9 +79,7 @@ class BillingParty {
       subjectId: r.string('subject_id'),
       revision: r.integer('revision'),
       status: r.stringOr('status', 'customer'),
-      capacity: capacity == 'business' || capacity == 'consumer'
-          ? capacity
-          : null,
+      capacity: CustomerCapacity.fromWire(capacity)?.name,
       draft: BillingPartyDraft(
         courtesy: r.stringOr('courtesy'),
         firstName: r.stringOr('first_name'),

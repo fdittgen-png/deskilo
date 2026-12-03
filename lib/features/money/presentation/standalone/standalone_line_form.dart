@@ -93,7 +93,7 @@ class StandaloneLineForm {
   /// The units the business adds to the four of the composer (a piece and an hour are already there).
   List<LineUnit> get extraUnits => [
     for (final u in offered)
-      if (u.code != 'piece' && u.code != 'h') u,
+      if (u.code != lineUnitPiece && u.code != lineUnitHour) u,
   ];
 
   /// The unit the opened line was saved with, under the label it was stored with: it stays offered although the composer no
