@@ -21,7 +21,10 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       displayName: 'Inès Morel',
       publicLines: 'Yoga et respiration, depuis dix ans.',
       publicConsent: true,
-      hours: [(weekday: 2, startMinute: 9 * 60, endMinute: 13 * 60), (weekday: 4, startMinute: 17 * 60, endMinute: 21 * 60)],
+      hours: [
+        (weekday: 2, startMinute: 9 * 60, endMinute: 13 * 60),
+        (weekday: 4, startMinute: 17 * 60, endMinute: 21 * 60),
+      ],
     ),
     SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
   ],
