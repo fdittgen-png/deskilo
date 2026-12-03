@@ -9407,6 +9407,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo dispositivo non è più in attesa di approvazione.';
 
   @override
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Tiene un pagamento non risolto: $amount, scontrino $receipt, dal $since';
+  }
+
+  @override
+  String get devicePairingPendingRefused =>
+      'Questo terminale tiene un pagamento non risolto: si collega a un\'altra cassa una volta risolto quel pagamento.';
+
+  @override
   String get devicePairingPreview => 'Anteprima sul terminale';
 
   @override
@@ -9473,6 +9486,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicePairingRevokeBody =>
       'Questo dispositivo non sarà più collegato all\'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.';
+
+  @override
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Questo terminale tiene un pagamento non risolto: $amount, scontrino $receipt, dal $since. Una volta rimosso, non chiede più a Deskilo: controlli quello scontrino alla cassa. Rimuoverlo comunque?';
+  }
 
   @override
   String get devicePairingScanHint =>
@@ -27072,6 +27094,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un altro profilo attivo ha già questo nome.';
 
   @override
+  String paymentTermProfileNet(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Netto a $days giorni',
+      one: 'Netto a 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paymentTermProfileNewTitle => 'Nuovo profilo di pagamento';
 
   @override
@@ -27109,6 +27142,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentTermProfilesTitle => 'Profili di pagamento';
+
+  @override
+  String paymentTermsClauseDiscount(String pct, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sconto del $pct per pagamento entro $days giorni.',
+      one: 'Sconto del $pct per pagamento entro $days giorno.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Pagamento a $days giorni dalla data della fattura.',
+      one: 'Pagamento a $days giorno dalla data della fattura.',
+      zero: 'Pagamento al ricevimento.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseDueEndOfMonth(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Pagamento a $days giorni dalla data della fattura, fine mese.',
+      one: 'Pagamento a $days giorno dalla data della fattura, fine mese.',
+      zero: 'Pagamento a fine mese della fattura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentTermsClauseLatePenalty(String rate) {
+    return 'Interessi di mora: $rate annui.';
+  }
+
+  @override
+  String paymentTermsClauseRecovery(String amount) {
+    return 'Indennizzo forfettario per le spese di recupero: $amount.';
+  }
 
   @override
   String get paymentTermsEdit => 'Richiedi una modifica';

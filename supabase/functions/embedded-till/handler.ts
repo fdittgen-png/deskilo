@@ -12,6 +12,7 @@
 //   POST { action: "operator.request", device_id, secret, lease_hash }             the board asks for a cashier
 //   POST { action: "operator.authorize", terminal_id }  + the cashier's bearer      a cashier attaches themselves
 //   POST { action: "command", device_id, secret, lease_token, op, args }            the board sells as that cashier
+//   POST { action: "pending.report", device_id, secret, pending }                  #4455 the payment it keeps, or null
 // A command is one of COMMANDS: the workspace and the till come from the lease, never from the board, and the call goes
 // to the till's existing function with the cashier's own access token (stored encrypted, AES-GCM, by this function's
 // key), so the function checks the cashier's rights and the features as for any person. Numbers keep every digit
@@ -33,7 +34,7 @@ import {
 } from "../_shared/exact_json.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok } from "../_shared/respond.ts";
-import { catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR, responseScope } from "./contract.ts";
+import { amountOf, catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR, responseScope } from "./contract.ts";
 
 export type Rpc = (
   fn: string,
@@ -167,6 +168,16 @@ async function bodyOf(req: Request): Promise<{ [key: string]: ExactValue } | "to
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
+/** A board's kept payment as the database takes it, null for none; undefined when it is not one. */
+function pendingOf(v: ExactValue | undefined): Record<string, string> | null | undefined {
+  if (v === null || v === undefined) return null;
+  if (typeof v !== "object" || Array.isArray(v) || v instanceof ExactDecimal) return undefined;
+  const p = v as Record<string, ExactValue>;
+  const request = str(p.request_id), receipt = str(p.receipt_id), currency = str(p.currency);
+  if (!UUID.test(request) || !UUID.test(receipt) || amountOf(p.amount_minor) === null || !/^[A-Z]{3}$/.test(currency)) return undefined;
+  return { request_id: request, receipt_id: receipt, amount_minor: str(p.amount_minor), currency };
+}
+
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 const fromBase64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
@@ -243,6 +254,17 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
       fn = "till_terminal_status_v1";
       args = { p_device_id: device, p_secret: secret };
+      break;
+    }
+    case "pending.report": {
+      // #4455 -- the payment the board keeps and has not settled, or none: shown to the owner before a Remove, and a
+      // code for another till waits until it is settled (till_terminal_pending_report_v1, migration 1061)
+      const device = str(body.device_id), secret = str(body.secret);
+      if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
+      const pending = pendingOf(body.pending);
+      if (pending === undefined) return refused("protocol_unsupported", 400);
+      fn = "till_terminal_pending_report_v1";
+      args = { p_device_id: device, p_secret: secret, p_pending: pending };
       break;
     }
     case "operator.request": {

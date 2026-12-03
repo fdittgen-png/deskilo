@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/domain/till_layout_port.dart';
 import 'package:deskilo/features/money/presentation/screens/devices_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/till_board_list.dart' show tillBoardFailureText;
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
@@ -181,6 +182,10 @@ Future<void> _tap(WidgetTester tester, Key key) async {
 }
 
 void main() {
+  test('#4455 a code for another till, refused while the board keeps a payment, is said in words', () {
+    expect(tillBoardFailureText(_l10n, const TillBoardRefused(TillBoardRefusal.pending)), _l10n.devicePairingPendingRefused);
+  });
+
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets("the board's typed code shows the board; a typo is refused in words until the code is changed", (tester) async {
@@ -230,6 +235,33 @@ void main() {
         expect(find.text(_l10n.devicePairingRevokeBody), findsOneWidget);
         await _tap(tester, const ValueKey('device-board-confirm'));
         expect(port.calls.last, 'revoke b1');
+      });
+
+      testWidgets("#4455 a board that keeps a payment says so, and Remove names it before it is confirmed", (tester) async {
+        final keeps = TillBoard(
+          id: 'b2',
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: '33333333-3333-4333-8333-333333333333',
+          profile: BoardProfile.e32r40t,
+          fingerprint: 'EF56-AB12',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+          pending: TillBoardPending(
+            requestId: '00000000-0000-4000-8000-000000000701',
+            receiptId: 'd3e0c4a1-0000-4000-8000-000000000801',
+            amountMinor: '1250',
+            currency: 'EUR',
+            since: DateTime.utc(2026, 12, 3, 9, 15),
+          ),
+        );
+        final port = await _pump(tester, size, boards: [keeps]);
+        expect(find.byKey(const ValueKey('device-board-pending-33333333')), findsOneWidget);
+        await _tap(tester, const ValueKey('device-board-revoke-33333333'));
+        final body = tester.widget<Text>(find.descendant(of: find.byType(AlertDialog), matching: find.textContaining('D3E0C4A1')));
+        expect(body.data, contains('D3E0C4A1'), reason: 'the receipt it keeps is named before the board is removed');
+        await _tap(tester, const ValueKey('device-board-confirm'));
+        expect(port.calls.last, 'revoke b2', reason: 'a board that keeps a payment stays removable');
       });
 
       testWidgets("a refusal of the server is said in words", (tester) async {

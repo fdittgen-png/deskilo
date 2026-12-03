@@ -9334,6 +9334,7 @@ Map<String, _Getter> _part20() => {
   'dataStoreEditTitle': (l) => l.dataStoreEditTitle,
   'datevProfileNone': (l) => l.datevProfileNone,
   'deployEntityVat': (l) => l.deployEntityVat,
+  'devicePairingPendingRefused': (l) => l.devicePairingPendingRefused,
   'directoryReservedNow': (l) => l.directoryReservedNow,
   'discoverySaved': (l) => l.discoverySaved,
   'eInvoiceReceiptFailed': (l) => l.eInvoiceReceiptFailed,

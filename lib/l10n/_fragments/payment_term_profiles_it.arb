@@ -178,5 +178,11 @@
   "paymentTermProfileNone": "Nessuno: i giorni qui sotto",
   "@paymentTermProfileNone": {
     "description": "#4522 payment-term profiles: paymentTermProfileNone"
-  }
+  },
+  "paymentTermProfileNet": "{days, plural, one{Netto a 1 giorno} other{Netto a {days} giorni}}",
+  "paymentTermsClauseDue": "{days, plural, =0{Pagamento al ricevimento.} one{Pagamento a {days} giorno dalla data della fattura.} other{Pagamento a {days} giorni dalla data della fattura.}}",
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Pagamento a fine mese della fattura.} one{Pagamento a {days} giorno dalla data della fattura, fine mese.} other{Pagamento a {days} giorni dalla data della fattura, fine mese.}}",
+  "paymentTermsClauseDiscount": "{days, plural, one{Sconto del {pct} per pagamento entro {days} giorno.} other{Sconto del {pct} per pagamento entro {days} giorni.}}",
+  "paymentTermsClauseLatePenalty": "Interessi di mora: {rate} annui.",
+  "paymentTermsClauseRecovery": "Indennizzo forfettario per le spese di recupero: {amount}."
 }

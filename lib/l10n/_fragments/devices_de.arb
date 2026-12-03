@@ -48,5 +48,8 @@
   "devicePairingPreviewNothing": "Nichts in diesem Layout verkauft auf dem Terminal: es zeigt stattdessen Tasten aus Ihren Artikeln.",
   "devicePairingPreviewAppOnly": "Auf dem Terminal ausgegraut, nur an der Kasse der App: {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} Taste verkauft einen Artikel, der nicht mehr verkauft wird: ausgegraut} other{{count} Tasten verkaufen Artikel, die nicht mehr verkauft werden: ausgegraut}}",
-  "devicePairingPreviewNoPage": "{count, plural, one{{count} Kategorietaste öffnet eine Seite, die das Terminal nicht zeigt: ausgegraut} other{{count} Kategorietasten öffnen eine Seite, die das Terminal nicht zeigt: ausgegraut}}"
+  "devicePairingPreviewNoPage": "{count, plural, one{{count} Kategorietaste öffnet eine Seite, die das Terminal nicht zeigt: ausgegraut} other{{count} Kategorietasten öffnen eine Seite, die das Terminal nicht zeigt: ausgegraut}}",
+  "devicePairingPendingPayment": "Hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}",
+  "devicePairingRevokePendingBody": "Dieses Terminal hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?",
+  "devicePairingPendingRefused": "Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist."
 }

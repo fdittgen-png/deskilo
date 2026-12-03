@@ -48,5 +48,8 @@
   "devicePairingPreviewNothing": "Rien dans cette disposition ne vend sur le terminal : il affiche à la place des touches faites à partir de vos articles.",
   "devicePairingPreviewAppOnly": "Grisées sur le terminal, seulement à la caisse de l'application : {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} touche vend un article qui n'est plus vendu : grisée} other{{count} touches vendent des articles qui ne sont plus vendus : grisées}}",
-  "devicePairingPreviewNoPage": "{count, plural, one{{count} touche de catégorie ouvre une page que le terminal n'affiche pas : grisée} other{{count} touches de catégorie ouvrent une page que le terminal n'affiche pas : grisées}}"
+  "devicePairingPreviewNoPage": "{count, plural, one{{count} touche de catégorie ouvre une page que le terminal n'affiche pas : grisée} other{{count} touches de catégorie ouvrent une page que le terminal n'affiche pas : grisées}}",
+  "devicePairingPendingPayment": "Garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}",
+  "devicePairingRevokePendingBody": "Ce terminal garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}. Une fois retiré, il n'interroge plus Deskilo à ce sujet : vérifiez ce ticket à la caisse. Le retirer quand même ?",
+  "devicePairingPendingRefused": "Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé."
 }

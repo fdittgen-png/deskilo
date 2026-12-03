@@ -5,6 +5,7 @@
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../codes/dk_code.dart';
@@ -37,6 +38,7 @@ class SupabaseTillBoards implements TillBoardPort {
     DkCode.dkl02 => switch (_reason(r.details)) {
       'till' => TillBoardRefusal.scope,
       'used' => TillBoardRefusal.used,
+      'pending_payment' => TillBoardRefusal.pending,
       _ => TillBoardRefusal.proof,
     },
     _ => null,
@@ -58,16 +60,19 @@ class SupabaseTillBoards implements TillBoardPort {
     final rows = await _call('till_terminals_v1', {'p_workspace_id': workspaceId});
     return [
       for (final row in rows is List ? rows : const <Object?>[])
-        ?_board(row),
+        ?boardOf(row),
     ];
   }
 
-  static TillBoard? _board(Object? row) {
+  /// One row of till_terminals_v1 (or of the cashier's list) as a board; null for a status this app does not know.
+  @visibleForTesting
+  static TillBoard? boardOf(Object? row) {
     final r = JsonReader.of(row, context: 'till_terminals_v1');
     final status = TillBoardStatus.of(r.stringOrNull('status'));
     if (status == null) return null;
     final profileKey = r.stringOrNull('board_profile');
     final lease = r.objectOrNull('lease');
+    final pending = r.objectOrNull('pending');
     return TillBoard(
       id: r.string('id'),
       tillId: r.string('till_id'),
@@ -86,6 +91,15 @@ class SupabaseTillBoards implements TillBoardPort {
               expiresAt: DateTime.parse(lease.string('expires_at')),
               mine: r.boolOr('mine', fallback: false),
             ),
+      pending: pending == null
+          ? null
+          : TillBoardPending(
+              requestId: pending.string('request_id'),
+              receiptId: pending.string('receipt_id'),
+              amountMinor: pending.string('amount_minor'),
+              currency: pending.string('currency'),
+              since: DateTime.parse(pending.string('since')),
+            ),
     );
   }
 
@@ -101,7 +115,7 @@ class SupabaseTillBoards implements TillBoardPort {
   /// A row of the cashiers' list: a paired board, without its profile and firmware.
   static TillBoard? _cashierBoard(Object? row) {
     if (row is! Map) return null;
-    return _board({...row, 'status': TillBoardStatus.paired.wire, 'board_profile': null, 'firmware': ''});
+    return boardOf({...row, 'status': TillBoardStatus.paired.wire, 'board_profile': null, 'firmware': ''});
   }
 
   @override

@@ -14889,6 +14889,22 @@ abstract class AppLocalizations {
   /// **'This board is no longer waiting for approval.'**
   String get devicePairingNotWaiting;
 
+  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps a payment not settled: {amount}, receipt {receipt}, since {since}'**
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  );
+
+  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled
+  ///
+  /// In en, this message translates to:
+  /// **'This board keeps a payment not settled: it is connected to another till once that payment is settled.'**
+  String get devicePairingPendingRefused;
+
   /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
   ///
   /// In en, this message translates to:
@@ -14966,6 +14982,16 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This board will no longer be connected to the business. To use it again, connect it with a new code.'**
   String get devicePairingRevokeBody;
+
+  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This board keeps a payment not settled: {amount}, receipt {receipt}, since {since}. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?'**
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  );
 
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
@@ -42866,6 +42892,12 @@ abstract class AppLocalizations {
   /// **'Another active profile already has this name.'**
   String get paymentTermProfileNameTaken;
 
+  /// #4522 the name of a built-in profile made from a supplier's days: due that many days after the bill's date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Net 1 day} other{Net {days} days}}'**
+  String paymentTermProfileNet(int days);
+
   /// #4522 payment-term profiles: paymentTermProfileNewTitle
   ///
   /// In en, this message translates to:
@@ -42931,6 +42963,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment-term profiles'**
   String get paymentTermProfilesTitle;
+
+  /// #4522 the early-payment discount clause of a profile; pct arrives formatted (2 %).
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Discount of {pct} for payment within {days} day.} other{Discount of {pct} for payment within {days} days.}}'**
+  String paymentTermsClauseDiscount(String pct, int days);
+
+  /// #4522 the payment-terms clause an invoice prints from its payment-term profile: due that many days after its date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Payment on receipt.} one{Payment due {days} day after the invoice date.} other{Payment due {days} days after the invoice date.}}'**
+  String paymentTermsClauseDue(int days);
+
+  /// #4522 the payment-terms clause of a profile that runs to the end of the month after its days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Payment due at the end of the invoice month.} one{Payment due {days} day after the invoice date, end of month.} other{Payment due {days} days after the invoice date, end of month.}}'**
+  String paymentTermsClauseDueEndOfMonth(int days);
+
+  /// #4522 the late-penalty clause of a profile, a yearly rate formatted (10 %); the statute follows from reference data.
+  ///
+  /// In en, this message translates to:
+  /// **'Late-payment penalty: {rate} per year.'**
+  String paymentTermsClauseLatePenalty(String rate);
+
+  /// #4522 the recovery-indemnity clause of a profile, its amount formatted (40,00 €); the statute follows from reference data.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed recovery indemnity for collection costs: {amount}.'**
+  String paymentTermsClauseRecovery(String amount);
 
   /// #881 member payment conditions: paymentTermsEdit
   ///

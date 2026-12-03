@@ -5501,6 +5501,8 @@
   "devicePairingNone": "Mit diesem Unternehmen ist noch kein Kassenterminal verbunden.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",
   "devicePairingNotWaiting": "Dieses Gerät wartet nicht mehr auf eine Freigabe.",
+  "devicePairingPendingPayment": "Hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}",
+  "devicePairingPendingRefused": "Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.",
   "devicePairingPreview": "Vorschau auf dem Terminal",
   "devicePairingPreviewAppOnly": "Auf dem Terminal ausgegraut, nur an der Kasse der App: {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} Taste verkauft einen Artikel, der nicht mehr verkauft wird: ausgegraut} other{{count} Tasten verkaufen Artikel, die nicht mehr verkauft werden: ausgegraut}}",
@@ -5514,6 +5516,7 @@
   "devicePairingRefusedProfile": "Dieses Terminal ist ein Modell, das diese App noch nicht kennt. Aktualisieren Sie die App und verbinden Sie es dann.",
   "devicePairingRevoke": "Entfernen",
   "devicePairingRevokeBody": "Dieses Gerät ist dann nicht mehr mit dem Unternehmen verbunden. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.",
+  "devicePairingRevokePendingBody": "Dieses Terminal hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?",
   "devicePairingScanHint": "Halten Sie den QR-Code des Terminals vor die Kamera. Um ihn anzuzeigen, halten Sie die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
   "devicePairingScanToConnect": "Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.",
   "devicePairingStatusPaired": "Verbunden",
@@ -15512,6 +15515,7 @@
   "@paymentTermProfileNameTaken": {
     "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
   },
+  "paymentTermProfileNet": "{days, plural, one{Netto 1 Tag} other{Netto {days} Tage}}",
   "paymentTermProfileNewTitle": "Neues Zahlungsprofil",
   "@paymentTermProfileNewTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
@@ -15561,6 +15565,11 @@
   "@paymentTermProfilesTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
   },
+  "paymentTermsClauseDiscount": "{days, plural, one{{pct} Skonto bei Zahlung innerhalb von {days} Tag.} other{{pct} Skonto bei Zahlung innerhalb von {days} Tagen.}}",
+  "paymentTermsClauseDue": "{days, plural, =0{Zahlbar sofort nach Erhalt.} one{Zahlbar {days} Tag nach Rechnungsdatum.} other{Zahlbar {days} Tage nach Rechnungsdatum.}}",
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Zahlbar zum Ende des Rechnungsmonats.} one{Zahlbar {days} Tag nach Rechnungsdatum, zum Monatsende.} other{Zahlbar {days} Tage nach Rechnungsdatum, zum Monatsende.}}",
+  "paymentTermsClauseLatePenalty": "Verzugszinsen: {rate} pro Jahr.",
+  "paymentTermsClauseRecovery": "Pauschale für Beitreibungskosten: {amount}.",
   "paymentTermsEdit": "Änderung beantragen",
   "@paymentTermsEdit": {
     "description": "#881 member payment conditions: paymentTermsEdit"

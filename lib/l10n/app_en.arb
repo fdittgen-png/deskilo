@@ -12425,6 +12425,25 @@
   "@devicePairingNotWaiting": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingPendingPayment": "Keeps a payment not settled: {amount}, receipt {receipt}, since {since}",
+  "@devicePairingPendingPayment": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPendingRefused": "This board keeps a payment not settled: it is connected to another till once that payment is settled.",
+  "@devicePairingPendingRefused": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
+  },
   "devicePairingPreview": "Preview on the board",
   "@devicePairingPreview": {
     "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
@@ -12496,6 +12515,21 @@
   "devicePairingRevokeBody": "This board will no longer be connected to the business. To use it again, connect it with a new code.",
   "@devicePairingRevokeBody": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingRevokePendingBody": "This board keeps a payment not settled: {amount}, receipt {receipt}, since {since}. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?",
+  "@devicePairingRevokePendingBody": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
   },
   "devicePairingScanHint": "Hold the board's QR code in front of the camera. To show it, hold the board's BOOT button for 3 seconds.",
   "@devicePairingScanHint": {
@@ -35430,6 +35464,16 @@
   "@paymentTermProfileNameTaken": {
     "description": "#4522 payment-term profiles: paymentTermProfileNameTaken"
   },
+  "paymentTermProfileNet": "{days, plural, one{Net 1 day} other{Net {days} days}}",
+  "@paymentTermProfileNet": {
+    "description": "#4522 the name of a built-in profile made from a supplier's days: due that many days after the bill's date.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
   "paymentTermProfileNewTitle": "New payment-term profile",
   "@paymentTermProfileNewTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfileNewTitle"
@@ -35478,6 +35522,60 @@
   "paymentTermProfilesTitle": "Payment-term profiles",
   "@paymentTermProfilesTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
+  },
+  "paymentTermsClauseDiscount": "{days, plural, one{Discount of {pct} for payment within {days} day.} other{Discount of {pct} for payment within {days} days.}}",
+  "@paymentTermsClauseDiscount": {
+    "description": "#4522 the early-payment discount clause of a profile; pct arrives formatted (2 %).",
+    "placeholders": {
+      "pct": {
+        "type": "String",
+        "example": "2 %"
+      },
+      "days": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "paymentTermsClauseDue": "{days, plural, =0{Payment on receipt.} one{Payment due {days} day after the invoice date.} other{Payment due {days} days after the invoice date.}}",
+  "@paymentTermsClauseDue": {
+    "description": "#4522 the payment-terms clause an invoice prints from its payment-term profile: due that many days after its date.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Payment due at the end of the invoice month.} one{Payment due {days} day after the invoice date, end of month.} other{Payment due {days} days after the invoice date, end of month.}}",
+  "@paymentTermsClauseDueEndOfMonth": {
+    "description": "#4522 the payment-terms clause of a profile that runs to the end of the month after its days.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "paymentTermsClauseLatePenalty": "Late-payment penalty: {rate} per year.",
+  "@paymentTermsClauseLatePenalty": {
+    "description": "#4522 the late-penalty clause of a profile, a yearly rate formatted (10 %); the statute follows from reference data.",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "10 %"
+      }
+    }
+  },
+  "paymentTermsClauseRecovery": "Fixed recovery indemnity for collection costs: {amount}.",
+  "@paymentTermsClauseRecovery": {
+    "description": "#4522 the recovery-indemnity clause of a profile, its amount formatted (40,00 €); the statute follows from reference data.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€40.00"
+      }
+    }
   },
   "paymentTermsEdit": "Request a change",
   "@paymentTermsEdit": {

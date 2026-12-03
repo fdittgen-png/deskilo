@@ -283,6 +283,27 @@ bool api_claim(const char *code, char *status, int status_cap, char *why, int ca
     return took;
 }
 
+bool api_report_pending(const char *request_id, const char *receipt_id, int64_t amount_minor, const char *currency) {
+    cJSON *b = cJSON_CreateObject();
+    put_str(b, "action", "pending.report");
+    if (!add_proof(b)) { cJSON_Delete(b); return false; }
+    if (request_id && request_id[0]) {
+        cJSON *p = cJSON_AddObjectToObject(b, "pending");
+        char amount[24];
+        snprintf(amount, sizeof amount, "%lld", (long long)amount_minor);   // every digit, as a decimal string
+        put_str(p, "request_id", request_id);
+        put_str(p, "receipt_id", receipt_id);
+        put_str(p, "amount_minor", amount);
+        put_str(p, "currency", currency);
+    } else cJSON_AddNullToObject(b, "pending");
+    int st = edge(b);
+    cJSON *j = cJSON_Parse(s_resp);
+    bool ok = st == 200 && cJSON_IsTrue(j ? cJSON_GetObjectItem(j, "ok") : NULL);
+    cJSON_Delete(j);
+    trace("pending reported (%s): %s", request_id && request_id[0] ? "a payment" : "none", ok ? "taken" : "not taken");
+    return ok;
+}
+
 bool api_status(char *status, int status_cap, char *why_reason, int reason_cap) {
     cJSON *b = cJSON_CreateObject();
     put_str(b, "action", "enrollment.status");

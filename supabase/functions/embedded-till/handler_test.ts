@@ -95,6 +95,25 @@ Deno.test("what is not a board's request is refused before the database", async 
   }
 });
 
+Deno.test("a board reports the payment it keeps, or none; anything else is no report (#4455)", async () => {
+  const pending = { request_id: REQUEST, receipt_id: DEVICE, amount_minor: "9007199254740993", currency: "EUR" };
+  let d = db({ ok: true });
+  let res = await handle(post({ action: "pending.report", device_id: DEVICE, secret: HASH, pending }), d.deps);
+  assertEquals([res.status, (await res.json()).ok], [200, true]);
+  assertEquals(d.calls, [{ fn: "till_terminal_pending_report_v1", args: { p_device_id: DEVICE, p_secret: HASH, p_pending: pending } }]);
+  d = db({ ok: true });
+  await handle(post({ action: "pending.report", device_id: DEVICE, secret: HASH, pending: null }), d.deps);
+  assertEquals(d.calls[0].args.p_pending, null, "none kept");
+  for (const bad of [{ ...pending, amount_minor: 12.5 }, { ...pending, currency: "eur" }, { ...pending, request_id: "x" }, "pending"]) {
+    d = db({ ok: true });
+    res = await handle(post({ action: "pending.report", device_id: DEVICE, secret: HASH, pending: bad }), d.deps);
+    assertEquals([res.status, (await res.json()).reason, d.calls.length], [400, "protocol_unsupported", 0], JSON.stringify(bad));
+  }
+  d = db({ ok: true });
+  res = await handle(post({ action: "pending.report", device_id: DEVICE, secret: "x", pending: null }), d.deps);
+  assertEquals([res.status, (await res.json()).reason, d.calls.length], [400, "pair_proof_invalid", 0]);
+});
+
 Deno.test("the largest body passes and one byte more is refused", async () => {
   const base = JSON.stringify({ ...claim, pad: "" });
   const exact = JSON.stringify({ ...claim, pad: "x".repeat(MAX_BODY_BYTES - base.length) });

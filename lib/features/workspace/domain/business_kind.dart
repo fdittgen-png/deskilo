@@ -116,6 +116,13 @@ class BusinessKindApplied {
 
   /// The typed refusal of the stage that was refused, else empty.
   final String refusal;
+
+  /// Whether the server refused the kind itself.
+  bool get kindRefused => ApplyStage.fromWire(kindStage) == ApplyStage.refused;
+
+  /// Whether the server refused the confirmed features.
+  bool get flagsRefused =>
+      ApplyStage.fromWire(flagsStage) == ApplyStage.refused;
 }
 
 /// The server has no `apply_business_kind_v1`: the app uses the earlier writers.
@@ -124,4 +131,24 @@ class BusinessKindApplyUnsupported implements Exception {
 
   @override
   String toString() => 'BusinessKindApplyUnsupported';
+}
+
+/// #4418 -- what the server observed for one stage of a confirmation (0835).
+enum ApplyStage {
+  applied('applied'),
+  noChange('no_change'),
+  refused('refused'),
+  none('none');
+
+  const ApplyStage(this.wire);
+
+  final String wire;
+
+  /// [raw] as a named stage; null: one this build does not know.
+  static ApplyStage? fromWire(String raw) {
+    for (final s in values) {
+      if (s.wire == raw) return s;
+    }
+    return null;
+  }
 }

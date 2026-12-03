@@ -4,7 +4,7 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 197 in 95 files
+# total 189 in 91 files
 1 lib/core/demo/presentation/demo_setup_card.dart
 2 lib/features/calendar/presentation/screens/calendar_screen.dart
 2 lib/features/calendar/presentation/widgets/access_sheet.dart
@@ -77,8 +77,6 @@
 3 lib/features/task_recorder/presentation/guide_host/guide_step_text.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart
 2 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart
-2 lib/features/workspace/application/business_kind_commands.dart
-2 lib/features/workspace/application/settings_commands.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
 2 lib/features/workspace/presentation/member_customer_capacity.dart
 2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
@@ -90,13 +88,11 @@
 1 lib/features/workspace/presentation/widgets/bi_item_views.dart
 1 lib/features/workspace/presentation/widgets/bi_toolbar.dart
 1 lib/features/workspace/presentation/widgets/cost_allocation_editor.dart
-2 lib/features/workspace/presentation/widgets/invitation_join_panel.dart
 1 lib/features/workspace/presentation/widgets/invite_sheet.dart
 1 lib/features/workspace/presentation/widgets/kiosk_signin_where_card.dart
 1 lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart
 1 lib/features/workspace/presentation/widgets/settings_editor.dart
 1 lib/features/workspace/presentation/widgets/setup_notifications_step.dart
 5 lib/features/workspace/presentation/widgets/setup_obligations_card.dart
-2 lib/features/workspace/presentation/widgets/setup_question_group.dart
 2 lib/features/workspace/presentation/widgets/setup_steps_pane.dart
 1 lib/features/workspace/presentation/widgets/template_apply_sheet.dart

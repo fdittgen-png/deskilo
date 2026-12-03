@@ -97,12 +97,35 @@ static void set_phase(int phase, const char *status) {
     xSemaphoreGive(s_lock);
 }
 
-static int save_attempt(const void *a) { return pending_save((const pending_t *)a) == ESP_OK ? 0 : 1; }
+// #4455 -- whether the server has yet to hear the payment the board keeps (or that it keeps none): set at start and
+// whenever the kept payment changes, cleared once the server took the report
+static bool s_report_due = true;
+static int save_attempt(const void *a) {
+    if (pending_save((const pending_t *)a) != ESP_OK) return 1;
+    s_report_due = true;
+    return 0;
+}
 
 // Sends the attempt under the cashier's lease. A lease that ended sends nothing: the attempt stays kept, and is sent again,
 // the SAME request, once a cashier took the board again (#4519).
 static pay_result_t send_attempt(const void *a, char *number, int ncap, char *why, int cap) {
     return api_finalize_cash((const pending_t *)a, number, ncap, why, cap);
+}
+
+// #4455 -- the kept payment told to the server when it changed: one try now and then (every [ticks] idle seconds), never
+// more; a payment of another business is not this binding's to report
+static bool pending_here(const pending_t *p);
+static void report_pending(void) {
+    static int wait;
+    if (!s_report_due || wait-- > 0) return;
+    wait = 30;
+    pending_t p;
+    bool kept = pending_load(&p);
+    if (kept && !pending_here(&p)) { s_report_due = false; return; }
+    if (api_report_pending(kept ? p.request_id : NULL, kept ? p.receipt_id : NULL, kept ? p.total_minor : 0, kept ? p.currency : NULL)) {
+        s_report_due = false;
+        wait = 0;
+    }
 }
 
 // ---- #4519: the board's link with the server: connected by the owner's code, approved, asking for a cashier, selling ----
@@ -194,6 +217,7 @@ static void conclude(const pending_t *p, pay_result_t r, const char *number, con
         snprintf(paid.number, sizeof paid.number, "%s", number);
         snprintf(paid.currency, sizeof paid.currency, "%s", p->currency);
         if (pending_settle(&paid) != ESP_OK) trace("paid %s, but the answer is not kept yet", number);   // a replay finds it again
+        s_report_due = true;
         char ch[40], st[120];
         money(ch, sizeof ch, p->given_minor - p->total_minor, p->currency);
         snprintf(st, sizeof st, T(S_ST_PAID), number, ch);
@@ -206,6 +230,7 @@ static void conclude(const pending_t *p, pay_result_t r, const char *number, con
         set_phase(PH_PAID, st);
     } else if (r == PAY_REFUSED) {
         pending_drop();
+        s_report_due = true;
         fail("pay", why);
         char st[120];
         snprintf(st, sizeof st, T(S_ST_NOT_PAID), why);
@@ -272,6 +297,7 @@ static void net_task(void *arg) {
     for (;;) {
         cmd_t c;
         bool got = xQueueReceive(s_cmd, &c, strcmp(g_cfg.role, "roll") == 0 ? pdMS_TO_TICKS(1500) : pdMS_TO_TICKS(1000)) == pdTRUE;
+        if (!got && !strcmp(g_cfg.role, "till")) report_pending();
         static int idle;
         int phase_now;
         xSemaphoreTake(s_lock, portMAX_DELAY); phase_now = S.phase; xSemaphoreGive(s_lock);
