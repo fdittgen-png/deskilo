@@ -10637,6 +10637,8 @@ const Set<String> uiLabelKeys = {
   'featureForeignCurrencyPurchasesTitle',
   'featureFormHelpHintsDesc',
   'featureFormHelpHintsTitle',
+  'featureGoodsDeliveryDesc',
+  'featureGoodsDeliveryTitle',
   'featureGuestParticipationDesc',
   'featureGuestParticipationTitle',
   'featureGuestPassesDesc',
