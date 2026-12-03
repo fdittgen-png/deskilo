@@ -43,6 +43,10 @@ link_t link_of_status(const char *status) {
     return LINK_ENROLL;
 }
 
+claim_refusal_t claim_refusal_of(const char *reason) {
+    return reason && !strcmp(reason, "pending_payment") ? CLAIM_PENDING_PAYMENT : CLAIM_REFUSED;
+}
+
 link_t link_on(link_t now, const char *reason) {
     if (!reason) return now;
     if (!strcmp(reason, "operator_expired") || !strcmp(reason, "operator_revoked") || !strcmp(reason, "scope_mismatch")) return LINK_ASKING;

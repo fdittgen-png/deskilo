@@ -57,6 +57,7 @@
   "st_connect": "Connect this board: type the code from Deskilo > Devices.",
   "st_code_bad": "A code has 12 symbols: 0–9 and A–Z without I, L, O and U.",
   "st_code_refused": "The code was not taken (%s). Get a new one in Deskilo > Devices.",
+  "st_code_pending": "A payment on this board is not settled: connect it to its own till and settle it first.",
   "st_approve": "Waiting for the owner: approve this board in Deskilo > Devices. Fingerprint %s.",
   "st_ask": "Waiting for a cashier: in Deskilo > Till drawer, choose Sell on this board as me.",
   "st_lease_ended": "The cashier's time on this board ended. Waiting for a cashier.",
