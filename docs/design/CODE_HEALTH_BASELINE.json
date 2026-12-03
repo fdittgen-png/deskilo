@@ -53,7 +53,9 @@
 
       "lib/features/money/presentation/screens/billing_screen.dart": 576,
 
-      "lib/features/money/presentation/till_session.dart": 532,
+      "lib/features/money/presentation/till_screen.dart": 502,
+
+      "lib/features/money/presentation/till_session.dart": 546,
 
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
@@ -82,7 +84,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 567,
+      "lib/features/workspace/domain/workspace_feature.dart": 568,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
