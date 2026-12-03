@@ -19,8 +19,8 @@ import '../../tool/dead_code/scan.dart';
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
   // The till journal's archive and its verifier: the period-close screen writes and checks it.
-  'lib/features/money/domain/till_journal_archive.dart::buildTillJournalArchive':
-      '#4371 — the period-close screen (C3) writes the archive',
+  'lib/features/money/data/supabase_till_journal.dart::SupabaseTillJournal':
+      '#4371 — the period-close screen (C3) reads it through its provider',
   'lib/features/money/domain/till_journal_archive.dart::verifyTillJournalArchive':
       '#4371 — the archive screen (C3) verifies a kept archive',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,

@@ -70,6 +70,18 @@ Set<TillJournalFault> faults(List<TillJournalFinding> f) => {
 };
 
 void main() {
+  test("the app's hash is the database's, byte for byte (counter_journal_hash on dev, accents included)", () {
+    expect(
+      tillJournalHash(
+        position: 1,
+        previousHash: tillJournalGenesis,
+        kind: 'receipt',
+        body: '{"label": "Café", "number": "T1-0001", "total_minor": 1250}',
+      ),
+      'd8f964507de1a1eccc96bd6a01c76b9d6ca3656bfcf255e04f94485893725776',
+    );
+  });
+
   test('a chain as the server writes it verifies', () {
     expect(verifyTillJournal(day), isEmpty);
   });
