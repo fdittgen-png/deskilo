@@ -4765,6 +4765,7 @@ const Set<String> uiKeys = {
   'till-basket',
   'till-board-preview',
   'till-board-preview-app-only',
+  'till-board-preview-close',
   'till-board-preview-gone',
   'till-board-preview-no-page',
   'till-board-preview-none',
