@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/connected_boards_provider.dart';
 import '../../../../core/devices/device_board.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -25,6 +27,7 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
   TillBoardRefused(reason: TillBoardRefusal.scope) => l10n.devicePairingTillInactive,
   TillBoardRefused(reason: TillBoardRefusal.proof) => l10n.devicePairingWrongFingerprint,
   TillBoardRefused(reason: TillBoardRefusal.used) => l10n.devicePairingNotWaiting,
+  TillBoardRefused(reason: TillBoardRefusal.pending) => l10n.devicePairingPendingRefused,
   _ => l10n.devicePairingFailed,
 };
 
@@ -52,6 +55,9 @@ class TillBoardList extends ConsumerWidget {
     );
   }
 }
+
+String _amount(BuildContext context, TillBoardPending p) => appFormatOf(context).exactMinor(p.amountMinor, p.currency);
+String _since(BuildContext context, TillBoardPending p) => appFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
 
 class _BoardCard extends ConsumerWidget {
   const _BoardCard({required this.workspaceId, required this.board, required this.owner});
@@ -113,6 +119,13 @@ class _BoardCard extends ConsumerWidget {
             Text(l10n.devicePairingTill(board.tillName)),
             Text(waiting ? l10n.devicePairingStatusPending : l10n.devicePairingStatusPaired),
             Text(l10n.devicePairingFingerprint(board.fingerprint), style: theme.textTheme.bodySmall),
+            // #4455 -- a payment the board keeps and has not settled
+            if (board.pending case final TillBoardPending p)
+              Text(
+                l10n.devicePairingPendingPayment(_amount(context, p), p.shortReceipt, _since(context, p)),
+                key: ValueKey('device-board-pending-${board.shortId}'),
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
             if (over != null)
               Text(
                 l10n.devicePairingLayoutOver(TillBoardBounds.maxPages, TillBoardBounds.maxKeys),
@@ -138,7 +151,13 @@ class _BoardCard extends ConsumerWidget {
                   TextButton(
                     key: ValueKey('device-board-revoke-${board.shortId}'),
                     onPressed: () async {
-                      if (await _confirm(context, l10n.devicePairingRevoke, l10n.devicePairingRevokeBody, l10n.devicePairingRevoke) &&
+                      // #4455 -- a board that keeps a payment stays removable (it may be lost or broken), once its
+                      // owner read which payment is left to check at the till
+                      final body = switch (board.pending) {
+                        final TillBoardPending p => l10n.devicePairingRevokePendingBody(_amount(context, p), p.shortReceipt, _since(context, p)),
+                        null => l10n.devicePairingRevokeBody,
+                      };
+                      if (await _confirm(context, l10n.devicePairingRevoke, body, l10n.devicePairingRevoke) &&
                           context.mounted) {
                         await _act(context, ref, (port) => port.revoke(board.id));
                       }

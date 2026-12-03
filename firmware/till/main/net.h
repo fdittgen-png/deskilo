@@ -26,6 +26,9 @@ bool api_status(char *status, int status_cap, char *why_reason, int reason_cap);
 bool api_ask_cashier(char *why_reason, int reason_cap);
 // Whether a cashier took the board: true once the lease's command answers. The server's reason otherwise.
 bool api_leased(char *why_reason, int reason_cap);
+// #4455 -- the payment the board keeps and has not settled ([request_id] NULL: none), reported so its owner sees it before
+// removing the board and is not given a code for another till until it is settled. True when the server took it.
+bool api_report_pending(const char *request_id, const char *receipt_id, int64_t amount_minor, const char *currency);
 // The server's reason of the last refused command (operator_expired, operator_revoked, ...), consumed; empty when none.
 const char *api_take_link_reason(void);
 // #4589 [layout] (may be NULL): the published layout as the board draws it, its item keys mapped to [out]

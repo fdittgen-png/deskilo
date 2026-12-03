@@ -145,6 +145,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1056_counter_cash_reasons_keep_every_word.sql': _NoOwnerRows(
     '#4554 a check widened and the seed restated; the words it keeps are carried by 0999, proven by 635',
   ),
+  '1061_till_board_pending_payment.sql': _NoOwnerRows(
+    '#4455 two new empty columns on the boards; their write is the board\'s own report command',
+  ),
 };
 
 /// The owed fixtures: lower it in the same commit that adds one.

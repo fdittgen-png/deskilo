@@ -9441,6 +9441,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet appareil n\'attend plus d\'approbation.';
 
   @override
+  String devicePairingPendingPayment(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Garde un paiement non réglé : $amount, ticket $receipt, depuis $since';
+  }
+
+  @override
+  String get devicePairingPendingRefused =>
+      'Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé.';
+
+  @override
   String get devicePairingPreview => 'Aperçu sur le terminal';
 
   @override
@@ -9508,6 +9521,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get devicePairingRevokeBody =>
       'Cet appareil ne sera plus relié à l\'entreprise. Pour l\'utiliser à nouveau, reliez-le avec un nouveau code.';
+
+  @override
+  String devicePairingRevokePendingBody(
+    String amount,
+    String receipt,
+    String since,
+  ) {
+    return 'Ce terminal garde un paiement non réglé : $amount, ticket $receipt, depuis $since. Une fois retiré, il n\'interroge plus Deskilo à ce sujet : vérifiez ce ticket à la caisse. Le retirer quand même ?';
+  }
 
   @override
   String get devicePairingScanHint =>

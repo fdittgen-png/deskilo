@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4455 -- a board of till_terminals_v1 as the app reads it: the payment it keeps and has not settled, with every digit
+// of its amount and since when (migration 1061), or none.
+import 'package:deskilo/core/devices/data/supabase_device_boards.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Map<String, Object?> _row({Object? pending}) => {
+  'id': 'b1',
+  'till_id': 't1',
+  'till_name': 'Front counter',
+  'device_id': '22222222-2222-4222-8222-222222222222',
+  'board_profile': 'lcdwiki_e32r40t_v1',
+  'fingerprint': 'CD34-EF56',
+  'firmware': '1.0.4',
+  'status': 'paired',
+  'cashier_asked': false,
+  'lease': null,
+  'pending': pending,
+};
+
+void main() {
+  test('a board that keeps a payment: its request, receipt, every digit of its amount and since when', () {
+    final b = SupabaseTillBoards.boardOf(
+      _row(
+        pending: {
+          'request_id': '00000000-0000-4000-8000-000000000701',
+          'receipt_id': 'd3e0c4a1-0000-4000-8000-000000000801',
+          'amount_minor': '9007199254740993',
+          'currency': 'EUR',
+          'since': '2026-12-03T09:15:00Z',
+        },
+      ),
+    )!;
+    final p = b.pending!;
+    expect([p.requestId, p.amountMinor, p.currency, p.shortReceipt], ['00000000-0000-4000-8000-000000000701', '9007199254740993', 'EUR', 'D3E0C4A1']);
+    expect(p.since, DateTime.utc(2026, 12, 3, 9, 15));
+  });
+
+  test('a board that keeps none', () {
+    expect(SupabaseTillBoards.boardOf(_row())!.pending, isNull);
+  });
+}
