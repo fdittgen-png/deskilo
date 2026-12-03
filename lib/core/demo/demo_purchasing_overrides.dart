@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show commercialTermsProvider;
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
@@ -35,6 +37,11 @@ List<Override> demoPurchasingOverrides(
   return [
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
+    // #3630 -- the business's rooms and practitioners, kept in memory; a practitioner gives the services the Demo offers as sessions
+    sessionResourceRepositoryProvider.overrideWith((ref) => InMemorySessionResources(
+          offered: (ws, id) async => (await ref.read(commercialTermsProvider).fetchServices(ws, includeInactive: true))
+              .any((s) => s.id == id && s.session.offered),
+        )),
     // #4529 -- the business's service categories, kept in memory
     serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
     // #4532 -- the business's accounting export profiles, kept in memory

@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3630 (studio S1) -- the rooms and practitioners kept in memory (the Demo's, and the tests'), under the rules the server
+// applies (1065): a name is required and an active room's is kept once (case-folded); a practitioner gives only services offered
+// as sessions ([offered] answers what the server reads on `services`); nothing is deleted.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../core/codes/dk_code.dart';
+import '../domain/session_resources.dart';
+
+class InMemorySessionResources implements SessionResourceRepository {
+  /// [offered] says whether a service of a business is offered as a session (what the server reads on `services`).
+  InMemorySessionResources({required this.offered});
+
+  final Future<bool> Function(String workspaceId, String serviceId) offered;
+  final Map<String, List<SessionRoom>> _rooms = {};
+  final Map<String, List<SessionPractitioner>> _practitioners = {};
+  int _next = 0;
+
+  PostgrestException _refused(String detail) =>
+      PostgrestException(message: 'session model: $detail', code: DkCode.dko01, details: detail);
+
+  // a constraint of the table: a name required, within its bounds
+  PostgrestException _check(String what) => PostgrestException(message: 'check: $what', code: '23514', details: what);
+
+  @override
+  Future<List<SessionRoom>> rooms(String workspaceId) async =>
+      [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => a.name.compareTo(b.name));
+
+  @override
+  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1}) async {
+    final all = _rooms.putIfAbsent(workspaceId, () => []);
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.length > SessionResourceLimits.nameMaxLength) throw _check('name');
+    if (capacity < 1 || capacity > SessionResourceLimits.maxCapacity) throw _check('capacity');
+    if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
+      throw const PostgrestException(message: 'session_rooms_active_name', code: '23505', details: 'name_taken');
+    }
+    final room = SessionRoom(id: id ?? '$workspaceId-room-${_next++}', name: trimmed, kind: kind.trim(), capacity: capacity);
+    final at = id == null ? -1 : all.indexWhere((r) => r.id == id);
+    if (at >= 0) {
+      all[at] = room;
+    } else {
+      all.add(room);
+    }
+    return room;
+  }
+
+  @override
+  Future<void> setRoomRetired(String workspaceId, String id, {required DateTime? retiredAt}) async {
+    final all = _rooms[workspaceId] ?? [];
+    final at = all.indexWhere((r) => r.id == id);
+    if (at < 0) return;
+    final r = all[at];
+    all[at] = SessionRoom(id: r.id, name: r.name, kind: r.kind, capacity: r.capacity, retired: retiredAt != null);
+  }
+
+  @override
+  Future<List<SessionPractitioner>> practitioners(String workspaceId) async =>
+      [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => a.displayName.compareTo(b.displayName));
+
+  @override
+  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) async {
+    final name = draft.displayName.trim();
+    if (name.isEmpty || name.length > SessionResourceLimits.nameMaxLength) throw _check('display_name');
+    if (draft.publicLines.length > SessionResourceLimits.publicLinesMaxLength) throw _check('public_lines');
+    for (final s in draft.serviceIds) {
+      if (!await offered(workspaceId, s)) throw _refused('service_not_offered');
+    }
+    for (final h in draft.hours) {
+      if (h.startMinute >= h.endMinute) throw _check('hours');
+    }
+    final all = _practitioners.putIfAbsent(workspaceId, () => []);
+    final at = id == null ? -1 : all.indexWhere((p) => p.id == id);
+    final before = at >= 0 ? all[at] : null;
+    final saved = SessionPractitioner(
+      id: id ?? '$workspaceId-practitioner-${_next++}',
+      displayName: name,
+      publicLines: draft.publicLines.trim(),
+      // what the page shows changed: the consent is withdrawn (1065)
+      publicConsent: before != null && before.publicConsent && before.displayName == name &&
+          before.publicLines == draft.publicLines.trim(),
+      linkedToMember: before?.linkedToMember ?? false,
+      serviceIds: {...draft.serviceIds},
+      hours: [...draft.hours]..sort((a, b) =>
+          a.weekday != b.weekday ? a.weekday.compareTo(b.weekday) : a.startMinute.compareTo(b.startMinute)),
+    );
+    if (at >= 0) {
+      all[at] = saved;
+    } else {
+      all.add(saved);
+    }
+    return saved;
+  }
+
+  @override
+  Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt}) async {
+    final all = _practitioners[workspaceId] ?? [];
+    final at = all.indexWhere((p) => p.id == id);
+    if (at < 0) return;
+    final p = all[at];
+    all[at] = SessionPractitioner(
+      id: p.id,
+      displayName: p.displayName,
+      publicLines: p.publicLines,
+      publicConsent: p.publicConsent,
+      linkedToMember: p.linkedToMember,
+      serviceIds: p.serviceIds,
+      hours: p.hours,
+      retired: retiredAt != null,
+    );
+  }
+}
