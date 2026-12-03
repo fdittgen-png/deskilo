@@ -24,6 +24,9 @@ enum StockReturnKind {
 
   /// The word the server reads.
   final String wire;
+
+  /// The kind named [wire]; null for one a newer server sent.
+  static StockReturnKind? of(String? wire) => values.where((k) => k.wire == wire).firstOrNull;
 }
 
 /// One thing already reversed on a movement.

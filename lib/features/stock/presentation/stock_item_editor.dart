@@ -333,7 +333,7 @@ class _ItemDraft {
       },
     ),
     ...?_ownLine(l10n, context, 'tracking'),
-    if (tracking == 'expiry') ...[
+    if (ItemTracking.of(tracking).asksExpiry) ...[
       const FormGap.small(),
       AppTextField(
         key: const ValueKey('stock-item-shelf-life'),
