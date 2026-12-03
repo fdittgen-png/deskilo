@@ -14,6 +14,7 @@ import 'package:crypto/crypto.dart';
 
 import 'archive_bundle.dart' show kZipEntryTime;
 import 'till_journal.dart';
+import 'till_journal_signature.dart';
 
 const String tillJournalArchiveJournal = 'journal.jsonl';
 const String tillJournalArchiveManifest = 'manifest.json';
@@ -35,6 +36,7 @@ Uint8List buildTillJournalArchive({
   Map<String, ({int position, String hash})> startsAt = const {},
   String signature = '',
   int signatureAlgo = 0,
+  String publicKey = '',
 }) {
   final journal = utf8.encode(tillJournalLines(entries));
   final streams = <String>{for (final e in entries) e.stream}.toList()..sort();
@@ -45,6 +47,10 @@ Uint8List buildTillJournalArchive({
     'journal_sha256': sha256.convert(journal).toString(),
     'signature': signature,
     'signature_algo': signatureAlgo,
+    'public_key': publicKey,
+    'public_key_sha256': publicKey.isEmpty
+        ? ''
+        : tillJournalKeyFingerprint(publicKey),
     'starts_at': {
       for (final s in streams)
         if (startsAt[s] case final p?)
@@ -79,6 +85,9 @@ enum TillJournalArchiveFault {
 
   /// The manifest counts another number of entries.
   countMismatch,
+
+  /// The public key is not the one its fingerprint names.
+  keyMismatch,
 }
 
 /// What reading an archive back found.
@@ -88,6 +97,7 @@ class TillJournalArchiveCheck {
     this.findings = const [],
     this.entries = const [],
     this.period = '',
+    this.signatures = const [],
   });
 
   final List<TillJournalArchiveFault> archiveFaults;
@@ -95,36 +105,35 @@ class TillJournalArchiveCheck {
   final List<TillJournalEntry> entries;
   final String period;
 
+  /// Each entry's signature state, in entry order; empty when the archive carries no public key.
+  final List<TillJournalSignatureState> signatures;
+
+  /// Every entry signed, each signature holding.
+  bool get signed =>
+      signatures.isNotEmpty &&
+      signatures.every((s) => s == TillJournalSignatureState.valid);
+
   bool get verified => archiveFaults.isEmpty && findings.isEmpty;
 }
 
-/// Reads [bytes] back and verifies the archive and its chain.
+/// Reads [bytes] back and verifies the archive and its chain. Members that
+/// are not UTF-8 JSON throw a [FormatException]
+/// for the caller to trace; a missing member or a wrong shape is
+/// [TillJournalArchiveFault.unreadable].
 TillJournalArchiveCheck verifyTillJournalArchive(List<int> bytes) {
   const unreadable = TillJournalArchiveCheck(
     archiveFaults: [TillJournalArchiveFault.unreadable],
   );
-  final Archive archive;
-  try {
-    archive = ZipDecoder().decodeBytes(bytes);
-  } on FormatException {
-    // An ArchiveException is a FormatException too.
-    return unreadable;
-  }
+  final archive = ZipDecoder().decodeBytes(bytes);
   final manifestFile = archive.findFile(tillJournalArchiveManifest);
   final journalFile = archive.findFile(tillJournalArchiveJournal);
   if (manifestFile == null || journalFile == null) return unreadable;
-  final Object? manifestJson;
-  final List<Object?> lines;
   final List<int> journal = journalFile.content;
-  try {
-    manifestJson = jsonDecode(utf8.decode(manifestFile.content));
-    lines = [
-      for (final line in const LineSplitter().convert(utf8.decode(journal)))
-        if (line.isNotEmpty) jsonDecode(line),
-    ];
-  } on FormatException {
-    return unreadable;
-  }
+  final manifestJson = jsonDecode(utf8.decode(manifestFile.content));
+  final lines = [
+    for (final line in const LineSplitter().convert(utf8.decode(journal)))
+      if (line.isNotEmpty) jsonDecode(line),
+  ];
   if (manifestJson is! Map || lines.any((l) => l is! Map)) return unreadable;
   final manifest = manifestJson.cast<String, Object?>();
   final entries = [
@@ -136,15 +145,24 @@ TillJournalArchiveCheck verifyTillJournalArchive(List<int> bytes) {
       archiveFaults: [TillJournalArchiveFault.unknownFormat],
     );
   }
+  final key = switch (manifest['public_key']) {
+    final String k => k,
+    _ => '',
+  };
   final faults = <TillJournalArchiveFault>[
     if (manifest['journal_sha256'] != sha256.convert(journal).toString())
       TillJournalArchiveFault.digestMismatch,
     if (manifest['entries'] != entries.length)
       TillJournalArchiveFault.countMismatch,
+    if (key.isNotEmpty &&
+        manifest['public_key_sha256'] != tillJournalKeyFingerprint(key))
+      TillJournalArchiveFault.keyMismatch,
   ];
   final startsAt = <String, ({int position, String hash})>{
-    for (final MapEntry(:key, :value)
-        in ((manifest['starts_at'] as Map?) ?? const {}).entries)
+    for (final MapEntry(:key, :value) in switch (manifest['starts_at']) {
+      final Map<Object?, Object?> m => m.entries,
+      _ => const <MapEntry<Object?, Object?>>[],
+    })
       if (value case {
         'position': final num position,
         'hash': final String hash,
@@ -156,5 +174,9 @@ TillJournalArchiveCheck verifyTillJournalArchive(List<int> bytes) {
     findings: verifyTillJournal(entries, startsAt: startsAt),
     entries: entries,
     period: '${manifest['period'] ?? ''}',
+    signatures: [
+      if (key.isNotEmpty)
+        for (final e in entries) checkTillJournalSignature(e, key),
+    ],
   );
 }

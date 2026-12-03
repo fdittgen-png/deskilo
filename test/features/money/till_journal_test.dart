@@ -166,7 +166,7 @@ void main() {
       final bytes = buildTillJournalArchive(entries: day, period: '2026-12');
       expect(buildTillJournalArchive(entries: day, period: '2026-12'), bytes);
       // Golden: a change to the format or the zip layout changes this digest. Move it with the format version.
-      expect(sha256.convert(bytes).toString(), 'a7ce2fb7f1d5318fdc9866e7baaf78ddf1d426effea73798a05ec1404fdeea89');
+      expect(sha256.convert(bytes).toString(), 'eaae4a1a68e7fe6f38cd5147642157cf5668fd06188e6dbc30fc96e1f59bd1ae');
     });
 
     test('a journal edited inside the archive is a digest mismatch and a changed entry', () {
@@ -199,8 +199,20 @@ void main() {
       expect(faults(check.findings), contains(TillJournalFault.gap));
     });
 
-    test('what is not an archive is unreadable', () {
-      expect(verifyTillJournalArchive(utf8.encode('not a zip')).archiveFaults, [
+    test('what is not a zip is unreadable', () {
+      expect(verifyTillJournalArchive(utf8.encode('not a zip')).archiveFaults, [TillJournalArchiveFault.unreadable]);
+    });
+
+    test('a journal line that is not JSON is a format error for the caller to trace', () {
+      final bad = Archive()
+        ..addFile(ArchiveFile(tillJournalArchiveManifest, 2, utf8.encode('{}')))
+        ..addFile(ArchiveFile(tillJournalArchiveJournal, 5, utf8.encode('{oops')));
+      expect(() => verifyTillJournalArchive(ZipEncoder().encode(bad)), throwsFormatException);
+    });
+
+    test('a zip without the journal is unreadable', () {
+      final other = Archive()..addFile(ArchiveFile('notes.txt', 2, utf8.encode('hi')));
+      expect(verifyTillJournalArchive(ZipEncoder().encode(other)).archiveFaults, [
         TillJournalArchiveFault.unreadable,
       ]);
     });
