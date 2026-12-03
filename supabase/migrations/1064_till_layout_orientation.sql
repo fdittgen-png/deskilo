@@ -9,7 +9,7 @@
 -- server now checks them like the other sizes (bounds, cells inside the grid, no overlap, known kinds, functions and
 -- items) instead of keeping them unchecked as sizes it does not know.
 
--- restates 0959: 2 of 100 lines change
+-- restates 0959: 2 of 99 lines change
 -- the rules a layout must meet, the same as the app's validateTillLayout, now for the turned grids too
 CREATE OR REPLACE FUNCTION public.till_layout_problems(p_workspace_id uuid, p_name text, p_layout jsonb, p_max_cells integer)
  RETURNS text[]
