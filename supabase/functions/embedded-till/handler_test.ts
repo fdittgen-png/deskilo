@@ -56,6 +56,13 @@ Deno.test("a claim reaches the claim function with the board's values, and its a
   }]);
 });
 
+Deno.test("a board naming its protocol as {major, minor} enrolls as v1 (#4452)", async () => {
+  const d = db({ ok: true, status: "pending_approval" });
+  const res = await handle(post({ ...claim, protocol: { major: 1, minor: 2 } }), d.deps);
+  assertEquals(await res.json(), { ok: true, status: "pending_approval" });
+  assertEquals(d.calls[0].args.p_protocol, "v1");
+});
+
 Deno.test("a status reaches the status function, the database's refusal comes back as it is", async () => {
   const d = db({ ok: false, reason: "device_revoked" });
   const res = await handle(post({ action: "enrollment.status", device_id: DEVICE, secret: HASH }), d.deps);
@@ -72,6 +79,8 @@ Deno.test("what is not a board's request is refused before the database", async 
     [post("not json"), 400, "protocol_unsupported"],
     [post("[1,2]"), 400, "protocol_unsupported"],
     [post({ ...claim, protocol: "two" }), 400, "protocol_unsupported"],
+    [post({ ...claim, protocol: "v2" }), 400, "protocol_unsupported"],
+    [post({ ...claim, protocol: { major: 2, minor: 0 } }), 400, "protocol_unsupported"],
     [post({ ...claim, device_id: "not-a-uuid" }), 400, "pair_proof_invalid"],
     [post({ ...claim, secret_hash: "AB".repeat(32) }), 400, "pair_proof_invalid"],
     [post({ ...claim, code: "x".repeat(40) }), 400, "pair_proof_invalid"],

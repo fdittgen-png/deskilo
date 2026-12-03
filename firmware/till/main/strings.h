@@ -82,6 +82,9 @@ typedef enum {
     S_LAY_BASKET,
     S_CHANGE,
     S_LAY_GONE,
+    S_WHY_PROFILE,
+    S_WHY_SCOPE,
+    S_ST_STAGED,
     S__COUNT
 } str_id_t;
 

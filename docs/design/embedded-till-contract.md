@@ -10,10 +10,12 @@ that the others do not test: every rule below has a fixture, and every side runs
 
 | Fixture | What it fixes | Dart (the app) | TypeScript (the edge adapter) | C (the board) |
 |---|---|---|---|---|
-| `canonical_vectors.json` | the canonical form of a payload and its SHA-256 | `test/features/money/embedded_till_contract_test.dart` | `embedded-till/contract_test.ts` | — the board computes no digest yet |
+| `canonical_vectors.json` | the canonical form of a payload and its SHA-256 | `test/features/money/embedded_till_contract_test.dart` | `embedded-till/contract_test.ts` | — the board compares the digest the adapter sends; it computes none |
 | `money_vectors.json` | amounts, quantities, currency exponents, checked sums | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/contract_test.c` (amounts, through the board's own reader `pay_minor_from_json`) |
-| `protocol_cases.json` | the protocol major and the capabilities a profile requires | the same test | `embedded-till/contract_test.ts` | — the board sends `protocol: "v1"` at enrollment (below) |
+| `protocol_cases.json` | the protocol major and the capabilities a profile requires; the protocol a board names at enrollment | the same test | `embedded-till/contract_test.ts` | `firmware/till/test/host/profile_test.c` (the board's own reader `profile_read`) |
+| `profile_cases.json` | a catalogue answer and the profile the adapter adds to it | — | `embedded-till/contract_test.ts` | `profile_test.c` (every profile spoken, its digest kept) |
 | `profile_inputs.json`, `profile_expected.json` | the generated default profile of a till's keys | the same test | — | — |
+| `scope_cases.json` | the scope the adapter writes into a draft or finalize answer, and which answers the board takes as its own | — | `embedded-till/operator_test.ts` (the scope of each call) | `firmware/till/test/host/scope_test.c` (the board's own check `pay_scope_ok`, `pay_classify`) |
 | `layout_cases.json` | a published layout (as the app writes it) and what the board draws of it | the same test, through the app's `TillLayout` | — the adapter passes the layout as it is | `firmware/till/test/host/board_layout_test.c` (the board's own reader `board_layout_read`) |
 
 The Dart reference reader lives in `test/helpers/embedded_till/` until an app screen previews a
@@ -70,20 +72,54 @@ A refusal is `{ ok: false, reason }` with a stable code. The contract's classes:
 - **unsupported**: the two sides do not speak the same protocol, or a profile requires a capability
   the board lacks. This is refused before any payment.
 
+### What an answer was for
+
+A draft or finalize answer carries a `scope` that the adapter writes: the lease's `workspace_id`,
+the board's `device_id`, and the `request_id`, `receipt_id` and `expected_revision` the board sent
+(`null` when it sent none, as on a first draft). The answer's own `receipt_id` and `currency` come
+from the database. The board takes a draft answer only when the scope is its own basket's; only
+that answer unlocks Pay. A finalize answer counts as paid only when the scope, the receipt and the
+currency are the payment's own and the receipt has a number. Any other success, a malformed one
+included, is **uncertain**: the board asks again with the same request and never starts the next
+customer on it. A refusal carries no scope. The adapter goes live before boards that check the scope:
+such a board takes no draft answer without one.
+
 ## Protocol evolution
 
 A document names `protocol: {major, minor}` and `capabilities_required`. Another major is refused;
 a higher minor of the same major is read for what this side knows; an optional field this side
 does not know is ignored; a required capability that is unknown, or known but not implemented, is
-refused. The wire's enrollment still sends `protocol: "v1"` (`v` and a number). The `{major, minor}`
-form becomes the board's when its catalogue carries a profile document.
+refused.
+
+At enrollment a board names its protocol as `"v1"` (the boards in the field) or as
+`{major, minor}`; the adapter accepts major 1 in either form and refuses any other major
+(`protocol_unsupported`) before the database. The database is told `v1` either way, so a board and
+the adapter can be updated in any order.
+
+## The catalogue's profile
+
+The adapter adds a `profile` to every catalogue answer: `protocol {major 1, minor 0}`, the
+capabilities its layout needs (basket, cash and next customer always; category pages for a
+category key; the quantity keypad for a keypad or a quantity-times key), and `digest`, the SHA-256
+of the canonical `{items, layout}` (the layout left out when the till has none). The digest is
+absent when the content holds a value the canonical form cannot carry (a float, a null).
+
+The board checks the profile before it takes anything from the catalogue. One it does not speak
+leaves the catalogue it sells from in place and says the till needs a newer board. A catalogue with
+the digest the board holds changes nothing. One with another digest (or none) is taken between
+customers; read during a sale (a basket on the screen, a cash count, a payment), it is kept and taken
+at Next customer, so neither the keys nor the basket change under the cashier's hands. Prices,
+stock, rights and the country's readiness stay the server's at every draft and payment.
 
 ## Ceilings
 
 Memory ceilings of one exchange, not business limits: 8 KiB request, 16 KiB response, 24 catalogue
 entries per page, 8 keys per page, 12 profile pages, 48 bytes per label (cut at a character
 boundary, marked as shortened). The edge function's own request ceiling for a board command is
-16 KiB (`MAX_COMMAND_BYTES`). The board's drawing ceilings for a published layout are in
+16 KiB (`MAX_COMMAND_BYTES`), and it reads a database answer up to 64 KiB (`ANSWER_MAX_BYTES`):
+one byte more is uncertain for a draft or finalize, and nothing of it reaches the board. The board
+reads an answer up to its buffer (`RESP_MAX` in `net.c`) and treats a longer one as no answer: it
+never takes part of one. The board's drawing ceilings for a published layout are in
 `firmware/till/main/board_layout.h`. Anything past a ceiling is named, never dropped silently: a
 projected profile counts what it left out (`omitted`).
 

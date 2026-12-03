@@ -77,5 +77,8 @@
   "lay_unknown": "Not on this board",
   "lay_basket": "Basket",
   "change": "Change  %s",
-  "lay_gone": "No longer for sale"
+  "lay_gone": "No longer for sale",
+  "why_profile": "This till needs a newer board (%s)",
+  "why_scope": "The answer was for another sale (%s)",
+  "st_staged": "Changes apply with the next customer"
 }

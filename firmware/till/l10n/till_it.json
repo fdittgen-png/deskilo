@@ -77,5 +77,8 @@
   "lay_unknown": "Non su questo terminale",
   "lay_basket": "Carrello",
   "change": "Resto  %s",
-  "lay_gone": "Non più in vendita"
+  "lay_gone": "Non più in vendita",
+  "why_profile": "Questa cassa richiede una scheda più recente (%s)",
+  "why_scope": "La risposta riguardava un'altra vendita (%s)",
+  "st_staged": "Le modifiche valgono dal prossimo cliente"
 }

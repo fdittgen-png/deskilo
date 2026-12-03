@@ -77,5 +77,8 @@
   "lay_unknown": "No en este terminal",
   "lay_basket": "Cesta",
   "change": "Cambio  %s",
-  "lay_gone": "Ya no está a la venta"
+  "lay_gone": "Ya no está a la venta",
+  "why_profile": "Esta caja necesita una placa más reciente (%s)",
+  "why_scope": "La respuesta era de otra venta (%s)",
+  "st_staged": "Los cambios se aplican con el siguiente cliente"
 }
