@@ -1,0 +1,149 @@
+{
+  "_about": "#4455 terminal_real_adapter: the owner's till board functions as the dev database answered them, in one rolled-back run (2026-12-03): a code for a scanned board, the board's claim and a second claim of the same code, the list, a wrong fingerprint, the approval, another business's owner removing it, the removal, the list after, a second removal. Re-record when these functions' answers change.",
+  "steps": [
+    {
+      "by": "owner",
+      "fn": "till_terminal_code_create_v1",
+      "params": {
+        "p_workspace_id": "00000000-0000-4000-8000-445500000101",
+        "p_till_id": "00000000-0000-4000-8000-445500000401",
+        "p_device_id": "00000000-0000-4000-8000-445500000601",
+        "p_board_profile": "lcdwiki_e32r40t_v1",
+        "p_secret_hash": "4ca14526b2751b640d549ce7caf8ac39438592211a0ec370064d57666a682ad6"
+      },
+      "answer": {
+        "code": "9559-FC12-VDF8",
+        "code_id": "885de4d7-3601-4144-a435-42de65dee697",
+        "expires_at": "2026-12-03T05:35:37.147764+00:00"
+      }
+    },
+    {
+      "by": "board",
+      "fn": "till_terminal_claim_v1",
+      "answer": {
+        "ok": true,
+        "status": "pending_approval",
+        "terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7"
+      }
+    },
+    {
+      "by": "board",
+      "fn": "till_terminal_claim_v1",
+      "note": "the same code, another request",
+      "answer": {
+        "ok": false,
+        "reason": "pair_used"
+      }
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminals_v1",
+      "params": {
+        "p_workspace_id": "00000000-0000-4000-8000-445500000101"
+      },
+      "answer": [
+        {
+          "id": "6db087d5-2248-4715-9c10-b0d6c9725ce7",
+          "lease": null,
+          "status": "pending_approval",
+          "till_id": "00000000-0000-4000-8000-445500000401",
+          "firmware": "1.0.4",
+          "device_id": "00000000-0000-4000-8000-445500000601",
+          "till_name": "Front counter",
+          "claimed_at": "2026-12-03T05:30:37.147764+00:00",
+          "approved_at": null,
+          "fingerprint": "4CA1-4526",
+          "last_seen_at": null,
+          "board_profile": "lcdwiki_e32r40t_v1",
+          "cashier_asked": false
+        }
+      ]
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminal_approve_v1",
+      "params": {
+        "p_terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7",
+        "p_fingerprint": "ZZZZ-ZZZZ"
+      },
+      "refusal": {
+        "code": "DKL02",
+        "message": "the fingerprint is not this board's",
+        "details": "{\"reason\": \"fingerprint\"}"
+      }
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminal_approve_v1",
+      "params": {
+        "p_terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7",
+        "p_fingerprint": "4CA1-4526"
+      },
+      "answer": {
+        "id": "6db087d5-2248-4715-9c10-b0d6c9725ce7",
+        "status": "paired",
+        "approved_at": "2026-12-03T05:30:37.147764+00:00"
+      }
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminals_v1",
+      "params": {
+        "p_workspace_id": "00000000-0000-4000-8000-445500000101"
+      },
+      "answer": [
+        {
+          "id": "6db087d5-2248-4715-9c10-b0d6c9725ce7",
+          "lease": null,
+          "status": "paired",
+          "till_id": "00000000-0000-4000-8000-445500000401",
+          "firmware": "1.0.4",
+          "device_id": "00000000-0000-4000-8000-445500000601",
+          "till_name": "Front counter",
+          "claimed_at": "2026-12-03T05:30:37.147764+00:00",
+          "approved_at": "2026-12-03T05:30:37.147764+00:00",
+          "fingerprint": "4CA1-4526",
+          "last_seen_at": null,
+          "board_profile": "lcdwiki_e32r40t_v1",
+          "cashier_asked": false
+        }
+      ]
+    },
+    {
+      "by": "other_owner",
+      "fn": "till_terminal_revoke_v1",
+      "params": {
+        "p_terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7"
+      },
+      "refusal": {
+        "code": "DKN01",
+        "message": "only the owner connects, approves or removes a till board",
+        "details": null
+      }
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminal_revoke_v1",
+      "params": {
+        "p_terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7"
+      },
+      "answer": true
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminals_v1",
+      "params": {
+        "p_workspace_id": "00000000-0000-4000-8000-445500000101"
+      },
+      "answer": []
+    },
+    {
+      "by": "owner",
+      "fn": "till_terminal_revoke_v1",
+      "params": {
+        "p_terminal_id": "6db087d5-2248-4715-9c10-b0d6c9725ce7"
+      },
+      "answer": false
+    }
+  ]
+}

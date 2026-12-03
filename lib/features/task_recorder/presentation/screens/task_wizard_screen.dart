@@ -444,20 +444,20 @@ class _GuideTile extends ConsumerWidget {
                 : _start(context, ref, guide),
             child: Text(l10n.guideStart),
           ),
-          PopupMenuButton<String>(
+          PopupMenuButton<_WizardAction>(
             key: ValueKey('task-wizard-menu-${stored.id}'),
-            onSelected: (v) {
-              if (v == 'edit') unawaited(_edit(context, ref));
-              if (v == 'delete') unawaited(_delete(context, ref));
+            onSelected: (v) => switch (v) {
+              _WizardAction.edit => unawaited(_edit(context, ref)),
+              _WizardAction.delete => unawaited(_delete(context, ref)),
             },
             itemBuilder: (_) => [
               PopupMenuItem(
-                value: 'edit',
+                value: _WizardAction.edit,
                 child: Text(l10n.taskWizardEdit),
               ),
               PopupMenuItem(
                 key: ValueKey('task-wizard-delete-${stored.id}'),
-                value: 'delete',
+                value: _WizardAction.delete,
                 child: Text(l10n.taskWizardDeleteGuide),
               ),
             ],
@@ -561,3 +561,6 @@ class _Recordings extends ConsumerWidget {
     );
   }
 }
+
+/// #4418 -- what a stored guide's row menu offers.
+enum _WizardAction { edit, delete }

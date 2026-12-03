@@ -73,7 +73,7 @@
 
       "lib/features/task_recorder/package/task_package.dart": 592,
 
-      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 563,
+      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 566,
 
       "lib/features/task_recorder/presentation/ui_capture.dart": 592,
 
@@ -1126,7 +1126,7 @@
     {"id":"lib/features/money/domain/fr_ereporting.dart#frEReport(Iterable<Invoice> invoices,{required DateTime start,required DateTime end,required TaxReferenceSet reference,required DateTime Function(DateTime instant) dayOf,Map<String, InvoiceMatch> matches,Map<String, List<TaxPointPayment>> instalments,required EReportingBasis basis,String currency})","cog":6,"cyc":10,"len":108,"params":9},
     {"id":"lib/features/money/domain/invoice_pdf.dart#buildBandedLetterPdf({required InvoiceReport report,required String pageLabel,Map<String, Uint8List> reportImages,required String documentTitle,required pw.Font baseFont,required pw.Font boldFont,String watermark})","cog":1,"cyc":2,"len":39,"params":7},
     {"id":"lib/features/money/domain/invoicing_wizard.dart#WizardTally.copyWith({int? issued,int? shared,int? reminded,int? paymentsDecided,int? paymentsRegistered,int? matched,int? settled,int? writeoffs,int? refunds})","cog":0,"cyc":10,"len":22,"params":9},
-    {"id":"lib/features/money/domain/report_data.dart#legalMentionData(ReportStrings strings,Workspace? workspace,{required TaxReferenceSet reference,InvoiceParty? seller,InvoiceParty? buyer,String clientAddress,String clientName,bool reverseCharged,String counterpartyCategory,List<String> rateExemptionReasons,PaymentTerms? memberTerms,LegalClauseSnapshot? frozen,bool legacy,String? memberCapacity})","cog":4,"cyc":25,"len":118,"params":14},
+    {"id":"lib/features/money/domain/report_data.dart#legalMentionData(ReportStrings strings,Workspace? workspace,{required TaxReferenceSet reference,InvoiceParty? seller,InvoiceParty? buyer,String clientAddress,String clientName,bool reverseCharged,String counterpartyCategory,List<String> rateExemptionReasons,PaymentTerms? memberTerms,LegalClauseSnapshot? frozen,bool legacy,String? memberCapacity})","cog":3,"cyc":24,"len":118,"params":14},
     {"id":"lib/features/money/domain/report_data.dart#invoiceReportData(ReportStrings strings,Invoice invoice,{required TaxReferenceSet reference,required bool proforma,required bool copy,Workspace? workspace,PaymentTerms? memberTerms,DateTime? dueAt,String? memberCapacity})","cog":14,"cyc":19,"len":118,"params":9},
     {"id":"lib/features/money/domain/report_data_letters.dart#statementReportData(ReportStrings strings,{required Statement statement,required String workspaceName,required String memberName,required String periodLabel,required String currencyCode,required TaxReferenceSet reference,Workspace? workspace})","cog":7,"cyc":10,"len":91,"params":8},
     {"id":"lib/features/money/domain/report_layout/layout_render.dart#buildLayoutPdf({required LayoutDocument document,required Map<String, Object?> data,required String documentTitle,required String pageLabel,required pw.Font baseFont,required pw.Font boldFont,Map<String, Uint8List> images,String watermark,String signatureLabel,String signature,List<pw.Widget> additionalBody,pw.Page? lastPage})","cog":0,"cyc":4,"len":38,"params":12},

@@ -31,6 +31,10 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/enroll_test.c" "$here/../../main/enroll.c" -o "$out/enroll_test"
 "$out/enroll_test"
+# #4455 -- when the board reports the payment it keeps, and its words for a code refused while it keeps one
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/pending_report_test.c" "$here/../../main/pending_report.c" "$here/../../main/enroll.c" -o "$out/pending_report_test"
+"$out/pending_report_test"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/layout_keys_test.c" "$here/../../main/layout_keys.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/layout_keys_test"
 "$out/layout_keys_test"

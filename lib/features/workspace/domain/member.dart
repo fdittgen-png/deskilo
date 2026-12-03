@@ -193,6 +193,10 @@ sealed class Member with _$Member implements SystemStamped {
     /// workspace's); null = inherit everything. Changed only through a
     /// validated payment_terms_change request.
     PaymentTerms? paymentTerms,
+
+    /// #4522 -- the member's own payment-term profile; null = the business's default. Changed only through a validated
+    /// payment_terms_change request.
+    String? paymentTermProfileId,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Member;

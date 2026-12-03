@@ -57,6 +57,7 @@
   "st_connect": "Colleghi questo terminale: digiti il codice di Deskilo > Dispositivi.",
   "st_code_bad": "Un codice ha 12 simboli: 0–9 e A–Z senza I, L, O e U.",
   "st_code_refused": "Il codice non è stato accettato (%s). Ne chieda uno nuovo in Deskilo > Dispositivi.",
+  "st_code_pending": "Un pagamento di questo terminale non è chiuso: lo colleghi alla sua cassa e lo chiuda prima.",
   "st_approve": "In attesa del proprietario: approvi questo terminale in Deskilo > Dispositivi. Impronta %s.",
   "st_ask": "In attesa di un cassiere: in Deskilo > Cassetto di cassa, scelga Vendere su questo terminale a mio nome.",
   "st_lease_ended": "Il tempo del cassiere su questo terminale è finito. In attesa di un cassiere.",

@@ -61,6 +61,7 @@ typedef enum {
     S_ST_CONNECT,
     S_ST_CODE_BAD,
     S_ST_CODE_REFUSED,
+    S_ST_CODE_PENDING,
     S_ST_APPROVE,
     S_ST_ASK,
     S_ST_LEASE_ENDED,

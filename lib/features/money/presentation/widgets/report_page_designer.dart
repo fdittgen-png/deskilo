@@ -102,10 +102,11 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
         footer: widget.footer.text,
       );
 
-  GlobalKey<ReportVisualEditorState> _keyOf(String band) => switch (band) {
-        'body' => _bodyKey,
-        'footer' => _footerKey,
-        _ => _headerKey,
+  GlobalKey<ReportVisualEditorState> _keyOf(String band) =>
+      switch (_Band.values.asNameMap()[band]) {
+        _Band.body => _bodyKey,
+        _Band.footer => _footerKey,
+        _Band.header || null => _headerKey,
       };
 
   /// #822 — an image lands after the selection of the band that has
@@ -421,3 +422,6 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
     );
   }
 }
+
+/// #4418 -- the bands of a report page, by the names [ReportBands] keys them.
+enum _Band { header, body, footer }
