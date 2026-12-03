@@ -9,7 +9,7 @@
 2 lib/features/directory/presentation/public_page_editor.dart
 2 lib/features/events/presentation/validation_workflow.dart
 2 lib/features/mcp/presentation/eligibility_review_screen.dart
-2 lib/features/mcp/presentation/mcp_operation_labels.dart
+2 lib/features/mcp/presentation/widgets/mcp_consent_parts.dart
 2 lib/features/mcp/presentation/widgets/mcp_policy_form_view.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
 2 lib/features/money/presentation/screens/billing_customers_screen.dart
