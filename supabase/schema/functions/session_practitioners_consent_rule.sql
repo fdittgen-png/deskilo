@@ -13,6 +13,11 @@ begin
   if auth.uid() is not null and new.member_id is distinct from (case when tg_op = 'UPDATE' then old.member_id end) then
     raise exception 'a practitioner is linked to a member through the link command' using errcode = 'DKO01', detail = 'member_link_elsewhere';
   end if;
+  -- a new link, whoever writes it, starts without consent: the consent given for another link or none is not this member's
+  if new.member_id is not null
+     and (tg_op = 'INSERT' or new.member_id is distinct from old.member_id) then
+    new.public_consent := false;
+  end if;
   if new.member_id is null or auth.uid() is null then
     return new;
   end if;

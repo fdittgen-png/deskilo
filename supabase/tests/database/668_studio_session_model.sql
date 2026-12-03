@@ -6,7 +6,7 @@
 -- occupies nothing; an online service needs no room, one on site does; an appointment holds one person; a course is one series
 -- with its enrolment. Rolled back.
 begin;
-select plan(30);
+select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003630' || lpad(n::text, 4, '0'))::uuid;
@@ -25,6 +25,8 @@ begin
     v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '');
   end;
   execute 'reset role';
+  -- what follows a call runs as the server again (no user): a server write is tested as one
+  perform set_config('request.jwt.claims', '', true);
   return coalesce(v, 'null');
 end $f$;
 -- a session as the server (no direct writer yet: S2 brings the command); its error, or 'ok'
@@ -137,8 +139,11 @@ select is(pg_temp.run_as(1, format($s$update public.session_rooms set workspace_
 select is(pg_temp.run_as(1, format($s$insert into public.session_practitioners (workspace_id, display_name, member_id)
           values (%L, 'Bo', %L) returning 'ok'$s$, pg_temp.u(101), pg_temp.u(202))), 'ERR DKO01 member_link_elsewhere',
           'whoever manages the services links no member to a practitioner (the link command does)');
--- the link as its command writes it (server side), then staff may not give the member's consent
-insert into public.session_practitioners (id, workspace_id, display_name, member_id) values (pg_temp.u(502), pg_temp.u(101), 'Bo', pg_temp.u(202));
+-- the link as its command writes it (server side): it starts without consent, even when written with it
+insert into public.session_practitioners (id, workspace_id, display_name, member_id, public_consent)
+values (pg_temp.u(502), pg_temp.u(101), 'Bo', pg_temp.u(202), true);
+select is((select public_consent from public.session_practitioners where id = pg_temp.u(502)), false,
+          'a new link starts without consent, whoever writes it');
 select is(pg_temp.run_as(1, format($s$update public.session_practitioners set public_consent = true where id = %L returning 'ok'$s$, pg_temp.u(502))),
           'ERR DKO01 consent_self_only', 'only a linked practitioner gives their consent to the public page');
 select is(pg_temp.run_as(2, format($s$update public.session_practitioners set public_consent = true where id = %L returning 'ok'$s$, pg_temp.u(502))),
