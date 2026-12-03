@@ -4580,6 +4580,8 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Places**, where the goods are kept, and **Tills**: the tills at the counter, each with its key layout, and **Devices**: the till boards, each connected by its QR code or its code (see [Devices](#devices)).
 
+**Session rooms**: see [Session rooms](#session-rooms).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
@@ -4590,7 +4592,55 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Sites**: the business's addresses and the levels at each.
 
+**Practitioners**: see [Practitioners](#practitioners).
+
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
+
+<!-- anchor: user.sessions.rooms -->
+### Session rooms
+
+**Audience:** Administrator · Owner
+
+You keep the rooms your sessions are given in: their kind and how many people each holds.
+
+**Steps**
+
+1. Open **Master data** and tap **Session rooms**.
+2. Tap **Add a room**, give the room a name, its **Kind of room** and its **Capacity**, and save.
+
+**Good to know**
+
+- The card shows when the **Classes and appointments** feature is on and you may manage the services.
+- Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+
+**See also:** [Practitioners](#practitioners)
+
+<!-- anchor: user.sessions.practitioners -->
+### Practitioners
+
+**Audience:** Administrator · Owner
+
+You keep who gives your sessions, the services each one gives, and when they work.
+
+**Steps**
+
+1. Open **Master data** and tap **Practitioners**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+3. Add their hours and exceptions (below), and save.
+
+**Good to know**
+
+- Only services offered as a session can be chosen: with none, the sheet says so.
+- The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
+- A practitioner is never deleted: retire them, and bring them back from the retired list.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Hours and exceptions
+
+**Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
+
+**See also:** [Session rooms](#session-rooms) · [Offered as a session](#offered-as-a-session)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
@@ -5818,6 +5868,11 @@ Where the VAT on this service is due. **Connected with the premises**, the defau
 #### Active
 
 When editing a service, the **Active** switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes **Inactive**.
+
+<!-- anchor: user.money.services.session -->
+#### Offered as a session
+
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
 <!-- anchor: user.money.accessories -->
 ### Accessories

@@ -4580,6 +4580,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Lagerorte**, wo die Waren lagern, und **Kassen**: die Kassen am Tresen, jede mit ihrer Tastenbelegung, und **Geräte**: die Kassenterminals, jedes per QR-Code oder Code verbunden (siehe [Geräte](#geräte)).
 
+**Kursräume**: siehe [Kursräume](#kursräume).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Geschäftspartner
 
@@ -4590,7 +4592,55 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Standorte**: die Adressen des Unternehmens und die Ebenen an jeder.
 
+**Fachkräfte**: siehe [Fachkräfte](#fachkräfte).
+
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](#datenschutzverzeichnisse)).
+
+<!-- anchor: user.sessions.rooms -->
+### Kursräume
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie viele Personen jeder fasst.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Kursräume**.
+2. Tippen Sie auf **Raum hinzufügen**, geben Sie dem Raum einen Namen, seine **Raumart** und seine **Kapazität**, und speichern Sie.
+
+**Gut zu wissen**
+
+- Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
+- Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
+- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art.
+
+**Siehe auch:** [Fachkräfte](#fachkräfte)
+
+<!-- anchor: user.sessions.practitioners -->
+### Fachkräfte
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wann sie arbeitet.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Fachkräfte**.
+2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**.
+3. Fügen Sie die Zeiten und Ausnahmen hinzu (unten) und speichern Sie.
+
+**Gut zu wissen**
+
+- Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
+- Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
+- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Zeiten und Ausnahmen
+
+**Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
+
+**Siehe auch:** [Kursräume](#kursräume) · [Als Sitzung angeboten](#als-sitzung-angeboten)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
@@ -5818,6 +5868,11 @@ Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeite
 #### Aktiv
 
 Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch verkauft werden kann. Schalten Sie ihn bei einer eingestellten Leistung aus; die Liste graut sie aus und schreibt **Inaktiv**.
+
+<!-- anchor: user.money.services.session -->
+#### Als Sitzung angeboten
+
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
 <!-- anchor: user.money.accessories -->
 ### Zubehör

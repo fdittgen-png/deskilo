@@ -515,6 +515,11 @@ Where the VAT on this service is due. **Connected with the premises**, the defau
 
 When editing a service, the **Active** switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes **Inactive**.
 
+<!-- anchor: user.money.services.session -->
+#### Offered as a session
+
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+
 <!-- anchor: user.money.accessories -->
 ### Accessories
 

@@ -31,7 +31,7 @@ class SessionRoomsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionRoomsTitle),
-        actions: [HelpDot(l10n.sessionRoomsTitle, anchor: HelpAnchor.masterDataPlaces)],
+        actions: [HelpDot(l10n.sessionRoomsTitle, anchor: HelpAnchor.sessionRooms)],
       ),
       floatingActionButton: workspace == null
           ? null

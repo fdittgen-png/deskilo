@@ -55020,6 +55020,90 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
 
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add hours'**
+  String get sessionHoursAdd;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursDateRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date.'**
+  String get sessionHoursDateRequired;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart
+  ///
+  /// In en, this message translates to:
+  /// **'The end comes after the start.'**
+  String get sessionHoursEndNotAfterStart;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add an exception'**
+  String get sessionHoursExceptionAdd;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sessionHoursExceptionDate;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionWorks
+  ///
+  /// In en, this message translates to:
+  /// **'Works in these hours'**
+  String get sessionHoursExceptionWorks;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptions
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptions'**
+  String get sessionHoursExceptions;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursFrom
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String sessionHoursFrom(String time);
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Some hours need a correction.'**
+  String get sessionHoursInvalid;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursNone
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly hours yet.'**
+  String get sessionHoursNone;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursOverlap
+  ///
+  /// In en, this message translates to:
+  /// **'These hours meet other hours of the same day.'**
+  String get sessionHoursOverlap;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursTo
+  ///
+  /// In en, this message translates to:
+  /// **'To {time}'**
+  String sessionHoursTo(String time);
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionHoursWeekday;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly hours'**
+  String get sessionHoursWeekly;
+
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
   /// In en, this message translates to:
