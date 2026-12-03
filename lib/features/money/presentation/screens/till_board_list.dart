@@ -14,6 +14,9 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/till_board_bounds.dart';
+import '../../providers/till_layout_providers.dart';
+import '../till_layout/till_board_preview.dart';
 import 'till_board_cashier.dart';
 
 /// The words for a refusal of a board command, or for a server that did not answer.
@@ -96,6 +99,9 @@ class _BoardCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final waiting = board.status == TillBoardStatus.pendingApproval;
     final model = board.profile?.model ?? board.shortId;
+    // #4452 -- its till's published layout past what a board draws: the board keeps its last one, and says so here too
+    final published = ref.watch(tillPublishedLayoutProvider((workspaceId: workspaceId, tillId: board.tillId))).value;
+    final over = published == null ? null : tillBoardOver(published);
     return Card(
       key: ValueKey('device-connected-${board.shortId}'),
       child: Padding(
@@ -107,16 +113,28 @@ class _BoardCard extends ConsumerWidget {
             Text(l10n.devicePairingTill(board.tillName)),
             Text(waiting ? l10n.devicePairingStatusPending : l10n.devicePairingStatusPaired),
             Text(l10n.devicePairingFingerprint(board.fingerprint), style: theme.textTheme.bodySmall),
+            if (over != null)
+              Text(
+                l10n.devicePairingLayoutOver(TillBoardBounds.maxPages, TillBoardBounds.maxKeys),
+                key: ValueKey('device-board-layout-over-${board.shortId}'),
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
             // #4517 -- whether it asks for a cashier, and who sells on it until when
             if (board.lease case final TillBoardLease lease)
               Text(boardLeaseText(context, lease), key: ValueKey('device-board-lease-${board.shortId}'))
             else if (board.cashierAsked)
               Text(l10n.boardCashierAsks, key: ValueKey('device-board-asks-${board.shortId}')),
-            if (owner)
-              OverflowBar(
-                alignment: MainAxisAlignment.end,
-                spacing: AppSpacing.sm,
-                children: [
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: AppSpacing.sm,
+              children: [
+                // #4455 -- what the board draws of its till's layout, for whoever sees the list
+                TextButton(
+                  key: ValueKey('device-board-preview-${board.shortId}'),
+                  onPressed: () => showTillBoardPreview(context, workspaceId: workspaceId, tillId: board.tillId, tillName: board.tillName),
+                  child: Text(l10n.devicePairingPreview),
+                ),
+                if (owner) ...[
                   TextButton(
                     key: ValueKey('device-board-revoke-${board.shortId}'),
                     onPressed: () async {
@@ -146,7 +164,8 @@ class _BoardCard extends ConsumerWidget {
                       child: Text(l10n.devicePairingApprove),
                     ),
                 ],
-              ),
+              ],
+            ),
           ],
         ),
       ),

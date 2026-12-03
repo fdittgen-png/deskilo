@@ -92,14 +92,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   /// #3283 — the groups unfold and each question takes the focus, for the
   /// error summary's way to the first unresolved one.
   static const _questionGroups = {
-    'bookings': ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
-    'money': [
+    SetupQuestionArea.bookings: ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
+    SetupQuestionArea.money: [
       'members_owe_money',
       'issue_invoices',
       'pay_online',
       'vat_registered',
     ],
-    'operations': [
+    SetupQuestionArea.operations: [
       'association',
       'keep_books',
       'tracks_purchases',
@@ -204,15 +204,16 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   SetupQuestionGroup(
                     id: id,
                     title: switch (id) {
-                      'bookings' => l10n.setupChoicesBookings,
-                      'money' => l10n.setupChoicesMoney,
-                      _ => l10n.setupChoicesOperations,
+                      SetupQuestionArea.bookings => l10n.setupChoicesBookings,
+                      SetupQuestionArea.money => l10n.setupChoicesMoney,
+                      SetupQuestionArea.operations =>
+                        l10n.setupChoicesOperations,
                     },
                     questions: questions,
                     answers: _answers,
                     unknown: _unknown,
                     busy: _busy,
-                    open: id == 'bookings',
+                    open: id == SetupQuestionArea.bookings,
                     controller: _groups[id]!,
                     focusOf: (q) => _focus.putIfAbsent(q, FocusNode.new),
                     onAnswer: _answer,

@@ -146,6 +146,8 @@ select is(left(pg_temp.sync(1, current_setting('t.s')::uuid, current_setting('t.
 -- ── the upgrade: a named device's sale accepted before the per-device source keeps its receipt and replays it ──
 select set_config('t.till2', pg_temp.f(pg_temp.till(1, 7201, null, 'Till 2'), 'till_id'), false);
 select set_config('t.s2', pg_temp.f(pg_temp.sopen(1, 7202, current_setting('t.till2')::uuid, 10000), 'session_id'), false);
+-- opened before the offline period too, as the first session
+update public.counter_till_sessions set opened_at = now() - interval '6 hours' where id = current_setting('t.s2')::uuid;
 select set_config('t.dev_c', pg_temp.u(9003)::text, false);
 select set_config('t.dev_d', pg_temp.u(9004)::text, false);
 select pg_temp.sync(1, current_setting('t.s2')::uuid, current_setting('t.since')::timestamptz, '[' || pg_temp.osale2(1, 7210, 5, '1.20', 2000, 1880, current_setting('t.dev_c')::uuid) || ']');

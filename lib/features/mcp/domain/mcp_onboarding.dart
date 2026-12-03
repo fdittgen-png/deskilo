@@ -232,6 +232,24 @@ class EndpointProbe {
 }
 
 /// One installation notice addressed to the caller.
+/// #4418 -- the kinds of instance notice this build words.
+enum InstanceNoticeKind {
+  clientWaiting('mcp_client_waiting'),
+  selfGrant('mcp_self_grant'),
+  operatorGrant('mcp_operator_grant');
+
+  const InstanceNoticeKind(this.wire);
+
+  final String wire;
+
+  static InstanceNoticeKind? fromWire(String raw) {
+    for (final k in values) {
+      if (k.wire == raw) return k;
+    }
+    return null;
+  }
+}
+
 class InstanceNotice {
   const InstanceNotice({
     required this.id,
@@ -253,6 +271,9 @@ class InstanceNotice {
   final DateTime? readAt;
 
   bool get unread => readAt == null;
+
+  /// The kind as a named value; null: one this build does not know.
+  InstanceNoticeKind? get knownKind => InstanceNoticeKind.fromWire(kind);
 
   static InstanceNotice? fromJson(Object? json) {
     // Fail-closed (#2387): a notice without an id or kind is left out.

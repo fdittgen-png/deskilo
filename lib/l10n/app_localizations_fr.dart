@@ -9404,6 +9404,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingGetCode => 'Obtenir un code de connexion';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'La disposition de sa caisse est plus grande que ce qu\'un terminal affiche ($_temp0, $_temp1 par page) : le terminal garde sa dernière disposition.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.';
 
@@ -9422,6 +9439,52 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get devicePairingNotWaiting =>
       'Cet appareil n\'attend plus d\'approbation.';
+
+  @override
+  String get devicePairingPreview => 'Aperçu sur le terminal';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'Grisées sur le terminal, seulement à la caisse de l\'application : $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count touches vendent des articles qui ne sont plus vendus : grisées',
+      one: '$count touche vend un article qui n\'est plus vendu : grisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count touches de catégorie ouvrent une page que le terminal n\'affiche pas : grisées',
+      one:
+          '$count touche de catégorie ouvre une page que le terminal n\'affiche pas : grisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'Cette caisse n\'a pas de disposition publiée : le terminal affiche des touches faites à partir de vos articles.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Rien dans cette disposition ne vend sur le terminal : il affiche à la place des touches faites à partir de vos articles.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'Sur le terminal : $till';
+  }
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -44499,6 +44562,23 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune ligne',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'Plus grand que ce qu\'un terminal de caisse affiche ($_temp0, $_temp1 par page) : le terminal de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
   }
 
   @override

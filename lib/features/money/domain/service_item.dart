@@ -40,6 +40,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(0) int sortOrder,
     /// #4547 — its stock is managed (`services.stockable`): what makes it a product rather than a service ([kind]).
     @Default(false) bool stockable,
+    /// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
+    @Default(true) bool sellable,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;

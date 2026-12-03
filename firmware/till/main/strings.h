@@ -14,6 +14,7 @@ typedef enum {
     S_ST_TRACES_NOT_SENT,
     S_ST_RECEIPT,
     S_ST_PENDING_OTHER,
+    S_ST_RESET_PENDING,
     S_ST_UNKNOWN,
     S_ST_SETTLE_FIRST,
     S_ST_NOTHING_TO_PAY,
@@ -82,6 +83,11 @@ typedef enum {
     S_LAY_BASKET,
     S_CHANGE,
     S_LAY_GONE,
+    S_WHY_PROFILE,
+    S_WHY_SCOPE,
+    S_WHY_LAYOUT_PAGES,
+    S_WHY_LAYOUT_KEYS,
+    S_ST_STAGED,
     S__COUNT
 } str_id_t;
 

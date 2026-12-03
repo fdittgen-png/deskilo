@@ -28,7 +28,7 @@ class SetupQuestionGroup extends ConsumerWidget {
     this.open = false,
   });
 
-  final String id;
+  final SetupQuestionArea id;
   final String title;
   final List<String> questions;
   final SetupAnswers answers;
@@ -51,14 +51,14 @@ class SetupQuestionGroup extends ConsumerWidget {
         l10n.setupQuestionFor(key, hasPlaces: hasPlaces);
     return Card(
       child: ExpansionTile(
-        key: ValueKey('setup-questions-$id'),
+        key: ValueKey('setup-questions-${id.name}'),
         controller: controller,
         initiallyExpanded: open,
         title: Text(title),
         leading: Icon(switch (id) {
-          'bookings' => Icons.calendar_month_outlined,
-          'money' => Icons.payments_outlined,
-          _ => Icons.settings_outlined,
+          SetupQuestionArea.bookings => Icons.calendar_month_outlined,
+          SetupQuestionArea.money => Icons.payments_outlined,
+          SetupQuestionArea.operations => Icons.settings_outlined,
         }),
         subtitle: questions.any(unknown.contains)
             ? Text(
@@ -114,3 +114,6 @@ class SetupQuestionGroup extends ConsumerWidget {
     );
   }
 }
+
+/// #4418 -- the groups the setup questions unfold in.
+enum SetupQuestionArea { bookings, money, operations }

@@ -74,6 +74,12 @@ static void products_set_fn(void *a) { S.n_products = 0; }
 // S.layout_rev moves
 static board_layout_t s_layout;
 static board_layout_t s_layout_read;   // the network task's, before it is taken under the lock
+// #4452 -- the digest of the catalogue the board sells from, and one read during a sale, kept for the next customer
+static char s_digest[PROFILE_DIGEST];
+static product_t s_staged[MAX_PRODUCTS];
+static int s_staged_n = -1;   // -1: nothing kept
+static board_layout_t s_layout_staged;
+static char s_staged_digest[PROFILE_DIGEST];
 
 // What the screen shows of the basket, from s_local (under s_lock).
 static void show_basket(void) {
@@ -242,9 +248,10 @@ static void net_task(void *arg) {
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
     if (!strcmp(g_cfg.role, "till")) {
-        int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, why, sizeof why);
+        profile_t prof;
+        int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, &prof, why, sizeof why);
         xSemaphoreTake(s_lock, portMAX_DELAY);
-        if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++; }
+        if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++; memcpy(s_digest, prof.digest, sizeof s_digest); }
         snprintf(S.status, sizeof S.status, "%s", n < 0 ? why : (n == 0 ? T(S_ST_NO_PRODUCTS) : T(S_ST_CHOOSE)));
         S.version++;
         xSemaphoreGive(s_lock);
@@ -335,20 +342,38 @@ static void net_task(void *arg) {
         }
         if (c.kind == CMD_RETRY) continue;
         if (c.kind == CMD_REFRESH) {   // the products read again: added ones appear without a restart
-            int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, why, sizeof why);
+            profile_t prof;
+            int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, &prof, why, sizeof why);
             xSemaphoreTake(s_lock, portMAX_DELAY);
-            if (n >= 0) { memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++; snprintf(S.status, sizeof S.status, T(S_ST_UPDATED), n); }
+            // #4452 -- a catalogue the board does not speak never replaces the one it sells from; a new one read during a
+            // sale is kept for the next customer, so the basket and the keys never change under the cashier's hands
+            profile_step_t step = n < 0 ? PROFILE_SAME : profile_step(s_digest, prof.digest, phase_now == PH_SELL && s_local.n == 0);
+            if (n >= 0 && step == PROFILE_APPLY) {
+                memcpy(S.products, prods, sizeof prods); S.n_products = n; s_layout = s_layout_read; S.layout_rev++;
+                memcpy(s_digest, prof.digest, sizeof s_digest); s_staged_n = -1;
+                snprintf(S.status, sizeof S.status, T(S_ST_UPDATED), n);
+            } else if (n >= 0 && step == PROFILE_STAGE) {
+                memcpy(s_staged, prods, sizeof prods); s_staged_n = n; s_layout_staged = s_layout_read;
+                memcpy(s_staged_digest, prof.digest, sizeof s_staged_digest);
+                snprintf(S.status, sizeof S.status, "%s", T(S_ST_STAGED));
+            } else if (n >= 0) snprintf(S.status, sizeof S.status, T(S_ST_UPDATED), S.n_products);
             else snprintf(S.status, sizeof S.status, "%s", why);
             S.version++;
             xSemaphoreGive(s_lock);
-            if (n < 0) fail("products", why); else trace("products read again: %d", n);
+            if (n < 0) fail("products", why); else trace("products read again: %d (%s)", n, step == PROFILE_SAME ? "unchanged" : step == PROFILE_STAGE ? "kept for the next customer" : "taken");
             continue;
         }
         if (c.kind == CMD_NEXT) {
             xSemaphoreTake(s_lock, portMAX_DELAY); basket_clear(&s_local); s_last = s_local; show_basket(); xSemaphoreGive(s_lock);
             api_reset_draft();
             memset(&roll, 0, sizeof roll);
-            xSemaphoreTake(s_lock, portMAX_DELAY); S.roll = roll; S.has_roll = false; S.phase = PH_SELL; S.paid_number[0] = 0; snprintf(S.status, sizeof S.status, T(S_ST_NEXT)); S.version++; xSemaphoreGive(s_lock);
+            xSemaphoreTake(s_lock, portMAX_DELAY); S.roll = roll; S.has_roll = false; S.phase = PH_SELL; S.paid_number[0] = 0; snprintf(S.status, sizeof S.status, T(S_ST_NEXT));
+            if (s_staged_n >= 0) {   // #4452: the catalogue read during the sale, taken now that it is over
+                memcpy(S.products, s_staged, sizeof s_staged); S.n_products = s_staged_n; s_layout = s_layout_staged; S.layout_rev++;
+                memcpy(s_digest, s_staged_digest, sizeof s_digest); s_staged_n = -1;
+                trace("next customer: the catalogue read during the sale taken");
+            }
+            S.version++; xSemaphoreGive(s_lock);
             trace("next customer");
             continue;
         }
@@ -408,7 +433,21 @@ static void ui_send(int kind, int index, int64_t value) {
     cmd_t c = {kind, index, value};
     xQueueSend(s_cmd, &c, 0);
 }
-static void ui_reset(void) { cfg_erase(); esp_restart(); }
+// #4455 terminal_pending_record_guard -- a payment kept and not settled keeps the board's setup: erased, the board could
+// no longer ask again for it under the business it was made in. Its reconciliation goes on as before.
+static bool ui_reset(char *why, int cap) {
+    pending_t p;
+    if (pending_load(&p)) {
+        char amount[40];
+        money(amount, sizeof amount, p.total_minor, p.currency);
+        snprintf(why, cap, T(S_ST_RESET_PENDING), amount, p.request_id);
+        trace("setup kept: payment %.8s of %s not settled", p.request_id, amount);
+        return false;
+    }
+    cfg_erase();
+    esp_restart();
+    return true;
+}
 static void ui_layout(board_layout_t *out) { xSemaphoreTake(s_lock, portMAX_DELAY); *out = s_layout; xSemaphoreGive(s_lock); }
 static void save_cal(const touch_cal_t *cal) {
     board_touch_set_cal(cal);

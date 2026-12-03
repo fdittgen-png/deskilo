@@ -5,6 +5,9 @@
 // would not fit is disabled; the draft is saved and published; a save over a version another editor moved is refused in
 // words.
 import 'package:deskilo/core/demo/data/demo_till_layouts.dart';
+import 'package:deskilo/core/devices/connected_boards_provider.dart';
+import 'package:deskilo/core/devices/device_board.dart';
+import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_screen.dart';
@@ -20,12 +23,16 @@ import '../../helpers/pump_app.dart';
 final _en = AppLocalizationsEn();
 const _till = 'till-1';
 
-Future<void> _open(WidgetTester tester, DemoTillLayouts store, Size size) async {
+Future<void> _open(WidgetTester tester, DemoTillLayouts store, Size size, {List<TillBoard>? boards}) async {
   await pumpApp(
     tester,
     const TillLayoutScreen(workspaceId: 'ws-1', tillId: _till, tillName: 'Front counter'),
     size: size,
-    overrides: [...standardTestOverrides(), tillLayoutPortProvider.overrideWithValue(store)],
+    overrides: [
+      ...standardTestOverrides(),
+      tillLayoutPortProvider.overrideWithValue(store),
+      if (boards != null) connectedTillBoardsProvider('ws-1').overrideWith((ref) async => boards),
+    ],
   );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));
@@ -174,5 +181,47 @@ void main() {
     expect(await store.published('ws-1', _till), isNull);
     expect(find.text(_en.tillLayoutResetDone), findsOneWidget);
     expect(find.byKey(const ValueKey('till-layout-template-bakery')), findsOneWidget, reason: 'back to choosing a start');
+  });
+
+  // #4452 -- the editor of a till with a board says when a layout is larger than a board draws
+  TillLayout pages(int n) => TillLayout(
+    name: 'Front counter',
+    pages: [
+      for (var p = 0; p < n; p++)
+        TillPage(
+          name: 'P$p',
+          grids: const {TillLayoutSize.tablet: TillGrid(cols: 2, rows: 2, cells: [TillCell(kindWire: 'basket', col: 0, row: 0, colSpan: 2, rowSpan: 2)])},
+        ),
+    ],
+  );
+  const board = TillBoard(
+    id: 'b1',
+    tillId: _till,
+    tillName: 'Front counter',
+    deviceId: '22222222-2222-4222-8222-222222222222',
+    profile: BoardProfile.e32r40t,
+    fingerprint: 'CD34-EF56',
+    firmware: '1.0.3',
+    status: TillBoardStatus.paired,
+  );
+  Future<void> openWith(WidgetTester tester, int n, List<TillBoard> boards) async {
+    final store = DemoTillLayouts();
+    await store.save('ws-1', requestId: 'r1', tillId: _till, layout: pages(n), expectedVersion: 0);
+    await _open(tester, store, const Size(1024, 900), boards: boards);
+  }
+
+  testWidgets('#4452 a till with a board: a layout larger than a board draws says so', (tester) async {
+    await openWith(tester, 7, [board]);
+    expect(find.text(_en.tillLayoutBoardOver(6, 24)), findsOneWidget);
+  });
+
+  testWidgets('#4452 a till without a board: nothing to say', (tester) async {
+    await openWith(tester, 7, const []);
+    expect(find.byKey(const ValueKey('till-layout-board-over')), findsNothing);
+  });
+
+  testWidgets('#4452 a layout a board draws whole: nothing to say', (tester) async {
+    await openWith(tester, 6, [board]);
+    expect(find.byKey(const ValueKey('till-layout-board-over')), findsNothing);
   });
 }

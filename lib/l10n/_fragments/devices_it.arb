@@ -40,5 +40,13 @@
   "settingLabelCounterTerminalPairAttempts": "Codice di collegamento di un dispositivo: tentativi",
   "settingHintCounterTerminalPairAttempts": "Quante volte un codice può essere presentato con un dispositivo o una prova errati prima di esaurirsi.",
   "settingLabelCounterTerminalOperatorMinutes": "Cassiere di un dispositivo: minuti",
-  "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso."
+  "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
+  "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra un terminale ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale tiene il suo ultimo layout.",
+  "devicePairingPreview": "Anteprima sul terminale",
+  "devicePairingPreviewTitle": "Sul terminale: {till}",
+  "devicePairingPreviewNone": "Questa cassa non ha un layout pubblicato: il terminale mostra tasti fatti dai suoi articoli.",
+  "devicePairingPreviewNothing": "Niente in questo layout vende sul terminale: mostra invece tasti fatti dai suoi articoli.",
+  "devicePairingPreviewAppOnly": "In grigio sul terminale, solo alla cassa dell'app: {keys}",
+  "devicePairingPreviewGone": "{count, plural, one{{count} tasto vende un articolo non più in vendita: in grigio} other{{count} tasti vendono articoli non più in vendita: in grigio}}",
+  "devicePairingPreviewNoPage": "{count, plural, one{{count} tasto di categoria apre una pagina che il terminale non mostra: in grigio} other{{count} tasti di categoria aprono una pagina che il terminale non mostra: in grigio}}"
 }

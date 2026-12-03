@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Traces non envoyées",
   "st_receipt": "Ticket %.8s  version %d",
   "st_pending_other": "Un paiement d'une autre configuration est en attente : réglez-le d'abord là-bas",
+  "st_reset_pending": "Un paiement de %s n'est pas encore réglé (%.8s) : ce terminal garde sa configuration jusqu'à ce qu'il le soit",
   "st_unknown": "Résultat inconnu : nouvelle demande à Deskilo ...",
   "st_settle_first": "Le résultat de la vente n'est pas encore connu : il est réglé d'abord",
   "st_nothing_to_pay": "Rien à payer : ajoutez un produit",
@@ -77,5 +78,10 @@
   "lay_unknown": "Pas sur ce terminal",
   "lay_basket": "Panier",
   "change": "Rendu  %s",
-  "lay_gone": "Plus en vente"
+  "lay_gone": "Plus en vente",
+  "why_profile": "Cette caisse demande une carte plus récente (%s)",
+  "why_scope": "La réponse concernait une autre vente (%s)",
+  "why_layout_pages": "La disposition de cette caisse a plus de %d pages : la carte n'en affiche rien",
+  "why_layout_keys": "Une page de la disposition de cette caisse a plus de %d touches : la carte n'en affiche rien",
+  "st_staged": "Les changements s'appliquent au client suivant"
 }

@@ -96,5 +96,6 @@
   "tillCustomerSearch": "Cerca un membro",
   "tillCustomerNone": "Nessun cliente",
   "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita",
-  "tillReceiptCustomer": "Cliente: {name}"
+  "tillReceiptCustomer": "Cliente: {name}",
+  "tillLayoutBoardOver": "Più grande di quanto mostra un terminale di cassa ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale di questa cassa tiene il suo ultimo layout finché questo non ci sta."
 }

@@ -65,19 +65,19 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
                     Card(
                       child: ListTile(
                         key: ValueKey('application-${application.id}'),
-                        leading: Icon(
-                          application.status == 'rejected'
-                              ? Icons.person_off_outlined
-                              : application.status == 'confirmed'
-                              ? Icons.how_to_reg_outlined
-                              : Icons.hourglass_top_outlined,
-                        ),
+                        leading: Icon(switch (application.outcome) {
+                          ApplicationOutcome.rejected =>
+                            Icons.person_off_outlined,
+                          ApplicationOutcome.confirmed =>
+                            Icons.how_to_reg_outlined,
+                          null => Icons.hourglass_top_outlined,
+                        }),
                         title: Text(application.workspaceName),
                         subtitle: Text(
                           [
                             if (!application.isApplicant)
                               application.applicantName,
-                            applicationStatusLabel(l10n, application.status),
+                            applicationStatusLabel(l10n, application),
                             appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(application.createdAt)),
                           ].where((value) => value.isNotEmpty).join(' · '),
                         ),

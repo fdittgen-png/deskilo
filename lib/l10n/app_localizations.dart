@@ -14853,6 +14853,12 @@ abstract class AppLocalizations {
   /// **'Get a connection code'**
   String get devicePairingGetCode;
 
+  /// #4452 Settings › Devices: a board whose till's published layout is past what a board draws
+  ///
+  /// In en, this message translates to:
+  /// **'Its till\'s layout is larger than a board draws ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} key} other{{keys} keys}} a page): the board keeps its last layout.'**
+  String devicePairingLayoutOver(int pages, int keys);
+
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
@@ -14882,6 +14888,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This board is no longer waiting for approval.'**
   String get devicePairingNotWaiting;
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'Preview on the board'**
+  String get devicePairingPreview;
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'Greyed out on the board, at the app\'s till only: {keys}'**
+  String devicePairingPreviewAppOnly(String keys);
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} key sells an item no longer sold: greyed out} other{{count} keys sell items no longer sold: greyed out}}'**
+  String devicePairingPreviewGone(int count);
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} category key opens a page the board does not draw: greyed out} other{{count} category keys open a page the board does not draw: greyed out}}'**
+  String devicePairingPreviewNoPage(int count);
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'This till has no published layout: the board shows keys made from your items.'**
+  String get devicePairingPreviewNone;
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this layout sells on the board: it shows keys made from your items instead.'**
+  String get devicePairingPreviewNothing;
+
+  /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
+  ///
+  /// In en, this message translates to:
+  /// **'On the board: {till}'**
+  String devicePairingPreviewTitle(String till);
 
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
@@ -70745,6 +70793,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}'**
   String tillLayoutBasketLines(int count);
+
+  /// #4452 the till layout editor, when the till has a board and the layout is past what a board draws
+  ///
+  /// In en, this message translates to:
+  /// **'Larger than a till board draws ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} key} other{{keys} keys}} a page): this till\'s board keeps its last layout until this one fits.'**
+  String tillLayoutBoardOver(int pages, int keys);
 
   /// #4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)
   ///

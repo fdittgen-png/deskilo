@@ -9314,6 +9314,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingGetCode => 'Get a connection code';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Its till\'s layout is larger than a board draws ($_temp0, $_temp1 a page): the board keeps its last layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'This board needs the new firmware before it can be connected.';
 
@@ -9332,6 +9349,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingNotWaiting =>
       'This board is no longer waiting for approval.';
+
+  @override
+  String get devicePairingPreview => 'Preview on the board';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'Greyed out on the board, at the app\'s till only: $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keys sell items no longer sold: greyed out',
+      one: '$count key sells an item no longer sold: greyed out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count category keys open a page the board does not draw: greyed out',
+      one:
+          '$count category key opens a page the board does not draw: greyed out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'This till has no published layout: the board shows keys made from your items.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Nothing on this layout sells on the board: it shows keys made from your items instead.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'On the board: $till';
+  }
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -43953,6 +44015,23 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No line yet',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Larger than a till board draws ($_temp0, $_temp1 a page): this till\'s board keeps its last layout until this one fits.';
   }
 
   @override

@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Tracce non inviate",
   "st_receipt": "Scontrino %.8s  versione %d",
   "st_pending_other": "Un pagamento di un'altra configurazione è in sospeso: risolverlo prima lì",
+  "st_reset_pending": "Un pagamento di %s non è ancora risolto (%.8s): questo terminale tiene la sua configurazione finché non lo è",
   "st_unknown": "Esito sconosciuto: nuova richiesta a Deskilo ...",
   "st_settle_first": "L'esito della vendita non è ancora noto: viene risolto prima",
   "st_nothing_to_pay": "Ancora niente da pagare: aggiungere un prodotto",
@@ -77,5 +78,10 @@
   "lay_unknown": "Non su questo terminale",
   "lay_basket": "Carrello",
   "change": "Resto  %s",
-  "lay_gone": "Non più in vendita"
+  "lay_gone": "Non più in vendita",
+  "why_profile": "Questa cassa richiede una scheda più recente (%s)",
+  "why_scope": "La risposta riguardava un'altra vendita (%s)",
+  "why_layout_pages": "Il layout di questa cassa ha più di %d pagine: la scheda non ne mostra nulla",
+  "why_layout_keys": "Una pagina del layout di questa cassa ha più di %d tasti: la scheda non ne mostra nulla",
+  "st_staged": "Le modifiche valgono dal prossimo cliente"
 }

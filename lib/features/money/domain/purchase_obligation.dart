@@ -196,6 +196,14 @@ enum PaymentMethod {
   const PaymentMethod(this.wire);
 
   final String wire;
+
+  /// The method [raw] names; null: one this app does not know.
+  static PaymentMethod? fromWire(String raw) {
+    for (final m in values) {
+      if (m.wire == raw) return m;
+    }
+    return null;
+  }
 }
 
 /// A payment to record against a claim. The same [requestId] with the same

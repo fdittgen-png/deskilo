@@ -202,5 +202,65 @@
   },
   "@settingHintCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
+  },
+  "devicePairingLayoutOver": "Its till's layout is larger than a board draws ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} key} other{{keys} keys}} a page): the board keeps its last layout.",
+  "@devicePairingLayoutOver": {
+    "description": "#4452 Settings › Devices: a board whose till's published layout is past what a board draws",
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "keys": {
+        "type": "int"
+      }
+    }
+  },
+  "devicePairingPreview": "Preview on the board",
+  "@devicePairingPreview": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewTitle": "On the board: {till}",
+  "@devicePairingPreviewTitle": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPreviewNone": "This till has no published layout: the board shows keys made from your items.",
+  "@devicePairingPreviewNone": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewNothing": "Nothing on this layout sells on the board: it shows keys made from your items instead.",
+  "@devicePairingPreviewNothing": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewAppOnly": "Greyed out on the board, at the app's till only: {keys}",
+  "@devicePairingPreviewAppOnly": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPreviewGone": "{count, plural, one{{count} key sells an item no longer sold: greyed out} other{{count} keys sell items no longer sold: greyed out}}",
+  "@devicePairingPreviewGone": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "devicePairingPreviewNoPage": "{count, plural, one{{count} category key opens a page the board does not draw: greyed out} other{{count} category keys open a page the board does not draw: greyed out}}",
+  "@devicePairingPreviewNoPage": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

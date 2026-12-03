@@ -17,6 +17,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/booking/my_seat_action.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/trace/trace_logger.dart' show isTransientNetworkFailure;
 import '../domain/action_registry.dart';
@@ -89,23 +90,23 @@ Observation errorObservation(
 }
 
 /// #1881 A — my own reservation's sheet: the command a choice is, and
-/// the outcome its success records. Null for a choice the recorder does
-/// not know.
-({String action, String done})? myReservationCommand(String choice) =>
+/// the outcome its success records. Null for a choice that is no command
+/// (a deletion request is recorded on its own sheet).
+({String action, String done})? myReservationCommand(MySeatAction choice) =>
     switch (choice) {
-      'checkin' => (
+      MySeatAction.checkIn => (
         action: RecorderActions.checkIn,
         done: RecorderOutcomes.checkedIn,
       ),
-      'checkout' => (
+      MySeatAction.checkOut => (
         action: RecorderActions.checkOut,
         done: RecorderOutcomes.checkedOut,
       ),
-      'cancel' => (
+      MySeatAction.cancel => (
         action: RecorderActions.cancelReservation,
         done: RecorderOutcomes.cancelled,
       ),
-      _ => null,
+      MySeatAction.requestDeletion => null,
     };
 
 /// The refusal category of a server error.

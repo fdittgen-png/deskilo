@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include "esp_err.h"
 #include "pending.h"
+#include "profile.h"
 #include <stdint.h>
 
 #include "till_types.h"
@@ -28,7 +29,7 @@ bool api_leased(char *why_reason, int reason_cap);
 // The server's reason of the last refused command (operator_expired, operator_revoked, ...), consumed; empty when none.
 const char *api_take_link_reason(void);
 // #4589 [layout] (may be NULL): the published layout as the board draws it, its item keys mapped to [out]
-int api_products(product_t *out, int max, board_layout_t *layout, char *why, int cap);
+int api_products(product_t *out, int max, board_layout_t *layout, profile_t *profile, char *why, int cap);
 // Sends the basket as a draft (a new one, or the open one at [receipt_id]/[revision]); fills [out] with the server's priced lines.
 bool api_draft(const basket_line_t *b, int n, roll_t *out, char *why, int cap);
 void api_reset_draft(void);                                   // the next customer: the next basket starts a new draft

@@ -7,7 +7,7 @@
 // call made as the cashier with every digit kept both ways; a refusal keeps its code, and a lost or unreadable answer
 // is uncertain. The database's own rules are pgTAP 603's.
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { COMMANDS, handle, type RestCall, type Verified } from "./handler.ts";
+import { ANSWER_MAX_BYTES, COMMANDS, handle, MAX_COMMAND_BYTES, type RestCall, type Verified } from "./handler.ts";
 
 const DEVICE = "11111111-1111-4111-8111-111111111111";
 const TERMINAL = "33333333-3333-4333-8333-333333333333";
@@ -115,7 +115,8 @@ Deno.test("a draft goes to the till as the cashier, its workspace and till the l
   const raw = command("draft", { request_id: REQUEST, receipt_id: null, expected_revision: 0, lines: "LINES" })
     .replace('"LINES"', '[{"item_id":"i","quantity":"2","unit_price_minor":9007199254740993}]');
   const res = await handle(post(raw), d.deps);
-  assertEquals(await res.text(), `{"ok":true,"result":${answer}}`, "the answer comes back byte for byte");
+  const scope = `"scope":{"workspace_id":"${WS}","device_id":"${DEVICE}","request_id":"${REQUEST}","receipt_id":null,"expected_revision":0}`;
+  assertEquals(await res.text(), `{"ok":true,"result":${answer.slice(0, -1)},${scope}}}`, "the answer comes back byte for byte, with what it was for");
   assertEquals(d.rpcCalls[0], { fn: "till_terminal_lease_resolve_v1", args: { p_device_id: DEVICE, p_secret: SECRET, p_lease_hash: await sha(TOKEN) } });
   const [{ fn, body, bearer }] = d.restCalls;
   assertEquals([fn, bearer], ["counter_board_receipt_draft_v1", BEARER]);
@@ -151,6 +152,36 @@ Deno.test("the board reads its lease's till only: the catalogue and the roll car
     const d = deps(await lease());
     assertEquals((await (await handle(post(bad), d.deps)).json()).reason, "protocol_unsupported", bad);
   }
+});
+
+Deno.test("a catalogue reaches the board with its profile: protocol, what it requires and its digest (#4452)", async () => {
+  const cat = '{"items":[{"id":"t","name":"Tea","price_cents":9007199254740993}],"layout":null}';
+  const d = deps(await lease(), { status: 200, text: cat });
+  const res = await (await handle(post(command("catalogue", { max: 8 })), d.deps)).text();
+  assertEquals(res.includes('"price_cents":9007199254740993'), true, "the price keeps every digit");
+  const profile = JSON.parse(res).result.profile;
+  assertEquals(profile.protocol, { major: 1, minor: 0 });
+  assertEquals(profile.capabilities_required, ["basket", "cash", "next_customer"]);
+  assertEquals(profile.digest, await sha('{"items":[{"id":"t","name":"Tea","price_cents":9007199254740993}]}'));
+  const roll = deps(await lease(), { status: 200, text: "{}" });
+  assertEquals(JSON.parse(await (await handle(post(command("roll", {})), roll.deps)).text()).result, {}, "only the catalogue carries one");
+});
+
+Deno.test("a draft or finalize answer names what it was for: the contract's scope cases; a refusal names none (#4454)", async () => {
+  const url = new URL("../../../contracts/embedded_till/v1/fixtures/scope_cases.json", import.meta.url);
+  const doc = JSON.parse(await Deno.readTextFile(url));
+  assertEquals(doc.board, { workspace_id: WS, device_id: DEVICE });
+  for (const c of doc.adapter) {
+    const d = deps(await lease(), { status: 200, text: '{"receipt_id":"r","number":"T-1","currency":"EUR"}' });
+    const res = await (await handle(post(command(c.op, c.args)), d.deps)).json();
+    assertEquals(res.result.scope, c.scope, c.name);
+    assertEquals(res.result.number, "T-1", c.name);
+  }
+  const refused = deps(await lease(), { status: 400, text: '{"code":"DKL10"}' });
+  const res = await (await handle(post(command("finalize", doc.adapter[0].args)), refused.deps)).json();
+  assertEquals([res.reason, res.scope, res.result], ["refused", undefined, undefined]);
+  const cat = deps(await lease(), { status: 200, text: '{"items":[]}' });
+  assertEquals((await (await handle(post(command("catalogue", {})), cat.deps)).json()).result.scope, undefined, "only a draft or finalize");
 });
 
 Deno.test("the board names no workspace, no till and no function: anything else is no command", async () => {
@@ -193,6 +224,25 @@ Deno.test("a refusal keeps its code; a lost, failed or unreadable financial answ
   }
   d = deps(await lease(), { status: 401, text: '{"code":"PGRST301"}' });
   assertEquals((await (await handle(post(command("readiness")), d.deps)).json()).reason, "operator_expired");
+});
+
+Deno.test("terminal_bounds: the largest command and the largest answer pass, one byte more is refused, never in part (#4454)", async () => {
+  const pad = (n: number) => command("draft", { request_id: REQUEST, receipt_id: null, expected_revision: null, lines: ["x".repeat(n)] });
+  const room = MAX_COMMAND_BYTES - pad(0).length;
+  assertEquals(pad(room).length, MAX_COMMAND_BYTES);
+  let d = deps(await lease(), { status: 200, text: '{"receipt_id":"r"}' });
+  assertEquals((await (await handle(post(pad(room)), d.deps)).json()).ok, true, "the largest command");
+  d = deps(await lease());
+  const over = await handle(post(pad(room + 1)), d.deps);
+  assertEquals([over.status, (await over.json()).reason, d.rpcCalls.length, d.restCalls.length], [413, "payload_too_large", 0, 0], "one byte more");
+  const answer = (n: number) => `{"receipt_id":"r","number":"T-1","pad":"${"x".repeat(n)}"}`;
+  const fill = ANSWER_MAX_BYTES - answer(0).length;
+  const finalize = command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] });
+  d = deps(await lease(), { status: 200, text: answer(fill) });
+  const res = await (await handle(post(finalize), d.deps)).json();
+  assertEquals([res.ok, res.result.number], [true, "T-1"], "the largest answer");
+  d = deps(await lease(), { status: 200, text: answer(fill + 1) });
+  assertEquals(await (await handle(post(finalize), d.deps)).json(), { ok: false, reason: "uncertain" }, "one byte more: uncertain, nothing of it passed on");
 });
 
 Deno.test("a command past its ceiling is refused before anything", async () => {

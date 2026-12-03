@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "board_layout.h"
 #include "cJSON.h"
+#include <stdio.h>
 #include <string.h>
 #include "text_copy.h"
 
@@ -47,8 +48,8 @@ static bool read_cell(const cJSON *c, int cols, int rows, const product_t *produ
         for (int i = 0; id && i < n && cell->arg < 0; i++)
             if (!strcmp(products[i].id, id)) cell->arg = (int8_t)i;
     } else if (cell->kind == BL_CATEGORY) {
-        int page = int_of(params, "page", -1);
-        cell->arg = page >= 0 && page < BL_MAX_PAGES ? (int8_t)page : -1;
+        int page = int_of(params, "page", -1);   // the layout's page; mapped to the board's below
+        cell->arg = page >= 0 && page <= INT8_MAX ? (int8_t)page : -1;
         const char *label = str_of(params, "label");
         if (label && label[0] && out->n_labels < BL_MAX_CELLS) {
             utf8_copy(out->labels[out->n_labels], BL_LABEL, label);
@@ -80,15 +81,26 @@ int board_layout_read(const cJSON *layout, const product_t *products, int n, boa
     const cJSON *pages = cJSON_GetObjectItemCaseSensitive(layout, "pages"), *page;
     // the board's width first; a size laid out with nothing to sell gives way to the first one that sells (an owner who
     // lays out the phone only still sees the keys on the board)
-    int first = 0;
+    int first = 0, at = -1;
+    int8_t src[BL_MAX_PAGES];   // the layout's index of each page the board read
     for (int s = 0; s < 3; s++)
         if (size_sells(pages, SIZES[s])) { first = s; break; }
     cJSON_ArrayForEach(page, pages) {
-        if (out->n_pages >= BL_MAX_PAGES) break;
+        at++;
+        if (at > INT8_MAX) break;
         const cJSON *grids = cJSON_GetObjectItemCaseSensitive(page, "grids"), *grid = NULL;
         for (int k = 0; k < 3 && !cJSON_IsObject(grid); k++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[(first + k) % 3]);
         int cols = int_of(grid, "cols", 0), rows = int_of(grid, "rows", 0);
         if (cols < 1 || rows < 1 || cols > BL_MAX_GRID || rows > BL_MAX_GRID) continue;
+        // #4452 terminal_bounds -- one page or one key past the ceiling: the layout is refused whole, never drawn in part
+        const char *over = out->n_pages >= BL_MAX_PAGES ? "pages"
+                         : cJSON_GetArraySize(cJSON_GetObjectItemCaseSensitive(grid, "cells")) > BL_MAX_CELLS ? "keys" : NULL;
+        if (over) {
+            memset(out, 0, sizeof *out);
+            snprintf(out->over, sizeof out->over, "%s", over);
+            return -1;
+        }
+        src[out->n_pages] = (int8_t)at;
         bl_page_t *p = &out->pages[out->n_pages++];
         const char *name = str_of(page, "name");
         utf8_copy(p->name, sizeof p->name, name ? name : "");
@@ -99,11 +111,16 @@ int board_layout_read(const cJSON *layout, const product_t *products, int n, boa
             if (read_cell(cell, cols, rows, products, n, out, &p->cells[p->n])) p->n++;
         }
     }
-    // a category key naming a page that was not read opens none
+    // a category key opens the page it names as the board read it (a page left out before it moves the others up);
+    // one naming a page that was not read opens none
     for (int i = 0; i < out->n_pages; i++)
         for (int k = 0; k < out->pages[i].n; k++) {
             bl_cell_t *c = &out->pages[i].cells[k];
-            if (c->kind == BL_CATEGORY && c->arg >= out->n_pages) c->arg = -1;
+            if (c->kind != BL_CATEGORY || c->arg < 0) continue;
+            int8_t to = -1;
+            for (int j = 0; j < out->n_pages && to < 0; j++)
+                if (src[j] == c->arg) to = (int8_t)j;
+            c->arg = to;
         }
     return out->n_pages;
 }
