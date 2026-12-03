@@ -91,7 +91,7 @@ class _NfcConfigScreenState extends ConsumerState<NfcConfigScreen> {
         sections: [
           PageSection(
             id: 'badges',
-            title: l10n.nfcConfigTitle,
+            title: l10n.nfcConfigSectionCheckIn,
             description: l10n.nfcConfigIntro,
             help: HelpDot(
               l10n.helpHintBadgesTopic,

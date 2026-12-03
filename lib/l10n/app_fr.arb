@@ -14916,6 +14916,7 @@
   "nfcConfigEnable": "Activer le pointage par badge NFC",
   "nfcConfigEnableDesc": "Afficher l'option « approcher la carte » sur les bornes et dans le gestionnaire de badges.",
   "nfcConfigIntro": "Les membres pointent à une borne murale en approchant une carte RFID/NFC. Enregistrez la carte de chaque membre dans Membres & forfaits ; à la borne, ils approchent la carte pour réserver ou pointer.",
+  "nfcConfigSectionCheckIn": "Pointage par badge",
   "nfcConfigTitle": "Badges RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Par exemple : un client demande le jeudi et la gérante le confirme.",
   "noPlacesBusinessExamplePublicPage": "Par exemple : quelqu’un qui cherche une consultation près de chez lui trouve votre page et vous écrit.",
@@ -16529,6 +16530,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Vos données",
+  "privacySectionDevice": "Sur cet appareil",
+  "privacySectionPolicy": "Consentement et politique",
+  "privacySectionRequests": "Demandes relatives à vos droits",
   "privacySelfServiceOff": "Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.",
   "privacySpaceNotice": "La notice de confidentialité de cet espace",
   "@privacySpaceNotice": {

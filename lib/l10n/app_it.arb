@@ -14916,6 +14916,7 @@
   "nfcConfigEnable": "Abilita il check-in con badge NFC",
   "nfcConfigEnableDesc": "Mostra l'opzione di avvicinare la tessera su chioschi e nel gestore badge.",
   "nfcConfigIntro": "I membri fanno check-in a un chiosco a parete avvicinando una tessera RFID/NFC. Registri la tessera di ogni membro in Membri e piani; al chiosco la avvicinano per prenotare o fare check-in.",
+  "nfcConfigSectionCheckIn": "Check-in con badge",
   "nfcConfigTitle": "Badge RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Per esempio: un cliente chiede il giovedì e la responsabile lo conferma.",
   "noPlacesBusinessExamplePublicPage": "Per esempio: qualcuno che cerca una consulenza vicino trova la sua pagina e le scrive.",
@@ -16529,6 +16530,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "I tuoi dati",
+  "privacySectionDevice": "Su questo dispositivo",
+  "privacySectionPolicy": "Consenso e informativa",
+  "privacySectionRequests": "Richieste sui diritti",
   "privacySelfServiceOff": "Questo spazio gestisce da sé le richieste sui dati. Presenti una richiesta di diritti: l’amministratore dei dati personali risponderà.",
   "privacySpaceNotice": "L'informativa privacy di questo spazio",
   "@privacySpaceNotice": {

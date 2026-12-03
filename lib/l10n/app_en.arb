@@ -33979,6 +33979,10 @@
   "@nfcConfigIntro": {
     "description": "Intro on the NFC config screen"
   },
+  "nfcConfigSectionCheckIn": "Badge check-in",
+  "@nfcConfigSectionCheckIn": {
+    "description": "#4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page"
+  },
   "nfcConfigTitle": "RFID / NFC badges",
   "@nfcConfigTitle": {
     "description": "Owner NFC configuration screen title (0046)"
@@ -37801,6 +37805,22 @@
   "privacyRetentionPolicyNone": "None recorded",
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
+  "privacySectionData": "Your data",
+  "@privacySectionData": {
+    "description": "#4608 - privacy & data: the heading of the section with who can see, export and erase"
+  },
+  "privacySectionDevice": "On this device",
+  "@privacySectionDevice": {
+    "description": "#4608 - privacy & data: the heading of the section with the push and error-report switches of this device"
+  },
+  "privacySectionPolicy": "Consent and policy",
+  "@privacySectionPolicy": {
+    "description": "#4608 - privacy & data: the heading of the section with the accepted text and the privacy policy"
+  },
+  "privacySectionRequests": "Rights requests",
+  "@privacySectionRequests": {
+    "description": "#4608 - privacy & data: the heading of the section with the rights requests and the space notice"
   },
   "privacySelfServiceOff": "This workspace handles data requests itself. File a rights request and the personal data admin will answer it.",
   "@privacySelfServiceOff": {

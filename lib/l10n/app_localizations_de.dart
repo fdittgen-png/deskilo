@@ -25974,6 +25974,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mitglieder checken an einem Wandtablet per RFID/NFC-Karte ein. Registrieren Sie die Karte jedes Mitglieds unter Mitglieder & Tarife; am Kiosk halten sie die Karte an, um zu reservieren oder einzuchecken.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Badge-Check-in';
+
+  @override
   String get nfcConfigTitle => 'RFID-/NFC-Badges';
 
   @override
@@ -28989,6 +28992,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Keine erfasst';
+
+  @override
+  String get privacySectionData => 'Ihre Daten';
+
+  @override
+  String get privacySectionDevice => 'Auf diesem Gerät';
+
+  @override
+  String get privacySectionPolicy => 'Einwilligung und Richtlinie';
+
+  @override
+  String get privacySectionRequests => 'Anträge zu Ihren Rechten';
 
   @override
   String get privacySelfServiceOff =>

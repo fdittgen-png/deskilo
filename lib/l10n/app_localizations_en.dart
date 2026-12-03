@@ -25724,6 +25724,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Badge check-in';
+
+  @override
   String get nfcConfigTitle => 'RFID / NFC badges';
 
   @override
@@ -28703,6 +28706,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'None recorded';
+
+  @override
+  String get privacySectionData => 'Your data';
+
+  @override
+  String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionPolicy => 'Consent and policy';
+
+  @override
+  String get privacySectionRequests => 'Rights requests';
 
   @override
   String get privacySelfServiceOff =>

@@ -41022,6 +41022,12 @@ abstract class AppLocalizations {
   /// **'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.'**
   String get nfcConfigIntro;
 
+  /// #4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page
+  ///
+  /// In en, this message translates to:
+  /// **'Badge check-in'**
+  String get nfcConfigSectionCheckIn;
+
   /// Owner NFC configuration screen title (0046)
   ///
   /// In en, this message translates to:
@@ -45837,6 +45843,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None recorded'**
   String get privacyRetentionPolicyNone;
+
+  /// #4608 - privacy & data: the heading of the section with who can see, export and erase
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacySectionData;
+
+  /// #4608 - privacy & data: the heading of the section with the push and error-report switches of this device
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get privacySectionDevice;
+
+  /// #4608 - privacy & data: the heading of the section with the accepted text and the privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Consent and policy'**
+  String get privacySectionPolicy;
+
+  /// #4608 - privacy & data: the heading of the section with the rights requests and the space notice
+  ///
+  /// In en, this message translates to:
+  /// **'Rights requests'**
+  String get privacySectionRequests;
 
   /// Shown as the text in refusal text (core), and 3 other places.
   ///

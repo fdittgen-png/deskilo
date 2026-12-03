@@ -100,5 +100,6 @@
       }
     }
   },
-  "kioskBlockedContactHint": "Occupé par {name} — vous pouvez lui écrire depuis l'application sur votre téléphone."
+  "kioskBlockedContactHint": "Occupé par {name} — vous pouvez lui écrire depuis l'application sur votre téléphone.",
+  "nfcConfigSectionCheckIn": "Pointage par badge"
 }

@@ -205,5 +205,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "privacySectionData": "Ihre Daten",
+  "privacySectionRequests": "Anträge zu Ihren Rechten",
+  "privacySectionDevice": "Auf diesem Gerät",
+  "privacySectionPolicy": "Einwilligung und Richtlinie"
 }

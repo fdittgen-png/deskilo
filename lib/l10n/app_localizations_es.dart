@@ -25906,6 +25906,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los miembros se registran en un quiosco de pared acercando una tarjeta RFID/NFC. Registre la tarjeta de cada miembro en Miembros y planes; en el quiosco la acercan para reservar o registrarse.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Registro con tarjeta';
+
+  @override
   String get nfcConfigTitle => 'Credenciales RFID / NFC';
 
   @override
@@ -28908,6 +28911,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Ninguna registrada';
+
+  @override
+  String get privacySectionData => 'Tus datos';
+
+  @override
+  String get privacySectionDevice => 'En este dispositivo';
+
+  @override
+  String get privacySectionPolicy => 'Consentimiento y política';
+
+  @override
+  String get privacySectionRequests => 'Solicitudes de derechos';
 
   @override
   String get privacySelfServiceOff =>

@@ -139,7 +139,7 @@ const List<RouteRule> routeRules = [
   // own route, so the desk (sidebar, breadcrumb, the business's theme) stays
   // around it. `/privacy` and `/task-wizard` stay what they are for Me, the
   // signed-out pages and a consent step.
-  RouteRule('/business-privacy', RouteClass.workspace, place: 'drawer-privacy', measure: PageMeasure.reading),
+  RouteRule('/business-privacy', RouteClass.workspace, place: 'drawer-privacy', measure: PageMeasure.work),
   RouteRule('/business-task-wizard', RouteClass.workspace, place: 'drawer-task-wizard', measure: PageMeasure.work),
   RouteRule('/server', RouteClass.publicEntry),
   RouteRule(kSchemaUpdateRoute, RouteClass.publicEntry),

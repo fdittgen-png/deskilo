@@ -25945,6 +25945,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'I membri fanno check-in a un chiosco a parete avvicinando una tessera RFID/NFC. Registri la tessera di ogni membro in Membri e piani; al chiosco la avvicinano per prenotare o fare check-in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Check-in con badge';
+
+  @override
   String get nfcConfigTitle => 'Badge RFID / NFC';
 
   @override
@@ -28947,6 +28950,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Nessuna registrata';
+
+  @override
+  String get privacySectionData => 'I tuoi dati';
+
+  @override
+  String get privacySectionDevice => 'Su questo dispositivo';
+
+  @override
+  String get privacySectionPolicy => 'Consenso e informativa';
+
+  @override
+  String get privacySectionRequests => 'Richieste sui diritti';
 
   @override
   String get privacySelfServiceOff =>

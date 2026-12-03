@@ -26018,6 +26018,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les membres pointent à une borne murale en approchant une carte RFID/NFC. Enregistrez la carte de chaque membre dans Membres & forfaits ; à la borne, ils approchent la carte pour réserver ou pointer.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Pointage par badge';
+
+  @override
   String get nfcConfigTitle => 'Badges RFID / NFC';
 
   @override
@@ -29031,6 +29034,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Aucune enregistrée';
+
+  @override
+  String get privacySectionData => 'Vos données';
+
+  @override
+  String get privacySectionDevice => 'Sur cet appareil';
+
+  @override
+  String get privacySectionPolicy => 'Consentement et politique';
+
+  @override
+  String get privacySectionRequests => 'Demandes relatives à vos droits';
 
   @override
   String get privacySelfServiceOff =>

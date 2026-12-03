@@ -14916,6 +14916,7 @@
   "nfcConfigEnable": "Activar registro por credencial NFC",
   "nfcConfigEnableDesc": "Muestra la opción de acercar la tarjeta en los quioscos y en el gestor de credenciales.",
   "nfcConfigIntro": "Los miembros se registran en un quiosco de pared acercando una tarjeta RFID/NFC. Registre la tarjeta de cada miembro en Miembros y planes; en el quiosco la acercan para reservar o registrarse.",
+  "nfcConfigSectionCheckIn": "Registro con tarjeta",
   "nfcConfigTitle": "Credenciales RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Por ejemplo: un cliente pide el jueves y la responsable lo confirma.",
   "noPlacesBusinessExamplePublicPage": "Por ejemplo: alguien que busca una consulta cerca encuentra su página y le escribe.",
@@ -16529,6 +16530,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Tus datos",
+  "privacySectionDevice": "En este dispositivo",
+  "privacySectionPolicy": "Consentimiento y política",
+  "privacySectionRequests": "Solicitudes de derechos",
   "privacySelfServiceOff": "Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.",
   "privacySpaceNotice": "El aviso de privacidad de este espacio",
   "@privacySpaceNotice": {
