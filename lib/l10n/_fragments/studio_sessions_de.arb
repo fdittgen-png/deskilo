@@ -1,0 +1,13 @@
+{
+  "featureSessionsTitle": "Kurse und Termine",
+  "featureSessionsDesc": "Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.",
+  "refusalSessionRule": "Diese Änderung verstößt gegen eine Regel der Kurse und Termine.",
+  "refusalSessionRoomRequired": "Eine Sitzung vor Ort braucht ihren Raum.",
+  "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
+  "refusalSessionPractitionerService": "Diese Fachkraft bietet diese Leistung nicht an.",
+  "refusalSessionServiceNotOffered": "Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.",
+  "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
+  "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
+  "refusalSessionPractitionerTaken": "Die Fachkraft ist zu dieser Zeit schon belegt.",
+  "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt."
+}

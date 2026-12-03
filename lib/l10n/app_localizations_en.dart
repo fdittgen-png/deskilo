@@ -13861,6 +13861,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
 
   @override
+  String get featureSessionsDesc =>
+      'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
+
+  @override
+  String get featureSessionsTitle => 'Classes and appointments';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Invoices regrouped into one disappear from the lists as peers and nest under the regrouping invoice, which carries all their lines. On a regrouped invoice every operation is off; the one thing left is its PDF, stamped with the number it was regrouped in. Off: the regrouped invoices stay listed beside the regrouping one.';
 
@@ -31208,6 +31215,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSession =>
       'Your session has ended. Sign in again, then retry.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'An appointment is for one person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Only the practitioner can agree to appear on the public page.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'This practitioner does not give this service.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRoomRequired => 'A session on site needs its room.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'The room is already taken at that time.';
+
+  @override
+  String get refusalSessionRule =>
+      'This change breaks a rule of the classes and appointments.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'This service is not offered as a class, an appointment or a course.';
 
   @override
   String get refusalStockConfig =>

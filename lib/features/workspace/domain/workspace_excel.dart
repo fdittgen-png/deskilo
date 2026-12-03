@@ -333,9 +333,11 @@ class _ExcelExport {
   ]);
 
   XlsxSheet _servicecatalog() => XlsxSheet(name: 'Service catalog', rows: [
-    ['id', 'name', 'price', 'currency', 'active', 'category', 'duration_minutes', 'description', 'is_public', 'sort_order'], // #3552
+    ['id', 'name', 'price', 'currency', 'active', 'category', 'duration_minutes', 'description', 'is_public', 'sort_order', // #3552
+     'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery'], // #3630
     for (final s in services)
-      [s.id, s.name, major(s.priceCents), workspace.currencyCode, s.active, if (s.category.isEmpty) null else s.category, s.durationMinutes, if (s.description.isEmpty) null else s.description, s.isPublic, s.sortOrder],
+      [s.id, s.name, major(s.priceCents), workspace.currencyCode, s.active, if (s.category.isEmpty) null else s.category, s.durationMinutes, if (s.description.isEmpty) null else s.description, s.isPublic, s.sortOrder,
+       s.session.offeredAs?.wire, s.session.usualCapacity, if (s.session.level.isEmpty) null else s.session.level, if (s.session.roomKind.isEmpty) null else s.session.roomKind, s.session.delivery?.wire],
   ]);
 
   /// The member's structured identity cells: a managed profile's own, else

@@ -13,7 +13,7 @@
 
       "lib/core/demo/data/demo_till_drawer.dart": 502,
 
-      "lib/core/demo/demo_space_routing.dart": 503,
+      "lib/core/demo/demo_space_routing.dart": 509,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -82,7 +82,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 567,
+      "lib/features/workspace/domain/workspace_feature.dart": 568,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
@@ -1029,6 +1029,8 @@
       "profile": 16,
 
       "reservations": 38,
+
+      "sessions": 1,
 
       "stock": 72,
 

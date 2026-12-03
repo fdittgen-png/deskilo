@@ -453,6 +453,7 @@ enum WorkspaceFeature {
   privacyRecords,
   vatFilingProfiles,
   invoiceCreditNotes,
+  sessions,
   goodsDelivery;
 
   /// The key of this feature inside `workspaces.feature_flags`.

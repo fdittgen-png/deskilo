@@ -13962,6 +13962,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Catálogo de servicios y registro de consumos.';
 
   @override
+  String get featureSessionsDesc =>
+      'Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.';
+
+  @override
+  String get featureSessionsTitle => 'Clases y citas';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Las facturas reagrupadas en una desaparecen de las listas como iguales y se anidan bajo la factura de reagrupación, que lleva todas sus líneas. En una factura reagrupada toda operación está desactivada; solo queda su PDF, sellado con el número en que se reagrupó. Desactivado: las facturas reagrupadas siguen listadas junto a la de reagrupación.';
 
@@ -31438,6 +31445,41 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSession =>
       'Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Una cita es para una sola persona.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Solo el profesional puede aceptar aparecer en la página pública.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Este profesional no ofrece este servicio.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Una sesión presencial necesita su sala.';
+
+  @override
+  String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
+
+  @override
+  String get refusalSessionRule =>
+      'Este cambio incumple una regla de las clases y citas.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Este servicio no se ofrece como clase, cita ni curso.';
 
   @override
   String get refusalStockConfig =>
