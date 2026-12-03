@@ -35,6 +35,14 @@ declare
   v_return uuid;
   v_moved jsonb;
   v_result jsonb;
+  -- #4372: the pieces a line names, as the pieces the corrected sale line sold
+  u jsonb;
+  v_units jsonb;
+  v_pid uuid;
+  v_code text;
+  v_named uuid[];
+  v_all uuid[] := array[]::uuid[];
+  v_here jsonb;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageStock') then
@@ -96,9 +104,46 @@ begin
     if v_to is null then
       raise exception 'no place to put the goods back' using errcode = 'DKL07', detail = 'to_place';
     end if;
+    -- #4372: the pieces that come back, named by tag or id: each one the sale line sold and still at the customer, once
+    v_units := e -> 'units';
+    v_named := array[]::uuid[];
+    if v_units is not null and jsonb_typeof(v_units) <> 'null' then
+      if jsonb_typeof(v_units) <> 'array' or jsonb_array_length(v_units) = 0 then
+        raise exception 'name the pieces that come back' using errcode = 'DKL08', detail = jsonb_build_object('line', v_idx, 'reason', 'piece')::text;
+      end if;
+      for u in select value from jsonb_array_elements(v_units) loop
+        v_code := public.stock_tag_normalize(u ->> 'tag');
+        v_pid := null;
+        begin
+          v_pid := nullif(u ->> 'piece_id', '')::uuid;
+        exception when others then
+          v_pid := null;
+        end;
+        if v_pid is null and v_code is not null then
+          select t.piece_id into v_pid from public.stock_tags t
+           where t.workspace_id = p_workspace_id and t.code = v_code and t.state = 'active' and t.owner_kind = 'piece';
+        end if;
+        if v_pid is null or v_pid = any (v_all) or not exists (
+             select 1 from public.stock_movement_units mu
+               join public.stock_movements m on m.id = mu.movement_id and m.workspace_id = p_workspace_id
+               join public.stock_tagged_units t on t.id = mu.unit_id and t.workspace_id = p_workspace_id
+              where mu.workspace_id = p_workspace_id and mu.unit_id = v_pid
+                and m.counter_receipt_id = v_rec.corrects_receipt_id and m.counter_line_id = v_line.corrects_line_id
+                and m.reason = 'sale' and t.state = 'sold' and t.location_id = m.to_location_id) then
+          raise exception 'this piece was not sold on this line, or is back already' using errcode = 'DKL08',
+            detail = jsonb_build_object('line', v_idx, 'reason', 'piece', 'tag', coalesce(v_code, u ->> 'piece_id'))::text;
+        end if;
+        v_named := v_named || v_pid;
+        v_all := v_all || v_pid;
+      end loop;
+      if cardinality(v_named) <> v_need then
+        raise exception 'name as many pieces as come back' using errcode = 'DKL08',
+          detail = jsonb_build_object('line', v_idx, 'reason', 'piece', 'named', cardinality(v_named), 'quantity', trim_scale(v_need)::text)::text;
+      end if;
+    end if;
     v_sales := v_sales || v_line.corrects_line_id;
     v_asked := v_asked || jsonb_build_array(jsonb_build_object('line', v_idx, 'line_id', v_line.id, 'sale_line_id', v_line.corrects_line_id,
-      'to', v_to, 'need', v_need::text, 'sold', v_sold::text, 'out', v_out::text));
+      'to', v_to, 'need', v_need::text, 'sold', v_sold::text, 'out', v_out::text, 'units', to_jsonb(v_named)));
   end loop;
   -- the items, then the sale movements, each in id order: the order a return by the stock door takes them in. What is
   -- still out is read only now, the rows being locked
@@ -138,12 +183,24 @@ begin
        order by m.line_no, m.part, m.id
     loop
       continue when s.still_out <= 0 or v_left <= 0;
-      v_take := least(s.still_out, v_left);
+      v_here := null;
+      if jsonb_array_length(w -> 'units') > 0 then
+        -- #4372: from this movement, the named pieces it sold, and only those
+        select coalesce(jsonb_agg(jsonb_build_object('piece_id', mu.unit_id) order by mu.unit_id), '[]'::jsonb) into v_here
+          from public.stock_movement_units mu
+         where mu.workspace_id = p_workspace_id and mu.movement_id = s.id
+           and mu.unit_id in (select (x #>> '{}')::uuid from jsonb_array_elements(w -> 'units') x);
+        continue when jsonb_array_length(v_here) = 0;
+        v_take := least(s.still_out, jsonb_array_length(v_here));
+      else
+        v_take := least(s.still_out, v_left);
+      end if;
       v_left := v_left - v_take;
       v_no := v_no + 1;
       v_move := v_move || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
         'item_id', s.item_id, 'variant_id', s.variant_id, 'lot_id', s.lot_id, 'from', s.to_location_id, 'to', v_place.id,
-        'quantity', trim_scale(v_take)::text, 'line_no', v_no, 'expired_ack', true, 'counter_line_id', w ->> 'line_id')));
+        'quantity', trim_scale(v_take)::text, 'line_no', v_no, 'expired_ack', true, 'counter_line_id', w ->> 'line_id',
+        'units', v_here)));
       v_sources := v_sources || jsonb_build_array(jsonb_build_object('line_no', v_no, 'source', s.id,
         'quantity', trim_scale(v_take)::text, 'remaining', trim_scale(s.still_out - v_take)::text));
     end loop;
