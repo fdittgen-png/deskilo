@@ -11,10 +11,10 @@ enum DataAccessCategory {
   profile,
 
   /// Any other category (`finances`, `messages`, `export`, or one a newer server keeps): shown as it came.
-  other;
+  unknown;
 
   static DataAccessCategory of(String? wire) =>
-      values.firstWhere((c) => c != other && c.name == wire, orElse: () => other);
+      values.firstWhere((c) => c != unknown && c.name == wire, orElse: () => unknown);
 }
 
 /// One entry in the access log (#719): who read what about whom, when.

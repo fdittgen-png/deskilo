@@ -88,8 +88,11 @@ enum RecordedMeTab {
   home,
   discover,
   messages,
-  me;
+  me,
 
-  /// The tab [wire] names; [home] for none or one this app does not know.
-  static RecordedMeTab of(String? wire) => values.firstWhere((t) => t.name == wire, orElse: () => home);
+  /// No tab, or one this app does not know: the guide names the home tab.
+  unknown;
+
+  static RecordedMeTab of(String? wire) =>
+      values.firstWhere((t) => t != unknown && t.name == wire, orElse: () => unknown);
 }

@@ -106,7 +106,7 @@ class _TagsDialogState extends ConsumerState<_TagsDialog> {
   String _reasonLabel(AppLocalizations l10n, String reason) => switch (StockTagRetireReason.of(reason)) {
     StockTagRetireReason.lost => l10n.stockTagReasonLost,
     StockTagRetireReason.damaged => l10n.stockTagReasonDamaged,
-    StockTagRetireReason.replaced => l10n.stockTagReasonReplaced,
+    StockTagRetireReason.replaced || StockTagRetireReason.unknown => l10n.stockTagReasonReplaced,
   };
 
   /// One tag as a row; [title] names a piece (the code then sits under it), else the code is the title.

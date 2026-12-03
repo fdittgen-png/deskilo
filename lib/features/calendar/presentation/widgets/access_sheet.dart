@@ -152,7 +152,7 @@ class _AccessSheet extends ConsumerWidget {
                                     l10n.accessKindNegotiations,
                                   // #914 — a read of a managed profile.
                                   DataAccessCategory.profile => l10n.accessKindProfile,
-                                  DataAccessCategory.other => e.category,
+                                  DataAccessCategory.unknown => e.category,
                                 },
                                 names[e.subjectMemberId] ?? '',
                               ),

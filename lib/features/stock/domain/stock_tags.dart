@@ -98,10 +98,13 @@ enum StockTagRetireReason {
   lost,
   damaged,
 
-  /// Replaced by another tag, and any reason this app does not know.
-  replaced;
+  replaced,
 
-  static StockTagRetireReason of(String? wire) => values.firstWhere((r) => r.name == wire, orElse: () => replaced);
+  /// A reason a newer server sent.
+  unknown;
+
+  static StockTagRetireReason of(String? wire) =>
+      values.firstWhere((r) => r != unknown && r.name == wire, orElse: () => unknown);
 }
 
 abstract interface class StockTags {

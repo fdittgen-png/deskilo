@@ -124,7 +124,7 @@ String guideDestinationLabel(AppLocalizations l10n, String route) {
       RecordedMeTab.discover => l10n.meTabDiscover,
       RecordedMeTab.messages => l10n.messagesTitle,
       RecordedMeTab.me => l10n.meGroupProfile,
-      RecordedMeTab.home => l10n.meTabHome,
+      RecordedMeTab.home || RecordedMeTab.unknown => l10n.meTabHome,
     };
     return '${l10n.meTabMe} · $tab';
   }
