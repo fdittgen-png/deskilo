@@ -2463,7 +2463,8 @@ window.SETUP_LEVELS={
       "customerQuotes",
       "serviceFulfilment",
       "paymentTermProfiles",
-      "invoiceCreditNotes"
+      "invoiceCreditNotes",
+      "sessions"
      ],
      "needs": {}
     }
