@@ -125,7 +125,7 @@ class _ResolveDialogState extends ConsumerState<_ResolveDialog> {
     if (!context.mounted) return;
     if (got.resolved) {
       AppSnack.success(context, l10n.eInvoiceResolveDone);
-    } else if (got.error == 'already_settled') {
+    } else if (got.alreadySettled) {
       AppSnack.info(context, l10n.eInvoiceResolveAlready);
     } else {
       AppSnack.error(context, l10n.eInvoiceResolveError);

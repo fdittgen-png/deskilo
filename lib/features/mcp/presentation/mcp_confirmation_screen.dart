@@ -265,7 +265,7 @@ String _setupChange(
 ) => switch (McpOperationId.of(operation)) {
   McpOperationId.applySetupLevels => _featureChanges(l10n, target),
   McpOperationId.markSetupStep =>
-    target['marked'] == 'done'
+    target['marked'] == _stepDone
         ? l10n.mcpConfirmStepDone
         : l10n.mcpConfirmStepLater,
   _ => '',
@@ -301,3 +301,6 @@ String _featureChanges(AppLocalizations l10n, Map<String, Object?> target) {
 
 /// A share the assistant asks for (a JSON number), as a rate in the member's format; anything else as it came.
 String _share(AppFormat format, Object? raw) => raw is num ? format.ratePercent(raw) : '$raw';
+
+/// A setup step marked done (`mark_setup_step`'s `marked`), rather than for later.
+const _stepDone = 'done';

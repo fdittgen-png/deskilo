@@ -21,6 +21,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/launch_review.dart';
 import '../../domain/setup_status.dart';
+import '../../domain/setup_step_id.dart';
 import '../../domain/workspace.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
@@ -82,7 +83,7 @@ class _LaunchBody extends ConsumerWidget {
   ) {
     final l10n = context.l10n;
     final public = status.steps.any(
-      (s) => s.step == 'public_page' && s.state == SetupStepState.ready,
+      (s) => SetupStepId.fromWire(s.step) == SetupStepId.publicPage && s.state == SetupStepState.ready,
     );
     return ListView(
       key: const ValueKey('setup-launch-list'),

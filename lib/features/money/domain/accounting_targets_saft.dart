@@ -124,7 +124,7 @@ const List<AccountingTarget> safTFinancialTargets = [
     format: _faiaLuFormat,
   ),
   AccountingTarget(
-    id: 'jpk_kr_pl',
+    id: accountingTargetJpkPoland,
     vendor: 'Polish Ministry of Finance',
     authority: true,
     product: 'JPK_KR_PD',
@@ -286,3 +286,6 @@ enum SaftFinancialFile {
     _ => unknown,
   };
 }
+
+/// #4418 -- the id of Poland's JPK_KR_PD target: its file names no parties.
+const accountingTargetJpkPoland = 'jpk_kr_pl';

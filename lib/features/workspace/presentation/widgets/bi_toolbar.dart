@@ -26,7 +26,7 @@ String biPeriodLabel(BiPeriod p, AppLocalizations l10n, String locale) =>
 
 String biDimensionName(AppLocalizations l10n, String dimension) =>
     switch (dimension) {
-      'level' => l10n.biDimensionLevel,
+      BiDrill.levelParameter => l10n.biDimensionLevel,
       _ => dimension,
     };
 

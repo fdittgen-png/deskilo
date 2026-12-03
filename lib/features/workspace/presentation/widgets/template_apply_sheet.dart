@@ -91,7 +91,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
   static String? reasonText(AppLocalizations l10n, String? reason) =>
       switch (reason) {
         null => null,
-        'fee_schedule_replaced_whole' => l10n.libraryReasonFeeSchedule,
+        _feeScheduleReplaced => l10n.libraryReasonFeeSchedule,
         final other => other,
       };
 
@@ -401,3 +401,6 @@ class _ProcessChanges extends ConsumerWidget {
     );
   }
 }
+
+/// Why applying a template skipped a part: the fee schedule would be replaced whole.
+const _feeScheduleReplaced = 'fee_schedule_replaced_whole';

@@ -22,7 +22,7 @@ String _templateDetailSection(String path) {
   final table = RegExp(r'^tables\.([a-z_]+)').firstMatch(path);
   if (table != null) return 'tables.${table.group(1)}';
   final parts = path.split('.');
-  if (parts.first == 'workspace' && parts.length > 1) {
+  if (parts.first == _workspaceRoot && parts.length > 1) {
     return 'workspace.${parts[1].split('[').first}';
   }
   return parts.first.split('[').first;
@@ -147,3 +147,6 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
     );
   }
 }
+
+/// The root of a template path that names a workspace field.
+const _workspaceRoot = 'workspace';

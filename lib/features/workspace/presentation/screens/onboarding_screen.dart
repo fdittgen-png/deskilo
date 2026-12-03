@@ -551,7 +551,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (!_templateResolved && list != null) {
       _templateResolved = true;
       _templateId =
-          list.where((t) => t.key == 'tiny').map((t) => t.id).firstOrNull;
+          list.where((t) => t.key == smallestTemplateKey).map((t) => t.id).firstOrNull;
     }
   }
 

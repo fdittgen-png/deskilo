@@ -74,7 +74,7 @@ class PrivacyNoticeView extends StatelessWidget {
           Text(
             '${r.purpose} · '
             '${l10n.privacyNoticeRegion(_orUnrecorded(l10n, r.region))} · '
-            '${l10n.privacyNoticeTransfer(_orUnrecorded(l10n, r.transferMechanism == 'unknown' ? '' : r.transferMechanism))}',
+            '${l10n.privacyNoticeTransfer(_orUnrecorded(l10n, r.transferMechanismRecorded))}',
             style: muted,
           ),
           Text(

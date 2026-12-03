@@ -217,10 +217,10 @@ List<Widget> workspaceSettingsTiles(
 
   List<Widget> section(String id, String title, List<Widget> tiles) => tiles.isEmpty
       ? const []
-      : [SettingsTaskSection(id: id, title: title, initiallyExpanded: id == 'workspace', children: tiles)];
+      : [SettingsTaskSection(id: id, title: title, initiallyExpanded: id == _workspaceSection, children: tiles)];
 
   return [
-    ...section('workspace', l10n.settingsSectionWorkspace, workspace),
+    ...section(_workspaceSection, l10n.settingsSectionWorkspace, workspace),
     ...section(
         'administration', l10n.settingsSectionAdministration, administration),
     ...section('governance', l10n.settingsSectionGovernance, governance),
@@ -256,3 +256,6 @@ Widget? _configureTile(
     onTap: () => context.push(route),
   );
 }
+
+/// The settings section that opens expanded.
+const _workspaceSection = 'workspace';

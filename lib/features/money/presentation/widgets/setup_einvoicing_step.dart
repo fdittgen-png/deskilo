@@ -144,7 +144,7 @@ class _TestEnvironments extends StatelessWidget {
         l10n.setupGrowEinvoicingTestReady(
           ready
               .map(
-                (e) => e == 'dev' ? l10n.einvoiceEnvDev : l10n.einvoiceEnvUat,
+                (e) => EInvoiceEnvironment.fromWire(e) == EInvoiceEnvironment.dev ? l10n.einvoiceEnvDev : l10n.einvoiceEnvUat,
               )
               .join(', '),
         ),

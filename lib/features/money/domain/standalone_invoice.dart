@@ -324,3 +324,7 @@ abstract interface class StandaloneInvoiceCommands {
     required List<({String lineId, String quantity})> lines,
   });
 }
+
+/// #4418 -- the built-in unit codes a line's unit is read by: a piece, and a square metre.
+const lineUnitPiece = 'piece';
+const lineUnitSquareMetre = 'm2';

@@ -64,6 +64,9 @@ Set<String> biDimensionsOf(BiModule module) => {
     if (module.groupings.contains(d)) d,
 };
 
+/// #4418 -- whether [module]'s figure is a percentage (its metric's `unit`).
+bool biIsPercent(BiModule module) => module.metric.unit == 'percent';
+
 /// The number formats that keep [module]'s unit.
 Set<String> biFormatsOf(BiModule module) => {
   'auto',

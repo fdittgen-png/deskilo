@@ -150,6 +150,10 @@ class RoomRental {
   /// Last day the room is rented, inclusive; null while open-ended.
   final DateTime? availableUntil;
   final RoomRentalStatus status;
+  /// #4418 -- the cost is a fixed amount per period (`cost_kind`), not shared by use.
+  bool get fixedPerPeriod => costKind == _fixedPerPeriod;
+  static const _fixedPerPeriod = 'fixed_per_period';
+
   final String costKind;
   final int costCents;
   final String period;
