@@ -52,7 +52,7 @@
   "devicePairingPendingPayment": "Hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}",
   "devicePairingRevokePendingBody": "Dieses Terminal hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?",
   "devicePairingPendingRefused": "Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.",
-  "devicePairingFirmware": "Firmware {version}",
+  "devicePairingFirmware": "Firmware-Version {version}",
   "devicePairingLastContact": "Letzter Kontakt: {when}",
   "devicePairingNoContact": "Noch kein Kontakt"
 }

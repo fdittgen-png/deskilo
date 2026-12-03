@@ -9360,7 +9360,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String devicePairingFirmware(String version) {
-    return 'Firmware $version';
+    return 'Versión del firmware $version';
   }
 
   @override

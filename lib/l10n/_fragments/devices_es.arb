@@ -52,7 +52,7 @@
   "devicePairingPendingPayment": "Conserva un pago sin resolver: {amount}, ticket {receipt}, desde {since}",
   "devicePairingRevokePendingBody": "Este terminal conserva un pago sin resolver: {amount}, ticket {receipt}, desde {since}. Una vez quitado, ya no pregunta a Deskilo por él: compruebe ese ticket en la caja. ¿Quitarlo de todos modos?",
   "devicePairingPendingRefused": "Este terminal conserva un pago sin resolver: se conecta a otra caja una vez resuelto ese pago.",
-  "devicePairingFirmware": "Firmware {version}",
+  "devicePairingFirmware": "Versión del firmware {version}",
   "devicePairingLastContact": "Último contacto: {when}",
   "devicePairingNoContact": "Aún sin contacto"
 }

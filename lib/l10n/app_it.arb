@@ -5493,7 +5493,7 @@
   "devicePairingConnect": "Collegare un dispositivo",
   "devicePairingFailed": "Il server non ha risposto: riprovi.",
   "devicePairingFingerprint": "Impronta {fingerprint}: la confronti con lo schermo del terminale.",
-  "devicePairingFirmware": "Firmware {version}",
+  "devicePairingFirmware": "Versione del firmware {version}",
   "devicePairingFound": "Terminale trovato",
   "devicePairingGetCode": "Ottenere un codice di collegamento",
   "devicePairingLastContact": "Ultimo contatto: {when}",

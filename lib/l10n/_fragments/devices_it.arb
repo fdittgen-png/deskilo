@@ -52,7 +52,7 @@
   "devicePairingPendingPayment": "Tiene un pagamento non risolto: {amount}, scontrino {receipt}, dal {since}",
   "devicePairingRevokePendingBody": "Questo terminale tiene un pagamento non risolto: {amount}, scontrino {receipt}, dal {since}. Una volta rimosso, non chiede più a Deskilo: controlli quello scontrino alla cassa. Rimuoverlo comunque?",
   "devicePairingPendingRefused": "Questo terminale tiene un pagamento non risolto: si collega a un'altra cassa una volta risolto quel pagamento.",
-  "devicePairingFirmware": "Firmware {version}",
+  "devicePairingFirmware": "Versione del firmware {version}",
   "devicePairingLastContact": "Ultimo contatto: {when}",
   "devicePairingNoContact": "Nessun contatto finora"
 }
