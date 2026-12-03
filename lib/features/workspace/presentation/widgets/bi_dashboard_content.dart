@@ -194,7 +194,7 @@ class _DashboardBuilder {
   List<BiCompositionContent> compositions() {
     final detail = result.total.current.detail;
     if (detail is SeatCapacityKpi) return _seatCompositions(detail);
-    if (module.id == 'finance.collected') {
+    if (module.id == biCollectedModuleId) {
       final inv = extras.invoiced?.total.current.detail;
       if (inv is FinanceSummaryKpi && detail is FinanceSummaryKpi) {
         return [_collectionComposition(inv, detail)];
@@ -212,7 +212,8 @@ class _DashboardBuilder {
     );
     final parts = seatTimeComposition(detail, labels);
     if (parts != null) {
-      final reserved = parts.where((p) => p.key == 'reserved').firstOrNull;
+      final reserved =
+          parts.where((p) => p.key == BiPart.reserved.name).firstOrNull;
       out.add(
         BiCompositionContent(
           title: l10n.biCompositionTitle,
@@ -263,7 +264,8 @@ class _DashboardBuilder {
         none: l10n.biCollectionNoComposition,
       );
     }
-    final collected = parts.where((p) => p.key == 'collected').firstOrNull;
+    final collected =
+        parts.where((p) => p.key == BiPart.collected.name).firstOrNull;
     return BiCompositionContent(
       title: l10n.biCompositionTitle,
       shares: parts,

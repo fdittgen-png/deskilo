@@ -629,6 +629,7 @@ constraint counter_till_sessions.counter_till_sessions_workspace_id_till_id_fkey
 constraint counter_till_sessions.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_till_sessions.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_tills.counter_tills_denominations_check CHECK (((denominations IS NULL) OR (((cardinality(denominations) >= 1) AND (cardinality(denominations) <= 40)) AND (0 < ALL (denominations)))))
+constraint counter_tills.counter_tills_drawer_transport_check CHECK (((drawer_transport IS NULL) OR (drawer_transport = ANY (ARRAY['none'::text, 'printer'::text, 'terminal'::text]))))
 constraint counter_tills.counter_tills_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 60)))
 constraint counter_tills.counter_tills_pkey PRIMARY KEY (id)
 constraint counter_tills.counter_tills_receipt_offer_check CHECK (((receipt_offer IS NULL) OR (receipt_offer = ANY (ARRAY['print'::text, 'share'::text, 'none'::text]))))
@@ -3625,6 +3626,7 @@ routine public.counter_tender_resolve_v1(p_workspace_id uuid, p_request_id uuid,
 routine public.counter_till_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:55c0e9ee1de4
 routine public.counter_till_cash_values(p_till counter_tills) -> bigint[] | function | definer | stable | exec:service_role | body:897812525fe8
 routine public.counter_till_denominations_set_v1(p_workspace_id uuid, p_till_id uuid, p_values bigint[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c4d2947b598e
+routine public.counter_till_drawer_transport_set_v1(p_workspace_id uuid, p_till_id uuid, p_transport text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9bde39c3e607
 routine public.counter_till_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:230c75b0f4d8
 routine public.counter_till_or_finance_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:f0e35724ff78
 routine public.counter_till_receipt_offer_set_v1(p_workspace_id uuid, p_till_id uuid, p_offer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0abeae26fb6
@@ -4926,7 +4928,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:9f49fc03fb30
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:29edbdec3ebb
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa

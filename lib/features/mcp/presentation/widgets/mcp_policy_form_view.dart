@@ -212,21 +212,21 @@ class McpPolicyFormView extends ConsumerWidget {
     McpDisclosurePreview(fields: draft.optionalFields),
   ];
 
-  Widget _outcomeBanner(AppLocalizations l10n, String outcome) =>
+  Widget _outcomeBanner(AppLocalizations l10n, PolicySaveStatus outcome) =>
       switch (outcome) {
-        'saved' || 'replayed' => _note(
+        PolicySaveStatus.saved || PolicySaveStatus.replayed => _note(
           'mcp-policy-saved',
           l10n.billingSaved,
           Icons.check_circle_outline,
           InlineBannerSeverity.info,
         ),
-        'stale' => _note(
+        PolicySaveStatus.stale => _note(
           'mcp-policy-stale',
           l10n.mcpPolicyStale,
           Icons.sync_problem_outlined,
           InlineBannerSeverity.error,
         ),
-        _ => _note(
+        PolicySaveStatus.conflict => _note(
           'mcp-policy-conflict',
           l10n.mcpPolicyConflict,
           Icons.error_outline,

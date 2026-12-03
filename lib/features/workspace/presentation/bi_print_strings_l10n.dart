@@ -15,6 +15,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/bi_report_print.dart';
 import '../domain/bi_report_snapshot.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_unit.dart';
 import '../providers/operation_context_providers.dart';
 import 'widgets/bi_module_section.dart' show biModuleViews;
 import 'widgets/bi_toolbar.dart' show biDimensionName, biPeriodLabel;
@@ -81,7 +82,7 @@ BiPrintStrings biPrintStringsOf(
         coverage: (c) => _coverage(l10n, c),
         filter: (f) =>
             '${biDimensionName(l10n, f.dimension)} '
-            '${f.operator == 'neq' ? '≠' : '='} ${f.value}',
+            '${f.positive ? '=' : '≠'} ${f.value}',
       ),
     );
 
@@ -96,12 +97,12 @@ String biMetricTitle(AppLocalizations l10n, String id) =>
 String biSnapshotValueText(BiSnapshotFigure f, String locale) {
   final v = f.value;
   if (v == null) return '—';
-  return switch (f.metric.unit) {
-    'percent' => NumberFormat.decimalPercentPattern(
+  return switch (KpiUnit.fromWire(f.metric.unit)) {
+    KpiUnit.percent => NumberFormat.decimalPercentPattern(
       locale: locale,
       decimalDigits: 1,
     ).format(v),
-    'currency_minor' when f.currency.isNotEmpty => MoneyFormat(
+    KpiUnit.currencyMinor when f.currency.isNotEmpty => MoneyFormat(
       f.currency,
       locale: locale,
     ).formatMinor(v.toInt()),

@@ -50,10 +50,10 @@ class DirectoryRow extends StatelessWidget {
     // publishes no kind.
     final kind =
         w.kinds.map((code) => businessKindLabel(l, code)).nonNulls.firstOrNull ??
-        switch (w.text('host_type')) {
-          'association' => l.portalAssociation,
-          'company' => l.portalCompany,
-          _ => '',
+        switch (PublicHostType.fromWire(w.text('host_type'))) {
+          PublicHostType.association => l.portalAssociation,
+          PublicHostType.company => l.portalCompany,
+          PublicHostType.person => '',
         };
     final place = [
       cityOfAddress(w.text('address')),

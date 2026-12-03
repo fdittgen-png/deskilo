@@ -8,6 +8,7 @@ import '../../application/report_editor/bi_report_commands.dart';
 import '../../domain/bi_report_rules.dart';
 import '../../domain/bi_report_visual.dart';
 import '../../domain/kpi_descriptor.dart';
+import '../../domain/kpi_unit.dart';
 
 String biVisualKindLabel(AppLocalizations l10n, BiVisualType type) =>
     switch (type) {
@@ -19,11 +20,12 @@ String biVisualKindLabel(AppLocalizations l10n, BiVisualType type) =>
       BiVisualType.text => l10n.taxRefText,
     };
 
-String biUnitLabel(AppLocalizations l10n, String unit) => switch (unit) {
-  'percent' => l10n.biEditorUnitPercent,
-  'currency_minor' => l10n.biEditorUnitAmount,
-  _ => l10n.biEditorUnitCount,
-};
+String biUnitLabel(AppLocalizations l10n, String unit) =>
+    switch (KpiUnit.fromWire(unit)) {
+      KpiUnit.percent => l10n.biEditorUnitPercent,
+      KpiUnit.currencyMinor => l10n.biEditorUnitAmount,
+      KpiUnit.count || KpiUnit.days || null => l10n.biEditorUnitCount,
+    };
 
 String biDateBasisLabel(AppLocalizations l10n, KpiDateBasis basis) =>
     switch (basis) {

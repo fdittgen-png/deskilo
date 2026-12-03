@@ -44525,6 +44525,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune caisse n\'est encore créée. Une personne qui gère les sites l\'ajoute.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'Le tiroir de cette caisse n\'est pas ouvert par son imprimante : voyez les réglages de la caisse dans Tiroir-caisse.';
+
+  @override
   String get tillDrawerNotSet =>
       'Aucun tiroir-caisse n\'est réglé sur l\'imprimante de cette caisse.';
 
@@ -44595,6 +44599,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'En service';
+
+  @override
+  String get tillDrawerTillDrawer => 'Le tiroir s\'ouvre par';
+
+  @override
+  String get tillDrawerTillDrawerDevice =>
+      'Selon l\'imprimante de cet appareil';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'Un seul choix par caisse : une imprimante et un terminal n\'ouvrent jamais le même tiroir.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Rien : il s\'ouvre à la main';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'L\'imprimante de tickets';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'Le terminal de caisse';
 
   @override
   String get tillDrawerTillName => 'Nom de la caisse';

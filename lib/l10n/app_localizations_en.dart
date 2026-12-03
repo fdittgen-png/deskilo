@@ -43978,6 +43978,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No till has been set up yet. Someone who manages the sites adds it.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'This till\'s cash drawer is not opened by its printer: see the till\'s settings in Till drawer.';
+
+  @override
   String get tillDrawerNotSet =>
       'No cash drawer is set on this till\'s printer.';
 
@@ -44048,6 +44052,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'In use';
+
+  @override
+  String get tillDrawerTillDrawer => 'Cash drawer opens from';
+
+  @override
+  String get tillDrawerTillDrawerDevice => 'As this device\'s printer is set';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'One choice for the till, so a printer and a board never open the same drawer.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Nothing: it is opened by hand';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'The receipt printer';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'The till board';
 
   @override
   String get tillDrawerTillName => 'Name of the till';

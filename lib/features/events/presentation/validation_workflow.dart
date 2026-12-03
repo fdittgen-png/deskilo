@@ -4,6 +4,7 @@ import '../../../core/l10n/lexicon.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../domain/validation_policy.dart';
+import '../domain/validator_scope.dart';
 import '../domain/workspace_event.dart';
 
 /// #1221 — which workflow a validation rule sits in.
@@ -79,10 +80,10 @@ ValidationSteps validationSteps(
   AppLocalizations l10n,
   ValidationPolicy policy,
 ) {
-  final who = switch (policy.validatorScope) {
-    'members' => l10n.validationScopeMembers,
-    'listed' => l10n.validationSpecificAdmins,
-    _ => l10n.validationAllAdmins,
+  final who = switch (ValidatorScope.fromWire(policy.validatorScope)) {
+    ValidatorScope.members => l10n.validationScopeMembers,
+    ValidatorScope.listed => l10n.validationSpecificAdmins,
+    ValidatorScope.admins || ValidatorScope.unknown => l10n.validationAllAdmins,
   };
   final count = policy.requiredCount;
   return (

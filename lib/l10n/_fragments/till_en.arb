@@ -410,6 +410,10 @@
   "@tillDrawerNotSet": {
     "description": "#4368 the Open drawer key"
   },
+  "tillDrawerNotPrinter": "This till's cash drawer is not opened by its printer: see the till's settings in Till drawer.",
+  "@tillDrawerNotPrinter": {
+    "description": "#4368 till: the Open drawer key on a till whose drawer is set to open from nothing or from its till board"
+  },
   "tillDrawerOpened": "The drawer is open.",
   "@tillDrawerOpened": {
     "description": "#4368 the Open drawer key"

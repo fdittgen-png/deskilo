@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/customer_capacity.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
@@ -271,10 +272,10 @@ class _BillingCustomerForm {
     AppLocalizations l10n,
     VoidCallback refresh,
   ) {
-    String name(String? value) => switch (value) {
-      'business' => l10n.billingCustomerBusiness,
-      'consumer' => l10n.billingCustomerConsumer,
-      _ => l10n.billingCustomerUnstated,
+    String name(String? value) => switch (CustomerCapacity.fromWire(value)) {
+      CustomerCapacity.business => l10n.billingCustomerBusiness,
+      CustomerCapacity.consumer => l10n.billingCustomerConsumer,
+      null => l10n.billingCustomerUnstated,
     };
     return [
       const FormGap(),
