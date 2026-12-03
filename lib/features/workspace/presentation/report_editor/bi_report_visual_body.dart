@@ -241,7 +241,7 @@ class _ResultBody extends StatelessWidget {
           BiBars(
             visual: visual,
             rows: groups,
-            percent: module.metric.isPercent,
+            percent: biIsPercent(module),
             label: (r) => _rowLabel(l10n, r),
             valueOf: valueOf,
             text: text,

@@ -551,7 +551,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (!_templateResolved && list != null) {
       _templateResolved = true;
       _templateId =
-          list.where((t) => t.key == _smallestTemplate).map((t) => t.id).firstOrNull;
+          list.where((t) => t.key == smallestTemplateKey).map((t) => t.id).firstOrNull;
     }
   }
 
@@ -635,6 +635,3 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         );
       });
 }
-
-/// The template a new business starts from when it picks none: the smallest.
-const _smallestTemplate = 'tiny';
