@@ -245,7 +245,7 @@ class LegalClauseSnapshot {
       specialMentions: r.stringOr('special_mentions'),
       vatExigibility: r.stringOr('vat_exigibility', 'invoice'),
       fingerprint: r.stringOr('fingerprint'),
-      terms: ClauseTerms.fromJson(json['terms']),
+      terms: ClauseTerms.fromJson(r.objectOrEmpty('terms')),
     );
   }
 
