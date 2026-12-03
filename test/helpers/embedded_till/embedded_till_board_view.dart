@@ -33,7 +33,8 @@ String _cut(String text) {
   return out.toString();
 }
 
-/// The view the board draws of [layout] when it sells the products [productIds].
+/// The view the board draws of [layout] when it sells the products [productIds]; past the board's ceiling, no page and
+/// `over` naming which ceiling.
 Map<String, Object?> boardView(TillLayout layout, List<String> productIds) {
   // the board's width first; a size laid out with nothing to sell gives way to the first one that sells
   final order = [
@@ -43,10 +44,13 @@ Map<String, Object?> boardView(TillLayout layout, List<String> productIds) {
   final pages = <Map<String, Object?>>[];
   final from = <int>[]; // the layout's index of each page drawn
   var labels = 0;
-  for (var i = 0; i < layout.pages.length && pages.length < BoardLayoutBounds.pages; i++) {
+  for (var i = 0; i < layout.pages.length; i++) {
     final page = layout.pages[i];
     final grid = [for (final s in order) page.grids[s]].nonNulls.firstOrNull;
     if (grid == null || grid.cols < 1 || grid.rows < 1 || grid.cols > BoardLayoutBounds.gridSide || grid.rows > BoardLayoutBounds.gridSide) continue;
+    // #4452 terminal_bounds: one page or one key past the ceiling refuses the layout whole
+    if (pages.length >= BoardLayoutBounds.pages) return {'over': 'pages', 'pages': const <Object?>[], 'sells': false};
+    if (grid.cells.length > BoardLayoutBounds.cellsPerPage) return {'over': 'keys', 'pages': const <Object?>[], 'sells': false};
     final cells = <Map<String, Object?>>[];
     for (final c in grid.cells) {
       if (cells.length >= BoardLayoutBounds.cellsPerPage) break;

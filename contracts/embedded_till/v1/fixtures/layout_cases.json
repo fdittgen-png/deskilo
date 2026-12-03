@@ -1,6 +1,6 @@
 {
   "contract": "embedded_till/v1",
-  "about": "A published till layout (till_layouts.layout, as the app writes it) and the products the board sells, and what the board draws: its pages (at most 6, a grid of at most 12 x 12; the tablet grid, else the phone, else the desk, and a size with nothing to sell gives way to the first that sells), each cell at its place; a kind or function it does not know is \"other\"; an item key names the product it sells or null; a category key the page it opens as the board read it, or null, and its label cut to 23 bytes at a whole character.",
+  "about": "A published till layout (till_layouts.layout, as the app writes it) and the products the board sells, and what the board draws: its pages (at most 6, a grid of at most 12 x 12; the tablet grid, else the phone, else the desk, and a size with nothing to sell gives way to the first that sells), each cell at its place; a kind or function it does not know is \"other\"; an item key names the product it sells or null; a category key the page it opens as the board read it, or null, and its label cut to 23 bytes at a whole character. #4452 terminal_bounds: a seventh drawable page, or a grid of more than 24 cells, refuses the layout whole: no page is drawn and `over` names the ceiling (\"pages\" or \"keys\"); a page left out (no readable grid) does not count.",
   "products": [
     {
       "id": "tea",
@@ -615,7 +615,241 @@
       }
     },
     {
-      "name": "six_pages_at_most",
+      "name": "six_pages_drawn",
+      "layout": {
+        "pages": [
+          {
+            "name": "P0",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P1",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P2",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P3",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P4",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P5",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "P0",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P1",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P2",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P3",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P4",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          },
+          {
+            "name": "P5",
+            "cols": 2,
+            "rows": 2,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "seven_pages_refused_whole",
       "layout": {
         "pages": [
           {
@@ -775,6 +1009,160 @@
         ]
       },
       "board": {
+        "sells": false,
+        "pages": [],
+        "over": "pages"
+      }
+    },
+    {
+      "name": "seven_pages_one_left_out_drawn",
+      "layout": {
+        "pages": [
+          {
+            "name": "P0",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P1",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P2",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P3",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P4",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "P5",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Wide",
+            "grids": {
+              "tablet": {
+                "cols": 20,
+                "rows": 6,
+                "cells": []
+              }
+            }
+          }
+        ]
+      },
+      "board": {
         "sells": true,
         "pages": [
           {
@@ -868,6 +1256,812 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "name": "twenty_four_keys_drawn",
+      "layout": {
+        "pages": [
+          {
+            "name": "Vente",
+            "grids": {
+              "tablet": {
+                "cols": 6,
+                "rows": 4,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 5,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 5,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 5,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 5,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Vente",
+            "cols": 6,
+            "rows": 4,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 1,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 2,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 3,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 5,
+                "row": 0,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 1,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 2,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 3,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 5,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 1,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 2,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 3,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 5,
+                "row": 2,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 1,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 2,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 3,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 4,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              },
+              {
+                "kind": "item_key",
+                "col": 5,
+                "row": 3,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "twenty_five_keys_refused_whole",
+      "layout": {
+        "pages": [
+          {
+            "name": "Accueil",
+            "grids": {
+              "tablet": {
+                "cols": 2,
+                "rows": 2,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Vente",
+            "grids": {
+              "tablet": {
+                "cols": 5,
+                "rows": 5,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 2,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 3,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 4,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 1,
+                    "row": 4,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 2,
+                    "row": 4,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 4,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  },
+                  {
+                    "kind": "item_key",
+                    "col": 4,
+                    "row": 4,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": false,
+        "pages": [],
+        "over": "keys"
       }
     },
     {

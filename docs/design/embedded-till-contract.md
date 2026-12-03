@@ -120,7 +120,9 @@ boundary, marked as shortened). The edge function's own request ceiling for a bo
 one byte more is uncertain for a draft or finalize, and nothing of it reaches the board. The board
 reads an answer up to its buffer (`RESP_MAX` in `net.c`) and treats a longer one as no answer: it
 never takes part of one. The board's drawing ceilings for a published layout are in
-`firmware/till/main/board_layout.h`. Anything past a ceiling is named, never dropped silently: a
+`firmware/till/main/board_layout.h`: 6 pages, 24 keys a page. A layout past either is refused
+whole, never drawn in part: the board keeps the catalogue it holds and says which ceiling
+(`layout_cases.json`, the `over` cases). Anything past a ceiling is named, never dropped silently: a
 projected profile counts what it left out (`omitted`).
 
 ## The layout
