@@ -92,14 +92,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   /// #3283 — the groups unfold and each question takes the focus, for the
   /// error summary's way to the first unresolved one.
   static const _questionGroups = {
-    'bookings': ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
-    'money': [
+    _QuestionGroup.bookings: ['approve_bookings', 'several_rooms_or_sites', 'public_page'],
+    _QuestionGroup.money: [
       'members_owe_money',
       'issue_invoices',
       'pay_online',
       'vat_registered',
     ],
-    'operations': [
+    _QuestionGroup.operations: [
       'association',
       'keep_books',
       'tracks_purchases',
@@ -202,17 +202,17 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                 for (final MapEntry(key: id, value: questions)
                     in _questionGroups.entries)
                   SetupQuestionGroup(
-                    id: id,
+                    id: id.name,
                     title: switch (id) {
-                      'bookings' => l10n.setupChoicesBookings,
-                      'money' => l10n.setupChoicesMoney,
-                      _ => l10n.setupChoicesOperations,
+                      _QuestionGroup.bookings => l10n.setupChoicesBookings,
+                      _QuestionGroup.money => l10n.setupChoicesMoney,
+                      _QuestionGroup.operations => l10n.setupChoicesOperations,
                     },
                     questions: questions,
                     answers: _answers,
                     unknown: _unknown,
                     busy: _busy,
-                    open: id == 'bookings',
+                    open: id == _QuestionGroup.bookings,
                     controller: _groups[id]!,
                     focusOf: (q) => _focus.putIfAbsent(q, FocusNode.new),
                     onAnswer: _answer,
@@ -489,3 +489,6 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       ) ??
       false;
 }
+
+/// #4418 -- the groups the setup questions unfold in.
+enum _QuestionGroup { bookings, money, operations }
