@@ -122,7 +122,8 @@ begin
       when 'loss' then not v_fv and v_to.kind = 'loss'
       when 'adjustment' then (v_from.kind = 'loss' and not v_tv) or (v_to.kind = 'loss' and not v_fv)
       when 'opening' then (v_from.kind = 'opening' and not v_tv) or (v_to.kind = 'opening' and not v_fv)
-      when 'sale' then not v_fv and v_to.kind = 'customer' and (p_links ? 'event_id' or p_links ? 'invoice_id' or p_links ? 'counter_receipt_id')
+      when 'sale' then not v_fv and v_to.kind = 'customer' and (p_links ? 'event_id' or p_links ? 'invoice_id' or p_links ? 'counter_receipt_id'
+                                                               or p_links ? 'goods_delivery_id')
       when 'return_in' then v_from.kind = 'customer' and not v_tv and (p_links ? 'invoice_id' or p_links ? 'counter_receipt_id')
       when 'return_out' then not v_fv and v_to.kind = 'supplier' and (p_links ? 'receipt_line_id' or p_links ? 'purchase_line_id')
       else false end;
@@ -232,13 +233,11 @@ begin
           v_d text;
         begin
           perform public.stock_pieces_move(p_workspace_id, v_item.id, v_var, v_lot, e, v_from.id, v_to.id, p_reason, v_qty);
-        exception when others then
+        exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
+          -- the piece refusals name their line; anything else passes as it is
           get stacked diagnostics v_s = returned_sqlstate, v_m = message_text, v_d = pg_exception_detail;
-          if v_s in ('DKG22', 'DKG23', 'DKG25', 'DKG26') then
-            raise exception '%', v_m using errcode = v_s,
-              detail = (coalesce(nullif(v_d, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
-          end if;
-          raise;
+          raise exception '%', v_m using errcode = v_s,
+            detail = (coalesce(nullif(v_d, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
         end;
       end if;
       raise;
@@ -264,13 +263,11 @@ begin
              order by ((o ->> 'lot_id') is not distinct from u.lot_id::text) desc, (o ->> 'part')::int
              limit 1) m;
       end;
-    exception when others then
+    exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
+      -- the piece refusals name their line; anything else passes as it is
       get stacked diagnostics v_sqlstate = returned_sqlstate, v_msg = message_text, v_detail = pg_exception_detail;
-      if v_sqlstate in ('DKG22', 'DKG23', 'DKG25', 'DKG26') then
-        raise exception '%', v_msg using errcode = v_sqlstate,
-          detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
-      end if;
-      raise;
+      raise exception '%', v_msg using errcode = v_sqlstate,
+        detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
     end;
   end loop;
   return v_out;

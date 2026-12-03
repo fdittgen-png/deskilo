@@ -52,8 +52,16 @@ begin
     perform 1 from public.customer_quotes q
      where q.id = p_source_id and q.workspace_id = p_workspace_id and q.status = 'accepted' for update;
     if found then
-      select rv.lines into v_src from public.customer_quote_decisions d
+      -- a quote's lines are stored flat (0828): read in the invoice's shape, the line id and quantity as its commercial
+      -- part and the item as its stock part (a quote names no lot and no pieces)
+      select jsonb_agg(jsonb_build_object(
+               'supply', e ->> 'supply',
+               'commercial', jsonb_build_object('line_id', e ->> 'line_id', 'quantity', e ->> 'quantity', 'unit', e -> 'unit'),
+               'stock', jsonb_strip_nulls(jsonb_build_object('item_id', e ->> 'item_id', 'variant_id', e ->> 'variant_id'))))
+        into v_src
+        from public.customer_quote_decisions d
         join public.customer_quote_revisions rv on rv.id = d.revision_id
+        cross join lateral jsonb_array_elements(rv.lines) e
        where d.quote_id = p_source_id;
     end if;
   end if;
@@ -148,7 +156,8 @@ begin
     perform set_config('deskilo.invoice_links', case when v_invoice is not null then 'on' else 'off' end, true);
     v_moved := public.stock_apply_lines(p_workspace_id, v_actor.id,
       md5('delivery_sale:' || v_delivery::text || ':' || v_line_id::text)::uuid, v_parts, 'sale', now(),
-      case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice) else '{}'::jsonb end, 'generic');
+      case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
+           else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
     perform set_config('deskilo.invoice_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)
     select p_workspace_id, v_dl, (mv ->> 'id')::uuid from jsonb_array_elements(v_moved) mv;
