@@ -10751,6 +10751,31 @@
       }
     }
   },
+  "counterSaleReturnPieceRefused": "This piece was not sold on this line, or is back already: {tag}",
+  "@counterSaleReturnPieceRefused": {
+    "description": "#4372 a counter return refused for a piece tag it named",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSaleReturnPiecesCount": "Tick as many pieces as come back.",
+  "@counterSaleReturnPiecesCount": {
+    "description": "#4372 a counter return whose ticked pieces are not as many as come back"
+  },
+  "counterSaleReturnPiecesLabel": "{label}: the pieces back in stock (at most {left})",
+  "@counterSaleReturnPiecesLabel": {
+    "description": "#4372 the counter return: the tags of the pieces a line sold, ticked when they come back",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "counterSaleReturnSubmit": "Take back",
   "@counterSaleReturnSubmit": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -17246,6 +17271,14 @@
   "featureCounterStockOnKeysTitle": "Stock on the till keys",
   "@featureCounterStockOnKeysTitle": {
     "description": "#4520 stock at the till: featureCounterStockOnKeysTitle"
+  },
+  "featureCounterTagSalesDesc": "The till reads tags: the phone's NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.",
+  "@featureCounterTagSalesDesc": {
+    "description": "#4372 what the feature does"
+  },
+  "featureCounterTagSalesTitle": "Tags at the till",
+  "@featureCounterTagSalesTitle": {
+    "description": "#4372 the feature: tags read at the till"
   },
   "featureCounterTillLayoutDesc": "Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.",
   "@featureCounterTillLayoutDesc": {

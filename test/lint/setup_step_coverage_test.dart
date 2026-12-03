@@ -93,6 +93,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterStockOnKeys,
   // #4530 — the till categories are named on Master data, beside the tills.
   WorkspaceFeature.tillCategories,
+  // #4372 — the till reads the tags the stock already binds; nothing to set up.
+  WorkspaceFeature.counterTagSales,
   // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
   WorkspaceFeature.stockCountReasons,
   // #4534 — the retention policies and data stores are kept on Master data, each optional; nothing to set up.

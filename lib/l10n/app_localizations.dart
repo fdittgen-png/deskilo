@@ -12845,6 +12845,24 @@ abstract class AppLocalizations {
   /// **'{label}: quantity back in stock (at most {left})'**
   String counterSaleReturnLineLabel(String label, String left);
 
+  /// #4372 a counter return refused for a piece tag it named
+  ///
+  /// In en, this message translates to:
+  /// **'This piece was not sold on this line, or is back already: {tag}'**
+  String counterSaleReturnPieceRefused(String tag);
+
+  /// #4372 a counter return whose ticked pieces are not as many as come back
+  ///
+  /// In en, this message translates to:
+  /// **'Tick as many pieces as come back.'**
+  String get counterSaleReturnPiecesCount;
+
+  /// #4372 the counter return: the tags of the pieces a line sold, ticked when they come back
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: the pieces back in stock (at most {left})'**
+  String counterSaleReturnPiecesLabel(String label, String left);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -20945,6 +20963,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock on the till keys'**
   String get featureCounterStockOnKeysTitle;
+
+  /// #4372 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.'**
+  String get featureCounterTagSalesDesc;
+
+  /// #4372 the feature: tags read at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Tags at the till'**
+  String get featureCounterTagSalesTitle;
 
   /// #4448 feature description: the till layout editor
   ///

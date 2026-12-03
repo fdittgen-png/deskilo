@@ -8191,6 +8191,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Esta pieza no se vendió en esta línea, o ya ha vuelto: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Marque tantas piezas como vuelvan.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: las piezas devueltas al stock (como máximo $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Recoger';
 
   @override
@@ -13040,6 +13054,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureCounterStockOnKeysTitle =>
       'Existencias en las teclas de caja';
+
+  @override
+  String get featureCounterTagSalesDesc =>
+      'La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiquetas en caja';
 
   @override
   String get featureCounterTillLayoutDesc =>

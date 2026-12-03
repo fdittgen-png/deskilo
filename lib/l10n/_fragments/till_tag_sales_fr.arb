@@ -1,0 +1,4 @@
+{
+  "featureCounterTagSalesTitle": "Étiquettes en caisse",
+  "featureCounterTagSalesDesc": "La caisse lit les étiquettes : le lecteur NFC du téléphone se trouve à côté du champ de scan, et l'étiquette d'un lot enregistre un article de ce lot. Une pièce se vend et se reprend par son étiquette, que ce soit activé ou non."
+}
