@@ -101,7 +101,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
 
   /// #4065 — the fields the bill is refused for, in the form's order: the
   /// summary names them, and nothing is saved while any remains.
-  List<String> _problems() {
+  List<_Problem> _problems() {
     final format = appFormatOf(context);
     final gross = format
         .readAmount(_gross.text, currency: _currency, allowNegative: false)
@@ -110,27 +110,27 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
         format.readAmount(_tax.text, currency: _currency, allowNegative: false);
     final taxMinor = tax.minor;
     return [
-      if (_invoiceDate.problem != null) 'invoiceDate',
+      if (_invoiceDate.problem != null) _Problem.invoiceDate,
       // Another currency than the space's is captured with its rate.
-      if (_money.currency != null && _money.rate == null) 'fxRate',
-      if (gross == null || gross <= 0) 'gross',
+      if (_money.currency != null && _money.rate == null) _Problem.fxRate,
+      if (gross == null || gross <= 0) _Problem.gross,
       if (tax.problem != null ||
           (taxMinor != null && gross != null && taxMinor > gross))
-        'tax',
-      if (_dueDate.problem != null) 'dueDate',
+        _Problem.tax,
+      if (_dueDate.problem != null) _Problem.dueDate,
       // #3294 — an item is bought in a quantity above zero.
-      if (_item.itemId != null && !((_quantity ?? 0) > 0)) 'quantity',
+      if (_item.itemId != null && !((_quantity ?? 0) > 0)) _Problem.quantity,
     ];
   }
 
   /// The label a problem is named by in the summary.
-  String _problemLabel(AppLocalizations l10n, String key) => switch (key) {
-    'invoiceDate' => l10n.purchasesInvoiceDate,
-    'fxRate' => l10n.purchasesFxTitle,
-    'gross' => l10n.purchasesGross,
-    'tax' => l10n.purchasesTaxField,
-    'dueDate' => l10n.purchasesDueDate,
-    _ => l10n.purchasesQuantity,
+  String _problemLabel(AppLocalizations l10n, _Problem p) => switch (p) {
+    _Problem.invoiceDate => l10n.purchasesInvoiceDate,
+    _Problem.fxRate => l10n.purchasesFxTitle,
+    _Problem.gross => l10n.purchasesGross,
+    _Problem.tax => l10n.purchasesTaxField,
+    _Problem.dueDate => l10n.purchasesDueDate,
+    _Problem.quantity => l10n.purchasesQuantity,
   };
 
   PurchaseBillDraft? _draft() {
@@ -284,13 +284,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     return [
       FormErrorSummary(
         count: problems.length,
-        onGoToFirst: () => _nodeFor(problems.first).requestFocus(),
+        onGoToFirst: () => _nodeFor(problems.first.name).requestFocus(),
         problems: [
           for (final p in problems)
             (
-              key: ValueKey('purchase-problem-$p'),
+              key: ValueKey('purchase-problem-${p.name}'),
               label: _problemLabel(l10n, p),
-              onGo: () => _nodeFor(p).requestFocus(),
+              onGo: () => _nodeFor(p.name).requestFocus(),
             ),
         ],
       ),
@@ -461,3 +461,6 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     );
   }
 }
+
+/// #4418 -- the fields a bill is refused for; each name is its field key.
+enum _Problem { invoiceDate, fxRate, gross, tax, dueDate, quantity }

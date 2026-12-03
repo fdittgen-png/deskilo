@@ -6,7 +6,8 @@
 -- second business that never set the days; a business whose clauses are all blank; one with none. The block between the UPGRADE
 -- markers is 1013's own text (test/lint/master_upgrade_fixtures_test.dart holds it verbatim); the assertions read that every clause
 -- typed is in the business's first profile, the days in force are its days, it is the default only where the business set them,
--- and nothing typed before is rewritten: the clauses, the member's own, the supplier's days. Rolled back.
+-- and nothing typed before is rewritten: the clauses, the member's own, the supplier's days (1060 then points a supplier that
+-- states days at its business's built-in net_<days> profile, its days as typed). Rolled back.
 begin;
 select plan(9);
 
@@ -62,9 +63,13 @@ select is((select count(*) from typed t, jsonb_each_text(t.invoice_legal) c
 select is((select count(*) from typed t join public.workspaces w on w.id = t.id where w.invoice_legal is distinct from t.invoice_legal)::int
           + (select count(*) from typed t join public.members m on m.id = pg_temp.u(231) and m.workspace_id = t.id
               where m.payment_terms is distinct from t.payment_terms or m.payment_term_profile_id is not null)::int
+          -- #4522/1060: a supplier that states days is on its business's built-in net_<days> profile; its days stay as typed
           + (select count(*) from typed t join public.suppliers s on s.id = pg_temp.u(431) and s.workspace_id = t.id
-              where s.payment_term_days is distinct from t.payment_term_days or s.payment_term_profile_id is not null)::int, 0,
-  'nothing typed before is rewritten: the business''s clauses (the blank one and the key that is no clause too), the member''s own, the supplier''s days');
+              where s.payment_term_days is distinct from t.payment_term_days
+                 or s.payment_term_profile_id is distinct from (
+                      select p.id from public.payment_term_profiles p
+                       where p.workspace_id = s.workspace_id and p.built_in and p.code = 'net_' || s.payment_term_days))::int, 0,
+  'nothing typed before is rewritten: the business''s clauses (the blank one and the key that is no clause too), the member''s own, the supplier''s days (its profile is only 1060''s net_<days>)');
 
 -- ── the odd ones ──
 select is((pg_temp.profile(pg_temp.u(131))).clauses,

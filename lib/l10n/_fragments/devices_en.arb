@@ -296,5 +296,29 @@
   "devicePairingPendingRefused": "This board keeps a payment not settled: it is connected to another till once that payment is settled.",
   "@devicePairingPendingRefused": {
     "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
+  },
+  "devicePairingFirmware": "Firmware {version}",
+  "@devicePairingFirmware": {
+    "description": "#4455 Settings › Devices: the firmware version a till board runs",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.4"
+      }
+    }
+  },
+  "devicePairingLastContact": "Last contact: {when}",
+  "@devicePairingLastContact": {
+    "description": "#4455 Settings › Devices: when the server last heard from a till board; when arrives formatted",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "3 Dec 2026 09:15"
+      }
+    }
+  },
+  "devicePairingNoContact": "No contact yet",
+  "@devicePairingNoContact": {
+    "description": "#4455 Settings › Devices: a till board the server has not heard from yet"
   }
 }

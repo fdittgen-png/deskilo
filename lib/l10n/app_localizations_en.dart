@@ -9308,10 +9308,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String devicePairingFirmware(String version) {
+    return 'Firmware $version';
+  }
+
+  @override
   String get devicePairingFound => 'Board found';
 
   @override
   String get devicePairingGetCode => 'Get a connection code';
+
+  @override
+  String devicePairingLastContact(String when) {
+    return 'Last contact: $when';
+  }
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
@@ -9333,6 +9343,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingNeedsFirmware =>
       'This board needs the new firmware before it can be connected.';
+
+  @override
+  String get devicePairingNoContact => 'No contact yet';
 
   @override
   String get devicePairingNoTill =>

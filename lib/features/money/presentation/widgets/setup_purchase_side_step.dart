@@ -31,11 +31,8 @@ enum _Register {
   lease,
   assets;
 
-  static _Register of(String stepId) => switch (stepId) {
-    'lease' => lease,
-    'assets' => assets,
-    _ => suppliers,
-  };
+  static _Register of(String stepId) =>
+      values.asNameMap()[stepId] ?? suppliers;
 }
 
 class SetupPurchaseSideStep extends ConsumerWidget {

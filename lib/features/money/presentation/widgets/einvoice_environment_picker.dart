@@ -33,10 +33,10 @@ Future<String?> pickEInvoiceEnvironment(
   if (!context.mounted) return null;
 
   final l10n = context.l10n;
-  String label(String env) => switch (env) {
-        'uat' => l10n.einvoiceEnvUat,
-        'dev' => l10n.einvoiceEnvDev,
-        _ => l10n.einvoiceEnvProd,
+  String label(String env) => switch (EInvoiceEnvironment.fromWire(env)) {
+        EInvoiceEnvironment.uat => l10n.einvoiceEnvUat,
+        EInvoiceEnvironment.dev => l10n.einvoiceEnvDev,
+        EInvoiceEnvironment.prod || null => l10n.einvoiceEnvProd,
       };
 
   return showAppSheet<String>(

@@ -12385,6 +12385,16 @@
       }
     }
   },
+  "devicePairingFirmware": "Firmware {version}",
+  "@devicePairingFirmware": {
+    "description": "#4455 Settings › Devices: the firmware version a till board runs",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.4"
+      }
+    }
+  },
   "devicePairingFound": "Board found",
   "@devicePairingFound": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
@@ -12392,6 +12402,16 @@
   "devicePairingGetCode": "Get a connection code",
   "@devicePairingGetCode": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingLastContact": "Last contact: {when}",
+  "@devicePairingLastContact": {
+    "description": "#4455 Settings › Devices: when the server last heard from a till board; when arrives formatted",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "3 Dec 2026 09:15"
+      }
+    }
   },
   "devicePairingLayoutOver": "Its till's layout is larger than a board draws ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} key} other{{keys} keys}} a page): the board keeps its last layout.",
   "@devicePairingLayoutOver": {
@@ -12408,6 +12428,10 @@
   "devicePairingNeedsFirmware": "This board needs the new firmware before it can be connected.",
   "@devicePairingNeedsFirmware": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingNoContact": "No contact yet",
+  "@devicePairingNoContact": {
+    "description": "#4455 Settings › Devices: a till board the server has not heard from yet"
   },
   "devicePairingNoTill": "Add a till first: a board serves one till.",
   "@devicePairingNoTill": {
