@@ -290,6 +290,7 @@
     }
   },
   "tillDrawerNotSet": "No hay cajón configurado en la impresora de esta caja.",
+  "tillDrawerNotPrinter": "El cajón de esta caja no lo abre su impresora: vea los ajustes de la caja en Cajón de caja.",
   "tillDrawerOpened": "El cajón está abierto.",
   "tillDrawerKickFailed": "El cajón no se abrió. Compruebe la impresora a la que está conectado.",
   "tillDayReportNotPrinted": "El informe del día no se imprimió. Compruebe la impresora e inténtelo de nuevo.",

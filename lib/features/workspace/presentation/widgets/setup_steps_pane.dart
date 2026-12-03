@@ -23,11 +23,16 @@ import '../setup_step_words.dart';
 /// the space does, every step it uses, Launch. Each is its address under
 /// `/setup` (`levels`, `step/<id>`, `launch`).
 List<String> setupDeskSequence(SetupStatus status) => [
-  'levels',
+  _levelsPage,
   for (final g in LaunchReview.from(status).groups)
     for (final s in g.steps) 'step/${s.step}',
-  'launch',
+  _launchPage,
 ];
+
+/// #4418 -- the guide's first and last pages, by their address under
+/// `/setup`.
+const _levelsPage = 'levels';
+const _launchPage = 'launch';
 
 class SetupStepsPane extends ConsumerWidget {
   const SetupStepsPane({
@@ -100,9 +105,9 @@ class SetupStepsPane extends ConsumerWidget {
               icon: Icons.tune_outlined,
               label: l10n.setupLevelsTitle,
               rail: rail,
-              selected: open == 'levels',
+              selected: open == _levelsPage,
               // recorder-key-exempt: handed to its keyed tile
-              onTap: () => onOpen('levels'),
+              onTap: () => onOpen(_levelsPage),
             ),
             for (final g in groups) ...[
               if (!rail)
@@ -114,9 +119,9 @@ class SetupStepsPane extends ConsumerWidget {
               icon: Icons.fact_check_outlined,
               label: l10n.setupLaunchLink,
               rail: rail,
-              selected: open == 'launch',
+              selected: open == _launchPage,
               // recorder-key-exempt: handed to its keyed tile
-              onTap: () => onOpen('launch'),
+              onTap: () => onOpen(_launchPage),
             ),
           ],
         ),

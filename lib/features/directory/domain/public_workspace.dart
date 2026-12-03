@@ -177,6 +177,9 @@ const publicPageFields = [
   'plans',
 ];
 
+/// #4418 -- the public page's text fields written over several lines.
+const publicLongTextFields = {'description', 'plans'};
+
 /// Numeric map coordinates, or nulls that explicitly clear the stored place.
 Map<String, Object?> publicPlaceFields(DirectoryLocation? place) => {
   'latitude': place?.latitude,

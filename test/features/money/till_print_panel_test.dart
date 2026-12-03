@@ -12,7 +12,8 @@ import 'dart:async';
 import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
-import 'package:deskilo/features/money/domain/till_drawer.dart' show TillReceiptOffer;
+import 'package:deskilo/features/money/domain/escpos_receipt.dart' show drawerKick;
+import 'package:deskilo/features/money/domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_print_job.dart';
 import 'package:deskilo/features/money/domain/till_printer_settings.dart';
@@ -37,7 +38,7 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required Size size, bool on = true, bool reachable = true, bool card = false, TillReceiptOffer? offer, TillPrintMode mode = TillPrintMode.ask, OfflineSale? offline}) async {
+Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required Size size, bool on = true, bool reachable = true, bool card = false, TillReceiptOffer? offer, TillDrawerTransport? drawer, TillPrintMode mode = TillPrintMode.ask, OfflineSale? offline}) async {
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
   final session = TillSession(port: till, workspaceId: 'ws');
   final printer = DemoReceiptPrinter(reachable: reachable);
@@ -66,10 +67,23 @@ Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required S
   }
   final s = session.state.value;
   panel.value = offline != null
-      ? TillPrintPanel.offline(sold: s.sold!, offline: offline, offer: offer)
-      : TillPrintPanel(sold: s.sold!, draft: s.draft!, lines: s.lines, changeMinor: s.change ?? 0, cash: s.soldCash, offer: offer);
+      ? TillPrintPanel.offline(sold: s.sold!, offline: offline, offer: offer, drawer: drawer)
+      : TillPrintPanel(sold: s.sold!, draft: s.draft!, lines: s.lines, changeMinor: s.change ?? 0, cash: s.soldCash, offer: offer, drawer: drawer);
   await _settle(tester);
   return (printer, session);
+}
+
+/// Whether [job] carries the drawer-kick command anywhere.
+bool _holdsKick(List<int> job) {
+  final kick = drawerKick();
+  for (var i = 0; i + kick.length <= job.length; i++) {
+    var all = true;
+    for (var j = 0; j < kick.length && all; j++) {
+      all = job[i + j] == kick[j];
+    }
+    if (all) return true;
+  }
+  return false;
 }
 
 void main() {
@@ -145,5 +159,22 @@ void main() {
     final (printer, _) = await _sold(tester, size: const Size(1024, 768), offer: TillReceiptOffer.none, mode: TillPrintMode.always);
     expect(printer.jobs, [_kick], reason: 'only the drawer opens for the cash');
     expect(find.byKey(const ValueKey('till-print')), findsOneWidget, reason: 'the cashier can still print it');
+  });
+
+  // #4368 -- the till names what opens its drawer: only the printer, or nothing named, lets this device's printer kick it
+  for (final drawer in const [TillDrawerTransport.none, TillDrawerTransport.terminal]) {
+    testWidgets('a till whose drawer opens from ${drawer.name} is not kicked by the printer after a cash sale', (tester) async {
+      final (printer, _) = await _sold(tester, size: const Size(1024, 768), drawer: drawer);
+      expect(printer.jobs, isEmpty, reason: 'no printer opens a drawer the till gives to $drawer');
+      await tester.tap(find.byKey(const ValueKey('till-print')));
+      await _settle(tester);
+      expect(printer.jobs, hasLength(1));
+      expect(_holdsKick(printer.jobs.single), isFalse, reason: 'the receipt prints without the kick');
+    });
+  }
+
+  testWidgets('a till whose drawer opens from its printer is kicked after a cash sale', (tester) async {
+    final (printer, _) = await _sold(tester, size: const Size(1024, 768), drawer: TillDrawerTransport.printer);
+    expect(printer.jobs, [_kick]);
   });
 }

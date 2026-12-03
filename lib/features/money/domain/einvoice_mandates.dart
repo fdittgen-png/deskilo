@@ -3,33 +3,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/vat/mandate_duty.dart';
 import '../../../core/vat/tax_reference_active.dart';
 
-/// #2358 — what a national e-invoicing mandate obliges a business to do.
-enum MandateDuty {
-  /// Every business must be able to RECEIVE structured e-invoices.
-  receiveAll('receive_all'),
-
-  /// Large and mid-sized businesses must ISSUE them (FR: GE/ETI; DE:
-  /// turnover above EUR 800 000; PL: the large taxpayers).
-  issueLarge('issue_large'),
-
-  /// Every business must issue them.
-  issueAll('issue_all'),
-
-  /// Transactions outside the domestic B2B flow, and the payment data of
-  /// services, must be reported (FR e-reporting).
-  eReporting('e_reporting'),
-
-  /// Every invoice record must be hash-chained and reportable to the
-  /// tax administration (ES Verifactu).
-  invoiceRecords('invoice_records');
-
-  const MandateDuty(this.wire);
-
-  /// The duty's name in a `mandate` row.
-  final String wire;
-}
+export '../../../core/vat/mandate_duty.dart';
 
 /// One dated obligation of one country.
 class EInvoiceMandate {
