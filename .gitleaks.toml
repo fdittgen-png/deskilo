@@ -66,3 +66,10 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^contracts/release/installations\.json$''']
 regexes = ['''^sb_publishable_PqXoa0tyQTjsZCPD_LrEQw_P7LJtalL$''']
+
+[[allowlists]]
+description = "The SHA-256 of the synthetic till board secret (32 bytes of 0xbb) a rolled-back dev run recorded; the board fixture replays it, no board holds it"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^test/fixtures/till_boards/round_trip\.json$''']
+regexes = ['''^4ca14526b2751b640d549ce7caf8ac39438592211a0ec370064d57666a682ad6$''']
