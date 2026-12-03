@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Registro no enviado",
   "st_receipt": "Ticket %.8s  versión %d",
   "st_pending_other": "Hay un pago de otra configuración pendiente: resuélvalo primero allí",
+  "st_reset_pending": "Un pago de %s aún no está resuelto (%.8s): este terminal conserva su configuración hasta que lo esté",
   "st_unknown": "Resultado desconocido: se vuelve a preguntar a Deskilo ...",
   "st_settle_first": "El resultado de la venta aún no se conoce: se resuelve primero",
   "st_nothing_to_pay": "Nada que pagar todavía: añada un producto",

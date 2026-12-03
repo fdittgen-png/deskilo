@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Traces not sent",
   "st_receipt": "Receipt %.8s  rev %d",
   "st_pending_other": "A payment of another setup is pending: settle it there first",
+  "st_reset_pending": "A payment of %s is not settled yet (%.8s): this board keeps its setup until it is",
   "st_unknown": "Result unknown: asking Deskilo again ...",
   "st_settle_first": "The sale's result is not known yet: it is settled first",
   "st_nothing_to_pay": "Nothing to pay yet: add a product",

@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Protokoll nicht gesendet",
   "st_receipt": "Beleg %.8s  Stand %d",
   "st_pending_other": "Eine Zahlung einer anderen Einrichtung ist offen: zuerst dort klären",
+  "st_reset_pending": "Eine Zahlung von %s ist noch nicht geklärt (%.8s): dieses Terminal behält seine Einrichtung, bis sie es ist",
   "st_unknown": "Ergebnis unbekannt: Deskilo wird erneut gefragt ...",
   "st_settle_first": "Das Ergebnis des Verkaufs ist noch unbekannt: es wird zuerst geklärt",
   "st_nothing_to_pay": "Noch nichts zu bezahlen: Produkt hinzufügen",
