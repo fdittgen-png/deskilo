@@ -268,6 +268,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.stockManagement,
     defaultOn: false,
-    since: 1066,
+    since: 1067,
   ),
 };
