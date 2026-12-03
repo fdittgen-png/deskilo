@@ -99,7 +99,7 @@ class _AssistantSetupScreenState extends ConsumerState<AssistantSetupScreen> {
     final recommended = recommendedMcpOperations(policy.available);
     final added = recommended.difference(policy.operations);
     final removed = policy.operations.difference(recommended);
-    final narrows = policy.targetCeiling != 'own';
+    final narrows = !policy.ownRecordsOnly;
     final unchanged =
         added.isEmpty && removed.isEmpty && !narrows && policy.enabled;
     final apply = await showDialog<bool>(

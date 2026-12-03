@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -79,7 +80,7 @@ class InvoicesScreen extends ConsumerWidget {
     final recapitulative = features.contains(
       WorkspaceFeature.recapitulativeStatement,
     );
-    final exempt = workspace?.vatRegime == 'exempt';
+    final exempt = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.exempt;
     return InvoicingHomeScreen(
       more: more,
       isEu: isEu,
