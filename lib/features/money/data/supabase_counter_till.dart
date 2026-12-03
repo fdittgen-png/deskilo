@@ -15,6 +15,7 @@ import '../domain/counter_till.dart';
 const String counterReceiptsTable = 'counter_receipts';
 
 /// #4369 -- the edge function that signs a German sale at the business's TSE.
+@visibleForTesting
 const String tseFunction = 'counter-tse-de';
 
 class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
@@ -130,8 +131,8 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
     };
     try {
       return TillSold.fromJson(await _call('counter_receipt_finalize_v1', params));
-    } on PostgrestException catch (e) {
-      if (!isTseUnsigned(e)) rethrow;
+    } on Object catch (e, st) {
+      if (!isTseUnsigned(e)) Error.throwWithStackTrace(e, st);
     }
     await _signAtTse(workspaceId, receiptId, expectedRevision, tenders);
     return TillSold.fromJson(await _call('counter_receipt_finalize_v1', params));

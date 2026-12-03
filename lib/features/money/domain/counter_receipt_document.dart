@@ -243,7 +243,7 @@ class CounterReceiptDocument {
             ),
       note: note,
       customerId: r.textOrAbsent('financial_subject_id'),
-      tse: CounterReceiptTse.read(frozen['tse']),
+      tse: CounterReceiptTse.read(r.objectOrAbsent('tse').json),
     );
   }
 

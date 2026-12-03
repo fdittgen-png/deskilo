@@ -58908,11 +58908,11 @@
       }
     }
   },
-  "tillTseConnect": "Connect",
+  "tillTseConnect": "Connect the TSE",
   "@tillTseConnect": {
     "description": "#4369 the owner's TSE connection sheet"
   },
-  "tillTseConnected": "Connected: {clients} tills signing, {outages} TSE outages open.",
+  "tillTseConnected": "Connected: {clients, plural, one{{clients} till signing} other{{clients} tills signing}}, {outages, plural, one{{outages} TSE outage open} other{{outages} TSE outages open}}.",
   "@tillTseConnected": {
     "description": "#4369 the owner's TSE connection sheet",
     "placeholders": {
@@ -59003,7 +59003,7 @@
   },
   "tillTseTransaction": "TSE transaction: {number}",
   "@tillTseTransaction": {
-    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "description": "#4369 a German receipt's TSE line: the transaction number, a reference printed as the TSE returned it",
     "placeholders": {
       "number": {
         "type": "String"

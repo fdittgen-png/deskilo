@@ -37,7 +37,8 @@ Future<bool> showTseConnectionSheet(
     _tssField: status.tssId,
     for (final k in TseSecret.values) k.wire: '',
   });
-  var environment = status.environment;
+  // a new connection starts on the test TSS; the owner chooses live
+  var environment = status.environment ?? TseEnvironment.test;
   return showAppFormSheet(
     context,
     AppFormSheet(

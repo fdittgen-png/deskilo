@@ -11,8 +11,8 @@ class CounterReceiptTse {
   const CounterReceiptTse({
     required this.signed,
     this.number,
-    this.timeStart,
-    this.timeEnd,
+    this.timeStart = '',
+    this.timeEnd = '',
     this.signature = '',
     this.signatureCounter,
     this.algorithm = '',
@@ -27,9 +27,9 @@ class CounterReceiptTse {
   final bool signed;
   final int? number;
 
-  /// As the TSE returned them, in UTC.
-  final DateTime? timeStart;
-  final DateTime? timeEnd;
+  /// As the TSE returned them (ISO 8601, with their offset); empty when none came.
+  final String timeStart;
+  final String timeEnd;
   final String signature;
   final int? signatureCounter;
   final String algorithm;
@@ -45,13 +45,13 @@ class CounterReceiptTse {
 
   /// The block of [json], or null when the receipt carries none (outside Germany, or before 1067).
   static CounterReceiptTse? read(Object? json) {
-    if (json is! Map) return null;
+    if (json is! Map || json.isEmpty) return null;
     final r = JsonReader.of(json, context: 'counter_receipt.tse');
     return CounterReceiptTse(
       signed: r.stringOrNull('state') == _signed,
       number: r.intOrNull('number'),
-      timeStart: DateTime.tryParse(r.stringOrNull('time_start') ?? '')?.toUtc(),
-      timeEnd: DateTime.tryParse(r.stringOrNull('time_end') ?? '')?.toUtc(),
+      timeStart: r.stringOrNull('time_start') ?? '',
+      timeEnd: r.stringOrNull('time_end') ?? '',
       signature: r.stringOrNull('signature') ?? '',
       signatureCounter: r.intOrNull('signature_counter'),
       algorithm: r.stringOrNull('algorithm') ?? '',

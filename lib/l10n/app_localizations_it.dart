@@ -45593,11 +45593,23 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get tillTseConnect => 'Collega';
+  String get tillTseConnect => 'Collega la TSE';
 
   @override
   String tillTseConnected(int clients, int outages) {
-    return 'Collegata: $clients casse firmano, $outages guasti della TSE aperti.';
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients casse firmano',
+      one: '$clients cassa firma',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages guasti della TSE aperti',
+      one: '$outages guasto della TSE aperto',
+    );
+    return 'Collegata: $_temp0, $_temp1.';
   }
 
   @override

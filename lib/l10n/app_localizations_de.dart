@@ -45675,11 +45675,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get tillTseConnect => 'Verbinden';
+  String get tillTseConnect => 'TSE verbinden';
 
   @override
   String tillTseConnected(int clients, int outages) {
-    return 'Verbunden: $clients Kassen signieren, $outages TSE-Ausfälle offen.';
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients Kassen signieren',
+      one: '$clients Kasse signiert',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages TSE-Ausfälle offen',
+      one: '$outages TSE-Ausfall offen',
+    );
+    return 'Verbunden: $_temp0, $_temp1.';
   }
 
   @override

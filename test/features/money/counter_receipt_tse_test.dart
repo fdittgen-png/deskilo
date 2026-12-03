@@ -65,7 +65,7 @@ void main() {
       [tse.number, tse.signatureCounter, tse.tssSerial, tse.clientSerial],
       [42, 101, 'a1b2c3d4e5', 'deskilo-till-1'],
     );
-    expect(tse.timeStart, DateTime.utc(2026, 12, 3, 14, 13, 20));
+    expect(tse.timeStart, '2026-12-03T14:13:20+00:00');
     expect(tse.signature, _signed['signature']);
   });
 
@@ -76,8 +76,8 @@ void main() {
     );
     expect(lines, [
       'TSE-Transaktion: 42',
-      'Start: 2026-12-03T14:13:20.000Z',
-      'Ende: 2026-12-03T14:13:22.000Z',
+      'Start: 2026-12-03T14:13:20+00:00',
+      'Ende: 2026-12-03T14:13:22+00:00',
       'Signaturzähler: 101',
       'Signatur: ${_signed['signature']}',
       'TSE-Seriennummer: a1b2c3d4e5',

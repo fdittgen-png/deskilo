@@ -495,15 +495,15 @@ List<Override> _tillOverrides(DemoSpaces<DemoTill> tills) => [
 ];
 
 DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> drawers) => demoSpacesOf((key) {
+  final country = fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode;
   final till = DemoTill(
-    drawer: drawers.at(key),
-    country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
+    drawer: drawers.at(key), country: country,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
-    tse: demoTseSignerFor(fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode), // #4369
+    tse: demoTseSignerFor(country), // #4369 -- in Germany, the Demo's TSE signs
   );
   return switch (key) {
     DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372
-    DemoSpaceKey.practice => seedDemoPracticeCounter(till), // #4369 -- the practice's desk sells care products, signed by the TSE
+    DemoSpaceKey.practice => seedDemoPracticeCounter(till), // #4369 -- care products at the desk
     _ => till,
   };
 });

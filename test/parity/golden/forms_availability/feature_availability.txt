@@ -197,3 +197,4 @@ vatFilingProfiles | everywhere | y y y y y y y y y y
 invoiceCreditNotes | everywhere | y y y y y y y y y y
 sessions | everywhere | y y y y y y y y y y
 counterTagSales | everywhere | y y y y y y y y y y
+counterTseDe | DE | y n n n n n n n n y

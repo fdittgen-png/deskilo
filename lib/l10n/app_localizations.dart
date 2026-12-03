@@ -72590,13 +72590,13 @@ abstract class AppLocalizations {
   /// #4369 the owner's TSE connection sheet
   ///
   /// In en, this message translates to:
-  /// **'Connect'**
+  /// **'Connect the TSE'**
   String get tillTseConnect;
 
   /// #4369 the owner's TSE connection sheet
   ///
   /// In en, this message translates to:
-  /// **'Connected: {clients} tills signing, {outages} TSE outages open.'**
+  /// **'Connected: {clients, plural, one{{clients} till signing} other{{clients} tills signing}}, {outages, plural, one{{outages} TSE outage open} other{{outages} TSE outages open}}.'**
   String tillTseConnected(int clients, int outages);
 
   /// #4369 the owner's TSE connection sheet
@@ -72677,7 +72677,7 @@ abstract class AppLocalizations {
   /// **'Test'**
   String get tillTseTest;
 
-  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  /// #4369 a German receipt's TSE line: the transaction number, a reference printed as the TSE returned it
   ///
   /// In en, this message translates to:
   /// **'TSE transaction: {number}'**

@@ -31,7 +31,7 @@ http.Response _respond(http.Request r, _Answer a) => http.Response(
 );
 
 final _unsigned = {
-  'code': 'DKL01',
+  'code': DkCode.dkl01,
   'details':
       '{"reason": "tse_unsigned", "operation": "sign_fiscal", "country": "DE"}',
   'message': 'a German sale is final once the TSE signed it, or with its outage recorded',
@@ -143,7 +143,7 @@ void main() {
     () async {
       final s = _server([
         _json({
-          'code': 'DKL06',
+          'code': DkCode.dkl06,
           'details': '{"reason": "tender_sum"}',
           'message': 'm',
           'hint': null,

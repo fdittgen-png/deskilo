@@ -32,7 +32,8 @@ PostgrestException _refused(String code, String message, {String? reason, int? m
 const _beansName = 'Coffee beans';
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
-const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800, demoDayDeskItem: 2500, 'demo-item-hand-cream': 1290};
+const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800, demoDayDeskItem: 2500,
+  'demo-item-hand-cream': 1290};
 
 /// #4185 -- the service the Demo's counter sells: a day at a hot desk, no stock behind it.
 @visibleForTesting
@@ -134,7 +135,8 @@ typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTim
 typedef DemoSeededLine = ({String label, String quantity, String unit, int each, bool goods});
 
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
-  DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse});
+  DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2,
+    this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse});
 
   /// #4476 -- the Demo business's discount limit and its cashier's right to change a price.
   @override final DemoTillPricing pricing;
@@ -390,7 +392,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
 
   /// What the till's TSE signed for a sale (#4369): null when the till has none, its outage when it is out of reach.
   Map<String, Object?>? _signedAtTse(String number, DateTime? at, int grossMinor) =>
-      tse?.sign(number: number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: grossMinor);
+      tse?.sign(number: number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: grossMinor,
+          currency: currency);
 
   // #4373 -- the offline sales: the server's rules in memory (cash only, an item's price as it is now, each request once, a gap reported).
   final Map<String, OfflineSaleResult> _offlineByRequest = {};

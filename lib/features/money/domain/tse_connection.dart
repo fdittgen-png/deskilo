@@ -14,8 +14,13 @@ enum TseEnvironment {
 
   final String wire;
 
-  static TseEnvironment of(String? wire) =>
-      values.firstWhere((e) => e.wire == wire, orElse: () => test);
+  /// The environment [wire] names; null for one this app does not know (it is never read as test or live).
+  static TseEnvironment? of(String? wire) {
+    for (final e in values) {
+      if (e.wire == wire) return e;
+    }
+    return null;
+  }
 }
 
 /// The connection as the server tells it (`counter_tse_status_v1`).
@@ -23,7 +28,7 @@ class TseStatus {
   const TseStatus({
     required this.connected,
     this.tssId = '',
-    this.environment = TseEnvironment.test,
+    this.environment,
     this.secretsSet = const [],
     this.clients = 0,
     this.openOutages = 0,
@@ -31,7 +36,8 @@ class TseStatus {
 
   final bool connected;
   final String tssId;
-  final TseEnvironment environment;
+  /// Null when not connected, or when the server names an environment this app does not know.
+  final TseEnvironment? environment;
 
   /// The names of the secrets the server keeps (`api_key`, `api_secret`, `admin_pin`).
   final List<String> secretsSet;
