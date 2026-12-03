@@ -15565,6 +15565,11 @@
   "@paymentTermProfilesTitle": {
     "description": "#4522 payment-term profiles: paymentTermProfilesTitle"
   },
+  "paymentTermsClauseDiscount": "{days, plural, one{Escompte de {pct} pour paiement sous {days} jour.} other{Escompte de {pct} pour paiement sous {days} jours.}}",
+  "paymentTermsClauseDue": "{days, plural, =0{Paiement à réception.} one{Paiement à {days} jour de la date de facture.} other{Paiement à {days} jours de la date de facture.}}",
+  "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Paiement à la fin du mois de facturation.} one{Paiement à {days} jour de la date de facture, fin de mois.} other{Paiement à {days} jours de la date de facture, fin de mois.}}",
+  "paymentTermsClauseLatePenalty": "Pénalités de retard : {rate} par an.",
+  "paymentTermsClauseRecovery": "Indemnité forfaitaire pour frais de recouvrement : {amount}.",
   "paymentTermsEdit": "Demander un changement",
   "@paymentTermsEdit": {
     "description": "#881 member payment conditions: paymentTermsEdit"

@@ -16,6 +16,7 @@ declare
   v_source text;
   v_body jsonb;
   v_vies public.members;
+  v_profile public.payment_term_profiles;
 begin
   select coalesce(w.invoice_legal, '{}'::jsonb), w.country_code
     into v_legal, v_country
@@ -89,6 +90,25 @@ begin
       'status', v_vies.vies_status,
       'consultation', coalesce(v_vies.vies_consultation, ''),
       'checked_at', v_vies.vies_checked_at));
+  end if;
+  -- #4522: the payment-term profile in force -- the member's own, else the business's default -- while the profiles are on,
+  -- as invoice_maturity_freeze reads it for the due date
+  if public.feature_effective(p_workspace_id, 'paymentTermProfiles') then
+    select p.* into v_profile
+      from public.payment_term_profiles p
+     where p.workspace_id = p_workspace_id
+       and (p.id = v_vies.payment_term_profile_id or v_vies.payment_term_profile_id is null and p.is_default);
+    if v_profile.id is not null then
+      v_body := v_body || jsonb_build_object('terms', jsonb_build_object(
+        'code', v_profile.code,
+        'due_days', v_profile.due_days,
+        'end_of_month', v_profile.end_of_month,
+        'discount_percent', v_profile.discount_percent,
+        'discount_days', v_profile.discount_days,
+        'late_penalty_rate', v_profile.late_penalty_rate,
+        'recovery_indemnity_minor', v_profile.recovery_indemnity_minor,
+        'currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)));
+    end if;
   end if;
   return v_body || jsonb_build_object('fingerprint',
     encode(extensions.digest(convert_to(v_body::text, 'UTF8'), 'sha256'), 'hex'));

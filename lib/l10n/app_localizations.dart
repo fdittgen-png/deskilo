@@ -42964,6 +42964,36 @@ abstract class AppLocalizations {
   /// **'Payment-term profiles'**
   String get paymentTermProfilesTitle;
 
+  /// #4522 the early-payment discount clause of a profile; pct arrives formatted (2 %).
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Discount of {pct} for payment within {days} day.} other{Discount of {pct} for payment within {days} days.}}'**
+  String paymentTermsClauseDiscount(String pct, int days);
+
+  /// #4522 the payment-terms clause an invoice prints from its payment-term profile: due that many days after its date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Payment on receipt.} one{Payment due {days} day after the invoice date.} other{Payment due {days} days after the invoice date.}}'**
+  String paymentTermsClauseDue(int days);
+
+  /// #4522 the payment-terms clause of a profile that runs to the end of the month after its days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Payment due at the end of the invoice month.} one{Payment due {days} day after the invoice date, end of month.} other{Payment due {days} days after the invoice date, end of month.}}'**
+  String paymentTermsClauseDueEndOfMonth(int days);
+
+  /// #4522 the late-penalty clause of a profile, a yearly rate formatted (10 %); the statute follows from reference data.
+  ///
+  /// In en, this message translates to:
+  /// **'Late-payment penalty: {rate} per year.'**
+  String paymentTermsClauseLatePenalty(String rate);
+
+  /// #4522 the recovery-indemnity clause of a profile, its amount formatted (40,00 €); the statute follows from reference data.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed recovery indemnity for collection costs: {amount}.'**
+  String paymentTermsClauseRecovery(String amount);
+
   /// #881 member payment conditions: paymentTermsEdit
   ///
   /// In en, this message translates to:

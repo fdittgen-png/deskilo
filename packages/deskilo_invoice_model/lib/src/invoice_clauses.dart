@@ -40,6 +40,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
+import 'clause_terms.dart';
 import 'invoice_legal.dart';
 import 'payment_terms.dart';
 import 'report_strings.dart';
@@ -196,6 +197,7 @@ class LegalClauseSnapshot {
     this.specialMentions = '',
     this.vatExigibility = 'invoice',
     this.fingerprint = '',
+    this.terms,
   });
 
   final int schema;
@@ -219,6 +221,10 @@ class LegalClauseSnapshot {
   final String vatExigibility;
   final String fingerprint;
 
+  /// #4522 -- the payment-term profile in force at issue; null where the invoice was issued under none, and then the clauses
+  /// print as they always did.
+  final ClauseTerms? terms;
+
   bool get onPaymentBasis => vatExigibility == 'payment';
 
   factory LegalClauseSnapshot.fromJson(Map<dynamic, dynamic> json) {
@@ -239,6 +245,7 @@ class LegalClauseSnapshot {
       specialMentions: r.stringOr('special_mentions'),
       vatExigibility: r.stringOr('vat_exigibility', 'invoice'),
       fingerprint: r.stringOr('fingerprint'),
+      terms: ClauseTerms.fromJson(json['terms']),
     );
   }
 
@@ -334,7 +341,11 @@ QualifiedClauses qualifyClauses(
 }) {
   final profile = legalProfileOf(snapshot, reference: reference, rules: rules);
   final automatic = rules?.automaticClauses ?? const <String>{};
-  final own = snapshot.clauses;
+  // #4522 -- the owner's own text wins; a clause it left empty is the profile's, generated in the reader's language.
+  final own = snapshot.terms
+          ?.clauses(strings, reference: reference, sellerCountry: snapshot.sellerCountry)
+          .mergedWith(snapshot.clauses) ??
+      snapshot.clauses;
   QualifiedClause owned(String text, {required String orDefault}) {
     if (text.trim().isNotEmpty) {
       return QualifiedClause(text.trim(), ClauseBasis.owner);
