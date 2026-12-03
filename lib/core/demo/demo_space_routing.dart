@@ -58,6 +58,7 @@ import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_item_groups.dart';
 import 'data/demo_money.dart';
+import 'data/demo_practice_counter.dart';
 import 'data/demo_stock_candidates.dart';
 import 'data/demo_stock_code_resolver.dart';
 import 'data/demo_stock_config_commands.dart';
@@ -501,7 +502,11 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
     // #4369 -- where the TSE is offered (Germany), the Demo's TSE signs the till's sales
     tse: demoTseSignerFor(fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode),
   );
-  return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()..seedGiftBaskets()) : till; // #4367, #4372
+  return switch (key) {
+    DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372
+    DemoSpaceKey.practice => seedDemoPracticeCounter(till), // #4369 -- the practice's desk sells care products, signed by the TSE
+    _ => till,
+  };
 });
 
 /// #4367 — the drawer's settings as the business has them.

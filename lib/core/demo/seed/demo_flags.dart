@@ -34,10 +34,6 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.mtdSubmission:
       'UK only: off in the head, on in the London house (ws-3), where its '
       'scenario is performed (#4009); left off in the other houses',
-  WorkspaceFeature.counterTseDe:
-      'Germany only (#4369): off in the head, a French business, and no German house of the Demo sells at a till '
-      '(Leipzig keeps what a new space is given, Berlin is a practice); a German till of the Demo is signed by the '
-      'Demo TSE (demo_tse_test)',
   WorkspaceFeature.recordingPrivacy:
       'recording privacy is the mode itself, not a switch beside it: on, '
       'every name the Demo prints is replaced by an invented one from the '
