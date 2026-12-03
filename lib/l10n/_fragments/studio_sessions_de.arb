@@ -9,5 +9,17 @@
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
   "refusalSessionPractitionerTaken": "Die Fachkraft ist zu dieser Zeit schon belegt.",
-  "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt."
+  "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
+  "servicesOfferedAs": "Angeboten als",
+  "servicesOfferedNone": "Keine Sitzung",
+  "servicesOfferedClass": "Ein Kurs",
+  "servicesOfferedAppointment": "Ein Termin",
+  "servicesOfferedCourse": "Eine Kursreihe",
+  "servicesOfferedUnknown": "Anders angeboten",
+  "servicesUsualCapacity": "Übliche Teilnehmerzahl",
+  "servicesLevel": "Stufe",
+  "servicesRoomKind": "Raumart",
+  "servicesOnline": "Online gegeben",
+  "servicesOfferedNeedsDuration": "Eine als Sitzung angebotene Leistung hat eine Dauer.",
+  "servicesUsualCapacityRange": "Eine Teilnehmerzahl von 1 bis {max}."
 }

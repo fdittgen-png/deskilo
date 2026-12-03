@@ -54816,6 +54816,12 @@ abstract class AppLocalizations {
   /// **'Inactive'**
   String get servicesInactive;
 
+  /// #3630 the service sheet's session field: servicesLevel
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get servicesLevel;
+
   /// Label of the service name field
   ///
   /// In en, this message translates to:
@@ -54833,6 +54839,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not on the public page'**
   String get servicesNotOnPublicPage;
+
+  /// #3630 the service sheet's session field: servicesOfferedAppointment
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment'**
+  String get servicesOfferedAppointment;
+
+  /// #3630 the service sheet's session field: servicesOfferedAs
+  ///
+  /// In en, this message translates to:
+  /// **'Offered as'**
+  String get servicesOfferedAs;
+
+  /// #3630 the service sheet's session field: servicesOfferedClass
+  ///
+  /// In en, this message translates to:
+  /// **'A class'**
+  String get servicesOfferedClass;
+
+  /// #3630 the service sheet's session field: servicesOfferedCourse
+  ///
+  /// In en, this message translates to:
+  /// **'A course'**
+  String get servicesOfferedCourse;
+
+  /// #3630 the service sheet's session field: servicesOfferedNeedsDuration
+  ///
+  /// In en, this message translates to:
+  /// **'A service offered as a session has a duration.'**
+  String get servicesOfferedNeedsDuration;
+
+  /// #3630 the service sheet's session field: servicesOfferedNone
+  ///
+  /// In en, this message translates to:
+  /// **'Not a session'**
+  String get servicesOfferedNone;
+
+  /// #3630 the service sheet's session field: servicesOfferedUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'Offered in another way'**
+  String get servicesOfferedUnknown;
+
+  /// #3630 the service sheet's session field: servicesOnline
+  ///
+  /// In en, this message translates to:
+  /// **'Given online'**
+  String get servicesOnline;
 
   /// #3552 the services list: the heading of services without a category
   ///
@@ -54864,6 +54918,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} service is public} other{{count} services are public}}. The public page shows {limit, plural, one{the first {limit}} other{the first {limit}}}, in the order of this list.'**
   String servicesPublicPageNotice(int count, int limit);
 
+  /// #3630 the service sheet's session field: servicesRoomKind
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of room'**
+  String get servicesRoomKind;
+
   /// #4546 the unit a service is sold in, in its editor
   ///
   /// In en, this message translates to:
@@ -54881,6 +54941,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get servicesTitle;
+
+  /// #3630 the service sheet's session field: servicesUsualCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'Usual capacity'**
+  String get servicesUsualCapacity;
+
+  /// #3630 the bound of a usual capacity [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A capacity from 1 to {max}.'**
+  String servicesUsualCapacityRange(String max);
 
   /// #2484 settings: Snackbar.
   ///

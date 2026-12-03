@@ -9,5 +9,17 @@
   "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
-  "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là."
+  "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
+  "servicesOfferedAs": "Proposée en",
+  "servicesOfferedNone": "Pas une séance",
+  "servicesOfferedClass": "Un cours collectif",
+  "servicesOfferedAppointment": "Un rendez-vous",
+  "servicesOfferedCourse": "Un cycle",
+  "servicesOfferedUnknown": "Proposée autrement",
+  "servicesUsualCapacity": "Capacité habituelle",
+  "servicesLevel": "Niveau",
+  "servicesRoomKind": "Type de salle",
+  "servicesOnline": "Donnée en ligne",
+  "servicesOfferedNeedsDuration": "Une prestation proposée en séance a une durée.",
+  "servicesUsualCapacityRange": "Une capacité de 1 à {max}."
 }

@@ -42,5 +42,59 @@
   "refusalSessionRoomTaken": "The room is already taken at that time.",
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
+  },
+  "servicesOfferedAs": "Offered as",
+  "@servicesOfferedAs": {
+    "description": "#3630 the service sheet's session field: servicesOfferedAs"
+  },
+  "servicesOfferedNone": "Not a session",
+  "@servicesOfferedNone": {
+    "description": "#3630 the service sheet's session field: servicesOfferedNone"
+  },
+  "servicesOfferedClass": "A class",
+  "@servicesOfferedClass": {
+    "description": "#3630 the service sheet's session field: servicesOfferedClass"
+  },
+  "servicesOfferedAppointment": "An appointment",
+  "@servicesOfferedAppointment": {
+    "description": "#3630 the service sheet's session field: servicesOfferedAppointment"
+  },
+  "servicesOfferedCourse": "A course",
+  "@servicesOfferedCourse": {
+    "description": "#3630 the service sheet's session field: servicesOfferedCourse"
+  },
+  "servicesOfferedUnknown": "Offered in another way",
+  "@servicesOfferedUnknown": {
+    "description": "#3630 the service sheet's session field: servicesOfferedUnknown"
+  },
+  "servicesUsualCapacity": "Usual capacity",
+  "@servicesUsualCapacity": {
+    "description": "#3630 the service sheet's session field: servicesUsualCapacity"
+  },
+  "servicesLevel": "Level",
+  "@servicesLevel": {
+    "description": "#3630 the service sheet's session field: servicesLevel"
+  },
+  "servicesRoomKind": "Kind of room",
+  "@servicesRoomKind": {
+    "description": "#3630 the service sheet's session field: servicesRoomKind"
+  },
+  "servicesOnline": "Given online",
+  "@servicesOnline": {
+    "description": "#3630 the service sheet's session field: servicesOnline"
+  },
+  "servicesOfferedNeedsDuration": "A service offered as a session has a duration.",
+  "@servicesOfferedNeedsDuration": {
+    "description": "#3630 the service sheet's session field: servicesOfferedNeedsDuration"
+  },
+  "servicesUsualCapacityRange": "A capacity from 1 to {max}.",
+  "@servicesUsualCapacityRange": {
+    "description": "#3630 the bound of a usual capacity [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "1000"
+      }
+    }
   }
 }

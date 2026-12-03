@@ -34249,6 +34249,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicesInactive => 'Inactive';
 
   @override
+  String get servicesLevel => 'Level';
+
+  @override
   String get servicesName => 'Name';
 
   @override
@@ -34256,6 +34259,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servicesNotOnPublicPage => 'Not on the public page';
+
+  @override
+  String get servicesOfferedAppointment => 'An appointment';
+
+  @override
+  String get servicesOfferedAs => 'Offered as';
+
+  @override
+  String get servicesOfferedClass => 'A class';
+
+  @override
+  String get servicesOfferedCourse => 'A course';
+
+  @override
+  String get servicesOfferedNeedsDuration =>
+      'A service offered as a session has a duration.';
+
+  @override
+  String get servicesOfferedNone => 'Not a session';
+
+  @override
+  String get servicesOfferedUnknown => 'Offered in another way';
+
+  @override
+  String get servicesOnline => 'Given online';
 
   @override
   String get servicesOtherCategory => 'Other services';
@@ -34295,6 +34323,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesRoomKind => 'Kind of room';
+
+  @override
   String get servicesSaleUnit => 'Sale unit';
 
   @override
@@ -34302,6 +34333,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servicesTitle => 'Services';
+
+  @override
+  String get servicesUsualCapacity => 'Usual capacity';
+
+  @override
+  String servicesUsualCapacityRange(String max) {
+    return 'A capacity from 1 to $max.';
+  }
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';

@@ -44782,6 +44782,10 @@
   "@servicesInactive": {
     "description": "Trailing badge on deactivated services in the catalog list"
   },
+  "servicesLevel": "Level",
+  "@servicesLevel": {
+    "description": "#3630 the service sheet's session field: servicesLevel"
+  },
   "servicesName": "Name",
   "@servicesName": {
     "description": "Label of the service name field"
@@ -44793,6 +44797,38 @@
   "servicesNotOnPublicPage": "Not on the public page",
   "@servicesNotOnPublicPage": {
     "description": "#4318 the services list: a public service beyond the ones the public page shows"
+  },
+  "servicesOfferedAppointment": "An appointment",
+  "@servicesOfferedAppointment": {
+    "description": "#3630 the service sheet's session field: servicesOfferedAppointment"
+  },
+  "servicesOfferedAs": "Offered as",
+  "@servicesOfferedAs": {
+    "description": "#3630 the service sheet's session field: servicesOfferedAs"
+  },
+  "servicesOfferedClass": "A class",
+  "@servicesOfferedClass": {
+    "description": "#3630 the service sheet's session field: servicesOfferedClass"
+  },
+  "servicesOfferedCourse": "A course",
+  "@servicesOfferedCourse": {
+    "description": "#3630 the service sheet's session field: servicesOfferedCourse"
+  },
+  "servicesOfferedNeedsDuration": "A service offered as a session has a duration.",
+  "@servicesOfferedNeedsDuration": {
+    "description": "#3630 the service sheet's session field: servicesOfferedNeedsDuration"
+  },
+  "servicesOfferedNone": "Not a session",
+  "@servicesOfferedNone": {
+    "description": "#3630 the service sheet's session field: servicesOfferedNone"
+  },
+  "servicesOfferedUnknown": "Offered in another way",
+  "@servicesOfferedUnknown": {
+    "description": "#3630 the service sheet's session field: servicesOfferedUnknown"
+  },
+  "servicesOnline": "Given online",
+  "@servicesOnline": {
+    "description": "#3630 the service sheet's session field: servicesOnline"
   },
   "servicesOtherCategory": "Other services",
   "@servicesOtherCategory": {
@@ -44827,6 +44863,10 @@
       }
     }
   },
+  "servicesRoomKind": "Kind of room",
+  "@servicesRoomKind": {
+    "description": "#3630 the service sheet's session field: servicesRoomKind"
+  },
   "servicesSaleUnit": "Sale unit",
   "@servicesSaleUnit": {
     "description": "#4546 the unit a service is sold in, in its editor"
@@ -44838,6 +44878,20 @@
   "servicesTitle": "Services",
   "@servicesTitle": {
     "description": "App-bar title of the owner service-catalog editor and its settings tile"
+  },
+  "servicesUsualCapacity": "Usual capacity",
+  "@servicesUsualCapacity": {
+    "description": "#3630 the service sheet's session field: servicesUsualCapacity"
+  },
+  "servicesUsualCapacityRange": "A capacity from 1 to {max}.",
+  "@servicesUsualCapacityRange": {
+    "description": "#3630 the bound of a usual capacity [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "1000"
+      }
+    }
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {

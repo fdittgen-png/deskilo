@@ -34548,6 +34548,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get servicesInactive => 'Inattivo';
 
   @override
+  String get servicesLevel => 'Livello';
+
+  @override
   String get servicesName => 'Nome';
 
   @override
@@ -34555,6 +34558,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesNotOnPublicPage => 'Non sulla pagina pubblica';
+
+  @override
+  String get servicesOfferedAppointment => 'Un appuntamento';
+
+  @override
+  String get servicesOfferedAs => 'Offerto come';
+
+  @override
+  String get servicesOfferedClass => 'Una lezione';
+
+  @override
+  String get servicesOfferedCourse => 'Un corso';
+
+  @override
+  String get servicesOfferedNeedsDuration =>
+      'Un servizio offerto come sessione ha una durata.';
+
+  @override
+  String get servicesOfferedNone => 'Non è una sessione';
+
+  @override
+  String get servicesOfferedUnknown => 'Offerto in altro modo';
+
+  @override
+  String get servicesOnline => 'Erogato online';
 
   @override
   String get servicesOtherCategory => 'Altri servizi';
@@ -34594,6 +34622,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get servicesRoomKind => 'Tipo di sala';
+
+  @override
   String get servicesSaleUnit => 'Unità di vendita';
 
   @override
@@ -34602,6 +34633,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get servicesTitle => 'Servizi';
+
+  @override
+  String get servicesUsualCapacity => 'Capienza abituale';
+
+  @override
+  String servicesUsualCapacityRange(String max) {
+    return 'Una capienza da 1 a $max.';
+  }
 
   @override
   String get settingCouldNotSave => 'Impossibile salvare l\'impostazione';

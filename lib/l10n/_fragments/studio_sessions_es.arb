@@ -9,5 +9,17 @@
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
   "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
   "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
-  "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora."
+  "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
+  "servicesOfferedAs": "Ofrecido como",
+  "servicesOfferedNone": "No es una sesión",
+  "servicesOfferedClass": "Una clase",
+  "servicesOfferedAppointment": "Una cita",
+  "servicesOfferedCourse": "Un curso",
+  "servicesOfferedUnknown": "Ofrecido de otra forma",
+  "servicesUsualCapacity": "Capacidad habitual",
+  "servicesLevel": "Nivel",
+  "servicesRoomKind": "Tipo de sala",
+  "servicesOnline": "Impartido en línea",
+  "servicesOfferedNeedsDuration": "Un servicio ofrecido como sesión tiene una duración.",
+  "servicesUsualCapacityRange": "Una capacidad de 1 a {max}."
 }
