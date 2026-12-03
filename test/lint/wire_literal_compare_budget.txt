@@ -71,7 +71,6 @@
 3 lib/features/task_recorder/presentation/guide_host/guide_step_text.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
-2 lib/features/workspace/presentation/member_customer_capacity.dart
 2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
 1 lib/features/workspace/presentation/report_editor/bi_report_visual_body.dart
 1 lib/features/workspace/presentation/screens/onboarding_screen.dart
