@@ -25,8 +25,8 @@ class EligibilityReviewFormState {
   /// #1809 — the maximum being edited; null until the server's is read.
   final Set<String>? maximum;
 
-  /// `saved` or `refused`, after a save of the maximum.
-  final String? maximumOutcome;
+  /// How the last save of the maximum ended; null before one.
+  final MaximumOutcome? maximumOutcome;
 }
 
 @riverpod
@@ -38,7 +38,7 @@ class EligibilityReviewForm extends _$EligibilityReviewForm {
     bool? busy,
     String? Function()? outcome,
     Set<String>? Function()? maximum,
-    String? maximumOutcome,
+    MaximumOutcome? maximumOutcome,
   }) => state = EligibilityReviewFormState(
     busy: busy ?? state.busy,
     outcome: outcome == null ? state.outcome : outcome(),
@@ -62,7 +62,7 @@ class EligibilityReviewForm extends _$EligibilityReviewForm {
   /// Ends a save of the maximum: a saved one starts again from the server's.
   void maximumSaved({required bool saved}) => _set(
     busy: false,
-    maximumOutcome: saved ? 'saved' : 'refused',
+    maximumOutcome: saved ? MaximumOutcome.saved : MaximumOutcome.refused,
     maximum: saved ? () => null : null,
   );
 
@@ -80,3 +80,6 @@ class EligibilityReviewForm extends _$EligibilityReviewForm {
     _set(maximum: () => next);
   }
 }
+
+/// #4418 -- how a save of the disclosure maximum ended.
+enum MaximumOutcome { saved, refused }
