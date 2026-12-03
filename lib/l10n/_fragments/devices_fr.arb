@@ -40,5 +40,6 @@
   "settingLabelCounterTerminalPairAttempts": "Code de connexion d'un appareil : essais",
   "settingHintCounterTerminalPairAttempts": "Combien de fois un code peut être présenté avec un mauvais appareil ou une mauvaise preuve avant d'être épuisé.",
   "settingLabelCounterTerminalOperatorMinutes": "Caissier d'un appareil : minutes",
-  "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion."
+  "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion.",
+  "devicePairingLayoutOver": "La disposition de sa caisse est plus grande que ce qu'un terminal affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : le terminal garde sa dernière disposition."
 }

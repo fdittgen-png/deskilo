@@ -6,6 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/booking_window_label.dart';
+import '../../domain/reservation_repository.dart' show SeriesPattern;
 
 /// One booking range as humans read it (field report: a full-day booking
 /// showed as "00:00 – 00:00"): canonical day windows get their names —
@@ -51,10 +52,10 @@ String bookingRangeText(
 /// The repetition modality of a series booking: the stored pattern's
 /// label (0034), or the generic recurring label for pre-0034 series.
 String repeatLabelText(AppLocalizations l10n, String? seriesPattern) {
-  return switch (seriesPattern) {
-    'daily' => l10n.repeatDaily,
-    'weekdays' => l10n.repeatWeekdays,
-    'weekly' => l10n.repeatWeekly,
-    _ => l10n.reservationRecurring,
+  return switch (SeriesPattern.values.asNameMap()[seriesPattern]) {
+    SeriesPattern.daily => l10n.repeatDaily,
+    SeriesPattern.weekdays => l10n.repeatWeekdays,
+    SeriesPattern.weekly => l10n.repeatWeekly,
+    null => l10n.reservationRecurring,
   };
 }

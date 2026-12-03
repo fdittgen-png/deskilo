@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/devices/connected_boards_provider.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
@@ -20,6 +21,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/service_item.dart';
+import '../../domain/till_board_bounds.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_layout.dart';
 import '../../domain/till_layout_edits.dart';
@@ -191,6 +193,9 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     final layout = _edit.layout;
     final busy = _edit.busy;
     final dirty = _edit.dirty;
+    // #4452 -- a till with a board: the layout is said to be past what a board draws before the board refuses it
+    final boards = ref.watch(connectedTillBoardsProvider(widget.workspaceId)).value ?? const []; // empty-ok: boards not read (or not the reader's to see) are no board, and the board still refuses the layout itself
+    final over = layout != null && boards.any((b) => b.tillId == widget.tillId) ? tillBoardOver(layout) : null;
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.tillLayoutTitle),
@@ -251,20 +256,35 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
           ? const LoadingView()
           : layout == null
           ? _Templates(onPick: _start)
-          : _Editor(
-              layout: layout,
-              page: _edit.page,
-              size: _edit.size,
-              selected: _edit.selected,
-              onPage: _edit.showPage,
-              onSize: _edit.showSize,
-              onSelect: _edit.select,
-              onStep: _edit.step,
-              onRemove: _edit.remove,
-              onMove: _edit.moveTo,
-              onResize: _edit.resizeTo,
-              preview: _edit.preview,
-              onPreview: _edit.togglePreview,
+          : Column(
+              children: [
+                if (over != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                    child: Text(
+                      l10n.tillLayoutBoardOver(TillBoardBounds.maxPages, TillBoardBounds.maxKeys),
+                      key: const ValueKey('till-layout-board-over'),
+                      style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    ),
+                  ),
+                Expanded(
+                  child: _Editor(
+                    layout: layout,
+                    page: _edit.page,
+                    size: _edit.size,
+                    selected: _edit.selected,
+                    onPage: _edit.showPage,
+                    onSize: _edit.showSize,
+                    onSelect: _edit.select,
+                    onStep: _edit.step,
+                    onRemove: _edit.remove,
+                    onMove: _edit.moveTo,
+                    onResize: _edit.resizeTo,
+                    preview: _edit.preview,
+                    onPreview: _edit.togglePreview,
+                  ),
+                ),
+              ],
             ),
     );
   }

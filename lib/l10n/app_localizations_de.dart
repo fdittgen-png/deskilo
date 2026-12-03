@@ -9389,6 +9389,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingGetCode => 'Verbindungscode erhalten';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages Seiten',
+      one: '$pages Seite',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys Tasten',
+      one: '$keys Taste',
+    );
+    return 'Das Layout seiner Kasse ist größer, als ein Terminal zeigt ($_temp0, $_temp1 je Seite): das Terminal behält sein letztes Layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.';
 
@@ -44443,6 +44460,23 @@ class AppLocalizationsDe extends AppLocalizations {
       zero: 'Noch keine Position',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages Seiten',
+      one: '$pages Seite',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys Tasten',
+      one: '$keys Taste',
+    );
+    return 'Größer, als ein Kassenterminal zeigt ($_temp0, $_temp1 je Seite): das Terminal dieser Kasse behält sein letztes Layout, bis dieses passt.';
   }
 
   @override

@@ -9314,6 +9314,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingGetCode => 'Get a connection code';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Its till\'s layout is larger than a board draws ($_temp0, $_temp1 a page): the board keeps its last layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'This board needs the new firmware before it can be connected.';
 
@@ -43942,6 +43959,23 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No line yet',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Larger than a till board draws ($_temp0, $_temp1 a page): this till\'s board keeps its last layout until this one fits.';
   }
 
   @override

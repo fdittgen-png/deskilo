@@ -24,7 +24,8 @@ class Mirror {
   final String label;
   /// The migration (its number, `0089`) the bound is read in; null: the latest one that matches [sql].
   final String? migration;
-  /// A file that holds the source instead of a migration (an edge function); [sql] is read there.
+  /// A file that holds the source instead of a migration (an edge function, or the till board's C header); [sql] is
+  /// read there.
   final String? source;
   final String dartFile;
   final String name;
@@ -36,6 +37,8 @@ class Mirror {
 const _text = 'lib/core/text/text_limits.dart';
 const _service = 'lib/features/money/domain/service_item.dart';
 const _drawer = 'lib/features/money/domain/till_drawer_rules.dart';
+const _board = 'lib/features/money/domain/till_board_bounds.dart';
+const _boardC = 'firmware/till/main/board_layout.h';
 
 const _mirrors = <Mirror>[
   // #4448 -- the till layout's bounds, the same in the app's validation and the server's (0959).
@@ -43,6 +46,10 @@ const _mirrors = <Mirror>[
       r'function public\.till_layout_max_grid_side\(\)[^$]*\$fn\$\s*select\s+(\d+)\s*\$fn\$', migration: '0959'),
   Mirror('tillLayoutMaxBytes (till_layout_max_bytes())', 'lib/features/money/domain/till_layout.dart', 'tillLayoutMaxBytes',
       r'function public\.till_layout_max_bytes\(\)[^$]*\$fn\$\s*select\s+(\d+)\s*\$fn\$', migration: '0959'),
+  // #4452 -- what a till board draws of a published layout: the app says it before the board refuses it.
+  Mirror('TillBoardBounds.maxPages (BL_MAX_PAGES)', _board, 'maxPages', r'#define BL_MAX_PAGES (\d+)', source: _boardC),
+  Mirror('TillBoardBounds.maxKeys (BL_MAX_CELLS)', _board, 'maxKeys', r'#define BL_MAX_CELLS (\d+)', source: _boardC),
+  Mirror('TillBoardBounds.maxGridSide (BL_MAX_GRID)', _board, 'maxGridSide', r'#define BL_MAX_GRID (\d+)', source: _boardC),
   Mirror('MemberNoteRules.maxLength (0089)', 'lib/features/workspace/domain/member_note.dart', 'maxLength',
       r'length\(btrim\(body\)\) between 1 and (\d+)', migration: '0089'),
   Mirror('StatusTextRules.maxLength (0029)', 'lib/features/profile/domain/profile.dart', 'maxLength',
@@ -266,7 +273,8 @@ void main() {
     // every TypeScript row names its constant (`NAME = (\d+)`), whatever the name's shape; each pair is
     // compared with its source by the test above
     final mirrored = <String>{};
-    for (final m in _mirrors.where((m) => m.source != null)) {
+    // a C row (the till board's defines) is compared above; only the edge functions' rows name a TypeScript constant
+    for (final m in _mirrors.where((m) => m.source?.endsWith('.ts') ?? false)) {
       final constant = RegExp(r'([A-Z][A-Z0-9_]+) =').firstMatch(m.sql)?.group(1);
       expect(constant, isNotNull, reason: '${m.label}: the row\'s pattern names no TypeScript constant (NAME = ...)');
       mirrored.add('${m.source}:$constant');

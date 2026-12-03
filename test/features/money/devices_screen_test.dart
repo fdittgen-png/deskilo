@@ -16,8 +16,11 @@ import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/core/scan/front_camera.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
+import 'package:deskilo/features/money/domain/till_layout.dart';
+import 'package:deskilo/features/money/domain/till_layout_port.dart';
 import 'package:deskilo/features/money/presentation/screens/devices_screen.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
+import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +87,27 @@ class _Boards implements TillBoardPort {
   }
 }
 
+/// #4452 -- the till's published layout, and nothing else of the layout store.
+class _Published implements TillLayoutPort {
+  _Published(this.layout);
+
+  final TillLayout? layout;
+
+  @override
+  Future<TillLayout?> published(String workspaceId, String tillId) async => tillId == 't1' ? layout : null;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+TillLayout _pages(int n) => TillLayout(
+  name: 'Front counter',
+  pages: [
+    for (var p = 0; p < n; p++)
+      TillPage(name: 'P$p', grids: const {TillLayoutSize.tablet: TillGrid(cols: 2, rows: 2, cells: [TillCell(kindWire: 'basket', col: 0, row: 0)])}),
+  ],
+);
+
 const _waiting = TillBoard(
   id: 'b1',
   tillId: 't1',
@@ -102,6 +126,7 @@ Future<_Boards> _pump(
   bool camera = false,
   List<TillBoard> boards = const [],
   ValueChanged<ValueChanged<String>>? onCamera,
+  TillLayout? published,
 }) async {
   final port = _Boards([...boards]);
   await pumpApp(
@@ -110,6 +135,7 @@ Future<_Boards> _pump(
     size: size,
     overrides: [
       tillBoardPortProvider.overrideWithValue(port),
+      tillLayoutPortProvider.overrideWithValue(_Published(published)),
       tillDrawerProvider('ws-1').overrideWith(
         (ref) async => const [
           DrawerTill(id: 't1', name: 'Front counter', active: true),
@@ -211,6 +237,16 @@ void main() {
         expect(find.text(_l10n.devicePairingStatusPending), findsOneWidget);
         expect(find.byKey(const ValueKey('device-board-approve-22222222')), findsNothing);
         expect(find.byKey(const ValueKey('device-board-revoke-22222222')), findsNothing);
+      });
+
+      testWidgets("#4452 a board whose till's layout is larger than a board draws says so; one that fits says nothing", (tester) async {
+        await _pump(tester, size, boards: [_waiting], published: _pages(7));
+        expect(find.text(_l10n.devicePairingLayoutOver(6, 24)), findsOneWidget);
+      });
+
+      testWidgets('#4452 a layout a board draws whole is not mentioned', (tester) async {
+        await _pump(tester, size, boards: [_waiting], published: _pages(6));
+        expect(find.byKey(const ValueKey('device-board-layout-over-22222222')), findsNothing);
       });
 
       testWidgets("a board's QR scanned: the owner picks a till, is given a code once, and withdraws it", (tester) async {

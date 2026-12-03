@@ -22,15 +22,18 @@ import '../screens/documents_screen.dart' show DocumentsScreen;
 Widget _audienceChip(AppLocalizations l10n, String minRole) => StatusChip(
   key: ValueKey('document-audience-$minRole'),
   label: audienceName(l10n, minRole),
-  tone: minRole == 'member' ? StatusTone.neutral : StatusTone.warn,
+  tone: DocumentAudience.fromWire(minRole) == DocumentAudience.member
+      ? StatusTone.neutral
+      : StatusTone.warn,
 );
 
 /// The words for an audience ([minRole] is the lowest role that reads).
-String audienceName(AppLocalizations l10n, String minRole) => switch (minRole) {
-  'owner' => l10n.documentsRoleOwner,
-  'admin' => l10n.documentsRoleAdmin,
-  _ => l10n.documentsRoleMember,
-};
+String audienceName(AppLocalizations l10n, String minRole) =>
+    switch (DocumentAudience.fromWire(minRole)) {
+      DocumentAudience.owner => l10n.documentsRoleOwner,
+      DocumentAudience.admin => l10n.documentsRoleAdmin,
+      DocumentAudience.member || null => l10n.documentsRoleMember,
+    };
 
 /// #2327 — the shelf a document is listed under. A category this app does
 /// not know (an older or newer client wrote it) is listed under "other"
