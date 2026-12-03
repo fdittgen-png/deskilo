@@ -453,3 +453,27 @@ abstract interface class TillCopyPort {
 
 /// The copy's number in the server's answer (`copy_no`).
 int tillCopyNumberOf(Object? json) => JsonReader.of(json, context: 'counter_receipt_copy').integer('copy_no');
+
+/// #4418 -- the owner's declaration of a fiscal obligation for the till.
+enum FiscalObligation {
+  none('none'),
+  registerRequired('register_required');
+
+  const FiscalObligation(this.wire);
+  final String wire;
+
+  static FiscalObligation? fromWire(String raw) =>
+      values.where((o) => o.wire == raw).firstOrNull;
+}
+
+/// #4418 -- why the registry gives an operation as unavailable.
+enum TillUnavailableReason {
+  unavailable('unavailable'),
+  adapterMissing('adapter_missing');
+
+  const TillUnavailableReason(this.wire);
+  final String wire;
+
+  static TillUnavailableReason? fromWire(String raw) =>
+      values.where((r) => r.wire == raw).firstOrNull;
+}

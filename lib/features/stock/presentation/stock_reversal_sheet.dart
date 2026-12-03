@@ -23,6 +23,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
 import '../domain/stock_sites.dart';
+import '../domain/stock_vocabularies.dart';
 import 'stock_config_text.dart';
 import 'stock_move_sheets.dart' show StockPickField;
 import 'stock_quantity_field.dart';
@@ -32,10 +33,10 @@ String _placeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} Â
 /// What a person can do with [source]: a sale comes back from a customer, a
 /// receipt goes back to its supplier, any other movement (but an opening or a
 /// leg of a transfer through the road) is corrected.
-StockReturnKind? stockReturnKindOf(StockMovementRow source) => switch (source.reason) {
-  'sale' => StockReturnKind.customer,
-  'receipt' => StockReturnKind.supplier,
-  'opening' => null,
+StockReturnKind? stockReturnKindOf(StockMovementRow source) => switch (StockMoveReason.of(source.reason)) {
+  StockMoveReason.sale => StockReturnKind.customer,
+  StockMoveReason.receipt => StockReturnKind.supplier,
+  StockMoveReason.opening => null,
   _ => StockReturnKind.correction,
 };
 
