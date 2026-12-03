@@ -8,6 +8,16 @@ import '../../workspace/domain/booking_granularity.dart';
 
 part 'reservation.freezed.dart';
 
+/// What a cancel of a booking reaches: this occurrence, or it and the following ones of its series; [repeat] is the task
+/// recorder's word for it.
+enum ReservationCancelScope {
+  single('once'),
+  following('series');
+
+  const ReservationCancelScope(this.repeat);
+  final String repeat;
+}
+
 /// Lifecycle per spec §3. Persisted by name — never rename values.
 enum ReservationStatus { reserved, checkedIn, completed, cancelled, released }
 

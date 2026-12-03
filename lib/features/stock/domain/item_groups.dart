@@ -8,6 +8,8 @@
 // applies, with one request id per sheet and the revision it read.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+export 'item_group_params.dart';
+
 /// The parameters this version edits, in the order a sheet shows them.
 const itemGroupEditable = [
   'tracking',

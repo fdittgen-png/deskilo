@@ -25,7 +25,6 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
-import '../domain/item_group_params.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_service_creator.dart';
 import '../providers/stock_providers.dart';

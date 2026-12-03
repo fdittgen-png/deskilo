@@ -76,7 +76,7 @@ class _Part {
   DateRead expiry = (date: null, problem: null);
 
   /// `unknown`, `entered` or `order`.
-  _CostChoice cost = _CostChoice.unknown;
+  PutAwayCostChoice cost = PutAwayCostChoice.unknown;
 
   void dispose() {
     qty.dispose();
@@ -282,15 +282,15 @@ class PutAwayDraft {
           expiresOn: p.expiry.date == null ? null : isoDay(p.expiry.date!),
           tags: context.perUnit.contains(p.line.lineNo) ? List.unmodifiable(p.tags.codes) : const [],
           cost: switch (p.cost) {
-            _CostChoice.entered => PutAwayCost.known(
+            PutAwayCostChoice.entered => PutAwayCost.known(
               totalMinor: readAmountInput(p.total.text, locale: format.locale, currency: context.currency, allowNegative: false).minor ?? -1,
             ),
-            _CostChoice.order => PutAwayCost.orderPrice(
+            PutAwayCostChoice.order => PutAwayCost.orderPrice(
               sourceRate: order.currency != context.currency && p.rate.text.trim().isNotEmpty
                 ? decimalTextFromInput(p.rate.text, grouping: false) ?? p.rate.text.trim()
                 : null,
             ),
-            _CostChoice.unknown => const PutAwayCost.unknown(),
+            PutAwayCostChoice.unknown => const PutAwayCost.unknown(),
           },
         ),
   ];
@@ -404,13 +404,13 @@ class PutAwayDraft {
           last: DateTime(2100),
           onChanged: (read) => p.expiry = read,
         ),
-      SegmentedButton<_CostChoice>(
+      SegmentedButton<PutAwayCostChoice>(
         key: ValueKey('putaway-$n-cost'),
         showSelectedIcon: false,
         segments: [
-          ButtonSegment(value: _CostChoice.unknown, label: Text(l10n.stockPutAwayCostUnknown)),
-          ButtonSegment(value: _CostChoice.entered, label: Text(l10n.stockPutAwayCostEntered)),
-          ButtonSegment(value: _CostChoice.order, label: Text(l10n.stockPutAwayCostOrder)),
+          ButtonSegment(value: PutAwayCostChoice.unknown, label: Text(l10n.stockPutAwayCostUnknown)),
+          ButtonSegment(value: PutAwayCostChoice.entered, label: Text(l10n.stockPutAwayCostEntered)),
+          ButtonSegment(value: PutAwayCostChoice.order, label: Text(l10n.stockPutAwayCostOrder)),
         ],
         selected: {p.cost},
         onSelectionChanged: (s) {
@@ -418,7 +418,7 @@ class PutAwayDraft {
           refresh();
         },
       ),
-      if (p.cost == _CostChoice.entered)
+      if (p.cost == PutAwayCostChoice.entered)
         AppAmountField(
           key: ValueKey('putaway-$n-total'),
           controller: p.total,
@@ -427,7 +427,7 @@ class PutAwayDraft {
           currency: this.context.currency,
           allowNegative: false,
         ),
-      if (p.cost == _CostChoice.order && foreign)
+      if (p.cost == PutAwayCostChoice.order && foreign)
         AppTextField(
           key: ValueKey('putaway-$n-rate'),
           controller: p.rate,
@@ -498,6 +498,3 @@ Future<bool> showPutAwaySheet(
   if (saved) onDone();
   return saved;
 }
-
-/// What a put-away part's cost is: not known, a total entered, or the order's price asserted.
-enum _CostChoice { unknown, entered, order }

@@ -4,7 +4,6 @@
 // and why an item was skipped. What a refused command says is the stock's one wording (stock_config_text.dart).
 import '../../../core/i18n/rate_format.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/item_group_params.dart';
 import '../domain/item_groups.dart';
 import '../domain/purchase_factor.dart';
 import 'item_group_units.dart';
