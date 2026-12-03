@@ -178,8 +178,9 @@ class DemoTillDrawer implements TillDrawerPort {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl12, 'not a till of this business', reason: 'till_unknown');
     if (!active && _openOn(tillId) != null) throw _refused(DkCode.dkl12, 'a till with an open session is closed first', reason: 'already_open');
+    final was = _tills[at];
     final saved = DrawerTill(id: tillId, name: clean, active: active, siteId: siteId,
-        denominations: _tills[at].denominations, receiptOffer: _tills[at].receiptOffer, drawerTransport: _tills[at].drawerTransport);
+        denominations: was.denominations, receiptOffer: was.receiptOffer, drawerTransport: was.drawerTransport);
     _tills[at] = saved;
     return _answered[requestId] = saved;
   }
@@ -195,15 +196,15 @@ class DemoTillDrawer implements TillDrawerPort {
     for (final v in values) {
       if (!current.contains(v)) throw _refused(DkCode.dkl02, 'a value the currency has no note or coin of', reason: 'denomination');
     }
-    final t = _tills[at];
     final picked = values.isEmpty ? null : [for (final v in current) if (values.contains(v)) v];
-    _tills[at] = t.withSettings(denominations: () => picked);
+    _tills[at] = _tills[at].withSettings(denominations: () => picked);
     return picked;
   }
 
   /// #4366 (1054) -- what a till offers of the receipt; the server's refusal for a till of another business.
   @override
-  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer}) async {
+  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId,
+      {required String tillId, required TillReceiptOffer? offer}) async {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
     _tills[at] = _tills[at].withSettings(receiptOffer: () => offer);
@@ -212,7 +213,8 @@ class DemoTillDrawer implements TillDrawerPort {
 
   /// #4368 (1063) -- what opens a till's cash drawer; the server's refusal for a till of another business.
   @override
-  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport}) async {
+  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId,
+      {required String tillId, required TillDrawerTransport? transport}) async {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
     _tills[at] = _tills[at].withSettings(drawerTransport: () => transport);
