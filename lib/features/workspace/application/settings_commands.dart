@@ -15,11 +15,7 @@ class SettingsCommands {
     final t = text.trim();
     return switch (definition.type) {
       SettingType.integer || SettingType.duration => int.tryParse(t),
-      SettingType.boolean => switch (t) {
-          'true' => true,
-          'false' => false,
-          _ => null,
-        },
+      SettingType.boolean => bool.tryParse(t),
       // Empty text is a value: the documented "nothing declared" state of a
       // text row, and a choice that lists '' (#2378 review).
       SettingType.text => t,
