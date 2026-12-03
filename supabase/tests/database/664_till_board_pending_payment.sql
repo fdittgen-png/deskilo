@@ -3,9 +3,10 @@
 -- without the proof, or of no payment's shape, changes nothing; the same request keeps since when; the owner's list
 -- shows it; a code that would connect the board to another till is refused while it keeps one, the same till is not;
 -- a code of another business is refused too, and a code given before the report is not claimed; once the board
--- reports none, the other till is allowed. Rolled back.
+-- reports none, the other till is allowed; another device naming the same id with its own secret blocks nothing.
+-- Rolled back.
 begin;
-select plan(12);
+select plan(13);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -28,7 +29,8 @@ $f$;
 create or replace function pg_temp.code_for(p_till int) returns text language sql as $f$
   select pg_temp.run_as(pg_temp.u(1), format(
     'select public.till_terminal_code_create_v1(%L, %L, %L, %L, %L)::text',
-    pg_temp.u(101), pg_temp.u(p_till), pg_temp.u(601), 'lcdwiki_e32r40t_v1', lpad('a1', 64, '0')))
+    pg_temp.u(101), pg_temp.u(p_till), pg_temp.u(601), 'lcdwiki_e32r40t_v1',
+    encode(extensions.digest(decode(repeat('b', 64), 'hex'), 'sha256'), 'hex')))
 $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
@@ -81,16 +83,27 @@ select is(pg_temp.run_as(pg_temp.u(1), format('select (public.till_terminals_v1(
 
 select is(pg_temp.code_for(402), 'ERR DKL02', 'a code connecting the board to another till is refused while it keeps a payment');
 select is(pg_temp.run_as(pg_temp.u(2), format('select public.till_terminal_code_create_v1(%L, %L, %L, %L, %L)::text',
-  pg_temp.u(102), pg_temp.u(403), pg_temp.u(601), 'lcdwiki_e32r40t_v1', lpad('a1', 64, '0'))), 'ERR DKL02',
+  pg_temp.u(102), pg_temp.u(403), pg_temp.u(601), 'lcdwiki_e32r40t_v1',
+  encode(extensions.digest(decode(repeat('b', 64), 'hex'), 'sha256'), 'hex'))), 'ERR DKL02',
   'nor is one of another business while it keeps a payment');
-select is(public.till_terminal_claim_v1(current_setting('t.early'), pg_temp.u(601), lpad('a1', 64, '0'), '1.0.4', 'v1', pg_temp.u(901)) ->> 'reason',
+select is(public.till_terminal_claim_v1(current_setting('t.early'), pg_temp.u(601), encode(extensions.digest(decode(repeat('b', 64), 'hex'), 'sha256'), 'hex'), '1.0.4', 'v1', pg_temp.u(901)) ->> 'reason',
   'pending_payment', 'a code given before the report connects the board to no other till');
 select ok(pg_temp.code_for(401) like '{%', 'a code for its own till is not');
 
 select is(public.till_terminal_pending_report_v1(pg_temp.u(601), repeat('b', 64), null) ->> 'ok', 'true',
   'the board reports it keeps none');
+-- another device naming the same id in another business, with its own secret, keeping a payment of its own
+insert into public.till_terminals (id, workspace_id, till_id, device_id, board_profile, fingerprint, firmware, protocol,
+                                   secret_hash, status, approved_at, pending_payment, pending_since)
+values (pg_temp.u(502), pg_temp.u(102), pg_temp.u(403), pg_temp.u(601), 'lcdwiki_e32r40t_v1', 'EF56-AB12', '1.0.4', 'v1',
+        encode(extensions.digest(decode(repeat('c', 64), 'hex'), 'sha256'), 'hex'), 'paired', now(),
+        current_setting('t.pay')::jsonb, now());
 select ok(pg_temp.code_for(402) like '{%' and (select pending_since is null from public.till_terminals where id = pg_temp.u(501)),
   'then another till is allowed, and since when is gone');
+select ok(pg_temp.run_as(pg_temp.u(2), format('select public.till_terminal_code_create_v1(%L, %L, %L, %L, %L)::text',
+  pg_temp.u(102), pg_temp.u(403), pg_temp.u(601), 'lcdwiki_e32r40t_v1',
+  encode(extensions.digest(decode(repeat('b', 64), 'hex'), 'sha256'), 'hex'))) like '{%',
+  'a device naming the board''s id with another secret blocks nothing: the board is its id and its secret');
 
 select * from finish();
 rollback;

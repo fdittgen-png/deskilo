@@ -13,6 +13,7 @@
 --   * till_terminal_code_create_v1 refuses a code that would connect the board to another till, of this business or
 --     another, while it keeps one, and till_terminal_claim_v1 refuses such a code given before the board reported it:
 --     the payment is settled under the till and business it was made in.
+--     The board is the same board by its id AND its secret's sha256: another device naming the same id blocks nothing.
 
 alter table public.till_terminals
   add column pending_payment jsonb,
@@ -119,8 +120,8 @@ begin
     raise exception 'not a till board''s QR code' using errcode = 'DKL02', detail = '{"reason": "board"}';
   end if;
   if exists (select 1 from public.till_terminals d
-              where d.device_id = p_device_id and d.status <> 'revoked' and d.pending_payment is not null
-                and (d.workspace_id <> p_workspace_id or d.till_id <> p_till_id)) then
+              where d.device_id = p_device_id and d.secret_hash = p_secret_hash and d.status <> 'revoked'
+                and d.pending_payment is not null and (d.workspace_id <> p_workspace_id or d.till_id <> p_till_id)) then
     raise exception 'this board keeps a payment not settled' using errcode = 'DKL02', detail = '{"reason": "pending_payment"}';
   end if;
   v_minutes := least(15, greatest(1, coalesce((public.setting_value(p_workspace_id, 'counter.terminal_pair_minutes') #>> '{}')::int, 5)));
@@ -198,8 +199,8 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'scope_mismatch');
   end if;
   if exists (select 1 from public.till_terminals d
-              where d.device_id = p_device_id and d.status <> 'revoked' and d.pending_payment is not null
-                and (d.workspace_id <> v_row.workspace_id or d.till_id <> v_row.till_id)) then
+              where d.device_id = p_device_id and d.secret_hash = v_row.secret_hash and d.status <> 'revoked'
+                and d.pending_payment is not null and (d.workspace_id <> v_row.workspace_id or d.till_id <> v_row.till_id)) then
     return jsonb_build_object('ok', false, 'reason', 'pending_payment');
   end if;
   insert into public.till_terminals

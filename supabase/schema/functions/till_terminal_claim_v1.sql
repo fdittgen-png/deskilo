@@ -49,8 +49,8 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'scope_mismatch');
   end if;
   if exists (select 1 from public.till_terminals d
-              where d.device_id = p_device_id and d.status <> 'revoked' and d.pending_payment is not null
-                and (d.workspace_id <> v_row.workspace_id or d.till_id <> v_row.till_id)) then
+              where d.device_id = p_device_id and d.secret_hash = v_row.secret_hash and d.status <> 'revoked'
+                and d.pending_payment is not null and (d.workspace_id <> v_row.workspace_id or d.till_id <> v_row.till_id)) then
     return jsonb_build_object('ok', false, 'reason', 'pending_payment');
   end if;
   insert into public.till_terminals
