@@ -6,5 +6,21 @@
   "tillTseSignature": "Signature : {signature}",
   "tillTseSerial": "N° de série TSE : {serial}",
   "tillTseClient": "N° de série de la caisse : {serial}",
-  "tillTseFailed": "Panne de la TSE : ce ticket n'est pas signé par la TSE"
+  "tillTseFailed": "Panne de la TSE : ce ticket n'est pas signé par la TSE",
+  "tillTseConnectionTitle": "TSE (Allemagne)",
+  "tillTseConnect": "Connecter",
+  "tillTseTssId": "ID de la TSS",
+  "tillTseTssInvalid": "L'ID de la TSS est l'identifiant que fiskaly affiche pour la TSS (un UUID).",
+  "tillTseSecretMissing": "Saisissez-le une fois : il est gardé sur le serveur et n'est plus jamais affiché.",
+  "tillTseOwnerOnly": "Seul le propriétaire connecte la TSE.",
+  "tillTseConnected": "Connectée : {clients} caisses signent, {outages} pannes de TSE ouvertes.",
+  "tillTseNotConnected": "Non connectée : en Allemagne, une vente est définitive une fois signée par une TSE.",
+  "tillTseTest": "Test",
+  "tillTseLive": "Production",
+  "tillTseApiKey": "Clé d'API",
+  "tillTseApiSecret": "Secret d'API",
+  "tillTseAdminPin": "PIN admin de la TSS",
+  "tillTseSecretSet": "Défini. Laissez vide pour le garder.",
+  "featureCounterTseDeTitle": "TSE à la caisse (Allemagne)",
+  "featureCounterTseDeDesc": "Une caisse allemande fait signer chaque vente par une TSE en ligne (fiskaly SIGN DE) : le propriétaire connecte la TSS sous « Tiroir-caisse », et le ticket imprime ce que la TSE a signé, ou la panne."
 }

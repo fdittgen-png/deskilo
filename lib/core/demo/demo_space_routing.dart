@@ -80,6 +80,7 @@ import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/demo_till_lots.dart' show DemoTillStock;
 import 'data/demo_till_saturday.dart' show seedDemoSaturday;
+import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
@@ -497,6 +498,8 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
     drawer: drawers.at(key),
     country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
+    // #4369 -- where the TSE is offered (Germany), the Demo's TSE signs the till's sales
+    tse: demoTseSignerFor(fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode),
   );
   return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()..seedGiftBaskets()) : till; // #4367, #4372
 });

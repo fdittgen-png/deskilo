@@ -105,6 +105,7 @@
         "counterTagSales": false,
         "counterTillLayout": false,
         "counterTillSessions": false,
+        "counterTseDe": false,
         "customFields": false,
         "customRoles": true,
         "customerQuotes": false,

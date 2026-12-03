@@ -151,6 +151,7 @@ Future<void> main() async {
         businessWorkspacesFromApp, // #4167
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, // #4367
+        tseConnectionPortFromApp, // #4369
         tillSessionsFromApp, // #4367
         tillTagReaderFromApp, // #4372
         drawerSettingsFromApp, // #4367

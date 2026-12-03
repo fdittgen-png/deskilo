@@ -21000,6 +21000,18 @@ abstract class AppLocalizations {
   /// **'Till sessions and day close'**
   String get featureCounterTillSessionsTitle;
 
+  /// #4369 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage.'**
+  String get featureCounterTseDeDesc;
+
+  /// #4369 the feature: the German TSE at the till
+  ///
+  /// In en, this message translates to:
+  /// **'TSE at the till (Germany)'**
+  String get featureCounterTseDeTitle;
+
   /// #2454 feature availability by country
   ///
   /// In en, this message translates to:
@@ -72293,11 +72305,47 @@ abstract class AppLocalizations {
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
 
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Admin PIN of the TSS'**
+  String get tillTseAdminPin;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get tillTseApiKey;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API secret'**
+  String get tillTseApiSecret;
+
   /// #4369 a German receipt's TSE line, printed as the TSE returned the value
   ///
   /// In en, this message translates to:
   /// **'Till serial: {serial}'**
   String tillTseClient(String serial);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get tillTseConnect;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connected: {clients} tills signing, {outages} TSE outages open.'**
+  String tillTseConnected(int clients, int outages);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSE (Germany)'**
+  String get tillTseConnectionTitle;
 
   /// #4369 a German receipt's TSE line, printed as the TSE returned the value
   ///
@@ -72317,6 +72365,36 @@ abstract class AppLocalizations {
   /// **'TSE failure: this receipt is not signed by the TSE'**
   String get tillTseFailed;
 
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tillTseLive;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected: in Germany a sale is final once a TSE signs it.'**
+  String get tillTseNotConnected;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner connects the TSE.'**
+  String get tillTseOwnerOnly;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it once: it is kept on the server and never shown again.'**
+  String get tillTseSecretMissing;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Set. Leave it empty to keep it.'**
+  String get tillTseSecretSet;
+
   /// #4369 a German receipt's TSE line, printed as the TSE returned the value
   ///
   /// In en, this message translates to:
@@ -72335,11 +72413,29 @@ abstract class AppLocalizations {
   /// **'Start: {time}'**
   String tillTseStart(String time);
 
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get tillTseTest;
+
   /// #4369 a German receipt's TSE line, printed as the TSE returned the value
   ///
   /// In en, this message translates to:
   /// **'TSE transaction: {number}'**
   String tillTseTransaction(String number);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSS ID'**
+  String get tillTseTssId;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The TSS ID is the id fiskaly shows for the TSS (a UUID).'**
+  String get tillTseTssInvalid;
 
   /// #4574 a weighed item sold by price
   ///

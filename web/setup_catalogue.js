@@ -794,6 +794,10 @@ window.SETUP_REGISTRY={
   [
    "counterTagSales",
    false
+  ],
+  [
+   "counterTseDe",
+   false
   ]
  ],
  "requires": {
@@ -939,7 +943,8 @@ window.SETUP_REGISTRY={
   "vatFilingProfiles": "vatDeclarations",
   "invoiceCreditNotes": "standaloneInvoicing",
   "sessions": "services",
-  "counterTagSales": "counterTillSessions"
+  "counterTagSales": "counterTillSessions",
+  "counterTseDe": "counterTillSessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -947,6 +952,9 @@ window.SETUP_REGISTRY={
   ],
   "mtdSubmission": [
    "GB"
+  ],
+  "counterTseDe": [
+   "DE"
   ]
  },
  "permissions": [
@@ -2024,7 +2032,8 @@ window.SETUP_PROCESSES=[
      "counterCashReasons",
      "counterStockOnKeys",
      "tillCategories",
-     "counterTagSales"
+     "counterTagSales",
+     "counterTseDe"
     ]
    }
   ]
@@ -2591,7 +2600,8 @@ window.SETUP_LEVELS={
       "counterStockOnKeys",
       "tillCategories",
       "stockCountReasons",
-      "counterTagSales"
+      "counterTagSales",
+      "counterTseDe"
      ],
      "needs": {
       "money": "invoices"

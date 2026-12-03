@@ -35,10 +35,11 @@ import 'offline_review.dart';
 import 'open_sheet.dart';
 import 'terminal_console.dart';
 import 'till_edit_sheet.dart';
+import 'tse_connection_sheet.dart';
 
 /// The drawer screen. [canManage] is whether the person may add and edit tills (the sites' managers).
 class TillDrawerScreen extends ConsumerWidget {
-  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none]});
+  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false});
 
   /// The open business; null while it is being read.
   final String? workspaceId;
@@ -54,6 +55,11 @@ class TillDrawerScreen extends ConsumerWidget {
   /// #4368 -- what a till's sheet offers to open its cash drawer, by the business's features.
   final List<TillDrawerTransport> drawerTransports;
 
+  /// #4369 -- whether the business's TSE connection is shown (Germany, to whom manages the sites), and whether the
+  /// person connects it (the owner).
+  final bool showTse;
+  final bool ownsTse;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -64,6 +70,8 @@ class TillDrawerScreen extends ConsumerWidget {
         actions: [
           if (canCloseDay)
             TextButton(key: const ValueKey('drawer-day-close'), onPressed: () => context.push('/till/day'), child: Text(l10n.tillDayTitle)),
+          if (showTse && workspaceId != null)
+            TextButton(key: const ValueKey('drawer-tse'), onPressed: () => _openTse(context, ref, workspaceId), child: Text(l10n.tillTseConnectionTitle)),
           HelpDot(l10n.tillDrawerTitle, anchor: HelpAnchor.moneyTillDrawer)],
       ),
       floatingActionButton: canManage && workspaceId != null
@@ -76,6 +84,19 @@ class TillDrawerScreen extends ConsumerWidget {
           : null,
       body: workspaceId == null ? const LoadingView() : _Tills(workspaceId: workspaceId, currency: currency, canManage: canManage, showBoards: showBoards, drawerTransports: drawerTransports),
     );
+  }
+
+  /// #4369 -- the TSE connection: its status, and for the owner the sheet that connects it.
+  Future<void> _openTse(BuildContext context, WidgetRef ref, String workspaceId) async {
+    final port = ref.read(tseConnectionPortProvider);
+    final status = await ref.read(tseStatusProvider(workspaceId).future);
+    if (!context.mounted) return;
+    final connected = await showTseConnectionSheet(
+      context,
+      status: status,
+      connect: ownsTse ? (tssId, environment, secrets) => port.connect(workspaceId, tssId: tssId, environment: environment, secrets: secrets) : null,
+    );
+    if (connected) ref.invalidate(tseStatusProvider(workspaceId));
   }
 }
 

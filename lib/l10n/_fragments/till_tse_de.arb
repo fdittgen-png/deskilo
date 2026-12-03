@@ -6,5 +6,21 @@
   "tillTseSignature": "Signatur: {signature}",
   "tillTseSerial": "TSE-Seriennummer: {serial}",
   "tillTseClient": "Kassen-Seriennummer: {serial}",
-  "tillTseFailed": "TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert"
+  "tillTseFailed": "TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert",
+  "tillTseConnectionTitle": "TSE (Deutschland)",
+  "tillTseConnect": "Verbinden",
+  "tillTseTssId": "TSS-ID",
+  "tillTseTssInvalid": "Die TSS-ID ist die ID, die fiskaly für die TSS anzeigt (eine UUID).",
+  "tillTseSecretMissing": "Einmal eingeben: Es wird auf dem Server verwahrt und nie wieder angezeigt.",
+  "tillTseOwnerOnly": "Nur der Inhaber verbindet die TSE.",
+  "tillTseConnected": "Verbunden: {clients} Kassen signieren, {outages} TSE-Ausfälle offen.",
+  "tillTseNotConnected": "Nicht verbunden: In Deutschland ist ein Verkauf abgeschlossen, sobald eine TSE ihn signiert.",
+  "tillTseTest": "Test",
+  "tillTseLive": "Live",
+  "tillTseApiKey": "API-Schlüssel",
+  "tillTseApiSecret": "API-Geheimnis",
+  "tillTseAdminPin": "Admin-PIN der TSS",
+  "tillTseSecretSet": "Gesetzt. Leer lassen, um es zu behalten.",
+  "featureCounterTseDeTitle": "TSE an der Kasse (Deutschland)",
+  "featureCounterTseDeDesc": "Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall."
 }

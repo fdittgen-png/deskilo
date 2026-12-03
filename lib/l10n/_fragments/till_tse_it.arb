@@ -6,5 +6,21 @@
   "tillTseSignature": "Firma: {signature}",
   "tillTseSerial": "N. di serie TSE: {serial}",
   "tillTseClient": "N. di serie della cassa: {serial}",
-  "tillTseFailed": "Guasto della TSE: questo scontrino non è firmato dalla TSE"
+  "tillTseFailed": "Guasto della TSE: questo scontrino non è firmato dalla TSE",
+  "tillTseConnectionTitle": "TSE (Germania)",
+  "tillTseConnect": "Collega",
+  "tillTseTssId": "ID della TSS",
+  "tillTseTssInvalid": "L'ID della TSS è l'identificativo che fiskaly mostra per la TSS (un UUID).",
+  "tillTseSecretMissing": "Inseritelo una volta: viene custodito sul server e non viene più mostrato.",
+  "tillTseOwnerOnly": "Solo il titolare collega la TSE.",
+  "tillTseConnected": "Collegata: {clients} casse firmano, {outages} guasti della TSE aperti.",
+  "tillTseNotConnected": "Non collegata: in Germania una vendita è definitiva quando una TSE la firma.",
+  "tillTseTest": "Test",
+  "tillTseLive": "Produzione",
+  "tillTseApiKey": "Chiave API",
+  "tillTseApiSecret": "Segreto API",
+  "tillTseAdminPin": "PIN di amministrazione della TSS",
+  "tillTseSecretSet": "Impostato. Lasciate vuoto per mantenerlo.",
+  "featureCounterTseDeTitle": "TSE alla cassa (Germania)",
+  "featureCounterTseDeDesc": "Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto."
 }

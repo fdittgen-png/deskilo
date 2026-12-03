@@ -22,6 +22,7 @@ import 'demo_stock_registry.dart';
 import 'demo_till_drawer.dart';
 import 'demo_till_lots.dart';
 import 'demo_till_parts.dart';
+import 'demo_tse_signer.dart';
 
 /// The server's refusal: its SQLSTATE as the code, its words as the message.
 PostgrestException _refused(String code, String message, {String? reason, int? max}) => demoTillRefused(code, message, reason: reason, max: max);
@@ -133,12 +134,15 @@ typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTim
 typedef DemoSeededLine = ({String label, String quantity, String unit, int each, bool goods});
 
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
-  DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing()});
+  DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse});
 
   /// #4476 -- the Demo business's discount limit and its cashier's right to change a price.
   @override final DemoTillPricing pricing;
 
   final String country;
+
+  /// #4369 -- the German till's TSE: it signs each sale, or fails while it is out; null where no TSE signs.
+  final DemoTseSigner? tse;
   final String currency;
   final int vatPercent;
 
@@ -372,6 +376,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
         'confirmed': false,
       },
       'corrects': null,
+      'tse': ?tse?.sign(number: sold.number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: t.grossMinor),
     };
     rec
       ..state = 'finalized'

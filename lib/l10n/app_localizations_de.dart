@@ -13108,6 +13108,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kassensitzungen und Tagesabschluss';
 
   @override
+  String get featureCounterTseDeDesc =>
+      'Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall.';
+
+  @override
+  String get featureCounterTseDeTitle => 'TSE an der Kasse (Deutschland)';
+
+  @override
   String get featureCountriesEuName => 'der Europäischen Union';
 
   @override
@@ -45497,9 +45504,29 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillTseAdminPin => 'Admin-PIN der TSS';
+
+  @override
+  String get tillTseApiKey => 'API-Schlüssel';
+
+  @override
+  String get tillTseApiSecret => 'API-Geheimnis';
+
+  @override
   String tillTseClient(String serial) {
     return 'Kassen-Seriennummer: $serial';
   }
+
+  @override
+  String get tillTseConnect => 'Verbinden';
+
+  @override
+  String tillTseConnected(int clients, int outages) {
+    return 'Verbunden: $clients Kassen signieren, $outages TSE-Ausfälle offen.';
+  }
+
+  @override
+  String get tillTseConnectionTitle => 'TSE (Deutschland)';
 
   @override
   String tillTseCounter(String counter) {
@@ -45514,6 +45541,23 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillTseFailed =>
       'TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert';
+
+  @override
+  String get tillTseLive => 'Live';
+
+  @override
+  String get tillTseNotConnected =>
+      'Nicht verbunden: In Deutschland ist ein Verkauf abgeschlossen, sobald eine TSE ihn signiert.';
+
+  @override
+  String get tillTseOwnerOnly => 'Nur der Inhaber verbindet die TSE.';
+
+  @override
+  String get tillTseSecretMissing =>
+      'Einmal eingeben: Es wird auf dem Server verwahrt und nie wieder angezeigt.';
+
+  @override
+  String get tillTseSecretSet => 'Gesetzt. Leer lassen, um es zu behalten.';
 
   @override
   String tillTseSerial(String serial) {
@@ -45531,9 +45575,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillTseTest => 'Test';
+
+  @override
   String tillTseTransaction(String number) {
     return 'TSE-Transaktion: $number';
   }
+
+  @override
+  String get tillTseTssId => 'TSS-ID';
+
+  @override
+  String get tillTseTssInvalid =>
+      'Die TSS-ID ist die ID, die fiskaly für die TSS anzeigt (eine UUID).';
 
   @override
   String get tillWeighByPrice => 'Nach Preis';
