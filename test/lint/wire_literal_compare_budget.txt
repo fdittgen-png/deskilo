@@ -4,10 +4,8 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 37 in 18 files
-2 lib/features/directory/presentation/directory_row.dart
+# total 33 in 16 files
 2 lib/features/directory/presentation/public_page_editor.dart
-2 lib/features/events/presentation/validation_workflow.dart
 2 lib/features/mcp/presentation/eligibility_review_screen.dart
 2 lib/features/mcp/presentation/mcp_operation_labels.dart
 2 lib/features/mcp/presentation/widgets/mcp_consent_parts.dart
