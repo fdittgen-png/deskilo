@@ -9,16 +9,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/booking_policies.dart';
 import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/capacity_kpi_card.dart';
 import 'availability_actions.dart';
@@ -51,6 +53,9 @@ class AvailabilityScreen extends ConsumerWidget {
     final policies =
         ref.watch(bookingPoliciesProvider).value ?? const BookingPolicies();
     final actions = AvailabilityActions(context, ref);
+    final capacityShown =
+        features.contains(WorkspaceFeature.capacityKpi) &&
+        ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewAnalytics);
     // #3946 — a reload that failed is said, above the form that keeps the
     // last value; Try again repeats the reads that failed.
     final reads = <(AsyncValue<Object?>, void Function())>[
@@ -81,9 +86,9 @@ class AvailabilityScreen extends ConsumerWidget {
           AsyncValue(value: final granularity?),
           AsyncValue(value: final closures?),
         ) =>
-          FormScroll(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-            children: [
+          SectionedPage(
+            id: 'availability',
+            header: [
               // A slot that is always there: the form below keeps its
               // elements (and the keyboard on them) as the banner comes
               // and goes.
@@ -100,28 +105,110 @@ class AvailabilityScreen extends ConsumerWidget {
                         },
                       ),
               ),
-              // #606 — contextual how-to; gated inside the widget.
+              // The contextual how-to; gated inside the widget.
               const HelpHint(HelpHintId.availability),
-              AvailabilityWeekdays(actions: actions, open: open),
-              AvailabilityGranularity(
-                actions: actions,
-                granularity: granularity,
-                workingHoursOn: workingHoursOn,
+            ],
+            sections: [
+              PageSection(
+                id: 'weekdays',
+                title: l10n.availabilityOpenWeekdays,
+                help: HelpDot(
+                  l10n.availabilityTitle,
+                  anchor: AvailabilityHelpAnchor.availabilityOpenWeekdays,
+                ),
+                children: [
+                  AvailabilityWeekdays(
+                    actions: actions,
+                    open: open,
+                    headed: false,
+                  ),
+                ],
+              ),
+              PageSection(
+                id: 'granularity',
+                title: l10n.availabilityGranularityTitle,
+                description: l10n.availabilityGranularityDescription,
+                help: HelpDot(
+                  l10n.availabilityTitle,
+                  anchor: AvailabilityHelpAnchor.availabilityGranularity,
+                ),
+                children: [
+                  AvailabilityGranularity(
+                    actions: actions,
+                    granularity: granularity,
+                    workingHoursOn: workingHoursOn,
+                    headed: false,
+                  ),
+                ],
               ),
               if (workingHoursOn)
-                AvailabilityWorkHours(
-                  actions: actions,
-                  workHours: workHours,
-                  granularity: granularity,
+                PageSection(
+                  id: 'hours',
+                  title: l10n.availabilityWorkHoursTitle,
+                  description: l10n.availabilityWorkHoursDescription,
+                  help: HelpDot(
+                    l10n.helpTopicWorkingHours,
+                    anchor: AvailabilityHelpAnchor.availabilityWorkingHours,
+                  ),
+                  children: [
+                    AvailabilityWorkHours(
+                      actions: actions,
+                      workHours: workHours,
+                      granularity: granularity,
+                      headed: false,
+                    ),
+                  ],
                 ),
-              if (policiesOn)
-                AvailabilityPolicies(actions: actions, policies: policies),
-              AvailabilityClosures(
-                actions: actions,
-                closures: closures,
-                holidaysOn: holidaysOn,
+              if (policiesOn) ...[
+                PageSection(
+                  id: 'policies',
+                  title: l10n.featureBookingPoliciesTitle,
+                  help: HelpDot(
+                    l10n.featureBookingPoliciesTitle,
+                    anchor: AvailabilityHelpAnchor.availabilityPolicies,
+                  ),
+                  children: [
+                    AvailabilityPolicies(actions: actions, policies: policies),
+                  ],
+                ),
+                PageSection(
+                  id: 'limits',
+                  title: l10n.helpTopicBookingLimits,
+                  description: l10n.policyLimitsDesc,
+                  help: HelpDot(
+                    l10n.helpTopicBookingLimits,
+                    anchor: AvailabilityHelpAnchor.availabilityLimits,
+                  ),
+                  children: [
+                    AvailabilityLimits(actions: actions, policies: policies),
+                  ],
+                ),
+              ],
+              PageSection(
+                id: 'closures',
+                title: l10n.availabilityClosureDays,
+                help: HelpDot(
+                  l10n.helpTopicWorkingHours,
+                  anchor: AvailabilityHelpAnchor.availabilityClosureDays,
+                ),
+                children: [
+                  AvailabilityClosures(
+                    actions: actions,
+                    closures: closures,
+                    holidaysOn: holidaysOn,
+                    headed: false,
+                  ),
+                ],
               ),
-              const CapacityKpiCard(), // #1918, gated inside
+              // The figure is shown to whoever may see the analytics, where
+              // the feature is on: the card asks the same of itself.
+              if (capacityShown)
+                PageSection(
+                  id: 'capacity',
+                  title: l10n.capacityKpiTitle,
+                  padded: true,
+                  children: const [CapacityKpiCard(framed: false)],
+                ),
             ],
           ),
         (AsyncError(:final error), _, _) ||

@@ -22,8 +22,8 @@ import 'kit_metrics.dart';
 
 /// The measures of a sectioned page.
 abstract final class SectionedPageMetrics {
-  // content-fit: a section name of two or three words beside a card that still holds a switch row with its subtitle
-  static const double besideMinWidth = 760;
+  // content-fit: a section name beside a card that keeps about the width of a form column, so a row of the card wraps no more than it does on a phone held sideways
+  static const double besideMinWidth = 880;
 
   /// The widest the page is drawn, the names and the cards together.
   static const double maxWidth = 1120;
