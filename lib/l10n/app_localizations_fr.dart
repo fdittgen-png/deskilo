@@ -14016,6 +14016,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Catalogue de services et suivi des consommations.';
 
   @override
+  String get featureSessionsDesc =>
+      'Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l\'entreprise dans ses salles.';
+
+  @override
+  String get featureSessionsTitle => 'Cours et rendez-vous';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Les factures regroupées en une seule disparaissent des listes et se rangent sous la facture de regroupement, qui porte toutes leurs lignes. Sur une facture regroupée, toute opération est désactivée ; il ne reste que son PDF, tamponné du numéro dans lequel elle a été regroupée. Désactivé : les factures regroupées restent listées à côté de la facture de regroupement.';
 
@@ -31554,6 +31561,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSession =>
       'Votre session a expiré. Reconnectez-vous, puis réessayez.';
+
+  @override
+  String get refusalSessionAppointmentCapacity =>
+      'Un rendez-vous est pour une seule personne.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Seul l\'intervenant peut accepter de figurer sur la page publique.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Cet intervenant ne propose pas cette prestation.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'L\'intervenant est déjà pris à ce moment-là.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Une séance sur place a besoin de sa salle.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'La salle est déjà prise à ce moment-là.';
+
+  @override
+  String get refusalSessionRule =>
+      'Cette modification enfreint une règle des cours et rendez-vous.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
 
   @override
   String get refusalStockConfig =>

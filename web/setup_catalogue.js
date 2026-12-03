@@ -786,6 +786,10 @@ window.SETUP_REGISTRY={
   [
    "invoiceCreditNotes",
    false
+  ],
+  [
+   "sessions",
+   false
   ]
  ],
  "requires": {
@@ -929,7 +933,8 @@ window.SETUP_REGISTRY={
   "accountingExportProfiles": "accountingConnectors",
   "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations",
-  "invoiceCreditNotes": "standaloneInvoicing"
+  "invoiceCreditNotes": "standaloneInvoicing",
+  "sessions": "services"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1999,6 +2004,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "services",
      "serviceCategories",
+     "sessions",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",

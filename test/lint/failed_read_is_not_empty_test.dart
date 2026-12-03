@@ -75,6 +75,7 @@ const _ceilings = <String, int>{
   'lib/features/search': 0,
   // #4489: the places and items of the groups screen, an item's tags, the
   // reorder sheet's suppliers and the units of a line.
+  'lib/features/sessions': 0,
   'lib/features/stock': 4,
   'lib/features/task_recorder': 4,
   'lib/features/visits': 1,
