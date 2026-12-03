@@ -139,7 +139,10 @@ Future<_Boards> _pump(
       tillBoardPortProvider.overrideWithValue(port),
       tillLayoutPortProvider.overrideWithValue(_Published(published)),
       servicesProvider.overrideWith(
-        (ref) async => const [ServiceItem(id: 'tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true)],
+        (ref) async => const [
+          ServiceItem(id: 'tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true),
+          ServiceItem(id: 'cup', workspaceId: 'ws-1', name: 'Cup', priceCents: 900, active: true, sellable: false),
+        ],
       ),
       tillDrawerProvider('ws-1').overrideWith(
         (ref) async => const [
@@ -262,6 +265,7 @@ void main() {
                   cells: [
                     TillCell(kindWire: 'item_key', col: 0, row: 0, params: {'item_id': 'tea'}),
                     TillCell(kindWire: 'item_key', col: 1, row: 0, params: {'item_id': 'gone'}),
+                    TillCell(kindWire: 'item_key', col: 3, row: 0, params: {'item_id': 'cup'}),
                     TillCell(kindWire: 'function_key', col: 2, row: 0, params: {'function': 'pay_card'}),
                   ],
                 ),
@@ -275,7 +279,8 @@ void main() {
         expect(find.byKey(const ValueKey('till-board-preview-page-0')), findsOneWidget);
         expect(find.text('Tea'), findsOneWidget, reason: 'an item key named by its item');
         expect(find.text(_l10n.devicePairingPreviewAppOnly(_l10n.tillLayoutFnCard)), findsOneWidget);
-        expect(find.text(_l10n.devicePairingPreviewGone(1)), findsOneWidget);
+        // an item gone and an item kept but off sale: both greyed out, as the board's catalogue leaves them out
+        expect(find.text(_l10n.devicePairingPreviewGone(2)), findsOneWidget);
       });
 
       testWidgets('#4455 a till with no published layout: the board makes its keys from the items', (tester) async {

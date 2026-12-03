@@ -28,7 +28,8 @@ mixin _$ServiceItem {
  String get categoryId;/// #3552 — shown on the public page only when the business says so.
  bool get isPublic;/// #3552 — the order within its category.
  int get sortOrder;/// #4547 — its stock is managed (`services.stockable`): what makes it a product rather than a service ([kind]).
- bool get stockable;/// #992 — the server's stamp on this row.
+ bool get stockable;/// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
+ bool get sellable;/// #992 — the server's stamp on this row.
  SystemColumns get system;
 /// Create a copy of ServiceItem
 /// with the given fields replaced by the non-null parameter values.
@@ -41,20 +42,20 @@ $ServiceItemCopyWith<ServiceItem> get copyWith => _$ServiceItemCopyWithImpl<Serv
 @override
 bool operator ==(Object other) {
   final _this = this as ServiceItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.workspaceId, _this.workspaceId) || other.workspaceId == _this.workspaceId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.priceCents, _this.priceCents) || other.priceCents == _this.priceCents)&&(identical(other.active, _this.active) || other.active == _this.active)&&(identical(other.vatRateId, _this.vatRateId) || other.vatRateId == _this.vatRateId)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&(identical(other.supplyClass, _this.supplyClass) || other.supplyClass == _this.supplyClass)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.isPublic, _this.isPublic) || other.isPublic == _this.isPublic)&&(identical(other.sortOrder, _this.sortOrder) || other.sortOrder == _this.sortOrder)&&(identical(other.stockable, _this.stockable) || other.stockable == _this.stockable)&&(identical(other.system, _this.system) || other.system == _this.system));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.workspaceId, _this.workspaceId) || other.workspaceId == _this.workspaceId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.priceCents, _this.priceCents) || other.priceCents == _this.priceCents)&&(identical(other.active, _this.active) || other.active == _this.active)&&(identical(other.vatRateId, _this.vatRateId) || other.vatRateId == _this.vatRateId)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&(identical(other.supplyClass, _this.supplyClass) || other.supplyClass == _this.supplyClass)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.isPublic, _this.isPublic) || other.isPublic == _this.isPublic)&&(identical(other.sortOrder, _this.sortOrder) || other.sortOrder == _this.sortOrder)&&(identical(other.stockable, _this.stockable) || other.stockable == _this.stockable)&&(identical(other.sellable, _this.sellable) || other.sellable == _this.sellable)&&(identical(other.system, _this.system) || other.system == _this.system));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ServiceItem;
-  return Object.hash(runtimeType,_this.id,_this.workspaceId,_this.name,_this.priceCents,_this.active,_this.vatRateId,_this.stock,_this.supplyClass,_this.description,_this.durationMinutes,_this.category,_this.categoryId,_this.isPublic,_this.sortOrder,_this.stockable,_this.system);
+  return Object.hash(runtimeType,_this.id,_this.workspaceId,_this.name,_this.priceCents,_this.active,_this.vatRateId,_this.stock,_this.supplyClass,_this.description,_this.durationMinutes,_this.category,_this.categoryId,_this.isPublic,_this.sortOrder,_this.stockable,_this.sellable,_this.system);
 }
 
 @override
 String toString() {
   final _this = this as ServiceItem;
-  return 'ServiceItem(id: ${_this.id}, workspaceId: ${_this.workspaceId}, name: ${_this.name}, priceCents: ${_this.priceCents}, active: ${_this.active}, vatRateId: ${_this.vatRateId}, stock: ${_this.stock}, supplyClass: ${_this.supplyClass}, description: ${_this.description}, durationMinutes: ${_this.durationMinutes}, category: ${_this.category}, categoryId: ${_this.categoryId}, isPublic: ${_this.isPublic}, sortOrder: ${_this.sortOrder}, stockable: ${_this.stockable}, system: ${_this.system})';
+  return 'ServiceItem(id: ${_this.id}, workspaceId: ${_this.workspaceId}, name: ${_this.name}, priceCents: ${_this.priceCents}, active: ${_this.active}, vatRateId: ${_this.vatRateId}, stock: ${_this.stock}, supplyClass: ${_this.supplyClass}, description: ${_this.description}, durationMinutes: ${_this.durationMinutes}, category: ${_this.category}, categoryId: ${_this.categoryId}, isPublic: ${_this.isPublic}, sortOrder: ${_this.sortOrder}, stockable: ${_this.stockable}, sellable: ${_this.sellable}, system: ${_this.system})';
 }
 
 
@@ -65,7 +66,7 @@ abstract mixin class $ServiceItemCopyWith<$Res>  {
   factory $ServiceItemCopyWith(ServiceItem value, $Res Function(ServiceItem) _then) = _$ServiceItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String workspaceId, String name, int priceCents, bool active, String vatRateId, int? stock, SupplyClass supplyClass, String description, int? durationMinutes, String category, String categoryId, bool isPublic, int sortOrder, bool stockable, SystemColumns system
+ String id, String workspaceId, String name, int priceCents, bool active, String vatRateId, int? stock, SupplyClass supplyClass, String description, int? durationMinutes, String category, String categoryId, bool isPublic, int sortOrder, bool stockable, bool sellable, SystemColumns system
 });
 
 
@@ -82,7 +83,7 @@ class _$ServiceItemCopyWithImpl<$Res>
 
 /// Create a copy of ServiceItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workspaceId = null,Object? name = null,Object? priceCents = null,Object? active = null,Object? vatRateId = null,Object? stock = freezed,Object? supplyClass = null,Object? description = null,Object? durationMinutes = freezed,Object? category = null,Object? categoryId = null,Object? isPublic = null,Object? sortOrder = null,Object? stockable = null,Object? system = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workspaceId = null,Object? name = null,Object? priceCents = null,Object? active = null,Object? vatRateId = null,Object? stock = freezed,Object? supplyClass = null,Object? description = null,Object? durationMinutes = freezed,Object? category = null,Object? categoryId = null,Object? isPublic = null,Object? sortOrder = null,Object? stockable = null,Object? sellable = null,Object? system = null,}) {
   return _then(ServiceItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
@@ -99,6 +100,7 @@ as String,categoryId: null == categoryId ? _self.categoryId : categoryId // igno
 as String,isPublic: null == isPublic ? _self.isPublic : isPublic // ignore: cast_nullable_to_non_nullable
 as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
 as int,stockable: null == stockable ? _self.stockable : stockable // ignore: cast_nullable_to_non_nullable
+as bool,sellable: null == sellable ? _self.sellable : sellable // ignore: cast_nullable_to_non_nullable
 as bool,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
 as SystemColumns,
   ));
@@ -182,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  SystemColumns system)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  bool sellable,  SystemColumns system)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ServiceItem() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.system);case _:
+return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.sellable,_that.system);case _:
   return orElse();
 
 }
@@ -203,10 +205,10 @@ return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.act
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  SystemColumns system)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  bool sellable,  SystemColumns system)  $default,) {final _that = this;
 switch (_that) {
 case _ServiceItem():
-return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.system);}
+return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.sellable,_that.system);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -220,10 +222,10 @@ return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.act
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  SystemColumns system)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String workspaceId,  String name,  int priceCents,  bool active,  String vatRateId,  int? stock,  SupplyClass supplyClass,  String description,  int? durationMinutes,  String category,  String categoryId,  bool isPublic,  int sortOrder,  bool stockable,  bool sellable,  SystemColumns system)?  $default,) {final _that = this;
 switch (_that) {
 case _ServiceItem() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.system);case _:
+return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.active,_that.vatRateId,_that.stock,_that.supplyClass,_that.description,_that.durationMinutes,_that.category,_that.categoryId,_that.isPublic,_that.sortOrder,_that.stockable,_that.sellable,_that.system);case _:
   return null;
 
 }
@@ -235,7 +237,7 @@ return $default(_that.id,_that.workspaceId,_that.name,_that.priceCents,_that.act
 
 
 class _ServiceItem implements ServiceItem {
-  const _ServiceItem({required this.id, required this.workspaceId, required this.name, required this.priceCents, required this.active, this.vatRateId = '', this.stock, this.supplyClass = SupplyClass.property, this.description = '', this.durationMinutes, this.category = '', this.categoryId = '', this.isPublic = false, this.sortOrder = 0, this.stockable = false, this.system = SystemColumns.none});
+  const _ServiceItem({required this.id, required this.workspaceId, required this.name, required this.priceCents, required this.active, this.vatRateId = '', this.stock, this.supplyClass = SupplyClass.property, this.description = '', this.durationMinutes, this.category = '', this.categoryId = '', this.isPublic = false, this.sortOrder = 0, this.stockable = false, this.sellable = true, this.system = SystemColumns.none});
   
 
 @override final  String id;
@@ -266,6 +268,8 @@ class _ServiceItem implements ServiceItem {
 @override@JsonKey() final  int sortOrder;
 /// #4547 — its stock is managed (`services.stockable`): what makes it a product rather than a service ([kind]).
 @override@JsonKey() final  bool stockable;
+/// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
+@override@JsonKey() final  bool sellable;
 /// #992 — the server's stamp on this row.
 @override@JsonKey() final  SystemColumns system;
 
@@ -279,18 +283,18 @@ _$ServiceItemCopyWith<_ServiceItem> get copyWith => __$ServiceItemCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceItem&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.name, name) || other.name == name)&&(identical(other.priceCents, priceCents) || other.priceCents == priceCents)&&(identical(other.active, active) || other.active == active)&&(identical(other.vatRateId, vatRateId) || other.vatRateId == vatRateId)&&(identical(other.stock, stock) || other.stock == stock)&&(identical(other.supplyClass, supplyClass) || other.supplyClass == supplyClass)&&(identical(other.description, description) || other.description == description)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isPublic, isPublic) || other.isPublic == isPublic)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.stockable, stockable) || other.stockable == stockable)&&(identical(other.system, system) || other.system == system));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceItem&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.name, name) || other.name == name)&&(identical(other.priceCents, priceCents) || other.priceCents == priceCents)&&(identical(other.active, active) || other.active == active)&&(identical(other.vatRateId, vatRateId) || other.vatRateId == vatRateId)&&(identical(other.stock, stock) || other.stock == stock)&&(identical(other.supplyClass, supplyClass) || other.supplyClass == supplyClass)&&(identical(other.description, description) || other.description == description)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isPublic, isPublic) || other.isPublic == isPublic)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.stockable, stockable) || other.stockable == stockable)&&(identical(other.sellable, sellable) || other.sellable == sellable)&&(identical(other.system, system) || other.system == system));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,workspaceId,name,priceCents,active,vatRateId,stock,supplyClass,description,durationMinutes,category,categoryId,isPublic,sortOrder,stockable,system);
+    return Object.hash(runtimeType,id,workspaceId,name,priceCents,active,vatRateId,stock,supplyClass,description,durationMinutes,category,categoryId,isPublic,sortOrder,stockable,sellable,system);
 }
 
 @override
 String toString() {
-    return 'ServiceItem(id: $id, workspaceId: $workspaceId, name: $name, priceCents: $priceCents, active: $active, vatRateId: $vatRateId, stock: $stock, supplyClass: $supplyClass, description: $description, durationMinutes: $durationMinutes, category: $category, categoryId: $categoryId, isPublic: $isPublic, sortOrder: $sortOrder, stockable: $stockable, system: $system)';
+    return 'ServiceItem(id: $id, workspaceId: $workspaceId, name: $name, priceCents: $priceCents, active: $active, vatRateId: $vatRateId, stock: $stock, supplyClass: $supplyClass, description: $description, durationMinutes: $durationMinutes, category: $category, categoryId: $categoryId, isPublic: $isPublic, sortOrder: $sortOrder, stockable: $stockable, sellable: $sellable, system: $system)';
 }
 
 
@@ -301,7 +305,7 @@ abstract mixin class _$ServiceItemCopyWith<$Res> implements $ServiceItemCopyWith
   factory _$ServiceItemCopyWith(_ServiceItem value, $Res Function(_ServiceItem) _then) = __$ServiceItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String workspaceId, String name, int priceCents, bool active, String vatRateId, int? stock, SupplyClass supplyClass, String description, int? durationMinutes, String category, String categoryId, bool isPublic, int sortOrder, bool stockable, SystemColumns system
+ String id, String workspaceId, String name, int priceCents, bool active, String vatRateId, int? stock, SupplyClass supplyClass, String description, int? durationMinutes, String category, String categoryId, bool isPublic, int sortOrder, bool stockable, bool sellable, SystemColumns system
 });
 
 
@@ -318,7 +322,7 @@ class __$ServiceItemCopyWithImpl<$Res>
 
 /// Create a copy of ServiceItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? workspaceId = null,Object? name = null,Object? priceCents = null,Object? active = null,Object? vatRateId = null,Object? stock = freezed,Object? supplyClass = null,Object? description = null,Object? durationMinutes = freezed,Object? category = null,Object? categoryId = null,Object? isPublic = null,Object? sortOrder = null,Object? stockable = null,Object? system = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? workspaceId = null,Object? name = null,Object? priceCents = null,Object? active = null,Object? vatRateId = null,Object? stock = freezed,Object? supplyClass = null,Object? description = null,Object? durationMinutes = freezed,Object? category = null,Object? categoryId = null,Object? isPublic = null,Object? sortOrder = null,Object? stockable = null,Object? sellable = null,Object? system = null,}) {
   return _then(_ServiceItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
@@ -335,6 +339,7 @@ as String,categoryId: null == categoryId ? _self.categoryId : categoryId // igno
 as String,isPublic: null == isPublic ? _self.isPublic : isPublic // ignore: cast_nullable_to_non_nullable
 as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
 as int,stockable: null == stockable ? _self.stockable : stockable // ignore: cast_nullable_to_non_nullable
+as bool,sellable: null == sellable ? _self.sellable : sellable // ignore: cast_nullable_to_non_nullable
 as bool,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
 as SystemColumns,
   ));
