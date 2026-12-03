@@ -492,7 +492,8 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
     country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
   );
-  return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()..seedGiftBaskets()) : till; // #4367 -- and its closed Saturday; #4372 its gift baskets
+  // #4367 -- and its closed Saturday; #4372 its gift baskets
+  return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()..seedGiftBaskets()) : till;
 });
 
 /// #4367 — the drawer's settings as the business has them.
