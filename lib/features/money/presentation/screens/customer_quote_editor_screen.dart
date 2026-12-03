@@ -98,7 +98,7 @@ class _QuoteForm extends ChangeNotifier {
 class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   late final _QuoteForm _form = _QuoteForm(_isNew ? null : widget.quoteId);
 
-  bool get _isNew => widget.quoteId == Routes.newQuoteId;
+  bool get _isNew => widget.quoteId == newQuoteId;
 
   @override
   void dispose() {
