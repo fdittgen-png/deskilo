@@ -98,7 +98,7 @@ class _DemoOrganisation extends ConsumerWidget {
     ];
     final outside = [
       for (final s in spaces)
-        if (s.environment == 'prod' && organisation.houseOf(s.id) == null) s,
+        if (s.env.isProduction && organisation.houseOf(s.id) == null) s,
     ];
     final l10n = context.l10n;
     return Padding(
