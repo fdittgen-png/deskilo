@@ -475,7 +475,7 @@ BiViewActions biViewActions(Ref ref) => BiViewActions(ref);
 List<(String, String, String)> allocationResourcesOf(WidgetRef ref) => [
   for (final level in [...?ref.watch(levelsProvider).value])
     for (final r in [
-      (allocationKindLevel, level.id, level.name),
+      (_allocationKindLevel, level.id, level.name),
       for (final office in [
         ...?ref.watch(floorPlanProvider(level.id)).value?.offices,
       ])
@@ -485,5 +485,5 @@ List<(String, String, String)> allocationResourcesOf(WidgetRef ref) => [
 ];
 
 /// #4418 -- the kinds of resource a shared cost is spread over.
-const allocationKindLevel = 'level';
+const _allocationKindLevel = 'level';
 const allocationKindOffice = 'office';
