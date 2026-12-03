@@ -1,0 +1,10 @@
+{
+  "tillTseTransaction": "Transaction TSE : {number}",
+  "tillTseStart": "Début : {time}",
+  "tillTseEnd": "Fin : {time}",
+  "tillTseCounter": "Compteur de signatures : {counter}",
+  "tillTseSignature": "Signature : {signature}",
+  "tillTseSerial": "N° de série TSE : {serial}",
+  "tillTseClient": "N° de série de la caisse : {serial}",
+  "tillTseFailed": "Panne de la TSE : ce ticket n'est pas signé par la TSE"
+}

@@ -26589,6 +26589,14 @@
       }
     }
   },
+  "tillTseClient": "N° de série de la caisse : {serial}",
+  "tillTseCounter": "Compteur de signatures : {counter}",
+  "tillTseEnd": "Fin : {time}",
+  "tillTseFailed": "Panne de la TSE : ce ticket n'est pas signé par la TSE",
+  "tillTseSerial": "N° de série TSE : {serial}",
+  "tillTseSignature": "Signature : {signature}",
+  "tillTseStart": "Début : {time}",
+  "tillTseTransaction": "Transaction TSE : {number}",
   "tillWeighByPrice": "Au prix",
   "tillWeighByWeight": "Au poids",
   "tillWeighFirst": "Pesez d'abord cet article.",

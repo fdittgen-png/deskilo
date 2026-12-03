@@ -1,0 +1,10 @@
+{
+  "tillTseTransaction": "Transazione TSE: {number}",
+  "tillTseStart": "Inizio: {time}",
+  "tillTseEnd": "Fine: {time}",
+  "tillTseCounter": "Contatore delle firme: {counter}",
+  "tillTseSignature": "Firma: {signature}",
+  "tillTseSerial": "N. di serie TSE: {serial}",
+  "tillTseClient": "N. di serie della cassa: {serial}",
+  "tillTseFailed": "Guasto della TSE: questo scontrino non è firmato dalla TSE"
+}

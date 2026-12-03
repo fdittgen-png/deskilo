@@ -26589,6 +26589,14 @@
       }
     }
   },
+  "tillTseClient": "Kassen-Seriennummer: {serial}",
+  "tillTseCounter": "Signaturzähler: {counter}",
+  "tillTseEnd": "Ende: {time}",
+  "tillTseFailed": "TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert",
+  "tillTseSerial": "TSE-Seriennummer: {serial}",
+  "tillTseSignature": "Signatur: {signature}",
+  "tillTseStart": "Start: {time}",
+  "tillTseTransaction": "TSE-Transaktion: {number}",
   "tillWeighByPrice": "Nach Preis",
   "tillWeighByWeight": "Nach Gewicht",
   "tillWeighFirst": "Wiegen Sie diesen Artikel zuerst.",

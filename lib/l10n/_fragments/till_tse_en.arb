@@ -1,0 +1,69 @@
+{
+  "tillTseTransaction": "TSE transaction: {number}",
+  "@tillTseTransaction": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseStart": "Start: {time}",
+  "@tillTseStart": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseEnd": "End: {time}",
+  "@tillTseEnd": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseCounter": "Signature counter: {counter}",
+  "@tillTseCounter": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseSignature": "Signature: {signature}",
+  "@tillTseSignature": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "signature": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseSerial": "TSE serial: {serial}",
+  "@tillTseSerial": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseClient": "Till serial: {serial}",
+  "@tillTseClient": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "tillTseFailed": "TSE failure: this receipt is not signed by the TSE",
+  "@tillTseFailed": {
+    "description": "#4369 a German receipt's TSE line, printed as the TSE returned the value"
+  }
+}

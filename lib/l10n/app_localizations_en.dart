@@ -44984,6 +44984,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillTseClient(String serial) {
+    return 'Till serial: $serial';
+  }
+
+  @override
+  String tillTseCounter(String counter) {
+    return 'Signature counter: $counter';
+  }
+
+  @override
+  String tillTseEnd(String time) {
+    return 'End: $time';
+  }
+
+  @override
+  String get tillTseFailed =>
+      'TSE failure: this receipt is not signed by the TSE';
+
+  @override
+  String tillTseSerial(String serial) {
+    return 'TSE serial: $serial';
+  }
+
+  @override
+  String tillTseSignature(String signature) {
+    return 'Signature: $signature';
+  }
+
+  @override
+  String tillTseStart(String time) {
+    return 'Start: $time';
+  }
+
+  @override
+  String tillTseTransaction(String number) {
+    return 'TSE transaction: $number';
+  }
+
+  @override
   String get tillWeighByPrice => 'By price';
 
   @override

@@ -11072,6 +11072,7 @@ Map<String, _Getter> _part23() => {
   'tillQuantityTitle': (l) => l.tillQuantityTitle,
   'tillReadinessSettings': (l) => l.tillReadinessSettings,
   'tillReturnOffline': (l) => l.tillReturnOffline,
+  'tillTseFailed': (l) => l.tillTseFailed,
   'tipAvailabilityPolicies': (l) => l.tipAvailabilityPolicies,
   'tipEditorBackground': (l) => l.tipEditorBackground,
   'tipEventsMessages': (l) => l.tipEventsMessages,

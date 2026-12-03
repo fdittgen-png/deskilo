@@ -1,0 +1,10 @@
+{
+  "tillTseTransaction": "TSE-Transaktion: {number}",
+  "tillTseStart": "Start: {time}",
+  "tillTseEnd": "Ende: {time}",
+  "tillTseCounter": "Signaturzähler: {counter}",
+  "tillTseSignature": "Signatur: {signature}",
+  "tillTseSerial": "TSE-Seriennummer: {serial}",
+  "tillTseClient": "Kassen-Seriennummer: {serial}",
+  "tillTseFailed": "TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert"
+}

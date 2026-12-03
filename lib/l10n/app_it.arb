@@ -26589,6 +26589,14 @@
       }
     }
   },
+  "tillTseClient": "N. di serie della cassa: {serial}",
+  "tillTseCounter": "Contatore delle firme: {counter}",
+  "tillTseEnd": "Fine: {time}",
+  "tillTseFailed": "Guasto della TSE: questo scontrino non è firmato dalla TSE",
+  "tillTseSerial": "N. di serie TSE: {serial}",
+  "tillTseSignature": "Firma: {signature}",
+  "tillTseStart": "Inizio: {time}",
+  "tillTseTransaction": "Transazione TSE: {number}",
   "tillWeighByPrice": "A prezzo",
   "tillWeighByWeight": "A peso",
   "tillWeighFirst": "Pesi prima questo articolo.",

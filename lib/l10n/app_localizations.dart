@@ -72293,6 +72293,54 @@ abstract class AppLocalizations {
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
 
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Till serial: {serial}'**
+  String tillTseClient(String serial);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature counter: {counter}'**
+  String tillTseCounter(String counter);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'End: {time}'**
+  String tillTseEnd(String time);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE failure: this receipt is not signed by the TSE'**
+  String get tillTseFailed;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE serial: {serial}'**
+  String tillTseSerial(String serial);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature: {signature}'**
+  String tillTseSignature(String signature);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {time}'**
+  String tillTseStart(String time);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE transaction: {number}'**
+  String tillTseTransaction(String number);
+
   /// #4574 a weighed item sold by price
   ///
   /// In en, this message translates to:
