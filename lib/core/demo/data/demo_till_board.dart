@@ -9,6 +9,9 @@ import '../../devices/device_board.dart';
 import '../../devices/device_code.dart';
 import '../../settings/setting_defaults.g.dart';
 
+/// #4455 -- how long ago the seeded front board took the payment it keeps.
+const Duration _pendingAge = Duration(minutes: 20);
+
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
 const demoTillBoardQr =
@@ -43,7 +46,7 @@ class DemoTillBoards implements TillBoardPort {
         receiptId: 'd3e0c4a1-0000-4000-8000-000000004455',
         amountMinor: '1250',
         currency: 'EUR',
-        since: _now().subtract(const Duration(minutes: 20)),
+        since: _now().subtract(_pendingAge),
       ),
     );
   }

@@ -14889,7 +14889,7 @@ abstract class AppLocalizations {
   /// **'This board is no longer waiting for approval.'**
   String get devicePairingNotWaiting;
 
-  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled
+  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Keeps a payment not settled: {amount}, receipt {receipt}, since {since}'**
@@ -14983,7 +14983,7 @@ abstract class AppLocalizations {
   /// **'This board will no longer be connected to the business. To use it again, connect it with a new code.'**
   String get devicePairingRevokeBody;
 
-  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled
+  /// #4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'This board keeps a payment not settled: {amount}, receipt {receipt}, since {since}. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?'**
