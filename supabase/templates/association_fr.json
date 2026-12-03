@@ -102,6 +102,7 @@
         "counterReceiptPrinter": false,
         "counterReceipts": false,
         "counterStockOnKeys": false,
+        "counterTagSales": false,
         "counterTillLayout": false,
         "counterTillSessions": false,
         "customFields": false,

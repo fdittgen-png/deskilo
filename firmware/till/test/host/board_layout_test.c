@@ -211,7 +211,23 @@ static void contract_cases(const char *path) {
     cJSON_Delete(doc);
 }
 
+// #4589 -- the tabs: as wide as their names when they fit; shrunk in proportion, never wider together, when they do not.
+static void tab_widths(void) {
+    int out[3];
+    const int fit[] = {70, 50};
+    board_layout_tab_widths(fit, 2, 312, 4, out);
+    CHECK(out[0] == 70 && out[1] == 50, "two short names keep their widths and leave the rest of the row free");
+    const int wide[] = {300, 100, 200};
+    board_layout_tab_widths(wide, 3, 308, 4, out);
+    CHECK(out[0] + out[1] + out[2] + 2 * 4 <= 308, "names too wide together never pass the row");
+    CHECK(out[0] == 150 && out[1] == 50 && out[2] == 100, "each gives up width in proportion to its own");
+    const int none[] = {0};
+    board_layout_tab_widths(none, 1, 100, 4, out);
+    CHECK(out[0] == 1, "an empty name still has a tab");
+}
+
 int main(int argc, char **argv) {
+    tab_widths();
     grid_and_cells();
     items_and_pages();
     bounded();

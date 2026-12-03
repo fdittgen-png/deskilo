@@ -105,8 +105,9 @@ void main() {
     // #4533 — vatFilingProfiles: keeping who files the VAT returns is asked for.
     // #4558 — invoiceCreditNotes: crediting an issued invoice without a month is asked for.
     // #3630 — sessions: classes and appointments are proposed by the studio kinds, asked for elsewhere.
+    // #4372 — counterTagSales: the till's NFC reader and batch tags are asked for.
     // #4561 — goodsDelivery: goods leaving on a delivery of their own is asked for.
-    expect(onCount, featureManifest.length - 91);
+    expect(onCount, featureManifest.length - 92);
   });
 
   testWidgets(

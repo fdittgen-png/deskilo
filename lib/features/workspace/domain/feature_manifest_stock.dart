@@ -260,6 +260,17 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1025,
   ),
+  // #4372 — the till reads tags: the phone's NFC reader beside the scan field, and a tag on a batch rings up one of its item
+  // from that batch. Asked for, under till sessions; a tag is read where tags are on (stockTags). Off: the till scans codes
+  // as before, and a piece is still sold and taken back by its tag (an item tracked piece by piece is sold no other way).
+  WorkspaceFeature.counterTagSales: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterTagSales,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    defaultOn: false,
+    since: 1066,
+  ),
   // #4561 — goods leave on a delivery of their own: an invoice may be issued before its goods leave, a delivery may take
   // part of a line, and a delivery from an accepted quote is not taken out again by its invoice. Off: goods leave at issue.
   WorkspaceFeature.goodsDelivery: FeatureManifestEntry(

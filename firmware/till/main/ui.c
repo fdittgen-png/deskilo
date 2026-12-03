@@ -752,11 +752,23 @@ static void lay_apply(const shared_t *c) {
         lv_obj_clear_flag(s_lay_tabs, LV_OBJ_FLAG_HIDDEN);
         lv_obj_set_size(s_lay_tabs, W - 8, 30);
         lv_obj_set_pos(s_lay_tabs, 4, top);
-        int tw = (W - 8) / s_lay.n_pages;
+        // each tab as wide as its name needs, the row never wider than the screen (a name too long is cut with dots)
+        int want[BL_MAX_PAGES], tw[BL_MAX_PAGES], x = 0;
+        for (int i = 0; i < s_lay.n_pages; i++) {
+            lv_point_t sz;
+            lv_txt_get_size(&sz, s_lay.pages[i].name[0] ? s_lay.pages[i].name : "-", &till_font_14, 0, 0, LV_COORD_MAX,
+                            LV_TEXT_FLAG_NONE);
+            want[i] = sz.x + 24;
+        }
+        board_layout_tab_widths(want, s_lay.n_pages, W - 8, 4, tw);
         for (int i = 0; i < s_lay.n_pages; i++) {
             lv_obj_t *t = lay_btn(s_lay_tabs, s_lay.pages[i].name[0] ? s_lay.pages[i].name : "-", page_cb, i, true);
-            lv_obj_set_size(t, tw - 4, 28);
-            lv_obj_set_pos(t, i * tw, 0);
+            lv_obj_set_size(t, tw[i], 28);
+            lv_obj_set_pos(t, x, 0);
+            lv_obj_t *l = lv_obj_get_child(t, 0);
+            lv_label_set_long_mode(l, LV_LABEL_LONG_DOT);
+            lv_obj_set_width(l, tw[i] - 4);
+            x += tw[i] + 4;
         }
         top += 32;
     } else lv_obj_add_flag(s_lay_tabs, LV_OBJ_FLAG_HIDDEN);

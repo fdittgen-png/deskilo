@@ -1254,6 +1254,19 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
 
+<!-- anchor: user.money.till-tags -->
+### Tagged pieces at the till
+
+**Audience:** Administrator · Owner
+
+You sell goods that carry a tag, one per piece or one per batch, and want the till to ring them up from the tag and take them back the same way.
+
+- **A piece by its tag.** At the till, a piece's tag rings up that piece: one line of its item, naming it. A second piece of the same item joins the line. The same tag read twice is refused, because a piece is sold once. When the sale is paid, the piece leaves stock as sold. A piece that is not in stock, or that another till sold first, is refused and the till says so.
+- **A batch by its tag.** With *Tags at the till* on (Settings → Features, under till sessions), a tag on a batch rings up one of its item from that batch; each further read adds one more to the same line.
+- **The phone's NFC.** With *Tags at the till* on, and where the business uses tags, the phone's NFC reader sits beside the scan field. A tag it reads goes where a scanned code goes.
+- **Taking a piece back.** After a correction, **Take back** lists the tags of the pieces the line sold. Tick the pieces that came back: as many come back as you tick, and each piece comes back once. A piece that was never sold, or that is already back, is refused with its tag. A piece that came back and was sold again belongs to the new sale.
+- Selling and taking back a piece by its tag works with *Tags at the till* on or off: an item tracked piece by piece is sold no other way.
+
 <!-- anchor: user.money.stock.rfid -->
 ### RFID tags: one per batch or one per piece
 

@@ -2,7 +2,7 @@
 //
 // #4366 -- the till talks to the open workspace's server. Composed here, where both features are, so the money feature
 // does not import the workspace for it.
-import 'package:flutter/widgets.dart' show Key;
+import 'package:flutter/widgets.dart' show Key, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncError, AsyncLoading, Consumer;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -24,6 +24,7 @@ import '../features/money/providers/till_drawer_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
+import '../features/stock/presentation/stock_nfc_button.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/settings_editor.dart';
@@ -42,6 +43,13 @@ final Override tillPortFromApp = tillPortProvider.overrideWith(
 final Override tillDrawerPortFromApp = tillDrawerPortProvider.overrideWith(
   (ref) => SupabaseTillDrawer(ref.watch(selectedWorkspaceClientProvider)),
 );
+
+/// #4372 -- the till reads tags with the phone's NFC where the business asked for it and uses tags.
+final Override tillTagReaderFromApp = tillTagReaderProvider.overrideWith((ref) {
+  final on = ref.watch(enabledFeaturesSyncProvider);
+  if (!on.contains(WorkspaceFeature.counterTagSales) || !on.contains(WorkspaceFeature.stockTags)) return null;
+  return (onTag) => StockNfcButton(key: const ValueKey('till-nfc'), onUid: onTag);
+});
 
 /// #4373 -- the offline sales go to the same server.
 final Override tillOfflinePortFromApp = tillOfflinePortProvider.overrideWith(

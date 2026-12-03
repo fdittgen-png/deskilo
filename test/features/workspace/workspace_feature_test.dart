@@ -112,6 +112,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.counterStockOnKeys,
   // #4530 — editing the till categories is asked for; the till reads them anyway.
   WorkspaceFeature.tillCategories,
+  // #4372 — the till's NFC reader and batch tags are asked for; a piece sells by its tag anyway.
+  WorkspaceFeature.counterTagSales,
   // #4537 — a count's coded reason is asked for, under the counts.
   WorkspaceFeature.stockCountReasons,
   // #4165 — a customer invoice without a member-month is asked for.
@@ -314,6 +316,7 @@ void main() {
       'stockLabels': true,
       'counterStockOnKeys': true,
       'tillCategories': true,
+      'counterTagSales': true,
       'stockCountReasons': true,
       'accountingExportProfiles': true,
       'privacyRecords': true,

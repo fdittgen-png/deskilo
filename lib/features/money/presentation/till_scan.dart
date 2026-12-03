@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/qr_scan_widget.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import '../providers/till_providers.dart' show tillTagReaderProvider;
 import 'till_camera_scan.dart';
 import 'till_keypad_pad.dart';
 import 'till_state.dart';
@@ -90,6 +91,13 @@ class _TillScanFieldState extends State<TillScanField> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: _submit,
               ),
+            ),
+            // #4372 -- the phone's NFC reader, where the till reads tags: a tag read goes where a scanned code goes
+            Consumer(
+              builder: (context, ref, _) => switch (ref.watch(tillTagReaderProvider)) {
+                final reader? => reader((tag) => unawaited(widget.onScan(tag))),
+                null => const SizedBox.shrink(),
+              },
             ),
             if (qrScanSupported)
               IconButton(

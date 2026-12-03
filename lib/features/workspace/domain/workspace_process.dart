@@ -159,6 +159,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.counterStockOnKeys,
       // #4530
       WorkspaceFeature.tillCategories,
+      // #4372
+      WorkspaceFeature.counterTagSales,
     ]),
   ]),
   // #4449 — the goods the business keeps, moves, counts and traces: out of pricing, into a process of their own.

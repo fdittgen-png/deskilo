@@ -3665,6 +3665,19 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
 
+<!-- anchor: user.money.till-tags -->
+### Piezas etiquetadas en caja
+
+**Público:** Administrador/a · Propietario
+
+Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quiere que la caja las registre por su etiqueta y las recoja de la misma forma.
+
+- **Una pieza por su etiqueta.** En caja, la etiqueta de una pieza registra esa pieza: una línea de su artículo que la nombra. Una segunda pieza del mismo artículo se une a la línea. La misma etiqueta leída dos veces se rechaza, porque una pieza se vende una vez. Pagada la venta, la pieza sale del stock como vendida. Una pieza que no está en stock, o que otra caja vendió antes, se rechaza y la caja lo dice.
+- **Un lote por su etiqueta.** Con *Etiquetas en caja* activado (Ajustes → Funciones, bajo las sesiones de caja), la etiqueta de un lote registra un artículo de ese lote; cada nueva lectura añade uno a la misma línea.
+- **El NFC del teléfono.** Con *Etiquetas en caja* activado, y donde la empresa usa etiquetas, el lector NFC del teléfono está junto al campo de escaneo. Una etiqueta leída va donde va un código escaneado.
+- **Recoger una pieza.** Tras una corrección, **Recoger** lista las etiquetas de las piezas que vendió la línea. Marque las piezas que volvieron: vuelven tantas como marque, y cada pieza vuelve una vez. Una pieza nunca vendida, o que ya volvió, se rechaza con su etiqueta. Una pieza que volvió y se vendió de nuevo pertenece a la nueva venta.
+- Vender y recoger una pieza por su etiqueta funciona con *Etiquetas en caja* activado o no: un artículo seguido pieza a pieza no se vende de otro modo.
+
 <!-- anchor: user.money.stock.rfid -->
 ### Etiquetas RFID: una por lote o una por pieza
 

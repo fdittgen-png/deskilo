@@ -792,6 +792,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "counterTagSales",
+   false
+  ],
+  [
    "goodsDelivery",
    false
   ]
@@ -939,6 +943,7 @@ window.SETUP_REGISTRY={
   "vatFilingProfiles": "vatDeclarations",
   "invoiceCreditNotes": "standaloneInvoicing",
   "sessions": "services",
+  "counterTagSales": "counterTillSessions",
   "goodsDelivery": "stockManagement"
  },
  "availableIn": {
@@ -2023,7 +2028,8 @@ window.SETUP_PROCESSES=[
      "counterEmbeddedTerminal",
      "counterCashReasons",
      "counterStockOnKeys",
-     "tillCategories"
+     "tillCategories",
+     "counterTagSales"
     ]
    }
   ]
@@ -2590,7 +2596,8 @@ window.SETUP_LEVELS={
       "stockLabels",
       "counterStockOnKeys",
       "tillCategories",
-      "stockCountReasons"
+      "stockCountReasons",
+      "counterTagSales"
      ],
      "needs": {
       "money": "invoices"

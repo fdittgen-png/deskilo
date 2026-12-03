@@ -313,6 +313,31 @@
       }
     }
   },
+  "counterSaleReturnPiecesLabel": "{label}: the pieces back in stock (at most {left})",
+  "@counterSaleReturnPiecesLabel": {
+    "description": "#4372 the counter return: the tags of the pieces a line sold, ticked when they come back",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },  "counterSaleReturnPieceRefused": "This piece was not sold on this line, or is back already: {tag}",
+  "@counterSaleReturnPieceRefused": {
+    "description": "#4372 a counter return refused for a piece tag it named",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSaleReturnPiecesCount": "Tick as many pieces as come back.",
+  "@counterSaleReturnPiecesCount": {
+    "description": "#4372 a counter return whose ticked pieces are not as many as come back"
+  },
+
   "counterSaleReturnLineLabel": "{label}: quantity back in stock (at most {left})",
   "@counterSaleReturnLineLabel": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns",

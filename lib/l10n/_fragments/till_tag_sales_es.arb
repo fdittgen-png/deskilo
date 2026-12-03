@@ -1,0 +1,4 @@
+{
+  "featureCounterTagSalesTitle": "Etiquetas en caja",
+  "featureCounterTagSalesDesc": "La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no."
+}

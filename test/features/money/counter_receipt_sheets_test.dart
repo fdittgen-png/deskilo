@@ -4,9 +4,11 @@
 // a correction credits at most what is left of each line and is a new receipt citing the sale; its refund pays back at
 // most what the correction credits, and once it is all paid back no refund is offered; its goods come back at most once
 // per line; an open card authorization takes its answer, after which the sale can be completed. A quantity or an amount
-// beyond what is left is refused in the sheet, with nothing sent.
+// beyond what is left is refused in the sheet, with nothing sent. #4372: a line that sold tagged pieces comes back by the
+// tags ticked, each once.
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -20,8 +22,9 @@ final _en = AppLocalizationsEn();
 const _sale = 'demo-receipt-seed-1';
 const _waiting = 'demo-receipt-seed-2';
 
-Future<DemoTill> _open(WidgetTester tester, Size size) async {
+Future<DemoTill> _open(WidgetTester tester, Size size, {Future<void> Function(DemoTill till)? before}) async {
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20)..seed();
+  if (before != null) await tester.runAsync(() => before(till));
   await pumpApp(
     tester,
     const CounterReceiptsScreen(workspaceId: 'ws-1'),
@@ -119,6 +122,31 @@ void main() {
         await _tap(tester, 'counter-return-submit');
         final after = (await _book(till)).byId(correction.id)!;
         expect(after.returned[line.id], '1');
+        expect(find.byKey(ValueKey('counter-return-${correction.id}')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#4372 a line of tagged pieces comes back by the tags ticked, each piece once', (tester) async {
+        const tags = ['E2801160600002054AF3E000', 'E2801160600002054AF3E001'];
+        final till = await _open(tester, size, before: (till) async {
+          final draft = await till.draft('ws-1', requestId: 'r-basket', lines: const [
+            TillLine(itemId: 'demo-item-basket', name: 'Gift basket', quantity: '2', unit: 'pc', pieces: tags),
+          ]);
+          await till.finalize('ws-1', requestId: 'r-basket-f', receiptId: draft.receiptId, expectedRevision: draft.revision,
+              tenders: [TillTender(kind: 'cash', amountMinor: draft.totals.grossMinor)]);
+          final line = (await till.book('ws-1')).byId(draft.receiptId)!.lines.single;
+          await till.correct('ws-1', requestId: 'r-basket-c', originalId: draft.receiptId,
+              lines: [CounterBookQuantity(lineId: line.id, quantity: '1')], reason: 'One basket came back');
+        });
+        final correction = (await _book(till)).receipts.singleWhere((r) => r.isCorrection);
+        expect((await _book(till)).byId(correction.correctsId!)!.lines.single.pieces, tags);
+        final line = correction.lines.single;
+
+        await _tap(tester, 'counter-return-${correction.id}');
+        expect(find.byKey(ValueKey('counter-return-qty-${line.id}')), findsNothing, reason: 'pieces are ticked, not counted');
+        await _tap(tester, 'counter-return-piece-${tags.first}');
+        await _tap(tester, 'counter-return-submit');
+        expect((await _book(till)).byId(correction.id)!.returned[line.id], '1');
         expect(find.byKey(ValueKey('counter-return-${correction.id}')), findsNothing);
         expect(tester.takeException(), isNull);
       });
