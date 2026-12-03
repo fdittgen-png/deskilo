@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
+import '../../../../core/backend/federation_handoff.dart' show AuthErrorCode;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -87,12 +88,13 @@ class _LinkedAccountsScreenState
       // is off, linking that is off, an identity that belongs elsewhere —
       // or, for anything else, the code itself, so it can be reported.
       final code = e.code;
-      final text = switch (code) {
-        'provider_disabled' || 'oauth_provider_not_supported' =>
+      final text = switch (AuthErrorCode.fromWire(code)) {
+        AuthErrorCode.providerDisabled ||
+        AuthErrorCode.oauthProviderNotSupported =>
           l10n.authSocialUnavailable(provider.label),
-        'manual_linking_disabled' =>
+        AuthErrorCode.manualLinkingDisabled =>
           l10n.authLinkManualDisabled,
-        'identity_already_exists' =>
+        AuthErrorCode.identityAlreadyExists =>
           l10n.authLinkAlreadyUsed(provider.label),
         _ =>
           l10n.authLinkFailed(provider.label, code ?? e.statusCode ?? 'unknown'),
