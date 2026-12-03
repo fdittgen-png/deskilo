@@ -80,5 +80,7 @@
   "lay_gone": "Nicht mehr im Verkauf",
   "why_profile": "Diese Kasse braucht ein neueres Board (%s)",
   "why_scope": "Die Antwort galt einem anderen Verkauf (%s)",
+  "why_layout_pages": "Das Layout dieser Kasse hat mehr als %d Seiten: das Board zeigt nichts davon",
+  "why_layout_keys": "Eine Seite im Layout dieser Kasse hat mehr als %d Tasten: das Board zeigt nichts davon",
   "st_staged": "Änderungen gelten ab dem nächsten Kunden"
 }

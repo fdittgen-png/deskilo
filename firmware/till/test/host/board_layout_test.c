@@ -105,8 +105,9 @@ static void bounded(void) {
         strcat(json, "]}}}");
     }
     strcat(json, "]}");
-    CHECK(read_layout(json) == BL_MAX_PAGES, "at most six pages");
-    CHECK(L.pages[0].n == BL_MAX_CELLS, "at most twenty-four cells a page");
+    // #4452 terminal_bounds: past the ceiling nothing is drawn, never the first pages or keys of it (the fixture's
+    // seven_pages_refused_whole and twenty_five_keys_refused_whole hold the edges)
+    CHECK(read_layout(json) == -1 && L.n_pages == 0 && !strcmp(L.over, "keys"), "thirty keys a page: refused whole");
 
     read_layout("{\"pages\":[{\"grids\":{\"tablet\":{\"cols\":4,\"rows\":3,\"cells\":["
         "{\"kind\":\"basket\",\"col\":3,\"row\":0,\"col_span\":2},"
@@ -140,6 +141,7 @@ static const char *const FN_WIRE[] = {
 static cJSON *board_view(const board_layout_t *l, const product_t *products) {
     cJSON *view = cJSON_CreateObject(), *pages = cJSON_AddArrayToObject(view, "pages");
     cJSON_AddBoolToObject(view, "sells", board_layout_sells(l));
+    if (l->over[0]) cJSON_AddStringToObject(view, "over", l->over);
     for (int i = 0; i < l->n_pages; i++) {
         const bl_page_t *p = &l->pages[i];
         cJSON *page = cJSON_CreateObject(), *cells = cJSON_CreateArray();

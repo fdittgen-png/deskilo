@@ -85,7 +85,9 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Change  %s",
         "No longer for sale",
         "This till needs a newer board (%s)",
-        "the answer was for another sale (%s)",
+        "The answer was for another sale (%s)",
+        "This till's layout has more than %d pages: the board draws none of it",
+        "A page of this till's layout has more than %d keys: the board draws none of it",
         "Changes apply with the next customer",
     },
     { /* de */
@@ -170,6 +172,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Nicht mehr im Verkauf",
         "Diese Kasse braucht ein neueres Board (%s)",
         "Die Antwort galt einem anderen Verkauf (%s)",
+        "Das Layout dieser Kasse hat mehr als %d Seiten: das Board zeigt nichts davon",
+        "Eine Seite im Layout dieser Kasse hat mehr als %d Tasten: das Board zeigt nichts davon",
         "Änderungen gelten ab dem nächsten Kunden",
     },
     { /* fr */
@@ -254,6 +258,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Plus en vente",
         "Cette caisse demande une carte plus récente (%s)",
         "La réponse concernait une autre vente (%s)",
+        "La disposition de cette caisse a plus de %d pages : la carte n'en affiche rien",
+        "Une page de la disposition de cette caisse a plus de %d touches : la carte n'en affiche rien",
         "Les changements s'appliquent au client suivant",
     },
     { /* es */
@@ -338,6 +344,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Ya no está a la venta",
         "Esta caja necesita una placa más reciente (%s)",
         "La respuesta era de otra venta (%s)",
+        "El diseño de esta caja tiene más de %d páginas: la placa no muestra nada de él",
+        "Una página del diseño de esta caja tiene más de %d teclas: la placa no muestra nada de él",
         "Los cambios se aplican con el siguiente cliente",
     },
     { /* it */
@@ -422,6 +430,8 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Non più in vendita",
         "Questa cassa richiede una scheda più recente (%s)",
         "La risposta riguardava un'altra vendita (%s)",
+        "Il layout di questa cassa ha più di %d pagine: la scheda non ne mostra nulla",
+        "Una pagina del layout di questa cassa ha più di %d tasti: la scheda non ne mostra nulla",
         "Le modifiche valgono dal prossimo cliente",
     },
 };
