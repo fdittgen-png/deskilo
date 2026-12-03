@@ -4,7 +4,10 @@
 // in the reader's language; the statute of a late penalty and of a recovery indemnity is the seller country's wording from the
 // tax reference; the business's own text still wins; an invoice issued under no profile prints as it always did.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
+import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_fr.dart';
 import 'package:flutter/widgets.dart';
@@ -107,5 +110,64 @@ void main() {
     expect(_en.termsDiscount('2%', 10), en.termsDiscount('2%', 10));
     expect(_en.termsLatePenalty('10%'), en.termsLatePenalty('10%'));
     expect(_en.termsRecovery('€40.00'), en.termsRecovery('€40.00'));
+  });
+
+  group('a document not yet issued (#4522 live documents)', () {
+    final draft = Invoice(
+      id: 'd-1',
+      workspaceId: 'ws-1',
+      memberId: 'm1',
+      number: '',
+      issuedAt: DateTime(2026, 7),
+      title: '2026-07',
+      lines: const [InvoiceLine(label: 'Desk', amountCents: 12000)],
+      totalCents: 12000,
+      currency: 'EUR',
+      memberName: 'Ana Martin',
+      memberAddress: '',
+      workspaceName: 'Espace',
+      workspaceAddress: '',
+      issuerName: 'Espace',
+      signature: '',
+    );
+    const workspace = Workspace(
+      id: 'ws-1',
+      name: 'Espace',
+      countryCode: 'FR',
+      currencyCode: 'EUR',
+      timezone: 'Europe/Paris',
+      inviteCode: 'CODE123456',
+      invoiceLegal: {'customer_capacity': 'business'},
+    );
+    Map<String, Object?> print(PaymentTerms? memberTerms) => invoiceReportData(_en, draft,
+        reference: reference, proforma: true, copy: false, workspace: workspace, memberTerms: memberTerms);
+
+    test('prints the profile in force, as the invoice will once issued; the conditions stay the business\'s', () {
+      final d = print(const PaymentTerms.ofProfile(_terms));
+      expect(d['payment_terms'], 'Payment due 30 days after the invoice date, end of month.');
+      expect(d['late_penalty'], 'Late-payment penalty: 10% per year. ${statute('late_penalty', 'FR')}');
+      expect(d['payment_terms_source'], 'workspace');
+    });
+
+    test('a member\'s own text wins over their profile, and the conditions are theirs', () {
+      final d = print(const PaymentTerms(paymentTerms: 'On receipt, by transfer.').withProfile(_terms));
+      expect(d['payment_terms'], 'On receipt, by transfer.');
+      expect(d['escompte'], 'Discount of 2% for payment within 10 days.');
+      expect(d['payment_terms_source'], 'member');
+    });
+
+    test('with no profile in force it prints as it always did', () {
+      expect(print(null)['payment_terms'], _en.paymentTermsDefault);
+    });
+  });
+
+  test('the profile in force is the member\'s own, else the business\'s default', () {
+    const standard = PaymentTermProfile(id: 'p1', code: 'workspace_default', isDefault: true);
+    const quick = PaymentTermProfile(id: 'p2', code: 'p_quick', dueDays: 7, latePenaltyRate: 12);
+    expect(profileInForce([standard, quick], null)?.id, 'p1');
+    expect(profileInForce([standard, quick], 'p2')?.id, 'p2');
+    expect(profileInForce(const [], null), isNull);
+    final t = quick.clauseTerms('CHF');
+    expect((t.dueDays, t.latePenaltyRate, t.currency), (7, 12.0, 'CHF'));
   });
 }
