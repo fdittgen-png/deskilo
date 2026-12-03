@@ -31,6 +31,7 @@ class TillBoard {
     required this.status,
     this.cashierAsked = false,
     this.lease,
+    this.pending,
   });
 
   final String id;
@@ -50,6 +51,9 @@ class TillBoard {
   /// #4517 -- who sells on it until when; null when nobody does.
   final TillBoardLease? lease;
 
+  /// #4455 -- the payment the board keeps and has not settled, as it last reported it; null when none.
+  final TillBoardPending? pending;
+
   /// The same board with another status or lease.
   TillBoard copyWith({TillBoardStatus? status, bool? cashierAsked, TillBoardLease? Function()? lease}) => TillBoard(
     id: id,
@@ -62,6 +66,7 @@ class TillBoard {
     status: status ?? this.status,
     cashierAsked: cashierAsked ?? this.cashierAsked,
     lease: lease == null ? this.lease : lease(),
+    pending: pending,
   );
 
   /// The first eight characters of the board's id, as its code and its screen show them.
@@ -79,6 +84,28 @@ class TillBoardLease {
   final String memberName;
   final DateTime expiresAt;
   final bool mine;
+}
+
+/// #4455 -- a payment a board keeps and has not settled: the request it sent, the receipt, the amount in minor units as
+/// a decimal string (every digit) and since when the server knows it.
+@immutable
+class TillBoardPending {
+  const TillBoardPending({
+    required this.requestId,
+    required this.receiptId,
+    required this.amountMinor,
+    required this.currency,
+    required this.since,
+  });
+
+  final String requestId;
+  final String receiptId;
+  final String amountMinor;
+  final String currency;
+  final DateTime since;
+
+  /// The first eight characters of the receipt, as the board's screen shows a request.
+  String get shortReceipt => receiptId.substring(0, 8).toUpperCase();
 }
 
 /// #4517 -- why a board was not authorized, in the edge function's and the server's words.
@@ -103,7 +130,7 @@ class TillBoardCode {
 }
 
 /// Why the server refused a board command, in the contract's words.
-enum TillBoardRefusal { notAllowed, scope, proof, used }
+enum TillBoardRefusal { notAllowed, scope, proof, used, pending }
 
 class TillBoardRefused implements TypedRefusal {
   const TillBoardRefused(this.reason);

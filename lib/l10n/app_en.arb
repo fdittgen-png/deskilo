@@ -12425,6 +12425,25 @@
   "@devicePairingNotWaiting": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingPendingPayment": "Keeps a payment not settled: {amount}, receipt {receipt}, since {since}",
+  "@devicePairingPendingPayment": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPendingRefused": "This board keeps a payment not settled: it is connected to another till once that payment is settled.",
+  "@devicePairingPendingRefused": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
+  },
   "devicePairingPreview": "Preview on the board",
   "@devicePairingPreview": {
     "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
@@ -12496,6 +12515,21 @@
   "devicePairingRevokeBody": "This board will no longer be connected to the business. To use it again, connect it with a new code.",
   "@devicePairingRevokeBody": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingRevokePendingBody": "This board keeps a payment not settled: {amount}, receipt {receipt}, since {since}. Once removed, it no longer asks Deskilo about it: check that receipt at the till. Remove it anyway?",
+  "@devicePairingRevokePendingBody": {
+    "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "receipt": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
   },
   "devicePairingScanHint": "Hold the board's QR code in front of the camera. To show it, hold the board's BOOT button for 3 seconds.",
   "@devicePairingScanHint": {
