@@ -103,6 +103,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/bank-accounts': {_P.viewFinances, _P.issueInvoices}, // #4496
   '/money/expense-categories': {_P.workspaceSettings}, // #4512
   '/money/service-categories': {_P.workspaceSettings}, // #4529
+  '/sessions/rooms': {_P.manageServices}, // #3630
+  '/sessions/practitioners': {_P.manageServices}, // #3630
   '/money/accounting-export-profiles': {_P.workspaceSettings}, // #4532
   '/money/vat-filing-profiles': {_P.workspaceSettings}, // #4533
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522

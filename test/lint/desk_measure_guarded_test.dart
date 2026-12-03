@@ -29,6 +29,8 @@ const _notGuardedYet = <String, String>{
   '/money/vat-filing-profiles': '#4533 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/payment-term-profiles': '#4522 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/service-categories': '#4529 a list and a sheet: its widget tests render it at phone and desk widths',
+  '/sessions/rooms': '#3630 a list and a sheet: its widget tests render it at desk width, the practitioners at phone width; joins the guards with the sessions guard (S2)',
+  '/sessions/practitioners': '#3630 a list and a sheet: its widget tests render it at phone width, the rooms at desk width; joins the guards with the sessions guard (S2)',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',
   '/settings/customer-links': '#4168 a list of requests with their answers: its widget tests render it at 390 and 1440',
   '/settings/retention-policies': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
