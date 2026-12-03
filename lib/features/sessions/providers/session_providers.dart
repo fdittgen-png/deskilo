@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3630 (studio S1) -- the repository of the business's rooms and practitioners. The Demo overrides it; the editors' lists come
-// with the editors.
+// #3630 (studio S1) -- the repository of the business's rooms and practitioners, and the lists their editors read. The Demo
+// overrides the repository.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
@@ -13,4 +13,14 @@ export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(
   (ref) => SupabaseSessionResources(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The rooms of [workspaceId], retired ones included, by name.
+final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
+  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).rooms(workspaceId),
+);
+
+/// The practitioners of [workspaceId], retired ones included, by name.
+final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
+  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
 );

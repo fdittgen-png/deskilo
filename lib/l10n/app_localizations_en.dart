@@ -22373,6 +22373,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataServicesDesc => 'The services you sell';
 
   @override
+  String get masterDataSessionPractitionersDesc => 'Who gives the sessions.';
+
+  @override
+  String get masterDataSessionRoomsDesc => 'The rooms sessions are given in.';
+
+  @override
   String get masterDataSitesDesc => 'Your addresses and the levels at each';
 
   @override
@@ -34341,6 +34347,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String servicesUsualCapacityRange(String max) {
     return 'A capacity from 1 to $max.';
   }
+
+  @override
+  String get sessionNameRequired => 'Give it a name.';
+
+  @override
+  String get sessionPractitionerAdd => 'Add a practitioner';
+
+  @override
+  String get sessionPractitionerEdit => 'Edit the practitioner';
+
+  @override
+  String get sessionPractitionerName => 'Name shown';
+
+  @override
+  String get sessionPractitionerNew => 'New practitioner';
+
+  @override
+  String get sessionPractitionerNoOfferedServices =>
+      'No service is offered as a session yet: choose how one is offered in its sheet.';
+
+  @override
+  String get sessionPractitionerPublicLines => 'A few lines about them';
+
+  @override
+  String get sessionPractitionerPublicLinesHint =>
+      'Shown on the public page only once they agree to it themselves.';
+
+  @override
+  String sessionPractitionerServiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '1 service',
+      zero: 'No service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPractitionerServices => 'Services they give';
+
+  @override
+  String get sessionPractitionersEmpty => 'No practitioner yet.';
+
+  @override
+  String get sessionPractitionersSubtitle =>
+      'Who gives the sessions, and which services each one gives.';
+
+  @override
+  String get sessionPractitionersTitle => 'Practitioners';
+
+  @override
+  String get sessionRestore => 'Bring back';
+
+  @override
+  String get sessionRetire => 'Retire';
+
+  @override
+  String get sessionRetiredSection => 'Retired';
+
+  @override
+  String get sessionRoomAdd => 'Add a room';
+
+  @override
+  String get sessionRoomCapacity => 'Capacity';
+
+  @override
+  String sessionRoomCapacityLine(String kind, int capacity) {
+    return '$kind · $capacity people';
+  }
+
+  @override
+  String sessionRoomCapacityRange(String max) {
+    return 'A capacity from 1 to $max.';
+  }
+
+  @override
+  String get sessionRoomEdit => 'Edit the room';
+
+  @override
+  String get sessionRoomKind => 'Kind of room';
+
+  @override
+  String get sessionRoomKindHint =>
+      'Matched with the kind a service asks for; leave empty for any.';
+
+  @override
+  String get sessionRoomName => 'Name';
+
+  @override
+  String get sessionRoomNew => 'New room';
+
+  @override
+  String get sessionRoomsEmpty => 'No room yet.';
+
+  @override
+  String get sessionRoomsSubtitle =>
+      'The rooms sessions are given in, with the kind and the number of people each holds.';
+
+  @override
+  String get sessionRoomsTitle => 'Rooms';
+
+  @override
+  String get sessionSaveFailed => 'It could not be saved.';
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';

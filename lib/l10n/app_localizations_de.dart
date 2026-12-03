@@ -22589,6 +22589,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataServicesDesc => 'Die Leistungen, die Sie verkaufen';
 
   @override
+  String get masterDataSessionPractitionersDesc => 'Wer die Sitzungen gibt.';
+
+  @override
+  String get masterDataSessionRoomsDesc => 'Die Räume der Sitzungen.';
+
+  @override
   String get masterDataSitesDesc => 'Ihre Adressen und die Ebenen an jeder';
 
   @override
@@ -34693,6 +34699,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String servicesUsualCapacityRange(String max) {
     return 'Eine Teilnehmerzahl von 1 bis $max.';
   }
+
+  @override
+  String get sessionNameRequired => 'Geben Sie einen Namen ein.';
+
+  @override
+  String get sessionPractitionerAdd => 'Fachkraft hinzufügen';
+
+  @override
+  String get sessionPractitionerEdit => 'Fachkraft bearbeiten';
+
+  @override
+  String get sessionPractitionerName => 'Angezeigter Name';
+
+  @override
+  String get sessionPractitionerNew => 'Neue Fachkraft';
+
+  @override
+  String get sessionPractitionerNoOfferedServices =>
+      'Noch keine Leistung wird als Sitzung angeboten: wählen Sie es in ihrem Formular.';
+
+  @override
+  String get sessionPractitionerPublicLines => 'Ein paar Zeilen zur Person';
+
+  @override
+  String get sessionPractitionerPublicLinesHint =>
+      'Erst auf der öffentlichen Seite, wenn die Person selbst zustimmt.';
+
+  @override
+  String sessionPractitionerServiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Leistungen',
+      one: '1 Leistung',
+      zero: 'Keine Leistung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPractitionerServices => 'Angebotene Leistungen';
+
+  @override
+  String get sessionPractitionersEmpty => 'Noch keine Fachkraft.';
+
+  @override
+  String get sessionPractitionersSubtitle =>
+      'Wer die Sitzungen gibt und welche Leistungen jede Person anbietet.';
+
+  @override
+  String get sessionPractitionersTitle => 'Fachkräfte';
+
+  @override
+  String get sessionRestore => 'Zurückholen';
+
+  @override
+  String get sessionRetire => 'Ausmustern';
+
+  @override
+  String get sessionRetiredSection => 'Ausgemustert';
+
+  @override
+  String get sessionRoomAdd => 'Raum hinzufügen';
+
+  @override
+  String get sessionRoomCapacity => 'Kapazität';
+
+  @override
+  String sessionRoomCapacityLine(String kind, int capacity) {
+    return '$kind · $capacity Personen';
+  }
+
+  @override
+  String sessionRoomCapacityRange(String max) {
+    return 'Eine Kapazität von 1 bis $max.';
+  }
+
+  @override
+  String get sessionRoomEdit => 'Raum bearbeiten';
+
+  @override
+  String get sessionRoomKind => 'Raumart';
+
+  @override
+  String get sessionRoomKindHint =>
+      'Wird mit der Raumart einer Leistung verglichen; leer für jede.';
+
+  @override
+  String get sessionRoomName => 'Name';
+
+  @override
+  String get sessionRoomNew => 'Neuer Raum';
+
+  @override
+  String get sessionRoomsEmpty => 'Noch kein Raum.';
+
+  @override
+  String get sessionRoomsSubtitle =>
+      'Die Räume, in denen Sitzungen stattfinden, mit ihrer Art und der Zahl der Personen, die sie fassen.';
+
+  @override
+  String get sessionRoomsTitle => 'Räume';
+
+  @override
+  String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
 
   @override
   String get settingCouldNotSave =>

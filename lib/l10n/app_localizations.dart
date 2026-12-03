@@ -35550,6 +35550,18 @@ abstract class AppLocalizations {
   /// **'The services you sell'**
   String get masterDataServicesDesc;
 
+  /// #3630 the rooms and practitioners editors: masterDataSessionPractitionersDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Who gives the sessions.'**
+  String get masterDataSessionPractitionersDesc;
+
+  /// #3630 the rooms and practitioners editors: masterDataSessionRoomsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms sessions are given in.'**
+  String get masterDataSessionRoomsDesc;
+
   /// #4485 one line under the Sites card
   ///
   /// In en, this message translates to:
@@ -54953,6 +54965,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
+
+  /// #3630 the rooms and practitioners editors: sessionNameRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get sessionNameRequired;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a practitioner'**
+  String get sessionPractitionerAdd;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the practitioner'**
+  String get sessionPractitionerEdit;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerName
+  ///
+  /// In en, this message translates to:
+  /// **'Name shown'**
+  String get sessionPractitionerName;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerNew
+  ///
+  /// In en, this message translates to:
+  /// **'New practitioner'**
+  String get sessionPractitionerNew;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerNoOfferedServices
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as a session yet: choose how one is offered in its sheet.'**
+  String get sessionPractitionerNoOfferedServices;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerPublicLines
+  ///
+  /// In en, this message translates to:
+  /// **'A few lines about them'**
+  String get sessionPractitionerPublicLines;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerPublicLinesHint
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the public page only once they agree to it themselves.'**
+  String get sessionPractitionerPublicLinesHint;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerServiceCount
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No service} =1{1 service} other{{count} services}}'**
+  String sessionPractitionerServiceCount(int count);
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionerServices
+  ///
+  /// In en, this message translates to:
+  /// **'Services they give'**
+  String get sessionPractitionerServices;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionersEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No practitioner yet.'**
+  String get sessionPractitionersEmpty;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionersSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Who gives the sessions, and which services each one gives.'**
+  String get sessionPractitionersSubtitle;
+
+  /// #3630 the rooms and practitioners editors: sessionPractitionersTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioners'**
+  String get sessionPractitionersTitle;
+
+  /// #3630 the rooms and practitioners editors: sessionRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get sessionRestore;
+
+  /// #3630 the rooms and practitioners editors: sessionRetire
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get sessionRetire;
+
+  /// #3630 the rooms and practitioners editors: sessionRetiredSection
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get sessionRetiredSection;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a room'**
+  String get sessionRoomAdd;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get sessionRoomCapacity;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomCapacityLine
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {capacity} people'**
+  String sessionRoomCapacityLine(String kind, int capacity);
+
+  /// #3630 the rooms and practitioners editors: sessionRoomCapacityRange
+  ///
+  /// In en, this message translates to:
+  /// **'A capacity from 1 to {max}.'**
+  String sessionRoomCapacityRange(String max);
+
+  /// #3630 the rooms and practitioners editors: sessionRoomEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the room'**
+  String get sessionRoomEdit;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomKind
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of room'**
+  String get sessionRoomKind;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomKindHint
+  ///
+  /// In en, this message translates to:
+  /// **'Matched with the kind a service asks for; leave empty for any.'**
+  String get sessionRoomKindHint;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sessionRoomName;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomNew
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get sessionRoomNew;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomsEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No room yet.'**
+  String get sessionRoomsEmpty;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomsSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms sessions are given in, with the kind and the number of people each holds.'**
+  String get sessionRoomsSubtitle;
+
+  /// #3630 the rooms and practitioners editors: sessionRoomsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get sessionRoomsTitle;
+
+  /// #3630 the rooms and practitioners editors: sessionSaveFailed
+  ///
+  /// In en, this message translates to:
+  /// **'It could not be saved.'**
+  String get sessionSaveFailed;
 
   /// #2484 settings: Snackbar.
   ///

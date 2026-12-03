@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3630 (studio S1) -- the rooms and the practitioners, edited from Master data while the sessions are on: a room is added
+// with its kind and capacity, a nameless one or one beyond the capacity bound is refused under its field and nothing is
+// stored, a room is retired and brought back; a practitioner gives only services offered as a session, and with none offered
+// the sheet says where to offer one. Both fit a phone.
+import 'dart:async';
+
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/demo_money.dart';
+import '../../helpers/mock_providers.dart';
+
+const _phone = Size(390, 844);
+
+Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String route, {Size size = const Size(800, 1400)}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final money = DemoMoney();
+  final resources = InMemorySessionResources(
+    offered: (ws, id) async =>
+        (await money.commercialTerms.fetchServices(ws, includeInactive: true)).any((s) => s.id == id && s.session.offered),
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(money: money),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        sessionResourceRepositoryProvider.overrideWithValue(resources),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(route));
+  await tester.pumpAndSettle();
+  return (money, resources);
+}
+
+Finder _key(String k) => find.byKey(ValueKey(k));
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<String> _offeredService(DemoMoney money, String name) async {
+  final made = await money.commercialTerms.createService('ws-1', name: name, priceCents: 1500,
+      details: const ServiceDetails(durationMinutes: 60));
+  await money.commercialTerms.updateService(made.id,
+      const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)));
+  return made.id;
+}
+
+void main() {
+  testWidgets('a room is added with its kind and capacity, retired and brought back', (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms');
+    expect(_key('session-rooms-none'), findsOneWidget);
+    await tester.tap(_key('session-room-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-room-name'), 'Studio A');
+    await tester.enterText(_key('session-room-kind'), 'Studio');
+    await tester.enterText(_key('session-room-capacity'), '14');
+    await _tap(tester, _key('session-room-save'));
+    final rooms = await resources.rooms('ws-1');
+    expect(rooms.single.name, 'Studio A');
+    expect(rooms.single.capacity, 14);
+    expect(find.text('Studio · 14 people'), findsOneWidget);
+
+    await tester.tap(_key('session-room-retire-${rooms.single.id}'));
+    await tester.pumpAndSettle();
+    expect((await resources.rooms('ws-1')).single.retired, isTrue);
+    await _tap(tester, _key('session-room-restore-${rooms.single.id}'));
+    expect((await resources.rooms('ws-1')).single.retired, isFalse);
+  });
+
+  testWidgets('a nameless room, or one beyond the capacity bound, is refused under its field and nothing is stored',
+      (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms');
+    await tester.tap(_key('session-room-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-room-capacity'), '${SessionResourceLimits.maxCapacity + 1}');
+    await _tap(tester, _key('session-room-save'));
+    expect(find.text('Give it a name.'), findsOneWidget);
+    expect(find.text('A capacity from 1 to ${SessionResourceLimits.maxCapacity}.'), findsOneWidget);
+    expect(await resources.rooms('ws-1'), isEmpty);
+  });
+
+  testWidgets('with no service offered as a session, the practitioner sheet says where to offer one', (tester) async {
+    await _pump(tester, '/sessions/practitioners');
+    await tester.tap(_key('session-practitioner-add'));
+    await tester.pumpAndSettle();
+    expect(_key('session-practitioner-no-services'), findsOneWidget);
+  });
+
+  testWidgets('a practitioner gives a service offered as a session, on a phone', (tester) async {
+    final (money, resources) = await _pump(tester, '/sessions/practitioners', size: _phone);
+    final yoga = await _offeredService(money, 'Yoga');
+    await tester.tap(_key('session-practitioner-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-practitioner-name'), 'Ana');
+    await _tap(tester, _key('session-practitioner-service-$yoga'));
+    await _tap(tester, _key('session-practitioner-save'));
+    final ana = (await resources.practitioners('ws-1')).single;
+    expect(ana.displayName, 'Ana');
+    expect(ana.serviceIds, {yoga});
+    expect(ana.publicConsent, isFalse, reason: 'consent is the practitioner\'s own');
+    expect(find.text('1 service'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

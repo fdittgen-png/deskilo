@@ -29538,6 +29538,14 @@
   "@masterDataServicesDesc": {
     "description": "#4485 one line under the Services card"
   },
+  "masterDataSessionPractitionersDesc": "Who gives the sessions.",
+  "@masterDataSessionPractitionersDesc": {
+    "description": "#3630 the rooms and practitioners editors: masterDataSessionPractitionersDesc"
+  },
+  "masterDataSessionRoomsDesc": "The rooms sessions are given in.",
+  "@masterDataSessionRoomsDesc": {
+    "description": "#3630 the rooms and practitioners editors: masterDataSessionRoomsDesc"
+  },
   "masterDataSitesDesc": "Your addresses and the levels at each",
   "@masterDataSitesDesc": {
     "description": "#4485 one line under the Sites card"
@@ -44892,6 +44900,144 @@
         "example": "1000"
       }
     }
+  },
+  "sessionNameRequired": "Give it a name.",
+  "@sessionNameRequired": {
+    "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
+  },
+  "sessionPractitionerAdd": "Add a practitioner",
+  "@sessionPractitionerAdd": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerAdd"
+  },
+  "sessionPractitionerEdit": "Edit the practitioner",
+  "@sessionPractitionerEdit": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerEdit"
+  },
+  "sessionPractitionerName": "Name shown",
+  "@sessionPractitionerName": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerName"
+  },
+  "sessionPractitionerNew": "New practitioner",
+  "@sessionPractitionerNew": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerNew"
+  },
+  "sessionPractitionerNoOfferedServices": "No service is offered as a session yet: choose how one is offered in its sheet.",
+  "@sessionPractitionerNoOfferedServices": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerNoOfferedServices"
+  },
+  "sessionPractitionerPublicLines": "A few lines about them",
+  "@sessionPractitionerPublicLines": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerPublicLines"
+  },
+  "sessionPractitionerPublicLinesHint": "Shown on the public page only once they agree to it themselves.",
+  "@sessionPractitionerPublicLinesHint": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerPublicLinesHint"
+  },
+  "sessionPractitionerServiceCount": "{count, plural, =0{No service} =1{1 service} other{{count} services}}",
+  "@sessionPractitionerServiceCount": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerServiceCount",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sessionPractitionerServices": "Services they give",
+  "@sessionPractitionerServices": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionerServices"
+  },
+  "sessionPractitionersEmpty": "No practitioner yet.",
+  "@sessionPractitionersEmpty": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionersEmpty"
+  },
+  "sessionPractitionersSubtitle": "Who gives the sessions, and which services each one gives.",
+  "@sessionPractitionersSubtitle": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionersSubtitle"
+  },
+  "sessionPractitionersTitle": "Practitioners",
+  "@sessionPractitionersTitle": {
+    "description": "#3630 the rooms and practitioners editors: sessionPractitionersTitle"
+  },
+  "sessionRestore": "Bring back",
+  "@sessionRestore": {
+    "description": "#3630 the rooms and practitioners editors: sessionRestore"
+  },
+  "sessionRetire": "Retire",
+  "@sessionRetire": {
+    "description": "#3630 the rooms and practitioners editors: sessionRetire"
+  },
+  "sessionRetiredSection": "Retired",
+  "@sessionRetiredSection": {
+    "description": "#3630 the rooms and practitioners editors: sessionRetiredSection"
+  },
+  "sessionRoomAdd": "Add a room",
+  "@sessionRoomAdd": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomAdd"
+  },
+  "sessionRoomCapacity": "Capacity",
+  "@sessionRoomCapacity": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomCapacity"
+  },
+  "sessionRoomCapacityLine": "{kind} · {capacity} people",
+  "@sessionRoomCapacityLine": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomCapacityLine",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "Studio"
+      },
+      "capacity": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "sessionRoomCapacityRange": "A capacity from 1 to {max}.",
+  "@sessionRoomCapacityRange": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomCapacityRange",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "1000"
+      }
+    }
+  },
+  "sessionRoomEdit": "Edit the room",
+  "@sessionRoomEdit": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomEdit"
+  },
+  "sessionRoomKind": "Kind of room",
+  "@sessionRoomKind": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomKind"
+  },
+  "sessionRoomKindHint": "Matched with the kind a service asks for; leave empty for any.",
+  "@sessionRoomKindHint": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomKindHint"
+  },
+  "sessionRoomName": "Name",
+  "@sessionRoomName": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomName"
+  },
+  "sessionRoomNew": "New room",
+  "@sessionRoomNew": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomNew"
+  },
+  "sessionRoomsEmpty": "No room yet.",
+  "@sessionRoomsEmpty": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomsEmpty"
+  },
+  "sessionRoomsSubtitle": "The rooms sessions are given in, with the kind and the number of people each holds.",
+  "@sessionRoomsSubtitle": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomsSubtitle"
+  },
+  "sessionRoomsTitle": "Rooms",
+  "@sessionRoomsTitle": {
+    "description": "#3630 the rooms and practitioners editors: sessionRoomsTitle"
+  },
+  "sessionSaveFailed": "It could not be saved.",
+  "@sessionSaveFailed": {
+    "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
