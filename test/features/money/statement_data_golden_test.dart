@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/report_data_letters.dart';
+import 'package:deskilo/features/money/domain/report_facts.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -57,12 +58,15 @@ void main() {
         home: Builder(builder: (context) {
           data = statementReportData(
             reportStringsFor(context),
-            statement: _statement,
-            workspaceName: 'Test Space',
-            memberName: 'Ana Martin',
-            periodLabel: 'July 2026',
-            currencyCode: 'EUR',
-            workspace: _workspace, reference: ActiveTaxReference.current,
+            const StatementFacts(
+              statement: _statement,
+              workspaceName: 'Test Space',
+              memberName: 'Ana Martin',
+              periodLabel: 'July 2026',
+              currencyCode: 'EUR',
+              workspace: _workspace,
+            ),
+            reference: ActiveTaxReference.current,
           );
           return const SizedBox();
         }),
