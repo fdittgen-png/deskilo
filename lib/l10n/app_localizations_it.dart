@@ -44383,6 +44383,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna cassa è ancora stata creata. La aggiunge chi gestisce le sedi.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'Il cassetto di questa cassa non è aperto dalla sua stampante: veda le impostazioni della cassa in Cassetto di cassa.';
+
+  @override
   String get tillDrawerNotSet =>
       'Nessun cassetto è impostato sulla stampante di questa cassa.';
 
@@ -44453,6 +44457,26 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'In uso';
+
+  @override
+  String get tillDrawerTillDrawer => 'Il cassetto si apre con';
+
+  @override
+  String get tillDrawerTillDrawerDevice =>
+      'Come è impostata la stampante di questo dispositivo';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'Una sola scelta per cassa: stampante e terminale non aprono mai lo stesso cassetto.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Niente: si apre a mano';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'La stampante di scontrini';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'Il terminale di cassa';
 
   @override
   String get tillDrawerTillName => 'Nome della cassa';
@@ -44668,6 +44692,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?';
 
   @override
+  String get tillLayoutOrientationTall => 'Verticale';
+
+  @override
+  String get tillLayoutOrientationWide => 'Orizzontale';
+
+  @override
   String get tillLayoutPageDesk => 'Banco';
 
   @override
@@ -44774,6 +44804,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Layout della cassa';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Non ancora disposto così: parte dalla griglia «$size», ruotata, e viene tenuto appena la modifica.';
+  }
 
   @override
   String get tillLeaveBody =>

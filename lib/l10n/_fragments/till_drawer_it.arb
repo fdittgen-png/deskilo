@@ -142,5 +142,29 @@
   "tillDrawerTillReceiptHint": "Il cassiere può sempre stampare o mostrare lo scontrino.",
   "@tillDrawerTillReceiptHint": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
+  },
+  "tillDrawerTillDrawer": "Il cassetto si apre con",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Come è impostata la stampante di questo dispositivo",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Niente: si apre a mano",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "La stampante di scontrini",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "Il terminale di cassa",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Una sola scelta per cassa: stampante e terminale non aprono mai lo stesso cassetto.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
   }
 }

@@ -44466,6 +44466,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es ist noch keine Kasse angelegt. Wer die Standorte verwaltet, legt sie an.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'Die Kassenlade dieser Kasse wird nicht von ihrem Drucker geöffnet: siehe die Einstellungen der Kasse unter Kassenschublade.';
+
+  @override
   String get tillDrawerNotSet =>
       'Am Drucker dieser Kasse ist keine Kassenlade eingestellt.';
 
@@ -44536,6 +44540,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'In Benutzung';
+
+  @override
+  String get tillDrawerTillDrawer => 'Kassenlade öffnet über';
+
+  @override
+  String get tillDrawerTillDrawerDevice =>
+      'Wie der Drucker dieses Geräts eingestellt ist';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'Eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Nichts: sie wird von Hand geöffnet';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'Den Bondrucker';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'Das Kassenterminal';
 
   @override
   String get tillDrawerTillName => 'Name der Kasse';
@@ -44752,6 +44776,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?';
 
   @override
+  String get tillLayoutOrientationTall => 'Hoch';
+
+  @override
+  String get tillLayoutOrientationWide => 'Quer';
+
+  @override
   String get tillLayoutPageDesk => 'Theke';
 
   @override
@@ -44857,6 +44887,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Kassenlayout';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'So noch nicht angeordnet: es beginnt mit dem Raster „$size“, gedreht, und wird gespeichert, sobald Sie es ändern.';
+  }
 
   @override
   String get tillLeaveBody =>

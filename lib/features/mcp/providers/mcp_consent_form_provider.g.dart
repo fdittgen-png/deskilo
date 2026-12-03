@@ -41,7 +41,7 @@ final class McpConsentFormProvider
   }
 }
 
-String _$mcpConsentFormHash() => r'cfdbf4909b93e7edcee6003a627d53113ad13436';
+String _$mcpConsentFormHash() => r'bd048c82c6a7ea0f8711d3f320171a30da594bcf';
 
 abstract class _$McpConsentForm extends $Notifier<McpConsentFormState> {
   McpConsentFormState build();

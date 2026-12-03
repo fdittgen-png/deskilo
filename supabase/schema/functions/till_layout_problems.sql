@@ -47,7 +47,8 @@ begin
       v_out := array_append(v_out, format('no_grid page %s', v_p));
     end if;
     for v_size, v_grid in select key, value from jsonb_each(coalesce(v_page -> 'grids', '{}'::jsonb)) loop
-      if v_size not in ('phone', 'tablet', 'desk') then continue; end if;   -- a size this server does not know is kept, not drawn
+      -- a size this server does not know is kept, not drawn; phone_wide and tablet_tall are the turned grids (1064)
+      if v_size not in ('phone', 'tablet', 'desk', 'phone_wide', 'tablet_tall') then continue; end if;
       v_cols := (v_grid ->> 'cols')::integer;
       v_rows := (v_grid ->> 'rows')::integer;
       if v_cols is null or v_rows is null or v_cols < 1 or v_rows < 1 or v_cols > v_side or v_rows > v_side then

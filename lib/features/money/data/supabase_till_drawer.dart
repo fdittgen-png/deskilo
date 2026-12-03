@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -27,7 +28,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
 
   @override
   Future<List<DrawerTill>> tills(String workspaceId) async {
-    final tills = await _client.from('counter_tills').select('id, name, active, site_id, denominations, receipt_offer').eq('workspace_id', workspaceId).order('name', ascending: true);
+    final tills = await _client.from('counter_tills').select('id, name, active, site_id, denominations, receipt_offer, drawer_transport').eq('workspace_id', workspaceId).order('name', ascending: true);
     final sessions = await fetchAllPages(
       table: counterTillSessionsTable,
       build: () => _client.from(counterTillSessionsTable).select('id, till_id, float_minor, opened_by_member_id').eq('workspace_id', workspaceId).eq('state', 'open').order('id', ascending: true),
@@ -60,6 +61,12 @@ class SupabaseTillDrawer implements TillDrawerPort {
   Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer}) async {
     final answer = await _call('counter_till_receipt_offer_set_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId, 'p_offer': offer?.name});
     return TillReceiptOffer.of(answer is Map ? answer['receipt_offer'] as String? : null);
+  }
+
+  @override
+  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport}) async {
+    final answer = await _call('counter_till_drawer_transport_set_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId, 'p_transport': transport?.name});
+    return TillDrawerTransport.of(JsonReader.orEmpty(answer, context: 'counter_till_drawer_transport_set_v1').stringOrNull('drawer_transport'));
   }
 
   @override

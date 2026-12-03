@@ -281,7 +281,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           // message about a missing number nobody can supply. Out of
           // scope, BR-O-02 forbids that number and the registration one
           // identifies the seller instead — which the association has.
-          if (_sellerKind == 'association' && _regime == VatRegime.exempt)
+          if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)
             InlineBanner(
               key: const ValueKey('legal-identity-association-regime'),
               icon: Icons.info_outline,
@@ -373,7 +373,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
             decoration: InputDecoration(
               labelText: l10n.legalIdentityExemptionReason,
               helperMaxLines: 4,
-              helperText: _sellerKind == 'association'
+              helperText: InvoiceLegal.isAssociationKind(_sellerKind)
                   ? (l10n.invoiceLegalAssociationReasonHint)
                   : null,
               suffixIcon: HelpDot(

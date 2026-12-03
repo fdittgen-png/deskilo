@@ -25972,6 +25972,7 @@
   "tillDrawerNameMissing": "Donnez un nom à la caisse.",
   "tillDrawerNoTills": "Il n'y a pas encore de caisse. Ajoutez la première pour compter un tiroir.",
   "tillDrawerNoTillsPerson": "Aucune caisse n'est encore créée. Une personne qui gère les sites l'ajoute.",
+  "tillDrawerNotPrinter": "Le tiroir de cette caisse n'est pas ouvert par son imprimante : voyez les réglages de la caisse dans Tiroir-caisse.",
   "tillDrawerNotSet": "Aucun tiroir-caisse n'est réglé sur l'imprimante de cette caisse.",
   "tillDrawerOpenAction": "Ouvrir la caisse",
   "tillDrawerOpenFirstBody": "Ouvrez une caisse avec son fond de caisse avant de vendre.",
@@ -25991,6 +25992,30 @@
   "tillDrawerStateOff": "Désactivée",
   "tillDrawerStateOpen": "Ouverte · fond de caisse {float}",
   "tillDrawerTillActive": "En service",
+  "tillDrawerTillDrawer": "Le tiroir s'ouvre par",
+  "@tillDrawerTillDrawer": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerDevice": "Selon l'imprimante de cet appareil",
+  "@tillDrawerTillDrawerDevice": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerHint": "Un seul choix par caisse : une imprimante et un terminal n'ouvrent jamais le même tiroir.",
+  "@tillDrawerTillDrawerHint": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerNone": "Rien : il s'ouvre à la main",
+  "@tillDrawerTillDrawerNone": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerPrinter": "L'imprimante de tickets",
+  "@tillDrawerTillDrawerPrinter": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillDrawerTerminal": "Le terminal de caisse",
+  "@tillDrawerTillDrawerTerminal": {
+    "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
   "tillDrawerTillName": "Nom de la caisse",
   "tillDrawerTillNewTitle": "Nouvelle caisse",
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
@@ -26100,6 +26125,8 @@
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
+  "tillLayoutOrientationTall": "Portrait",
+  "tillLayoutOrientationWide": "Paysage",
   "tillLayoutPageDesk": "Accueil",
   "tillLayoutPageDrinks": "Boissons",
   "tillLayoutPageFood": "Plats",
@@ -26142,6 +26169,7 @@
   "tillLayoutTemplateRetail": "Commerce : champ de scan, panier et touches de paiement",
   "tillLayoutTemplateStudio": "Accueil de studio : abonnements et séances",
   "tillLayoutTitle": "Disposition de la caisse",
+  "tillLayoutTurnedNote": "Pas encore disposé ainsi : il part de la grille « {size} », tournée, et est gardé dès que vous la modifiez.",
   "tillLeaveBody": "La vente a été envoyée et la réponse n'est pas venue. En quittant, elle reste en attente : rouvrez la caisse et confirmez-la. Ne la ressaisissez pas.",
   "@tillLeaveBody": {
     "description": "#4366 the till: what leaving with a sale waiting to be confirmed does"

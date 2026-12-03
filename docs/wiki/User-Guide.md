@@ -3556,6 +3556,8 @@ Open **Till drawer** in the sales menu (it needs the till sessions feature and t
 
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
+**Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
+
 <!-- anchor: user.money.till-drawer.open -->
 #### Open the till
 
@@ -3603,6 +3605,8 @@ You sell at a counter and want the till to fit how you sell: large keys for weig
 Turn on **Till layouts** (it needs till sessions). In **Till drawer**, someone who may lay out the tills (owners and administrators by default) presses the layout button of a till. A till without a layout starts from a template: **Retail**, **Bakery and weighed goods**, **Café and bar**, **Studio desk** or **Hardware and catalogue**.
 
 The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
+
+The orientation button beside the sizes switches between the grid held **Wide** and held **Tall**: the phone and the tablet are laid out both ways, the desk only wide. A size not laid out the other way yet starts from its usual grid, turned, and is kept once you change it; until then a till held that way shows the usual grid, as before. A till held tall or wide shows the matching grid where the page has one.
 
 **Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A layout published while a sale is open does not change that sale: once the basket is empty, the till offers **Load the new layout** and shows the new layout when you press it. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
 

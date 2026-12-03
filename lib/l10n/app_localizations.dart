@@ -70658,6 +70658,12 @@ abstract class AppLocalizations {
   /// **'No till has been set up yet. Someone who manages the sites adds it.'**
   String get tillDrawerNoTillsPerson;
 
+  /// #4368 till: the Open drawer key on a till whose drawer is set to open from nothing or from its till board
+  ///
+  /// In en, this message translates to:
+  /// **'This till\'s cash drawer is not opened by its printer: see the till\'s settings in Till drawer.'**
+  String get tillDrawerNotPrinter;
+
   /// #4368 the Open drawer key
   ///
   /// In en, this message translates to:
@@ -70771,6 +70777,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In use'**
   String get tillDrawerTillActive;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Cash drawer opens from'**
+  String get tillDrawerTillDrawer;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'As this device\'s printer is set'**
+  String get tillDrawerTillDrawerDevice;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'One choice for the till, so a printer and a board never open the same drawer.'**
+  String get tillDrawerTillDrawerHint;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: it is opened by hand'**
+  String get tillDrawerTillDrawerNone;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt printer'**
+  String get tillDrawerTillDrawerPrinter;
+
+  /// #4368 the till sheet: what opens the till's cash drawer
+  ///
+  /// In en, this message translates to:
+  /// **'The till board'**
+  String get tillDrawerTillDrawerTerminal;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -71114,6 +71156,18 @@ abstract class AppLocalizations {
   /// **'This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?'**
   String get tillLayoutNothingToSell;
 
+  /// #4600 the till layout editor: the way a grid is held
+  ///
+  /// In en, this message translates to:
+  /// **'Tall'**
+  String get tillLayoutOrientationTall;
+
+  /// #4600 the till layout editor: the way a grid is held
+  ///
+  /// In en, this message translates to:
+  /// **'Wide'**
+  String get tillLayoutOrientationWide;
+
   /// #4448 the till layout editor
   ///
   /// In en, this message translates to:
@@ -71311,6 +71365,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till layout'**
   String get tillLayoutTitle;
+
+  /// #4600 the till layout editor: a turned grid not laid out yet; size is the size name, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Not laid out this way yet: it starts from the {size} grid, turned, and is kept once you change it.'**
+  String tillLayoutTurnedNote(String size);
 
   /// #4366 the till: what leaving with a sale waiting to be confirmed does
   ///

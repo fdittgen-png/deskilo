@@ -44511,6 +44511,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune caisse n\'est encore créée. Une personne qui gère les sites l\'ajoute.';
 
   @override
+  String get tillDrawerNotPrinter =>
+      'Le tiroir de cette caisse n\'est pas ouvert par son imprimante : voyez les réglages de la caisse dans Tiroir-caisse.';
+
+  @override
   String get tillDrawerNotSet =>
       'Aucun tiroir-caisse n\'est réglé sur l\'imprimante de cette caisse.';
 
@@ -44581,6 +44585,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDrawerTillActive => 'En service';
+
+  @override
+  String get tillDrawerTillDrawer => 'Le tiroir s\'ouvre par';
+
+  @override
+  String get tillDrawerTillDrawerDevice =>
+      'Selon l\'imprimante de cet appareil';
+
+  @override
+  String get tillDrawerTillDrawerHint =>
+      'Un seul choix par caisse : une imprimante et un terminal n\'ouvrent jamais le même tiroir.';
+
+  @override
+  String get tillDrawerTillDrawerNone => 'Rien : il s\'ouvre à la main';
+
+  @override
+  String get tillDrawerTillDrawerPrinter => 'L\'imprimante de tickets';
+
+  @override
+  String get tillDrawerTillDrawerTerminal => 'Le terminal de caisse';
 
   @override
   String get tillDrawerTillName => 'Nom de la caisse';
@@ -44797,6 +44821,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette disposition n\'a aucune touche d\'article ni de catégorie : la caisse et son boîtier gardent les touches qu\'ils font de vos articles. La publier quand même ?';
 
   @override
+  String get tillLayoutOrientationTall => 'Portrait';
+
+  @override
+  String get tillLayoutOrientationWide => 'Paysage';
+
+  @override
   String get tillLayoutPageDesk => 'Accueil';
 
   @override
@@ -44903,6 +44933,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillLayoutTitle => 'Disposition de la caisse';
+
+  @override
+  String tillLayoutTurnedNote(String size) {
+    return 'Pas encore disposé ainsi : il part de la grille « $size », tournée, et est gardé dès que vous la modifiez.';
+  }
 
   @override
   String get tillLeaveBody =>
