@@ -23,9 +23,11 @@ import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/package.dart';
+import '../domain/payment_term_profile.dart';
 import '../domain/report_data_sample.dart';
 import '../domain/report_facts.dart';
 import '../providers/money_providers.dart';
+import '../providers/payment_term_profile_providers.dart';
 
 AgreementFacts agreementFactsOf(WidgetRef ref) {
   final levels = ref.read(levelsProvider).requireValue;
@@ -183,12 +185,18 @@ String? memberCapacityFor(WidgetRef ref, String memberId) => ref
     .firstOrNull
     ?.customerCapacity;
 
-PaymentTerms? memberTermsFor(WidgetRef ref, String memberId) => ref
-    .read(workspaceMembersProvider)
-    .value
-    ?.where((m) => m.id == memberId)
-    .firstOrNull
-    ?.paymentTerms;
+///
+/// #4522 -- with the payment-term profile in force (their own, else the business's default), from the profiles every print
+/// awaited first (`readDocumentPolicies`): a document not yet issued prints its clauses as an issued one will.
+PaymentTerms? memberTermsFor(WidgetRef ref, String memberId) {
+  final member = ref.read(workspaceMembersProvider).value?.where((m) => m.id == memberId).firstOrNull;
+  final texts = member?.paymentTerms;
+  final profiles = ref.read(documentPaymentTermProfilesProvider).value;
+  final profile = profiles == null ? null : profileInForce(profiles, member?.paymentTermProfileId);
+  if (profile == null) return texts;
+  final terms = profile.clauseTerms(ref.read(currentWorkspaceProvider).value?.currencyCode ?? '');
+  return texts?.withProfile(terms) ?? PaymentTerms.ofProfile(terms);
+}
 
 /// #4166 — the business's name, address and currency as a quote prints them
 /// (its letterhead): read here, with the other document facts.
