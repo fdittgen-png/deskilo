@@ -328,3 +328,6 @@ abstract interface class StandaloneInvoiceCommands {
 /// #4418 -- the built-in unit codes a line's unit is read by: a piece, and a square metre.
 const lineUnitPiece = 'piece';
 const lineUnitSquareMetre = 'm2';
+
+/// #4418 -- the business units' hour (0951), which the composer's own hour stands for.
+const lineUnitHour = 'h';
