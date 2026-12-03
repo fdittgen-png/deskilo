@@ -128,6 +128,7 @@
         "financeFaces": true,
         "foreignCurrencyPurchases": false,
         "formHelpHints": true,
+        "goodsDelivery": false,
         "guestParticipation": false,
         "guestPasses": false,
         "holidayImport": false,

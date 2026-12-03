@@ -13193,6 +13193,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureFormHelpHintsTitle => 'Help hints';
 
   @override
+  String get featureGoodsDeliveryDesc =>
+      'An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued.';
+
+  @override
+  String get featureGoodsDeliveryTitle => 'Goods deliveries';
+
+  @override
   String get featureGuestParticipationDesc =>
       'Lets a person who is not a member ask to visit this space, and someone who manages reservations admit or decline them. A visit creates no membership, subscription or role. Off: nobody asks or is admitted here.';
 

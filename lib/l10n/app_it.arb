@@ -7902,6 +7902,8 @@
   "featureForeignCurrencyPurchasesTitle": "Acquisti in altra valuta",
   "featureFormHelpHintsDesc": "Un carosello di suggerimenti richiudibile su ogni schermata principale, e un piccolo ? accanto a ogni parametro e campo — un tocco apre la guida alla sezione giusta. Ripristinabile dalle impostazioni.",
   "featureFormHelpHintsTitle": "Suggerimenti di aiuto",
+  "featureGoodsDeliveryDesc": "Una fattura può essere emessa prima che le sue merci escano: escono con una consegna propria, una consegna può prendere parte di una riga e la fattura di un preventivo accettato non scarica di nuovo quanto già consegnato. Disattivato, le merci escono all'emissione della fattura.",
+  "featureGoodsDeliveryTitle": "Consegne di merci",
   "featureGuestParticipationDesc": "Permette a una persona che non è membro di chiedere di visitare questo spazio, e a chi gestisce le prenotazioni di ammetterla o rifiutarla. Una visita non crea iscrizione, abbonamento né ruolo. Disattivato: nessuno chiede né viene ammesso qui.",
   "@featureGuestParticipationDesc": {
     "description": "#1835 guest participation: the feature's description"

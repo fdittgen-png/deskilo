@@ -21354,6 +21354,18 @@ abstract class AppLocalizations {
   /// **'Help hints'**
   String get featureFormHelpHintsTitle;
 
+  /// #4561 the goods delivery feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued.'**
+  String get featureGoodsDeliveryDesc;
+
+  /// #4561 the goods delivery feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Goods deliveries'**
+  String get featureGoodsDeliveryTitle;
+
   /// #1835 guest participation: the feature's description
   ///
   /// In en, this message translates to:

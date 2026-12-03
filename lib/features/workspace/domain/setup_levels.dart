@@ -183,7 +183,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.usageInvoices,
         // #4165 — a customer invoice without a member-month.
         WorkspaceFeature.standaloneInvoicing,
-        WorkspaceFeature.invoiceCreditNotes, // #4558
+        WorkspaceFeature.invoiceCreditNotes, WorkspaceFeature.goodsDelivery, // #4558, #4561
         WorkspaceFeature.usageRecords,
         WorkspaceFeature.invoiceSettlement,
         WorkspaceFeature.invoiceJourney,

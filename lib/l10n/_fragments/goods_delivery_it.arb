@@ -1,0 +1,4 @@
+{
+  "featureGoodsDeliveryTitle": "Consegne di merci",
+  "featureGoodsDeliveryDesc": "Una fattura può essere emessa prima che le sue merci escano: escono con una consegna propria, una consegna può prendere parte di una riga e la fattura di un preventivo accettato non scarica di nuovo quanto già consegnato. Disattivato, le merci escono all'emissione della fattura."
+}

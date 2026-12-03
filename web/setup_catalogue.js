@@ -796,6 +796,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "goodsDelivery",
+   false
+  ],
+  [
    "counterTseDe",
    false
   ]
@@ -944,6 +948,7 @@ window.SETUP_REGISTRY={
   "invoiceCreditNotes": "standaloneInvoicing",
   "sessions": "services",
   "counterTagSales": "counterTillSessions",
+  "goodsDelivery": "stockManagement",
   "counterTseDe": "counterTillSessions"
  },
  "availableIn": {
@@ -2105,6 +2110,7 @@ window.SETUP_PROCESSES=[
      "numberSequences",
      "standaloneInvoicing",
      "invoiceCreditNotes",
+     "goodsDelivery",
      "billingCustomers",
      "customerQuotes",
      "serviceFulfilment"
@@ -2473,7 +2479,8 @@ window.SETUP_LEVELS={
       "serviceFulfilment",
       "paymentTermProfiles",
       "invoiceCreditNotes",
-      "sessions"
+      "sessions",
+      "goodsDelivery"
      ],
      "needs": {}
     }

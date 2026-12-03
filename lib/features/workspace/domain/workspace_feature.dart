@@ -455,6 +455,7 @@ enum WorkspaceFeature {
   invoiceCreditNotes,
   sessions,
   counterTagSales,
+  goodsDelivery,
   counterTseDe; // #4369 the business's cloud TSE in Germany
 
   /// The key of this feature inside `workspaces.feature_flags`.

@@ -13344,6 +13344,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureFormHelpHintsTitle => 'Astuces d\'aide';
 
   @override
+  String get featureGoodsDeliveryDesc =>
+      'Une facture peut être émise avant que ses marchandises ne sortent : elles sortent sur une livraison qui leur est propre, une livraison peut ne prendre qu\'une partie d\'une ligne, et la facture d\'un devis accepté ne ressort pas les marchandises déjà livrées. Désactivé, les marchandises sortent à l\'émission de leur facture.';
+
+  @override
+  String get featureGoodsDeliveryTitle => 'Livraisons de marchandises';
+
+  @override
   String get featureGuestParticipationDesc =>
       'Permet à une personne qui n\'est pas membre de demander à visiter cet espace, et à quelqu\'un qui gère les réservations de l\'admettre ou de refuser. Une visite ne crée ni adhésion, ni abonnement, ni rôle. Désactivé : personne ne demande ni n\'est admis ici.';
 
