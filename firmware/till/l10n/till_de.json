@@ -57,6 +57,7 @@
   "st_connect": "Dieses Terminal verbinden: den Code aus Deskilo > Geräte eintippen.",
   "st_code_bad": "Ein Code hat 12 Zeichen: 0–9 und A–Z ohne I, L, O und U.",
   "st_code_refused": "Der Code wurde nicht angenommen (%s). Holen Sie in Deskilo > Geräte einen neuen.",
+  "st_code_pending": "Eine Zahlung auf diesem Terminal ist offen: erst mit seiner Kasse verbinden und abschließen.",
   "st_approve": "Warten auf den Inhaber: dieses Terminal in Deskilo > Geräte freigeben. Fingerabdruck %s.",
   "st_ask": "Warten auf einen Kassierer: in Deskilo > Kassenschublade Auf diesem Terminal in meinem Namen verkaufen wählen.",
   "st_lease_ended": "Die Zeit des Kassierers auf diesem Terminal ist abgelaufen. Warten auf einen Kassierer.",

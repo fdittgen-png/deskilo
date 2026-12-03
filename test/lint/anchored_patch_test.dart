@@ -29,9 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // #4522/1062 restates invoice_legal_snapshot from the LIVE dev body (pg_get_functiondef at schema 1059, identical to 0794's
-  // text, so every rule an earlier patch carried into 0794 is in it) and adds only the payment-term profile in force as
-  // `terms`. pgTAP 665 green on dev with 1062 (9 of 9), rolled back; the predicted snapshot differs by those lines only.
+  // #4522/1062 restates invoice_legal_snapshot from the LIVE dev body (pg_get_functiondef at schema 1059, md5
+  // c29dbdeda64fbd531bcdcdeaffec1d3c, line for line 0794's text, so every rule an earlier patch carried into 0794 is in it)
+  // and adds only the payment-term profile in force as `terms`. pgTAP 665 green on dev with 1062 (9 of 9), rolled back; the
+  // predicted snapshot differs from 0794's by those lines only.
   'invoice_legal_snapshot@1062',
   // #4574/1057 restates counter_line_prices from 1055's body (its newest definition; supabase/schema/functions/ predicted
   // after 1055) and adds only the amount asked of a weighed item read into the quantity. pgTAP 661, 659, 657 and 656
