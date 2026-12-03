@@ -79,5 +79,6 @@
   "change": "Rückgeld  %s",
   "lay_gone": "Nicht mehr im Verkauf",
   "why_profile": "Diese Kasse braucht ein neueres Board (%s)",
+  "why_scope": "Die Antwort galt einem anderen Verkauf (%s)",
   "st_staged": "Änderungen gelten ab dem nächsten Kunden"
 }

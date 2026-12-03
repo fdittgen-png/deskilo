@@ -29,16 +29,41 @@ bool pay_minor_from_json(const void *item, int64_t *out) {
     return false;
 }
 
-pay_result_t pay_classify(int status, const char *body, const char *receipt_id, char *number, int number_cap, char *why, int cap) {
+static bool same(const cJSON *v, const char *want) { return cJSON_IsString(v) && want && !strcmp(v->valuestring, want); }
+
+bool pay_scope_ok(const void *result, const pay_scope_t *want, char *why, int cap) {
+    const cJSON *r = result, *s = cJSON_GetObjectItemCaseSensitive(r, "scope");
+    const char *bad = NULL;
+    const bool receipt = want->receipt_id && want->receipt_id[0];
+    if (!cJSON_IsObject(s)) bad = "scope";
+    else if (!same(cJSON_GetObjectItemCaseSensitive(s, "workspace_id"), want->workspace)) bad = "workspace";
+    else if (!same(cJSON_GetObjectItemCaseSensitive(s, "device_id"), want->device)) bad = "device";
+    else if (!same(cJSON_GetObjectItemCaseSensitive(s, "request_id"), want->request_id)) bad = "request";
+    else {
+        const cJSON *sr = cJSON_GetObjectItemCaseSensitive(s, "receipt_id"), *rv = cJSON_GetObjectItemCaseSensitive(s, "expected_revision");
+        int64_t n = 0;
+        if (receipt ? !same(sr, want->receipt_id) || !same(cJSON_GetObjectItemCaseSensitive(r, "receipt_id"), want->receipt_id) : !cJSON_IsNull(sr)) bad = "receipt";
+        else if (want->revision < 0 ? !cJSON_IsNull(rv) : !(pay_minor_from_json(rv, &n) && n == want->revision)) bad = "revision";
+        else if (want->currency && !same(cJSON_GetObjectItemCaseSensitive(r, "currency"), want->currency)) bad = "currency";
+    }
+    if (bad && why) snprintf(why, cap, "%s", bad);
+    return !bad;
+}
+
+pay_result_t pay_classify(int status, const char *body, const pay_scope_t *want, char *number, int number_cap, char *why, int cap) {
     cJSON *j = body ? cJSON_Parse(body) : NULL;
     pay_result_t r = PAY_UNCERTAIN;
     if (status == 200 && j && cJSON_IsObject(j)) {
-        const cJSON *n = cJSON_GetObjectItem(j, "number"), *rid = cJSON_GetObjectItem(j, "receipt_id");
-        // a success is proven only by the receipt it names: this attempt's receipt, with its number
-        if (cJSON_IsString(n) && n->valuestring[0] && (!rid || (cJSON_IsString(rid) && !strcmp(rid->valuestring, receipt_id)))) {
-            snprintf(number, number_cap, "%s", n->valuestring);
-            r = PAY_DONE;
-        } else snprintf(why, cap, "answer without this receipt's number");
+        const cJSON *n = cJSON_GetObjectItem(j, "number");
+        // a success is proven only by this payment's own answer: its scope, receipt and currency, with the receipt's number
+        if (!cJSON_IsString(n) || !n->valuestring[0]) snprintf(why, cap, "answer without this receipt's number");
+        else {
+            char bad[16];
+            if (pay_scope_ok(j, want, bad, sizeof bad)) {
+                snprintf(number, number_cap, "%s", n->valuestring);
+                r = PAY_DONE;
+            } else snprintf(why, cap, "answer for another %s", bad);
+        }
     } else if (status >= 400 && status < 500 && j) {
         // a business refusal (DK...) is raised before the server commits: rolled back, nothing paid. A 401 (the session ran
         // out) or any 4xx without such a code proves nothing.

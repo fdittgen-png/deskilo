@@ -43,5 +43,8 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/profile_test.c" "$here/../../main/profile.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/profile_test"
 "$out/profile_test" "$here/../../../../contracts/embedded_till/v1/fixtures"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/scope_test.c" "$here/../../main/pay_logic.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/scope_test"
+"$out/scope_test" "$here/../../../../contracts/embedded_till/v1/fixtures"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"

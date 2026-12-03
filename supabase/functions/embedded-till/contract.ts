@@ -158,6 +158,20 @@ export async function catalogueProfile(catalogue: ExactValue): Promise<Obj> {
   return profile;
 }
 
+/** #4454 terminal_response_scope -- what a draft or finalize answer was for: the lease's workspace, the board, and the
+ * request, receipt and revision the board sent (null when it sent none). The adapter writes it into the answer; the
+ * board takes an answer only when its scope, receipt and currency are its own attempt's, and holds any other success
+ * as uncertain. */
+export function responseScope(workspaceId: string, deviceId: string, args: { [key: string]: ExactValue }): Obj {
+  return {
+    workspace_id: workspaceId,
+    device_id: deviceId,
+    request_id: args.request_id ?? null,
+    receipt_id: args.receipt_id ?? null,
+    expected_revision: args.expected_revision ?? null,
+  };
+}
+
 /** Checks a document's protocol and required capabilities against what the terminal [implemented]. */
 export function checkProtocol(doc: { [key: string]: ExactValue }, implemented: ReadonlySet<string>): void {
   const p = doc.protocol;

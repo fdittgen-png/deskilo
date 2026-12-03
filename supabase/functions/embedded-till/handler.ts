@@ -33,7 +33,7 @@ import {
 } from "../_shared/exact_json.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok } from "../_shared/respond.ts";
-import { catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR } from "./contract.ts";
+import { catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR, responseScope } from "./contract.ts";
 
 export type Rpc = (
   fn: string,
@@ -179,7 +179,9 @@ const binding = (terminalId: string, userId: string, sessionId: string) =>
   new TextEncoder().encode(`deskilo-till-lease:v1|${terminalId}|${userId}|${sessionId}`);
 
 /** The answer of a till function, read exactly: its value, or why it is no answer. */
-const ANSWER_LIMITS: ExactLimits = { maxBytes: 65536, maxDepth: 12, maxValues: 20000 };
+/** The largest answer of a till function the adapter reads; a longer one is never passed on in part. */
+export const ANSWER_MAX_BYTES = 65536; // not-mirrored: the adapter's read of a database answer
+const ANSWER_LIMITS: ExactLimits = { maxBytes: ANSWER_MAX_BYTES, maxDepth: 12, maxValues: 20000 };
 
 /** A board's command args, checked against what the command takes: exact integers in range, uuids as uuids. */
 function commandArgs(op: string, args: ExactValue | undefined): Record<string, ExactValue> | null {
@@ -340,12 +342,22 @@ async function command(body: { [key: string]: ExactValue }, deps: Deps): Promise
     call.p_tenders = given.tenders;
   }
   logLine("info", "embedded-till", "command", { op, terminal: str(data.terminal_id), member: str(data.member_id) });
-  return await forward(COMMANDS[op].fn, stringifyExact(call), bearer, deps.rest, op === "draft" || op === "finalize", op === "catalogue");
+  const financial = op === "draft" || op === "finalize";
+  const scope = financial ? responseScope(str(data.workspace_id), device, given) : undefined;
+  return await forward(COMMANDS[op].fn, stringifyExact(call), bearer, deps.rest, financial, op === "catalogue", scope);
 }
 
 /** The till's function called as the cashier; its answer passed on exactly. A refusal keeps its code and detail; a
  * lost, failed or unreadable answer of a financial command is `uncertain`. */
-async function forward(fn: string, body: string, bearer: string, rest: RestCall, financial: boolean, profiled = false): Promise<Response> {
+async function forward(
+  fn: string,
+  body: string,
+  bearer: string,
+  rest: RestCall,
+  financial: boolean,
+  profiled = false,
+  scope?: { [key: string]: ExactValue },
+): Promise<Response> {
   let status: number, bytes: Uint8Array;
   try {
     ({ status, bytes } = await rest(fn, body, bearer));
@@ -362,6 +374,10 @@ async function forward(fn: string, body: string, bearer: string, rest: RestCall,
   // #4452: a catalogue carries the profile the board checks before it sells, and the digest it changes on between customers
   if (status >= 200 && status < 300 && profiled && value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof ExactDecimal)) {
     value = { ...value, profile: await catalogueProfile(value) };
+  }
+  // #4454: a draft or finalize answer names what it was for, so the board takes only its own attempt's answer
+  if (status >= 200 && status < 300 && scope && value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof ExactDecimal)) {
+    value = { ...value, scope };
   }
   if (status >= 200 && status < 300) return new Response(stringifyExact({ ok: true, result: value }), {
     status: 200,
