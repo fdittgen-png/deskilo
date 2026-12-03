@@ -28,6 +28,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/domain/purchase_order.dart';
 import '../../money/domain/purchase_order_receipt.dart';
 import '../../money/presentation/widgets/line_unit_picker.dart';
+import '../domain/item_group_params.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_page.dart';
@@ -75,7 +76,7 @@ class _Part {
   DateRead expiry = (date: null, problem: null);
 
   /// `unknown`, `entered` or `order`.
-  String cost = 'unknown';
+  PutAwayCostChoice cost = PutAwayCostChoice.unknown;
 
   void dispose() {
     qty.dispose();
@@ -250,10 +251,10 @@ class PutAwayDraft {
     }
     final current = scanner?.session.current;
     if (current != null) part.place = current.id;
-    final tracking = context.items[part.line.lineNo]?.tracking ?? 'none';
+    final tracking = ItemTracking.of(context.items[part.line.lineNo]?.tracking);
     final lot = line.lotCode;
-    if ((tracking == 'lot' || tracking == 'expiry') && lot != null && lot.isNotEmpty) part.lot.text = lot;
-    final expiry = tracking == 'expiry' && line.expiresOn != null ? DateTime.tryParse(line.expiresOn!) : null;
+    if (tracking.asksLot && lot != null && lot.isNotEmpty) part.lot.text = lot;
+    final expiry = tracking.asksExpiry && line.expiresOn != null ? DateTime.tryParse(line.expiresOn!) : null;
     if (expiry != null) part.expiry = (date: expiry, problem: null);
   }
 
@@ -281,15 +282,15 @@ class PutAwayDraft {
           expiresOn: p.expiry.date == null ? null : isoDay(p.expiry.date!),
           tags: context.perUnit.contains(p.line.lineNo) ? List.unmodifiable(p.tags.codes) : const [],
           cost: switch (p.cost) {
-            'entered' => PutAwayCost.known(
+            PutAwayCostChoice.entered => PutAwayCost.known(
               totalMinor: readAmountInput(p.total.text, locale: format.locale, currency: context.currency, allowNegative: false).minor ?? -1,
             ),
-            'order' => PutAwayCost.orderPrice(
+            PutAwayCostChoice.order => PutAwayCost.orderPrice(
               sourceRate: order.currency != context.currency && p.rate.text.trim().isNotEmpty
                 ? decimalTextFromInput(p.rate.text, grouping: false) ?? p.rate.text.trim()
                 : null,
             ),
-            _ => const PutAwayCost.unknown(),
+            PutAwayCostChoice.unknown => const PutAwayCost.unknown(),
           },
         ),
   ];
@@ -385,7 +386,7 @@ class PutAwayDraft {
         ),
       if (this.context.perUnit.contains(n)) ..._tagFields(context, l10n, p),
       // a lot is asked of goods tracked by lot or expiry (0840); a piece is its own identity
-      if (item.tracking == 'lot' || item.tracking == 'expiry')
+      if (ItemTracking.of(item.tracking).asksLot)
         AppTextField(
           key: ValueKey('putaway-$n-lot'),
           controller: p.lot,
@@ -393,7 +394,7 @@ class PutAwayDraft {
           label: l10n.stockPutAwayLot,
           maxLength: TextLimits.lotCode,
         ),
-      if (item.tracking == 'expiry')
+      if (ItemTracking.of(item.tracking).asksExpiry)
         AppDateField(
           key: ValueKey('putaway-$n-expiry'),
           fieldKey: 'putaway-$n-expiry',
@@ -403,13 +404,13 @@ class PutAwayDraft {
           last: DateTime(2100),
           onChanged: (read) => p.expiry = read,
         ),
-      SegmentedButton<String>(
+      SegmentedButton<PutAwayCostChoice>(
         key: ValueKey('putaway-$n-cost'),
         showSelectedIcon: false,
         segments: [
-          ButtonSegment(value: 'unknown', label: Text(l10n.stockPutAwayCostUnknown)),
-          ButtonSegment(value: 'entered', label: Text(l10n.stockPutAwayCostEntered)),
-          ButtonSegment(value: 'order', label: Text(l10n.stockPutAwayCostOrder)),
+          ButtonSegment(value: PutAwayCostChoice.unknown, label: Text(l10n.stockPutAwayCostUnknown)),
+          ButtonSegment(value: PutAwayCostChoice.entered, label: Text(l10n.stockPutAwayCostEntered)),
+          ButtonSegment(value: PutAwayCostChoice.order, label: Text(l10n.stockPutAwayCostOrder)),
         ],
         selected: {p.cost},
         onSelectionChanged: (s) {
@@ -417,7 +418,7 @@ class PutAwayDraft {
           refresh();
         },
       ),
-      if (p.cost == 'entered')
+      if (p.cost == PutAwayCostChoice.entered)
         AppAmountField(
           key: ValueKey('putaway-$n-total'),
           controller: p.total,
@@ -426,7 +427,7 @@ class PutAwayDraft {
           currency: this.context.currency,
           allowNegative: false,
         ),
-      if (p.cost == 'order' && foreign)
+      if (p.cost == PutAwayCostChoice.order && foreign)
         AppTextField(
           key: ValueKey('putaway-$n-rate'),
           controller: p.rate,

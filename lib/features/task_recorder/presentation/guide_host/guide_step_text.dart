@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/booking_field.dart';
 import '../../domain/recording_reference.dart';
+import '../../domain/safe_payload.dart' show RecordedMeTab;
 import '../recorder_labels.dart';
 import '../ui_label_words.dart';
 
@@ -119,11 +120,11 @@ String? guideStepAnchor(GuideStep step) {
 String guideDestinationLabel(AppLocalizations l10n, String route) {
   final uri = Uri.parse(route);
   if (uri.path == '/me') {
-    final tab = switch (uri.queryParameters['tab']) {
-      'discover' => l10n.meTabDiscover,
-      'messages' => l10n.messagesTitle,
-      'me' => l10n.meGroupProfile,
-      _ => l10n.meTabHome,
+    final tab = switch (RecordedMeTab.of(uri.queryParameters['tab'])) {
+      RecordedMeTab.discover => l10n.meTabDiscover,
+      RecordedMeTab.messages => l10n.messagesTitle,
+      RecordedMeTab.me => l10n.meGroupProfile,
+      RecordedMeTab.home || RecordedMeTab.unknown => l10n.meTabHome,
     };
     return '${l10n.meTabMe} · $tab';
   }

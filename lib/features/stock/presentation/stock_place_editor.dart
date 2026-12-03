@@ -31,27 +31,28 @@ import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_tags.dart';
+import '../domain/stock_vocabularies.dart';
 import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
 import 'stock_tags_dialog.dart';
 
-String _kindLabel(AppLocalizations l10n, String kind) => switch (kind) {
-  'site' => l10n.stockPlaceKindSite,
-  'warehouse' => l10n.stockPlaceKindWarehouse,
-  'zone' => l10n.stockPlaceKindZone,
-  'aisle' => l10n.stockPlaceKindAisle,
-  'bay' => l10n.stockPlaceKindBay,
-  'shelf' => l10n.stockPlaceKindShelf,
-  'bin' => l10n.stockPlaceKindBin,
-  _ => kind,
+String _kindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.of(kind)) {
+  StockPlaceKind.site => l10n.stockPlaceKindSite,
+  StockPlaceKind.warehouse => l10n.stockPlaceKindWarehouse,
+  StockPlaceKind.zone => l10n.stockPlaceKindZone,
+  StockPlaceKind.aisle => l10n.stockPlaceKindAisle,
+  StockPlaceKind.bay => l10n.stockPlaceKindBay,
+  StockPlaceKind.shelf => l10n.stockPlaceKindShelf,
+  StockPlaceKind.bin => l10n.stockPlaceKindBin,
+  StockPlaceKind.unknown => kind,
 };
 
 String _placeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
 
 String _roleLabel(AppLocalizations l10n, String role) =>
-    role == 'reserve' ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;
+    StockPlaceRole.of(role) == StockPlaceRole.reserve ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;
 
 /// One place of the list: its address (as the person reads it), then its kind, name, whether
 /// a site receives from suppliers, and its use.

@@ -25,7 +25,9 @@ import 'till_text.dart';
 
 /// The owner's declaration, in words.
 String _tillDeclarationText(AppLocalizations l10n, String declaration) =>
-    declaration == 'none' ? l10n.tillDeclarationNone : l10n.tillDeclarationRegister;
+    FiscalObligation.fromWire(declaration) == FiscalObligation.none
+        ? l10n.tillDeclarationNone
+        : l10n.tillDeclarationRegister;
 
 /// The readiness of [readiness]'s country, operation by operation.
 class CounterReadinessPanel extends StatelessWidget {
@@ -88,7 +90,9 @@ class _Operation extends StatelessWidget {
               ),
             ],
           ),
-          if (!o.supported && o.reason == 'adapter_missing') Text(l10n.tillReadinessAdapterMissing),
+          if (!o.supported &&
+              TillUnavailableReason.fromWire(o.reason) == TillUnavailableReason.adapterMissing)
+            Text(l10n.tillReadinessAdapterMissing),
           if (!o.supported && o.note.isNotEmpty) Text(o.note),
           if (o.specification.isNotEmpty)
             Text(

@@ -131,7 +131,7 @@ class _TransferCard extends ConsumerWidget {
     final l10n = context.l10n;
     final day = appFormatOf(context).dates(DateShape.numeric).format(stockDayOf(ref, transfer.loadedAt));
     final addresses = ref.watch(stockAddressesProvider(workspaceId));
-    final partly = transfer.status == 'partly_received';
+    final partly = transfer.partlyReceived;
     return Card(
       key: ValueKey('stock-transfer-${transfer.id}'),
       child: Padding(
