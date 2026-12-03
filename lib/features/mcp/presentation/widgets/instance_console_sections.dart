@@ -76,14 +76,14 @@ class InstanceNoticesBanner extends StatelessWidget {
     final l10n = context.l10n;
     final unread = notices.notices.where((n) => n.unread).toList();
     if (unread.isEmpty) return const SizedBox.shrink();
-    String text(InstanceNotice n) => switch (n.kind) {
-      'mcp_client_waiting' =>
+    String text(InstanceNotice n) => switch (n.knownKind) {
+      InstanceNoticeKind.clientWaiting =>
         l10n.instanceNoticeClientWaiting(n.subject),
-      'mcp_self_grant' =>
+      InstanceNoticeKind.selfGrant =>
         l10n.instanceNoticeSelfGrant(n.subject),
-      'mcp_operator_grant' =>
+      InstanceNoticeKind.operatorGrant =>
         l10n.instanceNoticeOperatorGrant(n.subject),
-      _ => n.subject,
+      null => n.subject,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
