@@ -317,6 +317,7 @@ void main() {
       'privacyRecords': true,
       'vatFilingProfiles': true,
       'invoiceCreditNotes': true,
+      'sessions': true, // #3630
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

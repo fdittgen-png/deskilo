@@ -11,3 +11,4 @@ lib/core/demo/data/demo_till.dart :: #4574: a line sold by price is read as the 
 lib/features/money/presentation/till_session.dart :: #4583: the sale's customer, the note's twin in the session's one queue, as the budget's reason says
 lib/core/demo/data/reservation_repository.dart :: #4420: a booking's last instant and its shortest stay are named, and a series steps by calendar days (+5), as the budget's reason says
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4418: the row menu's choices as a named enum instead of strings (+3), as the budget's reason says; the guide list is the split when the screen next grows
+lib/features/workspace/domain/workspace_feature.dart :: #3630: the feature enum gains `sessions` (+1), as the budget's reason says
