@@ -13962,6 +13962,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Catalogo dei servizi e registrazione dei consumi.';
 
   @override
+  String get featureSessionsDesc =>
+      'Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell\'azienda nelle sue sale.';
+
+  @override
+  String get featureSessionsTitle => 'Lezioni e appuntamenti';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Le fatture raggruppate in una scompaiono dalle liste come pari e si annidano sotto la fattura di raggruppamento, che porta tutte le loro righe. Su una fattura raggruppata ogni operazione è disattivata; resta solo il suo PDF, timbrato con il numero in cui è stata raggruppata. Disattivato: le fatture raggruppate restano elencate accanto a quella di raggruppamento.';
 

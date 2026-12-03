@@ -329,6 +329,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.services,
   ),
+  // #3630 (v3, studio S1) — a service offered as a class, an appointment or a course, given by the business's practitioners in
+  // its rooms. Proposed by the studio, salon and practice kinds; off by default elsewhere.
+  WorkspaceFeature.sessions: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessions,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.services,
+    defaultOn: false,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

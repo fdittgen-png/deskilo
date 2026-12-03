@@ -10813,6 +10813,8 @@ const Set<String> uiLabelKeys = {
   'featureServiceFulfilmentTitle',
   'featureServices',
   'featureServicesDesc',
+  'featureSessionsDesc',
+  'featureSessionsTitle',
   'featureSettlementFoldDesc',
   'featureSettlementFoldTitle',
   'featureSetupGuideDesc',

@@ -14016,6 +14016,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Catalogue de services et suivi des consommations.';
 
   @override
+  String get featureSessionsDesc =>
+      'Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l\'entreprise dans ses salles.';
+
+  @override
+  String get featureSessionsTitle => 'Cours et rendez-vous';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Les factures regroupées en une seule disparaissent des listes et se rangent sous la facture de regroupement, qui porte toutes leurs lignes. Sur une facture regroupée, toute opération est désactivée ; il ne reste que son PDF, tamponné du numéro dans lequel elle a été regroupée. Désactivé : les factures regroupées restent listées à côté de la facture de regroupement.';
 

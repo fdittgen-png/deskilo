@@ -13955,6 +13955,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Catálogo de servicios y registro de consumos.';
 
   @override
+  String get featureSessionsDesc =>
+      'Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.';
+
+  @override
+  String get featureSessionsTitle => 'Clases y citas';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Las facturas reagrupadas en una desaparecen de las listas como iguales y se anidan bajo la factura de reagrupación, que lleva todas sus líneas. En una factura reagrupada toda operación está desactivada; solo queda su PDF, sellado con el número en que se reagrupó. Desactivado: las facturas reagrupadas siguen listadas junto a la de reagrupación.';
 

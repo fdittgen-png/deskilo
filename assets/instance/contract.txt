@@ -2436,6 +2436,7 @@ constraint services.services_default_sale_factor_num_check CHECK ((default_sale_
 constraint services.services_default_sale_factor_pair CHECK (((default_sale_factor_num IS NULL) = (default_sale_factor_den IS NULL)))
 constraint services.services_default_sale_price_cents_check CHECK (((default_sale_price_cents >= 0) AND (default_sale_price_cents <= 2000000000)))
 constraint services.services_default_sale_unit_check CHECK (((char_length(btrim(default_sale_unit)) >= 1) AND (char_length(btrim(default_sale_unit)) <= 30)))
+constraint services.services_delivery_check CHECK ((delivery = ANY (ARRAY['on_site'::text, 'online'::text])))
 constraint services.services_deposit_item_fk FOREIGN KEY (workspace_id, deposit_item_id) REFERENCES services(workspace_id, id)
 constraint services.services_deposit_minor_check CHECK ((deposit_minor >= 0))
 constraint services.services_description_length CHECK (((description IS NULL) OR (char_length(description) <= 2000)))
@@ -2446,13 +2447,18 @@ constraint services.services_home_location_fkey FOREIGN KEY (workspace_id, home_
 constraint services.services_inventory_unit_fkey FOREIGN KEY (workspace_id, inventory_unit) REFERENCES workspace_units(workspace_id, code)
 constraint services.services_label_template_check CHECK (((char_length(btrim(label_template)) >= 1) AND (char_length(btrim(label_template)) <= 60)))
 constraint services.services_label_template_lost_check CHECK ((char_length(label_template_lost) <= 60))
+constraint services.services_level_check CHECK (((char_length(btrim(level)) >= 1) AND (char_length(btrim(level)) <= 40)))
 constraint services.services_min_age_check CHECK (((min_age >= 1) AND (min_age <= 120)))
 constraint services.services_name_check CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))
+constraint services.services_offered_as_check CHECK ((offered_as = ANY (ARRAY['class'::text, 'appointment'::text, 'course'::text])))
+constraint services.services_offered_has_duration CHECK (((offered_as IS NULL) OR (duration_minutes IS NOT NULL)))
+constraint services.services_offered_not_stocked CHECK (((offered_as IS NULL) OR (NOT stockable)))
 constraint services.services_pkey PRIMARY KEY (id)
 constraint services.services_price_cents_check CHECK ((price_cents >= 0))
 constraint services.services_quick_key_colour_check CHECK ((quick_key_colour ~ '^#[0-9a-fA-F]{6}$'::text))
 constraint services.services_receive_factor_pair CHECK (((default_receive_factor_num IS NULL) = (default_receive_factor_den IS NULL)))
 constraint services.services_receive_factor_unit CHECK (((default_receive_unit IS NOT NULL) OR (default_receive_factor_num IS NULL)))
+constraint services.services_room_kind_check CHECK (((char_length(btrim(room_kind)) >= 1) AND (char_length(btrim(room_kind)) <= 40)))
 constraint services.services_shelf_life_days_check CHECK (((shelf_life_days IS NULL) OR ((shelf_life_days >= 1) AND (shelf_life_days <= 36500))))
 constraint services.services_sort_order_range CHECK (((sort_order >= 0) AND (sort_order <= 100000)))
 constraint services.services_stock_check CHECK (((stock IS NULL) OR (stock >= 0)))
@@ -2460,12 +2466,100 @@ constraint services.services_supply_class_check CHECK ((supply_class = ANY (ARRA
 constraint services.services_tag_mode_check CHECK ((tag_mode = ANY (ARRAY['none'::text, 'per_batch'::text, 'per_unit'::text])))
 constraint services.services_till_category_check CHECK (((char_length(btrim(till_category)) >= 1) AND (char_length(btrim(till_category)) <= 40)))
 constraint services.services_tracking_check CHECK ((tracking = ANY (ARRAY['none'::text, 'lot'::text, 'expiry'::text, 'serial'::text])))
+constraint services.services_usual_capacity_check CHECK (((usual_capacity >= 1) AND (usual_capacity <= 1000)))
 constraint services.services_vat_rate_of_workspace_fkey FOREIGN KEY (workspace_id, vat_rate_id) REFERENCES vat_rates(workspace_id, id) ON DELETE SET NULL (vat_rate_id)
 constraint services.services_weight_basis_check CHECK ((weight_basis = ANY (ARRAY['kg'::text, '100g'::text])))
 constraint services.services_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint services.services_workspace_id_id UNIQUE (workspace_id, id)
 constraint services.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint services.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_bookings.session_bookings_check CHECK (((state = 'waiting'::text) = (waiting_position IS NOT NULL)))
+constraint session_bookings.session_bookings_check1 CHECK (((state = 'offered'::text) = (offered_until IS NOT NULL)))
+constraint session_bookings.session_bookings_check2 CHECK (((state = 'held'::text) = (held_until IS NOT NULL)))
+constraint session_bookings.session_bookings_check3 CHECK (((state = 'cancelled'::text) = (cancelled_at IS NOT NULL)))
+constraint session_bookings.session_bookings_check4 CHECK (((paid_kind IS NULL) = (paid_ref IS NULL)))
+constraint session_bookings.session_bookings_paid_kind_check CHECK (((char_length(paid_kind) >= 1) AND (char_length(paid_kind) <= 40)))
+constraint session_bookings.session_bookings_pkey PRIMARY KEY (id)
+constraint session_bookings.session_bookings_state_check CHECK ((state = ANY (ARRAY['booked'::text, 'waiting'::text, 'offered'::text, 'held'::text, 'cancelled'::text, 'attended'::text, 'no_show'::text])))
+constraint session_bookings.session_bookings_waiting_position_check CHECK ((waiting_position >= 1))
+constraint session_bookings.session_bookings_workspace_id_cancelled_by_fkey FOREIGN KEY (workspace_id, cancelled_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (cancelled_by)
+constraint session_bookings.session_bookings_workspace_id_enrolment_id_fkey FOREIGN KEY (workspace_id, enrolment_id) REFERENCES session_enrolments(workspace_id, id)
+constraint session_bookings.session_bookings_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_bookings.session_bookings_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_bookings.session_bookings_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)
+constraint session_bookings.session_bookings_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
+constraint session_bookings.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_bookings.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_course_series.session_course_series_occurrences_check CHECK (((occurrences >= 1) AND (occurrences <= 200)))
+constraint session_course_series.session_course_series_pkey PRIMARY KEY (id)
+constraint session_course_series.session_course_series_title_check CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 120)))
+constraint session_course_series.session_course_series_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_course_series.session_course_series_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_course_series.session_course_series_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)
+constraint session_course_series.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_course_series.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_enrolments.session_enrolments_pkey PRIMARY KEY (id)
+constraint session_enrolments.session_enrolments_state_check CHECK ((state = ANY (ARRAY['active'::text, 'cancelled'::text])))
+constraint session_enrolments.session_enrolments_workspace_id_course_series_id_fkey FOREIGN KEY (workspace_id, course_series_id) REFERENCES session_course_series(workspace_id, id)
+constraint session_enrolments.session_enrolments_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_enrolments.session_enrolments_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_enrolments.session_enrolments_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)
+constraint session_enrolments.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_enrolments.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_hours.session_practitioner_hours_check CHECK (((weekday IS NULL) <> (on_date IS NULL)))
+constraint session_practitioner_hours.session_practitioner_hours_check1 CHECK ((starts < ends))
+constraint session_practitioner_hours.session_practitioner_hours_pkey PRIMARY KEY (id)
+constraint session_practitioner_hours.session_practitioner_hours_weekday_check CHECK (((weekday >= 1) AND (weekday <= 7)))
+constraint session_practitioner_hours.session_practitioner_hours_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_hours.session_practitioner_hours_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_hours.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_hours.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_services.session_practitioner_services_pkey PRIMARY KEY (practitioner_id, service_id)
+constraint session_practitioner_services.session_practitioner_services_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_services.session_practitioner_services_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_services.session_practitioner_services_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_services.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_services.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioners.session_practitioners_display_name_check CHECK (((char_length(btrim(display_name)) >= 1) AND (char_length(btrim(display_name)) <= 80)))
+constraint session_practitioners.session_practitioners_pkey PRIMARY KEY (id)
+constraint session_practitioners.session_practitioners_public_lines_check CHECK ((char_length(public_lines) <= 500))
+constraint session_practitioners.session_practitioners_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioners.session_practitioners_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_practitioners.session_practitioners_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (member_id)
+constraint session_practitioners.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioners.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_rooms.session_rooms_capacity_check CHECK (((capacity >= 1) AND (capacity <= 1000)))
+constraint session_rooms.session_rooms_kind_check CHECK (((char_length(btrim(kind)) >= 1) AND (char_length(btrim(kind)) <= 40)))
+constraint session_rooms.session_rooms_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 80)))
+constraint session_rooms.session_rooms_pkey PRIMARY KEY (id)
+constraint session_rooms.session_rooms_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE SET NULL
+constraint session_rooms.session_rooms_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_rooms.session_rooms_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_rooms.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_rooms.system_company_present CHECK ((company_id IS NOT NULL))
+constraint sessions.sessions_buffer_after_minutes_check CHECK (((buffer_after_minutes >= 0) AND (buffer_after_minutes <= 240)))
+constraint sessions.sessions_buffer_before_minutes_check CHECK (((buffer_before_minutes >= 0) AND (buffer_before_minutes <= 240)))
+constraint sessions.sessions_capacity_check CHECK (((capacity >= 1) AND (capacity <= 1000)))
+constraint sessions.sessions_check CHECK ((starts_at < ends_at))
+constraint sessions.sessions_check1 CHECK (((ends_at - starts_at) <= make_interval(hours => 24)))
+constraint sessions.sessions_check2 CHECK (((state = 'held_for_payment'::text) = (hold_until IS NOT NULL)))
+constraint sessions.sessions_check3 CHECK (((offered_price_minor IS NULL) = (currency IS NULL)))
+constraint sessions.sessions_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint sessions.sessions_offered_price_minor_check CHECK ((offered_price_minor >= 0))
+constraint sessions.sessions_origin_check CHECK ((origin = ANY (ARRAY['timetable'::text, 'appointment'::text, 'single'::text])))
+constraint sessions.sessions_pkey PRIMARY KEY (id)
+constraint sessions.sessions_practitioner_free EXCLUDE USING gist (workspace_id WITH =, practitioner_id WITH =, occupied WITH &&) WHERE (session_state_occupies(state))
+constraint sessions.sessions_room_free EXCLUDE USING gist (workspace_id WITH =, room_id WITH =, occupied WITH &&) WHERE (((room_id IS NOT NULL) AND session_state_occupies(state)))
+constraint sessions.sessions_state_check CHECK ((state = ANY (ARRAY['draft'::text, 'scheduled'::text, 'held_for_payment'::text, 'completed'::text, 'cancelled'::text, 'expired'::text])))
+constraint sessions.sessions_state_reason_check CHECK ((char_length(state_reason) <= 200))
+constraint sessions.sessions_workspace_id_course_series_id_fkey FOREIGN KEY (workspace_id, course_series_id) REFERENCES session_course_series(workspace_id, id)
+constraint sessions.sessions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint sessions.sessions_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint sessions.sessions_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id)
+constraint sessions.sessions_workspace_id_room_id_fkey FOREIGN KEY (workspace_id, room_id) REFERENCES session_rooms(workspace_id, id)
+constraint sessions.sessions_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)
+constraint sessions.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint sessions.system_company_present CHECK ((company_id IS NOT NULL))
 constraint setting_definitions.setting_definitions_default_valid CHECK ((setting_value_problem(type, default_value, min_value, max_value, floor_value, choices) IS NULL))
 constraint setting_definitions.setting_definitions_duration_unit CHECK (((type <> 'duration'::text) OR (unit = ANY (ARRAY['seconds'::text, 'minutes'::text, 'hours'::text, 'days'::text]))))
 constraint setting_definitions.setting_definitions_group_key_check CHECK ((btrim(group_key) <> ''::text))
@@ -4827,6 +4921,12 @@ routine public.services_stock_ledger_after() -> trigger | function | definer | v
 routine public.services_stock_ledger_before() -> trigger | function | definer | volatile | exec:service_role | body:e64d5a57f1b8
 routine public.services_tax_guard() -> trigger | function | definer | volatile | exec:service_role | body:893d3579e57c
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
+routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
+routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
+routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:ff5b33cc7a4f
+routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
+routine public.session_state_occupies(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:77bc07e0a897
+routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:86f335a64ab7
 routine public.set_account_group_admin(p_group uuid, p_user uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:05f3d09fb508
 routine public.set_account_group_meta(p_group uuid, p_title text, p_description text, p_announce_only boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:39e68f6fc324
 routine public.set_accounting_credentials(p_connection_id uuid, p_secrets jsonb, p_patch jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:be713559c0be
@@ -5138,7 +5238,7 @@ routine public.swiss_uid_valid(p_uid text, p_require_suffix boolean) -> boolean 
 routine public.sync_auth_locale(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:ebeb2640c9fd
 routine public.sync_person_preferences() -> trigger | function | definer | volatile | exec:service_role | body:7deaaebe6dfa
 routine public.system_column_names() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:a9f38911774d
-routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
+routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:e4b031f402d8
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -5862,6 +5962,22 @@ trigger services.services_units_known CREATE TRIGGER services_units_known BEFORE
 trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.services FOR EACH ROW EXECUTE FUNCTION stock_home_check()
 trigger services.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_bookings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_bookings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_course_series.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_course_series FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_enrolments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_enrolments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_hours.session_practitioner_hours_rules CREATE TRIGGER session_practitioner_hours_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_hours.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_services.session_practitioner_services_offered CREATE TRIGGER session_practitioner_services_offered BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_practitioner_services_rule()
+trigger session_practitioner_services.session_practitioner_services_rules CREATE TRIGGER session_practitioner_services_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioners.session_practitioners_consent CREATE TRIGGER session_practitioners_consent BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_consent_rule()
+trigger session_practitioners.session_practitioners_rules CREATE TRIGGER session_practitioners_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioners.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_rooms.session_rooms_rules CREATE TRIGGER session_rooms_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_rooms.session_rooms_seat CREATE TRIGGER session_rooms_seat BEFORE INSERT OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_rooms_seat_rule()
+trigger session_rooms.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()
+trigger sessions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_definitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setting_definitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_values.business_kind_setting_check CREATE TRIGGER business_kind_setting_check BEFORE INSERT OR UPDATE OF value ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION business_kind_setting_check()
 trigger setting_values.refresh_public_kinds CREATE TRIGGER refresh_public_kinds AFTER INSERT OR UPDATE ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION refresh_public_profile_cards()

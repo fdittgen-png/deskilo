@@ -13983,6 +13983,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
 
   @override
+  String get featureSessionsDesc =>
+      'Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.';
+
+  @override
+  String get featureSessionsTitle => 'Kurse und Termine';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Zu einer zusammengefasste Rechnungen verschwinden als eigene Zeilen aus den Listen und ordnen sich unter der Sammelrechnung ein, die alle ihre Positionen trägt. Auf einer zusammengefassten Rechnung ist jede Aktion aus; es bleibt nur ihr PDF, gestempelt mit der Nummer, in der sie aufging. Aus: die zusammengefassten Rechnungen bleiben neben der Sammelrechnung gelistet.';
 

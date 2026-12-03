@@ -1,0 +1,25 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_practitioners_consent_rule()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_self boolean := new.member_id is not null and exists (
+    select 1 from public.members m where m.workspace_id = new.workspace_id and m.id = new.member_id and m.user_id = auth.uid());
+begin
+  if new.member_id is null or auth.uid() is null then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and not v_self
+     and (new.display_name is distinct from old.display_name or new.public_lines is distinct from old.public_lines
+          or new.member_id is distinct from old.member_id) then
+    new.public_consent := false;
+  end if;
+  if new.public_consent and not v_self and (tg_op = 'INSERT' or not old.public_consent) then
+    raise exception 'only the practitioner gives their consent to the public page' using errcode = 'DKO01', detail = 'consent_self_only';
+  end if;
+  return new;
+end;
+$function$

@@ -1,0 +1,42 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.sessions_rules()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_service public.services;
+begin
+  new.occupied := tstzrange(new.starts_at - make_interval(mins => new.buffer_before_minutes),
+                            new.ends_at + make_interval(mins => new.buffer_after_minutes), '[)');
+  select * into v_service from public.services s where s.id = new.service_id and s.workspace_id = new.workspace_id;
+  if v_service.offered_as is null then
+    raise exception 'a session is of a service offered as one' using errcode = 'DKO01', detail = 'service_not_offered';
+  end if;
+  if v_service.offered_as = 'appointment' and new.capacity <> 1 then
+    raise exception 'an appointment holds one person' using errcode = 'DKO01', detail = 'appointment_capacity';
+  end if;
+  if new.room_id is null and coalesce(v_service.delivery, 'on_site') <> 'online' then
+    raise exception 'a session on site has its room' using errcode = 'DKO01', detail = 'room_required';
+  end if;
+  if not exists (select 1 from public.session_practitioner_services ps
+                  where ps.practitioner_id = new.practitioner_id and ps.service_id = new.service_id) then
+    raise exception 'the practitioner gives this service' using errcode = 'DKO01', detail = 'practitioner_service';
+  end if;
+  if public.session_state_occupies(new.state) then
+    if exists (select 1 from public.sessions o
+                where o.workspace_id = new.workspace_id and o.id <> new.id and o.practitioner_id = new.practitioner_id
+                  and public.session_state_occupies(o.state) and o.occupied && new.occupied) then
+      raise exception 'the practitioner is already taken then' using errcode = 'DKO02', detail = 'practitioner_taken';
+    end if;
+    if new.room_id is not null and exists (
+         select 1 from public.sessions o
+          where o.workspace_id = new.workspace_id and o.id <> new.id and o.room_id = new.room_id
+            and public.session_state_occupies(o.state) and o.occupied && new.occupied) then
+      raise exception 'the room is already taken then' using errcode = 'DKO02', detail = 'room_taken';
+    end if;
+  end if;
+  return new;
+end;
+$function$

@@ -13854,6 +13854,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
 
   @override
+  String get featureSessionsDesc =>
+      'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
+
+  @override
+  String get featureSessionsTitle => 'Classes and appointments';
+
+  @override
   String get featureSettlementFoldDesc =>
       'Invoices regrouped into one disappear from the lists as peers and nest under the regrouping invoice, which carries all their lines. On a regrouped invoice every operation is off; the one thing left is its PDF, stamped with the number it was regrouped in. Off: the regrouped invoices stay listed beside the regrouping one.';
 

@@ -22476,6 +22476,18 @@ abstract class AppLocalizations {
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
 
+  /// #3630 what the feature does, on the features screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.'**
+  String get featureSessionsDesc;
+
+  /// #3630 the name of the feature: services offered as classes, appointments or courses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and appointments'**
+  String get featureSessionsTitle;
+
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
