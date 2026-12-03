@@ -1252,6 +1252,19 @@ Vous encaissez par carte au comptoir, ou une vente doit être corrigée après c
 
 Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
 
+<!-- anchor: user.money.till-tags -->
+### Les pièces étiquetées en caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez des marchandises qui portent une étiquette, une par pièce ou une par lot, et voulez que la caisse les enregistre par leur étiquette et les reprenne de la même façon (#4372).
+
+- **Une pièce par son étiquette.** En caisse, l'étiquette d'une pièce enregistre cette pièce : une ligne de son article, qui la nomme. Une deuxième pièce du même article rejoint la ligne. La même étiquette lue deux fois est refusée, car une pièce se vend une fois. Une fois la vente payée, la pièce sort du stock comme vendue. Une pièce qui n'est pas en stock, ou qu'une autre caisse a vendue avant, est refusée et la caisse le dit.
+- **Un lot par son étiquette.** Avec *Étiquettes en caisse* activé (Paramètres → Fonctionnalités, sous les sessions de caisse), l'étiquette d'un lot enregistre un article de ce lot ; chaque nouvelle lecture en ajoute un à la même ligne.
+- **Le NFC du téléphone.** Avec *Étiquettes en caisse* activé, et là où l'entreprise utilise les étiquettes, le lecteur NFC du téléphone se trouve à côté du champ de scan. Une étiquette lue va là où va un code scanné.
+- **Reprendre une pièce.** Après une correction, **Reprendre** liste les étiquettes des pièces que la ligne a vendues. Cochez les pièces revenues : il en revient autant que vous en cochez, et chaque pièce revient une fois. Une pièce jamais vendue, ou déjà revenue, est refusée avec son étiquette. Une pièce revenue puis vendue à nouveau appartient à la nouvelle vente.
+- Vendre et reprendre une pièce par son étiquette fonctionne que *Étiquettes en caisse* soit activé ou non : un article suivi pièce par pièce ne se vend pas autrement.
+
 <!-- anchor: user.money.stock.rfid -->
 ### Puces RFID : une par lot ou une par pièce
 

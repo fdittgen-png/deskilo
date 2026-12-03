@@ -1252,6 +1252,19 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
 
+<!-- anchor: user.money.till-tags -->
+### Pezzi etichettati alla cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete che la cassa le registri dalla loro etichetta e le riprenda allo stesso modo (#4372).
+
+- **Un pezzo dalla sua etichetta.** Alla cassa, l'etichetta di un pezzo registra quel pezzo: una riga del suo articolo che lo nomina. Un secondo pezzo dello stesso articolo si aggiunge alla riga. La stessa etichetta letta due volte è rifiutata, perché un pezzo si vende una volta. Pagata la vendita, il pezzo esce dal magazzino come venduto. Un pezzo che non è in magazzino, o che un'altra cassa ha venduto prima, è rifiutato e la cassa lo dice.
+- **Un lotto dalla sua etichetta.** Con *Etichette alla cassa* attivo (Impostazioni → Funzioni, sotto le sessioni di cassa), l'etichetta di un lotto registra un articolo di quel lotto; ogni nuova lettura ne aggiunge uno alla stessa riga.
+- **L'NFC del telefono.** Con *Etichette alla cassa* attivo, e dove l'azienda usa le etichette, il lettore NFC del telefono è accanto al campo di scansione. Un'etichetta letta va dove va un codice scansionato.
+- **Riprendere un pezzo.** Dopo una rettifica, **Riprendere** elenca le etichette dei pezzi venduti dalla riga. Spuntate i pezzi tornati: ne tornano tanti quanti ne spuntate, e ogni pezzo torna una volta. Un pezzo mai venduto, o già tornato, è rifiutato con la sua etichetta. Un pezzo tornato e venduto di nuovo appartiene alla nuova vendita.
+- Vendere e riprendere un pezzo dalla sua etichetta funziona con *Etichette alla cassa* attivo o no: un articolo seguito pezzo per pezzo non si vende in altro modo.
+
 <!-- anchor: user.money.stock.rfid -->
 ### Tag RFID: uno per lotto o uno per pezzo
 

@@ -700,4 +700,41 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       issueReceipt: 'supported',
     );
   }
+
+  /// #4372 -- the shop's tagged pieces at the counter: two gift baskets sold by their tags, one corrected and taken
+  /// back by its tag; the other is still the customer's.
+  void seedGiftBaskets() {
+    final each = _unstocked['demo-item-basket']!;
+    TillTotals totals(int gross) =>
+        TillTotals(netMinor: gross - _tax(gross), taxMinor: _tax(gross), grossMinor: gross, currency: currency);
+    CounterBookLine line(String id, String quantity, int gross, {List<String> pieces = const [], String? corrects}) =>
+        CounterBookLine(id: id, lineNo: 1, label: 'Gift basket', quantity: quantity, unit: 'piece', grossMinor: gross,
+            goods: true, pieces: pieces, correctsLineId: corrects);
+    const sold = 'demo-receipt-baskets';
+    final sale = _Rec(id: sold, kind: 'sale', totals: totals(2 * each),
+        lines: [line('$sold-line-1', '2', 2 * each, pieces: demoGiftBasketTags.take(2).toList())])
+      ..state = 'finalized'
+      ..number = _number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 11);
+    final tender = ++_tenderSeq;
+    sale.tenders.add(
+        CounterBookTender(id: 'demo-tender-$tender', part: 1, kind: 'cash', amountMinor: 2 * each, state: 'accepted'));
+    _book[sold] = sale;
+    const back = 'demo-correction-baskets';
+    final correction = _Rec(id: back, kind: 'correction', correctsId: sold, reason: 'Gift basket brought back',
+        totals: totals(each), lines: [line('$back-line-1', '1', each, corrects: '$sold-line-1')])
+      ..state = 'finalized'
+      ..number = _number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 12);
+    correction.returned['$back-line-1'] = tillQuantityScale;
+    _book[back] = correction;
+    _piecesBack.add(demoGiftBasketTags.first);
+  }
 }
+
+/// #4372 -- the tags of the Demo's gift baskets, as the stock binds them (`DemoStockTags`).
+const demoGiftBasketTags = [
+  'E2801160600002054AF3E000',
+  'E2801160600002054AF3E001',
+  'E2801160600002054AF3E002',
+];
