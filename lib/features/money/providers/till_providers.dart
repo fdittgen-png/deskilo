@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:flutter/widgets.dart' show SizedBox, Widget;
+import 'package:flutter/widgets.dart' show SizedBox, ValueChanged, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ids/request_id.dart';
@@ -12,6 +12,10 @@ import 'bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyn
 
 /// #4366 -- the till's server: readiness, a priced draft and the one command that makes the sale. The app wires the
 /// live one (`tillPortFromApp`); the Demo and the tests replace it.
+/// #4372 -- the tag reader beside the till's scan field (the phone's NFC), handing a tag where a scanned code goes; null
+/// where the till does not read tags. The app composes it (`tillTagReaderFromApp`): the reader is the stock's.
+final tillTagReaderProvider = Provider<Widget Function(ValueChanged<String> onTag)?>((ref) => null);
+
 final tillPortProvider = Provider<TillPort>((ref) => throw UnimplementedError('the till port is wired by the app'));
 
 /// #4476 -- the till's copies of a receipt: the till port itself where it prints them, null where it does not.

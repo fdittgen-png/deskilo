@@ -4847,6 +4847,7 @@ const Set<String> uiKeys = {
   'till-leave-stay',
   'till-lot-first',
   'till-next',
+  'till-nfc',
   'till-not-printed',
   'till-not-ready',
   'till-note-cancel',

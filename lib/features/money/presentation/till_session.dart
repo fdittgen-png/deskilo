@@ -162,7 +162,21 @@ class TillSession {
         return _price(lines);
       });
 
-  /// Sets the quantity of line [index] to [typed]; false when it is not an exact quantity above zero.
+  /// #4372 -- rings up one of [itemId] from [lot] (a tag on the batch): one more on the item's line of that batch, or a
+  /// new line sold from it.
+  Future<void> addLot({required String itemId, required String name, required String unit, required TillLot lot}) => _serial(() {
+    if (!_open) return Future.value();
+    final lines = [..._now.lines];
+    final at = lines.indexWhere((l) => l.itemId == itemId && l.lot?.id == lot.id && l.pieces.isEmpty && l.depositFor == null && !l.returned);
+    if (at < 0) {
+      lines.add(TillLine(itemId: itemId, name: name, quantity: '1', unit: unit).withLot(lot));
+    } else {
+      final more = tillQuantitySum(lines[at].quantity, '1');
+      if (more == null) return Future.value();
+      lines[at] = lines[at].withQuantity(more);
+    }
+    return _price(lines);
+  });
 
   /// Keeps the deposit line of [itemId] at the quantity of the line it belongs to.
   void _followDeposit(List<TillLine> lines, String itemId, ({String itemId, String name, String unit}) deposit) {
