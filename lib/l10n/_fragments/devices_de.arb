@@ -41,5 +41,5 @@
   "settingHintCounterTerminalPairAttempts": "Wie oft ein Code mit einem falschen Gerät oder Nachweis vorgelegt werden darf, bevor er verbraucht ist.",
   "settingLabelCounterTerminalOperatorMinutes": "Kassierer eines Geräts: Minuten",
   "settingHintCounterTerminalOperatorMinutes": "Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.",
-  "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Board zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Board behält sein letztes Layout."
+  "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Terminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal behält sein letztes Layout."
 }

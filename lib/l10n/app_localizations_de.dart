@@ -9402,7 +9402,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$keys Tasten',
       one: '$keys Taste',
     );
-    return 'Das Layout seiner Kasse ist größer, als ein Board zeigt ($_temp0, $_temp1 je Seite): das Board behält sein letztes Layout.';
+    return 'Das Layout seiner Kasse ist größer, als ein Terminal zeigt ($_temp0, $_temp1 je Seite): das Terminal behält sein letztes Layout.';
   }
 
   @override
@@ -44476,7 +44476,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$keys Tasten',
       one: '$keys Taste',
     );
-    return 'Größer, als ein Kassen-Board zeigt ($_temp0, $_temp1 je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt.';
+    return 'Größer, als ein Kassenterminal zeigt ($_temp0, $_temp1 je Seite): das Terminal dieser Kasse behält sein letztes Layout, bis dieses passt.';
   }
 
   @override

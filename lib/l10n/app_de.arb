@@ -5495,7 +5495,7 @@
   "devicePairingFingerprint": "Fingerabdruck {fingerprint}: vergleichen Sie ihn mit dem Bildschirm des Terminals.",
   "devicePairingFound": "Terminal gefunden",
   "devicePairingGetCode": "Verbindungscode erhalten",
-  "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Board zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Board behält sein letztes Layout.",
+  "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Terminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal behält sein letztes Layout.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
   "devicePairingNoTill": "Legen Sie zuerst eine Kasse an: Ein Gerät dient einer Kasse.",
   "devicePairingNone": "Mit diesem Unternehmen ist noch kein Kassenterminal verbunden.",
@@ -26009,7 +26009,7 @@
   },
   "tillLayoutAdd": "Element hinzufügen",
   "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}",
-  "tillLayoutBoardOver": "Größer, als ein Kassen-Board zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt.",
+  "tillLayoutBoardOver": "Größer, als ein Kassenterminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal dieser Kasse behält sein letztes Layout, bis dieses passt.",
   "tillLayoutCalcPrice": "Als Preis übernehmen",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

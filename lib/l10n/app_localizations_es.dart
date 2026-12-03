@@ -9378,7 +9378,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$keys teclas',
       one: '$keys tecla',
     );
-    return 'El diseño de su caja es más grande de lo que muestra una placa ($_temp0, $_temp1 por página): la placa conserva su último diseño.';
+    return 'El diseño de su caja es más grande de lo que muestra un terminal ($_temp0, $_temp1 por página): el terminal conserva su último diseño.';
   }
 
   @override
@@ -44339,7 +44339,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$keys teclas',
       one: '$keys tecla',
     );
-    return 'Más grande de lo que muestra una placa de caja ($_temp0, $_temp1 por página): la placa de esta caja conserva su último diseño hasta que este quepa.';
+    return 'Más grande de lo que muestra un terminal de caja ($_temp0, $_temp1 por página): el terminal de esta caja conserva su último diseño hasta que este quepa.';
   }
 
   @override

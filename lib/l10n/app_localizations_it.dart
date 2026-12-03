@@ -9383,7 +9383,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$keys tasti',
       one: '$keys tasto',
     );
-    return 'Il layout della sua cassa è più grande di quanto mostra una scheda ($_temp0, $_temp1 per pagina): la scheda tiene il suo ultimo layout.';
+    return 'Il layout della sua cassa è più grande di quanto mostra un terminale ($_temp0, $_temp1 per pagina): il terminale tiene il suo ultimo layout.';
   }
 
   @override
@@ -44394,7 +44394,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$keys tasti',
       one: '$keys tasto',
     );
-    return 'Più grande di quanto mostra una scheda di cassa ($_temp0, $_temp1 per pagina): la scheda di questa cassa tiene il suo ultimo layout finché questo non ci sta.';
+    return 'Più grande di quanto mostra un terminale di cassa ($_temp0, $_temp1 per pagina): il terminale di questa cassa tiene il suo ultimo layout finché questo non ci sta.';
   }
 
   @override

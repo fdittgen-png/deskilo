@@ -9417,7 +9417,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$keys touches',
       one: '$keys touche',
     );
-    return 'La disposition de sa caisse est plus grande que ce qu\'une carte affiche ($_temp0, $_temp1 par page) : la carte garde sa dernière disposition.';
+    return 'La disposition de sa caisse est plus grande que ce qu\'un terminal affiche ($_temp0, $_temp1 par page) : le terminal garde sa dernière disposition.';
   }
 
   @override
@@ -44521,7 +44521,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$keys touches',
       one: '$keys touche',
     );
-    return 'Plus grand que ce qu\'une carte de caisse affiche ($_temp0, $_temp1 par page) : la carte de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
+    return 'Plus grand que ce qu\'un terminal de caisse affiche ($_temp0, $_temp1 par page) : le terminal de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
   }
 
   @override
