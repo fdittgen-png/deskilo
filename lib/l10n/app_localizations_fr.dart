@@ -9404,6 +9404,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingGetCode => 'Obtenir un code de connexion';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'La disposition de sa caisse est plus grande que ce qu\'un terminal affiche ($_temp0, $_temp1 par page) : le terminal garde sa dernière disposition.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.';
 
@@ -44488,6 +44505,23 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune ligne',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'Plus grand que ce qu\'un terminal de caisse affiche ($_temp0, $_temp1 par page) : le terminal de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
   }
 
   @override

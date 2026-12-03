@@ -96,5 +96,6 @@
   "tillCustomerSearch": "Mitglied suchen",
   "tillCustomerNone": "Kein Kunde",
   "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an",
-  "tillReceiptCustomer": "Kunde: {name}"
+  "tillReceiptCustomer": "Kunde: {name}",
+  "tillLayoutBoardOver": "Größer, als ein Kassenterminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal dieser Kasse behält sein letztes Layout, bis dieses passt."
 }
