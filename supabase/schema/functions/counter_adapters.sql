@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.counter_adapters()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select array['counter_receipt_v1']
+  select array['counter_receipt_v1', 'fiskaly_sign_de_v2']
 $function$
