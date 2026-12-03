@@ -96,5 +96,6 @@
   "tillCustomerSearch": "Buscar un miembro",
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
-  "tillReceiptCustomer": "Cliente: {name}"
+  "tillReceiptCustomer": "Cliente: {name}",
+  "tillLayoutBoardOver": "Más grande de lo que muestra una placa de caja ({pages} páginas, {keys} teclas por página): la placa de esta caja conserva su último diseño hasta que este quepa."
 }

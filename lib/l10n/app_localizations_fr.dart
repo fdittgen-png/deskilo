@@ -9404,6 +9404,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingGetCode => 'Obtenir un code de connexion';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    return 'La disposition de sa caisse est plus grande que ce qu\'une carte affiche ($pages pages, $keys touches par page) : la carte garde sa dernière disposition.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.';
 
@@ -44488,6 +44493,11 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune ligne',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    return 'Plus grand que ce qu\'une carte de caisse affiche ($pages pages, $keys touches par page) : la carte de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
   }
 
   @override

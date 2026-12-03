@@ -14853,6 +14853,12 @@ abstract class AppLocalizations {
   /// **'Get a connection code'**
   String get devicePairingGetCode;
 
+  /// #4452 Settings › Devices: a board whose till's published layout is past what a board draws
+  ///
+  /// In en, this message translates to:
+  /// **'Its till\'s layout is larger than a board draws ({pages} pages, {keys} keys a page): the board keeps its last layout.'**
+  String devicePairingLayoutOver(int pages, int keys);
+
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
@@ -70739,6 +70745,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No line yet} one{{count} line} other{{count} lines}}'**
   String tillLayoutBasketLines(int count);
+
+  /// #4452 the till layout editor, when the till has a board and the layout is past what a board draws
+  ///
+  /// In en, this message translates to:
+  /// **'Larger than a till board draws ({pages} pages, {keys} keys a page): this till\'s board keeps its last layout until this one fits.'**
+  String tillLayoutBoardOver(int pages, int keys);
 
   /// #4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)
   ///

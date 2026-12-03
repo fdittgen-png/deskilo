@@ -40,5 +40,6 @@
   "settingLabelCounterTerminalPairAttempts": "Codice di collegamento di un dispositivo: tentativi",
   "settingHintCounterTerminalPairAttempts": "Quante volte un codice può essere presentato con un dispositivo o una prova errati prima di esaurirsi.",
   "settingLabelCounterTerminalOperatorMinutes": "Cassiere di un dispositivo: minuti",
-  "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso."
+  "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
+  "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra una scheda ({pages} pagine, {keys} tasti per pagina): la scheda tiene il suo ultimo layout."
 }

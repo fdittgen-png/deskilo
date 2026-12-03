@@ -40,5 +40,6 @@
   "settingLabelCounterTerminalPairAttempts": "Código de conexión de un dispositivo: intentos",
   "settingHintCounterTerminalPairAttempts": "Cuántas veces puede presentarse un código con un dispositivo o una prueba incorrectos antes de agotarse.",
   "settingLabelCounterTerminalOperatorMinutes": "Cajero de un dispositivo: minutos",
-  "settingHintCounterTerminalOperatorMinutes": "Cuánto tiempo vende un cajero que autorizó un terminal de caja antes de autorizarlo de nuevo; nunca más que su propia sesión."
+  "settingHintCounterTerminalOperatorMinutes": "Cuánto tiempo vende un cajero que autorizó un terminal de caja antes de autorizarlo de nuevo; nunca más que su propia sesión.",
+  "devicePairingLayoutOver": "El diseño de su caja es más grande de lo que muestra una placa ({pages} páginas, {keys} teclas por página): la placa conserva su último diseño."
 }

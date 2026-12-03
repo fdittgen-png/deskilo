@@ -202,5 +202,17 @@
   },
   "@settingHintCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
+  },
+  "devicePairingLayoutOver": "Its till's layout is larger than a board draws ({pages} pages, {keys} keys a page): the board keeps its last layout.",
+  "@devicePairingLayoutOver": {
+    "description": "#4452 Settings › Devices: a board whose till's published layout is past what a board draws",
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "keys": {
+        "type": "int"
+      }
+    }
   }
 }

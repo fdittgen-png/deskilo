@@ -5495,6 +5495,7 @@
   "devicePairingFingerprint": "Huella {fingerprint}: compárela con la pantalla del terminal.",
   "devicePairingFound": "Terminal encontrado",
   "devicePairingGetCode": "Obtener un código de conexión",
+  "devicePairingLayoutOver": "El diseño de su caja es más grande de lo que muestra una placa ({pages} páginas, {keys} teclas por página): la placa conserva su último diseño.",
   "devicePairingNeedsFirmware": "Este dispositivo necesita el nuevo firmware antes de poder conectarse.",
   "devicePairingNoTill": "Añada primero una caja: un dispositivo sirve a una caja.",
   "devicePairingNone": "Todavía no hay ningún terminal de caja conectado a esta empresa.",
@@ -26008,6 +26009,7 @@
   },
   "tillLayoutAdd": "Añadir un elemento",
   "tillLayoutBasketLines": "{count, plural, =0{Ninguna línea todavía} one{{count} línea} other{{count} líneas}}",
+  "tillLayoutBoardOver": "Más grande de lo que muestra una placa de caja ({pages} páginas, {keys} teclas por página): la placa de esta caja conserva su último diseño hasta que este quepa.",
   "tillLayoutCalcPrice": "Usar como precio",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

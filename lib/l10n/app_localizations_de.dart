@@ -9389,6 +9389,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingGetCode => 'Verbindungscode erhalten';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    return 'Das Layout seiner Kasse ist größer, als ein Board zeigt ($pages Seiten, $keys Tasten je Seite): das Board behält sein letztes Layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.';
 
@@ -44443,6 +44448,11 @@ class AppLocalizationsDe extends AppLocalizations {
       zero: 'Noch keine Position',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    return 'Größer, als ein Kassen-Board zeigt ($pages Seiten, $keys Tasten je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt.';
   }
 
   @override

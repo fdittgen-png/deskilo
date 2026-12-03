@@ -9314,6 +9314,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingGetCode => 'Get a connection code';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    return 'Its till\'s layout is larger than a board draws ($pages pages, $keys keys a page): the board keeps its last layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'This board needs the new firmware before it can be connected.';
 
@@ -43942,6 +43947,11 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No line yet',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    return 'Larger than a till board draws ($pages pages, $keys keys a page): this till\'s board keeps its last layout until this one fits.';
   }
 
   @override

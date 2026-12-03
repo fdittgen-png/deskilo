@@ -96,5 +96,6 @@
   "tillCustomerSearch": "Mitglied suchen",
   "tillCustomerNone": "Kein Kunde",
   "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an",
-  "tillReceiptCustomer": "Kunde: {name}"
+  "tillReceiptCustomer": "Kunde: {name}",
+  "tillLayoutBoardOver": "Größer, als ein Kassen-Board zeigt ({pages} Seiten, {keys} Tasten je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt."
 }

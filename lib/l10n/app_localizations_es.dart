@@ -9365,6 +9365,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicePairingGetCode => 'Obtener un código de conexión';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    return 'El diseño de su caja es más grande de lo que muestra una placa ($pages páginas, $keys teclas por página): la placa conserva su último diseño.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Este dispositivo necesita el nuevo firmware antes de poder conectarse.';
 
@@ -44306,6 +44311,11 @@ class AppLocalizationsEs extends AppLocalizations {
       zero: 'Ninguna línea todavía',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    return 'Más grande de lo que muestra una placa de caja ($pages páginas, $keys teclas por página): la placa de esta caja conserva su último diseño hasta que este quepa.';
   }
 
   @override
