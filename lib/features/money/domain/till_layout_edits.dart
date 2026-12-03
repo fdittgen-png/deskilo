@@ -4,6 +4,8 @@
 // cell one step, make it one column or row larger or smaller, remove it. Every edit answers the new grid, or null when
 // the step would leave the grid, shrink below the kind's span or lie on another cell -- the editor then disables that
 // button, so a drag and its accessible twin cannot make a layout the server refuses.
+import 'package:meta/meta.dart';
+
 import 'till_layout.dart';
 
 /// One step of a cell on its grid.
@@ -63,6 +65,7 @@ bool _fits(TillGrid g, TillCell c, {required int except}) {
 /// #4600 -- [g] laid out the other way: its columns become rows, and its cells, in the order a turned reading meets them
 /// (column by column), each take the first free place at their own span (narrowed to the grid), else at their kind's
 /// smallest. A cell with no room left is not carried. What it answers is always a grid the server takes.
+@visibleForTesting
 TillGrid turnTillGrid(TillGrid g) {
   var out = TillGrid(cols: g.rows, rows: g.cols);
   final order = [...g.cells]..sort((a, b) => a.col != b.col ? a.col.compareTo(b.col) : a.row.compareTo(b.row));

@@ -107,9 +107,9 @@ void main() {
         // on a phone the cell's tools sit at the bottom of the list: brought up from under the add button first
         await tester.ensureVisible(find.byKey(const ValueKey('till-layout-remove')));
         await tester.drag(find.byType(ListView).first, const Offset(0, -200));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.byKey(const ValueKey('till-layout-remove')));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 300));
         expect(find.byKey(const ValueKey('till-layout-turned-note')), findsNothing, reason: 'changed: it is the page\'s own now');
         await _tap(tester, const ValueKey('till-layout-save'));
         await tester.pump(const Duration(milliseconds: 300));
