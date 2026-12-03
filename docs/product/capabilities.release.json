@@ -1776,6 +1776,12 @@
       "capabilities": []
     },
     {
+      "key": "goodsDelivery",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "guestParticipation",
       "maturity": "beta",
       "lifecycle": "active",
