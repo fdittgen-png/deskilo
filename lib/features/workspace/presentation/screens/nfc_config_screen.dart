@@ -10,9 +10,9 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
@@ -85,67 +85,64 @@ class _NfcConfigScreenState extends ConsumerState<NfcConfigScreen> {
       NfcStatus.unsupported => l10n.nfcConfigDeviceUnavailable,
     };
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.nfcConfigTitle),
-        actions: [
-          HelpDot(
-            l10n.helpHintBadgesTopic,
-            anchor: HelpAnchor.badgesNfc,
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
-        children: [
-          Text(
-            l10n.nfcConfigIntro,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Card(
-            child: SwitchListTile(
-              key: const ValueKey('nfc-feature-switch'),
-              title: Text(l10n.nfcConfigEnable),
-              subtitle: Text(
-                l10n.nfcConfigEnableDesc,
-              ),
-              value: enabled,
-              onChanged: workspace == null
-                  ? null
-                  : (v) => _toggle(workspace, v),
+      appBar: pageBar(context, title: l10n.nfcConfigTitle),
+      body: SectionedPage(
+        id: 'nfc',
+        sections: [
+          PageSection(
+            id: 'badges',
+            title: l10n.nfcConfigTitle,
+            description: l10n.nfcConfigIntro,
+            help: HelpDot(
+              l10n.helpHintBadgesTopic,
+              anchor: HelpAnchor.badgesNfc,
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          // This device's NFC status — a diagnostic for the tablet the
-          // owner is holding.
-          Card(
-            child: ListTile(
-              leading: Icon(
-                device == NfcStatus.ready
-                    ? Icons.contactless_outlined
-                    : Icons.mobile_off_outlined,
-                color: device == NfcStatus.ready
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.onSurfaceVariant,
+            children: [
+              SwitchListTile(
+                key: const ValueKey('nfc-feature-switch'),
+                title: Text(l10n.nfcConfigEnable),
+                subtitle: Text(l10n.nfcConfigEnableDesc),
+                value: enabled,
+                onChanged: workspace == null
+                    ? null
+                    : (v) => _toggle(workspace, v),
               ),
-              title: Text(l10n.nfcConfigDeviceStatus),
-              subtitle: Text(deviceLine),
-            ),
+            ],
           ),
-          // #3675 — the business's kiosks and where badge sign-in works.
-          if (features.contains(WorkspaceFeature.kioskEnrolment)) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Card(
-              child: ListTile(
-                key: const ValueKey('nfc-kiosk-devices'),
-                leading: const Icon(Icons.tablet_android_outlined),
-                title: Text(l10n.kioskDevicesTitle),
-                subtitle: Text(l10n.kioskDevicesEntryHint),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => unawaited(context.push(Routes.badgeKiosks)),
+          // A diagnostic of the device in hand: whether it can read a card.
+          PageSection(
+            id: 'device',
+            title: l10n.nfcConfigDeviceStatus,
+            children: [
+              ListTile(
+                key: const ValueKey('nfc-device-status'),
+                leading: Icon(
+                  device == NfcStatus.ready
+                      ? Icons.contactless_outlined
+                      : Icons.mobile_off_outlined,
+                  color: device == NfcStatus.ready
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                title: Text(deviceLine),
               ),
+            ],
+          ),
+          // The business's kiosks, and where badge sign-in works.
+          if (features.contains(WorkspaceFeature.kioskEnrolment))
+            PageSection(
+              id: 'kiosks',
+              title: l10n.kioskDevicesTitle,
+              children: [
+                ListTile(
+                  key: const ValueKey('nfc-kiosk-devices'),
+                  leading: const Icon(Icons.tablet_android_outlined),
+                  title: Text(l10n.kioskDevicesEntryHint),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => unawaited(context.push(Routes.badgeKiosks)),
+                ),
+              ],
             ),
-          ],
         ],
       ),
     );

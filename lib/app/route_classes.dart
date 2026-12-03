@@ -230,7 +230,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/space/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading),
   RouteRule('/library', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/workspace-code', RouteClass.workspace, place: 'drawer-settings', measure: PageMeasure.reading),
-  RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
+  RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
   RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
   RouteRule('/payment-config', RouteClass.workspace, namesRole: true, place: 'drawer-payment-config', measure: PageMeasure.form),
   RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.form), // #3614: a settings form

@@ -46,7 +46,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/space/:kind/:id', _reading, ''),
   ('/library', _work, '/library'),
   ('/workspace-code', _reading, '/workspace-code'),
-  ('/nfc-config', _form, '/nfc-config'),
+  ('/nfc-config', _work, '/nfc-config'),
   ('/payment-config', _form, '/payment-config'),
   ('/einvoice-config', _form, '/einvoice-config'),
   ('/documents', _work, '/documents'),
