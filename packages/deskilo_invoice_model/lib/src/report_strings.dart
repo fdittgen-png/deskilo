@@ -19,7 +19,7 @@
 // of words, and `reportStringsOf` is the single place that reads them
 // for a document. Per-language templates and reader-language resolution
 // are untouched; only HOW the resolved words reach a builder changes.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Courtesy;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Courtesy, Currencies;
 
 class ReportStrings {
   const ReportStrings({
@@ -59,6 +59,12 @@ class ReportStrings {
     this.creditedLine = _creditedLine,
     this.daysOpen = _daysOpen,
     this.countryName = _countryCode,
+    this.termsDue = _termsDue,
+    this.termsDiscount = _termsDiscount,
+    this.termsLatePenalty = _termsLatePenalty,
+    this.termsRecovery = _termsRecovery,
+    this.percentText = _percentText,
+    this.moneyText = _moneyText,
   });
 
   /// #3652 -- the label of a whole-bookable place on a statement ("Desk 4 —
@@ -157,4 +163,38 @@ class ReportStrings {
   static String _participationMonth(String month, String pct) => '$month $pct';
   static String _subscriptionMonth(String month, String pct) =>
       'Subscription $month $pct';
+
+  /// #4522 -- the clauses a payment-term profile states, in the document's language: when payment is due ([days] after the
+  /// document's date, to the end of that month when [endOfMonth]), the early-payment discount, the late penalty's yearly rate
+  /// and the recovery indemnity. A rate and an amount arrive formatted by [percentText] and [moneyText].
+  final String Function(int days, bool endOfMonth) termsDue;
+  final String Function(String pct, int days) termsDiscount;
+  final String Function(String rate) termsLatePenalty;
+  final String Function(String amount) termsRecovery;
+
+  /// A percent and an amount of money in the document's format locale; the app passes its formatters.
+  final String Function(double pct) percentText;
+  final String Function(int minor, String currency) moneyText;
+
+  static String _termsDue(int days, bool endOfMonth) {
+    final unit = days == 1 ? 'day' : 'days';
+    return switch ((days, endOfMonth)) {
+      (0, false) => 'Payment on receipt.',
+      (0, true) => 'Payment due at the end of the invoice month.',
+      (_, false) => 'Payment due $days $unit after the invoice date.',
+      (_, true) => 'Payment due $days $unit after the invoice date, end of month.',
+    };
+  }
+
+  static String _termsDiscount(String pct, int days) =>
+      'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';
+  static String _termsLatePenalty(String rate) => 'Late-payment penalty: $rate per year.';
+  static String _termsRecovery(String amount) => 'Fixed recovery indemnity for collection costs: $amount.';
+  static String _percentText(double pct) =>
+      '${pct == pct.roundToDouble() ? pct.toStringAsFixed(0) : pct.toString()}%';
+  static String _moneyText(int minor, String currency) {
+    final digits = Currencies.isKnown(currency) ? Currencies.minorDigits(currency) : 2;
+    final perMajor = Currencies.isKnown(currency) ? Currencies.minorPerMajor(currency) : 100;
+    return '${(minor / perMajor).toStringAsFixed(digits)} $currency'.trim();
+  }
 }

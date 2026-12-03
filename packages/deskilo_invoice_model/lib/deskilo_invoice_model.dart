@@ -16,6 +16,7 @@ export 'src/einvoice_input.dart';
 export 'src/invoice.dart';
 export 'src/invoice_cii.dart';
 export 'src/invoice_credit_note.dart';
+export 'src/clause_terms.dart';
 export 'src/invoice_clauses.dart';
 export 'src/invoice_line_commercial.dart';
 export 'src/invoice_kind.dart';
