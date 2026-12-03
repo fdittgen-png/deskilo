@@ -136,7 +136,8 @@ Future<void> sendMemberAgreement(
           reportStringsFor(context, l10n: docL10n, localeName: language),
           facts,
           memberName: name,
-          subscriptionPct: member.subscriptionPct, reference: requireWorkspaceTaxReference(ref));
+          subscriptionPct: member.subscriptionPct, reference: requireWorkspaceTaxReference(ref),
+          memberTerms: memberTermsFor(ref, member.id));
       final report = renderLetterDoc(context, ref,
           docId: 'agreement', data: data, language: language);
       final pdf = await letterDocPdf(context, ref,

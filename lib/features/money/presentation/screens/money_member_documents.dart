@@ -143,7 +143,7 @@ class MoneyMemberDocuments {
             reportStringsFor(_context, l10n: docL10n, localeName: language),
             agreement!,
             memberName: who.name,
-            subscriptionPct: who.pct, reference: requireWorkspaceTaxReference(_ref)),
+            subscriptionPct: who.pct, reference: requireWorkspaceTaxReference(_ref), memberTerms: memberTermsFor(_ref, who.id)),
         ReportDocument.usage => usageReportData(_context, _ref,
             period: period,
             memberId: who.id,
@@ -154,7 +154,7 @@ class MoneyMemberDocuments {
             reportStringsFor(_context, l10n: docL10n, localeName: language),
             payments!,
             period: period,
-            memberName: who.name, reference: requireWorkspaceTaxReference(_ref)),
+            memberName: who.name, reference: requireWorkspaceTaxReference(_ref), memberTerms: memberTermsFor(_ref, who.id)),
       };
 
   /// Renders the visible period's bill as a PDF — the exact sections
@@ -173,6 +173,8 @@ class MoneyMemberDocuments {
     required DateTime month,
     required String nowPeriod,
   }) async {
+    await readDocumentPolicies(_ref); // #4522: the profiles the statement's clauses come from
+    if (!_context.mounted) return;
     final context = _context;
     final l10n = context.l10n;
     final locale = Localizations.maybeLocaleOf(context)?.toString();
@@ -201,7 +203,7 @@ class MoneyMemberDocuments {
         strings: strings,
         timezone: workspace.timezone,
         locale: locale);
-    final report = _statementReport(document, workspace);
+    final report = _statementReport(document, workspace, memberId: member.id);
     await runReportActions(
       context,
       _ref,
@@ -254,15 +256,19 @@ class MoneyMemberDocuments {
   /// #514 — the shared triad, for the bill too: the statement report (owner
   /// template or default bands) is the quick view; download and share build
   /// the same PDF the save-only path used to.
-  InvoiceReport _statementReport(BillDocument document, Workspace workspace) {
+  InvoiceReport _statementReport(BillDocument document, Workspace workspace, {required String memberId}) {
     final data = statementReportData(
       reportStringsFor(_context),
-      statement: document.statement,
-      workspaceName: workspace.name,
-      memberName: document.memberName,
-      periodLabel: document.periodLabel,
-      currencyCode: workspace.currencyCode,
-      workspace: workspace, reference: requireWorkspaceTaxReference(_ref),
+      StatementFacts(
+        statement: document.statement,
+        workspaceName: workspace.name,
+        memberName: document.memberName,
+        periodLabel: document.periodLabel,
+        currencyCode: workspace.currencyCode,
+        workspace: workspace,
+        memberTerms: memberTermsFor(_ref, memberId),
+      ),
+      reference: requireWorkspaceTaxReference(_ref),
     );
     final template = _ref
             .read(enabledFeaturesSyncProvider)
