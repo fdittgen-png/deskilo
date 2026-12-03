@@ -3,8 +3,8 @@
 // #3630 (studio S1) -- Master data › Practitioners: who gives the business's sessions, the lines the public page may show of
 // them, and the services each one gives -- among those offered as a session. Whoever manages the services adds one, changes
 // it, and retires one (it stays on the sessions it gave, and can be brought back). The public page shows a practitioner only
-// once they agreed to it themselves, and the link to a member is written elsewhere (#3855): neither is set here. The weekly
-// hours come with the calendar (S2).
+// once they agreed to it themselves, and the link to a member is written elsewhere (#3855): neither is set here. Their week
+// and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,6 +25,7 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
+import 'practitioner_hours_fields.dart';
 
 class SessionPractitionersScreen extends ConsumerWidget {
   const SessionPractitionersScreen({super.key});
@@ -36,7 +37,7 @@ class SessionPractitionersScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionPractitionersTitle),
-        actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.masterDataOrganisation)],
+        actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.sessionPractitioners)],
       ),
       floatingActionButton: workspace == null
           ? null
@@ -91,15 +92,21 @@ abstract final class _Editor {
     final commands = ref.read(sessionResourceCommandsProvider);
     final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? ''});
     final given = {...?held?.serviceIds};
+    final hours = PractitionerHoursDraft(hours: held?.hours ?? const [], exceptions: held?.exceptions ?? const []);
     await showAppFormSheet(
       context,
       AppFormSheet(
         title: held == null ? l10n.sessionPractitionerNew : l10n.sessionPractitionerEdit,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('session-practitioner-save'),
-        onDispose: fields.dispose,
+        onDispose: () {
+          fields.dispose();
+          hours.dispose();
+        },
         validate: () => {
           if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
+          // each span says its own problem under it
+          if (!hours.valid) 'practitionerHours': l10n.sessionHoursInvalid,
         },
         onSubmit: () async {
           final problem = await commands.savePractitioner(
@@ -108,8 +115,8 @@ abstract final class _Editor {
               displayName: fields.text('practitionerName').trim(),
               publicLines: fields.text('practitionerLines').trim(),
               serviceIds: given,
-              // the hours are kept as they are until the calendar edits them (S2)
-              hours: held?.hours ?? const [],
+              hours: hours.weekly,
+              exceptions: hours.exceptions,
             ),
             id: held?.id,
           );
@@ -160,6 +167,7 @@ abstract final class _Editor {
               },
             ),
           ),
+          PractitionerHoursFields(draft: hours),
         ],
       ),
     );

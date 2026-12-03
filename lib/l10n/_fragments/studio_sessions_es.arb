@@ -52,5 +52,19 @@
   "sessionPractitionersEmpty": "Aún no hay profesionales.",
   "masterDataSessionRoomsDesc": "Las salas de las sesiones.",
   "masterDataSessionPractitionersDesc": "Quién imparte las sesiones.",
-  "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre."
+  "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
+  "sessionHoursWeekly": "Horario semanal",
+  "sessionHoursNone": "Aún no hay horario semanal.",
+  "sessionHoursAdd": "Añadir horario",
+  "sessionHoursWeekday": "Día",
+  "sessionHoursFrom": "Desde {time}",
+  "sessionHoursTo": "Hasta {time}",
+  "sessionHoursExceptions": "Excepciones",
+  "sessionHoursExceptionAdd": "Añadir una excepción",
+  "sessionHoursExceptionDate": "Fecha",
+  "sessionHoursExceptionWorks": "Trabaja en este horario",
+  "sessionHoursDateRequired": "Elija la fecha.",
+  "sessionHoursEndNotAfterStart": "El final va después del inicio.",
+  "sessionHoursOverlap": "Este horario se cruza con otro del mismo día.",
+  "sessionHoursInvalid": "Hay horarios que corregir."
 }

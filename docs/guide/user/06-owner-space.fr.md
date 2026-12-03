@@ -633,6 +633,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Emplacements**, où les marchandises sont rangées, et **Caisses** : les caisses du comptoir, chacune avec la disposition de ses touches, et **Appareils** : les terminaux de caisse, chacun relié par son code QR ou son code (voir [Appareils](help:user.workspace.settings.devices)).
 
+**Salles des séances** : voir [Salles des séances](help:user.sessions.rooms).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partenaires
 
@@ -643,7 +645,55 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
 
+**Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
+
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
+
+<!-- anchor: user.sessions.rooms -->
+### Salles des séances
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez les salles où se donnent vos séances : leur type et le nombre de personnes que chacune accueille.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Salles des séances**.
+2. Touchez **Ajouter une salle**, donnez à la salle un nom, son **Type de salle** et sa **Capacité**, puis enregistrez.
+
+**Bon à savoir**
+
+- La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
+- Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners)
+
+<!-- anchor: user.sessions.practitioners -->
+### Intervenants
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Intervenants**.
+2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**.
+3. Ajoutez ses horaires et ses exceptions (ci-dessous), puis enregistrez.
+
+**Bon à savoir**
+
+- Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
+- La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
+- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Horaires et exceptions
+
+**Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
+
+**Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité

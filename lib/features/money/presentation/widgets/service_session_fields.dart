@@ -6,6 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -82,20 +84,27 @@ class ServiceSessionFields extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const FormGap(),
-            DropdownButtonFormField<ServiceOffer?>(
-              key: const ValueKey('services-offered-as'),
-              initialValue: offer,
-              decoration: InputDecoration(labelText: l10n.servicesOfferedAs),
-              items: [
-                DropdownMenuItem(child: Text(l10n.servicesOfferedNone)),
-                DropdownMenuItem(value: ServiceOffer.klass, child: Text(l10n.servicesOfferedClass)),
-                DropdownMenuItem(value: ServiceOffer.appointment, child: Text(l10n.servicesOfferedAppointment)),
-                DropdownMenuItem(value: ServiceOffer.course, child: Text(l10n.servicesOfferedCourse)),
-                if (offer == ServiceOffer.unknown)
-                  DropdownMenuItem(value: ServiceOffer.unknown, child: Text(l10n.servicesOfferedUnknown)),
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<ServiceOffer?>(
+                    key: const ValueKey('services-offered-as'),
+                    initialValue: offer,
+                    decoration: InputDecoration(labelText: l10n.servicesOfferedAs),
+                    items: [
+                      DropdownMenuItem(child: Text(l10n.servicesOfferedNone)),
+                      DropdownMenuItem(value: ServiceOffer.klass, child: Text(l10n.servicesOfferedClass)),
+                      DropdownMenuItem(value: ServiceOffer.appointment, child: Text(l10n.servicesOfferedAppointment)),
+                      DropdownMenuItem(value: ServiceOffer.course, child: Text(l10n.servicesOfferedCourse)),
+                      if (offer == ServiceOffer.unknown)
+                        DropdownMenuItem(value: ServiceOffer.unknown, child: Text(l10n.servicesOfferedUnknown)),
+                    ],
+                    // a way of offering this app does not know is kept as it is
+                    onChanged: offer == ServiceOffer.unknown ? null : (o) => draft.offer = o,
+                  ),
+                ),
+                HelpDot(l10n.servicesOfferedAs, anchor: HelpAnchor.serviceSession),
               ],
-              // a way of offering this app does not know is kept as it is
-              onChanged: offer == ServiceOffer.unknown ? null : (o) => draft.offer = o,
             ),
             if (offer != null) ...[
               AppTextField(

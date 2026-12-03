@@ -515,6 +515,11 @@ Où la TVA de ce service est due. **Rattaché aux locaux**, la valeur par défau
 
 Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encore être vendu. Désactivez-le pour ce qui est arrêté ; la liste le grise et écrit **Inactif**.
 
+<!-- anchor: user.money.services.session -->
+#### Proposée en séance
+
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+
 <!-- anchor: user.money.accessories -->
 ### Accessoires
 

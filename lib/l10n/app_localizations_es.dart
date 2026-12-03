@@ -34630,6 +34630,53 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionHoursAdd => 'Añadir horario';
+
+  @override
+  String get sessionHoursDateRequired => 'Elija la fecha.';
+
+  @override
+  String get sessionHoursEndNotAfterStart => 'El final va después del inicio.';
+
+  @override
+  String get sessionHoursExceptionAdd => 'Añadir una excepción';
+
+  @override
+  String get sessionHoursExceptionDate => 'Fecha';
+
+  @override
+  String get sessionHoursExceptionWorks => 'Trabaja en este horario';
+
+  @override
+  String get sessionHoursExceptions => 'Excepciones';
+
+  @override
+  String sessionHoursFrom(String time) {
+    return 'Desde $time';
+  }
+
+  @override
+  String get sessionHoursInvalid => 'Hay horarios que corregir.';
+
+  @override
+  String get sessionHoursNone => 'Aún no hay horario semanal.';
+
+  @override
+  String get sessionHoursOverlap =>
+      'Este horario se cruza con otro del mismo día.';
+
+  @override
+  String sessionHoursTo(String time) {
+    return 'Hasta $time';
+  }
+
+  @override
+  String get sessionHoursWeekday => 'Día';
+
+  @override
+  String get sessionHoursWeekly => 'Horario semanal';
+
+  @override
   String get sessionNameRequired => 'Dale un nombre.';
 
   @override

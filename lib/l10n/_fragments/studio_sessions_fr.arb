@@ -52,5 +52,19 @@
   "sessionPractitionersEmpty": "Aucun intervenant pour l'instant.",
   "masterDataSessionRoomsDesc": "Les salles des séances.",
   "masterDataSessionPractitionersDesc": "Qui donne les séances.",
-  "sessionRoomNameTaken": "Une autre salle en service porte déjà ce nom."
+  "sessionRoomNameTaken": "Une autre salle en service porte déjà ce nom.",
+  "sessionHoursWeekly": "Horaires de la semaine",
+  "sessionHoursNone": "Pas encore d'horaires dans la semaine.",
+  "sessionHoursAdd": "Ajouter des horaires",
+  "sessionHoursWeekday": "Jour",
+  "sessionHoursFrom": "De {time}",
+  "sessionHoursTo": "À {time}",
+  "sessionHoursExceptions": "Exceptions",
+  "sessionHoursExceptionAdd": "Ajouter une exception",
+  "sessionHoursExceptionDate": "Date",
+  "sessionHoursExceptionWorks": "Travaille à ces heures",
+  "sessionHoursDateRequired": "Choisissez la date.",
+  "sessionHoursEndNotAfterStart": "La fin vient après le début.",
+  "sessionHoursOverlap": "Ces horaires touchent d'autres horaires du même jour.",
+  "sessionHoursInvalid": "Des horaires sont à corriger."
 }
