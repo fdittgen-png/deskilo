@@ -111,6 +111,9 @@ verify_jwt = true
 [functions.embedded-till]
 verify_jwt = true
 
+[functions.counter-tse-de]
+verify_jwt = true
+
 [functions.create-payment-order]
 verify_jwt = true
 

@@ -35,6 +35,9 @@ const Map<String, bool> functionVerifyJwt = {
   // #2562 — another installation posts identity statuses; the envelope's
   // HMAC is the authority, checked by federation_inbox_accept.
   'federation-inbox': false,
+  // #4369 — a cashier's own session asks for the sale's transaction; the business's TSE secrets stay with the
+  // service role. Tested in supabase/functions/counter-tse-de/handler_test.ts.
+  'counter-tse-de': true,
   'create-payment-order': true,
   // #3504 — a manager's own session; the function checks manageBilling.
   'mollie-settlements': true,
