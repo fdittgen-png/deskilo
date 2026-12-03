@@ -7,13 +7,16 @@ import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_layouts.dart';
 import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_keys.dart';
 import 'package:deskilo/features/money/presentation/till_selection.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_printer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -68,7 +71,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 late DemoReceiptPrinter _printer;
 
-Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required bool on, bool printing = false, Set<WorkspacePermission> permissions = const {}}) async {
+Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required bool on, bool printing = false, Set<WorkspacePermission> permissions = const {}, TillDrawerPort? drawer}) async {
   _printer = DemoReceiptPrinter();
   final calls = <String>[];
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
@@ -94,6 +97,8 @@ Future<List<String>> _open(WidgetTester tester, DemoTillLayouts store, {required
       myPermissionsProvider.overrideWithValue(permissions),
       tillPrinterStoreProvider.overrideWithValue(DemoTillPrinterStore()),
       receiptSenderProvider.overrideWith((ref, s) => _printer),
+      // the till's drawer left to its device's printer unless a test names another way
+      tillDrawerPortProvider.overrideWithValue(drawer ?? DemoTillDrawer(tills: [const DrawerTill(id: _till, name: 'Front', active: true)])),
     ],
   );
   await tester.pump();
@@ -319,6 +324,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(_printer.jobs, hasLength(1));
     expect(find.text(_en.tillDrawerOpened), findsOneWidget);
+  });
+
+  testWidgets('#4368 Open drawer kicks no printer when the till names nothing or its board for its drawer, and says so', (tester) async {
+    for (final transport in [TillDrawerTransport.none, TillDrawerTransport.terminal]) {
+      final drawer = DemoTillDrawer(tills: [DrawerTill(id: _till, name: 'Front', active: true, drawerTransport: transport)]);
+      await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true, printing: true, drawer: drawer);
+      final key = find.widgetWithText(FilledButton, _en.tillLayoutFnDrawer);
+      await tester.ensureVisible(key);
+      await tester.tap(key);
+      await _settle(tester);
+      expect(_printer.jobs, isEmpty, reason: '$transport');
+      expect(find.text(_en.tillDrawerNotPrinter), findsOneWidget, reason: '$transport');
+      expect(find.text(_en.tillDrawerOpened), findsNothing);
+    }
   });
 
   testWidgets('with till layouts off, the till keeps its generated keys', (tester) async {
