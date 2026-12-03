@@ -7750,6 +7750,8 @@
   "featureCounterReceiptsTitle": "Scontrini di cassa",
   "featureCounterStockOnKeysDesc": "Il tasto di cassa di un articolo che mostra la sua giacenza dice quanti ce ne sono, sommati sui luoghi che tengono giacenza. Un articolo la mostra con la propria impostazione o con quella del suo gruppo. La cassa vende anche a zero: la quantità è un'informazione.",
   "featureCounterStockOnKeysTitle": "Giacenza sui tasti di cassa",
+  "featureCounterTagSalesDesc": "La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no.",
+  "featureCounterTagSalesTitle": "Etichette alla cassa",
   "featureCounterTillLayoutDesc": "Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.",
   "featureCounterTillLayoutTitle": "Layout di cassa",
   "featureCounterTillSessionsDesc": "Apra una cassa con il suo fondo, conti il cassetto alla chiusura e chiuda la giornata con il suo rapporto. Una vendita richiede una cassa aperta; il contante atteso si ricava da quanto incassato, mai digitato.",

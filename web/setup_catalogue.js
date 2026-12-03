@@ -786,6 +786,10 @@ window.SETUP_REGISTRY={
   [
    "invoiceCreditNotes",
    false
+  ],
+  [
+   "counterTagSales",
+   false
   ]
  ],
  "requires": {
@@ -929,7 +933,8 @@ window.SETUP_REGISTRY={
   "accountingExportProfiles": "accountingConnectors",
   "privacyRecords": "memberDataExport",
   "vatFilingProfiles": "vatDeclarations",
-  "invoiceCreditNotes": "standaloneInvoicing"
+  "invoiceCreditNotes": "standaloneInvoicing",
+  "counterTagSales": "counterTillSessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2012,7 +2017,8 @@ window.SETUP_PROCESSES=[
      "counterEmbeddedTerminal",
      "counterCashReasons",
      "counterStockOnKeys",
-     "tillCategories"
+     "tillCategories",
+     "counterTagSales"
     ]
    }
   ]
@@ -2577,7 +2583,8 @@ window.SETUP_LEVELS={
       "stockLabels",
       "counterStockOnKeys",
       "tillCategories",
-      "stockCountReasons"
+      "stockCountReasons",
+      "counterTagSales"
      ],
      "needs": {
       "money": "invoices"

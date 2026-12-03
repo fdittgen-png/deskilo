@@ -207,6 +207,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.stockLabels => l10n.featureStockLabelsDesc,
       WorkspaceFeature.counterStockOnKeys => l10n.featureCounterStockOnKeysDesc,
       WorkspaceFeature.tillCategories => l10n.featureTillCategoriesDesc,
+      WorkspaceFeature.counterTagSales => l10n.featureCounterTagSalesDesc,
       WorkspaceFeature.stockCountReasons => l10n.featureStockCountReasonsDesc,
 };
 

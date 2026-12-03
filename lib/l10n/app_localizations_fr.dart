@@ -13112,6 +13112,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Stock sur les touches de caisse';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La caisse lit les étiquettes : le lecteur NFC du téléphone se trouve à côté du champ de scan, et l\'étiquette d\'un lot enregistre un article de ce lot. Une pièce se vend et se reprend par son étiquette, que ce soit activé ou non.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Étiquettes en caisse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Disposez chaque caisse selon votre métier : quelles touches où, ses pages et des outils à côté du panier comme un pavé numérique, une calculatrice ou un champ de scan. Partez d\'un modèle, publiez-le, et une caisse le prend à sa prochaine session. Désactivé, chaque caisse garde ses touches générées.';
 

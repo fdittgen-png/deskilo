@@ -13056,6 +13056,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Existencias en las teclas de caja';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiquetas en caja';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organice cada caja según su oficio: qué teclas van dónde, sus páginas y herramientas junto a la cesta como un teclado numérico, una calculadora o un campo de escaneo. Parta de una plantilla, publíquela y una caja la adopta en su siguiente sesión. Desactivado, cada caja conserva sus teclas generadas.';
 

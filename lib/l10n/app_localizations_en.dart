@@ -12964,6 +12964,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Tags at the till';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.';
 

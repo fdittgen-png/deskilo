@@ -7750,6 +7750,8 @@
   "featureCounterReceiptsTitle": "Kassenbelege",
   "featureCounterStockOnKeysDesc": "Die Kassentaste eines Artikels, der seinen Bestand zeigt, nennt die Menge auf Lager, summiert über die Lagerorte, die Bestand führen. Ein Artikel zeigt ihn nach seiner eigenen Einstellung oder der seiner Gruppe. Die Kasse verkauft auch bei null: die Menge ist eine Information.",
   "featureCounterStockOnKeysTitle": "Bestand auf den Kassentasten",
+  "featureCounterTagSalesDesc": "Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen.",
+  "featureCounterTagSalesTitle": "Etiketten an der Kasse",
   "featureCounterTillLayoutDesc": "Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.",
   "featureCounterTillLayoutTitle": "Kassenlayouts",
   "featureCounterTillSessionsDesc": "Eine Kasse mit ihrem Wechselgeld eröffnen, die Schublade beim Abschluss zählen und den Tag mit seinem Bericht abschließen. Ein Verkauf braucht eine geöffnete Kasse; das erwartete Bargeld wird aus dem Eingenommenen abgeleitet, nie eingetippt.",

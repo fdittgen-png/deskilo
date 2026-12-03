@@ -13063,6 +13063,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Giacenza sui tasti di cassa';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l\'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etichette alla cassa';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Organizzi ogni cassa per il Suo mestiere: quali tasti dove, le sue pagine e gli strumenti accanto al carrello come un tastierino numerico, una calcolatrice o un campo di scansione. Parta da un modello, lo pubblichi e una cassa lo adotta alla sessione successiva. Disattivato, ogni cassa mantiene i tasti generati.';
 

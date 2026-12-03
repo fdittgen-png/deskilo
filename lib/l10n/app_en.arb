@@ -17272,6 +17272,14 @@
   "@featureCounterStockOnKeysTitle": {
     "description": "#4520 stock at the till: featureCounterStockOnKeysTitle"
   },
+  "featureCounterTagSalesDesc": "The till reads tags: the phone's NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.",
+  "@featureCounterTagSalesDesc": {
+    "description": "#4372 what the feature does"
+  },
+  "featureCounterTagSalesTitle": "Tags at the till",
+  "@featureCounterTagSalesTitle": {
+    "description": "#4372 the feature: tags read at the till"
+  },
   "featureCounterTillLayoutDesc": "Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.",
   "@featureCounterTillLayoutDesc": {
     "description": "#4448 feature description: the till layout editor"

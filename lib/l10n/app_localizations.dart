@@ -20964,6 +20964,18 @@ abstract class AppLocalizations {
   /// **'Stock on the till keys'**
   String get featureCounterStockOnKeysTitle;
 
+  /// #4372 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.'**
+  String get featureCounterTagSalesDesc;
+
+  /// #4372 the feature: tags read at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Tags at the till'**
+  String get featureCounterTagSalesTitle;
+
   /// #4448 feature description: the till layout editor
   ///
   /// In en, this message translates to:

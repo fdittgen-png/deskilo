@@ -13086,6 +13086,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Bestand auf den Kassentasten';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiketten an der Kasse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.';
 
