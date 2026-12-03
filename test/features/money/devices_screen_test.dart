@@ -306,8 +306,7 @@ void main() {
         // #4455 -- what the board will draw of the chosen till, before it is connected
         await _tap(tester, const ValueKey('device-pairing-preview'));
         expect(find.text(_l10n.devicePairingPreviewNone), findsOneWidget);
-        await tester.tap(find.text(MaterialLocalizations.of(tester.element(find.byKey(const ValueKey('till-board-preview')))).closeButtonLabel));
-        await tester.pumpAndSettle();
+        await _tap(tester, const ValueKey('till-board-preview-close'));
         await _tap(tester, const ValueKey('device-pairing-get-code'));
         expect(port.calls, ['code t1 11111111-1111-4111-8111-111111111111 ab12cd34${'0' * 56}']);
         expect(find.text(_l10n.devicePairingCode('K7M2-9QXR-4TNB')), findsOneWidget);
