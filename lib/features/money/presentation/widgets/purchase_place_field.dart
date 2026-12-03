@@ -46,10 +46,10 @@ class PurchasePlaceField extends ConsumerWidget {
             value: p,
             child: Padding(
               padding: EdgeInsetsDirectional.only(
-                start: switch (p.kind) {
-                  'level' => AppSpacing.md,
-                  'office' => AppSpacing.lg + AppSpacing.md,
-                  _ => 0,
+                start: switch (p.placeKind) {
+                  PurchasePlaceKind.level => AppSpacing.md,
+                  PurchasePlaceKind.office => AppSpacing.lg + AppSpacing.md,
+                  PurchasePlaceKind.site || null => 0,
                 },
               ),
               child: Text(p.name, overflow: TextOverflow.ellipsis),
