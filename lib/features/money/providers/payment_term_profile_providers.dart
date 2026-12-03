@@ -8,7 +8,7 @@ import '../application/payment_term_profile_commands.dart';
 import '../data/supabase_payment_term_profile_repository.dart';
 import '../domain/payment_term_profile.dart';
 import 'bank_statement_providers.dart'
-    show WorkspaceFeature, enabledFeaturesSyncProvider;
+    show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider;
 import 'credit_providers.dart' show moneyClientProvider;
 
 export '../data/in_memory_payment_term_profile_repository.dart'
@@ -35,6 +35,15 @@ final paymentTermProfilesProvider = FutureProvider.autoDispose
           ref.watch(paymentTermProfileRepositoryProvider).profiles(workspaceId),
       retry: (_, _) => null,
     );
+
+/// #4522 -- the profiles a document not yet issued prints under, kept while the business is open: none while the business keeps no
+/// profiles. Read (awaited) before every print, so a document is never drawn before them (`readDocumentPolicies`).
+final documentPaymentTermProfilesProvider = FutureProvider<List<PaymentTermProfile>>((ref) {
+  final on = ref.watch(paymentTermProfilesOnProvider);
+  final workspaceId = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+  if (!on || workspaceId == null) return const <PaymentTermProfile>[];
+  return ref.watch(paymentTermProfilesProvider(workspaceId).future);
+});
 
 /// The profile a member names of its own; null when it follows the business's default.
 final memberPaymentTermProfileProvider = FutureProvider.autoDispose

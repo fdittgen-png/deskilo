@@ -5,6 +5,7 @@
 // the business's default; a member or a supplier may name its own. The server keeps them (`payment_term_profiles`, 1013) and
 // reads a profile through one function (`payment_term_profile`); the day a document falls due follows one rule, the same here
 // as `payment_term_due_on` there.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show ClauseTerms;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
@@ -88,7 +89,24 @@ class PaymentTermProfile {
   /// The day a document dated [day] falls due.
   DateTime dueOn(DateTime day) =>
       paymentTermDueOn(day, dueDays, endOfMonth: endOfMonth);
+
+  /// What a document under this profile prints, its amounts in [currency] (as `invoice_legal_snapshot` freezes it, 1062).
+  ClauseTerms clauseTerms(String currency) => ClauseTerms(
+        dueDays: dueDays,
+        endOfMonth: endOfMonth,
+        discountPercent: discountPercent,
+        discountDays: discountDays,
+        latePenaltyRate: latePenaltyRate,
+        recoveryIndemnityMinor: recoveryIndemnityMinor,
+        currency: currency,
+      );
 }
+
+/// The profile in force for a member who names [ownId] (null: none of their own): that one, else the business's default; null
+/// where [profiles] hold neither -- as `invoice_legal_snapshot` and `invoice_maturity_freeze` read it.
+PaymentTermProfile? profileInForce(List<PaymentTermProfile> profiles, String? ownId) => ownId == null
+    ? profiles.where((p) => p.isDefault).firstOrNull
+    : profiles.where((p) => p.id == ownId).firstOrNull;
 
 /// The day a document dated [day] falls due after [days], to the end of that month when [endOfMonth] (`payment_term_due_on`).
 @visibleForTesting

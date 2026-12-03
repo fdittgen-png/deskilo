@@ -136,7 +136,7 @@ Map<String, Object?> legalMentionData(
     'client_member_number': buyer?.memberNumber ?? '',
     // #881 — whether anything printed is the member's own condition.
     'payment_terms_source': frozen?.termsSource ??
-        (memberTerms == null ? 'workspace' : 'member'),
+        (memberTerms == null || memberTerms.inherited ? 'workspace' : 'member'),
     // #1916 — qualified per transaction, never by the reader's language.
     'payment_terms': clauses.paymentTerms.text,
     'late_penalty': clauses.latePenalty.text,

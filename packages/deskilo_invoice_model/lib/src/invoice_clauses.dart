@@ -273,13 +273,14 @@ class LegalClauseSnapshot {
           : capacity == CustomerCapacity.unknown
           ? 'none'
           : 'workspace',
-      termsSource: memberTerms == null ? 'workspace' : 'member',
+      termsSource: memberTerms == null || memberTerms.inherited ? 'workspace' : 'member',
       clauses: PaymentTerms.ofLegal(legal).mergedWith(memberTerms),
       legalForm: legal.legalForm,
       registration: legal.registration,
       insurance: legal.insurance,
       specialMentions: legal.specialMentions,
       vatExigibility: exigibilityOf(legal, sellerCountry, reference: reference),
+      terms: memberTerms?.profile,
     );
   }
 }
