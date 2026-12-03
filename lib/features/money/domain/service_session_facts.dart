@@ -47,7 +47,7 @@ class ServiceSessionFacts {
 
   static const none = ServiceSessionFacts();
 
-  factory ServiceSessionFacts.fromRow(Map<String, dynamic> row) {
+  factory ServiceSessionFacts.fromRow(Map<String, Object?> row) {
     final r = JsonReader.of(row, context: 'services');
     return ServiceSessionFacts(
       offeredAs: ServiceOffer.of(r.stringOrNull('offered_as')),
