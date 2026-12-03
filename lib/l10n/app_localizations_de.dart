@@ -9383,10 +9383,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String devicePairingFirmware(String version) {
+    return 'Firmware $version';
+  }
+
+  @override
   String get devicePairingFound => 'Terminal gefunden';
 
   @override
   String get devicePairingGetCode => 'Verbindungscode erhalten';
+
+  @override
+  String devicePairingLastContact(String when) {
+    return 'Letzter Kontakt: $when';
+  }
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
@@ -9408,6 +9418,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingNeedsFirmware =>
       'Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.';
+
+  @override
+  String get devicePairingNoContact => 'Noch kein Kontakt';
 
   @override
   String get devicePairingNoTill =>

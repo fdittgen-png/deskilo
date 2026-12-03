@@ -32,6 +32,7 @@ class TillBoard {
     this.cashierAsked = false,
     this.lease,
     this.pending,
+    this.lastSeen,
   });
 
   final String id;
@@ -54,6 +55,9 @@ class TillBoard {
   /// #4455 -- the payment the board keeps and has not settled, as it last reported it; null when none.
   final TillBoardPending? pending;
 
+  /// #4455 -- when the server last heard from the board; null when it never did. A time, never a claim that it is online.
+  final DateTime? lastSeen;
+
   /// The same board with another status or lease.
   TillBoard copyWith({TillBoardStatus? status, bool? cashierAsked, TillBoardLease? Function()? lease}) => TillBoard(
     id: id,
@@ -67,6 +71,7 @@ class TillBoard {
     cashierAsked: cashierAsked ?? this.cashierAsked,
     lease: lease == null ? this.lease : lease(),
     pending: pending,
+    lastSeen: lastSeen,
   );
 
   /// The first eight characters of the board's id, as its code and its screen show them.

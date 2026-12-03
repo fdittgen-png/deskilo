@@ -51,5 +51,8 @@
   "devicePairingPreviewNoPage": "{count, plural, one{{count} touche de catégorie ouvre une page que le terminal n'affiche pas : grisée} other{{count} touches de catégorie ouvrent une page que le terminal n'affiche pas : grisées}}",
   "devicePairingPendingPayment": "Garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}",
   "devicePairingRevokePendingBody": "Ce terminal garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}. Une fois retiré, il n'interroge plus Deskilo à ce sujet : vérifiez ce ticket à la caisse. Le retirer quand même ?",
-  "devicePairingPendingRefused": "Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé."
+  "devicePairingPendingRefused": "Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé.",
+  "devicePairingFirmware": "Micrologiciel {version}",
+  "devicePairingLastContact": "Dernier contact : {when}",
+  "devicePairingNoContact": "Aucun contact pour l'instant"
 }

@@ -9398,10 +9398,20 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String devicePairingFirmware(String version) {
+    return 'Micrologiciel $version';
+  }
+
+  @override
   String get devicePairingFound => 'Terminal trouvé';
 
   @override
   String get devicePairingGetCode => 'Obtenir un code de connexion';
+
+  @override
+  String devicePairingLastContact(String when) {
+    return 'Dernier contact : $when';
+  }
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
@@ -9423,6 +9433,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get devicePairingNeedsFirmware =>
       'Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.';
+
+  @override
+  String get devicePairingNoContact => 'Aucun contact pour l\'instant';
 
   @override
   String get devicePairingNoTill =>

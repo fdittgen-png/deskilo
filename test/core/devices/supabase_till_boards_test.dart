@@ -5,7 +5,7 @@
 import 'package:deskilo/core/devices/data/supabase_device_boards.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Map<String, Object?> _row({Object? pending}) => {
+Map<String, Object?> _row({Object? pending, Object? lastSeen}) => {
   'id': 'b1',
   'till_id': 't1',
   'till_name': 'Front counter',
@@ -17,6 +17,7 @@ Map<String, Object?> _row({Object? pending}) => {
   'cashier_asked': false,
   'lease': null,
   'pending': pending,
+  'last_seen_at': lastSeen,
 };
 
 void main() {
@@ -39,5 +40,10 @@ void main() {
 
   test('a board that keeps none', () {
     expect(SupabaseTillBoards.boardOf(_row())!.pending, isNull);
+  });
+
+  test('when the server last heard from a board, or that it never did', () {
+    expect(SupabaseTillBoards.boardOf(_row(lastSeen: '2026-12-03T09:15:00Z'))!.lastSeen, DateTime.utc(2026, 12, 3, 9, 15));
+    expect(SupabaseTillBoards.boardOf(_row())!.lastSeen, isNull);
   });
 }
