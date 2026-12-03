@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
@@ -27,7 +29,10 @@ class SessionRoomsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
-      appBar: AppBar(title: PageTitle(l10n.sessionRoomsTitle)),
+      appBar: AppBar(
+        title: PageTitle(l10n.sessionRoomsTitle),
+        actions: [HelpDot(l10n.sessionRoomsTitle, anchor: HelpAnchor.masterDataPlaces)],
+      ),
       floatingActionButton: workspace == null
           ? null
           : FloatingActionButton.extended(

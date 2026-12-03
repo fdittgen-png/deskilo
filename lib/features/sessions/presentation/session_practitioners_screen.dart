@@ -8,6 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -32,7 +34,10 @@ class SessionPractitionersScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
-      appBar: AppBar(title: PageTitle(l10n.sessionPractitionersTitle)),
+      appBar: AppBar(
+        title: PageTitle(l10n.sessionPractitionersTitle),
+        actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.masterDataOrganisation)],
+      ),
       floatingActionButton: workspace == null
           ? null
           : FloatingActionButton.extended(

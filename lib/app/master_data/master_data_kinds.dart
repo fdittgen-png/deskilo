@@ -101,6 +101,13 @@ enum MasterDataKind {
     Icons.developer_board_outlined,
     [WorkspaceFeature.counterEmbeddedTerminal],
   ),
+  // #3630 -- the rooms sessions are given in
+  sessionRooms(
+    MasterDataGroup.placesAndStock,
+    Routes.sessionRooms,
+    Icons.meeting_room_outlined,
+    [WorkspaceFeature.sessions],
+  ),
   suppliers(
     MasterDataGroup.partners,
     Routes.moneySuppliers,
@@ -167,13 +174,7 @@ enum MasterDataKind {
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
   ),
-  // #3630 -- the rooms and the practitioners sessions are given with
-  sessionRooms(
-    MasterDataGroup.placesAndStock,
-    Routes.sessionRooms,
-    Icons.meeting_room_outlined,
-    [WorkspaceFeature.sessions],
-  ),
+  // #3630 -- who gives the sessions
   sessionPractitioners(
     MasterDataGroup.organisation,
     Routes.sessionPractitioners,

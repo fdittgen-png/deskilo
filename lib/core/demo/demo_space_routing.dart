@@ -96,6 +96,7 @@ import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods;
+import 'seed/demo_session_seed.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -300,8 +301,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
   // #3630 -- the business's rooms and practitioners, kept in memory; a practitioner gives the services the Demo offers as sessions
   sessionResourceRepositoryProvider.overrideWith((ref) => InMemorySessionResources(
         offered: (ws, id) async => (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
-            .any((s) => s.id == id && s.session.offered),
-      )),
+            .any((s) => s.id == id && s.session.offered), rooms: demoSessionRooms, practitioners: demoSessionPractitioners)),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
