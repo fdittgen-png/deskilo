@@ -373,7 +373,7 @@ mixin ReserveSeatActions<T extends ConsumerStatefulWidget>
       return;
     }
     // #1881 — the attempt before the command, its real answer after.
-    final command = myReservationCommand(action.wireName);
+    final command = myReservationCommand(action);
     final recorded =
         command == null ? null : recordTaskAttempt(ref, command.action);
     try {
