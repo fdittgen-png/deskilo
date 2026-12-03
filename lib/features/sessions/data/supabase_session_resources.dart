@@ -2,7 +2,7 @@
 //
 // #3630 (studio S1) -- the rooms and practitioners of a business, read and written in their tables (1065) under the table
 // guards: whoever manages the services writes, the server keeps every rule.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
@@ -128,16 +128,16 @@ class SupabaseSessionResources implements SessionResourceRepository {
             'workspace_id': workspaceId,
             'practitioner_id': saved,
             'weekday': h.weekday,
-            'starts': _timeOf(h.startMinute),
-            'ends': _timeOf(h.endMinute),
+            'starts': clockFromMinutes(h.startMinute),
+            'ends': clockFromMinutes(h.endMinute),
           },
         for (final e in draft.exceptions)
           {
             'workspace_id': workspaceId,
             'practitioner_id': saved,
-            'on_date': _dateOf(e.day),
-            'starts': _timeOf(e.startMinute),
-            'ends': _timeOf(e.endMinute),
+            'on_date': isoDay(e.day),
+            'starts': clockFromMinutes(e.startMinute),
+            'ends': clockFromMinutes(e.endMinute),
             'available': e.available,
           },
       ]);
@@ -157,9 +157,3 @@ int _minuteOf(String time) {
   final parts = time.split(':');
   return int.parse(parts[0]) * 60 + int.parse(parts[1]);
 }
-
-String _timeOf(int minute) =>
-    '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}';
-
-String _dateOf(DateTime day) =>
-    '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';

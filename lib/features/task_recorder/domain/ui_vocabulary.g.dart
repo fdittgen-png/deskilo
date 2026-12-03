@@ -6366,6 +6366,7 @@ const List<String> uiKeyPatterns = [
   'practitioner-exception-{}-date',
   'practitioner-hours-{}',
   'practitioner-hours-{}-day',
+  'practitioner-hours-{}-day-{}',
   'preview-annex-{}',
   'price-{}',
   'print-labels-copies-{}',

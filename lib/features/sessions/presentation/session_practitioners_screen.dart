@@ -10,9 +10,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/work_hours.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -21,7 +24,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
@@ -92,7 +95,12 @@ abstract final class _Editor {
     final commands = ref.read(sessionResourceCommandsProvider);
     final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? ''});
     final given = {...?held?.serviceIds};
-    final hours = PractitionerHoursDraft(hours: held?.hours ?? const [], exceptions: held?.exceptions ?? const []);
+    final hours = PractitionerHoursDraft(
+      work: ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults,
+      firstDay: weekStartOf(appFormatOf(context)),
+      hours: held?.hours ?? const [],
+      exceptions: held?.exceptions ?? const [],
+    );
     await showAppFormSheet(
       context,
       AppFormSheet(

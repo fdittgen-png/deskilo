@@ -116,13 +116,12 @@ void main() {
     await tester.enterText(_key('session-practitioner-name'), 'Ana');
     expect(_key('practitioner-hours-none'), findsOneWidget);
 
-    // two spans: Monday, then Tuesday, each over the business's working day
+    // two spans, each over the business's working day
     await _tap(tester, _key('practitioner-hours-add'));
     await _tap(tester, _key('practitioner-hours-add'));
-    // the second moves to Monday: it meets the first
-    await _tap(tester, _key('practitioner-hours-1-day'));
-    await tester.tap(find.text('Monday').last);
-    await tester.pumpAndSettle();
+    // both on Monday: they meet
+    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    await _tap(tester, _key('practitioner-hours-1-day-1'));
     expect(_key('practitioner-hours-0-problem'), findsOneWidget);
     expect(_key('practitioner-hours-1-problem'), findsOneWidget);
     expect(
@@ -147,7 +146,12 @@ void main() {
     await _tap(tester, _key('session-practitioner-save'));
 
     final ana = (await resources.practitioners('ws-1')).single;
-    final work = WorkHours.current;
+    final work =
+        ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
+            .read(readyWorkspaceContextProvider)
+            ?.calendar
+            .workHours ??
+        WorkHours.defaults;
     expect(ana.hours, [
       (
         weekday: DateTime.monday,
@@ -186,9 +190,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      ProviderScope.containerOf(
-        tester.element(find.byType(Scaffold).last),
-      ).invalidate(sessionPractitionersProvider('ws-1'));
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
+          .invalidate(sessionPractitionersProvider('ws-1'));
       await tester.pumpAndSettle();
 
       await _tap(tester, _key('session-practitioner-open-${held.id}'));

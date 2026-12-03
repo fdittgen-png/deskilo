@@ -2,11 +2,10 @@
 //
 // #3630 (studio S1) -- a practitioner's hours, in the practitioner's sheet: the spans of their week (a day, from, to) and
 // the dated exceptions to it (a date, from, to, and whether they work then or not). A new span starts on the business's
-// working day (WorkHours); the rules are PractitionerHours's, shown under the span they hold for.
+// working day, the first on the reader's first day of the week; the rules are PractitionerHours's, shown under the span they hold for.
 import 'package:flutter/material.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -14,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/help_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_resources.dart';
 
@@ -27,7 +27,10 @@ typedef _ExceptionRow = ({
 
 /// What the hours fields hold while the sheet is open; the sheet reads [hours] and [exceptions] when it saves.
 class PractitionerHoursDraft extends ChangeNotifier {
+  /// [work] is the business's working day, [firstDay] the reader's first day of the week (1 Monday .. 7 Sunday).
   PractitionerHoursDraft({
+    required this.work,
+    required this.firstDay,
     List<WeeklyHours> hours = const [],
     List<HoursException> exceptions = const [],
   }) : _weekly = [...hours],
@@ -41,18 +44,17 @@ class PractitionerHoursDraft extends ChangeNotifier {
            ),
        ];
 
+  final WorkHours work;
+  final int firstDay;
   final List<WeeklyHours> _weekly;
   final List<_ExceptionRow> _exceptions;
 
   List<WeeklyHours> get weekly => List.unmodifiable(_weekly);
   List<_ExceptionRow> get _rows => List.unmodifiable(_exceptions);
 
-  /// Adds a span on the day after the last one (Monday first), over the business's working day.
+  /// Adds a span on the day after the last one (the reader's first day for the first), over the business's working day.
   void addWeekly() {
-    final work = WorkHours.current;
-    final day = _weekly.isEmpty
-        ? DateTime.monday
-        : _weekly.last.weekday % 7 + 1;
+    final day = _weekly.isEmpty ? firstDay : _weekly.last.weekday % 7 + 1;
     _weekly.add((
       weekday: day,
       startMinute: work.startMinutes,
@@ -73,7 +75,6 @@ class PractitionerHoursDraft extends ChangeNotifier {
 
   /// Adds an exception with no date yet, over the business's working day, as a day not worked.
   void addException() {
-    final work = WorkHours.current;
     _exceptions.add((
       day: null,
       startMinute: work.startMinutes,
@@ -145,7 +146,7 @@ class PractitionerHoursFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final titleStyle = Theme.of(context).textTheme.titleSmall;
-    final dayNames = _weekdayNames(context);
+    final days = _days(context);
     return ListenableBuilder(
       listenable: draft,
       builder: (context, _) {
@@ -156,11 +157,10 @@ class PractitionerHoursFields extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const FormGap(),
-            HelpDotTitle(
-              l10n.sessionHoursWeekly,
-              l10n.sessionHoursWeekly,
+            HelpRow(
+              title: l10n.sessionHoursWeekly,
+              topic: l10n.sessionHoursWeekly,
               anchor: HelpAnchor.sessionPractitionerHours,
-              style: titleStyle,
             ),
             const FormGap.small(),
             if (draft.weekly.isEmpty)
@@ -171,24 +171,24 @@ class PractitionerHoursFields extends StatelessWidget {
             for (final (i, span) in draft.weekly.indexed)
               _SpanRow(
                 keyPrefix: 'practitioner-hours-$i',
-                lead: DropdownButtonFormField<int>(
+                lead: AppChoiceChips<int>(
                   key: ValueKey('practitioner-hours-$i-day'),
-                  initialValue: span.weekday,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.sessionHoursWeekday,
-                  ),
-                  items: [
-                    for (var d = 1; d <= 7; d++)
-                      DropdownMenuItem(value: d, child: Text(dayNames[d - 1])),
+                  choices: [
+                    for (final day in days)
+                      AppChoice(
+                        value: day.weekday,
+                        label: day.name,
+                        key: ValueKey(
+                          'practitioner-hours-$i-day-${day.weekday}',
+                        ),
+                      ),
                   ],
-                  onChanged: (d) => d == null
-                      ? null
-                      : draft.setWeekly(i, (
-                          weekday: d,
-                          startMinute: span.startMinute,
-                          endMinute: span.endMinute,
-                        )),
+                  selected: span.weekday,
+                  onSelected: (d) => draft.setWeekly(i, (
+                    weekday: d,
+                    startMinute: span.startMinute,
+                    endMinute: span.endMinute,
+                  )),
                 ),
                 startMinute: span.startMinute,
                 endMinute: span.endMinute,
@@ -271,12 +271,14 @@ class PractitionerHoursFields extends StatelessWidget {
     );
   }
 
-  /// The names of the days, Monday (1) first.
-  static List<String> _weekdayNames(BuildContext context) {
-    final headers = weekdayHeaders(appFormatOf(context));
-    final first = weekStartOf(appFormatOf(context));
-    // headers start on the reader's first day; put Monday first
-    return [for (var d = 1; d <= 7; d++) headers[(d - first + 7) % 7].full];
+  /// The days of the week in the reader's order, each with its number (1 Monday .. 7 Sunday) and its name.
+  static List<({int weekday, String name})> _days(BuildContext context) {
+    final format = appFormatOf(context);
+    final first = weekStartOf(format);
+    return [
+      for (final (i, h) in weekdayHeaders(format).indexed)
+        (weekday: (first - 1 + i) % 7 + 1, name: h.full),
+    ];
   }
 }
 

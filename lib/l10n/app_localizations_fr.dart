@@ -34784,13 +34784,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionHoursExceptionAdd => 'Ajouter une exception';
 
   @override
-  String get sessionHoursExceptionDate => 'Date';
+  String get sessionHoursExceptionDate => 'Jour';
 
   @override
   String get sessionHoursExceptionWorks => 'Travaille à ces heures';
 
   @override
-  String get sessionHoursExceptions => 'Exceptions';
+  String get sessionHoursExceptions => 'Exceptions aux horaires';
 
   @override
   String sessionHoursFrom(String time) {
