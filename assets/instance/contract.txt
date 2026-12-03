@@ -638,6 +638,47 @@ constraint counter_tills.counter_tills_workspace_id_fkey FOREIGN KEY (workspace_
 constraint counter_tills.counter_tills_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint counter_tills.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_tills.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_tse_clients.counter_tse_clients_client_id_key UNIQUE (client_id)
+constraint counter_tse_clients.counter_tse_clients_pkey PRIMARY KEY (workspace_id, till_id)
+constraint counter_tse_clients.counter_tse_clients_serial_number_check CHECK (((serial_number IS NULL) OR (char_length(serial_number) <= 200)))
+constraint counter_tse_clients.counter_tse_clients_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_tse_clients.counter_tse_clients_workspace_id_till_id_fkey FOREIGN KEY (workspace_id, till_id) REFERENCES counter_tills(workspace_id, id)
+constraint counter_tse_clients.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_tse_clients.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_tse_connections.counter_tse_connections_environment_check CHECK ((environment = ANY (ARRAY['test'::text, 'live'::text])))
+constraint counter_tse_connections.counter_tse_connections_pkey PRIMARY KEY (workspace_id)
+constraint counter_tse_connections.counter_tse_connections_provider_check CHECK ((provider = 'fiskaly_sign_de_v2'::text))
+constraint counter_tse_connections.counter_tse_connections_workspace_id_connected_by_member_i_fkey FOREIGN KEY (workspace_id, connected_by_member_id) REFERENCES members(workspace_id, id)
+constraint counter_tse_connections.counter_tse_connections_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_tse_connections.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_tse_connections.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_tse_outages.counter_tse_outages_pkey PRIMARY KEY (id)
+constraint counter_tse_outages.counter_tse_outages_reason_check CHECK (((char_length(reason) >= 1) AND (char_length(reason) <= 500)))
+constraint counter_tse_outages.counter_tse_outages_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_tse_outages.counter_tse_outages_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint counter_tse_outages.counter_tse_outages_workspace_id_till_id_fkey FOREIGN KEY (workspace_id, till_id) REFERENCES counter_tills(workspace_id, id)
+constraint counter_tse_outages.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_tse_outages.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_tse_transactions.counter_tse_transactions_check CHECK (((state = 'signed'::text) = ((tx_number IS NOT NULL) AND (signature_value IS NOT NULL) AND (time_end IS NOT NULL))))
+constraint counter_tse_transactions.counter_tse_transactions_check1 CHECK (((state = 'failed'::text) = (failure_reason IS NOT NULL)))
+constraint counter_tse_transactions.counter_tse_transactions_client_serial_number_check CHECK (((client_serial_number IS NULL) OR (char_length(client_serial_number) <= 200)))
+constraint counter_tse_transactions.counter_tse_transactions_draft_revision_check CHECK ((draft_revision >= 1))
+constraint counter_tse_transactions.counter_tse_transactions_failure_reason_check CHECK (((failure_reason IS NULL) OR (char_length(failure_reason) <= 500)))
+constraint counter_tse_transactions.counter_tse_transactions_pkey PRIMARY KEY (id)
+constraint counter_tse_transactions.counter_tse_transactions_public_key_check CHECK (((public_key IS NULL) OR (char_length(public_key) <= 2000)))
+constraint counter_tse_transactions.counter_tse_transactions_qr_code_data_check CHECK (((qr_code_data IS NULL) OR (char_length(qr_code_data) <= 4000)))
+constraint counter_tse_transactions.counter_tse_transactions_signature_algorithm_check CHECK (((signature_algorithm IS NULL) OR (char_length(signature_algorithm) <= 100)))
+constraint counter_tse_transactions.counter_tse_transactions_signature_value_check CHECK (((signature_value IS NULL) OR (char_length(signature_value) <= 2000)))
+constraint counter_tse_transactions.counter_tse_transactions_state_check CHECK ((state = ANY (ARRAY['requested'::text, 'unknown'::text, 'signed'::text, 'failed'::text])))
+constraint counter_tse_transactions.counter_tse_transactions_tss_serial_number_check CHECK (((tss_serial_number IS NULL) OR (char_length(tss_serial_number) <= 200)))
+constraint counter_tse_transactions.counter_tse_transactions_tx_id_key UNIQUE (tx_id)
+constraint counter_tse_transactions.counter_tse_transactions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_tse_transactions.counter_tse_transactions_workspace_id_outage_id_fkey FOREIGN KEY (workspace_id, outage_id) REFERENCES counter_tse_outages(workspace_id, id)
+constraint counter_tse_transactions.counter_tse_transactions_workspace_id_receipt_id_draft_revi_key UNIQUE (workspace_id, receipt_id, draft_revision)
+constraint counter_tse_transactions.counter_tse_transactions_workspace_id_receipt_id_fkey FOREIGN KEY (workspace_id, receipt_id) REFERENCES counter_receipts(workspace_id, id)
+constraint counter_tse_transactions.counter_tse_transactions_workspace_id_till_id_fkey FOREIGN KEY (workspace_id, till_id) REFERENCES counter_tills(workspace_id, id)
+constraint counter_tse_transactions.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_tse_transactions.system_company_present CHECK ((company_id IS NOT NULL))
 constraint credit_products.credit_products_half_days_check CHECK (((half_days >= 1) AND (half_days <= 500)))
 constraint credit_products.credit_products_name_check CHECK ((btrim(name) <> ''::text))
 constraint credit_products.credit_products_pkey PRIMARY KEY (id)
@@ -3663,7 +3704,7 @@ routine public.convert_to_series(p_reservation_id uuid, p_pattern text, p_until 
 routine public.cost_allocation_rule_json(r bi_cost_allocation_rules) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:622f770f2792
 routine public.cost_allocation_rules_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:789cffb7df60
 routine public.counter_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:66c1d614d21a
-routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:eea3a873b58c
+routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:c437bab29ed0
 routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1e1400bdd01d
 routine public.counter_board_open_draft_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e58796e7316
 routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4eb28d66af6
@@ -3707,6 +3748,7 @@ routine public.counter_receipt_correct_v1(p_workspace_id uuid, p_request_id uuid
 routine public.counter_receipt_decode(p_frozen jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:928178fe46df
 routine public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b3456340551f
 routine public.counter_receipt_finalize_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ef62bdcefa83
+routine public.counter_receipts_tse_gate() -> trigger | function | definer | volatile | exec:service_role | body:d8aaf5dce802
 routine public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5bdff69dd04a
 routine public.counter_refunds_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:581cb131a084
 routine public.counter_require_operation(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:d1fc60a0d6e8
@@ -3728,6 +3770,20 @@ routine public.counter_till_save_v1(p_workspace_id uuid, p_request_id uuid, p_ti
 routine public.counter_till_sessions_counted_in_till() -> trigger | function | definer | volatile | exec:service_role | body:620eb58c9a98
 routine public.counter_till_sessions_difference_reason() -> trigger | function | definer | volatile | exec:service_role | body:60e63a4fd66d
 routine public.counter_till_stock_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ae51967d48b5
+routine public.counter_tse_amount(p_minor bigint) -> text | function | invoker | immutable | exec:service_role | body:c4e84f5f0154
+routine public.counter_tse_begin_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e90bcb46c1ce
+routine public.counter_tse_block(p_tx counter_tse_transactions) -> jsonb | function | invoker | stable | exec:service_role | body:5f4d5a340f64
+routine public.counter_tse_client_v1(p_workspace_id uuid, p_till_id uuid, p_client_id uuid, p_serial text) -> jsonb | function | definer | volatile | exec:service_role | body:7acd28dac6e2
+routine public.counter_tse_connect_v1(p_workspace_id uuid, p_tss_id uuid, p_environment text, p_secrets jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b7cc7d5de390
+routine public.counter_tse_credentials_resolved(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:53808bfa9f65
+routine public.counter_tse_disconnect_v1(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6e9f2f488282
+routine public.counter_tse_record_v1(p_workspace_id uuid, p_tx_id uuid, p_state text, p_answer jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:828f5ff4fb9a
+routine public.counter_tse_secret_keys() -> text[] | function | invoker | immutable | exec:service_role | body:a69adca2ca8f
+routine public.counter_tse_secret_name(p_workspace_id uuid, p_key text) -> text | function | invoker | immutable | exec:service_role | body:605afaead8e8
+routine public.counter_tse_status_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3c1514d84e7d
+routine public.counter_tse_transactions_final_guard() -> trigger | function | invoker | volatile | exec:service_role | body:cb2bb066de1b
+routine public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:57369b56f4fe
+routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invoker | immutable | exec:service_role | body:0308d449eb90
 routine public.country_papers(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:e88ec4f4583e
 routine public.courtesy_word(p_code text, p_lang text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:6ee8d303b265
 routine public.create_account_group(p_title text, p_users uuid[], p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8824f7fdaaa1
@@ -5539,6 +5595,7 @@ trigger counter_receipt_lines.counter_receipt_lines_frozen CREATE TRIGGER counte
 trigger counter_receipt_lines.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_receipt_lines FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_receipt_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_receipt_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_receipts.counter_receipts_frozen CREATE TRIGGER counter_receipts_frozen BEFORE DELETE OR UPDATE ON public.counter_receipts FOR EACH ROW EXECUTE FUNCTION counter_frozen_guard()
+trigger counter_receipts.counter_receipts_tse_gate CREATE TRIGGER counter_receipts_tse_gate BEFORE UPDATE ON public.counter_receipts FOR EACH ROW EXECUTE FUNCTION counter_receipts_tse_gate()
 trigger counter_receipts.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_receipts FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_refunds.counter_refunds_frozen CREATE TRIGGER counter_refunds_frozen BEFORE DELETE OR UPDATE ON public.counter_refunds FOR EACH ROW EXECUTE FUNCTION counter_refunds_frozen()
@@ -5554,6 +5611,11 @@ trigger counter_till_sessions.counter_till_sessions_frozen CREATE TRIGGER counte
 trigger counter_till_sessions.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_till_sessions FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_till_sessions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_till_sessions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_tills.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tills FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_tse_clients.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_clients FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_tse_connections.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_connections FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_tse_outages.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_outages FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_tse_transactions.counter_tse_transactions_final_guard CREATE TRIGGER counter_tse_transactions_final_guard BEFORE DELETE OR UPDATE ON public.counter_tse_transactions FOR EACH ROW EXECUTE FUNCTION counter_tse_transactions_final_guard()
+trigger counter_tse_transactions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_transactions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger credit_products.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.credit_products FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger currency_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.currency_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_quote_conversions.customer_quote_conversions_frozen CREATE TRIGGER customer_quote_conversions_frozen BEFORE DELETE OR UPDATE ON public.customer_quote_conversions FOR EACH ROW EXECUTE FUNCTION customer_quote_frozen()
