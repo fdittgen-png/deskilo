@@ -23,6 +23,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/till_category.dart';
+import '../domain/item_group_params.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart' show StockItem;
@@ -414,7 +415,7 @@ class _GroupDraft {
           key: const ValueKey('item-group-rounding'),
           label: l10n.itemGroupRounding,
           value: rounding,
-          items: [(null, l10n.itemGroupNotSet), for (final r in itemGroupRoundings) (r, r == 'none' ? l10n.itemGroupRoundingNone : r)],
+          items: [(null, l10n.itemGroupNotSet), for (final r in itemGroupRoundings) (r, r == itemPriceRoundingNone ? l10n.itemGroupRoundingNone : r)],
           onChanged: (v) => edit(() => rounding = v),
         ),
         const FormGap(),

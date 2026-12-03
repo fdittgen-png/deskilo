@@ -3,6 +3,20 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/calendar/calendar_item.dart';
 
+/// #4418 -- what an access-log entry read (`data_access_log.category`), where a screen names it in words.
+enum DataAccessCategory {
+  negotiations,
+
+  /// A read of a managed profile (#914).
+  profile,
+
+  /// Any other category (`finances`, `messages`, `export`, or one a newer server keeps): shown as it came.
+  other;
+
+  static DataAccessCategory of(String? wire) =>
+      values.firstWhere((c) => c != other && c.name == wire, orElse: () => other);
+}
+
 /// One entry in the access log (#719): who read what about whom, when.
 class DataAccessEntry implements SystemStamped {
   const DataAccessEntry({
@@ -25,6 +39,9 @@ class DataAccessEntry implements SystemStamped {
   /// `finances` · `messages` · `export`.
   final String category;
   final DateTime at;
+
+  /// [category] where a screen names it in words.
+  DataAccessCategory get kind => DataAccessCategory.of(category);
 
   factory DataAccessEntry.fromRow(Map<String, dynamic> row) => DataAccessEntry(
         system: SystemColumns.fromRow(row),

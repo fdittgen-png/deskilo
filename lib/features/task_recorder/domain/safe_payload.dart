@@ -82,3 +82,14 @@ SafePayload minimizeForRecorder(
   Set<String> declared,
   Map<String, Object?> raw,
 ) => SafePayload.minimize(declared, raw, fields: safeFields);
+
+/// #4418 -- a tab of the personal space as a recording names it (`me_tab`, and `/me?tab=`): the guide words it.
+enum RecordedMeTab {
+  home,
+  discover,
+  messages,
+  me;
+
+  /// The tab [wire] names; [home] for none or one this app does not know.
+  static RecordedMeTab of(String? wire) => values.firstWhere((t) => t.name == wire, orElse: () => home);
+}

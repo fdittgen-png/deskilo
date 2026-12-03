@@ -25,6 +25,7 @@ import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
+import '../domain/item_group_params.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_service_creator.dart';
 import '../providers/stock_providers.dart';
@@ -300,7 +301,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
       children: [
         Text(l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, param.value))),
         Text(_source(context, l10n, param), key: ValueKey('item-group-source-$p'), style: Theme.of(context).textTheme.bodySmall),
-        if (p == 'tag_mode')
+        if (ItemGroupParam.of(p) == ItemGroupParam.tagMode)
           Row(
             children: [
               Expanded(

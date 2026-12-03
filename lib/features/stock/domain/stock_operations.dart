@@ -116,6 +116,9 @@ class StockTransfer {
   final List<StockTransferLine> lines;
 
   bool get open => status != 'received';
+
+  /// Whether some of its lines are received and some still on the road.
+  bool get partlyReceived => status == 'partly_received';
 }
 
 /// What to receive of one line of a transfer, and where it goes (the

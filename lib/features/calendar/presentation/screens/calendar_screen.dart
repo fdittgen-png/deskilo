@@ -101,7 +101,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   Future<void> _cancelMenu(Reservation reservation) async {
     final l10n = context.l10n;
-    final choice = await showAppSheet<String>(
+    final choice = await showAppSheet<_CancelScope>(
       context: context,
       builder: (context) => SafeArea(
         child: Column(
@@ -115,7 +115,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     ? (l10n.planCancelReservationButton)
                     : (l10n.calendarCancelOccurrence),
               ),
-              onTap: () => Navigator.of(context).pop('single'),
+              onTap: () => Navigator.of(context).pop(_CancelScope.single),
             ),
             if (reservation.seriesId != null)
               ListTile(
@@ -124,7 +124,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 title: Text(
                   l10n.calendarCancelFollowing,
                 ),
-                onTap: () => Navigator.of(context).pop('following'),
+                onTap: () => Navigator.of(context).pop(_CancelScope.following),
               ),
             const SizedBox(height: AppSpacing.sm),
           ],
@@ -136,9 +136,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     // #1881 B — the task recorder: the attempt before, its result after.
     final attempt = recordTaskAttempt(
         ref, RecorderActions.calendarCancelReservation,
-        payload: {'repeat': choice == 'single' ? 'once' : 'series'});
+        payload: {'repeat': choice.repeat});
     try {
-      if (choice == 'single') {
+      if (choice == _CancelScope.single) {
         await repo.cancel(reservation.id);
       } else {
         await repo.cancelSeries(
@@ -573,4 +573,13 @@ class _ReservationCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What a cancel reaches: this occurrence, or it and the following ones of its series; [repeat] is the recorder's word.
+enum _CancelScope {
+  single('once'),
+  following('series');
+
+  const _CancelScope(this.repeat);
+  final String repeat;
 }

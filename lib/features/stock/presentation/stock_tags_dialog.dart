@@ -103,10 +103,10 @@ class _TagsDialogState extends ConsumerState<_TagsDialog> {
     if (problem != null && mounted) setState(() => _problem = problem);
   }
 
-  String _reasonLabel(AppLocalizations l10n, String reason) => switch (reason) {
-    'lost' => l10n.stockTagReasonLost,
-    'damaged' => l10n.stockTagReasonDamaged,
-    _ => l10n.stockTagReasonReplaced,
+  String _reasonLabel(AppLocalizations l10n, String reason) => switch (StockTagRetireReason.of(reason)) {
+    StockTagRetireReason.lost => l10n.stockTagReasonLost,
+    StockTagRetireReason.damaged => l10n.stockTagReasonDamaged,
+    StockTagRetireReason.replaced => l10n.stockTagReasonReplaced,
   };
 
   /// One tag as a row; [title] names a piece (the code then sits under it), else the code is the title.

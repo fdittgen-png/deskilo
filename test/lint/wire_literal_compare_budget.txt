@@ -4,11 +4,8 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 169 in 81 files
+# total 87 in 64 files
 1 lib/core/demo/presentation/demo_setup_card.dart
-2 lib/features/calendar/presentation/screens/calendar_screen.dart
-2 lib/features/calendar/presentation/widgets/access_sheet.dart
-5 lib/features/calendar/presentation/widgets/calendar_item_row.dart
 2 lib/features/directory/presentation/directory_row.dart
 1 lib/features/directory/presentation/messenger/context_thread_parts.dart
 2 lib/features/directory/presentation/public_page_editor.dart
@@ -53,20 +50,6 @@
 1 lib/features/profile/presentation/widgets/privacy_notice_view.dart
 1 lib/features/profile/presentation/widgets/regional_formats_section.dart
 1 lib/features/profile/presentation/widgets/settings_workspace_sections.dart
-1 lib/features/stock/presentation/item_group_assign_dialog.dart
-1 lib/features/stock/presentation/item_group_sheet.dart
-28 lib/features/stock/presentation/item_group_text.dart
-10 lib/features/stock/presentation/purchase_order_putaway.dart
-10 lib/features/stock/presentation/stock_chain_section.dart
-1 lib/features/stock/presentation/stock_item_editor.dart
-2 lib/features/stock/presentation/stock_movement_screen.dart
-8 lib/features/stock/presentation/stock_place_editor.dart
-1 lib/features/stock/presentation/stock_refusal_words.dart
-2 lib/features/stock/presentation/stock_reorder_point_sheet.dart
-3 lib/features/stock/presentation/stock_reversal_sheet.dart
-2 lib/features/stock/presentation/stock_tags_dialog.dart
-1 lib/features/stock/presentation/stock_transfers_screen.dart
-3 lib/features/task_recorder/presentation/guide_host/guide_step_text.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
 2 lib/features/workspace/presentation/report_editor/bi_report_labels.dart
