@@ -22,7 +22,7 @@ List<String> _notes(BiMeasure m, AppLocalizations l10n) => [
 ];
 
 String _method(ItemMarginsKpi k, AppLocalizations l10n) =>
-    k.costMethod == 'last' ? l10n.biItemMethodLast : l10n.biItemMethodAverage;
+    k.costsAtLastPrice ? l10n.biItemMethodLast : l10n.biItemMethodAverage;
 
 /// The item modules' views (#3294 step 4).
 final itemModuleViews = <String, BiModuleView>{

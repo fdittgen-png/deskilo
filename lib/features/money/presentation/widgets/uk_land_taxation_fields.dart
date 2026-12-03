@@ -25,7 +25,7 @@ class UkLandTaxationForm extends ChangeNotifier {
   void load(InvoiceLegal legal) {
     optionToTax = legal.optionToTax;
     facilitiesPackage = legal.facilitiesPackage;
-    bareLetting = legal.lettingKind == 'bare';
+    bareLetting = legal.isBareLetting;
     quickMethod = legal.quickMethod;
     date.text = legal.optionToTaxDate;
     reference.text = legal.optionToTaxReference;

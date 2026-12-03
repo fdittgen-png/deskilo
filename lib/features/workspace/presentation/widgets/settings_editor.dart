@@ -64,7 +64,7 @@ class SettingsEditor extends ConsumerWidget {
         onRetry: () => ref.invalidate(settingsSetProvider(workspaceId)),
       ),
       data: (set) {
-        final offline = set.revision == 'defaults' && set.definitions.isNotEmpty;
+        final offline = set.holdsDefaultsOnly && set.definitions.isNotEmpty;
         final shown = [
           for (final d in set.definitions.values)
             if (d.allows(scope) &&
