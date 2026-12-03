@@ -1,6 +1,6 @@
 # #4418 -- wire-literal comparisons per file under presentation/ and application/.
 # Only falls: test/lint/wire_literal_compare_test.dart explains and records.
-# total 33 in 15 files
+# total 31 in 14 files
 2 lib/features/directory/presentation/directory_row.dart
 2 lib/features/directory/presentation/public_page_editor.dart
 2 lib/features/events/presentation/validation_workflow.dart
