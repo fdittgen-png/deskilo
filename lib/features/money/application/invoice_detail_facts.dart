@@ -6,6 +6,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../domain/billing_rules.dart';
+import '../domain/invoice_due.dart' show maturityNeedsReview;
 
 class InvoiceDetailFacts {
   const InvoiceDetailFacts({
@@ -42,8 +43,7 @@ class InvoiceDetailFacts {
     // A due date nobody agreed to, said where the issuer decides.
     showMaturityReview:
         canIssue &&
-        invoice.maturityBasis != null &&
-        invoice.maturityBasis != 'document_term',
+        maturityNeedsReview(invoice.maturityBasis),
     showSettlementTrail: invoice.settles.isNotEmpty,
     showFolded: invoice.settledByInvoiceId != null,
     standingMatch: match != null && !match.pending ? match : null,

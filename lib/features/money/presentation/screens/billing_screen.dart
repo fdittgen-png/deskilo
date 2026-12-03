@@ -422,7 +422,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final chargesVat = workspace?.vatRegime == 'vat_registered';
+    final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final currencySymbol = appFormatOf(context).moneyIn(workspace?.currencyCode).currencySymbol;
     final fields = FormScroll(

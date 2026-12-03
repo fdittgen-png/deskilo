@@ -56,7 +56,7 @@ Future<bool> showAccountantHandoffPreflight(
           key: ValueKey('handoff-total-${c.key}-${l.key}'),
           l10n.dotPair(
             l10n.labelWithValue(
-              l.key == 'voided' ? l10n.handoffVoided : l10n.handoffIssued,
+              l.key == handoffTotalsVoided ? l10n.handoffVoided : l10n.handoffIssued,
               '${l.value.count}',
             ),
             _amount(l.value.grossMinor, c.key),

@@ -345,7 +345,7 @@ AccountantHandoff buildAccountantHandoff({
     }
     final t = totals
         .putIfAbsent(currency, () => {})
-        .putIfAbsent(invoice.isVoided ? 'voided' : 'issued', HandoffTotals.new);
+        .putIfAbsent(invoice.isVoided ? handoffTotalsVoided : handoffTotalsIssued, HandoffTotals.new);
     try {
       final net = add(t.netMinor, invoice.netCents);
       final vat = add(t.vatMinor, invoice.vatCents);
@@ -497,3 +497,7 @@ Uint8List accountantHandoffArchive({
   add('report.json', utf8.encode(report.toPrettyJson()));
   return Uint8List.fromList(ZipEncoder().encode(archive));
 }
+
+/// #4418 -- the two sides a handoff's totals are kept under, per currency: issued invoices and voided ones.
+const handoffTotalsIssued = 'issued';
+const handoffTotalsVoided = 'voided';
