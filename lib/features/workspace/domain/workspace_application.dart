@@ -17,6 +17,12 @@ class WorkspaceApplication {
   final DateTime createdAt;
   final bool isApplicant;
   ApplicationCursor get cursor => (at: createdAt, id: id);
+
+  /// How the request was decided; null while it is open (or a status this
+  /// build does not know).
+  ApplicationOutcome? get outcome =>
+      ApplicationOutcome.values.asNameMap()[status];
+
   factory WorkspaceApplication.fromJson(Map<String, dynamic> json) {
     final r = JsonReader(json, context: 'workspace_application');
     return WorkspaceApplication(
@@ -43,6 +49,11 @@ class ApplicationMessage {
   final DateTime createdAt;
   final bool isMine;
   ApplicationCursor get cursor => (at: createdAt, id: id);
+
+  /// The kind as a named value; null: one this build does not know.
+  ApplicationMessageKind? get knownKind =>
+      ApplicationMessageKind.values.asNameMap()[kind];
+
   factory ApplicationMessage.fromJson(Map<String, dynamic> json) {
     final r = JsonReader(json, context: 'application_message');
     return ApplicationMessage(
@@ -64,3 +75,9 @@ abstract interface class WorkspaceApplicationRepository {
   });
   Future<void> send(String id, String body, {required String expectedAccount});
 }
+
+/// #4418 -- how an admission request was decided.
+enum ApplicationOutcome { confirmed, rejected }
+
+/// #4418 -- what a message on an admission request says (0303).
+enum ApplicationMessageKind { discussion, accepted, refused }
