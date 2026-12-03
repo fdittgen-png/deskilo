@@ -110,86 +110,95 @@ String _cut(String text) {
   return out.toString();
 }
 
+/// The category keys' labels a board keeps: as many as it has keys on a page, in the order it reads them.
+class _Labels {
+  var _n = 0;
+
+  String? take(String label) {
+    if (label.isEmpty || _n >= TillBoardBounds.maxKeys) return null;
+    _n++;
+    return _cut(label);
+  }
+}
+
+bool _fits(TillCell c, TillGrid grid) =>
+    c.kindWire.isNotEmpty &&
+    c.col >= 0 &&
+    c.row >= 0 &&
+    c.colSpan >= 1 &&
+    c.rowSpan >= 1 &&
+    c.col + c.colSpan <= grid.cols &&
+    c.row + c.rowSpan <= grid.rows;
+
+/// The pages a board draws of [layout]: each with its layout index, the grid it takes and the cells that fit it.
+List<({int index, TillPage page, TillGrid grid})> _drawn(TillLayout layout) {
+  final order = tillBoardSizeOrder(layout);
+  return [
+    for (final (i, page) in layout.pages.indexed)
+      if (tillBoardGrid(page, order) case final grid?)
+        (index: i, page: page, grid: grid),
+  ];
+}
+
+/// One key as a board draws it; [from] is the layout index of each page drawn.
+TillBoardCell _cellOf(
+  TillCell c,
+  Set<String> sold,
+  List<int> from,
+  _Labels labels,
+) {
+  switch (c.kind) {
+    case TillWidgetKind.itemKey:
+      final id = sold.contains(c.itemId) ? c.itemId : null;
+      return TillBoardCell(
+        cell: c,
+        state: id == null ? TillBoardKey.itemGone : TillBoardKey.runs,
+        itemId: id,
+      );
+    case TillWidgetKind.categoryKey:
+      final at = c.targetPage == null ? -1 : from.indexOf(c.targetPage!);
+      return TillBoardCell(
+        cell: c,
+        state: at < 0 ? TillBoardKey.noPage : TillBoardKey.runs,
+        page: at < 0 ? null : at,
+        label: labels.take(c.label),
+      );
+    case TillWidgetKind.functionKey:
+      return TillBoardCell(
+        cell: c,
+        state: _boardFunctions.contains(c.function)
+            ? TillBoardKey.runs
+            : TillBoardKey.appOnly,
+      );
+    default:
+      return TillBoardCell(
+        cell: c,
+        state: _boardKinds.contains(c.kind)
+            ? TillBoardKey.runs
+            : TillBoardKey.appOnly,
+      );
+  }
+}
+
 /// What a board draws of [layout] when it sells the items [sold].
 TillBoardView tillBoardViewOf(TillLayout layout, Set<String> sold) {
   final over = tillBoardOver(layout);
   if (over != null) return TillBoardView(pages: const [], over: over);
-  final order = tillBoardSizeOrder(layout);
-  final from = <int>[]; // the layout's index of each page drawn
-  final drawn = <(TillPage, TillGrid, List<TillCell>)>[];
-  for (var i = 0; i < layout.pages.length; i++) {
-    final grid = tillBoardGrid(layout.pages[i], order);
-    if (grid == null) continue;
-    final cells = [
-      for (final c in grid.cells)
-        if (c.kindWire.isNotEmpty &&
-            c.col >= 0 &&
-            c.row >= 0 &&
-            c.colSpan >= 1 &&
-            c.rowSpan >= 1)
-          if (c.col + c.colSpan <= grid.cols && c.row + c.rowSpan <= grid.rows)
-            c,
-    ];
-    from.add(i);
-    drawn.add((layout.pages[i], grid, cells));
-  }
-  var labels = 0;
-  final pages = <TillBoardPage>[];
-  for (final (page, grid, cells) in drawn) {
-    final out = <TillBoardCell>[];
-    for (final c in cells) {
-      switch (c.kind) {
-        case TillWidgetKind.itemKey:
-          final id = sold.contains(c.itemId) ? c.itemId : null;
-          out.add(
-            TillBoardCell(
-              cell: c,
-              state: id == null ? TillBoardKey.itemGone : TillBoardKey.runs,
-              itemId: id,
-            ),
-          );
-        case TillWidgetKind.categoryKey:
-          final at = c.targetPage == null ? -1 : from.indexOf(c.targetPage!);
-          final label = c.label.isNotEmpty && labels < TillBoardBounds.maxKeys
-              ? _cut(c.label)
-              : null;
-          if (label != null) labels++;
-          out.add(
-            TillBoardCell(
-              cell: c,
-              state: at < 0 ? TillBoardKey.noPage : TillBoardKey.runs,
-              page: at < 0 ? null : at,
-              label: label,
-            ),
-          );
-        case TillWidgetKind.functionKey:
-          out.add(
-            TillBoardCell(
-              cell: c,
-              state: _boardFunctions.contains(c.function)
-                  ? TillBoardKey.runs
-                  : TillBoardKey.appOnly,
-            ),
-          );
-        default:
-          out.add(
-            TillBoardCell(
-              cell: c,
-              state: _boardKinds.contains(c.kind)
-                  ? TillBoardKey.runs
-                  : TillBoardKey.appOnly,
-            ),
-          );
-      }
-    }
-    pages.add(
-      TillBoardPage(
-        name: page.name,
-        cols: grid.cols,
-        rows: grid.rows,
-        cells: out,
-      ),
-    );
-  }
-  return TillBoardView(pages: pages);
+  final drawn = _drawn(layout);
+  final from = [for (final d in drawn) d.index];
+  final labels = _Labels();
+  return TillBoardView(
+    pages: [
+      for (final d in drawn)
+        TillBoardPage(
+          name: d.page.name,
+          cols: d.grid.cols,
+          rows: d.grid.rows,
+          cells: [
+            for (final c in d.grid.cells)
+              if (_fits(c, d.grid)) _cellOf(c, sold, from, labels),
+          ],
+        ),
+    ],
+  );
 }
