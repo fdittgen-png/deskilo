@@ -64,6 +64,18 @@ class DrawerTill {
 
   bool get isOpen => session != null;
 
+  /// The same till with other drawer settings; a till's session is the drawer's view, never copied.
+  DrawerTill withSettings({List<int>? Function()? denominations, TillReceiptOffer? Function()? receiptOffer, TillDrawerTransport? Function()? drawerTransport}) =>
+      DrawerTill(
+        id: id,
+        name: name,
+        active: active,
+        siteId: siteId,
+        denominations: denominations == null ? this.denominations : denominations(),
+        receiptOffer: receiptOffer == null ? this.receiptOffer : receiptOffer(),
+        drawerTransport: drawerTransport == null ? this.drawerTransport : drawerTransport(),
+      );
+
   factory DrawerTill.fromJson(Object? json, {DrawerSession? session}) {
     final r = JsonReader.of(json, context: 'counter_tills');
     return DrawerTill(

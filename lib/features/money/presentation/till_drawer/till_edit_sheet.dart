@@ -33,12 +33,7 @@ Future<bool> showTillEditSheet(
   final all = cashValuesOf(currency);
   final before = till == null ? all : tillCashValues(currency, till.denominations);
   final carried = {...before};
-  // #4366 -- what the till offers of the receipt; 'device' is none of its own
-  final offerBefore = till?.receiptOffer?.name ?? _device;
-  var offer = offerBefore;
-  // #4368 -- what opens the till's cash drawer; 'device' is none of its own
-  final drawerBefore = till?.drawerTransport?.name ?? _device;
-  var drawer = drawerBefore;
+  final choices = _TillChoices(till);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -62,12 +57,7 @@ Future<bool> showTillEditSheet(
               values: carried.length == all.length ? const [] : [for (final v in all) if (carried.contains(v)) v],
             );
           }
-          if (till != null && offer != offerBefore) {
-            await commands.setTillReceiptOffer(tillId: till.id, offer: TillReceiptOffer.of(offer));
-          }
-          if (till != null && drawer != drawerBefore) {
-            await commands.setTillDrawerTransport(tillId: till.id, transport: TillDrawerTransport.of(drawer));
-          }
+          if (till != null) await choices.save(commands, till.id);
           return null;
         } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the till drawer refused', error: e, stackTrace: st);
@@ -93,40 +83,7 @@ Future<bool> showTillEditSheet(
               refresh();
             },
           ),
-        if (till != null) ...[
-          const FormGap(),
-          AppDropdownField<String>(
-            key: const ValueKey('drawer-till-receipt'),
-            label: l10n.tillDrawerTillReceipt,
-            value: offer,
-            items: [
-              (_device, l10n.tillDrawerTillReceiptDevice),
-              (TillReceiptOffer.print.name, l10n.tillDrawerTillReceiptPrint),
-              (TillReceiptOffer.share.name, l10n.tillDrawerTillReceiptShare),
-              (TillReceiptOffer.none.name, l10n.tillDrawerTillReceiptNone),
-            ],
-            onChanged: (v) {
-              offer = v ?? _device;
-              refresh();
-            },
-          ),
-          Text(l10n.tillDrawerTillReceiptHint, style: Theme.of(context).textTheme.bodySmall),
-          const FormGap(),
-          AppDropdownField<String>(
-            key: const ValueKey('drawer-till-drawer'),
-            label: l10n.tillDrawerTillDrawer,
-            value: drawer,
-            items: [
-              (_device, l10n.tillDrawerTillDrawerDevice),
-              for (final t in {...drawers, ?TillDrawerTransport.of(drawerBefore)}) (t.name, _drawerName(l10n, t)),
-            ],
-            onChanged: (v) {
-              drawer = v ?? _device;
-              refresh();
-            },
-          ),
-          Text(l10n.tillDrawerTillDrawerHint, style: Theme.of(context).textTheme.bodySmall),
-        ],
+        if (till != null) ...choices.pickers(context, refresh, drawers),
         if (till != null && all.isNotEmpty) ..._carriedRows(context, currency, all, carried, refresh),
       ],
     ),
@@ -135,6 +92,67 @@ Future<bool> showTillEditSheet(
 
 /// The receipt and drawer pickers' choice of none of the till's own: the device's printer setting decides.
 const _device = 'device';
+
+/// #4366 / #4368 -- what an existing till offers of the receipt and what opens its cash drawer, each 'device' for none of
+/// its own: picked in the sheet, saved only when changed.
+class _TillChoices {
+  _TillChoices(DrawerTill? till)
+    : _offerBefore = till?.receiptOffer?.name ?? _device,
+      _drawerBefore = till?.drawerTransport?.name ?? _device {
+    offer = _offerBefore;
+    drawer = _drawerBefore;
+  }
+
+  final String _offerBefore;
+  final String _drawerBefore;
+  late String offer;
+  late String drawer;
+
+  Future<void> save(TillDrawerCommands commands, String tillId) async {
+    if (offer != _offerBefore) await commands.setTillReceiptOffer(tillId: tillId, offer: TillReceiptOffer.of(offer));
+    if (drawer != _drawerBefore) await commands.setTillDrawerTransport(tillId: tillId, transport: TillDrawerTransport.of(drawer));
+  }
+
+  List<Widget> pickers(BuildContext context, VoidCallback refresh, List<TillDrawerTransport> drawers) {
+    final l10n = context.l10n;
+    final hint = Theme.of(context).textTheme.bodySmall;
+    return [
+      const FormGap(),
+      AppDropdownField<String>(
+        key: const ValueKey('drawer-till-receipt'),
+        label: l10n.tillDrawerTillReceipt,
+        value: offer,
+        items: [
+          (_device, l10n.tillDrawerTillReceiptDevice),
+          (TillReceiptOffer.print.name, l10n.tillDrawerTillReceiptPrint),
+          (TillReceiptOffer.share.name, l10n.tillDrawerTillReceiptShare),
+          (TillReceiptOffer.none.name, l10n.tillDrawerTillReceiptNone),
+        ],
+        onChanged: (v) {
+          offer = v ?? _device;
+          refresh();
+        },
+      ),
+      Text(l10n.tillDrawerTillReceiptHint, style: hint),
+      const FormGap(),
+      AppDropdownField<String>(
+        key: const ValueKey('drawer-till-drawer'),
+        label: l10n.tillDrawerTillDrawer,
+        value: drawer,
+        items: [
+          (_device, l10n.tillDrawerTillDrawerDevice),
+          // a transport the till already names stays offered, though its feature went off since
+          for (final t in {...drawers, ?TillDrawerTransport.of(_drawerBefore)}) (t.name, _drawerName(l10n, t)),
+        ],
+        onChanged: (v) {
+          drawer = v ?? _device;
+          refresh();
+        },
+      ),
+      Text(l10n.tillDrawerTillDrawerHint, style: hint),
+    ];
+  }
+}
 
 String _drawerName(AppLocalizations l10n, TillDrawerTransport t) => switch (t) {
   TillDrawerTransport.none => l10n.tillDrawerTillDrawerNone,

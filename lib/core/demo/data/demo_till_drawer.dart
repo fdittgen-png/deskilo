@@ -197,38 +197,25 @@ class DemoTillDrawer implements TillDrawerPort {
     }
     final t = _tills[at];
     final picked = values.isEmpty ? null : [for (final v in current) if (values.contains(v)) v];
-    _tills[at] = DrawerTill(id: t.id, name: t.name, active: t.active, siteId: t.siteId,
-        denominations: picked, receiptOffer: t.receiptOffer, drawerTransport: t.drawerTransport);
+    _tills[at] = t.withSettings(denominations: () => picked);
     return picked;
   }
 
   /// #4366 (1054) -- what a till offers of the receipt; the server's refusal for a till of another business.
   @override
-  Future<TillReceiptOffer?> setTillReceiptOffer(
-    String workspaceId, {
-    required String tillId,
-    required TillReceiptOffer? offer,
-  }) async {
+  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer}) async {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
-    final t = _tills[at];
-    _tills[at] = DrawerTill(id: t.id, name: t.name, active: t.active, siteId: t.siteId,
-        denominations: t.denominations, receiptOffer: offer, drawerTransport: t.drawerTransport);
+    _tills[at] = _tills[at].withSettings(receiptOffer: () => offer);
     return offer;
   }
 
   /// #4368 (1063) -- what opens a till's cash drawer; the server's refusal for a till of another business.
   @override
-  Future<TillDrawerTransport?> setTillDrawerTransport(
-    String workspaceId, {
-    required String tillId,
-    required TillDrawerTransport? transport,
-  }) async {
+  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport}) async {
     final at = _tillAt(tillId);
     if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
-    final t = _tills[at];
-    _tills[at] = DrawerTill(id: t.id, name: t.name, active: t.active, siteId: t.siteId,
-        denominations: t.denominations, receiptOffer: t.receiptOffer, drawerTransport: transport);
+    _tills[at] = _tills[at].withSettings(drawerTransport: () => transport);
     return transport;
   }
 
