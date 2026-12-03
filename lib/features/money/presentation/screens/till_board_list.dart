@@ -119,6 +119,16 @@ class _BoardCard extends ConsumerWidget {
             Text(l10n.devicePairingTill(board.tillName)),
             Text(waiting ? l10n.devicePairingStatusPending : l10n.devicePairingStatusPaired),
             Text(l10n.devicePairingFingerprint(board.fingerprint), style: theme.textTheme.bodySmall),
+            // #4455 -- the firmware it runs, and when the server last heard from it: a time, never "online"
+            if (board.firmware.isNotEmpty) Text(l10n.devicePairingFirmware(board.firmware), style: theme.textTheme.bodySmall),
+            Text(
+              switch (board.lastSeen) {
+                final DateTime at => l10n.devicePairingLastContact(appFormatOf(context).datesAndTime(DateShape.date, at)),
+                null => l10n.devicePairingNoContact,
+              },
+              key: ValueKey('device-board-contact-${board.shortId}'),
+              style: theme.textTheme.bodySmall,
+            ),
             // #4455 -- a payment the board keeps and has not settled
             if (board.pending case final TillBoardPending p)
               Text(

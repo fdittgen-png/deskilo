@@ -717,6 +717,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Un terminal muestra como máximo 6 páginas del diseño de su caja y 24 teclas por página. Cuando el diseño publicado es más grande, la ficha del terminal en **Dispositivos** lo indica, y el terminal conserva el diseño que tenía.
 - **Vista previa en el terminal** muestra lo que un terminal muestra del diseño publicado de su caja, antes de conectar un terminal (una vez elegida la caja) y en la ficha de cada terminal: cada página en las proporciones del terminal, las teclas que ejecuta y las que pone en gris con el motivo: un artículo que ya no se vende, una tecla de categoría cuya página no muestra, o una tecla que aún no ejecuta (solo en la caja de la aplicación).
 - Un terminal que conserva un pago que no pudo confirmar lo indica en su ficha: el importe, el ticket y desde cuándo. **Quitar** lo quita igualmente, una vez que confirma tras leer qué ticket comprobar en la caja; un código que lo conectaría a otra caja espera hasta que ese pago se resuelva.
+- La ficha de cada terminal indica su firmware y **Último contacto** con la fecha y la hora en que el servidor supo de él por última vez, o **Aún sin contacto**. Es una hora, no una señal de que el terminal esté encendido: léala mirando el reloj.
 - Un código nunca contiene 0, O, 1, I ni L. Un carácter erróneo, o dos intercambiados, se rechaza al instante, con palabras bajo el campo; mayúsculas, espacios y guiones no importan.
 
 <!-- anchor: user.workspace.settings.organisation -->

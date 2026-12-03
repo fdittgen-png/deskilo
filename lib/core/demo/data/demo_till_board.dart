@@ -12,6 +12,9 @@ import '../../settings/setting_defaults.g.dart';
 /// #4455 -- how long ago the seeded front board took the payment it keeps.
 const Duration _pendingAge = Duration(minutes: 20);
 
+/// #4455 -- how long ago the server last heard from the seeded front board.
+const Duration _contactAge = Duration(minutes: 2);
+
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
 const demoTillBoardQr =
@@ -39,6 +42,7 @@ class DemoTillBoards implements TillBoardPort {
       fingerprint: scanned.code.fingerprint!,
       firmware: scanned.code.firmware ?? '',
       status: TillBoardStatus.paired,
+      lastSeen: _now().subtract(_contactAge), // #4455 -- the simulated board was last heard a moment ago
       cashierAsked: true, // #4517 -- the simulated board asks for a cashier from the start
       // #4455 -- and keeps one payment it has not settled: Remove names it, and a code for another till waits for it
       pending: TillBoardPending(

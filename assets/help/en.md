@@ -4412,6 +4412,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
 - A board that keeps a payment it could not prove says so on its card: the amount, the receipt and since when. **Remove** still removes it, once you confirm after reading which receipt to check at the till; a code that would connect it to another till waits until that payment is settled.
+- Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
 
 ### Organisation

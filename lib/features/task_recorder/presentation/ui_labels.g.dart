@@ -4792,6 +4792,7 @@ Map<String, _Getter> _part10() => {
   'deploymentJournalEmpty': (l) => l.deploymentJournalEmpty,
   'deploymentToDev': (l) => l.deploymentToDev,
   'devicePairingApprove': (l) => l.devicePairingApprove,
+  'devicePairingNoContact': (l) => l.devicePairingNoContact,
   'directoryApproximate': (l) => l.directoryApproximate,
   'directoryLinkAction': (l) => l.directoryLinkAction,
   'discoveryClearSearch': (l) => l.discoveryClearSearch,

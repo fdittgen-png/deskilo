@@ -264,6 +264,30 @@ void main() {
         expect(port.calls.last, 'revoke b2', reason: 'a board that keeps a payment stays removable');
       });
 
+      testWidgets("#4455 a board's card says when the server last heard from it, or that it never did, and its firmware", (tester) async {
+        TillBoard board(String id, String device, DateTime? seen, String firmware) => TillBoard(
+          id: id,
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: device,
+          profile: BoardProfile.e32r40t,
+          fingerprint: 'EF56-AB12',
+          firmware: firmware,
+          status: TillBoardStatus.paired,
+          lastSeen: seen,
+        );
+        await _pump(tester, size, boards: [
+          board('b3', '44444444-4444-4444-8444-444444444444', DateTime.utc(2026, 12, 3, 9, 15), '1.0.4'),
+          board('b4', '55555555-5555-4555-8555-555555555555', null, ''),
+        ]);
+        String text(String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+        expect(text('device-board-contact-44444444'), startsWith(_l10n.devicePairingLastContact('').trim()));
+        expect(text('device-board-contact-44444444'), contains('2026'), reason: 'a time with its date, never a claim that it is online');
+        expect(text('device-board-contact-55555555'), _l10n.devicePairingNoContact);
+        expect(find.text(_l10n.devicePairingFirmware('1.0.4')), findsOneWidget);
+        expect(find.textContaining(RegExp('online', caseSensitive: false)), findsNothing);
+      });
+
       testWidgets("a refusal of the server is said in words", (tester) async {
         final port = await _pump(tester, size, boards: [_waiting]);
         port.refuse = TillBoardRefusal.notAllowed;
