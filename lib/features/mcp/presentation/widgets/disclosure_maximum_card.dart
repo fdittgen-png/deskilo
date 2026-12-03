@@ -45,12 +45,12 @@ class DisclosureMaximumCard extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.sm),
                 child: InlineBanner(
-                  key: ValueKey('mcp-maximum-outcome-${form.maximumOutcome}'),
+                  key: ValueKey('mcp-maximum-outcome-${form.maximumOutcome?.name}'),
                   icon: Icons.info_outline,
-                  severity: form.maximumOutcome == 'saved'
+                  severity: form.maximumOutcome == MaximumOutcome.saved
                       ? InlineBannerSeverity.info
                       : InlineBannerSeverity.error,
-                  text: form.maximumOutcome == 'saved'
+                  text: form.maximumOutcome == MaximumOutcome.saved
                       ? (l10n.mcpDisclosureMaximumSaved)
                       : (l10n.mcpDisclosureMaximumRefused),
                 ),
