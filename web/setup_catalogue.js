@@ -2470,6 +2470,7 @@ window.SETUP_LEVELS={
       "serviceFulfilment",
       "paymentTermProfiles",
       "invoiceCreditNotes",
+      "sessions",
       "goodsDelivery"
      ],
      "needs": {}
