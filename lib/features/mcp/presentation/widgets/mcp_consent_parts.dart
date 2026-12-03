@@ -13,6 +13,7 @@ import '../../../auth/domain/identity_binding.dart';
 import '../../../workspace/providers/instance_providers.dart';
 import '../../domain/mcp_access_status.dart';
 import '../../domain/mcp_onboarding.dart';
+import '../../providers/mcp_consent_form_provider.dart' show ConsentOutcome;
 import '../../providers/mcp_providers.dart';
 import '../mcp_consent_refusal.dart';
 
@@ -208,37 +209,37 @@ class ConsentRefusalBanner extends ConsumerWidget {
 class ConsentOutcomeBanner extends StatelessWidget {
   const ConsentOutcomeBanner(this.outcome, {super.key});
 
-  final String outcome;
+  final ConsentOutcome outcome;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return switch (outcome) {
-      'connected' => ConsentBanner(
+      ConsentOutcome.connected => ConsentBanner(
         'mcp-consent-connected',
         l10n.mcpConsentConnected,
         Icons.check_circle_outline,
         InlineBannerSeverity.info,
       ),
-      'denied' => ConsentBanner(
+      ConsentOutcome.denied => ConsentBanner(
         'mcp-consent-denied',
         l10n.mcpConsentDenied,
         Icons.block,
         InlineBannerSeverity.info,
       ),
-      'approvedNotFinalized' => ConsentBanner(
+      ConsentOutcome.approvedNotFinalized => ConsentBanner(
         'mcp-consent-partial',
         l10n.mcpConsentPartial,
         Icons.sync_problem_outlined,
         InlineBannerSeverity.error,
       ),
-      'eligibilityRequested' => ConsentBanner(
+      ConsentOutcome.eligibilityRequested => ConsentBanner(
         'mcp-consent-requested',
         l10n.mcpConsentRequested,
         Icons.hourglass_top,
         InlineBannerSeverity.info,
       ),
-      _ => const SizedBox.shrink(),
+      ConsentOutcome.nothingChosen => const SizedBox.shrink(),
     };
   }
 }
@@ -256,7 +257,7 @@ class ConsentNotApproved extends StatelessWidget {
 
   final ConsentClient client;
   final ConsentDecider? decider;
-  final String? outcome;
+  final ConsentOutcome? outcome;
 
   /// Null while a request runs or the browser already left.
   final VoidCallback? onDeny;
