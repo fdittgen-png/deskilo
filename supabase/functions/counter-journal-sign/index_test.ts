@@ -25,10 +25,10 @@ function database(
   const rpc = (fn: string, args: Row) => {
     const ws = String(args.p_workspace_id ?? "");
     if (fn === "counter_journal_unsigned_v1") {
-      const waiting = entries.filter((e) => !signatures.has(e.id)).slice(
-        0,
-        Number(args.p_limit),
-      );
+      const skip = (args.p_skip ?? []) as string[];
+      const waiting = entries
+        .filter((e) => !signatures.has(e.id) && !skip.includes(e.ws))
+        .slice(0, Number(args.p_limit));
       return Promise.resolve({
         data: waiting.map((e) => ({
           entry_id: e.id,
@@ -144,6 +144,24 @@ Deno.test("a business whose key is not stored is skipped and named; the others a
   });
   assertEquals((await res.json()).failed, ["A"]);
   assertEquals([...fake.signatures.keys()], ["e2"]);
+});
+
+Deno.test("a business that cannot be signed for never holds the others back, even when it fills a page", async () => {
+  const many = Array.from(
+    { length: 450 },
+    (_, i) => ({ id: `a${i}`, ws: "A", hash: "a".repeat(64) }),
+  );
+  const fake = database(
+    [...many, { id: "b1", ws: "B", hash: "b".repeat(64) }],
+    { refuseKey: "A" },
+  );
+  let calls = 0;
+  const res = await handle(post({ [JOURNAL_SECRET_HEADER]: SECRET }), {
+    ...deps(fake.db),
+    now: () => (calls++ < 10 ? 0 : 1e9),
+  });
+  assertEquals((await res.json()).failed, ["A"]);
+  assertEquals([...fake.signatures.keys()], ["b1"]);
 });
 
 Deno.test("only the job's secret or the service credential may sign", async () => {

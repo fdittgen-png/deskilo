@@ -437,14 +437,16 @@ $fn$;
 revoke execute on function public.counter_journal_private_key_v1(uuid) from public, anon, authenticated;
 grant execute on function public.counter_journal_private_key_v1(uuid) to service_role;
 
--- What waits for a signature, oldest first.
-create or replace function public.counter_journal_unsigned_v1(p_limit int default 100)
+-- What waits for a signature, oldest first, leaving out the businesses this run could not sign for (so one business
+-- never holds the others back).
+create or replace function public.counter_journal_unsigned_v1(p_limit int default 100, p_skip uuid[] default '{}')
 returns table (entry_id uuid, workspace_id uuid, hash text) language sql stable security definer set search_path = public as $fn$
   select e.id, e.workspace_id, e.hash from public.counter_journal_entries e
-   where e.signature = '' order by e.created_datetime, e.position limit greatest(1, least(coalesce(p_limit, 100), 1000))
+   where e.signature = '' and not (e.workspace_id = any (coalesce(p_skip, '{}')))
+   order by e.created_datetime, e.position limit greatest(1, least(coalesce(p_limit, 100), 1000))
 $fn$;
-revoke execute on function public.counter_journal_unsigned_v1(int) from public, anon, authenticated;
-grant execute on function public.counter_journal_unsigned_v1(int) to service_role;
+revoke execute on function public.counter_journal_unsigned_v1(int, uuid[]) from public, anon, authenticated;
+grant execute on function public.counter_journal_unsigned_v1(int, uuid[]) to service_role;
 
 -- A signature written once, with the business's active key.
 create or replace function public.counter_journal_sign_v1(p_entry_id uuid, p_signature text)

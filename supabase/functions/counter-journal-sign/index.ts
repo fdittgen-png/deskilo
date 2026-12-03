@@ -148,6 +148,7 @@ export async function handle(
   while (deps.now() - started < RUN_BUDGET_MS) {
     const waiting = await db.rpc("counter_journal_unsigned_v1", {
       p_limit: BATCH,
+      p_skip: [...failed],
     });
     if (waiting.error) {
       logLine("error", FN, "read_failed", {
@@ -155,9 +156,8 @@ export async function handle(
       });
       return refuse("read_failed", 500, undefined, { signed });
     }
-    const batch = ((waiting.data ?? []) as Waiting[]).filter((w) =>
-      !failed.has(w.workspace_id)
-    );
+    // the database leaves out the businesses this run could not sign for: one never holds the others back
+    const batch = (waiting.data ?? []) as Waiting[];
     if (batch.length === 0) break;
     for (const w of batch) {
       if (!keys.has(w.workspace_id)) {
