@@ -4429,6 +4429,7 @@ routine public.payment_reconciliation_tick() -> text | function | definer | vola
 routine public.payment_resend_window() -> interval | function | invoker | immutable | exec:service_role | body:cf85131d159c
 routine public.payment_resend_window(p_provider text) -> interval | function | definer | stable | exec:service_role | body:dd53229b77ba
 routine public.payment_term_due_on(p_day date, p_days integer, p_end_of_month boolean) -> date | function | invoker | immutable | exec:authenticated,service_role | body:b9274e16e8fb
+routine public.payment_term_net_profile(p_workspace_id uuid, p_days integer) -> uuid | function | definer | volatile | exec:service_role | body:a5b84b3f9da1
 routine public.payment_term_profile(p_workspace_id uuid, p_profile_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:218cfc61ca6e
 routine public.payment_term_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5d0ff32b1edf
 routine public.payment_term_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:277ab18766ed
@@ -5122,8 +5123,9 @@ routine public.supplier_link_source(p_source_table text, p_source_id uuid) -> te
 routine public.supplier_mapping_unit(p_workspace_id uuid, p_item_id uuid, p_mapping_unit text) -> text | function | definer | stable | exec:service_role | body:33fed52fa7fb
 routine public.supplier_next_number(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:bab10c3c4364
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493
-routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:145f2bb69450
+routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e9bbbb168b70
 routine public.supplier_tax_identifier(p_raw text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:7ee1c14ed5c0
+routine public.suppliers_payment_term_profile_follow() -> trigger | function | definer | volatile | exec:service_role | body:22bd8549bcdc
 routine public.supply_vat_category(p_treatment text, p_supply text, p_seller_regime text, p_seller_country text, p_buyer_country text, p_buyer_capacity text, p_reverse_charge_on boolean) -> text | function | invoker | stable | exec:authenticated,service_role | body:d8ac330204ef
 routine public.supply_vat_category_for(p_workspace_id uuid, p_on date, p_treatment text, p_supply text, p_seller_regime text, p_seller_country text, p_buyer_country text, p_buyer_capacity text, p_reverse_charge_on boolean) -> text | function | definer | stable | exec:service_role | body:fd775fa414d3
 routine public.sweep_billing_invoices(p_workspace_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:eb9101efe62d
@@ -5933,6 +5935,7 @@ trigger supplier_item_mappings.master_references_known CREATE TRIGGER master_ref
 trigger supplier_item_mappings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_review_candidates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_review_candidates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger suppliers.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, order_currency ON public.suppliers FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?', 'order_currency', 'currency')
+trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers_payment_term_profile_follow BEFORE INSERT OR UPDATE OF payment_term_days, payment_term_profile_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_payment_term_profile_follow()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

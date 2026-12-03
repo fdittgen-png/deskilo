@@ -27072,6 +27072,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un altro profilo attivo ha già questo nome.';
 
   @override
+  String paymentTermProfileNet(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Netto a $days giorni',
+      one: 'Netto a 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paymentTermProfileNewTitle => 'Nuovo profilo di pagamento';
 
   @override
