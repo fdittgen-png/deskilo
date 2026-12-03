@@ -174,7 +174,7 @@ class AccountingExportRun {
   now = ref.read(clockProvider).now();
   // #936 — the purchases side travels with the sales side, and a
   // development workspace's books are marked as such.
-  development = workspace.environment != 'prod';
+  development = !workspace.env.isProduction;
   // #2365 — the books of the export year only, read once: the one source
   // response (#831: settlements transparent in its matches), and for a
   // posted format its postings. Nothing below reads the period again.

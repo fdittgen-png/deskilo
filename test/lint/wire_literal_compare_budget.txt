@@ -4,13 +4,10 @@
 #   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
 #   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 85 in 63 files
-1 lib/core/demo/presentation/demo_setup_card.dart
+# total 72 in 50 files
 2 lib/features/directory/presentation/directory_row.dart
-1 lib/features/directory/presentation/messenger/context_thread_parts.dart
 2 lib/features/directory/presentation/public_page_editor.dart
 1 lib/features/directory/presentation/public_profile_facts.dart
-1 lib/features/editor/presentation/widgets/level_background_menu.dart
 2 lib/features/events/presentation/validation_workflow.dart
 1 lib/features/mcp/presentation/assistant_setup_screen.dart
 2 lib/features/mcp/presentation/eligibility_review_screen.dart
@@ -19,10 +16,8 @@
 2 lib/features/mcp/presentation/widgets/disclosure_maximum_card.dart
 2 lib/features/mcp/presentation/widgets/mcp_consent_parts.dart
 2 lib/features/mcp/presentation/widgets/mcp_policy_form_view.dart
-1 lib/features/me/presentation/me_spaces_chrome.dart
 1 lib/features/money/application/generic_journal_export.dart
 1 lib/features/money/application/invoice_detail_facts.dart
-1 lib/features/money/presentation/accounting_export_run.dart
 1 lib/features/money/presentation/accounting_export_saft.dart
 2 lib/features/money/presentation/counter_readiness_panel.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
@@ -38,16 +33,13 @@
 1 lib/features/money/presentation/widgets/accountant_handoff_preflight.dart
 2 lib/features/money/presentation/widgets/billing_customer_sheet.dart
 1 lib/features/money/presentation/widgets/einvoice_resolve_dialog.dart
-1 lib/features/money/presentation/widgets/legal_identity_sections.dart
 1 lib/features/money/presentation/widgets/purchase_link_inbox.dart
 1 lib/features/money/presentation/widgets/purchases_sheet.dart
 1 lib/features/money/presentation/widgets/rented_rooms_sheet.dart
 1 lib/features/money/presentation/widgets/setup_einvoicing_step.dart
 1 lib/features/money/presentation/widgets/supplier_dialogs.dart
-1 lib/features/money/presentation/widgets/uk_land_taxation_fields.dart
 1 lib/features/profile/presentation/widgets/instance_network_field.dart
 1 lib/features/profile/presentation/widgets/privacy_notice_view.dart
-1 lib/features/profile/presentation/widgets/regional_formats_section.dart
 1 lib/features/profile/presentation/widgets/settings_workspace_sections.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart
 2 lib/features/workspace/presentation/bi_print_strings_l10n.dart
@@ -57,14 +49,9 @@
 1 lib/features/workspace/presentation/screens/setup_launch_screen.dart
 1 lib/features/workspace/presentation/screens/template_detail_screen.dart
 2 lib/features/workspace/presentation/widgets/bi_dashboard_content.dart
-1 lib/features/workspace/presentation/widgets/bi_item_views.dart
 1 lib/features/workspace/presentation/widgets/bi_toolbar.dart
 1 lib/features/workspace/presentation/widgets/cost_allocation_editor.dart
-1 lib/features/workspace/presentation/widgets/invite_sheet.dart
-1 lib/features/workspace/presentation/widgets/kiosk_signin_where_card.dart
 1 lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart
-1 lib/features/workspace/presentation/widgets/settings_editor.dart
-1 lib/features/workspace/presentation/widgets/setup_notifications_step.dart
 5 lib/features/workspace/presentation/widgets/setup_obligations_card.dart
 2 lib/features/workspace/presentation/widgets/setup_steps_pane.dart
 1 lib/features/workspace/presentation/widgets/template_apply_sheet.dart
