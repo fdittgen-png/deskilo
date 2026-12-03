@@ -57,6 +57,10 @@
       "class": "system",
       "authority": "database triggers through the gateway"
     },
+    "counter-journal-sign": {
+      "class": "system",
+      "authority": "the database job (counter_journal_sign_tick) with the Vault secret in x-deskilo-journal-secret, or the exact service credential; signs the French till journal's entries with the business's key from Vault"
+    },
     "settlement-poll": {
       "class": "system",
       "authority": "the hourly database job (settlement_poll_tick) with the Vault secret in x-deskilo-poll-secret, or the exact service credential"

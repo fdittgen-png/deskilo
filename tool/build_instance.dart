@@ -38,6 +38,7 @@ const Map<String, bool> functionVerifyJwt = {
   // #4369 — a cashier's own session asks for the sale's transaction; the business's TSE secrets stay with the
   // service role. Tested in supabase/functions/counter-tse-de/handler_test.ts.
   'counter-tse-de': true,
+  'counter-journal-sign': true,
   'create-payment-order': true,
   // #3504 — a manager's own session; the function checks manageBilling.
   'mollie-settlements': true,

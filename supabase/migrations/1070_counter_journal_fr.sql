@@ -428,12 +428,14 @@ begin
 end;
 $fn$;
 revoke execute on function public.counter_journal_key_store_v1(uuid, text, text) from public, anon, authenticated;
+grant execute on function public.counter_journal_key_store_v1(uuid, text, text) to service_role;
 
 create or replace function public.counter_journal_private_key_v1(p_workspace_id uuid)
 returns text language sql stable security definer set search_path = public, vault as $fn$
   select decrypted_secret from vault.decrypted_secrets where name = public.counter_journal_key_secret_name(p_workspace_id)
 $fn$;
 revoke execute on function public.counter_journal_private_key_v1(uuid) from public, anon, authenticated;
+grant execute on function public.counter_journal_private_key_v1(uuid) to service_role;
 
 -- What waits for a signature, oldest first.
 create or replace function public.counter_journal_unsigned_v1(p_limit int default 100)
@@ -442,6 +444,7 @@ returns table (entry_id uuid, workspace_id uuid, hash text) language sql stable 
    where e.signature = '' order by e.created_datetime, e.position limit greatest(1, least(coalesce(p_limit, 100), 1000))
 $fn$;
 revoke execute on function public.counter_journal_unsigned_v1(int) from public, anon, authenticated;
+grant execute on function public.counter_journal_unsigned_v1(int) to service_role;
 
 -- A signature written once, with the business's active key.
 create or replace function public.counter_journal_sign_v1(p_entry_id uuid, p_signature text)
@@ -463,6 +466,49 @@ begin
 end;
 $fn$;
 revoke execute on function public.counter_journal_sign_v1(uuid, text) from public, anon, authenticated;
+grant execute on function public.counter_journal_sign_v1(uuid, text) to service_role;
+
+-- What the schedule runs: one post to counter-journal-sign, or nothing when the functions URL or the shared secret is
+-- missing ('not_configured'). Operator, before the schedule signs anything on a project: set the Edge secret
+-- COUNTER_JOURNAL_SECRET and the Vault secret deskilo_counter_journal_secret to the same value, and deploy the function.
+create or replace function public.counter_journal_sign_tick()
+returns text language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_cfg public.push_config;
+  v_secret text;
+begin
+  if not exists (select 1 from public.counter_journal_entries e where e.signature = '') then
+    return 'nothing_to_sign';
+  end if;
+  select * into v_cfg from public.push_config where id;
+  select decrypted_secret into v_secret from vault.decrypted_secrets where name = 'deskilo_counter_journal_secret';
+  if v_cfg.functions_url is null or nullif(v_secret, '') is null then
+    raise notice 'till journal signer not configured: the functions URL or the Vault secret deskilo_counter_journal_secret is missing';
+    return 'not_configured';
+  end if;
+  perform net.http_post(
+    url := v_cfg.functions_url || '/counter-journal-sign',
+    headers := jsonb_build_object('Authorization', 'Bearer ' || v_cfg.anon_key, 'Content-Type', 'application/json',
+                                  'x-deskilo-journal-secret', v_secret),
+    body := '{}'::jsonb);
+  return 'posted';
+end;
+$fn$;
+revoke execute on function public.counter_journal_sign_tick() from public, anon, authenticated;
+grant execute on function public.counter_journal_sign_tick() to service_role;
+
+-- Every minute: an entry waits about a minute for its signature, and a close waits for every entry of its period.
+do $cron$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule('deskilo-counter-journal-sign')
+      where exists (select 1 from cron.job where jobname = 'deskilo-counter-journal-sign');
+    perform cron.schedule('deskilo-counter-journal-sign', '* * * * *', $job$select public.counter_journal_sign_tick()$job$);
+  else
+    raise notice 'pg_cron unavailable: an operator runs counter_journal_sign_tick() instead';
+  end if;
+end
+$cron$;
 
 -- ── 9. the archive of a closed period, for the app to keep and verify ───────────────────────────────────────────
 create or replace function public.counter_journal_archive_v1(p_workspace_id uuid, p_close_entry_id uuid)
