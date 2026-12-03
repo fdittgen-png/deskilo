@@ -5495,6 +5495,7 @@
   "devicePairingFingerprint": "Impronta {fingerprint}: la confronti con lo schermo del terminale.",
   "devicePairingFound": "Terminale trovato",
   "devicePairingGetCode": "Ottenere un codice di collegamento",
+  "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra un terminale ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale tiene il suo ultimo layout.",
   "devicePairingNeedsFirmware": "Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.",
   "devicePairingNoTill": "Aggiunga prima una cassa: un dispositivo serve una cassa.",
   "devicePairingNone": "Nessun terminale di cassa è ancora collegato a questa attività.",
@@ -26008,6 +26009,7 @@
   },
   "tillLayoutAdd": "Aggiungere un elemento",
   "tillLayoutBasketLines": "{count, plural, =0{Ancora nessuna riga} one{{count} riga} other{{count} righe}}",
+  "tillLayoutBoardOver": "Più grande di quanto mostra un terminale di cassa ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale di questa cassa tiene il suo ultimo layout finché questo non ci sta.",
   "tillLayoutCalcPrice": "Usa come prezzo",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

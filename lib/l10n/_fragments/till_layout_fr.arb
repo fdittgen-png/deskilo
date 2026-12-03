@@ -96,5 +96,6 @@
   "tillCustomerSearch": "Trouver un membre",
   "tillCustomerNone": "Aucun client",
   "tillCustomerRequired": "Cette entreprise nomme un client à chaque vente",
-  "tillReceiptCustomer": "Client : {name}"
+  "tillReceiptCustomer": "Client : {name}",
+  "tillLayoutBoardOver": "Plus grand que ce qu'un terminal de caisse affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : le terminal de cette caisse garde sa dernière disposition jusqu'à ce que celle-ci tienne."
 }

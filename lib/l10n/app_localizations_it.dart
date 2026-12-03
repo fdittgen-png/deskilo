@@ -9370,6 +9370,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingGetCode => 'Ottenere un codice di collegamento';
 
   @override
+  String devicePairingLayoutOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pagine',
+      one: '$pages pagina',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys tasti',
+      one: '$keys tasto',
+    );
+    return 'Il layout della sua cassa è più grande di quanto mostra un terminale ($_temp0, $_temp1 per pagina): il terminale tiene il suo ultimo layout.';
+  }
+
+  @override
   String get devicePairingNeedsFirmware =>
       'Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.';
 
@@ -44361,6 +44378,23 @@ class AppLocalizationsIt extends AppLocalizations {
       zero: 'Ancora nessuna riga',
     );
     return '$_temp0';
+  }
+
+  @override
+  String tillLayoutBoardOver(int pages, int keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pagine',
+      one: '$pages pagina',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys tasti',
+      one: '$keys tasto',
+    );
+    return 'Più grande di quanto mostra un terminale di cassa ($_temp0, $_temp1 per pagina): il terminale di questa cassa tiene il suo ultimo layout finché questo non ci sta.';
   }
 
   @override
