@@ -3748,7 +3748,7 @@ routine public.counter_receipt_correct_v1(p_workspace_id uuid, p_request_id uuid
 routine public.counter_receipt_decode(p_frozen jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:928178fe46df
 routine public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b3456340551f
 routine public.counter_receipt_finalize_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ef62bdcefa83
-routine public.counter_receipts_tse_gate() -> trigger | function | definer | volatile | exec:service_role | body:c43d2f70e218
+routine public.counter_receipts_tse_gate() -> trigger | function | definer | volatile | exec:service_role | body:d8aaf5dce802
 routine public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5bdff69dd04a
 routine public.counter_refunds_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:581cb131a084
 routine public.counter_require_operation(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:d1fc60a0d6e8
@@ -3771,7 +3771,7 @@ routine public.counter_till_sessions_counted_in_till() -> trigger | function | d
 routine public.counter_till_sessions_difference_reason() -> trigger | function | definer | volatile | exec:service_role | body:60e63a4fd66d
 routine public.counter_till_stock_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ae51967d48b5
 routine public.counter_tse_amount(p_minor bigint) -> text | function | invoker | immutable | exec:service_role | body:c4e84f5f0154
-routine public.counter_tse_begin_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a057594147bb
+routine public.counter_tse_begin_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e90bcb46c1ce
 routine public.counter_tse_block(p_tx counter_tse_transactions) -> jsonb | function | invoker | stable | exec:service_role | body:5f4d5a340f64
 routine public.counter_tse_client_v1(p_workspace_id uuid, p_till_id uuid, p_client_id uuid, p_serial text) -> jsonb | function | definer | volatile | exec:service_role | body:7acd28dac6e2
 routine public.counter_tse_connect_v1(p_workspace_id uuid, p_tss_id uuid, p_environment text, p_secrets jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b7cc7d5de390
@@ -3782,6 +3782,7 @@ routine public.counter_tse_secret_keys() -> text[] | function | invoker | immuta
 routine public.counter_tse_secret_name(p_workspace_id uuid, p_key text) -> text | function | invoker | immutable | exec:service_role | body:605afaead8e8
 routine public.counter_tse_status_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3c1514d84e7d
 routine public.counter_tse_transactions_final_guard() -> trigger | function | invoker | volatile | exec:service_role | body:cb2bb066de1b
+routine public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:57369b56f4fe
 routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invoker | immutable | exec:service_role | body:0308d449eb90
 routine public.country_papers(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:e88ec4f4583e
 routine public.courtesy_word(p_code text, p_lang text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:6ee8d303b265

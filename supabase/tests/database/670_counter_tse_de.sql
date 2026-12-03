@@ -7,7 +7,7 @@
 -- refuses a sale without one, or whose tenders are not what was signed; the frozen receipt carries the TSE block.
 -- Rolled back.
 begin;
-select plan(20);
+select plan(22);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -126,6 +126,19 @@ select is((select (frozen #>> '{tse,number}') || ' ' || (frozen #>> '{tse,signat
   'the frozen receipt carries the transaction number, the signature counter and the TSE serial');
 select is(left(pg_temp.record(pg_temp.f(current_setting('t.b1'), 'tx_id'), 'failed', '{"reason": "late"}'), 9), 'ERR DKL03',
   'a signed transaction is never changed');
+
+-- what is signed is the whole sale, and what is final is what was signed
+do $d$ begin perform set_config('t.r4', pg_temp.f(pg_temp.draft(1400, 301), 'receipt_id'), false); end $d$;
+select is(left(pg_temp.begin_tx(current_setting('t.r4'), 100), 9), 'ERR DKL06', 'tenders that do not pay the sale are not signed');
+do $d$ begin
+  perform set_config('t.b4', pg_temp.begin_tx(current_setting('t.r4'), 238), false);
+  -- what was signed is not what the finalize prices (written past the commands, as only a defect could: the test is the owner)
+  update public.counter_tse_transactions
+     set signed_data = jsonb_set(signed_data, '{amounts_per_vat_rate,0,amount}', '"2.00"')
+   where tx_id = pg_temp.f(current_setting('t.b4'), 'tx_id')::uuid;
+  perform pg_temp.record(pg_temp.f(current_setting('t.b4'), 'tx_id'), 'signed', pg_temp.signed(4));
+end $d$;
+select is(left(pg_temp.fin(1401, current_setting('t.r4'), 238), 9), 'ERR DKL01', 'a sale whose VAT amounts are not the ones signed is not final');
 
 -- the outage procedure: a failure is final with its mark, opens the till's outage; the next signature closes it
 do $d$ begin

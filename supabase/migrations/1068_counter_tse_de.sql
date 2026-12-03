@@ -266,6 +266,18 @@ returns text language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.counter_tse_amount(bigint) from public, anon, authenticated;
 
+-- What a receipt's lines amount to per VAT rate, as the TSE takes it: what begin signs and what the gate checks at the
+-- finalize, from the same lines by the same rule.
+create or replace function public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid)
+returns jsonb language sql stable set search_path = public as $fn$
+  select coalesce(jsonb_agg(jsonb_build_object('vat_rate', public.counter_tse_vat_rate(r.vat_percent),
+                                               'amount', public.counter_tse_amount(r.gross)) order by r.vat_percent desc), '[]'::jsonb)
+    from (select coalesce((x.frozen ->> 'vat_percent')::numeric, 0) vat_percent, sum(x.gross_minor)::bigint gross
+            from public.counter_receipt_lines x where x.workspace_id = p_workspace_id and x.receipt_id = p_receipt_id
+           group by 1) r
+$fn$;
+revoke execute on function public.counter_tse_vat_amounts(uuid, uuid) from public, anon, authenticated;
+
 -- The cashier's till asks for the sale's signature before the finalize, with the tenders it will finalize with: the
 -- transaction of the draft at this revision, made once (the same answer when asked again), and what is to be signed.
 -- Called as the cashier, by the edge function, which then speaks to the TSE and records the outcome.
@@ -310,12 +322,7 @@ begin
       perform public.refuse('DKL02', jsonb_build_object('reason', 'tse_vat_rate', 'vat_percent', trim_scale(v_unnamed)::text),
         'the TSE knows no such VAT rate');
     end if;
-    select coalesce(jsonb_agg(jsonb_build_object('vat_rate', public.counter_tse_vat_rate(r.vat_percent),
-                                                 'amount', public.counter_tse_amount(r.gross)) order by r.vat_percent desc), '[]'::jsonb)
-      into v_vat
-      from (select coalesce((x.frozen ->> 'vat_percent')::numeric, 0) vat_percent, sum(x.gross_minor)::bigint gross
-              from public.counter_receipt_lines x where x.workspace_id = p_workspace_id and x.receipt_id = p_receipt_id
-             group by 1) r;
+    v_vat := public.counter_tse_vat_amounts(p_workspace_id, p_receipt_id);
     if coalesce(jsonb_typeof(p_tenders), '') <> 'array' or jsonb_array_length(p_tenders) = 0
        or exists (select 1 from jsonb_array_elements(p_tenders) e
                    where coalesce(e ->> 'kind', '') not in ('cash', 'card', 'other')
@@ -323,6 +330,11 @@ begin
       perform public.refuse('DKL02', '{"reason": "tse_tenders"}'::jsonb, 'a sale is signed with the tenders it takes');
     end if;
     select sum((e ->> 'amount_minor')::bigint) into v_sum from jsonb_array_elements(p_tenders) e;
+    -- what is paid is what the lines amount to: the TSE signs one sale, never a part of it
+    if v_sum <> coalesce((select sum(x.gross_minor) from public.counter_receipt_lines x
+                           where x.workspace_id = p_workspace_id and x.receipt_id = p_receipt_id), 0) then
+      perform public.refuse('DKL06', '{"reason": "tender_sum"}'::jsonb, 'the tenders pay what the sale amounts to');
+    end if;
     select coalesce(jsonb_agg(jsonb_build_object('payment_type', p.payment_type, 'amount', public.counter_tse_amount(p.amount),
                                                  'currency_code', v_rec.currency) order by p.payment_type), '[]'::jsonb)
       into v_pay
@@ -440,7 +452,9 @@ begin
     from (select case when t.kind = 'cash' then 'CASH' else 'NON_CASH' end payment_type, sum(t.amount_minor)::bigint amount
             from public.counter_tenders t where t.workspace_id = new.workspace_id and t.receipt_id = new.id
            group by 1) p;
-  if v_tx.id is null or v_tx.signed_data -> 'amounts_per_payment_type' <> v_paid then
+  -- signed is what is final: the same amounts per payment type and per VAT rate, from the lines as they are now
+  if v_tx.id is null or v_tx.signed_data -> 'amounts_per_payment_type' <> v_paid
+     or v_tx.signed_data -> 'amounts_per_vat_rate' <> public.counter_tse_vat_amounts(new.workspace_id, new.id) then
     perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_unsigned', 'operation', 'sign_fiscal', 'country', v_country),
       'a German sale is final once the TSE signed it, or with its outage recorded');
   end if;

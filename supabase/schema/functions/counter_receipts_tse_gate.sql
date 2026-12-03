@@ -26,7 +26,9 @@ begin
     from (select case when t.kind = 'cash' then 'CASH' else 'NON_CASH' end payment_type, sum(t.amount_minor)::bigint amount
             from public.counter_tenders t where t.workspace_id = new.workspace_id and t.receipt_id = new.id
            group by 1) p;
-  if v_tx.id is null or v_tx.signed_data -> 'amounts_per_payment_type' <> v_paid then
+  -- signed is what is final: the same amounts per payment type and per VAT rate, from the lines as they are now
+  if v_tx.id is null or v_tx.signed_data -> 'amounts_per_payment_type' <> v_paid
+     or v_tx.signed_data -> 'amounts_per_vat_rate' <> public.counter_tse_vat_amounts(new.workspace_id, new.id) then
     perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_unsigned', 'operation', 'sign_fiscal', 'country', v_country),
       'a German sale is final once the TSE signed it, or with its outage recorded');
   end if;

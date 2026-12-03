@@ -45,12 +45,7 @@ begin
       perform public.refuse('DKL02', jsonb_build_object('reason', 'tse_vat_rate', 'vat_percent', trim_scale(v_unnamed)::text),
         'the TSE knows no such VAT rate');
     end if;
-    select coalesce(jsonb_agg(jsonb_build_object('vat_rate', public.counter_tse_vat_rate(r.vat_percent),
-                                                 'amount', public.counter_tse_amount(r.gross)) order by r.vat_percent desc), '[]'::jsonb)
-      into v_vat
-      from (select coalesce((x.frozen ->> 'vat_percent')::numeric, 0) vat_percent, sum(x.gross_minor)::bigint gross
-              from public.counter_receipt_lines x where x.workspace_id = p_workspace_id and x.receipt_id = p_receipt_id
-             group by 1) r;
+    v_vat := public.counter_tse_vat_amounts(p_workspace_id, p_receipt_id);
     if coalesce(jsonb_typeof(p_tenders), '') <> 'array' or jsonb_array_length(p_tenders) = 0
        or exists (select 1 from jsonb_array_elements(p_tenders) e
                    where coalesce(e ->> 'kind', '') not in ('cash', 'card', 'other')
@@ -58,6 +53,11 @@ begin
       perform public.refuse('DKL02', '{"reason": "tse_tenders"}'::jsonb, 'a sale is signed with the tenders it takes');
     end if;
     select sum((e ->> 'amount_minor')::bigint) into v_sum from jsonb_array_elements(p_tenders) e;
+    -- what is paid is what the lines amount to: the TSE signs one sale, never a part of it
+    if v_sum <> coalesce((select sum(x.gross_minor) from public.counter_receipt_lines x
+                           where x.workspace_id = p_workspace_id and x.receipt_id = p_receipt_id), 0) then
+      perform public.refuse('DKL06', '{"reason": "tender_sum"}'::jsonb, 'the tenders pay what the sale amounts to');
+    end if;
     select coalesce(jsonb_agg(jsonb_build_object('payment_type', p.payment_type, 'amount', public.counter_tse_amount(p.amount),
                                                  'currency_code', v_rec.currency) order by p.payment_type), '[]'::jsonb)
       into v_pay
