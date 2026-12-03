@@ -28,7 +28,7 @@ class McpConsentFormState {
   /// ever the ones that workspace offers, and none unless ticked.
   final Map<String, Set<String>> fields;
   final bool busy;
-  final String? outcome;
+  final ConsentOutcome? outcome;
 
   /// #2145 — why the last approval was refused, when the server said; a
   /// refusal it did not explain is [failed].
@@ -87,7 +87,7 @@ class McpConsentForm extends _$McpConsentForm {
 
   /// Ends the running request with how it ended.
   void finish({
-    String? outcome,
+    ConsentOutcome? outcome,
     McpConsentRefusal? refusal,
     bool failed = false,
   }) {
@@ -101,7 +101,7 @@ class McpConsentForm extends _$McpConsentForm {
   }
 
   /// The outcome alone changed (an eligibility request was sent).
-  void setOutcome(String outcome) => state = McpConsentFormState(
+  void setOutcome(ConsentOutcome outcome) => state = McpConsentFormState(
     chosen: state.chosen,
     fields: state.fields,
     busy: state.busy,
@@ -123,4 +123,13 @@ class McpConsentForm extends _$McpConsentForm {
     on ? set.add(value) : set.remove(value);
     return next;
   }
+}
+
+/// #4418 -- how a consent request ended, as the consent page words it.
+enum ConsentOutcome {
+  connected,
+  nothingChosen,
+  approvedNotFinalized,
+  denied,
+  eligibilityRequested,
 }
