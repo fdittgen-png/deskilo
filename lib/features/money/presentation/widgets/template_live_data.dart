@@ -9,6 +9,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/report_data.dart';
 import '../../domain/report_data_letters.dart';
+import '../../domain/report_facts.dart' show StatementFacts;
 import '../../domain/report_kind.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
@@ -61,12 +62,16 @@ Map<String, Object?>? _liveReportData(
       if (statement == null || workspace == null) return null;
       return statementReportData(
         reportStringsFor(context),
-        statement: statement,
-        workspaceName: workspace.name,
-        memberName: names[me?.id] ?? '',
-        periodLabel: statement.period,
-        currencyCode: workspace.currencyCode,
-        workspace: workspace, reference: reference,
+        StatementFacts(
+          statement: statement,
+          workspaceName: workspace.name,
+          memberName: names[me?.id] ?? '',
+          periodLabel: statement.period,
+          currencyCode: workspace.currencyCode,
+          workspace: workspace,
+          memberTerms: me == null ? null : memberTermsFor(ref, me.id),
+        ),
+        reference: reference,
       );
     case ReportDocument.agreement:
       final me = ref.read(myMemberProvider).value;
@@ -75,7 +80,8 @@ Map<String, Object?>? _liveReportData(
       return agreementReportData(
           reportStringsFor(context), agreementFactsOf(ref),
           memberName: names[me.id] ?? '',
-          subscriptionPct: me.subscriptionPct, reference: reference);
+          subscriptionPct: me.subscriptionPct, reference: reference,
+          memberTerms: memberTermsFor(ref, me.id));
     case ReportDocument.payments:
       final me = ref.read(myMemberProvider).value;
       final names = ref.read(memberNamesProvider).requireValue;
@@ -85,7 +91,8 @@ Map<String, Object?>? _liveReportData(
       if (me == null) return null;
       return paymentsReportData(
           reportStringsFor(context), paymentsFactsOf(ref, period),
-          period: period, memberName: names[me.id] ?? '', reference: reference);
+          period: period, memberName: names[me.id] ?? '', reference: reference,
+          memberTerms: memberTermsFor(ref, me.id));
     case ReportDocument.workspace:
       return workspaceReportData(reportStringsFor(context),
           workspaceFactsOf(ref, context.l10n), reference: reference);
