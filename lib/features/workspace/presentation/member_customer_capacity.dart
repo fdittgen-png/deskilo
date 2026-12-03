@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/parties/customer_capacity.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/set_member_customer_capacity.dart';
-import '../domain/customer_capacity.dart';
 import '../domain/member.dart';
 import '../providers/workspace_providers.dart';
 
