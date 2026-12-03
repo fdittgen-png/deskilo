@@ -1,10 +1,8 @@
 # #4418 -- wire-literal comparisons per file under presentation/ and application/.
 # Only falls: test/lint/wire_literal_compare_test.dart explains and records.
 # Owned by lane (left at their count; the owning lane sweeps them):
-#   lib/features/stock/** -- the stock lane (StockRefusal);
 #   lib/features/money/**/*till*, *counter* -- the till lane;
-#   customer_quote_editor_screen, standalone_invoice_screen, standalone_line_form -- the document composer lane.
-# total 40 in 20 files
+# total 39 in 19 files
 2 lib/features/directory/presentation/directory_row.dart
 2 lib/features/directory/presentation/public_page_editor.dart
 2 lib/features/events/presentation/validation_workflow.dart
@@ -15,7 +13,6 @@
 2 lib/features/mcp/presentation/widgets/mcp_policy_form_view.dart
 1 lib/features/money/presentation/counter_receipt_view.dart
 2 lib/features/money/presentation/screens/billing_customers_screen.dart
-1 lib/features/money/presentation/screens/customer_quote_editor_screen.dart
 2 lib/features/money/presentation/screens/legal_identity_screen.dart
 2 lib/features/money/presentation/standalone/standalone_line_form.dart
 1 lib/features/money/presentation/till_drawer/drawer_text.dart
