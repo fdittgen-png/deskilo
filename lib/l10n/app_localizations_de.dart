@@ -9390,7 +9390,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
-    return 'Das Layout seiner Kasse ist größer, als ein Board zeigt ($pages Seiten, $keys Tasten je Seite): das Board behält sein letztes Layout.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages Seiten',
+      one: '$pages Seite',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys Tasten',
+      one: '$keys Taste',
+    );
+    return 'Das Layout seiner Kasse ist größer, als ein Board zeigt ($_temp0, $_temp1 je Seite): das Board behält sein letztes Layout.';
   }
 
   @override
@@ -44452,7 +44464,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tillLayoutBoardOver(int pages, int keys) {
-    return 'Größer, als ein Kassen-Board zeigt ($pages Seiten, $keys Tasten je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages Seiten',
+      one: '$pages Seite',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys Tasten',
+      one: '$keys Taste',
+    );
+    return 'Größer, als ein Kassen-Board zeigt ($_temp0, $_temp1 je Seite): das Board dieser Kasse behält sein letztes Layout, bis dieses passt.';
   }
 
   @override

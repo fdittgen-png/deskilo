@@ -9371,7 +9371,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
-    return 'Il layout della sua cassa è più grande di quanto mostra una scheda ($pages pagine, $keys tasti per pagina): la scheda tiene il suo ultimo layout.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pagine',
+      one: '$pages pagina',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys tasti',
+      one: '$keys tasto',
+    );
+    return 'Il layout della sua cassa è più grande di quanto mostra una scheda ($_temp0, $_temp1 per pagina): la scheda tiene il suo ultimo layout.';
   }
 
   @override
@@ -44370,7 +44382,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String tillLayoutBoardOver(int pages, int keys) {
-    return 'Più grande di quanto mostra una scheda di cassa ($pages pagine, $keys tasti per pagina): la scheda di questa cassa tiene il suo ultimo layout finché questo non ci sta.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pagine',
+      one: '$pages pagina',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys tasti',
+      one: '$keys tasto',
+    );
+    return 'Più grande di quanto mostra una scheda di cassa ($_temp0, $_temp1 per pagina): la scheda di questa cassa tiene il suo ultimo layout finché questo non ci sta.';
   }
 
   @override

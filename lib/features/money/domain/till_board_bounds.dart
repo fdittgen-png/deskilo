@@ -5,6 +5,8 @@
 // past either is refused by the board whole, and it keeps the layout it had. The app says so before a board does: in
 // the layout editor of a till with a board, and on the board's card. The same rule as the board's reader and
 // contracts/embedded_till/v1/fixtures/layout_cases.json.
+import 'package:meta/meta.dart';
+
 import 'till_layout.dart';
 
 /// What a till board draws of a layout, at most.
@@ -23,7 +25,7 @@ abstract final class TillBoardBounds {
 enum TillBoardOver { pages, keys }
 
 /// The sizes in the order a board takes them: its 480 x 320 is closest to a tablet's.
-const tillBoardSizes = [
+const _sizes = [
   TillLayoutSize.tablet,
   TillLayoutSize.phone,
   TillLayoutSize.desk,
@@ -34,19 +36,21 @@ bool _sells(TillWidgetKind k) =>
 
 /// The sizes in the order a board takes them for [layout]: a size laid out with nothing to sell gives way to the first
 /// one that sells.
+@visibleForTesting
 List<TillLayoutSize> tillBoardSizeOrder(TillLayout layout) {
-  final first = tillBoardSizes.indexWhere(
+  final first = _sizes.indexWhere(
     (s) => layout.pages.any(
       (p) => p.grids[s]?.cells.any((c) => _sells(c.kind)) ?? false,
     ),
   );
   return [
-    for (var k = 0; k < tillBoardSizes.length; k++)
-      tillBoardSizes[(first.clamp(0, 2) + k) % 3],
+    for (var k = 0; k < _sizes.length; k++)
+      _sizes[(first.clamp(0, 2) + k) % 3],
   ];
 }
 
 /// The grid a board draws of [page], or null when it draws none (the page is left out).
+@visibleForTesting
 TillGrid? tillBoardGrid(TillPage page, List<TillLayoutSize> order) {
   final grid = [for (final s in order) page.grids[s]].nonNulls.firstOrNull;
   if (grid == null || grid.cols < 1 || grid.rows < 1) return null;

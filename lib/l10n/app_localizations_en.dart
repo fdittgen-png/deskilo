@@ -9315,7 +9315,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
-    return 'Its till\'s layout is larger than a board draws ($pages pages, $keys keys a page): the board keeps its last layout.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Its till\'s layout is larger than a board draws ($_temp0, $_temp1 a page): the board keeps its last layout.';
   }
 
   @override
@@ -43951,7 +43963,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tillLayoutBoardOver(int pages, int keys) {
-    return 'Larger than a till board draws ($pages pages, $keys keys a page): this till\'s board keeps its last layout until this one fits.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys keys',
+      one: '$keys key',
+    );
+    return 'Larger than a till board draws ($_temp0, $_temp1 a page): this till\'s board keeps its last layout until this one fits.';
   }
 
   @override

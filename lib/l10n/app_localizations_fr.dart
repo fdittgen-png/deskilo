@@ -9405,7 +9405,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
-    return 'La disposition de sa caisse est plus grande que ce qu\'une carte affiche ($pages pages, $keys touches par page) : la carte garde sa dernière disposition.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'La disposition de sa caisse est plus grande que ce qu\'une carte affiche ($_temp0, $_temp1 par page) : la carte garde sa dernière disposition.';
   }
 
   @override
@@ -44497,7 +44509,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tillLayoutBoardOver(int pages, int keys) {
-    return 'Plus grand que ce qu\'une carte de caisse affiche ($pages pages, $keys touches par page) : la carte de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '$pages page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys touches',
+      one: '$keys touche',
+    );
+    return 'Plus grand que ce qu\'une carte de caisse affiche ($_temp0, $_temp1 par page) : la carte de cette caisse garde sa dernière disposition jusqu\'à ce que celle-ci tienne.';
   }
 
   @override

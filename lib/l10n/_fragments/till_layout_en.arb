@@ -449,7 +449,7 @@
       }
     }
   },
-  "tillLayoutBoardOver": "Larger than a till board draws ({pages} pages, {keys} keys a page): this till's board keeps its last layout until this one fits.",
+  "tillLayoutBoardOver": "Larger than a till board draws ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} key} other{{keys} keys}} a page): this till's board keeps its last layout until this one fits.",
   "@tillLayoutBoardOver": {
     "description": "#4452 the till layout editor, when the till has a board and the layout is past what a board draws",
     "placeholders": {

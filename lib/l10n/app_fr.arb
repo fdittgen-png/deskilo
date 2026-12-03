@@ -5495,7 +5495,7 @@
   "devicePairingFingerprint": "Empreinte {fingerprint} : comparez-la avec l'écran du terminal.",
   "devicePairingFound": "Terminal trouvé",
   "devicePairingGetCode": "Obtenir un code de connexion",
-  "devicePairingLayoutOver": "La disposition de sa caisse est plus grande que ce qu'une carte affiche ({pages} pages, {keys} touches par page) : la carte garde sa dernière disposition.",
+  "devicePairingLayoutOver": "La disposition de sa caisse est plus grande que ce qu'une carte affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : la carte garde sa dernière disposition.",
   "devicePairingNeedsFirmware": "Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.",
   "devicePairingNoTill": "Ajoutez d'abord une caisse : un appareil sert une caisse.",
   "devicePairingNone": "Aucun terminal de caisse n'est encore relié à cette entreprise.",
@@ -26009,7 +26009,7 @@
   },
   "tillLayoutAdd": "Ajouter un élément",
   "tillLayoutBasketLines": "{count, plural, =0{Aucune ligne} one{{count} ligne} other{{count} lignes}}",
-  "tillLayoutBoardOver": "Plus grand que ce qu'une carte de caisse affiche ({pages} pages, {keys} touches par page) : la carte de cette caisse garde sa dernière disposition jusqu'à ce que celle-ci tienne.",
+  "tillLayoutBoardOver": "Plus grand que ce qu'une carte de caisse affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : la carte de cette caisse garde sa dernière disposition jusqu'à ce que celle-ci tienne.",
   "tillLayoutCalcPrice": "Prendre comme prix",
   "@tillLayoutCalcPrice": {
     "description": "#4448 the till calculator: its result as the price of the selected line (tillLayoutCalcPrice)"

@@ -9366,7 +9366,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String devicePairingLayoutOver(int pages, int keys) {
-    return 'El diseño de su caja es más grande de lo que muestra una placa ($pages páginas, $keys teclas por página): la placa conserva su último diseño.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages páginas',
+      one: '$pages página',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys teclas',
+      one: '$keys tecla',
+    );
+    return 'El diseño de su caja es más grande de lo que muestra una placa ($_temp0, $_temp1 por página): la placa conserva su último diseño.';
   }
 
   @override
@@ -44315,7 +44327,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tillLayoutBoardOver(int pages, int keys) {
-    return 'Más grande de lo que muestra una placa de caja ($pages páginas, $keys teclas por página): la placa de esta caja conserva su último diseño hasta que este quepa.';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages páginas',
+      one: '$pages página',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      keys,
+      locale: localeName,
+      other: '$keys teclas',
+      one: '$keys tecla',
+    );
+    return 'Más grande de lo que muestra una placa de caja ($_temp0, $_temp1 por página): la placa de esta caja conserva su último diseño hasta que este quepa.';
   }
 
   @override
