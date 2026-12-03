@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4372 -- a counter return refused for a piece it named (DKL08, `"reason": "piece"`, 1067), read from its keys: the tag
+// #4372 -- a counter return refused for a piece it named (DKL08, `"reason": "piece"`, 1066), read from its keys: the tag
 // that was not sold on the line or is back already, or none when the pieces named are not as many as come back. Never
 // the server's sentence.
 import 'dart:convert';

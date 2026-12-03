@@ -308,4 +308,4 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1067);
+select public.set_deskilo_schema_version(1066);

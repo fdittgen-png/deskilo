@@ -269,6 +269,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.counterTillSessions,
     defaultOn: false,
-    since: 1067,
+    since: 1066,
   ),
 };

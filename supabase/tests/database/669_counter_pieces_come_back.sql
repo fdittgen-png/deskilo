@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4372 (1067): the till sells tagged pieces and takes them back. A piece sold leaves stock as sold; a piece sold, or
+-- #4372 (1066): the till sells tagged pieces and takes them back. A piece sold leaves stock as sold; a piece sold, or
 -- in another receipt that finalized first, is refused; the counter's return of a correction names the pieces that come
 -- back: one the corrected line sold and still at the customer, as many as come back, each once. It re-enters stock at
 -- the place named; a piece never sold, sold on another line, or back already is refused with its tag. Rolled back.
 begin;
-select plan(13);
+select plan(14);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -70,6 +70,16 @@ create or replace function pg_temp.take_back(p_req int, p_correction uuid, p_qty
         (select id from public.counter_receipt_lines where receipt_id = p_correction and line_no = 1), p_qty,
         case when p_tags is null then '' else format(', "units": [%s]', pg_temp.units(p_tags)) end))) v) x
 $f$;
+-- the same, naming one piece by its id (p_id: the text sent as piece_id)
+create or replace function pg_temp.take_back_id(p_req int, p_correction uuid, p_id text) returns text language sql as $f$
+  select case when v like '{%' then 'returned ' || (v::jsonb ->> 'movements') else v end
+    from (select pg_temp.run_as(pg_temp.u(1), format('select public.counter_goods_return_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(p_req),
+      p_correction, format('[{"corrects_line_id": "%s", "quantity": "1", "units": [{"piece_id": "%s"}]}]',
+        (select id from public.counter_receipt_lines where receipt_id = p_correction and line_no = 1), p_id))) v) x
+$f$;
+create or replace function pg_temp.piece_id(n int) returns text language sql stable as $f$
+  select piece_id::text from public.stock_tags where workspace_id = pg_temp.u(101) and code = pg_temp.tag(n) and state = 'active'
+$f$;
 -- where a piece is and in which state
 create or replace function pg_temp.piece(n int) returns text language sql as $f$
   select u.state || '@' || l.kind from public.stock_tagged_units u join public.stock_locations l on l.id = u.location_id
@@ -127,8 +137,10 @@ select is(pg_temp.piece(1), 'sold@customer', 'a basket that came back is sold ag
 do $d$ begin perform set_config('r.c2', pg_temp.credit(1200, pg_temp.rec('r.a'), '1')::text, false); end $d$;
 select is(pg_temp.take_back(1210, pg_temp.rec('r.c2'), '1', array[1]),
   format('ERR DKL08 {"tag": "%s", "line": 1, "reason": "piece"}', pg_temp.tag(1)), 'a basket back once, and sold again, is not taken back on the first sale');
-select is(pg_temp.take_back(1211, pg_temp.rec('r.c2'), '1', array[2]) || ' ' || pg_temp.piece(2), 'returned 1 in_stock@warehouse',
-  'the other basket of the first sale comes back on the next correction');
+select is(pg_temp.take_back_id(1212, pg_temp.rec('r.c2'), 'not-a-piece'),
+  'ERR DKL08 {"tag": "not-a-piece", "line": 1, "reason": "piece"}', 'a piece named by an id that is no id is refused, never cast');
+select is(pg_temp.take_back_id(1211, pg_temp.rec('r.c2'), pg_temp.piece_id(2)) || ' ' || pg_temp.piece(2), 'returned 1 in_stock@warehouse',
+  'the other basket of the first sale comes back on the next correction, named by its id');
 
 select * from finish();
 rollback;
