@@ -349,6 +349,29 @@ void main() {
         expect(saved.place['receives_from_suppliers'], true, reason: 'a site says whether it receives from suppliers');
       });
 
+      testWidgets('#4608 the places are a table at the desk and cards on a phone; a place is added and the labels printed from the bar', (tester) async {
+        await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen());
+        await _settle(tester);
+        final desk = size.width > 600;
+        expect(find.byKey(const ValueKey('records-row-p-MAIN')), desk ? findsOneWidget : findsNothing);
+        expect(find.byKey(const ValueKey('records-card-p-MAIN')), desk ? findsNothing : findsOneWidget);
+        expect(find.text(_en.stockPlacesColAddress.toUpperCase()), desk ? findsOneWidget : findsNothing, reason: 'the columns are named at the desk');
+        for (final key in ['stock-place-add', 'stock-places-print']) {
+          expect(find.descendant(of: find.byType(AppBar), matching: find.byKey(ValueKey(key))), findsOneWidget, reason: key);
+        }
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#4608 a person who may only look sees the places and no way to add one', (tester) async {
+        await _open(tester, FakeItemConfig(), size, held: const {WorkspacePermission.viewStock}, screen: const StockPlacesScreen());
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('stock-place-p-MAIN')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-place-add')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('stock-place-p-MAIN')));
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('stock-place-save')), findsNothing, reason: 'the row opens no editor');
+      });
+
       testWidgets('a place is listed by its composed address, and found by it', (tester) async {
         await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen());
         await _settle(tester);
