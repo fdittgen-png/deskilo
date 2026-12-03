@@ -21,7 +21,11 @@ class PurchasePlace {
   final String id;
   final String name;
 
-  bool get isSite => kind == 'site';
+  /// The kind as a named value; null: one this build does not know.
+  PurchasePlaceKind? get placeKind =>
+      PurchasePlaceKind.values.asNameMap()[kind];
+
+  bool get isSite => placeKind == PurchasePlaceKind.site;
 
   /// The keys the line sends for this place.
   Map<String, Object?> toJson() => isSite
@@ -347,3 +351,6 @@ enum ReceiptProblem { amount, deductible }
   }
   return null;
 }
+
+/// #4418 -- what a purchase line's place is.
+enum PurchasePlaceKind { site, level, office }
