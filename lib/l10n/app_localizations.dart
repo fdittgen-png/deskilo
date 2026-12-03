@@ -49926,6 +49926,60 @@ abstract class AppLocalizations {
   /// **'Your session has ended. Sign in again, then retry.'**
   String get refusalSession;
 
+  /// #3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is for one person.'**
+  String get refusalSessionAppointmentCapacity;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionConsent
+  ///
+  /// In en, this message translates to:
+  /// **'Only the practitioner can agree to appear on the public page.'**
+  String get refusalSessionConsent;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner is linked to a member from the member\'s own record.'**
+  String get refusalSessionMemberLink;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not give this service.'**
+  String get refusalSessionPractitionerService;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionPractitionerTaken
+  ///
+  /// In en, this message translates to:
+  /// **'The practitioner is already busy at that time.'**
+  String get refusalSessionPractitionerTaken;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
+  ///
+  /// In en, this message translates to:
+  /// **'A session on site needs its room.'**
+  String get refusalSessionRoomRequired;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
+  ///
+  /// In en, this message translates to:
+  /// **'The room is already taken at that time.'**
+  String get refusalSessionRoomTaken;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionRule
+  ///
+  /// In en, this message translates to:
+  /// **'This change breaks a rule of the classes and appointments.'**
+  String get refusalSessionRule;
+
+  /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not offered as a class, an appointment or a course.'**
+  String get refusalSessionServiceNotOffered;
+
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
   /// In en, this message translates to:

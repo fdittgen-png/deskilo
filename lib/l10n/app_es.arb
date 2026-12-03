@@ -18005,6 +18005,15 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.",
+  "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
+  "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
+  "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
+  "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
+  "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
+  "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
+  "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
+  "refusalSessionRule": "Este cambio incumple una regla de las clases y citas.",
+  "refusalSessionServiceNotOffered": "Este servicio no se ofrece como clase, cita ni curso.",
   "refusalStockConfig": "Esta configuración de existencias no es válida: el campo indicado explica el motivo.",
   "refusalStockCountDecided": "Este recuento ya está decidido y es definitivo. Cuente de nuevo si la cifra sigue siendo incorrecta.",
   "@refusalStockCountDecided": {

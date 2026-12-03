@@ -212,6 +212,7 @@
         "serviceCategories": false,
         "serviceFulfilment": false,
         "services": true,
+        "sessions": false,
         "settlementFold": false,
         "setupGuide": true,
         "singleRoomLevelNames": true,

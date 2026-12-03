@@ -31440,6 +31440,41 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'Una cita es para una sola persona.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Solo el profesional puede aceptar aparecer en la página pública.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Este profesional no ofrece este servicio.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Una sesión presencial necesita su sala.';
+
+  @override
+  String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
+
+  @override
+  String get refusalSessionRule =>
+      'Este cambio incumple una regla de las clases y citas.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Este servicio no se ofrece como clase, cita ni curso.';
+
+  @override
   String get refusalStockConfig =>
       'Esta configuración de existencias no es válida: el campo indicado explica el motivo.';
 

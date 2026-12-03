@@ -6,7 +6,7 @@
 -- occupies nothing; an online service needs no room, one on site does; an appointment holds one person; a course is one series
 -- with its enrolment. Rolled back.
 begin;
-select plan(28);
+select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003630' || lpad(n::text, 4, '0'))::uuid;
@@ -134,9 +134,15 @@ select is(pg_temp.run_as(2, format($s$select count(*)::text from public.session_
           'but a plain member reads no practitioner record');
 select is(pg_temp.run_as(1, format($s$update public.session_rooms set workspace_id = %L where id = %L returning 'x'$s$, pg_temp.u(103), pg_temp.u(401))),
           'ERR DKO01 business_fixed', 'a room never moves to another business');
-select is(pg_temp.run_as(1, format($s$insert into public.session_practitioners (workspace_id, display_name, member_id, public_consent)
-          values (%L, 'Bo', %L, true) returning 'ok'$s$, pg_temp.u(101), pg_temp.u(202))), 'ERR DKO01 consent_self_only',
-          'only a linked practitioner gives their consent to the public page');
+select is(pg_temp.run_as(1, format($s$insert into public.session_practitioners (workspace_id, display_name, member_id)
+          values (%L, 'Bo', %L) returning 'ok'$s$, pg_temp.u(101), pg_temp.u(202))), 'ERR DKO01 member_link_elsewhere',
+          'whoever manages the services links no member to a practitioner (the link command does)');
+-- the link as its command writes it (server side), then staff may not give the member's consent
+insert into public.session_practitioners (id, workspace_id, display_name, member_id) values (pg_temp.u(502), pg_temp.u(101), 'Bo', pg_temp.u(202));
+select is(pg_temp.run_as(1, format($s$update public.session_practitioners set public_consent = true where id = %L returning 'ok'$s$, pg_temp.u(502))),
+          'ERR DKO01 consent_self_only', 'only a linked practitioner gives their consent to the public page');
+select is(pg_temp.run_as(2, format($s$update public.session_practitioners set public_consent = true where id = %L returning 'ok'$s$, pg_temp.u(502))),
+          'null', 'and the practitioner, who manages no services, cannot write the row at all (their own consent is S14a''s command)');
 
 -- ── the feature ──
 select ok(exists (select 1 from public.feature_registry_entries where feature_key = 'sessions' and parent = 'services'),

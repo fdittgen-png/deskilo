@@ -18005,6 +18005,15 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Votre session a expiré. Reconnectez-vous, puis réessayez.",
+  "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
+  "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
+  "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
+  "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
+  "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
+  "refusalSessionRoomRequired": "Une séance sur place a besoin de sa salle.",
+  "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
+  "refusalSessionRule": "Cette modification enfreint une règle des cours et rendez-vous.",
+  "refusalSessionServiceNotOffered": "Cette prestation n'est proposée ni en cours, ni en rendez-vous, ni en cycle.",
   "refusalStockConfig": "Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.",
   "refusalStockCountDecided": "Ce comptage est déjà décidé et reste définitif. Comptez à nouveau si le chiffre est toujours faux.",
   "@refusalStockCountDecided": {

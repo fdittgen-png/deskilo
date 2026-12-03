@@ -4923,7 +4923,7 @@ routine public.services_tax_guard() -> trigger | function | definer | volatile |
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
-routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:ff5b33cc7a4f
+routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:01b4558f2920
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_state_occupies(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:77bc07e0a897
 routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:86f335a64ab7

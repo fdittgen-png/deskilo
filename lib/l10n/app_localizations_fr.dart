@@ -31563,6 +31563,42 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre session a expiré. Reconnectez-vous, puis réessayez.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'Un rendez-vous est pour une seule personne.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Seul l\'intervenant peut accepter de figurer sur la page publique.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Cet intervenant ne propose pas cette prestation.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'L\'intervenant est déjà pris à ce moment-là.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Une séance sur place a besoin de sa salle.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'La salle est déjà prise à ce moment-là.';
+
+  @override
+  String get refusalSessionRule =>
+      'Cette modification enfreint une règle des cours et rendez-vous.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
+
+  @override
   String get refusalStockConfig =>
       'Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.';
 

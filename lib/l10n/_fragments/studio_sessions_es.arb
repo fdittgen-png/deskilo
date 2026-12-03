@@ -1,4 +1,13 @@
 {
   "featureSessionsTitle": "Clases y citas",
-  "featureSessionsDesc": "Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas."
+  "featureSessionsDesc": "Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.",
+  "refusalSessionRule": "Este cambio incumple una regla de las clases y citas.",
+  "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
+  "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
+  "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
+  "refusalSessionServiceNotOffered": "Este servicio no se ofrece como clase, cita ni curso.",
+  "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
+  "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
+  "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
+  "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora."
 }

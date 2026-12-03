@@ -31474,6 +31474,41 @@ class AppLocalizationsIt extends AppLocalizations {
       'La sua sessione è scaduta. Acceda di nuovo, poi riprovi.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'Un appuntamento è per una sola persona.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Solo il professionista può acconsentire a comparire nella pagina pubblica.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Un professionista si collega a un membro dalla scheda del membro.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Questo professionista non offre questo servizio.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'Il professionista è già impegnato a quell\'ora.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Una sessione in sede ha bisogno della sua sala.';
+
+  @override
+  String get refusalSessionRoomTaken => 'La sala è già occupata a quell\'ora.';
+
+  @override
+  String get refusalSessionRule =>
+      'Questa modifica viola una regola di lezioni e appuntamenti.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Questo servizio non è offerto come lezione, appuntamento o corso.';
+
+  @override
   String get refusalStockConfig =>
       'Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.';
 

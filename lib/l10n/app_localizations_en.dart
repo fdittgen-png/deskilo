@@ -31210,6 +31210,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session has ended. Sign in again, then retry.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'An appointment is for one person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Only the practitioner can agree to appear on the public page.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'This practitioner does not give this service.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRoomRequired => 'A session on site needs its room.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'The room is already taken at that time.';
+
+  @override
+  String get refusalSessionRule =>
+      'This change breaks a rule of the classes and appointments.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'This service is not offered as a class, an appointment or a course.';
+
+  @override
   String get refusalStockConfig =>
       'This stock configuration is not valid: the field it names says why.';
 

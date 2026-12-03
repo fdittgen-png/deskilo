@@ -1,4 +1,13 @@
 {
   "featureSessionsTitle": "Cours et rendez-vous",
-  "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles."
+  "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
+  "refusalSessionRule": "Cette modification enfreint une règle des cours et rendez-vous.",
+  "refusalSessionRoomRequired": "Une séance sur place a besoin de sa salle.",
+  "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
+  "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
+  "refusalSessionServiceNotOffered": "Cette prestation n'est proposée ni en cours, ni en rendez-vous, ni en cycle.",
+  "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
+  "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
+  "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
+  "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là."
 }

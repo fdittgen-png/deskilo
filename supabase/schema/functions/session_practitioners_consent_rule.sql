@@ -9,6 +9,10 @@ declare
   v_self boolean := new.member_id is not null and exists (
     select 1 from public.members m where m.workspace_id = new.workspace_id and m.id = new.member_id and m.user_id = auth.uid());
 begin
+  -- the link to a member is written by #3855's link command under its own authorization, never by whoever manages the services
+  if auth.uid() is not null and new.member_id is distinct from (case when tg_op = 'UPDATE' then old.member_id end) then
+    raise exception 'a practitioner is linked to a member through the link command' using errcode = 'DKO01', detail = 'member_link_elsewhere';
+  end if;
   if new.member_id is null or auth.uid() is null then
     return new;
   end if;
