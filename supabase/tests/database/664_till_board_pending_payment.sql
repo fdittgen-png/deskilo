@@ -2,9 +2,10 @@
 -- #4455 (1061) terminal_pending_record_guard: a till board reports the payment it keeps, proving its secret; a report
 -- without the proof, or of no payment's shape, changes nothing; the same request keeps since when; the owner's list
 -- shows it; a code that would connect the board to another till is refused while it keeps one, the same till is not;
--- once the board reports none, the other till is allowed. Rolled back.
+-- a code of another business is refused too, and a code given before the report is not claimed; once the board
+-- reports none, the other till is allowed. Rolled back.
 begin;
-select plan(10);
+select plan(12);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -41,6 +42,15 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 insert into public.counter_tills (id, workspace_id, name, active) values
   (pg_temp.u(401), pg_temp.u(101), 'Front counter', true),
   (pg_temp.u(402), pg_temp.u(101), 'Terrace', true);
+-- another business, whose owner holds the same board
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(2), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'tboardpend-2@deskilo.test', '', now(), now(), now());
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags) values
+  (pg_temp.u(102), 'Till boards elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(2), 'vat_registered',
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterEmbeddedTerminal": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
+  (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active');
+insert into public.counter_tills (id, workspace_id, name, active) values (pg_temp.u(403), pg_temp.u(102), 'Elsewhere', true);
 -- a paired board of the front counter; its secret is 64 times 'b', the server keeps its sha256
 insert into public.till_terminals (id, workspace_id, till_id, device_id, board_profile, fingerprint, firmware, protocol,
                                    secret_hash, status, approved_at)
@@ -56,6 +66,8 @@ select is(public.till_terminal_pending_report_v1(pg_temp.u(601), repeat('b', 64)
   'protocol_unsupported', 'a report of no payment''s shape is refused');
 select is((select pending_payment from public.till_terminals where id = pg_temp.u(501)), null,
   'and neither changed anything');
+-- a code given for the terrace before the board reports its payment
+select set_config('t.early', pg_temp.code_for(402)::jsonb ->> 'code', false);
 select is(public.till_terminal_pending_report_v1(pg_temp.u(601), repeat('b', 64), current_setting('t.pay')::jsonb) ->> 'ok',
   'true', 'the board reports the payment it keeps');
 
@@ -68,6 +80,11 @@ select is(pg_temp.run_as(pg_temp.u(1), format('select (public.till_terminals_v1(
   '1250', 'the owner''s list shows the payment the board keeps');
 
 select is(pg_temp.code_for(402), 'ERR DKL02', 'a code connecting the board to another till is refused while it keeps a payment');
+select is(pg_temp.run_as(pg_temp.u(2), format('select public.till_terminal_code_create_v1(%L, %L, %L, %L, %L)::text',
+  pg_temp.u(102), pg_temp.u(403), pg_temp.u(601), 'lcdwiki_e32r40t_v1', lpad('a1', 64, '0'))), 'ERR DKL02',
+  'nor is one of another business while it keeps a payment');
+select is(public.till_terminal_claim_v1(current_setting('t.early'), pg_temp.u(601), lpad('a1', 64, '0'), '1.0.4', 'v1', pg_temp.u(901)) ->> 'reason',
+  'pending_payment', 'a code given before the report connects the board to no other till');
 select ok(pg_temp.code_for(401) like '{%', 'a code for its own till is not');
 
 select is(public.till_terminal_pending_report_v1(pg_temp.u(601), repeat('b', 64), null) ->> 'ok', 'true',
