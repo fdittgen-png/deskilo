@@ -261,7 +261,7 @@ class SettingsSet {
         {for (final d in definitions) d.key: d},
         {for (final d in definitions) d.key: d.defaultValue},
         origins: {for (final d in definitions) d.key: SettingOrigin.registryDefault},
-        revision: 'defaults',
+        revision: _defaultsRevision,
       );
 
   factory SettingsSet.parse(Object? raw) {
@@ -300,6 +300,10 @@ class SettingsSet {
   /// The data version: it changes whenever an effective value changes
   /// (derived from the values when the caller names none).
   final String revision;
+
+  /// #4418 -- a set read from the app's own bundle: registry defaults only, shown and never written over.
+  bool get holdsDefaultsOnly => revision == _defaultsRevision;
+  static const _defaultsRevision = 'defaults';
 
   /// The semantic version of the VALIDATION rules: a digest of every
   /// definition's [SettingDefinition.validationFingerprint], independent of

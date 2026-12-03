@@ -127,7 +127,7 @@ class LegalMentionFields extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final business = ref.watch(invoicingBusinessProvider);
-    final association = sellerKind == 'association';
+    final association = InvoiceLegal.isAssociationKind(sellerKind);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
