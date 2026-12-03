@@ -171,14 +171,46 @@ void main() {
         balanceCents: 9500, deskSupplementCents: 300,
       );
       final data = statementReportData(const ReportStrings(),
-          statement: statement, workspaceName: 'Test Space',
-          memberName: 'Ana', periodLabel: 'July 2026', currencyCode: 'EUR',
-          workspace: _workspace, reference: ActiveTaxReference.current);
+          const StatementFacts(statement: statement, workspaceName: 'Test Space',
+              memberName: 'Ana', periodLabel: 'July 2026', currencyCode: 'EUR', workspace: _workspace),
+          reference: ActiveTaxReference.current);
       final lines = (data['lines'] as List).cast<Map<String, Object?>>();
       expect(lines.map((l) => l['label']), [
         'Subscription 50%', '3 extra half-days', 'Desk reservations',
         'Payments & credits',
       ]);
+    });
+  });
+
+  group('#4522 a member\'s letters print the payment-term profile in force', () {
+    const terms = PaymentTerms.ofProfile(ClauseTerms(dueDays: 45, endOfMonth: true));
+    const statement = Statement(
+      period: '2026-07', subscriptionPct: 100, feeCents: 15000,
+      includedHalfDays: 10, openDays: 22, usedHalfDays: 0,
+      extraHalfDays: 0, overageCents: 0, creditsCents: 0, balanceCents: 15000,
+    );
+    StatementFacts facts(PaymentTerms? memberTerms) => StatementFacts(statement: statement,
+        workspaceName: 'Test Space', memberName: 'Ana', periodLabel: 'July 2026', currencyCode: 'EUR',
+        workspace: _workspace, memberTerms: memberTerms);
+
+    test('the statement, as their invoices will', () {
+      final data = statementReportData(const ReportStrings(), facts(terms), reference: ActiveTaxReference.current);
+      expect(data['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
+      expect(data['payment_terms_source'], 'workspace');
+    });
+
+    test('with no profile, the business\'s texts as before', () {
+      final data = statementReportData(const ReportStrings(), facts(null), reference: ActiveTaxReference.current);
+      expect(data['payment_terms'], const ReportStrings().paymentTermsDefault);
+    });
+
+    test('the agreement and the payments sheet too', () {
+      final agreement = agreementReportData(const ReportStrings(), AgreementFacts(now: DateTime(2026, 7), workspace: _workspace),
+          memberName: 'Ana', subscriptionPct: 100, reference: ActiveTaxReference.current, memberTerms: terms);
+      expect(agreement['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
+      final payments = paymentsReportData(const ReportStrings(), PaymentsFacts(now: DateTime(2026, 7), workspace: _workspace),
+          period: '2026-07', memberName: 'Ana', reference: ActiveTaxReference.current, memberTerms: terms);
+      expect(payments['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
     });
   });
 }

@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/cash_reason.dart';
+import '../../domain/counter_book.dart' show TenderKind;
 import '../../domain/till_day.dart';
 import 'cash_reason_text.dart';
 import 'day_report_print.dart';
@@ -30,11 +31,12 @@ Future<void> showDayReport(BuildContext context, DayReport report, {required Str
 );
 
 /// A tender's name in the day report's words.
-String dayTenderName(AppLocalizations l10n, String kind) => switch (kind) {
-  'cash' => l10n.tillDayTenderCash,
-  'card' => l10n.paymentMethodCard,
-  _ => l10n.tillDayTenderOther,
-};
+String dayTenderName(AppLocalizations l10n, String kind) =>
+    switch (TenderKind.of(kind)) {
+      TenderKind.cash => l10n.tillDayTenderCash,
+      TenderKind.card => l10n.paymentMethodCard,
+      TenderKind.other || TenderKind.unknown => l10n.tillDayTenderOther,
+    };
 
 /// The report as a scrolling column of figures.
 class _DayReportView extends StatelessWidget {

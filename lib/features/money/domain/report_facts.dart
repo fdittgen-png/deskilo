@@ -50,6 +50,29 @@ class AgreementFacts {
   final bool association;
 }
 
+/// The member's monthly statement (#476): its sums, the names it prints and the member's conditions (#4522).
+class StatementFacts {
+  const StatementFacts({
+    required this.statement,
+    required this.workspaceName,
+    required this.memberName,
+    required this.periodLabel,
+    required this.currencyCode,
+    this.workspace,
+    this.memberTerms,
+  });
+
+  final Statement statement;
+  final String workspaceName;
+  final String memberName;
+  final String periodLabel;
+  final String currencyCode;
+  final Workspace? workspace;
+
+  /// The member's own payment texts and the profile in force (`memberTermsFor`); null: the business's.
+  final PaymentTerms? memberTerms;
+}
+
 /// The monthly payments sheet (#494): what the member paid or declared.
 class PaymentsFacts {
   const PaymentsFacts({
