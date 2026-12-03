@@ -6,11 +6,13 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/payment_term_profile_commands.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
+import 'package:deskilo/features/money/presentation/payment_term_profile_names.dart';
 import 'package:deskilo/features/money/presentation/screens/payment_term_profiles_screen.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -127,6 +129,18 @@ void main() {
         );
         expect(billDueOn(day), isNull);
       },
+    );
+  });
+
+  test('a built-in profile is named by the app: net_<days> by its days, the business\'s own clauses as its terms (#4522, 1060)', () {
+    final l10n = AppLocalizationsEn();
+    PaymentTermProfile builtIn(String code, int days) =>
+        PaymentTermProfile(id: code, code: code, dueDays: days, builtIn: true);
+    expect(paymentTermProfileName(l10n, builtIn('net_30', 30)), l10n.paymentTermProfileNet(30));
+    expect(paymentTermProfileName(l10n, builtIn('workspace_default', 30)), l10n.paymentTermProfileWorkspaceDefault);
+    expect(
+      paymentTermProfileName(l10n, const PaymentTermProfile(id: 'p', code: 'p_1', label: 'Monthly', dueDays: 45)),
+      'Monthly',
     );
   });
 

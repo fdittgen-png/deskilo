@@ -42866,6 +42866,12 @@ abstract class AppLocalizations {
   /// **'Another active profile already has this name.'**
   String get paymentTermProfileNameTaken;
 
+  /// #4522 the name of a built-in profile made from a supplier's days: due that many days after the bill's date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Net 1 day} other{Net {days} days}}'**
+  String paymentTermProfileNet(int days);
+
   /// #4522 payment-term profiles: paymentTermProfileNewTitle
   ///
   /// In en, this message translates to:
