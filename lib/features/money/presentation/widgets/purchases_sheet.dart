@@ -484,7 +484,7 @@ class _PurchaseDetailView extends ConsumerWidget {
               key: ValueKey('purchase-source-${src.id}'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                src.kind == 'inbox'
+                src.fromInbox
                     ? l10n.purchasesSourceInbox(src.reference)
                     : l10n.purchasesSourceExpense,
               ),

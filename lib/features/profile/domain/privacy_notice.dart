@@ -37,6 +37,10 @@ class PrivacyRecipient {
   final String region;
   final String transferMechanism;
 
+  /// #4418 -- the transfer mechanism, '' where none is recorded (`unknown` on the wire).
+  String get transferMechanismRecorded => transferMechanism == _unrecorded ? '' : transferMechanism;
+  static const _unrecorded = 'unknown';
+
   /// False for processing the person can do without (push delivery, …).
   final bool essential;
 }

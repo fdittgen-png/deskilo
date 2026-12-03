@@ -52,7 +52,7 @@ class InstanceNetworkField extends StatelessWidget {
   /// The sentence for a refused network declaration, or null when [item]
   /// is another step's.
   static String? describe(AppLocalizations l10n, String item, String fault) {
-    if (item != 'network') return null;
+    if (item != _networkItem) return null;
     return switch (InstanceNetworkFault.values
         .where((f) => f.name == fault)
         .firstOrNull) {
@@ -136,3 +136,6 @@ class InstanceNetworkField extends StatelessWidget {
     );
   }
 }
+
+/// The setup item a refused network declaration names.
+const _networkItem = 'network';

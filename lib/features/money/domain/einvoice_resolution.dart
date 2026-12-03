@@ -47,4 +47,8 @@ class EInvoiceResolveResult {
   /// '' when resolved; else why not (`not_deployed`, `already_settled`, the
   /// server's refusal key).
   final String error;
+
+  /// #4418 -- the submission was already settled before this answer.
+  bool get alreadySettled => error == _alreadySettled;
+  static const _alreadySettled = 'already_settled';
 }

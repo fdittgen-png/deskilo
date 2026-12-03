@@ -22,6 +22,10 @@ class RefFacet {
   final String key;
   final String label;
 
+  /// #4418 -- the facet of months, which read newest first.
+  bool get isMonth => key == monthKey;
+  static const monthKey = 'month';
+
   /// Shown as the one-tap chips above the list (at most one facet).
   final bool quick;
 

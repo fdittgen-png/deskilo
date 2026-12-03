@@ -242,9 +242,12 @@ List<AccountingFormat> formatsFor(
 /// then the generic fallbacks. Someone under audit is looking for one
 /// specific file and should not have to read past three alternatives to
 /// find it.
+/// #4418 -- the id of France's FEC target, which a party's client code is read under.
+const accountingTargetFec = 'fec';
+
 const List<AccountingTarget> accountingTargets = [
   AccountingTarget(
-    id: 'fec',
+    id: accountingTargetFec,
     vendor: 'DGFiP',
     authority: true,
     product: 'FEC',

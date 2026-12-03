@@ -83,7 +83,7 @@ class _LinkInboxDialogState extends ConsumerState<_LinkInboxDialog> {
     final l10n = context.l10n;
     final linked = {
       for (final s in widget.detail.sources)
-        if (s.kind == 'inbox') s.id,
+        if (s.fromInbox) s.id,
     };
     final inbox = ref.watch(eInvoiceInboxProvider(widget.workspaceId));
     // #3680 — the inbox is offered as read, or its failure is said.

@@ -435,7 +435,7 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
               for (final (kind, id, name) in allocationResourcesOf(ref))
                 Padding(
                   padding: EdgeInsetsDirectional.only(
-                    start: kind == 'office' ? AppSpacing.lg : 0,
+                    start: kind == allocationKindOffice ? AppSpacing.lg : 0,
                   ),
                   child: AppTextField(
                     key: ValueKey('allocation-weight-$kind-$id'),

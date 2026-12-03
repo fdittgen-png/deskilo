@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
@@ -97,7 +98,7 @@ class _QuoteForm extends ChangeNotifier {
 class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   late final _QuoteForm _form = _QuoteForm(_isNew ? null : widget.quoteId);
 
-  bool get _isNew => widget.quoteId == 'new';
+  bool get _isNew => widget.quoteId == newQuoteId;
 
   @override
   void dispose() {
