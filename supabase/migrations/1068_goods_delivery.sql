@@ -88,28 +88,148 @@ select public.ensure_table_guards('public.goods_delivery_lines', array['issueInv
 select public.ensure_table_guards('public.goods_delivery_movements', array['issueInvoices', 'viewFinances'], null);
 
 -- ── 2. with deliveries on, issuing an invoice moves no goods ───────────────────────────────────────────────────────────
--- The issue (and its preview) still checks the goods lines; the goods leave on their deliveries.
-do $patch$
-declare v_def text;
+-- The issue (and its preview) still checks the goods lines; the goods leave on their deliveries. Its third change since
+-- 0942 (0945 and 0983 patched it by anchor), so it is stated whole.
+-- restates 0942: 4 of 138 lines change
+create or replace function public.standalone_invoice_goods_post(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid)
+returns integer language plpgsql security definer set search_path = public as $fn$
+declare
+  v_inv public.invoices;
+  v_code text;
+  v_from uuid;
+  v_to uuid;
+  l jsonb;
+  v_idx integer := 0;
+  v_count integer := 0;
+  v_item public.services;
+  v_var uuid;
+  v_lot uuid;
+  v_qty numeric;
+  v_inv_qty numeric;
+  v_unit text;
+  v_line_id text;
+  v_units jsonb;
+  v_base jsonb;
+  v_parts jsonb;
+  t record;
+  v_state text;
+  v_detail text;
+  v_fact text;
 begin
-  select pg_get_functiondef('public.standalone_invoice_goods_post(uuid, uuid, uuid)'::regprocedure) into v_def;
-  v_def := pg_temp.anchor_replace(v_def,
-    $a$    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_off';
+  select * into v_inv from public.invoices where id = p_invoice_id and workspace_id = p_workspace_id;
+  if v_inv.id is null
+     or not exists (select 1 from jsonb_array_elements(v_inv.lines) x where x ->> 'supply' = 'goods') then
+    return 0;
   end if;
-$a$,
-    $a$    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_off';
+  if not public.feature_effective(p_workspace_id, 'stockManagement') then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_off';
   end if;
   -- #4561: with goods delivered on a delivery of their own, the issue takes nothing out
   if public.feature_effective(p_workspace_id, 'goodsDelivery') then
     return 0;
   end if;
-$a$);
-  if v_def is null then
-    raise exception '1068: the goods post anchor moved';
+  -- the place the business sells from: a place that holds stock and is in use
+  select p.place_id, p.problem into v_from, v_code from public.invoice_sale_place(p_workspace_id) p;
+  v_to := public.stock_place(p_workspace_id, 'customer');
+  if v_from is null or v_to is null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'stock_sale_place';
   end if;
-  execute v_def;
+  -- every item of the invoice locked first, in id order, as the stock path does: opposing requests cannot deadlock
+  perform 1 from public.services s
+   where s.workspace_id = p_workspace_id
+     and s.id in (select (x #>> '{stock,item_id}')::uuid from jsonb_array_elements(v_inv.lines) x
+                   where x ->> 'supply' = 'goods')
+   order by s.id for update;
+  perform set_config('deskilo.invoice_links', 'on', true);
+  for l in select e from jsonb_array_elements(v_inv.lines) e loop
+    v_idx := v_idx + 1;
+    continue when coalesce(l ->> 'supply', '') <> 'goods';
+    select * into v_item from public.services
+     where id = (l #>> '{stock,item_id}')::uuid and workspace_id = p_workspace_id;
+    v_var := nullif(l #>> '{stock,variant_id}', '')::uuid;
+    v_lot := nullif(l #>> '{stock,lot_id}', '')::uuid;
+    v_units := l #> '{stock,units}';
+    v_qty := (l #>> '{commercial,quantity}')::numeric;
+    v_unit := nullif(l #>> '{commercial,unit,code}', '');
+    v_line_id := l #>> '{commercial,line_id}';
+    v_base := jsonb_strip_nulls(jsonb_build_object('item_id', v_item.id, 'variant_id', v_var, 'from', v_from,
+                                                   'to', v_to, 'invoice_line_id', v_line_id));
+    begin
+      v_parts := '[]'::jsonb;
+      if v_item.tracking = 'none' or v_lot is not null then
+        v_parts := jsonb_build_array(v_base || jsonb_strip_nulls(jsonb_build_object(
+          'lot_id', v_lot, 'quantity', trim_scale(v_qty)::text, 'unit', v_unit, 'units', v_units)));
+      else
+        v_inv_qty := public.stock_to_inventory(v_item.id, v_unit, v_qty);
+        if jsonb_typeof(v_units) = 'array' then
+          -- the pieces named: each part is the lot its pieces carry
+          if jsonb_array_length(v_units) <> v_inv_qty then
+            raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_stock_pieces';
+          end if;
+          select coalesce(jsonb_agg(v_base || jsonb_build_object('lot_id', g.lot_id, 'quantity', g.n::text,
+                                    'unit', v_item.inventory_unit, 'units', g.units) order by g.first), '[]'::jsonb),
+                 bool_or(g.lot_id is null)
+            into v_parts, v_fact
+            from (select p.lot_id, count(*) n, jsonb_agg(u.value order by u.o) units, min(u.o) first
+                    from jsonb_array_elements(v_units) with ordinality u (value, o)
+                    left join lateral (
+                      select tu.lot_id from public.stock_tagged_units tu
+                       where tu.workspace_id = p_workspace_id and tu.item_id = v_item.id
+                         and tu.id = coalesce(
+                               case when coalesce(u.value ->> 'piece_id', '') <> '' then (u.value ->> 'piece_id')::uuid end,
+                               (select tg.piece_id from public.stock_tags tg
+                                 where tg.workspace_id = p_workspace_id and tg.state = 'active' and tg.owner_kind = 'piece'
+                                   and tg.code = public.stock_tag_normalize(u.value ->> 'tag')))) p on true
+                   group by p.lot_id) g;
+          if v_fact::boolean then
+            raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_stock_pieces';
+          end if;
+        else
+          -- the stock path's own choice: the earliest expiry first, a part per lot
+          for t in select * from public.stock_take(p_workspace_id, v_item.id, v_from, v_inv_qty, v_var) loop
+            if t.lot_id is null then
+              raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_stock_not_enough';
+            end if;
+            v_parts := v_parts || jsonb_build_array(v_base || jsonb_build_object(
+              'lot_id', t.lot_id, 'quantity', trim_scale(t.quantity)::text, 'unit', v_item.inventory_unit));
+          end loop;
+        end if;
+      end if;
+      perform public.stock_apply_lines(p_workspace_id, p_actor,
+        md5('invoice_sale:' || p_invoice_id::text || ':' || v_line_id)::uuid, v_parts, 'sale', now(),
+        jsonb_build_object('invoice_id', p_invoice_id), 'generic');
+    -- the refusals the stock path names; anything else is a fault and stops the issue
+    exception when sqlstate 'DKI01' or sqlstate 'DKG02' or sqlstate 'DKG03' or sqlstate 'DKG04' or sqlstate 'DKG05' or sqlstate 'DKG06'
+              or sqlstate 'DKG07' or sqlstate 'DKG11' or sqlstate 'DKG12' or sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25'
+              or sqlstate 'DKG26' then
+      get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail;
+      if v_state = 'DKI01' then
+        raise;
+      end if;
+      v_fact := case
+        when v_state = 'DKG03' then 'stock_not_enough'
+        when v_state in ('DKG22', 'DKG23', 'DKG25', 'DKG26') then 'stock_pieces'
+        when v_state = 'DKG06' then 'stock_lot'
+        when v_state = 'DKG12' then 'variant'
+        when v_state = 'DKG02' then 'unit'
+        when v_state = 'DKG11' and coalesce(v_detail, '') like '%lot_expired%' then 'stock_lot_expired'
+        when v_state = 'DKG11' and coalesce(v_detail, '') like '%units%' then 'stock_pieces'
+        when v_state in ('DKG04', 'DKG05', 'DKG07', 'DKG11') then 'stock'
+        end;
+      if v_fact is null then
+        raise;
+      end if;
+      raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_' || v_fact;
+    end;
+    v_count := v_count + 1;
+  end loop;
+  perform set_config('deskilo.invoice_links', 'off', true);
+  -- #4436: what the lines took is frozen with the invoice
+  perform public.invoice_goods_tracks_freeze(p_workspace_id, p_invoice_id);
+  return v_count;
 end
-$patch$;
+$fn$;
+revoke execute on function public.standalone_invoice_goods_post(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- ── 3. what a source line has had delivered, and what an invoice's sales are ───────────────────────────────────────────
 -- An invoice made from a quote counts what its quote delivered: the conversion keeps the line ids (0828).
@@ -321,12 +441,12 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $a$x.invoice_id = p_invoice_id and x.reason = 'sale' and x.invoice_line_id is not null$a$,
     $a$x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm)$a$);
-  if v_def is null then raise exception '1068: the void''s sales anchor moved'; end if;
+  if v_def is null then raise exception '1068: the void''s sales anchor moved' using errcode = 'P0001'; end if;
   v_def := pg_temp.anchor_replace(v_def,
     $a$'invoice_line_id', m.invoice_line_id,$a$,
     $a$'invoice_line_id', (select sm.invoice_line_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
                                 where sm.movement_id = m.id),$a$);
-  if v_def is null then raise exception '1068: the void''s line anchor moved'; end if;
+  if v_def is null then raise exception '1068: the void''s line anchor moved' using errcode = 'P0001'; end if;
   execute v_def;
 
   select pg_get_functiondef('public.invoice_credit_goods_return(uuid, uuid, uuid, uuid)'::regprocedure) into v_def;
@@ -334,15 +454,22 @@ begin
     $a$x.invoice_id = p_invoice_id and x.reason = 'sale' and x.invoice_line_id::text = v_line$a$,
     $a$x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
                  where sm.invoice_line_id::text = v_line)$a$);
-  if v_def is null then raise exception '1068: the credit''s line anchor moved'; end if;
+  if v_def is null then raise exception '1068: the credit''s line anchor moved' using errcode = 'P0001'; end if;
   v_def := pg_temp.anchor_replace(v_def,
     $a$x.invoice_id = p_invoice_id and x.reason = 'sale' and x.invoice_line_id is not null$a$,
     $a$x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm)$a$);
-  if v_def is null then raise exception '1068: the credit''s sales anchor moved'; end if;
+  if v_def is null then raise exception '1068: the credit''s sales anchor moved' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $patch$;
 
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('goods_deliveries', null),
+('goods_delivery_lines', null),
+('goods_delivery_movements', null);
+-- END EXPORT TABLE ROWS
 
 -- the builtin association template writes the feature flags: it names every feature of the tree, goodsDelivery among them
 -- (dart run tool/build_builtin_templates.dart)

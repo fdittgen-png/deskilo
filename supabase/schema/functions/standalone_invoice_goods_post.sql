@@ -37,6 +37,10 @@ begin
   if not public.feature_effective(p_workspace_id, 'stockManagement') then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_off';
   end if;
+  -- #4561: with goods delivered on a delivery of their own, the issue takes nothing out
+  if public.feature_effective(p_workspace_id, 'goodsDelivery') then
+    return 0;
+  end if;
   -- the place the business sells from: a place that holds stock and is in use
   select p.place_id, p.problem into v_from, v_code from public.invoice_sale_place(p_workspace_id) p;
   v_to := public.stock_place(p_workspace_id, 'customer');

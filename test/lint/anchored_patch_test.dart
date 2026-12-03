@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4561/1068 restates standalone_invoice_goods_post from the LIVE dev body (pg_get_functiondef at schema 1066, md5
+  // 01b4fa5ada72eb66a8b868ffef484419: 0942's text with 0945's track freeze and 0983's sale place carried) and adds only
+  // the goodsDelivery skip after the goods_off refusal. The predicted snapshot differs from the live body by those four
+  // lines only; the migration ran on dev with 1067, rolled back.
+  'standalone_invoice_goods_post@1068',
   // #4522/1062 restates invoice_legal_snapshot from the LIVE dev body (pg_get_functiondef at schema 1059, md5
   // c29dbdeda64fbd531bcdcdeaffec1d3c, line for line 0794's text, so every rule an earlier patch carried into 0794 is in it)
   // and adds only the payment-term profile in force as `terms`. pgTAP 665 green on dev with 1062 (9 of 9), rolled back; the
