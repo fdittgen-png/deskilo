@@ -286,7 +286,17 @@ static void pairing_cb(lv_event_t *e) {
     ui_toggle_pairing(NULL, NULL, NULL);
 }
 static void close_settings_cb(lv_event_t *e) { lv_obj_del(s_settings); s_settings = NULL; }
-static void clear_cb(lv_event_t *e) { s_port.factory_reset(); }
+// #4455 terminal_pending_record_guard -- a board with a payment not settled keeps its setup; the panel says why
+static void clear_cb(lv_event_t *e) {
+    char why[160] = "";
+    if (s_port.factory_reset(why, sizeof why) || !s_settings) return;
+    lv_obj_t *l = lv_label_create(s_settings);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(l, 420);
+    lv_obj_set_style_text_color(l, lv_color_hex(0xB00020), 0);
+    lv_label_set_text(l, why);
+    lv_obj_align(l, LV_ALIGN_CENTER, 0, 10);
+}
 static void open_settings_cb(lv_event_t *e) {
     if (s_settings) return;
     s_settings = lv_obj_create(lv_scr_act());

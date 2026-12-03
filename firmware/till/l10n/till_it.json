@@ -10,6 +10,7 @@
   "st_traces_not_sent": "Tracce non inviate",
   "st_receipt": "Scontrino %.8s  versione %d",
   "st_pending_other": "Un pagamento di un'altra configurazione è in sospeso: risolverlo prima lì",
+  "st_reset_pending": "Un pagamento di %s non è ancora risolto (%.8s): questo terminale tiene la sua configurazione finché non lo è",
   "st_unknown": "Esito sconosciuto: nuova richiesta a Deskilo ...",
   "st_settle_first": "L'esito della vendita non è ancora noto: viene risolto prima",
   "st_nothing_to_pay": "Ancora niente da pagare: aggiungere un prodotto",

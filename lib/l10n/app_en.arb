@@ -12425,6 +12425,54 @@
   "@devicePairingNotWaiting": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingPreview": "Preview on the board",
+  "@devicePairingPreview": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewAppOnly": "Greyed out on the board, at the app's till only: {keys}",
+  "@devicePairingPreviewAppOnly": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPreviewGone": "{count, plural, one{{count} key sells an item no longer sold: greyed out} other{{count} keys sell items no longer sold: greyed out}}",
+  "@devicePairingPreviewGone": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "devicePairingPreviewNoPage": "{count, plural, one{{count} category key opens a page the board does not draw: greyed out} other{{count} category keys open a page the board does not draw: greyed out}}",
+  "@devicePairingPreviewNoPage": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "devicePairingPreviewNone": "This till has no published layout: the board shows keys made from your items.",
+  "@devicePairingPreviewNone": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewNothing": "Nothing on this layout sells on the board: it shows keys made from your items instead.",
+  "@devicePairingPreviewNothing": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
+  },
+  "devicePairingPreviewTitle": "On the board: {till}",
+  "@devicePairingPreviewTitle": {
+    "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      }
+    }
+  },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"

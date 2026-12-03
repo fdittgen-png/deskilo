@@ -9426,6 +9426,53 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Gerät wartet nicht mehr auf eine Freigabe.';
 
   @override
+  String get devicePairingPreview => 'Vorschau auf dem Terminal';
+
+  @override
+  String devicePairingPreviewAppOnly(String keys) {
+    return 'Auf dem Terminal ausgegraut, nur an der Kasse der App: $keys';
+  }
+
+  @override
+  String devicePairingPreviewGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Tasten verkaufen Artikel, die nicht mehr verkauft werden: ausgegraut',
+      one:
+          '$count Taste verkauft einen Artikel, der nicht mehr verkauft wird: ausgegraut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicePairingPreviewNoPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Kategorietasten öffnen eine Seite, die das Terminal nicht zeigt: ausgegraut',
+      one:
+          '$count Kategorietaste öffnet eine Seite, die das Terminal nicht zeigt: ausgegraut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devicePairingPreviewNone =>
+      'Diese Kasse hat kein veröffentlichtes Layout: das Terminal zeigt Tasten aus Ihren Artikeln.';
+
+  @override
+  String get devicePairingPreviewNothing =>
+      'Nichts in diesem Layout verkauft auf dem Terminal: es zeigt stattdessen Tasten aus Ihren Artikeln.';
+
+  @override
+  String devicePairingPreviewTitle(String till) {
+    return 'Auf dem Terminal: $till';
+  }
+
+  @override
   String get devicePairingRefusedAlphabet =>
       'Der Code eines Terminals enthält nie 0, O, 1, I oder L und keine anderen Zeichen: prüfen Sie das Zeichen auf dem Terminal.';
 
