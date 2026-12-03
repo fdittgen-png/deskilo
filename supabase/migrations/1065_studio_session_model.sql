@@ -46,6 +46,7 @@ update public.business_kinds
  where code in ('studio', 'salon', 'practice');
 
 -- ── how a service is offered ───────────────────────────────────────────────────────────────────────────
+-- audience: all row readers (how a service is offered is as readable as its duration and its public switch)
 alter table public.services
   add column if not exists offered_as text check (offered_as in ('class', 'appointment', 'course')),
   add column if not exists usual_capacity int check (usual_capacity between 1 and 1000),
