@@ -19,7 +19,9 @@
         "test/features/task_recorder/coverage_manifest_test.dart",
         "test/lint/route_registry_test.dart",
         "test/lint/recorder_vocabulary_drift_test.dart",
-        "test/ux/desk_guard_pages_test.dart"
+        "test/ux/desk_guard_pages_test.dart",
+        "test/ux/desk_guard_money_pages_test.dart",
+        "test/ux/desk_guard_settings_pages_test.dart"
       ]
     },
     {
