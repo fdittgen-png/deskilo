@@ -13,6 +13,9 @@
 // symbol.
 
 /// The locations the app opens, by name.
+/// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
+const newQuoteId = 'new';
+
 abstract final class Routes {
   static const accessories = '/accessories';
   static const accountActivity = '/account-activity';
@@ -57,9 +60,6 @@ abstract final class Routes {
   static const moneyPurchases = '/money/purchases';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';
-
-  /// #4418 -- the id a quote's editor is opened with for a quote not yet made.
-  static const newQuoteId = 'new';
   static const moneyRepartitionWizard = '/money/repartition-wizard';
   static const moneyStatus = '/money/status';
   static const moneySuppliers = '/money/suppliers';
