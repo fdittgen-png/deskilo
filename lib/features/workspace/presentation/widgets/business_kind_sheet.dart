@@ -62,8 +62,11 @@ class _Choice {
     required this.kind,
     required List<String> more,
     required this.shopType,
+    this.floors = 0,
   }) : more = {...more},
-       raw = resolveEnabledFeatures(workspace.featureFlags);
+       raw = resolveEnabledFeatures(workspace.featureFlags),
+       // #4619 — places in use are kept unless the owner unticks them
+       kept = {if (floors > 0) WorkspaceFeature.placeBooking};
 
   final List<BusinessKind> kinds;
   final Workspace workspace;
@@ -71,6 +74,19 @@ class _Choice {
   String kind;
   final Set<String> more;
   final Set<WorkspaceFeature> ticked = {};
+
+  /// #4619 — the business's floors: places in use, kept by default.
+  final int floors;
+
+  /// #4619 — the features the owner keeps although the kind would switch them off.
+  final Set<WorkspaceFeature> kept;
+
+  void togglePlaces() => kept.remove(WorkspaceFeature.placeBooking) || kept.add(WorkspaceFeature.placeBooking);
+  /// Whether the kind would switch place booking off while the business has floors.
+  bool get placesAtStake =>
+      floors > 0 &&
+      effectiveFeatures(raw, country: workspace.countryCode).contains(WorkspaceFeature.placeBooking) &&
+      _profile[WorkspaceFeature.placeBooking.dbKey] == false;
 
   /// The type of shop (#4365), kept when the business is, or becomes, a shop.
   String shopType;
@@ -84,13 +100,23 @@ class _Choice {
     ticked.clear();
   }
 
-  BusinessKindProposal get proposal => proposalFor(
-    profile: {
+  /// The primary kind's profile and the further kinds' requests to switch on (#4619).
+  Map<String, bool> get _profile => combinedProfile(
+    {
       for (final k in kinds)
         if (k.code == kind) ...k.profile,
     },
+    [
+      for (final k in kinds)
+        if (more.contains(k.code) && k.code != kind) k.profile,
+    ],
+  );
+
+  BusinessKindProposal get proposal => proposalFor(
+    profile: _profile,
     raw: raw,
     country: workspace.countryCode,
+    kept: kept,
   );
 
   /// The proposal's flags, less a feature needing consent left unticked.
@@ -159,6 +185,16 @@ List<Widget> _fields(
       },
     ),
   const Divider(),
+  // #4619 — places in use are kept unless the owner unticks them; switching off hides and never deletes
+  if (choice.placesAtStake) ...[
+    CheckboxListTile(
+      key: const ValueKey('business-kind-keep-places'),
+      value: choice.kept.contains(WorkspaceFeature.placeBooking),
+      title: Text(l10n.businessKindKeepPlaces(choice.floors)),
+      onChanged: (_) {choice.togglePlaces(); refresh();},
+    ),
+    Text(l10n.businessKindHidesNeverDeletes, key: const ValueKey('business-kind-hides-never-deletes')),
+  ],
   _ProposalView(
     proposal: choice.proposal,
     ticked: choice.ticked,
@@ -360,6 +396,7 @@ class BusinessKindTile extends ConsumerWidget {
     final l10n = context.l10n;
     final kinds = await ref.read(businessKindsProvider.future);
     final current = await ref.read(businessProfileProvider.future);
+    final floors = await ref.read(placesInUseProvider.future);
     if (!context.mounted) return false;
     final choice = _Choice(
       kinds,
@@ -367,6 +404,7 @@ class BusinessKindTile extends ConsumerWidget {
       kind: current.kind,
       more: current.moreKinds,
       shopType: current.shopType,
+      floors: floors,
     );
     return showAppFormSheet(
       context,

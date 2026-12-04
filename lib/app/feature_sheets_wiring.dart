@@ -28,6 +28,7 @@ import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
+import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
@@ -42,6 +43,7 @@ import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
+import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'stock_expiry_print.dart';
@@ -56,6 +58,8 @@ final List<Override> featureSheetsFromApp = [
         showTaxReferenceScreen(context, canEdit: true),
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).
+  placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
   // #4350 — a new item is made as a service, by the money feature's command (the stock never imports it).

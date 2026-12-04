@@ -6490,6 +6490,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours et ateliers : yoga, danse, musique, art.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Désactiver une fonction la masque ; rien n\'est supprimé, et la réactiver la montre telle qu\'elle était.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Garder la réservation de places : les $floors étages et leurs réservations restent tels quels',
+      one:
+          'Garder la réservation de places : $floors étage et ses réservations restent tels quels',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'C’est aussi… (facultatif)';
 
   @override

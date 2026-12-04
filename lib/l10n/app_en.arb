@@ -8427,6 +8427,19 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
+  "@businessKindHidesNeverDeletes": {
+    "description": "#4619 the kind sheet: switching off hides, never deletes"
+  },
+  "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
+  "@businessKindKeepPlaces": {
+    "description": "#4619 the kind sheet: places in use are kept unless unticked",
+    "placeholders": {
+      "floors": {
+        "type": "int"
+      }
+    }
+  },
   "businessKindMoreTitle": "It is also… (optional)",
   "@businessKindMoreTitle": {
     "description": "#3550 the optional further kinds below the primary one"
