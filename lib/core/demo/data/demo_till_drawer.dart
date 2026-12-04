@@ -15,6 +15,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
+import 'demo_tse_signer.dart';
 
 /// #4530 -- the Demo shop's till categories, the shelves its items sit on (demo_stock_ledger.dart names them by code).
 const List<TillCategory> _demoTillCategories = [
@@ -75,6 +76,12 @@ class DemoTillDrawer implements TillDrawerPort {
 
   /// #4511 -- the business currency, whose notes and coins the tills count in.
   final String currency;
+
+  /// #4614 -- the TSE of a German business: cash paid in or out is signed first, as a transfer; null elsewhere.
+  DemoTseSigner? tse;
+
+  /// #4614 -- what the TSE signed for each entry, by its id.
+  final Map<String, Map<String, Object?>> signedEntries = {};
 
   static const _seeded = [
     DrawerTill(id: 'demo-till-front', name: 'Front counter', active: true),
@@ -340,7 +347,23 @@ class DemoTillDrawer implements TillDrawerPort {
       throw _refused(DkCode.dkl13, 'a paid-out above the limit', reason: 'above_limit', more: {'limit_minor': '$limit'});
     }
     session.entries.add(_Entry(kind, amountMinor, purchase: entry.purchaseDocumentId));
-    return _answered[requestId] = DrawerEntryMade(entryId: _id('entry'), kind: kind, amountMinor: amountMinor);
+    final id = _id('entry');
+    final signer = tse;
+    if (signer != null) {
+      final signedMinor = kind == 'paid_in' ? amountMinor : -amountMinor;
+      signedEntries[id] = signer.sign(number: id, at: DateTime.utc(2026, 11, 23, 9), grossMinor: signedMinor,
+          currency: currency, kind: 'AVTransfer');
+    }
+    return _answered[requestId] = DrawerEntryMade(entryId: id, kind: kind, amountMinor: amountMinor);
+  }
+
+  /// #4614 -- the Leipzig till's morning: the front counter opened with its float, and change paid in, signed by its
+  /// TSE.
+  Future<void> seedSignedFloat(String workspaceId) async {
+    final opened =
+        await openSession(workspaceId, requestId: 'tse-float-open', tillId: _seeded.first.id, floatMinor: 15000);
+    await cashEntry(workspaceId, requestId: 'tse-float-change', sessionId: opened.sessionId,
+        entry: const DrawerEntry(kind: 'paid_in', amountMinor: 5000, reason: 'change'));
   }
 
   @override
