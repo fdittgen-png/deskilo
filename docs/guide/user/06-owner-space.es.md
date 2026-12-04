@@ -698,7 +698,7 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 <!-- anchor: user.sessions.booking -->
 ### Clases
 
-**Público:** Miembro · Administrador · Propietario
+**Público:** Miembro · Administrador/a · Propietario
 
 Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
 

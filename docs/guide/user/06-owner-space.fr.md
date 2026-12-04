@@ -698,7 +698,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 <!-- anchor: user.sessions.booking -->
 ### Cours
 
-**Public:** Membre · Administrateur · Propriétaire
+**Public:** Membre · Administrateur·rice · Propriétaire
 
 Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
 

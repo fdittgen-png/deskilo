@@ -698,7 +698,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 <!-- anchor: user.sessions.booking -->
 ### Kurse
 
-**Zielgruppe:** Mitglied · Administrator · Inhaber
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf die Warteliste eines vollen Kurses und stornieren.
 
