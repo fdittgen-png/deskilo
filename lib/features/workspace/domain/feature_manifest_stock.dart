@@ -290,7 +290,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.counterTillSessions,
-    availableIn: {'DE'},
+    availableIn: featureCountriesGermany,
     defaultOn: false,
     since: 1069,
   ),
