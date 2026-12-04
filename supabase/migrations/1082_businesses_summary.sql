@@ -99,4 +99,4 @@ grant execute on function public.my_businesses_summary_v1() to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1081);
+select public.set_deskilo_schema_version(1082);
