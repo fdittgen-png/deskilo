@@ -6490,6 +6490,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours et ateliers : yoga, danse, musique, art.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Désactiver une fonction la masque ; rien n\'est supprimé, et la réactiver la montre telle qu\'elle était.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Garder la réservation de places : les $floors étages et leurs réservations restent tels quels',
+      one:
+          'Garder la réservation de places : $floors étage et ses réservations restent tels quels',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'C’est aussi… (facultatif)';
 
   @override
@@ -8993,6 +9010,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Période de réservation par défaut';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Livré le $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Livré le';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'Pour $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'Pour';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left restent à livrer';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Reste à livrer';
 
   @override
   String get demoEntryAction => 'Explorer l\'espace de démonstration';
@@ -31779,6 +31820,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette modification enfreint une règle des cours et rendez-vous.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Un produit de séances se vend dans la devise de l\'entreprise.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Indiquez pourquoi : une vente à crédit ou une attribution a besoin d\'un motif.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Ce produit de séances ne peut pas être vendu ou attribué ici.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
 
@@ -32626,6 +32679,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportDocCustomerStatementPeriod => 'Relevé sur une période';
+
+  @override
+  String get reportDocDeliveryNote => 'Bon de livraison';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Bon de livraison $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'Grand-livre';

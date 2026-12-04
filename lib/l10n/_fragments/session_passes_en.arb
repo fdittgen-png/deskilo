@@ -22,5 +22,17 @@
   "refusalSessionFreezeRefused": "This pass cannot be frozen for these dates.",
   "@refusalSessionFreezeRefused": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionSaleCurrency": "A session product is sold in the business's currency.",
+  "@refusalSessionSaleCurrency": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleReason": "Say why: a sale on credit or a grant needs a reason.",
+  "@refusalSessionSaleReason": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleRefused": "This session product cannot be sold or granted here.",
+  "@refusalSessionSaleRefused": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
   }
 }

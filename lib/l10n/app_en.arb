@@ -8427,6 +8427,19 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
+  "@businessKindHidesNeverDeletes": {
+    "description": "#4619 the kind sheet: switching off hides, never deletes"
+  },
+  "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
+  "@businessKindKeepPlaces": {
+    "description": "#4619 the kind sheet: places in use are kept unless unticked",
+    "placeholders": {
+      "floors": {
+        "type": "int"
+      }
+    }
+  },
   "businessKindMoreTitle": "It is also… (optional)",
   "@businessKindMoreTitle": {
     "description": "#3550 the optional further kinds below the primary one"
@@ -11849,6 +11862,45 @@
   "defaultPeriodTitle": "Default booking period",
   "@defaultPeriodTitle": {
     "description": "Shown as the title in settings screen (profile), and 1 other place."
+  },
+  "deliveryNoteDeliveredOn": "Delivered on {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Delivered on",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "For {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "For",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "{left} left to deliver",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Left to deliver",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
   },
   "demoEntryAction": "Explore the demo workspace",
   "@demoEntryAction": {
@@ -41294,6 +41346,18 @@
   "@refusalSessionRule": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
   },
+  "refusalSessionSaleCurrency": "A session product is sold in the business's currency.",
+  "@refusalSessionSaleCurrency": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleReason": "Say why: a sale on credit or a grant needs a reason.",
+  "@refusalSessionSaleReason": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleRefused": "This session product cannot be sold or granted here.",
+  "@refusalSessionSaleRefused": {
+    "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
   "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
   "@refusalSessionServiceNotOffered": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
@@ -42284,6 +42348,19 @@
   "reportDocCustomerStatementPeriod": "Statement for a period",
   "@reportDocCustomerStatementPeriod": {
     "description": "the document kind (#3839)"
+  },
+  "reportDocDeliveryNote": "Delivery note",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Delivery note {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "reportDocGeneralLedger": "General ledger",
   "@reportDocGeneralLedger": {

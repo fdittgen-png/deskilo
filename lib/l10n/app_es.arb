@@ -3680,6 +3680,8 @@
   "businessKindDescService": "Cualquier otro negocio que vende sus servicios.",
   "businessKindDescShop": "Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio.",
   "businessKindDescStudio": "Clases y cursos: yoga, danza, música, arte.",
+  "businessKindHidesNeverDeletes": "Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.",
+  "businessKindKeepPlaces": "{floors, plural, one{Mantener la reserva de puestos: la planta y sus reservas quedan como están} other{Mantener la reserva de puestos: las {floors} plantas y sus reservas quedan como están}}",
   "businessKindMoreTitle": "También es… (opcional)",
   "businessKindNameCoworking": "Espacio de coworking",
   "businessKindNameFreelancer": "Profesional independiente",
@@ -5065,6 +5067,45 @@
   "decorWindow": "Ventana",
   "defaultPeriodNone": "Sin preferencia (día completo)",
   "defaultPeriodTitle": "Período de reserva predeterminado",
+  "deliveryNoteDeliveredOn": "Entregado el {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Entregado el",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "Para {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "Para",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "quedan {left} por entregar",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Por entregar",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Explorar el espacio de demostración",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -18140,6 +18181,9 @@
   "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
   "refusalSessionRule": "Este cambio incumple una regla de las clases y citas.",
+  "refusalSessionSaleCurrency": "Un producto de sesiones se vende en la moneda del negocio.",
+  "refusalSessionSaleReason": "Indique por qué: una venta a crédito o una concesión necesita un motivo.",
+  "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí.",
   "refusalSessionServiceNotOffered": "Este servicio no se ofrece como clase, cita ni curso.",
   "refusalSessionSharedRoomPending": "Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.",
   "refusalStockConfig": "Esta configuración de existencias no es válida: el campo indicado explica el motivo.",
@@ -18721,6 +18765,19 @@
     "description": "#3673 customer statement: reportDocCustomerStatement"
   },
   "reportDocCustomerStatementPeriod": "Extracto de un periodo",
+  "reportDocDeliveryNote": "Albarán",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Albarán {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocGeneralLedger": "Libro mayor",
   "reportDocJournals": "Diarios",
   "reportDocPayments": "Informe de pagos",

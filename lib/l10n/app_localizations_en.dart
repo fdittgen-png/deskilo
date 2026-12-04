@@ -6425,6 +6425,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes and courses: yoga, dance, music, art.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Keep place booking: the $floors floors and their bookings stay as they are',
+      one: 'Keep place booking: the floor and its bookings stay as they are',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'It is also… (optional)';
 
   @override
@@ -8903,6 +8919,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Default booking period';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Delivered on $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Delivered on';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'For $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'For';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left left to deliver';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Left to deliver';
 
   @override
   String get demoEntryAction => 'Explore the demo workspace';
@@ -31422,6 +31462,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This change breaks a rule of the classes and appointments.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'A session product is sold in the business\'s currency.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Say why: a sale on credit or a grant needs a reason.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'This session product cannot be sold or granted here.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'This service is not offered as a class, an appointment or a course.';
 
@@ -32260,6 +32312,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDocCustomerStatementPeriod => 'Statement for a period';
+
+  @override
+  String get reportDocDeliveryNote => 'Delivery note';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Delivery note $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'General ledger';
