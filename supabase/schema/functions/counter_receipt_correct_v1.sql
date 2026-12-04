@@ -37,6 +37,10 @@ declare
   v_prev_tax bigint;
   v_line_gross bigint;
   v_line_tax bigint;
+  v_country text;
+  v_tse_vat jsonb;
+  v_unnamed numeric;
+  v_tx public.counter_tse_transactions;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_original_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' or coalesce(jsonb_typeof(p_body -> 'lines'), '') <> 'array' then
@@ -141,6 +145,29 @@ begin
       'specification', v_op.specification, 'specification_version', v_op.specification_version,
       'effective_from', v_op.effective_from, 'adapter', v_op.adapter, 'confirmed', v_op.confirmed),
     'corrects', jsonb_build_object('receipt_id', v_orig.id, 'number', v_orig.number, 'reason', left(coalesce(p_body ->> 'reason', ''), 200)));
+  -- #4369 -- under Germany's register obligation a correction is final once the TSE signed it, or with its outage recorded:
+  -- its own transaction, the amounts per VAT rate it credits, negative, as the server computed them here
+  select w.country_code into v_country from public.workspaces w where w.id = p_workspace_id;
+  if v_country = 'DE' and v_regime = 'register_required' then
+    select min(g.pct) filter (where public.counter_tse_vat_rate(g.pct) is null),
+           coalesce(jsonb_agg(jsonb_build_object('vat_rate', public.counter_tse_vat_rate(g.pct), 'amount', public.counter_tse_amount(-g.gross))
+                              order by g.pct desc), '[]'::jsonb)
+      into v_unnamed, v_tse_vat
+      from (select coalesce((x #>> '{line,vat_percent}')::numeric, 0) pct, sum((x #>> '{line,commercial,amounts,gross_minor}')::bigint)::bigint gross
+              from jsonb_array_elements(v_rows) x group by 1) g;
+    if v_unnamed is not null then
+      perform public.refuse('DKL02', jsonb_build_object('reason', 'tse_vat_rate', 'vat_percent', trim_scale(v_unnamed)::text),
+        'the TSE knows no such VAT rate');
+    end if;
+    select * into v_tx from public.counter_tse_transactions t
+     where t.workspace_id = p_workspace_id and t.correction_request_id = p_request_id and t.state in ('signed', 'failed');
+    if v_tx.id is null or v_tx.corrects_receipt_id is distinct from v_orig.id
+       or v_tx.signed_data -> 'amounts_per_vat_rate' <> v_tse_vat then
+      perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_unsigned', 'operation', 'sign_fiscal', 'country', v_country,
+        'amounts_per_vat_rate', v_tse_vat), 'a German correction is final once the TSE signed it, or with its outage recorded');
+    end if;
+    v_frozen := v_frozen || jsonb_build_object('tse', public.counter_tse_block(v_tx));
+  end if;
   insert into public.counter_receipts (workspace_id, state, kind, currency, price_basis, financial_subject_id, source_kind, source_ref,
                                        corrects_receipt_id, number, frozen, total_minor, tax_minor, operation_id, fiscal_assumption,
                                        created_by_member_id, finalized_by_member_id, finalized_at)
