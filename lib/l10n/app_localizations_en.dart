@@ -15338,6 +15338,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Software version';
 
   @override
+  String get goodsDeliverAction => 'Deliver';
+
+  @override
+  String get goodsDeliverDone => 'Delivered.';
+
+  @override
+  String get goodsDeliverMalformed => 'Type a quantity, such as 2 or 1.5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'At most $left is left to deliver.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'A quantity delivered is not below zero.';
+
+  @override
+  String get goodsDeliverNothing => 'Type a quantity on at least one line.';
+
+  @override
+  String get goodsDeliverQuantity => 'Quantity delivered now';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Deliver goods';
+
+  @override
+  String get goodsDeliveriesTitle => 'Deliveries';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'This document or one of its lines cannot be delivered: only the goods of an issued invoice or an accepted quote are.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Goods deliveries are off in this business: the invoice took its goods out when it was issued.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'A line whose pieces are named is delivered whole.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$date: $_temp0';
+  }
+
+  @override
+  String get goodsLineDone => 'Delivered in full';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left of $ordered left to deliver';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'To deliver';
+
+  @override
   String get groupAnnounceOnly => 'Only admins can post';
 
   @override

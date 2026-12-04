@@ -15478,6 +15478,75 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Softwarestand';
 
   @override
+  String get goodsDeliverAction => 'Liefern';
+
+  @override
+  String get goodsDeliverDone => 'Geliefert.';
+
+  @override
+  String get goodsDeliverMalformed =>
+      'Geben Sie eine Menge ein, etwa 2 oder 1,5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'Höchstens $left ist noch zu liefern.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'Eine gelieferte Menge ist nicht negativ.';
+
+  @override
+  String get goodsDeliverNothing =>
+      'Geben Sie mindestens bei einer Zeile eine Menge ein.';
+
+  @override
+  String get goodsDeliverQuantity => 'Jetzt gelieferte Menge';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Waren liefern';
+
+  @override
+  String get goodsDeliveriesTitle => 'Lieferungen';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'Dieses Dokument oder eine seiner Zeilen kann nicht geliefert werden: nur die Waren einer ausgestellten Rechnung oder eines angenommenen Angebots.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Warenlieferungen sind in diesem Unternehmen ausgeschaltet: die Rechnung hat ihre Waren bei der Ausstellung ausgebucht.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'Eine Zeile mit benannten Stücken wird vollständig geliefert.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen',
+      one: '1 Zeile',
+    );
+    return '$date: $_temp0';
+  }
+
+  @override
+  String get goodsLineDone => 'Vollständig geliefert';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left von $ordered noch zu liefern';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'Zu liefern';
+
+  @override
   String get groupAnnounceOnly => 'Nur Admins dürfen schreiben';
 
   @override

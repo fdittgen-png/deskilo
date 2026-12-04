@@ -16,12 +16,15 @@ import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../domain/einvoice_gateway.dart';
+import '../../domain/goods_delivery.dart';
 import '../../providers/money_providers.dart';
 import '../dunning_hold_actions.dart';
+import '../goods_delivery_section.dart';
 import '../invoice_actions.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
+import '../screens/money_view_data.dart';
 import 'invoice_detail_sections.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_sheet_actions.dart';
@@ -268,6 +271,16 @@ class _InvoiceDetailBody extends ConsumerWidget {
 
               ReminderEvidenceList(invoiceId: invoice.id),
               ...sections.amounts(context, association: association),
+              // #4561 — with goods deliveries on, an issued invoice's goods leave on deliveries of their own
+              if (canIssue && !invoice.isVoided &&
+                  MoneyViewData.gates(ref).goodsDeliveryOn)
+                GoodsDeliverySection(
+                  workspaceId: invoice.workspaceId,
+                  source: GoodsDeliverySource.invoice,
+                  sourceId: invoice.id,
+                  lines: goodsLinesOf(invoice.lines),
+                  canDeliver: true,
+                ),
 
               // #804 — the trail, both directions. A settlement names
               // every invoice inside it AND their positions; a settled

@@ -61,7 +61,8 @@ void main() {
     expect(_path(container), '/stock');
     expect(find.text('12.5 kg'), findsOneWidget);
     expect(find.text('0.999999 l'), findsOneWidget, reason: 'three thirds of a litre, exactly');
-    expect(find.text('36 piece'), findsOneWidget);
+    // #4561: 36 mugs in the main store less the 12 the Demo's mugs invoice delivered
+    expect(find.text('24 piece'), findsOneWidget);
 
     await tester.tap(find.text(_en.stockTabMovements));
     await tester.pumpAndSettle();
@@ -94,7 +95,7 @@ void main() {
     container.read(routerProvider).go('/stock');
     await _settle(tester);
     expect(find.text('32.5 kg'), findsOneWidget, reason: '12.5 kg and the 20 kg that were put away');
-    expect(find.text('30 piece'), findsOneWidget, reason: '36 mugs less the 6 that moved');
+    expect(find.text('18 piece'), findsOneWidget, reason: '24 mugs less the 6 that moved');
     expect(find.text('16 piece'), findsOneWidget, reason: '12 on the shelf less the 2 sold, and the 6 that moved there');
     expect(find.text('TRANSIT'), findsNothing, reason: 'the in-transit place is a place of its own, not a filter');
     expect(find.textContaining('TRANSIT'), findsOneWidget, reason: 'the 6 mugs loaded for the branch are on the way, and the screen says where');
@@ -120,7 +121,7 @@ void main() {
     container.read(routerProvider).go('/stock?item=demo-item-beans');
     await _settle(tester);
     expect(find.text('12.5 kg'), findsOneWidget);
-    expect(find.text('36 piece'), findsNothing, reason: 'the mugs are another item');
+    expect(find.text('24 piece'), findsNothing, reason: 'the mugs are another item');
     expect(find.text('24 l'), findsNothing, reason: 'and so is the milk');
   });
 

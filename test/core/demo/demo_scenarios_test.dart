@@ -134,6 +134,7 @@ import '../../helpers/demo_assistant_journeys.dart';
 import '../../helpers/demo_cash_reasons_journey.dart';
 import '../../helpers/demo_credit_note_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
+import '../../helpers/demo_goods_delivery_journey.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
@@ -2049,6 +2050,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'request never issues twice, and its customer declares it paid in one '
     'declaration apart from the monthly ones',
     (_) => standaloneInvoiceJourney(),
+  ),
+  // #4561 — goods leave on a delivery of their own: the mugs invoice keeps eight to deliver after its first delivery.
+  WorkspaceFeature.goodsDelivery: _action(
+    _owner,
+    'Ada invoiced twenty mugs and delivered twelve: the invoice took nothing out of the store at its issue and its '
+    'delivery took twelve; nine more are refused, the last eight are delivered once, the same request answers the '
+    'same delivery, and the invoice has nothing left to deliver',
+    (_) => goodsDeliveryJourney(),
   ),
   // #4558 — a credit note of a goods invoice: one of three mugs credited and back in the store.
   WorkspaceFeature.invoiceCreditNotes: _action(

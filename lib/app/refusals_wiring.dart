@@ -4,6 +4,7 @@
 // (lib/core/trace/feature_refusals.dart). Composed here, where the features
 // are; installed by main.dart before the first screen, and by the tests'
 // own configuration (test/flutter_test_config.dart).
+import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
 import '../features/profile/presentation/app_availability_refusal_words.dart';
 import '../features/sessions/presentation/session_refusal_words.dart';
@@ -12,6 +13,7 @@ import '../features/stock/presentation/stock_refusal_words.dart';
 /// Registers the refusal words of every feature that owns codes.
 void registerFeatureRefusals() {
   registerMoneyRefusals();
+  registerGoodsDeliveryRefusals();
   registerStockRefusals();
   registerAppAvailabilityRefusals();
   registerSessionRefusals();
