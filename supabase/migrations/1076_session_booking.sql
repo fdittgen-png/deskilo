@@ -17,7 +17,8 @@
 --     same request with another payload is refused, the same booking under another request id is refused by the one live
 --     booking per person and session (S1).
 --   * book_session_once: the person themselves (makeReservations), or whoever books for others (manageReservations) or
---     manages the services, for a local customer too; an assistant's delegation is refused here. Under the session's lock:
+--     manages the services, for a local customer too; an assistant's delegation is refused here. Under the person's lock
+--     then the session's:
 --     a scheduled session whose booking window is open, a place left (live bookings under the capacity), no overlapping
 --     session of the same person, fewer places held than the rule allows. With session passes on, what pays is taken in the
 --     same transaction (S4.A's session_entitlement_take): nothing to take refuses and books nothing. With them off, only a
@@ -80,8 +81,8 @@ returns jsonb language sql stable security definer set search_path = public as $
     'offer_hold_minutes', (public.setting_value(p_workspace_id, 'sessions.offer_hold_minutes') #>> '{}')::int)
   from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
 $fn$;
-revoke execute on function public.session_booking_rules(uuid, uuid) from public, anon;
-grant execute on function public.session_booking_rules(uuid, uuid) to authenticated;
+-- read by the booking commands only: a caller reads a service's rules through its own business's settings and services
+revoke execute on function public.session_booking_rules(uuid, uuid) from public, anon, authenticated;
 
 -- ── 2. the rule versions ───────────────────────────────────────────────────────────────────────────────────────────
 create table public.session_rule_versions (
@@ -198,7 +199,10 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  -- the session's lock: every booking and cancelling of one session takes it, so the last place goes to one person
+  -- the person's lock first, then the session's, in that order for every booking: two bookings of one person (another
+  -- session at the same hour, one place too many) are judged one after the other; the session's lock gives its last place
+  -- to one person
+  perform pg_advisory_xact_lock(hashtextextended('session_member:' || p_member_id::text, 0));
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id for update;
   if v_s.id is null or v_s.state <> 'scheduled' then
     perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this session cannot be booked');
