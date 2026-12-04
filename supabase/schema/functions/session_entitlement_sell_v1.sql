@@ -18,6 +18,9 @@ declare
   v_invoice uuid;
   v_line_id uuid;
 begin
+  if char_length(btrim(coalesce(p_reason, ''))) > 200 then
+    perform public.refuse('DKO07', '{"reason": "reason_too_long"}'::jsonb, 'a reason is at most 200 characters');
+  end if;
   if p_request_id is null or v_policy not in ('settled', 'credit') then
     perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
   end if;
@@ -60,7 +63,7 @@ begin
   values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,
           v_today + v_p.validity_days - 1, case when v_policy = 'credit' then 'active' else 'pending' end, 'sale', v_line_id,
           v_invoice, p_request_id, case when v_policy = 'credit' then v_me end,
-          case when v_policy = 'credit' then left(btrim(p_reason), 200) end)
+          case when v_policy = 'credit' then btrim(p_reason) end)
   returning * into v_e;
   return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', v_invoice, 'state', v_e.state, 'replayed', false);
 end;

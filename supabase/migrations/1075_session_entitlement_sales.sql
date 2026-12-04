@@ -85,6 +85,9 @@ declare
   v_invoice uuid;
   v_line_id uuid;
 begin
+  if char_length(btrim(coalesce(p_reason, ''))) > 200 then
+    perform public.refuse('DKO07', '{"reason": "reason_too_long"}'::jsonb, 'a reason is at most 200 characters');
+  end if;
   if p_request_id is null or v_policy not in ('settled', 'credit') then
     perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
   end if;
@@ -127,7 +130,7 @@ begin
   values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,
           v_today + v_p.validity_days - 1, case when v_policy = 'credit' then 'active' else 'pending' end, 'sale', v_line_id,
           v_invoice, p_request_id, case when v_policy = 'credit' then v_me end,
-          case when v_policy = 'credit' then left(btrim(p_reason), 200) end)
+          case when v_policy = 'credit' then btrim(p_reason) end)
   returning * into v_e;
   return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', v_invoice, 'state', v_e.state, 'replayed', false);
 end;
@@ -148,6 +151,9 @@ begin
   if not public.has_permission(p_workspace_id, 'manageServices') then
     perform public.refuse('DKN01', null, 'a session product is granted by whoever manages the services');
   end if;
+  if char_length(btrim(coalesce(p_reason, ''))) > 200 then
+    perform public.refuse('DKO07', '{"reason": "reason_too_long"}'::jsonb, 'a reason is at most 200 characters');
+  end if;
   if p_request_id is null or btrim(coalesce(p_reason, '')) = '' then
     perform public.refuse('DKO07', '{"reason": "grant_reason"}'::jsonb, 'a grant names its request and says why');
   end if;
@@ -161,7 +167,7 @@ begin
   insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
                                            state, source_kind, granted_by_member_id, grant_reason, request_id)
   values (p_workspace_id, p_holder, v_p.id, public.session_entitlement_snapshot(v_p), v_p.sessions, v_today,
-          v_today + v_p.validity_days - 1, 'active', 'grant', v_me, left(btrim(p_reason), 200), p_request_id)
+          v_today + v_p.validity_days - 1, 'active', 'grant', v_me, btrim(p_reason), p_request_id)
   returning * into v_e;
   return jsonb_build_object('entitlement_id', v_e.id, 'state', v_e.state, 'replayed', false);
 end;
