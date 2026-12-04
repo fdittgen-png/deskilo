@@ -31615,6 +31615,42 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'Esta persona tiene reservada otra sesión a esa hora.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'La reserva de esta sesión está cerrada: empieza demasiado pronto.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'Esta sesión está completa y no tiene lista de espera. Elija otra sesión.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'Aquí solo puede reservar para usted.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'Esta sesión no se puede reservar: no está en el horario.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'La reserva de esta sesión aún no está abierta: inténtelo más cerca del día.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'Esta sesión es de pago y los bonos de sesiones están desactivados aquí: nada puede pagarla todavía.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'Esta persona ya tiene tantas plazas como permite la empresa. Cancele una primero.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'Esta reserva no se puede cancelar aquí.';
+
+  @override
   String get refusalSessionClosedDay => 'La empresa está cerrada ese día.';
 
   @override
@@ -31654,12 +31690,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nada de lo que tiene esta persona paga esta sesión.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'La plaza que se le reservaba ha pasado a la siguiente persona.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'Este profesional no ofrece este servicio.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'Esta solicitud ya se envió para otra cosa. Empiece de nuevo.';
 
   @override
   String get refusalSessionRoomRequired =>

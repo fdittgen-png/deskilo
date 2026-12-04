@@ -38,22 +38,24 @@
 -- request; DKO03 nothing pays for the session (S4.A); DKN01 the feature is off.
 
 -- ── 1. the rules ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
 insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
    edit_permission, floor_value, editable, choices, source, note)
 values
-('sessions.booking_opens_days', 'int', '14'::jsonb, 0, 365, 'days', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many days before a session it can be booked.'),
 ('sessions.booking_closes_minutes', 'int', '0'::jsonb, 0, 10080, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many minutes before a session its booking closes. 0 keeps it open until the start.'),
+('sessions.booking_opens_days', 'int', '14'::jsonb, 0, 365, 'days', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many days before a session it can be booked.'),
 ('sessions.cancel_deadline_hours', 'int', '12'::jsonb, 0, 720, 'hours', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'Until how many hours before a session a booking is cancelled in time. A booking keeps the deadline it was made under.'),
 ('sessions.late_cancel_cost', 'enum', '"credit"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["credit","nothing"]'::jsonb, 'session booking (#3632)', 'What a late cancellation costs: credit = the session the booking used stays spent; nothing = it comes back.'),
-('sessions.no_show_cost', 'enum', '"credit"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["credit","nothing"]'::jsonb, 'session booking (#3632)', 'What a booking nobody came to costs: credit = the session it used stays spent; nothing = it comes back.'),
+('sessions.max_places_per_person', 'int', '0'::jsonb, 0, 100, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many sessions to come one person may hold at a time. 0 sets no limit.'),
 ('sessions.min_participants', 'int', '0'::jsonb, 0, 1000, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'The smallest number of participants a session is held for. 0 holds every session.'),
 ('sessions.min_participants_check_hours', 'int', '2'::jsonb, 0, 168, 'hours', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many hours before a session its number of participants is checked against the smallest class.'),
-('sessions.max_places_per_person', 'int', '0'::jsonb, 0, 100, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How many sessions to come one person may hold at a time. 0 sets no limit.'),
+('sessions.no_show_cost', 'enum', '"credit"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["credit","nothing"]'::jsonb, 'session booking (#3632)', 'What a booking nobody came to costs: credit = the session it used stays spent; nothing = it comes back.'),
+('sessions.offer_hold_minutes', 'int', '30'::jsonb, 5, 1440, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How long a place offered to a waiting person who must act is held for them.'),
 ('sessions.waiting_list', 'bool', 'true'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'Whether a full session keeps a waiting list.'),
-('sessions.waiting_promote_until_minutes', 'int', '60'::jsonb, 0, 10080, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'Until how many minutes before a session a freed place goes to the first person waiting; after that nobody is moved in without asking.'),
-('sessions.offer_hold_minutes', 'int', '30'::jsonb, 5, 1440, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'How long a place offered to a waiting person who must act is held for them.')
+('sessions.waiting_promote_until_minutes', 'int', '60'::jsonb, 0, 10080, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'session booking (#3632)', 'Until how many minutes before a session a freed place goes to the first person waiting; after that nobody is moved in without asking.')
 on conflict (key) do nothing;
+-- END GENERATED SEED
 
 -- audience: all row readers (a service's booking rules are as readable as its duration)
 alter table public.services
@@ -543,6 +545,14 @@ begin
   end if;
 end
 $cron$;
+
+-- ── 9. the export writes the rules, the requests and the notices whole, to whoever manages the services ──
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('session_rule_versions', 'manageServices'),
+('session_requests', 'manageServices'),
+('session_notices', 'manageServices');
+-- END EXPORT TABLE ROWS
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1077);

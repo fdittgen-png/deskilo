@@ -31698,6 +31698,42 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'Diese Person ist zu dieser Zeit in einer anderen Sitzung gebucht.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'Die Buchung dieser Sitzung ist geschlossen: sie beginnt zu bald.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'Diese Sitzung ist voll und führt keine Warteliste. Wählen Sie eine andere Sitzung.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'Sie können hier nur für sich selbst buchen.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'Diese Sitzung kann nicht gebucht werden: sie steht nicht im Plan.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'Diese Sitzung kann noch nicht gebucht werden: versuchen Sie es näher am Termin.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'Diese Sitzung ist kostenpflichtig, und Sitzungspässe sind hier ausgeschaltet: noch kann nichts sie bezahlen.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'Diese Person hat bereits so viele Plätze, wie das Unternehmen erlaubt. Stornieren Sie zuerst einen.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'Diese Buchung kann hier nicht storniert werden.';
+
+  @override
   String get refusalSessionClosedDay =>
       'Das Unternehmen ist an diesem Tag geschlossen.';
 
@@ -31738,12 +31774,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'Der für Sie gehaltene Platz ist an die nächste Person gegangen.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'Diese Fachkraft bietet diese Leistung nicht an.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'Die Fachkraft ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
 
   @override
   String get refusalSessionRoomRequired =>

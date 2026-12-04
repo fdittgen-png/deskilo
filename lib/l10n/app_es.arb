@@ -18162,6 +18162,42 @@
   "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Una cita no va en el horario: se toma en el tiempo libre del profesional.",
   "refusalSessionBookedChangeWaits": "Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.",
+  "refusalSessionBookingClash": "Esta persona tiene reservada otra sesión a esa hora.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "La reserva de esta sesión está cerrada: empieza demasiado pronto.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Esta sesión está completa y no tiene lista de espera. Elija otra sesión.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Aquí solo puede reservar para usted.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Esta sesión no se puede reservar: no está en el horario.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "La reserva de esta sesión aún no está abierta: inténtelo más cerca del día.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Esta sesión es de pago y los bonos de sesiones están desactivados aquí: nada puede pagarla todavía.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Esta persona ya tiene tantas plazas como permite la empresa. Cancele una primero.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Esta reserva no se puede cancelar aquí.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "La empresa está cerrada ese día.",
   "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
   "refusalSessionCourseSeriesRequired": "Un curso se pone en el horario con su serie.",
@@ -18172,8 +18208,16 @@
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
   "refusalSessionNotARecurrence": "Esta entrada no tiene sesión ese día.",
   "refusalSessionNothingToTake": "Nada de lo que tiene esta persona paga esta sesión.",
+  "refusalSessionOfferExpired": "La plaza que se le reservaba ha pasado a la siguiente persona.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
   "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
+  "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
   "refusalSessionRule": "Este cambio incumple una regla de las clases y citas.",

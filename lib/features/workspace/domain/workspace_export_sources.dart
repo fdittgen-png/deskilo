@@ -411,6 +411,9 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
+  // #3632 — the rules a booking was made under, its requests and what each person was told.
+  ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'),
+  ExportSource.everyColumn('session_notices'),
   // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
   ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
