@@ -110,6 +110,7 @@ class _WhoAndWhere extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _ChipGroup(
+          key: const ValueKey('session-timetable-service-group'),
           title: l10n.sessionTimetableService,
           fieldKey: 'service',
           choices: {for (final s in services) s.id: s.name},
@@ -119,6 +120,7 @@ class _WhoAndWhere extends ConsumerWidget {
         ),
         const FormGap(),
         _ChipGroup(
+          key: const ValueKey('session-timetable-practitioner-group'),
           title: l10n.sessionTimetablePractitioner,
           fieldKey: 'practitioner',
           choices: {
@@ -133,6 +135,7 @@ class _WhoAndWhere extends ConsumerWidget {
         if (draft.roomNeeded) ...[
           const FormGap(),
           _ChipGroup(
+            key: const ValueKey('session-timetable-room-group'),
             title: l10n.sessionTimetableRoom,
             fieldKey: 'room',
             choices: {
@@ -152,6 +155,7 @@ class _WhoAndWhere extends ConsumerWidget {
 /// One choice of the sheet as chips under its title, with the error the form names for it below them.
 class _ChipGroup extends StatelessWidget {
   const _ChipGroup({
+    super.key,
     required this.title,
     required this.fieldKey,
     required this.choices,
@@ -177,6 +181,7 @@ class _ChipGroup extends StatelessWidget {
     children: [
       Text(title, style: Theme.of(context).textTheme.titleSmall),
       AppChoiceChips<String>(
+        key: ValueKey('session-timetable-$fieldKey-chips'),
         choices: [
           for (final e in choices.entries)
             AppChoice(
@@ -219,6 +224,7 @@ class _WhenAndHow extends StatelessWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         AppChoiceChips<int>(
+          key: const ValueKey('session-timetable-days'),
           choices: [
             for (final d in days)
               AppChoice(
@@ -304,6 +310,7 @@ class _WhenAndHow extends StatelessWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         AppChoiceChips<DstPolicy>(
+          key: const ValueKey('session-timetable-dst'),
           choices: [
             AppChoice(
               value: DstPolicy.earlier,
