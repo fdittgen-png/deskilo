@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3926 — at the desk, cash is a menu group: Finance holds a Cash group
-// whose entries are the cash page's doors — money in and out, and the bank
-// statements — each shown only with its own right and flag, the group absent
-// when neither shows. The cash page goes to the first door the person may
-// open (in and out, else the purchases, else the money page). On a phone the
-// menu keeps its Cash entry and the page stays.
+// #3926 — at the desk, the cash page's doors are entries of the menu: Cash &
+// accounting holds money in and out and the bank statements, under its
+// Operations level (directly in the group for a person it shows one level
+// only), each shown only with its own right and flag, neither when neither
+// shows. The cash page goes to the first door the person may open (in and
+// out, else the purchases, else the money page). On a phone the menu keeps
+// its Cash entry and the page stays.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
-import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_statements_sheet.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/menu_groups.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -50,24 +51,11 @@ class _Person implements AccessContext {
   bool featureEnabled(WorkspaceFeature feature) => features.contains(feature);
 }
 
-Finder _group(String id) => find.byWidgetPredicate(
-  (widget) => widget is DrawerGroup && widget.id == id,
-);
-
-Future<void> _openGroup(WidgetTester tester, String id) async {
-  final group = _group(id);
-  expect(group, findsOneWidget);
-  final title = tester.widget<DrawerGroup>(group).title;
-  final heading = find.descendant(of: group, matching: find.text(title)).first;
-  await tester.ensureVisible(heading);
-  await tester.tap(heading);
-  await tester.pumpAndSettle();
-}
-
 Future<void> _pumpMenu(
   WidgetTester tester, {
   required bool permanent,
   required Set<WorkspacePermission> permissions,
+  Set<WorkspaceFeature> features = _cashFeatures,
   Size size = const Size(1440, 2400),
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
@@ -103,7 +91,7 @@ Future<void> _pumpMenu(
     size: size,
     overrides: [
       ...standardTestOverrides(workspace: workspace),
-      enabledFeaturesSyncProvider.overrideWithValue(_cashFeatures),
+      enabledFeaturesSyncProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(permissions),
     ],
   );
@@ -190,11 +178,10 @@ void main() {
     testWidgets('at the desk ${role.name} finds exactly the cash doors their '
         'rights open', (tester) async {
       await _pumpMenu(tester, permanent: true, permissions: role.rights);
-      if (role.entries.isEmpty) {
-        expect(_group('cash'), findsNothing);
+      if (menuGroupShown('finance')) {
+        await openMenuGroupWhole(tester, 'finance');
       } else {
-        await _openGroup(tester, 'finance');
-        await _openGroup(tester, 'cash');
+        expect(role.entries, isEmpty);
       }
       for (final key in const [
         'drawer-cash-in-out',
@@ -206,22 +193,57 @@ void main() {
           reason: key,
         );
       }
+      // With these features the group shows one level only: no heading.
+      expect(menuLevelsOf(tester, 'finance'), isEmpty);
+      for (final key in role.entries) {
+        expect(menuPlaceOf(tester, key), 'finance', reason: key);
+      }
       expect(find.byKey(const ValueKey('drawer-cash')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('on a phone the menu keeps its Cash entry and no Cash group', (
+  testWidgets('where the group also holds a report and a setting, the cash '
+      'doors sit under Operations, there as soon as the group opens', (
     tester,
   ) async {
+    await _pumpMenu(
+      tester,
+      permanent: true,
+      permissions: {
+        WorkspacePermission.viewFinances,
+        WorkspacePermission.manageBilling,
+      },
+      features: {
+        ..._cashFeatures,
+        WorkspaceFeature.invoicing,
+        WorkspaceFeature.vatManagement,
+      },
+    );
+    await openMenuGroup(tester, 'finance');
+    expect(menuLevelsOf(tester, 'finance'), [
+      'finance-operations',
+      'finance-reports',
+      'finance-setup',
+    ]);
+    for (final key in ['drawer-cash-in-out', 'drawer-bank-statements']) {
+      expect(menuPlaceOf(tester, key), 'finance-operations', reason: key);
+    }
+    expect(find.byKey(const ValueKey('drawer-cash')), findsNothing);
+  });
+
+  testWidgets('on a phone the menu keeps its Cash entry and none of the '
+      'desk\'s cash doors', (tester) async {
     await _pumpMenu(
       tester,
       permanent: false,
       permissions: {WorkspacePermission.viewFinances},
     );
-    expect(_group('cash'), findsNothing);
-    await _openGroup(tester, 'finance');
+    await openMenuGroupWhole(tester, 'finance');
     expect(find.byKey(const ValueKey('drawer-cash')), findsOneWidget);
+    for (final key in ['drawer-cash-in-out', 'drawer-bank-statements']) {
+      expect(find.byKey(ValueKey(key)), findsNothing, reason: key);
+    }
   });
 
   // The statements open as a sheet over the desk: at 1024 as at 1440 it
@@ -235,8 +257,7 @@ void main() {
         permissions: {WorkspacePermission.viewFinances},
         size: size,
       );
-      await _openGroup(tester, 'finance');
-      await _openGroup(tester, 'cash');
+      await openMenuGroupWhole(tester, 'finance');
       await tester.tap(find.byKey(const ValueKey('drawer-bank-statements')));
       await tester.pumpAndSettle();
       final sheet = find.byType(BankStatementsView);

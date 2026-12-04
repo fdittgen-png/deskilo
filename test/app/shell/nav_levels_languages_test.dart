@@ -1,0 +1,149 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The two levels of the business menu read as two levels in every language
+// at enlarged text: in the drawer of a phone (390) and in the sidebar of a
+// wide window (1440), at a text scale of 1.3, with every group and every
+// second level open, nothing overflows and no heading of a level is cut. A
+// group's own title keeps its one line and its ellipsis, as an entry's
+// label does. A level's heading has no icon, starts where its group's title
+// starts, and is drawn smaller and quieter than it. Measured in the app's
+// own font: the test font's letters are squares.
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/shell/shell_drawer.dart';
+import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart';
+import 'package:deskilo/core/locale/locale_controller.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/menu_groups.dart';
+import '../../helpers/mock_providers.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
+
+const _languages = ['en', 'fr', 'de', 'es', 'it'];
+
+/// The app for an owner of a business with every feature, in [language], at
+/// [size] and at a text scale of 1.3.
+Future<void> _pump(WidgetTester tester, Size size, String language) async {
+  SharedPreferences.setMockInitialValues({});
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  final features = WorkspaceFeature.values.toSet();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(
+          workspace: FakeWorkspaceRepository.withWorkspace(
+            featureFlags: {for (final f in features) f.name: true},
+          ),
+        ),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
+        webShellProvider.overrideWithValue(true),
+        localeStoreProvider.overrideWithValue(
+          InMemoryLocaleStore()..languageCode = language,
+        ),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// The heading of the group or level [id]: its title's text.
+Finder _heading(WidgetTester tester, String id) => find
+    .descendant(
+      of: menuGroup(id),
+      matching: find.text(tester.widget<DrawerGroup>(menuGroup(id)).title),
+    )
+    .first;
+
+/// The headings of second levels that are cut, after every group and level
+/// was opened; at least one level per language is measured.
+Future<List<String>> _cutHeadings(WidgetTester tester) async {
+  final tree = await menuTreeDrawn(tester);
+  await tester.pumpAndSettle();
+  final levels = [
+    for (final shape in tree.values)
+      if (shape is Map) ...shape.keys.cast<String>(),
+  ];
+  expect(levels, hasLength(11), reason: 'every level of the menu is drawn');
+  return [
+    for (final id in levels)
+      if (tester
+          .renderObject<RenderParagraph>(_heading(tester, id))
+          .didExceedMaxLines)
+        '$id: ${tester.widget<DrawerGroup>(menuGroup(id)).title}',
+  ];
+}
+
+void main() {
+  setUpAll(loadRealFonts);
+
+  for (final language in _languages) {
+    testWidgets('$language at 390, text 1.3: the drawer with every level '
+        'open cuts no level heading and overflows nowhere', (tester) async {
+      await _pump(tester, const Size(390, 844), language);
+      tester
+          .firstState<ScaffoldState>(
+            find.byWidgetPredicate((w) => w is Scaffold && w.drawer != null),
+          )
+          .openDrawer();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('shell-drawer')), findsOneWidget);
+      expect(await _cutHeadings(tester), isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('$language at 1440, text 1.3: the sidebar with every level '
+        'open cuts no level heading and overflows nowhere', (tester) async {
+      await _pump(tester, const Size(1440, 900), language);
+      expect(find.byKey(const ValueKey('shell-sidebar')), findsOneWidget);
+      expect(await _cutHeadings(tester), isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a level\'s heading is quieter than its group\'s: no icon, the '
+      'column of the group\'s title, a smaller and dimmer text', (
+    tester,
+  ) async {
+    await _pump(tester, const Size(1440, 900), 'en');
+    await openMenuGroup(tester, 'sales');
+    await tester.pumpAndSettle();
+    final group = _heading(tester, 'sales');
+    final level = _heading(tester, 'sales-setup');
+    expect(
+      tester.getTopLeft(level).dx,
+      tester.getTopLeft(group).dx,
+      reason: 'a level starts where its group\'s title starts',
+    );
+    Finder icons(String id) => find.descendant(
+      of: find
+          .ancestor(of: _heading(tester, id), matching: find.byType(ListTile))
+          .first,
+      matching: find.byType(Icon),
+    );
+    // A group: its own icon and the chevron. A level: the chevron only.
+    expect(icons('sales'), findsNWidgets(2));
+    expect(icons('sales-setup'), findsOneWidget);
+    TextStyle style(Finder heading) =>
+        tester.renderObject<RenderParagraph>(heading).text.style!;
+    expect(style(level).fontSize, lessThan(style(group).fontSize!));
+    final scheme = Theme.of(tester.element(level)).colorScheme;
+    expect(style(level).color, scheme.onSurfaceVariant);
+    expect(style(group).color, isNot(scheme.onSurfaceVariant));
+    // Still a target of full height for a finger.
+    final tile = find
+        .ancestor(of: level, matching: find.byType(ListTile))
+        .first;
+    expect(tester.getSize(tile).height, greaterThanOrEqualTo(48));
+  });
+}

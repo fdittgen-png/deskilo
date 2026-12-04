@@ -31,13 +31,33 @@ List<String> menuEntriesOf(WidgetTester tester, String id) {
           .map((e) => (e.widget as DrawerTile).entry.key),
   };
   return [
-    for (final e in find
-        .descendant(of: menuGroup(id), matching: find.byType(DrawerTile))
-        .evaluate())
+    for (final e
+        in find
+            .descendant(of: menuGroup(id), matching: find.byType(DrawerTile))
+            .evaluate())
       if (!inLevels.contains((e.widget as DrawerTile).entry.key))
         (e.widget as DrawerTile).entry.key,
   ];
 }
+
+/// The id of the group or second level the entry [key] is drawn in; null
+/// while the entry is not built.
+String? menuPlaceOf(WidgetTester tester, String key) {
+  final tile = find.byKey(ValueKey(key));
+  if (tile.evaluate().isEmpty) return null;
+  return tester
+      .widget<DrawerGroup>(
+        find.ancestor(of: tile, matching: find.byType(DrawerGroup)).first,
+      )
+      .id;
+}
+
+/// Whether the group [id] shows anything: a group that holds no entry for
+/// this person draws no heading.
+bool menuGroupShown(String id) => find
+    .descendant(of: menuGroup(id), matching: find.byType(ExpansionTile))
+    .evaluate()
+    .isNotEmpty;
 
 bool _isOpen(Finder group) => find
     .descendant(

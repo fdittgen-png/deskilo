@@ -53,9 +53,8 @@ Future<GoRouter> _pump(WidgetTester tester, Size size) async {
     ),
   );
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(
-    tester.element(find.byType(DeskiloApp)),
-  ).read(routerProvider);
+  return ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)))
+      .read(routerProvider);
 }
 
 Future<void> _go(WidgetTester tester, GoRouter router, String path) async {
@@ -267,9 +266,8 @@ void main() {
       tester.widget(_key('rail-group-sales-reports')),
       isA<SubmenuButton>(),
     );
-    final scheme = Theme.of(
-      tester.element(_key('rail-drawer-payment-methods')),
-    ).colorScheme;
+    final scheme = Theme.of(tester.element(_key('rail-drawer-payment-methods')))
+        .colorScheme;
     Color? background(String key) => tester
         .widget<MenuItemButton>(_key(key))
         .style

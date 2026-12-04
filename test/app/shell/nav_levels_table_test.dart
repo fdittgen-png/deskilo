@@ -259,77 +259,76 @@ void main() {
 
   group('a level that holds nothing for a person is absent, and a group '
       'left with one level lists its entries directly', () {
-    for (final (name, rights, group, shape) in <(
-      String,
-      Set<WorkspacePermission>,
-      String,
-      Object?,
-    )>[
-      (
-        'who manages members and roles: two levels',
-        {WorkspacePermission.manageMembers, WorkspacePermission.manageRoles},
-        'people',
-        {
-          'people-operations': ['members'],
-          'people-setup': ['roles'],
-        },
-      ),
-      (
-        'who manages members only: one list',
-        {WorkspacePermission.manageMembers},
-        'people',
-        ['members'],
-      ),
-      (
-        'who configures payments only: the setup entries, directly',
-        {WorkspacePermission.manageIntegrations},
-        'sales',
-        ['payment-methods', 'payment-config'],
-      ),
-      (
-        'who reads the stock: no stock value among the reports, no settings',
-        {WorkspacePermission.viewStock},
-        'stock',
-        {
-          'stock-operations': [
+    for (final (name, rights, group, shape)
+        in <(String, Set<WorkspacePermission>, String, Object?)>[
+          (
+            'who manages members and roles: two levels',
+            {
+              WorkspacePermission.manageMembers,
+              WorkspacePermission.manageRoles,
+            },
+            'people',
+            {
+              'people-operations': ['members'],
+              'people-setup': ['roles'],
+            },
+          ),
+          (
+            'who manages members only: one list',
+            {WorkspacePermission.manageMembers},
+            'people',
+            ['members'],
+          ),
+          (
+            'who configures payments only: the setup entries, directly',
+            {WorkspacePermission.manageIntegrations},
+            'sales',
+            ['payment-methods', 'payment-config'],
+          ),
+          (
+            'who reads the stock: no stock value among the reports, no settings',
+            {WorkspacePermission.viewStock},
             'stock',
-            'stock-movements',
-            'stock-transfers',
-            'stock-counts',
-            'stock-reorder',
-            'stock-items',
-          ],
-          'stock-reports': ['stock-expiry'],
-          'stock-setup': ['stock-places', 'stock-units', 'stock-groups'],
-        },
-      ),
-      (
-        'who configures only: the stock settings, directly',
-        {WorkspacePermission.manageConfiguration},
-        'stock',
-        ['stock-settings'],
-      ),
-      (
-        'who manages billing: no report in cash and accounting',
-        {WorkspacePermission.manageBilling},
-        'finance',
-        // The bank statements: this table is given their sheet for everyone.
-        {
-          'finance-operations': [
-            'bank-statements',
-            'accounting',
-            'vat-declarations',
-          ],
-          'finance-setup': ['vat'],
-        },
-      ),
-      (
-        'who only books: no sales group at all',
-        {WorkspacePermission.makeReservations},
-        'sales',
-        null,
-      ),
-    ]) {
+            {
+              'stock-operations': [
+                'stock',
+                'stock-movements',
+                'stock-transfers',
+                'stock-counts',
+                'stock-reorder',
+                'stock-items',
+              ],
+              'stock-reports': ['stock-expiry'],
+              'stock-setup': ['stock-places', 'stock-units', 'stock-groups'],
+            },
+          ),
+          (
+            'who configures only: the stock settings, directly',
+            {WorkspacePermission.manageConfiguration},
+            'stock',
+            ['stock-settings'],
+          ),
+          (
+            'who manages billing: no report in cash and accounting',
+            {WorkspacePermission.manageBilling},
+            'finance',
+            // The bank statements: this table is given their sheet for everyone.
+            {
+              'finance-operations': [
+                'bank-statements',
+                'accounting',
+                'vat-declarations',
+              ],
+              'finance-setup': ['vat'],
+            },
+          ),
+          (
+            'who only books: no sales group at all',
+            {WorkspacePermission.makeReservations},
+            'sales',
+            null,
+          ),
+        ]) {
       testWidgets(name, (tester) async {
         final menu = await _menu(tester, permissions: rights, desk: true);
         expect(_tree(menu.groups)[group], shape);
