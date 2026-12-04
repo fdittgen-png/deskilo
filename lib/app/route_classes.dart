@@ -372,6 +372,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/reports', RouteClass.workspace, place: 'reporting', measure: PageMeasure.work),
   RouteRule('/validation', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/availability', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.work), // #3892: a settings form
+  RouteRule('/opening-days', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.form), // #3631
   RouteRule(
     '/bi',
     RouteClass.workspace,

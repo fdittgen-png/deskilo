@@ -27,6 +27,7 @@ import '../../features/workspace/presentation/screens/features_screen.dart';
 import '../../features/workspace/presentation/screens/kiosk_devices_screen.dart';
 import '../../features/workspace/presentation/screens/nfc_config_screen.dart';
 import '../../features/workspace/presentation/screens/onboarding_screen.dart';
+import '../../features/workspace/presentation/screens/opening_days_screen.dart';
 import '../../features/workspace/presentation/screens/payment_methods_screen.dart';
 import '../../features/workspace/presentation/screens/pending_approval_screen.dart';
 import '../../features/workspace/presentation/screens/questions_screen.dart';
@@ -270,6 +271,17 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const AvailabilityScreen(),
     ),
+    GoRoute(
+      path: Routes.openingDays,
+      redirect: env.guard(
+        const RouteAccess(
+          // #3631 -- the closure days are the business's: a place booking or a timetable reads them.
+          permission: WorkspacePermission.workspaceSettings,
+          when: _placesOrSessions,
+        ),
+      ),
+      builder: (context, state) => const OpeningDaysScreen(),
+    ),
   ];
 }
 
@@ -468,3 +480,7 @@ GoRoute _customerLinksRoute(RouteEnv env) => GoRoute(
   ),
   builder: (context, state) => const CustomerLinksScreen(),
 );
+
+/// #3631 -- a business that books places or gives sessions has closure days.
+bool _placesOrSessions(AccessContext c) =>
+    c.featureEnabled(WorkspaceFeature.placeBooking) || c.featureEnabled(WorkspaceFeature.sessions);

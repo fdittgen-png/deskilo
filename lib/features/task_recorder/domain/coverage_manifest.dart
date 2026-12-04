@@ -507,6 +507,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/reports', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/validation', CoverageStatus.recorded),
   RouteCoverage('/availability', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/opening-days', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/bi', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/bi/report/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/members', CoverageStatus.planned, owner: '#1884'),

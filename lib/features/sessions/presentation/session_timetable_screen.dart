@@ -5,12 +5,14 @@
 // changes it, retires it (its sessions nobody booked go with it) and brings it back.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
@@ -65,6 +67,15 @@ class SessionTimetableScreen extends ConsumerWidget {
                       Text(l10n.sessionTimetableSubtitle),
                       const FormGap(),
                       _WeeksAhead(workspaceId: workspace.id),
+                      // #3631 -- the days nothing is made: the business's closure days and holidays
+                      ListTile(
+                        key: const ValueKey('session-timetable-closures'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.event_busy_outlined),
+                        title: Text(l10n.availabilityClosureDays),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.push(Routes.openingDays),
+                      ),
                       const FormGap(),
                       AsyncReadBody<List<TimetableEntry>>.part(
                         value: ref.watch(

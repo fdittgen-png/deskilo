@@ -126,6 +126,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/features': {_P.manageConfiguration},
   '/workspace-settings': {_P.workspaceSettings},
   '/availability': {_P.workspaceSettings},
+  '/opening-days': {_P.workspaceSettings}, // #3631
   '/settings/wording': {_P.workspaceSettings},
   '/settings/colours': {_P.workspaceSettings},
   '/settings/questions': {_P.workspaceSettings},

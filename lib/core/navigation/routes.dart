@@ -24,6 +24,8 @@ abstract final class Routes {
   static const assistants = '/assistants';
   static const auth = '/auth';
   static const availability = '/availability';
+  /// #3631 -- the closure days and public holidays, for a business that books places or gives sessions.
+  static const openingDays = '/opening-days';
   static const badgeKiosks = '/badge-kiosks';
   static const bi = '/bi';
   static const billing = '/billing';
