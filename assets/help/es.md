@@ -4554,6 +4554,28 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 
 **Véase también:** [País](help:user.workspace.settings.country)
 
+### Mis negocios
+
+**Público:** Propietario · Administrador/a
+
+Dirige dos negocios o más y quiere ver de un vistazo cómo está cada uno hoy. La aplicación se abre en **Mis negocios**.
+
+**Pasos**
+
+1. Abra la aplicación: quien dirige dos negocios o más llega a **Mis negocios**, una tarjeta por negocio.
+2. Cada tarjeta muestra las reservas del día (y las sesiones), las decisiones que le esperan y las facturas por cobrar, con las vencidas y su importe en la moneda del negocio.
+3. Toque una tarjeta para abrir ese negocio; toque las decisiones para abrirlas, o la línea vencida para abrir sus facturas.
+
+**Bueno saber**
+
+- Los importes en monedas distintas nunca se suman. Los negocios de una misma moneda tienen su propio total, que dice cuándo uno de ellos no dio cifra.
+- Un negocio cuyas cifras no puede leer lo dice, y uno que no respondió conserva su **Reintentar**. Las demás tarjetas se muestran igualmente.
+- Hoy es el día de cada negocio, en su zona horaria.
+- Active **Abrir en el último negocio usado** para abrir en el último negocio usado, como antes. Esta elección se guarda en este dispositivo.
+- Quien tiene un solo negocio sigue abriéndose en él. El propietario puede desactivar la página con la función **Resumen de mis negocios**.
+
+**Véase también:** [Organización](help:user.workspace.settings.organisation)
+
 ### Dirección del membrete
 
 **Público:** Propietario · Administrador/a con el permiso

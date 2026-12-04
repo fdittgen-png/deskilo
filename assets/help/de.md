@@ -4554,6 +4554,28 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
+### Meine Unternehmen
+
+**Zielgruppe:** Inhaber · Administrator:in
+
+Sie führen zwei oder mehr Unternehmen und wollen auf einen Blick sehen, wo jedes heute steht. Die App öffnet **Meine Unternehmen**.
+
+**Schritte**
+
+1. Öffnen Sie die App: Wer zwei oder mehr Unternehmen führt, landet auf **Meine Unternehmen**, eine Karte pro Unternehmen.
+2. Jede Karte zeigt die Buchungen des Tages (und die Sitzungen), die Entscheidungen, die auf Sie warten, und die offenen Rechnungen, mit den überfälligen und ihrem Betrag in der Währung des Unternehmens.
+3. Tippen Sie auf eine Karte, um das Unternehmen zu öffnen; auf die Entscheidungen, um sie zu öffnen, oder auf die überfällige Zeile, um seine Rechnungen zu öffnen.
+
+**Gut zu wissen**
+
+- Beträge in verschiedenen Währungen werden nie addiert. Unternehmen mit derselben Währung erhalten eine eigene Summe, die sagt, wenn eines davon keine Zahl geliefert hat.
+- Ein Unternehmen, dessen Zahlen Sie nicht lesen dürfen, sagt es, und eines, das nicht geantwortet hat, behält sein **Erneut versuchen**. Die anderen Karten werden trotzdem gezeigt.
+- Heute ist der Tag jedes Unternehmens, in seiner Zeitzone.
+- Schalten Sie **Im zuletzt genutzten Unternehmen öffnen** ein, um wie bisher im zuletzt genutzten Unternehmen zu öffnen. Diese Wahl wird auf diesem Gerät gespeichert.
+- Wer nur ein Unternehmen hat, öffnet weiter darin. Der Inhaber kann die Seite mit der Funktion **Übersicht meiner Unternehmen** ausschalten.
+
+**Siehe auch:** [Organisation](help:user.workspace.settings.organisation)
+
 ### Adresse im Briefkopf
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
