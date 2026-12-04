@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 363,
-            "columns": 5747,
+            "tables": 369,
+            "columns": 5837,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 926
+            "foreignKeys": 945
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "6a1eb99c7dca15d7101692fa6688043c5b10c3386a73a86dc47b4e9418827d3d",
+        "checksum": "1c3479e1683f0f7a9480ca63ca1cabfa1bd19dc6f5946701e09b86cfa198587f",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1077,
+        "schemaMarker": 1079,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -70264,6 +70264,60 @@
                     "type": "text",
                     "notNull": false,
                     "position": 59
+                },
+                {
+                    "name": "session_opens_days",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 60
+                },
+                {
+                    "name": "session_closes_minutes",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 61
+                },
+                {
+                    "name": "session_cancel_hours",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 62
+                },
+                {
+                    "name": "session_late_cost",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 63
+                },
+                {
+                    "name": "session_no_show_cost",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 64
+                },
+                {
+                    "name": "session_min_participants",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 65
+                },
+                {
+                    "name": "session_max_places",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 66
+                },
+                {
+                    "name": "session_waiting_list",
+                    "type": "boolean",
+                    "notNull": false,
+                    "position": 67
+                },
+                {
+                    "name": "session_promote_until_minutes",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 68
                 }
             ],
             "indexes": [
@@ -70818,6 +70872,94 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((char_length(btrim(room_kind)) >= 1) AND (char_length(btrim(room_kind)) <= 40)))"
+                },
+                {
+                    "name": "services_session_cancel_hours_check",
+                    "type": "check",
+                    "columns": [
+                        "session_cancel_hours"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_cancel_hours >= 0) AND (session_cancel_hours <= 720)))"
+                },
+                {
+                    "name": "services_session_closes_minutes_check",
+                    "type": "check",
+                    "columns": [
+                        "session_closes_minutes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_closes_minutes >= 0) AND (session_closes_minutes <= 10080)))"
+                },
+                {
+                    "name": "services_session_late_cost_check",
+                    "type": "check",
+                    "columns": [
+                        "session_late_cost"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((session_late_cost = ANY (ARRAY['credit'::text, 'nothing'::text])))"
+                },
+                {
+                    "name": "services_session_max_places_check",
+                    "type": "check",
+                    "columns": [
+                        "session_max_places"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_max_places >= 0) AND (session_max_places <= 100)))"
+                },
+                {
+                    "name": "services_session_min_participants_check",
+                    "type": "check",
+                    "columns": [
+                        "session_min_participants"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_min_participants >= 0) AND (session_min_participants <= 1000)))"
+                },
+                {
+                    "name": "services_session_no_show_cost_check",
+                    "type": "check",
+                    "columns": [
+                        "session_no_show_cost"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((session_no_show_cost = ANY (ARRAY['credit'::text, 'nothing'::text])))"
+                },
+                {
+                    "name": "services_session_opens_days_check",
+                    "type": "check",
+                    "columns": [
+                        "session_opens_days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_opens_days >= 0) AND (session_opens_days <= 365)))"
+                },
+                {
+                    "name": "services_session_promote_until_minutes_check",
+                    "type": "check",
+                    "columns": [
+                        "session_promote_until_minutes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_promote_until_minutes >= 0) AND (session_promote_until_minutes <= 10080)))"
                 },
                 {
                     "name": "services_shelf_life_days_check",
@@ -73348,6 +73490,275 @@
         },
         {
             "kind": "table",
+            "name": "session_notices",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "booking_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "session_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "occasion",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "delivered_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_notices_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_notices_pkey ON public.session_notices USING btree (id)"
+                },
+                {
+                    "name": "session_notices_workspace_id_booking_id_kind_occasion_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_notices_workspace_id_booking_id_kind_occasion_key ON public.session_notices USING btree (workspace_id, booking_id, kind, occasion)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_notices_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text])))"
+                },
+                {
+                    "name": "session_notices_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_notices_workspace_id_booking_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "booking_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id)",
+                    "references": {
+                        "table": "session_bookings",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_notices_workspace_id_booking_id_kind_occasion_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "booking_id",
+                        "kind",
+                        "occasion"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, booking_id, kind, occasion)"
+                },
+                {
+                    "name": "session_notices_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_notices_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_notices_workspace_id_session_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "session_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)",
+                    "references": {
+                        "table": "sessions",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "session_practitioner_hours",
             "schema": "public",
             "columns": [
@@ -73985,6 +74396,161 @@
         },
         {
             "kind": "table",
+            "name": "session_requests",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "operation",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "digest",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "outcome",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_requests_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_requests_pkey ON public.session_requests USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_requests_operation_check",
+                    "type": "check",
+                    "columns": [
+                        "operation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((operation = ANY (ARRAY['book'::text, 'cancel'::text])))"
+                },
+                {
+                    "name": "session_requests_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id, request_id)"
+                },
+                {
+                    "name": "session_requests_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "session_rooms",
             "schema": "public",
             "columns": [
@@ -74224,6 +74790,225 @@
         },
         {
             "kind": "table",
+            "name": "session_rule_versions",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "service_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "version",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "rules",
+                    "type": "jsonb",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_rule_versions_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_rule_versions_pkey ON public.session_rule_versions USING btree (id)"
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_rule_versions_workspace_id_id_key ON public.session_rule_versions USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_service_id_version_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_rule_versions_workspace_id_service_id_version_key ON public.session_rule_versions USING btree (workspace_id, service_id, version)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_rule_versions_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_rule_versions_version_check",
+                    "type": "check",
+                    "columns": [
+                        "version"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((version >= 1))"
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_service_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "service_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_rule_versions_workspace_id_service_id_version_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "service_id",
+                        "version"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, service_id, version)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "session_settings",
             "schema": "public",
             "columns": [
@@ -74332,6 +75117,942 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_subscription_changes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "subscription_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "action",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "effective_from",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "changed_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_subscription_changes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_changes_pkey ON public.session_subscription_changes USING btree (id)"
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_changes_workspace_id_id_key ON public.session_subscription_changes USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_changes_workspace_id_request_id_key ON public.session_subscription_changes USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_subscription_changes_action_check",
+                    "type": "check",
+                    "columns": [
+                        "action"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((action = ANY (ARRAY['pause'::text, 'resume'::text, 'cancel'::text])))"
+                },
+                {
+                    "name": "session_subscription_changes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_changed_by_membe_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "changed_by_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, changed_by_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "session_subscription_changes_workspace_id_subscription_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "subscription_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, subscription_id) REFERENCES session_subscriptions(workspace_id, id)",
+                    "references": {
+                        "table": "session_subscriptions",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_subscription_periods",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "subscription_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "period",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "entitlement_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_subscription_periods_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_periods_pkey ON public.session_subscription_periods USING btree (id)"
+                },
+                {
+                    "name": "session_subscription_periods_subscription_id_period_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_periods_subscription_id_period_key ON public.session_subscription_periods USING btree (subscription_id, period)"
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscription_periods_workspace_id_id_key ON public.session_subscription_periods USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_subscription_periods_period_check",
+                    "type": "check",
+                    "columns": [
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'::text))"
+                },
+                {
+                    "name": "session_subscription_periods_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_subscription_periods_subscription_id_period_key",
+                    "type": "unique",
+                    "columns": [
+                        "subscription_id",
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (subscription_id, period)"
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_entitlement_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "entitlement_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)",
+                    "references": {
+                        "table": "session_entitlements",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "invoice_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, invoice_id) REFERENCES invoices(workspace_id, id)",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscription_periods_workspace_id_subscription_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "subscription_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, subscription_id) REFERENCES session_subscriptions(workspace_id, id)",
+                    "references": {
+                        "table": "session_subscriptions",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_subscriptions",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "product_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "product",
+                    "type": "jsonb",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "start_date",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "end_date",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'active'::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "state_from",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "opened_by_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "credit_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "credit_reason",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_subscriptions_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_subscriptions_pkey ON public.session_subscriptions USING btree (id)"
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscriptions_workspace_id_id_key ON public.session_subscriptions USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_subscriptions_workspace_id_request_id_key ON public.session_subscriptions USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_subscriptions_check",
+                    "type": "check",
+                    "columns": [
+                        "end_date",
+                        "start_date"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((end_date IS NULL) OR (end_date >= start_date)))"
+                },
+                {
+                    "name": "session_subscriptions_check1",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "state_from"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'active'::text) = (state_from IS NULL)))"
+                },
+                {
+                    "name": "session_subscriptions_check2",
+                    "type": "check",
+                    "columns": [
+                        "credit_by_member_id",
+                        "credit_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((credit_by_member_id IS NULL) = (credit_reason IS NULL)))"
+                },
+                {
+                    "name": "session_subscriptions_credit_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "credit_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(credit_reason) <= 200))"
+                },
+                {
+                    "name": "session_subscriptions_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_subscriptions_product_check",
+                    "type": "check",
+                    "columns": [
+                        "product"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(product) = 'object'::text))"
+                },
+                {
+                    "name": "session_subscriptions_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['active'::text, 'paused'::text, 'cancelled'::text])))"
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_credit_by_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "credit_by_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, credit_by_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_opened_by_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "opened_by_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, opened_by_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_product_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "product_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, product_id) REFERENCES session_entitlement_products(workspace_id, id)",
+                    "references": {
+                        "table": "session_entitlement_products",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_subscriptions_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
                 },
                 {
                     "name": "system_columns_order",
