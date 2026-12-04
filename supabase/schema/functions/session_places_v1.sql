@@ -14,5 +14,6 @@ AS $function$
      and s.starts_at >= p_from and s.starts_at < p_to and p_to - p_from <= interval '62 days'
      and public.feature_effective(p_workspace_id, 'sessions')
      and not public.mcp_is_delegated()
-     and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid())
+     and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid()
+                                                   and m.status = 'active')
 $function$

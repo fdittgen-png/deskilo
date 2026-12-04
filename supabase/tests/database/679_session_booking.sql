@@ -6,7 +6,7 @@
 -- else; booking opens and closes on the rule; a booking keeps the rule and the deadline it was made under; in time what
 -- paid comes back, late the rule decides; a freed place goes to the first person waiting. Rolled back.
 begin;
-select plan(49);
+select plan(51);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
@@ -231,6 +231,12 @@ select is(pg_temp.run_as(2, format('select taken || ''/'' || waiting from public
           '1/0', 'a member reads how many places of a session are taken');
 select is(pg_temp.run_as(2, format('select count(*)::text from public.session_places_v1(%L, now(), now() + interval ''1 year'')', pg_temp.u(101))),
           '0', 'never more than two months at once');
+
+update public.members set status = 'exited' where id = pg_temp.u(204);
+select is(pg_temp.run_as(4, format('select count(*)::text from public.session_places_v1(%L, now(), now() + interval ''30 days'')', pg_temp.u(101))),
+          '0', 'a person who left the business reads no places');
+select is(pg_temp.run_as(1, format('select public.book_session_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1040), pg_temp.u(712), pg_temp.u(204))),
+          'ERR DKO08 {"reason": "not_allowed"}', 'and nobody books for them');
 
 select * from finish();
 rollback;
