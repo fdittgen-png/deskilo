@@ -139,12 +139,14 @@ class ShellMenu {
   final List<DrawerEntry> account;
   final List<NavGroup> groups;
 
-  /// #3603 — where [path] sits, as the sidebar shows it: the innermost group
-  /// and the current entry ("Purchases › Suppliers"), the entry alone for a
-  /// destination outside any group, the group alone for a route placed on a
-  /// group with no entry current. Empty when the place is not offered to
-  /// this person (its feature is off): nothing is named, nothing selected.
-  /// An entry's crumb opens its page, the way back from a page opened on it.
+  /// Where [path] sits, as the sidebar shows it: the group, its second level
+  /// where it has them, and the current entry ("Sales & collections › Setup ›
+  /// Payment methods"; "Purchases › Suppliers" for a group that lists its
+  /// entries directly), the entry alone for a destination outside any group,
+  /// the group alone for a route placed on a group with no entry current.
+  /// Empty when the place is not offered to this person (its feature is
+  /// off): nothing is named, nothing selected. An entry's crumb opens its
+  /// page, the way back from a page opened on it.
   List<DeskCrumb> crumbsOf(String path) {
     for (final e in [...navigation, ...account]) {
       if (entryIsCurrent(e, path)) return [(label: e.label, entry: e)];
@@ -153,7 +155,7 @@ class ShellMenu {
     List<DeskCrumb>? inGroup(NavGroup g) {
       for (final s in g.sub) {
         final found = inGroup(s);
-        if (found != null) return found;
+        if (found != null) return [(label: g.title, entry: null), ...found];
       }
       for (final e in g.entries) {
         if (entryIsCurrent(e, path)) {

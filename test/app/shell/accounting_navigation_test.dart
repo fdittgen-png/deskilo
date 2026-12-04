@@ -2,12 +2,15 @@
 //
 // Accounting navigation follows each destination's own rights and feature,
 // in both the drawer and the permanent sidebar. No unrelated administration
-// entry may be required to reach an authorized financial destination.
+// entry may be required to reach an authorized financial destination. The
+// doors sit in Cash & accounting under its second levels: the books and the
+// VAT declarations under Operations, the export under Reports, the VAT
+// rates and the legal identity under Setup; a person the group shows one
+// level only finds its entries directly in the group.
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/app/shell/shell_drawer_entries.dart';
-import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:deskilo/features/money/presentation/screens/legal_identity_screen.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -16,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/menu_groups.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/workspace_settings_screen.dart';
@@ -38,18 +42,26 @@ const _movedRoutes = {
   'drawer-legal-identity': '/legal-identity',
 };
 
-Finder _group(String id) => find.byWidgetPredicate(
-  (widget) => widget is DrawerGroup && widget.id == id,
-);
+/// The second level each door belongs to.
+const _levels = {
+  'drawer-accounting': 'finance-operations',
+  'drawer-vat-declarations': 'finance-operations',
+  'drawer-accounting-export': 'finance-reports',
+  'drawer-vat': 'finance-setup',
+  'drawer-legal-identity': 'finance-setup',
+};
 
-Future<void> _openGroup(WidgetTester tester, String id) async {
-  final group = _group(id);
-  expect(group, findsOneWidget);
-  final title = tester.widget<DrawerGroup>(group).title;
-  final heading = find.descendant(of: group, matching: find.text(title)).first;
-  await tester.ensureVisible(heading);
-  await tester.tap(heading);
-  await tester.pumpAndSettle();
+/// Where each of [entries] is drawn once the group is open whole: under its
+/// level, or directly in the group for a person it shows one level only.
+void _expectPlaces(WidgetTester tester, Set<String> entries) {
+  final levels = {for (final key in entries) _levels[key]!};
+  for (final key in entries) {
+    expect(
+      menuPlaceOf(tester, key),
+      levels.length > 1 ? _levels[key] : 'finance',
+      reason: key,
+    );
+  }
 }
 
 Future<void> _pumpDrawer(
@@ -155,10 +167,10 @@ void main() {
             manager: role.manager,
           );
           if (role.entries.isEmpty) {
-            expect(_group('accounting'), findsNothing);
+            expect(menuGroupShown('finance'), isFalse);
           } else {
-            await _openGroup(tester, 'finance');
-            await _openGroup(tester, 'accounting');
+            await openMenuGroupWhole(tester, 'finance');
+            _expectPlaces(tester, role.entries);
           }
           for (final key in _movedRoutes.keys) {
             expect(
@@ -182,7 +194,7 @@ void main() {
           permissions: WorkspacePermission.values.toSet(),
           owner: true,
         );
-        expect(_group('accounting'), findsNothing);
+        expect(menuGroupShown('finance'), isFalse);
         for (final key in _movedRoutes.keys) {
           expect(find.byKey(ValueKey(key)), findsNothing, reason: key);
         }
@@ -203,10 +215,12 @@ void main() {
           },
           permissions: {WorkspacePermission.exportData},
         );
-        await _openGroup(tester, 'finance');
-        await _openGroup(tester, 'accounting');
+        await openMenuGroupWhole(tester, 'finance');
         expect(find.byKey(const ValueKey('drawer-vat')), findsNothing);
         expect(find.byKey(const ValueKey('drawer-accounting')), findsOneWidget);
+        // One level only: its entry is listed directly, under no heading.
+        expect(menuLevelsOf(tester, 'finance'), isEmpty);
+        expect(menuPlaceOf(tester, 'drawer-accounting'), 'finance');
         expect(
           find.byKey(const ValueKey('drawer-legal-identity')),
           findsNothing,

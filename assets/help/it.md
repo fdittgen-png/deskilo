@@ -393,7 +393,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 1. Tocchi il pulsante ☰ in alto a sinistra. Il menu si apre con il nome del suo spazio, **Torna a Io** e le destinazioni di ogni giorno: **Prenota**, **Calendario**, **Membri**, **Le mie finanze**.
 2. Tocchi una destinazione per aprirla. Un numero blu accanto indica ciò che vi attende.
-3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente.
+3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura.
 4. In fondo, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](app:/me).
 
@@ -3171,7 +3171,7 @@ Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, v
 
 **Destinatari:** Amministratore · Proprietario
 
-Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta.
+Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Il gruppo si apre su **Operazioni**, le pagine di ogni giorno; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
 - **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta.
 - **Movimenti** è il registro di ogni movimento; apritene uno per vedere cosa si è mosso, come memorizzato e come inserito.
@@ -3194,7 +3194,7 @@ Una voce compare solo quando la sua funzione è attiva e il vostro ruolo consent
 
 Lei vuole indicare dove si tiene ogni cosa, perché ricevimento, conteggio e prelievo sappiano dove andare.
 
-Apra **Magazzino → Ubicazioni**. Un’ubicazione ha un livello: **Sede** (una filiale o un deposito centrale), **Zona** (area di vendita, retro, cortile), **Corsia**, **Campata** e **Scaffale** o **Cassetto**. Un’ubicazione sta solo sotto il livello immediatamente superiore: una zona sotto una sede, una corsia sotto una zona, una campata sotto una corsia, uno scaffale sotto una campata. Un banco, una cucina, un veicolo, una macchina o uno slot si colloca ovunque. Un magazzino creato prima dei livelli conta come sede.
+Apra **Magazzino → Configurazione → Ubicazioni**. Un’ubicazione ha un livello: **Sede** (una filiale o un deposito centrale), **Zona** (area di vendita, retro, cortile), **Corsia**, **Campata** e **Scaffale** o **Cassetto**. Un’ubicazione sta solo sotto il livello immediatamente superiore: una zona sotto una sede, una corsia sotto una zona, una campata sotto una corsia, uno scaffale sotto una campata. Un banco, una cucina, un veicolo, una macchina o uno slot si colloca ovunque. Un magazzino creato prima dei livelli conta come sede.
 
 Ogni ubicazione ha un **indirizzo**, scritto con i codici dei suoi livelli superiori: `MAIN-SALES-A03-B02-S4` è il negozio principale, l’area di vendita, la corsia 3, la campata 2, lo scaffale 4. Il codice di un’ubicazione deve solo differire da quelli accanto sotto lo stesso livello superiore, quindi ogni campata può avere il proprio scaffale `S4`. Se rinomina un’ubicazione, gli indirizzi sotto di esso lo seguono. Digiti una parte di un indirizzo, un nome o un codice a barre nella ricerca per trovare un’ubicazione. Un’ubicazione si legge con il suo indirizzo ovunque compaia: nel magazzino, nei movimenti, nel percorso di un trasferimento e nelle ubicazioni che un movimento propone. **Stampa le etichette** crea un PDF delle ubicazioni mostrate, un’etichetta ciascuna: l’indirizzo in grande, il nome sotto e un codice a barre (quello dell’ubicazione, altrimenti il suo indirizzo) che una scansione ritrova.
 
@@ -3280,7 +3280,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 
 Vuole dire una volta ciò che una famiglia di articoli ha in comune — quanto dura, come viene tracciata, ogni quanto viene contata — e che ogni articolo la segua.
 
-Apra **Magazzino → Gruppi di articoli** (serve la funzione *Gruppi di articoli* sotto la gestione del magazzino). Un gruppo ha un nome, sta in alto o dentro un altro gruppo (un solo livello di sottogruppi) e porta le impostazioni che sceglie: **tracciamento**, **durata di conservazione**, **modalità tag**, **unità di magazzino**, **conta ogni n giorni**, **età minima** e **venduto a peso**. Un’impostazione lasciata *Non impostato* non è decisa a questo livello.
+Apra **Magazzino → Configurazione → Gruppi di articoli** (serve la funzione *Gruppi di articoli* sotto la gestione del magazzino). Un gruppo ha un nome, sta in alto o dentro un altro gruppo (un solo livello di sottogruppi) e porta le impostazioni che sceglie: **tracciamento**, **durata di conservazione**, **modalità tag**, **unità di magazzino**, **conta ogni n giorni**, **età minima** e **venduto a peso**. Un’impostazione lasciata *Non impostato* non è decisa a questo livello.
 
 - **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per vedere da dove viene ogni impostazione (*Dal gruppo Bevande dal 3 dic.* o *Valore proprio*), spostarlo in un altro gruppo e restituire un valore proprio con **Usa il valore del gruppo**. Nelle **impostazioni di magazzino** dell’articolo, *Valore proprio* compare accanto a un’impostazione per cui l’articolo mantiene un valore proprio rispetto al suo gruppo (tracciamento, scadenza, unità di inventario).
 - **Ogni modifica è mostrata in anteprima.** Salvando un gruppo vede prima cosa raggiunge la modifica: *si applica a 1, 1 mantengono il proprio valore, 0 non sono raggiungibili*. Nulla viene applicato finché non salva una seconda volta; ogni modifica intermedia chiede una nuova anteprima. Un articolo che la modifica non può raggiungere (ad esempio un’unità su un articolo che ha già movimenti) viene elencato, e la modifica del gruppo viene salvata per gli altri.
@@ -3317,14 +3317,14 @@ Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. S
 
 Vuole ricevere, spostare e scaricare merce scansionando, senza toccare un campo.
 
-Uno scanner di codici a barre in modalità tastiera (digita il codice e preme Invio) funziona nei fogli di spostamento e di prelievo, nello stoccaggio di una consegna e in **Magazzino → Articoli** e **Magazzino → Posizioni**. Non serve toccare prima un campo. Un campo di testo con il focus mantiene la propria digitazione: ciò che scrive non viene mai scambiato per una scansione.
+Uno scanner di codici a barre in modalità tastiera (digita il codice e preme Invio) funziona nei fogli di spostamento e di prelievo, nello stoccaggio di una consegna e in **Magazzino → Articoli** e **Magazzino → Configurazione → Posizioni**. Non serve toccare prima un campo. Un campo di testo con il focus mantiene la propria digitazione: ciò che scrive non viene mai scambiato per una scansione.
 
 - **Scansioni la posizione, poi gli articoli.** Un codice di posizione imposta la posizione corrente; resta finché non ne scansiona un’altra ed è mostrata in alto (*Sistemazione in …*). In uno spostamento la prima posizione è l’origine e la seconda la destinazione. Un codice di articolo, variante o confezione indica l’articolo e lo conta: un codice di cartone aggiunge la quantità esatta del cartone (ad esempio 12 pezzi) e un’etichetta di lotto imposta il lotto.
 - **Una scansione ripetuta** ne aggiunge una in più oppure, se la sua attività l’ha scelto nelle impostazioni del magazzino (*Scansione ripetuta*), la porta sul campo della quantità.
 - **Un codice che non indica nulla** dice *Codice … sconosciuto: aggiungerlo a un articolo?*; chi può gestire il magazzino apre gli articoli e lo assegna a uno. Una posizione che non può ricevere merce, o un articolo non tenuto a magazzino, viene rifiutato a parole e non si compila nulla.
 - **Una scansione non invia nulla.** Compila solo il modulo; il pulsante che preme esegue lo stesso comando, con gli stessi diritti, che senza scanner.
-- **La fotocamera.** Su un telefono o un tablet, **Scansiona con la fotocamera** (nella barra di scansione di un foglio di merce) apre la fotocamera come scanner: codici a barre dei prodotti (EAN-13, EAN-8, UPC-A/E, Code 128) ed etichette 2D di posizioni e prodotti GS1 (DataMatrix, QR). Ogni codice segue lo stesso percorso di uno scanner che digita, e la fotocamera resta aperta per scansioni ripetute, dicendo quanti codici ha letto e l’ultima riga. Un codice a barre con la cifra di controllo errata *non è stato letto bene*: scansioni di nuovo, non viene inviato nulla. Un’etichetta GS1 imposta l’articolo e, dove l’articolo traccia lotti o scadenza, il lotto e la data di scadenza. Come si conferma una lettura (nulla, una vibrazione, un clic) è un’impostazione del dispositivo in **Magazzino → Impostazioni del magazzino → Scanner**. Se la fotocamera non si avvia, consenta l’accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo; in un browser o su un computer, digiti il codice o usi uno scanner hardware.
-- **Impostazioni.** L’uso dello scanner dipende dalla funzione *Scanner* dell’attività, sotto la gestione del magazzino. L’intervallo massimo tra due tasti di una scansione (una persona scrive più lentamente di uno scanner) e ciò che termina un codice (Invio, Tab o entrambi) sono del dispositivo, in **Magazzino → Impostazioni del magazzino → Scanner**.
+- **La fotocamera.** Su un telefono o un tablet, **Scansiona con la fotocamera** (nella barra di scansione di un foglio di merce) apre la fotocamera come scanner: codici a barre dei prodotti (EAN-13, EAN-8, UPC-A/E, Code 128) ed etichette 2D di posizioni e prodotti GS1 (DataMatrix, QR). Ogni codice segue lo stesso percorso di uno scanner che digita, e la fotocamera resta aperta per scansioni ripetute, dicendo quanti codici ha letto e l’ultima riga. Un codice a barre con la cifra di controllo errata *non è stato letto bene*: scansioni di nuovo, non viene inviato nulla. Un’etichetta GS1 imposta l’articolo e, dove l’articolo traccia lotti o scadenza, il lotto e la data di scadenza. Come si conferma una lettura (nulla, una vibrazione, un clic) è un’impostazione del dispositivo in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**. Se la fotocamera non si avvia, consenta l’accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo; in un browser o su un computer, digiti il codice o usi uno scanner hardware.
+- **Impostazioni.** L’uso dello scanner dipende dalla funzione *Scanner* dell’attività, sotto la gestione del magazzino. L’intervallo massimo tra due tasti di una scansione (una persona scrive più lentamente di uno scanner) e ciò che termina un codice (Invio, Tab o entrambi) sono del dispositivo, in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**.
 
 ### Tag con l’NFC del telefono
 
@@ -3332,7 +3332,7 @@ Uno scanner di codici a barre in modalità tastiera (digita il codice e preme In
 
 Vuole associare un chip NFC a un articolo o a una posizione e leggere chip mentre lavora, con il telefono che ha già.
 
-Con la funzione *Tag* attiva e un telefono che legge l’NFC, **Modifica i tag** sulla pagina di un articolo e il pulsante dei tag di ogni riga di **Magazzino → Posizioni** leggono un tag, e la barra di scansione di un foglio di merce mostra **Leggi un tag**. Il pulsante manca su un dispositivo senza NFC (un computer, la maggior parte dei tablet, un telefono con l’NFC spento): lì usi uno scanner o un lettore portatile.
+Con la funzione *Tag* attiva e un telefono che legge l’NFC, **Modifica i tag** sulla pagina di un articolo e il pulsante dei tag di ogni riga di **Magazzino → Configurazione → Posizioni** leggono un tag, e la barra di scansione di un foglio di merce mostra **Leggi un tag**. Il pulsante manca su un dispositivo senza NFC (un computer, la maggior parte dei tablet, un telefono con l’NFC spento): lì usi uno scanner o un lettore portatile.
 
 - **Associare un tag.** Apra i tag di un articolo o di una posizione, tocchi **Leggi un tag** e avvicini il chip al retro del telefono. Una lettura associa un tag. Rileggere lo stesso chip dice che era già associato qui e non associa nulla di nuovo; un chip associato a qualcos’altro viene rifiutato e dice a cosa. Un proprietario può avere più tag. Il server accetta il codice in maiuscolo o minuscolo, con spazi, due punti o trattini.
 - **Ritirare un tag** perso, danneggiato o sostituito: scelga il motivo. Un tag ritirato da poco non può essere associato di nuovo subito (l’attesa è un’impostazione del magazzino) e un tag su un pezzo ancora a magazzino non può essere ritirato.
@@ -3554,7 +3554,7 @@ Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostat
 
 Vuole che la merce viaggi nel bancale o nel cartone in cui è arrivata, o in scatole proprie, sapendo comunque dov'è ogni lotto e ogni pezzo.
 
-Con la funzione *Unità di movimentazione* attiva, apra **Magazzino → Unità di movimentazione**. Un'unità ha un codice proprio (e l'etichetta del fornitore quando è arrivata su un bancale etichettato), un tipo (bancale, cartone, cassa, scatola), un luogo e un contenuto: articoli con il loro lotto, quantità e pezzi. L'elenco mostra le unità aperte, in un luogo o ovunque.
+Con la funzione *Unità di movimentazione* attiva, apra **Magazzino → Configurazione → Unità di movimentazione**. Un'unità ha un codice proprio (e l'etichetta del fornitore quando è arrivata su un bancale etichettato), un tipo (bancale, cartone, cassa, scatola), un luogo e un contenuto: articoli con il loro lotto, quantità e pezzi. L'elenco mostra le unità aperte, in un luogo o ovunque.
 
 - **Crea un'unità.** Prema *Crea un'unità*: il suo codice, il tipo, il luogo e ciò che contiene. Un'unità reclama solo giacenza **sfusa** in quel luogo (ciò che il luogo detiene meno ciò che altre unità vi detengono già); chiederne di più viene rifiutato e dice quanto è sfuso.
 - **Sposta.** *Sposta* porta tutto il contenuto in un altro luogo con una sola richiesta: ogni lotto e ogni pezzo conserva la sua traccia. Se qualcuno ha spostato o disfatto l'unità dopo la sua lettura, lo spostamento viene rifiutato e la rilegga.
@@ -3570,7 +3570,7 @@ Con la funzione *Unità di movimentazione* attiva, apra **Magazzino → Unità d
 
 Vuole sapere, a una data scelta, che cosa in magazzino è scaduto e che cosa sta per scadere, e stamparlo.
 
-Con la funzione *Rapporto di scadenza* attiva, apra **Magazzino → Rapporto di scadenza**. Elenca ogni lotto in giacenza, e ogni pezzo di un articolo tracciato pezzo per pezzo, **scaduto** alla data di riferimento (la sua data è anteriore) o che **scade** da quella data, una riga ciascuno con articolo, lotto, luogo, quantità nella sua unità e distanza della sua data da quella di riferimento (*6 g fa*, *oggi*, *tra 9 g*). L'elenco è ordinato per data e poi per luogo; un lotto senza giacenza non compare, e un pezzo mostra il suo tag.
+Con la funzione *Rapporto di scadenza* attiva, apra **Magazzino → Report → Rapporto di scadenza**. Elenca ogni lotto in giacenza, e ogni pezzo di un articolo tracciato pezzo per pezzo, **scaduto** alla data di riferimento (la sua data è anteriore) o che **scade** da quella data, una riga ciascuno con articolo, lotto, luogo, quantità nella sua unità e distanza della sua data da quella di riferimento (*6 g fa*, *oggi*, *tra 9 g*). L'elenco è ordinato per data e poi per luogo; un lotto senza giacenza non compare, e un pezzo mostra il suo tag.
 
 - **Data di riferimento.** Oggi nel calendario dell'azienda, finché non sceglie un altro giorno.
 - **Che cosa elencare.** *Scaduto*, *In scadenza* o *Scaduto e in scadenza*.
@@ -3609,7 +3609,7 @@ Apra una riga di **Magazzino** per vedere **Dov'è** quell'articolo (o quel lott
 
 Vuole vedere quanto vale il magazzino, da dove viene una consegna e se è stata pagata.
 
-Apra **Magazzino → Valore del magazzino** (serve il diritto di gestire gli acquisti o di leggere le finanze). La pagina mostra il **costo noto** di ciò che è disponibile, a una data, con il momento del calcolo e il numero di movimenti. È un *valore operativo*: i movimenti registrati al costo registrato di ogni lotto. Non è un saldo contabilizzato del magazzino e non indica un costo del venduto.
+Apra **Magazzino → Report → Valore del magazzino** (serve il diritto di gestire gli acquisti o di leggere le finanze). La pagina mostra il **costo noto** di ciò che è disponibile, a una data, con il momento del calcolo e il numero di movimenti. È un *valore operativo*: i movimenti registrati al costo registrato di ogni lotto. Non è un saldo contabilizzato del magazzino e non indica un costo del venduto.
 
 La merce dal costo **ignoto** (un lotto ricevuto senza costo, o senza lotto) è elencata per quantità e **non** è nel totale; la pagina dice *Non completo* finché ne esiste, e un costo noto di zero è una riga valorizzata, non ignota. Un movimento registrato dopo con data anteriore cambia un calcolo successivo, mai i fatti registrati prima.
 
@@ -8616,8 +8616,8 @@ Vende merce o tiene un magazzino e vuole sapere dove trovare articoli, posizioni
 
 | # | Faccia questo | Dove si trova dopo |
 |---|---|---|
-| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Compare un menu **Magazzino**: Magazzino, Movimenti, Trasferimenti, Articoli, Posizioni, Impostazioni del magazzino. |
-| 2 | Aggiunga la sua prima posizione: **Magazzino → Posizioni → Aggiungi una posizione** (per esempio il magazzino principale, poi gli scaffali al suo interno). | **Magazzino → Posizioni** |
+| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino, Movimenti, Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
+| 2 | Aggiunga la sua prima posizione: **Magazzino → Configurazione → Posizioni → Aggiungi una posizione** (per esempio il magazzino principale, poi gli scaffali al suo interno). | **Magazzino → Configurazione → Posizioni** |
 | 3 | Aggiunga il suo primo articolo: **Magazzino → Articoli → Aggiungi un articolo**. Un articolo è un servizio che tiene in magazzino: lo scelga e le sue impostazioni di magazzino si aprono con l’impostazione già attiva (unità, unità di confezione, codici). Aggiunga prima il servizio in **Servizi** se non esiste. | **Magazzino → Articoli** |
 | 4 | Attivi **Acquisti** e **Ordinare ai fornitori** per ordinare merce, poi **Ricezione a magazzino** per sistemare una consegna dal suo ordine. | **Acquisti e fornitori → Ordini**, poi **Registra la consegna** |
 | 5 | Attivi **Uscita di merce** per ciò che esce (venduto, usato, perso), **Lotti e scadenza** per merce con lotti o data di scadenza e **Punti di riordino** per sapere che cosa è basso. | **Magazzino → Movimenti** (uscita), **Magazzino → Riordino** |

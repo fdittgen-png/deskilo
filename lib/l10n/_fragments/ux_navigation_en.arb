@@ -19,6 +19,14 @@
   "@uxNavReporting": {
     "description": "#2313 the menu group that holds every report and the business analytics"
   },
+  "navLevelOperations": "Operations",
+  "@navLevelOperations": {
+    "description": "The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day"
+  },
+  "navLevelSetup": "Setup",
+  "@navLevelSetup": {
+    "description": "The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely"
+  },
   "deskNavCollapse": "Narrow the menu",
   "@deskNavCollapse": {
     "description": "#3603 the desk sidebar's control that narrows it to the rail of icons"

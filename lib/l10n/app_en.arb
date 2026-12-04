@@ -33995,6 +33995,14 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "navLevelOperations": "Operations",
+  "@navLevelOperations": {
+    "description": "The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day"
+  },
+  "navLevelSetup": "Setup",
+  "@navLevelSetup": {
+    "description": "The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely"
+  },
   "navPurchasesGroup": "Purchases & suppliers",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

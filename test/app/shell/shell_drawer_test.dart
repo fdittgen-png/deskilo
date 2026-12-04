@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/menu_groups.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<void> _pump(
@@ -44,22 +45,26 @@ Future<void> _reveal(WidgetTester tester, String key) async {
       of: find.byKey(const ValueKey('shell-drawer')),
       matching: find.byType(Scrollable));
   final group = switch (key) {
-    'drawer-members' || 'drawer-roles' || 'drawer-nfc-config' => 'People & access',
+    'drawer-members' || 'drawer-roles' || 'drawer-nfc-config' => 'people',
     // #3071 — what is sold and what is collected share one group.
     'drawer-invoices' || 'drawer-invoice-register' || 'drawer-services' ||
     'drawer-guest-passes' || 'drawer-accessories' ||
-    'drawer-billing' || 'drawer-payment-methods' || 'drawer-payment-config' => 'Sales & collections',
-    'drawer-cash' => 'Cash & accounting',
+    'drawer-billing' || 'drawer-payment-methods' || 'drawer-payment-config' => 'sales',
+    'drawer-cash' || 'drawer-accounting' || 'drawer-legal-identity' => 'finance',
     // #2313 — every report and the BI in their own group.
-    'drawer-bi' || 'drawer-reports-finance' || 'drawer-reports-documents' || 'drawer-reports-templates' => 'Reporting',
-    'drawer-setup-guide' || 'drawer-master-data' || 'drawer-availability' => 'Workspace setup',
+    'drawer-bi' || 'drawer-reports-finance' || 'drawer-reports-documents' || 'drawer-reports-templates' => 'reporting',
+    'drawer-setup-guide' || 'drawer-master-data' || 'drawer-availability' => 'workspace',
     _ => null,
   };
   if (group != null && find.byKey(ValueKey(key)).evaluate().isEmpty) {
-    await tester.scrollUntilVisible(find.text(group), -80, scrollable: scrollable);
-    await tester.ensureVisible(find.text(group));
+    // The group opens on its operations; an entry that is read or
+    // configured waits under its own second level. The drawer has slid in
+    // before its heading is tapped.
     await tester.pumpAndSettle();
-    await tester.tap(find.text(group));
+    await openMenuGroup(tester, group);
+    if (find.byKey(ValueKey(key)).evaluate().isEmpty) {
+      await openMenuGroupWhole(tester, group);
+    }
     await tester.pumpAndSettle();
   }
   try {
@@ -179,8 +184,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Accounting & VAT is a sub-group of Cash & accounting that '
-      'opens the accounting page', (tester) async {
+  testWidgets('Accounting & VAT is an entry of Cash & accounting, there with '
+      'its operations, that opens the accounting page; the legal identity '
+      'waits under Setup', (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace(
         featureFlags: const {'moneyTab': true, 'invoicing': true});
     await _pump(tester, web: true, workspace: workspace);
@@ -188,15 +194,15 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Accounting & VAT'), findsNothing,
         reason: 'closed with its group');
-    await _reveal(tester, 'drawer-cash');
-    await tester.scrollUntilVisible(find.text('Accounting & VAT'), 80,
-        scrollable: find.descendant(
-            of: find.byKey(const ValueKey('shell-drawer')),
-            matching: find.byType(Scrollable)));
-    await tester.tap(find.text('Accounting & VAT'));
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await openMenuGroup(tester, 'finance');
+    expect(menuPlaceOf(tester, 'drawer-cash'), 'finance-operations');
+    expect(menuPlaceOf(tester, 'drawer-accounting'), 'finance-operations');
+    expect(find.byKey(const ValueKey('drawer-legal-identity')), findsNothing,
+        reason: 'closed until Setup is opened');
+    await openMenuGroup(tester, 'finance-setup');
+    expect(menuPlaceOf(tester, 'drawer-legal-identity'), 'finance-setup');
     await _reveal(tester, 'drawer-accounting');
-    expect(find.byKey(const ValueKey('drawer-legal-identity')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('drawer-accounting')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

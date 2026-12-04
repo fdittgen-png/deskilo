@@ -252,34 +252,48 @@ class _WholeWords extends StatelessWidget {
   }
 }
 
-/// A group: its icon and title open its entries (and sub-groups) beside
-/// the rail.
+/// A group: its icon and title open its entries beside the rail. A second
+/// level the table shows open is a heading with its entries under it; one
+/// that opens when asked is a submenu.
 class _RailGroup extends StatelessWidget {
   const _RailGroup({required this.group, required this.path});
 
   final NavGroup group;
   final String path;
 
-  bool _active(NavGroup g) =>
-      groupIsCurrent(g.id, g.entries, path) || g.sub.any(_active);
-
-  List<Widget> _children(NavGroup g) => [
-    for (final e in g.entries)
-      MenuItemButton(
-        key: ValueKey('rail-${e.key}'),
-        leadingIcon: Icon(e.icon),
-        onPressed: e.onTap,
-        child: Text(e.label),
-      ),
-    for (final s in g.sub)
-      if (!s.isEmpty)
-        SubmenuButton(
-          key: ValueKey('rail-group-${s.id}'),
-          leadingIcon: Icon(s.icon),
-          menuChildren: _children(s),
-          child: Text(s.title),
+  List<Widget> _children(BuildContext context, NavGroup g) {
+    final scheme = Theme.of(context).colorScheme;
+    return [
+      for (final e in g.entries)
+        MenuItemButton(
+          key: ValueKey('rail-${e.key}'),
+          leadingIcon: Icon(e.icon),
+          // The page the person is on, marked as the drawer marks it.
+          style: entryIsCurrent(e, path)
+              ? MenuItemButton.styleFrom(
+                  backgroundColor: scheme.secondaryContainer,
+                  foregroundColor: scheme.onSecondaryContainer,
+                  iconColor: scheme.onSecondaryContainer,
+                )
+              : null,
+          onPressed: e.onTap,
+          child: Text(e.label),
         ),
-  ];
+      for (final s in g.sub.where((s) => !s.isEmpty))
+        if (s.opensAt(path)) ...[
+          _RailLevelHeading(
+            key: ValueKey('rail-group-${s.id}'),
+            title: s.title,
+          ),
+          ..._children(context, s),
+        ] else
+          SubmenuButton(
+            key: ValueKey('rail-group-${s.id}'),
+            menuChildren: _children(context, s),
+            child: Text(s.title),
+          ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) => MenuAnchor(
@@ -287,14 +301,44 @@ class _RailGroup extends StatelessWidget {
     style: const MenuStyle(
       alignment: AlignmentDirectional.topEnd,
     ),
-    menuChildren: _children(group),
+    menuChildren: _children(context, group),
     builder: (context, controller, _) => _RailItem(
       key: ValueKey('rail-group-${group.id}'),
       icon: Icon(group.icon),
       label: group.title,
-      selected: _active(group),
+      selected: group.holds(path),
       onTap: () =>
           controller.isOpen ? controller.close() : controller.open(),
     ),
   );
+}
+
+/// The heading of a second level shown open in a group's flyout: quieter
+/// than an entry, and not a control.
+class _RailLevelHeading extends StatelessWidget {
+  const _RailLevelHeading({required this.title, super.key});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      header: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.md,
+          AppSpacing.sm,
+          AppSpacing.md,
+          AppSpacing.xs,
+        ),
+        child: Text(
+          title,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+  }
 }

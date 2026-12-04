@@ -67,9 +67,13 @@ class BillingParty {
     required this.subjectId,
     required this.revision,
     required this.draft,
-    this.status = 'customer',
+    this.status = customerOnly,
     this.capacity,
   });
+
+  /// The status of a subject that is billed and nothing else: no login, no
+  /// membership.
+  static const customerOnly = 'customer';
 
   /// Tolerant of a field a later server adds; a missing one reads as empty.
   factory BillingParty.fromJson(Object? raw) {
@@ -108,6 +112,10 @@ class BillingParty {
 
   /// `customer` for a billing-only subject.
   final String status;
+
+  /// A billing customer proper; false for a member that chose a billing
+  /// identity.
+  bool get isCustomerOnly => status == customerOnly;
 
   /// `business`, `consumer`, or null while nobody stated it.
   final String? capacity;

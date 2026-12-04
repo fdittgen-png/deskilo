@@ -393,7 +393,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 1. Tap the ☰ button at the top left. The menu opens with your space's name, **Back to Me** and the daily destinations: **Reserve**, **Calendar**, **Members**, **My finances**.
 2. Tap a destination to open it. A blue number beside it counts what waits there.
-3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows.
+3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured.
 4. At the bottom, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](app:/me).
 
@@ -3171,7 +3171,7 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 **Audience:** Administrator · Owner
 
-Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up.
+Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. The group opens on **Operations**, the pages of every day; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
 - **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
 - **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
@@ -3194,7 +3194,7 @@ An entry appears only when its feature is on and your role allows its page: some
 
 You want to say where things are kept, so that receiving, counting and picking know where to go.
 
-Open **Stock → Places**. A place has a level: **Site** (a branch or a central depot), **Zone** (a sales floor, a back room, a yard), **Aisle**, **Bay** and **Shelf** or **Bin**. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.
+Open **Stock → Setup → Places**. A place has a level: **Site** (a branch or a central depot), **Zone** (a sales floor, a back room, a yard), **Aisle**, **Bay** and **Shelf** or **Bin**. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.
 
 Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-B02-S4` is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf `S4`. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. **Print labels** makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.
 
@@ -3280,7 +3280,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 
 You want to say once what a family of items has in common — how long it keeps, how it is tracked, how often it is counted — and have every item follow.
 
-Open **Stock → Item groups** (it needs the *Item groups* feature under stock management). A group has a name, sits at the top or inside another group (one level of sub-groups, no more) and carries the settings you choose: **tracking**, **shelf life**, **tag mode**, **inventory unit**, **count every n days**, **minimum age** and **sold by weight**. A setting you leave *Not set* is not decided at this level.
+Open **Stock → Setup → Item groups** (it needs the *Item groups* feature under stock management). A group has a name, sits at the top or inside another group (one level of sub-groups, no more) and carries the settings you choose: **tracking**, **shelf life**, **tag mode**, **inventory unit**, **count every n days**, **minimum age** and **sold by weight**. A setting you leave *Not set* is not decided at this level.
 
 - **An item follows its group unless it keeps its own value.** The value in force is the item's own if it has one, else its sub-group's, else its group's. Open an item in **Stock → Items** and choose **Change group** to see where each setting comes from (*From Drinks since 3 Dec* or *Own value*), to move it into another group, and to give an own value back with **Use the group's value**. The item's own **Stock settings** (tracking, shelf life, inventory unit) say *Own value* beside a setting where the item keeps a value of its own against its group.
 - **Every change is previewed.** Saving a group first shows what the change reaches: *applies to 1, 1 keep their own value, 0 cannot be reached*. Nothing is applied until you save a second time; editing anything in between asks for a new preview. An item the change cannot reach (for example a unit on an item that already has movements) is listed, and the group's change still saves for the others.
@@ -3317,14 +3317,14 @@ To print, open **Stock → Items** and choose **Print labels**. Tick the items (
 
 You want to receive, move and take out goods by scanning, without touching a field.
 
-A barcode scanner in keyboard mode (it types the code and presses Enter) works in the move and take-out sheets, in the put-away of a delivery, and on **Stock → Items** and **Stock → Places**. You do not tap a field first. A text field that has the focus keeps its own typing, so what you type is never taken for a scan.
+A barcode scanner in keyboard mode (it types the code and presses Enter) works in the move and take-out sheets, in the put-away of a delivery, and on **Stock → Items** and **Stock → Setup → Places**. You do not tap a field first. A text field that has the focus keeps its own typing, so what you type is never taken for a scan.
 
 - **Scan the place, then the items.** A place code sets the current place; it stays until you scan another and is shown at the top (*Placing into …*). In a move, the first place is where the goods come from and the second where they go. An item, variant or package code names the item and counts it: a carton code adds the carton's exact quantity (for example 12 pieces), and a lot label sets the lot.
 - **A repeated scan** adds one more, or, when your business chose so in the stock settings (*Repeated scan*), puts you on the quantity field instead.
 - **A code that names nothing** says *Unknown code … — add it to an item?*; whoever may manage the stock can open the items and give it to one. A place that cannot take goods, or an item that is not kept in stock, is refused in words and nothing is filled.
 - **Nothing is sent by a scan.** It only fills the form; the button you press runs the same command, with the same rights, as without a scanner.
-- **The camera.** On a phone or tablet, **Scan with the camera** (in the scan bar of a goods sheet) opens the camera as a scanner: product barcodes (EAN-13, EAN-8, UPC-A/E, Code 128) and the 2D labels of places and GS1 products (DataMatrix, QR). Every code goes through the same path as a scanner that types, and the camera stays open for repeated scans, saying how many codes it read and the last line. A barcode whose check digit is wrong is *not read cleanly*: scan again, nothing is sent. A GS1 label sets the item and, where the item tracks lots or expiry, the lot and expiry date. How a read is confirmed (nothing, a vibration, a click) is a device setting in **Stock → Stock settings → Scanner**. If the camera cannot start, allow camera access for DesKilo in the device's settings; in a browser or on a desktop, type the code or use a hardware scanner.
-- **Settings.** Whether scanning is used is the business's *Scanner* feature under stock management. The longest gap between two keys of one scan (a person types slower than a scanner) and what ends a code (Enter, Tab or either) belong to the device, in **Stock → Stock settings → Scanner**.
+- **The camera.** On a phone or tablet, **Scan with the camera** (in the scan bar of a goods sheet) opens the camera as a scanner: product barcodes (EAN-13, EAN-8, UPC-A/E, Code 128) and the 2D labels of places and GS1 products (DataMatrix, QR). Every code goes through the same path as a scanner that types, and the camera stays open for repeated scans, saying how many codes it read and the last line. A barcode whose check digit is wrong is *not read cleanly*: scan again, nothing is sent. A GS1 label sets the item and, where the item tracks lots or expiry, the lot and expiry date. How a read is confirmed (nothing, a vibration, a click) is a device setting in **Stock → Setup → Stock settings → Scanner**. If the camera cannot start, allow camera access for DesKilo in the device's settings; in a browser or on a desktop, type the code or use a hardware scanner.
+- **Settings.** Whether scanning is used is the business's *Scanner* feature under stock management. The longest gap between two keys of one scan (a person types slower than a scanner) and what ends a code (Enter, Tab or either) belong to the device, in **Stock → Setup → Stock settings → Scanner**.
 
 ### Tags with the phone's NFC
 
@@ -3332,7 +3332,7 @@ A barcode scanner in keyboard mode (it types the code and presses Enter) works i
 
 You want to bind an NFC chip to an item or a place, and read chips as you work, with the phone you already have.
 
-With the *Tags* feature on and a phone that reads NFC, **Edit tags** on an item's page and the tag button on each line of **Stock → Places** read a tag, and the scan bar of a goods sheet shows **Read a tag**. The button is absent on a device without NFC (a desktop, most tablets, a phone with NFC switched off): use a scanner or a handheld reader there.
+With the *Tags* feature on and a phone that reads NFC, **Edit tags** on an item's page and the tag button on each line of **Stock → Setup → Places** read a tag, and the scan bar of a goods sheet shows **Read a tag**. The button is absent on a device without NFC (a desktop, most tablets, a phone with NFC switched off): use a scanner or a handheld reader there.
 
 - **Bind a tag.** Open the tags of an item or a place, tap **Read a tag** and hold the chip to the back of the phone. One read binds one tag. Reading the same chip again says it was already bound here and binds nothing new; a chip that is bound to something else is refused and says to what. An owner may carry several tags. The server takes the code in any case and with spaces, colons or dashes.
 - **Retire a tag** that is lost, damaged or replaced: choose the reason. A tag retired lately cannot be bound again at once (the waiting time is a stock setting), and a tag on a piece that is still in stock cannot be retired.
@@ -3554,7 +3554,7 @@ With the *Tags* feature on, an item carries a **tag mode**, set on its group and
 
 You want goods to travel in the pallet or carton they came in, or in boxes of your own, and still know where every lot and piece is.
 
-With the *Handling units* feature on, open **Stock → Handling units**. A unit has a code of your own (and the supplier's label when it came on a labelled pallet), a kind (pallet, carton, crate, box), a place and a content: items with their lot, quantity and pieces. The list shows the open units, at one place or everywhere.
+With the *Handling units* feature on, open **Stock → Setup → Handling units**. A unit has a code of your own (and the supplier's label when it came on a labelled pallet), a kind (pallet, carton, crate, box), a place and a content: items with their lot, quantity and pieces. The list shows the open units, at one place or everywhere.
 
 - **Make a unit.** Press *Make a unit*: its code, its kind, its place and what it holds. A unit claims only stock that is **loose** at that place (what the place holds minus what other units there already hold); asking for more is refused and says how much is loose.
 - **Move.** *Move* takes the whole content to another place in one request: every lot and piece keeps its own trace. If someone moved or unpacked the unit since you read it, the move is refused and you read it again.
@@ -3570,7 +3570,7 @@ With the *Handling units* feature on, open **Stock → Handling units**. A unit 
 
 You want to know, at a date you choose, what in stock has expired and what is about to, and to print it.
 
-With the *Expiry report* feature on, open **Stock → Expiry report**. It lists every lot on hand, and every piece of an item tracked piece by piece, that is **expired** at the reference date (its best-before date is before it) or **expiring** from it, one line each with the item, the lot, the place, the quantity in its unit and how far its date is from the reference date (*6 d past*, *today*, *in 9 d*). The list is sorted by date, then by place; a lot with nothing left on hand is not listed, and a piece shows its tag.
+With the *Expiry report* feature on, open **Stock → Reports → Expiry report**. It lists every lot on hand, and every piece of an item tracked piece by piece, that is **expired** at the reference date (its best-before date is before it) or **expiring** from it, one line each with the item, the lot, the place, the quantity in its unit and how far its date is from the reference date (*6 d past*, *today*, *in 9 d*). The list is sorted by date, then by place; a lot with nothing left on hand is not listed, and a piece shows its tag.
 
 - **Reference date.** Today on the business's calendar until you choose another day.
 - **What to list.** *Expired*, *Expiring* or *Expired and expiring*.
@@ -3609,7 +3609,7 @@ Open any line of **Stock** to see **Where is it** for that item (or that lot): e
 
 You want to see what the stock on hand is worth, and where a delivery came from and whether it was paid.
 
-Open **Stock → Stock value** (it needs the right to manage purchases or to read the finances). The page shows the **known cost** of what is on hand, as of a date, with when it was calculated and from how many movements. It is an *operational value*: the recorded movements at the cost recorded for each lot. It is not a posted stock-book balance and it states no cost of goods.
+Open **Stock → Reports → Stock value** (it needs the right to manage purchases or to read the finances). The page shows the **known cost** of what is on hand, as of a date, with when it was calculated and from how many movements. It is an *operational value*: the recorded movements at the cost recorded for each lot. It is not a posted stock-book balance and it states no cost of goods.
 
 Goods whose cost is **unknown** (a lot received with no cost, or goods with no lot) are listed by quantity and are **not** in the total; the page says *Not complete* while any exist, and a known cost of zero is a priced line, not an unknown one. A movement recorded later with an earlier date changes a later calculation, never the facts recorded before.
 
@@ -8616,8 +8616,8 @@ You sell goods or keep stock, and want to find where to put items, places, deliv
 
 | # | Do this | Where it is afterwards |
 |---|---|---|
-| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** menu appears: Stock, Movements, Transfers, Items, Places, Stock settings. |
-| 2 | Add your first place: **Stock → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Places** |
+| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under **Setup**. |
+| 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
 | 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
 | 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
 | 5 | Switch on **Taking goods out** for what leaves (sold, used, lost), **Lots and expiry** for goods with lots or a best-before date, and **Reorder points** to be told what is low. | **Stock → Movements** (take out), **Stock → Reorder** |
