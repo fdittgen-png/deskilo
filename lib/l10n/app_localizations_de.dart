@@ -14025,6 +14025,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.';
+
+  @override
+  String get featureSessionPassesTitle => 'Sitzungskarten';
+
+  @override
   String get featureSessionsDesc =>
       'Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.';
 
@@ -31683,12 +31690,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Diese Daten überschneiden sich mit einer Pause derselben Karte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Eine Pause beginnt heute oder später.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Diese Karte kann für diese Daten nicht pausiert werden.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
 
   @override
   String get refusalSessionNotARecurrence =>
       'Dieser Eintrag hat an diesem Tag keine Sitzung.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
   @override
   String get refusalSessionPractitionerService =>

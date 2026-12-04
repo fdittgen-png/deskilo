@@ -411,6 +411,9 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
+  // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
+  ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
+  ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
   // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
   ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
   ExportSource.everyColumn('session_settings'),

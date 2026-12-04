@@ -13896,6 +13896,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Session passes';
+
+  @override
   String get featureSessionsDesc =>
       'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
 
@@ -31367,12 +31374,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'These dates overlap a freeze of the same pass.';
+
+  @override
+  String get refusalSessionFreezePast => 'A freeze starts today or later.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'This pass cannot be frozen for these dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
 
   @override
   String get refusalSessionNotARecurrence =>
       'This entry has no session on that day.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nothing this person holds pays for this session.';
 
   @override
   String get refusalSessionPractitionerService =>

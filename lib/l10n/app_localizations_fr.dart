@@ -14058,6 +14058,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Catalogue de services et suivi des consommations.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Ce qui paie une séance : cartes, essais, séances à l\'unité et abonnements qu\'une personne détient, consommés par la réservation dans l\'ordre que l\'entreprise fixe ; une carte peut être gelée pour des dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Cartes de séances';
+
+  @override
   String get featureSessionsDesc =>
       'Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l\'entreprise dans ses salles.';
 
@@ -31722,12 +31729,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Ces dates chevauchent un gel de la même carte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Un gel commence aujourd\'hui ou plus tard.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Cette carte ne peut pas être gelée pour ces dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un intervenant se lie à un membre depuis la fiche du membre.';
 
   @override
   String get refusalSessionNotARecurrence =>
       'Cette ligne n\'a pas de séance ce jour-là.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Rien de ce que cette personne détient ne paie cette séance.';
 
   @override
   String get refusalSessionPractitionerService =>

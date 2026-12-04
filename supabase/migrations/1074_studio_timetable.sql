@@ -30,7 +30,7 @@
 --     occurrence, made from one revision.
 -- Refusals: DKO01 a timetable row breaks a rule (the detail names it); DKN01 not_allowed whoever does not manage the services;
 -- DKO02 a practitioner or a room is already occupied
--- (hint: the local day); DKO03 the entry changed since it was read (detail: the current revision); DKO04 moving or
+-- (hint: the local day); DKO05 the entry changed since it was read (detail: the current revision); DKO06 moving or
 -- cancelling a booked session waits for the notices; DKN01 the feature is off.
 
 -- ── the setting ────────────────────────────────────────────────────────────────────────────────────────
@@ -337,7 +337,7 @@ declare
 begin
   perform public.session_timetable_guard(p_workspace_id);
   if coalesce(p_booked, 'keep') <> 'keep' then
-    raise exception 'moving or cancelling booked sessions comes with their notices' using errcode = 'DKO04';
+    raise exception 'moving or cancelling booked sessions comes with their notices' using errcode = 'DKO06';
   end if;
   if p_entry_id is not null then
     perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
@@ -346,7 +346,7 @@ begin
       raise exception 'no such timetable entry' using errcode = 'DKO01', detail = 'entry_unknown';
     end if;
     if e.revision is distinct from p_expected_revision then
-      raise exception 'the entry changed since it was read' using errcode = 'DKO03', detail = e.revision::text;
+      raise exception 'the entry changed since it was read' using errcode = 'DKO05', detail = e.revision::text;
     end if;
   end if;
   select * into v_service from public.services s
@@ -419,7 +419,7 @@ declare
 begin
   perform public.session_timetable_guard(p_workspace_id);
   if coalesce(p_booked, 'keep') <> 'keep' then
-    raise exception 'moving or cancelling booked sessions comes with their notices' using errcode = 'DKO04';
+    raise exception 'moving or cancelling booked sessions comes with their notices' using errcode = 'DKO06';
   end if;
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
   select * into e from public.session_timetable_entries t where t.id = p_entry_id and t.workspace_id = p_workspace_id;
@@ -427,7 +427,7 @@ begin
     raise exception 'no such timetable entry' using errcode = 'DKO01', detail = 'entry_unknown';
   end if;
   if e.revision is distinct from p_expected_revision then
-    raise exception 'the entry changed since it was read' using errcode = 'DKO03', detail = e.revision::text;
+    raise exception 'the entry changed since it was read' using errcode = 'DKO05', detail = e.revision::text;
   end if;
   if extract(isodow from p_recurrence_date)::int <> e.weekday or p_recurrence_date < e.valid_from
      or (e.valid_until is not null and p_recurrence_date > e.valid_until) then

@@ -183,10 +183,10 @@ select is((select count(*)::int from public.sessions s join public.session_timet
           'and its sessions of the coming weeks are made with it');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, %L, 0, %L::jsonb)::text$s$,
           pg_temp.u(101), pg_temp.u(702), jsonb_build_object('service_id', pg_temp.u(301), 'practitioner_id', pg_temp.u(502),
-            'room_id', pg_temp.u(402), 'weekday', 6, 'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO03 1',
+            'room_id', pg_temp.u(402), 'weekday', 6, 'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO05 1',
           'a change from an old revision is refused, naming the current one');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, %L, 1, '{}'::jsonb, 'cancel')::text$s$,
-          pg_temp.u(101), pg_temp.u(702))), 'ERR DKO04', 'cancelling booked sessions waits for the notices');
+          pg_temp.u(101), pg_temp.u(702))), 'ERR DKO06', 'cancelling booked sessions waits for the notices');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, %L::jsonb)::text$s$,
           pg_temp.u(101), jsonb_build_object('service_id', pg_temp.u(302), 'practitioner_id', pg_temp.u(502), 'weekday', 1,
             'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO01 appointment_not_timetabled',

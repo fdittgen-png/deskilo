@@ -1756,6 +1756,10 @@ window.SETUP_L10N={
    "counterIscaFr": [
     "Till journal (France)",
     "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification."
+   ],
+   "sessionPasses": [
+    "Session passes",
+    "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates."
    ]
   },
   "process": {
@@ -3932,6 +3936,10 @@ window.SETUP_L10N={
    "counterIscaFr": [
     "Journal de caisse (France)",
     "Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d'une caisse inaltérable, pas une certification."
+   ],
+   "sessionPasses": [
+    "Cartes de séances",
+    "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates."
    ]
   },
   "process": {
@@ -6108,6 +6116,10 @@ window.SETUP_L10N={
    "counterIscaFr": [
     "Kassenjournal (Frankreich)",
     "Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung."
+   ],
+   "sessionPasses": [
+    "Sitzungskarten",
+    "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden."
    ]
   },
   "process": {
@@ -8284,6 +8296,10 @@ window.SETUP_L10N={
    "counterIscaFr": [
     "Diario de caja (Francia)",
     "Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación."
+   ],
+   "sessionPasses": [
+    "Bonos de sesiones",
+    "Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas."
    ]
   },
   "process": {
@@ -10460,6 +10476,10 @@ window.SETUP_L10N={
    "counterIscaFr": [
     "Giornale di cassa (Francia)",
     "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione."
+   ],
+   "sessionPasses": [
+    "Carnet di sessioni",
+    "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date."
    ]
   },
   "process": {

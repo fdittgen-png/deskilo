@@ -73,6 +73,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.vatFilingProfiles => l10n.featureVatFilingProfilesDesc,
       WorkspaceFeature.invoiceCreditNotes => l10n.featureInvoiceCreditNotesDesc,
       WorkspaceFeature.sessions => l10n.featureSessionsDesc,
+      WorkspaceFeature.sessionPasses => l10n.featureSessionPassesDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsDesc,

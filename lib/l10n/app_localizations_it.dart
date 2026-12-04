@@ -14004,6 +14004,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Catalogo dei servizi e registrazione dei consumi.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell\'ordine che l\'attività stabilisce; un carnet può essere congelato per alcune date.';
+
+  @override
+  String get featureSessionPassesTitle => 'Carnet di sessioni';
+
+  @override
   String get featureSessionsDesc =>
       'Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell\'azienda nelle sue sale.';
 
@@ -31632,12 +31639,28 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa voce dell\'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Queste date si sovrappongono a una sospensione dello stesso carnet.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Una sospensione inizia oggi o più tardi.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Questo carnet non può essere sospeso per queste date.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
 
   @override
   String get refusalSessionNotARecurrence =>
       'Questa voce non ha sessioni quel giorno.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Niente di ciò che questa persona possiede paga questa sessione.';
 
   @override
   String get refusalSessionPractitionerService =>
