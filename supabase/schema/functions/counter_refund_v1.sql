@@ -17,13 +17,15 @@ declare
   v_part int;
   v_result jsonb;
   v_session uuid;
+  v_till uuid;
+  v_tse public.counter_tse_transactions;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
     raise exception 'not allowed to give money back' using errcode = 'DKN01';
   end if;
   if p_request_id is null or p_correction_id is null or coalesce(jsonb_typeof(p_refunds), '') <> 'array' or jsonb_array_length(p_refunds) = 0 then
-    raise exception 'a refund is recorded with a request id, the correction and its parts' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "refund_shape"}'::jsonb, 'a refund is recorded with a request id, the correction and its parts');
   end if;
   v_digest := md5(p_correction_id::text || '|' || p_refunds::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_refund', v_digest);
@@ -45,6 +47,20 @@ begin
   if v_given + v_sum > v_rec.total_minor then
     raise exception 'more is refunded than the correction credits' using errcode = 'DKL08',
       detail = jsonb_build_object('reason', 'refund_beyond', 'left', (v_rec.total_minor - v_given)::text)::text;
+  end if;
+  -- #4614 -- under Germany's register obligation the money given back is signed by the TSE first: TRANSFER, CASH out of
+  -- the drawer, NON_CASH another way; at the till of its cash, else of the original sale
+  if public.counter_tse_required(p_workspace_id) then
+    v_till := coalesce(
+      (select nullif(x ->> 'till_id', '')::uuid from jsonb_array_elements(p_refunds) x
+        where x ->> 'kind' = 'cash' and coalesce(x ->> 'till_id', '') <> '' limit 1),
+      (select s.till_id from public.counter_receipts o
+         join public.counter_till_sessions s on s.workspace_id = o.workspace_id and s.id = o.till_session_id
+        where o.workspace_id = p_workspace_id and o.id = v_rec.corrects_receipt_id));
+    v_tse := public.counter_tse_transfer_signed(p_workspace_id, p_request_id, v_till, public.counter_tse_transfer_data(
+      (select jsonb_object_agg(g.kind, -g.total) from (
+         select case when x ->> 'kind' = 'cash' then 'CASH' else 'NON_CASH' end kind, sum((x ->> 'amount_minor')::bigint)::bigint total
+           from jsonb_array_elements(p_refunds) x group by 1) g), v_rec.currency));
   end if;
   for v_t in select value from jsonb_array_elements(p_refunds) loop
     v_part := v_part + 1;

@@ -71,6 +71,8 @@ void main() {
       workspace: withHolidays(),
     );
 
+    await tester.ensureVisible(find.byKey(const ValueKey('availability-public-holidays')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('availability-public-holidays')));
     await tester.pumpAndSettle();
 
@@ -84,6 +86,8 @@ void main() {
       (tester) async {
     await pumpAvailability(tester, workspace: withHolidays());
 
+    await tester.ensureVisible(find.byKey(const ValueKey('availability-public-holidays')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('availability-public-holidays')));
     await tester.pumpAndSettle();
 
@@ -105,6 +109,8 @@ void main() {
       workspace: withHolidays(),
     );
 
+    await tester.ensureVisible(find.byKey(const ValueKey('availability-public-holidays')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('availability-public-holidays')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('holidays-confirm')));

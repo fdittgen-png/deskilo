@@ -20,6 +20,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
 import 'till_text.dart';
 
@@ -93,6 +94,11 @@ class _Operation extends StatelessWidget {
           if (!o.supported &&
               TillUnavailableReason.fromWire(o.reason) == TillUnavailableReason.adapterMissing)
             Text(l10n.tillReadinessAdapterMissing),
+          // #4371: the French journal is off: say where to turn it on; on, say what it is and that it is not certified
+          if (!o.supported && TillUnavailableReason.fromWire(o.reason) == TillUnavailableReason.adapterOff)
+            Text(l10n.tillJournalOff),
+          if (o.supported && TillAdapter.fromWire(o.adapter) == TillAdapter.iscaFr)
+            Text(l10n.tillReadinessNotCertified, key: ValueKey('counter-readiness-${o.operation}-not-certified')),
           if (!o.supported && o.note.isNotEmpty) Text(o.note),
           if (o.specification.isNotEmpty)
             Text(

@@ -349,11 +349,34 @@ void main() {
         expect(saved.place['receives_from_suppliers'], true, reason: 'a site says whether it receives from suppliers');
       });
 
+      testWidgets('#4608 the places are a table at the desk and cards on a phone; a place is added and the labels printed from the bar', (tester) async {
+        await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen());
+        await _settle(tester);
+        final desk = size.width > 600;
+        expect(find.byKey(const ValueKey('records-row-p-MAIN')), desk ? findsOneWidget : findsNothing);
+        expect(find.byKey(const ValueKey('records-card-p-MAIN')), desk ? findsNothing : findsOneWidget);
+        expect(find.text(_en.addressTitle.toUpperCase()), desk ? findsOneWidget : findsNothing, reason: 'the columns are named at the desk');
+        for (final key in ['stock-place-add', 'stock-places-print']) {
+          expect(find.descendant(of: find.byType(AppBar), matching: find.byKey(ValueKey(key))), findsOneWidget, reason: key);
+        }
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#4608 a person who may only look sees the places and no way to add one', (tester) async {
+        await _open(tester, FakeItemConfig(), size, held: const {WorkspacePermission.viewStock}, screen: const StockPlacesScreen());
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('stock-place-p-MAIN')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-place-add')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('stock-place-p-MAIN')));
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('stock-place-save')), findsNothing, reason: 'the row opens no editor');
+      });
+
       testWidgets('a place is listed by its composed address, and found by it', (tester) async {
         await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen());
         await _settle(tester);
         expect(find.text('MAIN-SALES-A03-B02-S4'), findsOneWidget, reason: 'site, zone, aisle, bay and shelf, joined');
-        await tester.enterText(find.byKey(const ValueKey('stock-places-search')), 'sales-a03-b02-s4');
+        await tester.enterText(find.byKey(const ValueKey('records-filter')), 'sales-a03-b02-s4');
         await _settle(tester);
         expect(find.byKey(const ValueKey('stock-place-p-S4')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-place-p-MAIN')), findsNothing, reason: 'the others are filtered out');
@@ -363,7 +386,7 @@ void main() {
         await _open(tester, FakeItemConfig(), size, held: _manage, screen: const StockPlacesScreen(), separator: '.');
         await _settle(tester);
         expect(find.text('MAIN.SALES.A03.B02.S4'), findsOneWidget);
-        await tester.enterText(find.byKey(const ValueKey('stock-places-search')), 'MAIN.SALES.A03');
+        await tester.enterText(find.byKey(const ValueKey('records-filter')), 'MAIN.SALES.A03');
         await _settle(tester);
         expect(find.byKey(const ValueKey('stock-place-p-B02')), findsOneWidget, reason: 'found by the address as it is written');
       });

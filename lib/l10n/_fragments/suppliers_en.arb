@@ -86,9 +86,13 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Tax identifier (VAT number with country prefix)",
+  "suppliersFieldTaxId": "Tax identifier",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "VAT number with its country prefix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersFieldGroup": "This is a VAT-group identifier",
   "@suppliersFieldGroup": {
@@ -109,6 +113,14 @@
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
+  },
+  "suppliersSectionCompany": "Company",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Tax",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersTaxVerified": "Tax identifier verified",
   "@suppliersTaxVerified": {

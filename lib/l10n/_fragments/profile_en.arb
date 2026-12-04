@@ -656,5 +656,21 @@
         "type": "String"
       }
     }
+  },
+  "privacySectionData": "Your data",
+  "@privacySectionData": {
+    "description": "#4608 - privacy & data: the heading of the section with who can see, export and erase"
+  },
+  "privacySectionRequests": "Rights requests",
+  "@privacySectionRequests": {
+    "description": "#4608 - privacy & data: the heading of the section with the rights requests and the space notice"
+  },
+  "privacySectionDevice": "On this device",
+  "@privacySectionDevice": {
+    "description": "#4608 - privacy & data: the heading of the section with the push and error-report switches of this device"
+  },
+  "privacySectionPolicy": "Consent and policy",
+  "@privacySectionPolicy": {
+    "description": "#4608 - privacy & data: the heading of the section with the accepted text and the privacy policy"
   }
 }

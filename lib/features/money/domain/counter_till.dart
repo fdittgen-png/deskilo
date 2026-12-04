@@ -480,7 +480,10 @@ enum FiscalObligation {
 /// #4418 -- why the registry gives an operation as unavailable.
 enum TillUnavailableReason {
   unavailable('unavailable'),
-  adapterMissing('adapter_missing');
+  adapterMissing('adapter_missing'),
+
+  /// #4371 -- the adapter exists but what it needs is off in this business (the French journal, `counterIscaFr`).
+  adapterOff('adapter_off');
 
   const TillUnavailableReason(this.wire);
   final String wire;

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The supplier form: the fields, Find company details beside them, and the
-// save step (supplier_save_step.dart), which saves while the form is open.
+// The supplier form: a task (a sheet on a phone, a dialog on a tablet, a
+// panel beside the suppliers at the desk) with the fields in three named
+// groups, Find company details above them, and the save step
+// (supplier_save_step.dart), which saves while the form is open.
 import 'dart:async';
 
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
@@ -9,16 +11,16 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/company_lookup.dart';
 import '../../domain/supplier_prefill.dart';
+import 'supplier_form_parts.dart';
 import 'supplier_lookup_dialog.dart';
 import 'supplier_save_step.dart';
 
@@ -54,8 +56,9 @@ Future<SupplierDialogResult?> showSupplierDialog(
   required TaxReferenceSet reference,
   String? lookupWorkspaceId,
   List<Supplier> existing = const [],
-}) => showDialog<SupplierDialogResult>(
-  context: context,
+}) => showTask<SupplierDialogResult>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _SupplierDialog(
     supplier: supplier,
     onSave: onSave,
@@ -194,7 +197,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     if (!mounted || outcome == null) return;
     switch (outcome) {
       case SupplierLookupExisting(:final supplier):
-        Navigator.of(context).pop(SupplierDialogOpenExisting(supplier));
+        _open(supplier);
       case SupplierLookupManual(:final countryCode, :final identifier):
         _fields['countryCode'].text = countryCode;
         _fields['taxId'].text = identifier;
@@ -213,6 +216,8 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       'city': d.city,
       'countryCode': d.countryCode,
     };
+    // filled by the registry, not typed: still work a way out asks about
+    TaskSession.maybeOf(context)?.markChanged();
     setState(() {
       _prefill = prefill;
       _provenance = {...prefill.provenance};
@@ -295,7 +300,21 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     _regionError = error;
   });
 
+  /// A choice of the form (not a typed text) was changed: leaving asks first.
+  void _chosen(VoidCallback change) {
+    TaskSession.maybeOf(context)?.markChanged();
+    setState(change);
+  }
+
+  /// Closes the task with [result]; what was typed is not asked about, the person chose this way out.
+  void _done(SupplierDialogResult result) {
+    TaskSession.maybeOf(context)?.completed();
+    Navigator.of(context).pop(result);
+  }
+
   Future<void> _submit() async {
+    // Save answers under the fields: the keyboard and a field's open list of choices give way to it
+    FocusManager.instance.primaryFocus?.unfocus();
     final region = _regionProblem(_draft());
     if (region != null) {
       _setRegion(_region, error: region);
@@ -308,84 +327,42 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       announce: _announce,
     );
     if (!mounted || id == null) return;
-    Navigator.of(context).pop(SupplierDialogSaved(id));
+    _done(SupplierDialogSaved(id));
   }
 
-  void _open(Supplier supplier) =>
-      Navigator.of(context).pop(SupplierDialogOpenExisting(supplier));
-
-  /// The lookup's verdict, source and time, read as one announcement.
-  Widget _reviewHeader(BuildContext context, SupplierPrefill prefill) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final result = prefill.result;
-    final at = result.lookedUpAt;
-    final provider = supplierLookupProviderName(l10n, result.providerId);
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            key: const ValueKey('supplier-review-status'),
-            supplierLookupStatusText(l10n, result),
-            style: theme.textTheme.titleSmall,
-          ),
-          if (at != null)
-            Text(
-              key: const ValueKey('supplier-review-source'),
-              l10n.supplierLookupSource(
-                provider,
-                appFormatOf(context).dateTime(at),
-              ),
-              style: theme.textTheme.bodySmall,
-            ),
-          Text(
-            result.retrieval == LookupRetrieval.notReturned
-                ? l10n.supplierLookupNothingReturned
-                : l10n.supplierLookupReviewHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const FormGap(),
-        ],
-      ),
-    );
-  }
+  void _open(Supplier supplier) => _done(SupplierDialogOpenExisting(supplier));
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final prefill = _prefill;
-    return AlertDialog(
-      title: Text(
-        widget.supplier == null ? l10n.suppliersAdd : l10n.suppliersEdit,
-      ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return SupplierFormFrame(
+      title: widget.supplier == null ? l10n.suppliersAdd : l10n.suppliersEdit,
+      busy: _step.value.busy,
+      onSubmit: _submit,
+      children: [
+        if (widget.lookupWorkspaceId != null) ...[
+          // the shortcut first: it fills most of what follows
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              key: const ValueKey('supplier-find-details'),
+              onPressed: _lookup,
+              icon: const Icon(Icons.travel_explore_outlined),
+              label: Text(l10n.supplierLookupFind),
+            ),
+          ),
+          const FormGap.small(),
+          Text(
+            l10n.supplierLookupManualHint,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ],
+        if (prefill != null) ...[const FormGap(), SupplierReviewHeader(prefill: prefill)],
+        FormSection(
+          title: l10n.suppliersSectionCompany,
           children: [
-            if (widget.lookupWorkspaceId != null) ...[
-              FilledButton.tonalIcon(
-                key: const ValueKey('supplier-find-details'),
-                onPressed: _lookup,
-                icon: const Icon(Icons.travel_explore_outlined),
-                label: Text(l10n.supplierLookupFind),
-              ),
-              const FormGap.small(),
-              Text(
-                l10n.supplierLookupManualHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const FormGap(),
-            ],
-            if (prefill != null) _reviewHeader(context, prefill),
             _field(
               l10n,
               'name',
@@ -400,22 +377,37 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               helper: l10n.suppliersFieldNumberHelp,
               maxLength: TextLimits.supplierNumber,
             ),
-            _field(l10n, 'taxId', l10n.suppliersFieldTaxId, maxLength: TextLimits.supplierTaxIdEntered),
+            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
+          ],
+        ),
+        FormSection(
+          title: l10n.suppliersSectionTax,
+          children: [
+            _field(
+              l10n,
+              'taxId',
+              l10n.suppliersFieldTaxId,
+              helper: l10n.suppliersFieldTaxIdHelp,
+              maxLength: TextLimits.supplierTaxIdEntered,
+            ),
             CheckboxListTile(
               key: const ValueKey('supplier-group'),
               contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
               value: _group,
               title: Text(l10n.suppliersFieldGroup),
-              onChanged: (v) => setState(() => _group = v ?? false),
+              onChanged: (v) => _chosen(() => _group = v ?? false),
             ),
+          ],
+        ),
+        FormSection(
+          title: l10n.addressTitle,
+          children: [
             _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
-            _field(
-              l10n,
-              'postalCode',
-              l10n.suppliersFieldPostalCode,
-              maxLength: TextLimits.supplierPostalCode,
+            SupplierPostalAndCity(
+              postal: _field(l10n, 'postalCode', l10n.suppliersFieldPostalCode, maxLength: TextLimits.supplierPostalCode),
+              city: _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
             ),
-            _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
             CountryField(
               textKey: ValueKey(_widgetKeys['countryCode']!),
               controller: _fields['countryCode'],
@@ -435,33 +427,15 @@ class _SupplierDialogState extends State<_SupplierDialog> {
                 error: _regionError,
                 enabled: !_step.value.busy,
                 onChanged: (v) {
+                  TaskSession.maybeOf(context)?.markChanged();
                   _setRegion(v);
                   _onEdited();
                 },
               ),
             ),
-            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
-            SupplierSaveStatus(
-              key: _statusKey,
-              state: _step.value,
-              onOpen: _open,
-            ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('supplier-cancel'),
-          onPressed: _step.value.busy
-              ? null
-              : () => Navigator.of(context).pop(),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('supplier-save'),
-          onPressed: _step.value.busy ? null : _submit,
-          child: Text(MaterialLocalizations.of(context).saveButtonLabel),
-        ),
+        SupplierSaveStatus(key: _statusKey, state: _step.value, onOpen: _open),
       ],
     );
   }

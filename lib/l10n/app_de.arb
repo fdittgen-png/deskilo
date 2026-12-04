@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Bargeldgründe",
   "featureCounterEmbeddedTerminalDesc": "Ein Kassenterminal, den kleinen Bildschirm an der Theke, der Zahlungen annimmt, mit diesem Unternehmen verbinden: Einstellungen › Geräte liest seinen QR-Code oder seinen eingetippten Code und zeigt, welches Terminal es ist. Aus: keine Geräteseite.",
   "featureCounterEmbeddedTerminalTitle": "Kassenterminals",
+  "featureCounterIscaFrDesc": "Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Kassenjournal (Frankreich)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Bei verlorener Verbindung verkauft die Kasse weiter gegen Bargeld, speichert jeden Verkauf auf dem Gerät und sendet die Verkäufe der Reihe nach, sobald die Verbindung zurück ist. Andere Zahlarten warten auf die Verbindung.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"
@@ -7756,6 +7764,8 @@
   "featureCounterTillLayoutTitle": "Kassenlayouts",
   "featureCounterTillSessionsDesc": "Eine Kasse mit ihrem Wechselgeld eröffnen, die Schublade beim Abschluss zählen und den Tag mit seinem Bericht abschließen. Ein Verkauf braucht eine geöffnete Kasse; das erwartete Bargeld wird aus dem Eingenommenen abgeleitet, nie eingetippt.",
   "featureCounterTillSessionsTitle": "Kassensitzungen und Tagesabschluss",
+  "featureCounterTseDeDesc": "Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall.",
+  "featureCounterTseDeTitle": "TSE an der Kasse (Deutschland)",
   "featureCountriesEuName": "der Europäischen Union",
   "@featureCountriesEuName": {
     "description": "#2454 feature availability by country"
@@ -9203,6 +9213,95 @@
   "gobdProcedureSystemHeading": "System und Umfang",
   "gobdProcedureTitle": "Verfahrensdokumentation — {workspace}",
   "gobdProcedureVersionHeading": "Softwarestand",
+  "goodsDeliverAction": "Liefern",
+  "@goodsDeliverAction": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverDone": "Geliefert.",
+  "@goodsDeliverDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMalformed": "Geben Sie eine Menge ein, etwa 2 oder 1,5.",
+  "@goodsDeliverMalformed": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMoreThanLeft": "Höchstens {left} ist noch zu liefern.",
+  "@goodsDeliverMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverNegative": "Eine gelieferte Menge ist nicht negativ.",
+  "@goodsDeliverNegative": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverNothing": "Geben Sie mindestens bei einer Zeile eine Menge ein.",
+  "@goodsDeliverNothing": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverQuantity": "Jetzt gelieferte Menge",
+  "@goodsDeliverQuantity": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSheetTitle": "Waren liefern",
+  "@goodsDeliverSheetTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveriesTitle": "Lieferungen",
+  "@goodsDeliveriesTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalMoreThanLeft": "Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.",
+  "@goodsDeliveryRefusalMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalNotDeliverable": "Dieses Dokument oder eine seiner Zeilen kann nicht geliefert werden: nur die Waren einer ausgestellten Rechnung oder eines angenommenen Angebots.",
+  "@goodsDeliveryRefusalNotDeliverable": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOff": "Warenlieferungen sind in diesem Unternehmen ausgeschaltet: die Rechnung hat ihre Waren bei der Ausstellung ausgebucht.",
+  "@goodsDeliveryRefusalOff": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
+  "@goodsDeliveryRefusalPiecesWhole": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRow": "{date}: {count, plural, one{1 Zeile} other{{count} Zeilen}}",
+  "@goodsDeliveryRow": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsLineDone": "Vollständig geliefert",
+  "@goodsLineDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsLineLeft": "{left} von {ordered} noch zu liefern",
+  "@goodsLineLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToDeliverTitle": "Zu liefern",
+  "@goodsToDeliverTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
   "groupAnnounceOnly": "Nur Admins dürfen schreiben",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -14927,6 +15026,7 @@
   "nfcConfigEnable": "NFC-Badge-Check-in aktivieren",
   "nfcConfigEnableDesc": "Zeigt die Karten-Antipp-Option an Kiosken und im Badge-Manager.",
   "nfcConfigIntro": "Mitglieder checken an einem Wandtablet per RFID/NFC-Karte ein. Registrieren Sie die Karte jedes Mitglieds unter Mitglieder & Tarife; am Kiosk halten sie die Karte an, um zu reservieren oder einzuchecken.",
+  "nfcConfigSectionCheckIn": "Badge-Check-in",
   "nfcConfigTitle": "RFID-/NFC-Badges",
   "noPlacesBusinessExampleApproveBookings": "Zum Beispiel: Eine Kundin fragt den Donnerstag an, und die Leitung bestätigt.",
   "noPlacesBusinessExamplePublicPage": "Zum Beispiel: Jemand sucht eine Beratung in der Nähe, findet Ihre Seite und schreibt Ihnen.",
@@ -16540,6 +16640,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Ihre Daten",
+  "privacySectionDevice": "Auf diesem Gerät",
+  "privacySectionPolicy": "Einwilligung und Richtlinie",
+  "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
   "privacySpaceNotice": "Die Datenschutzhinweise dieses Bereichs",
   "@privacySpaceNotice": {
@@ -23381,9 +23485,10 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Art",
+  "stockPlacesEmpty": "Noch kein Lagerort. Beginnen Sie mit einem Standort und fügen Sie dann hinzu, was darin liegt.",
   "stockPlacesLabelsNone": "Es gibt keinen Lagerort, für den ein Etikett gedruckt werden kann.",
   "stockPlacesPrintLabels": "Etiketten drucken",
-  "stockPlacesSearch": "Lagerort nach Adresse, Name oder Barcode suchen",
   "stockPlacesTitle": "Lagerorte",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -24714,9 +24819,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Steuernummer (USt-IdNr. mit Länderpräfix)",
+  "suppliersFieldTaxId": "Steuernummer",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -24821,6 +24930,14 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
+  "suppliersSectionCompany": "Unternehmen",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Steuer",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Letzte Rechnung am {date} · {amount} in diesem Jahr",
   "suppliersTaxUnverified": "Steuernummer nicht geprüft",
   "@suppliersTaxUnverified": {
@@ -26120,6 +26237,27 @@
   "tillDrawerTillSave": "Kasse speichern",
   "tillDrawerTitle": "Kassenschublade",
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
+  "tillJournalKept": "Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Für dieses Unternehmen gilt in Frankreich eine Kassenpflicht: Schalten Sie das Kassenjournal (Frankreich) unter Einstellungen › Funktionen ein, bevor die Kasse verkauft, zählt oder abschließt.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Ein Monat wird als JJJJ-MM abgeschlossen, ein Jahr als JJJJ.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.} other{{entries} Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillKeysTitle": "Schnelltasten",
@@ -26558,6 +26696,10 @@
   "tillReadinessCase": "Land {country}, erklärter Fall: {declaration}",
   "tillReadinessConfirmed": "Von einer Steuerberatung bestätigt.",
   "tillReadinessEvidence": "Nachweis: {evidence}",
+  "tillReadinessNotCertified": "Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Ein Verkauf braucht eine Verbindung: Die Kasse verkauft nicht offline, und ein Verkauf, dessen Antwort verloren ging, wartet auf seine Bestätigung.",
   "tillReadinessOpen": "Kassenbereitschaft und Einstellungen",
   "tillReadinessSettings": "Kasseneinstellungen",
@@ -26648,6 +26790,28 @@
       }
     }
   },
+  "tillTseAdminPin": "Admin-PIN der TSS",
+  "tillTseApiKey": "API-Schlüssel",
+  "tillTseApiSecret": "API-Geheimnis",
+  "tillTseClient": "Kassen-Seriennummer: {serial}",
+  "tillTseConnect": "TSE verbinden",
+  "tillTseConnected": "Verbunden: {clients, plural, one{{clients} Kasse signiert} other{{clients} Kassen signieren}}, {outages, plural, one{{outages} TSE-Ausfall offen} other{{outages} TSE-Ausfälle offen}}.",
+  "tillTseConnectionTitle": "TSE (Deutschland)",
+  "tillTseCounter": "Signaturzähler: {counter}",
+  "tillTseEnd": "Ende: {time}",
+  "tillTseFailed": "TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert",
+  "tillTseLive": "Live",
+  "tillTseNotConnected": "Nicht verbunden: In Deutschland ist ein Verkauf abgeschlossen, sobald eine TSE ihn signiert.",
+  "tillTseOwnerOnly": "Nur der Inhaber verbindet die TSE.",
+  "tillTseSecretMissing": "Einmal eingeben: Es wird auf dem Server verwahrt und nie wieder angezeigt.",
+  "tillTseSecretSet": "Gesetzt. Leer lassen, um es zu behalten.",
+  "tillTseSerial": "TSE-Seriennummer: {serial}",
+  "tillTseSignature": "Signatur: {signature}",
+  "tillTseStart": "Start: {time}",
+  "tillTseTest": "Test",
+  "tillTseTransaction": "TSE-Transaktion: {number}",
+  "tillTseTssId": "TSS-ID",
+  "tillTseTssInvalid": "Die TSS-ID ist die ID, die fiskaly für die TSS anzeigt (eine UUID).",
   "tillWeighByPrice": "Nach Preis",
   "tillWeighByWeight": "Nach Gewicht",
   "tillWeighFirst": "Wiegen Sie diesen Artikel zuerst.",

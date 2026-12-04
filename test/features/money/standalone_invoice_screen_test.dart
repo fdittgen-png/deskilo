@@ -46,12 +46,12 @@ void main() {
     // timers that the test's fake clock never fires
     await tester.runAsync(() async {
       fixture = DemoFixture.build();
+      // the feature off where the screen opens: the head, its switch turned off as the owner does (#4369: Leipzig turns
+      // it on with the German TSE's chain, so it is no longer the space without it)
+      if (!featureOn) await fixture.workspaces.setFeatureFlags(demoFirstSpaceId, {'standaloneInvoicing': false});
       container = ProviderContainer(overrides: [...demoOverrides(fixture), dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()), ...extra])
         ..listen(currentWorkspaceProvider, (_, _) {});
       await container.read(currentWorkspaceProvider.future);
-      if (!featureOn) {
-        container.read(activeWorkspaceIdProvider.notifier).activate(demoSecondSpaceId);
-      }
       await container.read(currentWorkspaceProvider.future);
       await container.read(workspaceMembersProvider.future);
       await container.read(memberNamesProvider.future);

@@ -12936,6 +12936,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Till boards';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Till journal (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.';
 
@@ -12983,6 +12990,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureCounterTillSessionsTitle => 'Till sessions and day close';
+
+  @override
+  String get featureCounterTseDeDesc =>
+      'A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage.';
+
+  @override
+  String get featureCounterTseDeTitle => 'TSE at the till (Germany)';
 
   @override
   String get featureCountriesEuName => 'the European Union';
@@ -15329,6 +15343,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gobdProcedureVersionHeading => 'Software version';
+
+  @override
+  String get goodsDeliverAction => 'Deliver';
+
+  @override
+  String get goodsDeliverDone => 'Delivered.';
+
+  @override
+  String get goodsDeliverMalformed => 'Type a quantity, such as 2 or 1.5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'At most $left is left to deliver.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'A quantity delivered is not below zero.';
+
+  @override
+  String get goodsDeliverNothing => 'Type a quantity on at least one line.';
+
+  @override
+  String get goodsDeliverQuantity => 'Quantity delivered now';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Deliver goods';
+
+  @override
+  String get goodsDeliveriesTitle => 'Deliveries';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'This document or one of its lines cannot be delivered: only the goods of an issued invoice or an accepted quote are.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Goods deliveries are off in this business: the invoice took its goods out when it was issued.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'A line whose pieces are named is delivered whole.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$date: $_temp0';
+  }
+
+  @override
+  String get goodsLineDone => 'Delivered in full';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left of $ordered left to deliver';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'To deliver';
 
   @override
   String get groupAnnounceOnly => 'Only admins can post';
@@ -25765,6 +25846,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Badge check-in';
+
+  @override
   String get nfcConfigTitle => 'RFID / NFC badges';
 
   @override
@@ -28744,6 +28828,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'None recorded';
+
+  @override
+  String get privacySectionData => 'Your data';
+
+  @override
+  String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionPolicy => 'Consent and policy';
+
+  @override
+  String get privacySectionRequests => 'Rights requests';
 
   @override
   String get privacySelfServiceOff =>
@@ -39569,13 +39665,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlacesAdd => 'Add a place';
 
   @override
+  String get stockPlacesColKind => 'Kind';
+
+  @override
+  String get stockPlacesEmpty =>
+      'No place yet. Start with a site, then add what is inside it.';
+
+  @override
   String get stockPlacesLabelsNone => 'There is no place to print a label for.';
 
   @override
   String get stockPlacesPrintLabels => 'Print labels';
-
-  @override
-  String get stockPlacesSearch => 'Find a place by address, name or barcode';
 
   @override
   String get stockPlacesTitle => 'Places';
@@ -41511,8 +41611,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Postal code';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Tax identifier (VAT number with country prefix)';
+  String get suppliersFieldTaxId => 'Tax identifier';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41584,6 +41686,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
+
+  @override
+  String get suppliersSectionCompany => 'Company';
+
+  @override
+  String get suppliersSectionTax => 'Tax';
 
   @override
   String suppliersStanding(String date, String amount) {
@@ -44368,6 +44476,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillFailed => 'The till could not do that. Try again.';
 
   @override
+  String get tillJournalKept =>
+      'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String get tillJournalOff =>
+      'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'A month is closed as YYYY-MM and a year as YYYY.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.',
+      one: 'One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in stock';
   }
@@ -45005,6 +45137,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessNotCertified =>
+      'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
+
+  @override
   String get tillReadinessOffline =>
       'A sale needs a connection: the till does not sell offline, and a sale whose answer was lost waits to be confirmed.';
 
@@ -45193,6 +45329,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Piece $code';
   }
+
+  @override
+  String get tillTseAdminPin => 'Admin PIN of the TSS';
+
+  @override
+  String get tillTseApiKey => 'API key';
+
+  @override
+  String get tillTseApiSecret => 'API secret';
+
+  @override
+  String tillTseClient(String serial) {
+    return 'Till serial: $serial';
+  }
+
+  @override
+  String get tillTseConnect => 'Connect the TSE';
+
+  @override
+  String tillTseConnected(int clients, int outages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients tills signing',
+      one: '$clients till signing',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages TSE outages open',
+      one: '$outages TSE outage open',
+    );
+    return 'Connected: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get tillTseConnectionTitle => 'TSE (Germany)';
+
+  @override
+  String tillTseCounter(String counter) {
+    return 'Signature counter: $counter';
+  }
+
+  @override
+  String tillTseEnd(String time) {
+    return 'End: $time';
+  }
+
+  @override
+  String get tillTseFailed =>
+      'TSE failure: this receipt is not signed by the TSE';
+
+  @override
+  String get tillTseLive => 'Live';
+
+  @override
+  String get tillTseNotConnected =>
+      'Not connected: in Germany a sale is final once a TSE signs it.';
+
+  @override
+  String get tillTseOwnerOnly => 'Only the owner connects the TSE.';
+
+  @override
+  String get tillTseSecretMissing =>
+      'Enter it once: it is kept on the server and never shown again.';
+
+  @override
+  String get tillTseSecretSet => 'Set. Leave it empty to keep it.';
+
+  @override
+  String tillTseSerial(String serial) {
+    return 'TSE serial: $serial';
+  }
+
+  @override
+  String tillTseSignature(String signature) {
+    return 'Signature: $signature';
+  }
+
+  @override
+  String tillTseStart(String time) {
+    return 'Start: $time';
+  }
+
+  @override
+  String get tillTseTest => 'Test';
+
+  @override
+  String tillTseTransaction(String number) {
+    return 'TSE transaction: $number';
+  }
+
+  @override
+  String get tillTseTssId => 'TSS ID';
+
+  @override
+  String get tillTseTssInvalid =>
+      'The TSS ID is the id fiskaly shows for the TSS (a UUID).';
 
   @override
   String get tillWeighByPrice => 'By price';

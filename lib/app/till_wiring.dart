@@ -16,11 +16,14 @@ import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_till_drawer.dart';
+import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
+import '../features/money/data/supabase_tse_connection.dart';
 import '../features/money/domain/counter_till.dart' show TillCustomer;
 import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/counter_book_providers.dart';
 import '../features/money/providers/till_drawer_providers.dart';
+import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
@@ -44,12 +47,22 @@ final Override tillDrawerPortFromApp = tillDrawerPortProvider.overrideWith(
   (ref) => SupabaseTillDrawer(ref.watch(selectedWorkspaceClientProvider)),
 );
 
+/// #4371 -- the French till journal's closes and archives, in the same scope.
+final Override tillJournalPortFromApp = tillJournalPortProvider.overrideWith(
+  (ref) => SupabaseTillJournal(ref.watch(selectedWorkspaceClientProvider)),
+);
+
 /// #4372 -- the till reads tags with the phone's NFC where the business asked for it and uses tags.
 final Override tillTagReaderFromApp = tillTagReaderProvider.overrideWith((ref) {
   final on = ref.watch(enabledFeaturesSyncProvider);
   if (!on.contains(WorkspaceFeature.counterTagSales) || !on.contains(WorkspaceFeature.stockTags)) return null;
   return (onTag) => StockNfcButton(key: const ValueKey('till-nfc'), onUid: onTag);
 });
+
+/// #4369 -- the business's TSE connection, on the same server.
+final Override tseConnectionPortFromApp = tseConnectionPortProvider.overrideWith(
+  (ref) => SupabaseTseConnection(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 /// #4373 -- the offline sales go to the same server.
 final Override tillOfflinePortFromApp = tillOfflinePortProvider.overrideWith(

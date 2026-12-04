@@ -40,6 +40,9 @@ import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart' show DemoTillStock;
+import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
+import 'package:deskilo/core/demo/data/demo_tse_counter.dart';
+import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
@@ -86,6 +89,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
+import 'package:deskilo/features/money/domain/tse_connection.dart';
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
@@ -130,6 +134,7 @@ import '../../helpers/demo_assistant_journeys.dart';
 import '../../helpers/demo_cash_reasons_journey.dart';
 import '../../helpers/demo_credit_note_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
+import '../../helpers/demo_goods_delivery_journey.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
@@ -324,6 +329,9 @@ const Map<WorkspaceFeature, String> _elsewhere = {
   WorkspaceFeature.salesTax:
       "the United States' sales tax: stated by the New York house (US, "
           'dollars), where a state and a city levy it',
+  WorkspaceFeature.counterTseDe:
+      "Germany's TSE at the till: on in the Leipzig house (DE), whose till "
+          'it signs; the head is a French business',
 };
 
 /// The switch-only scenarios (kind toggle) the file holds today. It only
@@ -2043,6 +2051,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'declaration apart from the monthly ones',
     (_) => standaloneInvoiceJourney(),
   ),
+  // #4561 — goods leave on a delivery of their own: the mugs invoice keeps eight to deliver after its first delivery.
+  WorkspaceFeature.goodsDelivery: _action(
+    _owner,
+    'Ada invoiced twenty mugs and delivered twelve: the invoice took nothing out of the store at its issue and its '
+    'delivery took twelve; nine more are refused, the last eight are delivered once, the same request answers the '
+    'same delivery, and the invoice has nothing left to deliver',
+    (_) => goodsDeliveryJourney(),
+  ),
   // #4558 — a credit note of a goods invoice: one of three mugs credited and back in the store.
   WorkspaceFeature.invoiceCreditNotes: _action(
     _owner,
@@ -2161,6 +2177,26 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           lines: [CounterBookQuantity(lineId: again.lines.single.id, quantity: '1', pieces: [tags.last])]);
       return refused && (await till.book(demoFirstSpaceId)).byId(again.id)!.returned[again.lines.single.id] == '1';
     },
+  ),
+  // #4369 — the Leipzig house's till: its TSE is connected by the owner (the secrets kept, never shown again); its book
+  // holds a mug signed by the TSE, its return signed too (#4611), and one sold while the TSE was out, final with its outage.
+  WorkspaceFeature.counterTseDe: _action(
+    _owner,
+    'the owner connects the Leipzig house\'s TSE with its three secrets; the mug sold at its till is signed, its return '
+    'is signed as the next transaction, and the one sold while the TSE was out is final with its outage and no number',
+    (_) async {
+      final connection = DemoTseConnection();
+      final status = await connection.connect(demoSecondSpaceId, tssId: '9b1c4a52-1d7e-4f43-8f0a-3c2d1e0f9a87',
+          environment: TseEnvironment.test, secrets: {for (final k in TseSecret.values) k.wire: 'demo-${k.wire}'});
+      final till = seedDemoTseCounter(DemoTill(country: 'DE', currency: 'EUR', vatPercent: 19, tse: demoTseSignerFor('DE')));
+      await pumpEventQueue();
+      final receipts = (await till.book(demoSecondSpaceId)).receipts;
+      final tse = [for (final r in receipts) (await till.receipt(demoSecondSpaceId, r.id)).tse];
+      // the book lists the newest first: the outage, then the sale signed as transaction 1
+      return status.complete && tse.length == 3 && tse.any((t) => t!.signed && t.number == 1) &&
+          tse.any((t) => t!.signed && t.number == 2) && tse.any((t) => !t!.signed && t.number == null);
+    },
+    business: demoSecondSpaceId,
   ),
   // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.
   WorkspaceFeature.tillCategories: _action(

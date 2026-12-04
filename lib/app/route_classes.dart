@@ -139,7 +139,7 @@ const List<RouteRule> routeRules = [
   // own route, so the desk (sidebar, breadcrumb, the business's theme) stays
   // around it. `/privacy` and `/task-wizard` stay what they are for Me, the
   // signed-out pages and a consent step.
-  RouteRule('/business-privacy', RouteClass.workspace, place: 'drawer-privacy', measure: PageMeasure.reading),
+  RouteRule('/business-privacy', RouteClass.workspace, place: 'drawer-privacy', measure: PageMeasure.work),
   RouteRule('/business-task-wizard', RouteClass.workspace, place: 'drawer-task-wizard', measure: PageMeasure.work),
   RouteRule('/server', RouteClass.publicEntry),
   RouteRule(kSchemaUpdateRoute, RouteClass.publicEntry),
@@ -230,7 +230,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/space/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading),
   RouteRule('/library', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/workspace-code', RouteClass.workspace, place: 'drawer-settings', measure: PageMeasure.reading),
-  RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
+  RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
   RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
   RouteRule('/payment-config', RouteClass.workspace, namesRole: true, place: 'drawer-payment-config', measure: PageMeasure.form),
   RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.form), // #3614: a settings form
@@ -298,7 +298,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/stock/items', RouteClass.workspace, namesRole: true, place: 'drawer-stock-items', measure: PageMeasure.work), // #4299
   RouteRule('/stock/items/:itemId', RouteClass.workspace, namesRole: true, place: 'drawer-stock-items', measure: PageMeasure.work), // #4480
   RouteRule('/stock/places', RouteClass.workspace, namesRole: true, place: 'drawer-stock-places', measure: PageMeasure.work), // #4299
-  RouteRule('/stock/settings', RouteClass.workspace, namesRole: true, place: 'drawer-stock-settings', measure: PageMeasure.form), // #4299
+  RouteRule('/stock/settings', RouteClass.workspace, namesRole: true, place: 'drawer-stock-settings', measure: PageMeasure.work), // #4299
   RouteRule('/till', RouteClass.workspace, namesRole: true, place: 'drawer-till', measure: PageMeasure.work), // #4366
   RouteRule('/till/drawer', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4367
   RouteRule('/till/day', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4367
@@ -363,14 +363,14 @@ const List<RouteRule> routeRules = [
   RouteRule('/deployment', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/vat-declarations', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work),
   RouteRule('/vat-declarations/:id', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work), // #3616: a long task
-  RouteRule('/vat', RouteClass.workspace, namesRole: true, place: 'drawer-vat', measure: PageMeasure.form), // #3948: a settings form
+  RouteRule('/vat', RouteClass.workspace, namesRole: true, place: 'drawer-vat', measure: PageMeasure.work), // #3948: a settings form
   RouteRule('/services', RouteClass.workspace, place: 'drawer-services', measure: PageMeasure.work), // #3614
   RouteRule('/accessories', RouteClass.workspace, place: 'drawer-accessories', measure: PageMeasure.work),
   RouteRule('/features', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/workspace-settings', RouteClass.workspace, namesRole: true, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/reports', RouteClass.workspace, place: 'reporting', measure: PageMeasure.work),
   RouteRule('/validation', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
-  RouteRule('/availability', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.form), // #3892: a settings form
+  RouteRule('/availability', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.work), // #3892: a settings form
   RouteRule(
     '/bi',
     RouteClass.workspace,

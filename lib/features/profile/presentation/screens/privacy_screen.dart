@@ -19,6 +19,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../calendar/providers/calendar_providers.dart';
@@ -70,15 +71,15 @@ class PrivacyScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: pageBar(context, title: l10n.privacyTitle),
-      body: ListView(children: [
-        const HelpHint(HelpHintId.privacy),
-        Padding(
-          padding: AppSpacing.lgAll,
-          child: Text(
-            l10n.privacyIntro,
-            style: theme.textTheme.bodyMedium,
-          ),
-        ),
+      body: SectionedPage(
+        id: 'privacy',
+        header: const [HelpHint(HelpHintId.privacy)],
+        sections: [
+          PageSection(
+            id: 'data',
+            title: l10n.privacySectionData,
+            description: l10n.privacyIntro,
+            children: [
         ListTile(
           key: const ValueKey('privacy-who-can-see'),
           leading: const Icon(Icons.shield_outlined),
@@ -136,6 +137,12 @@ class PrivacyScreen extends ConsumerWidget {
             enabled: !isOwner,
             onTap: isOwner ? null : () => _erase(context, ref),
           ),
+            ],
+          ),
+          PageSection(
+            id: 'requests',
+            title: l10n.privacySectionRequests,
+            children: [
         // #3278 — the personal data admin's screen: for whoever may decide the
         // workspace's rights requests (the server asks again for every write).
         if (exportOn && _decidesRightsRequests(ref))
@@ -159,10 +166,22 @@ class PrivacyScreen extends ConsumerWidget {
         ),
         // #1914 — this space's own notice, and acknowledging it.
         const SpaceNoticeTile(),
+            ],
+          ),
+          PageSection(
+            id: 'device',
+            title: l10n.privacySectionDevice,
+            children: const [
         // #1914 — optional push delivery, off or on for this device.
-        const PushOptOutTile(),
+        PushOptOutTile(),
         // #4416 — errors the app records, to this installation or not.
-        const ErrorReportsTile(),
+        ErrorReportsTile(),
+            ],
+          ),
+          PageSection(
+            id: 'policy',
+            title: l10n.privacySectionPolicy,
+            children: [
         ListTile(
           key: const ValueKey('privacy-consent'),
           leading: const Icon(Icons.fact_check_outlined),
@@ -183,7 +202,10 @@ class PrivacyScreen extends ConsumerWidget {
           trailing: const Icon(Icons.open_in_new, size: 18),
           onTap: () => ref.read(linkLauncherProvider)(Uri.parse(_kPrivacyPolicyUrl)),
         ),
-      ]),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

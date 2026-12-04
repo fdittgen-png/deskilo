@@ -114,6 +114,8 @@ void main() {
     expect(tester.widget<Text>(find.byKey(_value)).data, '13.2%');
     expect(find.text('10.0 of 76.0 seat-hours reserved'), findsOneWidget);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('capacity-kpi-explain')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('capacity-kpi-explain')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Physical capacity: 80.0'), findsOneWidget);
@@ -183,6 +185,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('capacity-kpi-next')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Counted from'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('capacity-kpi-explain')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('capacity-kpi-explain')));
     await tester.pumpAndSettle();
     expect(find.textContaining('History recorded since'), findsOneWidget);

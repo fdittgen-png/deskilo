@@ -10,9 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/settings/settings.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/kit/sectioned_page.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/presentation/widgets/feature_switch_list.dart';
@@ -39,27 +40,44 @@ class StockSettingsScreen extends ConsumerWidget {
       title: l10n.stockSettingsTitle,
       anchor: HelpAnchor.moneyStock,
       helpTopic: l10n.permModuleStock,
-      reading: true,
-      body: (context, ref, workspaceId) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          if (held.contains(WorkspacePermission.manageConfiguration)) ...[
-            Text(l10n.stockSettingsFeatures, style: Theme.of(context).textTheme.titleMedium),
-            const FeatureSwitchList(
-              key: ValueKey('stock-settings-features'),
-              features: stockSettingsFeatures,
+      body: (context, ref, workspaceId) => SectionedPage(
+        id: 'stock-settings',
+        sections: [
+          if (held.contains(WorkspacePermission.manageConfiguration))
+            PageSection(
+              id: 'features',
+              title: l10n.stockSettingsFeatures,
+              children: const [
+                FeatureSwitchList(
+                  key: ValueKey('stock-settings-features'),
+                  features: stockSettingsFeatures,
+                ),
+              ],
             ),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          Text(l10n.stockSettingsValues, style: Theme.of(context).textTheme.titleMedium),
-          SettingsEditor(
-            scope: SettingScope.workspace,
-            workspaceId: workspaceId,
-            keyPrefix: 'stock.',
-            canEdit: held.contains(WorkspacePermission.workspaceSettings),
+          PageSection(
+            id: 'rules',
+            title: l10n.stockSettingsValues,
+            padded: true,
+            children: [
+              SettingsEditor(
+                scope: SettingScope.workspace,
+                workspaceId: workspaceId,
+                keyPrefix: 'stock.',
+                canEdit: held.contains(WorkspacePermission.workspaceSettings),
+              ),
+            ],
           ),
-          const SizedBox(height: AppSpacing.md),
-          const StockScanSettings(),
+          PageSection(
+            id: 'scanner',
+            title: l10n.stockScanSettingsTitle,
+            description: l10n.stockScanSettingsHint,
+            help: HelpDot(
+              l10n.stockScanHelp,
+              anchor: HelpAnchor.moneyStockScanning,
+            ),
+            padded: true,
+            children: const [StockScanSettings()],
+          ),
         ],
       ),
     );

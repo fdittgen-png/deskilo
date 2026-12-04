@@ -100,5 +100,6 @@
       }
     }
   },
-  "kioskBlockedContactHint": "Belegt von {name} — Sie können der Person über die App auf Ihrem Handy schreiben."
+  "kioskBlockedContactHint": "Belegt von {name} — Sie können der Person über die App auf Ihrem Handy schreiben.",
+  "nfcConfigSectionCheckIn": "Badge-Check-in"
 }

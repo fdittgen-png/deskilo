@@ -20916,6 +20916,18 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get featureCounterEmbeddedTerminalTitle;
 
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.'**
+  String get featureCounterIscaFrDesc;
+
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal (France)'**
+  String get featureCounterIscaFrTitle;
+
   /// #4373 feature description
   ///
   /// In en, this message translates to:
@@ -20999,6 +21011,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Till sessions and day close'**
   String get featureCounterTillSessionsTitle;
+
+  /// #4369 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage.'**
+  String get featureCounterTseDeDesc;
+
+  /// #4369 the feature: the German TSE at the till
+  ///
+  /// In en, this message translates to:
+  /// **'TSE at the till (Germany)'**
+  String get featureCounterTseDeTitle;
 
   /// #2454 feature availability by country
   ///
@@ -24753,6 +24777,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Software version'**
   String get gobdProcedureVersionHeading;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver'**
+  String get goodsDeliverAction;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered.'**
+  String get goodsDeliverDone;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Type a quantity, such as 2 or 1.5.'**
+  String get goodsDeliverMalformed;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'At most {left} is left to deliver.'**
+  String goodsDeliverMoreThanLeft(String left);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'A quantity delivered is not below zero.'**
+  String get goodsDeliverNegative;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Type a quantity on at least one line.'**
+  String get goodsDeliverNothing;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity delivered now'**
+  String get goodsDeliverQuantity;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver goods'**
+  String get goodsDeliverSheetTitle;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get goodsDeliveriesTitle;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.'**
+  String get goodsDeliveryRefusalMoreThanLeft;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'This document or one of its lines cannot be delivered: only the goods of an issued invoice or an accepted quote are.'**
+  String get goodsDeliveryRefusalNotDeliverable;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Goods deliveries are off in this business: the invoice took its goods out when it was issued.'**
+  String get goodsDeliveryRefusalOff;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'A line whose pieces are named is delivered whole.'**
+  String get goodsDeliveryRefusalPiecesWhole;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
+  String goodsDeliveryRow(String date, int count);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered in full'**
+  String get goodsLineDone;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} left to deliver'**
+  String goodsLineLeft(String left, String ordered);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver'**
+  String get goodsToDeliverTitle;
 
   /// workspace groups: rename, description, admins, info
   ///
@@ -41088,6 +41214,12 @@ abstract class AppLocalizations {
   /// **'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.'**
   String get nfcConfigIntro;
 
+  /// #4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page
+  ///
+  /// In en, this message translates to:
+  /// **'Badge check-in'**
+  String get nfcConfigSectionCheckIn;
+
   /// Owner NFC configuration screen title (0046)
   ///
   /// In en, this message translates to:
@@ -45903,6 +46035,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None recorded'**
   String get privacyRetentionPolicyNone;
+
+  /// #4608 - privacy & data: the heading of the section with who can see, export and erase
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacySectionData;
+
+  /// #4608 - privacy & data: the heading of the section with the push and error-report switches of this device
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get privacySectionDevice;
+
+  /// #4608 - privacy & data: the heading of the section with the accepted text and the privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Consent and policy'**
+  String get privacySectionPolicy;
+
+  /// #4608 - privacy & data: the heading of the section with the rights requests and the space notice
+  ///
+  /// In en, this message translates to:
+  /// **'Rights requests'**
+  String get privacySectionRequests;
 
   /// Shown as the text in refusal text (core), and 3 other places.
   ///
@@ -63371,6 +63527,18 @@ abstract class AppLocalizations {
   /// **'Add a place'**
   String get stockPlacesAdd;
 
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get stockPlacesColKind;
+
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'No place yet. Start with a site, then add what is inside it.'**
+  String get stockPlacesEmpty;
+
   /// #4293 the places of the stock: a label, a message or a setting
   ///
   /// In en, this message translates to:
@@ -63382,12 +63550,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print labels'**
   String get stockPlacesPrintLabels;
-
-  /// #4293 the places of the stock: a label, a message or a setting
-  ///
-  /// In en, this message translates to:
-  /// **'Find a place by address, name or barcode'**
-  String get stockPlacesSearch;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -66523,8 +66685,14 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'Tax identifier (VAT number with country prefix)'**
+  /// **'Tax identifier'**
   String get suppliersFieldTaxId;
+
+  /// #4608 the supplier form: what the tax identifier is, under its field
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number with its country prefix.'**
+  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -66639,6 +66807,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get suppliersSectionCompany;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get suppliersSectionTax;
 
   /// #3070 supplier list: the date of the last bill and what the supplier cost this year
   ///
@@ -71330,6 +71510,30 @@ abstract class AppLocalizations {
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
 
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
+  String get tillJournalKept;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.'**
+  String get tillJournalOff;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A month is closed as YYYY-MM and a year as YYYY.'**
+  String get tillJournalPeriodInvalid;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}'**
+  String tillJournalUnsigned(int entries);
+
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///
   /// In en, this message translates to:
@@ -72368,6 +72572,12 @@ abstract class AppLocalizations {
   /// **'Proof: {evidence}'**
   String tillReadinessEvidence(String evidence);
 
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.'**
+  String get tillReadinessNotCertified;
+
   /// #4184 the counter readiness
   ///
   /// In en, this message translates to:
@@ -72646,6 +72856,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Admin PIN of the TSS'**
+  String get tillTseAdminPin;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get tillTseApiKey;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API secret'**
+  String get tillTseApiSecret;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Till serial: {serial}'**
+  String tillTseClient(String serial);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the TSE'**
+  String get tillTseConnect;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connected: {clients, plural, one{{clients} till signing} other{{clients} tills signing}}, {outages, plural, one{{outages} TSE outage open} other{{outages} TSE outages open}}.'**
+  String tillTseConnected(int clients, int outages);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSE (Germany)'**
+  String get tillTseConnectionTitle;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature counter: {counter}'**
+  String tillTseCounter(String counter);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'End: {time}'**
+  String tillTseEnd(String time);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE failure: this receipt is not signed by the TSE'**
+  String get tillTseFailed;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tillTseLive;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected: in Germany a sale is final once a TSE signs it.'**
+  String get tillTseNotConnected;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner connects the TSE.'**
+  String get tillTseOwnerOnly;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it once: it is kept on the server and never shown again.'**
+  String get tillTseSecretMissing;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Set. Leave it empty to keep it.'**
+  String get tillTseSecretSet;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE serial: {serial}'**
+  String tillTseSerial(String serial);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature: {signature}'**
+  String tillTseSignature(String signature);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {time}'**
+  String tillTseStart(String time);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get tillTseTest;
+
+  /// #4369 a German receipt's TSE line: the transaction number, a reference printed as the TSE returned it
+  ///
+  /// In en, this message translates to:
+  /// **'TSE transaction: {number}'**
+  String tillTseTransaction(String number);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSS ID'**
+  String get tillTseTssId;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The TSS ID is the id fiskaly shows for the TSS (a UUID).'**
+  String get tillTseTssInvalid;
 
   /// #4574 a weighed item sold by price
   ///

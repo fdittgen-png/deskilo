@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Motivi di contante",
   "featureCounterEmbeddedTerminalDesc": "Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.",
   "featureCounterEmbeddedTerminalTitle": "Terminali di cassa",
+  "featureCounterIscaFrDesc": "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Giornale di cassa (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"
@@ -7756,6 +7764,8 @@
   "featureCounterTillLayoutTitle": "Layout di cassa",
   "featureCounterTillSessionsDesc": "Apra una cassa con il suo fondo, conti il cassetto alla chiusura e chiuda la giornata con il suo rapporto. Una vendita richiede una cassa aperta; il contante atteso si ricava da quanto incassato, mai digitato.",
   "featureCounterTillSessionsTitle": "Sessioni di cassa e chiusura della giornata",
+  "featureCounterTseDeDesc": "Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto.",
+  "featureCounterTseDeTitle": "TSE alla cassa (Germania)",
   "featureCountriesEuName": "l'Unione europea",
   "@featureCountriesEuName": {
     "description": "#2454 feature availability by country"
@@ -9203,6 +9213,95 @@
   "gobdProcedureSystemHeading": "Sistema e ambito",
   "gobdProcedureTitle": "Documentazione delle procedure (Verfahrensdokumentation) — {workspace}",
   "gobdProcedureVersionHeading": "Versione del software",
+  "goodsDeliverAction": "Consegnare",
+  "@goodsDeliverAction": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverDone": "Consegnato.",
+  "@goodsDeliverDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMalformed": "Inserisca una quantità, come 2 o 1,5.",
+  "@goodsDeliverMalformed": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMoreThanLeft": "Restano al massimo {left} da consegnare.",
+  "@goodsDeliverMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverNegative": "Una quantità consegnata non è negativa.",
+  "@goodsDeliverNegative": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverNothing": "Inserisca una quantità su almeno una riga.",
+  "@goodsDeliverNothing": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverQuantity": "Quantità consegnata ora",
+  "@goodsDeliverQuantity": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSheetTitle": "Consegnare merci",
+  "@goodsDeliverSheetTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveriesTitle": "Consegne",
+  "@goodsDeliveriesTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalMoreThanLeft": "Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.",
+  "@goodsDeliveryRefusalMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalNotDeliverable": "Questo documento o una sua riga non può essere consegnato: solo le merci di una fattura emessa o di un preventivo accettato.",
+  "@goodsDeliveryRefusalNotDeliverable": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOff": "Le consegne di merci sono disattivate in questa attività: la fattura ha scaricato le merci all'emissione.",
+  "@goodsDeliveryRefusalOff": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPiecesWhole": "Una riga i cui pezzi sono nominati si consegna per intero.",
+  "@goodsDeliveryRefusalPiecesWhole": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRow": "{date}: {count, plural, one{1 riga} other{{count} righe}}",
+  "@goodsDeliveryRow": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsLineDone": "Consegnato per intero",
+  "@goodsLineDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsLineLeft": "{left} di {ordered} ancora da consegnare",
+  "@goodsLineLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToDeliverTitle": "Da consegnare",
+  "@goodsToDeliverTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
   "groupAnnounceOnly": "Solo gli admin possono scrivere",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -14927,6 +15026,7 @@
   "nfcConfigEnable": "Abilita il check-in con badge NFC",
   "nfcConfigEnableDesc": "Mostra l'opzione di avvicinare la tessera su chioschi e nel gestore badge.",
   "nfcConfigIntro": "I membri fanno check-in a un chiosco a parete avvicinando una tessera RFID/NFC. Registri la tessera di ogni membro in Membri e piani; al chiosco la avvicinano per prenotare o fare check-in.",
+  "nfcConfigSectionCheckIn": "Check-in con badge",
   "nfcConfigTitle": "Badge RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Per esempio: un cliente chiede il giovedì e la responsabile lo conferma.",
   "noPlacesBusinessExamplePublicPage": "Per esempio: qualcuno che cerca una consulenza vicino trova la sua pagina e le scrive.",
@@ -16540,6 +16640,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "I suoi dati",
+  "privacySectionDevice": "Su questo dispositivo",
+  "privacySectionPolicy": "Consenso e informativa",
+  "privacySectionRequests": "Richieste sui diritti",
   "privacySelfServiceOff": "Questo spazio gestisce da sé le richieste sui dati. Presenti una richiesta di diritti: l’amministratore dei dati personali risponderà.",
   "privacySpaceNotice": "L'informativa privacy di questo spazio",
   "@privacySpaceNotice": {
@@ -23381,9 +23485,10 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Tipo",
+  "stockPlacesEmpty": "Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene.",
   "stockPlacesLabelsNone": "Non c’è nessuna ubicazione per cui stampare un’etichetta.",
   "stockPlacesPrintLabels": "Stampa le etichette",
-  "stockPlacesSearch": "Cerchi un’ubicazione per indirizzo, nome o codice a barre",
   "stockPlacesTitle": "Ubicazioni",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -24714,9 +24819,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identificativo fiscale (partita IVA con prefisso paese)",
+  "suppliersFieldTaxId": "Identificativo fiscale",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "Partita IVA con prefisso paese.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "In sospeso: {amount}",
   "@suppliersHeld": {
@@ -24821,6 +24930,14 @@
   },
   "suppliersSavedOpen": "Apri",
   "suppliersSearch": "Cerca per nome, numero o codice fiscale",
+  "suppliersSectionCompany": "Azienda",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Imposte",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Ultima fattura il {date} · {amount} quest’anno",
   "suppliersTaxUnverified": "Identificativo fiscale non verificato",
   "@suppliersTaxUnverified": {
@@ -26120,6 +26237,27 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillJournalKept": "Il giornale di cassa resta com'è stato scritto: nulla viene modificato o cancellato.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Questa attività ha in Francia l'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Un mese si chiude come AAAA-MM e un anno come AAAA.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.} other{{entries} registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
@@ -26558,6 +26696,10 @@
   "tillReadinessCase": "Paese {country}, caso dichiarato: {declaration}",
   "tillReadinessConfirmed": "Confermata da un professionista fiscale.",
   "tillReadinessEvidence": "Prova: {evidence}",
+  "tillReadinessNotCertified": "Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Una vendita richiede una connessione: la cassa non vende offline, e una vendita la cui risposta è andata persa attende di essere confermata.",
   "tillReadinessOpen": "Disponibilità e impostazioni della cassa",
   "tillReadinessSettings": "Impostazioni della cassa",
@@ -26648,6 +26790,28 @@
       }
     }
   },
+  "tillTseAdminPin": "PIN di amministrazione della TSS",
+  "tillTseApiKey": "Chiave API",
+  "tillTseApiSecret": "Segreto API",
+  "tillTseClient": "N. di serie della cassa: {serial}",
+  "tillTseConnect": "Collega la TSE",
+  "tillTseConnected": "Collegata: {clients, plural, one{{clients} cassa firma} other{{clients} casse firmano}}, {outages, plural, one{{outages} guasto della TSE aperto} other{{outages} guasti della TSE aperti}}.",
+  "tillTseConnectionTitle": "TSE (Germania)",
+  "tillTseCounter": "Contatore delle firme: {counter}",
+  "tillTseEnd": "Fine: {time}",
+  "tillTseFailed": "Guasto della TSE: questo scontrino non è firmato dalla TSE",
+  "tillTseLive": "Produzione",
+  "tillTseNotConnected": "Non collegata: in Germania una vendita è definitiva quando una TSE la firma.",
+  "tillTseOwnerOnly": "Solo il titolare collega la TSE.",
+  "tillTseSecretMissing": "Inseritelo una volta: viene custodito sul server e non viene più mostrato.",
+  "tillTseSecretSet": "Impostato. Lasciate vuoto per mantenerlo.",
+  "tillTseSerial": "N. di serie TSE: {serial}",
+  "tillTseSignature": "Firma: {signature}",
+  "tillTseStart": "Inizio: {time}",
+  "tillTseTest": "Test",
+  "tillTseTransaction": "Transazione TSE: {number}",
+  "tillTseTssId": "ID della TSS",
+  "tillTseTssInvalid": "L'ID della TSS è l'identificativo che fiskaly mostra per la TSS (un UUID).",
   "tillWeighByPrice": "A prezzo",
   "tillWeighByWeight": "A peso",
   "tillWeighFirst": "Pesi prima questo articolo.",

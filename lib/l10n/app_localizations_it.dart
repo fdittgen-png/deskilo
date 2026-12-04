@@ -13034,6 +13034,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminali di cassa';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Giornale di cassa (Francia)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.';
 
@@ -13083,6 +13090,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureCounterTillSessionsTitle =>
       'Sessioni di cassa e chiusura della giornata';
+
+  @override
+  String get featureCounterTseDeDesc =>
+      'Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto.';
+
+  @override
+  String get featureCounterTseDeTitle => 'TSE alla cassa (Germania)';
 
   @override
   String get featureCountriesEuName => 'l\'Unione europea';
@@ -15446,6 +15460,74 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gobdProcedureVersionHeading => 'Versione del software';
+
+  @override
+  String get goodsDeliverAction => 'Consegnare';
+
+  @override
+  String get goodsDeliverDone => 'Consegnato.';
+
+  @override
+  String get goodsDeliverMalformed => 'Inserisca una quantità, come 2 o 1,5.';
+
+  @override
+  String goodsDeliverMoreThanLeft(String left) {
+    return 'Restano al massimo $left da consegnare.';
+  }
+
+  @override
+  String get goodsDeliverNegative => 'Una quantità consegnata non è negativa.';
+
+  @override
+  String get goodsDeliverNothing =>
+      'Inserisca una quantità su almeno una riga.';
+
+  @override
+  String get goodsDeliverQuantity => 'Quantità consegnata ora';
+
+  @override
+  String get goodsDeliverSheetTitle => 'Consegnare merci';
+
+  @override
+  String get goodsDeliveriesTitle => 'Consegne';
+
+  @override
+  String get goodsDeliveryRefusalMoreThanLeft =>
+      'Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.';
+
+  @override
+  String get goodsDeliveryRefusalNotDeliverable =>
+      'Questo documento o una sua riga non può essere consegnato: solo le merci di una fattura emessa o di un preventivo accettato.';
+
+  @override
+  String get goodsDeliveryRefusalOff =>
+      'Le consegne di merci sono disattivate in questa attività: la fattura ha scaricato le merci all\'emissione.';
+
+  @override
+  String get goodsDeliveryRefusalPiecesWhole =>
+      'Una riga i cui pezzi sono nominati si consegna per intero.';
+
+  @override
+  String goodsDeliveryRow(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe',
+      one: '1 riga',
+    );
+    return '$date: $_temp0';
+  }
+
+  @override
+  String get goodsLineDone => 'Consegnato per intero';
+
+  @override
+  String goodsLineLeft(String left, String ordered) {
+    return '$left di $ordered ancora da consegnare';
+  }
+
+  @override
+  String get goodsToDeliverTitle => 'Da consegnare';
 
   @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
@@ -25986,6 +26068,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'I membri fanno check-in a un chiosco a parete avvicinando una tessera RFID/NFC. Registri la tessera di ogni membro in Membri e piani; al chiosco la avvicinano per prenotare o fare check-in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Check-in con badge';
+
+  @override
   String get nfcConfigTitle => 'Badge RFID / NFC';
 
   @override
@@ -28988,6 +29073,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Nessuna registrata';
+
+  @override
+  String get privacySectionData => 'I suoi dati';
+
+  @override
+  String get privacySectionDevice => 'Su questo dispositivo';
+
+  @override
+  String get privacySectionPolicy => 'Consenso e informativa';
+
+  @override
+  String get privacySectionRequests => 'Richieste sui diritti';
 
   @override
   String get privacySelfServiceOff =>
@@ -39934,15 +40031,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlacesAdd => 'Aggiungere un’ubicazione';
 
   @override
+  String get stockPlacesColKind => 'Tipo';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Non c’è nessuna ubicazione per cui stampare un’etichetta.';
 
   @override
   String get stockPlacesPrintLabels => 'Stampa le etichette';
-
-  @override
-  String get stockPlacesSearch =>
-      'Cerchi un’ubicazione per indirizzo, nome o codice a barre';
 
   @override
   String get stockPlacesTitle => 'Ubicazioni';
@@ -41896,8 +41996,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersFieldPostalCode => 'CAP';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identificativo fiscale (partita IVA con prefisso paese)';
+  String get suppliersFieldTaxId => 'Identificativo fiscale';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'Partita IVA con prefisso paese.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41969,6 +42071,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Cerca per nome, numero o codice fiscale';
+
+  @override
+  String get suppliersSectionCompany => 'Azienda';
+
+  @override
+  String get suppliersSectionTax => 'Imposte';
 
   @override
   String suppliersStanding(String date, String amount) {
@@ -44788,6 +44896,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
 
   @override
+  String get tillJournalKept =>
+      'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String get tillJournalOff =>
+      'Questa attività ha in Francia l\'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mese si chiude come AAAA-MM e un anno come AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.',
+      one: 'Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in giacenza';
   }
@@ -45437,6 +45569,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessNotCertified =>
+      'Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).';
+
+  @override
   String get tillReadinessOffline =>
       'Una vendita richiede una connessione: la cassa non vende offline, e una vendita la cui risposta è andata persa attende di essere confermata.';
 
@@ -45624,6 +45760,104 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Pezzo $code';
   }
+
+  @override
+  String get tillTseAdminPin => 'PIN di amministrazione della TSS';
+
+  @override
+  String get tillTseApiKey => 'Chiave API';
+
+  @override
+  String get tillTseApiSecret => 'Segreto API';
+
+  @override
+  String tillTseClient(String serial) {
+    return 'N. di serie della cassa: $serial';
+  }
+
+  @override
+  String get tillTseConnect => 'Collega la TSE';
+
+  @override
+  String tillTseConnected(int clients, int outages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients casse firmano',
+      one: '$clients cassa firma',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages guasti della TSE aperti',
+      one: '$outages guasto della TSE aperto',
+    );
+    return 'Collegata: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get tillTseConnectionTitle => 'TSE (Germania)';
+
+  @override
+  String tillTseCounter(String counter) {
+    return 'Contatore delle firme: $counter';
+  }
+
+  @override
+  String tillTseEnd(String time) {
+    return 'Fine: $time';
+  }
+
+  @override
+  String get tillTseFailed =>
+      'Guasto della TSE: questo scontrino non è firmato dalla TSE';
+
+  @override
+  String get tillTseLive => 'Produzione';
+
+  @override
+  String get tillTseNotConnected =>
+      'Non collegata: in Germania una vendita è definitiva quando una TSE la firma.';
+
+  @override
+  String get tillTseOwnerOnly => 'Solo il titolare collega la TSE.';
+
+  @override
+  String get tillTseSecretMissing =>
+      'Inseritelo una volta: viene custodito sul server e non viene più mostrato.';
+
+  @override
+  String get tillTseSecretSet => 'Impostato. Lasciate vuoto per mantenerlo.';
+
+  @override
+  String tillTseSerial(String serial) {
+    return 'N. di serie TSE: $serial';
+  }
+
+  @override
+  String tillTseSignature(String signature) {
+    return 'Firma: $signature';
+  }
+
+  @override
+  String tillTseStart(String time) {
+    return 'Inizio: $time';
+  }
+
+  @override
+  String get tillTseTest => 'Test';
+
+  @override
+  String tillTseTransaction(String number) {
+    return 'Transazione TSE: $number';
+  }
+
+  @override
+  String get tillTseTssId => 'ID della TSS';
+
+  @override
+  String get tillTseTssInvalid =>
+      'L\'ID della TSS è l\'identificativo che fiskaly mostra per la TSS (un UUID).';
 
   @override
   String get tillWeighByPrice => 'A prezzo';

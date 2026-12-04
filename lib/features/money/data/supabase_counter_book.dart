@@ -6,6 +6,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_book.dart';
 import 'supabase_counter_till.dart' show counterReceiptsTable;
 import 'supabase_till_drawer.dart' show counterTillSessionsTable;
+import 'tse_signed_command.dart';
 
 /// #4185 -- the counter's book behind the port: the receipts, their lines, tenders and refunds are read under their
 /// row policies (issueInvoices or viewFinances, the counter feature on); the goods taken back are read where the stock
@@ -180,25 +181,26 @@ class SupabaseCounterBook implements CounterBookPort {
     }
   }
 
+  /// #4611 -- the correction; a German one the TSE has not signed yet is signed once and made once more.
   @override
   Future<String> correct(String workspaceId, {required String requestId, required String originalId, required List<CounterBookQuantity> lines, required String reason}) async {
-    final out = await _call('counter_receipt_correct_v1', {
-      'p_workspace_id': workspaceId,
-      'p_request_id': requestId,
-      'p_original_id': originalId,
-      'p_body': {'lines': [for (final l in lines) l.toJson()], 'reason': reason},
-    });
+    final body = {'lines': [for (final l in lines) l.toJson()], 'reason': reason};
+    final out = await tseSignedCommand(_client, workspaceId,
+        command: () => _call('counter_receipt_correct_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_original_id': originalId, 'p_body': body}),
+        ask: {'correction': {'request_id': requestId, 'original_id': originalId, 'body': body}},
+        what: 'the correction');
     return '${(out as Map)['number'] ?? ''}';
   }
 
+  /// #4614 -- a German refund the TSE has not signed yet is signed once and recorded once more.
   @override
-  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts}) =>
-      _call('counter_refund_v1', {
-        'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_correction_id': correctionId,
-        'p_refunds': [for (final p in parts) p.toJson()],
-      });
+  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts}) {
+    final refunds = [for (final p in parts) p.toJson()];
+    return tseSignedCommand(_client, workspaceId,
+        command: () => _call('counter_refund_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_correction_id': correctionId, 'p_refunds': refunds}),
+        ask: {'transfer': {'request_id': requestId, 'call': {'kind': 'refund', 'correction_id': correctionId, 'refunds': refunds}}},
+        what: 'the refund');
+  }
 
   @override
   Future<void> returnGoods(String workspaceId, {required String requestId, required String correctionId, required List<CounterBookQuantity> lines}) =>

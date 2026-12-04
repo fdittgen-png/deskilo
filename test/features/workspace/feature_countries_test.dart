@@ -46,9 +46,22 @@ void main() {
     final raw = _allOn();
     final gb = effectiveFeatures(raw, country: 'GB');
     expect(raw, contains(WorkspaceFeature.recapitulativeStatement));
-    expect(gb, equals(effectiveFeatures(raw)..remove(WorkspaceFeature.recapitulativeStatement)));
+    // #4369 -- the TSE at the till is offered in Germany only
+    // #4371 -- the till journal in France only
+    expect(gb, equals(effectiveFeatures(raw)..removeAll([WorkspaceFeature.recapitulativeStatement, WorkspaceFeature.counterTseDe, WorkspaceFeature.counterIscaFr])));
     expect(effectiveFeatures(raw, country: 'FR'),
-        equals(effectiveFeatures(raw)..remove(WorkspaceFeature.mtdSubmission)));
+        equals(effectiveFeatures(raw)..removeAll([WorkspaceFeature.mtdSubmission, WorkspaceFeature.counterTseDe])));
+  });
+
+  // #4371 -- the French till journal answers a French law (art. 286 I 3° bis CGI): France alone.
+  test('the till journal is on in France only', () {
+    final raw = _allOn();
+    expect(featureManifest[WorkspaceFeature.counterIscaFr]!.availableIn, featureCountriesFrance);
+    expect(featureAvailableIn(featureCountriesFrance, 'FR'), isTrue);
+    expect(effectiveFeatures(raw, country: 'FR'), contains(WorkspaceFeature.counterIscaFr));
+    for (final c in ['DE', 'GB', 'BE', 'US']) {
+      expect(effectiveFeatures(raw, country: c), isNot(contains(WorkspaceFeature.counterIscaFr)), reason: c);
+    }
   });
 
   // #3300 — HMRC's MTD VAT API serves UK VAT registrations only.
@@ -79,8 +92,9 @@ void main() {
 
   test('moving to GB turns the EC Sales List off; moving within the Union does not', () {
     final on = effectiveFeatures(_allOn(), country: 'FR');
-    expect(featuresLostInCountry(on, 'GB'), [WorkspaceFeature.recapitulativeStatement]);
-    expect(featuresLostInCountry(on, 'DE'), isEmpty);
+    // #4371 -- and the French till journal leaves with France, whichever country comes next
+    expect(featuresLostInCountry(on, 'GB'), [WorkspaceFeature.recapitulativeStatement, WorkspaceFeature.counterIscaFr]);
+    expect(featuresLostInCountry(on, 'DE'), [WorkspaceFeature.counterIscaFr]);
     expect(featuresLostInCountry(const [], 'GB'), isEmpty);
   });
 

@@ -441,6 +441,10 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('goods_deliveries'),
   ExportSource.everyColumn('goods_delivery_lines'),
   ExportSource.everyColumn('goods_delivery_movements'),
+  // #4371 — the French till journal, the keys that signed it and its perpetual totals.
+  ExportSource.everyColumn('counter_journal_keys'),
+  ExportSource.everyColumn('counter_journal_entries'),
+  ExportSource.everyColumn('counter_grand_totals'),
   ExportSource.everyColumn('outgoing_payments'),
   ExportSource.everyColumn('expense_schedules'),
   ExportSource.everyColumn('expense_occurrences'),
