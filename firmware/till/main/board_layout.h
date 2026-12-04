@@ -47,7 +47,13 @@ typedef struct {
     char labels[BL_MAX_CELLS][BL_LABEL];
     uint8_t n_labels;
     char over[8];        // #4452 terminal_bounds: "pages" or "keys" when the layout is past the board's ceiling, else ""
+    bool tall;           // #4600: the layout says the till is held tall: the board turns its screen
 } board_layout_t;
+
+// #4600 -- whether [layout] says the till is held tall, and the grid sizes the board takes, in order, for the way it is held
+// (answers how many; [sizes] points at them).
+bool board_layout_tall(const struct cJSON *layout);
+int board_layout_sizes(const struct cJSON *layout, const char *const **sizes);
 
 // Reads [layout] (the catalogue's `layout`, may be NULL) into [out], mapping item keys to [products] (n of them).
 // A page without a readable grid, a cell of unknown shape, or one that leaves its grid is left out. Answers the pages read.
