@@ -133,10 +133,7 @@ abstract final class TimetableEditor {
   ) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
-    final draft = TimetableSheetDraft.of(
-      held,
-      DateTime(today.year, today.month, today.day),
-    );
+    final draft = TimetableSheetDraft.of(held, today);
     final fields = FormControllers({
       'entryDuration': held == null ? '' : '${held.durationMinutes}',
       'entryCapacity': held == null ? '' : '${held.capacity}',
