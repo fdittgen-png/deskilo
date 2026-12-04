@@ -44,7 +44,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_original_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' or coalesce(jsonb_typeof(p_body -> 'lines'), '') <> 'array' then
-    raise exception 'a correction is made with a request id, the original and its lines' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "correction_shape"}'::jsonb, 'a correction is made with a request id, the original and its lines');
   end if;
   v_digest := md5(p_original_id::text || '|' || p_body::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_correct', v_digest);

@@ -12,7 +12,6 @@ declare
   v_tx public.counter_tse_transactions;
   v_till uuid;
   v_detail jsonb;
-  v_state text;
   v_text text;
 begin
   v_me := public.counter_actor(p_workspace_id);
@@ -28,14 +27,11 @@ begin
   if v_tx.id is null then
     begin
       perform public.counter_receipt_correct_v1(p_workspace_id, p_request_id, p_original_id, p_body);
-      raise exception 'tse_dry_run' using errcode = 'P0001';
-    exception when others then
-      get stacked diagnostics v_state = returned_sqlstate, v_text = pg_exception_detail;
-      if v_state = 'P0001' then
-        -- the correction went through: no TSE is asked here (not Germany, or no register obligation), and nothing is kept
-        perform public.refuse('DKL02', '{"reason": "tse_not_required"}'::jsonb, 'this correction is not signed by a TSE');
-      end if;
-      v_detail := case when v_state = 'DKL01' and v_text like '{%' then v_text::jsonb end;
+      -- the correction went through: no TSE is asked here (not Germany, or no register obligation); this refusal undoes it
+      perform public.refuse('DKL02', '{"reason": "tse_not_required"}'::jsonb, 'this correction is not signed by a TSE');
+    exception when sqlstate 'DKL01' then
+      get stacked diagnostics v_text = pg_exception_detail;
+      v_detail := case when v_text like '{%' then v_text::jsonb end;
       if v_detail is null or v_detail ->> 'reason' <> 'tse_unsigned' then
         raise;
       end if;

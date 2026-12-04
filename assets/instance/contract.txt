@@ -3765,7 +3765,7 @@ routine public.counter_quantity_for_amount(p_unit_minor numeric, p_asked_minor b
 routine public.counter_readiness_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9e12e5da4551
 routine public.counter_receipt_copies_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:c25aadf4ae3d
 routine public.counter_receipt_copy_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1bf513d62361
-routine public.counter_receipt_correct_v1(p_workspace_id uuid, p_request_id uuid, p_original_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d66f9bbb8389
+routine public.counter_receipt_correct_v1(p_workspace_id uuid, p_request_id uuid, p_original_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:22b12518a9c5
 routine public.counter_receipt_decode(p_frozen jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:928178fe46df
 routine public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b3456340551f
 routine public.counter_receipt_finalize_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ef62bdcefa83
@@ -3796,7 +3796,7 @@ routine public.counter_tse_begin_v1(p_workspace_id uuid, p_receipt_id uuid, p_ex
 routine public.counter_tse_block(p_tx counter_tse_transactions) -> jsonb | function | invoker | stable | exec:service_role | body:5f4d5a340f64
 routine public.counter_tse_client_v1(p_workspace_id uuid, p_till_id uuid, p_client_id uuid, p_serial text) -> jsonb | function | definer | volatile | exec:service_role | body:7acd28dac6e2
 routine public.counter_tse_connect_v1(p_workspace_id uuid, p_tss_id uuid, p_environment text, p_secrets jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b7cc7d5de390
-routine public.counter_tse_correction_begin_v1(p_workspace_id uuid, p_request_id uuid, p_original_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bada9b291d31
+routine public.counter_tse_correction_begin_v1(p_workspace_id uuid, p_request_id uuid, p_original_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7df7d0d2c83d
 routine public.counter_tse_credentials_resolved(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:53808bfa9f65
 routine public.counter_tse_disconnect_v1(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6e9f2f488282
 routine public.counter_tse_record_v1(p_workspace_id uuid, p_tx_id uuid, p_state text, p_answer jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:828f5ff4fb9a

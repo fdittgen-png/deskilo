@@ -34,7 +34,6 @@ declare
   v_tx public.counter_tse_transactions;
   v_till uuid;
   v_detail jsonb;
-  v_state text;
   v_text text;
 begin
   v_me := public.counter_actor(p_workspace_id);
@@ -50,14 +49,11 @@ begin
   if v_tx.id is null then
     begin
       perform public.counter_receipt_correct_v1(p_workspace_id, p_request_id, p_original_id, p_body);
-      raise exception 'tse_dry_run' using errcode = 'P0001';
-    exception when others then
-      get stacked diagnostics v_state = returned_sqlstate, v_text = pg_exception_detail;
-      if v_state = 'P0001' then
-        -- the correction went through: no TSE is asked here (not Germany, or no register obligation), and nothing is kept
-        perform public.refuse('DKL02', '{"reason": "tse_not_required"}'::jsonb, 'this correction is not signed by a TSE');
-      end if;
-      v_detail := case when v_state = 'DKL01' and v_text like '{%' then v_text::jsonb end;
+      -- the correction went through: no TSE is asked here (not Germany, or no register obligation); this refusal undoes it
+      perform public.refuse('DKL02', '{"reason": "tse_not_required"}'::jsonb, 'this correction is not signed by a TSE');
+    exception when sqlstate 'DKL01' then
+      get stacked diagnostics v_text = pg_exception_detail;
+      v_detail := case when v_text like '{%' then v_text::jsonb end;
       if v_detail is null or v_detail ->> 'reason' <> 'tse_unsigned' then
         raise;
       end if;
@@ -87,7 +83,7 @@ revoke execute on function public.counter_tse_correction_begin_v1(uuid, uuid, uu
 grant execute on function public.counter_tse_correction_begin_v1(uuid, uuid, uuid, jsonb) to authenticated;
 
 -- ── 3. the correction asks for its signature under the register obligation ───────────────────────────────────────────
--- restates 0894: 27 of 183 lines change
+-- restates 0894: 28 of 183 lines change
 create or replace function public.counter_receipt_correct_v1(p_workspace_id uuid, p_request_id uuid, p_original_id uuid, p_body jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -128,7 +124,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_original_id is null or coalesce(jsonb_typeof(p_body), '') <> 'object' or coalesce(jsonb_typeof(p_body -> 'lines'), '') <> 'array' then
-    raise exception 'a correction is made with a request id, the original and its lines' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "correction_shape"}'::jsonb, 'a correction is made with a request id, the original and its lines');
   end if;
   v_digest := md5(p_original_id::text || '|' || p_body::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_correct', v_digest);
@@ -271,6 +267,8 @@ begin
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_correct', v_digest, v_result);
 end;
 $fn$;
+revoke execute on function public.counter_receipt_correct_v1(uuid, uuid, uuid, jsonb) from public, anon;
+grant execute on function public.counter_receipt_correct_v1(uuid, uuid, uuid, jsonb) to authenticated;
 
 -- ── 4. Germany's correction under the register obligation is served by the TSE ───────────────────────────────────────
 update public.counter_country_operations
