@@ -1,0 +1,340 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// One till of the cash drawer page as a card: its name, its state in words on a tint, the cash its open
+// session should hold (to someone the server gives it to), what needs a look (the offline sales refused or
+// never received), the one act that is next (open it, or count and close it) with cash paid in or out beside
+// it, and its menu (edit, lay out). The card fills the width it is given: the page decides how many stand
+// side by side.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
+    show tillCashValues;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/row_menu.dart';
+import '../../../../core/ui/kit/status_chip.dart';
+import '../../application/till_drawer_commands.dart';
+import '../../domain/till_drawer.dart';
+import '../../domain/till_drawer_rules.dart';
+import '../../providers/purchase_providers.dart';
+import '../../providers/till_drawer_providers.dart';
+import '../../providers/till_layout_providers.dart';
+import '../../providers/till_providers.dart';
+import 'cash_entry_sheet.dart';
+import 'close_sheet.dart';
+import 'drawer_text.dart';
+import 'offline_review.dart';
+import 'open_sheet.dart';
+import 'till_edit_sheet.dart';
+
+/// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
+class TillCard extends ConsumerWidget {
+  const TillCard({
+    super.key,
+    required this.workspaceId,
+    required this.currency,
+    required this.till,
+    required this.canManage,
+    required this.drawerTransports,
+  });
+
+  final String workspaceId;
+  final String currency;
+  final DrawerTill till;
+  final bool canManage;
+  final List<TillDrawerTransport> drawerTransports;
+
+  Future<void> _open(BuildContext context, WidgetRef ref) async {
+    final settings = await ref.read(drawerSettingsProvider.future);
+    if (!context.mounted) return;
+    await showOpenTillSheet(
+      context,
+      ref.read(tillDrawerCommandsProvider(workspaceId)),
+      till: till,
+      currency: currency,
+      byDenomination: settings.byDenomination,
+    );
+  }
+
+  Future<void> _entry(
+    BuildContext context,
+    WidgetRef ref,
+    DrawerSession session,
+  ) async {
+    final settings = await ref.read(drawerSettingsProvider.future);
+    final reasons = await ref.read(cashReasonsProvider(workspaceId).future);
+    final purchases = await _purchasesToName(ref);
+    if (!context.mounted) return;
+    final input = CashEntryInput(
+      session: session,
+      currency: currency,
+      settings: settings,
+      reasons: reasons,
+      purchases: purchases,
+    );
+    final done = await showCashEntrySheet(
+      context,
+      ref.read(tillDrawerCommandsProvider(workspaceId)),
+      input,
+    );
+    if (done && context.mounted) {
+      AppSnack.success(context, context.l10n.tillDrawerEntryDone);
+    }
+  }
+
+  /// The purchases a paid-out may name: none where the business keeps no purchases or they could not be
+  /// read, a refusal where this person may neither see the finances nor manage purchases (the server's
+  /// read rule).
+  Future<PaidOutPurchases> _purchasesToName(WidgetRef ref) async {
+    switch (ref.read(mayReadPurchasesProvider)) {
+      case null:
+        return const PaidOutPurchases.off();
+      case false:
+        return const PaidOutPurchases.notReadable();
+      case true:
+        break;
+    }
+    try {
+      return PaidOutPurchases.of(
+        await ref.read(purchasesProvider(workspaceId).future),
+        currency,
+      );
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn(
+        'money',
+        'the purchases a paid-out may name were not read',
+        error: e,
+        stackTrace: st,
+      );
+      return const PaidOutPurchases.off();
+    }
+  }
+
+  Future<void> _close(
+    BuildContext context,
+    WidgetRef ref,
+    DrawerSession session,
+  ) async {
+    final settings = await ref.read(drawerSettingsProvider.future);
+    final expected = await ref.refresh(
+      drawerExpectedProvider((workspaceId: workspaceId, sessionId: session.id))
+          .future,
+    );
+    final reasons = await ref.read(cashReasonsProvider(workspaceId).future);
+    if (!context.mounted) return;
+    final closed = await showCloseTillSheet(
+      context,
+      ref.read(tillDrawerCommandsProvider(workspaceId)),
+      CloseSheetInput(
+        session: session,
+        tillName: till.name,
+        currency: currency,
+        byDenomination: settings.byDenomination,
+        expected: expected,
+        values: tillCashValues(currency, till.denominations),
+        reasons: reasons,
+      ),
+    );
+    if (closed != null && context.mounted) {
+      await showDrawerClosedDialog(context, closed, currency: currency);
+    }
+  }
+
+  /// The menu names an entry `<prefix>-<id>`: the id of the entry whose whole key is [key], so the key
+  /// a test and the recorder know stands written in one piece.
+  static String _menuId(String key) => key.substring(_menuPrefix.length + 1);
+
+  /// The card's menu: the till's lay-out for whom may lay out tills, its editor for whom manages them.
+  List<RowAction> _menu(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return [
+      if (canManage)
+        RowAction(
+          id: _menuId('drawer-edit-${till.id}'),
+          label: l10n.tillDrawerEditTill,
+          icon: Icons.edit_outlined,
+          onSelected: () => showTillEditSheet(
+            context,
+            ref.read(tillDrawerCommandsProvider(workspaceId)),
+            till: till,
+            currency: currency,
+            drawers: drawerTransports,
+          ),
+        ),
+      if (ref.watch(mayLayOutTillsProvider))
+        RowAction(
+          id: _menuId('drawer-layout-${till.id}'),
+          label: l10n.tillLayoutEdit,
+          icon: Icons.dashboard_customize_outlined,
+          onSelected: () =>
+              context.push(Routes.tillLayoutOf(till.id, till.name)),
+        ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final money = appFormatOf(context).moneyIn(currency);
+    final session = till.session;
+    final (state, tone) = !till.active
+        ? (l10n.tillDrawerStateOff, StatusTone.neutral)
+        : session == null
+        ? (l10n.tillDrawerStateClosed, StatusTone.neutral)
+        : (
+            l10n.tillDrawerStateOpen(money.formatMinor(session.floatMinor)),
+            StatusTone.ok,
+          );
+    final head = Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(till.name, style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.xs),
+          StatusChip(
+            key: ValueKey('drawer-state-${till.id}'),
+            label: state,
+            tone: tone,
+            whole: true,
+          ),
+        ],
+      ),
+    );
+    final menu = _menu(context, ref);
+    // Where the page's own main action is the one filled button (a phone), the card's next act is tonal.
+    final compact = WindowClass.of(context) == WindowClass.compact;
+    Widget next(String key, String label, VoidCallback onPressed) => compact
+        ? FilledButton.tonal(
+            key: ValueKey(key),
+            onPressed: onPressed,
+            child: Text(label),
+          )
+        : FilledButton(
+            key: ValueKey(key),
+            onPressed: onPressed,
+            child: Text(label),
+          );
+    return Card(
+      key: ValueKey('drawer-till-${till.id}'),
+      margin: EdgeInsets.zero,
+      // Tab finishes one till before it goes to the next.
+      child: FocusTraversalGroup(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (menu.isEmpty)
+                head
+              else
+                RowMenu(
+                  keyPrefix: _menuPrefix,
+                  buttonKey: ValueKey('drawer-menu-${till.id}'),
+                  fullTarget: true,
+                  actions: menu,
+                  child: head,
+                ),
+              if (session != null)
+                _Expected(
+                  workspaceId: workspaceId,
+                  sessionId: session.id,
+                  currency: currency,
+                ),
+              // the sales recorded offline that the server refused or never received
+              if (session != null)
+                TillOfflineReview(
+                  workspaceId: workspaceId,
+                  sessionId: session.id,
+                ),
+              const FormGap(),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  if (session == null && till.active)
+                    next(
+                      'drawer-open-${till.id}',
+                      l10n.tillDrawerOpenAction,
+                      () => _open(context, ref),
+                    ),
+                  if (session != null) ...[
+                    next(
+                      'drawer-close-${till.id}',
+                      l10n.tillDrawerCloseAction,
+                      () => _close(context, ref, session),
+                    ),
+                    OutlinedButton(
+                      key: ValueKey('drawer-entry-${till.id}'),
+                      onPressed: () => _entry(context, ref, session),
+                      child: Text(l10n.tillDrawerCashAction),
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What every key of a card's menu starts with.
+const String _menuPrefix = 'drawer';
+
+/// What the open session should hold, as the card's figure, when the server gives it; the words that it
+/// comes after the count, when not.
+class _Expected extends ConsumerWidget {
+  const _Expected({
+    required this.workspaceId,
+    required this.sessionId,
+    required this.currency,
+  });
+
+  final String workspaceId;
+  final String sessionId;
+  final String currency;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final money = appFormatOf(context).moneyIn(currency);
+    return ref
+        .watch(
+          drawerExpectedProvider((
+            workspaceId: workspaceId,
+            sessionId: sessionId,
+          )),
+        )
+        .when(
+          loading: () => const SizedBox.shrink(),
+          error: (e, _) => Text(drawerProblemText(l10n, e)),
+          data: (cash) => Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: cash == null
+                ? Text(
+                    l10n.tillDrawerExpectedHidden,
+                    key: ValueKey('drawer-hidden-$sessionId'),
+                  )
+                : Text(
+                    l10n.tillDrawerExpected(
+                      money.formatMinor(cash.expectedMinor),
+                    ),
+                    key: ValueKey('drawer-expected-$sessionId'),
+                    style: theme.textTheme.titleLarge,
+                  ),
+          ),
+        );
+  }
+}

@@ -9,6 +9,10 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_board.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
@@ -19,6 +23,7 @@ import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
+import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/core/ui/kit/customer_row.dart';
@@ -33,11 +38,13 @@ import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
+import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -292,6 +299,15 @@ Future<void> openWalkPage(
     ),
     expectedRevision: 0,
   );
+  // #4625 — the cash drawer is guarded with its tills on it, one of them open,
+  // its console and its boards: the ports main.dart wires, here the Demo's.
+  final drawer = DemoTillDrawer()..canSeeFinances = () => true;
+  await drawer.openSession(
+    'ws-1',
+    requestId: 'guard-session',
+    tillId: 'demo-till-front',
+    floatMinor: 10000,
+  );
   // #3947 — a conversation with a message, for its page.
   final talk = path.startsWith('/conversation/');
   await pumpRoute(
@@ -378,6 +394,13 @@ Future<void> openWalkPage(
         ),
       ),
       enabledFeaturesSyncProvider.overrideWithValue(features),
+      tillDrawerPortProvider.overrideWithValue(drawer),
+      drawerSettingsProvider.overrideWith((ref) => drawer.rules()),
+      counterBookPortProvider.overrideWithValue(
+        DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20),
+      ),
+      tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
+      tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
       if (records)
         kpiRepositoryProvider.overrideWithValue(
           DemoCapacityKpiRepository(
