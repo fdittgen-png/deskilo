@@ -6620,6 +6620,144 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-mail sending, in the business settings';
 
   @override
+  String businessesSummaryBookingsToday(int bookings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings bookings today',
+      one: '$bookings booking today',
+      zero: 'No booking today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryDecisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count decisions wait for you',
+      one: '$count decision waits for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummaryDecisionsFailed =>
+      'What waits for you could not be read. Try again';
+
+  @override
+  String get businessesSummaryDecisionsNone => 'No decision waits for you';
+
+  @override
+  String get businessesSummaryDecisionsReading => 'Reading what waits for you…';
+
+  @override
+  String get businessesSummaryNotAnswered => 'This business did not answer.';
+
+  @override
+  String get businessesSummaryNotEnabled => 'Its overview is switched off.';
+
+  @override
+  String get businessesSummaryNotPermitted =>
+      'Its figures are not yours to read.';
+
+  @override
+  String get businessesSummaryOpenLast => 'Open on the last business I used';
+
+  @override
+  String get businessesSummaryOpenLastHint =>
+      'Off, the app opens on this summary. Kept on this device.';
+
+  @override
+  String businessesSummaryOverdue(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue: $amount',
+      one: '$count overdue: $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '$count overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummarySubtitle =>
+      'Where each business stands today. Tap one to open it.';
+
+  @override
+  String get businessesSummaryTitle => 'My businesses';
+
+  @override
+  String businessesSummaryToday(int bookings, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings bookings',
+      one: '$bookings booking',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '$sessions session',
+    );
+    return 'Today: $_temp0, $_temp1';
+  }
+
+  @override
+  String businessesSummaryTotal(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses businesses',
+      one: '$businesses business',
+    );
+    return '$currency, $_temp0: $amount overdue';
+  }
+
+  @override
+  String businessesSummaryTotalIncomplete(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses businesses',
+      one: '$businesses business',
+    );
+    return '$currency, $_temp0: $amount overdue, without the ones that gave no figure';
+  }
+
+  @override
+  String businessesSummaryUnpaid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices to collect',
+      one: '$count invoice to collect',
+      zero: 'Nothing to collect',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get buyPackageButton => 'Buy a package';
 
   @override

@@ -158,6 +158,8 @@ const List<RouteRule> routeRules = [
   // #4007 — an organisation's houses side by side: across businesses, so
   // the account's own page.
   RouteRule('/organisation/:id/overview', RouteClass.nativeAccount, measure: PageMeasure.work),
+  // #4621 — every business the person runs, the page they open on.
+  RouteRule('/businesses', RouteClass.nativeAccount, measure: PageMeasure.work),
   // The person's own settings (sign-out, status line) and this
   // device's local diagnostics: no workspace decides them, so they open
   // with zero workspaces and while a membership is pending. The workspace

@@ -401,6 +401,7 @@ abstract final class HelpAnchor {
   static const sessionRooms = 'user.sessions.rooms';
   static const sessionPractitioners = 'user.sessions.practitioners';
   static const sessionBooking = 'user.sessions.booking'; // #3632
+  static const businessesSummary = 'user.businesses.summary'; // #4621
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
   static const serviceSession = 'user.money.services.session';
 

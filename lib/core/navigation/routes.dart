@@ -79,6 +79,8 @@ abstract final class Routes {
   // #3630 -- the rooms and the practitioners of a business that gives sessions (Master data)
   static const sessionRooms = '/sessions/rooms';
   static const sessionPractitioners = '/sessions/practitioners';
+  // #4621 — the summary of every business a person runs, the page they open on
+  static const businesses = '/businesses';
   // #3632 — the classes of the next two weeks, to book
   static const sessionBooking = '/sessions/book';
   /// #4518 -- the roles of a supplier's contacts.

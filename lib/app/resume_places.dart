@@ -19,6 +19,7 @@ import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/backend/operation_context.dart';
+import '../core/navigation/routes.dart';
 import '../core/storage/resume_place_store.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/auth/providers/auth_providers.dart';
@@ -28,6 +29,7 @@ import '../features/me/presentation/me_shell.dart' show MeTab;
 import '../features/me/providers/personal_return_providers.dart';
 import '../features/me/providers/personal_shell_providers.dart';
 import '../features/workspace/domain/member.dart';
+import '../features/workspace/providers/businesses_summary_providers.dart' show opensOnSummaryProvider;
 import '../features/workspace/providers/workspace_providers.dart';
 import 'entry_intent.dart';
 import 'route_classes.dart';
@@ -110,7 +112,12 @@ StartPlace startPlace(Ref ref) {
   return switch (_enterable(ref, last)) {
     null => StartPlace.waiting,
     false => StartPlace.at(personal),
-    true => StartPlace.at(last.location, personal: places.personal),
+    // #4621 — a person who runs several businesses opens on their summary, unless they chose the last business
+    true => switch (ref.watch(opensOnSummaryProvider)) {
+      null => StartPlace.waiting,
+      true => StartPlace.at(Routes.businesses, personal: places.personal),
+      false => StartPlace.at(last.location, personal: places.personal),
+    },
   };
 }
 

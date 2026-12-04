@@ -1,0 +1,133 @@
+{
+  "@@locale": "de",
+  "businessesSummaryTitle": "Meine Unternehmen",
+  "@businessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummarySubtitle": "Wo jedes Unternehmen heute steht. Tippen Sie auf eines, um es zu öffnen.",
+  "@businessesSummarySubtitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryBookingsToday": "{bookings, plural, =0{Heute keine Buchung} one{Heute {bookings} Buchung} other{Heute {bookings} Buchungen}}",
+  "@businessesSummaryBookingsToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryToday": "Heute: {bookings, plural, one{{bookings} Buchung} other{{bookings} Buchungen}}, {sessions, plural, one{{sessions} Sitzung} other{{sessions} Sitzungen}}",
+  "@businessesSummaryToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisions": "{count, plural, one{{count} Entscheidung wartet auf Sie} other{{count} Entscheidungen warten auf Sie}}",
+  "@businessesSummaryDecisions": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisionsNone": "Keine Entscheidung wartet auf Sie",
+  "@businessesSummaryDecisionsNone": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsReading": "Was auf Sie wartet, wird gelesen…",
+  "@businessesSummaryDecisionsReading": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsFailed": "Was auf Sie wartet, konnte nicht gelesen werden. Erneut versuchen",
+  "@businessesSummaryDecisionsFailed": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryUnpaid": "{count, plural, =0{Nichts einzuziehen} one{{count} Rechnung offen} other{{count} Rechnungen offen}}",
+  "@businessesSummaryUnpaid": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryOverdue": "{count, plural, one{{count} überfällig: {amount}} other{{count} überfällig: {amount}}}",
+  "@businessesSummaryOverdue": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOverdueCount": "{count, plural, one{{count} überfällig} other{{count} überfällig}}",
+  "@businessesSummaryOverdueCount": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryNotPermitted": "Seine Zahlen sind für Sie nicht freigegeben.",
+  "@businessesSummaryNotPermitted": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotEnabled": "Seine Übersicht ist ausgeschaltet.",
+  "@businessesSummaryNotEnabled": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotAnswered": "Dieses Unternehmen hat nicht geantwortet.",
+  "@businessesSummaryNotAnswered": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} Unternehmen} other{{businesses} Unternehmen}}: {amount} überfällig",
+  "@businessesSummaryTotal": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} Unternehmen} other{{businesses} Unternehmen}}: {amount} überfällig, ohne die ohne Zahl",
+  "@businessesSummaryTotalIncomplete": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOpenLast": "Im zuletzt genutzten Unternehmen öffnen",
+  "@businessesSummaryOpenLast": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOpenLastHint": "Ausgeschaltet öffnet die App diese Übersicht. Auf diesem Gerät gespeichert.",
+  "@businessesSummaryOpenLastHint": {
+    "description": "#4621 the summary of my businesses"
+  }
+}
