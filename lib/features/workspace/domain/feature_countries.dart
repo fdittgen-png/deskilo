@@ -12,6 +12,9 @@ import 'workspace_feature.dart';
 /// (#2476), never typed a second time.
 const featureCountriesEu = '@eu';
 
+/// #4369 -- where a German law asks a feature (the TSE at the till, § 146a AO): Germany alone.
+const featureCountriesGermany = {'DE'};
+
 /// Whether a feature declared available in [availableIn] (null = everywhere)
 /// is available in [country] (an ISO 3166-1 alpha-2 code; null or empty
 /// means the country is not known, which restricts nothing).
