@@ -4959,6 +4959,7 @@ const Set<String> uiKeys = {
   'tpl-tiny',
   'trace-report',
   'tse-connect-submit',
+  'tse-day-return',
   'tse-environment',
   'tse-environment-live',
   'tse-environment-test',

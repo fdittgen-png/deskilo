@@ -389,13 +389,19 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     return _done[requestId] = sold;
   }
 
-  /// #4369 -- one piece of [itemId] sold for cash, drafted and finalized as a cashier does.
-  Future<void> sellForCash(String workspaceId, String id, {required String itemId, required String name}) async {
+  /// #4369 -- one piece of [itemId] sold for cash, drafted and finalized as a cashier does; the receipt's id.
+  Future<String> sellForCash(String workspaceId, String id, {required String itemId, required String name}) async {
     final line = TillLine(itemId: itemId, name: name, quantity: '1', unit: 'pc');
     final d = await draft(workspaceId, requestId: id, lines: [line]);
     await finalize(workspaceId, requestId: '$id-paid', receiptId: d.receiptId, expectedRevision: d.revision,
         tenders: [TillTender(kind: 'cash', amountMinor: d.totals.grossMinor)]);
+    return d.receiptId;
   }
+
+  /// #4611 -- the whole of the sale [receiptId] taken back, as the cashier corrects it.
+  Future<String> takeBackWhole(String workspaceId, String id, String receiptId, {required String reason}) =>
+      correct(workspaceId, requestId: id, originalId: receiptId, reason: reason,
+      lines: [for (final l in _book[receiptId]!.lines) CounterBookQuantity(lineId: l.id, quantity: l.quantity)]);
 
   /// What the till's TSE signed for a sale (#4369): null when the till has none, its outage when it is out of reach.
   Map<String, Object?>? _signedAtTse(String number, DateTime? at, int grossMinor) =>
@@ -557,7 +563,32 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ..number = _number()
       ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _sales);
     _book[rec.id] = rec;
+    final sold = _frozen[orig.id];
+    if (tse != null && sold != null) _frozen[rec.id] = _correctionFrozen(sold, orig, rec); // #4611
     return _replayed[requestId] = rec.number;
+  }
+
+  /// #4611 -- a German till's correction is frozen with what its TSE signed, the amounts it credits negative, as the
+  /// server's correction is: the sale's document with the correction's lines, totals and the original it cites.
+  Map<String, Object?> _correctionFrozen(Map<String, Object?> sold, _Rec orig, _Rec rec) {
+    final t = rec.totals;
+    final amounts = {'net_minor': '${t.netMinor}', 'tax_minor': '${t.taxMinor}', 'gross_minor': '${t.grossMinor}'};
+    return {
+      ...sold,
+      'number': rec.number,
+      'lines': [
+        for (final l in rec.lines)
+          demoTillFrozenLine(TillLine(itemId: '', name: l.label, quantity: l.quantity, unit: l.unit), l.grossMinor,
+              _tax(l.grossMinor), vatPercent: vatPercent, currency: currency),
+      ],
+      'totals': {...amounts, 'currency': currency},
+      'tax_breakdown': [
+        {'percent': vatPercent, 'category': 'S', ...amounts},
+      ],
+      'corrects': {'receipt_id': orig.id, 'number': orig.number, 'reason': rec.reason},
+      'tse': tse!.sign(number: rec.number, at: DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: -t.grossMinor,
+          currency: currency),
+    };
   }
 
   /// What the finalized corrections of [lineId] already credit.

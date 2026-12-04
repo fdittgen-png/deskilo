@@ -2179,11 +2179,11 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     },
   ),
   // #4369 — the Leipzig house's till: its TSE is connected by the owner (the secrets kept, never shown again); its book
-  // holds a mug signed by the TSE and one sold while it was out, final with its outage.
+  // holds a mug signed by the TSE, its return signed too (#4611), and one sold while the TSE was out, final with its outage.
   WorkspaceFeature.counterTseDe: _action(
     _owner,
-    'the owner connects the Leipzig house\'s TSE with its three secrets; the mug sold at its till is signed, and the one '
-    'sold while the TSE was out is final with its outage and no number',
+    'the owner connects the Leipzig house\'s TSE with its three secrets; the mug sold at its till is signed, its return '
+    'is signed as the next transaction, and the one sold while the TSE was out is final with its outage and no number',
     (_) async {
       final connection = DemoTseConnection();
       final status = await connection.connect(demoSecondSpaceId, tssId: '9b1c4a52-1d7e-4f43-8f0a-3c2d1e0f9a87',
@@ -2193,8 +2193,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final receipts = (await till.book(demoSecondSpaceId)).receipts;
       final tse = [for (final r in receipts) (await till.receipt(demoSecondSpaceId, r.id)).tse];
       // the book lists the newest first: the outage, then the sale signed as transaction 1
-      return status.complete && tse.length == 2 && tse.any((t) => t!.signed && t.number == 1) &&
-          tse.any((t) => !t!.signed && t.number == null);
+      return status.complete && tse.length == 3 && tse.any((t) => t!.signed && t.number == 1) &&
+          tse.any((t) => t!.signed && t.number == 2) && tse.any((t) => !t!.signed && t.number == null);
     },
     business: demoSecondSpaceId,
   ),

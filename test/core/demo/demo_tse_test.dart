@@ -74,6 +74,40 @@ void main() {
     );
   });
 
+  test('#4611 a German return is signed like a sale: the next transaction, the amount it credits negative', () async {
+    final till = DemoTill(
+      country: 'DE',
+      currency: 'EUR',
+      vatPercent: 19,
+      tse: demoTseSignerFor('DE'),
+    );
+    final sold = await till.sellForCash(
+      demoSecondSpaceId,
+      'r-a',
+      itemId: 'demo-item-mugs',
+      name: 'Mug',
+    );
+    await till.takeBackWhole(
+      demoSecondSpaceId,
+      'r-b',
+      sold,
+      reason: 'returned',
+    );
+    final back = (await till.book(demoSecondSpaceId)).receipts
+        .firstWhere((r) => r.kind == 'correction');
+    final doc = await till.receipt(demoSecondSpaceId, back.id);
+    expect(
+      [
+        doc.isCorrection,
+        doc.corrects?.receiptId,
+        doc.tse?.signed,
+        doc.tse?.number,
+      ],
+      [true, sold, true, 2],
+    );
+    expect(doc.tse!.qrCodeData, contains('Beleg^-'));
+  });
+
   test('a till outside Germany is given no TSE', () {
     expect(demoTseSignerFor('FR'), isNull);
     expect(demoTseSignerFor(''), isNull);
