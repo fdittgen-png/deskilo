@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3633 (1074, studio S4.A): what pays for a session. A person's session entitlements are spent by the server's booking
+-- #3633 (1073, studio S4.A): what pays for a session. A person's session entitlements are spent by the server's booking
 -- command, beside the half-day credits, which stay untouched; the one that expires first is taken, then the oldest; a
 -- category not covered, nothing left or a quota reached is refused, never a negative balance; a weekly quota follows the
 -- session's date in the business's time zone; giving back restores the use once and extends nothing; a freeze moves the

@@ -346,7 +346,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.sessions,
     defaultOn: false,
-    since: 1074,
+    since: 1073,
   ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(

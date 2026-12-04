@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
-// the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1074): DKO03 nothing a
+// the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
@@ -31,7 +31,7 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _ => l10n.refusalSessionRule,
 };
 
-/// The reason a refusal's detail names (`{"reason": "..."}`, 1074), or null.
+/// The reason a refusal's detail names (`{"reason": "..."}`, 1073), or null.
 String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(details ?? '')?.group(1);
 
 // the details 1065 raises, as the server writes them
@@ -42,6 +42,6 @@ const _practitionerService = 'practitioner_service';
 const _serviceNotOffered = 'service_not_offered';
 const _memberLinkElsewhere = 'member_link_elsewhere';
 const _consentSelfOnly = 'consent_self_only';
-// the reasons of a refused freeze 1074 raises
+// the reasons of a refused freeze 1073 raises
 const _freezeOverlap = 'overlap';
 const _freezeInThePast = 'in_the_past';
