@@ -6,11 +6,11 @@
 // took and what is left; no price.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/delivery_note_report.dart';
 import '../domain/goods_delivery.dart';
+import '../domain/quote_report.dart' show quoteFormatsFor;
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -38,7 +38,12 @@ class DeliveryNotePrint {
     final locale = businessDocumentLocale(ref);
     final l10n = l10nForLanguage(locale.language);
     final letterhead = quoteLetterheadOf(ref);
-    final quantity = NumberFormat('#,##0.######', locale.formatLocale);
+    // the quote's formats: a day and an exact quantity in the business's document language and conventions
+    final formats = quoteFormatsFor(
+      language: locale.language,
+      formatLocale: locale.formatLocale,
+      currency: letterhead.currency,
+    );
     final data = deliveryNoteReportData(
       delivery,
       goods: goods,
@@ -53,10 +58,7 @@ class DeliveryNotePrint {
           'workspace_address': letterhead.address,
         },
       ),
-      format: (
-        date: DateFormat.yMMMd(locale.language).format,
-        quantity: (text) => quantity.format(num.tryParse(text) ?? 0),
-      ),
+      format: (date: formats.date, quantity: formats.quantity),
     );
     final rendered = renderLetterDoc(
       context,

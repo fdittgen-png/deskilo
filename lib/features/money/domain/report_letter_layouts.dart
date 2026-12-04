@@ -385,7 +385,7 @@ String _deliveryNoteBody(LetterStrings s, String title) =>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     <spacer size="4mm"/>
     <table>
-      <col w="60%"/><col w="20%" align="right"/><col w="20%" align="right"/>
+      <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>
       <row bold="true"><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.left)}</cell></row>
       {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>{% endfor %}
     </table>
