@@ -772,8 +772,8 @@ You sell goods or keep stock, and want to find where to put items, places, deliv
 
 | # | Do this | Where it is afterwards |
 |---|---|---|
-| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** menu appears: Stock, Movements, Transfers, Items, Places, Stock settings. |
-| 2 | Add your first place: **Stock → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Places** |
+| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under **Setup**. |
+| 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
 | 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
 | 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
 | 5 | Switch on **Taking goods out** for what leaves (sold, used, lost), **Lots and expiry** for goods with lots or a best-before date, and **Reorder points** to be told what is low. | **Stock → Movements** (take out), **Stock → Reorder** |
