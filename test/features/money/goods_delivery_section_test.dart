@@ -4,7 +4,7 @@
 // line still to deliver; a quantity above what is left is said under its field and nothing is sent; a delivery within
 // it is sent once and the section reads again; a line delivered in full says so; the server's refusal is worded. At 390
 // and 1440.
-import 'package:deskilo/features/money/domain/goods_delivery.dart';
+import 'package:deskilo/features/money/domain/goods_delivery_refusal.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -141,7 +141,8 @@ void main() {
       testWidgets(
         'nothing typed is said above the buttons; a refusal of the server is worded',
         (tester) async {
-          final port = _FakePort()..refuse = 'DKJ03';
+          final port = _FakePort()
+            ..refuse = GoodsDeliveryRefusal.moreThanLeft.code;
           await _pump(tester, port, size);
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const ValueKey('goods-deliver')));

@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity, JsonReader;
 
+import '../../../core/format/decimal_input.dart' show exactQuantityFromInput;
 import 'standalone_invoice.dart' show StandaloneLine;
 
 /// What a delivery is made from. The wire word is [wire].
@@ -41,7 +42,7 @@ List<GoodsLine> goodsLinesOfQuote(Iterable<StandaloneLine> lines) => [
   for (final l in lines)
     if (CommercialSupply.fromWire(l.supply) == CommercialSupply.goods &&
         (l.lineId ?? '').isNotEmpty)
-      if (ExactQuantity.tryParse(l.quantity.trim().replaceAll(',', '.')).value
+      if (exactQuantityFromInput(l.quantity, grouping: false).value
           case final q?)
         (lineId: l.lineId!, label: l.description, quantity: q),
 ];
@@ -125,9 +126,9 @@ DeliveryDraftOutcome checkDelivery(
   final send = <String, ExactQuantity>{};
   final problems = <String, DeliveryLineProblem>{};
   for (final line in lines) {
-    final text = (typed[line.lineId] ?? '').trim().replaceAll(',', '.');
+    final text = (typed[line.lineId] ?? '').trim();
     if (text.isEmpty) continue;
-    final parsed = ExactQuantity.tryParse(text).value;
+    final parsed = exactQuantityFromInput(text, grouping: false, allowNegative: true).value;
     if (parsed == null) {
       problems[line.lineId] = DeliveryLineProblem.malformed;
     } else if (parsed.isNegative) {

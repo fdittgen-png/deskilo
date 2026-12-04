@@ -12,7 +12,6 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/kit/desk_selection.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
-import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/invoice_detail_facts.dart';
@@ -25,6 +24,7 @@ import '../invoice_actions.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
+import '../screens/money_view_data.dart';
 import 'invoice_detail_sections.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_sheet_actions.dart';
@@ -273,7 +273,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
               ...sections.amounts(context, association: association),
               // #4561 — with goods deliveries on, an issued invoice's goods leave on deliveries of their own
               if (canIssue && !invoice.isVoided &&
-                  ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.goodsDelivery))
+                  MoneyViewData.gates(ref).goodsDeliveryOn)
                 GoodsDeliverySection(
                   workspaceId: invoice.workspaceId,
                   source: GoodsDeliverySource.invoice,

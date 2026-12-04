@@ -24835,7 +24835,7 @@ abstract class AppLocalizations {
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
-  /// **'{date}: {count} lines'**
+  /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
 
   /// #4561 the goods delivery of an invoice or a quote

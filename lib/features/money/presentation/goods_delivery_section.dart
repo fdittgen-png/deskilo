@@ -5,6 +5,7 @@
 // The rules (what is left, what a typed delivery may send) are the domain's (goods_delivery.dart); the server decides
 // again and its refusal is worded by the goods delivery's table (goods_delivery_refusal_words.dart).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -12,9 +13,10 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/goods_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'till_drawer/drawer_inputs.dart' show SameIntent;
 
@@ -55,11 +57,10 @@ class GoodsDeliverySection extends ConsumerWidget {
         ...deliveries.when(
           loading: () => const [LinearProgressIndicator()],
           error: (e, _) => [
-            Text(
-              knownRefusalText(l10n, e) ??
-                  l10n.goodsDeliveryRefusalNotDeliverable,
-              key: const ValueKey('goods-delivery-failed'),
-              style: TextStyle(color: theme.colorScheme.error),
+            ReadFailureBanner(
+              error: e,
+              refusal: knownRefusalText(l10n, e),
+              onRetry: () => ref.invalidate(goodsDeliveriesProvider(key)),
             ),
           ],
           data: (made) {
@@ -135,7 +136,7 @@ class GoodsDeliverySection extends ConsumerWidget {
         submitKey: const ValueKey('goods-deliver-submit'),
         onDispose: fields.dispose,
         validate: () =>
-            deliveryFieldErrors(l10n, open, checkDelivery(open, typed())),
+            _deliveryFieldErrors(l10n, open, checkDelivery(open, typed())),
         onSubmit: () async {
           final outcome = checkDelivery(open, typed());
           if (outcome.empty) return l10n.goodsDeliverNothing;
@@ -176,6 +177,9 @@ class GoodsDeliverySection extends ConsumerWidget {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+              ],
             ),
             const FormGap(),
           ],
@@ -183,14 +187,13 @@ class GoodsDeliverySection extends ConsumerWidget {
       ),
     );
     if (done && context.mounted) {
-      ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(l10n.goodsDeliverDone)));
+      AppSnack.success(context, l10n.goodsDeliverDone);
     }
   }
 }
 
 /// Each line's problem as words under its own field.
-Map<String, String> deliveryFieldErrors(
+Map<String, String> _deliveryFieldErrors(
   AppLocalizations l10n,
   List<DeliverableLine> lines,
   DeliveryDraftOutcome outcome,

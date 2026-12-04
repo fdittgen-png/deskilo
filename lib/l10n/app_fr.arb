@@ -9260,7 +9260,7 @@
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
-  "goodsDeliveryRow": "{date} : {count} lignes",
+  "goodsDeliveryRow": "{date} : {count, plural, one{{count} ligne} other{{count} lignes}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
     "placeholders": {

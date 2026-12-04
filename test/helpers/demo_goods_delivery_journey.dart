@@ -5,7 +5,6 @@
 // delivery; the rest is delivered once, the same request answers the same delivery, and more than is left is refused.
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/money/demo_standalone_invoice_commands.dart';
-import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo/features/money/domain/goods_delivery_refusal.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';

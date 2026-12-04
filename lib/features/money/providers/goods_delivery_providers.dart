@@ -7,6 +7,9 @@ import '../data/supabase_goods_delivery.dart';
 import '../domain/goods_delivery.dart';
 import 'credit_providers.dart';
 
+/// The port and its types, for a Demo or a test that answers in its place.
+export '../domain/goods_delivery.dart';
+
 final goodsDeliveryPortProvider = Provider<GoodsDeliveryPort>(
   (ref) => SupabaseGoodsDelivery(ref.watch(moneyClientProvider)),
 );

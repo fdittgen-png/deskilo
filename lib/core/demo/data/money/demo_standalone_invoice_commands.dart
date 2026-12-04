@@ -184,7 +184,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
       missing.addAll(built.missing);
       if (built.line != null) lines.add(built.line!);
     }
-    final sold = missing.isEmpty && !goodsOnDelivery() ? _sold(d.lines) : const <({int n, String itemId, ExactQuantity quantity})>[];
+    final sold = missing.isEmpty && !goodsOnDelivery() ? _sold(d.lines) : const <_Sold>[];
     if (sold.isNotEmpty) {
       final short = goods!.shortLine([for (final s in sold) (itemId: s.itemId, quantity: s.quantity)]);
       if (short != null) missing.add('line_${sold[short].n}_stock_not_enough');
@@ -263,7 +263,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     final locale = _frozenLocale(workspaceId, d.draft.subjectMemberId);
     // #4433, #4436 -- the goods leave the store, and what each line took is frozen with the invoice
     if (goodsOnDelivery()) _onDelivery.add(id);
-    final sold = _onDelivery.contains(id) ? const <({int n, String itemId, ExactQuantity quantity})>[] : _sold(d.draft.lines);
+    final sold = _onDelivery.contains(id) ? const <_Sold>[] : _sold(d.draft.lines);
     final took = sold.isEmpty ? const <int, List<LineTrack>>{} : await goods!.sellOnInvoice(id, sold);
     _m.invoices.insert(
       0,
@@ -433,7 +433,9 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     for (final d in _drafts.values) {
       if (d.invoiceId != invoiceId) continue;
       for (final l in d.draft.lines) {
-        if (l.lineId == lineId && l.supply == 'goods' && l.itemId != null) return (itemId: l.itemId!, unitCode: l.unitCode);
+        if (l.lineId == lineId && l.supply == 'goods' && l.itemId != null) {
+          return (itemId: l.itemId!, unitCode: l.unitCode);
+        }
       }
     }
     return null;
@@ -469,6 +471,9 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         (n: i + 1, itemId: l.itemId!, quantity: goods?.inInventoryUnit(l.itemId!, l.unitCode, ExactQuantity.parse(l.quantity)) ?? ExactQuantity.parse(l.quantity)),
   ];
 }
+
+/// A goods line an invoice sells: its number on the invoice, the item and the exact quantity.
+typedef _Sold = ({int n, String itemId, ExactQuantity quantity});
 
 /// #4433 -- the Demo's goods ledger, as the invoices sell from it.
 abstract interface class DemoInvoiceGoods {

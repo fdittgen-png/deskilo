@@ -16,6 +16,7 @@ import '../../../features/money/domain/standalone_invoice.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/fake_customer_quotes.dart';
+import '../data/money/demo_goods_delivery.dart';
 import '../demo_dataset.dart' show demoCast;
 
 const _consulting = StandaloneLine(
@@ -116,4 +117,46 @@ Future<void> seedDemoCreditedGoods(
     requestId: _creditedGoodsRequests.credit,
     lines: [(lineId: line.lineId, quantity: '4')],
   );
+}
+
+/// #4561 -- the request ids of the goods delivered apart: a second seed of the session writes nothing twice.
+const _deliveredGoodsRequests = (invoice: 'demo-seed-delivery-invoice', delivery: 'demo-seed-delivery-1');
+
+const _mugs = StandaloneLine(
+  description: 'Mugs',
+  quantity: '20',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unitPrice: '9.50',
+  supply: 'goods',
+  itemId: 'demo-item-mugs',
+);
+
+/// #4561 -- twenty mugs invoiced with their goods on deliveries, twelve delivered, eight still to deliver: the invoice
+/// took nothing out of the store at its issue, the delivery took the twelve.
+Future<void> seedDemoDeliveredGoods(DemoMoney money, DemoInvoiceGoods goods, String workspaceId, DateTime day) async {
+  final commands = money.standaloneInvoiceCommands..goods = goods;
+  final before = commands.goodsOnDelivery;
+  commands.goodsOnDelivery = () => true;
+  try {
+    final saved = await commands.saveDraft(
+      workspaceId: workspaceId,
+      draft: StandaloneDraft(
+        subjectMemberId: demoCast[2].memberId,
+        serviceDate: day,
+        dueOn: addCalendarDays(day, 30),
+        lines: const [_mugs],
+      ),
+    );
+    final sold = await commands.issue(
+      workspaceId: workspaceId,
+      draftId: saved.draftId,
+      revision: saved.revision,
+      requestId: _deliveredGoodsRequests.invoice,
+    );
+    await demoGoodsDeliveryOf(money, () => goods, money.clock)
+        .deliverInvoiceGoods(workspaceId, sold.invoiceId, '12', requestId: _deliveredGoodsRequests.delivery);
+  } finally {
+    commands.goodsOnDelivery = before;
+  }
 }

@@ -68,7 +68,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
-  "goodsDeliveryRow": "{date}: {count} lines",
+  "goodsDeliveryRow": "{date}: {count, plural, one{1 line} other{{count} lines}}",
   "@goodsDeliveryRow": {
     "description": "#4561 the goods delivery of an invoice or a quote",
     "placeholders": {

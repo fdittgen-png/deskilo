@@ -15484,7 +15484,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String goodsDeliveryRow(String date, int count) {
-    return '$date: $count líneas';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas',
+      one: '1 línea',
+    );
+    return '$date: $_temp0';
   }
 
   @override

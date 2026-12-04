@@ -16,3 +16,4 @@ lib/core/demo/demo_space_routing.dart :: #3630: the sessions override beside the
 lib/features/money/presentation/till_screen.dart :: #4372: a batch tag's case in the scan's switch (+2), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4372: counterTagSales (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4561: goodsDelivery (+1), as the budget's reason says
+lib/core/demo/demo_space_routing.dart :: #4561: the goods deliveries wired beside the invoices' commands and the ledger they sell from (+4), as the budget's reason says

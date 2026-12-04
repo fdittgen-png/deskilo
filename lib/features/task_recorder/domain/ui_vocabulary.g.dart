@@ -1842,7 +1842,6 @@ const Set<String> uiKeys = {
   'goods-deliver',
   'goods-deliver-submit',
   'goods-delivery',
-  'goods-delivery-failed',
   'goods-scan-camera',
   'goods-scan-denied',
   'group-add-people',
