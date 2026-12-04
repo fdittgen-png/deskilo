@@ -32,6 +32,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/scoped_messenger.dart';
@@ -119,7 +120,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         AppShortcutId.filter: () => setState(() => _searchOpen = true),
       },
       child: Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l.featureInvoicing),
         actions: [
           IconButton(

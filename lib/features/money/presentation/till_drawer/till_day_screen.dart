@@ -17,6 +17,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/cash_reason.dart';
@@ -96,7 +97,7 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
     final today = ref.watch(businessDayProvider);
     final day = isoDay(today);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.tillDayTitle),
         actions: [HelpDot(l10n.tillDayTitle, anchor: HelpAnchor.moneyTillDrawerDayClose)],
       ),

@@ -56532,6 +56532,72 @@ abstract class AppLocalizations {
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
 
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a class its booking closes. 0 keeps it open until the start.'**
+  String get settingHintSessionsBookingClosesMinutes;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a class it can be booked.'**
+  String get settingHintSessionsBookingOpensDays;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.'**
+  String get settingHintSessionsCancelDeadlineHours;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'credit: the session the booking used stays spent; nothing: it comes back.'**
+  String get settingHintSessionsLateCancelCost;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'How many classes to come one person may hold at a time. 0 sets no limit.'**
+  String get settingHintSessionsMaxPlacesPerPerson;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'The fewest participants a class is held for. 0 holds every class.'**
+  String get settingHintSessionsMinParticipants;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'How many hours before a class its number of participants is checked against the smallest class.'**
+  String get settingHintSessionsMinParticipantsCheckHours;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'credit: the session it used stays spent; nothing: it comes back.'**
+  String get settingHintSessionsNoShowCost;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'How long a place offered to a waiting person who must pay first is held for them.'**
+  String get settingHintSessionsOfferHoldMinutes;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'A freed place goes to the first person waiting.'**
+  String get settingHintSessionsWaitingList;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'After this, nobody is moved in from the list without asking.'**
+  String get settingHintSessionsWaitingPromoteUntilMinutes;
+
   /// #4293 the places of the stock: a label, a message or a setting
   ///
   /// In en, this message translates to:
@@ -57293,6 +57359,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation validity'**
   String get settingLabelSecurityInvitationExpiryDays;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: booking closes (minutes before)'**
+  String get settingLabelSessionsBookingClosesMinutes;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: booking opens (days before)'**
+  String get settingLabelSessionsBookingOpensDays;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: cancel in time until (hours before)'**
+  String get settingLabelSessionsCancelDeadlineHours;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: what a late cancellation costs'**
+  String get settingLabelSessionsLateCancelCost;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: places one person may hold'**
+  String get settingLabelSessionsMaxPlacesPerPerson;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: the smallest class'**
+  String get settingLabelSessionsMinParticipants;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: the smallest class is checked (hours before)'**
+  String get settingLabelSessionsMinParticipantsCheckHours;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: what a booking nobody came to costs'**
+  String get settingLabelSessionsNoShowCost;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: a place offered is held for'**
+  String get settingLabelSessionsOfferHoldMinutes;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: a full class keeps a waiting list'**
+  String get settingLabelSessionsWaitingList;
+
+  /// #3632 a booking rule in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: a freed place moves someone in until (minutes before)'**
+  String get settingLabelSessionsWaitingPromoteUntilMinutes;
 
   /// #4293 the places of the stock: a label, a message or a setting
   ///

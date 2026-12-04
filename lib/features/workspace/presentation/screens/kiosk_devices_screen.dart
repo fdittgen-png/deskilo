@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/kiosk_device.dart';
@@ -96,7 +97,7 @@ class _KioskDevicesScreenState extends ConsumerState<KioskDevicesScreen> {
       ),
     );
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.kioskDevicesTitle),
         actions: [
           HelpDot(l10n.helpHintBadgesTopic, anchor: HelpAnchor.badgesNfc),

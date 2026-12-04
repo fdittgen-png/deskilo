@@ -14,6 +14,8 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/filled_field.dart';
+import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/view_toggle.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -465,10 +467,12 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     final searchField = _searchField();
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: widget.embedded ? null : PageBackButton.fallback(context),
         automaticallyImplyLeading: !widget.embedded,
         title: widget.embedded
             ? null
-            : Text(l.meTabDiscover),
+            : PageTitle(l.meTabDiscover),
         actions: [
           _viewSwitch(map),
           if (ref.watch(authStateProvider).value != null)
