@@ -155,6 +155,24 @@ class TimetableEntryDraft {
   final DstPolicy dstPolicy;
   final bool retired;
 
+  /// The same entry, retired or brought back.
+  TimetableEntryDraft retiredAs({required bool retired}) => TimetableEntryDraft(
+    serviceId: serviceId,
+    practitionerId: practitionerId,
+    roomId: roomId,
+    courseSeriesId: courseSeriesId,
+    weekday: weekday,
+    startMinute: startMinute,
+    durationMinutes: durationMinutes,
+    bufferBeforeMinutes: bufferBeforeMinutes,
+    bufferAfterMinutes: bufferAfterMinutes,
+    capacity: capacity,
+    validFrom: validFrom,
+    validUntil: validUntil,
+    dstPolicy: dstPolicy,
+    retired: retired,
+  );
+
   /// What the server's command reads (session_entry_save's p_entry).
   Map<String, Object?> toPayload() => {
     'service_id': serviceId,

@@ -271,6 +271,11 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const AvailabilityScreen(),
     ),
+  ];
+}
+
+List<RouteBase> _configurationRoutes(RouteEnv env) {
+  return [
     GoRoute(
       path: Routes.openingDays,
       redirect: env.guard(
@@ -282,11 +287,6 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const OpeningDaysScreen(),
     ),
-  ];
-}
-
-List<RouteBase> _configurationRoutes(RouteEnv env) {
-  return [
     GoRoute(
       path: '/nfc-config',
       redirect: env.guard(
