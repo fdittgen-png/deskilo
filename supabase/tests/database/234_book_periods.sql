@@ -121,7 +121,7 @@ select alike(pg_temp.as_err(pg_temp.u(1), format('select public.close_book_perio
   '%ends before it starts%', '3 a backwards period is refused');
 select alike(pg_temp.as_err(pg_temp.u(1), format('select public.close_book_period_v1(%L, ''2025-01-01'', %L)', current_setting('t.a'), (current_date + 400)::text)),
   '%has not ended%', '4 a period that has not ended cannot be closed');
-select is((select count(*)::int from public.book_periods), 0, '4b readback: nothing closed yet');
+select is((select count(*)::int from public.book_periods where workspace_id = current_setting('t.a')::uuid), 0, '4b readback: nothing closed yet');
 
 select set_config('t.p', pg_temp.as_json(pg_temp.u(1), format('select public.close_book_period_v1(%L, ''2025-01-01'', ''2025-12-31'')', current_setting('t.a')))::text, true);
 select is(current_setting('t.p')::jsonb ->> 'reason', 'owner', '5 the owner closes 2025');
@@ -132,7 +132,7 @@ select alike(pg_temp.void(current_setting('t.old')::uuid), '%closed period%credi
 select is((select voided_at is null from public.invoices where id = current_setting('t.old')::uuid), true, '7b readback: it is not voided');
 select is(pg_temp.void(current_setting('t.new')::uuid), '', '8 an invoice of the open year can');
 select alike(pg_temp.match(current_setting('t.old2')::uuid, timestamptz '2025-03-02 10:00+01'), '%closed period%', '9 a payment dated inside the closed year is not matched');
-select is((select count(*)::int from public.invoice_matches), 0, '9b readback: no match left');
+select is((select count(*)::int from public.invoice_matches where workspace_id = current_setting('t.a')::uuid), 0, '9b readback: no match left');
 select is(pg_temp.match(current_setting('t.old2')::uuid, now()), '', '10 a payment dated today is');
 
 select alike(pg_temp.as_err(pg_temp.u(1), format('select public.reopen_book_period_v1(%L, %L, '' '')', current_setting('t.a'), current_setting('t.p')::jsonb ->> 'id')),

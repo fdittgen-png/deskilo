@@ -555,4 +555,4 @@ insert into public.export_tables (table_name, required_permission) values
 -- END EXPORT TABLE ROWS
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1077);
+select public.set_deskilo_schema_version(1078);
