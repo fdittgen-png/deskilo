@@ -311,3 +311,60 @@ int minuteOfClock(String clock) {
 DateTime _day(String iso) => _dateOnly(DateTime.parse(iso));
 
 DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// What the server answers to a saved entry: its id and revision, and what became of its sessions.
+@immutable
+class TimetableSaved {
+  const TimetableSaved({
+    required this.entryId,
+    required this.revision,
+    this.made = 0,
+    this.changed = 0,
+    this.cancelled = 0,
+    this.affected = 0,
+  });
+
+  factory TimetableSaved.fromJson(Map<String, Object?> json) {
+    final r = JsonReader.of(json, context: 'session_entry_save');
+    final sessions = JsonReader.of(
+      r.objectOrEmpty('sessions'),
+      context: 'session_entry_save.sessions',
+    );
+    return TimetableSaved(
+      entryId: r.string('entry_id'),
+      revision: r.integer('revision'),
+      made: sessions.intOrNull('made') ?? 0,
+      changed: sessions.intOrNull('changed') ?? 0,
+      cancelled: sessions.intOrNull('cancelled') ?? 0,
+      affected: sessions.list('affected').length,
+    );
+  }
+
+  final String entryId;
+  final int revision;
+  final int made;
+  final int changed;
+  final int cancelled;
+
+  /// Booked sessions the change would have touched, kept as they are.
+  final int affected;
+}
+
+/// The port the timetable's screens use. A refusal is the server's (DKO01, DKO02, DKO05, DKO06, DKN01).
+abstract interface class SessionTimetableRepository {
+  /// The entries of [workspaceId], retired ones included.
+  Future<List<TimetableEntry>> entries(String workspaceId);
+
+  /// A new entry (no [id]) or the change of [id] from the revision read; its sessions are made with it.
+  Future<TimetableSaved> saveEntry(
+    String workspaceId,
+    TimetableEntryDraft draft, {
+    String? id,
+    int? expectedRevision,
+  });
+
+  /// How many weeks ahead the sessions are made.
+  Future<int> weeksAhead(String workspaceId);
+
+  Future<void> setWeeksAhead(String workspaceId, int weeks);
+}

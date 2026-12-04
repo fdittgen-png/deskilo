@@ -7,10 +7,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_resource_commands.dart';
+import '../application/session_timetable_commands.dart';
 import '../data/supabase_session_resources.dart';
+import '../data/supabase_session_timetable.dart';
 import '../domain/session_resources.dart';
+import '../domain/session_timetable.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
+export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(
@@ -30,4 +34,24 @@ final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitio
 /// What the editors of rooms and practitioners do.
 final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
   (ref) => SessionResourceCommands(ref.watch(sessionResourceRepositoryProvider), ref.watch(clockProvider)),
+);
+
+/// #3631 -- the repository of the timetable. The Demo overrides it.
+final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
+  (ref) => SupabaseSessionTimetable(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The timetable's entries of [workspaceId], retired ones included, by weekday and time.
+final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
+  (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
+);
+
+/// How many weeks ahead [workspaceId]'s sessions are made.
+final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
+  (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
+);
+
+/// What the timetable's editor does.
+final sessionTimetableCommandsProvider = Provider<SessionTimetableCommands>(
+  (ref) => SessionTimetableCommands(ref.watch(sessionTimetableRepositoryProvider)),
 );
