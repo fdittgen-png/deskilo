@@ -35397,6 +35397,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
 
   @override
+  String get settingHintSessionsBookingClosesMinutes =>
+      'How many minutes before a class its booking closes. 0 keeps it open until the start.';
+
+  @override
+  String get settingHintSessionsBookingOpensDays =>
+      'How many days before a class it can be booked.';
+
+  @override
+  String get settingHintSessionsCancelDeadlineHours =>
+      'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.';
+
+  @override
+  String get settingHintSessionsLateCancelCost =>
+      'credit: the session the booking used stays spent; nothing: it comes back.';
+
+  @override
+  String get settingHintSessionsMaxPlacesPerPerson =>
+      'How many classes to come one person may hold at a time. 0 sets no limit.';
+
+  @override
+  String get settingHintSessionsMinParticipants =>
+      'The fewest participants a class is held for. 0 holds every class.';
+
+  @override
+  String get settingHintSessionsMinParticipantsCheckHours =>
+      'How many hours before a class its number of participants is checked against the smallest class.';
+
+  @override
+  String get settingHintSessionsNoShowCost =>
+      'credit: the session it used stays spent; nothing: it comes back.';
+
+  @override
+  String get settingHintSessionsOfferHoldMinutes =>
+      'How long a place offered to a waiting person who must pay first is held for them.';
+
+  @override
+  String get settingHintSessionsWaitingList =>
+      'A freed place goes to the first person waiting.';
+
+  @override
+  String get settingHintSessionsWaitingPromoteUntilMinutes =>
+      'After this, nobody is moved in from the list without asking.';
+
+  @override
   String get settingHintStockAddressSeparator =>
       'The character between the levels of a place address (site, zone, aisle, bay, shelf): MAG1-SALES-A03-B02-S4 with a dash, MAG1.SALES.A03.B02.S4 with a dot. Only how an address is written changes.';
 
@@ -35846,6 +35890,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelSecurityInvitationExpiryDays => 'Invitation validity';
+
+  @override
+  String get settingLabelSessionsBookingClosesMinutes =>
+      'Classes: booking closes (minutes before)';
+
+  @override
+  String get settingLabelSessionsBookingOpensDays =>
+      'Classes: booking opens (days before)';
+
+  @override
+  String get settingLabelSessionsCancelDeadlineHours =>
+      'Classes: cancel in time until (hours before)';
+
+  @override
+  String get settingLabelSessionsLateCancelCost =>
+      'Classes: what a late cancellation costs';
+
+  @override
+  String get settingLabelSessionsMaxPlacesPerPerson =>
+      'Classes: places one person may hold';
+
+  @override
+  String get settingLabelSessionsMinParticipants =>
+      'Classes: the smallest class';
+
+  @override
+  String get settingLabelSessionsMinParticipantsCheckHours =>
+      'Classes: the smallest class is checked (hours before)';
+
+  @override
+  String get settingLabelSessionsNoShowCost =>
+      'Classes: what a booking nobody came to costs';
+
+  @override
+  String get settingLabelSessionsOfferHoldMinutes =>
+      'Classes: a place offered is held for';
+
+  @override
+  String get settingLabelSessionsWaitingList =>
+      'Classes: a full class keeps a waiting list';
+
+  @override
+  String get settingLabelSessionsWaitingPromoteUntilMinutes =>
+      'Classes: a freed place moves someone in until (minutes before)';
 
   @override
   String get settingLabelStockAddressSeparator =>
