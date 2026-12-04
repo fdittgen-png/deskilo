@@ -23,8 +23,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -95,7 +93,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
       appBar: switch (widget.onClose) {
         // beside its list, whose bar names the page and holds the help: this one only closes the engagement

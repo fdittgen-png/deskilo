@@ -23,8 +23,6 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -49,15 +47,13 @@ class _BillingCustomersScreenState
   void _close() => setState(() => _open = null);
 
   /// Opens the editor of [existing], or of a new customer.
-  Future<void> _edit(String workspaceId, BillingParty? existing) async {
+  Future<void> _edit(String workspaceId, BillingParty? existing, {required bool canSetCapacity}) async {
     final saved = await showBillingCustomerSheet(
       context,
       commands: ref.read(billingCustomerCommandProvider),
       workspaceId: workspaceId,
       existing: existing,
-      canSetCapacity: ref
-          .read(myPermissionsProvider)
-          .contains(WorkspacePermission.issueInvoices),
+      canSetCapacity: canSetCapacity,
     );
     if (saved && mounted) ref.invalidate(billingCustomersProvider(workspaceId));
   }
@@ -66,9 +62,9 @@ class _BillingCustomersScreenState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canManage = ref
-        .watch(myPermissionsProvider)
-        .contains(WorkspacePermission.manageBillingCustomers);
+    final held = MoneyViewData.purchasePermissionNames(ref);
+    final canManage = held.contains('manageBillingCustomers');
+    final canSetCapacity = held.contains('issueInvoices');
     final customers = workspace == null
         ? null
         : ref.watch(billingCustomersProvider(workspace.id));
@@ -78,7 +74,7 @@ class _BillingCustomersScreenState
     // Below a large window the open record is the page: its bar leads back.
     final asPage = open != null && !recordBesideList(context);
     final add = canManage && workspace != null && !asPage
-        ? () => _edit(workspace.id, null)
+        ? () => _edit(workspace.id, null, canSetCapacity: canSetCapacity)
         : null;
     const addKey = ValueKey('billing-customer-add');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
@@ -137,7 +133,7 @@ class _BillingCustomersScreenState
                 canManage: canManage,
                 onOpen: (id) => setState(() => _open = id),
                 onClose: _close,
-                onEdit: (p) => _edit(workspace.id, p),
+                onEdit: (p) => _edit(workspace.id, p, canSetCapacity: canSetCapacity),
               ),
       ),
     );
