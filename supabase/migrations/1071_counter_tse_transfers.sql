@@ -267,4 +267,4 @@ grant execute on function public.counter_refund_v1(uuid, uuid, uuid, jsonb) to a
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1073);
+select public.set_deskilo_schema_version(1071);
