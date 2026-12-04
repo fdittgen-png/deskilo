@@ -269,5 +269,9 @@
         "type": "String"
       }
     }
+  },
+  "nfcConfigSectionCheckIn": "Badge check-in",
+  "@nfcConfigSectionCheckIn": {
+    "description": "#4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page"
   }
 }

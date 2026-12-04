@@ -41214,6 +41214,12 @@ abstract class AppLocalizations {
   /// **'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.'**
   String get nfcConfigIntro;
 
+  /// #4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page
+  ///
+  /// In en, this message translates to:
+  /// **'Badge check-in'**
+  String get nfcConfigSectionCheckIn;
+
   /// Owner NFC configuration screen title (0046)
   ///
   /// In en, this message translates to:
@@ -46029,6 +46035,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None recorded'**
   String get privacyRetentionPolicyNone;
+
+  /// #4608 - privacy & data: the heading of the section with who can see, export and erase
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacySectionData;
+
+  /// #4608 - privacy & data: the heading of the section with the push and error-report switches of this device
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get privacySectionDevice;
+
+  /// #4608 - privacy & data: the heading of the section with the accepted text and the privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Consent and policy'**
+  String get privacySectionPolicy;
+
+  /// #4608 - privacy & data: the heading of the section with the rights requests and the space notice
+  ///
+  /// In en, this message translates to:
+  /// **'Rights requests'**
+  String get privacySectionRequests;
 
   /// Shown as the text in refusal text (core), and 3 other places.
   ///
@@ -63497,6 +63527,18 @@ abstract class AppLocalizations {
   /// **'Add a place'**
   String get stockPlacesAdd;
 
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get stockPlacesColKind;
+
+  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
+  ///
+  /// In en, this message translates to:
+  /// **'No place yet. Start with a site, then add what is inside it.'**
+  String get stockPlacesEmpty;
+
   /// #4293 the places of the stock: a label, a message or a setting
   ///
   /// In en, this message translates to:
@@ -63508,12 +63550,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print labels'**
   String get stockPlacesPrintLabels;
-
-  /// #4293 the places of the stock: a label, a message or a setting
-  ///
-  /// In en, this message translates to:
-  /// **'Find a place by address, name or barcode'**
-  String get stockPlacesSearch;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -66649,8 +66685,14 @@ abstract class AppLocalizations {
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
-  /// **'Tax identifier (VAT number with country prefix)'**
+  /// **'Tax identifier'**
   String get suppliersFieldTaxId;
+
+  /// #4608 the supplier form: what the tax identifier is, under its field
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number with its country prefix.'**
+  String get suppliersFieldTaxIdHelp;
 
   /// #3070 portion of the supplier balance on hold
   ///
@@ -66765,6 +66807,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get suppliersSectionCompany;
+
+  /// #4608 the supplier form: the name of a group of its fields
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get suppliersSectionTax;
 
   /// #3070 supplier list: the date of the last bill and what the supplier cost this year
   ///

@@ -14,8 +14,10 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/kit_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -26,6 +28,16 @@ import 'stock_config_text.dart';
 import 'stock_page_shell.dart';
 import 'stock_reorder_point_sheet.dart';
 import 'stock_sheet_opener.dart';
+
+abstract final class _ReorderMetrics {
+  // content-fit: two columns of rows a person reads as lines (a name, then a sentence); wider, the rows
+  // would be spread across a large screen with nothing between their ends
+  static const double maxWidth = 1280;
+
+  /// What asks for something takes the larger share beside the reorder points.
+  static const int asksFlex = 3;
+  static const int pointsFlex = 2;
+}
 
 class StockReorderScreen extends ConsumerWidget {
   const StockReorderScreen({super.key});
@@ -39,27 +51,110 @@ class StockReorderScreen extends ConsumerWidget {
       helpTopic: l10n.permModuleStock,
       reloadKey: const ValueKey('stock-reorder-reload'),
       reloads: (workspaceId) => [stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
-      reading: true,
-      body: (context, ref, workspaceId) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          Text(l10n.stockReorderIntro, style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.stockReorderLowTitle, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          _LowList(workspaceId: workspaceId),
-          const SizedBox(height: AppSpacing.lg),
-          Text(l10n.stockReorderToOrderTitle, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          _ToOrder(workspaceId: workspaceId),
-          const SizedBox(height: AppSpacing.lg),
-          Text(l10n.stockReorderPointsTitle, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          _PointsList(workspaceId: workspaceId),
-        ],
+      body: (context, ref, workspaceId) => LayoutBuilder(
+        builder: (context, box) {
+          // At the desk, what asks for something (low now, what to order) stands on the left and the
+          // reorder points that decide it on the right; on a phone and a narrow window they follow each
+          // other. One tree for both, so a draft being made is not lost when the window is resized.
+          final beside = WindowClass.ofWidth(box.maxWidth).index >= WindowClass.expanded.index;
+          return SingleChildScrollView(
+            key: const ValueKey('stock-reorder-scroll'),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _ReorderMetrics.maxWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(l10n.stockReorderIntro, style: Theme.of(context).textTheme.bodyMedium),
+                    const SizedBox(height: AppSpacing.md),
+                    Flex(
+                      direction: beside ? Axis.horizontal : Axis.vertical,
+                      crossAxisAlignment: beside ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
+                      children: [
+                        Flexible(
+                          flex: beside ? _ReorderMetrics.asksFlex : 0,
+                          fit: beside ? FlexFit.tight : FlexFit.loose,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _Panel(
+                                keyName: 'stock-reorder-panel-low',
+                                title: l10n.stockReorderLowTitle,
+                                child: _LowList(workspaceId: workspaceId),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              _Panel(
+                                keyName: 'stock-reorder-panel-order',
+                                title: l10n.stockReorderToOrderTitle,
+                                child: _ToOrder(workspaceId: workspaceId),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.md, height: AppSpacing.md),
+                        Flexible(
+                          flex: beside ? _ReorderMetrics.pointsFlex : 0,
+                          fit: beside ? FlexFit.tight : FlexFit.loose,
+                          child: _PointsPanel(workspaceId: workspaceId),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
+}
+
+/// One block of the page: its name, the action that belongs to it at the end of that line, and what it
+/// holds, in a card.
+class _Panel extends StatelessWidget {
+  const _Panel({required this.keyName, required this.title, required this.child, this.action});
+
+  final String keyName;
+  final String title;
+  final Widget? action;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => KitCard(
+    key: ValueKey(keyName),
+    // a row of the card answers a pointer with its own ink, drawn on the card
+    child: Material(
+      type: MaterialType.transparency,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // the action goes under the name where one line does not hold both (a long word, large text)
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            children: [
+              // as tall as a button, so the names of two blocks side by side stand on one line whether
+              // or not a block has an action
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: 1,
+                  child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+                ),
+              ),
+              ?action,
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          child,
+        ],
+      ),
+    ),
+  );
 }
 
 /// A read that failed: said as such, with its retry; never an empty list.
@@ -144,13 +239,14 @@ class _ToOrder extends ConsumerWidget {
   }
 }
 
-/// The reorder points: each opens its sheet for whoever may manage the stock; a point is added from
-/// the button. A list that could not be read says so, never "no point is set".
-class _PointsList extends ConsumerWidget {
-  const _PointsList({required this.workspaceId});
+/// The reorder points with the button that adds one, beside their name: found without reading to the end
+/// of the list.
+class _PointsPanel extends ConsumerWidget {
+  const _PointsPanel({required this.workspaceId});
 
   final String workspaceId;
 
+  /// The editor of [point] (null: a new one), for whoever may manage the stock.
   Future<void> _edit(BuildContext context, WidgetRef ref, StockReorderPoint? point) => StockSheetOpener(ref).open(
     context,
     workspaceId,
@@ -166,6 +262,39 @@ class _PointsList extends ConsumerWidget {
     reads: [stockReorderPointsProvider(workspaceId), stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
   );
 
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
+    return _Panel(
+      keyName: 'stock-reorder-panel-points',
+      title: l10n.stockReorderPointsTitle,
+      action: mayManage
+          ? TextButton.icon(
+              key: const ValueKey('stock-point-add'),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.stockReorderPointAdd),
+              onPressed: () => _edit(context, ref, null),
+            )
+          : null,
+      child: _PointsList(
+        workspaceId: workspaceId,
+        onEdit: mayManage ? (point) => _edit(context, ref, point) : null,
+      ),
+    );
+  }
+}
+
+/// The reorder points: each opens its sheet for whoever may manage the stock. A list that could not be
+/// read says so, never "no point is set".
+class _PointsList extends ConsumerWidget {
+  const _PointsList({required this.workspaceId, required this.onEdit});
+
+  final String workspaceId;
+
+  /// Opens a point's editor; null for a person who may only look.
+  final void Function(StockReorderPoint point)? onEdit;
+
   String _rule(BuildContext context, AppLocalizations l10n, StockReorderPoint p, String unit) {
     if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.targetQuantity!), unit));
     if (p.reorderQuantity != null) return l10n.stockReorderRuleQuantity(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.reorderQuantity!), unit));
@@ -175,7 +304,6 @@ class _PointsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final items = ref.watch(stockItemsProvider(workspaceId)).value ?? const []; // empty-ok: a name falls back to its id
     final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value ?? const <StockPlaceConfig>[]; // empty-ok: a site falls back to its id
     final separator = ref.watch(stockAddressSeparatorProvider);
@@ -208,16 +336,11 @@ class _PointsList extends ConsumerWidget {
                       if (!p.active) l10n.stockReorderPointInactive,
                     ].join(' · '),
                   ),
-                  onTap: mayManage ? () => _edit(context, ref, p) : null,
+                  // the arrow only where the row opens its editor
+                  trailing: onEdit == null ? null : const Icon(Icons.chevron_right),
+                  onTap: onEdit == null ? null : () => onEdit!(p),
                 );
               }(),
-          if (mayManage)
-            TextButton.icon(
-              key: const ValueKey('stock-point-add'),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.stockReorderPointAdd),
-              onPressed: () => _edit(context, ref, null),
-            ),
         ],
       ),
     );
@@ -269,8 +392,10 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final g = widget.group;
-    return Card(
+    // a tinted block inside the block of what to order, not a second frame within the first
+    return Card.filled(
       key: ValueKey('stock-order-group-${g.supplierId}'),
+      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(

@@ -26068,6 +26068,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'I membri fanno check-in a un chiosco a parete avvicinando una tessera RFID/NFC. Registri la tessera di ogni membro in Membri e piani; al chiosco la avvicinano per prenotare o fare check-in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Check-in con badge';
+
+  @override
   String get nfcConfigTitle => 'Badge RFID / NFC';
 
   @override
@@ -29070,6 +29073,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Nessuna registrata';
+
+  @override
+  String get privacySectionData => 'I suoi dati';
+
+  @override
+  String get privacySectionDevice => 'Su questo dispositivo';
+
+  @override
+  String get privacySectionPolicy => 'Consenso e informativa';
+
+  @override
+  String get privacySectionRequests => 'Richieste sui diritti';
 
   @override
   String get privacySelfServiceOff =>
@@ -40016,15 +40031,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlacesAdd => 'Aggiungere un’ubicazione';
 
   @override
+  String get stockPlacesColKind => 'Tipo';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Non c’è nessuna ubicazione per cui stampare un’etichetta.';
 
   @override
   String get stockPlacesPrintLabels => 'Stampa le etichette';
-
-  @override
-  String get stockPlacesSearch =>
-      'Cerchi un’ubicazione per indirizzo, nome o codice a barre';
 
   @override
   String get stockPlacesTitle => 'Ubicazioni';
@@ -41978,8 +41996,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersFieldPostalCode => 'CAP';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identificativo fiscale (partita IVA con prefisso paese)';
+  String get suppliersFieldTaxId => 'Identificativo fiscale';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'Partita IVA con prefisso paese.';
 
   @override
   String suppliersHeld(String amount) {
@@ -42051,6 +42071,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Cerca per nome, numero o codice fiscale';
+
+  @override
+  String get suppliersSectionCompany => 'Azienda';
+
+  @override
+  String get suppliersSectionTax => 'Imposte';
 
   @override
   String suppliersStanding(String date, String amount) {

@@ -22,10 +22,15 @@ class AvailabilityWeekdays extends StatelessWidget {
     super.key,
     required this.actions,
     required this.open,
+    this.headed = true,
   });
 
   final AvailabilityActions actions;
   final List<int> open;
+
+  /// Whether the section draws its own heading (and explanation); false
+  /// where the page names it.
+  final bool headed;
 
   @override
   Widget build(BuildContext context) {
@@ -34,17 +39,23 @@ class AvailabilityWeekdays extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Flexible(child: SectionHeader(l10n.availabilityOpenWeekdays)),
-            HelpDot(
-              l10n.availabilityTitle,
-              anchor: AvailabilityHelpAnchor.availabilityOpenWeekdays,
-            ),
-          ],
-        ),
+        if (headed)
+          Row(
+            children: [
+              Flexible(child: SectionHeader(l10n.availabilityOpenWeekdays)),
+              HelpDot(
+                l10n.availabilityTitle,
+                anchor: AvailabilityHelpAnchor.availabilityOpenWeekdays,
+              ),
+            ],
+          ),
         Padding(
-          padding: AppSpacing.lgH,
+          padding: headed
+              ? AppSpacing.lgH
+              : const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.sm,
+                ),
           child: Wrap(
             spacing: 8,
             children: [
@@ -75,11 +86,16 @@ class AvailabilityGranularity extends StatelessWidget {
     required this.actions,
     required this.granularity,
     required this.workingHoursOn,
+    this.headed = true,
   });
 
   final AvailabilityActions actions;
   final BookingGranularity granularity;
   final bool workingHoursOn;
+
+  /// Whether the section draws its own heading (and explanation); false
+  /// where the page names it.
+  final bool headed;
 
   @override
   Widget build(BuildContext context) {
@@ -88,21 +104,23 @@ class AvailabilityGranularity extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Flexible(child: SectionHeader(l10n.availabilityGranularityTitle)),
-            HelpDot(
-              l10n.availabilityTitle,
-              anchor: AvailabilityHelpAnchor.availabilityGranularity,
-            ),
-          ],
-        ),
-        Padding(
-          padding: AppSpacing.lgH,
-          child: Text(
-            l10n.availabilityGranularityDescription,
-            style: Theme.of(context).textTheme.bodySmall,
+        if (headed)
+          Row(
+            children: [
+              Flexible(child: SectionHeader(l10n.availabilityGranularityTitle)),
+              HelpDot(
+                l10n.availabilityTitle,
+                anchor: AvailabilityHelpAnchor.availabilityGranularity,
+              ),
+            ],
           ),
+        if (headed)
+          Padding(
+            padding: AppSpacing.lgH,
+            child: Text(
+              l10n.availabilityGranularityDescription,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
         ),
         // #2313 — one choice, one control: a dropdown instead of
         // eight radio rows pushing the rest of the page down.
@@ -156,11 +174,16 @@ class AvailabilityWorkHours extends StatelessWidget {
     required this.actions,
     required this.workHours,
     required this.granularity,
+    this.headed = true,
   });
 
   final AvailabilityActions actions;
   final WorkHours workHours;
   final BookingGranularity granularity;
+
+  /// Whether the section draws its own heading (and explanation); false
+  /// where the page names it.
+  final bool headed;
 
   @override
   Widget build(BuildContext context) {
@@ -169,21 +192,23 @@ class AvailabilityWorkHours extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Flexible(child: SectionHeader(l10n.availabilityWorkHoursTitle)),
-            HelpDot(
-              l10n.helpTopicWorkingHours,
-              anchor: AvailabilityHelpAnchor.availabilityWorkingHours,
-            ),
-          ],
-        ),
-        Padding(
-          padding: AppSpacing.lgH,
-          child: Text(
-            l10n.availabilityWorkHoursDescription,
-            style: Theme.of(context).textTheme.bodySmall,
+        if (headed)
+          Row(
+            children: [
+              Flexible(child: SectionHeader(l10n.availabilityWorkHoursTitle)),
+              HelpDot(
+                l10n.helpTopicWorkingHours,
+                anchor: AvailabilityHelpAnchor.availabilityWorkingHours,
+              ),
+            ],
           ),
+        if (headed)
+          Padding(
+            padding: AppSpacing.lgH,
+            child: Text(
+              l10n.availabilityWorkHoursDescription,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
         ),
         const WorkHoursProvenanceRow(),
         WorkTimeTile(
@@ -251,11 +276,16 @@ class AvailabilityClosures extends StatelessWidget {
     required this.actions,
     required this.closures,
     required this.holidaysOn,
+    this.headed = true,
   });
 
   final AvailabilityActions actions;
   final List<ClosureDay> closures;
   final bool holidaysOn;
+
+  /// Whether the section draws its own heading (and explanation); false
+  /// where the page names it.
+  final bool headed;
 
   @override
   Widget build(BuildContext context) {
@@ -264,15 +294,16 @@ class AvailabilityClosures extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Flexible(child: SectionHeader(l10n.availabilityClosureDays)),
-            HelpDot(
-              l10n.helpTopicWorkingHours,
-              anchor: AvailabilityHelpAnchor.availabilityClosureDays,
-            ),
-          ],
-        ),
+        if (headed)
+          Row(
+            children: [
+              Flexible(child: SectionHeader(l10n.availabilityClosureDays)),
+              HelpDot(
+                l10n.helpTopicWorkingHours,
+                anchor: AvailabilityHelpAnchor.availabilityClosureDays,
+              ),
+            ],
+          ),
         // #2313 — adding a closure day is a row of its own section,
         // not a floating button over every other section.
         ListTile(

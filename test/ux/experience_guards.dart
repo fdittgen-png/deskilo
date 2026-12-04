@@ -60,6 +60,24 @@ bool _tileTarget(SemanticsData data, Size size) =>
     size.width >= 48 - 0.5 &&
     size.height >= 48 - 0.5;
 
+/// #4608 -- a tile the edge of its scrolling viewport cuts is still the tile:
+/// its node keeps only what shows (a row at the fold, 28 dp of it), while the
+/// switch in it, below the fold but inside the cache extent, keeps its own 60
+/// x 40. The row is the target as soon as it is scrolled in; measured by what
+/// shows of it, it would hand the 48 dp rule to the switch for as long as the
+/// fold happens to cross it.
+bool _tileCutByItsViewport(SemanticsNode node, SemanticsData data) {
+  final clip = node.parentPaintClipRect;
+  if (clip == null ||
+      !data.hasAction(SemanticsAction.tap) ||
+      data.label.trim().isEmpty ||
+      node.rect.width < 48 - 0.5) {
+    return false;
+  }
+  return node.rect.top <= clip.top + 0.5 ||
+      node.rect.bottom >= clip.bottom - 0.5;
+}
+
 /// A tappable semantics node: its size as it is on screen, whether it is
 /// named, and (#4095) whether a scrolling viewport above it cuts it in each
 /// direction -- the size of a control half scrolled out is the size of what
@@ -88,7 +106,10 @@ List<TappableNode> tappableNodes(WidgetTester tester) {
     bool inTile = false,
   }) {
     final data = node.getSemanticsData();
-    final inside = inTile || _tileTarget(data, node.rect.size);
+    final inside =
+        inTile ||
+        _tileTarget(data, node.rect.size) ||
+        _tileCutByItsViewport(node, data);
     Rect toGlobal(Rect r) => toParent(
       node.transform == null ? r : MatrixUtils.transformRect(node.transform!, r),
     );
@@ -573,7 +594,8 @@ List<({Rect rect, bool named, String label})> tappableRects(WidgetTester tester)
         _tileTarget(
           data,
           MatrixUtils.transformRect(transform, node.rect).size,
-        );
+        ) ||
+        _tileCutByItsViewport(node, data);
     if (data.hasAction(SemanticsAction.tap) &&
         !(inTile && _stateControl(data)) &&
         !data.flagsCollection.isHidden &&
