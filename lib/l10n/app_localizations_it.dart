@@ -31682,6 +31682,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa modifica viola una regola di lezioni e appuntamenti.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Un prodotto di sessioni si vende nella valuta dell\'attività.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Indica il motivo: una vendita a credito o un\'assegnazione ha bisogno di un motivo.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Questo prodotto di sessioni non può essere venduto o assegnato qui.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Questo servizio non è offerto come lezione, appuntamento o corso.';
 
