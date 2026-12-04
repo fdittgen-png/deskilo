@@ -2479,8 +2479,7 @@ window.SETUP_LEVELS={
       "serviceFulfilment",
       "paymentTermProfiles",
       "invoiceCreditNotes",
-      "sessions",
-      "goodsDelivery"
+      "sessions"
      ],
      "needs": {}
     }
@@ -2608,6 +2607,7 @@ window.SETUP_LEVELS={
       "tillCategories",
       "stockCountReasons",
       "counterTagSales",
+      "goodsDelivery",
       "counterTseDe"
      ],
      "needs": {
