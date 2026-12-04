@@ -3145,6 +3145,16 @@ On a quote and on an invoice without a month, each line can be picked from your 
 - Items kept in stock are not services: choose them with **Sold from stock** on the line.
 - A service that is not one of your active services is refused when the quote or the draft is saved, and the line is named.
 
+### Deliver goods apart from the invoice
+
+**Audience:** Administrator · Owner
+
+You invoice goods now and hand them over later, all at once or in parts, or you deliver them on an accepted quote before you invoice it.
+
+With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
+
+Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
+
 ### Service engagements
 
 **Audience:** Administrator · Owner

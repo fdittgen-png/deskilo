@@ -142,6 +142,7 @@
   "user.money.invoices.credit-note": "Facturas rectificativas",
   "user.money.quotes": "Presupuestos",
   "user.money.lines.service": "Elegir una línea entre sus servicios",
+  "user.money.goods-delivery": "Entregar mercancías aparte de la factura",
   "user.money.engagements": "Servicios en curso",
   "user.money.stock": "Existencias",
   "user.money.stock.places": "Ubicaciones y direcciones",

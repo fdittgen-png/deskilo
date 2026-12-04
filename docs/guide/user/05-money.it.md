@@ -881,6 +881,17 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 - Gli articoli tenuti in magazzino non sono servizi: si scelgono con **Venduto dalle scorte** nella riga.
 - Un servizio che non è tra i servizi attivi viene rifiutato al salvataggio del preventivo o della bozza, e la riga viene indicata.
 
+<!-- anchor: user.money.goods-delivery -->
+### Consegnare le merci a parte dalla fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppure le consegnate su un preventivo accettato prima di fatturarlo.
+
+Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
+
+Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
+
 <!-- anchor: user.money.engagements -->
 ### Servizi in corso
 

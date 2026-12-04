@@ -61,10 +61,28 @@ ReportBands _quoteBands(AppLocalizations l10n) {
   );
 }
 
+/// #4561 — a delivery note's bands: the letterhead, the customer, the date and the document the goods were sold on,
+/// each line with what this delivery took and what is left of it. No price: the note goes with the goods.
+ReportBands _deliveryNoteBands(AppLocalizations l10n) {
+  final title = l10n.reportDocDeliveryNote;
+  return ReportBands(
+    header:
+        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
+        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        "# $title\n> ${l10n.deliveryNoteDeliveredOn('{{ delivered }}')} · ${l10n.deliveryNoteFor('{{ source }}')}",
+    continuation: '{{ workspace }} — $title {{ source }}\n---',
+    body:
+        '{% for line in lines %}{{ line.label }} | {{ line.qty }} · '
+        "${l10n.deliveryNoteLeft('{{ line.left }}')}\n{% endfor %}",
+    footer: '> {{ workspace }} · {{ issued_by }}',
+  );
+}
+
 /// The bands of the trading document [docId].
 ReportBands tradingDocumentBands(String docId, AppLocalizations l10n) =>
     switch (ReportDocument.fromId(docId)) {
       ReportDocument.quote => _quoteBands(l10n),
+      ReportDocument.deliveryNote => _deliveryNoteBands(l10n),
       ReportDocument.stockExpiry => stockExpiryBands(l10n),
       ReportDocument.tillReceipt || ReportDocument.tillDayReport => tillReportBands(), // #4481
       _ => purchaseOrderBands(l10n),

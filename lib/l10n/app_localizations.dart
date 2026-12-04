@@ -10139,6 +10139,18 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// #4619 the kind sheet: switching off hides, never deletes
+  ///
+  /// In en, this message translates to:
+  /// **'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.'**
+  String get businessKindHidesNeverDeletes;
+
+  /// #4619 the kind sheet: places in use are kept unless unticked
+  ///
+  /// In en, this message translates to:
+  /// **'{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}'**
+  String businessKindKeepPlaces(int floors);
+
   /// #3550 the optional further kinds below the primary one
   ///
   /// In en, this message translates to:
@@ -14152,6 +14164,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default booking period'**
   String get defaultPeriodTitle;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on {date}'**
+  String deliveryNoteDeliveredOn(String date);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on'**
+  String get deliveryNoteDeliveredOnLabel;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'For {source}'**
+  String deliveryNoteFor(String source);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get deliveryNoteForLabel;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'{left} left to deliver'**
+  String deliveryNoteLeft(String left);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Left to deliver'**
+  String get deliveryNoteLeftLabel;
 
   /// #1379 demo entry: demoEntryAction
   ///
@@ -50166,6 +50214,60 @@ abstract class AppLocalizations {
   /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
   String get refusalSessionBookedChangeWaits;
 
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This person is booked in another session at that time.'**
+  String get refusalSessionBookingClash;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Booking this session is closed: it starts too soon.'**
+  String get refusalSessionBookingClosed;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session is full and keeps no waiting list. Choose another session.'**
+  String get refusalSessionBookingFull;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'You may book only for yourself here.'**
+  String get refusalSessionBookingNotAllowed;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session cannot be booked: it is not on the schedule.'**
+  String get refusalSessionBookingNotBookable;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Booking this session is not open yet: try again closer to the day.'**
+  String get refusalSessionBookingNotOpen;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session is paid for, and session passes are off here: nothing can pay for it yet.'**
+  String get refusalSessionBookingPaymentNeeded;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This person already holds as many places as the business allows. Cancel one first.'**
+  String get refusalSessionBookingTooMany;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This booking cannot be cancelled here.'**
+  String get refusalSessionCancelUnknown;
+
   /// #3631 a refusal of the timetable: refusalSessionClosedDay
   ///
   /// In en, this message translates to:
@@ -50226,6 +50328,12 @@ abstract class AppLocalizations {
   /// **'Nothing this person holds pays for this session.'**
   String get refusalSessionNothingToTake;
 
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'The place held for you has gone to the next person.'**
+  String get refusalSessionOfferExpired;
+
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
   /// In en, this message translates to:
@@ -50237,6 +50345,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The practitioner is already busy at that time.'**
   String get refusalSessionPractitionerTaken;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already sent for something else. Start again.'**
+  String get refusalSessionRequestReused;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
   ///
@@ -50255,6 +50369,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This change breaks a rule of the classes and appointments.'**
   String get refusalSessionRule;
+
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'A session product is sold in the business\'s currency.'**
+  String get refusalSessionSaleCurrency;
+
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'Say why: a sale on credit or a grant needs a reason.'**
+  String get refusalSessionSaleReason;
+
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'This session product cannot be sold or granted here.'**
+  String get refusalSessionSaleRefused;
 
   /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
   ///
@@ -51569,6 +51701,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statement for a period'**
   String get reportDocCustomerStatementPeriod;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note'**
+  String get reportDocDeliveryNote;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note {source}'**
+  String reportDocDeliveryNoteTitle(String source);
 
   /// Report kind (#2376): the general ledger
   ///

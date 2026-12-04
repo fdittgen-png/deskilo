@@ -3680,6 +3680,8 @@
   "businessKindDescService": "Jedes andere Unternehmen, das seine Leistungen verkauft.",
   "businessKindDescShop": "Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti.",
   "businessKindDescStudio": "Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.",
+  "businessKindHidesNeverDeletes": "Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.",
+  "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
   "businessKindMoreTitle": "Es ist auch … (optional)",
   "businessKindNameCoworking": "Coworking-Space",
   "businessKindNameFreelancer": "Freiberufler:in",
@@ -5065,6 +5067,45 @@
   "decorWindow": "Fenster",
   "defaultPeriodNone": "Keine Präferenz (ganzer Tag)",
   "defaultPeriodTitle": "Standard-Buchungszeitraum",
+  "deliveryNoteDeliveredOn": "Geliefert am {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Geliefert am",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "Zu {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "Zu",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "{left} noch zu liefern",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Noch zu liefern",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Den Demobereich erkunden",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -18123,6 +18164,42 @@
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
+  "refusalSessionBookingClash": "Diese Person ist zu dieser Zeit in einer anderen Sitzung gebucht.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "Die Buchung dieser Sitzung ist geschlossen: sie beginnt zu bald.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Diese Sitzung ist voll und führt keine Warteliste. Wählen Sie eine andere Sitzung.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Sie können hier nur für sich selbst buchen.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Diese Sitzung kann nicht gebucht werden: sie steht nicht im Plan.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "Diese Sitzung kann noch nicht gebucht werden: versuchen Sie es näher am Termin.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Diese Sitzung ist kostenpflichtig, und Sitzungspässe sind hier ausgeschaltet: noch kann nichts sie bezahlen.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Diese Person hat bereits so viele Plätze, wie das Unternehmen erlaubt. Stornieren Sie zuerst einen.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Diese Buchung kann hier nicht storniert werden.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
   "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
@@ -18133,11 +18210,22 @@
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
   "refusalSessionNotARecurrence": "Dieser Eintrag hat an diesem Tag keine Sitzung.",
   "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
+  "refusalSessionOfferExpired": "Der für Sie gehaltene Platz ist an die nächste Person gegangen.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "Diese Fachkraft bietet diese Leistung nicht an.",
   "refusalSessionPractitionerTaken": "Die Fachkraft ist zu dieser Zeit schon belegt.",
+  "refusalSessionRequestReused": "Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionRoomRequired": "Eine Sitzung vor Ort braucht ihren Raum.",
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
   "refusalSessionRule": "Diese Änderung verstößt gegen eine Regel der Kurse und Termine.",
+  "refusalSessionSaleCurrency": "Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.",
+  "refusalSessionSaleReason": "Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.",
+  "refusalSessionSaleRefused": "Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.",
   "refusalSessionServiceNotOffered": "Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.",
   "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
   "refusalStockConfig": "Diese Bestandskonfiguration ist ungültig: Das genannte Feld nennt den Grund.",
@@ -18719,6 +18807,19 @@
     "description": "#3673 customer statement: reportDocCustomerStatement"
   },
   "reportDocCustomerStatementPeriod": "Kontoauszug für einen Zeitraum",
+  "reportDocDeliveryNote": "Lieferschein",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Lieferschein {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocGeneralLedger": "Hauptbuch",
   "reportDocJournals": "Journale",
   "reportDocPayments": "Zahlungsbericht",

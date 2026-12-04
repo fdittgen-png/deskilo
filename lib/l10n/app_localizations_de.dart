@@ -6481,6 +6481,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Platzbuchung behalten: die $floors Etagen und ihre Buchungen bleiben, wie sie sind',
+      one: 'Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'Es ist auch … (optional)';
 
   @override
@@ -8976,6 +8992,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Standard-Buchungszeitraum';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Geliefert am $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Geliefert am';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'Zu $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'Zu';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left noch zu liefern';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Noch zu liefern';
 
   @override
   String get demoEntryAction => 'Den Demobereich erkunden';
@@ -31674,6 +31714,42 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'Diese Person ist zu dieser Zeit in einer anderen Sitzung gebucht.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'Die Buchung dieser Sitzung ist geschlossen: sie beginnt zu bald.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'Diese Sitzung ist voll und führt keine Warteliste. Wählen Sie eine andere Sitzung.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'Sie können hier nur für sich selbst buchen.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'Diese Sitzung kann nicht gebucht werden: sie steht nicht im Plan.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'Diese Sitzung kann noch nicht gebucht werden: versuchen Sie es näher am Termin.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'Diese Sitzung ist kostenpflichtig, und Sitzungspässe sind hier ausgeschaltet: noch kann nichts sie bezahlen.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'Diese Person hat bereits so viele Plätze, wie das Unternehmen erlaubt. Stornieren Sie zuerst einen.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'Diese Buchung kann hier nicht storniert werden.';
+
+  @override
   String get refusalSessionClosedDay =>
       'Das Unternehmen ist an diesem Tag geschlossen.';
 
@@ -31714,12 +31790,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'Der für Sie gehaltene Platz ist an die nächste Person gegangen.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'Diese Fachkraft bietet diese Leistung nicht an.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'Die Fachkraft ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
 
   @override
   String get refusalSessionRoomRequired =>
@@ -31732,6 +31816,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionRule =>
       'Diese Änderung verstößt gegen eine Regel der Kurse und Termine.';
+
+  @override
+  String get refusalSessionSaleCurrency =>
+      'Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.';
 
   @override
   String get refusalSessionServiceNotOffered =>
@@ -32583,6 +32679,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDocCustomerStatementPeriod =>
       'Kontoauszug für einen Zeitraum';
+
+  @override
+  String get reportDocDeliveryNote => 'Lieferschein';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Lieferschein $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'Hauptbuch';

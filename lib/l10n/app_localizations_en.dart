@@ -6425,6 +6425,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes and courses: yoga, dance, music, art.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Keep place booking: the $floors floors and their bookings stay as they are',
+      one: 'Keep place booking: the floor and its bookings stay as they are',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'It is also… (optional)';
 
   @override
@@ -8903,6 +8919,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Default booking period';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Delivered on $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Delivered on';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'For $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'For';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left left to deliver';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Left to deliver';
 
   @override
   String get demoEntryAction => 'Explore the demo workspace';
@@ -31359,6 +31399,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'This person is booked in another session at that time.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'Booking this session is closed: it starts too soon.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'This session is full and keeps no waiting list. Choose another session.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'You may book only for yourself here.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'This session cannot be booked: it is not on the schedule.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'Booking this session is not open yet: try again closer to the day.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'This session is paid for, and session passes are off here: nothing can pay for it yet.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'This person already holds as many places as the business allows. Cancel one first.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'This booking cannot be cancelled here.';
+
+  @override
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
@@ -31397,12 +31473,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing this person holds pays for this session.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'The place held for you has gone to the next person.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'This practitioner does not give this service.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'This request was already sent for something else. Start again.';
 
   @override
   String get refusalSessionRoomRequired => 'A session on site needs its room.';
@@ -31414,6 +31498,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionRule =>
       'This change breaks a rule of the classes and appointments.';
+
+  @override
+  String get refusalSessionSaleCurrency =>
+      'A session product is sold in the business\'s currency.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Say why: a sale on credit or a grant needs a reason.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'This session product cannot be sold or granted here.';
 
   @override
   String get refusalSessionServiceNotOffered =>
@@ -32254,6 +32350,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDocCustomerStatementPeriod => 'Statement for a period';
+
+  @override
+  String get reportDocDeliveryNote => 'Delivery note';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Delivery note $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'General ledger';

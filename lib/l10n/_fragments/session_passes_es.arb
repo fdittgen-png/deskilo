@@ -4,5 +4,8 @@
   "refusalSessionNothingToTake": "Nada de lo que tiene esta persona paga esta sesión.",
   "refusalSessionFreezeOverlap": "Estas fechas se solapan con una congelación del mismo bono.",
   "refusalSessionFreezePast": "Una congelación empieza hoy o más tarde.",
-  "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas."
+  "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas.",
+  "refusalSessionSaleCurrency": "Un producto de sesiones se vende en la moneda del negocio.",
+  "refusalSessionSaleReason": "Indique por qué: una venta a crédito o una concesión necesita un motivo.",
+  "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí."
 }

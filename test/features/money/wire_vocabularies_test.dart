@@ -399,9 +399,9 @@ void main() {
 
     test('an id from the future is unknown and the editor names it by its id',
         () {
-      const kind = ReportKind(id: 'delivery_note', slot: ReportDocSlot('delivery_note'));
+      const kind = ReportKind(id: 'packing_slip', slot: ReportDocSlot('packing_slip'));
       expect(kind.document, ReportDocument.unknown);
-      expect(reportKindLabel(_en, kind), 'delivery_note');
+      expect(reportKindLabel(_en, kind), 'packing_slip');
     });
   });
 

@@ -187,6 +187,8 @@ class _Content extends ConsumerWidget {
             sourceId: quote.id,
             lines: goodsLinesOfQuote(shown.lines),
             canDeliver: canIssue && quote.status == QuoteStatus.accepted,
+            sourceNumber: quote.reference ?? '',
+            customer: (name: names[quote.subjectId] ?? '', address: ''),
           ),
         ..._share(context, ref),
         ..._decision(context),
