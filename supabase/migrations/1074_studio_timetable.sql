@@ -68,6 +68,10 @@ create table public.session_timetable_entries (
   dst_policy text not null default 'earlier' check (dst_policy in ('earlier', 'later')),
   retired_at timestamptz,
   revision int not null default 1 check (revision >= 1),
+  -- the last time the job could not make this entry's sessions ahead, and why (sqlstate and detail); null once it could
+  ahead_failure text check (char_length(ahead_failure) <= 200),
+  ahead_failed_at timestamptz,
+  check ((ahead_failure is null) = (ahead_failed_at is null)),
   check (valid_until is null or valid_until >= valid_from),
   check (valid_from >= date '2000-01-01'),
   unique (workspace_id, id),
@@ -464,24 +468,39 @@ $fn$;
 revoke execute on function public.session_exception_save(uuid, uuid, int, date, jsonb, text) from public, anon;
 grant execute on function public.session_exception_save(uuid, uuid, int, date, jsonb, text) to authenticated;
 
--- every live entry of every business with the sessions on, made ahead; one entry that cannot be made (a clash) waits for
--- its next edit and does not hold the others
+-- every live entry of every business with the sessions on, made ahead. Each entry runs in its own subtransaction: one
+-- business's failing entry is recorded on the entry (ahead_failure, ahead_failed_at) and the others are made. The classes
+-- caught are those a run can meet (data, integrity, access, plpgsql, resources, limits, prerequisite state, system, internal)
+-- and the codes the generator raises; a cancelled or shut-down run (class 57) still stops.
 create or replace function public.session_generate_ahead()
 returns int language plpgsql security definer set search_path = public as $fn$
 declare
   e record;
   v_done int := 0;
+  v_state text;
+  v_detail text;
 begin
   for e in
     select t.id, t.workspace_id from public.session_timetable_entries t
      where t.retired_at is null and public.feature_effective(t.workspace_id, 'sessions')
+     order by t.workspace_id, t.id
   loop
+    v_state := null;
     begin
       perform public.session_generate(e.id, public.session_horizon(e.workspace_id));
       v_done := v_done + 1;
-    exception when sqlstate 'DKO02' or sqlstate 'DKO01' then
-      raise notice 'timetable entry % not made ahead: %', e.id, sqlerrm;
+    exception
+      when sqlstate 'DKO01' or sqlstate 'DKO02' or sqlstate 'DKN01' or data_exception or integrity_constraint_violation
+           or syntax_error_or_access_rule_violation or plpgsql_error or insufficient_resources or program_limit_exceeded
+           or object_not_in_prerequisite_state or system_error or internal_error then
+        get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail;
     end;
+    update public.session_timetable_entries
+       set ahead_failure = case when v_state is null then null
+                                else left(v_state || coalesce(' ' || nullif(v_detail, ''), ''), 200) end,
+           ahead_failed_at = case when v_state is null then null else now() end
+     where id = e.id
+       and (ahead_failure is not null or v_state is not null);
   end loop;
   return v_done;
 end;
