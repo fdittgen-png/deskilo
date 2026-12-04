@@ -15,6 +15,12 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
+  'DKO03':
+      'what pays for a session refusing a booking (nothing to take, the booking unknown): raised inside the server\'s '
+      'booking command, which S3.B builds and which turns it into its own answer; no screen calls it (1074, #3633)',
+  'DKO04':
+      'a freeze of a session entitlement refused: no screen freezes yet; the holdings and their freeze screen (#3633 '
+      'PR 4) read it with its words in the five languages (1074)',
   'DKL03':
       'the server\'s guard that a finalized counter receipt, its lines and a tender\'s amount are never edited: '
       'no screen edits them, and a correction is a new receipt (0893); the same guard code for what only the server\'s '
