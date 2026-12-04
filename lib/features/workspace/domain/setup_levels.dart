@@ -183,7 +183,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.usageInvoices,
         // #4165 — a customer invoice without a member-month.
         WorkspaceFeature.standaloneInvoicing,
-        WorkspaceFeature.invoiceCreditNotes, WorkspaceFeature.goodsDelivery, // #4558, #4561
+        WorkspaceFeature.invoiceCreditNotes, // #4558
         WorkspaceFeature.usageRecords,
         WorkspaceFeature.invoiceSettlement,
         WorkspaceFeature.invoiceJourney,
@@ -266,8 +266,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.purchaseAnalytics,
         WorkspaceFeature.foreignCurrencyPurchases,
         WorkspaceFeature.purchaseOrders,
-        // #3824 — the goods ledger: what is bought and kept on a shelf.
-        WorkspaceFeature.stockManagement,
+        // #3824 — the goods ledger: what is bought and kept on a shelf; #4561 its goods leave on deliveries.
+        WorkspaceFeature.stockManagement, WorkspaceFeature.goodsDelivery,
         // #4169 — lots and expiry on those goods.
         WorkspaceFeature.stockLots,
         // #4171 — a delivery put away into stock.

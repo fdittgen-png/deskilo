@@ -46,9 +46,10 @@ void main() {
     final raw = _allOn();
     final gb = effectiveFeatures(raw, country: 'GB');
     expect(raw, contains(WorkspaceFeature.recapitulativeStatement));
-    expect(gb, equals(effectiveFeatures(raw)..remove(WorkspaceFeature.recapitulativeStatement)));
+    // #4369 -- the TSE at the till is offered in Germany only
+    expect(gb, equals(effectiveFeatures(raw)..removeAll([WorkspaceFeature.recapitulativeStatement, WorkspaceFeature.counterTseDe])));
     expect(effectiveFeatures(raw, country: 'FR'),
-        equals(effectiveFeatures(raw)..remove(WorkspaceFeature.mtdSubmission)));
+        equals(effectiveFeatures(raw)..removeAll([WorkspaceFeature.mtdSubmission, WorkspaceFeature.counterTseDe])));
   });
 
   // #3300 — HMRC's MTD VAT API serves UK VAT registrations only.
