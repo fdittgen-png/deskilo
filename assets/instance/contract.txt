@@ -5490,7 +5490,7 @@ routine public.swiss_uid_valid(p_uid text, p_require_suffix boolean) -> boolean 
 routine public.sync_auth_locale(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:ebeb2640c9fd
 routine public.sync_person_preferences() -> trigger | function | definer | volatile | exec:service_role | body:7deaaebe6dfa
 routine public.system_column_names() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:a9f38911774d
-routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:e4b031f402d8
+routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -5943,7 +5943,6 @@ trigger invoice_match_history.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger invoice_match_payments.invoice_match_payments_allocation_sum CREATE TRIGGER invoice_match_payments_allocation_sum BEFORE INSERT OR UPDATE OF amount_cents, payment_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION guard_payment_allocation_sum()
 trigger invoice_match_payments.invoice_match_payments_history CREATE TRIGGER invoice_match_payments_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()
 trigger invoice_match_payments.invoice_match_payments_refuse_moved CREATE TRIGGER invoice_match_payments_refuse_moved BEFORE INSERT OR UPDATE OF payment_ledger_id, credit_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION refuse_match_of_moved_credit()
-trigger invoice_match_payments.session_entitlements_on_settlement CREATE TRIGGER session_entitlements_on_settlement AFTER INSERT OR UPDATE OF amount_cents ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION session_entitlements_on_settlement()
 trigger invoice_match_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_matches.book_period_match_guard CREATE TRIGGER book_period_match_guard BEFORE INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION book_period_match_guard()
 trigger invoice_matches.invoice_matches_history CREATE TRIGGER invoice_matches_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()

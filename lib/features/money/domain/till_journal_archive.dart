@@ -78,7 +78,6 @@ Uint8List buildTillJournalArchive({
 }
 
 /// Why an archive itself cannot be read or does not hold together.
-@visibleForTesting
 enum TillJournalArchiveFault {
   /// Not a zip, or a member is missing or unreadable.
   unreadable,

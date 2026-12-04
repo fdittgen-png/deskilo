@@ -44903,8 +44903,48 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Este archivo no es íntegro: $count asientos se borraron, cambiaron o movieron, o sus firmas no son válidas.',
+      one: 'Este archivo no es íntegro: un asiento se borró, cambió o movió, o su firma no es válida.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType => 'Archivo del diario de caja (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'Este archivo de $period es íntegro: cada asiento está encadenado al anterior y cada firma es válida con la clave pública de la empresa.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'Este archivo no es un archivo de diario de caja.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return 'Cerrar $period';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period está cerrado.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Periodos cerrados';
+
+  @override
   String get tillJournalKept =>
       'El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.';
+
+  @override
+  String get tillJournalNoClose => 'Aún no hay ningún mes ni año cerrado.';
 
   @override
   String get tillJournalOff =>
@@ -44913,6 +44953,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillJournalPeriodInvalid =>
       'Un mes se cierra como AAAA-MM y un año como AAAA.';
+
+  @override
+  String get tillJournalSaveArchive => 'Guardar el archivo';
+
+  @override
+  String get tillJournalSigned => 'Firmado';
 
   @override
   String tillJournalUnsigned(int entries) {
@@ -44925,6 +44971,12 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillJournalVerify => 'Verificar un archivo';
+
+  @override
+  String get tillJournalWaitsSignature => 'Espera su firma';
 
   @override
   String tillKeyInStock(String quantity) {

@@ -26253,9 +26253,61 @@
   "tillDrawerTillSave": "Kasse speichern",
   "tillDrawerTitle": "Kassenschublade",
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
+  "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveFileType": "Kassenjournal-Archiv (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
+  },
+  "tillJournalArchiveHolds": "Dieses Archiv von {period} ist vollständig: jeder Eintrag ist mit dem vorigen verkettet und jede Signatur gilt mit dem öffentlichen Schlüssel des Unternehmens.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "Diese Datei ist kein Kassenjournal-Archiv.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalCloseMonth": "{period} abschließen",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosed": "{period} ist abgeschlossen.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Abgeschlossene Zeiträume",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
   "tillJournalKept": "Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalNoClose": "Noch kein Monat und kein Jahr ist abgeschlossen.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
   },
   "tillJournalOff": "Für dieses Unternehmen gilt in Frankreich eine Kassenpflicht: Schalten Sie das Kassenjournal (Frankreich) unter Einstellungen › Funktionen ein, bevor die Kasse verkauft, zählt oder abschließt.",
   "@tillJournalOff": {
@@ -26265,6 +26317,14 @@
   "@tillJournalPeriodInvalid": {
     "description": "#4371 the French till journal"
   },
+  "tillJournalSaveArchive": "Archiv speichern",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Signiert",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
   "tillJournalUnsigned": "{entries, plural, one{Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.} other{{entries} Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.}}",
   "@tillJournalUnsigned": {
     "description": "#4371 the French till journal",
@@ -26273,6 +26333,14 @@
         "type": "int"
       }
     }
+  },
+  "tillJournalVerify": "Ein Archiv prüfen",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Wartet auf die Signatur",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",

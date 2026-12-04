@@ -26253,9 +26253,61 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillJournalArchiveBroken": "{count, plural, one{Questo archivio non è integro: una registrazione è stata rimossa, modificata o spostata, o la sua firma non è valida.} other{Questo archivio non è integro: {count} registrazioni sono state rimosse, modificate o spostate, o le loro firme non sono valide.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveFileType": "Archivio del giornale di cassa (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
+  },
+  "tillJournalArchiveHolds": "Questo archivio di {period} è integro: ogni registrazione è concatenata alla precedente e ogni firma è valida con la chiave pubblica dell'attività.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "Questo file non è un archivio del giornale di cassa.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalCloseMonth": "Chiudere {period}",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosed": "{period} è chiuso.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Periodi chiusi",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
   "tillJournalKept": "Il giornale di cassa resta com'è stato scritto: nulla viene modificato o cancellato.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalNoClose": "Nessun mese né anno è ancora chiuso.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
   },
   "tillJournalOff": "Questa attività ha in Francia l'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.",
   "@tillJournalOff": {
@@ -26265,6 +26317,14 @@
   "@tillJournalPeriodInvalid": {
     "description": "#4371 the French till journal"
   },
+  "tillJournalSaveArchive": "Salvare l'archivio",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Firmata",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
   "tillJournalUnsigned": "{entries, plural, one{Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.} other{{entries} registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.}}",
   "@tillJournalUnsigned": {
     "description": "#4371 the French till journal",
@@ -26273,6 +26333,14 @@
         "type": "int"
       }
     }
+  },
+  "tillJournalVerify": "Verificare un archivio",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Attende la firma",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",

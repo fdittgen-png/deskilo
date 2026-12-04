@@ -165,6 +165,7 @@
   "user.money.till-drawer.difference": "Count difference",
   "user.money.till-drawer.day-close": "Day close",
   "user.money.till-drawer.tse": "TSE (Germany)",
+  "user.money.till-journal": "Keep the till journal (France)",
   "user.money.till-categories": "Group the till's keys in categories",
   "user.money.till-layout": "Lay out your till",
   "user.money.till-layout.canvas": "The grid",

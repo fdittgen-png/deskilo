@@ -145,6 +145,7 @@ import '../../helpers/demo_settings_shell_journeys.dart';
 import '../../helpers/demo_standalone_journey.dart';
 import '../../helpers/demo_till_board_journey.dart';
 import '../../helpers/demo_till_drawer_journey.dart';
+import '../../helpers/demo_till_journal_journey.dart';
 import '../../helpers/demo_till_layout_journey.dart';
 import '../../helpers/demo_till_offline_journey.dart';
 import '../../helpers/demo_vies_export_journeys.dart';
@@ -2058,6 +2059,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'delivery took twelve; nine more are refused, the last eight are delivered once, the same request answers the '
     'same delivery, and the invoice has nothing left to deliver',
     (_) => goodsDeliveryJourney(),
+  ),
+  // #4371 — France: the till journal, closed by month, kept as an archive that verifies with the public key alone.
+  WorkspaceFeature.counterIscaFr: _action(
+    _owner,
+    'Ada closes last month of the French till journal: the counter opened, three sales, closed and its day close are '
+    'chained and signed; the month closes once and not before it ended; its archive verifies with the business\'s '
+    'public key alone, and one sale changed in it does not',
+    (_) => tillJournalJourney(),
   ),
   // #4558 — a credit note of a goods invoice: one of three mugs credited and back in the store.
   WorkspaceFeature.invoiceCreditNotes: _action(

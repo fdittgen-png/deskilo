@@ -16,6 +16,7 @@ import '../../features/money/presentation/till_drawer/cash_reasons_screen.dart';
 import '../../features/money/presentation/till_drawer/till_categories_screen.dart';
 import '../../features/money/presentation/till_drawer/till_day_screen.dart';
 import '../../features/money/presentation/till_drawer/till_drawer_screen.dart';
+import '../../features/money/presentation/till_drawer/till_journal_screen.dart';
 import '../../features/money/presentation/till_layout/till_layout_screen.dart';
 import '../../features/money/presentation/till_screen.dart';
 import '../../features/money/providers/money_providers.dart' show servicesProvider, vatRatesProvider;
@@ -110,6 +111,9 @@ class _TillDrawerRoute extends ConsumerWidget {
       // #4369 -- the German TSE, where the business offers it, to whom manages the sites; only the owner connects it
       showTse: manages && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTseDe),
       ownsTse: ref.watch(myMemberProvider).value?.isOwner ?? false,
+      // #4371 -- the French till journal's closes and archives, to whoever sees the finances where it is on
+      showJournal: held.contains(WorkspacePermission.viewFinances) &&
+          ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterIscaFr),
     );
   }
 }
@@ -142,6 +146,15 @@ class _TillDayRoute extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return TillDayScreen(workspaceId: workspace?.id, currency: workspace?.currencyCode ?? '');
   }
+}
+
+/// #4371 — the French till journal of the open business.
+class _TillJournalRoute extends ConsumerWidget {
+  const _TillJournalRoute();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      TillJournalScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
 }
 
 /// #4514 — the cash reasons of the open business.
@@ -229,5 +242,13 @@ List<RouteBase> tillRoutes(RouteEnv env) => [
         const RouteAccess(features: [WorkspaceFeature.counterTillSessions], to: '/till'),
       ),
       builder: (context, state) => const _TillDayRoute(),
+    ),
+    // #4371 — the French till journal: the finances close its months and years and keep and verify its archives.
+    GoRoute(
+      path: Routes.tillJournal,
+      redirect: env.guard(
+        const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterIscaFr], permission: WorkspacePermission.viewFinances, to: '/till/drawer'),
+      ),
+      builder: (context, state) => const _TillJournalRoute(),
     ),
 ];
