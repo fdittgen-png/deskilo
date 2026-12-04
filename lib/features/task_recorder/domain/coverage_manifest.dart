@@ -402,8 +402,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/till/drawer', CoverageStatus.planned, owner: '#1884'),
   // #4448 -- the till layout editor, opened from the drawer.
   RouteCoverage('/till/layout/:tillId', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/till/day', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/till/journal', CoverageStatus.planned, owner: '#1884'), // #4371
+  RouteCoverage('/till/day', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/till/journal', CoverageStatus.planned, owner: '#1884'), // #4371
   RouteCoverage('/till/reasons', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/till/categories', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/till/receipts', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes', CoverageStatus.planned, owner: '#1884'),

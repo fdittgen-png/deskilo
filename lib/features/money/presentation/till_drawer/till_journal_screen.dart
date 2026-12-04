@@ -19,7 +19,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/till_journal_archive.dart';
-import '../../domain/till_journal_period.dart';
 import '../../domain/till_journal_signature.dart' show TillJournalSignatureState;
 import '../../providers/business_day_provider.dart';
 import '../../providers/till_journal_providers.dart';
