@@ -631,11 +631,12 @@ update public.counter_country_operations
  where country_code = 'FR' and regime = 'register_required' and operation in ('issue_receipt', 'correct_receipt', 'reconcile_tender');
 
 -- ── 10b. the export writes the journal, its keys and its totals whole ──
+-- the journal and its totals as their tables' read guard has them (viewFinances); the public keys to whoever exports
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
 ('counter_journal_keys', null),
-('counter_journal_entries', null),
-('counter_grand_totals', null);
+('counter_journal_entries', 'viewFinances'),
+('counter_grand_totals', 'viewFinances');
 -- END EXPORT TABLE ROWS
 
 -- ── 11. the builtin association template names every feature of the tree, counterIscaFr among them (dart run tool/build_builtin_templates.dart) ──

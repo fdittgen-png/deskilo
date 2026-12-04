@@ -20,6 +20,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
 import 'till_text.dart';
 
