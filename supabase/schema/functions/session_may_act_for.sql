@@ -7,7 +7,9 @@ CREATE OR REPLACE FUNCTION public.session_may_act_for(p_workspace_id uuid, p_mem
  SET search_path TO 'public'
 AS $function$
   select not public.mcp_is_delegated()
-     and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member_id)
+     -- the person booked for is a member of the business now: one who left is booked by nobody
+     and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member_id
+                                                  and m.status = 'active')
      and (public.has_permission(p_workspace_id, 'manageReservations')
           or public.has_permission(p_workspace_id, 'manageServices')
           or (public.has_permission(p_workspace_id, 'makeReservations')
