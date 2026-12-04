@@ -130,7 +130,7 @@ const List<DeskWalkPage> deskWalkPages = [
     'purchase-approvals',
   ),
   ('/money/suppliers', PageKind.records, 'money', 'suppliers'),
-  ('/money/customers', PageKind.document, 'money', 'customers'),
+  ('/money/customers', PageKind.records, 'money', 'customers'),
   // #4161 — the stock records, and one movement at its address.
   ('/stock', PageKind.document, 'stock', 'stock'),
   // #4299 — the pages of the Stock group.
@@ -148,10 +148,12 @@ const List<DeskWalkPage> deskWalkPages = [
   ),
   // #4166 — the quotes: the list, a sent quote and the editor of a draft.
   ('/money/quotes', PageKind.document, 'money', 'quotes'),
-  // #4178 — the engagements of the services ordered: the list and one at its address.
-  ('/money/engagements', PageKind.document, 'money', 'engagements'),
-  ('/money/engagements/engagement-1', PageKind.document, 'money', 'engagement-open'),
+  // #4178 — the engagements of the services ordered: the table and one beside it.
+  ('/money/engagements', PageKind.records, 'money', 'engagements'),
+  ('/money/engagements/fulfilment-1', PageKind.recordBesideTable, 'money', 'engagement-open'),
   ('/money/quotes/quote-1', PageKind.document, 'money', 'quote-open'),
+  // #4625 — the cash drawer: the tills as cards in a grid, the console beside them.
+  ('/till/drawer', PageKind.dashboard, 'money', 'till-drawer'),
   ('/money/quotes/quote-2/edit', PageKind.task, 'money', 'quote-edit'),
   // #3842 — the purchase orders as records, and an order beside the table.
   ('/money/purchase-orders', PageKind.records, 'money', 'purchase-orders'),
