@@ -21,6 +21,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_party_link_commands.dart';
@@ -64,6 +65,8 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
     final workspace = MoneyViewData.gates(ref).workspace;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.businessLinksAskedTitle),
         actions: [
           HelpDot(

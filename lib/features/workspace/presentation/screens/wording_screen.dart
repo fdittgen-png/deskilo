@@ -31,6 +31,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -120,6 +121,8 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.wordingTitle),
         actions: [
           Padding(

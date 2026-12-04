@@ -15,6 +15,7 @@ import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/purchase.dart';
@@ -62,6 +63,8 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
         },
         child: Scaffold(
           appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.bookRoleSuppliers),
             actions: [
               pageBarAction(
@@ -96,6 +99,8 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
     }
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.bookRoleSuppliers),
         actions: [HelpDot(l10n.bookRoleSuppliers, anchor: HelpAnchor.moneySupplierBalance)],
       ),

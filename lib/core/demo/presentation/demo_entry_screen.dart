@@ -21,6 +21,7 @@ import '../../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../../trace/trace_logger.dart';
+import '../../ui/kit/page_back_button.dart';
 import '../demo_entry.dart';
 import '../demo_link.dart';
 import '../demo_reload_marker_provider.dart';
@@ -79,6 +80,8 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.demoMode);
     return Scaffold(
+      // #4618 -- the demo's entry, reached by a link, has a way back
+      appBar: AppBar(leading: const PageBackButton(key: ValueKey('page-back'))),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

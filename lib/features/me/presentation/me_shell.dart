@@ -24,6 +24,7 @@ import '../../../core/navigation/navigation_style.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/kit/page_back_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/providers/messenger_providers.dart';
@@ -248,6 +249,8 @@ class _MeShellState extends ConsumerState<MeShell> {
     return Scaffold(
       key: const ValueKey('me-shell'),
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

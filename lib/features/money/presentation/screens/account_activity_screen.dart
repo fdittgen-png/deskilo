@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../auth/providers/auth_providers.dart';
@@ -40,6 +41,8 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
     final rows = ref.watch(provider);
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         actions: [
           IconButton(
             key: const ValueKey('account-activity-portal-connections'),

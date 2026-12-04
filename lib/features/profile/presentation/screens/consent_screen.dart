@@ -15,6 +15,7 @@ import '../../../../core/privacy/privacy_policy.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../providers/profile_providers.dart';
 import '../widgets/privacy_notice_view.dart';
@@ -52,6 +53,8 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
     final failure = profileAsync.isLoading ? null : profileAsync.error;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.consentTitle),
         automaticallyImplyLeading: widget.review,
       ),

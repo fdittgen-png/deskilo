@@ -21,6 +21,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
 import '../domain/counter_till.dart';
@@ -65,6 +66,8 @@ class TillScreen extends ConsumerWidget {
     final workspaceId = this.workspaceId;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(context.l10n.tillTitle),
         actions: [
           // #4185 -- the receipts the till made: share, correct, give back, take back, settle a card

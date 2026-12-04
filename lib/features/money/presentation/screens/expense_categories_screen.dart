@@ -14,6 +14,7 @@ import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/expense_category_commands.dart';
@@ -38,6 +39,8 @@ class ExpenseCategoriesScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.expenseCategoriesTitle),
         actions: [HelpDot(l10n.expenseCategoriesTitle, anchor: HelpAnchor.moneyExpenseCategories)],
       ),

@@ -20,6 +20,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/stored_recording.dart';
 import '../../domain/task_recording_codec.dart';
@@ -150,6 +151,8 @@ class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
         source?.title ?? (l10n.taskRecorderUntitled);
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(title),
         actions: [
           IconButton(

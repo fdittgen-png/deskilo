@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../money/presentation/widgets/payment_terms_card.dart';
@@ -57,7 +58,9 @@ class MemberPage extends ConsumerWidget {
     final member = membersAsync.value?.where((m) => m.id == memberId).firstOrNull;
     if (member == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),),
         body: membersAsync.isLoading
             ? const LoadingView()
             : EmptyState(
@@ -317,6 +320,8 @@ class _MemberPageBody extends ConsumerWidget {
     return Scaffold(
       key: const ValueKey('member-page'),
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(name, overflow: TextOverflow.ellipsis),
         actions: [
           if (canMessage)

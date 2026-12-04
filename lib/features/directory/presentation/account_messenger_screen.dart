@@ -8,6 +8,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/conversation_target.dart';
@@ -119,6 +120,8 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
     void submit(String value) => setState(() => _query = value);
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l.portalMessenger),
         actions: [
           IconButton(

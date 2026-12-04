@@ -136,7 +136,15 @@ class PageTitle extends StatelessWidget {
     }
     if (repeatsPlace(context, text)) return const SizedBox.shrink();
     final short = whenCut;
-    if (short == null) return Text(text, overflow: overflow);
+    // #4618 -- a title that does not fit beside the bar's way back and actions is drawn smaller, never cut
+    if (short == null) {
+      if (overflow != null) return Text(text, overflow: overflow);
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(text, maxLines: 1, softWrap: false),
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) {
         final style = DefaultTextStyle.of(context).style;

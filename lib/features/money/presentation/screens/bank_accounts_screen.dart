@@ -15,6 +15,7 @@ import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/book_chart.dart';
@@ -32,6 +33,8 @@ class BankAccountsScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.bankAccountsTitle),
         actions: [HelpDot(l10n.bankAccountsTitle, anchor: HelpAnchor.moneyBankAccounts)],
       ),

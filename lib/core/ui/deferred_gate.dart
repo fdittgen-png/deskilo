@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
 import 'async_read_body.dart';
+import 'kit/page_back_button.dart';
 import 'loading_view.dart';
 
 /// [builder]'s page, once [load] has fetched the code it needs.
@@ -55,7 +56,9 @@ class _DeferredGateState extends State<DeferredGate> {
           retryKey: widget.retryKey,
         );
         return Scaffold(
-          appBar: AppBar(),
+          appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),),
           body: Center(
             key: widget.failedKey,
             child: Padding(

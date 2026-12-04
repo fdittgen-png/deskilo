@@ -9,6 +9,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -81,6 +82,8 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
     final notUpdated = _notUpdated;
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.pendingApprovalTitle),
         actions: const [ApplicationRequestsEntry(), AccountPortalEntry()],
       ),

@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
@@ -121,6 +122,8 @@ class CustomerRecord extends ConsumerWidget {
     if (!known) {
       return Scaffold(
         appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
           automaticallyImplyLeading: onClose == null,
           actions: [
             if (onClose case final close?)

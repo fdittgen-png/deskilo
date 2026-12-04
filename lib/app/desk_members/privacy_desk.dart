@@ -16,6 +16,7 @@ import '../../core/l10n/rights_labels.dart';
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/storage/pane_width_store.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
+import '../../core/ui/kit/page_back_button.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/members/presentation/screens/privacy_admin_screen.dart';
 import '../../features/profile/application/privacy_admin.dart';
@@ -168,6 +169,8 @@ class PrivacyRequestRecord extends ConsumerWidget {
     };
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: Text(request == null ? '' : rightsKindLabel(l, request.kind)),
         automaticallyImplyLeading: onClose == null,
         actions: [

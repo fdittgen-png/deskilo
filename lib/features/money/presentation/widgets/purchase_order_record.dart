@@ -19,6 +19,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -103,6 +104,8 @@ class PurchaseOrderRecord extends ConsumerWidget {
         .firstOrNull; // empty-ok: an order not read yet shows the loading view
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         automaticallyImplyLeading: onClose == null,
         actions: [
           if (onClose case final close?)

@@ -19,6 +19,7 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../providers/purchase_providers.dart';
@@ -53,6 +54,8 @@ class PurchasesHubScreen extends ConsumerWidget {
         handlers: {AppShortcutId.newRecord: () => add.open(context, ref)},
         child: Scaffold(
           appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.hubPurchasesTitle),
             actions: [
               add,
@@ -72,6 +75,8 @@ class PurchasesHubScreen extends ConsumerWidget {
     }
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubPurchasesTitle),
         actions: [
           HelpDot(l10n.hubPurchasesTitle, anchor: HelpAnchor.moneyPurchases),
@@ -120,6 +125,8 @@ class CashHubScreen extends ConsumerWidget {
     );
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubCashTitle),
         actions: [HelpDot(l10n.hubCashTitle, anchor: HelpAnchor.moneyCash)],
       ),

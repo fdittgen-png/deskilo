@@ -10,6 +10,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_approval_reads.dart';
@@ -273,6 +274,8 @@ class PurchaseRecord extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
+        // #4618 -- a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
         automaticallyImplyLeading: onClose == null,
         actions: [
           if (onClose case final close?)
