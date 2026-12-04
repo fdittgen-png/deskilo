@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3631 (1073, studio S2): the timetable. A wall time the clock skips or repeats resolves by the entry's policy, in Paris and in
+-- #3631 (1074, studio S2): the timetable. A wall time the clock skips or repeats resolves by the entry's policy, in Paris and in
 -- New York. An entry makes one session per weekday from its first day to its last, none on a closure day, a Saturday too
 -- (the place's open weekdays do not apply), as many as its course holds; a second run makes nothing new; a moved exception
 -- keeps the session's id and its booking through a rerun; a cancelled one and a new closure day cancel what nobody booked

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
-// the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3631 (1073) -- the timetable's:
+// the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3631 (1074) -- the timetable's:
 // DKO03 the entry changed since it was read, DKO04 moving or cancelling booked sessions waits for their messages.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
@@ -40,7 +40,7 @@ const _practitionerService = 'practitioner_service';
 const _serviceNotOffered = 'service_not_offered';
 const _memberLinkElsewhere = 'member_link_elsewhere';
 const _consentSelfOnly = 'consent_self_only';
-// and those 1073 raises
+// and those 1074 raises
 const _appointmentNotTimetabled = 'appointment_not_timetabled';
 const _courseSeriesRequired = 'course_series_required';
 const _sharedRoomPending = 'shared_room_pending';

@@ -515,4 +515,4 @@ insert into public.export_tables (table_name, required_permission) values
 ('session_settings', null);
 -- END EXPORT TABLE ROWS
 
-select public.set_deskilo_schema_version(1073);
+select public.set_deskilo_schema_version(1074);
