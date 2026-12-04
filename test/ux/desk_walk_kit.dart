@@ -799,11 +799,14 @@ const walkWithoutWayBack = <String, String>{
 };
 
 /// #4618 -- the top left of the page on screen shows the menu or a way back: the desk's navigation (sidebar or rail),
-/// the shell's bottom bar on a tab, or a back, close or menu button at the start of a bar. Null when it does, else
+/// the shell's bottom bar on a tab, Me's sidebar or its destinations at the bottom, or a back, close or menu button at
+/// the start of a bar. Null when it does, else
 /// what is missing.
 String? wayBackProblem(WidgetTester tester) {
   bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
-  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface')) return null;
+  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar')) return null;
+  // Me's own destinations at the bottom, where its menu preference is off
+  if (find.byType(NavigationBar).evaluate().isNotEmpty) return null;
   final icons = {Icons.menu.codePoint, Icons.menu_open.codePoint, Icons.arrow_back.codePoint, Icons.close.codePoint};
   final controls = find.byWidgetPredicate(
     (w) =>
