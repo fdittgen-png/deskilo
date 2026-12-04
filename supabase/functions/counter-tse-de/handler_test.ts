@@ -266,3 +266,29 @@ Deno.test("a correction without its request, its original or its lines is refuse
     assertEquals(db.asked, []);
   }
 });
+
+// #4614 -- a refund or cash paid in or out is signed as a transfer, its transaction asked with the command itself
+const TRANSFER = {
+  request_id: "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+  call: { kind: "paid_out", session_id: "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e", amount_minor: 2000, reason: "expense" },
+};
+
+Deno.test("a transfer's transaction is asked with the command, then signed at the TSE like a sale", async () => {
+  const f = fiskaly();
+  const db = database(begun("requested"));
+  const out = await (await handle(sign("cashier-token", { workspace_id: WS, transfer: TRANSFER }), db.deps(f.fetchImpl))).json();
+  assertEquals(out.state, "signed");
+  assertEquals(db.asked, [{
+    fn: "counter_tse_transfer_begin_v1",
+    args: { p_workspace_id: WS, p_request_id: TRANSFER.request_id, p_call: TRANSFER.call },
+  }]);
+});
+
+Deno.test("a transfer without its request or a known kind is refused before the database", async () => {
+  for (const transfer of [{ ...TRANSFER, request_id: "x" }, { ...TRANSFER, call: { kind: "gift" } }, { ...TRANSFER, call: [] }, 1]) {
+    const db = database(begun("requested"));
+    const res = await handle(sign("cashier-token", { workspace_id: WS, transfer }), db.deps(fiskaly().fetchImpl));
+    assertEquals(res.status, 400);
+    assertEquals(db.asked, []);
+  }
+});
