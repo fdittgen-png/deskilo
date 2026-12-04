@@ -5,9 +5,11 @@
 -- revision; the edge function (here: the test, as the service role) records what the TSE answered. A signed or a failed
 -- transaction is never changed; a failure opens its till's outage and the next signature closes it; the finalize
 -- refuses a sale without one, or whose tenders are not what was signed; the frozen receipt carries the TSE block.
+-- (1068): the feature counterTseDe sits under till sessions, off by default, in Germany only; the setup levels and the
+-- builtin association template name it, the template off.
 -- Rolled back.
 begin;
-select plan(22);
+select plan(26);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -166,6 +168,15 @@ do $d$ begin
 end $d$;
 select is(pg_temp.f(current_setting('t.dc'), 'connected') || ' ' || (select count(*) from vault.secrets where name like 'counter_tse:' || pg_temp.u(101)::text || ':%')::text,
   'false 0', 'disconnected, no secret of the business is left');
+
+-- 1068: the feature that offers the connection
+select is((select parent from public.feature_registry_entries where feature_key = 'counterTseDe'), 'counterTillSessions',
+          'the TSE feature sits under till sessions');
+select is((select array[default_on::text, countries::text] from public.feature_registry_entries where feature_key = 'counterTseDe'),
+          array['false', '{DE}'], 'off by default, and offered in Germany only');
+select is(public.setup_level_catalogue()::text like '%"counterTseDe"%', true, 'the setup levels name it');
+select is((select configuration #>> '{workspace,feature_flags,counterTseDe}' from public.workspace_templates where key = 'association_fr'),
+          'false', 'the builtin association template keeps it off');
 
 select * from finish();
 rollback;

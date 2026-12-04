@@ -1632,6 +1632,12 @@
       "capabilities": []
     },
     {
+      "key": "counterTseDe",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "customFields",
       "maturity": "beta",
       "lifecycle": "active",

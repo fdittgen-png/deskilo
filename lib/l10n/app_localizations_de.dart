@@ -13108,6 +13108,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kassensitzungen und Tagesabschluss';
 
   @override
+  String get featureCounterTseDeDesc =>
+      'Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall.';
+
+  @override
+  String get featureCounterTseDeTitle => 'TSE an der Kasse (Deutschland)';
+
+  @override
   String get featureCountriesEuName => 'der Europäischen Union';
 
   @override
@@ -45775,6 +45782,104 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Stück $code';
   }
+
+  @override
+  String get tillTseAdminPin => 'Admin-PIN der TSS';
+
+  @override
+  String get tillTseApiKey => 'API-Schlüssel';
+
+  @override
+  String get tillTseApiSecret => 'API-Geheimnis';
+
+  @override
+  String tillTseClient(String serial) {
+    return 'Kassen-Seriennummer: $serial';
+  }
+
+  @override
+  String get tillTseConnect => 'TSE verbinden';
+
+  @override
+  String tillTseConnected(int clients, int outages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients Kassen signieren',
+      one: '$clients Kasse signiert',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages TSE-Ausfälle offen',
+      one: '$outages TSE-Ausfall offen',
+    );
+    return 'Verbunden: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get tillTseConnectionTitle => 'TSE (Deutschland)';
+
+  @override
+  String tillTseCounter(String counter) {
+    return 'Signaturzähler: $counter';
+  }
+
+  @override
+  String tillTseEnd(String time) {
+    return 'Ende: $time';
+  }
+
+  @override
+  String get tillTseFailed =>
+      'TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert';
+
+  @override
+  String get tillTseLive => 'Live';
+
+  @override
+  String get tillTseNotConnected =>
+      'Nicht verbunden: In Deutschland ist ein Verkauf abgeschlossen, sobald eine TSE ihn signiert.';
+
+  @override
+  String get tillTseOwnerOnly => 'Nur der Inhaber verbindet die TSE.';
+
+  @override
+  String get tillTseSecretMissing =>
+      'Einmal eingeben: Es wird auf dem Server verwahrt und nie wieder angezeigt.';
+
+  @override
+  String get tillTseSecretSet => 'Gesetzt. Leer lassen, um es zu behalten.';
+
+  @override
+  String tillTseSerial(String serial) {
+    return 'TSE-Seriennummer: $serial';
+  }
+
+  @override
+  String tillTseSignature(String signature) {
+    return 'Signatur: $signature';
+  }
+
+  @override
+  String tillTseStart(String time) {
+    return 'Start: $time';
+  }
+
+  @override
+  String get tillTseTest => 'Test';
+
+  @override
+  String tillTseTransaction(String number) {
+    return 'TSE-Transaktion: $number';
+  }
+
+  @override
+  String get tillTseTssId => 'TSS-ID';
+
+  @override
+  String get tillTseTssInvalid =>
+      'Die TSS-ID ist die ID, die fiskaly für die TSS anzeigt (eine UUID).';
 
   @override
   String get tillWeighByPrice => 'Nach Preis';

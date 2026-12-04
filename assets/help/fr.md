@@ -3418,6 +3418,12 @@ Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, q
 
 **Enregistrer en A4 pour la comptabilité** enregistre le rapport en PDF sur une feuille A4, sur tout appareil et quel que soit le papier de la caisse. Dans la Démo, le samedi du comptoir est déjà clôturé : ouvert avec 150,00, vingt ventes (dix-neuf en espèces, une par carte dont la réponse s'était perdue et a été relue dans le journal du terminal ; deux avec du café pesé sur la balance, une avec une remise qu'un responsable a approuvée), 12,40 de lait d'avoine payés depuis le tiroir pour sa facture, et 952,14 comptés pour 952,64 attendus, les 0,50 manquants fermés avec **Coin dropped**.
 
+#### TSE (Allemagne)
+
+En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif technique de sécurité) la signe. Avec **TSE à la caisse (Allemagne)** activée, une entreprise allemande connecte sa TSE cloud de fiskaly SIGN DE : le tiroir-caisse propose **TSE (Allemagne)** à qui gère les sites, et seul le propriétaire la connecte. Le propriétaire saisit l'**ID de la TSS** que fiskaly affiche pour la TSS, choisit **Test** ou **Production**, et saisit une fois la **Clé d'API**, le **Secret d'API** et le **PIN admin de la TSS** : ils restent sur le serveur et ne sont plus jamais affichés. À la réouverture, chacun indique qu'il est défini ; laissé vide, il garde celui qui l'est. Une autre personne qui gère les sites voit si la TSE est connectée, combien de caisses signent et combien de pannes de la TSE sont ouvertes, et apprend que seul le propriétaire la connecte.
+
+Chaque vente d'une caisse allemande est alors signée à sa finalisation ; si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE, et une seconde vendue pendant que la TSE était injoignable.
+
 ### Regrouper les touches de la caisse en catégories
 
 **Public:** Administrateur·rice · Propriétaire

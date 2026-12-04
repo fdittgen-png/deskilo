@@ -25,6 +25,7 @@ import '../domain/till_report_data.dart';
 import '../providers/money_providers.dart';
 import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
+import 'till_tse_lines.dart';
 
 /// The roll the till printer setting names: 58 mm below 80.
 @visibleForTesting
@@ -123,5 +124,8 @@ ReceiptPrint counterReceiptPrint(
     footer: l10n.tillReceiptThanks,
     note: doc.note,
     customer: customer.isEmpty ? '' : l10n.tillReceiptCustomer(customer),
+    // #4369 -- a German sale prints what its TSE signed, as returned, and its QR code; or the outage
+    fiscal: switch (doc.tse) { final tse? => tseReceiptLines(l10n, tse), null => const [] },
+    qr: doc.tse?.qrCodeData ?? '',
   );
 }

@@ -107,7 +107,8 @@ void main() {
     // #3630 — sessions: classes and appointments are proposed by the studio kinds, asked for elsewhere.
     // #4372 — counterTagSales: the till's NFC reader and batch tags are asked for.
     // #4561 — goodsDelivery: goods leaving on a delivery of their own is asked for.
-    expect(onCount, featureManifest.length - 92);
+    // #4369 — counterTseDe: a German till's TSE is asked for.
+    expect(onCount, featureManifest.length - 93);
   });
 
   testWidgets(

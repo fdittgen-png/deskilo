@@ -281,4 +281,17 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1068,
   ),
+  // #4369 -- a German till's sales are signed by a cloud TSE (fiskaly SIGN DE, § 146a AO): the owner connects the TSS, the
+  // till asks it to sign each sale before the receipt is final, and the receipt prints what it signed. Only in Germany,
+  // asked for, under till sessions. Off: the connection is not offered; the server still holds a German sale to its rule
+  // and a sale with no TSE prints the outage.
+  WorkspaceFeature.counterTseDe: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterTseDe,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    availableIn: {'DE'},
+    defaultOn: false,
+    since: 1069,
+  ),
 };

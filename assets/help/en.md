@@ -3418,6 +3418,12 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
 
+#### TSE (Germany)
+
+In Germany a till's sale is final once a TSE (technical security system) signs it. With **TSE at the till (Germany)** on, a German business connects its cloud TSE from fiskaly SIGN DE: the till drawer offers **TSE (Germany)** to whom manages the sites, and only the owner connects it. The owner enters the **TSS ID** fiskaly shows for the TSS, chooses **Test** or **Live**, and enters the **API key**, the **API secret** and the **Admin PIN of the TSS** once: they are kept on the server and never shown again. Opened again, each says it is set; left empty it keeps the one set. Someone else who manages the sites sees whether the TSE is connected, how many tills sign and how many TSE outages are open, and is told that only the owner connects it.
+
+Each sale of a German till is then signed when it is finalized; when the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and a second one sold while the TSE was out of reach.
+
 ### Group the till's keys in categories
 
 **Audience:** Administrator · Owner
