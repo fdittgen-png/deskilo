@@ -92,8 +92,9 @@ void main() {
 
   test('moving to GB turns the EC Sales List off; moving within the Union does not', () {
     final on = effectiveFeatures(_allOn(), country: 'FR');
-    expect(featuresLostInCountry(on, 'GB'), [WorkspaceFeature.recapitulativeStatement]);
-    expect(featuresLostInCountry(on, 'DE'), isEmpty);
+    // #4371 -- and the French till journal leaves with France, whichever country comes next
+    expect(featuresLostInCountry(on, 'GB'), [WorkspaceFeature.recapitulativeStatement, WorkspaceFeature.counterIscaFr]);
+    expect(featuresLostInCountry(on, 'DE'), [WorkspaceFeature.counterIscaFr]);
     expect(featuresLostInCountry(const [], 'GB'), isEmpty);
   });
 
