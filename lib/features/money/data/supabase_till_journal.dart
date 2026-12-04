@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/trace/trace_logger.dart';
+import '../../../core/data/paged_fetch.dart';
 import '../domain/till_journal.dart';
 import '../domain/till_journal_period.dart';
 
@@ -12,31 +12,21 @@ class SupabaseTillJournal implements TillJournalPort {
 
   final SupabaseClient _client;
 
-  Future<Object?> _call(String fn, Map<String, Object?> params) async {
-    try {
-      return await _client.rpc<Object?>(fn, params: params);
-    } on PostgrestException catch (e, stack) {
-      TraceLogger.instance.warn(
-        'money',
-        'the till journal was refused: ${e.code}',
-        stackTrace: stack,
-      );
-      rethrow;
-    }
-  }
+  /// A refusal goes to the caller as the server sent it: the screen words it and traces it.
+  Future<Object?> _call(String fn, Map<String, Object?> params) => _client.rpc<Object?>(fn, params: params);
 
   @override
   Future<List<TillPeriodClose>> closes(String workspaceId) async {
-    final rows = await _client
-        .from('counter_journal_entries')
-        .select('id, kind, body, position, hash, signature')
-        .eq('workspace_id', workspaceId)
-        .eq('stream', 'business')
-        .inFilter('kind', [
-          TillJournalKind.monthClose.wire,
-          TillJournalKind.yearClose.wire,
-        ])
-        .order('position', ascending: false);
+    final rows = await fetchAllPages(
+      table: 'counter_journal_entries',
+      build: () => _client
+          .from('counter_journal_entries')
+          .select('id, kind, body, position, hash, signature')
+          .eq('workspace_id', workspaceId)
+          .eq('stream', 'business')
+          .inFilter('kind', [TillJournalKind.monthClose.wire, TillJournalKind.yearClose.wire])
+          .order('position', ascending: false),
+    );
     return [for (final row in rows) ?TillPeriodClose.fromRow(row)];
   }
 

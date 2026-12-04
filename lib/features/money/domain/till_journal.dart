@@ -14,8 +14,11 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The previous hash of the first entry of every stream.
+@visibleForTesting
 const String tillJournalGenesis =
     '0000000000000000000000000000000000000000000000000000000000000000';
 
@@ -63,18 +66,20 @@ class TillJournalEntry {
     this.signatureAlgo = 0,
   });
 
-  /// One line of an archive's `journal.jsonl`.
-  factory TillJournalEntry.fromJson(Map<String, Object?> json) =>
-      TillJournalEntry(
-        stream: _text(json['stream']),
-        position: _whole(json['position']),
-        kind: _text(json['kind']),
-        body: _text(json['body']),
-        previousHash: _text(json['previous_hash']),
-        hash: _text(json['hash']),
-        signature: _text(json['signature']),
-        signatureAlgo: _whole(json['signature_algo']),
-      );
+  /// One line of an archive's `journal.jsonl`. A field of another type than the format's is a shape error.
+  factory TillJournalEntry.fromJson(Map<String, Object?> json) {
+    final r = JsonReader(json, context: 'till_journal_entry');
+    return TillJournalEntry(
+      stream: r.stringOr('stream'),
+      position: r.intOrNull('position') ?? 0,
+      kind: r.stringOr('kind'),
+      body: r.stringOr('body'),
+      previousHash: r.stringOr('previous_hash'),
+      hash: r.stringOr('hash'),
+      signature: r.stringOr('signature'),
+      signatureAlgo: r.intOrNull('signature_algo') ?? 0,
+    );
+  }
 
   final String stream;
   final int position;
@@ -101,11 +106,8 @@ class TillJournalEntry {
   };
 }
 
-String _text(Object? v) => v is String ? v : '';
-
-int _whole(Object? v) => v is num ? v.toInt() : 0;
-
 /// The hash an entry must carry, computed from what it states.
+@visibleForTesting
 String tillJournalHash({
   required int position,
   required String previousHash,

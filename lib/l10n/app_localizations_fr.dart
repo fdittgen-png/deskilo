@@ -45014,7 +45014,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tillJournalUnsigned(int entries) {
-    return '$entries écritures de cette période attendent encore leur signature. Elles sont signées en une ou deux minutes ; clôturez la période ensuite.';
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries écritures de cette période attendent encore leur signature. Elles sont signées en une ou deux minutes ; clôturez la période ensuite.',
+      one:
+          '$entries écriture de cette période attend encore sa signature. Elle est signée en une ou deux minutes ; clôturez la période ensuite.',
+    );
+    return '$_temp0';
   }
 
   @override

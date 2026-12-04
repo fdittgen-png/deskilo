@@ -7,7 +7,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, yearMonth;
 
 import 'till_journal.dart';
 import 'till_journal_archive.dart';
@@ -25,9 +25,7 @@ enum TillPeriodKind {
       this == month ? TillJournalKind.monthClose : TillJournalKind.yearClose;
 
   /// The period's label as the server reads it: `YYYY-MM` for a month, `YYYY` for a year.
-  String periodOf(DateTime day) => this == month
-      ? '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}'
-      : day.year.toString().padLeft(4, '0');
+  String periodOf(DateTime day) => this == month ? yearMonth(day.year, day.month) : '${day.year}';
 
   static TillPeriodKind? ofEntry(String kind) =>
       switch (TillJournalKind.fromWire(kind)) {

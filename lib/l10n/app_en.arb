@@ -57940,7 +57940,7 @@
   "@tillJournalPeriodInvalid": {
     "description": "#4371 the French till journal"
   },
-  "tillJournalUnsigned": "{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.",
+  "tillJournalUnsigned": "{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}",
   "@tillJournalUnsigned": {
     "description": "#4371 the French till journal",
     "placeholders": {

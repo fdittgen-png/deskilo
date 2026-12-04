@@ -44969,7 +44969,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tillJournalUnsigned(int entries) {
-    return '$entries Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.';
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+      one: 'Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+    );
+    return '$_temp0';
   }
 
   @override

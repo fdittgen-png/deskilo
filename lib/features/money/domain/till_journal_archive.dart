@@ -11,18 +11,23 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'archive_bundle.dart' show kZipEntryTime;
 import 'till_journal.dart';
 import 'till_journal_signature.dart';
 
+@visibleForTesting
 const String tillJournalArchiveJournal = 'journal.jsonl';
+@visibleForTesting
 const String tillJournalArchiveManifest = 'manifest.json';
 
 /// The archive format's version, written in the manifest.
-const int tillJournalArchiveFormat = 1;
+const int _format = 1;
 
 /// The journal's lines, LF-ended, exactly as the archive stores them.
+@visibleForTesting
 String tillJournalLines(List<TillJournalEntry> entries) =>
     entries.map((e) => '${jsonEncode(e.toJson())}\n').join();
 
@@ -41,7 +46,7 @@ Uint8List buildTillJournalArchive({
   final journal = utf8.encode(tillJournalLines(entries));
   final streams = <String>{for (final e in entries) e.stream}.toList()..sort();
   final manifest = <String, Object?>{
-    'format': tillJournalArchiveFormat,
+    'format': _format,
     'period': period,
     'entries': entries.length,
     'journal_sha256': sha256.convert(journal).toString(),
@@ -73,6 +78,7 @@ Uint8List buildTillJournalArchive({
 }
 
 /// Why an archive itself cannot be read or does not hold together.
+@visibleForTesting
 enum TillJournalArchiveFault {
   /// Not a zip, or a member is missing or unreadable.
   unreadable,
@@ -135,45 +141,38 @@ TillJournalArchiveCheck verifyTillJournalArchive(List<int> bytes) {
       if (line.isNotEmpty) jsonDecode(line),
   ];
   if (manifestJson is! Map || lines.any((l) => l is! Map)) return unreadable;
-  final manifest = manifestJson.cast<String, Object?>();
+  // a field of another type than the format's is a shape error, for the caller to trace
+  final manifest = JsonReader.of(manifestJson, context: 'till_journal_manifest');
   final entries = [
     for (final l in lines.cast<Map<Object?, Object?>>())
       TillJournalEntry.fromJson(l.cast<String, Object?>()),
   ];
-  if (manifest['format'] != tillJournalArchiveFormat) {
+  if (manifest.intOrNull('format') != _format) {
     return const TillJournalArchiveCheck(
       archiveFaults: [TillJournalArchiveFault.unknownFormat],
     );
   }
-  final key = switch (manifest['public_key']) {
-    final String k => k,
-    _ => '',
-  };
+  final key = manifest.stringOr('public_key');
   final faults = <TillJournalArchiveFault>[
-    if (manifest['journal_sha256'] != sha256.convert(journal).toString())
+    if (manifest.stringOr('journal_sha256') != sha256.convert(journal).toString())
       TillJournalArchiveFault.digestMismatch,
-    if (manifest['entries'] != entries.length)
+    if (manifest.intOrNull('entries') != entries.length)
       TillJournalArchiveFault.countMismatch,
     if (key.isNotEmpty &&
-        manifest['public_key_sha256'] != tillJournalKeyFingerprint(key))
+        manifest.stringOr('public_key_sha256') != tillJournalKeyFingerprint(key))
       TillJournalArchiveFault.keyMismatch,
   ];
+  final starts = manifest.objectOrEmpty('starts_at');
   final startsAt = <String, ({int position, String hash})>{
-    for (final MapEntry(:key, :value) in switch (manifest['starts_at']) {
-      final Map<Object?, Object?> m => m.entries,
-      _ => const <MapEntry<Object?, Object?>>[],
-    })
-      if (value case {
-        'position': final num position,
-        'hash': final String hash,
-      })
-        '$key': (position: position.toInt(), hash: hash),
+    for (final stream in starts.keys)
+      if (JsonReader.of(starts[stream], context: 'till_journal_start') case final r)
+        stream: (position: r.integer('position'), hash: r.string('hash')),
   };
   return TillJournalArchiveCheck(
     archiveFaults: faults,
     findings: verifyTillJournal(entries, startsAt: startsAt),
     entries: entries,
-    period: '${manifest['period'] ?? ''}',
+    period: manifest.stringOr('period'),
     signatures: [
       if (key.isNotEmpty)
         for (final e in entries) checkTillJournalSignature(e, key),

@@ -26231,7 +26231,7 @@
   "@tillJournalPeriodInvalid": {
     "description": "#4371 the French till journal"
   },
-  "tillJournalUnsigned": "{entries} Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.",
+  "tillJournalUnsigned": "{entries, plural, one{Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.} other{{entries} Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.}}",
   "@tillJournalUnsigned": {
     "description": "#4371 the French till journal",
     "placeholders": {

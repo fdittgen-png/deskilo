@@ -7,7 +7,7 @@
   "@tillJournalOff": {
     "description": "#4371 the French till journal"
   },
-  "tillJournalUnsigned": "{entries} asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.",
+  "tillJournalUnsigned": "{entries, plural, one{Un asiento de este periodo espera aún su firma. Se firma en uno o dos minutos; cierre el periodo después.} other{{entries} asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.}}",
   "@tillJournalUnsigned": {
     "description": "#4371 the French till journal",
     "placeholders": {

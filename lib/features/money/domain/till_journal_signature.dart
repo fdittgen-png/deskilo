@@ -10,11 +10,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:pointycastle/export.dart';
 
 import 'till_journal.dart';
 
 /// `signature_algo` of an ECDSA P-256 / SHA-256 signature over the hash.
+@visibleForTesting
 const int tillJournalSignatureEcdsaP256 = 1;
 
 /// What a signature check says about one entry.

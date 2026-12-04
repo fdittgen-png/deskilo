@@ -147,7 +147,7 @@ returns text language sql immutable set search_path = public as $fn$
   select encode(extensions.digest(convert_to(p_position::text || '|' || p_previous || '|' || p_kind || '|' || p_body, 'UTF8'),
                                   'sha256'), 'hex')
 $fn$;
-revoke execute on function public.counter_journal_hash(bigint, text, text, text) from public, anon;
+revoke execute on function public.counter_journal_hash(bigint, text, text, text) from public, anon, authenticated;
 
 create or replace function public.counter_journal_append(p_workspace_id uuid, p_stream text, p_kind text, p_ref_id uuid,
                                                          p_body jsonb)

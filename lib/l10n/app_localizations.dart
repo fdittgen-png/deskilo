@@ -71477,7 +71477,7 @@ abstract class AppLocalizations {
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
-  /// **'{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.'**
+  /// **'{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}'**
   String tillJournalUnsigned(int entries);
 
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
