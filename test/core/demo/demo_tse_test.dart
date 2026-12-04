@@ -4,6 +4,7 @@
 // its receipt reads what was signed; with the TSE out of reach the next sale is final with its outage and no number. A
 // till outside Germany is given no TSE.
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -106,6 +107,19 @@ void main() {
       [true, sold, true, 2],
     );
     expect(doc.tse!.qrCodeData, contains('Beleg^-'));
+  });
+
+  test('#4614 the change paid into a German drawer is signed first, as a transfer of cash in', () async {
+    final drawer = DemoTillDrawer()..tse = demoTseSignerFor('DE');
+    await drawer.seedSignedFloat(demoSecondSpaceId);
+    final signed = drawer.signedEntries.values.single;
+    expect([signed['state'], signed['number']], ['signed', 1]);
+    expect(signed['qr_code_data'], contains('AVTransfer^50.00'));
+    expect(
+      DemoTillDrawer().signedEntries,
+      isEmpty,
+      reason: 'a drawer outside Germany signs nothing',
+    );
   });
 
   test('a till outside Germany is given no TSE', () {

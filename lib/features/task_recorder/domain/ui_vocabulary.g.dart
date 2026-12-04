@@ -4963,6 +4963,8 @@ const Set<String> uiKeys = {
   'tse-environment',
   'tse-environment-live',
   'tse-environment-test',
+  'tse-float-change',
+  'tse-float-open',
   'tse-status',
   'tse-tss-id',
   'turn-on',

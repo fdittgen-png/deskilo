@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4369 -- the Leipzig house's till is a German till, so each sale is signed by the TSE. Its book opens with a mug
+// #4369 -- the Leipzig house's till is a German till, so each sale is signed by the TSE (#4614: and the change paid into
+// its drawer, as a transfer). Its book opens with a mug
 // signed by the Demo TSE, the mug taken back (#4611: the return signed like a sale), and a second one sold while the TSE
 // was out of reach: final with its outage, as AEAO zu § 146a Nr. 1.14 asks, and the receipt prints it.
 import 'dart:async';
@@ -23,6 +24,9 @@ DemoTill seedDemoTseCounter(DemoTill till) {
 
   unawaited(() async {
     try {
+      await till.drawer?.seedSignedFloat(
+        demoSecondSpaceId,
+      ); // #4614 -- the change paid in, signed first
       final signed = await sell('signed');
       await till.takeBackWhole(
         demoSecondSpaceId,

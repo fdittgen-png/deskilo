@@ -31,12 +31,14 @@ class DemoTseSigner {
   int _transactions = 0;
   int _signatures = 0;
 
-  /// The block of the sale [number] finalized at [at] for [grossMinor] in [currency] (its amount on the QR code).
+  /// The block of the sale [number] finalized at [at] for [grossMinor] in [currency] (its amount on the QR code); [kind]
+  /// is what the QR code names it: a receipt (Beleg), or money moved without a sale (AVTransfer, #4614).
   Map<String, Object?> sign({
     required String number,
     required DateTime at,
     required int grossMinor,
     required String currency,
+    String kind = 'Beleg',
   }) {
     final tx = 'demo-tse-$number';
     if (out) return {'state': 'failed', 'tx_id': tx, 'failure': 'unreachable'};
@@ -58,7 +60,7 @@ class DemoTseSigner {
       'tss_serial_number': tssSerial,
       'client_serial_number': clientSerial,
       'qr_code_data':
-          'V0;$clientSerial;Kassenbeleg-V1;Beleg^${amount}_0.00_0.00_0.00_0.00^$amount:Bar;$n;$_signatures;'
+          'V0;$clientSerial;Kassenbeleg-V1;$kind^${amount}_0.00_0.00_0.00_0.00^$amount:Bar;$n;$_signatures;'
           '${start.toIso8601String()};${end.toIso8601String()};ecdsa-plain-SHA256;unixTime;'
           'REVNTy1TSUdOQVRVUkUt$n;REVNTy1LRVk=',
     };
