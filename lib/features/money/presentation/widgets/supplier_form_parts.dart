@@ -15,8 +15,8 @@ import '../../domain/supplier_prefill.dart';
 import 'supplier_lookup_dialog.dart';
 
 abstract final class _SupplierFormMetrics {
-  // content-fit: a postal code and a city on one line, each wide enough for its label and a value; in a
-  // narrower form the two follow each other
+  // In a narrower form the two follow each other.
+  // content-fit: a postal code and a city on one line, each wide enough for its label and a value
   static const double pairMinWidth = 400;
 
   /// The postal code is the shorter of the two.
