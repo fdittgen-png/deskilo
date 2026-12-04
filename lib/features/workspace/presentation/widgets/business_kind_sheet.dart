@@ -82,6 +82,7 @@ class _Choice {
   /// #4619 — the features the owner keeps although the kind would switch them off.
   final Set<WorkspaceFeature> kept;
 
+  void togglePlaces() => kept.remove(WorkspaceFeature.placeBooking) || kept.add(WorkspaceFeature.placeBooking);
   /// Whether the kind would switch place booking off while the business has floors.
   bool get placesAtStake =>
       floors > 0 &&
@@ -186,18 +187,15 @@ List<Widget> _fields(
     ),
   const Divider(),
   // #4619 — places in use are kept unless the owner unticks them; switching off hides and never deletes
-  if (choice.placesAtStake)
+  if (choice.placesAtStake) ...[
     CheckboxListTile(
       key: const ValueKey('business-kind-keep-places'),
       value: choice.kept.contains(WorkspaceFeature.placeBooking),
       title: Text(l10n.businessKindKeepPlaces(choice.floors)),
-      onChanged: (_) {
-        if (!choice.kept.remove(WorkspaceFeature.placeBooking)) choice.kept.add(WorkspaceFeature.placeBooking);
-        refresh();
-      },
+      onChanged: (_) {choice.togglePlaces(); refresh();},
     ),
-  if (choice.placesAtStake)
     Text(l10n.businessKindHidesNeverDeletes, key: const ValueKey('business-kind-hides-never-deletes')),
+  ],
   _ProposalView(
     proposal: choice.proposal,
     ticked: choice.ticked,
