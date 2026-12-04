@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import 'page_back_button.dart';
 import 'page_title.dart';
 
 /// The bar of a page titled [title], for [Scaffold.appBar].
@@ -32,7 +33,8 @@ PreferredSizeWidget pageBar(
   if (nothingToShow) return QuietPageBar(title: title);
   return AppBar(
     title: PageTitle(title),
-    leading: leading,
+    // #4618 -- a page reached by a link has a way back where nothing implies one
+    leading: leading ?? PageBackButton.fallback(context),
     actions: actions,
     bottom: bottom,
   );

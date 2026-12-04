@@ -3685,6 +3685,8 @@
   "businessKindDescService": "Qualsiasi altra attività che vende i propri servizi.",
   "businessKindDescShop": "Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere.",
   "businessKindDescStudio": "Lezioni e corsi: yoga, danza, musica, arte.",
+  "businessKindHidesNeverDeletes": "Disattivare una funzione la nasconde; non si cancella nulla, e riattivandola appare com'era.",
+  "businessKindKeepPlaces": "{floors, plural, one{Mantieni la prenotazione dei posti: il piano e le sue prenotazioni restano come sono} other{Mantieni la prenotazione dei posti: i {floors} piani e le loro prenotazioni restano come sono}}",
   "businessKindMoreTitle": "È anche… (facoltativo)",
   "businessKindNameCoworking": "Spazio di coworking",
   "businessKindNameFreelancer": "Libero professionista",
@@ -5070,6 +5072,45 @@
   "decorWindow": "Finestra",
   "defaultPeriodNone": "Nessuna preferenza (giornata intera)",
   "defaultPeriodTitle": "Periodo di prenotazione predefinito",
+  "deliveryNoteDeliveredOn": "Consegnato il {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Consegnato il",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "Per {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "Per",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "{left} ancora da consegnare",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Da consegnare",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Esplora lo spazio dimostrativo",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -18132,6 +18173,42 @@
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
+  "refusalSessionBookingClash": "Questa persona è prenotata in un'altra sessione a quell'ora.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "La prenotazione di questa sessione è chiusa: inizia troppo presto.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Questa sessione è al completo e non ha lista d'attesa. Scelga un'altra sessione.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Qui può prenotare solo per sé.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Questa sessione non può essere prenotata: non è in calendario.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "La prenotazione di questa sessione non è ancora aperta: riprovi più vicino al giorno.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Questa sessione è a pagamento e i carnet di sessioni sono disattivati qui: niente può ancora pagarla.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Questa persona ha già tanti posti quanti l'attività consente. Ne annulli prima uno.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Questa prenotazione non può essere annullata qui.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionConsent": "Solo il professionista può acconsentire a comparire nella pagina pubblica.",
   "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
@@ -18142,13 +18219,25 @@
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
+  "refusalSessionOfferExpired": "Il posto tenuto per lei è passato alla persona successiva.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
+  "refusalSessionRequestReused": "Questa richiesta è già stata inviata per altro. Ricominci.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
+  "refusalSessionSaleCurrency": "Un prodotto di sessioni si vende nella valuta dell'attività.",
+  "refusalSessionSaleReason": "Indica il motivo: una vendita a credito o un'assegnazione ha bisogno di un motivo.",
+  "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
+  "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.",
   "refusalStockConfig": "Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.",
   "refusalStockCountDecided": "Questo conteggio è già stato deciso ed è definitivo. Conti di nuovo se la cifra è ancora sbagliata.",
   "@refusalStockCountDecided": {
@@ -18728,6 +18817,19 @@
     "description": "#3673 customer statement: reportDocCustomerStatement"
   },
   "reportDocCustomerStatementPeriod": "Estratto conto di un periodo",
+  "reportDocDeliveryNote": "Documento di trasporto",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Documento di trasporto {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocGeneralLedger": "Libro mastro",
   "reportDocJournals": "Giornali",
   "reportDocPayments": "Report dei pagamenti",
@@ -21001,6 +21103,50 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsBookingClosesMinutes": "Quanti minuti prima di una lezione si chiudono le prenotazioni. 0 le lascia aperte fino all'inizio.",
+  "@settingHintSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsBookingOpensDays": "Quanti giorni prima di una lezione si può prenotare.",
+  "@settingHintSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCancelDeadlineHours": "Fino a quante ore prima di una lezione un annullamento è in tempo. Una prenotazione mantiene il termine con cui è stata fatta.",
+  "@settingHintSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsLateCancelCost": "credit: la sessione usata resta consumata; nothing: viene restituita.",
+  "@settingHintSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMaxPlacesPerPerson": "Quante lezioni future una persona può tenere insieme. 0 non fissa limiti.",
+  "@settingHintSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipants": "Il numero minimo di partecipanti per tenere una lezione. 0 le mantiene tutte.",
+  "@settingHintSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipantsCheckHours": "Quante ore prima di una lezione il numero di partecipanti è confrontato con il minimo.",
+  "@settingHintSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsNoShowCost": "credit: la sessione usata resta consumata; nothing: viene restituita.",
+  "@settingHintSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsOfferHoldMinutes": "Per quanto un posto è tenuto per una persona in attesa che deve prima pagare.",
+  "@settingHintSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingList": "Un posto liberato va alla prima persona in attesa.",
+  "@settingHintSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingPromoteUntilMinutes": "Dopo, nessuno entra dalla lista senza chiederlo.",
+  "@settingHintSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
   "settingHintStockAddressSeparator": "Il carattere tra i livelli dell'indirizzo di un’ubicazione (sede, zona, corsia, campata, scaffale): MAG1-SALES-A03-B02-S4 con il trattino, MAG1.SALES.A03.B02.S4 con il punto. Cambia solo come si scrive l'indirizzo.",
   "settingHintStockAllowNegative": "Disattivato: un movimento che lascerebbe meno di niente in un luogo è rifiutato. Attivato: viene registrato e il luogo mostra una quantità negativa finché arriva merce.",
   "settingHintStockCycleCountHighValueMinor": "Il valore, in unità minori della valuta dell’azienda, da cui ciò che un luogo contiene di un articolo conta come di alto valore per un piano di inventario ciclico senza soglia propria.",
@@ -21271,6 +21417,50 @@
   "settingLabelSecurityInvitationExpiryDays": "Validità di un invito",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSessionsBookingClosesMinutes": "Lezioni: chiusura prenotazioni (minuti prima)",
+  "@settingLabelSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsBookingOpensDays": "Lezioni: apertura prenotazioni (giorni prima)",
+  "@settingLabelSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCancelDeadlineHours": "Lezioni: annullare in tempo fino a (ore prima)",
+  "@settingLabelSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsLateCancelCost": "Lezioni: costo di un annullamento tardivo",
+  "@settingLabelSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxPlacesPerPerson": "Lezioni: posti per persona",
+  "@settingLabelSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipants": "Lezioni: il gruppo più piccolo",
+  "@settingLabelSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipantsCheckHours": "Lezioni: il minimo è verificato (ore prima)",
+  "@settingLabelSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsNoShowCost": "Lezioni: costo di una prenotazione senza presenza",
+  "@settingLabelSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsOfferHoldMinutes": "Lezioni: un posto offerto è tenuto per",
+  "@settingLabelSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingList": "Lezioni: lista d'attesa per una lezione al completo",
+  "@settingLabelSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Lezioni: un posto liberato viene assegnato fino a (minuti prima)",
+  "@settingLabelSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
   },
   "settingLabelStockAddressSeparator": "Separatore nell'indirizzo di un’ubicazione",
   "settingLabelStockAllowNegative": "Le scorte possono scendere sotto zero",

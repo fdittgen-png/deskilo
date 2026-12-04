@@ -6486,6 +6486,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Clases y cursos: yoga, danza, música, arte.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Mantener la reserva de puestos: las $floors plantas y sus reservas quedan como están',
+      one: 'Mantener la reserva de puestos: la planta y sus reservas quedan como están',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'También es… (opcional)';
 
   @override
@@ -8972,6 +8988,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Período de reserva predeterminado';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Entregado el $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Entregado el';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'Para $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'Para';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return 'quedan $left por entregar';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Por entregar';
 
   @override
   String get demoEntryAction => 'Explorar el espacio de demostración';
@@ -31613,6 +31653,42 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'Esta persona tiene reservada otra sesión a esa hora.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'La reserva de esta sesión está cerrada: empieza demasiado pronto.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'Esta sesión está completa y no tiene lista de espera. Elija otra sesión.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'Aquí solo puede reservar para usted.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'Esta sesión no se puede reservar: no está en el horario.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'La reserva de esta sesión aún no está abierta: inténtelo más cerca del día.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'Esta sesión es de pago y los bonos de sesiones están desactivados aquí: nada puede pagarla todavía.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'Esta persona ya tiene tantas plazas como permite la empresa. Cancele una primero.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'Esta reserva no se puede cancelar aquí.';
+
+  @override
   String get refusalSessionClosedDay => 'La empresa está cerrada ese día.';
 
   @override
@@ -31652,12 +31728,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nada de lo que tiene esta persona paga esta sesión.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'La plaza que se le reservaba ha pasado a la siguiente persona.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'Este profesional no ofrece este servicio.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'Esta solicitud ya se envió para otra cosa. Empiece de nuevo.';
 
   @override
   String get refusalSessionRoomRequired =>
@@ -31671,12 +31755,28 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este cambio incumple una regla de las clases y citas.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Un producto de sesiones se vende en la moneda del negocio.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Indique por qué: una venta a crédito o una concesión necesita un motivo.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Este producto de sesiones no se puede vender ni conceder aquí.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Este servicio no se ofrece como clase, cita ni curso.';
 
   @override
   String get refusalSessionSharedRoomPending =>
       'Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.';
+
+  @override
+  String get refusalSessionSubscriptionMoved =>
+      'Esta suscripción cambió desde que la abrió: vuelva a cargarla e inténtelo de nuevo.';
 
   @override
   String get refusalStockConfig =>
@@ -32513,6 +32613,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportDocCustomerStatementPeriod => 'Extracto de un periodo';
+
+  @override
+  String get reportDocDeliveryNote => 'Albarán';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Albarán $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'Libro mayor';
@@ -35443,6 +35551,50 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
 
   @override
+  String get settingHintSessionsBookingClosesMinutes =>
+      'Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.';
+
+  @override
+  String get settingHintSessionsBookingOpensDays =>
+      'Cuántos días antes de una clase se puede reservar.';
+
+  @override
+  String get settingHintSessionsCancelDeadlineHours =>
+      'Hasta cuántas horas antes de una clase una cancelación es a tiempo. Una reserva conserva el plazo con el que se hizo.';
+
+  @override
+  String get settingHintSessionsLateCancelCost =>
+      'credit: la sesión usada queda gastada; nothing: se devuelve.';
+
+  @override
+  String get settingHintSessionsMaxPlacesPerPerson =>
+      'Cuántas clases próximas puede tener una persona a la vez. 0 no fija límite.';
+
+  @override
+  String get settingHintSessionsMinParticipants =>
+      'El mínimo de participantes para que una clase se dé. 0 mantiene todas.';
+
+  @override
+  String get settingHintSessionsMinParticipantsCheckHours =>
+      'Cuántas horas antes de una clase se compara su número de participantes con el mínimo.';
+
+  @override
+  String get settingHintSessionsNoShowCost =>
+      'credit: la sesión usada queda gastada; nothing: se devuelve.';
+
+  @override
+  String get settingHintSessionsOfferHoldMinutes =>
+      'Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.';
+
+  @override
+  String get settingHintSessionsWaitingList =>
+      'Una plaza liberada pasa a la primera persona en espera.';
+
+  @override
+  String get settingHintSessionsWaitingPromoteUntilMinutes =>
+      'Después, nadie entra desde la lista sin pedirlo.';
+
+  @override
   String get settingHintStockAddressSeparator =>
       'El carácter entre los niveles de una dirección de ubicación (sede, zona, pasillo, módulo, estante): MAG1-SALES-A03-B02-S4 con guion, MAG1.SALES.A03.B02.S4 con punto. Solo cambia cómo se escribe la dirección.';
 
@@ -35922,6 +36074,50 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validez de una invitación';
+
+  @override
+  String get settingLabelSessionsBookingClosesMinutes =>
+      'Clases: cierre de reservas (minutos antes)';
+
+  @override
+  String get settingLabelSessionsBookingOpensDays =>
+      'Clases: apertura de reservas (días antes)';
+
+  @override
+  String get settingLabelSessionsCancelDeadlineHours =>
+      'Clases: cancelar a tiempo hasta (horas antes)';
+
+  @override
+  String get settingLabelSessionsLateCancelCost =>
+      'Clases: coste de una cancelación tardía';
+
+  @override
+  String get settingLabelSessionsMaxPlacesPerPerson =>
+      'Clases: plazas por persona';
+
+  @override
+  String get settingLabelSessionsMinParticipants =>
+      'Clases: el grupo más pequeño';
+
+  @override
+  String get settingLabelSessionsMinParticipantsCheckHours =>
+      'Clases: el mínimo se comprueba (horas antes)';
+
+  @override
+  String get settingLabelSessionsNoShowCost =>
+      'Clases: coste de una reserva sin asistencia';
+
+  @override
+  String get settingLabelSessionsOfferHoldMinutes =>
+      'Clases: una plaza ofrecida se reserva durante';
+
+  @override
+  String get settingLabelSessionsWaitingList =>
+      'Clases: lista de espera en una clase completa';
+
+  @override
+  String get settingLabelSessionsWaitingPromoteUntilMinutes =>
+      'Clases: una plaza liberada se asigna hasta (minutos antes)';
 
   @override
   String get settingLabelStockAddressSeparator =>

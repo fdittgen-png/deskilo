@@ -3292,6 +3292,17 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 - Les articles gardés en stock ne sont pas des services : choisissez-les avec **Vendu depuis le stock** sur la ligne.
 - Un service qui n’est pas l’un de vos services actifs est refusé à l’enregistrement du devis ou du brouillon, et la ligne est nommée.
 
+<!-- anchor: user.money.goods-delivery -->
+### Livrer les marchandises à part de la facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous facturez des marchandises maintenant et les remettez plus tard, en une fois ou en plusieurs, ou vous les livrez sur un devis accepté avant de le facturer.
+
+Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
+
+Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer.
+
 <!-- anchor: user.money.engagements -->
 ### Prestations suivies
 

@@ -20,6 +20,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -102,7 +103,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
           automaticallyImplyLeading: false,
           actions: [CloseButton(key: const ValueKey('engagement-close'), onPressed: close)],
         ),
-        null => AppBar(
+        null => AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.engagementsTitle),
           actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
         ),

@@ -22,6 +22,8 @@ ReportBands professionalReportBands({
         // #4166 — a quote states its own reference, date and validity.
         ReportDocument.vatDeclaration ||
         ReportDocument.quote ||
+        // #4561 — a delivery note states its own date and the document it delivers.
+        ReportDocument.deliveryNote ||
         ReportDocument.biAnalytics ||
         ReportDocument.workspaceConfiguration ||
         ReportDocument.bankReconciliation ||

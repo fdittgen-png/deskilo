@@ -57,8 +57,10 @@ const Map<String, String> _notExported = {
   // commands and adds a person's bookings and enrolments to export_my_data with them; a practitioner's member link is
   // written by #3855's link editor, which adds it there.
   'session_bookings': 'no booking is written yet (S3 adds them to export_my_data)',
+  'session_notices': 'what a person was told about a booking (a held place, a class called off): the booking itself carries it, and S3\'s app part exports both',
   'session_enrolments': 'no enrolment is written yet (S3 adds them to export_my_data)',
-  'session_entitlements': 'no entitlement is sold or granted yet (S4.B, which writes them, adds them to export_my_data)',
+  'session_subscriptions': 'opened from 1079 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
+  'session_entitlements': 'sold and granted from 1075 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
   'till_terminal_leases':
       '#4454 -- a cashier\'s authorization of a till board: the hash of the board\'s lease token and the '

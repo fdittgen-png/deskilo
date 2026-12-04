@@ -76,6 +76,7 @@ enum ReportDocument {
   bankReconciliation('bank_reconciliation'),
   purchaseOrder('purchase_order'),
   quote('quote'),
+  deliveryNote('delivery_note'),
   customerStatement('customer_statement'),
   customerStatementPeriod('customer_statement_period'),
   stockExpiry('stock_expiry'),
@@ -178,6 +179,8 @@ const List<ReportKind> fixedReportKinds = [
   ReportKind(id: 'purchase_order', slot: ReportDocSlot('purchase_order')),
   // #4166 — what a business sends a customer before invoicing: a quote.
   ReportKind(id: 'quote', slot: ReportDocSlot('quote')),
+  // #4561 — the note that goes with goods delivered apart from their invoice.
+  ReportKind(id: 'delivery_note', slot: ReportDocSlot('delivery_note')),
   // #3673 — a customer's open items as of a date, one currency each.
   ReportKind(id: 'customer_statement', slot: ReportDocSlot('customer_statement')),
   // #3839 — a customer's statement for a period, one currency each.

@@ -4,5 +4,9 @@
   "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
   "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
   "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
-  "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden."
+  "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden.",
+  "refusalSessionSaleCurrency": "Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.",
+  "refusalSessionSaleReason": "Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.",
+  "refusalSessionSaleRefused": "Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.",
+  "refusalSessionSubscriptionMoved": "Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal."
 }

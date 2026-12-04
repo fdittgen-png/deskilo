@@ -47,14 +47,27 @@ class BusinessKindProposal {
       switchesOn.isEmpty && switchesOff.isEmpty && unknownKeys.isEmpty;
 }
 
+/// #4619 — what a business of several kinds asks for: the primary kind's
+/// profile, and every further kind's request to switch a feature on (a
+/// further kind that needs a feature keeps it on; its offs change nothing).
+Map<String, bool> combinedProfile(Map<String, bool> primary, Iterable<Map<String, bool>> further) => {
+  ...primary,
+  for (final profile in further)
+    for (final e in profile.entries)
+      if (e.value) e.key: true,
+};
+
 /// The proposal of a kind whose [profile] maps flag keys to on/off, for a
 /// workspace whose stored flags resolve to [raw]. A key the registry does
 /// not know is never written: it is named in
 /// [BusinessKindProposal.unknownKeys] and the proposal is not applicable.
+/// #4619 — a feature in [kept] is never switched off: the owner keeps it
+/// (a module in use is kept unless the owner says otherwise).
 BusinessKindProposal proposalFor({
   required Map<String, bool> profile,
   required Set<WorkspaceFeature> raw,
   String? country,
+  Set<WorkspaceFeature> kept = const {},
 }) {
   final byKey = WorkspaceFeature.values.asNameMap();
   final flags = <String, bool>{};
@@ -65,6 +78,7 @@ BusinessKindProposal proposalFor({
       unknownKeys.add(entry.key);
       continue;
     }
+    if (!entry.value && kept.contains(feature)) continue;
     flags[feature.dbKey] = entry.value;
     if (entry.value) {
       for (final parent in requirementChain(feature)) {

@@ -17,6 +17,7 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
@@ -222,7 +223,7 @@ class SupplierRecord extends ConsumerWidget {
     final suppliers = ref.watch(suppliersProvider(workspaceId)).value;
     final supplier = suppliers?.where((s) => s.id == supplierId).firstOrNull;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Text(supplier?.name ?? ''),
         automaticallyImplyLeading: onClose == null,
         actions: [
