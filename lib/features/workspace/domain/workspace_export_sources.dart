@@ -411,6 +411,9 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
+  // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
+  ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
+  ExportSource.everyColumn('session_settings'),
   // #4362 — the tags bound to items, places and pieces, and the named pieces.
   ExportSource.everyColumn('stock_tags'), ExportSource.everyColumn('stock_tagged_units'),
   ExportSource.everyColumn('stock_handling_units'), ExportSource.everyColumn('stock_handling_unit_lines'), ExportSource.everyColumn('stock_handling_unit_pieces'), // #4435

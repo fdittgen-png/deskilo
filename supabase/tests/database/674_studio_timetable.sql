@@ -174,8 +174,9 @@ select is((select count(*)::int from public.sessions s where s.entry_id in (pg_t
 -- ── the commands ──
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, %L::jsonb) ->> 'revision'$s$,
           pg_temp.u(101), jsonb_build_object('service_id', pg_temp.u(301), 'practitioner_id', pg_temp.u(502),
-            'room_id', pg_temp.u(402), 'weekday', extract(isodow from current_date + 1)::int, 'starts_local', '07:00',
-            'valid_from', current_date + 1, 'valid_until', current_date + 21))), '1',
+            'room_id', pg_temp.u(402), 'weekday', extract(isodow from public.workspace_today(pg_temp.u(101)) + 1)::int, 'starts_local', '07:00',
+            'valid_from', public.workspace_today(pg_temp.u(101)) + 1,
+            'valid_until', public.workspace_today(pg_temp.u(101)) + 21))), '1',
           'whoever manages the services saves an entry');
 select is((select count(*)::int from public.sessions s join public.session_timetable_entries t on t.id = s.entry_id
             where t.starts_local = '07:00' and s.workspace_id = pg_temp.u(101)), 3,
@@ -191,7 +192,7 @@ select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null,
             'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO01 appointment_not_timetabled',
           'an appointment is not timetabled');
 select is(pg_temp.run_as(2, format($s$select public.session_entry_save(%L, null, null, '{}'::jsonb)::text$s$, pg_temp.u(101))),
-          'ERR 42501', 'a plain member does not write the timetable');
+          'ERR DKN01 not_allowed', 'a plain member does not write the timetable');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, '{}'::jsonb)::text$s$, pg_temp.u(103))),
           'ERR DKN01', 'nor anyone while the sessions are off');
 select is(pg_temp.run_as(1, format($s$select public.session_exception_save(%L, %L, 1, '2030-01-07', '{"kind": "cancelled"}')::text$s$,

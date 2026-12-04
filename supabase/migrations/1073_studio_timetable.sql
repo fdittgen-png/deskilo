@@ -28,7 +28,8 @@
 --   * Concurrency: a run and every edit of one entry take the same advisory lock (session_entry:<id>) and the occurrence key
 --     is unique with ON CONFLICT DO NOTHING, so two runs of one window, or a run beside an edit, give one session per
 --     occurrence, made from one revision.
--- Refusals: DKO01 a timetable row breaks a rule (the detail names it); DKO02 a practitioner or a room is already occupied
+-- Refusals: DKO01 a timetable row breaks a rule (the detail names it); DKN01 not_allowed whoever does not manage the services;
+-- DKO02 a practitioner or a room is already occupied
 -- (hint: the local day); DKO03 the entry changed since it was read (detail: the current revision); DKO04 moving or
 -- cancelling a booked session waits for the notices; DKN01 the feature is off.
 
@@ -126,8 +127,8 @@ language plpgsql stable set search_path = '' as $fn$
 declare
   v_local timestamp := p_day + p_time;
   v_guess timestamptz := v_local at time zone 'UTC';
-  v_before interval := ((v_guess - interval '1 day') at time zone p_zone) - ((v_guess - interval '1 day') at time zone 'UTC');
-  v_after interval := ((v_guess + interval '1 day') at time zone p_zone) - ((v_guess + interval '1 day') at time zone 'UTC');
+  v_before interval := ((v_guess - make_interval(days => 1)) at time zone p_zone) - ((v_guess - make_interval(days => 1)) at time zone 'UTC');
+  v_after interval := ((v_guess + make_interval(days => 1)) at time zone p_zone) - ((v_guess + make_interval(days => 1)) at time zone 'UTC');
   v_a timestamptz := (v_local - v_before) at time zone 'UTC';
   v_b timestamptz := (v_local - v_after) at time zone 'UTC';
   v_a_holds boolean := (v_a at time zone p_zone) = v_local;
@@ -315,7 +316,7 @@ create or replace function public.session_timetable_guard(p_workspace_id uuid)
 returns void language plpgsql stable set search_path = public as $fn$
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageServices') then
-    raise exception 'the timetable is written by whoever manages the services' using errcode = '42501';
+    raise exception 'the timetable is written by whoever manages the services' using errcode = 'DKN01', detail = 'not_allowed';
   end if;
   if not public.feature_effective(p_workspace_id, 'sessions') then
     raise exception 'the sessions are off' using errcode = 'DKN01';
@@ -509,9 +510,9 @@ $cron$;
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
-('session_settings', null),
 ('session_timetable_entries', null),
-('session_timetable_exceptions', null);
+('session_timetable_exceptions', null),
+('session_settings', null);
 -- END EXPORT TABLE ROWS
 
 select public.set_deskilo_schema_version(1073);
