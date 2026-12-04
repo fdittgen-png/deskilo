@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.session_subscription_bill(p_sub session_subscr
 AS $function$
 declare
   v_start date := to_date(p_period || '-01', 'YYYY-MM-DD');
-  v_end date := (to_date(p_period || '-01', 'YYYY-MM-DD') + interval '1 month' - interval '1 day')::date;
+  v_end date := (to_date(p_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1))::date - 1;
   v_actor public.members;
   v_draft public.standalone_invoice_drafts;
   v_digits int;

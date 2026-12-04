@@ -141,7 +141,7 @@ create or replace function public.session_subscription_bill(p_sub public.session
 returns boolean language plpgsql security definer set search_path = public as $fn$
 declare
   v_start date := to_date(p_period || '-01', 'YYYY-MM-DD');
-  v_end date := (to_date(p_period || '-01', 'YYYY-MM-DD') + interval '1 month' - interval '1 day')::date;
+  v_end date := (to_date(p_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1))::date - 1;
   v_actor public.members;
   v_draft public.standalone_invoice_drafts;
   v_digits int;
@@ -197,14 +197,14 @@ begin
     return 0;
   end if;
   v_today := public.workspace_today(p_workspace_id);
-  v_next := date_trunc('month', v_today + interval '1 month')::date;
+  v_next := date_trunc('month', v_today + make_interval(months => 1))::date;
   v_advance := least(greatest(coalesce((select (w.billing_rules ->> 'subscription_advance_days')::int
                                            from public.workspaces w where w.id = p_workspace_id), 3), 0), 28);
   for s in select * from public.session_subscriptions x where x.workspace_id = p_workspace_id and x.start_date <= v_next
             order by x.id for update loop
     for v_period in select unnest(array[date_trunc('month', v_today)::date] ||
                                   case when v_today >= v_next - v_advance then array[v_next] else '{}'::date[] end) loop
-      continue when (v_period + interval '1 month' - interval '1 day')::date < s.start_date;
+      continue when (v_period + make_interval(months => 1))::date - 1 < s.start_date;
       continue when s.end_date is not null and v_period > s.end_date;
       continue when s.state <> 'active' and s.state_from <= v_period;
       if public.session_subscription_bill(s, to_char(v_period, 'YYYY-MM')) then
