@@ -389,6 +389,14 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     return _done[requestId] = sold;
   }
 
+  /// #4369 -- one piece of [itemId] sold for cash, drafted and finalized as a cashier does.
+  Future<void> sellForCash(String workspaceId, String id, {required String itemId, required String name}) async {
+    final line = TillLine(itemId: itemId, name: name, quantity: '1', unit: 'pc');
+    final d = await draft(workspaceId, requestId: id, lines: [line]);
+    await finalize(workspaceId, requestId: '$id-paid', receiptId: d.receiptId, expectedRevision: d.revision,
+        tenders: [TillTender(kind: 'cash', amountMinor: d.totals.grossMinor)]);
+  }
+
   /// What the till's TSE signed for a sale (#4369): null when the till has none, its outage when it is out of reach.
   Map<String, Object?>? _signedAtTse(String number, DateTime? at, int grossMinor) =>
       tse?.sign(number: number, at: at ?? DateTime.utc(2026, 11, 23, 10, _sales), grossMinor: grossMinor,

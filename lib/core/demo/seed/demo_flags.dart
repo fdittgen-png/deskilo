@@ -65,6 +65,12 @@ final Map<String, Object?> demoOtherSpacesFeatureFlags = {
   WorkspaceFeature.webMcp.dbKey: false,
 };
 
+/// #4369 -- whether the Demo gives a till in [country] its TSE: where the feature's countries offer it.
+bool demoTseOffered(String? country) {
+  final where = featureManifest[WorkspaceFeature.counterTseDe]?.availableIn;
+  return where != null && (country ?? '').trim().isNotEmpty && featureAvailableIn(where, country);
+}
+
 /// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
 /// organisation's one house in Germany, where the TSE's scenario is performed.
 final Map<String, bool> demoSecondSpaceFeatureFlags = {

@@ -4,20 +4,16 @@
 // start and end, a signature counter, a signature, the serial numbers and the QR code's data), and when [out] it fails
 // as a TSE out of reach does: the sale is final with its outage, and the receipt prints it (AEAO zu § 146a Nr. 1.14).
 // The values are made up; nothing leaves the Demo.
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import '../seed/demo_flags.dart' show demoTseOffered;
 
 /// How long the Demo's TSE takes from a transaction's start to its finish.
 const _signingTime = Duration(seconds: 2);
 
 /// The Demo's TSE for a till in [country]: where the TSE is offered (the feature's countries); null elsewhere.
-DemoTseSigner? demoTseSignerFor(String? country) {
-  final where = featureManifest[WorkspaceFeature.counterTseDe]?.availableIn;
-  final known = (country ?? '').trim().isNotEmpty;
-  return where != null && known && featureAvailableIn(where, country)
-      ? DemoTseSigner()
-      : null;
-}
+DemoTseSigner? demoTseSignerFor(String? country) =>
+    demoTseOffered(country) ? DemoTseSigner() : null;
 
 /// The Demo's TSE: the block a finalize freezes, `signed` or `failed`.
 class DemoTseSigner {

@@ -80,6 +80,7 @@ import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/demo_till_lots.dart' show DemoTillStock;
 import 'data/demo_till_saturday.dart' show seedDemoSaturday;
+import 'data/demo_tse_connection.dart';
 import 'data/demo_tse_counter.dart';
 import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
@@ -492,6 +493,7 @@ List<Override> _tillOverrides(DemoSpaces<DemoTill> tills) => [
         ..me = (() => ref.read(myMemberProvider).value?.id ?? 'demo-member');
     }),
     tillOfflinePortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
+    tseConnectionPortProvider.overrideWithValue(DemoTseConnection()), // #4369 -- the German TSE, kept in memory
 ];
 
 DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> drawers) => demoSpacesOf((key) {

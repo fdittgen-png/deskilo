@@ -6967,7 +6967,6 @@ const List<String> uiKeyPatterns = [
   'tpl-{}',
   'transmission-{}',
   'tse-day-{}',
-  'tse-day-{}-paid',
   'tse-secret-{}',
   'unblock-{}',
   'unit-conversion-delete-{}-{}',

@@ -9,11 +9,11 @@
 
       "lib/core/backend/secondary_federation.dart": 528,
 
-      "lib/core/demo/data/demo_till.dart": 752,
+      "lib/core/demo/data/demo_till.dart": 760,
 
       "lib/core/demo/data/demo_till_drawer.dart": 502,
 
-      "lib/core/demo/demo_space_routing.dart": 516,
+      "lib/core/demo/demo_space_routing.dart": 518,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -1024,7 +1024,7 @@
 
       "me": 13,
 
-      "money": 323,
+      "money": 320,
 
       "plan": 61,
 
@@ -1038,7 +1038,7 @@
 
       "visits": 3,
 
-      "workspace": 293
+      "workspace": 292
     }
   },
   "functions": [
