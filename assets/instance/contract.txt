@@ -5163,12 +5163,12 @@ routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id u
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e4188c0b9a7c
 routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aa3ff22cb98d
 routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:4f751b28d20e
-routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:95b2019414a9
+routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:d628b9f8ff03
 routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c751f253e505
 routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
 routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:25264437ee02
 routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:1df007d9f1b2
-routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:86676d836d77
+routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:6c9e3c99583d
 routine public.session_entitlements_on_counter_sale() -> trigger | function | definer | volatile | exec:service_role | body:3b3c49d4d315
 routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:059f654a77e2
 routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ee7ac62033e
