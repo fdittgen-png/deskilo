@@ -29,20 +29,23 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   DkCode.dko06 => l10n.refusalSessionBookedChangeWaits,
   // #3632 (1077): a booking refused, the reason naming why; a cancellation refused; a request id reused
-  DkCode.dko08 => switch (_reasonOf(details)) {
-    'not_open' => l10n.refusalSessionBookingNotOpen,
-    'closed' => l10n.refusalSessionBookingClosed,
-    'full' || 'waiting_closed' => l10n.refusalSessionBookingFull,
-    'too_many' => l10n.refusalSessionBookingTooMany,
-    'clash' => l10n.refusalSessionBookingClash,
-    'payment_needed' => l10n.refusalSessionBookingPaymentNeeded,
-    'not_allowed' => l10n.refusalSessionBookingNotAllowed,
-    'offer_expired' => l10n.refusalSessionOfferExpired,
-    _ => l10n.refusalSessionBookingNotBookable,
-  },
+  DkCode.dko08 => _bookingWords(l10n, details),
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
   _ => null,
+};
+
+/// A booking refused (1077): the reason the detail names.
+String _bookingWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {
+  'not_open' => l10n.refusalSessionBookingNotOpen,
+  'closed' => l10n.refusalSessionBookingClosed,
+  'full' || 'waiting_closed' => l10n.refusalSessionBookingFull,
+  'too_many' => l10n.refusalSessionBookingTooMany,
+  'clash' => l10n.refusalSessionBookingClash,
+  'payment_needed' => l10n.refusalSessionBookingPaymentNeeded,
+  'not_allowed' => l10n.refusalSessionBookingNotAllowed,
+  'offer_expired' => l10n.refusalSessionOfferExpired,
+  _ => l10n.refusalSessionBookingNotBookable,
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
