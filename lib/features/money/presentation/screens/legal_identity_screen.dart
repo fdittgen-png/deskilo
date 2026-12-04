@@ -23,7 +23,6 @@ import '../../../workspace/presentation/member_customer_capacity.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/jurisdiction/installed_vat_filings.dart';
 import '../../domain/address_window.dart';
-import '../../domain/invoice_pdf_template.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../widgets/address_window_field.dart';
@@ -81,8 +80,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   // #2357 — how often the return is filed; null until the owner chooses.
   VatDeclarationPeriod? _declarationPeriod;
 
-  /// #869 — null means follow the country.
-  AddressWindow? _addressWindow;
+  /// The envelope window the person chose here (a null window follows the
+  /// country); null until they choose: the stored one is shown and kept.
+  ({AddressWindow? window})? _window;
   bool _loaded = false;
   bool _saving = false;
 
@@ -106,6 +106,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null || !_einvoice.regionAccepted(workspace.countryCode, l10n) || !_einvoice.addressAccepted(l10n)) return;
     setState(() => _saving = true);
+    final layout = ref.read(invoicePdfTemplateProvider).value;
     final saved = await runGuarded(
       context,
       domain: 'money',
@@ -139,16 +140,15 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                 vatTaxPoint: _taxPoint,
                 declarationPeriod: _declarationPeriod,
               ), workspace.currencyCode))).toJson(),
-              addressWindow: _addressWindow,
+              addressWindow: _window == null ? layout?.addressWindow : _window!.window,
             ),
-            currentTemplate: ref.read(invoicePdfTemplateProvider).value ??
-                InvoicePdfTemplate.empty,
+            currentTemplate: layout,
           ),
     );
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
-    ref.invalidate(myWorkspacesProvider);
+    ref..invalidate(myWorkspacesProvider)..invalidate(invoicePdfTemplateProvider);
     if (!mounted) return;
     AppSnack.success(
       context,
@@ -162,8 +162,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     final workspace = ref.read(currentWorkspaceProvider).value!;
       _loaded = true;
       _regime = vatRegimeFromWire(workspace.vatRegime);
-      _addressWindow =
-          ref.read(invoicePdfTemplateProvider).value?.addressWindow;
       _vatId.text = workspace.vatId;
       _legalId.text = workspace.legalId;
       _reason.text = workspace.taxExemptionReason;
@@ -479,12 +477,12 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           if (ref
               .watch(enabledFeaturesSyncProvider)
               .contains(WorkspaceFeature.invoiceAddressWindow))
-            AddressWindowField(
+            StoredAddressWindowField(
               key: const ValueKey('legal-identity-address-window-field'),
-              value: _addressWindow,
+              choice: _window,
               countryCode: workspace.countryCode,
               onChanged: (window) =>
-                  setState(() => _addressWindow = window),
+                  setState(() => _window = (window: window)),
             ),
           const SizedBox(height: AppSpacing.md),
           FilledButton(
