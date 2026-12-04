@@ -72,6 +72,18 @@
   "@billingCustomerCity": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerIdentity": "Identity",
+  "@billingCustomerIdentity": {
+    "description": "the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed"
+  },
+  "billingCustomerLinkSection": "Business link",
+  "@billingCustomerLinkSection": {
+    "description": "the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is"
+  },
+  "billingCustomerManage": "Manage",
+  "@billingCustomerManage": {
+    "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
+  },
   "billingCustomerCountry": "Country code",
   "@billingCustomerCountry": {
     "description": "the billing customers screen and editor (#4164)"

@@ -5439,6 +5439,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingAccessRevoke => 'Zugang beenden';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'Diesen Zugang zu den Rechnungen von $name beenden? Ab jetzt liest das Konto sie nicht mehr. Nichts wird gelöscht.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Das Beenden des Zugangs löscht nichts: Die Rechnungen und ihr Verlauf bleiben unverändert.';
 
@@ -5543,6 +5548,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerIdentity => 'Identität';
+
+  @override
   String get billingCustomerLastName => 'Nachname';
 
   @override
@@ -5560,12 +5568,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'Die Verknüpfung zwischen $name und seinem Unternehmen beenden? Der Kunde ist nicht mehr als bestätigtes Unternehmen markiert. Rechnungen und Kontozugang bleiben, wie sie sind.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um einen Verknüpfungscode: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.';
 
   @override
   String get billingCustomerLinkNone =>
       'Nicht mit einem Unternehmen verknüpft.';
+
+  @override
+  String get billingCustomerLinkSection => 'Unternehmensverknüpfung';
 
   @override
   String get billingCustomerLinkSend => 'Unternehmen anfragen';
@@ -5576,6 +5592,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Bestätigtes Unternehmen';
+
+  @override
+  String get billingCustomerManage => 'Verwalten';
 
   @override
   String get billingCustomerNameNeeded =>
@@ -11216,6 +11235,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String engagementFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
+
+  @override
+  String get engagementLastStep => 'Letzter Schritt';
 
   @override
   String get engagementNoInvoice =>

@@ -5,7 +5,9 @@
 // quote and invoices beside it with what was paid -- facts that are READ here and
 // never changed by following the work. A step names the revision the engagement
 // was read at; a stale one is refused and the engagement read again. A step whose
-// answer never came is retried under the SAME request identity.
+// answer never came is retried under the SAME request identity. On a large
+// window it stands beside its list, which gives it the way to close; below it,
+// it is a page of its own.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +22,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -28,9 +31,12 @@ import '../quotes/quote_text.dart';
 import 'money_view_data.dart';
 
 class ServiceFulfilmentScreen extends ConsumerStatefulWidget {
-  const ServiceFulfilmentScreen({super.key, required this.fulfilmentId});
+  const ServiceFulfilmentScreen({super.key, required this.fulfilmentId, this.onClose});
 
   final String fulfilmentId;
+
+  /// Closes the engagement, when it stands beside its list.
+  final VoidCallback? onClose;
 
   @override
   ConsumerState<ServiceFulfilmentScreen> createState() => _State();
@@ -89,12 +95,19 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.engagementsTitle),
-        actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
-      ),
+      appBar: switch (widget.onClose) {
+        // beside its list, whose bar names the page and holds the help: this one only closes the engagement
+        final close? => AppBar(
+          automaticallyImplyLeading: false,
+          actions: [CloseButton(key: const ValueKey('engagement-close'), onPressed: close)],
+        ),
+        null => AppBar(leading: PageBackButton.fallback(context),
+          title: PageTitle(l10n.engagementsTitle),
+          actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
+        ),
+      },
       body: workspace == null
-          ? const SizedBox.shrink()
+          ? const LoadingView()
           : AsyncReadBody(
               value: ref.watch(serviceFulfilmentProvider((workspaceId: workspace.id, fulfilmentId: widget.fulfilmentId))),
               refusal: (error) => error is FulfilmentRefusal
@@ -148,11 +161,15 @@ class _Content extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        Text(engagementScopeLine(item.scope), key: const ValueKey('engagement-title'), style: theme.textTheme.titleLarge),
-        const SizedBox(height: AppSpacing.xs),
-        Text([?names[item.subjectId], engagementSourceLine(l10n, item)].join(' · ')),
-        const SizedBox(height: AppSpacing.sm),
-        Text(engagementStateLabel(l10n, item.state), key: const ValueKey('engagement-state'), style: theme.textTheme.titleMedium),
+        Text(engagementScopeLine(context, item.scope), key: const ValueKey('engagement-title'), style: theme.textTheme.titleLarge),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Text([?names[item.subjectId], engagementSourceLine(l10n, item)].join(' · ')),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: engagementStateChip(l10n, item.state, key: const ValueKey('engagement-state')),
+        ),
         if (said != null) ...[
           const FormGap(),
           Text(said!, key: const ValueKey('engagement-said'), style: TextStyle(color: theme.colorScheme.error)),

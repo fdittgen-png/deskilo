@@ -5398,6 +5398,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingAccessRevoke => 'End access';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'End this access to the invoices of $name? From now on the account no longer reads them. Nothing is erased.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Ending access erases nothing: the invoices and their history stay as they are.';
 
@@ -5501,6 +5506,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer is no longer one of yours. Nothing was saved.';
 
   @override
+  String get billingCustomerIdentity => 'Identity';
+
+  @override
   String get billingCustomerLastName => 'Last name';
 
   @override
@@ -5517,11 +5525,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'This link request was already sent with other details. Nothing was saved.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'End the link between $name and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.';
 
   @override
   String get billingCustomerLinkNone => 'Not linked to a business.';
+
+  @override
+  String get billingCustomerLinkSection => 'Business link';
 
   @override
   String get billingCustomerLinkSend => 'Ask the business';
@@ -5532,6 +5548,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Verified business';
+
+  @override
+  String get billingCustomerManage => 'Manage';
 
   @override
   String get billingCustomerNameNeeded => 'Enter a company or a name.';
@@ -11107,6 +11126,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String engagementFromQuote(String reference) {
     return 'From quote $reference';
   }
+
+  @override
+  String get engagementLastStep => 'Last step';
 
   @override
   String get engagementNoInvoice =>
