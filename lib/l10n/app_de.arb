@@ -9205,6 +9205,95 @@
   "gobdProcedureSystemHeading": "System und Umfang",
   "gobdProcedureTitle": "Verfahrensdokumentation — {workspace}",
   "gobdProcedureVersionHeading": "Softwarestand",
+  "goodsDeliverAction": "Liefern",
+  "@goodsDeliverAction": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverDone": "Geliefert.",
+  "@goodsDeliverDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMalformed": "Geben Sie eine Menge ein, etwa 2 oder 1,5.",
+  "@goodsDeliverMalformed": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMoreThanLeft": "Höchstens {left} ist noch zu liefern.",
+  "@goodsDeliverMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverNegative": "Eine gelieferte Menge ist nicht negativ.",
+  "@goodsDeliverNegative": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverNothing": "Geben Sie mindestens bei einer Zeile eine Menge ein.",
+  "@goodsDeliverNothing": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverQuantity": "Jetzt gelieferte Menge",
+  "@goodsDeliverQuantity": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSheetTitle": "Waren liefern",
+  "@goodsDeliverSheetTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveriesTitle": "Lieferungen",
+  "@goodsDeliveriesTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalMoreThanLeft": "Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.",
+  "@goodsDeliveryRefusalMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalNotDeliverable": "Dieses Dokument oder eine seiner Zeilen kann nicht geliefert werden: nur die Waren einer ausgestellten Rechnung oder eines angenommenen Angebots.",
+  "@goodsDeliveryRefusalNotDeliverable": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOff": "Warenlieferungen sind in diesem Unternehmen ausgeschaltet: die Rechnung hat ihre Waren bei der Ausstellung ausgebucht.",
+  "@goodsDeliveryRefusalOff": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
+  "@goodsDeliveryRefusalPiecesWhole": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRow": "{date}: {count, plural, one{1 Zeile} other{{count} Zeilen}}",
+  "@goodsDeliveryRow": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsLineDone": "Vollständig geliefert",
+  "@goodsLineDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsLineLeft": "{left} von {ordered} noch zu liefern",
+  "@goodsLineLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToDeliverTitle": "Zu liefern",
+  "@goodsToDeliverTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
   "groupAnnounceOnly": "Nur Admins dürfen schreiben",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"

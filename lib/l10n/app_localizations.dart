@@ -24766,6 +24766,108 @@ abstract class AppLocalizations {
   /// **'Software version'**
   String get gobdProcedureVersionHeading;
 
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver'**
+  String get goodsDeliverAction;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered.'**
+  String get goodsDeliverDone;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Type a quantity, such as 2 or 1.5.'**
+  String get goodsDeliverMalformed;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'At most {left} is left to deliver.'**
+  String goodsDeliverMoreThanLeft(String left);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'A quantity delivered is not below zero.'**
+  String get goodsDeliverNegative;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Type a quantity on at least one line.'**
+  String get goodsDeliverNothing;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity delivered now'**
+  String get goodsDeliverQuantity;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver goods'**
+  String get goodsDeliverSheetTitle;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get goodsDeliveriesTitle;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.'**
+  String get goodsDeliveryRefusalMoreThanLeft;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'This document or one of its lines cannot be delivered: only the goods of an issued invoice or an accepted quote are.'**
+  String get goodsDeliveryRefusalNotDeliverable;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Goods deliveries are off in this business: the invoice took its goods out when it was issued.'**
+  String get goodsDeliveryRefusalOff;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'A line whose pieces are named is delivered whole.'**
+  String get goodsDeliveryRefusalPiecesWhole;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
+  String goodsDeliveryRow(String date, int count);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered in full'**
+  String get goodsLineDone;
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {ordered} left to deliver'**
+  String goodsLineLeft(String left, String ordered);
+
+  /// #4561 the goods delivery of an invoice or a quote
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver'**
+  String get goodsToDeliverTitle;
+
   /// workspace groups: rename, description, admins, info
   ///
   /// In en, this message translates to:

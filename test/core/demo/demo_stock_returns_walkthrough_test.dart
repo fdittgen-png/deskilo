@@ -89,7 +89,8 @@ void main() {
       await _choose(tester, 'stock-move-from', 'MAIN · Main store');
       await tester.enterText(find.byKey(const ValueKey('stock-move-quantity')), '3');
       await _tap(tester, find.byKey(const ValueKey('stock-move-submit')));
-      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '33');
+      // #4561: the main store's 36 mugs less the 12 the Demo's mugs invoice delivered, less these 3
+      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '21');
       final takeOut = (await container.read(stockQueriesProvider).movementsPage(demoFirstSpaceId, limit: 1)).rows.single;
       await _reconciled(container);
 
@@ -100,7 +101,7 @@ void main() {
       expect(find.byKey(const ValueKey('stock-reversal-no-money')), findsOneWidget, reason: 'a correction pays nothing');
       await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '1');
       await _tap(tester, find.byKey(const ValueKey('stock-reversal-submit')));
-      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '34');
+      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '22');
       await _reconciled(container);
 
       // four go back to the supplier: the delivery's page
@@ -110,7 +111,7 @@ void main() {
       await _choose(tester, 'stock-move-place', 'MAIN · Main store');
       await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '4');
       await _tap(tester, find.byKey(const ValueKey('stock-reversal-submit')));
-      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '30');
+      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '18');
       expect(find.textContaining(_en.stockReversalKindSupplier), findsOneWidget);
       await _reconciled(container);
 
@@ -125,7 +126,7 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '1');
       await _tap(tester, find.byKey(const ValueKey('stock-reversal-submit')));
       expect(await _quantity(container, 'demo-item-mugs', 'demo-place-shelf'), '11');
-      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '30', reason: 'the return names the shelf, not the store');
+      expect(await _quantity(container, 'demo-item-mugs', 'demo-place-main'), '18', reason: 'the return names the shelf, not the store');
       expect(find.textContaining(_en.stockReversalKindCustomer), findsOneWidget);
       final customerReturn = (await container.read(stockQueriesProvider).movementsPage(demoFirstSpaceId, limit: 1)).rows.single;
       expect(

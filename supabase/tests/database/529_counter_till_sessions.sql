@@ -107,7 +107,7 @@ select is((select count(*)::int from public.counter_tills where workspace_id = p
 
 -- ── the raw errors, the other business, the assistant, and who reads what ──
 select is(pg_temp.till(1, 7020, null, 'Till 1'), 'ERR DKL12 {"reason": "name_taken"}', 'a second till with the same name is a refusal of the counter, not a raw database error');
-select is(left(pg_temp.entry(1, 7021, pg_temp.f(current_setting('t.s'), 'session_id')::uuid, null, 100, 'change'), 9), 'ERR 22023', 'an entry without a kind is refused at the guard');
+select is(left(pg_temp.entry(1, 7021, pg_temp.f(current_setting('t.s'), 'session_id')::uuid, null, 100, 'change'), 9), 'ERR DKL02', 'an entry without a kind is refused at the guard (a counter code since 1071)');
 select set_config('t.till5', pg_temp.f(pg_temp.run_as(pg_temp.u(4), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text', pg_temp.u(105), pg_temp.u(7022), 'Other')), 'till_id'), false);
 select set_config('t.s5', pg_temp.f(pg_temp.run_as(pg_temp.u(4), format('select public.counter_session_open_v1(%L, %L, %L, 100, null::jsonb)::text', pg_temp.u(105), pg_temp.u(7023), current_setting('t.till5'))), 'session_id'), false);
 select is(pg_temp.entry(1, 7024, current_setting('t.s5')::uuid, 'paid_in', 100, 'change'), 'ERR DKL12 {"reason": "session_unknown"}', 'a session of another business takes no entry from this one');

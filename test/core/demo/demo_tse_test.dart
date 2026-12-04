@@ -4,6 +4,7 @@
 // its receipt reads what was signed; with the TSE out of reach the next sale is final with its outage and no number. A
 // till outside Germany is given no TSE.
 import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -71,6 +72,53 @@ void main() {
     expect(
       [outage.signed, outage.number, outage.failure],
       [false, null, 'unreachable'],
+    );
+  });
+
+  test('#4611 a German return is signed like a sale: the next transaction, the amount it credits negative', () async {
+    final till = DemoTill(
+      country: 'DE',
+      currency: 'EUR',
+      vatPercent: 19,
+      tse: demoTseSignerFor('DE'),
+    );
+    final sold = await till.sellForCash(
+      demoSecondSpaceId,
+      'r-a',
+      itemId: 'demo-item-mugs',
+      name: 'Mug',
+    );
+    await till.takeBackWhole(
+      demoSecondSpaceId,
+      'r-b',
+      sold,
+      reason: 'returned',
+    );
+    final back = (await till.book(demoSecondSpaceId)).receipts
+        .firstWhere((r) => r.kind == 'correction');
+    final doc = await till.receipt(demoSecondSpaceId, back.id);
+    expect(
+      [
+        doc.isCorrection,
+        doc.corrects?.receiptId,
+        doc.tse?.signed,
+        doc.tse?.number,
+      ],
+      [true, sold, true, 2],
+    );
+    expect(doc.tse!.qrCodeData, contains('Beleg^-'));
+  });
+
+  test('#4614 the change paid into a German drawer is signed first, as a transfer of cash in', () async {
+    final drawer = DemoTillDrawer()..tse = demoTseSignerFor('DE');
+    await drawer.seedSignedFloat(demoSecondSpaceId);
+    final signed = drawer.signedEntries.values.single;
+    expect([signed['state'], signed['number']], ['signed', 1]);
+    expect(signed['qr_code_data'], contains('AVTransfer^50.00'));
+    expect(
+      DemoTillDrawer().signedEntries,
+      isEmpty,
+      reason: 'a drawer outside Germany signs nothing',
     );
   });
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/money_format.dart';
@@ -579,3 +580,9 @@ Future<RepartitionRule> repartitionRule(Ref ref) async {
 @riverpod
 Map<String, String> memberLabels(Ref ref) =>
     ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
+
+/// #4561 -- whether the business delivers its goods apart from its invoices (`goodsDelivery`): an issue then takes
+/// nothing out of the store.
+final goodsOnDeliveryProvider = Provider<bool>(
+  (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.goodsDelivery),
+);
