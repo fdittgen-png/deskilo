@@ -31613,8 +31613,24 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo il professionista può acconsentire a comparire nella pagina pubblica.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Queste date si sovrappongono a una sospensione dello stesso carnet.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Una sospensione inizia oggi o più tardi.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Questo carnet non può essere sospeso per queste date.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Niente di ciò che questa persona possiede paga questa sessione.';
 
   @override
   String get refusalSessionPractitionerService =>

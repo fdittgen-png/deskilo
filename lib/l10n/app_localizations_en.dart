@@ -31348,8 +31348,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only the practitioner can agree to appear on the public page.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'These dates overlap a freeze of the same pass.';
+
+  @override
+  String get refusalSessionFreezePast => 'A freeze starts today or later.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'This pass cannot be frozen for these dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nothing this person holds pays for this session.';
 
   @override
   String get refusalSessionPractitionerService =>

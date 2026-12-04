@@ -6,5 +6,21 @@
   },
   "@featureSessionPassesDesc": {
     "description": "#3633 what the feature does"
+  },
+  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "@refusalSessionNothingToTake": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
+  "@refusalSessionFreezeOverlap": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezePast": "A freeze starts today or later.",
+  "@refusalSessionFreezePast": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezeRefused": "This pass cannot be frozen for these dates.",
+  "@refusalSessionFreezeRefused": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
   }
 }

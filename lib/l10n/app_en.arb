@@ -41214,9 +41214,25 @@
   "@refusalSessionConsent": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
   },
+  "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
+  "@refusalSessionFreezeOverlap": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezePast": "A freeze starts today or later.",
+  "@refusalSessionFreezePast": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezeRefused": "This pass cannot be frozen for these dates.",
+  "@refusalSessionFreezeRefused": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "@refusalSessionNothingToTake": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {

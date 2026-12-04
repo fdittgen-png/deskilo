@@ -31703,8 +31703,24 @@ class AppLocalizationsFr extends AppLocalizations {
       'Seul l\'intervenant peut accepter de figurer sur la page publique.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Ces dates chevauchent un gel de la même carte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Un gel commence aujourd\'hui ou plus tard.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Cette carte ne peut pas être gelée pour ces dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Rien de ce que cette personne détient ne paie cette séance.';
 
   @override
   String get refusalSessionPractitionerService =>

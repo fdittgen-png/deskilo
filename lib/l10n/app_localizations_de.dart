@@ -31663,8 +31663,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Diese Daten überschneiden sich mit einer Pause derselben Karte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Eine Pause beginnt heute oder später.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Diese Karte kann für diese Daten nicht pausiert werden.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
   @override
   String get refusalSessionPractitionerService =>

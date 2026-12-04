@@ -31580,8 +31580,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo el profesional puede aceptar aparecer en la página pública.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Estas fechas se solapan con una congelación del mismo bono.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Una congelación empieza hoy o más tarde.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Este bono no se puede congelar para estas fechas.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nada de lo que tiene esta persona paga esta sesión.';
 
   @override
   String get refusalSessionPractitionerService =>
