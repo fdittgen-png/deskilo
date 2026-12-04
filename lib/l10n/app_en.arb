@@ -7103,6 +7103,15 @@
   "@billingAccessRevoke": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessRevokeAsk": "End this access to the invoices of {name}? From now on the account no longer reads them. Nothing is erased.",
+  "@billingAccessRevokeAsk": {
+    "description": "the billing access of a customer (#4625): the question asked before an access is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "billingAccessRevokeNote": "Ending access erases nothing: the invoices and their history stay as they are.",
   "@billingAccessRevokeNote": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -7238,6 +7247,10 @@
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerIdentity": "Identity",
+  "@billingCustomerIdentity": {
+    "description": "the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed"
+  },
   "billingCustomerLastName": "Last name",
   "@billingCustomerLastName": {
     "description": "the billing customers screen and editor (#4164)"
@@ -7258,6 +7271,15 @@
   "@billingCustomerLinkConflict": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
+  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.",
+  "@billingCustomerLinkEndAsk": {
+    "description": "#4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.",
   "@billingCustomerLinkIntro": {
     "description": "#4168 explains the link dialog."
@@ -7265,6 +7287,10 @@
   "billingCustomerLinkNone": "Not linked to a business.",
   "@billingCustomerLinkNone": {
     "description": "#4168 the customer has no live link."
+  },
+  "billingCustomerLinkSection": "Business link",
+  "@billingCustomerLinkSection": {
+    "description": "the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is"
   },
   "billingCustomerLinkSend": "Ask the business",
   "@billingCustomerLinkSend": {
@@ -7277,6 +7303,10 @@
   "billingCustomerLinkVerified": "Verified business",
   "@billingCustomerLinkVerified": {
     "description": "#4168 marks a customer whose business confirmed the link."
+  },
+  "billingCustomerManage": "Manage",
+  "@billingCustomerManage": {
+    "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
   },
   "billingCustomerNameNeeded": "Enter a company or a name.",
   "@billingCustomerNameNeeded": {

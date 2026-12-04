@@ -5432,6 +5432,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingAccessRevoke => 'Terminar el acceso';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return '¿Terminar este acceso a las facturas de $name? A partir de ahora la cuenta ya no las lee. No se borra nada.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Terminar el acceso no borra nada: las facturas y su historial siguen como están.';
 
@@ -5535,6 +5540,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este cliente ya no es suyo. No se guardó nada.';
 
   @override
+  String get billingCustomerIdentity => 'Identidad';
+
+  @override
   String get billingCustomerLastName => 'Apellidos';
 
   @override
@@ -5551,11 +5559,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return '¿Terminar el vínculo entre $name y su empresa? El cliente deja de figurar como empresa verificada. Las facturas y el acceso por cuenta siguen como están.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Si el cliente es una empresa que usa esta aplicación, pídale un código de vínculo: ella confirma o rechaza. Un vínculo no concede nada a ninguna de las partes.';
 
   @override
   String get billingCustomerLinkNone => 'No vinculado a una empresa.';
+
+  @override
+  String get billingCustomerLinkSection => 'Vínculo de empresa';
 
   @override
   String get billingCustomerLinkSend => 'Solicitar a la empresa';
@@ -5566,6 +5582,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Empresa verificada';
+
+  @override
+  String get billingCustomerManage => 'Gestionar';
 
   @override
   String get billingCustomerNameNeeded => 'Introduzca una empresa o un nombre.';

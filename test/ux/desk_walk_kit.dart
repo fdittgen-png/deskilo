@@ -12,11 +12,10 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
-import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
-import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
-import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
+import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
+import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
@@ -25,6 +24,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
@@ -33,6 +33,7 @@ import 'package:deskilo/core/ui/kit/customer_row.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/core/ui/kit/table_line.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -41,12 +42,12 @@ import 'package:deskilo/features/money/domain/recorded_payments.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
-import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -545,6 +546,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<_PurchaseRow>,
               RecordRow<ServiceFulfilment>,
               RecordsHeader<ServiceFulfilment>,
+              RecordRow<BillingParty>,
+              RecordsHeader<BillingParty>,
               RecordRow<Member>,
               RecordsHeader<Member>,
               RecordRow<FeeBand>,
@@ -581,6 +584,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<Supplier>,
               RecordsHeader<_PurchaseRow>,
               RecordsHeader<ServiceFulfilment>,
+              RecordsHeader<BillingParty>,
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,

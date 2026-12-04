@@ -5453,6 +5453,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingAccessRevoke => 'Mettre fin à l\'accès';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'Mettre fin à cet accès aux factures de $name ? À partir de maintenant, le compte ne les lit plus. Rien n\'est effacé.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Mettre fin à l\'accès n\'efface rien : les factures et leur historique restent tels quels.';
 
@@ -5557,6 +5562,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce client n\'est plus l\'un des vôtres. Rien n\'a été enregistré.';
 
   @override
+  String get billingCustomerIdentity => 'Identité';
+
+  @override
   String get billingCustomerLastName => 'Nom';
 
   @override
@@ -5574,11 +5582,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande de liaison a déjà été envoyée avec d\'autres informations. Rien n\'a été enregistré.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'Mettre fin au lien entre $name et son entreprise ? Le client n\'est plus marqué comme entreprise vérifiée. Les factures et l\'accès par compte restent tels quels.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
 
   @override
   String get billingCustomerLinkNone => 'Non lié à une entreprise.';
+
+  @override
+  String get billingCustomerLinkSection => 'Lien entreprise';
 
   @override
   String get billingCustomerLinkSend => 'Demander à l’entreprise';
@@ -5589,6 +5605,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Entreprise vérifiée';
+
+  @override
+  String get billingCustomerManage => 'Gérer';
 
   @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';

@@ -407,6 +407,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a window dragged narrow and wide again keeps what was typed '
+      'for a new engagement', (tester) async {
+    await _open(tester, const Size(1440, 900));
+    await tester.tap(_key('engagement-new'));
+    await _settle(tester);
+    final what = find.descendant(
+      of: _key('engagement-direct-description'),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(what, 'Lighting audit');
+
+    for (final size in const [Size(390, 844), Size(1440, 900)]) {
+      tester.view.physicalSize = size;
+      await _settle(tester);
+      expect(find.text('Lighting audit'), findsOneWidget, reason: '$size');
+      expect(_key('engagement-direct-save'), findsOneWidget, reason: '$size');
+      expect(tester.takeException(), isNull, reason: '$size');
+    }
+  });
+
   testWidgets('Tab walks the bar, then the filter and its chips, then the '
       'table from its headings', (tester) async {
     await _open(tester, const Size(1440, 900));

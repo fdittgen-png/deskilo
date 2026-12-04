@@ -6,8 +6,47 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import 'records_table_model.dart';
+
+/// The filter field's width beside the chips.
+const double _filterWidth = 280;
+
+/// The field a table is filtered by typing in. [fieldKey] and [hint] are the
+/// page's own, where its tests and its words name the search.
+class RecordsFilterField extends StatelessWidget {
+  const RecordsFilterField({
+    required this.controller,
+    required this.focusNode,
+    required this.onChanged,
+    this.fieldKey,
+    this.hint,
+    super.key,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final ValueChanged<String> onChanged;
+  final Key? fieldKey;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: _filterWidth,
+    child: TextField(
+      key: fieldKey ?? const ValueKey('records-filter'),
+      controller: controller,
+      focusNode: focusNode,
+      decoration: InputDecoration(
+        prefixIcon: const Icon(Icons.filter_list),
+        hintText: hint ?? context.l10n.recordsFilter,
+        isDense: true,
+      ),
+      onChanged: onChanged,
+    ),
+  );
+}
 
 /// The cells of a row (or the header) in their columns.
 Widget recordCells<T>(

@@ -24,6 +24,7 @@
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
   "billingCustomerLinkNone": "Nicht mit einem Unternehmen verknüpft.",
+  "billingCustomerLinkEndAsk": "Die Verknüpfung zwischen {name} und seinem Unternehmen beenden? Der Kunde ist nicht mehr als bestätigtes Unternehmen markiert. Rechnungen und Kontozugang bleiben, wie sie sind.",
   "businessLinkCodesTitle": "Verknüpfungscodes für Lieferanten",
   "businessLinkCodesSubtitle": "Erstellen Sie einen Code für einen Lieferanten, der Ihnen Rechnungen stellt: Damit fragt er an, seinen Kundendatensatz mit diesem Unternehmen zu verknüpfen. Ein Code gilt einmal, zwei Wochen lang, und kann widerrufen werden. Sie bestätigen oder lehnen jede Anfrage ab, und eine Verknüpfung gewährt hier nichts.",
   "businessLinkCodeMake": "Code erstellen",

@@ -152,24 +152,18 @@ class _BillingCustomerForm {
       autofillHints: const [AutofillHints.organizationName],
     ),
     const FormGap.small(),
-    Row(
-      children: [
-        SizedBox(
-          width: 96,
-          child: AppTextField(
-            controller: fields['courtesy'],
-            label: l10n.billingCustomerCourtesy,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(
-          child: AppTextField(
-            controller: fields['firstName'],
-            label: l10n.personalInfoFirstName,
-            autofillHints: const [AutofillHints.givenName],
-          ),
-        ),
-      ],
+    _FieldPair(
+      labels: (l10n.billingCustomerCourtesy, l10n.personalInfoFirstName),
+      shares: (1, 2),
+      first: AppTextField(
+        controller: fields['courtesy'],
+        label: l10n.billingCustomerCourtesy,
+      ),
+      second: AppTextField(
+        controller: fields['firstName'],
+        label: l10n.personalInfoFirstName,
+        autofillHints: const [AutofillHints.givenName],
+      ),
     ),
     const FormGap.small(),
     AppTextField(
@@ -186,25 +180,19 @@ class _BillingCustomerForm {
       autofillHints: const [AutofillHints.fullStreetAddress],
     ),
     const FormGap.small(),
-    Row(
-      children: [
-        SizedBox(
-          width: 120,
-          child: AppTextField(
-            controller: fields['postalCode'],
-            label: l10n.personalInfoPostalCode,
-            autofillHints: const [AutofillHints.postalCode],
-          ),
-        ),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(
-          child: AppTextField(
-            controller: fields['city'],
-            label: l10n.billingCustomerCity,
-            autofillHints: const [AutofillHints.addressCity],
-          ),
-        ),
-      ],
+    _FieldPair(
+      labels: (l10n.personalInfoPostalCode, l10n.billingCustomerCity),
+      shares: (2, 3),
+      first: AppTextField(
+        controller: fields['postalCode'],
+        label: l10n.personalInfoPostalCode,
+        autofillHints: const [AutofillHints.postalCode],
+      ),
+      second: AppTextField(
+        controller: fields['city'],
+        label: l10n.billingCustomerCity,
+        autofillHints: const [AutofillHints.addressCity],
+      ),
     ),
     const FormGap.small(),
     CountryField(
@@ -236,32 +224,36 @@ class _BillingCustomerForm {
   ];
 
   List<Widget> _tax(AppLocalizations l10n) => [
-    AppTextField(
-      controller: fields['vat'],
-      fieldKey: 'vat',
-      label: l10n.billingCustomerVatId,
-    ),
-    const FormGap.small(),
-    AppTextField(
-      controller: fields['legal'],
-      label: l10n.billingCustomerLegalId,
+    _FieldPair(
+      labels: (l10n.billingCustomerVatId, l10n.billingCustomerLegalId),
+      first: AppTextField(
+        controller: fields['vat'],
+        fieldKey: 'vat',
+        label: l10n.billingCustomerVatId,
+      ),
+      second: AppTextField(
+        controller: fields['legal'],
+        label: l10n.billingCustomerLegalId,
+      ),
     ),
   ];
 
   List<Widget> _contact(AppLocalizations l10n) => [
-    AppTextField(
-      controller: fields['email'],
-      fieldKey: 'email',
-      label: l10n.billingCustomerEmail,
-      keyboardType: TextInputType.emailAddress,
-      autofillHints: const [AutofillHints.email],
-    ),
-    const FormGap.small(),
-    AppTextField(
-      controller: fields['phone'],
-      label: l10n.billingCustomerPhone,
-      keyboardType: TextInputType.phone,
-      autofillHints: const [AutofillHints.telephoneNumber],
+    _FieldPair(
+      labels: (l10n.billingCustomerEmail, l10n.billingCustomerPhone),
+      first: AppTextField(
+        controller: fields['email'],
+        fieldKey: 'email',
+        label: l10n.billingCustomerEmail,
+        keyboardType: TextInputType.emailAddress,
+        autofillHints: const [AutofillHints.email],
+      ),
+      second: AppTextField(
+        controller: fields['phone'],
+        label: l10n.billingCustomerPhone,
+        keyboardType: TextInputType.phone,
+        autofillHints: const [AutofillHints.telephoneNumber],
+      ),
     ),
   ];
 
@@ -304,6 +296,52 @@ class _BillingCustomerForm {
       ),
     ];
   }
+}
+
+/// Two short fields of the editor side by side, sharing the row by [shares], where each holds its label whole;
+/// one under the other where a label would be cut.
+class _FieldPair extends StatelessWidget {
+  const _FieldPair({required this.labels, required this.first, required this.second, this.shares = (1, 1)});
+
+  final (String, String) labels;
+  final (int, int) shares;
+  final Widget first;
+  final Widget second;
+
+  // content-fit: the room a field's own padding takes from its label, on both sides
+  static const double _labelInset = 2 * AppSpacing.md;
+
+  /// Whether [label] is whole on one line in a field [width] wide, at the reader's text size.
+  bool _whole(BuildContext context, String label, double width) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: Theme.of(context).textTheme.bodyLarge),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final whole = painter.width <= width - _labelInset;
+    painter.dispose();
+    return whole;
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final part = (box.maxWidth - AppSpacing.md) / (shares.$1 + shares.$2);
+      final beside = _whole(context, labels.$1, part * shares.$1) && _whole(context, labels.$2, part * shares.$2);
+      if (!beside) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [first, const FormGap.small(), second]);
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          Expanded(flex: shares.$1, child: first),
+          Expanded(flex: shares.$2, child: second),
+        ],
+      );
+    },
+  );
 }
 
 String _problemText(AppLocalizations l10n, BillingPartyProblem problem) =>

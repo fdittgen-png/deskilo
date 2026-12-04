@@ -1,31 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4164 A2 -- the billing customers on a screen of their own (`/money/customers`):
-// the people and businesses the business invoices, with or without an account.
-// The list is read under the rights that already read the customers' money; the
-// add and edit doors need `manageBillingCustomers`. A list that could not be read
-// says so: it is never shown as "no customers".
+// the people and businesses the business invoices, with or without an account,
+// as a table at the desk and cards on a phone. A customer opens as a record
+// everyone the page admits may read: beside the table on a large window, as the
+// page below it (the bar then leads back to the list). The record has no address
+// of its own: it is kept by the page, so a window dragged narrow and wide again
+// keeps it open. The add and edit doors need `manageBillingCustomers`. A list
+// that could not be read says so: it is never shown as "no customers".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/parties/customer_capacity.dart';
-import '../../../../core/text/collation.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/storage/pane_width_store.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/loading_view.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
-import '../widgets/billing_access_dialog.dart';
+import '../widgets/billing_customer_record.dart';
 import '../widgets/billing_customer_sheet.dart';
-import '../widgets/billing_party_link_dialog.dart';
+import '../widgets/billing_customers_table.dart';
 import 'money_view_data.dart';
 
 class BillingCustomersScreen extends ConsumerStatefulWidget {
@@ -38,204 +43,189 @@ class BillingCustomersScreen extends ConsumerStatefulWidget {
 
 class _BillingCustomersScreenState
     extends ConsumerState<BillingCustomersScreen> {
-  final _search = TextEditingController();
+  /// The customer whose record is open, by its id; null when none is.
+  String? _open;
 
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
+  void _close() => setState(() => _open = null);
 
-  bool _matches(BillingParty p, String query) {
-    if (query.isEmpty) return true;
-    final d = p.draft;
-    return [p.displayName, d.city, d.email, d.vatId, d.countryCode].any(
-      (field) => foldForSearch(field).contains(query),
+  /// Opens the editor of [existing], or of a new customer.
+  Future<void> _edit(String workspaceId, BillingParty? existing) async {
+    final saved = await showBillingCustomerSheet(
+      context,
+      commands: ref.read(billingCustomerCommandProvider),
+      workspaceId: workspaceId,
+      existing: existing,
+      canSetCapacity: ref
+          .read(myPermissionsProvider)
+          .contains(WorkspacePermission.issueInvoices),
     );
+    if (saved && mounted) ref.invalidate(billingCustomersProvider(workspaceId));
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final held = MoneyViewData.purchasePermissionNames(ref);
-    final canManage = held.contains('manageBillingCustomers');
-    final canSetCapacity = held.contains('issueInvoices');
-    Future<void> open(BillingParty? existing) async {
-      final id = workspace?.id;
-      if (id == null) return;
-      final saved = await showBillingCustomerSheet(
-        context,
-        commands: ref.read(billingCustomerCommandProvider),
-        workspaceId: id,
-        existing: existing,
-        canSetCapacity: canSetCapacity,
-      );
-      if (saved) ref.invalidate(billingCustomersProvider(id));
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.billingCustomersTitle),
-        actions: [
-          if (canManage && workspace != null)
-            OutlinedButton.icon(
-              key: const ValueKey('billing-customer-add'),
-              onPressed: () => open(null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.billingCustomersAdd),
-            ),
-          HelpDot(
-            l10n.billingCustomersTitle,
-            anchor: HelpAnchor.moneyBillingCustomers,
-          ),
-        ],
-      ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                child: _body(context, workspace.id, canManage, open),
+    final canManage = ref
+        .watch(myPermissionsProvider)
+        .contains(WorkspacePermission.manageBillingCustomers);
+    final customers = workspace == null
+        ? null
+        : ref.watch(billingCustomersProvider(workspace.id));
+    final open = customers?.value
+        ?.where((p) => p.subjectId == _open)
+        .firstOrNull; // empty-ok: a customer no longer in the list closes its record
+    // Below a large window the open record is the page: its bar leads back.
+    final asPage = open != null && !recordBesideList(context);
+    final add = canManage && workspace != null && !asPage
+        ? () => _edit(workspace.id, null)
+        : null;
+    const addKey = ValueKey('billing-customer-add');
+    // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
+    final addBelow = WindowClass.of(context) == WindowClass.compact;
+    final help = HelpDot(
+      l10n.billingCustomersTitle,
+      anchor: HelpAnchor.moneyBillingCustomers,
+    );
+    return PopScope(
+      // the platform's Back closes a record shown as the page before it leaves the page
+      canPop: !asPage,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: Scaffold(
+        appBar: asPage
+            ? AppBar(
+                leading: BackButton(
+                  key: const ValueKey('billing-customer-back'),
+                  onPressed: _close,
+                ),
+                title: PageTitle(l10n.billingCustomersTitle),
+                actions: [help],
+              )
+            : pageBar(
+                context,
+                title: l10n.billingCustomersTitle,
+                actions: [
+                  if (add != null && !addBelow)
+                    pageBarAction(
+                      key: addKey,
+                      label: l10n.billingCustomersAdd,
+                      onPressed: add,
+                    ),
+                  help,
+                ],
               ),
-            ),
+        bottomNavigationBar: add != null && addBelow
+            ? BottomActionBar(
+                actions: [
+                  FilledButton(
+                    key: addKey,
+                    onPressed: add,
+                    child: Text(l10n.billingCustomersAdd),
+                  ),
+                ],
+              )
+            : null,
+        body: workspace == null || customers == null
+            ? const LoadingView()
+            : _Customers(
+                workspaceId: workspace.id,
+                customers: customers,
+                open: open,
+                asPage: asPage,
+                canManage: canManage,
+                onOpen: (id) => setState(() => _open = id),
+                onClose: _close,
+                onEdit: (p) => _edit(workspace.id, p),
+              ),
+      ),
     );
   }
+}
 
-  Widget _body(
-    BuildContext context,
-    String workspaceId,
-    bool canManage,
-    Future<void> Function(BillingParty?) open,
-  ) {
+/// The customers' table with the [open] record: beside it on a large window,
+/// over it as the page ([asPage]) below.
+class _Customers extends ConsumerWidget {
+  const _Customers({
+    required this.workspaceId,
+    required this.customers,
+    required this.open,
+    required this.asPage,
+    required this.canManage,
+    required this.onOpen,
+    required this.onClose,
+    required this.onEdit,
+  });
+
+  final String workspaceId;
+  final AsyncValue<List<BillingParty>> customers;
+  final BillingParty? open;
+  final bool asPage;
+  final bool canManage;
+  final ValueChanged<String> onOpen;
+  final VoidCallback onClose;
+  final ValueChanged<BillingParty> onEdit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final customers = ref.watch(billingCustomersProvider(workspaceId));
-    // #4168 — the customers whose business confirmed the link.
-    final verified = {
-      for (final l in ref.watch(billingPartyLinksProvider(workspaceId)).value ??
-          const <BillingPartyLink>[])
-        if (l.state == BillingPartyLinkState.confirmed) l.subjectId,
+    // #4168 — the live link of each customer to the business it is.
+    final links = {
+      for (final l
+          in ref.watch(billingPartyLinksProvider(workspaceId)).value ??
+              const <BillingPartyLink>[])
+        if (l.isLive) l.subjectId: l,
     };
-    return Column(
+    Widget record(BillingParty p, {VoidCallback? onClose}) =>
+        BillingCustomerRecord(
+          workspaceId: workspaceId,
+          customer: p,
+          link: links[p.subjectId],
+          canManage: canManage,
+          onEdit: () => onEdit(p),
+          onClose: onClose,
+        );
+    final shown = open;
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.sm,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.billingCustomersNoAccount,
-                style: Theme.of(context).textTheme.bodyMedium,
+        // The list stays built under a record shown as the page: what was typed in its filter and where it was
+        // scrolled to are there on the way back.
+        Offstage(
+          offstage: asPage,
+          child: ExcludeFocus(
+            excluding: asPage,
+            child: ListDetailScaffold(
+              id: 'billing-customers',
+              paneStore: ref.watch(paneWidthStoreProvider),
+              list: AsyncReadBody(
+                value: customers,
+                isEmpty: (all) => all.isEmpty,
+                refusal: (error) => error is BillingCustomerRefusal
+                    ? l10n.billingCustomerNotAllowed
+                    : null,
+                retryKey: const ValueKey('billing-customers-retry'),
+                onRetry: () =>
+                    ref.invalidate(billingCustomersProvider(workspaceId)),
+                data: (all) => BillingCustomersTable(
+                  customers: all,
+                  links: {
+                    for (final link in links.values) link.subjectId: link.state,
+                  },
+                  onOpen: onOpen,
+                ),
               ),
-              const FormGap(),
-              AppTextField(
-                key: const ValueKey('billing-customers-search'),
-                controller: _search,
-                label: l10n.billingCustomersSearch,
-                onChanged: (_) => setState(() {}),
-              ),
-            ],
+              selected: asPage ? null : shown?.subjectId,
+              onClose: onClose,
+              // the pane may outlive its record by the frames of its closing
+              detail: (context, id) => shown == null || shown.subjectId != id
+                  ? const SizedBox.shrink()
+                  : record(shown, onClose: onClose),
+            ),
           ),
         ),
-        Expanded(
-          child: AsyncReadBody(
-            value: customers,
-            isEmpty: (all) => all.isEmpty,
-            refusal: (error) => error is BillingCustomerRefusal
-                ? l10n.billingCustomerNotAllowed
-                : null,
-            retryKey: const ValueKey('billing-customers-retry'),
-            onRetry: () =>
-                ref.invalidate(billingCustomersProvider(workspaceId)),
-            data: (all) {
-              final query = foldForSearch(_search.text.trim());
-              final shown = [
-                for (final p in all)
-                  if (_matches(p, query)) p,
-              ];
-              if (all.isEmpty) {
-                return EmptyState(
-                  key: const ValueKey('billing-customers-empty'),
-                  icon: Icons.storefront_outlined,
-                  title: l10n.billingCustomersEmpty,
-                );
-              }
-              return ListView.separated(
-                itemCount: shown.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, i) {
-                  final p = shown[i];
-                  final d = p.draft;
-                  final place = [
-                    d.street,
-                    '${d.postalCode} ${d.city}'.trim(),
-                    d.countryCode,
-                  ].where((s) => s.isNotEmpty).join(', ');
-                  return ListTile(
-                    key: ValueKey('billing-customer-row-${p.subjectId}'),
-                    title: Text(p.displayName),
-                    subtitle: switch ((place.isEmpty, verified.contains(p.subjectId))) {
-                      (true, false) => null,
-                      (false, false) => Text(place),
-                      (true, true) => Text(
-                        l10n.billingCustomerLinkVerified,
-                        key: ValueKey('billing-customer-verified-${p.subjectId}'),
-                      ),
-                      (false, true) => Text(
-                        '$place · ${l10n.billingCustomerLinkVerified}',
-                        key: ValueKey('billing-customer-verified-${p.subjectId}'),
-                      ),
-                    },
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        switch (CustomerCapacity.fromWire(p.capacity)) {
-                          CustomerCapacity.business =>
-                            Text(l10n.billingCustomerBusiness),
-                          CustomerCapacity.consumer =>
-                            Text(l10n.billingCustomerConsumer),
-                          null => const SizedBox.shrink(),
-                        },
-                        // #4168 — the link to the business the customer is.
-                        if (canManage)
-                          IconButton(
-                            key: ValueKey('billing-customer-link-${p.subjectId}'),
-                            tooltip: l10n.billingCustomerLinkAction,
-                            icon: const Icon(Icons.link_outlined),
-                            onPressed: () => showBillingPartyLinkDialog(
-                              context,
-                              workspaceId: workspaceId,
-                              customer: p,
-                            ),
-                          ),
-                        // #4164 B2 — the customer's own account access.
-                        if (canManage)
-                          IconButton(
-                            key: ValueKey('billing-customer-access-${p.subjectId}'),
-                            tooltip: l10n.billingAccessAction,
-                            icon: const Icon(Icons.key_outlined),
-                            onPressed: () => showBillingAccessDialog(
-                              context,
-                              commands: ref.read(billingAccessCommandProvider),
-                              workspaceId: workspaceId,
-                              customer: p,
-                              now: ref.read(clockProvider).now,
-                            ),
-                          ),
-                      ],
-                    ),
-                    onTap: canManage ? () => open(p) : null,
-                  );
-                },
-              );
-            },
-          ),
-        ),
+        if (asPage && shown != null) Positioned.fill(child: record(shown)),
       ],
     );
   }

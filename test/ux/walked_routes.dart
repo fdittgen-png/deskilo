@@ -130,7 +130,7 @@ const List<DeskWalkPage> deskWalkPages = [
     'purchase-approvals',
   ),
   ('/money/suppliers', PageKind.records, 'money', 'suppliers'),
-  ('/money/customers', PageKind.document, 'money', 'customers'),
+  ('/money/customers', PageKind.records, 'money', 'customers'),
   // #4161 — the stock records, and one movement at its address.
   ('/stock', PageKind.document, 'stock', 'stock'),
   // #4299 — the pages of the Stock group.

@@ -24,6 +24,7 @@
   "billingCustomerLinkSend": "Demander à l’entreprise",
   "billingCustomerLinkVerified": "Entreprise vérifiée",
   "billingCustomerLinkNone": "Non lié à une entreprise.",
+  "billingCustomerLinkEndAsk": "Mettre fin au lien entre {name} et son entreprise ? Le client n'est plus marqué comme entreprise vérifiée. Les factures et l'accès par compte restent tels quels.",
   "businessLinkCodesTitle": "Codes de liaison pour les fournisseurs",
   "businessLinkCodesSubtitle": "Créez un code pour un fournisseur qui vous facture : avec lui, le fournisseur demande à lier sa fiche client à cette entreprise. Un code sert une fois, dure deux semaines et peut être révoqué. Vous confirmez ou refusez chaque demande, et un lien n’accorde rien ici.",
   "businessLinkCodeMake": "Créer un code",

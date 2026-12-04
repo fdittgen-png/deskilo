@@ -750,14 +750,14 @@ Choose **View supplier payables** to see that supplier's bills and their remaini
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to edit it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
 <!-- anchor: user.money.customers.access -->
 ### Account access for a billing customer
 
 **Audience:** Administrator · Owner
 
-Open **Sales & collections** and then **Billing customers**, and choose the key beside a customer (**Account access**). This is where you let a customer read their own invoices from their own account, without making them a member. You need the right to manage billing customers.
+Open **Sales & collections** and then **Billing customers**, open a customer and choose **Manage** under **Account access**. This is where you let a customer read their own invoices from their own account, without making them a member. You need the right to manage billing customers.
 
 Choose **Create an invitation code**. The code is shown once, with its last day: give it to the customer now, because it cannot be read again. The customer enters it in **Use a billing code** under **My finances**, checks who invites them and accepts. Until then the invitation only waits. A code can be used by one account; one customer can be read by several accounts, each invited on its own, and one account can read several customers, so a person buying personally and for a company keeps two separate debtors.
 
@@ -775,7 +775,7 @@ When a customer you invoice is a business that also uses the app, you can ask it
 **Steps**
 
 1. Ask the customer for a link code. An administrator of that business opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
-2. Open **Sales & collections**, then **Billing customers**, and choose the link beside the customer (**Link to its business**). You need the right to manage billing customers.
+2. Open **Sales & collections**, then **Billing customers**, open the customer and choose **Manage** under **Business link**. You need the right to manage billing customers.
 3. Type or paste the code and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
 4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
 

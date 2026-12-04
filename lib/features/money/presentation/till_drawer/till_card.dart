@@ -161,6 +161,7 @@ class TillCard extends ConsumerWidget {
           id: _menuId('drawer-edit-${till.id}'),
           label: l10n.tillDrawerEditTill,
           icon: Icons.edit_outlined,
+          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
           onSelected: () => showTillEditSheet(
             context,
             ref.read(tillDrawerCommandsProvider(workspaceId)),
@@ -174,6 +175,7 @@ class TillCard extends ConsumerWidget {
           id: _menuId('drawer-layout-${till.id}'),
           label: l10n.tillLayoutEdit,
           icon: Icons.dashboard_customize_outlined,
+          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
           onSelected: () =>
               context.push(Routes.tillLayoutOf(till.id, till.name)),
         ),
