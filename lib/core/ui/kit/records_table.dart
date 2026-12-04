@@ -57,8 +57,15 @@ class RecordsTable<T> extends StatefulWidget {
     this.columnStore,
     this.initialQuery = const RecordsQuery(),
     this.onShown,
+    this.filterKey,
+    this.filterHint,
     super.key,
   });
+
+  /// The filter field's own key and hint, where a page names its search;
+  /// the table's otherwise.
+  final Key? filterKey;
+  final String? filterHint;
 
   /// #3614 — told the keys of the rows shown, in their order, each time
   /// they are drawn: a record beside the table moves along them.
@@ -260,19 +267,12 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
         runSpacing: AppSpacing.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          SizedBox(
-            width: _filterWidth,
-            child: TextField(
-              key: const ValueKey('records-filter'),
-              controller: _filter,
-              focusNode: _filterFocus,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.filter_list),
-                hintText: l10n.recordsFilter,
-                isDense: true,
-              ),
-              onChanged: (t) => _c.setQuery(_c.query.copyWith(text: t)),
-            ),
+          RecordsFilterField(
+            controller: _filter,
+            focusNode: _filterFocus,
+            fieldKey: widget.filterKey,
+            hint: widget.filterHint,
+            onChanged: (t) => _c.setQuery(_c.query.copyWith(text: t)),
           ),
           for (final c in widget.chips)
             FilterChip(
@@ -494,6 +494,3 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     );
   }
 }
-
-/// The filter field's width beside the chips.
-const double _filterWidth = 280;

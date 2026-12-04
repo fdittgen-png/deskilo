@@ -3096,6 +3096,7 @@
   "billingAccessReasonTooLong": "Der Grund ist zu lang. Kürzen Sie ihn; nichts wurde geändert.",
   "billingAccessRequestReused": "Diese Anfrage wurde schon für eine andere Einladung verwendet. Schließen Sie dieses Fenster und öffnen Sie es erneut; nichts wurde geändert.",
   "billingAccessRevoke": "Zugang beenden",
+  "billingAccessRevokeAsk": "Diesen Zugang zu den Rechnungen von {name} beenden? Ab jetzt liest das Konto sie nicht mehr. Nichts wird gelöscht.",
   "billingAccessRevokeNote": "Das Beenden des Zugangs löscht nichts: Die Rechnungen und ihr Verlauf bleiben unverändert.",
   "billingAccessRevoked": "Zugang beendet am {date}",
   "billingAccessSectionNote": "Rechnungen, die ein Betrieb auf Sie ausgestellt hat, gelesen über den Zugang, den er Ihnen gegeben hat. Sie zählen nicht zu dem, was Sie als Mitglied schulden.",
@@ -3126,16 +3127,20 @@
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
+  "billingCustomerIdentity": "Identität",
   "billingCustomerLastName": "Nachname",
   "billingCustomerLegalId": "Handelsregisternummer",
   "billingCustomerLinkAction": "Mit seinem Unternehmen verknüpfen",
   "billingCustomerLinkCodeField": "Der Verknüpfungscode, den es Ihnen gegeben hat",
   "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.",
+  "billingCustomerLinkEndAsk": "Die Verknüpfung zwischen {name} und seinem Unternehmen beenden? Der Kunde ist nicht mehr als bestätigtes Unternehmen markiert. Rechnungen und Kontozugang bleiben, wie sie sind.",
   "billingCustomerLinkIntro": "Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um einen Verknüpfungscode: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.",
   "billingCustomerLinkNone": "Nicht mit einem Unternehmen verknüpft.",
+  "billingCustomerLinkSection": "Unternehmensverknüpfung",
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
+  "billingCustomerManage": "Verwalten",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
@@ -6535,6 +6540,10 @@
         "type": "String"
       }
     }
+  },
+  "engagementLastStep": "Letzter Schritt",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "engagementNoInvoice": "Noch nicht abgerechnet. Das Verfolgen der Arbeit ändert nichts an den Büchern.",
   "@engagementNoInvoice": {
@@ -20737,6 +20746,123 @@
   "servicesTitle": "Leistungen",
   "servicesUsualCapacity": "Übliche Teilnehmerzahl",
   "servicesUsualCapacityRange": "Eine Teilnehmerzahl von 1 bis {max}.",
+  "sessionBookingBook": "Buchen",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Ihr Platz ist gebucht.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Buchung stornieren",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Rechtzeitig storniert.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelledLate": "Verspätet storniert.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Voll} one{Voll · {waiting} wartet} other{Voll · {waiting} warten}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "Ein Platz ist für Sie bis {time} reserviert",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingJoinList": "Auf die Warteliste",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "{position, plural, one{Sie stehen auf der Warteliste, Nummer {position}. Sie werden benachrichtigt, wenn ein Platz frei wird.} other{Sie stehen auf der Warteliste, Nummer {position}. Sie werden benachrichtigt, wenn ein Platz frei wird.}}",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingKeep": "Platz behalten",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "So spät stornieren?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveList": "Liste verlassen",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "Die Antwort kam nicht an. Erneut senden ist sicher: nichts wird doppelt gebucht.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "In den nächsten zwei Wochen ist kein Kurs geplant.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} Platz frei} other{{count} Plätze frei}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingSendAgain": "Erneut senden",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "Die Kurse der nächsten zwei Wochen. Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Platz nehmen",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTitle": "Kurse",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "{position, plural, one{Auf der Warteliste, Nummer {position}} other{Auf der Warteliste, Nummer {position}}}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingYouAreIn": "Sie haben einen Platz",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
+  },
   "sessionHoursAdd": "Zeiten hinzufügen",
   "sessionHoursDateRequired": "Wählen Sie das Datum.",
   "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",

@@ -5439,6 +5439,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingAccessRevoke => 'Zugang beenden';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'Diesen Zugang zu den Rechnungen von $name beenden? Ab jetzt liest das Konto sie nicht mehr. Nichts wird gelöscht.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Das Beenden des Zugangs löscht nichts: Die Rechnungen und ihr Verlauf bleiben unverändert.';
 
@@ -5543,6 +5548,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerIdentity => 'Identität';
+
+  @override
   String get billingCustomerLastName => 'Nachname';
 
   @override
@@ -5560,12 +5568,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'Die Verknüpfung zwischen $name und seinem Unternehmen beenden? Der Kunde ist nicht mehr als bestätigtes Unternehmen markiert. Rechnungen und Kontozugang bleiben, wie sie sind.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um einen Verknüpfungscode: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.';
 
   @override
   String get billingCustomerLinkNone =>
       'Nicht mit einem Unternehmen verknüpft.';
+
+  @override
+  String get billingCustomerLinkSection => 'Unternehmensverknüpfung';
 
   @override
   String get billingCustomerLinkSend => 'Unternehmen anfragen';
@@ -5576,6 +5592,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Bestätigtes Unternehmen';
+
+  @override
+  String get billingCustomerManage => 'Verwalten';
 
   @override
   String get billingCustomerNameNeeded =>
@@ -11073,6 +11092,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String engagementFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
+
+  @override
+  String get engagementLastStep => 'Letzter Schritt';
 
   @override
   String get engagementNoInvoice =>
@@ -34994,6 +35016,117 @@ class AppLocalizationsDe extends AppLocalizations {
   String servicesUsualCapacityRange(String max) {
     return 'Eine Teilnehmerzahl von 1 bis $max.';
   }
+
+  @override
+  String get sessionBookingBook => 'Buchen';
+
+  @override
+  String get sessionBookingBooked => 'Ihr Platz ist gebucht.';
+
+  @override
+  String get sessionBookingCancel => 'Buchung stornieren';
+
+  @override
+  String get sessionBookingCancelled => 'Rechtzeitig storniert.';
+
+  @override
+  String get sessionBookingCancelledLate => 'Verspätet storniert.';
+
+  @override
+  String get sessionBookingFailed =>
+      'Das hat nicht geklappt. Versuchen Sie es erneut.';
+
+  @override
+  String sessionBookingFull(int waiting) {
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'Voll · $waiting warten',
+      one: 'Voll · $waiting wartet',
+      zero: 'Voll',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionBookingHeldForYou(String time) {
+    return 'Ein Platz ist für Sie bis $time reserviert';
+  }
+
+  @override
+  String get sessionBookingJoinList => 'Auf die Warteliste';
+
+  @override
+  String sessionBookingJoined(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other:
+          'Sie stehen auf der Warteliste, Nummer $position. Sie werden benachrichtigt, wenn ein Platz frei wird.',
+      one:
+          'Sie stehen auf der Warteliste, Nummer $position. Sie werden benachrichtigt, wenn ein Platz frei wird.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingKeep => 'Platz behalten';
+
+  @override
+  String get sessionBookingLateBody =>
+      'Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.';
+
+  @override
+  String get sessionBookingLateTitle => 'So spät stornieren?';
+
+  @override
+  String get sessionBookingLeaveList => 'Liste verlassen';
+
+  @override
+  String get sessionBookingLost =>
+      'Die Antwort kam nicht an. Erneut senden ist sicher: nichts wird doppelt gebucht.';
+
+  @override
+  String get sessionBookingNone =>
+      'In den nächsten zwei Wochen ist kein Kurs geplant.';
+
+  @override
+  String sessionBookingPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze frei',
+      one: '$count Platz frei',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingSendAgain => 'Erneut senden';
+
+  @override
+  String get sessionBookingSubtitle =>
+      'Die Kurse der nächsten zwei Wochen. Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.';
+
+  @override
+  String get sessionBookingTakePlace => 'Platz nehmen';
+
+  @override
+  String get sessionBookingTitle => 'Kurse';
+
+  @override
+  String sessionBookingWaitingAt(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other: 'Auf der Warteliste, Nummer $position',
+      one: 'Auf der Warteliste, Nummer $position',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingYouAreIn => 'Sie haben einen Platz';
 
   @override
   String get sessionHoursAdd => 'Zeiten hinzufügen';

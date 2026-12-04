@@ -112,6 +112,15 @@
   "@billingCustomerLinkNone": {
     "description": "#4168 the customer has no live link."
   },
+  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.",
+  "@billingCustomerLinkEndAsk": {
+    "description": "#4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "businessLinkCodesTitle": "Link codes for suppliers",
   "@businessLinkCodesTitle": {
     "description": "#4565 title of the settings tile and the screen part where an admin makes link codes for suppliers."

@@ -237,5 +237,122 @@
   "settingHintSessionsMinParticipantsCheckHours": "Combien d'heures avant un cours son nombre de participants est comparé au minimum.",
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "sessionBookingTitle": "Cours",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "Les cours des deux prochaines semaines. Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "Aucun cours n'est prévu dans les deux prochaines semaines.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingYouAreIn": "Vous avez une place",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "{position, plural, one{Sur la liste d'attente, numéro {position}} other{Sur la liste d'attente, numéro {position}}}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "Une place vous est réservée jusqu'à {time}",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} place restante} other{{count} places restantes}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Complet} one{Complet · {waiting} en attente} other{Complet · {waiting} en attente}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingLeaveList": "Quitter la liste",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Annuler la réservation",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Prendre la place",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBook": "Réserver",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoinList": "Liste d'attente",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "Annuler si tard ?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "Le délai d'annulation est dépassé. Selon la règle de l'entreprise, la séance utilisée par cette réservation peut rester décomptée.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingKeep": "Garder ma place",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "{position, plural, one{Vous êtes sur la liste d'attente, numéro {position}. Vous serez prévenu si une place se libère.} other{Vous êtes sur la liste d'attente, numéro {position}. Vous serez prévenu si une place se libère.}}",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingCancelledLate": "Annulé tardivement.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Annulé à temps.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Votre place est réservée.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "Cela n'a pas fonctionné. Réessayez.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : rien n'est réservé deux fois.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSendAgain": "Renvoyer",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
   }
 }

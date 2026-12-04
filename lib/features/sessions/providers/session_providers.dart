@@ -15,6 +15,10 @@ import '../domain/session_timetable.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
+// #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
+export '../domain/session_booking.dart';
+export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
+export 'session_booking_providers.dart' show sessionBookingPortProvider;
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(

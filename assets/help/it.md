@@ -3021,13 +3021,13 @@ Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli im
 
 Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le persone e le aziende a cui si fattura, con o senza account. Non sono membri: non hanno un account, non vedono nulla dell'attività e non contano tra i membri.
 
-Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. La partita IVA è controllata solo nella forma, mai verificata. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per modificarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
+Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. La partita IVA è controllata solo nella forma, mai verificata. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
 
 ### Accesso con account per un cliente fatturato
 
 **Destinatari:** Amministratore · Proprietario
 
-Apra **Vendite e incassi** e poi **Clienti fatturati**, e scelga la chiave accanto a un cliente (**Accesso con account**). Qui permette a un cliente di leggere le proprie fatture dal proprio account, senza farne un membro. Serve il diritto di gestire i clienti fatturati.
+Apra **Vendite e incassi** e poi **Clienti fatturati**, apra un cliente e scelga **Gestire** sotto **Accesso con account**. Qui permette a un cliente di leggere le proprie fatture dal proprio account, senza farne un membro. Serve il diritto di gestire i clienti fatturati.
 
 Scelga **Creare un codice d'invito**. Il codice viene mostrato una sola volta, con il suo ultimo giorno: lo consegni subito al cliente, perché non può essere riletto. Il cliente lo inserisce in **Usare un codice di fatturazione**, sotto **Le mie finanze**, verifica chi lo invita e accetta. Fino ad allora l'invito resta in attesa. Un codice vale per un account; un cliente può essere letto da più account, ciascuno invitato a parte, e un account può leggere più clienti: chi acquista a titolo personale e per un'azienda mantiene due debitori distinti.
 
@@ -3044,7 +3044,7 @@ Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, pu
 **Passaggi**
 
 1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
-2. Apra **Vendite e incassi** e poi **Clienti fatturati**, e scelga il collegamento accanto al cliente (**Collega alla sua azienda**). Le serve il diritto di gestire i clienti fatturati.
+2. Apra **Vendite e incassi** e poi **Clienti fatturati**, apra il cliente e scelga **Gestire** sotto **Collegamento aziendale**. Le serve il diritto di gestire i clienti fatturati.
 3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
 4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
 
@@ -4455,6 +4455,25 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
+### Lezioni
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
+
+**Passaggi**
+
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
+3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+
+**Da sapere**
+
+- Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
+- Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
 
 ### Registri della privacy
 

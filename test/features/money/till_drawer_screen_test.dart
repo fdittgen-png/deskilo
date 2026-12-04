@@ -36,6 +36,10 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
+  // a till's editor and its lay-out are entries of the card's menu
+  for (final entry in const ['drawer-edit-', 'drawer-layout-']) {
+    if (key.startsWith(entry)) await _tap(tester, 'drawer-menu-${key.substring(entry.length)}');
+  }
   await tester.ensureVisible(find.byKey(ValueKey(key)));
   await tester.tap(find.byKey(ValueKey(key)));
   await _settle(tester);

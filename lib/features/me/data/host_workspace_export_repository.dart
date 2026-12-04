@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/backend/connected_target.dart';
 import '../../../core/backend/connection_outcome.dart';
 import '../../../core/backend/context_clients.dart';
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_names.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -45,7 +46,9 @@ Future<ResolvedWorkspaceHost> resolveWorkspaceExportHost(
 @visibleForTesting
 WorkspaceExportFailure? workspaceExportRefusalOf(PostgrestException e) =>
     switch (e.code) {
-      // #3278 — a 42501 that says why: read before the generic forbidden.
+      // #3632 — the coded refusal of a server since 1080
+      DkCode.dkz01 => WorkspaceExportFailure.selfServiceOff,
+      // #3278 — a 42501 that says why (a server before 1080): read before the generic forbidden.
       PgCode.insufficientPrivilege when e.message.contains('privacy_self_service_off') =>
         WorkspaceExportFailure.selfServiceOff,
       PgCode.insufficientPrivilege => WorkspaceExportFailure.forbidden,

@@ -7103,6 +7103,15 @@
   "@billingAccessRevoke": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessRevokeAsk": "End this access to the invoices of {name}? From now on the account no longer reads them. Nothing is erased.",
+  "@billingAccessRevokeAsk": {
+    "description": "the billing access of a customer (#4625): the question asked before an access is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "billingAccessRevokeNote": "Ending access erases nothing: the invoices and their history stay as they are.",
   "@billingAccessRevokeNote": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -7238,6 +7247,10 @@
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerIdentity": "Identity",
+  "@billingCustomerIdentity": {
+    "description": "the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed"
+  },
   "billingCustomerLastName": "Last name",
   "@billingCustomerLastName": {
     "description": "the billing customers screen and editor (#4164)"
@@ -7258,6 +7271,15 @@
   "@billingCustomerLinkConflict": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
   },
+  "billingCustomerLinkEndAsk": "End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.",
+  "@billingCustomerLinkEndAsk": {
+    "description": "#4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "billingCustomerLinkIntro": "When the customer is a business that uses this app, ask it for a link code: it confirms or refuses. A link grants nothing to either side.",
   "@billingCustomerLinkIntro": {
     "description": "#4168 explains the link dialog."
@@ -7265,6 +7287,10 @@
   "billingCustomerLinkNone": "Not linked to a business.",
   "@billingCustomerLinkNone": {
     "description": "#4168 the customer has no live link."
+  },
+  "billingCustomerLinkSection": "Business link",
+  "@billingCustomerLinkSection": {
+    "description": "the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is"
   },
   "billingCustomerLinkSend": "Ask the business",
   "@billingCustomerLinkSend": {
@@ -7277,6 +7303,10 @@
   "billingCustomerLinkVerified": "Verified business",
   "@billingCustomerLinkVerified": {
     "description": "#4168 marks a customer whose business confirmed the link."
+  },
+  "billingCustomerManage": "Manage",
+  "@billingCustomerManage": {
+    "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
   },
   "billingCustomerNameNeeded": "Enter a company or a name.",
   "@billingCustomerNameNeeded": {
@@ -14493,6 +14523,10 @@
         "type": "String"
       }
     }
+  },
+  "engagementLastStep": "Last step",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "engagementNoInvoice": "Not invoiced yet. Following the work changes nothing in the books.",
   "@engagementNoInvoice": {
@@ -45255,6 +45289,123 @@
         "example": "1000"
       }
     }
+  },
+  "sessionBookingBook": "Book",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Your place is booked.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Cancel booking",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Cancelled in time.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelledLate": "Cancelled late.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "That did not work. Try again.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Full} one{Full · {waiting} waiting} other{Full · {waiting} waiting}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "A place is held for you until {time}",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingJoinList": "Join the waiting list",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingKeep": "Keep my place",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "The time to cancel in time has passed. Under the business's rule, the session this booking used may stay spent.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "Cancel this late?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveList": "Leave the list",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "The answer did not arrive. Sending it again is safe: nothing is booked twice.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "No class is planned in the next two weeks.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} place left} other{{count} places left}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingSendAgain": "Send again",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Take the place",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTitle": "Classes",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingYouAreIn": "You have a place",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
   },
   "sessionHoursAdd": "Add hours",
   "@sessionHoursAdd": {

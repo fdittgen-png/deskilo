@@ -718,6 +718,26 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.booking -->
+### Kurse
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf die Warteliste eines vollen Kurses und stornieren.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten.
+2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
+3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
+
+**Gut zu wissen**
+
+- Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
+- Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
+- Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
+- Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
 

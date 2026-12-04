@@ -57,6 +57,7 @@ import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_item_groups.dart';
 import 'data/demo_money.dart';
+import 'data/demo_sessions.dart';
 import 'data/demo_stock_candidates.dart';
 import 'data/demo_stock_code_resolver.dart';
 import 'data/demo_stock_config_commands.dart';
@@ -96,7 +97,6 @@ import 'data/series_previewer.dart';
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
-import 'demo_session_overrides.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods, seedDemoDeliveredGoods;
@@ -302,7 +302,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).taxReporting,
   ),
   commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),
-  ...demoSessionOverrides(money, (ref) => ref.read(currentWorkspaceProvider).value?.timezone), // #3630, #3631
+  ...demoSessionOverrides(money, (ref) => ref.read(currentWorkspaceProvider).value?.timezone), // #3630, #3631, #3632
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

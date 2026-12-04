@@ -750,14 +750,14 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
 
-Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Le numéro de TVA n'est contrôlé que dans sa forme, jamais vérifié. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour le modifier. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Le numéro de TVA n'est contrôlé que dans sa forme, jamais vérifié. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
 
 <!-- anchor: user.money.customers.access -->
 ### Accès par compte d'un client facturé
 
 **Public:** Administrateur·rice · Propriétaire
 
-Ouvrez **Ventes et encaissements** puis **Clients facturés**, et choisissez la clé à côté d'un client (**Accès par compte**). C'est ici que vous permettez à un client de lire ses propres factures depuis son propre compte, sans en faire un membre. Il faut le droit de gérer les clients facturés.
+Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez un client et choisissez **Gérer** sous **Accès par compte**. C'est ici que vous permettez à un client de lire ses propres factures depuis son propre compte, sans en faire un membre. Il faut le droit de gérer les clients facturés.
 
 Choisissez **Créer un code d'invitation**. Le code s'affiche une seule fois, avec son dernier jour : remettez-le au client tout de suite, car il ne peut plus être relu. Le client le saisit dans **Utiliser un code de facturation** sous **Mes finances**, vérifie qui l'invite et accepte. D'ici là, l'invitation attend. Un code ne sert qu'à un compte ; un client peut être lu par plusieurs comptes, invités chacun à part, et un compte peut lire plusieurs clients : une personne qui achète pour elle-même et pour une entreprise garde donc deux débiteurs distincts.
 
@@ -775,7 +775,7 @@ Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'applic
 **Étapes**
 
 1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
-2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, et choisissez le lien à côté du client (**Lier à son entreprise**). Il vous faut le droit de gérer les clients facturés.
+2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez le client et choisissez **Gérer** sous **Lien entreprise**. Il vous faut le droit de gérer les clients facturés.
 3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
 4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
 

@@ -718,6 +718,26 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.booking -->
+### Lezioni
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
+
+**Passaggi**
+
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
+3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+
+**Da sapere**
+
+- Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
+- Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
 

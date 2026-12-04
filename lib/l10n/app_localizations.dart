@@ -8465,6 +8465,12 @@ abstract class AppLocalizations {
   /// **'End access'**
   String get billingAccessRevoke;
 
+  /// the billing access of a customer (#4625): the question asked before an access is ended; {name} is the customer
+  ///
+  /// In en, this message translates to:
+  /// **'End this access to the invoices of {name}? From now on the account no longer reads them. Nothing is erased.'**
+  String billingAccessRevokeAsk(String name);
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -8645,6 +8651,12 @@ abstract class AppLocalizations {
   /// **'This customer is no longer one of yours. Nothing was saved.'**
   String get billingCustomerGone;
 
+  /// the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get billingCustomerIdentity;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8675,6 +8687,12 @@ abstract class AppLocalizations {
   /// **'This link request was already sent with other details. Nothing was saved.'**
   String get billingCustomerLinkConflict;
 
+  /// #4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer
+  ///
+  /// In en, this message translates to:
+  /// **'End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.'**
+  String billingCustomerLinkEndAsk(String name);
+
   /// #4168 explains the link dialog.
   ///
   /// In en, this message translates to:
@@ -8686,6 +8704,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not linked to a business.'**
   String get billingCustomerLinkNone;
+
+  /// the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is
+  ///
+  /// In en, this message translates to:
+  /// **'Business link'**
+  String get billingCustomerLinkSection;
 
   /// #4168 sends the link request.
   ///
@@ -8704,6 +8728,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verified business'**
   String get billingCustomerLinkVerified;
+
+  /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get billingCustomerManage;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -17536,6 +17566,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From quote {reference}'**
   String engagementFromQuote(String reference);
+
+  /// service engagements: the title of the column holding the day of the last step an engagement took
+  ///
+  /// In en, this message translates to:
+  /// **'Last step'**
+  String get engagementLastStep;
 
   /// service engagements (#4178)
   ///
@@ -55409,6 +55445,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get sessionBookingBook;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Your place is booked.'**
+  String get sessionBookingBooked;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get sessionBookingCancel;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled in time.'**
+  String get sessionBookingCancelled;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late.'**
+  String get sessionBookingCancelledLate;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get sessionBookingFailed;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{waiting, plural, =0{Full} one{Full · {waiting} waiting} other{Full · {waiting} waiting}}'**
+  String sessionBookingFull(int waiting);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'A place is held for you until {time}'**
+  String sessionBookingHeldForYou(String time);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waiting list'**
+  String get sessionBookingJoinList;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
+  String sessionBookingJoined(int position);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my place'**
+  String get sessionBookingKeep;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The time to cancel in time has passed. Under the business\'s rule, the session this booking used may stay spent.'**
+  String get sessionBookingLateBody;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this late?'**
+  String get sessionBookingLateTitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the list'**
+  String get sessionBookingLeaveList;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: nothing is booked twice.'**
+  String get sessionBookingLost;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'No class is planned in the next two weeks.'**
+  String get sessionBookingNone;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} place left} other{{count} places left}}'**
+  String sessionBookingPlacesLeft(int count);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sessionBookingSendAgain;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.'**
+  String get sessionBookingSubtitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Take the place'**
+  String get sessionBookingTakePlace;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get sessionBookingTitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
+  String sessionBookingWaitingAt(int position);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'You have a place'**
+  String get sessionBookingYouAreIn;
 
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
   ///

@@ -33,6 +33,7 @@ const _notGuardedYet = <String, String>{
   '/sessions/practitioners': '#3630 a list and a sheet: its widget tests render it at phone width, the rooms at desk width; joins the guards with the sessions guard (S2)',
   '/opening-days': '#3631 the closure days of the availability page on their own: opening_days_screen_test renders them at phone and desk widths',
   '/sessions/timetable': '#3631 a list by day and a sheet: its widget tests render it at phone and desk widths; joins the guards with the sessions guard (S7)',
+  '/sessions/book': '#3632 a list of classes: session_booking_screen_test renders it at phone and desk widths; joins the guards with the sessions guard (S2)',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',
   '/settings/customer-links': '#4168 a list of requests with their answers: its widget tests render it at 390 and 1440',
   '/settings/retention-policies': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
@@ -51,7 +52,6 @@ const _notGuardedYet = <String, String>{
   '/till/journal': '#4371 the closes of the French till journal and their archives: its widget tests render it at phone and desk widths',
   '/till/day': '#4367 a list of closed days and a full-screen report: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/till/receipts': '#4185 a list of receipts with its sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
-  '/till/drawer': '#4367 a list of cards and four sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/stock/transfers': '#4170 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.

@@ -83,6 +83,8 @@ abstract final class Routes {
   static const sessionPractitioners = '/sessions/practitioners';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = '/sessions/timetable';
+  // #3632 — the classes of the next two weeks, to book
+  static const sessionBooking = '/sessions/book';
   /// #4518 -- the roles of a supplier's contacts.
   static const moneySupplierContactRoles = '/money/supplier-contact-roles';
   static const nfcConfig = '/nfc-config';
