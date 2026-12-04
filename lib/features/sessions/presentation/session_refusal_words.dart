@@ -28,14 +28,14 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   },
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   DkCode.dko06 => l10n.refusalSessionBookedChangeWaits,
-  // #3632 (1077): a booking refused, the reason naming why; a cancellation refused; a request id reused
+  // #3632 (1078): a booking refused, the reason naming why; a cancellation refused; a request id reused
   DkCode.dko08 => _bookingWords(l10n, details),
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
   _ => null,
 };
 
-/// A booking refused (1077): the reason the detail names.
+/// A booking refused (1078): the reason the detail names.
 String _bookingWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {
   'not_open' => l10n.refusalSessionBookingNotOpen,
   'closed' => l10n.refusalSessionBookingClosed,
