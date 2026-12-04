@@ -2,7 +2,7 @@
 //
 // #3630, #3631 (studio S1, S2) -- the Demo's sessions: its rooms and practitioners, and its timetable, in memory. A service
 // is offered as a session when the Demo's own services say so; the timetable's sessions are made from the business's day in
-// its zone (the Demo's studio timetable comes with S2's Demo slice).
+// its zone, starting from the Demo's own timetable: Yoga twice a week.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -32,6 +32,7 @@ List<Override> demoSessionOverrides(
     (ref) => InMemorySessionTimetable(
       today: () => ref.read(clockProvider).now(),
       location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      entries: demoSessionTimetable(ref.read(clockProvider).now()),
     ),
   ),
 ];
