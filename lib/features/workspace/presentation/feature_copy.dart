@@ -72,6 +72,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.privacyRecords => l10n.featurePrivacyRecordsDesc,
       WorkspaceFeature.vatFilingProfiles => l10n.featureVatFilingProfilesDesc,
       WorkspaceFeature.invoiceCreditNotes => l10n.featureInvoiceCreditNotesDesc,
+      WorkspaceFeature.sessions => l10n.featureSessionsDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,
       WorkspaceFeature.richMessageRefs => l10n.featureRichMessageRefsDesc,
@@ -207,6 +208,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.stockLabels => l10n.featureStockLabelsDesc,
       WorkspaceFeature.counterStockOnKeys => l10n.featureCounterStockOnKeysDesc,
       WorkspaceFeature.tillCategories => l10n.featureTillCategoriesDesc,
+      WorkspaceFeature.counterTagSales => l10n.featureCounterTagSalesDesc,
       WorkspaceFeature.stockCountReasons => l10n.featureStockCountReasonsDesc,
 };
 

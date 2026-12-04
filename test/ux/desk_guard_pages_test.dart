@@ -4,14 +4,16 @@
 // builder at 1024, 1440 and 1920: /invoices, a records page, and the Me
 // overview. With SHEET=1 each writes its sheet at 390 and 1440, light and
 // dark, to build/sheets/<module>/ (docs/testing/desk-guards.md). The walk
-// itself is test/ux/desk_walk_kit.dart; this file runs it on the first list
-// of test/ux/walked_routes.dart, desk_guard_more_pages_test.dart on the
-// second (#4077), and the checks that hold for both are here.
+// itself is test/ux/desk_walk_kit.dart; the first list of
+// test/ux/walked_routes.dart runs in parts (desk_guard_parts.dart): this file
+// walks the modules the money and settings parts leave,
+// desk_guard_more_pages_test.dart walks the second list (#4077), and the
+// checks that hold for every list are here.
 import 'package:deskilo/app/route_classes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import 'desk_guard_parts.dart';
 import 'desk_walk_kit.dart';
 import 'experience_guards.dart';
 import 'walked_routes.dart';
@@ -38,12 +40,15 @@ void main() {
     }
   });
 
-  setUpAll(() => loadSheetFonts(always: true));
-  // A sheet runs on the real clock, where the records table's read of its
-  // saved columns needs a store to answer.
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  test('the parts of the first list walk each of its pages once', () {
+    final walked = [for (final part in DeskGuardPart.values) ...part.pages];
+    expect(walked, unorderedEquals(deskWalkPages));
+    for (final part in DeskGuardPart.values) {
+      expect(part.pages, isNotEmpty, reason: part.name);
+    }
+  });
 
-  runDeskWalk(deskWalkPages, pictures: true);
+  runDeskGuardPart(DeskGuardPart.rest);
 
   // #4076 -- the same pages, seen by an administrator and by a plain member:
   // every page the router opens for that persona is rendered as that persona

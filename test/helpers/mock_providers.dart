@@ -157,6 +157,8 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
@@ -280,6 +282,8 @@ List<Override> standardTestOverrides({
   VatFilingProfileRepository? vatFilingProfiles,
   PaymentTermProfileRepository? paymentTermProfiles,
   SupplierContactRepository? supplierContacts,
+  // #3630 -- the rooms and practitioners; none unless a test gives some
+  SessionResourceRepository? sessionResources,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -407,6 +411,9 @@ List<Override> standardTestOverrides({
     vatFilingProfileRepositoryProvider.overrideWith((ref) => vatFilingProfiles ?? InMemoryVatFilingProfiles()),
     // #4522 — the business's payment-term profiles, in memory: none until a test gives some.
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
+    sessionResourceRepositoryProvider.overrideWith(
+      (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
+    ),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
     // #3853 — the stored originals of the invoices, in memory.
     invoiceOriginalRepositoryProvider.overrideWithValue(

@@ -330,6 +330,8 @@ const List<ExportSource> workspaceExportSources = [
       // #3824 — what the item is to the goods ledger.
       'purchasable', 'stockable', 'sellable', 'inventory_unit', 'tracking',
       'shelf_life_days',
+      // #3630 — how it is offered as a session.
+      'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery',
     },
   ),
   ...workspaceMoneyExportSources,
@@ -404,6 +406,11 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('counter_receipts'), ExportSource.everyColumn('counter_receipt_lines'), ExportSource.everyColumn('counter_tenders'), ExportSource.everyColumn('counter_refunds'),
   ExportSource.everyColumn('counter_tills'), ExportSource.everyColumn('counter_till_sessions'), ExportSource.everyColumn('counter_cash_entries'), ExportSource.everyColumn('counter_day_closes'), ExportSource.everyColumn('counter_offline_sales'), ExportSource.everyColumn('counter_receipt_copies'),
   ExportSource.everyColumn('counter_discount_approvals'), // #4575 -- who approved a discount above the limit
+  // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings
+  ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_practitioners'),
+  ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
+  ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
+  ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
   // #4362 — the tags bound to items, places and pieces, and the named pieces.
   ExportSource.everyColumn('stock_tags'), ExportSource.everyColumn('stock_tagged_units'),
   ExportSource.everyColumn('stock_handling_units'), ExportSource.everyColumn('stock_handling_unit_lines'), ExportSource.everyColumn('stock_handling_unit_pieces'), // #4435

@@ -433,6 +433,8 @@ class _TillState extends ConsumerState<_Till> {
         }
       case TillScanPiece(:final key, :final tag):
         await _session.addPiece(itemId: key.id, name: key.name, unit: key.unit, tag: tag, twice: l10n.tillPieceTwice(tag));
+      case TillScanLot(:final key, :final lotId, :final lotCode):
+        await _session.addLot(itemId: key.id, name: key.name, unit: key.unit, lot: TillLot(id: lotId, code: lotCode, quantity: ''));
       case TillScanUnknown(:final code):
         _session.reject(l10n.tillScanUnknown(code));
     }

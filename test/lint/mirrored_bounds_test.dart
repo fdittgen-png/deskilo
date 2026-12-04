@@ -164,6 +164,20 @@ const _mirrors = <Mirror>[
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),
+  // #3630 -- how a service is offered as a session, the checks of 1065 on services
+  Mirror('ServiceSessionFacts.maxUsualCapacity (1065)', _serviceSession, 'maxUsualCapacity',
+      r'usual_capacity int check \(usual_capacity between 1 and (\d+)\)', migration: '1065'),
+  Mirror('ServiceSessionFacts.labelMaxLength (1065)', _serviceSession, 'labelMaxLength',
+      r'level text check \(char_length\(btrim\(level\)\) between 1 and (\d+)\)', migration: '1065'),
+  // #3630 -- a room's and a practitioner's bounds, the checks of 1065
+  Mirror('SessionResourceLimits.nameMaxLength (1065)', _sessions, 'nameMaxLength',
+      r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '1065'),
+  Mirror('SessionResourceLimits.kindMaxLength (1065)', _sessions, 'kindMaxLength',
+      r'kind text check \(char_length\(btrim\(kind\)\) between 1 and (\d+)\)', migration: '1065'),
+  Mirror('SessionResourceLimits.publicLinesMaxLength (1065)', _sessions, 'publicLinesMaxLength',
+      r"public_lines text not null default '' check \(char_length\(public_lines\) <= (\d+)\)", migration: '1065'),
+  Mirror('SessionResourceLimits.maxCapacity (1065)', _sessions, 'maxCapacity',
+      r'capacity int not null default 1 check \(capacity between 1 and (\d+)\)', migration: '1065'),
   Mirror('PurchaseOrderLimits.maxLines (0681)', _order, 'maxLines',
       r"jsonb_array_length\(p_payload -> 'lines'\) not between 1 and (\d+)"),
   Mirror('PurchaseOrderLimits.maxQuantity (0681)', _order, 'maxQuantity',
@@ -174,6 +188,8 @@ const _mirrors = <Mirror>[
 ];
 
 const _order = 'lib/features/money/domain/purchase_order.dart';
+const _sessions = 'lib/features/sessions/domain/session_resources.dart';
+const _serviceSession = 'lib/features/money/domain/service_session_facts.dart';
 
 final _tsBound = RegExp(r'^\s*(?:export\s+)?const\s+(MAX_\w+|\w+_LIMIT)\s*=\s*[0-9]');
 

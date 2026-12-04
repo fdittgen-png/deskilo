@@ -77,6 +77,10 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'counter_tse_connections': 'a business\'s connection to its cloud TSE (#4369): the TSS id of this installation\'s provider account, its secrets kept in Vault, which must never leave in a workbook; a space connects its own TSE again',
+  'counter_tse_clients': 'the TSE client each till signs with (#4369): an id registered at the provider for this installation\'s tills, which a workbook of one business does not carry',
+  'counter_tse_transactions': 'what the TSE signed for each German sale (#4369): fiscal records kept with the receipts that cite them (each frozen receipt carries its TSE block) and leaving in the tax authority\'s own export format (DSFinV-K, #4370), never in a workbook',
+  'counter_tse_outages': 'the documented outages of a till\'s TSE (#4369, AEAO zu § 146a Nr. 1.14.1): fiscal records leaving with the tax authority\'s export (DSFinV-K, #4370), never in a workbook',
   'counter_cash_reasons': 'the reasons of cash in and out of a till drawer (#4514): the built-in ones come with every business, its own ones are a few names typed again on Master data, and the cash entries and counts exported keep the code they were recorded with',
   'till_categories': 'the categories a till groups its keys under (#4530): a few names the business types again on Master data, and the items and groups exported keep no till category of their own (their till_category is a parameter, set again from the groups\' sheet by a configuration transfer)',
   'till_layouts': 'the arrangement of a till\'s keys and tools (#4448): it names this installation\'s tills and items by their ids, which a workbook of one business does not carry; a layout is set up again from its trade template in a few taps, and the tills and items it arranges are exported',

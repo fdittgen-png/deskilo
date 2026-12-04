@@ -8144,6 +8144,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'This piece was not sold on this line, or is back already: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Tick as many pieces as come back.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: the pieces back in stock (at most $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Take back';
 
   @override
@@ -12950,6 +12964,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Stock on the till keys';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'The till reads tags: the phone\'s NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Tags at the till';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Lay out each till for your trade: which keys sit where, its pages, and tools beside the basket such as a numeric keypad, a calculator or a scan field. Start from a template, publish it, and a till takes it at its next session. Off, every till keeps its generated keys.';
 
@@ -13852,6 +13873,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
+
+  @override
+  String get featureSessionsDesc =>
+      'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
+
+  @override
+  String get featureSessionsTitle => 'Classes and appointments';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -22364,6 +22392,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get masterDataServicesDesc => 'The services you sell';
+
+  @override
+  String get masterDataSessionPractitionersDesc => 'Who gives the sessions.';
+
+  @override
+  String get masterDataSessionRoomsDesc => 'The rooms sessions are given in.';
 
   @override
   String get masterDataSitesDesc => 'Your addresses and the levels at each';
@@ -31218,6 +31252,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session has ended. Sign in again, then retry.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'An appointment is for one person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Only the practitioner can agree to appear on the public page.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'This practitioner does not give this service.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRoomRequired => 'A session on site needs its room.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'The room is already taken at that time.';
+
+  @override
+  String get refusalSessionRule =>
+      'This change breaks a rule of the classes and appointments.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'This service is not offered as a class, an appointment or a course.';
+
+  @override
   String get refusalStockConfig =>
       'This stock configuration is not valid: the field it names says why.';
 
@@ -34222,6 +34291,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicesInactive => 'Inactive';
 
   @override
+  String get servicesLevel => 'Level';
+
+  @override
   String get servicesName => 'Name';
 
   @override
@@ -34229,6 +34301,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servicesNotOnPublicPage => 'Not on the public page';
+
+  @override
+  String get servicesOfferedAppointment => 'An appointment';
+
+  @override
+  String get servicesOfferedAs => 'Offered as';
+
+  @override
+  String get servicesOfferedClass => 'A class';
+
+  @override
+  String get servicesOfferedCourse => 'A course';
+
+  @override
+  String get servicesOfferedNeedsDuration =>
+      'A service offered as a session has a duration.';
+
+  @override
+  String get servicesOfferedNone => 'Not a session';
+
+  @override
+  String get servicesOfferedUnknown => 'Offered in another way';
+
+  @override
+  String get servicesOnline => 'Given online';
 
   @override
   String get servicesOtherCategory => 'Other services';
@@ -34268,6 +34365,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesRoomKind => 'Kind of room';
+
+  @override
   String get servicesSaleUnit => 'Sale unit';
 
   @override
@@ -34275,6 +34375,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get servicesTitle => 'Services';
+
+  @override
+  String get servicesUsualCapacity => 'Usual capacity';
+
+  @override
+  String servicesUsualCapacityRange(String max) {
+    return 'A capacity from 1 to $max.';
+  }
+
+  @override
+  String get sessionNameRequired => 'Give it a name.';
+
+  @override
+  String get sessionPractitionerAdd => 'Add a practitioner';
+
+  @override
+  String get sessionPractitionerEdit => 'Edit the practitioner';
+
+  @override
+  String get sessionPractitionerName => 'Name shown';
+
+  @override
+  String get sessionPractitionerNew => 'New practitioner';
+
+  @override
+  String get sessionPractitionerNoOfferedServices =>
+      'No service is offered as a session yet: choose how one is offered in its sheet.';
+
+  @override
+  String get sessionPractitionerPublicLines => 'A few lines about them';
+
+  @override
+  String get sessionPractitionerPublicLinesHint =>
+      'Shown on the public page only once they agree to it themselves.';
+
+  @override
+  String sessionPractitionerServiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '$count service',
+      zero: 'No service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPractitionerServices => 'Services they give';
+
+  @override
+  String get sessionPractitionersEmpty => 'No practitioner yet.';
+
+  @override
+  String get sessionPractitionersSubtitle =>
+      'Who gives the sessions, and which services each one gives.';
+
+  @override
+  String get sessionPractitionersTitle => 'Practitioners';
+
+  @override
+  String get sessionRestore => 'Bring back';
+
+  @override
+  String get sessionRetire => 'Retire';
+
+  @override
+  String get sessionRetiredSection => 'Retired';
+
+  @override
+  String get sessionRoomAdd => 'Add a room';
+
+  @override
+  String get sessionRoomCapacity => 'Capacity';
+
+  @override
+  String sessionRoomCapacityLine(String kind, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity people',
+      one: '$capacity person',
+    );
+    return '$kind · $_temp0';
+  }
+
+  @override
+  String sessionRoomCapacityRange(String max) {
+    return 'A capacity from 1 to $max.';
+  }
+
+  @override
+  String get sessionRoomEdit => 'Edit the room';
+
+  @override
+  String get sessionRoomKind => 'Kind of room';
+
+  @override
+  String get sessionRoomKindHint =>
+      'Matched with the kind a service asks for; leave empty for any.';
+
+  @override
+  String get sessionRoomNameTaken =>
+      'Another room in use already has this name.';
+
+  @override
+  String get sessionRoomNew => 'New room';
+
+  @override
+  String get sessionRoomsEmpty => 'No room yet.';
+
+  @override
+  String get sessionRoomsSubtitle =>
+      'The rooms sessions are given in, with the kind and the number of people each holds.';
+
+  @override
+  String get sessionRoomsTitle => 'Session rooms';
+
+  @override
+  String get sessionSaveFailed => 'It could not be saved.';
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';

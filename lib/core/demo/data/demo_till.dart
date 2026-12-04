@@ -189,6 +189,9 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   /// The basket each open draft priced: what its sale takes.
   final Map<String, List<TillLine>> _lines = {};
   final Map<String, Object?> _replayed = {};
+
+  /// #4372 -- the tags of the pieces taken back at the counter: a piece comes back once.
+  final Set<String> _piecesBack = {};
   final Map<String, _Rec> _book = {};
 
   @override
@@ -255,7 +258,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
         quantity: l.quantity,
         unit: l.unit,
         grossMinor: amount,
-        goods: DemoStockRegistry.catalogue.containsKey(l.itemId),
+        goods: DemoStockRegistry.catalogue.containsKey(l.itemId) || l.pieces.isNotEmpty,
+        pieces: l.pieces,
       ));
     }
     final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
@@ -567,6 +571,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     if (_replayed.containsKey(requestId)) return;
     final rec = _correction(correctionId);
     final moves = <String, int>{};
+    final back = <String>{};
     for (final q in lines) {
       final line = rec.lines.where((l) => l.id == q.lineId && l.goods).firstOrNull;
       if (line == null || moves.containsKey(line.id)) throw _refused(DkCode.dkl08, '{"reason":"line_unknown"}');
@@ -574,11 +579,25 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       if (units <= 0 || units > counterQuantityUnits(line.quantity) - (rec.returned[line.id] ?? 0)) {
         throw _refused(DkCode.dkl08, '{"reason":"return_beyond"}');
       }
+      // #4372 -- a line that sold pieces takes back the pieces named: each one it sold and still out, as many as come
+      // back
+      final sale = _book[rec.correctsId]?.lines.where((o) => o.id == line.correctsLineId).firstOrNull;
+      final sold = sale?.pieces ?? const <String>[];
+      if (sold.isNotEmpty && q.pieces.isEmpty) throw _refused(DkCode.dkg25, 'name the pieces that come back');
+      for (final t in q.pieces) {
+        if (!sold.contains(t) || _piecesBack.contains(t) || !back.add(t)) {
+          throw _refused(DkCode.dkl08, '{"reason":"piece","tag":"$t"}');
+        }
+      }
+      if (q.pieces.isNotEmpty && counterQuantityUnits('${q.pieces.length}') != units) {
+        throw _refused(DkCode.dkl08, '{"reason":"piece"}');
+      }
       moves[line.id] = units;
     }
     for (final e in moves.entries) {
       rec.returned[e.key] = (rec.returned[e.key] ?? 0) + e.value;
     }
+    _piecesBack.addAll(back);
     _replayed[requestId] = true;
   }
 
@@ -681,4 +700,42 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       issueReceipt: 'supported',
     );
   }
+
+  /// #4372 -- the shop's tagged pieces at the counter: two gift baskets sold by their tags, one corrected and taken
+  /// back by its tag; the other is still the customer's.
+  void seedGiftBaskets() {
+    final each = _unstocked['demo-item-basket']!;
+    TillTotals totals(int gross) =>
+        TillTotals(netMinor: gross - _tax(gross), taxMinor: _tax(gross), grossMinor: gross, currency: currency);
+    CounterBookLine line(String id, String quantity, int gross, {List<String> pieces = const [], String? corrects}) =>
+        CounterBookLine(id: id, lineNo: 1, label: _basketName, quantity: quantity, unit: 'piece', grossMinor: gross,
+            goods: true, pieces: pieces, correctsLineId: corrects);
+    const sold = 'demo-receipt-baskets';
+    final sale = _Rec(id: sold, kind: 'sale', totals: totals(2 * each),
+        lines: [line('$sold-line-1', '2', 2 * each, pieces: _giftBasketTags.take(2).toList())])
+      ..state = 'finalized'
+      ..number = _number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 11);
+    final tender = ++_tenderSeq;
+    sale.tenders.add(
+        CounterBookTender(id: 'demo-tender-$tender', part: 1, kind: 'cash', amountMinor: 2 * each, state: 'accepted'));
+    _book[sold] = sale;
+    const back = 'demo-correction-baskets';
+    final correction = _Rec(id: back, kind: 'correction', correctsId: sold, reason: 'Gift basket brought back',
+        totals: totals(each), lines: [line('$back-line-1', '1', each, corrects: '$sold-line-1')])
+      ..state = 'finalized'
+      ..number = _number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 12);
+    correction.returned['$back-line-1'] = counterQuantityUnits('1');
+    _book[back] = correction;
+    _piecesBack.add(_giftBasketTags.first);
+  }
 }
+
+/// #4372 -- the Demo's gift basket and the tags of its pieces, as the stock binds them (`DemoStockTags`).
+const _basketName = 'Gift basket';
+const _giftBasketTags = [
+  'E2801160600002054AF3E000',
+  'E2801160600002054AF3E001',
+  'E2801160600002054AF3E002',
+];

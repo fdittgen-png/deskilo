@@ -101,6 +101,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       categoryId: d.categoryId,
       isPublic: d.isPublic,
       supplyClass: change.supplyClass ?? _m.services[i].supplyClass,
+      session: change.session ?? _m.services[i].session, // #3630
       name: change.name ?? _m.services[i].name,
       priceCents: change.priceCents ?? _m.services[i].priceCents,
       active: change.active ?? _m.services[i].active,

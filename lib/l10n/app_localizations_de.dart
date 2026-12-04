@@ -8209,6 +8209,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String counterSaleReturnPieceRefused(String tag) {
+    return 'Dieses Stück wurde nicht auf dieser Zeile verkauft oder ist schon zurück: $tag';
+  }
+
+  @override
+  String get counterSaleReturnPiecesCount =>
+      'Kreuzen Sie so viele Stücke an, wie zurückkommen.';
+
+  @override
+  String counterSaleReturnPiecesLabel(String label, String left) {
+    return '$label: die Stücke zurück im Lager (höchstens $left)';
+  }
+
+  @override
   String get counterSaleReturnSubmit => 'Zurücknehmen';
 
   @override
@@ -13072,6 +13086,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterStockOnKeysTitle => 'Bestand auf den Kassentasten';
 
   @override
+  String get featureCounterTagSalesDesc =>
+      'Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen.';
+
+  @override
+  String get featureCounterTagSalesTitle => 'Etiketten an der Kasse';
+
+  @override
   String get featureCounterTillLayoutDesc =>
       'Gestalten Sie jede Kasse für Ihr Geschäft: welche Tasten wo liegen, ihre Seiten und Werkzeuge neben dem Warenkorb wie ein Ziffernblock, ein Rechner oder ein Scanfeld. Beginnen Sie mit einer Vorlage, veröffentlichen Sie sie, und eine Kasse übernimmt sie mit ihrer nächsten Sitzung. Aus: Jede Kasse behält ihre erzeugten Tasten.';
 
@@ -13981,6 +14002,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
+
+  @override
+  String get featureSessionsDesc =>
+      'Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.';
+
+  @override
+  String get featureSessionsTitle => 'Kurse und Termine';
 
   @override
   String get featureSettlementFoldDesc =>
@@ -22580,6 +22608,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataServicesDesc => 'Die Leistungen, die Sie verkaufen';
+
+  @override
+  String get masterDataSessionPractitionersDesc => 'Wer die Sitzungen gibt.';
+
+  @override
+  String get masterDataSessionRoomsDesc => 'Die Räume der Sitzungen.';
 
   @override
   String get masterDataSitesDesc => 'Ihre Adressen und die Ebenen an jeder';
@@ -31531,6 +31565,42 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.';
 
   @override
+  String get refusalSessionAppointmentCapacity =>
+      'Ein Termin ist für eine Person.';
+
+  @override
+  String get refusalSessionConsent =>
+      'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
+
+  @override
+  String get refusalSessionMemberLink =>
+      'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
+
+  @override
+  String get refusalSessionPractitionerService =>
+      'Diese Fachkraft bietet diese Leistung nicht an.';
+
+  @override
+  String get refusalSessionPractitionerTaken =>
+      'Die Fachkraft ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRoomRequired =>
+      'Eine Sitzung vor Ort braucht ihren Raum.';
+
+  @override
+  String get refusalSessionRoomTaken =>
+      'Der Raum ist zu dieser Zeit schon belegt.';
+
+  @override
+  String get refusalSessionRule =>
+      'Diese Änderung verstößt gegen eine Regel der Kurse und Termine.';
+
+  @override
+  String get refusalSessionServiceNotOffered =>
+      'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
+
+  @override
   String get refusalStockConfig =>
       'Diese Bestandskonfiguration ist ungültig: Das genannte Feld nennt den Grund.';
 
@@ -34572,6 +34642,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get servicesInactive => 'Inaktiv';
 
   @override
+  String get servicesLevel => 'Stufe';
+
+  @override
   String get servicesName => 'Name';
 
   @override
@@ -34579,6 +34652,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get servicesNotOnPublicPage => 'Nicht auf der öffentlichen Seite';
+
+  @override
+  String get servicesOfferedAppointment => 'Ein Termin';
+
+  @override
+  String get servicesOfferedAs => 'Angeboten als';
+
+  @override
+  String get servicesOfferedClass => 'Ein Kurs';
+
+  @override
+  String get servicesOfferedCourse => 'Eine Kursreihe';
+
+  @override
+  String get servicesOfferedNeedsDuration =>
+      'Eine als Sitzung angebotene Leistung hat eine Dauer.';
+
+  @override
+  String get servicesOfferedNone => 'Keine Sitzung';
+
+  @override
+  String get servicesOfferedUnknown => 'Anders angeboten';
+
+  @override
+  String get servicesOnline => 'Online gegeben';
 
   @override
   String get servicesOtherCategory => 'Weitere Leistungen';
@@ -34618,6 +34716,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get servicesRoomKind => 'Raumart';
+
+  @override
   String get servicesSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -34626,6 +34727,126 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get servicesTitle => 'Leistungen';
+
+  @override
+  String get servicesUsualCapacity => 'Übliche Teilnehmerzahl';
+
+  @override
+  String servicesUsualCapacityRange(String max) {
+    return 'Eine Teilnehmerzahl von 1 bis $max.';
+  }
+
+  @override
+  String get sessionNameRequired => 'Geben Sie einen Namen ein.';
+
+  @override
+  String get sessionPractitionerAdd => 'Fachkraft hinzufügen';
+
+  @override
+  String get sessionPractitionerEdit => 'Fachkraft bearbeiten';
+
+  @override
+  String get sessionPractitionerName => 'Angezeigter Name';
+
+  @override
+  String get sessionPractitionerNew => 'Neue Fachkraft';
+
+  @override
+  String get sessionPractitionerNoOfferedServices =>
+      'Noch keine Leistung wird als Sitzung angeboten: wählen Sie es in ihrem Formular.';
+
+  @override
+  String get sessionPractitionerPublicLines => 'Ein paar Zeilen zur Person';
+
+  @override
+  String get sessionPractitionerPublicLinesHint =>
+      'Erst auf der öffentlichen Seite, wenn die Person selbst zustimmt.';
+
+  @override
+  String sessionPractitionerServiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Leistungen',
+      one: '$count Leistung',
+      zero: 'Keine Leistung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPractitionerServices => 'Angebotene Leistungen';
+
+  @override
+  String get sessionPractitionersEmpty => 'Noch keine Fachkraft.';
+
+  @override
+  String get sessionPractitionersSubtitle =>
+      'Wer die Sitzungen gibt und welche Leistungen jede Person anbietet.';
+
+  @override
+  String get sessionPractitionersTitle => 'Fachkräfte';
+
+  @override
+  String get sessionRestore => 'Zurückholen';
+
+  @override
+  String get sessionRetire => 'Ausmustern';
+
+  @override
+  String get sessionRetiredSection => 'Ausgemustert';
+
+  @override
+  String get sessionRoomAdd => 'Raum hinzufügen';
+
+  @override
+  String get sessionRoomCapacity => 'Kapazität';
+
+  @override
+  String sessionRoomCapacityLine(String kind, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity Personen',
+      one: '$capacity Person',
+    );
+    return '$kind · $_temp0';
+  }
+
+  @override
+  String sessionRoomCapacityRange(String max) {
+    return 'Eine Kapazität von 1 bis $max.';
+  }
+
+  @override
+  String get sessionRoomEdit => 'Raum bearbeiten';
+
+  @override
+  String get sessionRoomKind => 'Raumart';
+
+  @override
+  String get sessionRoomKindHint =>
+      'Wird mit der Raumart einer Leistung verglichen; leer für jede.';
+
+  @override
+  String get sessionRoomNameTaken =>
+      'Ein anderer genutzter Raum trägt schon diesen Namen.';
+
+  @override
+  String get sessionRoomNew => 'Neuer Raum';
+
+  @override
+  String get sessionRoomsEmpty => 'Noch kein Raum.';
+
+  @override
+  String get sessionRoomsSubtitle =>
+      'Die Räume, in denen Sitzungen stattfinden, mit ihrer Art und der Zahl der Personen, die sie fassen.';
+
+  @override
+  String get sessionRoomsTitle => 'Kursräume';
+
+  @override
+  String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
 
   @override
   String get settingCouldNotSave =>

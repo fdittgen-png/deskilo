@@ -84,6 +84,7 @@ import 'package:deskilo/features/money/domain/payment_term_profile.dart' show Pa
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
@@ -97,6 +98,8 @@ import 'package:deskilo/features/money/providers/vat_filing_profile_providers.da
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/profile/data/in_memory_privacy_record_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
@@ -1623,6 +1626,35 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return offered.contains(massages.id) && !offered.contains(rooms.id) && refused;
     },
   ),
+  // #3630 — classes and appointments: a service marked as a class, a room and a practitioner who gives it on her hours.
+  WorkspaceFeature.sessions: _action(
+    _owner,
+    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session',
+    (w) async {
+      const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
+      final repo = InMemorySessionResources(offered: (ws, id) async => id == 'demo-yoga' && yoga.offered);
+      final room = await repo.saveRoom(demoFirstSpaceId, name: 'Studio 1', kind: 'yoga', capacity: 12);
+      final ana = await repo.savePractitioner(
+        demoFirstSpaceId,
+        const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-yoga'}, hours: [(weekday: 1, startMinute: 540, endMinute: 780)]),
+      );
+      var roomTaken = false;
+      try {
+        await repo.saveRoom(demoFirstSpaceId, name: 'studio 1');
+      } on PostgrestException catch (e) {
+        roomTaken = e.details == 'name_taken';
+      }
+      var coffeeRefused = false;
+      try {
+        await repo.savePractitioner(demoFirstSpaceId, const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-coffee'}), id: ana.id);
+      } on PostgrestException catch (e) {
+        coffeeRefused = e.details == 'service_not_offered';
+      }
+      final kept = (await repo.practitioners(demoFirstSpaceId)).single;
+      return yoga.toRow()['offered_as'] == 'class' && room.capacity == 12 && roomTaken && coffeeRefused &&
+          kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1;
+    },
+  ),
   // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
   WorkspaceFeature.accountingExportProfiles: _action(
     _owner,
@@ -2103,6 +2135,31 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+    },
+  ),
+  // #4372 — the Demo shop sold two gift baskets by their tags and took one back by its tag: the other comes back by its
+  // own tag, the one back already does not come back twice.
+  WorkspaceFeature.counterTagSales: _action(
+    _owner,
+    'the owner takes back the second gift basket of the sale by its tag; the first, back already, is refused',
+    (_) async {
+      final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20)..seedGiftBaskets();
+      final book = await till.book(demoFirstSpaceId);
+      final sale = book.receipts.firstWhere((r) => r.lines.any((l) => l.pieces.length == 2));
+      final tags = sale.lines.single.pieces;
+      await till.correct(demoFirstSpaceId, requestId: 'scenario-baskets', originalId: sale.id,
+          lines: [CounterBookQuantity(lineId: sale.lines.single.id, quantity: '1')], reason: 'The second basket came back');
+      final again = (await till.book(demoFirstSpaceId)).receipts.lastWhere((r) => r.isCorrection && r.correctsId == sale.id);
+      var refused = false;
+      try {
+        await till.returnGoods(demoFirstSpaceId, requestId: 'scenario-baskets-twice', correctionId: again.id,
+            lines: [CounterBookQuantity(lineId: again.lines.single.id, quantity: '1', pieces: [tags.first])]);
+      } on Object catch (e) {
+        refused = serverErrorCode(e) == DkCode.dkl08;
+      }
+      await till.returnGoods(demoFirstSpaceId, requestId: 'scenario-baskets-back', correctionId: again.id,
+          lines: [CounterBookQuantity(lineId: again.lines.single.id, quantity: '1', pieces: [tags.last])]);
+      return refused && (await till.book(demoFirstSpaceId)).byId(again.id)!.returned[again.lines.single.id] == '1';
     },
   ),
   // #4530 — the Demo shop's till categories: its items sit on Coffee, Fresh and Gifts; renamed, the mugs' chip is renamed.

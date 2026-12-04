@@ -1614,6 +1614,12 @@
       "capabilities": []
     },
     {
+      "key": "counterTagSales",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "counterTillLayout",
       "maturity": "beta",
       "lifecycle": "active",
@@ -2312,6 +2318,12 @@
     },
     {
       "key": "services",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "sessions",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

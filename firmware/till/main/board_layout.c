@@ -133,3 +133,15 @@ bool board_layout_sells(const board_layout_t *l) {
         }
     return false;
 }
+
+void board_layout_tab_widths(const int *content, int n, int avail, int gap, int *out) {
+    if (n <= 0) return;
+    int space = avail - gap * (n - 1), total = 0;
+    for (int i = 0; i < n; i++) total += content[i] > 0 ? content[i] : 1;
+    for (int i = 0; i < n; i++) {
+        int want = content[i] > 0 ? content[i] : 1;
+        // a label that fits keeps its width; when they do not, each shrinks by the same share (never below a pixel)
+        out[i] = total <= space ? want : (space > 0 ? (int)((long)want * space / total) : 1);
+        if (out[i] < 1) out[i] = 1;
+    }
+}

@@ -42,6 +42,33 @@ class AppChoiceChips<T> extends StatelessWidget {
   );
 }
 
+/// #4372 -- a row of many-choice chips: each chosen one is selected; a tap names the choice and tells the task it changed.
+class AppFilterChips<T> extends StatelessWidget {
+  const AppFilterChips({super.key, required this.choices, required this.selected, required this.onToggled});
+
+  final List<AppChoice<T>> choices;
+  final Set<T> selected;
+  final ValueChanged<T> onToggled;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 4,
+    children: [
+      for (final c in choices)
+        FilterChip(
+          key: c.key,
+          label: Text(c.label),
+          selected: selected.contains(c.value),
+          onSelected: (_) {
+            TaskSession.maybeOf(context)?.markChanged();
+            onToggled(c.value);
+          },
+        ),
+    ],
+  );
+}
+
 /// A row with a title and a switch: a change names the new value and tells the task it changed.
 class AppSwitchRow extends StatelessWidget {
   const AppSwitchRow({super.key, required this.title, required this.value, required this.onChanged});
