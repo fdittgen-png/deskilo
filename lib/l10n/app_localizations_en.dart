@@ -31393,6 +31393,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This change breaks a rule of the classes and appointments.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'A session product is sold in the business\'s currency.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Say why: a sale on credit or a grant needs a reason.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'This session product cannot be sold or granted here.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'This service is not offered as a class, an appointment or a course.';
 

@@ -2638,10 +2638,15 @@ constraint session_entitlement_uses.system_columns_order CHECK ((modified_dateti
 constraint session_entitlement_uses.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_entitlements.session_entitlements_check CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))
 constraint session_entitlements.session_entitlements_check1 CHECK (((source_kind = 'grant'::text) = (granted_by_member_id IS NOT NULL)))
+constraint session_entitlements.session_entitlements_credit CHECK (((credit_by_member_id IS NULL) OR (source_kind = 'sale'::text)))
+constraint session_entitlements.session_entitlements_credit_by_fk FOREIGN KEY (workspace_id, credit_by_member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlements.session_entitlements_credit_reason_check CHECK ((char_length(credit_reason) <= 200))
 constraint session_entitlements.session_entitlements_grant_reason_check CHECK ((char_length(grant_reason) <= 200))
 constraint session_entitlements.session_entitlements_pkey PRIMARY KEY (id)
 constraint session_entitlements.session_entitlements_product_check CHECK ((jsonb_typeof(product) = 'object'::text))
 constraint session_entitlements.session_entitlements_sessions_left_check CHECK ((sessions_left >= 0))
+constraint session_entitlements.session_entitlements_sold CHECK (((source_kind = 'sale'::text) = (source_invoice_id IS NOT NULL)))
+constraint session_entitlements.session_entitlements_source_invoice_fk FOREIGN KEY (workspace_id, source_invoice_id) REFERENCES invoices(workspace_id, id)
 constraint session_entitlements.session_entitlements_source_kind_check CHECK ((source_kind = ANY (ARRAY['sale'::text, 'grant'::text])))
 constraint session_entitlements.session_entitlements_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'active'::text, 'revoked'::text])))
 constraint session_entitlements.session_entitlements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -5111,8 +5116,13 @@ routine public.services_tax_guard() -> trigger | function | definer | volatile |
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e4188c0b9a7c
+routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:138f2d61b957
+routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:b95a949ea69c
 routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:95b2019414a9
+routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e6ac14c34c89
+routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
 routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:25264437ee02
+routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:e51e5c2a5842
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a164e7d32b00
@@ -5883,6 +5893,7 @@ trigger invoice_match_history.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger invoice_match_payments.invoice_match_payments_allocation_sum CREATE TRIGGER invoice_match_payments_allocation_sum BEFORE INSERT OR UPDATE OF amount_cents, payment_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION guard_payment_allocation_sum()
 trigger invoice_match_payments.invoice_match_payments_history CREATE TRIGGER invoice_match_payments_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()
 trigger invoice_match_payments.invoice_match_payments_refuse_moved CREATE TRIGGER invoice_match_payments_refuse_moved BEFORE INSERT OR UPDATE OF payment_ledger_id, credit_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION refuse_match_of_moved_credit()
+trigger invoice_match_payments.session_entitlements_on_settlement CREATE TRIGGER session_entitlements_on_settlement AFTER INSERT OR UPDATE OF amount_cents ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION session_entitlements_on_settlement()
 trigger invoice_match_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_matches.book_period_match_guard CREATE TRIGGER book_period_match_guard BEFORE INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION book_period_match_guard()
 trigger invoice_matches.invoice_matches_history CREATE TRIGGER invoice_matches_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()

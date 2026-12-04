@@ -50220,6 +50220,24 @@ abstract class AppLocalizations {
   /// **'This change breaks a rule of the classes and appointments.'**
   String get refusalSessionRule;
 
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'A session product is sold in the business\'s currency.'**
+  String get refusalSessionSaleCurrency;
+
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'Say why: a sale on credit or a grant needs a reason.'**
+  String get refusalSessionSaleReason;
+
+  /// #3633 the words of a refused sale or grant of a session product (1075)
+  ///
+  /// In en, this message translates to:
+  /// **'This session product cannot be sold or granted here.'**
+  String get refusalSessionSaleRefused;
+
   /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
   ///
   /// In en, this message translates to:

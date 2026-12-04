@@ -31710,6 +31710,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Änderung verstößt gegen eine Regel der Kurse und Termine.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
 

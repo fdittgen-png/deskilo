@@ -31750,6 +31750,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette modification enfreint une règle des cours et rendez-vous.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Un produit de séances se vend dans la devise de l\'entreprise.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Indiquez pourquoi : une vente à crédit ou une attribution a besoin d\'un motif.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Ce produit de séances ne peut pas être vendu ou attribué ici.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
 
