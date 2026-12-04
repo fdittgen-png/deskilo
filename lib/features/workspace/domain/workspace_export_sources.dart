@@ -332,6 +332,10 @@ const List<ExportSource> workspaceExportSources = [
       'shelf_life_days',
       // #3630 — how it is offered as a session.
       'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery',
+      // #3632 — the booking rules a service sets for itself.
+      'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost',
+      'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes',
+      'session_min_participants',
     },
   ),
   ...workspaceMoneyExportSources,

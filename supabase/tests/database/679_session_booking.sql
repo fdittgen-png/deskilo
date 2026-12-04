@@ -86,7 +86,7 @@ insert into public.session_entitlements (id, workspace_id, member_id, product_id
 select pg_temp.u(950), pg_temp.u(101), pg_temp.u(202), pg_temp.u(901),
        jsonb_build_object('kind', p.kind, 'name', p.name, 'sessions', p.sessions, 'validity_days', p.validity_days,
                           'category_ids', to_jsonb(p.category_ids)),
-       10, current_date - 1, current_date + 179, 'active', 'grant', pg_temp.u(201), 'welcome'
+       10, public.workspace_today(pg_temp.u(101)) - 1, public.workspace_today(pg_temp.u(101)) + 179, 'active', 'grant', pg_temp.u(201), 'welcome'
   from public.session_entitlement_products p where p.id = pg_temp.u(901);
 
 -- ── the last place ──
@@ -168,7 +168,7 @@ insert into public.session_entitlements (id, workspace_id, member_id, product_id
 select pg_temp.u(951), pg_temp.u(101), pg_temp.u(203), pg_temp.u(901),
        jsonb_build_object('kind', p.kind, 'name', p.name, 'sessions', p.sessions, 'validity_days', p.validity_days,
                           'category_ids', to_jsonb(p.category_ids)),
-       1, current_date - 1, current_date + 179, 'active', 'grant', pg_temp.u(201), 'bought at the desk'
+       1, public.workspace_today(pg_temp.u(101)) - 1, public.workspace_today(pg_temp.u(101)) + 179, 'active', 'grant', pg_temp.u(201), 'bought at the desk'
   from public.session_entitlement_products p where p.id = pg_temp.u(901);
 select is(pg_temp.f(pg_temp.book(3, 1023, 706, 203), 'state'), 'booked', 'having bought a pass, they take the place held for them');
 select is((select sessions_left from public.session_entitlements where id = pg_temp.u(951)), 0, 'and it pays for it');

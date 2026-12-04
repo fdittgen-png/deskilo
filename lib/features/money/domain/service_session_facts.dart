@@ -43,7 +43,14 @@ enum ServiceDelivery {
 /// The session columns of a service.
 @immutable
 class ServiceSessionFacts {
-  const ServiceSessionFacts({this.offeredAs, this.usualCapacity, this.level = '', this.roomKind = '', this.delivery});
+  const ServiceSessionFacts({
+    this.offeredAs,
+    this.usualCapacity,
+    this.level = '',
+    this.roomKind = '',
+    this.delivery,
+    this.ruleOverrides = const {},
+  });
 
   static const none = ServiceSessionFacts();
 
@@ -61,6 +68,10 @@ class ServiceSessionFacts {
       level: r.stringOr('level'),
       roomKind: r.stringOr('room_kind'),
       delivery: ServiceDelivery.of(r.stringOrNull('delivery')),
+      ruleOverrides: {
+        for (final c in ruleColumns)
+          if (row[c] case final Object v) c: v,
+      },
     );
   }
 
@@ -76,6 +87,16 @@ class ServiceSessionFacts {
   final ServiceDelivery? delivery;
 
   bool get offered => offeredAs != null;
+
+  /// The booking rules this service sets for itself (1078), as stored; a column left out follows the business's
+  /// `sessions.*` setting. Read here so the export writes them; edited by the session settings, never by [toRow].
+  final Map<String, Object> ruleOverrides;
+
+  /// The columns of public.services that override a booking rule (1078).
+  static const ruleColumns = [
+    'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost', 'session_no_show_cost',
+    'session_max_places', 'session_waiting_list', 'session_promote_until_minutes', 'session_min_participants',
+  ];
 
   /// The columns of public.services (1065); '' is stored as null. An unknown value is never written: the row keeps its own.
   Map<String, Object?> toRow() => {
@@ -93,8 +114,10 @@ class ServiceSessionFacts {
       other.usualCapacity == usualCapacity &&
       other.level == level &&
       other.roomKind == roomKind &&
-      other.delivery == delivery;
+      other.delivery == delivery &&
+      other.ruleOverrides.length == ruleOverrides.length &&
+      ruleOverrides.entries.every((e) => other.ruleOverrides[e.key] == e.value);
 
   @override
-  int get hashCode => Object.hash(offeredAs, usualCapacity, level, roomKind, delivery);
+  int get hashCode => Object.hash(offeredAs, usualCapacity, level, roomKind, delivery, ruleOverrides.length);
 }
