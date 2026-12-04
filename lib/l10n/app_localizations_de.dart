@@ -35037,6 +35037,136 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
 
   @override
+  String get sessionTimetableAdd => 'Kurs zur Woche hinzufügen';
+
+  @override
+  String get sessionTimetableCapacity => 'Plätze';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Plätze von 1 bis $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Wählen Sie eine Fachkraft.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Wählen Sie einen Raum.';
+
+  @override
+  String get sessionTimetableChooseService => 'Wählen Sie einen Kurs.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Zeit nach der Umstellung';
+
+  @override
+  String get sessionTimetableClockBefore => 'Zeit vor der Umstellung';
+
+  @override
+  String get sessionTimetableClockChange =>
+      'Wenn an dem Tag die Uhr umgestellt wird';
+
+  @override
+  String get sessionTimetableDuration => 'Dauer in Minuten';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'Von $min bis $max Minuten.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Eintrag im Stundenplan bearbeiten';
+
+  @override
+  String get sessionTimetableEmpty => 'Noch kein Kurs im Stundenplan.';
+
+  @override
+  String get sessionTimetableFrom => 'Erster Tag';
+
+  @override
+  String get sessionTimetableNew => 'Neuer Eintrag im Stundenplan';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'Noch keine Leistung wird als Kurs angeboten: Wählen Sie es in ihrem Blatt.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze',
+      one: '1 Platz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Fachkraft';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Raum';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gespeichert: $count Sitzungen für die kommenden Wochen.',
+      one: 'Gespeichert: 1 Sitzung für die kommenden Wochen.',
+      zero: 'Gespeichert: keine Sitzung in den kommenden Wochen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Kurs';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Beginnt um $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.';
+
+  @override
+  String get sessionTimetableTitle => 'Stundenplan';
+
+  @override
+  String get sessionTimetableUntil => 'Letzter Tag (optional)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'Der letzte Tag liegt nach dem ersten.';
+
+  @override
+  String get sessionTimetableWeekday => 'Tag';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Sitzungen werden $weeks Wochen im Voraus angelegt',
+      one: 'Sitzungen werden 1 Woche im Voraus angelegt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Wochen im Voraus';
+
+  @override
+  String get sessionTimetableWeeksRange => 'Von 1 bis 52 Wochen.';
+
+  @override
   String get settingCouldNotSave =>
       'Die Einstellung konnte nicht gespeichert werden';
 

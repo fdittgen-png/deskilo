@@ -336,5 +336,170 @@
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
+  },
+  "sessionTimetableTitle": "Timetable",
+  "@sessionTimetableTitle": {
+    "description": "#3631 the timetable: sessionTimetableTitle"
+  },
+  "sessionTimetableSubtitle": "The weekly classes, and the sessions they make for the coming weeks.",
+  "@sessionTimetableSubtitle": {
+    "description": "#3631 the timetable: sessionTimetableSubtitle"
+  },
+  "sessionTimetableAdd": "Add a class to the week",
+  "@sessionTimetableAdd": {
+    "description": "#3631 the timetable: sessionTimetableAdd"
+  },
+  "sessionTimetableNew": "New timetable entry",
+  "@sessionTimetableNew": {
+    "description": "#3631 the timetable: sessionTimetableNew"
+  },
+  "sessionTimetableEdit": "Edit the timetable entry",
+  "@sessionTimetableEdit": {
+    "description": "#3631 the timetable: sessionTimetableEdit"
+  },
+  "sessionTimetableEmpty": "No class on the timetable yet.",
+  "@sessionTimetableEmpty": {
+    "description": "#3631 the timetable: sessionTimetableEmpty"
+  },
+  "sessionTimetableNoClasses": "No service is offered as a class yet: choose how one is offered in its sheet.",
+  "@sessionTimetableNoClasses": {
+    "description": "#3631 the timetable: sessionTimetableNoClasses"
+  },
+  "sessionTimetableService": "Class",
+  "@sessionTimetableService": {
+    "description": "#3631 the timetable: sessionTimetableService"
+  },
+  "sessionTimetablePractitioner": "Practitioner",
+  "@sessionTimetablePractitioner": {
+    "description": "#3631 the timetable: sessionTimetablePractitioner"
+  },
+  "sessionTimetableRoom": "Room",
+  "@sessionTimetableRoom": {
+    "description": "#3631 the timetable: sessionTimetableRoom"
+  },
+  "sessionTimetableWeekday": "Day",
+  "@sessionTimetableWeekday": {
+    "description": "#3631 the timetable: sessionTimetableWeekday"
+  },
+  "sessionTimetableStarts": "Starts at {time}",
+  "@sessionTimetableStarts": {
+    "description": "#3631 the timetable: sessionTimetableStarts",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableDuration": "Duration in minutes",
+  "@sessionTimetableDuration": {
+    "description": "#3631 the timetable: sessionTimetableDuration"
+  },
+  "sessionTimetableCapacity": "Places",
+  "@sessionTimetableCapacity": {
+    "description": "#3631 the timetable: sessionTimetableCapacity"
+  },
+  "sessionTimetableFrom": "First day",
+  "@sessionTimetableFrom": {
+    "description": "#3631 the timetable: sessionTimetableFrom"
+  },
+  "sessionTimetableUntil": "Last day (optional)",
+  "@sessionTimetableUntil": {
+    "description": "#3631 the timetable: sessionTimetableUntil"
+  },
+  "sessionTimetableClockChange": "When the clock changes on that day",
+  "@sessionTimetableClockChange": {
+    "description": "#3631 the timetable: sessionTimetableClockChange"
+  },
+  "sessionTimetableClockBefore": "Time before the change",
+  "@sessionTimetableClockBefore": {
+    "description": "#3631 the timetable: sessionTimetableClockBefore"
+  },
+  "sessionTimetableClockAfter": "Time after the change",
+  "@sessionTimetableClockAfter": {
+    "description": "#3631 the timetable: sessionTimetableClockAfter"
+  },
+  "sessionTimetablePlaces": "{count, plural, one{1 place} other{{count} places}}",
+  "@sessionTimetablePlaces": {
+    "description": "#3631 the timetable: sessionTimetablePlaces",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableSaved": "{count, plural, =0{Saved: no session to make in the coming weeks.} one{Saved: 1 session for the coming weeks.} other{Saved: {count} sessions for the coming weeks.}}",
+  "@sessionTimetableSaved": {
+    "description": "#3631 the timetable: sessionTimetableSaved",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableWeeksAhead": "{weeks, plural, one{Sessions are made 1 week ahead} other{Sessions are made {weeks} weeks ahead}}",
+  "@sessionTimetableWeeksAhead": {
+    "description": "#3631 the timetable: sessionTimetableWeeksAhead",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableWeeksLabel": "Weeks ahead",
+  "@sessionTimetableWeeksLabel": {
+    "description": "#3631 the timetable: sessionTimetableWeeksLabel"
+  },
+  "sessionTimetableWeeksRange": "From 1 to 52 weeks.",
+  "@sessionTimetableWeeksRange": {
+    "description": "#3631 the timetable: sessionTimetableWeeksRange"
+  },
+  "sessionTimetableChooseService": "Choose a class.",
+  "@sessionTimetableChooseService": {
+    "description": "#3631 the timetable: sessionTimetableChooseService"
+  },
+  "sessionTimetableChoosePractitioner": "Choose a practitioner.",
+  "@sessionTimetableChoosePractitioner": {
+    "description": "#3631 the timetable: sessionTimetableChoosePractitioner"
+  },
+  "sessionTimetableChooseRoom": "Choose a room.",
+  "@sessionTimetableChooseRoom": {
+    "description": "#3631 the timetable: sessionTimetableChooseRoom"
+  },
+  "sessionTimetableUntilBeforeFrom": "The last day comes after the first.",
+  "@sessionTimetableUntilBeforeFrom": {
+    "description": "#3631 the timetable: sessionTimetableUntilBeforeFrom"
+  },
+  "sessionTimetableCapacityRange": "Places from 1 to {max}.",
+  "@sessionTimetableCapacityRange": {
+    "description": "#3631 the timetable: sessionTimetableCapacityRange",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableDurationRange": "From {min} to {max} minutes.",
+  "@sessionTimetableDurationRange": {
+    "description": "#3631 the timetable: sessionTimetableDurationRange",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableRefusedOn": "{words} ({day})",
+  "@sessionTimetableRefusedOn": {
+    "description": "#3631 the timetable: sessionTimetableRefusedOn",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -400,6 +400,8 @@ abstract final class HelpAnchor {
   static const sessionPractitioners = 'user.sessions.practitioners';
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
   static const serviceSession = 'user.money.services.session';
+  /// #3631 -- the timetable of the weekly classes.
+  static const sessionTimetable = 'user.sessions.timetable';
 
   /// The free-text address a paper document prints.
   static const workspaceAddress = 'user.workspace.settings.address';

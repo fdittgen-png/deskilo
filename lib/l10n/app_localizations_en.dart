@@ -34681,6 +34681,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionSaveFailed => 'It could not be saved.';
 
   @override
+  String get sessionTimetableAdd => 'Add a class to the week';
+
+  @override
+  String get sessionTimetableCapacity => 'Places';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Places from 1 to $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Choose a practitioner.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Choose a room.';
+
+  @override
+  String get sessionTimetableChooseService => 'Choose a class.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Time after the change';
+
+  @override
+  String get sessionTimetableClockBefore => 'Time before the change';
+
+  @override
+  String get sessionTimetableClockChange =>
+      'When the clock changes on that day';
+
+  @override
+  String get sessionTimetableDuration => 'Duration in minutes';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'From $min to $max minutes.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Edit the timetable entry';
+
+  @override
+  String get sessionTimetableEmpty => 'No class on the timetable yet.';
+
+  @override
+  String get sessionTimetableFrom => 'First day';
+
+  @override
+  String get sessionTimetableNew => 'New timetable entry';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'No service is offered as a class yet: choose how one is offered in its sheet.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Practitioner';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Room';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved: $count sessions for the coming weeks.',
+      one: 'Saved: 1 session for the coming weeks.',
+      zero: 'Saved: no session to make in the coming weeks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Class';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Starts at $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'The weekly classes, and the sessions they make for the coming weeks.';
+
+  @override
+  String get sessionTimetableTitle => 'Timetable';
+
+  @override
+  String get sessionTimetableUntil => 'Last day (optional)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'The last day comes after the first.';
+
+  @override
+  String get sessionTimetableWeekday => 'Day';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Sessions are made $weeks weeks ahead',
+      one: 'Sessions are made 1 week ahead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Weeks ahead';
+
+  @override
+  String get sessionTimetableWeeksRange => 'From 1 to 52 weeks.';
+
+  @override
   String get settingCouldNotSave => 'The setting could not be saved';
 
   @override

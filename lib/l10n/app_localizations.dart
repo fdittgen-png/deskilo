@@ -55500,6 +55500,192 @@ abstract class AppLocalizations {
   /// **'It could not be saved.'**
   String get sessionSaveFailed;
 
+  /// #3631 the timetable: sessionTimetableAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a class to the week'**
+  String get sessionTimetableAdd;
+
+  /// #3631 the timetable: sessionTimetableCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sessionTimetableCapacity;
+
+  /// #3631 the timetable: sessionTimetableCapacityRange
+  ///
+  /// In en, this message translates to:
+  /// **'Places from 1 to {max}.'**
+  String sessionTimetableCapacityRange(String max);
+
+  /// #3631 the timetable: sessionTimetableChoosePractitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a practitioner.'**
+  String get sessionTimetableChoosePractitioner;
+
+  /// #3631 the timetable: sessionTimetableChooseRoom
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room.'**
+  String get sessionTimetableChooseRoom;
+
+  /// #3631 the timetable: sessionTimetableChooseService
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class.'**
+  String get sessionTimetableChooseService;
+
+  /// #3631 the timetable: sessionTimetableClockAfter
+  ///
+  /// In en, this message translates to:
+  /// **'Time after the change'**
+  String get sessionTimetableClockAfter;
+
+  /// #3631 the timetable: sessionTimetableClockBefore
+  ///
+  /// In en, this message translates to:
+  /// **'Time before the change'**
+  String get sessionTimetableClockBefore;
+
+  /// #3631 the timetable: sessionTimetableClockChange
+  ///
+  /// In en, this message translates to:
+  /// **'When the clock changes on that day'**
+  String get sessionTimetableClockChange;
+
+  /// #3631 the timetable: sessionTimetableDuration
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes'**
+  String get sessionTimetableDuration;
+
+  /// #3631 the timetable: sessionTimetableDurationRange
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} to {max} minutes.'**
+  String sessionTimetableDurationRange(String min, String max);
+
+  /// #3631 the timetable: sessionTimetableEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the timetable entry'**
+  String get sessionTimetableEdit;
+
+  /// #3631 the timetable: sessionTimetableEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No class on the timetable yet.'**
+  String get sessionTimetableEmpty;
+
+  /// #3631 the timetable: sessionTimetableFrom
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get sessionTimetableFrom;
+
+  /// #3631 the timetable: sessionTimetableNew
+  ///
+  /// In en, this message translates to:
+  /// **'New timetable entry'**
+  String get sessionTimetableNew;
+
+  /// #3631 the timetable: sessionTimetableNoClasses
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as a class yet: choose how one is offered in its sheet.'**
+  String get sessionTimetableNoClasses;
+
+  /// #3631 the timetable: sessionTimetablePlaces
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 place} other{{count} places}}'**
+  String sessionTimetablePlaces(int count);
+
+  /// #3631 the timetable: sessionTimetablePractitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get sessionTimetablePractitioner;
+
+  /// #3631 the timetable: sessionTimetableRefusedOn
+  ///
+  /// In en, this message translates to:
+  /// **'{words} ({day})'**
+  String sessionTimetableRefusedOn(String words, String day);
+
+  /// #3631 the timetable: sessionTimetableRoom
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get sessionTimetableRoom;
+
+  /// #3631 the timetable: sessionTimetableSaved
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Saved: no session to make in the coming weeks.} one{Saved: 1 session for the coming weeks.} other{Saved: {count} sessions for the coming weeks.}}'**
+  String sessionTimetableSaved(int count);
+
+  /// #3631 the timetable: sessionTimetableService
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sessionTimetableService;
+
+  /// #3631 the timetable: sessionTimetableStarts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {time}'**
+  String sessionTimetableStarts(String time);
+
+  /// #3631 the timetable: sessionTimetableSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly classes, and the sessions they make for the coming weeks.'**
+  String get sessionTimetableSubtitle;
+
+  /// #3631 the timetable: sessionTimetableTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable'**
+  String get sessionTimetableTitle;
+
+  /// #3631 the timetable: sessionTimetableUntil
+  ///
+  /// In en, this message translates to:
+  /// **'Last day (optional)'**
+  String get sessionTimetableUntil;
+
+  /// #3631 the timetable: sessionTimetableUntilBeforeFrom
+  ///
+  /// In en, this message translates to:
+  /// **'The last day comes after the first.'**
+  String get sessionTimetableUntilBeforeFrom;
+
+  /// #3631 the timetable: sessionTimetableWeekday
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionTimetableWeekday;
+
+  /// #3631 the timetable: sessionTimetableWeeksAhead
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, one{Sessions are made 1 week ahead} other{Sessions are made {weeks} weeks ahead}}'**
+  String sessionTimetableWeeksAhead(int weeks);
+
+  /// #3631 the timetable: sessionTimetableWeeksLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks ahead'**
+  String get sessionTimetableWeeksLabel;
+
+  /// #3631 the timetable: sessionTimetableWeeksRange
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 52 weeks.'**
+  String get sessionTimetableWeeksRange;
+
   /// #2484 settings: Snackbar.
   ///
   /// In en, this message translates to:
