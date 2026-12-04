@@ -1,0 +1,149 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  e public.session_timetable_entries;
+  v_zone text;
+  v_today date;
+  v_day date;
+  v_count int := 0;
+  v_cap int;
+  v_seen date[] := array[]::date[];
+  x public.session_timetable_exceptions;
+  v_on date;
+  v_at time;
+  v_practitioner uuid;
+  v_room uuid;
+  v_closed boolean;
+  w record;
+  s public.sessions;
+  v_booked boolean;
+  v_made int := 0;
+  v_changed int := 0;
+  v_cancelled int := 0;
+  v_affected uuid[] := array[]::uuid[];
+  v_detail text;
+  v_start date;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
+  select * into e from public.session_timetable_entries t where t.id = p_entry_id;
+  if e.id is null then
+    raise exception 'no such timetable entry' using errcode = 'DKO01', detail = 'entry_unknown';
+  end if;
+  select w0.timezone into v_zone from public.workspaces w0 where w0.id = e.workspace_id;
+  v_today := (now() at time zone v_zone)::date;
+  if e.course_series_id is not null then
+    select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
+  end if;
+
+  if e.retired_at is null then
+    -- the first recurrence date to look at: today for a weekly entry (the past is left as it is), the first day for a course,
+    -- whose sessions are counted from it (at most as many as its series holds, so the walk stays short)
+    v_start := case when v_cap is null then greatest(e.valid_from, v_today) else e.valid_from end;
+    v_day := v_start + ((e.weekday - extract(isodow from v_start)::int + 7) % 7);
+    while v_day <= least(coalesce(e.valid_until, p_until), p_until) loop
+      v_closed := exists (select 1 from public.closure_days c where c.workspace_id = e.workspace_id and c.day = v_day);
+      if not v_closed then
+        v_count := v_count + 1;
+      end if;
+      exit when v_cap is not null and v_count > v_cap;
+      if v_day >= v_today then
+        v_seen := v_seen || v_day;
+        select * into x from public.session_timetable_exceptions t
+         where t.entry_id = e.id and t.recurrence_date = v_day;
+        select * into s from public.sessions t where t.entry_id = e.id and t.recurrence_date = v_day and t.occurrence_index = 0;
+        v_booked := s.id is not null and exists (
+          select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled');
+        v_on := coalesce(x.moved_to_date, v_day);
+        v_at := coalesce(x.moved_to_time, e.starts_local);
+        if v_on <> v_day then
+          v_closed := exists (select 1 from public.closure_days c where c.workspace_id = e.workspace_id and c.day = v_on);
+        end if;
+
+        if v_closed or x.kind = 'cancelled' then
+          if s.id is not null and s.state = 'scheduled' then
+            if v_booked then
+              v_affected := v_affected || s.id;
+            else
+              update public.sessions set state = 'cancelled',
+                     state_reason = case when v_closed then 'closed' else 'exception' end
+               where id = s.id;
+              v_cancelled := v_cancelled + 1;
+            end if;
+          end if;
+        else
+          v_practitioner := coalesce(x.practitioner_id, e.practitioner_id);
+          v_room := coalesce(x.room_id, e.room_id);
+          -- whatever wrote the entry or its exception, a room shared with the places waits for the shared-room guard
+          if exists (select 1 from public.session_rooms r where r.id = v_room and r.seat_id is not null) then
+            raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
+                  detail = 'shared_room_pending', hint = v_on::text;
+          end if;
+          select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
+          begin
+            if s.id is null then
+              insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, course_series_id, starts_at,
+                                           ends_at, buffer_before_minutes, buffer_after_minutes, occupied, capacity, origin,
+                                           state, entry_id, recurrence_date, occurrence_index, entry_revision, wall_note)
+              values (e.workspace_id, e.service_id, v_practitioner, v_room, e.course_series_id, w.instant,
+                      w.instant + make_interval(mins => e.duration_minutes), e.buffer_before_minutes, e.buffer_after_minutes,
+                      tstzrange(w.instant, w.instant, '[)'), e.capacity, 'timetable', 'scheduled', e.id, v_day, 0, e.revision,
+                      w.note)
+              on conflict (entry_id, recurrence_date, occurrence_index) where entry_id is not null do nothing;
+              v_made := v_made + 1;
+            elsif s.state = 'scheduled' or (s.state = 'cancelled' and s.state_reason in ('closed', 'exception', 'entry_changed'))
+            then
+              if s.starts_at is distinct from w.instant
+                 or s.ends_at is distinct from w.instant + make_interval(mins => e.duration_minutes)
+                 or s.practitioner_id is distinct from v_practitioner or s.room_id is distinct from v_room
+                 or s.service_id is distinct from e.service_id or s.capacity is distinct from e.capacity
+                 or s.buffer_before_minutes is distinct from e.buffer_before_minutes
+                 or s.buffer_after_minutes is distinct from e.buffer_after_minutes or s.state <> 'scheduled' then
+                if v_booked then
+                  v_affected := v_affected || s.id;
+                else
+                  update public.sessions
+                     set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
+                         starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
+                         buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
+                         capacity = e.capacity, state = 'scheduled', state_reason = null, entry_revision = e.revision,
+                         wall_note = w.note, revision = revision + 1
+                   where id = s.id;
+                  v_changed := v_changed + 1;
+                end if;
+              end if;
+            end if;
+          exception when sqlstate 'DKO02' then
+            get stacked diagnostics v_detail = pg_exception_detail;
+            raise exception '% is already taken on %', case v_detail when 'room_taken' then 'the room' else 'the practitioner' end,
+                  v_on using errcode = 'DKO02', detail = v_detail, hint = v_on::text;
+          end;
+        end if;
+      end if;
+      v_day := v_day + 7;
+    end loop;
+  end if;
+
+  -- the entry's later sessions it no longer makes (retired, shortened, moved to another weekday, a course already whole)
+  for s in
+    select * from public.sessions t
+     where t.entry_id = e.id and t.recurrence_date >= v_today and t.recurrence_date <= p_until
+       and t.state = 'scheduled' and not (t.recurrence_date = any (v_seen))
+  loop
+    if exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled') then
+      v_affected := v_affected || s.id;
+    else
+      update public.sessions set state = 'cancelled', state_reason = 'entry_changed' where id = s.id;
+      v_cancelled := v_cancelled + 1;
+    end if;
+  end loop;
+
+  return jsonb_build_object('made', v_made, 'changed', v_changed, 'cancelled', v_cancelled,
+                            'affected', to_jsonb(v_affected));
+end;
+$function$

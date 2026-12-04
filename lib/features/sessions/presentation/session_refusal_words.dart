@@ -3,6 +3,8 @@
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
 // the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why.
+// #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
+// sessions waits for their messages.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -18,6 +20,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
     _freezeInThePast => l10n.refusalSessionFreezePast,
     _ => l10n.refusalSessionFreezeRefused,
   },
+  DkCode.dko05 => l10n.refusalSessionEntryChanged,
+  DkCode.dko06 => l10n.refusalSessionBookedChangeWaits,
   _ => null,
 };
 
@@ -28,6 +32,11 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _serviceNotOffered => l10n.refusalSessionServiceNotOffered,
   _memberLinkElsewhere => l10n.refusalSessionMemberLink,
   _consentSelfOnly => l10n.refusalSessionConsent,
+  _appointmentNotTimetabled => l10n.refusalSessionAppointmentNotTimetabled,
+  _courseSeriesRequired => l10n.refusalSessionCourseSeriesRequired,
+  _sharedRoomPending => l10n.refusalSessionSharedRoomPending,
+  _notARecurrence => l10n.refusalSessionNotARecurrence,
+  _closedDay => l10n.refusalSessionClosedDay,
   _ => l10n.refusalSessionRule,
 };
 
@@ -45,3 +54,9 @@ const _consentSelfOnly = 'consent_self_only';
 // the reasons of a refused freeze 1073 raises
 const _freezeOverlap = 'overlap';
 const _freezeInThePast = 'in_the_past';
+// and those 1074 raises
+const _appointmentNotTimetabled = 'appointment_not_timetabled';
+const _courseSeriesRequired = 'course_series_required';
+const _sharedRoomPending = 'shared_room_pending';
+const _notARecurrence = 'not_a_recurrence';
+const _closedDay = 'closed_day';

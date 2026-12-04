@@ -31616,8 +31616,27 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un appuntamento è per una sola persona.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Un appuntamento non va nell\'orario: si prende nel tempo libero del professionista.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.';
+
+  @override
+  String get refusalSessionClosedDay => 'L\'attività è chiusa quel giorno.';
+
+  @override
   String get refusalSessionConsent =>
       'Solo il professionista può acconsentire a comparire nella pagina pubblica.';
+
+  @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Un corso va nell\'orario con la sua serie.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Questa voce dell\'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -31634,6 +31653,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Questa voce non ha sessioni quel giorno.';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -31661,6 +31684,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Questo servizio non è offerto come lezione, appuntamento o corso.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell\'orario.';
 
   @override
   String get refusalStockConfig =>

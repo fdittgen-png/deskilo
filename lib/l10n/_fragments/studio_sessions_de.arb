@@ -66,5 +66,12 @@
   "sessionHoursDateRequired": "Wählen Sie das Datum.",
   "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",
   "sessionHoursOverlap": "Diese Zeiten überschneiden sich mit anderen desselben Tages.",
-  "sessionHoursInvalid": "Einige Zeiten müssen korrigiert werden."
+  "sessionHoursInvalid": "Einige Zeiten müssen korrigiert werden.",
+  "refusalSessionEntryChanged": "Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.",
+  "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
+  "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
+  "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
+  "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
+  "refusalSessionNotARecurrence": "Dieser Eintrag hat an diesem Tag keine Sitzung.",
+  "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen."
 }

@@ -50154,11 +50154,41 @@ abstract class AppLocalizations {
   /// **'An appointment is for one person.'**
   String get refusalSessionAppointmentCapacity;
 
+  /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.'**
+  String get refusalSessionAppointmentNotTimetabled;
+
+  /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
+  ///
+  /// In en, this message translates to:
+  /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
+  String get refusalSessionBookedChangeWaits;
+
+  /// #3631 a refusal of the timetable: refusalSessionClosedDay
+  ///
+  /// In en, this message translates to:
+  /// **'The business is closed on that day.'**
+  String get refusalSessionClosedDay;
+
   /// #3630 the refusal of the session model (1065): refusalSessionConsent
   ///
   /// In en, this message translates to:
   /// **'Only the practitioner can agree to appear on the public page.'**
   String get refusalSessionConsent;
+
+  /// #3631 a refusal of the timetable: refusalSessionCourseSeriesRequired
+  ///
+  /// In en, this message translates to:
+  /// **'A course is put on the timetable as its series.'**
+  String get refusalSessionCourseSeriesRequired;
+
+  /// #3631 a refusal of the timetable: refusalSessionEntryChanged
+  ///
+  /// In en, this message translates to:
+  /// **'This timetable entry was changed meanwhile: open it again to see what it holds now.'**
+  String get refusalSessionEntryChanged;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -50183,6 +50213,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A practitioner is linked to a member from the member\'s own record.'**
   String get refusalSessionMemberLink;
+
+  /// #3631 a refusal of the timetable: refusalSessionNotARecurrence
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has no session on that day.'**
+  String get refusalSessionNotARecurrence;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -50225,6 +50261,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This service is not offered as a class, an appointment or a course.'**
   String get refusalSessionServiceNotOffered;
+
+  /// #3631 a refusal of the timetable: refusalSessionSharedRoomPending
+  ///
+  /// In en, this message translates to:
+  /// **'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.'**
+  String get refusalSessionSharedRoomPending;
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///

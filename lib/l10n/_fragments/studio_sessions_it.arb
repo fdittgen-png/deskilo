@@ -66,5 +66,12 @@
   "sessionHoursDateRequired": "Scegli la data.",
   "sessionHoursEndNotAfterStart": "La fine viene dopo l'inizio.",
   "sessionHoursOverlap": "Questi orari si sovrappongono ad altri dello stesso giorno.",
-  "sessionHoursInvalid": "Alcuni orari vanno corretti."
+  "sessionHoursInvalid": "Alcuni orari vanno corretti.",
+  "refusalSessionEntryChanged": "Questa voce dell'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.",
+  "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
+  "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
+  "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
+  "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
+  "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
+  "refusalSessionClosedDay": "L'attività è chiusa quel giorno."
 }
