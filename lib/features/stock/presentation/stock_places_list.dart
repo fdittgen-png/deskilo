@@ -249,7 +249,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
       columns: [
         RecordColumn(
           id: 'address',
-          label: l10n.stockPlacesColAddress,
+          label: l10n.addressTitle,
           flex: 3,
           hideable: false,
           sortKey: (p) => p.addressPath,

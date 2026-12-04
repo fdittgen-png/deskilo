@@ -39735,9 +39735,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlacesAdd => 'Lagerort hinzufügen';
 
   @override
-  String get stockPlacesColAddress => 'Adresse';
-
-  @override
   String get stockPlacesColKind => 'Art';
 
   @override
@@ -41792,9 +41789,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Nach Name, Nummer oder Steuer-ID suchen';
-
-  @override
-  String get suppliersSectionAddress => 'Adresse';
 
   @override
   String get suppliersSectionCompany => 'Unternehmen';

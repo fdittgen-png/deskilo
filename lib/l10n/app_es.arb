@@ -23311,7 +23311,6 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlacesColAddress": "Dirección",
   "stockPlacesColKind": "Tipo",
   "stockPlacesEmpty": "Aún no hay ninguna ubicación. Empiece por una sede y añada después lo que contiene.",
   "stockPlacesLabelsNone": "No hay ninguna ubicación para la que imprimir una etiqueta.",
@@ -24757,10 +24756,6 @@
   },
   "suppliersSavedOpen": "Abrir",
   "suppliersSearch": "Buscar por nombre, número o NIF",
-  "suppliersSectionAddress": "Dirección",
-  "@suppliersSectionAddress": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersSectionCompany": "Empresa",
   "@suppliersSectionCompany": {
     "description": "#4608 the supplier form: the name of a group of its fields"

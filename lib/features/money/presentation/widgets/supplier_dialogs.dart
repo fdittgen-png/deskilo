@@ -401,7 +401,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
           ],
         ),
         FormSection(
-          title: l10n.suppliersSectionAddress,
+          title: l10n.addressTitle,
           children: [
             _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
             SupplierPostalAndCity(

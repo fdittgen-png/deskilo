@@ -75,10 +75,6 @@
   "@stockPlacesLabelsNone": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
-  "stockPlacesColAddress": "Address",
-  "@stockPlacesColAddress": {
-    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
-  },
   "stockPlacesColKind": "Kind",
   "@stockPlacesColKind": {
     "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"

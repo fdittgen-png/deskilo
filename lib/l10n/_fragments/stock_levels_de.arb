@@ -18,7 +18,6 @@
   "settingHintStockAddressSeparator": "Das Zeichen zwischen den Ebenen einer Lagerort-Adresse (Standort, Zone, Gang, Regalfeld, Fach): MAG1-SALES-A03-B02-S4 mit Bindestrich, MAG1.SALES.A03.B02.S4 mit Punkt. Nur die Schreibweise ändert sich.",
   "stockPlacesPrintLabels": "Etiketten drucken",
   "stockPlacesLabelsNone": "Es gibt keinen Lagerort, für den ein Etikett gedruckt werden kann.",
-  "stockPlacesColAddress": "Adresse",
   "stockPlacesColKind": "Art",
   "stockPlacesEmpty": "Noch kein Lagerort. Beginnen Sie mit einem Standort und fügen Sie dann hinzu, was darin liegt."
 }

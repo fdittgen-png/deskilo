@@ -51133,10 +51133,6 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlacesColAddress": "Address",
-  "@stockPlacesColAddress": {
-    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
-  },
   "stockPlacesColKind": "Kind",
   "@stockPlacesColKind": {
     "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
@@ -53854,10 +53850,6 @@
   "suppliersSearch": "Search by name, number or tax ID",
   "@suppliersSearch": {
     "description": "#3070 the search field of the suppliers screen"
-  },
-  "suppliersSectionAddress": "Address",
-  "@suppliersSectionAddress": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersSectionCompany": "Company",
   "@suppliersSectionCompany": {

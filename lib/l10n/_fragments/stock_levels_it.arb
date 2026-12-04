@@ -18,7 +18,6 @@
   "settingHintStockAddressSeparator": "Il carattere tra i livelli dell'indirizzo di un’ubicazione (sede, zona, corsia, campata, scaffale): MAG1-SALES-A03-B02-S4 con il trattino, MAG1.SALES.A03.B02.S4 con il punto. Cambia solo come si scrive l'indirizzo.",
   "stockPlacesPrintLabels": "Stampa le etichette",
   "stockPlacesLabelsNone": "Non c’è nessuna ubicazione per cui stampare un’etichetta.",
-  "stockPlacesColAddress": "Indirizzo",
   "stockPlacesColKind": "Tipo",
   "stockPlacesEmpty": "Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene."
 }

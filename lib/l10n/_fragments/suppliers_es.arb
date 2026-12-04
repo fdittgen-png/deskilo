@@ -111,10 +111,6 @@
   "@suppliersSectionTax": {
     "description": "#4608 the supplier form: the name of a group of its fields"
   },
-  "suppliersSectionAddress": "Dirección",
-  "@suppliersSectionAddress": {
-    "description": "#4608 the supplier form: the name of a group of its fields"
-  },
   "suppliersTaxVerified": "Identificador fiscal verificado",
   "@suppliersTaxVerified": {
     "description": "#2567 suppliers"

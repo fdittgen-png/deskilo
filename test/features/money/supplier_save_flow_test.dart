@@ -456,7 +456,7 @@ void main() {
       for (final title in [
         l10n.suppliersSectionCompany,
         l10n.suppliersSectionTax,
-        l10n.suppliersSectionAddress,
+        l10n.addressTitle,
       ]) {
         expect(find.text(title), findsOneWidget, reason: title);
       }

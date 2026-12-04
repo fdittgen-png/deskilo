@@ -355,7 +355,7 @@ void main() {
         final desk = size.width > 600;
         expect(find.byKey(const ValueKey('records-row-p-MAIN')), desk ? findsOneWidget : findsNothing);
         expect(find.byKey(const ValueKey('records-card-p-MAIN')), desk ? findsNothing : findsOneWidget);
-        expect(find.text(_en.stockPlacesColAddress.toUpperCase()), desk ? findsOneWidget : findsNothing, reason: 'the columns are named at the desk');
+        expect(find.text(_en.addressTitle.toUpperCase()), desk ? findsOneWidget : findsNothing, reason: 'the columns are named at the desk');
         for (final key in ['stock-place-add', 'stock-places-print']) {
           expect(find.descendant(of: find.byType(AppBar), matching: find.byKey(ValueKey(key))), findsOneWidget, reason: key);
         }

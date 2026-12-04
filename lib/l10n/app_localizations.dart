@@ -62954,12 +62954,6 @@ abstract class AppLocalizations {
   /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
   ///
   /// In en, this message translates to:
-  /// **'Address'**
-  String get stockPlacesColAddress;
-
-  /// #4608 the places of the stock as a table: a column heading or the sentence of an empty table
-  ///
-  /// In en, this message translates to:
   /// **'Kind'**
   String get stockPlacesColKind;
 
@@ -66237,12 +66231,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name, number or tax ID'**
   String get suppliersSearch;
-
-  /// #4608 the supplier form: the name of a group of its fields
-  ///
-  /// In en, this message translates to:
-  /// **'Address'**
-  String get suppliersSectionAddress;
 
   /// #4608 the supplier form: the name of a group of its fields
   ///

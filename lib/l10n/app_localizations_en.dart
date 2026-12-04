@@ -39310,9 +39310,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlacesAdd => 'Add a place';
 
   @override
-  String get stockPlacesColAddress => 'Address';
-
-  @override
   String get stockPlacesColKind => 'Kind';
 
   @override
@@ -41334,9 +41331,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
-
-  @override
-  String get suppliersSectionAddress => 'Address';
 
   @override
   String get suppliersSectionCompany => 'Company';
