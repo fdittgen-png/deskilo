@@ -1,0 +1,243 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3633 (studio S4, PR 4) -- what a business sells to pay for its sessions (`session_entitlement_products`, 1073): a pass of
+// a number of sessions, a trial, a single session, or a membership (unlimited, or a quota per week or month). Whoever manages
+// the services writes them while the session passes are on; the server keeps the same rules as [SessionProductRules].
+// Nothing is deleted: a product is archived, and what a person already holds keeps the product as it was sold (its
+// snapshot), so a change applies to the next sale only.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+/// What a product is.
+enum SessionProductKind {
+  sessionPass('session_pass'),
+  trial('trial'),
+  singleSession('single_session'),
+  membership('membership');
+
+  const SessionProductKind(this.wire);
+
+  final String wire;
+
+  /// Whether it is a number of sessions (every kind but the membership).
+  bool get counted => this != membership;
+
+  static SessionProductKind? of(String wire) =>
+      values.where((k) => k.wire == wire).firstOrNull;
+}
+
+/// The period a membership's quota counts in.
+enum SessionQuotaPeriod { week, month }
+
+/// The bounds the server keeps (1073's checks).
+abstract final class SessionProductLimits {
+  static const nameMaxLength = 120;
+  static const maxSessions = 1000;
+  static const maxQuota = 1000;
+  static const maxValidityDays = 3660;
+}
+
+/// A product of the business.
+@immutable
+class SessionProduct {
+  const SessionProduct({
+    required this.id,
+    required this.kind,
+    required this.name,
+    required this.priceMinor,
+    required this.currency,
+    this.sessions,
+    this.quotaPeriod,
+    this.quota,
+    this.validityDays,
+    this.categoryIds = const {},
+    this.catalogueItemId,
+    this.active = true,
+    this.revision = 1,
+  });
+
+  /// A row of `session_entitlement_products`; null when its kind is one this app does not know.
+  static SessionProduct? fromRow(Map<String, Object?> row) {
+    final r = JsonReader.of(row, context: 'session_entitlement_products');
+    final kind = SessionProductKind.of(r.stringOr('kind'));
+    if (kind == null) return null;
+    final period = r.stringOrNull('quota_period');
+    return SessionProduct(
+      id: r.string('id'),
+      kind: kind,
+      name: r.string('name'),
+      sessions: r.intOrNull('sessions'),
+      quotaPeriod: SessionQuotaPeriod.values
+          .where((p) => p.name == period)
+          .firstOrNull,
+      quota: r.intOrNull('quota'),
+      validityDays: r.intOrNull('validity_days'),
+      categoryIds: {
+        for (final c in r.listOrAbsent('category_ids'))
+          if (c is String) c,
+      },
+      priceMinor: r.intOrNull('price_minor') ?? 0,
+      currency: r.stringOr('currency'),
+      catalogueItemId: r.stringOrNull('catalogue_item_id'),
+      active: r.boolOr('active', fallback: true),
+      revision: r.intOrNull('revision') ?? 1,
+    );
+  }
+
+  final String id;
+  final SessionProductKind kind;
+  final String name;
+
+  /// The sessions it pays for; null for a membership.
+  final int? sessions;
+
+  /// A membership's quota: [quota] sessions per [quotaPeriod]; both null when it is unlimited.
+  final SessionQuotaPeriod? quotaPeriod;
+  final int? quota;
+
+  /// The days it is valid from its activation; null for a membership (it runs while it is paid).
+  final int? validityDays;
+
+  /// The service categories it covers; empty: every session service.
+  final Set<String> categoryIds;
+
+  final int priceMinor;
+  final String currency;
+
+  /// The services-catalogue item the till sells it as (#4185), if any.
+  final String? catalogueItemId;
+
+  final bool active;
+
+  /// Raised by every change: a sale keeps the revision it was sold at.
+  final int revision;
+
+  SessionProductDraft get draft => SessionProductDraft(
+    kind: kind,
+    name: name,
+    sessions: sessions,
+    quotaPeriod: quotaPeriod,
+    quota: quota,
+    validityDays: validityDays,
+    categoryIds: categoryIds,
+    priceMinor: priceMinor,
+    currency: currency,
+    catalogueItemId: catalogueItemId,
+  );
+}
+
+/// What a person saves of a product.
+@immutable
+class SessionProductDraft {
+  const SessionProductDraft({
+    required this.kind,
+    required this.name,
+    required this.priceMinor,
+    required this.currency,
+    this.sessions,
+    this.quotaPeriod,
+    this.quota,
+    this.validityDays,
+    this.categoryIds = const {},
+    this.catalogueItemId,
+  });
+
+  final SessionProductKind kind;
+  final String name;
+  final int? sessions;
+  final SessionQuotaPeriod? quotaPeriod;
+  final int? quota;
+  final int? validityDays;
+  final Set<String> categoryIds;
+  final int priceMinor;
+  final String currency;
+  final String? catalogueItemId;
+
+  /// The draft as its kind keeps it: a single session is one session, a membership counts none and has no validity, and
+  /// only a membership has a quota.
+  SessionProductDraft get normalised {
+    final membership = kind == SessionProductKind.membership;
+    return SessionProductDraft(
+      kind: kind,
+      name: name.trim(),
+      sessions: membership
+          ? null
+          : (kind == SessionProductKind.singleSession ? 1 : sessions),
+      quotaPeriod: membership && quota != null ? quotaPeriod : null,
+      quota: membership && quotaPeriod != null ? quota : null,
+      validityDays: membership ? null : validityDays,
+      categoryIds: categoryIds,
+      priceMinor: priceMinor,
+      currency: currency,
+      catalogueItemId: catalogueItemId,
+    );
+  }
+
+  /// The columns written (the business, the id, `active` and `revision` are the repository's).
+  Map<String, Object?> toRow() {
+    final d = normalised;
+    return {
+      'kind': d.kind.wire,
+      'name': d.name,
+      'sessions': d.sessions,
+      'quota_period': d.quotaPeriod?.name,
+      'quota': d.quota,
+      'validity_days': d.validityDays,
+      'category_ids': [...d.categoryIds],
+      'price_minor': d.priceMinor,
+      'currency': d.currency,
+      'catalogue_item_id': d.catalogueItemId,
+    };
+  }
+}
+
+/// What can be wrong with a product before it is saved.
+enum SessionProductProblem { name, sessions, quota, validity, price }
+
+/// The rules of a product, the same as the table's checks (1073).
+abstract final class SessionProductRules {
+  static Set<SessionProductProblem> problems(SessionProductDraft draft) {
+    final d = draft.normalised;
+    bool within(int? v, int max) => v != null && v >= 1 && v <= max;
+    return {
+      if (d.name.isEmpty || d.name.length > SessionProductLimits.nameMaxLength)
+        SessionProductProblem.name,
+      if (d.kind.counted &&
+          !within(d.sessions, SessionProductLimits.maxSessions))
+        SessionProductProblem.sessions,
+      if (d.quota != null && !within(d.quota, SessionProductLimits.maxQuota))
+        SessionProductProblem.quota,
+      if (d.kind.counted &&
+          !within(d.validityDays, SessionProductLimits.maxValidityDays))
+        SessionProductProblem.validity,
+      if (d.priceMinor < 0) SessionProductProblem.price,
+    };
+  }
+}
+
+/// The repository of a business's products. The Demo keeps them in memory.
+abstract interface class SessionProductRepository {
+  /// The products of [workspaceId], archived ones included.
+  Future<List<SessionProduct>> products(String workspaceId);
+
+  /// A new product (no [id]), or the new terms of [id] at the [expectedRevision] the person read; answers it as saved.
+  Future<SessionProduct> saveProduct(
+    String workspaceId,
+    SessionProductDraft draft, {
+    String? id,
+    int? expectedRevision,
+  });
+
+  /// Archives the product [id] (no new sale), or brings it back, at the [expectedRevision] the person read.
+  Future<SessionProduct> setProductActive(
+    String workspaceId,
+    String id, {
+    required bool active,
+    required int expectedRevision,
+  });
+}
+
+/// A change of a product made over a revision that moved: someone else changed it since it was read.
+class SessionProductMoved implements Exception {
+  const SessionProductMoved();
+}

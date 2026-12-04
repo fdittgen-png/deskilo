@@ -41,6 +41,7 @@ import '../../features/plan/providers/accessory_providers.dart';
 import '../../features/plan/providers/charging_station_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
+import '../../features/sessions/providers/session_product_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
@@ -307,6 +308,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
       practitioners: demoSessionPractitioners, offered: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .any((s) => s.id == id && s.session.offered))),
+  sessionProductRepositoryProvider.overrideWith((ref) => InMemorySessionProducts(products: demoSessionProducts)), // #3633
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

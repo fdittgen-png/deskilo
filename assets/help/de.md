@@ -4434,6 +4434,29 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
+### Karten und Mitgliedschaften
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Mehrfachkarte, eine Probestunde, einen Einzeltermin oder eine Mitgliedschaft.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Karten und Mitgliedschaften**.
+2. Tippen Sie auf **Produkt hinzufügen** und wählen Sie die Art: **Mehrfachkarte**, **Probestunde**, **Einzeltermin** oder **Mitgliedschaft**.
+3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat).
+4. Tragen Sie den **Preis** ein, wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
+
+**Gut zu wissen**
+
+- Die Karte erscheint, wenn die Funktion **Sitzungskarten** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
+- Eine Änderung gilt ab dem nächsten Verkauf. Was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.
+- Zwei aktive Produkte werden nie als derselbe Kassenartikel verkauft.
+- Hat jemand das Produkt geändert, seit Sie es geöffnet haben, wird Ihre Änderung abgelehnt und die Liste neu geladen.
+- Ein Produkt wird nie gelöscht: Tippen Sie auf **Ausmustern**, um es nicht mehr zu verkaufen, und auf **Zurückholen** in der Liste **Ausgemustert**.
+
+**Siehe auch:** [Kursräume](help:user.sessions.rooms)
+
 ### Datenschutzverzeichnisse
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung

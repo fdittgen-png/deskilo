@@ -22714,6 +22714,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataSessionPractitionersDesc => 'Chi tiene le sessioni.';
 
   @override
+  String get masterDataSessionProductsDesc =>
+      'Ciò che l’attività vende per pagare le sue sessioni.';
+
+  @override
   String get masterDataSessionRoomsDesc => 'Le sale delle sessioni.';
 
   @override
@@ -35028,6 +35032,134 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPractitionersTitle => 'Professionisti';
+
+  @override
+  String get sessionProductAdd => 'Aggiungi un prodotto';
+
+  @override
+  String get sessionProductCategories => 'Categorie di servizi coperte';
+
+  @override
+  String get sessionProductCategoriesHint =>
+      'Nessuna scelta: tutti i servizi a sessione.';
+
+  @override
+  String get sessionProductEdit => 'Modifica il prodotto';
+
+  @override
+  String get sessionProductItem => 'Venduto in cassa come';
+
+  @override
+  String get sessionProductItemNone => 'Non venduto in cassa';
+
+  @override
+  String get sessionProductItemTaken =>
+      'Un altro prodotto attivo è già venduto come questo articolo.';
+
+  @override
+  String get sessionProductKindMembership => 'Abbonamento';
+
+  @override
+  String get sessionProductKindPass => 'Carnet';
+
+  @override
+  String get sessionProductKindSingle => 'Sessione singola';
+
+  @override
+  String get sessionProductKindTrial => 'Prova';
+
+  @override
+  String sessionProductLine(String kind, String terms, String price) {
+    return '$kind · $terms · $price';
+  }
+
+  @override
+  String get sessionProductMoved =>
+      'Qualcuno ha modificato questo prodotto da quando lo ha aperto: è stato riletto.';
+
+  @override
+  String get sessionProductNew => 'Nuovo carnet o abbonamento';
+
+  @override
+  String get sessionProductPrice => 'Prezzo';
+
+  @override
+  String get sessionProductQuota => 'Sessioni per periodo';
+
+  @override
+  String get sessionProductQuotaLabel => 'Sessioni consentite';
+
+  @override
+  String get sessionProductQuotaMonth => 'Al mese';
+
+  @override
+  String get sessionProductQuotaUnlimited => 'Illimitate';
+
+  @override
+  String get sessionProductQuotaWeek => 'A settimana';
+
+  @override
+  String sessionProductRange(String max) {
+    return 'Un numero da 1 a $max.';
+  }
+
+  @override
+  String get sessionProductSessions => 'Sessioni';
+
+  @override
+  String sessionProductTermsCounted(int sessions, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessioni',
+      one: '1 sessione',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0, valido $_temp1';
+  }
+
+  @override
+  String sessionProductTermsMonthly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni al mese',
+      one: '1 sessione al mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductTermsUnlimited => 'sessioni illimitate';
+
+  @override
+  String sessionProductTermsWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni a settimana',
+      one: '1 sessione a settimana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductValidity => 'Valido (giorni dall’attivazione)';
+
+  @override
+  String get sessionProductsEmpty => 'Ancora nessun carnet né abbonamento.';
+
+  @override
+  String get sessionProductsSubtitle =>
+      'Ciò che l’attività vende per pagare le sue sessioni. Una modifica vale per la prossima vendita; ciò che una persona possiede già conserva le condizioni con cui è stato venduto.';
+
+  @override
+  String get sessionProductsTitle => 'Carnet e abbonamenti';
 
   @override
   String get sessionRestore => 'Ripristina';

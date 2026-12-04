@@ -69,6 +69,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
 import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -102,7 +103,9 @@ import 'package:deskilo/features/money/providers/vat_filing_profile_providers.da
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/profile/data/in_memory_privacy_record_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show InMemorySessionProducts;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -1662,6 +1665,40 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final kept = (await repo.practitioners(demoFirstSpaceId)).single;
       return yoga.toRow()['offered_as'] == 'class' && room.capacity == 12 && roomTaken && coffeeRefused &&
           kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1;
+    },
+  ),
+  // #3633 — passes and memberships: the studio's products; a change raises the revision, a change over another's is refused,
+  // a second active product sold as the same till item is refused, and an archived product is kept.
+  WorkspaceFeature.sessionPasses: _action(
+    _owner,
+    'Ada raises the ten-class pass to 130 €: a second change made from the old copy is refused; the trial cannot be sold '
+        'as the item the pass is sold as; the old five-class pass stays archived',
+    (w) async {
+      final repo = InMemorySessionProducts(products: demoSessionProducts);
+      final ten = (await repo.products(demoFirstSpaceId)).firstWhere((p) => p.id == 'demo-product-ten');
+      final tenAtTill = await repo.saveProduct(demoFirstSpaceId,
+          SessionProductDraft(kind: ten.kind, name: ten.name, sessions: 10, validityDays: 180, priceMinor: 13000,
+              currency: 'EUR', catalogueItemId: 'demo-yoga'),
+          id: ten.id, expectedRevision: ten.revision);
+      var stale = false;
+      try {
+        await repo.saveProduct(demoFirstSpaceId, ten.draft, id: ten.id, expectedRevision: ten.revision);
+      } on SessionProductMoved {
+        stale = true;
+      }
+      final trial = (await repo.products(demoFirstSpaceId)).firstWhere((p) => p.id == 'demo-product-trial');
+      var itemTaken = false;
+      try {
+        await repo.saveProduct(demoFirstSpaceId,
+            SessionProductDraft(kind: trial.kind, name: trial.name, sessions: 1, validityDays: 30, priceMinor: 1500,
+                currency: 'EUR', catalogueItemId: 'demo-yoga'),
+            id: trial.id, expectedRevision: trial.revision);
+      } on PostgrestException {
+        itemTaken = true;
+      }
+      final all = await repo.products(demoFirstSpaceId);
+      return tenAtTill.revision == 2 && tenAtTill.priceMinor == 13000 && stale && itemTaken &&
+          all.where((p) => !p.active).single.id == 'demo-product-five-old';
     },
   ),
   // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
