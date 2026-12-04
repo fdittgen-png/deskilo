@@ -58,9 +58,21 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     super.dispose();
   }
 
+  /// The drafts are the rates IN USE. The read answers every row: a rate
+  /// that was removed stays, switched off, for the documents that name it.
+  /// It is no draft, so a Save, which writes each draft as in use, cannot
+  /// switch it back on.
   void _load(List<VatRate> rates) {
-    _drafts = [for (final rate in rates) VatRateDraft(rate)];
-    _default = rates.indexWhere((rate) => rate.isDefault);
+    final before = _drafts;
+    final inUse = [for (final rate in rates) if (rate.active) rate];
+    _drafts = [for (final rate in inUse) VatRateDraft(rate)];
+    _default = inUse.indexWhere((rate) => rate.isDefault);
+    // The rows of before may still hold their controllers in this frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final draft in before) {
+        draft.dispose();
+      }
+    });
   }
 
   void _add(VatRate rate) {
@@ -206,6 +218,10 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
+    // What was typed is no longer what is stored: a rate added here now has
+    // its identity. The drafts are taken again from the read that follows,
+    // so the next Save names the saved rates instead of adding them again.
+    _loaded = false;
     ref.invalidate(vatRatesProvider);
     if (!mounted) return;
     AppSnack.success(context, l10n.vatSaved);
@@ -228,8 +244,9 @@ class _VatScreenState extends ConsumerState<VatScreen> {
       );
     }
     // #3680 — the editor is never loaded from a read that failed: an empty
-    // list saved back would remove every rate.
-    if (!ratesAsync.hasValue) {
+    // list saved back would remove every rate, and the rates read before a
+    // Save, saved back, would add its new rates a second time.
+    if (!ratesAsync.hasValue || (!_loaded && ratesAsync.hasError)) {
       return Scaffold(
         appBar: pageBar(context, title: title),
         body: ReadFailureBanner(
