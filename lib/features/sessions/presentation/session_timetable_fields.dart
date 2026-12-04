@@ -45,136 +45,141 @@ class TimetableEntryFields extends StatelessWidget {
 }
 
 /// The class, who gives it and in which room.
-class _WhoAndWhere extends StatelessWidget {
+class _WhoAndWhere extends ConsumerWidget {
   const _WhoAndWhere(this.f);
 
   final TimetableEntryFields f;
 
+  /// The classes the entry may be of: those offered as a class, and the one it holds.
+  static List<ServiceItem> _classes(List<ServiceItem> all, String held) => [
+    for (final s in all)
+      if ((s.active && s.session.offeredAs == ServiceOffer.klass) ||
+          s.id == held)
+        s,
+  ]..sort((a, b) => compareNames(a.name, b.name));
+
+  /// A class chosen: the room it needs, and its duration and places where none was written yet.
+  void _pick(ServiceItem s) {
+    f.draft
+      ..serviceId = s.id
+      ..roomNeeded = s.session.delivery != ServiceDelivery.online;
+    if (f.fields.text('duration').isEmpty && s.durationMinutes != null) {
+      f.fields['duration'].text = '${s.durationMinutes}';
+    }
+    if (f.fields.text('capacity').isEmpty && s.session.usualCapacity != null) {
+      f.fields['capacity'].text = '${s.session.usualCapacity}';
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final draft = f.draft;
-    final fields = f.fields;
-    final refresh = f.refresh;
-    final workspaceId = f.workspaceId;
-    return Consumer(
-      builder: (context, ref, _) {
-        final services = [
-          for (final s
-              in ref.watch(allServicesProvider).value ?? const <ServiceItem>[])
-            if ((s.active && s.session.offeredAs == ServiceOffer.klass) ||
-                s.id == draft.serviceId)
-              s,
-        ]..sort((a, b) => compareNames(a.name, b.name));
-        final practitioners = [
-          for (final p
-              in ref.watch(sessionPractitionersProvider(workspaceId)).value ??
-                  const <SessionPractitioner>[])
-            if (!p.retired || p.id == draft.practitionerId) p,
-        ];
-        final rooms = [
-          for (final r
-              in ref.watch(sessionRoomsProvider(workspaceId)).value ??
-                  const <SessionRoom>[])
-            if (!r.retired || r.id == draft.roomId) r,
-        ];
-        if (services.isEmpty) {
-          return Text(
-            l10n.sessionTimetableNoClasses,
-            key: const ValueKey('session-timetable-no-classes'),
-          );
-        }
-        void pickService(String id) {
-          final s = services.firstWhere((s) => s.id == id);
-          draft
-            ..serviceId = id
-            ..roomNeeded = s.session.delivery != ServiceDelivery.online;
-          if (fields.text('duration').isEmpty && s.durationMinutes != null) {
-            fields['duration'].text = '${s.durationMinutes}';
-          }
-          if (fields.text('capacity').isEmpty &&
-              s.session.usualCapacity != null) {
-            fields['capacity'].text = '${s.session.usualCapacity}';
-          }
-          refresh();
-        }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.sessionTimetableService,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            AppChoiceChips<String>(
-              choices: [
-                for (final s in services)
-                  AppChoice(
-                    value: s.id,
-                    label: s.name,
-                    key: ValueKey('session-timetable-service-${s.id}'),
-                  ),
-              ],
-              selected: draft.serviceId.isEmpty ? null : draft.serviceId,
-              onSelected: (id) {
-                FormErrorsScope.maybeOf(context)?.onEdit('service');
-                pickService(id);
-              },
-            ),
-            const _ChoiceError('service'),
-            const FormGap(),
-            Text(
-              l10n.sessionTimetablePractitioner,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            AppChoiceChips<String>(
-              choices: [
-                for (final p in practitioners)
-                  AppChoice(
-                    value: p.id,
-                    label: p.displayName,
-                    key: ValueKey('session-timetable-practitioner-${p.id}'),
-                  ),
-              ],
-              selected: draft.practitionerId.isEmpty
-                  ? null
-                  : draft.practitionerId,
-              onSelected: (id) {
-                FormErrorsScope.maybeOf(context)?.onEdit('practitioner');
-                draft.practitionerId = id;
-                refresh();
-              },
-            ),
-            const _ChoiceError('practitioner'),
-            if (draft.roomNeeded) ...[
-              const FormGap(),
-              Text(
-                l10n.sessionTimetableRoom,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              AppChoiceChips<String>(
-                choices: [
-                  for (final r in rooms)
-                    AppChoice(
-                      value: r.id,
-                      label: r.name,
-                      key: ValueKey('session-timetable-room-${r.id}'),
-                    ),
-                ],
-                selected: draft.roomId,
-                onSelected: (id) {
-                  FormErrorsScope.maybeOf(context)?.onEdit('room');
-                  draft.roomId = id;
-                  refresh();
-                },
-              ),
-              const _ChoiceError('room'),
-            ],
-          ],
-        );
-      },
+    final services = _classes(
+      ref.watch(allServicesProvider).value ?? const [],
+      draft.serviceId,
+    );
+    if (services.isEmpty) {
+      return Text(
+        l10n.sessionTimetableNoClasses,
+        key: const ValueKey('session-timetable-no-classes'),
+      );
+    }
+    final practitioners =
+        ref.watch(sessionPractitionersProvider(f.workspaceId)).value ??
+        const <SessionPractitioner>[];
+    final rooms =
+        ref.watch(sessionRoomsProvider(f.workspaceId)).value ??
+        const <SessionRoom>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ChipGroup(
+          title: l10n.sessionTimetableService,
+          fieldKey: 'service',
+          choices: {for (final s in services) s.id: s.name},
+          selected: draft.serviceId,
+          onSelected: (id) => _pick(services.firstWhere((s) => s.id == id)),
+          refresh: f.refresh,
+        ),
+        const FormGap(),
+        _ChipGroup(
+          title: l10n.sessionTimetablePractitioner,
+          fieldKey: 'practitioner',
+          choices: {
+            for (final p in practitioners)
+              if (!p.retired || p.id == draft.practitionerId)
+                p.id: p.displayName,
+          },
+          selected: draft.practitionerId,
+          onSelected: (id) => draft.practitionerId = id,
+          refresh: f.refresh,
+        ),
+        if (draft.roomNeeded) ...[
+          const FormGap(),
+          _ChipGroup(
+            title: l10n.sessionTimetableRoom,
+            fieldKey: 'room',
+            choices: {
+              for (final r in rooms)
+                if (!r.retired || r.id == draft.roomId) r.id: r.name,
+            },
+            selected: draft.roomId ?? '',
+            onSelected: (id) => draft.roomId = id,
+            refresh: f.refresh,
+          ),
+        ],
+      ],
     );
   }
+}
+
+/// One choice of the sheet as chips under its title, with the error the form names for it below them.
+class _ChipGroup extends StatelessWidget {
+  const _ChipGroup({
+    required this.title,
+    required this.fieldKey,
+    required this.choices,
+    required this.selected,
+    required this.onSelected,
+    required this.refresh,
+  });
+
+  final String title;
+  final String fieldKey;
+
+  /// id -> label, in order.
+  final Map<String, String> choices;
+
+  /// '' = none chosen.
+  final String selected;
+  final ValueChanged<String> onSelected;
+  final VoidCallback refresh;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(title, style: Theme.of(context).textTheme.titleSmall),
+      AppChoiceChips<String>(
+        choices: [
+          for (final e in choices.entries)
+            AppChoice(
+              value: e.key,
+              label: e.value,
+              key: ValueKey('session-timetable-$fieldKey-${e.key}'),
+            ),
+        ],
+        selected: selected.isEmpty ? null : selected,
+        onSelected: (id) {
+          FormErrorsScope.maybeOf(context)?.onEdit(fieldKey);
+          onSelected(id);
+          refresh();
+        },
+      ),
+      _ChoiceError(fieldKey),
+    ],
+  );
 }
 
 /// The day and time, the duration and places, the first and last day, and what a clock change does.
