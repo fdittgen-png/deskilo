@@ -174,6 +174,22 @@ String _regionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
 String _liveUpdateSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'presence.resync_after_away_minutes' => l10n.settingLabelPresenceResyncAfterAwayMinutes,
       'messaging.inbox_sweep_interval_seconds' => l10n.settingLabelMessagingInboxSweepIntervalSeconds,
+      _ => _sessionSettingLabel(l10n, key),
+    };
+
+/// #3632 -- the booking rules of the sessions (1078).
+String _sessionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
+      'sessions.booking_opens_days' => l10n.settingLabelSessionsBookingOpensDays,
+      'sessions.booking_closes_minutes' => l10n.settingLabelSessionsBookingClosesMinutes,
+      'sessions.cancel_deadline_hours' => l10n.settingLabelSessionsCancelDeadlineHours,
+      'sessions.late_cancel_cost' => l10n.settingLabelSessionsLateCancelCost,
+      'sessions.no_show_cost' => l10n.settingLabelSessionsNoShowCost,
+      'sessions.max_places_per_person' => l10n.settingLabelSessionsMaxPlacesPerPerson,
+      'sessions.waiting_list' => l10n.settingLabelSessionsWaitingList,
+      'sessions.waiting_promote_until_minutes' => l10n.settingLabelSessionsWaitingPromoteUntilMinutes,
+      'sessions.offer_hold_minutes' => l10n.settingLabelSessionsOfferHoldMinutes,
+      'sessions.min_participants' => l10n.settingLabelSessionsMinParticipants,
+      'sessions.min_participants_check_hours' => l10n.settingLabelSessionsMinParticipantsCheckHours,
       _ => _regionSettingLabel(l10n, key),
     };
 
@@ -331,6 +347,22 @@ String? _shopSettingHint(AppLocalizations l10n, String key) => switch (key) {
 String? _liveUpdateSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'presence.resync_after_away_minutes' => l10n.settingHintPresenceResyncAfterAwayMinutes,
       'messaging.inbox_sweep_interval_seconds' => l10n.settingHintMessagingInboxSweepIntervalSeconds,
+      _ => _sessionSettingHint(l10n, key),
+    };
+
+/// #3632 -- the booking rules of the sessions (1078).
+String? _sessionSettingHint(AppLocalizations l10n, String key) => switch (key) {
+      'sessions.booking_opens_days' => l10n.settingHintSessionsBookingOpensDays,
+      'sessions.booking_closes_minutes' => l10n.settingHintSessionsBookingClosesMinutes,
+      'sessions.cancel_deadline_hours' => l10n.settingHintSessionsCancelDeadlineHours,
+      'sessions.late_cancel_cost' => l10n.settingHintSessionsLateCancelCost,
+      'sessions.no_show_cost' => l10n.settingHintSessionsNoShowCost,
+      'sessions.max_places_per_person' => l10n.settingHintSessionsMaxPlacesPerPerson,
+      'sessions.waiting_list' => l10n.settingHintSessionsWaitingList,
+      'sessions.waiting_promote_until_minutes' => l10n.settingHintSessionsWaitingPromoteUntilMinutes,
+      'sessions.offer_hold_minutes' => l10n.settingHintSessionsOfferHoldMinutes,
+      'sessions.min_participants' => l10n.settingHintSessionsMinParticipants,
+      'sessions.min_participants_check_hours' => l10n.settingHintSessionsMinParticipantsCheckHours,
       _ => _regionSettingHint(l10n, key),
     };
 

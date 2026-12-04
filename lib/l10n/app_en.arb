@@ -45968,6 +45968,50 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsBookingClosesMinutes": "How many minutes before a class its booking closes. 0 keeps it open until the start.",
+  "@settingHintSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsBookingOpensDays": "How many days before a class it can be booked.",
+  "@settingHintSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCancelDeadlineHours": "Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.",
+  "@settingHintSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "@settingHintSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMaxPlacesPerPerson": "How many classes to come one person may hold at a time. 0 sets no limit.",
+  "@settingHintSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipants": "The fewest participants a class is held for. 0 holds every class.",
+  "@settingHintSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipantsCheckHours": "How many hours before a class its number of participants is checked against the smallest class.",
+  "@settingHintSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "@settingHintSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsOfferHoldMinutes": "How long a place offered to a waiting person who must pay first is held for them.",
+  "@settingHintSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingList": "A freed place goes to the first person waiting.",
+  "@settingHintSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingPromoteUntilMinutes": "After this, nobody is moved in from the list without asking.",
+  "@settingHintSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
   "settingHintStockAddressSeparator": "The character between the levels of a place address (site, zone, aisle, bay, shelf): MAG1-SALES-A03-B02-S4 with a dash, MAG1.SALES.A03.B02.S4 with a dot. Only how an address is written changes.",
   "@settingHintStockAddressSeparator": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
@@ -46475,6 +46519,50 @@
   "settingLabelSecurityInvitationExpiryDays": "Invitation validity",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "@settingLabelSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "@settingLabelSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "@settingLabelSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
+  "@settingLabelSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxPlacesPerPerson": "Classes: places one person may hold",
+  "@settingLabelSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipants": "Classes: the smallest class",
+  "@settingLabelSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "@settingLabelSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsNoShowCost": "Classes: what a booking nobody came to costs",
+  "@settingLabelSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsOfferHoldMinutes": "Classes: a place offered is held for",
+  "@settingLabelSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingList": "Classes: a full class keeps a waiting list",
+  "@settingLabelSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "@settingLabelSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
   },
   "settingLabelStockAddressSeparator": "Separator in a place address",
   "@settingLabelStockAddressSeparator": {
