@@ -4,6 +4,8 @@
   "uxNavFinance": "Trésorerie et comptabilité",
   "uxNavWorkspace": "Configurer l’espace",
   "uxNavReporting": "Reporting",
+  "navLevelOperations": "Opérations",
+  "navLevelSetup": "Paramétrage",
   "deskNavCollapse": "Réduire le menu",
   "deskNavExpand": "Élargir le menu",
   "windowTitle": "{place} — {business} — {app}",

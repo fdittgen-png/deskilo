@@ -393,7 +393,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 1. Touchez le bouton ☰ en haut à gauche. Le menu s'ouvre avec le nom de votre espace, **Retour à Moi** et les destinations du quotidien : **Réserver**, **Calendrier**, **Membres**, **Mes finances**.
 2. Touchez une destination pour l'ouvrir. Un nombre bleu à côté indique ce qui vous y attend.
-3. Ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise.
+3. Ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise. Un groupe qui réunit beaucoup de pages s'ouvre sur **Opérations**, le travail de tous les jours ; touchez **Rapports** ou **Paramétrage**, en dessous, pour ce qui se consulte ou se configure.
 4. En bas, **Bibliothèque de documents**, **Confidentialité et données** et **Réglages** restent toujours à portée de main.
 5. Touchez l'avatar en haut à droite, ou **Retour à Moi**, pour quitter l'espace et revenir à [Moi](app:/me).
 
@@ -3171,7 +3171,7 @@ Si une étape est refusée parce que la prestation a évolué entre-temps, elle 
 
 **Public:** Administrateur·rice · Propriétaire
 
-Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là.
+Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Le groupe s'ouvre sur **Opérations**, les pages de tous les jours ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
 - **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte.
 - **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
@@ -3194,7 +3194,7 @@ Une entrée n'apparaît que lorsque sa fonction est activée et que votre rôle 
 
 Vous voulez dire où les choses sont rangées, pour que la réception, l’inventaire et le prélèvement sachent où aller.
 
-Ouvrez **Stock → Emplacements**. Un emplacement a un niveau : **Site** (une succursale ou un dépôt central), **Zone** (une surface de vente, une réserve, une cour), **Allée**, **Travée** et **Étagère** ou **Bac**. Un emplacement se place seulement sous le niveau juste au-dessus : une zone sous un site, une allée sous une zone, une travée sous une allée, une étagère sous une travée. Un comptoir, une cuisine, un véhicule, une machine ou un casier se place n’importe où. Un entrepôt créé avant les niveaux compte comme un site.
+Ouvrez **Stock → Paramétrage → Emplacements**. Un emplacement a un niveau : **Site** (une succursale ou un dépôt central), **Zone** (une surface de vente, une réserve, une cour), **Allée**, **Travée** et **Étagère** ou **Bac**. Un emplacement se place seulement sous le niveau juste au-dessus : une zone sous un site, une allée sous une zone, une travée sous une allée, une étagère sous une travée. Un comptoir, une cuisine, un véhicule, une machine ou un casier se place n’importe où. Un entrepôt créé avant les niveaux compte comme un site.
 
 Chaque emplacement a une **adresse**, écrite avec les codes de ses parents : `MAIN-SALES-A03-B02-S4` est le magasin principal, la surface de vente, l’allée 3, la travée 2, l’étagère 4. Le code d’un emplacement doit seulement différer de ses voisins sous le même parent : chaque travée peut avoir son étagère `S4`. Renommez un emplacement et les adresses en dessous suivent. Saisissez une partie d’une adresse, un nom ou un code-barres dans la recherche pour trouver un emplacement. Un emplacement est lu par son adresse partout où il apparaît : dans le stock, les mouvements, le trajet d’un transfert et les emplacements qu’un déplacement propose. **Imprimer les étiquettes** crée un PDF des emplacements affichés, une étiquette chacun : l’adresse en grand, le nom dessous et un code-barres (celui de l’emplacement, sinon son adresse) qu’un scan retrouve.
 
@@ -3280,7 +3280,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 
 Vous voulez dire une fois ce qu’une famille d’articles a en commun — combien de temps elle se garde, comment elle est suivie, à quelle fréquence elle est comptée — et que chaque article suive.
 
-Ouvrez **Stock → Groupes d’articles** (il faut la fonction *Groupes d’articles* sous la gestion du stock). Un groupe a un nom, se place au sommet ou dans un autre groupe (un seul niveau de sous-groupes) et porte les réglages que vous choisissez : **suivi**, **durée de conservation**, **mode de puce**, **unité de stock**, **compter tous les n jours**, **âge minimum** et **vendu au poids**. Un réglage laissé *Non défini* n’est pas décidé à ce niveau.
+Ouvrez **Stock → Paramétrage → Groupes d’articles** (il faut la fonction *Groupes d’articles* sous la gestion du stock). Un groupe a un nom, se place au sommet ou dans un autre groupe (un seul niveau de sous-groupes) et porte les réglages que vous choisissez : **suivi**, **durée de conservation**, **mode de puce**, **unité de stock**, **compter tous les n jours**, **âge minimum** et **vendu au poids**. Un réglage laissé *Non défini* n’est pas décidé à ce niveau.
 
 - **Un article suit son groupe tant qu’il n’a pas sa propre valeur.** La valeur en vigueur est celle de l’article s’il en a une, sinon celle de son sous-groupe, sinon celle de son groupe. Ouvrez un article dans **Stock → Articles** et choisissez **Changer de groupe** pour voir d’où vient chaque réglage (*Du groupe Boissons depuis le 3 déc.* ou *Valeur propre*), le déplacer dans un autre groupe et rendre une valeur propre avec **Utiliser la valeur du groupe**. Dans les **réglages de stock** de l’article, *Valeur propre* s’affiche à côté d’un réglage pour lequel l’article garde sa propre valeur face à son groupe (suivi, durée de conservation, unité de stock).
 - **Chaque changement est prévisualisé.** En enregistrant un groupe, vous voyez d’abord ce que le changement atteint : *s’applique à 1, 1 gardent leur propre valeur, 0 ne peuvent pas être atteints*. Rien n’est appliqué avant un deuxième enregistrement ; toute modification entre-temps demande un nouvel aperçu. Un article que le changement ne peut pas atteindre (par exemple une unité sur un article qui a déjà des mouvements) est listé, et le changement du groupe est enregistré pour les autres.
@@ -3317,14 +3317,14 @@ Pour imprimer, ouvrez **Stock → Articles** et choisissez **Imprimer des étiqu
 
 Vous voulez recevoir, déplacer et sortir des marchandises en scannant, sans toucher un champ.
 
-Un scanner de codes-barres en mode clavier (il saisit le code puis appuie sur Entrée) fonctionne dans les feuilles de déplacement et de sortie, au rangement d’une livraison, et sous **Stock → Articles** et **Stock → Emplacements**. Il n’est pas nécessaire de toucher un champ d’abord. Un champ de texte qui a le focus garde sa propre saisie : ce que vous tapez n’est jamais pris pour un scan.
+Un scanner de codes-barres en mode clavier (il saisit le code puis appuie sur Entrée) fonctionne dans les feuilles de déplacement et de sortie, au rangement d’une livraison, et sous **Stock → Articles** et **Stock → Paramétrage → Emplacements**. Il n’est pas nécessaire de toucher un champ d’abord. Un champ de texte qui a le focus garde sa propre saisie : ce que vous tapez n’est jamais pris pour un scan.
 
 - **Scannez l’emplacement, puis les articles.** Un code d’emplacement fixe l’emplacement courant ; il reste jusqu’à ce que vous en scanniez un autre et s’affiche en haut (*Rangement dans …*). Pour un déplacement, le premier emplacement est la source et le second la destination. Un code d’article, de variante ou de conditionnement désigne l’article et le compte : un code de carton ajoute la quantité exacte du carton (par exemple 12 pièces), une étiquette de lot fixe le lot.
 - **Un scan répété** en ajoute un de plus ou, si votre entreprise l’a choisi dans les réglages du stock (*Scan répété*), vous place sur le champ de quantité.
 - **Un code qui ne désigne rien** affiche *Code … inconnu — l’ajouter à un article ?* ; qui peut gérer le stock ouvre les articles et le donne à l’un d’eux. Un emplacement qui ne peut pas recevoir de marchandises, ou un article non tenu en stock, est refusé en toutes lettres et rien n’est rempli.
 - **Un scan n’envoie rien.** Il remplit seulement le formulaire ; le bouton que vous pressez exécute la même commande, avec les mêmes droits, que sans scanner.
-- **La caméra.** Sur un téléphone ou une tablette, **Scanner avec la caméra** (dans la barre de scan d’une feuille de marchandises) ouvre la caméra comme scanner : codes-barres de produits (EAN-13, EAN-8, UPC-A/E, Code 128) et étiquettes 2D des emplacements et des produits GS1 (DataMatrix, QR). Chaque code suit le même chemin qu’avec un scanner qui tape, et la caméra reste ouverte pour des scans répétés, en disant combien de codes elle a lus et la dernière ligne. Un code-barres dont la clé de contrôle est fausse est *mal lu* : scannez à nouveau, rien n’est envoyé. Une étiquette GS1 fixe l’article et, quand l’article suit les lots ou la péremption, le lot et la date de péremption. La confirmation d’une lecture (rien, une vibration, un clic) est un réglage de l’appareil sous **Stock → Réglages du stock → Scanner**. Si la caméra ne démarre pas, autorisez l’accès à la caméra pour DesKilo dans les réglages de l’appareil ; dans un navigateur ou sur un ordinateur, saisissez le code ou utilisez un scanner matériel.
-- **Réglages.** L’usage du scanner dépend de la fonction *Scanner* de l’entreprise, sous la gestion du stock. Le plus long intervalle entre deux touches d’un scan (une personne tape moins vite qu’un scanner) et ce qui termine un code (Entrée, Tab ou les deux) sont propres à l’appareil, sous **Stock → Réglages du stock → Scanner**.
+- **La caméra.** Sur un téléphone ou une tablette, **Scanner avec la caméra** (dans la barre de scan d’une feuille de marchandises) ouvre la caméra comme scanner : codes-barres de produits (EAN-13, EAN-8, UPC-A/E, Code 128) et étiquettes 2D des emplacements et des produits GS1 (DataMatrix, QR). Chaque code suit le même chemin qu’avec un scanner qui tape, et la caméra reste ouverte pour des scans répétés, en disant combien de codes elle a lus et la dernière ligne. Un code-barres dont la clé de contrôle est fausse est *mal lu* : scannez à nouveau, rien n’est envoyé. Une étiquette GS1 fixe l’article et, quand l’article suit les lots ou la péremption, le lot et la date de péremption. La confirmation d’une lecture (rien, une vibration, un clic) est un réglage de l’appareil sous **Stock → Paramétrage → Réglages du stock → Scanner**. Si la caméra ne démarre pas, autorisez l’accès à la caméra pour DesKilo dans les réglages de l’appareil ; dans un navigateur ou sur un ordinateur, saisissez le code ou utilisez un scanner matériel.
+- **Réglages.** L’usage du scanner dépend de la fonction *Scanner* de l’entreprise, sous la gestion du stock. Le plus long intervalle entre deux touches d’un scan (une personne tape moins vite qu’un scanner) et ce qui termine un code (Entrée, Tab ou les deux) sont propres à l’appareil, sous **Stock → Paramétrage → Réglages du stock → Scanner**.
 
 ### Puces avec le NFC du téléphone
 
@@ -3332,7 +3332,7 @@ Un scanner de codes-barres en mode clavier (il saisit le code puis appuie sur En
 
 Vous voulez associer une puce NFC à un article ou à un emplacement, et lire des puces en travaillant, avec le téléphone que vous avez déjà.
 
-Avec la fonction *Puces* activée et un téléphone qui lit le NFC, **Modifier les puces** sur la page d’un article et le bouton de puces de chaque ligne de **Stock → Emplacements** lisent une puce, et la barre de scan d’une feuille de marchandises affiche **Lire une puce**. Le bouton est absent sur un appareil sans NFC (un ordinateur, la plupart des tablettes, un téléphone dont le NFC est coupé) : utilisez-y un scanner ou un lecteur portable.
+Avec la fonction *Puces* activée et un téléphone qui lit le NFC, **Modifier les puces** sur la page d’un article et le bouton de puces de chaque ligne de **Stock → Paramétrage → Emplacements** lisent une puce, et la barre de scan d’une feuille de marchandises affiche **Lire une puce**. Le bouton est absent sur un appareil sans NFC (un ordinateur, la plupart des tablettes, un téléphone dont le NFC est coupé) : utilisez-y un scanner ou un lecteur portable.
 
 - **Associer une puce.** Ouvrez les puces d’un article ou d’un emplacement, touchez **Lire une puce** et approchez la puce du dos du téléphone. Une lecture associe une puce. Relire la même puce indique qu’elle était déjà associée ici et n’associe rien de nouveau ; une puce associée à autre chose est refusée et dit à quoi. Un propriétaire peut porter plusieurs puces. Le serveur accepte le code en majuscules ou minuscules, avec espaces, deux-points ou tirets.
 - **Retirer une puce** perdue, abîmée ou remplacée : choisissez le motif. Une puce retirée récemment ne peut pas être associée de nouveau tout de suite (le délai est un réglage du stock), et une puce sur une pièce encore en stock ne peut pas être retirée.
@@ -3554,7 +3554,7 @@ Avec la fonction *Puces* activée, un article a un **mode de puce**, posé sur s
 
 Vous voulez que les marchandises voyagent dans la palette ou le carton où elles sont arrivées, ou dans des boîtes à vous, et savoir quand même où est chaque lot et chaque pièce.
 
-Avec la fonction *Unités de manutention* activée, ouvrez **Stock → Unités de manutention**. Une unité a un code à vous (et l'étiquette du fournisseur quand elle est arrivée sur une palette étiquetée), un genre (palette, carton, caisse, boîte), un emplacement et un contenu : des articles avec leur lot, leur quantité et leurs pièces. La liste montre les unités ouvertes, à un emplacement ou partout.
+Avec la fonction *Unités de manutention* activée, ouvrez **Stock → Paramétrage → Unités de manutention**. Une unité a un code à vous (et l'étiquette du fournisseur quand elle est arrivée sur une palette étiquetée), un genre (palette, carton, caisse, boîte), un emplacement et un contenu : des articles avec leur lot, leur quantité et leurs pièces. La liste montre les unités ouvertes, à un emplacement ou partout.
 
 - **Créer une unité.** Appuyez sur *Créer une unité* : son code, son genre, son emplacement et son contenu. Une unité ne réclame que du stock **en vrac** à cet emplacement (ce que l'emplacement détient moins ce que d'autres unités y détiennent déjà) ; en demander plus est refusé et dit combien est en vrac.
 - **Déplacer.** *Déplacer* emmène tout le contenu vers un autre emplacement en une seule demande : chaque lot et chaque pièce garde sa trace. Si quelqu'un a déplacé ou défait l'unité depuis votre lecture, le déplacement est refusé et vous relisez.
@@ -3570,7 +3570,7 @@ Avec la fonction *Unités de manutention* activée, ouvrez **Stock → Unités d
 
 Vous voulez savoir, à une date choisie, ce qui est périmé en stock et ce qui est sur le point de l'être, et l'imprimer.
 
-Avec la fonction *Rapport de péremption* activée, ouvrez **Stock → Rapport de péremption**. Il liste chaque lot en stock, et chaque pièce d'un article suivi pièce par pièce, **périmé** à la date de référence (sa date limite est antérieure) ou qui **périme** à partir de cette date, une ligne chacun avec l'article, le lot, l'emplacement, la quantité dans son unité et l'écart de sa date à la date de référence (*il y a 6 j*, *aujourd'hui*, *dans 9 j*). La liste est triée par date puis par emplacement ; un lot dont il ne reste rien n'y figure pas, et une pièce montre sa puce.
+Avec la fonction *Rapport de péremption* activée, ouvrez **Stock → Rapports → Rapport de péremption**. Il liste chaque lot en stock, et chaque pièce d'un article suivi pièce par pièce, **périmé** à la date de référence (sa date limite est antérieure) ou qui **périme** à partir de cette date, une ligne chacun avec l'article, le lot, l'emplacement, la quantité dans son unité et l'écart de sa date à la date de référence (*il y a 6 j*, *aujourd'hui*, *dans 9 j*). La liste est triée par date puis par emplacement ; un lot dont il ne reste rien n'y figure pas, et une pièce montre sa puce.
 
 - **Date de référence.** Aujourd'hui dans le calendrier de l'entreprise, jusqu'à ce que vous choisissiez un autre jour.
 - **Ce qu'il faut lister.** *Périmé*, *Bientôt périmé* ou *Périmé et bientôt périmé*.
@@ -3609,7 +3609,7 @@ Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce l
 
 Vous voulez voir ce que vaut le stock en main, et d’où vient une livraison et si elle a été payée.
 
-Ouvrez **Stock → Valeur du stock** (il faut le droit de gérer les achats ou de lire les finances). La page montre le **coût connu** de ce qui est en stock, à une date, avec le moment du calcul et le nombre de mouvements. C’est une *valeur opérationnelle* : les mouvements enregistrés au coût enregistré de chaque lot. Ce n’est pas un solde comptabilisé du stock et elle n’indique aucun coût des marchandises.
+Ouvrez **Stock → Rapports → Valeur du stock** (il faut le droit de gérer les achats ou de lire les finances). La page montre le **coût connu** de ce qui est en stock, à une date, avec le moment du calcul et le nombre de mouvements. C’est une *valeur opérationnelle* : les mouvements enregistrés au coût enregistré de chaque lot. Ce n’est pas un solde comptabilisé du stock et elle n’indique aucun coût des marchandises.
 
 Les marchandises au coût **inconnu** (un lot reçu sans coût, ou sans lot) sont listées par quantité et ne sont **pas** dans le total ; la page indique *Incomplet* tant qu’il en existe, et un coût connu de zéro est une ligne valorisée, pas un coût inconnu. Un mouvement enregistré plus tard avec une date antérieure change un calcul ultérieur, jamais les faits enregistrés avant.
 
@@ -8593,8 +8593,8 @@ Vous vendez des marchandises ou tenez un stock, et voulez savoir où mettre arti
 
 | # | À faire | Où le trouver ensuite |
 |---|---|---|
-| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un menu **Stock** apparaît : Stock, Mouvements, Transferts, Articles, Emplacements, Réglages du stock. |
-| 2 | Ajoutez votre premier emplacement : **Stock → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Emplacements** |
+| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock, Mouvements, Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
+| 2 | Ajoutez votre premier emplacement : **Stock → Paramétrage → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Paramétrage → Emplacements** |
 | 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et ses réglages de stock s’ouvrent avec le réglage déjà activé (son unité, ses unités de conditionnement, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
 | 4 | Activez **Achats** et **Commander aux fournisseurs** pour commander des marchandises, puis **Réception en stock** pour ranger une livraison depuis sa commande. | **Achats et fournisseurs → Commandes**, puis **Enregistrer la livraison** |
 | 5 | Activez **Sorties de marchandises** pour ce qui part (vendu, utilisé, perdu), **Lots et péremption** pour les marchandises avec lots ou date limite, et **Seuils de réapprovisionnement** pour savoir ce qui manque. | **Stock → Mouvements** (sortie), **Stock → Réapprovisionnement** |

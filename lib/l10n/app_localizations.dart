@@ -40974,6 +40974,18 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
+  /// The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get navLevelOperations;
+
+  /// The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get navLevelSetup;
+
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///
   /// In en, this message translates to:

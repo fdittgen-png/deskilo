@@ -135,18 +135,19 @@ void main() {
     });
   }
 
-  testWidgets('the breadcrumb names the group and the entry; a detail page '
-      'shows the place it is reached from, then its own name (#3789)', (
-    tester,
-  ) async {
+  testWidgets('the breadcrumb names the group, its second level where it '
+      'has them, and the entry; a detail page shows the place it is reached '
+      'from, then its own name (#3789)', (tester) async {
     final router = await _pump(tester);
+    // Purchases lists its entries directly: no level to name.
     await _go(tester, router, '/money/suppliers');
     expect(_crumbs(tester), [_en.navPurchasesGroup, _en.bookRoleSuppliers]);
     await _go(tester, router, '/member/member-1');
     final crumbs = _crumbs(tester);
-    expect(crumbs, hasLength(3));
+    expect(crumbs, hasLength(4));
     expect(crumbs.first, _en.uxNavPeople);
-    expect(crumbs[1], _en.membersTitle);
+    expect(crumbs[1], _en.navLevelOperations);
+    expect(crumbs[2], _en.membersTitle);
   });
 
   testWidgets('at 1024 a page outside the tabs has the rail', (tester) async {

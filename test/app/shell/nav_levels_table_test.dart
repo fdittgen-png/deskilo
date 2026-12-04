@@ -1,0 +1,385 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The business menu as one table from (features, permissions) to a tree:
+// every group has the same second levels in the same order (operations,
+// reports, setup), a level is there only while it holds an entry for this
+// person, a group whose entries all sit under one level lists them directly,
+// and every entry the menu offered before the levels is placed exactly once.
+import 'package:deskilo/app/shell/shell_cash_entries.dart';
+import 'package:deskilo/app/shell/shell_drawer_entries.dart';
+import 'package:deskilo/app/shell/shell_nav_groups.dart';
+import 'package:deskilo/app/shell/shell_sales_entries.dart';
+import 'package:deskilo/app/shell/shell_stock_entries.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/menu_groups.dart';
+import '../../helpers/pump_app.dart';
+
+final _everyFeature = WorkspaceFeature.values.toSet();
+final _everyRight = WorkspacePermission.values.toSet();
+
+/// The entry keys of the one-level menu, group by group, as it stood before
+/// the second levels: each is still offered, and placed exactly once.
+const _keysBefore = <String>{
+  'drawer-reports-finance',
+  'drawer-reports-documents',
+  'drawer-bi',
+  'drawer-reports-templates',
+  'drawer-members',
+  'drawer-roles',
+  'drawer-nfc-config',
+  'drawer-invoices',
+  'drawer-invoice-register',
+  'drawer-till',
+  'drawer-till-drawer',
+  'drawer-quotes',
+  'drawer-engagements',
+  'drawer-billing-customers',
+  'drawer-services',
+  'drawer-guest-passes',
+  'drawer-accessories',
+  'drawer-billing',
+  'drawer-payment-methods',
+  'drawer-payment-config',
+  'drawer-purchases',
+  'drawer-suppliers',
+  'drawer-purchase-orders',
+  'drawer-purchase-approvals',
+  'drawer-purchases-to-pay',
+  'drawer-stock',
+  'drawer-stock-movements',
+  'drawer-stock-transfers',
+  'drawer-stock-counts',
+  'drawer-stock-reorder',
+  'drawer-stock-value',
+  'drawer-stock-cycle-counts',
+  'drawer-stock-expiry',
+  'drawer-stock-units',
+  'drawer-stock-groups',
+  'drawer-stock-items',
+  'drawer-stock-places',
+  'drawer-stock-settings',
+  'drawer-cash',
+  'drawer-cash-in-out',
+  'drawer-bank-statements',
+  'drawer-accounting',
+  'drawer-accounting-export',
+  'drawer-vat',
+  'drawer-vat-declarations',
+  'drawer-legal-identity',
+  'drawer-setup-guide',
+  'drawer-master-data',
+  'drawer-availability',
+};
+
+/// The menu's table for one person, and the keys its sources offer them.
+typedef _Menu = ({List<NavGroup> groups, Set<String> offered});
+
+Future<_Menu> _menu(
+  WidgetTester tester, {
+  Set<WorkspaceFeature>? features,
+  Set<WorkspacePermission>? permissions,
+  required bool desk,
+}) async {
+  late _Menu menu;
+  await pumpApp(
+    tester,
+    Builder(
+      // A new key each time: the table is read again for the next person.
+      key: UniqueKey(),
+      builder: (context) {
+        final entries = DrawerEntries(
+          context: context,
+          features: features ?? _everyFeature,
+          permissions: permissions ?? _everyRight,
+          accountMenu: false,
+          permanent: desk,
+          visibleBranches: const [],
+          tabTitles: const [],
+          currentIndex: 0,
+          onBranch: (_) {},
+          go: (_, {bool push = true}) {},
+          setupOpen: true,
+          openToPay: () {},
+          openBankStatements: () {},
+        );
+        final administration = [
+          ...entries.setupGuide(),
+          ...entries.administration(),
+        ];
+        final reporting = entries.reporting(
+          sections: const ['finance', 'documents', 'analytics', 'templates'],
+          onSection: (_) => false,
+        );
+        menu = (
+          groups: navGroupsOf(
+            entries,
+            administration: administration,
+            reporting: reporting,
+          ),
+          offered: {
+            for (final e in [
+              ...entries.money(),
+              ...entries.salesPages(),
+              ...entries.stockPages(),
+              ...entries.cashPages(),
+              ...entries.accounting(),
+              ...administration,
+              ...reporting,
+            ])
+              e.key,
+          },
+        );
+        return const SizedBox();
+      },
+    ),
+  );
+  return menu;
+}
+
+/// An entry's key as the target tree writes it: without `drawer-`.
+List<String> _keys(Iterable<DrawerEntry> entries) => [
+  for (final e in entries) e.key.replaceFirst('drawer-', ''),
+];
+
+/// The tree: a group that lists its entries directly is a list, one with
+/// second levels a map from the level's id to its entries.
+Map<String, Object> _tree(List<NavGroup> groups) => {
+  for (final g in groups)
+    if (!g.isEmpty)
+      g.id: g.sub.isEmpty
+          ? _keys(g.entries)
+          : {for (final level in g.sub) level.id: _keys(level.entries)},
+};
+
+/// The rules every group keeps, whoever the person is.
+List<String> _brokenRules(_Menu menu) {
+  final problems = <String>[];
+  final placed = <String>[];
+  for (final g in menu.groups) {
+    placed.addAll(g.everyEntry.map((e) => e.key));
+    if (g.icon == null) problems.add('${g.id}: a group has an icon');
+    if (g.sub.isNotEmpty && g.entries.isNotEmpty) {
+      problems.add('${g.id}: entries beside its levels');
+    }
+    if (g.sub.length == 1) {
+      problems.add('${g.id}: one level that holds everything');
+    }
+    final order = [
+      for (final level in ['operations', 'reports', 'setup'])
+        if (g.sub.any((s) => s.id == '${g.id}-$level')) '${g.id}-$level',
+    ];
+    if (order.join(' ') != g.sub.map((s) => s.id).join(' ')) {
+      problems.add('${g.id}: levels ${g.sub.map((s) => s.id)}');
+    }
+    for (final level in g.sub) {
+      if (level.isEmpty) problems.add('${level.id}: an empty level');
+      if (level.icon != null) problems.add('${level.id}: a level has an icon');
+      if (level.sub.isNotEmpty) problems.add('${level.id}: a third level');
+      if (level.open != level.id.endsWith('-operations')) {
+        problems.add('${level.id}: open is ${level.open}');
+      }
+    }
+  }
+  final twice = {
+    for (final key in placed)
+      if (placed.where((k) => k == key).length > 1) key,
+  };
+  if (twice.isNotEmpty) problems.add('placed twice: $twice');
+  final lost = menu.offered.difference(placed.toSet());
+  if (lost.isNotEmpty) problems.add('offered but in no group: $lost');
+  final invented = placed.toSet().difference(menu.offered);
+  if (invented.isNotEmpty) problems.add('in a group, not offered: $invented');
+  return problems;
+}
+
+void main() {
+  testWidgets('with every feature and every right the desk shows the target '
+      'tree', (tester) async {
+    final menu = await _menu(tester, desk: true);
+    expect(_tree(menu.groups), menuTargetTree(desk: true));
+    expect(_brokenRules(menu), isEmpty);
+  });
+
+  testWidgets('a phone keeps the cash page in place of its desk doors, and '
+      'nothing else differs', (tester) async {
+    final phone = await _menu(tester, desk: false);
+    final tree = _tree(phone.groups);
+    expect(tree, menuTargetTree(desk: false));
+    expect(
+      {...tree}..remove('finance'),
+      {...menuTargetTree(desk: true)}..remove('finance'),
+    );
+    expect((tree['finance']! as Map)['finance-operations'], [
+      'cash',
+      'accounting',
+      'vat-declarations',
+    ]);
+    expect(_brokenRules(phone), isEmpty);
+  });
+
+  testWidgets('every entry of the one-level menu is placed exactly once', (
+    tester,
+  ) async {
+    final desk = await _menu(tester, desk: true);
+    final phone = await _menu(tester, desk: false);
+    List<String> placed(_Menu m) => [
+      for (final g in m.groups) ...g.everyEntry.map((e) => e.key),
+    ];
+    for (final keys in [placed(desk), placed(phone)]) {
+      expect(keys.toSet(), hasLength(keys.length), reason: 'a key twice');
+      expect(_keysBefore, containsAll(keys), reason: 'an entry was added');
+    }
+    expect(
+      {...placed(desk), ...placed(phone)},
+      _keysBefore,
+      reason: 'an entry of the one-level menu is gone',
+    );
+  });
+
+  testWidgets('the second levels carry their names; the first opens with '
+      'its group', (tester) async {
+    final menu = await _menu(tester, desk: true);
+    final sales = menu.groups.firstWhere((g) => g.id == 'sales');
+    expect(sales.sub.map((s) => s.title), ['Operations', 'Reports', 'Setup']);
+    expect(sales.sub.map((s) => s.open), [true, false, false]);
+    expect(sales.opensAt('/reserve'), isFalse);
+    final operations = sales.sub.first;
+    final setup = sales.sub.last;
+    expect(operations.opensAt('/reserve'), isTrue);
+    expect(setup.opensAt('/reserve'), isFalse);
+    // The page a person is on opens its group and its level.
+    expect(sales.opensAt('/payment-methods'), isTrue);
+    expect(setup.opensAt('/payment-methods'), isTrue);
+    expect(sales.sub[1].opensAt('/payment-methods'), isFalse);
+  });
+
+  group('a level that holds nothing for a person is absent, and a group '
+      'left with one level lists its entries directly', () {
+    for (final (name, rights, group, shape)
+        in <(String, Set<WorkspacePermission>, String, Object?)>[
+          (
+            'who manages members and roles: two levels',
+            {
+              WorkspacePermission.manageMembers,
+              WorkspacePermission.manageRoles,
+            },
+            'people',
+            {
+              'people-operations': ['members'],
+              'people-setup': ['roles'],
+            },
+          ),
+          (
+            'who manages members only: one list',
+            {WorkspacePermission.manageMembers},
+            'people',
+            ['members'],
+          ),
+          (
+            'who configures payments only: the setup entries, directly',
+            {WorkspacePermission.manageIntegrations},
+            'sales',
+            ['payment-methods', 'payment-config'],
+          ),
+          (
+            'who reads the stock: no stock value among the reports, no settings',
+            {WorkspacePermission.viewStock},
+            'stock',
+            {
+              'stock-operations': [
+                'stock',
+                'stock-movements',
+                'stock-transfers',
+                'stock-counts',
+                'stock-reorder',
+                'stock-items',
+              ],
+              'stock-reports': ['stock-expiry'],
+              'stock-setup': ['stock-places', 'stock-units', 'stock-groups'],
+            },
+          ),
+          (
+            'who configures only: the stock settings, directly',
+            {WorkspacePermission.manageConfiguration},
+            'stock',
+            ['stock-settings'],
+          ),
+          (
+            'who manages billing: no report in cash and accounting',
+            {WorkspacePermission.manageBilling},
+            'finance',
+            // The bank statements: this table is given their sheet for everyone.
+            {
+              'finance-operations': [
+                'bank-statements',
+                'accounting',
+                'vat-declarations',
+              ],
+              'finance-setup': ['vat'],
+            },
+          ),
+          (
+            'who only books: no sales group at all',
+            {WorkspacePermission.makeReservations},
+            'sales',
+            null,
+          ),
+        ]) {
+      testWidgets(name, (tester) async {
+        final menu = await _menu(tester, permissions: rights, desk: true);
+        expect(_tree(menu.groups)[group], shape);
+        expect(_brokenRules(menu), isEmpty);
+      });
+    }
+  });
+
+  testWidgets('whatever the rights and the features, on a phone and at the '
+      'desk: no empty level, never a single one, every offered entry once', (
+    tester,
+  ) async {
+    final people = <Set<WorkspacePermission>>[
+      const {},
+      _everyRight,
+      for (final p in WorkspacePermission.values) {p},
+      for (final p in WorkspacePermission.values) {..._everyRight}..remove(p),
+    ];
+    final businesses = <Set<WorkspaceFeature>>[
+      _everyFeature,
+      const {},
+      for (final f in const [
+        WorkspaceFeature.placeBooking,
+        WorkspaceFeature.invoicing,
+        WorkspaceFeature.moneyTab,
+        WorkspaceFeature.stockManagement,
+        WorkspaceFeature.purchases,
+        WorkspaceFeature.vatManagement,
+        WorkspaceFeature.roleManagement,
+      ])
+        {..._everyFeature}..remove(f),
+    ];
+    for (final desk in [true, false]) {
+      for (final rights in people) {
+        final menu = await _menu(tester, permissions: rights, desk: desk);
+        expect(
+          _brokenRules(menu),
+          isEmpty,
+          reason: 'desk=$desk, rights=${rights.map((p) => p.name)}',
+        );
+      }
+      for (final features in businesses) {
+        final menu = await _menu(tester, features: features, desk: desk);
+        expect(
+          _brokenRules(menu),
+          isEmpty,
+          reason:
+              'desk=$desk, off='
+              '${_everyFeature.difference(features).map((f) => f.name)}',
+        );
+      }
+    }
+  });
+}

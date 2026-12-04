@@ -3,7 +3,9 @@
 // #4299 -- the Stock group of the navigation, opened as a person does, on a
 // phone and on a desk: Items, Places and Stock settings (and the balances and
 // the movement log) are reached from the one group below Purchases, and each
-// lands on its own page.
+// lands on its own page. The balances, the movement log and the items are
+// there with the group's operations; the places and the stock settings wait
+// under Setup.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
@@ -19,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/menu_groups.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<void> _open(WidgetTester tester, Size size, {Set<WorkspacePermission>? held}) async {
@@ -60,15 +63,20 @@ Future<void> _showGroup(WidgetTester tester, {required bool phone}) async {
   if (scrollable.evaluate().isNotEmpty) {
     await tester.scrollUntilVisible(group, 80, scrollable: scrollable.first);
   }
-  if (find.byKey(const ValueKey('drawer-stock-items')).evaluate().isEmpty) {
-    await tester.tap(group);
-    await tester.pumpAndSettle();
-  }
+  await openMenuGroup(tester, 'stock');
+  // What a person sees at once: the daily pages, not yet the setup.
+  expect(find.byKey(const ValueKey('drawer-stock-items')), findsOneWidget);
+  expect(find.byKey(const ValueKey('drawer-stock-settings')), findsNothing);
+  await openMenuGroupWhole(tester, 'stock');
+  await tester.pumpAndSettle();
 }
 
-/// A drawer group by its id: its tile is keyed `drawer-group-<id>-<active>`.
+/// A drawer group by its id: its tile is keyed `drawer-group-<id>-<open>`.
 Finder _group(String id) => find.byWidgetPredicate(
-  (w) => w is ExpansionTile && w.key is PageStorageKey && '${(w.key! as PageStorageKey).value}'.startsWith('drawer-group-$id-'),
+  (w) =>
+      w is ExpansionTile &&
+      w.key is PageStorageKey &&
+      const ['true', 'false'].any((open) => (w.key! as PageStorageKey).value == 'drawer-group-$id-$open'),
 );
 
 Future<void> _openEntry(WidgetTester tester, String key, Type screen, {required bool phone}) async {
@@ -97,8 +105,15 @@ void main() {
       await _open(tester, size, held: manager);
       await _showGroup(tester, phone: phone);
 
-      for (final key in ['drawer-stock', 'drawer-stock-movements', 'drawer-stock-items', 'drawer-stock-places', 'drawer-stock-settings']) {
+      for (final (key, level) in [
+        ('drawer-stock', 'stock-operations'),
+        ('drawer-stock-movements', 'stock-operations'),
+        ('drawer-stock-items', 'stock-operations'),
+        ('drawer-stock-places', 'stock-setup'),
+        ('drawer-stock-settings', 'stock-setup'),
+      ]) {
         expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
+        expect(menuPlaceOf(tester, key), level, reason: key);
       }
       final purchases = tester.getTopLeft(_group('purchases')).dy;
       final stock = tester.getTopLeft(_group('stock')).dy;

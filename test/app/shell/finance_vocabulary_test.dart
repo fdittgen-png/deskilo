@@ -77,11 +77,14 @@ void main() {
       expect(l.featureDocuments, want.library);
 
       // No two sidebar labels of the finance area are alike: groups,
-      // entries and the sub-group together.
+      // their second levels and entries together.
       final labels = <String, String>{
         'group sales': l.uxNavSales,
         'group cash': l.uxNavFinance,
-        'sub-group accounting': l.hubAccountingTitle,
+        'level operations': l.navLevelOperations,
+        'level reports': l.uxReportsTitle,
+        'level setup': l.navLevelSetup,
+        'accounting': l.hubAccountingTitle,
         'sales hub': l.bookReportJournalSales,
         'purchases': l.hubPurchasesTitle,
         'cash': l.hubCashTitle,
