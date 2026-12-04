@@ -411,7 +411,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 1. Toque el botón ☰ de la parte superior izquierda. El menú se abre con el nombre de su espacio, **Volver a Yo** y los destinos diarios: **Reservar**, **Calendario**, **Miembros**, **Mis finanzas**.
 2. Toque un destino para abrirlo. Un número azul a su lado cuenta lo que le espera allí.
-3. Abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite.
+3. Abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite. Un grupo con muchas páginas se abre en **Operaciones**, el trabajo diario; toque **Informes** o **Configuración**, debajo, para lo que se consulta o se configura.
 4. Abajo, **Biblioteca de documentos**, **Privacidad y datos** y **Ajustes** siempre están a mano.
 5. Toque el avatar de la parte superior derecha, o **Volver a Yo**, para salir del espacio y volver a [Yo](https://fdittgen-png.github.io/deskilo/#/me).
 
@@ -3309,7 +3309,7 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 **Público:** Administrador/a · Propietario
 
-Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura.
+Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. El grupo se abre en **Operaciones**, las páginas de cada día; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
 - **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta.
 - **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
@@ -3333,7 +3333,7 @@ Una entrada aparece solo cuando su función está activada y su rol permite su p
 
 Quiere decir dónde se guarda cada cosa, para que la recepción, el recuento y la preparación sepan adónde ir.
 
-Abra **Existencias → Ubicaciones**. Una ubicación tiene un nivel: **Sede** (una sucursal o un depósito central), **Zona** (sala de ventas, trastienda, patio), **Pasillo**, **Módulo** y **Estante** o **Cajón**. Una ubicación va solo bajo el nivel inmediatamente superior: una zona bajo una sede, un pasillo bajo una zona, un módulo bajo un pasillo, un estante bajo un módulo. Un mostrador, una cocina, un vehículo, una máquina o una casilla se coloca donde sea. Un almacén creado antes de los niveles cuenta como sede.
+Abra **Existencias → Configuración → Ubicaciones**. Una ubicación tiene un nivel: **Sede** (una sucursal o un depósito central), **Zona** (sala de ventas, trastienda, patio), **Pasillo**, **Módulo** y **Estante** o **Cajón**. Una ubicación va solo bajo el nivel inmediatamente superior: una zona bajo una sede, un pasillo bajo una zona, un módulo bajo un pasillo, un estante bajo un módulo. Un mostrador, una cocina, un vehículo, una máquina o una casilla se coloca donde sea. Un almacén creado antes de los niveles cuenta como sede.
 
 Cada ubicación tiene una **dirección**, escrita con los códigos de sus superiores: `MAIN-SALES-A03-B02-S4` es la tienda principal, la sala de ventas, el pasillo 3, el módulo 2, el estante 4. El código de una ubicación solo debe diferir de sus vecinos bajo la misma superior, así que cada módulo puede tener su estante `S4`. Si cambia el nombre de una ubicación, las direcciones de debajo lo siguen. Escriba parte de una dirección, un nombre o un código de barras en la búsqueda para encontrar una ubicación. Una ubicación se lee por su dirección dondequiera que aparezca: en las existencias, los movimientos, el recorrido de un traslado y las ubicaciones que ofrece un movimiento. **Imprimir etiquetas** crea un PDF de las ubicaciones mostradas, una etiqueta cada una: la dirección en grande, el nombre debajo y un código de barras (el de la ubicación, si no su dirección) que un escaneo vuelve a encontrar.
 
@@ -3423,7 +3423,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 
 Quiere decir una vez lo que una familia de artículos tiene en común — cuánto dura, cómo se sigue, cada cuánto se cuenta — y que cada artículo lo siga.
 
-Abra **Stock → Grupos de artículos** (requiere la función *Grupos de artículos* bajo la gestión del stock). Un grupo tiene un nombre, está arriba o dentro de otro grupo (un solo nivel de subgrupos) y lleva los ajustes que elija: **seguimiento**, **vida útil**, **modo de etiqueta**, **unidad de inventario**, **contar cada n días**, **edad mínima** y **se vende al peso**. Un ajuste que deja *Sin definir* no se decide en este nivel.
+Abra **Stock → Configuración → Grupos de artículos** (requiere la función *Grupos de artículos* bajo la gestión del stock). Un grupo tiene un nombre, está arriba o dentro de otro grupo (un solo nivel de subgrupos) y lleva los ajustes que elija: **seguimiento**, **vida útil**, **modo de etiqueta**, **unidad de inventario**, **contar cada n días**, **edad mínima** y **se vende al peso**. Un ajuste que deja *Sin definir* no se decide en este nivel.
 
 - **Un artículo sigue a su grupo mientras no tenga un valor propio.** Rige el valor del propio artículo si lo tiene, si no el de su subgrupo, si no el de su grupo. Abra un artículo en **Stock → Artículos** y elija **Cambiar de grupo** para ver de dónde viene cada ajuste (*Del grupo Bebidas desde el 3 dic.* o *Valor propio*), moverlo a otro grupo y devolver un valor propio con **Usar el valor del grupo**. En los **ajustes de stock** del artículo, *Valor propio* aparece junto a un ajuste en el que el artículo conserva su propio valor frente a su grupo (seguimiento, caducidad, unidad de inventario).
 - **Cada cambio se previsualiza.** Al guardar un grupo se muestra primero lo que el cambio alcanza: *se aplica a 1, 1 conservan su propio valor, 0 no se pueden alcanzar*. No se aplica nada hasta guardar por segunda vez; cualquier edición intermedia pide una nueva vista previa. Un artículo que el cambio no puede alcanzar (por ejemplo una unidad en un artículo que ya tiene movimientos) se lista, y el cambio del grupo se guarda para los demás.
@@ -3461,14 +3461,14 @@ Para imprimir, abra **Stock → Artículos** y elija **Imprimir etiquetas**. Mar
 
 Quiere recibir, mover y dar de baja mercancías escaneando, sin tocar un campo.
 
-Un escáner de códigos de barras en modo teclado (escribe el código y pulsa Intro) funciona en las hojas de traslado y de salida, al ubicar una entrega, y en **Stock → Artículos** y **Stock → Ubicaciones**. No hace falta tocar un campo antes. Un campo de texto con el foco conserva su propia escritura: lo que usted escribe nunca se toma por un escaneo.
+Un escáner de códigos de barras en modo teclado (escribe el código y pulsa Intro) funciona en las hojas de traslado y de salida, al ubicar una entrega, y en **Stock → Artículos** y **Stock → Configuración → Ubicaciones**. No hace falta tocar un campo antes. Un campo de texto con el foco conserva su propia escritura: lo que usted escribe nunca se toma por un escaneo.
 
 - **Escanee la ubicación y luego los artículos.** Un código de ubicación fija la ubicación actual; se mantiene hasta que escanee otra y se muestra arriba (*Colocando en …*). En un traslado, la primera ubicación es el origen y la segunda el destino. Un código de artículo, de variante o de embalaje designa el artículo y lo cuenta: un código de caja añade la cantidad exacta de la caja (por ejemplo 12 piezas) y una etiqueta de lote fija el lote.
 - **Un escaneo repetido** añade uno más o, si su negocio lo eligió en los ajustes del stock (*Escaneo repetido*), le lleva al campo de cantidad.
 - **Un código que no designa nada** dice *Código … desconocido: ¿añadirlo a un artículo?*; quien puede gestionar el stock abre los artículos y se lo asigna a uno. Una ubicación que no puede recibir mercancías, o un artículo que no se lleva en stock, se rechaza con palabras y no se rellena nada.
 - **Un escaneo no envía nada.** Solo rellena el formulario; el botón que pulsa ejecuta el mismo comando, con los mismos derechos, que sin escáner.
-- **La cámara.** En un teléfono o una tableta, **Escanear con la cámara** (en la barra de escaneo de una hoja de mercancías) abre la cámara como escáner: códigos de barras de productos (EAN-13, EAN-8, UPC-A/E, Code 128) y etiquetas 2D de ubicaciones y productos GS1 (DataMatrix, QR). Cada código sigue el mismo camino que con un escáner que escribe, y la cámara sigue abierta para escaneos repetidos, diciendo cuántos códigos leyó y la última línea. Un código de barras con el dígito de control erróneo *no se leyó bien*: vuelva a escanear, no se envía nada. Una etiqueta GS1 fija el artículo y, si el artículo controla lotes o caducidad, el lote y la fecha de caducidad. Cómo se confirma una lectura (nada, una vibración, un clic) es un ajuste del dispositivo en **Stock → Ajustes del stock → Escáner**. Si la cámara no puede iniciarse, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo; en un navegador o un ordenador, escriba el código o use un escáner de hardware.
-- **Ajustes.** El uso del escáner depende de la función *Escáner* del negocio, bajo la gestión del stock. El intervalo máximo entre dos teclas de un escaneo (una persona escribe más despacio que un escáner) y lo que termina un código (Intro, Tab o ambos) son del dispositivo, en **Stock → Ajustes del stock → Escáner**.
+- **La cámara.** En un teléfono o una tableta, **Escanear con la cámara** (en la barra de escaneo de una hoja de mercancías) abre la cámara como escáner: códigos de barras de productos (EAN-13, EAN-8, UPC-A/E, Code 128) y etiquetas 2D de ubicaciones y productos GS1 (DataMatrix, QR). Cada código sigue el mismo camino que con un escáner que escribe, y la cámara sigue abierta para escaneos repetidos, diciendo cuántos códigos leyó y la última línea. Un código de barras con el dígito de control erróneo *no se leyó bien*: vuelva a escanear, no se envía nada. Una etiqueta GS1 fija el artículo y, si el artículo controla lotes o caducidad, el lote y la fecha de caducidad. Cómo se confirma una lectura (nada, una vibración, un clic) es un ajuste del dispositivo en **Stock → Configuración → Ajustes del stock → Escáner**. Si la cámara no puede iniciarse, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo; en un navegador o un ordenador, escriba el código o use un escáner de hardware.
+- **Ajustes.** El uso del escáner depende de la función *Escáner* del negocio, bajo la gestión del stock. El intervalo máximo entre dos teclas de un escaneo (una persona escribe más despacio que un escáner) y lo que termina un código (Intro, Tab o ambos) son del dispositivo, en **Stock → Configuración → Ajustes del stock → Escáner**.
 
 <!-- anchor: user.money.stock.nfc -->
 ### Etiquetas con el NFC del teléfono
@@ -3477,7 +3477,7 @@ Un escáner de códigos de barras en modo teclado (escribe el código y pulsa In
 
 Quiere asociar un chip NFC a un artículo o a una ubicación y leer chips mientras trabaja, con el teléfono que ya tiene.
 
-Con la función *Etiquetas* activada y un teléfono que lee NFC, **Editar etiquetas** en la página de un artículo y el botón de etiquetas de cada línea de **Stock → Ubicaciones** leen una etiqueta, y la barra de escaneo de una hoja de mercancías muestra **Leer una etiqueta**. El botón no aparece en un dispositivo sin NFC (un ordenador, la mayoría de las tabletas, un teléfono con el NFC desactivado): use allí un escáner o un lector portátil.
+Con la función *Etiquetas* activada y un teléfono que lee NFC, **Editar etiquetas** en la página de un artículo y el botón de etiquetas de cada línea de **Stock → Configuración → Ubicaciones** leen una etiqueta, y la barra de escaneo de una hoja de mercancías muestra **Leer una etiqueta**. El botón no aparece en un dispositivo sin NFC (un ordenador, la mayoría de las tabletas, un teléfono con el NFC desactivado): use allí un escáner o un lector portátil.
 
 - **Asociar una etiqueta.** Abra las etiquetas de un artículo o de una ubicación, toque **Leer una etiqueta** y acerque el chip a la parte trasera del teléfono. Una lectura asocia una etiqueta. Leer el mismo chip otra vez dice que ya estaba asociado aquí y no asocia nada nuevo; un chip asociado a otra cosa se rechaza y dice a cuál. Un propietario puede llevar varias etiquetas. El servidor acepta el código en mayúsculas o minúsculas, con espacios, dos puntos o guiones.
 - **Retirar una etiqueta** perdida, dañada o sustituida: elija el motivo. Una etiqueta retirada hace poco no puede asociarse de nuevo enseguida (la espera es un ajuste del stock), y una etiqueta en una pieza que sigue en stock no puede retirarse.
@@ -3722,7 +3722,7 @@ Con la función *Etiquetas* activada, un artículo tiene un **modo de etiqueta**
 
 Quiere que la mercancía viaje en el palé o la caja en que llegó, o en cajas propias, y aun así saber dónde está cada lote y cada pieza.
 
-Con la función *Unidades de manipulación* activada, abra **Stock → Unidades de manipulación**. Una unidad tiene un código propio (y la etiqueta del proveedor cuando llegó en un palé etiquetado), un tipo (palé, caja de cartón, cajón, caja), un lugar y un contenido: artículos con su lote, cantidad y piezas. La lista muestra las unidades abiertas, en un lugar o en todos.
+Con la función *Unidades de manipulación* activada, abra **Stock → Configuración → Unidades de manipulación**. Una unidad tiene un código propio (y la etiqueta del proveedor cuando llegó en un palé etiquetado), un tipo (palé, caja de cartón, cajón, caja), un lugar y un contenido: artículos con su lote, cantidad y piezas. La lista muestra las unidades abiertas, en un lugar o en todos.
 
 - **Crear una unidad.** Pulse *Crear una unidad*: su código, su tipo, su lugar y lo que contiene. Una unidad solo reclama stock **suelto** en ese lugar (lo que el lugar tiene menos lo que otras unidades ya tienen allí); pedir más se rechaza y dice cuánto hay suelto.
 - **Mover.** *Mover* lleva todo el contenido a otro lugar en una sola petición: cada lote y cada pieza conserva su rastro. Si alguien movió o deshizo la unidad desde que la leyó, el movimiento se rechaza y la lee de nuevo.
@@ -3739,7 +3739,7 @@ Con la función *Unidades de manipulación* activada, abra **Stock → Unidades 
 
 Quiere saber, en una fecha elegida, qué hay caducado en el stock y qué está a punto de caducar, e imprimirlo.
 
-Con la función *Informe de caducidad* activada, abra **Stock → Informe de caducidad**. Lista cada lote en stock, y cada pieza de un artículo seguido pieza a pieza, que esté **caducado** en la fecha de referencia (su fecha de consumo preferente es anterior) o que **caduque** a partir de ella, una línea cada uno con el artículo, el lote, el lugar, la cantidad en su unidad y la distancia de su fecha a la de referencia (*hace 6 d*, *hoy*, *en 9 d*). La lista va por fecha y luego por lugar; un lote sin existencias no aparece, y una pieza muestra su etiqueta.
+Con la función *Informe de caducidad* activada, abra **Stock → Informes → Informe de caducidad**. Lista cada lote en stock, y cada pieza de un artículo seguido pieza a pieza, que esté **caducado** en la fecha de referencia (su fecha de consumo preferente es anterior) o que **caduque** a partir de ella, una línea cada uno con el artículo, el lote, el lugar, la cantidad en su unidad y la distancia de su fecha a la de referencia (*hace 6 d*, *hoy*, *en 9 d*). La lista va por fecha y luego por lugar; un lote sin existencias no aparece, y una pieza muestra su etiqueta.
 
 - **Fecha de referencia.** Hoy en el calendario de la empresa, hasta que elija otro día.
 - **Qué listar.** *Caducado*, *Por caducar* o *Caducado y por caducar*.
@@ -3780,7 +3780,7 @@ Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote
 
 Quiere ver cuánto valen las existencias, de dónde vino una entrega y si se pagó.
 
-Abra **Existencias → Valor de las existencias** (requiere el derecho de gestionar las compras o de leer las finanzas). La página muestra el **coste conocido** de lo que hay, a una fecha, con el momento del cálculo y el número de movimientos. Es un *valor operativo*: los movimientos registrados al coste registrado de cada lote. No es un saldo contabilizado de existencias ni indica coste de ventas.
+Abra **Existencias → Informes → Valor de las existencias** (requiere el derecho de gestionar las compras o de leer las finanzas). La página muestra el **coste conocido** de lo que hay, a una fecha, con el momento del cálculo y el número de movimientos. Es un *valor operativo*: los movimientos registrados al coste registrado de cada lote. No es un saldo contabilizado de existencias ni indica coste de ventas.
 
 Las mercancías de coste **desconocido** (un lote recibido sin coste, o sin lote) se listan por cantidad y **no** están en el total; la página dice *Incompleto* mientras existan, y un coste conocido de cero es una línea valorada, no desconocida. Un movimiento registrado después con una fecha anterior cambia un cálculo posterior, nunca los hechos registrados antes.
 
