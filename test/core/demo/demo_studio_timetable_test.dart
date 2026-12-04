@@ -2,6 +2,7 @@
 //
 // #3631 (studio S2) -- the Demo's timetable: Yoga is a class of the reference business, Inès gives it, and the timetable
 // places it twice a week in the studio, within her hours; the in-memory timetable starts from it.
+import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/money/domain/service_session_facts.dart';

@@ -3,13 +3,9 @@
 // #3630 (studio S1) -- the rooms and the practitioners the Demo's reference business starts with: two rooms of two kinds and
 // a retired one, and two practitioners, one of whom agreed to be shown on the public page. Nobody here is a real person.
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
-import '../../../features/money/domain/service_item.dart';
 import '../../../features/sessions/domain/session_resources.dart';
 import '../../../features/sessions/domain/session_timetable.dart';
 import '../data/demo_money.dart';
-
-/// The reference business's class.
-const demoStudioClassId = 'demo-service-yoga';
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
@@ -37,27 +33,6 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
   ],
 };
-
-/// Adds the reference business's class to its services: Yoga, a class for twelve in the studio.
-void seedDemoStudioClass(DemoMoney money) {
-  if (money.services.any((s) => s.id == demoStudioClassId)) return;
-  money.services.add(
-    const ServiceItem(
-      id: demoStudioClassId,
-      workspaceId: 'ws-1',
-      name: 'Yoga',
-      priceCents: 1800,
-      active: true,
-      durationMinutes: 60,
-      session: ServiceSessionFacts(
-        offeredAs: ServiceOffer.klass,
-        usualCapacity: 12,
-        roomKind: 'Studio',
-        delivery: ServiceDelivery.onSite,
-      ),
-    ),
-  );
-}
 
 /// The reference business's timetable from the first of [today]'s month: Yoga with Inès in the studio on Tuesdays at 9:30
 /// and on Thursdays at 18:30, both within her hours.
