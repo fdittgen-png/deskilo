@@ -4573,6 +4573,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Ubicaciones**, donde se guardan las mercancías, y **Cajas**: las cajas del mostrador, cada una con la disposición de sus teclas, y **Dispositivos**: los terminales de caja, cada uno conectado por su código QR o su código (véase [Dispositivos](#dispositivos)).
 
+**Salas de sesiones**: véase [Salas de sesiones](#salas-de-sesiones).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Socios comerciales
 
@@ -4583,7 +4585,55 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Sedes**: las direcciones de la empresa y las plantas de cada una.
 
+**Profesionales**: véase [Profesionales](#profesionales).
+
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](#registros-de-privacidad)).
+
+<!-- anchor: user.sessions.rooms -->
+### Salas de sesiones
+
+**Público:** Administrador/a · Propietario
+
+Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en cada una.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Salas de sesiones**.
+2. Toque **Añadir una sala**, dé a la sala un nombre, su **Tipo de sala** y su **Capacidad**, y guarde.
+
+**Conviene saber**
+
+- La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
+- Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
+- El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera.
+
+**Véase también:** [Profesionales](#profesionales)
+
+<!-- anchor: user.sessions.practitioners -->
+### Profesionales
+
+**Público:** Administrador/a · Propietario
+
+Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Profesionales**.
+2. Toque **Añadir un profesional**, rellene **Nombre mostrado** y **Unas líneas de presentación**, y elija los **Servicios que imparte**.
+3. Añada su horario y sus excepciones (abajo) y guarde.
+
+**Conviene saber**
+
+- Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
+- La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
+- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Horario y excepciones
+
+**Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
+
+**Véase también:** [Salas de sesiones](#salas-de-sesiones) · [Ofrecido como sesión](#ofrecido-como-sesión)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
@@ -5811,6 +5861,11 @@ Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor po
 #### Activo
 
 Al editar un servicio, el interruptor **Activo** decide si todavía se puede vender. Desactívelo para algo que ya no se ofrece; la lista lo atenúa y escribe **Inactivo**.
+
+<!-- anchor: user.money.services.session -->
+#### Ofrecido como sesión
+
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
 <!-- anchor: user.money.accessories -->
 ### Accesorios

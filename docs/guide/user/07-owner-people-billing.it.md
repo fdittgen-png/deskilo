@@ -515,6 +515,11 @@ Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore prede
 
 Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora essere venduto. Lo disattivi per qualcosa di dismesso; l'elenco lo mostra in grigio e scrive **Inattivo**.
 
+<!-- anchor: user.money.services.session -->
+#### Offerto come sessione
+
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+
 <!-- anchor: user.money.accessories -->
 ### Accessori
 

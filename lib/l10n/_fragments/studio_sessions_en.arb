@@ -242,5 +242,71 @@
   "sessionRoomNameTaken": "Another room in use already has this name.",
   "@sessionRoomNameTaken": {
     "description": "#3630 a room's name is unique among the rooms in use"
+  },
+  "sessionHoursWeekly": "Weekly hours",
+  "@sessionHoursWeekly": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
+  },
+  "sessionHoursNone": "No weekly hours yet.",
+  "@sessionHoursNone": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursNone"
+  },
+  "sessionHoursAdd": "Add hours",
+  "@sessionHoursAdd": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursAdd"
+  },
+  "sessionHoursWeekday": "Day",
+  "@sessionHoursWeekday": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday"
+  },
+  "sessionHoursFrom": "From {time}",
+  "@sessionHoursFrom": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursFrom",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHoursTo": "To {time}",
+  "@sessionHoursTo": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursTo",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHoursExceptions": "Exceptions",
+  "@sessionHoursExceptions": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptions"
+  },
+  "sessionHoursExceptionAdd": "Add an exception",
+  "@sessionHoursExceptionAdd": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd"
+  },
+  "sessionHoursExceptionDate": "Date",
+  "@sessionHoursExceptionDate": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionDate"
+  },
+  "sessionHoursExceptionWorks": "Works in these hours",
+  "@sessionHoursExceptionWorks": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionWorks"
+  },
+  "sessionHoursDateRequired": "Choose the date.",
+  "@sessionHoursDateRequired": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursDateRequired"
+  },
+  "sessionHoursEndNotAfterStart": "The end comes after the start.",
+  "@sessionHoursEndNotAfterStart": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart"
+  },
+  "sessionHoursOverlap": "These hours meet other hours of the same day.",
+  "@sessionHoursOverlap": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursOverlap"
+  },
+  "sessionHoursInvalid": "Some hours need a correction.",
+  "@sessionHoursInvalid": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursInvalid"
   }
 }

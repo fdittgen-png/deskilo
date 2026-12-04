@@ -45031,6 +45031,72 @@
       }
     }
   },
+  "sessionHoursAdd": "Add hours",
+  "@sessionHoursAdd": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursAdd"
+  },
+  "sessionHoursDateRequired": "Choose the date.",
+  "@sessionHoursDateRequired": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursDateRequired"
+  },
+  "sessionHoursEndNotAfterStart": "The end comes after the start.",
+  "@sessionHoursEndNotAfterStart": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart"
+  },
+  "sessionHoursExceptionAdd": "Add an exception",
+  "@sessionHoursExceptionAdd": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd"
+  },
+  "sessionHoursExceptionDate": "Date",
+  "@sessionHoursExceptionDate": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionDate"
+  },
+  "sessionHoursExceptionWorks": "Works in these hours",
+  "@sessionHoursExceptionWorks": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionWorks"
+  },
+  "sessionHoursExceptions": "Exceptions",
+  "@sessionHoursExceptions": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptions"
+  },
+  "sessionHoursFrom": "From {time}",
+  "@sessionHoursFrom": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursFrom",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHoursInvalid": "Some hours need a correction.",
+  "@sessionHoursInvalid": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursInvalid"
+  },
+  "sessionHoursNone": "No weekly hours yet.",
+  "@sessionHoursNone": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursNone"
+  },
+  "sessionHoursOverlap": "These hours meet other hours of the same day.",
+  "@sessionHoursOverlap": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursOverlap"
+  },
+  "sessionHoursTo": "To {time}",
+  "@sessionHoursTo": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursTo",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHoursWeekday": "Day",
+  "@sessionHoursWeekday": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday"
+  },
+  "sessionHoursWeekly": "Weekly hours",
+  "@sessionHoursWeekly": {
+    "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
+  },
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"

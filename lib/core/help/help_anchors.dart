@@ -394,6 +394,12 @@ abstract final class HelpAnchor {
   static const masterDataPartners = 'user.workspace.master-data.partners';
   static const masterDataOrganisation = 'user.workspace.master-data.organisation';
 
+  /// #3630 -- the rooms sessions are given in, the practitioners, their hours, and a service offered as a session.
+  static const sessionRooms = 'user.sessions.rooms';
+  static const sessionPractitioners = 'user.sessions.practitioners';
+  static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
+  static const serviceSession = 'user.money.services.session';
+
   /// The free-text address a paper document prints.
   static const workspaceAddress = 'user.workspace.settings.address';
 
