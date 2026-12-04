@@ -14442,6 +14442,10 @@
       }
     }
   },
+  "engagementLastStep": "Last step",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
   "engagementNoInvoice": "Not invoiced yet. Following the work changes nothing in the books.",
   "@engagementNoInvoice": {
     "description": "service engagements (#4178)"

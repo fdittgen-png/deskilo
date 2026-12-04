@@ -11054,6 +11054,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get engagementLastStep => 'Dernière étape';
+
+  @override
   String get engagementNoInvoice =>
       'Pas encore facturée. Suivre le travail ne change rien aux comptes.';
 

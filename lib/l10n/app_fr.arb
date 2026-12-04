@@ -6495,6 +6495,10 @@
       }
     }
   },
+  "engagementLastStep": "Dernière étape",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
   "engagementNoInvoice": "Pas encore facturée. Suivre le travail ne change rien aux comptes.",
   "@engagementNoInvoice": {
     "description": "service engagements (#4178)"

@@ -12,6 +12,9 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
+import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
@@ -35,6 +38,7 @@ import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
+import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
@@ -42,7 +46,9 @@ import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
@@ -308,6 +314,35 @@ Future<void> openWalkPage(
     tillId: 'demo-till-front',
     floatMinor: 10000,
   );
+  // #4625 — the engagements are guarded with rows and one of them open: two
+  // made through the repository's own operations, for the Demo's customers.
+  final billed = seedDemoBillingCustomers('ws-1');
+  final engagements = FakeServiceFulfilmentRepository(
+    workspaceId: 'ws-1',
+    quotes: FakeCustomerQuoteRepository(clock: () => kTestNow),
+    invoices: () => const [],
+    matches: () => const {},
+    hasCustomer: (id) => billed.of('ws-1').any((p) => p.subjectId == id),
+    actor: () => 'member-1',
+    clock: () => kTestNow,
+  );
+  // made before the page reads: the table and the open engagement are read
+  // at the same time
+  for (final (n, (customer, what, quantity, unit)) in const [
+    ('demo-customer-lumi', 'Lighting plan for the shop', '12.5', 'h'),
+    ('demo-customer-nordlicht', 'Workshop on site', '2', 'day'),
+  ].indexed) {
+    await engagements.openDirect(
+      'ws-1',
+      requestId: 'guard-engagement-$n',
+      input: DirectEngagementInput(
+        subjectId: customer,
+        description: what,
+        quantity: quantity,
+        unit: unit,
+      ),
+    );
+  }
   // #3947 — a conversation with a message, for its page.
   final talk = path.startsWith('/conversation/');
   await pumpRoute(
@@ -401,6 +436,8 @@ Future<void> openWalkPage(
       ),
       tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
       tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
+      billingCustomerRepositoryProvider.overrideWithValue(billed),
+      serviceFulfilmentRepositoryProvider.overrideWithValue(engagements),
       if (records)
         kpiRepositoryProvider.overrideWithValue(
           DemoCapacityKpiRepository(
@@ -506,6 +543,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<Supplier>,
               RecordRow<_PurchaseRow>,
               RecordsHeader<_PurchaseRow>,
+              RecordRow<ServiceFulfilment>,
+              RecordsHeader<ServiceFulfilment>,
               RecordRow<Member>,
               RecordsHeader<Member>,
               RecordRow<FeeBand>,
@@ -541,6 +580,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<GuestPassRecord>,
               RecordsHeader<Supplier>,
               RecordsHeader<_PurchaseRow>,
+              RecordsHeader<ServiceFulfilment>,
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,

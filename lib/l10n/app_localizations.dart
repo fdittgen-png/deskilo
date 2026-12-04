@@ -17489,6 +17489,12 @@ abstract class AppLocalizations {
   /// **'From quote {reference}'**
   String engagementFromQuote(String reference);
 
+  /// service engagements: the title of the column holding the day of the last step an engagement took
+  ///
+  /// In en, this message translates to:
+  /// **'Last step'**
+  String get engagementLastStep;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:

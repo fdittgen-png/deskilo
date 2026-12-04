@@ -6495,6 +6495,10 @@
       }
     }
   },
+  "engagementLastStep": "Último paso",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
   "engagementNoInvoice": "Aún sin facturar. Seguir el trabajo no cambia nada en los libros.",
   "@engagementNoInvoice": {
     "description": "service engagements (#4178)"

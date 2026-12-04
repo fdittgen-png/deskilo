@@ -11035,6 +11035,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get engagementLastStep => 'Letzter Schritt';
+
+  @override
   String get engagementNoInvoice =>
       'Noch nicht abgerechnet. Das Verfolgen der Arbeit ändert nichts an den Büchern.';
 
