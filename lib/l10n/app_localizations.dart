@@ -8465,6 +8465,12 @@ abstract class AppLocalizations {
   /// **'End access'**
   String get billingAccessRevoke;
 
+  /// the billing access of a customer (#4625): the question asked before an access is ended; {name} is the customer
+  ///
+  /// In en, this message translates to:
+  /// **'End this access to the invoices of {name}? From now on the account no longer reads them. Nothing is erased.'**
+  String billingAccessRevokeAsk(String name);
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -8645,6 +8651,12 @@ abstract class AppLocalizations {
   /// **'This customer is no longer one of yours. Nothing was saved.'**
   String get billingCustomerGone;
 
+  /// the billing customer record (#4625): the title of the group holding the company, the name and how the customer is billed
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get billingCustomerIdentity;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8675,6 +8687,12 @@ abstract class AppLocalizations {
   /// **'This link request was already sent with other details. Nothing was saved.'**
   String get billingCustomerLinkConflict;
 
+  /// #4168, #4625 the question asked before the link of a customer to its business is ended; {name} is the customer
+  ///
+  /// In en, this message translates to:
+  /// **'End the link between {name} and its business? The customer is no longer marked as a verified business. Invoices and account access stay as they are.'**
+  String billingCustomerLinkEndAsk(String name);
+
   /// #4168 explains the link dialog.
   ///
   /// In en, this message translates to:
@@ -8686,6 +8704,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not linked to a business.'**
   String get billingCustomerLinkNone;
+
+  /// the billing customers table and record (#4625): the title of the column and of the group saying whether the customer is linked to the business it is
+  ///
+  /// In en, this message translates to:
+  /// **'Business link'**
+  String get billingCustomerLinkSection;
 
   /// #4168 sends the link request.
   ///
@@ -8704,6 +8728,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verified business'**
   String get billingCustomerLinkVerified;
+
+  /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get billingCustomerManage;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -17536,6 +17566,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From quote {reference}'**
   String engagementFromQuote(String reference);
+
+  /// service engagements: the title of the column holding the day of the last step an engagement took
+  ///
+  /// In en, this message translates to:
+  /// **'Last step'**
+  String get engagementLastStep;
 
   /// service engagements (#4178)
   ///

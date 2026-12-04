@@ -3096,6 +3096,7 @@
   "billingAccessReasonTooLong": "Le motif est trop long. Raccourcissez-le ; rien n'a été modifié.",
   "billingAccessRequestReused": "Cette demande a déjà servi pour une autre invitation. Fermez cette fenêtre et rouvrez-la ; rien n'a été modifié.",
   "billingAccessRevoke": "Mettre fin à l'accès",
+  "billingAccessRevokeAsk": "Mettre fin à cet accès aux factures de {name} ? À partir de maintenant, le compte ne les lit plus. Rien n'est effacé.",
   "billingAccessRevokeNote": "Mettre fin à l'accès n'efface rien : les factures et leur historique restent tels quels.",
   "billingAccessRevoked": "Accès terminé le {date}",
   "billingAccessSectionNote": "Factures qu'une entreprise a établies à votre nom, lues grâce à l'accès qu'elle vous a donné. Elles ne sont pas comptées avec ce que vous devez en tant que membre.",
@@ -3126,16 +3127,20 @@
   "billingCustomerEmail": "E-mail de facturation",
   "billingCustomerEmailInvalid": "Ceci ne ressemble pas à une adresse e-mail.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
+  "billingCustomerIdentity": "Identité",
   "billingCustomerLastName": "Nom",
   "billingCustomerLegalId": "Numéro d'immatriculation",
   "billingCustomerLinkAction": "Lier à son entreprise",
   "billingCustomerLinkCodeField": "Le code de liaison qu’elle vous a donné",
   "billingCustomerLinkConflict": "Cette demande de liaison a déjà été envoyée avec d'autres informations. Rien n'a été enregistré.",
+  "billingCustomerLinkEndAsk": "Mettre fin au lien entre {name} et son entreprise ? Le client n'est plus marqué comme entreprise vérifiée. Les factures et l'accès par compte restent tels quels.",
   "billingCustomerLinkIntro": "Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.",
   "billingCustomerLinkNone": "Non lié à une entreprise.",
+  "billingCustomerLinkSection": "Lien entreprise",
   "billingCustomerLinkSend": "Demander à l’entreprise",
   "billingCustomerLinkTarget": "Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.",
   "billingCustomerLinkVerified": "Entreprise vérifiée",
+  "billingCustomerManage": "Gérer",
   "billingCustomerNameNeeded": "Saisissez une société ou un nom.",
   "billingCustomerNewTitle": "Nouveau client facturé",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
@@ -6535,6 +6540,10 @@
         "type": "String"
       }
     }
+  },
+  "engagementLastStep": "Dernière étape",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "engagementNoInvoice": "Pas encore facturée. Suivre le travail ne change rien aux comptes.",
   "@engagementNoInvoice": {

@@ -2,8 +2,9 @@
 //
 // #4164 A2 -- the billing customers screen as a person uses it: the list reads
 // as the seller's own, an add and an edit go through the editor and the command,
-// a stale edit says so and keeps the sheet open, a person without the right sees
-// the list but no door, and a list that could not be read is not an empty one.
+// a stale edit says so and keeps the sheet open, a person without the right
+// reads a customer's record but has no door to change it, and a list that could
+// not be read is not an empty one.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
@@ -73,12 +74,14 @@ Future<(FakeBillingCustomerRepository, ProviderContainer)> _open(
 }
 
 void main() {
-  testWidgets('the list shows the seller\'s customers, says they have no '
-      'account, and searches', (tester) async {
+  testWidgets('the list shows the seller\'s customers and searches', (
+    tester,
+  ) async {
     await _open(tester);
-    expect(find.text(_en.billingCustomersNoAccount), findsOneWidget);
+    // what the page is for is said where there is nothing yet, not above the rows
+    expect(find.text(_en.billingCustomersNoAccount), findsNothing);
     expect(find.text('Atelier Lumi'), findsOneWidget);
-    expect(find.textContaining('34120 Pezenas'), findsOneWidget);
+    expect(find.text('Pezenas'), findsOneWidget);
     expect(find.text(_en.billingCustomerBusiness), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey('billing-customers-search')),
@@ -92,6 +95,7 @@ void main() {
       'a named customer is saved and listed', (tester) async {
     final (repo, _) = await _open(tester, seeded: false);
     expect(find.text(_en.billingCustomersEmpty), findsOneWidget);
+    expect(find.text(_en.billingCustomersNoAccount), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('billing-customer-add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
@@ -151,6 +155,8 @@ void main() {
     final workspace = container.read(currentWorkspaceProvider).value!;
     await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
+    await tester.pumpAndSettle();
     // Someone else edits it while the sheet is open.
     repo.of(workspace.id)[0] = BillingParty(
       subjectId: 'c-1',
@@ -165,14 +171,19 @@ void main() {
     expect(repo.of(workspace.id).single.revision, 3);
   });
 
-  testWidgets('without the right the list is there and no door opens', (
-    tester,
-  ) async {
+  testWidgets('without the right the list is there, a customer is read and no '
+      'door changes it', (tester) async {
     await _open(tester, permissions: {WorkspacePermission.viewFinances});
     expect(find.text('Atelier Lumi'), findsOneWidget);
     expect(find.byKey(const ValueKey('billing-customer-add')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('billing-customer-title')), findsOneWidget);
+    expect(find.text('1 rue du Port'), findsOneWidget);
+    expect(find.text('34120'), findsOneWidget);
+    expect(find.byKey(const ValueKey('billing-customer-edit')), findsNothing);
+    expect(find.byKey(const ValueKey('billing-customer-link-c-1')), findsNothing);
+    expect(find.byKey(const ValueKey('billing-customer-access-c-1')), findsNothing);
     expect(find.byKey(const ValueKey('billing-customer-save')), findsNothing);
   });
 

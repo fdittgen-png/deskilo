@@ -24,6 +24,7 @@
   "billingCustomerLinkSend": "Chiedi all’azienda",
   "billingCustomerLinkVerified": "Azienda verificata",
   "billingCustomerLinkNone": "Non collegato a un’azienda.",
+  "billingCustomerLinkEndAsk": "Terminare il collegamento tra {name} e la sua azienda? Il cliente non è più indicato come azienda verificata. Le fatture e l'accesso con account restano come sono.",
   "businessLinkCodesTitle": "Codici di collegamento per i fornitori",
   "businessLinkCodesSubtitle": "Crei un codice per un fornitore che le fattura: con esso, il fornitore chiede di collegare la sua scheda cliente a questa azienda. Un codice vale una volta, dura due settimane e può essere revocato. Lei conferma o rifiuta ogni richiesta, e un collegamento qui non concede nulla.",
   "businessLinkCodeMake": "Crea un codice",

@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The billing customers as a table at the desk -- name, city, country, VAT
+// number, invoice e-mail, how the customer is billed and the link to the
+// business it is -- and a two-line card per customer on a phone. Typing filters
+// on the name, the city, the e-mail, the VAT number and the country code.
+// Opening a customer is the page's: the table only says which one.
+import 'package:flutter/material.dart';
+
+import '../../../../core/i18n/country_names.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/kit/status_chip.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/billing_customer.dart';
+import '../../domain/billing_party_link.dart';
+import 'billing_party_link_texts.dart';
+
+/// How a customer is billed, in words; empty where it was not stated.
+String billingCapacityWord(AppLocalizations l10n, BillingParty customer) =>
+    switch (CustomerCapacity.fromWire(customer.capacity)) {
+      CustomerCapacity.business => l10n.billingCustomerBusiness,
+      CustomerCapacity.consumer => l10n.billingCustomerConsumer,
+      null => '',
+    };
+
+/// The country of a customer by its name; empty where none is given.
+String billingCountryName(AppLocalizations l10n, BillingParty customer) =>
+    switch (customer.draft.countryCode) {
+      '' => '',
+      final code => localizedCountryName(l10n, code),
+    };
+
+/// Where a customer's link to its business stands, on its tint: a confirmed
+/// one reads "Verified business".
+StatusChip billingLinkChip(
+  AppLocalizations l10n,
+  BillingPartyLinkState state, {
+  Key? key,
+}) {
+  final verified = state == BillingPartyLinkState.confirmed;
+  return StatusChip(
+    key: key,
+    label: verified
+        ? l10n.billingCustomerLinkVerified
+        : billingPartyLinkStateText(l10n, state),
+    tone: verified ? StatusTone.ok : StatusTone.info,
+  );
+}
+
+/// The customers as a table, cards on a phone. [links] holds where the live
+/// link of a customer stands, by the customer's id.
+class BillingCustomersTable extends StatelessWidget {
+  const BillingCustomersTable({
+    required this.customers,
+    required this.links,
+    required this.onOpen,
+    super.key,
+  });
+
+  final List<BillingParty> customers;
+  final Map<String, BillingPartyLinkState> links;
+  final ValueChanged<String> onOpen;
+
+  /// The key of a customer marked as a verified business; none otherwise.
+  Key? _verifiedKey(BillingParty p) =>
+      links[p.subjectId] == BillingPartyLinkState.confirmed
+      ? ValueKey('billing-customer-verified-${p.subjectId}')
+      : null;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return RecordsTable<BillingParty>(
+      tableId: 'billing-customers',
+      rows: customers,
+      keyOf: (p) => p.subjectId,
+      filterKey: const ValueKey('billing-customers-search'),
+      filterHint: l10n.billingCustomersSearch,
+      searchText: (p) => [
+        p.displayName,
+        p.draft.city,
+        p.draft.email,
+        p.draft.vatId,
+        p.draft.countryCode,
+      ].join(' '),
+      onOpen: (p) => onOpen(p.subjectId),
+      empty: EmptyState(
+        key: const ValueKey('billing-customers-empty'),
+        icon: Icons.storefront_outlined,
+        title: l10n.billingCustomersEmpty,
+        subtitle: l10n.billingCustomersNoAccount,
+      ),
+      columns: _columns(l10n),
+      cardBuilder: (context, p) => _card(l10n, p),
+    );
+  }
+
+  /// The card says who, where, how it is billed and whether its business
+  /// confirmed the link.
+  Widget _card(AppLocalizations l10n, BillingParty p) {
+    final d = p.draft;
+    final line = [
+      [d.postalCode, d.city].where((s) => s.isNotEmpty).join(' '),
+      d.countryCode,
+      billingCapacityWord(l10n, p),
+      if (_verifiedKey(p) != null) l10n.billingCustomerLinkVerified,
+    ].where((s) => s.isNotEmpty).join(' · ');
+    return ListTile(
+      key: ValueKey('billing-customer-row-${p.subjectId}'),
+      title: Text(p.displayName),
+      subtitle: line.isEmpty ? null : Text(line, key: _verifiedKey(p)),
+      trailing: const Icon(Icons.chevron_right),
+    );
+  }
+
+  List<RecordColumn<BillingParty>> _columns(AppLocalizations l10n) => [
+    RecordColumn(
+      id: 'name',
+      label: l10n.suppliersFieldName,
+      flex: 4,
+      hideable: false,
+      sortKey: (p) => p.displayName.toLowerCase(),
+      cell: (_, p) => Text(
+        p.displayName,
+        key: ValueKey('billing-customer-row-${p.subjectId}'),
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+    RecordColumn(
+      id: 'city',
+      label: l10n.billingCustomerCity,
+      flex: 3,
+      staysBeside: false,
+      sortKey: (p) => p.draft.city.toLowerCase(),
+      cell: (_, p) => Text(p.draft.city, overflow: TextOverflow.ellipsis),
+    ),
+    RecordColumn(
+      id: 'country',
+      label: l10n.workspaceCountryLabel,
+      flex: 2,
+      staysBeside: false,
+      shownFrom: WindowClass.expanded,
+      sortKey: (p) => billingCountryName(l10n, p),
+      cell: (_, p) =>
+          Text(billingCountryName(l10n, p), overflow: TextOverflow.ellipsis),
+    ),
+    RecordColumn(
+      id: 'vat',
+      label: l10n.billingCustomerVatId,
+      flex: 3,
+      staysBeside: false,
+      shownFrom: WindowClass.expanded,
+      // a number is read whole: the column gives way before it is broken
+      sample: 'NL123456789B01',
+      cell: (_, p) => Text(p.draft.vatId),
+    ),
+    RecordColumn(
+      id: 'email',
+      label: l10n.billingCustomerEmail,
+      flex: 4,
+      staysBeside: false,
+      shownFrom: WindowClass.expanded,
+      cell: (_, p) => Text(p.draft.email, overflow: TextOverflow.ellipsis),
+    ),
+    RecordColumn(
+      id: 'capacity',
+      label: l10n.billingCustomerCapacity,
+      flex: 3,
+      sortKey: (p) => billingCapacityWord(l10n, p),
+      cell: (_, p) => Text(billingCapacityWord(l10n, p)),
+    ),
+    RecordColumn(
+      id: 'link',
+      label: l10n.billingCustomerLinkSection,
+      flex: 3,
+      staysBeside: false,
+      cell: (_, p) => switch (links[p.subjectId]) {
+        final state? => Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: billingLinkChip(l10n, state, key: _verifiedKey(p)),
+        ),
+        null => const SizedBox.shrink(),
+      },
+    ),
+  ];
+}

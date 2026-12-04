@@ -3096,6 +3096,7 @@
   "billingAccessReasonTooLong": "Der Grund ist zu lang. Kürzen Sie ihn; nichts wurde geändert.",
   "billingAccessRequestReused": "Diese Anfrage wurde schon für eine andere Einladung verwendet. Schließen Sie dieses Fenster und öffnen Sie es erneut; nichts wurde geändert.",
   "billingAccessRevoke": "Zugang beenden",
+  "billingAccessRevokeAsk": "Diesen Zugang zu den Rechnungen von {name} beenden? Ab jetzt liest das Konto sie nicht mehr. Nichts wird gelöscht.",
   "billingAccessRevokeNote": "Das Beenden des Zugangs löscht nichts: Die Rechnungen und ihr Verlauf bleiben unverändert.",
   "billingAccessRevoked": "Zugang beendet am {date}",
   "billingAccessSectionNote": "Rechnungen, die ein Betrieb auf Sie ausgestellt hat, gelesen über den Zugang, den er Ihnen gegeben hat. Sie zählen nicht zu dem, was Sie als Mitglied schulden.",
@@ -3126,16 +3127,20 @@
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
+  "billingCustomerIdentity": "Identität",
   "billingCustomerLastName": "Nachname",
   "billingCustomerLegalId": "Handelsregisternummer",
   "billingCustomerLinkAction": "Mit seinem Unternehmen verknüpfen",
   "billingCustomerLinkCodeField": "Der Verknüpfungscode, den es Ihnen gegeben hat",
   "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.",
+  "billingCustomerLinkEndAsk": "Die Verknüpfung zwischen {name} und seinem Unternehmen beenden? Der Kunde ist nicht mehr als bestätigtes Unternehmen markiert. Rechnungen und Kontozugang bleiben, wie sie sind.",
   "billingCustomerLinkIntro": "Wenn der Kunde ein Unternehmen ist, das diese App nutzt, bitten Sie es um einen Verknüpfungscode: Es bestätigt oder lehnt ab. Eine Verknüpfung gewährt keiner Seite etwas.",
   "billingCustomerLinkNone": "Nicht mit einem Unternehmen verknüpft.",
+  "billingCustomerLinkSection": "Unternehmensverknüpfung",
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
+  "billingCustomerManage": "Verwalten",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
@@ -6535,6 +6540,10 @@
         "type": "String"
       }
     }
+  },
+  "engagementLastStep": "Letzter Schritt",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "engagementNoInvoice": "Noch nicht abgerechnet. Das Verfolgen der Arbeit ändert nichts an den Büchern.",
   "@engagementNoInvoice": {

@@ -2,8 +2,11 @@
 //
 // #4178 (F4) -- the engagements' routes: the list and one engagement. One
 // feature (serviceFulfilment) guards both; the server still decides who acts.
+// The engagement is a child of its list: on a large window the list draws it
+// beside itself, below it the engagement is a page of its own over the list.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/list_detail_route.dart';
 import '../../features/money/presentation/screens/service_fulfilment_screen.dart';
 import '../../features/money/presentation/screens/service_fulfilments_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -20,11 +23,13 @@ List<RouteBase> serviceFulfilmentRoutes(RouteEnv env) {
       path: '/money/engagements',
       redirect: guard,
       builder: (context, state) => const ServiceFulfilmentsScreen(),
-    ),
-    GoRoute(
-      path: '/money/engagements/:id',
-      redirect: guard,
-      builder: (context, state) => ServiceFulfilmentScreen(fulfilmentId: state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: ':id',
+          redirect: guard,
+          pageBuilder: (context, state) => recordPage(context, state, (id) => ServiceFulfilmentScreen(fulfilmentId: id)),
+        ),
+      ],
     ),
   ];
 }

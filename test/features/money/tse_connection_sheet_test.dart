@@ -48,6 +48,11 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
+  // below a large window the bar's doors are entries of one menu
+  if (key == 'drawer-tse' &&
+      find.byKey(const ValueKey('drawer-tse')).evaluate().isEmpty) {
+    await _tap(tester, 'drawer-doors');
+  }
   await tester.ensureVisible(find.byKey(ValueKey(key)));
   await tester.tap(find.byKey(ValueKey(key)));
   await _settle(tester);

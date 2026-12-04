@@ -14,6 +14,7 @@
   "billingAccessExpired": "Invitación caducada el {date}",
   "billingAccessRevoked": "Acceso terminado el {date}",
   "billingAccessRevoke": "Terminar el acceso",
+  "billingAccessRevokeAsk": "¿Terminar este acceso a las facturas de {name}? A partir de ahora la cuenta ya no las lee. No se borra nada.",
   "billingAccessRevokeNote": "Terminar el acceso no borra nada: las facturas y su historial siguen como están.",
   "billingAccessLoadFailed": "No se pudieron leer las invitaciones. No es una lista vacía.",
   "billingAccessNotAllowed": "No puede invitar a clientes a una cuenta aquí. No se cambió nada.",
