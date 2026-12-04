@@ -28,7 +28,8 @@ void main() {
 
   setUp(() async {
     fixture = DemoFixture.build();
-    container = ProviderContainer(overrides: demoOverrides(fixture))
+    // #4561: the issue takes the goods out here, as it does with goods deliveries off
+    container = ProviderContainer(overrides: [...demoOverrides(fixture), goodsOnDeliveryProvider.overrideWithValue(false)])
       ..listen(currentWorkspaceProvider, (_, _) {});
     await container.read(currentWorkspaceProvider.future);
     workspaceId = demoLondonSpaceId;
