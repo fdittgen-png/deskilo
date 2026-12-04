@@ -14925,6 +14925,7 @@
   "nfcConfigEnable": "Activer le pointage par badge NFC",
   "nfcConfigEnableDesc": "Afficher l'option « approcher la carte » sur les bornes et dans le gestionnaire de badges.",
   "nfcConfigIntro": "Les membres pointent à une borne murale en approchant une carte RFID/NFC. Enregistrez la carte de chaque membre dans Membres & forfaits ; à la borne, ils approchent la carte pour réserver ou pointer.",
+  "nfcConfigSectionCheckIn": "Pointage par badge",
   "nfcConfigTitle": "Badges RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Par exemple : un client demande le jeudi et la gérante le confirme.",
   "noPlacesBusinessExamplePublicPage": "Par exemple : quelqu’un qui cherche une consultation près de chez lui trouve votre page et vous écrit.",
@@ -16538,6 +16539,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Vos données",
+  "privacySectionDevice": "Sur cet appareil",
+  "privacySectionPolicy": "Consentement et politique",
+  "privacySectionRequests": "Demandes relatives à vos droits",
   "privacySelfServiceOff": "Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.",
   "privacySpaceNotice": "La notice de confidentialité de cet espace",
   "@privacySpaceNotice": {
@@ -23365,9 +23370,10 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Type",
+  "stockPlacesEmpty": "Aucun emplacement pour l’instant. Commencez par un site, puis ajoutez ce qu’il contient.",
   "stockPlacesLabelsNone": "Il n’y a aucun emplacement pour lequel imprimer une étiquette.",
   "stockPlacesPrintLabels": "Imprimer les étiquettes",
-  "stockPlacesSearch": "Trouver un emplacement par adresse, nom ou code-barres",
   "stockPlacesTitle": "Emplacements",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -24698,9 +24704,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identifiant fiscal (n° de TVA avec préfixe pays)",
+  "suppliersFieldTaxId": "Identifiant fiscal",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En attente : {amount}",
   "@suppliersHeld": {
@@ -24805,6 +24815,14 @@
   },
   "suppliersSavedOpen": "Ouvrir",
   "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
+  "suppliersSectionCompany": "Entreprise",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Fiscalité",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Dernière facture le {date} · {amount} cette année",
   "suppliersTaxUnverified": "Identifiant fiscal non vérifié",
   "@suppliersTaxUnverified": {

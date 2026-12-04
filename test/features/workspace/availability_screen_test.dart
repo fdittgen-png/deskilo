@@ -649,6 +649,9 @@ void main() {
     );
 
     workspace.failRead = false;
+    // The failure is said at the top of the page: the person scrolls to it.
+    await tester.ensureVisible(find.text('Try again'));
+    await tester.pump();
     await tester.tap(find.text('Try again'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));

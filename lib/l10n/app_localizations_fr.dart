@@ -26052,6 +26052,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les membres pointent à une borne murale en approchant une carte RFID/NFC. Enregistrez la carte de chaque membre dans Membres & forfaits ; à la borne, ils approchent la carte pour réserver ou pointer.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Pointage par badge';
+
+  @override
   String get nfcConfigTitle => 'Badges RFID / NFC';
 
   @override
@@ -29065,6 +29068,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'Aucune enregistrée';
+
+  @override
+  String get privacySectionData => 'Vos données';
+
+  @override
+  String get privacySectionDevice => 'Sur cet appareil';
+
+  @override
+  String get privacySectionPolicy => 'Consentement et politique';
+
+  @override
+  String get privacySectionRequests => 'Demandes relatives à vos droits';
 
   @override
   String get privacySelfServiceOff =>
@@ -40006,15 +40021,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlacesAdd => 'Ajouter un emplacement';
 
   @override
+  String get stockPlacesColKind => 'Type';
+
+  @override
+  String get stockPlacesEmpty =>
+      'Aucun emplacement pour l’instant. Commencez par un site, puis ajoutez ce qu’il contient.';
+
+  @override
   String get stockPlacesLabelsNone =>
       'Il n’y a aucun emplacement pour lequel imprimer une étiquette.';
 
   @override
   String get stockPlacesPrintLabels => 'Imprimer les étiquettes';
-
-  @override
-  String get stockPlacesSearch =>
-      'Trouver un emplacement par adresse, nom ou code-barres';
 
   @override
   String get stockPlacesTitle => 'Emplacements';
@@ -41969,8 +41987,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Code postal';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Identifiant fiscal (n° de TVA avec préfixe pays)';
+  String get suppliersFieldTaxId => 'Identifiant fiscal';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'N° de TVA avec préfixe pays.';
 
   @override
   String suppliersHeld(String amount) {
@@ -42042,6 +42062,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Rechercher par nom, numéro ou numéro fiscal';
+
+  @override
+  String get suppliersSectionCompany => 'Entreprise';
+
+  @override
+  String get suppliersSectionTax => 'Fiscalité';
 
   @override
   String suppliersStanding(String date, String amount) {
