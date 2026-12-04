@@ -51,6 +51,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.moneyTillKeys,
   HelpAnchor.moneyTillWeighed,
   HelpAnchor.moneyTillPay,
+  HelpAnchor.moneyGoodsDelivery,
   HelpAnchor.moneyTillDrawer,
   HelpAnchor.moneyTillDrawerOpen,
   HelpAnchor.moneyTillDrawerCount,

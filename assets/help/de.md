@@ -3145,6 +3145,16 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 - Artikel im Bestand sind keine Leistungen: Wählen Sie sie in der Zeile mit **Aus dem Bestand verkauft**.
 - Eine Leistung, die nicht zu Ihren aktiven Leistungen gehört, wird beim Speichern des Angebots oder des Entwurfs abgelehnt, die Zeile wird genannt.
 
+### Waren getrennt von der Rechnung liefern
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder in Teilen, oder Sie liefern sie auf ein angenommenes Angebot, bevor Sie es in Rechnung stellen.
+
+Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
+
+Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern.
+
 ### Leistungsaufträge
 
 **Zielgruppe:** Administrator:in · Inhaber

@@ -142,6 +142,7 @@
   "user.money.invoices.credit-note": "Note di credito",
   "user.money.quotes": "Preventivi",
   "user.money.lines.service": "Scegliere una riga tra i propri servizi",
+  "user.money.goods-delivery": "Consegnare le merci a parte dalla fattura",
   "user.money.engagements": "Servizi in corso",
   "user.money.stock": "Magazzino",
   "user.money.stock.places": "Ubicazioni e indirizzi",

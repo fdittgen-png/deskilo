@@ -80,6 +80,7 @@ abstract final class HelpAnchor {
   static const moneyTillKeys = 'user.money.till.keys';
   static const moneyTillWeighed = 'user.money.till.weighed';
   static const moneyTillPay = 'user.money.till.pay';
+  static const moneyGoodsDelivery = 'user.money.goods-delivery'; // #4561 goods delivered apart from the invoice
   static const moneyTillDrawer = 'user.money.till-drawer';
   static const moneyTillDrawerOpen = 'user.money.till-drawer.open'; // #4367 the float
   static const moneyTillDrawerCount = 'user.money.till-drawer.count';

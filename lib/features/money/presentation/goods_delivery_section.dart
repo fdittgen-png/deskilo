@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -18,6 +20,7 @@ import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../providers/goods_delivery_providers.dart';
+import 'delivery_note_print.dart';
 import 'till_drawer/drawer_inputs.dart' show SameIntent;
 
 /// The goods of one document and its deliveries. Shown only when the document has goods lines; [canDeliver] offers
@@ -30,6 +33,8 @@ class GoodsDeliverySection extends ConsumerWidget {
     required this.sourceId,
     required this.lines,
     required this.canDeliver,
+    this.sourceNumber = '',
+    this.customer = (name: '', address: ''),
   });
 
   final String workspaceId;
@@ -39,6 +44,10 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// The document's goods lines (`goodsLinesOf`, `goodsLinesOfQuote`).
   final List<GoodsLine> lines;
   final bool canDeliver;
+
+  /// The document's number or reference, and whom its goods go to: what a delivery note prints.
+  final String sourceNumber;
+  final ({String name, String address}) customer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +62,20 @@ class GoodsDeliverySection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(l10n.goodsToDeliverTitle, style: theme.textTheme.titleMedium),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.goodsToDeliverTitle,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            HelpDot(
+              l10n.goodsToDeliverTitle,
+              anchor: HelpAnchor.moneyGoodsDelivery,
+            ),
+          ],
+        ),
         ...deliveries.when(
           loading: () => const [LinearProgressIndicator()],
           error: (e, _) => [
@@ -95,14 +117,31 @@ class GoodsDeliverySection extends ConsumerWidget {
                   style: theme.textTheme.titleSmall,
                 ),
                 for (final d in made.reversed)
-                  Text(
-                    l10n.goodsDeliveryRow(
-                      appFormatOf(context)
-                          .dates(DateShape.date)
-                          .format(d.deliveredAt),
-                      d.lines.length,
-                    ),
+                  ListTile(
                     key: ValueKey('goods-delivery-${d.id}'),
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      l10n.goodsDeliveryRow(
+                        appFormatOf(context)
+                            .dates(DateShape.date)
+                            .format(d.deliveredAt),
+                        d.lines.length,
+                      ),
+                    ),
+                    // #4561 C3 — the note that goes with these goods
+                    trailing: IconButton(
+                      key: ValueKey('goods-delivery-note-${d.id}'),
+                      tooltip: l10n.reportDocDeliveryNote,
+                      icon: const Icon(Icons.print_outlined),
+                      onPressed: () => DeliveryNotePrint(context, ref).show(
+                        delivery: d,
+                        goods: lines,
+                        deliveries: made,
+                        source: sourceNumber,
+                        customer: customer,
+                      ),
+                    ),
                   ),
               ],
             ];

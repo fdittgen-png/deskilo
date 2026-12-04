@@ -142,6 +142,7 @@
   "user.money.invoices.credit-note": "Avoirs",
   "user.money.quotes": "Devis",
   "user.money.lines.service": "Choisir une ligne parmi vos services",
+  "user.money.goods-delivery": "Livrer les marchandises à part de la facture",
   "user.money.engagements": "Prestations suivies",
   "user.money.stock": "Stock",
   "user.money.stock.places": "Emplacements et adresses",

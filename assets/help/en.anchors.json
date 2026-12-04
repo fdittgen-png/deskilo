@@ -142,6 +142,7 @@
   "user.money.invoices.credit-note": "Credit notes",
   "user.money.quotes": "Quotes",
   "user.money.lines.service": "Picking a line from your services",
+  "user.money.goods-delivery": "Deliver goods apart from the invoice",
   "user.money.engagements": "Service engagements",
   "user.money.stock": "Stock",
   "user.money.stock.places": "Places and addresses",
