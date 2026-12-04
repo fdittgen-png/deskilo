@@ -11,8 +11,10 @@
 --     more. Each entitlement keeps the receipt line and its unit.
 --   * A session product sold at the counter needs the person who will hold it: a sale of one to nobody is refused, as is a
 --     part of a pass.
---   * A correction of the line revokes what it takes back, the unused first: a revoked entitlement pays for nothing more,
---     and the sessions already delivered keep their uses.
+--   * A correction of the line revokes what it takes back, the unused first, whether or not the session passes are on: a
+--     revoked entitlement pays for nothing more, and the sessions already delivered keep their uses.
+--   * The entitlements' rule refuses a member's own write while the feature is off, never the server's commands and
+--     triggers (which check the feature themselves where it matters): a correction made with the passes off still revokes.
 --   * One active product per catalogue service: the counter never guesses between two.
 -- Only while the feature is on: with it off, the counter sells the service as it always has.
 -- Refusals: DKO07 a sale at the counter refused (the detail names why).
@@ -28,6 +30,25 @@ create unique index session_entitlements_one_per_counter_unit on public.session_
   where source_kind = 'counter';
 create unique index session_entitlement_products_one_per_service on public.session_entitlement_products (workspace_id, catalogue_item_id)
   where active and catalogue_item_id is not null;
+
+-- ── the rule of a session entitlement row: a member's own write waits for the feature, the server's does not ──
+-- restates 1073
+create or replace function public.session_entitlement_rules()
+returns trigger language plpgsql set search_path = public as $fn$
+begin
+  if tg_op = 'UPDATE' and new.workspace_id <> old.workspace_id then
+    perform public.refuse('DKO03', '{"reason": "business_fixed"}'::jsonb, 'a session entitlement row stays with its business');
+  end if;
+  -- a member writing the table directly (its row policies) while the feature is off; a server command or trigger runs as
+  -- its owner, never as `authenticated`, and is not refused here
+  if current_user = 'authenticated' and auth.uid() is not null
+     and not public.feature_effective(case when tg_op = 'DELETE' then old.workspace_id else new.workspace_id end, 'sessionPasses') then
+    perform public.refuse('DKN01', null, 'the session passes are off');
+  end if;
+  return case when tg_op = 'DELETE' then old else new end;
+end;
+$fn$;
+revoke execute on function public.session_entitlement_rules() from public, anon, authenticated;
 
 -- ── finalized: what the lines hold ───────────────────────────────────────────────────────────────────
 create or replace function public.session_entitlements_on_counter_sale()
@@ -75,7 +96,8 @@ returns trigger language plpgsql security definer set search_path = public as $f
 declare
   v_units int;
 begin
-  if new.corrects_line_id is null or not public.feature_effective(new.workspace_id, 'sessionPasses') then
+  -- whether or not the session passes are on: a corrected sale never leaves its passes to be used again
+  if new.corrects_line_id is null then
     return null;
   end if;
   v_units := floor(new.quantity)::int;

@@ -9,7 +9,8 @@ AS $function$
 declare
   v_units int;
 begin
-  if new.corrects_line_id is null or not public.feature_effective(new.workspace_id, 'sessionPasses') then
+  -- whether or not the session passes are on: a corrected sale never leaves its passes to be used again
+  if new.corrects_line_id is null then
     return null;
   end if;
   v_units := floor(new.quantity)::int;
