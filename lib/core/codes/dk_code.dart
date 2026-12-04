@@ -147,6 +147,8 @@ abstract final class DkCode {
   static const dkn01 = 'DKN01';
   static const dko01 = 'DKO01';
   static const dko02 = 'DKO02';
+  static const dko03 = 'DKO03'; // #3633 a session entitlement: nothing to take, or the booking unknown
+  static const dko04 = 'DKO04'; // #3633 a freeze of a session entitlement is refused
   static const dkp01 = 'DKP01';
   static const dkp02 = 'DKP02';
   static const dkq01 = 'DKQ01';

@@ -2570,6 +2570,59 @@ constraint session_enrolments.session_enrolments_workspace_id_id_key UNIQUE (wor
 constraint session_enrolments.session_enrolments_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)
 constraint session_enrolments.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_enrolments.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_entitlement_freezes.session_entitlement_freezes_apart EXCLUDE USING gist (entitlement_id WITH =, daterange(from_date, to_date, '[]'::text) WITH &&)
+constraint session_entitlement_freezes.session_entitlement_freezes_check CHECK ((to_date >= from_date))
+constraint session_entitlement_freezes.session_entitlement_freezes_pkey PRIMARY KEY (id)
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_frozen_by_member__fkey FOREIGN KEY (workspace_id, frozen_by_member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
+constraint session_entitlement_freezes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_entitlement_freezes.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_entitlement_products.session_entitlement_products_check CHECK (((kind = 'membership'::text) = (sessions IS NULL)))
+constraint session_entitlement_products.session_entitlement_products_check1 CHECK (((quota_period IS NULL) = (quota IS NULL)))
+constraint session_entitlement_products.session_entitlement_products_check2 CHECK (((quota IS NULL) OR (kind = 'membership'::text)))
+constraint session_entitlement_products.session_entitlement_products_check3 CHECK (((kind = 'membership'::text) OR (validity_days IS NOT NULL)))
+constraint session_entitlement_products.session_entitlement_products_check4 CHECK (((kind <> 'single_session'::text) OR (sessions = 1)))
+constraint session_entitlement_products.session_entitlement_products_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint session_entitlement_products.session_entitlement_products_kind_check CHECK ((kind = ANY (ARRAY['session_pass'::text, 'trial'::text, 'single_session'::text, 'membership'::text])))
+constraint session_entitlement_products.session_entitlement_products_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
+constraint session_entitlement_products.session_entitlement_products_pkey PRIMARY KEY (id)
+constraint session_entitlement_products.session_entitlement_products_price_minor_check CHECK ((price_minor >= 0))
+constraint session_entitlement_products.session_entitlement_products_quota_check CHECK (((quota >= 1) AND (quota <= 1000)))
+constraint session_entitlement_products.session_entitlement_products_quota_period_check CHECK ((quota_period = ANY (ARRAY['week'::text, 'month'::text])))
+constraint session_entitlement_products.session_entitlement_products_sessions_check CHECK (((sessions >= 1) AND (sessions <= 1000)))
+constraint session_entitlement_products.session_entitlement_products_validity_days_check CHECK (((validity_days >= 1) AND (validity_days <= 3660)))
+constraint session_entitlement_products.session_entitlement_products_workspace_id_catalogue_item_i_fkey FOREIGN KEY (workspace_id, catalogue_item_id) REFERENCES services(workspace_id, id)
+constraint session_entitlement_products.session_entitlement_products_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_entitlement_products.session_entitlement_products_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_entitlement_products.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_entitlement_products.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_entitlement_uses.session_entitlement_uses_check CHECK (((state = 'given_back'::text) = (given_back_at IS NOT NULL)))
+constraint session_entitlement_uses.session_entitlement_uses_pkey PRIMARY KEY (id)
+constraint session_entitlement_uses.session_entitlement_uses_state_check CHECK ((state = ANY (ARRAY['used'::text, 'given_back'::text])))
+constraint session_entitlement_uses.session_entitlement_uses_workspace_id_booking_id_fkey FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id)
+constraint session_entitlement_uses.session_entitlement_uses_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)
+constraint session_entitlement_uses.session_entitlement_uses_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_entitlement_uses.session_entitlement_uses_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_entitlement_uses.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_entitlement_uses.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_entitlements.session_entitlements_check CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))
+constraint session_entitlements.session_entitlements_check1 CHECK (((source_kind = 'grant'::text) = (granted_by_member_id IS NOT NULL)))
+constraint session_entitlements.session_entitlements_grant_reason_check CHECK ((char_length(grant_reason) <= 200))
+constraint session_entitlements.session_entitlements_pkey PRIMARY KEY (id)
+constraint session_entitlements.session_entitlements_product_check CHECK ((jsonb_typeof(product) = 'object'::text))
+constraint session_entitlements.session_entitlements_sessions_left_check CHECK ((sessions_left >= 0))
+constraint session_entitlements.session_entitlements_source_kind_check CHECK ((source_kind = ANY (ARRAY['sale'::text, 'grant'::text])))
+constraint session_entitlements.session_entitlements_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'active'::text, 'revoked'::text])))
+constraint session_entitlements.session_entitlements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_entitlements.session_entitlements_workspace_id_granted_by_member_id_fkey FOREIGN KEY (workspace_id, granted_by_member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlements.session_entitlements_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_entitlements.session_entitlements_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlements.session_entitlements_workspace_id_product_id_fkey FOREIGN KEY (workspace_id, product_id) REFERENCES session_entitlement_products(workspace_id, id)
+constraint session_entitlements.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_entitlements.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_practitioner_hours.session_practitioner_hours_check CHECK (((weekday IS NULL) <> (on_date IS NULL)))
 constraint session_practitioner_hours.session_practitioner_hours_check1 CHECK ((starts < ends))
 constraint session_practitioner_hours.session_practitioner_hours_pkey PRIMARY KEY (id)
@@ -5009,6 +5062,10 @@ routine public.services_stock_ledger_after() -> trigger | function | definer | v
 routine public.services_stock_ledger_before() -> trigger | function | definer | volatile | exec:service_role | body:e64d5a57f1b8
 routine public.services_tax_guard() -> trigger | function | definer | volatile | exec:service_role | body:893d3579e57c
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
+routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
+routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e4188c0b9a7c
+routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:95b2019414a9
+routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:25264437ee02
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a164e7d32b00
@@ -5114,7 +5171,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:7194a7d7779a
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:5df16596a182
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -6062,6 +6119,14 @@ trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp 
 trigger session_bookings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_bookings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_course_series.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_course_series FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_enrolments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_enrolments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_entitlement_freezes.session_entitlement_freezes_rules CREATE TRIGGER session_entitlement_freezes_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlement_freezes FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
+trigger session_entitlement_freezes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlement_freezes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_entitlement_products.session_entitlement_products_rules CREATE TRIGGER session_entitlement_products_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlement_products FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
+trigger session_entitlement_products.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlement_products FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_entitlement_uses.session_entitlement_uses_rules CREATE TRIGGER session_entitlement_uses_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlement_uses FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
+trigger session_entitlement_uses.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlement_uses FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_entitlements.session_entitlements_rules CREATE TRIGGER session_entitlements_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlements FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
+trigger session_entitlements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioner_hours.session_practitioner_hours_rules CREATE TRIGGER session_practitioner_hours_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioner_hours.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioner_services.session_practitioner_services_offered CREATE TRIGGER session_practitioner_services_offered BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_practitioner_services_rule()
