@@ -363,4 +363,4 @@ revoke execute on function public.cancel_session_booking(uuid, uuid, uuid) from 
 grant execute on function public.cancel_session_booking(uuid, uuid, uuid) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1076);
+select public.set_deskilo_schema_version(1077);
