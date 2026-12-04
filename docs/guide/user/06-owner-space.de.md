@@ -695,6 +695,29 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
+<!-- anchor: user.sessions.timetable -->
+### Stundenplan
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die kommenden Wochen angelegt.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Stundenplan**.
+2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Fachkraft**, **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
+3. Prüfen Sie **Dauer in Minuten** und **Plätze** (aus dem Kurs übernommen) und den **Erster Tag**, dann speichern: Die Seite sagt, wie viele Sitzungen angelegt wurden.
+
+**Gut zu wissen**
+
+- An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
+- Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
+- Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
+- **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
+- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
+
+**Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
 

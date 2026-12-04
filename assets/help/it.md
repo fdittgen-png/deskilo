@@ -4412,6 +4412,28 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
+### Orario
+
+**Destinatari:** Amministratore · Proprietario
+
+Metti le lezioni una volta nella settimana; le loro sessioni si creano per le prossime settimane.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici** e tocca **Orario**.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, il **Professionista**, la **Sala** e il **Giorno**, e l'ora.
+3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
+
+**Da sapere**
+
+- Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
+- Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
+- Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
+- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
 ### Registri della privacy
 
 **Destinatari:** Proprietario · Amministratore con il permesso

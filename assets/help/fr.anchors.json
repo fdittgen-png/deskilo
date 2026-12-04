@@ -222,6 +222,7 @@
   "user.sessions.rooms": "Salles des séances",
   "user.sessions.practitioners": "Intervenants",
   "user.sessions.practitioners.hours": "Horaires et exceptions",
+  "user.sessions.timetable": "Emploi du temps",
   "user.workspace.settings.privacy-records": "Registres de confidentialité",
   "user.workspace.settings.units": "Unités de mesure",
   "user.workspace.settings.devices": "Appareils",

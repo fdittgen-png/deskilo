@@ -6663,6 +6663,7 @@ const List<String> uiKeyPatterns = [
   'session-timetable-retire-{}',
   'session-timetable-room-{}',
   'session-timetable-service-{}',
+  'session-timetable-{}-error',
   'setting-edit-{}',
   'setting-history-{}',
   'setting-{}',
