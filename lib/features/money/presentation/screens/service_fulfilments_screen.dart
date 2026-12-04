@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -34,7 +35,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.engagementsTitle),
         actions: [
           if (canIssue && workspace != null)

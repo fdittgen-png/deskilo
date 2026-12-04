@@ -15,6 +15,7 @@ import '../../../../core/locale/device_locale.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/wizard_form_layout.dart';
 import '../../../../core/ui/wizard_navigation.dart';
@@ -109,7 +110,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
     return _outline!;
   }
-
   bool get _templateRefused =>
       _templateId != null &&
       _outlineFor == _templateId &&
@@ -376,7 +376,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
     if (_joinMode) {
       return Scaffold(
-        appBar: AppBar(
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.onboardingTitle),
           actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut],
         ),

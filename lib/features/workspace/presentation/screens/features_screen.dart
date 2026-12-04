@@ -6,6 +6,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/feature_lifecycle.dart';
@@ -95,7 +96,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
         WindowClass.of(context).index >= WindowClass.expanded.index;
     final switches = _switches ?? desk;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.featuresTitle),
         actions: const [HelpDot('Features', anchor: HelpAnchor.featuresSwitch)],
       ),
