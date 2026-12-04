@@ -7,46 +7,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdf/widgets.dart' as pw;
 
-import '../../../core/files/file_delivery.dart';
-import '../../../core/files/file_delivery_notice.dart';
-import '../../../core/help/help_anchors.dart';
-import '../../../core/i18n/capitalize.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/scan/scan_scope.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/window_class.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
-import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_bar.dart';
-import '../../../core/ui/kit/records_table.dart';
-import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../application/stock_reads.dart';
-import '../domain/place_labels_pdf.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
-import '../domain/stock_tags.dart';
 import '../domain/stock_vocabularies.dart';
-import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
-import 'stock_page_shell.dart';
-import 'stock_read_failed.dart';
-import 'stock_screen_scan.dart';
-import 'stock_tags_dialog.dart';
 
-part 'stock_places_list.dart';
-
-String _kindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.of(kind)) {
+/// A kind of place in the reader's words.
+String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.of(kind)) {
   StockPlaceKind.site => l10n.stockPlaceKindSite,
   StockPlaceKind.warehouse => l10n.stockPlaceKindWarehouse,
   StockPlaceKind.zone => l10n.stockPlaceKindZone,
@@ -57,13 +33,15 @@ String _kindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.
   StockPlaceKind.unknown => kind,
 };
 
-String _placeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
+/// A place by its own code, then its name when it has one (the address is `stockAddress`).
+String stockPlaceCodeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
 
-String _roleLabel(AppLocalizations l10n, String role) =>
+/// What a place below a site is used for: picking or reserve.
+String stockPlaceRoleLabel(AppLocalizations l10n, String role) =>
     StockPlaceRole.of(role) == StockPlaceRole.reserve ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;
 
 /// The editor of one place ([place] null: a new one); true when saved.
-Future<bool> _showStockPlaceEditor(
+Future<bool> showStockPlaceEditor(
   BuildContext context,
   StockConfigCommands commands, {
   required String workspaceId,
@@ -164,7 +142,7 @@ class _PlaceDraft {
         decoration: InputDecoration(labelText: l10n.stockPlaceKind),
         items: [
           for (final k in {if (!stockPlaceKinds.contains(kind)) kind, ...stockPlaceKinds})
-            DropdownMenuItem(value: k, child: Text(_kindLabel(l10n, k))),
+            DropdownMenuItem(value: k, child: Text(stockPlaceKindLabel(l10n, k))),
         ],
         onChanged: (v) {
           kind = v ?? kind;
@@ -203,7 +181,7 @@ class _PlaceDraft {
         decoration: InputDecoration(labelText: l10n.stockPlaceParent),
         items: [
           DropdownMenuItem<String?>(child: Text(l10n.stockPlaceNoParent)),
-          for (final p in parents) DropdownMenuItem<String?>(value: p.id, child: Text(_placeTitle(p))),
+          for (final p in parents) DropdownMenuItem<String?>(value: p.id, child: Text(stockPlaceCodeTitle(p))),
         ],
         onChanged: (v) {
           parent = v;

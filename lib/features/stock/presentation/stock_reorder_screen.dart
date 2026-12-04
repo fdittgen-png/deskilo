@@ -239,29 +239,28 @@ class _ToOrder extends ConsumerWidget {
   }
 }
 
-/// The editor of [point] (null: a new one), for whoever may manage the stock.
-Future<void> _editPoint(BuildContext context, WidgetRef ref, String workspaceId, StockReorderPoint? point) =>
-    StockSheetOpener(ref).open(
-      context,
-      workspaceId,
-      what: 'reorder point',
-      sheet: (choices) => showStockReorderPointSheet(
-        context,
-        ref.read(stockReorderProvider),
-        ref.read(stockConfigCommandsProvider),
-        workspaceId: workspaceId,
-        choices: choices,
-        point: point,
-      ),
-      reads: [stockReorderPointsProvider(workspaceId), stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
-    );
-
 /// The reorder points with the button that adds one, beside their name: found without reading to the end
 /// of the list.
 class _PointsPanel extends ConsumerWidget {
   const _PointsPanel({required this.workspaceId});
 
   final String workspaceId;
+
+  /// The editor of [point] (null: a new one), for whoever may manage the stock.
+  Future<void> _edit(BuildContext context, WidgetRef ref, StockReorderPoint? point) => StockSheetOpener(ref).open(
+    context,
+    workspaceId,
+    what: 'reorder point',
+    sheet: (choices) => showStockReorderPointSheet(
+      context,
+      ref.read(stockReorderProvider),
+      ref.read(stockConfigCommandsProvider),
+      workspaceId: workspaceId,
+      choices: choices,
+      point: point,
+    ),
+    reads: [stockReorderPointsProvider(workspaceId), stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -275,10 +274,13 @@ class _PointsPanel extends ConsumerWidget {
               key: const ValueKey('stock-point-add'),
               icon: const Icon(Icons.add),
               label: Text(l10n.stockReorderPointAdd),
-              onPressed: () => _editPoint(context, ref, workspaceId, null),
+              onPressed: () => _edit(context, ref, null),
             )
           : null,
-      child: _PointsList(workspaceId: workspaceId),
+      child: _PointsList(
+        workspaceId: workspaceId,
+        onEdit: mayManage ? (point) => _edit(context, ref, point) : null,
+      ),
     );
   }
 }
@@ -286,9 +288,12 @@ class _PointsPanel extends ConsumerWidget {
 /// The reorder points: each opens its sheet for whoever may manage the stock. A list that could not be
 /// read says so, never "no point is set".
 class _PointsList extends ConsumerWidget {
-  const _PointsList({required this.workspaceId});
+  const _PointsList({required this.workspaceId, required this.onEdit});
 
   final String workspaceId;
+
+  /// Opens a point's editor; null for a person who may only look.
+  final void Function(StockReorderPoint point)? onEdit;
 
   String _rule(BuildContext context, AppLocalizations l10n, StockReorderPoint p, String unit) {
     if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.targetQuantity!), unit));
@@ -299,7 +304,6 @@ class _PointsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final items = ref.watch(stockItemsProvider(workspaceId)).value ?? const []; // empty-ok: a name falls back to its id
     final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value ?? const <StockPlaceConfig>[]; // empty-ok: a site falls back to its id
     final separator = ref.watch(stockAddressSeparatorProvider);
@@ -333,8 +337,8 @@ class _PointsList extends ConsumerWidget {
                     ].join(' · '),
                   ),
                   // the arrow only where the row opens its editor
-                  trailing: mayManage ? const Icon(Icons.chevron_right) : null,
-                  onTap: mayManage ? () => _editPoint(context, ref, workspaceId, p) : null,
+                  trailing: onEdit == null ? null : const Icon(Icons.chevron_right),
+                  onTap: onEdit == null ? null : () => onEdit!(p),
                 );
               }(),
         ],

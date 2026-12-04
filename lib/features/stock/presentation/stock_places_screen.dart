@@ -13,7 +13,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/stock_providers.dart';
 import 'stock_page_shell.dart';
-import 'stock_place_editor.dart';
+import 'stock_places_list.dart';
 
 class StockPlacesScreen extends ConsumerWidget {
   const StockPlacesScreen({super.key, this.addFirst = false});

@@ -3,15 +3,45 @@
 // #4608 -- the Places page: the places of the business as a table at the desk and as cards on a phone,
 // with the page's bar (add a place, print the labels of the places shown). The editor of one place and
 // the words both share are in stock_place_editor.dart.
-part of 'stock_place_editor.dart';
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pdf/widgets.dart' as pw;
+import '../../../core/files/file_delivery.dart';
+import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/i18n/capitalize.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/scan/scan_scope.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/kit/records_table.dart';
+import '../../../core/ui/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
+import '../application/stock_reads.dart';
+import '../domain/place_labels_pdf.dart';
+import '../domain/stock_config.dart';
+import '../domain/stock_config_check.dart';
+import '../domain/stock_tags.dart';
+import '../providers/stock_providers.dart';
+import 'stock_page_shell.dart';
+import 'stock_place_editor.dart';
+import 'stock_read_failed.dart';
+import 'stock_screen_scan.dart';
+import 'stock_tags_dialog.dart';
 
 /// A place as a person reads it in the list: its address, a system place its code and name.
-String _placeAddress(StockPlaceConfig p, String separator) => p.virtual ? _placeTitle(p) : stockAddress(p, separator);
+String _placeAddress(StockPlaceConfig p, String separator) => p.virtual ? stockPlaceCodeTitle(p) : stockAddress(p, separator);
 
 /// A place no longer in use is struck through, in the table as on a phone.
 TextStyle? _placeStyle(StockPlaceConfig p) => p.active ? null : const TextStyle(decoration: TextDecoration.lineThrough);
 
-String _placeKind(AppLocalizations l10n, StockPlaceConfig p) => p.virtual ? l10n.stockPlaceVirtual : _kindLabel(l10n, p.kind);
+String _placeKind(AppLocalizations l10n, StockPlaceConfig p) => p.virtual ? l10n.stockPlaceVirtual : stockPlaceKindLabel(l10n, p.kind);
 
 /// What a place is used for: whether a site receives from suppliers, and the role of a place below one.
 String _placeUse(AppLocalizations l10n, StockPlaceConfig p) {
@@ -20,7 +50,7 @@ String _placeUse(AppLocalizations l10n, StockPlaceConfig p) {
   return [
     if (site && p.receivesFromSuppliers) l10n.stockPlaceReceivesYes,
     if (site && !p.receivesFromSuppliers) l10n.stockPlaceReceivesNo,
-    if (p.pickRole != null) _roleLabel(l10n, p.pickRole!),
+    if (p.pickRole != null) stockPlaceRoleLabel(l10n, p.pickRole!),
   ].join(' · ');
 }
 
@@ -142,7 +172,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
   Future<List<StockPlaceConfig>> _read() async => StockReads(ref.read(stockConfigCommandsProvider)).places(widget.workspaceId);
 
   Future<void> _edit(List<StockPlaceConfig> all, StockPlaceConfig? place) async {
-    final saved = await _showStockPlaceEditor(
+    final saved = await showStockPlaceEditor(
       context,
       ref.read(stockConfigCommandsProvider),
       workspaceId: widget.workspaceId,
@@ -227,7 +257,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
     }
     final tags = widget.canEdit && ref.watch(stockTagsProvider);
     void openTags(StockPlaceConfig p) => unawaited(
-      showStockTagsDialog(context, workspaceId: widget.workspaceId, owner: TagOwner.place(p.id), name: _placeTitle(p)),
+      showStockTagsDialog(context, workspaceId: widget.workspaceId, owner: TagOwner.place(p.id), name: stockPlaceCodeTitle(p)),
     );
     return RecordsTable<StockPlaceConfig>(
       tableId: 'stock-places',
