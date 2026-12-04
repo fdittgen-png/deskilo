@@ -156,6 +156,27 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
+      testWidgets('#4608 at the desk what asks for something stands beside the reorder points; on a phone they follow each other', (tester) async {
+        await _open(tester, _Reorder(), size);
+        Offset at(String panel) => tester.getTopLeft(find.byKey(ValueKey('stock-reorder-panel-$panel')));
+        final (low, order, points) = (at('low'), at('order'), at('points'));
+        expect(order.dx, low.dx, reason: 'what to order is under what is low');
+        expect(order.dy, greaterThan(low.dy));
+        if (size.width > 840) {
+          expect(points.dy, low.dy, reason: 'the reorder points start on the line of what is low');
+          expect(points.dx, greaterThan(low.dx));
+        } else {
+          expect(points.dx, low.dx);
+          expect(points.dy, greaterThan(order.dy), reason: 'one column: the points come last');
+        }
+        expect(
+          find.descendant(of: find.byKey(const ValueKey('stock-reorder-panel-points')), matching: find.byKey(const ValueKey('stock-point-add'))),
+          findsOneWidget,
+          reason: 'a point is added from the block of the points',
+        );
+        expect(tester.takeException(), isNull);
+      });
+
       testWidgets('the low items show their site, what is on hand and the reorder point', (tester) async {
         await _open(tester, _Reorder(), size);
         final beans = tester.widget<ListTile>(find.byKey(const ValueKey('stock-low-p-beans')));

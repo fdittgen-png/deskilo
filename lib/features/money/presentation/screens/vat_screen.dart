@@ -17,6 +17,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -246,56 +247,67 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         );
 
+    final declarationsOn =
+        regime == VatRegime.vatRegistered &&
+        ref
+            .watch(enabledFeaturesSyncProvider)
+            .contains(WorkspaceFeature.vatDeclarations);
     return Scaffold(
       appBar: pageBar(context, title: title),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
-        children: [
-          Text(
-            l10n.vatIntro,
-            style: muted,
-          ),
+      body: SectionedPage(
+        id: 'vat',
+        header: [
           if (regime != VatRegime.vatRegistered)
             InlineBanner(
               key: const ValueKey('vat-regime-hint'),
               icon: Icons.info_outline,
               text: l10n.vatRegimeHint,
             ),
-          const SizedBox(height: AppSpacing.md),
-          if (_drafts.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-              child: Text(
-                l10n.vatEmpty,
-                key: const ValueKey('vat-empty'),
-              ),
-            ),
-          for (final (index, draft) in _drafts.indexed)
-            VatRateRow(
-              key: ValueKey('vat-rate-$index'),
-              index: index,
-              draft: draft,
-              isDefault: index == _default,
-              options: (groupsOn: groupsOn, historyOn: historyOn),
-              actions: _rowActions(index, draft),
-            ),
-          // The version windows, only where a rate has one.
-          if (historyOn) VatRateValidityLines(drafts: _drafts),
-          Text(
-            l10n.vatKeptRate,
-            style: muted,
+        ],
+        sections: [
+          PageSection(
+            id: 'rates',
+            title: l10n.vatRatesTile,
+            description: l10n.vatIntro,
+            padded: true,
+            children: [
+              if (_drafts.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: Text(l10n.vatEmpty, key: const ValueKey('vat-empty')),
+                ),
+              for (final (index, draft) in _drafts.indexed)
+                VatRateRow(
+                  key: ValueKey('vat-rate-$index'),
+                  index: index,
+                  draft: draft,
+                  isDefault: index == _default,
+                  options: (groupsOn: groupsOn, historyOn: historyOn),
+                  actions: _rowActions(index, draft),
+                ),
+              // The version windows, only where a rate has one.
+              if (historyOn) VatRateValidityLines(drafts: _drafts),
+              if (groupsOn) VatExemptionFields(drafts: _drafts),
+              _addRow(workspace.countryCode),
+              const SizedBox(height: AppSpacing.sm),
+              Text(l10n.vatKeptRate, style: muted),
+            ],
           ),
-          const SizedBox(height: AppSpacing.sm),
           if (groupsOn)
-            VatGroupSection(drafts: _drafts, countryCode: workspace.countryCode),
-          _addRow(workspace.countryCode),
+            PageSection(
+              id: 'groups',
+              title: l10n.vatGroupExamples,
+              help: HelpDot(
+                l10n.helpTopicVat,
+                anchor: HelpAnchor.moneyVatGroups,
+              ),
+              padded: true,
+              children: [VatGroupExamples(countryCode: workspace.countryCode)],
+            ),
+        ],
+        actions: [
           // The periodic return, one tap from where VAT lives.
-          if (regime == VatRegime.vatRegistered &&
-              ref
-                  .watch(enabledFeaturesSyncProvider)
-                  .contains(WorkspaceFeature.vatDeclarations))
-            _declarationsButton(),
-          const SizedBox(height: AppSpacing.md),
+          if (declarationsOn) _declarationsButton(),
           FilledButton(
             key: const ValueKey('vat-save'),
             onPressed: _saving ? null : _save,
@@ -362,17 +374,16 @@ class _VatScreenState extends ConsumerState<VatScreen> {
 
   Widget _declarationsButton() {
     final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: OutlinedButton.icon(
-        key: const ValueKey('vat-declarations-button'),
-        onPressed: () => context.go(Routes.vatDeclarations),
-        icon: const Icon(Icons.receipt_long_outlined),
-        label: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(l10n.vatDeclTitle),
-          HelpDot(l10n.helpTopicVat,
-              anchor: HelpAnchor.moneyVatDeclaration),
-        ]),
+    return OutlinedButton.icon(
+      key: const ValueKey('vat-declarations-button'),
+      onPressed: () => context.go(Routes.vatDeclarations),
+      icon: const Icon(Icons.receipt_long_outlined),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(l10n.vatDeclTitle)),
+          HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatDeclaration),
+        ],
       ),
     );
   }

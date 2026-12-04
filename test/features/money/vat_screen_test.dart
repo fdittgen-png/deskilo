@@ -377,4 +377,45 @@ void main() {
     expect(TextLimits.vatRateLabel, 40, reason: 'vat_rates.label between 1 and 40 (0072)');
     expect(money.vatRates.single.label, 'R' * TextLimits.vatRateLabel);
   });
+
+  testWidgets('a rate is one line where the room holds it; on a phone its '
+      'name has a line of its own, uncut, and what was typed stays', (
+    tester,
+  ) async {
+    await pumpVat(tester);
+    await tester.tap(find.byKey(const ValueKey('vat-seed')));
+    await tester.pump();
+    final label = find.byKey(const ValueKey('vat-rate-label-0'));
+    final percent = find.byKey(const ValueKey('vat-rate-percent-0'));
+    await tester.enterText(label, 'Standard rate, typed');
+
+    await tester.binding.setSurfaceSize(const Size(1440, 900));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(label).center.dy,
+      moreOrLessEquals(tester.getRect(percent).center.dy, epsilon: 2),
+      reason: 'one line at the desk',
+    );
+    expect(tester.getRect(label).right, lessThan(tester.getRect(percent).left));
+
+    await tester.binding.setSurfaceSize(const Size(390, 900));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(label).bottom,
+      lessThanOrEqualTo(tester.getRect(percent).top),
+      reason: 'the name above the rate on a phone',
+    );
+    // The name takes the card's width: the page's gutters and the card's
+    // padding are all it gives up.
+    expect(tester.getRect(label).width, greaterThan(300));
+    expect(find.text('Standard rate, typed'), findsOneWidget);
+    // The remove button is still there to press.
+    await tester.ensureVisible(find.byKey(const ValueKey('vat-rate-remove-1')));
+    await tester.tap(find.byKey(const ValueKey('vat-rate-remove-1')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('vat-rate-label-1')), findsNothing);
+    expect(find.text('Standard rate, typed'), findsOneWidget);
+  });
 }

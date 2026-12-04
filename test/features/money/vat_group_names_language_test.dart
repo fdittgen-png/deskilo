@@ -35,7 +35,7 @@ void main() {
         tester,
         const Scaffold(
           body: SingleChildScrollView(
-            child: VatGroupSection(drafts: [], countryCode: 'FR'),
+            child: VatGroupExamples(countryCode: 'FR'),
           ),
         ),
         locale: Locale(language),
@@ -49,7 +49,6 @@ void main() {
           reason: '${e.group.wire} in $language',
         );
       }
-      expect(find.text(l10n.vatGroupExamples), findsOneWidget);
     });
   }
 }

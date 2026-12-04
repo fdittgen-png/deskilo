@@ -7,12 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/scan_detector.dart';
 import '../../../core/scan/scan_prefs.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -69,14 +66,6 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(child: Text(l10n.stockScanSettingsTitle, style: Theme.of(context).textTheme.titleMedium)),
-            HelpDot(l10n.stockScanHelp, anchor: HelpAnchor.moneyStockScanning),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(l10n.stockScanSettingsHint, style: Theme.of(context).textTheme.bodySmall),
         const StockScanHint(),
         const FormGap(),
         AppTextField(

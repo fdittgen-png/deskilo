@@ -34133,6 +34133,10 @@
   "@nfcConfigIntro": {
     "description": "Intro on the NFC config screen"
   },
+  "nfcConfigSectionCheckIn": "Badge check-in",
+  "@nfcConfigSectionCheckIn": {
+    "description": "#4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page"
+  },
   "nfcConfigTitle": "RFID / NFC badges",
   "@nfcConfigTitle": {
     "description": "Owner NFC configuration screen title (0046)"
@@ -37955,6 +37959,22 @@
   "privacyRetentionPolicyNone": "None recorded",
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
+  },
+  "privacySectionData": "Your data",
+  "@privacySectionData": {
+    "description": "#4608 - privacy & data: the heading of the section with who can see, export and erase"
+  },
+  "privacySectionDevice": "On this device",
+  "@privacySectionDevice": {
+    "description": "#4608 - privacy & data: the heading of the section with the push and error-report switches of this device"
+  },
+  "privacySectionPolicy": "Consent and policy",
+  "@privacySectionPolicy": {
+    "description": "#4608 - privacy & data: the heading of the section with the accepted text and the privacy policy"
+  },
+  "privacySectionRequests": "Rights requests",
+  "@privacySectionRequests": {
+    "description": "#4608 - privacy & data: the heading of the section with the rights requests and the space notice"
   },
   "privacySelfServiceOff": "This workspace handles data requests itself. File a rights request and the personal data admin will answer it.",
   "@privacySelfServiceOff": {
@@ -51561,16 +51581,20 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Kind",
+  "@stockPlacesColKind": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
+  "stockPlacesEmpty": "No place yet. Start with a site, then add what is inside it.",
+  "@stockPlacesEmpty": {
+    "description": "#4608 the places of the stock as a table: a column heading or the sentence of an empty table"
+  },
   "stockPlacesLabelsNone": "There is no place to print a label for.",
   "@stockPlacesLabelsNone": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
   "stockPlacesPrintLabels": "Print labels",
   "@stockPlacesPrintLabels": {
-    "description": "#4293 the places of the stock: a label, a message or a setting"
-  },
-  "stockPlacesSearch": "Find a place by address, name or barcode",
-  "@stockPlacesSearch": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
   "stockPlacesTitle": "Places",
@@ -54155,9 +54179,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Tax identifier (VAT number with country prefix)",
+  "suppliersFieldTaxId": "Tax identifier",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "VAT number with its country prefix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "On hold: {amount}",
   "@suppliersHeld": {
@@ -54270,6 +54298,14 @@
   "suppliersSearch": "Search by name, number or tax ID",
   "@suppliersSearch": {
     "description": "#3070 the search field of the suppliers screen"
+  },
+  "suppliersSectionCompany": "Company",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Tax",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersStanding": "Last bill {date} · {amount} this year",
   "@suppliersStanding": {

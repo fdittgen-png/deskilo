@@ -15018,6 +15018,7 @@
   "nfcConfigEnable": "NFC-Badge-Check-in aktivieren",
   "nfcConfigEnableDesc": "Zeigt die Karten-Antipp-Option an Kiosken und im Badge-Manager.",
   "nfcConfigIntro": "Mitglieder checken an einem Wandtablet per RFID/NFC-Karte ein. Registrieren Sie die Karte jedes Mitglieds unter Mitglieder & Tarife; am Kiosk halten sie die Karte an, um zu reservieren oder einzuchecken.",
+  "nfcConfigSectionCheckIn": "Badge-Check-in",
   "nfcConfigTitle": "RFID-/NFC-Badges",
   "noPlacesBusinessExampleApproveBookings": "Zum Beispiel: Eine Kundin fragt den Donnerstag an, und die Leitung bestätigt.",
   "noPlacesBusinessExamplePublicPage": "Zum Beispiel: Jemand sucht eine Beratung in der Nähe, findet Ihre Seite und schreibt Ihnen.",
@@ -16631,6 +16632,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Ihre Daten",
+  "privacySectionDevice": "Auf diesem Gerät",
+  "privacySectionPolicy": "Einwilligung und Richtlinie",
+  "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
   "privacySpaceNotice": "Die Datenschutzhinweise dieses Bereichs",
   "@privacySpaceNotice": {
@@ -23472,9 +23477,10 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Art",
+  "stockPlacesEmpty": "Noch kein Lagerort. Beginnen Sie mit einem Standort und fügen Sie dann hinzu, was darin liegt.",
   "stockPlacesLabelsNone": "Es gibt keinen Lagerort, für den ein Etikett gedruckt werden kann.",
   "stockPlacesPrintLabels": "Etiketten drucken",
-  "stockPlacesSearch": "Lagerort nach Adresse, Name oder Barcode suchen",
   "stockPlacesTitle": "Lagerorte",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -24805,9 +24811,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Steuernummer (USt-IdNr. mit Länderpräfix)",
+  "suppliersFieldTaxId": "Steuernummer",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "USt-IdNr. mit Länderpräfix.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
@@ -24912,6 +24922,14 @@
   },
   "suppliersSavedOpen": "Öffnen",
   "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
+  "suppliersSectionCompany": "Unternehmen",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Steuer",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Letzte Rechnung am {date} · {amount} in diesem Jahr",
   "suppliersTaxUnverified": "Steuernummer nicht geprüft",
   "@suppliersTaxUnverified": {

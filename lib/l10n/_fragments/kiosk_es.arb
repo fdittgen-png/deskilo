@@ -100,5 +100,6 @@
       }
     }
   },
-  "kioskBlockedContactHint": "Ocupado por {name} — puede escribirle desde la aplicación en su teléfono."
+  "kioskBlockedContactHint": "Ocupado por {name} — puede escribirle desde la aplicación en su teléfono.",
+  "nfcConfigSectionCheckIn": "Registro con tarjeta"
 }
