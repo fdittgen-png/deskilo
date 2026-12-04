@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -154,7 +156,15 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
     final lastYear = TillPeriodKind.year.periodBefore(today);
     final closes = ref.watch(tillPeriodClosesProvider(workspaceId));
     return Scaffold(
-      appBar: AppBar(title: PageTitle(l10n.featureCounterIscaFrTitle)),
+      appBar: AppBar(
+        title: PageTitle(l10n.featureCounterIscaFrTitle),
+        actions: [
+          HelpDot(
+            l10n.featureCounterIscaFrTitle,
+            anchor: HelpAnchor.moneyTillJournal,
+          ),
+        ],
+      ),
       // a kept archive dropped onto the page is verified as a picked one is
       body: FileDropZone(
         typeGroup: _archiveTypes(l10n),
