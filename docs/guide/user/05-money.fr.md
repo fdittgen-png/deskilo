@@ -1180,6 +1180,19 @@ En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif te
 
 Chaque vente d'une caisse allemande est alors signée à sa finalisation ; si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Une correction d'une vente allemande (un retour ou l'annulation de ses lignes) est signée de la même façon, comme sa propre transaction avec les montants qu'elle crédite, négatifs, et son ticket les imprime ; la TSE injoignable, elle est définitive avec sa panne. L'argent rendu pour une correction et les espèces entrées dans le tiroir ou sorties de celui-ci sont signés aussi, chacun comme sa propre transaction ; la TSE injoignable, ils sont enregistrés avec la panne. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE puis reprise, le retour signé lui aussi, et une seconde vendue pendant que la TSE était injoignable.
 
+<!-- anchor: user.money.till-journal -->
+### Tenir le journal de caisse (France)
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise française soumise à la caisse sécurisée garde chaque enregistrement de caisse inaltérable, chaîné et clôturé par période (art. 286 I 3° bis CGI).
+
+Activez **Journal de caisse (France)** dans les fonctions ; il n'est proposé qu'en France, avec les sessions de caisse. Dès lors, chaque vente, correction, réimpression (marquée duplicata avec son numéro), ouverture ou fermeture de caisse, entrée d'espèces, modification d'une caisse ou d'un paramètre de caisse et clôture du jour est écrite une fois dans le journal. Chaque écriture est chaînée à la précédente et signée avec la clé de l'entreprise, et personne ne peut la modifier ni la supprimer, pas même le propriétaire. Les totaux perpétuels de chaque caisse ne font que croître. Tant qu'une entreprise française déclare une obligation de caisse enregistreuse, sa caisse ne vend, ne compte et ne clôture qu'avec le journal activé ; sans lui, la caisse indique où l'activer.
+
+Une personne qui peut voir les finances ouvre **Journal de caisse (France)** depuis le tiroir-caisse. Le premier bouton clôture le mois dernier, le second l'année dernière : une période se clôture une seule fois, après sa fin, et seulement quand toutes ses écritures sont signées (les signatures arrivent en une ou deux minutes). Chaque période clôturée est listée ; **Enregistrer l'archive** la garde comme un fichier que l'entreprise conserve. **Vérifier une archive** relit une archive conservée et dit si chaque écriture est encore chaînée à la précédente et si chaque signature est valide avec la clé publique de l'entreprise : une écriture supprimée, modifiée ou déplacée est détectée.
+
+Voici ce que couvre le journal : les conditions techniques d'une caisse inaltérable. Ce n'est pas une certification : aucun certificat (NF 525 ou équivalent) n'existe pour ce logiciel, et l'état de préparation de la caisse le dit. Dans la démo, l'entreprise de référence clôture le mois dernier de son comptoir et vérifie l'archive.
+
 <!-- anchor: user.money.till-categories -->
 ### Regrouper les touches de la caisse en catégories
 

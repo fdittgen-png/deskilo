@@ -27,6 +27,11 @@ enum TillPeriodKind {
   /// The period's label as the server reads it: `YYYY-MM` for a month, `YYYY` for a year.
   String periodOf(DateTime day) => this == month ? yearMonth(day.year, day.month) : '${day.year}';
 
+  /// The period of this kind just before the one [today] is in: last month, or last year.
+  String periodBefore(DateTime today) => this == month
+      ? (today.month == 1 ? yearMonth(today.year - 1, 12) : yearMonth(today.year, today.month - 1))
+      : '${today.year - 1}';
+
   static TillPeriodKind? ofEntry(String kind) =>
       switch (TillJournalKind.fromWire(kind)) {
         TillJournalKind.monthClose => month,

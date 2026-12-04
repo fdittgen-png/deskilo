@@ -4,10 +4,11 @@
 -- (the place's open weekdays do not apply), as many as its course holds; a second run makes nothing new; a moved exception
 -- keeps the session's id and its booking through a rerun; a cancelled one and a new closure day cancel what nobody booked
 -- and keep what somebody booked as affected; a practitioner or a room already taken -- buffers included -- refuses the run
--- naming the day. The commands are whoever manages the services', while the sessions are on, from the revision read; moving
+-- naming the day. The hourly run makes every business's sessions ahead: one business's failing entry is recorded and the
+-- others are made. The commands are whoever manages the services', while the sessions are on, from the revision read; moving
 -- or cancelling booked sessions waits for the notices; nobody writes the entries directly. Rolled back.
 begin;
-select plan(40);
+select plan(43);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003631' || lpad(n::text, 4, '0'))::uuid;
@@ -170,6 +171,42 @@ select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(705), '2030-02
           'ERR DKO02 room_taken @2030-01-01', 'the room still being cleared after a session refuses it too');
 select is((select count(*)::int from public.sessions s where s.entry_id in (pg_temp.u(704), pg_temp.u(705))), 0,
           'and makes none of them');
+
+-- ── the hourly run: one business's failing entry is recorded and the others are made ──
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
+  (pg_temp.u(104), 'Studio broken', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"services": true, "sessions": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
+  (pg_temp.u(205), pg_temp.u(104), pg_temp.u(1), true, true, 'active', '2026-01-01');
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
+  (pg_temp.u(305), pg_temp.u(104), 'Yoga broken', 1500, 60, 'class', 12, 'on_site');
+insert into public.session_rooms (id, workspace_id, name, kind, capacity) values (pg_temp.u(403), pg_temp.u(104), 'Room B', 'yoga', 12);
+insert into public.session_practitioners (id, workspace_id, display_name) values (pg_temp.u(503), pg_temp.u(104), 'Cleo');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id)
+values (pg_temp.u(104), pg_temp.u(503), pg_temp.u(305));
+insert into public.session_timetable_entries (id, workspace_id, service_id, practitioner_id, room_id, weekday, starts_local,
+  duration_minutes, capacity, valid_from) values
+  (pg_temp.u(706), pg_temp.u(104), pg_temp.u(305), pg_temp.u(503), pg_temp.u(403),
+   extract(isodow from public.workspace_today(pg_temp.u(104)) + 1)::int, '06:00', 60, 12, public.workspace_today(pg_temp.u(104))),
+  (pg_temp.u(707), pg_temp.u(101), pg_temp.u(301), pg_temp.u(502), pg_temp.u(402),
+   extract(isodow from public.workspace_today(pg_temp.u(101)) + 1)::int, '06:00', 60, 12, public.workspace_today(pg_temp.u(101)));
+-- the broken business's sessions fail with an error no rule of the timetable names (a test-only trigger, rolled back)
+create function public.zz_timetable_probe_breaks() returns trigger language plpgsql as $f$
+begin
+  if new.workspace_id = pg_temp.u(104) then
+    raise exception 'probe' using errcode = '22012';
+  end if;
+  return new;
+end $f$;
+create trigger zz_timetable_probe_breaks before insert on public.sessions
+  for each row execute function public.zz_timetable_probe_breaks();
+select public.session_generate_ahead();
+select ok((select count(*) from public.sessions s where s.entry_id = pg_temp.u(707)) > 0,
+          'the hourly run makes the sessions of a business whose entry works');
+select is((select count(*)::int from public.sessions s where s.entry_id = pg_temp.u(706)), 0,
+          'and none of the failing one');
+select is((select left(t.ahead_failure, 5) from public.session_timetable_entries t where t.id = pg_temp.u(706)), '22012',
+          'whose failure is recorded on its entry');
+drop trigger zz_timetable_probe_breaks on public.sessions;
 
 -- ── the commands ──
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, %L::jsonb) ->> 'revision'$s$,

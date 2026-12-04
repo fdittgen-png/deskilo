@@ -31,5 +31,73 @@
   "featureCounterIscaFrDesc": "Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d'une caisse inaltérable, pas une certification.",
   "@featureCounterIscaFrDesc": {
     "description": "#4371 the feature: the French till journal"
+  },
+  "tillJournalCloseMonth": "Clôturer {period}",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Périodes clôturées",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalNoClose": "Aucun mois ni aucune année n'est encore clôturé.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Signée",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Attend sa signature",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSaveArchive": "Enregistrer l'archive",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalVerify": "Vérifier une archive",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalClosed": "{period} est clôturé.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveHolds": "Cette archive de {period} est intègre : chaque écriture est chaînée à la précédente et chaque signature est valide avec la clé publique de l'entreprise.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveBroken": "{count, plural, one{Cette archive n'est pas intègre : {count} écriture a été supprimée, modifiée ou déplacée, ou sa signature n'est pas valide.} other{Cette archive n'est pas intègre : {count} écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "Ce fichier n'est pas une archive de journal de caisse.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalArchiveFileType": "Archive du journal de caisse (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
   }
 }

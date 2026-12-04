@@ -136,6 +136,7 @@ abstract final class Routes {
   /// #4514 -- the business's cash reasons, from the Master data page.
   static const tillCashReasons = '/till/reasons';
   static const tillCategories = '/till/categories'; // #4530
+  static const tillJournal = '/till/journal'; // #4371
 
   /// #4448 -- the layout editor of one till (`?name=` its name); [tillLayoutOf] fills in the till.
   static const tillLayout = '/till/layout/:tillId';

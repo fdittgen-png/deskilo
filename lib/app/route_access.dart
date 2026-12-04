@@ -81,6 +81,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   // #4367 — the cash drawer of the till: the counter opens and closes its session; the finances read every one.
   '/till/drawer': {_P.issueInvoices, _P.viewFinances},
   '/till/day': {_P.viewFinances},
+  '/till/journal': {_P.viewFinances}, // #4371
   '/till/reasons': {_P.configureTill}, // #4514
   '/till/categories': {_P.configureTill}, // #4530
   '/till/layout/:tillId': {_P.configureTill}, // #4448

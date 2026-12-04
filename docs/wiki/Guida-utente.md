@@ -3591,6 +3591,19 @@ In Germania una vendita alla cassa è definitiva appena una TSE (dispositivo tec
 
 Ogni vendita di una cassa tedesca viene allora firmata alla chiusura; se la cassa non ha ancora raggiunto la TSE, la interroga un'altra volta prima di rifiutare la vendita, mai in un ciclo. Lo scontrino stampa la transazione TSE, il suo inizio e la sua fine, il contatore delle firme, la firma, il numero di serie della TSE e quello della cassa, e il codice QR della TSE. Quando la TSE non è raggiungibile la vendita resta definitiva, il guasto viene registrato e lo scontrino stampa **Guasto della TSE: questo scontrino non è firmato dalla TSE**. Una correzione di una vendita tedesca (un reso o l'annullamento delle sue righe) viene firmata allo stesso modo, come transazione propria con gli importi che accredita, negativi, e il suo scontrino li stampa; con la TSE non raggiungibile è definitiva con il suo guasto. Anche il denaro restituito per una correzione e i contanti versati nel cassetto o prelevati da esso vengono firmati, ciascuno come transazione propria; con la TSE non raggiungibile vengono registrati con il guasto. Nella Demo, la cassa della casa di Lipsia è tedesca: una tazza firmata dalla TSE e resa, anche il reso firmato, e una seconda venduta mentre la TSE non era raggiungibile.
 
+<!-- anchor: user.money.till-journal -->
+### Tenere il giornale di cassa (Francia)
+
+**Destinatari:** Amministratore · Proprietario
+
+Un'attività francese tenuta a una cassa sicura mantiene ogni registrazione di cassa inalterabile, concatenata e chiusa per periodo (art. 286 I 3° bis CGI).
+
+Attivi **Giornale di cassa (Francia)** nelle funzioni; è offerto solo in Francia, con le sessioni di cassa. Da allora ogni vendita, correzione, ristampa (segnata come duplicato con il suo numero), apertura o chiusura della cassa, movimento di contanti, modifica di una cassa o di un'impostazione di cassa e chiusura del giorno è scritta una volta nel giornale. Ogni registrazione è concatenata alla precedente e firmata con la chiave dell'attività, e nessuno può modificarla né cancellarla, nemmeno il proprietario. I totali perpetui di ogni cassa possono solo crescere. Finché un'attività francese dichiara un obbligo di registratore di cassa, la sua cassa vende, conta e chiude solo con il giornale attivo; senza, la cassa dice dove attivarlo.
+
+Chi può vedere le finanze apre **Giornale di cassa (Francia)** dal cassetto della cassa. Il primo pulsante chiude il mese scorso e il secondo l'anno scorso: un periodo si chiude una volta, dopo la sua fine, e solo quando tutte le sue registrazioni sono firmate (le firme arrivano in un paio di minuti). Ogni periodo chiuso è elencato; **Salvare l'archivio** lo conserva come file che l'attività tiene. **Verificare un archivio** rilegge un archivio conservato e dice se ogni registrazione è ancora concatenata alla precedente e se ogni firma è valida con la chiave pubblica dell'attività: una registrazione rimossa, modificata o spostata viene trovata.
+
+Ecco cosa copre il giornale: le condizioni tecniche di una cassa inalterabile. Non è una certificazione: per questo software non esiste alcun certificato (NF 525 o equivalente), e la prontezza della cassa lo dice. Nella demo, l'attività di riferimento chiude il mese scorso del suo banco e verifica l'archivio.
+
 <!-- anchor: user.money.till-categories -->
 ### Raggruppare i tasti della cassa in categorie
 

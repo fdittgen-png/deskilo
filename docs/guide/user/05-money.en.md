@@ -1180,6 +1180,19 @@ In Germany a till's sale is final once a TSE (technical security system) signs i
 
 Each sale of a German till is then signed when it is finalized; when the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. Money given back for a correction, and cash paid in or out of a drawer, are signed too, each as its own transaction; with the TSE out of reach they are recorded with the outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
 
+<!-- anchor: user.money.till-journal -->
+### Keep the till journal (France)
+
+**Audience:** Administrator · Owner
+
+A French business that must use a secure till keeps every till record unalterable, chained and closed by period (art. 286 I 3° bis CGI).
+
+Turn on **Till journal (France)** in Features; it is offered in France only, under till sessions. From then on every sale, correction, reprint (marked duplicata with its number), till opened or closed, cash entry, change to a till or a counter setting and day close is written to the journal once. Each entry is chained to the one before it and signed with the business's key, and nobody can change or delete it, the owner included. The perpetual totals of each till only grow. While a French business declares a fiscal register obligation, its till sells, counts and closes only with the journal on; without it the till says where to turn it on.
+
+Someone who may see the finances opens **Till journal (France)** from the till drawer. The first button closes last month and the second last year: a period is closed once, after it ended, and only when every entry of it is signed (the signatures come within a minute or two). Each closed period is listed; **Save the archive** keeps it as a file the business holds. **Verify an archive** reads a kept archive back and says whether every entry still chains on the one before and every signature holds with the business's public key: a removed, changed or moved entry is found.
+
+This is what the journal covers: the technical conditions of an unalterable till. It is not a certification: no certificate (NF 525 or equivalent) exists for this software, and the readiness of the counter says so. In the Demo, the reference business closes last month of its front counter and verifies the archive.
+
 <!-- anchor: user.money.till-categories -->
 ### Group the till's keys in categories
 

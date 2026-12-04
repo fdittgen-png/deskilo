@@ -1180,6 +1180,19 @@ In Deutschland ist ein Verkauf an der Kasse abgeschlossen, sobald eine TSE (tech
 
 Jeder Verkauf einer deutschen Kasse wird dann beim Abschließen signiert; hat die Kasse die TSE noch nicht erreicht, fragt sie sie ein weiteres Mal, bevor sie den Verkauf verweigert, nie in einer Schleife. Der Beleg druckt die TSE-Transaktion, ihren Start und ihr Ende, den Signaturzähler, die Signatur, die Seriennummer der TSE und die der Kasse sowie den QR-Code der TSE. Ist die TSE nicht erreichbar, ist der Verkauf trotzdem abgeschlossen, der Ausfall wird festgehalten, und der Beleg druckt **TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert**. Eine Korrektur eines deutschen Verkaufs (eine Rückgabe oder ein Storno seiner Positionen) wird genauso signiert, als eigene Transaktion mit den Beträgen, die sie gutschreibt, negativ, und ihr Beleg druckt sie; ist die TSE nicht erreichbar, ist sie mit ihrem Ausfall abgeschlossen. Auch das Geld, das für eine Korrektur zurückgegeben wird, und Bargeld, das in die Schublade eingelegt oder ihr entnommen wird, werden signiert, jeweils als eigene Transaktion; ist die TSE nicht erreichbar, werden sie mit dem Ausfall erfasst. In der Demo ist die Kasse des Hauses in Leipzig eine deutsche Kasse: ein Becher, von der TSE signiert und zurückgenommen, auch die Rückgabe signiert, und ein zweiter, verkauft, während die TSE nicht erreichbar war.
 
+<!-- anchor: user.money.till-journal -->
+### Das Kassenjournal führen (Frankreich)
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein französisches Unternehmen mit Pflicht zur sicheren Kasse hält jeden Kassensatz unveränderbar, verkettet und je Zeitraum abgeschlossen (Art. 286 I 3° bis CGI).
+
+Schalten Sie **Kassenjournal (Frankreich)** unter Funktionen ein; es wird nur in Frankreich angeboten, mit Kassensitzungen. Ab dann wird jeder Verkauf, jede Korrektur, jeder Nachdruck (als Duplikat mit seiner Nummer), jedes Öffnen oder Schließen der Kasse, jede Bareinlage oder -entnahme, jede Änderung einer Kasse oder einer Kasseneinstellung und jeder Tagesabschluss einmal ins Journal geschrieben. Jeder Eintrag ist mit dem vorigen verkettet und mit dem Schlüssel des Unternehmens signiert, und niemand kann ihn ändern oder löschen, auch nicht der Inhaber. Die fortlaufenden Summen jeder Kasse wachsen nur. Solange ein französisches Unternehmen eine Kassenpflicht erklärt, verkauft, zählt und schließt seine Kasse nur mit eingeschaltetem Journal; ohne es sagt die Kasse, wo es einzuschalten ist.
+
+Wer die Finanzen sehen darf, öffnet **Kassenjournal (Frankreich)** in der Kassenlade. Der erste Knopf schließt den letzten Monat ab, der zweite das letzte Jahr: ein Zeitraum wird einmal abgeschlossen, nach seinem Ende, und nur wenn jeder seiner Einträge signiert ist (die Signaturen kommen in ein bis zwei Minuten). Jeder abgeschlossene Zeitraum wird aufgeführt; **Archiv speichern** bewahrt ihn als Datei auf, die das Unternehmen behält. **Ein Archiv prüfen** liest ein aufbewahrtes Archiv wieder ein und sagt, ob jeder Eintrag noch mit dem vorigen verkettet ist und jede Signatur mit dem öffentlichen Schlüssel des Unternehmens gilt: ein entfernter, geänderter oder verschobener Eintrag wird gefunden.
+
+Das deckt das Journal ab: die technischen Bedingungen einer unveränderbaren Kasse. Es ist keine Zertifizierung: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig), und die Bereitschaft der Kasse sagt es. In der Demo schließt das Referenzunternehmen den letzten Monat seiner Theke ab und prüft das Archiv.
+
 <!-- anchor: user.money.till-categories -->
 ### Die Tasten der Kasse in Kategorien gruppieren
 

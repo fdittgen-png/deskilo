@@ -18,11 +18,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  // The till journal's archive and its verifier: the period-close screen writes and checks it.
-  'lib/features/money/providers/till_journal_providers.dart::tillPeriodClosesProvider':
-      '#4371 — the period-close screen (C3) lists the closes',
-  'lib/features/money/domain/till_journal_archive.dart::verifyTillJournalArchive':
-      '#4371 — the archive screen (C3) verifies a kept archive',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

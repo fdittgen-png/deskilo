@@ -48,6 +48,7 @@ const _notGuardedYet = <String, String>{
   '/till': '#4366 a basket beside its keys and two dialogs: its widget tests measure it at phone, tablet and desk widths; joins the guards when the till has a Demo business to walk',
   '/till/reasons': '#4514 a list of reasons and its sheet: its widget tests render it at phone and desk widths; joins the guards with the till',
   '/till/categories': '#4530 a list of till categories and its sheet: its widget tests render it at phone and desk widths',
+  '/till/journal': '#4371 the closes of the French till journal and their archives: its widget tests render it at phone and desk widths',
   '/till/day': '#4367 a list of closed days and a full-screen report: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/till/receipts': '#4185 a list of receipts with its sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/till/drawer': '#4367 a list of cards and four sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',

@@ -165,6 +165,7 @@
   "user.money.till-drawer.difference": "Écart de comptage",
   "user.money.till-drawer.day-close": "Clôture de la journée",
   "user.money.till-drawer.tse": "TSE (Allemagne)",
+  "user.money.till-journal": "Tenir le journal de caisse (France)",
   "user.money.till-categories": "Regrouper les touches de la caisse en catégories",
   "user.money.till-layout": "Disposer votre caisse",
   "user.money.till-layout.canvas": "La grille",
