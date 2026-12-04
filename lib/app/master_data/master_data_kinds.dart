@@ -67,6 +67,13 @@ enum MasterDataKind {
     Icons.room_service_outlined,
     [WorkspaceFeature.services],
   ),
+  // #3633 -- the passes and memberships that pay for the sessions
+  sessionProducts(
+    MasterDataGroup.catalogue,
+    Routes.sessionProducts,
+    Icons.confirmation_number_outlined,
+    [WorkspaceFeature.sessionPasses],
+  ),
   places(
     MasterDataGroup.placesAndStock,
     Routes.stockPlaces,
@@ -173,13 +180,6 @@ enum MasterDataKind {
     Routes.moneyBankAccounts,
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
-  ),
-  // #3633 -- the passes and memberships that pay for the sessions
-  sessionProducts(
-    MasterDataGroup.catalogue,
-    Routes.sessionProducts,
-    Icons.confirmation_number_outlined,
-    [WorkspaceFeature.sessionPasses],
   ),
   // #3630 -- who gives the sessions
   sessionPractitioners(
