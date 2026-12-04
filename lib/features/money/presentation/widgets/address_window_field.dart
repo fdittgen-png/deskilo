@@ -116,6 +116,7 @@ class StoredAddressWindowField extends ConsumerWidget {
     final stored = ref.watch(invoicePdfTemplateProvider);
     return AddressWindowField(
       value: choice == null ? stored.value?.addressWindow : choice!.window,
+      // recorder-key-exempt: handed on; the choice inside carries the key.
       onChanged: onChanged,
       countryCode: countryCode,
       standIn: readsStandIn(ref, [invoicePdfTemplateProvider]),
