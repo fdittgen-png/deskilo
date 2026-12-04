@@ -149,6 +149,7 @@ abstract final class TimetableEditor {
       for (final (i, h) in weekdayHeaders(format).indexed)
         (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
+    TimetableSaved? done;
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -195,7 +196,7 @@ abstract final class TimetableEditor {
               );
           if (!context.mounted) return null;
           if (outcome.saved case final saved?) {
-            timetableSaved(context, ref, workspaceId, saved);
+            done = saved;
             return null;
           }
           return _refusalWords(context.l10n, outcome.refusal);
@@ -264,8 +265,12 @@ abstract final class TimetableEditor {
                         ),
                     ],
                     selected: draft.serviceId.isEmpty ? null : draft.serviceId,
-                    onSelected: pickService,
+                    onSelected: (id) {
+                      FormErrorsScope.maybeOf(context)?.onEdit('service');
+                      pickService(id);
+                    },
                   ),
+                  const _ChoiceError('service'),
                   const FormGap(),
                   Text(
                     l10n.sessionTimetablePractitioner,
@@ -286,10 +291,12 @@ abstract final class TimetableEditor {
                         ? null
                         : draft.practitionerId,
                     onSelected: (id) {
+                      FormErrorsScope.maybeOf(context)?.onEdit('practitioner');
                       draft.practitionerId = id;
                       refresh();
                     },
                   ),
+                  const _ChoiceError('practitioner'),
                   if (draft.roomNeeded) ...[
                     const FormGap(),
                     Text(
@@ -307,10 +314,12 @@ abstract final class TimetableEditor {
                       ],
                       selected: draft.roomId,
                       onSelected: (id) {
+                        FormErrorsScope.maybeOf(context)?.onEdit('room');
                         draft.roomId = id;
                         refresh();
                       },
                     ),
+                    const _ChoiceError('room'),
                   ],
                 ],
               );
@@ -424,6 +433,27 @@ abstract final class TimetableEditor {
           ),
         ],
       ),
+    );
+    if (done case final saved? when context.mounted) {
+      timetableSaved(context, ref, workspaceId, saved);
+    }
+  }
+}
+
+/// The error a form names for a choice that is not a text field: under its chips, cleared when a choice is made.
+class _ChoiceError extends StatelessWidget {
+  const _ChoiceError(this.fieldKey);
+
+  final String fieldKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final error = FormErrorsScope.maybeOf(context)?.errors[fieldKey];
+    if (error == null) return const SizedBox.shrink();
+    return Text(
+      error,
+      key: ValueKey('session-timetable-$fieldKey-error'),
+      style: TextStyle(color: Theme.of(context).colorScheme.error),
     );
   }
 }
