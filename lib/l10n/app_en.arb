@@ -41282,6 +41282,42 @@
   "@refusalSessionBookedChangeWaits": {
     "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
   },
+  "refusalSessionBookingClash": "This person is booked in another session at that time.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "Booking this session is closed: it starts too soon.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "This session is full and keeps no waiting list. Choose another session.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "You may book only for yourself here.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "This session cannot be booked: it is not on the schedule.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "Booking this session is not open yet: try again closer to the day.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "This session is paid for, and session passes are off here: nothing can pay for it yet.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "This person already holds as many places as the business allows. Cancel one first.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "This booking cannot be cancelled here.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
@@ -41322,6 +41358,10 @@
   "@refusalSessionNothingToTake": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
+  "refusalSessionOfferExpired": "The place held for you has gone to the next person.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerService"
@@ -41329,6 +41369,10 @@
   "refusalSessionPractitionerTaken": "The practitioner is already busy at that time.",
   "@refusalSessionPractitionerTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerTaken"
+  },
+  "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
   },
   "refusalSessionRoomRequired": "A session on site needs its room.",
   "@refusalSessionRoomRequired": {

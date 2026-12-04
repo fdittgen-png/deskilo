@@ -31668,6 +31668,42 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'Questa persona è prenotata in un\'altra sessione a quell\'ora.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'La prenotazione di questa sessione è chiusa: inizia troppo presto.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'Questa sessione è al completo e non ha lista d\'attesa. Scelga un\'altra sessione.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'Qui può prenotare solo per sé.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'Questa sessione non può essere prenotata: non è in calendario.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'La prenotazione di questa sessione non è ancora aperta: riprovi più vicino al giorno.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'Questa sessione è a pagamento e i carnet di sessioni sono disattivati qui: niente può ancora pagarla.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'Questa persona ha già tanti posti quanti l\'attività consente. Ne annulli prima uno.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'Questa prenotazione non può essere annullata qui.';
+
+  @override
   String get refusalSessionClosedDay => 'L\'attività è chiusa quel giorno.';
 
   @override
@@ -31707,12 +31743,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Niente di ciò che questa persona possiede paga questa sessione.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'Il posto tenuto per lei è passato alla persona successiva.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'Questo professionista non offre questo servizio.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'Il professionista è già impegnato a quell\'ora.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'Questa richiesta è già stata inviata per altro. Ricominci.';
 
   @override
   String get refusalSessionRoomRequired =>

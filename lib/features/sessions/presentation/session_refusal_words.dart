@@ -9,6 +9,7 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/session_booking_refusal.dart';
 
 void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
 
@@ -28,7 +29,24 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   },
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   DkCode.dko06 => l10n.refusalSessionBookedChangeWaits,
+  // #3632 (1078): a booking refused, the reason naming why; a cancellation refused; a request id reused
+  DkCode.dko08 => _bookingWords(l10n, details),
+  DkCode.dko09 => l10n.refusalSessionCancelUnknown,
+  DkCode.dko10 => l10n.refusalSessionRequestReused,
   _ => null,
+};
+
+/// A booking refused (1078): the reason the detail names.
+String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionBookingRefusal.of(_reasonOf(details))) {
+  SessionBookingRefusal.notOpen => l10n.refusalSessionBookingNotOpen,
+  SessionBookingRefusal.closed => l10n.refusalSessionBookingClosed,
+  SessionBookingRefusal.full || SessionBookingRefusal.waitingClosed => l10n.refusalSessionBookingFull,
+  SessionBookingRefusal.tooMany => l10n.refusalSessionBookingTooMany,
+  SessionBookingRefusal.clash => l10n.refusalSessionBookingClash,
+  SessionBookingRefusal.paymentNeeded => l10n.refusalSessionBookingPaymentNeeded,
+  SessionBookingRefusal.notAllowed => l10n.refusalSessionBookingNotAllowed,
+  SessionBookingRefusal.offerExpired => l10n.refusalSessionOfferExpired,
+  SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {

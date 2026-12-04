@@ -40,10 +40,11 @@ select ok((select bool_and(ord > lag_ord) from (select ord, lag(ord) over (order
 select is((select string_agg(required_permission || ':' || table_name, ' ' order by required_permission, table_name)
              from public.export_tables where required_permission is not null),
   'manageServices:session_bookings manageServices:session_enrolments manageServices:session_entitlement_freezes '
-  || 'manageServices:session_entitlement_uses manageServices:session_entitlements manageServices:session_practitioners '
+  || 'manageServices:session_entitlement_uses manageServices:session_entitlements manageServices:session_notices manageServices:session_practitioners '
+  || 'manageServices:session_requests manageServices:session_rule_versions '
   || 'viewFinances:counter_cash_entries viewFinances:counter_day_closes viewFinances:counter_discount_approvals viewFinances:counter_grand_totals viewFinances:counter_journal_entries viewFinances:counter_offline_sales viewFinances:counter_till_sessions '
   || 'viewFinances:invoice_line_tracks workspaceSettings:privacy_data_stores workspaceSettings:retention_policies workspaceSettings:vat_filing_profiles',
-  'seventeen tables need a right beyond exportData: the studio''s practitioners, bookings and enrolments (#3630), what each person holds, its uses and freezes (#3633), the till''s cash, its discount approvals, its journal and perpetual totals (#4371) and the track IDs, the filing profiles and the privacy records');
+  'twenty tables need a right beyond exportData: the studio''s practitioners, bookings and enrolments (#3630), what each person holds, its uses and freezes (#3633), the booking rules, requests and notices (#3632), the till''s cash, its discount approvals, its journal and perpetual totals (#4371) and the track IDs, the filing profiles and the privacy records');
 select is(pg_temp.exported(1), (select array_agg(table_name order by ord) from public.export_tables),
   'the owner''s export answers every table, in the rows'' order');
 select is(pg_temp.exported(2), (select array_agg(table_name order by ord) from public.export_tables where required_permission is null),

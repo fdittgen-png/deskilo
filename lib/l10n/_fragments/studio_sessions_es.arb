@@ -74,6 +74,50 @@
   "refusalSessionSharedRoomPending": "Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.",
   "refusalSessionNotARecurrence": "Esta entrada no tiene sesión ese día.",
   "refusalSessionClosedDay": "La empresa está cerrada ese día.",
+  "refusalSessionBookingNotOpen": "La reserva de esta sesión aún no está abierta: inténtelo más cerca del día.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "La reserva de esta sesión está cerrada: empieza demasiado pronto.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Esta sesión está completa y no tiene lista de espera. Elija otra sesión.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Esta persona ya tiene tantas plazas como permite la empresa. Cancele una primero.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClash": "Esta persona tiene reservada otra sesión a esa hora.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Esta sesión no se puede reservar: no está en el horario.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Esta sesión es de pago y los bonos de sesiones están desactivados aquí: nada puede pagarla todavía.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Aquí solo puede reservar para usted.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionOfferExpired": "La plaza que se le reservaba ha pasado a la siguiente persona.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Esta reserva no se puede cancelar aquí.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "sessionTimetableTitle": "Horario",
   "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
   "sessionTimetableAdd": "Añadir una clase a la semana",

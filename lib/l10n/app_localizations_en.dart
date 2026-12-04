@@ -31403,6 +31403,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'This person is booked in another session at that time.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'Booking this session is closed: it starts too soon.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'This session is full and keeps no waiting list. Choose another session.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'You may book only for yourself here.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'This session cannot be booked: it is not on the schedule.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'Booking this session is not open yet: try again closer to the day.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'This session is paid for, and session passes are off here: nothing can pay for it yet.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'This person already holds as many places as the business allows. Cancel one first.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'This booking cannot be cancelled here.';
+
+  @override
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
@@ -31441,12 +31477,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing this person holds pays for this session.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'The place held for you has gone to the next person.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'This practitioner does not give this service.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'This request was already sent for something else. Start again.';
 
   @override
   String get refusalSessionRoomRequired => 'A session on site needs its room.';
