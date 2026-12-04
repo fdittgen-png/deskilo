@@ -1,0 +1,22 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_booking_rules(p_workspace_id uuid, p_service_id uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'opens_days', coalesce(s.session_opens_days, (public.setting_value(p_workspace_id, 'sessions.booking_opens_days') #>> '{}')::int),
+    'closes_minutes', coalesce(s.session_closes_minutes, (public.setting_value(p_workspace_id, 'sessions.booking_closes_minutes') #>> '{}')::int),
+    'cancel_hours', coalesce(s.session_cancel_hours, (public.setting_value(p_workspace_id, 'sessions.cancel_deadline_hours') #>> '{}')::int),
+    'late_cost', coalesce(s.session_late_cost, public.setting_value(p_workspace_id, 'sessions.late_cancel_cost') #>> '{}'),
+    'no_show_cost', coalesce(s.session_no_show_cost, public.setting_value(p_workspace_id, 'sessions.no_show_cost') #>> '{}'),
+    'min_participants', coalesce(s.session_min_participants, (public.setting_value(p_workspace_id, 'sessions.min_participants') #>> '{}')::int),
+    'min_check_hours', (public.setting_value(p_workspace_id, 'sessions.min_participants_check_hours') #>> '{}')::int,
+    'max_places', coalesce(s.session_max_places, (public.setting_value(p_workspace_id, 'sessions.max_places_per_person') #>> '{}')::int),
+    'waiting_list', coalesce(s.session_waiting_list, (public.setting_value(p_workspace_id, 'sessions.waiting_list') #>> '{}')::boolean),
+    'promote_until_minutes', coalesce(s.session_promote_until_minutes, (public.setting_value(p_workspace_id, 'sessions.waiting_promote_until_minutes') #>> '{}')::int),
+    'offer_hold_minutes', (public.setting_value(p_workspace_id, 'sessions.offer_hold_minutes') #>> '{}')::int)
+  from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
+$function$

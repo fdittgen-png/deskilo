@@ -115,7 +115,7 @@ select is((select total_cents from public.invoices where id = split_part(current
 
 -- ── a dated change ──
 select is(pg_temp.change(2101, pg_temp.f(current_setting('t.s'), 'subscription_id'), 7, 'pause'),
-  'ERR DKO08 {"reason": "revision", "revision": 1}', 'a change at a revision that moved is refused');
+  'ERR DKO11 {"reason": "revision", "revision": 1}', 'a change at a revision that moved is refused');
 select is(pg_temp.f(pg_temp.change(2102, pg_temp.f(current_setting('t.s'), 'subscription_id'), 1, 'cancel'), 'state'), 'cancelled',
   'cancelled from today');
 select is(pg_temp.f(pg_temp.change(2102, pg_temp.f(current_setting('t.s'), 'subscription_id'), 1, 'cancel'), 'replayed'), 'true',

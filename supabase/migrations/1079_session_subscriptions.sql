@@ -20,7 +20,7 @@
 --   * session_subscriptions_bill_due(workspace): bills, for every active subscription, the month it is in and the coming
 --     month once the business's advance window opens (its billing rule subscription_advance_days, its own calendar).
 --     The community's billing sweep is not touched and does not see a studio subscription.
--- Refusals: DKO07 a subscription refused (the detail names why); DKO08 a change at a revision that moved; DKN01.
+-- Refusals: DKO07 a subscription refused (the detail names why); DKO11 a change at a revision that moved; DKN01.
 
 -- ── the subscriptions, their billed months and their changes ──────────────────────────────────────────
 create table public.session_subscriptions (
@@ -296,7 +296,7 @@ begin
     perform public.refuse('DKO07', '{"reason": "subscription_unknown"}'::jsonb, 'no such subscription');
   end if;
   if v_s.revision is distinct from p_expected_revision then
-    perform public.refuse('DKO08', jsonb_build_object('reason', 'revision', 'revision', v_s.revision), 'the subscription moved');
+    perform public.refuse('DKO11', jsonb_build_object('reason', 'revision', 'revision', v_s.revision), 'the subscription moved');
   end if;
   if v_s.state = 'cancelled' or (p_action = 'resume') = (v_s.state = 'active') then
     perform public.refuse('DKO07', jsonb_build_object('reason', 'not_now', 'state', v_s.state), 'the subscription is not in a state for this');

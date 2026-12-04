@@ -220,6 +220,28 @@ abstract final class SettingDefaults {
   static const int securityBadgeWorkspaceFailureLimit = 50;
   /// `security.invitation_expiry_days`
   static const int securityInvitationExpiryDays = 14;
+  /// `sessions.booking_closes_minutes`
+  static const int sessionsBookingClosesMinutes = 0;
+  /// `sessions.booking_opens_days`
+  static const int sessionsBookingOpensDays = 14;
+  /// `sessions.cancel_deadline_hours`
+  static const int sessionsCancelDeadlineHours = 12;
+  /// `sessions.late_cancel_cost`
+  static const String sessionsLateCancelCost = 'credit';
+  /// `sessions.max_places_per_person`
+  static const int sessionsMaxPlacesPerPerson = 0;
+  /// `sessions.min_participants`
+  static const int sessionsMinParticipants = 0;
+  /// `sessions.min_participants_check_hours`
+  static const int sessionsMinParticipantsCheckHours = 2;
+  /// `sessions.no_show_cost`
+  static const String sessionsNoShowCost = 'credit';
+  /// `sessions.offer_hold_minutes`
+  static const int sessionsOfferHoldMinutes = 30;
+  /// `sessions.waiting_list`
+  static const bool sessionsWaitingList = true;
+  /// `sessions.waiting_promote_until_minutes`
+  static const int sessionsWaitingPromoteUntilMinutes = 60;
   /// `stock.address_separator`
   static const String stockAddressSeparator = '-';
   /// `stock.allow_negative`

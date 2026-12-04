@@ -50214,6 +50214,60 @@ abstract class AppLocalizations {
   /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
   String get refusalSessionBookedChangeWaits;
 
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This person is booked in another session at that time.'**
+  String get refusalSessionBookingClash;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Booking this session is closed: it starts too soon.'**
+  String get refusalSessionBookingClosed;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session is full and keeps no waiting list. Choose another session.'**
+  String get refusalSessionBookingFull;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'You may book only for yourself here.'**
+  String get refusalSessionBookingNotAllowed;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session cannot be booked: it is not on the schedule.'**
+  String get refusalSessionBookingNotBookable;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Booking this session is not open yet: try again closer to the day.'**
+  String get refusalSessionBookingNotOpen;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This session is paid for, and session passes are off here: nothing can pay for it yet.'**
+  String get refusalSessionBookingPaymentNeeded;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This person already holds as many places as the business allows. Cancel one first.'**
+  String get refusalSessionBookingTooMany;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This booking cannot be cancelled here.'**
+  String get refusalSessionCancelUnknown;
+
   /// #3631 a refusal of the timetable: refusalSessionClosedDay
   ///
   /// In en, this message translates to:
@@ -50274,6 +50328,12 @@ abstract class AppLocalizations {
   /// **'Nothing this person holds pays for this session.'**
   String get refusalSessionNothingToTake;
 
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'The place held for you has gone to the next person.'**
+  String get refusalSessionOfferExpired;
+
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
   /// In en, this message translates to:
@@ -50285,6 +50345,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The practitioner is already busy at that time.'**
   String get refusalSessionPractitionerTaken;
+
+  /// #3632 a session booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already sent for something else. Start again.'**
+  String get refusalSessionRequestReused;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
   ///

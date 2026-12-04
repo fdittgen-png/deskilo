@@ -1,0 +1,93 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean)
+ RETURNS session_bookings
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_s public.sessions;
+  v_version public.session_rule_versions;
+  v_rules jsonb;
+  v_live int;
+  v_held int;
+  v_b public.session_bookings;
+begin
+  -- the person's lock first, then the session's, in that order for every booking: two bookings of one person (another
+  -- session at the same hour, one place too many) are judged one after the other; the session's lock gives its last
+  -- place to one person
+  perform pg_advisory_xact_lock(hashtextextended('session_member:' || p_member_id::text, 0));
+  select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id for update;
+  if v_s.id is null or v_s.state <> 'scheduled' then
+    perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this session cannot be booked');
+  end if;
+  -- a place held for this person: accepting it is paying for it
+  select * into v_b from public.session_bookings b
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.member_id = p_member_id and b.state = 'offered'
+   for update;
+  if v_b.id is not null then
+    if now() > v_b.offered_until then
+      perform public.refuse('DKO08', '{"reason": "offer_expired"}'::jsonb, 'the place held for this person has gone');
+    end if;
+    if coalesce(v_s.offered_price_minor, 0) > 0 then
+      perform public.session_entitlement_take(p_workspace_id, v_b.id);
+    end if;
+    update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id returning * into v_b;
+    return v_b;
+  end if;
+  v_version := public.session_rule_version(p_workspace_id, v_s.service_id);
+  v_rules := v_version.rules;
+  if now() < v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int) then
+    perform public.refuse('DKO08', jsonb_build_object('reason', 'not_open',
+      'opens_at', v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int)), 'booking is not open yet');
+  end if;
+  if now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'closes_minutes')::int) then
+    perform public.refuse('DKO08', '{"reason": "closed"}'::jsonb, 'booking this session is closed');
+  end if;
+  -- the same person in another session at the same time
+  if exists (select 1 from public.session_bookings b join public.sessions o on o.workspace_id = b.workspace_id and o.id = b.session_id
+              where b.workspace_id = p_workspace_id and b.member_id = p_member_id and b.state in ('booked', 'held', 'offered')
+                and o.id <> v_s.id and o.state = 'scheduled'
+                and tstzrange(o.starts_at, o.ends_at) && tstzrange(v_s.starts_at, v_s.ends_at)) then
+    perform public.refuse('DKO08', '{"reason": "clash"}'::jsonb, 'this person is booked in another session at that time');
+  end if;
+  if (v_rules ->> 'max_places')::int > 0 then
+    select count(*)::int into v_held from public.session_bookings b join public.sessions o on o.workspace_id = b.workspace_id and o.id = b.session_id
+     where b.workspace_id = p_workspace_id and b.member_id = p_member_id and b.state in ('booked', 'held', 'offered')
+       and o.starts_at > now();
+    if v_held >= (v_rules ->> 'max_places')::int then
+      perform public.refuse('DKO08', jsonb_build_object('reason', 'too_many', 'max', (v_rules ->> 'max_places')::int),
+        'this person holds as many places as the business allows');
+    end if;
+  end if;
+  -- a priced session without the session passes would be a debt nobody approved
+  if coalesce(v_s.offered_price_minor, 0) > 0 and not public.feature_effective(p_workspace_id, 'sessionPasses') then
+    perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb, 'this session is paid for and nothing here pays for it');
+  end if;
+  select count(*)::int into v_live from public.session_bookings b
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered');
+  if v_live >= v_s.capacity then
+    if not p_may_wait or not (v_rules ->> 'waiting_list')::boolean then
+      perform public.refuse('DKO08', '{"reason": "full"}'::jsonb, 'this session is full');
+    end if;
+    -- waiting consumes nothing
+    insert into public.session_bookings (workspace_id, session_id, member_id, state, waiting_position, rule_version)
+    values (p_workspace_id, v_s.id, p_member_id, 'waiting',
+            coalesce((select max(b.waiting_position) from public.session_bookings b
+                       where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state = 'waiting'), 0) + 1,
+            v_version.version)
+    returning * into v_b;
+    return v_b;
+  end if;
+  insert into public.session_bookings (workspace_id, session_id, member_id, state, rule_version, cancel_deadline)
+  values (p_workspace_id, v_s.id, p_member_id, 'booked', v_version.version,
+          v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
+  returning * into v_b;
+  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03)
+  if coalesce(v_s.offered_price_minor, 0) > 0 then
+    perform public.session_entitlement_take(p_workspace_id, v_b.id);
+  end if;
+  return v_b;
+end;
+$function$
