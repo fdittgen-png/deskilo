@@ -35,12 +35,10 @@ begin
   perform 1 from public.services s
    where s.workspace_id = p_workspace_id
      and s.id in (select x.item_id from public.stock_movements x
-                   where x.workspace_id = p_workspace_id and x.invoice_id = p_invoice_id
-                     and x.reason = 'sale' and x.invoice_line_id is not null)
+                   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm))
    order by s.id for update;
   perform 1 from public.stock_movements x
-   where x.workspace_id = p_workspace_id and x.invoice_id = p_invoice_id
-     and x.reason = 'sale' and x.invoice_line_id is not null
+   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm)
    order by x.id for update;
   for c in select e from jsonb_array_elements(v_credit.lines) e where e ->> 'supply' = 'goods' loop
     v_line := c #>> '{commercial,credits_line_id}';
@@ -56,16 +54,16 @@ begin
                           where r.workspace_id = p_workspace_id and r.source_movement_id = x.id)), 0)
       into v_sold, v_reversed
       from public.stock_movements x
-     where x.workspace_id = p_workspace_id and x.invoice_id = p_invoice_id
-       and x.reason = 'sale' and x.invoice_line_id::text = v_line;
+     where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
+                 where sm.invoice_line_id::text = v_line);
     v_left := least(v_sold, v_sold * v_credited / v_qty) - v_reversed;
     continue when v_left <= 0;
     for m in
       select x.*, x.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
                                           where r.workspace_id = p_workspace_id and r.source_movement_id = x.id), 0) as still_out
         from public.stock_movements x
-       where x.workspace_id = p_workspace_id and x.invoice_id = p_invoice_id
-         and x.reason = 'sale' and x.invoice_line_id::text = v_line
+       where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
+                 where sm.invoice_line_id::text = v_line)
        order by x.request_id, x.line_no, x.part
     loop
       exit when v_left <= 0;

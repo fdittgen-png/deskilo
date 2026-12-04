@@ -3584,6 +3584,13 @@ Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo
 
 **Salvare in A4 per la contabilità** salva il rapporto in PDF su un foglio A4, su ogni dispositivo e qualunque sia la carta della cassa. Nella Demo, il sabato del bancone è già chiuso: aperto con 150,00, venti vendite (diciannove in contanti, una con carta la cui risposta era andata persa ed è stata riletta dal giornale del terminale; due con caffè pesato sulla bilancia, una con uno sconto approvato da un responsabile), 12,40 di latte d'avena pagati dal cassetto per la sua fattura, e 952,14 contati contro 952,64 attesi; gli 0,50 mancanti sono stati chiusi con **Coin dropped**.
 
+<!-- anchor: user.money.till-drawer.tse -->
+#### TSE (Germania)
+
+In Germania una vendita alla cassa è definitiva appena una TSE (dispositivo tecnico di sicurezza) la firma. Con **TSE alla cassa (Germania)** attiva, un'attività tedesca collega la sua TSE cloud di fiskaly SIGN DE: il cassetto di cassa offre **TSE (Germania)** a chi gestisce le sedi, e solo il titolare la collega. Il titolare inserisce l'**ID della TSS** che fiskaly mostra per la TSS, sceglie **Test** o **Produzione**, e inserisce una volta la **Chiave API**, il **Segreto API** e il **PIN di amministrazione della TSS**: restano sul server e non vengono più mostrati. Riaperto, ognuno indica che è impostato; lasciato vuoto, mantiene quello impostato. Chi altro gestisce le sedi vede se la TSE è collegata, quante casse firmano e quanti guasti della TSE sono aperti, e gli viene detto che solo il titolare la collega.
+
+Ogni vendita di una cassa tedesca viene allora firmata alla chiusura; se la cassa non ha ancora raggiunto la TSE, la interroga un'altra volta prima di rifiutare la vendita, mai in un ciclo. Lo scontrino stampa la transazione TSE, il suo inizio e la sua fine, il contatore delle firme, la firma, il numero di serie della TSE e quello della cassa, e il codice QR della TSE. Quando la TSE non è raggiungibile la vendita resta definitiva, il guasto viene registrato e lo scontrino stampa **Guasto della TSE: questo scontrino non è firmato dalla TSE**. Nella Demo, la cassa della casa di Lipsia è tedesca: una tazza firmata dalla TSE e una seconda venduta mentre la TSE non era raggiungibile.
+
 <!-- anchor: user.money.till-categories -->
 ### Raggruppare i tasti della cassa in categorie
 
@@ -4573,6 +4580,8 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Ubicazioni**, dove si conservano le merci, e **Casse**: le casse al banco, ciascuna con la disposizione dei suoi tasti, e **Dispositivi**: i terminali di cassa, ciascuno collegato tramite il codice QR o il codice (vedi [Dispositivi](#dispositivi)).
 
+**Sale delle sessioni**: vedi [Sale delle sessioni](#sale-delle-sessioni).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partner commerciali
 
@@ -4583,7 +4592,55 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
 
+**Professionisti**: vedi [Professionisti](#professionisti).
+
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](#registri-della-privacy)).
+
+<!-- anchor: user.sessions.rooms -->
+### Sale delle sessioni
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone accoglie ciascuna.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Sale delle sessioni**.
+2. Tocchi **Aggiungi una sala**, dia alla sala un nome, il suo **Tipo di sala** e la sua **Capienza**, e salvi.
+
+**Da sapere**
+
+- La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
+- Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+
+**Vedi anche:** [Professionisti](#professionisti)
+
+<!-- anchor: user.sessions.practitioners -->
+### Professionisti
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Professionisti**.
+2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**.
+3. Aggiunga orari ed eccezioni (sotto) e salvi.
+
+**Da sapere**
+
+- Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
+- La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
+- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Orari ed eccezioni
+
+**Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
+
+**Vedi anche:** [Sale delle sessioni](#sale-delle-sessioni) · [Offerto come sessione](#offerto-come-sessione)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
@@ -5811,6 +5868,11 @@ Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore prede
 #### Attivo
 
 Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora essere venduto. Lo disattivi per qualcosa di dismesso; l'elenco lo mostra in grigio e scrive **Inattivo**.
+
+<!-- anchor: user.money.services.session -->
+#### Offerto come sessione
+
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
 <!-- anchor: user.money.accessories -->
 ### Accessori

@@ -2,7 +2,7 @@
 //
 // #3630 (studio S1) -- the rooms and practitioners of a business, read and written in their tables (1065) under the table
 // guards: whoever manages the services writes, the server keeps every rule.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
@@ -59,10 +59,9 @@ class SupabaseSessionResources implements SessionResourceRepository {
         table: _hours,
         build: () => _client
             .from(_hours)
-            .select('practitioner_id, weekday, starts, ends')
+            .select('practitioner_id, weekday, on_date, starts, ends, available')
             .eq('workspace_id', workspaceId)
-            .not('weekday', 'is', null)
-            .order('weekday', ascending: true)
+            .order('practitioner_id', ascending: true)
             .order('starts', ascending: true));
     final servicesOf = <String, Set<String>>{};
     for (final s in services) {
@@ -70,19 +69,28 @@ class SupabaseSessionResources implements SessionResourceRepository {
       (servicesOf[r.string('practitioner_id')] ??= {}).add(r.string('service_id'));
     }
     final hoursOf = <String, List<WeeklyHours>>{};
+    final exceptionsOf = <String, List<HoursException>>{};
     for (final h in hours) {
       final r = JsonReader.of(h, context: _hours);
-      (hoursOf[r.string('practitioner_id')] ??= []).add(
-          (weekday: r.integer('weekday'), startMinute: _minuteOf(r.string('starts')), endMinute: _minuteOf(r.string('ends'))));
+      final practitioner = r.string('practitioner_id');
+      final (start, end) = (_minuteOf(r.string('starts')), _minuteOf(r.string('ends')));
+      // a row is a weekly span or a dated exception, never both (1065)
+      if (r.intOrNull('weekday') case final weekday?) {
+        (hoursOf[practitioner] ??= []).add((weekday: weekday, startMinute: start, endMinute: end));
+      } else {
+        final day = DateTime.parse(r.string('on_date'));
+        (exceptionsOf[practitioner] ??= []).add(
+            (day: DateTime(day.year, day.month, day.day), startMinute: start, endMinute: end, available: r.isTrue('available')));
+      }
     }
     return [
       for (final row in rows)
-        _practitionerOf(row, servicesOf, hoursOf),
+        _practitionerOf(row, servicesOf, hoursOf, exceptionsOf),
     ];
   }
 
-  SessionPractitioner _practitionerOf(
-      Map<String, Object?> row, Map<String, Set<String>> servicesOf, Map<String, List<WeeklyHours>> hoursOf) {
+  SessionPractitioner _practitionerOf(Map<String, Object?> row, Map<String, Set<String>> servicesOf,
+      Map<String, List<WeeklyHours>> hoursOf, Map<String, List<HoursException>> exceptionsOf) {
     final r = JsonReader.of(row, context: _practitioners);
     final id = r.string('id');
     return SessionPractitioner(
@@ -92,7 +100,8 @@ class SupabaseSessionResources implements SessionResourceRepository {
       publicConsent: r.isTrue('public_consent'),
       linkedToMember: r.stringOrNull('member_id') != null,
       serviceIds: servicesOf[id] ?? const {},
-      hours: hoursOf[id] ?? const [],
+      hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
+      exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
       retired: r.stringOrNull('retired_at') != null,
     );
   }
@@ -110,16 +119,26 @@ class SupabaseSessionResources implements SessionResourceRepository {
         for (final s in draft.serviceIds) {'workspace_id': workspaceId, 'practitioner_id': saved, 'service_id': s},
       ]);
     }
-    await _client.from(_hours).delete().eq('workspace_id', workspaceId).eq('practitioner_id', saved).not('weekday', 'is', null);
-    if (draft.hours.isNotEmpty) {
+    // the week and its exceptions are written whole: what the sheet holds is what the practitioner keeps
+    await _client.from(_hours).delete().eq('workspace_id', workspaceId).eq('practitioner_id', saved);
+    if (draft.hours.isNotEmpty || draft.exceptions.isNotEmpty) {
       await _client.from(_hours).insert([
         for (final h in draft.hours)
           {
             'workspace_id': workspaceId,
             'practitioner_id': saved,
             'weekday': h.weekday,
-            'starts': _timeOf(h.startMinute),
-            'ends': _timeOf(h.endMinute),
+            'starts': clockFromMinutes(h.startMinute),
+            'ends': clockFromMinutes(h.endMinute),
+          },
+        for (final e in draft.exceptions)
+          {
+            'workspace_id': workspaceId,
+            'practitioner_id': saved,
+            'on_date': isoDay(e.day),
+            'starts': clockFromMinutes(e.startMinute),
+            'ends': clockFromMinutes(e.endMinute),
+            'available': e.available,
           },
       ]);
     }
@@ -138,6 +157,3 @@ int _minuteOf(String time) {
   final parts = time.split(':');
   return int.parse(parts[0]) * 60 + int.parse(parts[1]);
 }
-
-String _timeOf(int minute) =>
-    '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}';

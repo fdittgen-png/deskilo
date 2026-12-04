@@ -175,6 +175,9 @@ de taxRefFormat
 de taxRefPosition
 de taxRefStatus
 de taxRefText
+de tillTseLive
+de tillTseStart
+de tillTseTest
 de uxNavReporting
 de validationScopeAdmins
 de vatDeclStatus
@@ -499,6 +502,7 @@ fr taxRefPosition
 fr taxRefSource
 fr tillDaySessions
 fr tillReceiptTotal
+fr tillTseTest
 fr usageTitle
 fr uxNavReporting
 fr vatAnnualSummaryBase
@@ -609,6 +613,7 @@ it taskRecorderFieldCheckIn
 it taskRecorderValueAgenda
 it taskRecorderValueOffline
 it taxRefRegime
+it tillTseTest
 it uxPrivacySection
 it vatRegisterEs347
 it whatsappTitle

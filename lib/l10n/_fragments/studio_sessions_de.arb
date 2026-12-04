@@ -52,5 +52,19 @@
   "sessionPractitionersEmpty": "Noch keine Fachkraft.",
   "masterDataSessionRoomsDesc": "Die Räume der Sitzungen.",
   "masterDataSessionPractitionersDesc": "Wer die Sitzungen gibt.",
-  "sessionRoomNameTaken": "Ein anderer genutzter Raum trägt schon diesen Namen."
+  "sessionRoomNameTaken": "Ein anderer genutzter Raum trägt schon diesen Namen.",
+  "sessionHoursWeekly": "Wochenzeiten",
+  "sessionHoursNone": "Noch keine Wochenzeiten.",
+  "sessionHoursAdd": "Zeiten hinzufügen",
+  "sessionHoursWeekday": "Tag",
+  "sessionHoursFrom": "Von {time}",
+  "sessionHoursTo": "Bis {time}",
+  "sessionHoursExceptions": "Ausnahmen",
+  "sessionHoursExceptionAdd": "Ausnahme hinzufügen",
+  "sessionHoursExceptionDate": "Datum",
+  "sessionHoursExceptionWorks": "Arbeitet zu diesen Zeiten",
+  "sessionHoursDateRequired": "Wählen Sie das Datum.",
+  "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",
+  "sessionHoursOverlap": "Diese Zeiten überschneiden sich mit anderen desselben Tages.",
+  "sessionHoursInvalid": "Einige Zeiten müssen korrigiert werden."
 }

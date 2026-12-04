@@ -1744,6 +1744,14 @@ window.SETUP_L10N={
    "counterTagSales": [
     "Tags at the till",
     "The till reads tags: the phone's NFC reader sits beside the scan field, and a tag on a batch rings up one of its item from that batch. A piece is sold and taken back by its tag whether this is on or off."
+   ],
+   "goodsDelivery": [
+    "Goods deliveries",
+    "An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued."
+   ],
+   "counterTseDe": [
+    "TSE at the till (Germany)",
+    "A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage."
    ]
   },
   "process": {
@@ -3908,6 +3916,14 @@ window.SETUP_L10N={
    "counterTagSales": [
     "Étiquettes en caisse",
     "La caisse lit les étiquettes : le lecteur NFC du téléphone se trouve à côté du champ de scan, et l'étiquette d'un lot enregistre un article de ce lot. Une pièce se vend et se reprend par son étiquette, que ce soit activé ou non."
+   ],
+   "goodsDelivery": [
+    "Livraisons de marchandises",
+    "Une facture peut être émise avant que ses marchandises ne sortent : elles sortent sur une livraison qui leur est propre, une livraison peut ne prendre qu'une partie d'une ligne, et la facture d'un devis accepté ne ressort pas les marchandises déjà livrées. Désactivé, les marchandises sortent à l'émission de leur facture."
+   ],
+   "counterTseDe": [
+    "TSE à la caisse (Allemagne)",
+    "Une caisse allemande fait signer chaque vente par une TSE en ligne (fiskaly SIGN DE) : le propriétaire connecte la TSS sous « Tiroir-caisse », et le ticket imprime ce que la TSE a signé, ou la panne."
    ]
   },
   "process": {
@@ -6072,6 +6088,14 @@ window.SETUP_L10N={
    "counterTagSales": [
     "Etiketten an der Kasse",
     "Die Kasse liest Etiketten: Der NFC-Leser des Telefons sitzt neben dem Scanfeld, und das Etikett einer Charge bucht einen Artikel aus dieser Charge. Ein Stück wird mit oder ohne diese Funktion über sein Etikett verkauft und zurückgenommen."
+   ],
+   "goodsDelivery": [
+    "Warenlieferungen",
+    "Eine Rechnung kann ausgestellt werden, bevor ihre Waren ausgehen: Waren gehen mit einer eigenen Lieferung aus, eine Lieferung kann einen Teil einer Zeile umfassen, und die Rechnung zu einem angenommenen Angebot bucht bereits gelieferte Waren nicht erneut aus. Aus: Waren gehen bei der Ausstellung ihrer Rechnung aus."
+   ],
+   "counterTseDe": [
+    "TSE an der Kasse (Deutschland)",
+    "Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall."
    ]
   },
   "process": {
@@ -8236,6 +8260,14 @@ window.SETUP_L10N={
    "counterTagSales": [
     "Etiquetas en caja",
     "La caja lee etiquetas: el lector NFC del teléfono está junto al campo de escaneo, y la etiqueta de un lote registra un artículo de ese lote. Una pieza se vende y se recoge por su etiqueta, esté activado o no."
+   ],
+   "goodsDelivery": [
+    "Entregas de mercancías",
+    "Una factura puede emitirse antes de que salgan sus mercancías: salen en una entrega propia, una entrega puede tomar parte de una línea, y la factura de un presupuesto aceptado no vuelve a sacar lo ya entregado. Desactivado, las mercancías salen al emitirse su factura."
+   ],
+   "counterTseDe": [
+    "TSE en la caja (Alemania)",
+    "Una caja alemana hace firmar cada venta por una TSE en la nube (fiskaly SIGN DE): el propietario conecta la TSS en «Cajón de caja», y el ticket imprime lo que la TSE firmó, o el fallo."
    ]
   },
   "process": {
@@ -10400,6 +10432,14 @@ window.SETUP_L10N={
    "counterTagSales": [
     "Etichette alla cassa",
     "La cassa legge le etichette: il lettore NFC del telefono è accanto al campo di scansione, e l'etichetta di un lotto registra un articolo di quel lotto. Un pezzo si vende e si riprende con la sua etichetta, che sia attivo o no."
+   ],
+   "goodsDelivery": [
+    "Consegne di merci",
+    "Una fattura può essere emessa prima che le sue merci escano: escono con una consegna propria, una consegna può prendere parte di una riga e la fattura di un preventivo accettato non scarica di nuovo quanto già consegnato. Disattivato, le merci escono all'emissione della fattura."
+   ],
+   "counterTseDe": [
+    "TSE alla cassa (Germania)",
+    "Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto."
    ]
   },
   "process": {

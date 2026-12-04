@@ -66,6 +66,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.vatFilingProfiles,
   // #4558 — crediting an issued invoice without a month is asked for.
   WorkspaceFeature.invoiceCreditNotes,
+  // #4561 — goods leaving on a delivery of their own is asked for; off, they leave at issue.
+  WorkspaceFeature.goodsDelivery,
   // #2380 — reading the bank's statements is asked for.
   WorkspaceFeature.bankImport,
   // #2470 — filing a VAT return with the tax authority is asked for.
@@ -112,6 +114,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.tillCategories,
   // #4372 — the till's NFC reader and batch tags are asked for; a piece sells by its tag anyway.
   WorkspaceFeature.counterTagSales,
+  // #4369 — a German till's TSE is asked for, under till sessions.
+  WorkspaceFeature.counterTseDe,
   // #4537 — a count's coded reason is asked for, under the counts.
   WorkspaceFeature.stockCountReasons,
   // #4165 — a customer invoice without a member-month is asked for.
@@ -315,12 +319,14 @@ void main() {
       'counterStockOnKeys': true,
       'tillCategories': true,
       'counterTagSales': true,
+      'counterTseDe': true,
       'stockCountReasons': true,
       'accountingExportProfiles': true,
       'privacyRecords': true,
       'vatFilingProfiles': true,
       'invoiceCreditNotes': true,
       'sessions': true, // #3630
+      'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,
       'customerQuotes': true,

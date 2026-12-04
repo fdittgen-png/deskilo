@@ -80,6 +80,9 @@ import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/demo_till_lots.dart' show DemoTillStock;
 import 'data/demo_till_saturday.dart' show seedDemoSaturday;
+import 'data/demo_tse_connection.dart';
+import 'data/demo_tse_counter.dart';
+import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
@@ -490,15 +493,21 @@ List<Override> _tillOverrides(DemoSpaces<DemoTill> tills) => [
         ..me = (() => ref.read(myMemberProvider).value?.id ?? 'demo-member');
     }),
     tillOfflinePortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
+    tseConnectionPortProvider.overrideWithValue(DemoTseConnection()), // #4369 -- the German TSE, kept in memory
 ];
 
 DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> drawers) => demoSpacesOf((key) {
+  final country = fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode;
   final till = DemoTill(
-    drawer: drawers.at(key),
-    country: fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode,
+    drawer: drawers.at(key), country: country,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
+    tse: demoTseSignerFor(country), // #4369 -- in Germany, the Demo's TSE signs
   );
-  return key == DemoSpaceKey.home ? seedDemoSaturday(till..seed()..seedGiftBaskets()) : till; // #4367, #4372
+  return switch (key) {
+    DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372
+    DemoSpaceKey.leipzig => seedDemoTseCounter(till), // #4369 -- a sale signed, one during an outage
+    _ => till,
+  };
 });
 
 /// #4367 — the drawer's settings as the business has them.

@@ -3418,6 +3418,12 @@ Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, q
 
 **Enregistrer en A4 pour la comptabilité** enregistre le rapport en PDF sur une feuille A4, sur tout appareil et quel que soit le papier de la caisse. Dans la Démo, le samedi du comptoir est déjà clôturé : ouvert avec 150,00, vingt ventes (dix-neuf en espèces, une par carte dont la réponse s'était perdue et a été relue dans le journal du terminal ; deux avec du café pesé sur la balance, une avec une remise qu'un responsable a approuvée), 12,40 de lait d'avoine payés depuis le tiroir pour sa facture, et 952,14 comptés pour 952,64 attendus, les 0,50 manquants fermés avec **Coin dropped**.
 
+#### TSE (Allemagne)
+
+En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif technique de sécurité) la signe. Avec **TSE à la caisse (Allemagne)** activée, une entreprise allemande connecte sa TSE cloud de fiskaly SIGN DE : le tiroir-caisse propose **TSE (Allemagne)** à qui gère les sites, et seul le propriétaire la connecte. Le propriétaire saisit l'**ID de la TSS** que fiskaly affiche pour la TSS, choisit **Test** ou **Production**, et saisit une fois la **Clé d'API**, le **Secret d'API** et le **PIN admin de la TSS** : ils restent sur le serveur et ne sont plus jamais affichés. À la réouverture, chacun indique qu'il est défini ; laissé vide, il garde celui qui l'est. Une autre personne qui gère les sites voit si la TSE est connectée, combien de caisses signent et combien de pannes de la TSE sont ouvertes, et apprend que seul le propriétaire la connecte.
+
+Chaque vente d'une caisse allemande est alors signée à sa finalisation ; si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE, et une seconde vendue pendant que la TSE était injoignable.
+
 ### Regrouper les touches de la caisse en catégories
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4349,6 +4355,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Emplacements**, où les marchandises sont rangées, et **Caisses** : les caisses du comptoir, chacune avec la disposition de ses touches, et **Appareils** : les terminaux de caisse, chacun relié par son code QR ou son code (voir [Appareils](help:user.workspace.settings.devices)).
 
+**Salles des séances** : voir [Salles des séances](help:user.sessions.rooms).
+
 #### Partenaires
 
 **Fournisseurs** et **Clients facturés**.
@@ -4357,7 +4365,52 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
 
+**Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
+
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
+
+### Salles des séances
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez les salles où se donnent vos séances : leur type et le nombre de personnes que chacune accueille.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Salles des séances**.
+2. Touchez **Ajouter une salle**, donnez à la salle un nom, son **Type de salle** et sa **Capacité**, puis enregistrez.
+
+**Bon à savoir**
+
+- La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
+- Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners)
+
+### Intervenants
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Intervenants**.
+2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**.
+3. Ajoutez ses horaires et ses exceptions (ci-dessous), puis enregistrez.
+
+**Bon à savoir**
+
+- Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
+- La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
+- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+
+#### Horaires et exceptions
+
+**Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
+
+**Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
 ### Registres de confidentialité
 
@@ -5519,6 +5572,10 @@ Où la TVA de ce service est due. **Rattaché aux locaux**, la valeur par défau
 #### Actif
 
 Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encore être vendu. Désactivez-le pour ce qui est arrêté ; la liste le grise et écrit **Inactif**.
+
+#### Proposée en séance
+
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
 
 ### Accessoires
 

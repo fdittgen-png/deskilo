@@ -85,6 +85,7 @@ abstract final class HelpAnchor {
   static const moneyTillDrawerCount = 'user.money.till-drawer.count';
   static const moneyTillDrawerDifference = 'user.money.till-drawer.difference';
   static const moneyTillDrawerDayClose = 'user.money.till-drawer.day-close';
+  static const moneyTillDrawerTse = 'user.money.till-drawer.tse'; // #4369 the German TSE
   static const moneyTillLayout = 'user.money.till-layout';
   static const moneyTillLayoutCanvas = 'user.money.till-layout.canvas';
   static const moneyTillLayoutCatalogue = 'user.money.till-layout.catalogue';
@@ -393,6 +394,12 @@ abstract final class HelpAnchor {
   static const masterDataPlaces = 'user.workspace.master-data.places';
   static const masterDataPartners = 'user.workspace.master-data.partners';
   static const masterDataOrganisation = 'user.workspace.master-data.organisation';
+
+  /// #3630 -- the rooms sessions are given in, the practitioners, their hours, and a service offered as a session.
+  static const sessionRooms = 'user.sessions.rooms';
+  static const sessionPractitioners = 'user.sessions.practitioners';
+  static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
+  static const serviceSession = 'user.money.services.session';
 
   /// The free-text address a paper document prints.
   static const workspaceAddress = 'user.workspace.settings.address';

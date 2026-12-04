@@ -161,6 +161,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.tillCategories,
       // #4372
       WorkspaceFeature.counterTagSales,
+      // #4369
+      WorkspaceFeature.counterTseDe,
     ]),
   ]),
   // #4449 — the goods the business keeps, moves, counts and traces: out of pricing, into a process of their own.
@@ -226,6 +228,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.numberSequences,
       WorkspaceFeature.standaloneInvoicing,
       WorkspaceFeature.invoiceCreditNotes, // #4558
+      WorkspaceFeature.goodsDelivery, // #4561
       // #4164 — beside the invoices: whom they are made out to.
       WorkspaceFeature.billingCustomers,
             // #4166 — before the invoices: the offer that becomes the first one.

@@ -3418,6 +3418,12 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Verkäufe (neunzehn bar, einer per Karte, deren Antwort verloren ging und aus dem Journal des Terminals gelesen wurde; zwei mit an der Waage gewogenen Bohnen, einer mit einem Rabatt, den eine vorgesetzte Person freigab), 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 952,14 gezählt gegen 952,64 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
 
+#### TSE (Deutschland)
+
+In Deutschland ist ein Verkauf an der Kasse abgeschlossen, sobald eine TSE (technische Sicherheitseinrichtung) ihn signiert. Mit **TSE an der Kasse (Deutschland)** verbindet ein deutscher Betrieb seine Cloud-TSE von fiskaly SIGN DE: Die Kassenschublade bietet **TSE (Deutschland)** an, wer die Standorte verwaltet, und nur der Inhaber verbindet sie. Der Inhaber gibt die **TSS-ID** ein, die fiskaly für die TSS anzeigt, wählt **Test** oder **Live** und gibt **API-Schlüssel**, **API-Geheimnis** und **Admin-PIN der TSS** einmal ein: Sie bleiben auf dem Server und werden nie wieder angezeigt. Beim erneuten Öffnen zeigt jedes Feld, dass es gesetzt ist; leer gelassen bleibt der gesetzte Wert. Wer sonst die Standorte verwaltet, sieht, ob die TSE verbunden ist, wie viele Kassen signieren und wie viele TSE-Ausfälle offen sind, und erfährt, dass nur der Inhaber sie verbindet.
+
+Jeder Verkauf einer deutschen Kasse wird dann beim Abschließen signiert; hat die Kasse die TSE noch nicht erreicht, fragt sie sie ein weiteres Mal, bevor sie den Verkauf verweigert, nie in einer Schleife. Der Beleg druckt die TSE-Transaktion, ihren Start und ihr Ende, den Signaturzähler, die Signatur, die Seriennummer der TSE und die der Kasse sowie den QR-Code der TSE. Ist die TSE nicht erreichbar, ist der Verkauf trotzdem abgeschlossen, der Ausfall wird festgehalten, und der Beleg druckt **TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert**. In der Demo ist die Kasse des Hauses in Leipzig eine deutsche Kasse: ein Becher, von der TSE signiert, und ein zweiter, verkauft, während die TSE nicht erreichbar war.
+
 ### Die Tasten der Kasse in Kategorien gruppieren
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4349,6 +4355,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Lagerorte**, wo die Waren lagern, und **Kassen**: die Kassen am Tresen, jede mit ihrer Tastenbelegung, und **Geräte**: die Kassenterminals, jedes per QR-Code oder Code verbunden (siehe [Geräte](help:user.workspace.settings.devices)).
 
+**Kursräume**: siehe [Kursräume](help:user.sessions.rooms).
+
 #### Geschäftspartner
 
 **Lieferanten** und **Rechnungskunden**.
@@ -4357,7 +4365,52 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Standorte**: die Adressen des Unternehmens und die Ebenen an jeder.
 
+**Fachkräfte**: siehe [Fachkräfte](help:user.sessions.practitioners).
+
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](help:user.workspace.settings.privacy-records)).
+
+### Kursräume
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie viele Personen jeder fasst.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Kursräume**.
+2. Tippen Sie auf **Raum hinzufügen**, geben Sie dem Raum einen Namen, seine **Raumart** und seine **Kapazität**, und speichern Sie.
+
+**Gut zu wissen**
+
+- Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
+- Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
+- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art.
+
+**Siehe auch:** [Fachkräfte](help:user.sessions.practitioners)
+
+### Fachkräfte
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wann sie arbeitet.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Fachkräfte**.
+2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**.
+3. Fügen Sie die Zeiten und Ausnahmen hinzu (unten) und speichern Sie.
+
+**Gut zu wissen**
+
+- Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
+- Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
+- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+
+#### Zeiten und Ausnahmen
+
+**Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
+
+**Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
 ### Datenschutzverzeichnisse
 
@@ -5519,6 +5572,10 @@ Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeite
 #### Aktiv
 
 Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch verkauft werden kann. Schalten Sie ihn bei einer eingestellten Leistung aus; die Liste graut sie aus und schreibt **Inaktiv**.
+
+#### Als Sitzung angeboten
+
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
 ### Zubehör
 

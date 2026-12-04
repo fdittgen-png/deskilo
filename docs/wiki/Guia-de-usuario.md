@@ -3584,6 +3584,13 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Guardar en A4 para la contabilidad** guarda el informe en PDF en una hoja A4, en cualquier dispositivo y sea cual sea el papel de la caja. En la Demo, el sábado del mostrador ya está cerrado: abierto con 150,00, veinte ventas (diecinueve en efectivo, una con tarjeta cuya respuesta se perdió y se leyó del diario del terminal; dos con café pesado en la balanza, una con un descuento que aprobó un responsable), 12,40 de leche de avena pagados desde el cajón por su factura, y 952,14 contados frente a 952,64 esperados; los 0,50 que faltan se cerraron con **Coin dropped**.
 
+<!-- anchor: user.money.till-drawer.tse -->
+#### TSE (Alemania)
+
+En Alemania, una venta en caja es definitiva en cuanto una TSE (dispositivo técnico de seguridad) la firma. Con **TSE en la caja (Alemania)** activada, un negocio alemán conecta su TSE en la nube de fiskaly SIGN DE: el cajón de caja ofrece **TSE (Alemania)** a quien gestiona los sitios, y solo el propietario la conecta. El propietario introduce el **ID de la TSS** que fiskaly muestra para la TSS, elige **Prueba** o **Producción**, e introduce una vez la **Clave de API**, el **Secreto de API** y el **PIN de administración de la TSS**: quedan en el servidor y no se vuelven a mostrar. Al abrirla de nuevo, cada uno indica que está definido; dejado vacío, conserva el definido. Otra persona que gestiona los sitios ve si la TSE está conectada, cuántas cajas firman y cuántos fallos de la TSE están abiertos, y se le indica que solo el propietario la conecta.
+
+Cada venta de una caja alemana se firma entonces al finalizarla; si la caja aún no ha alcanzado la TSE, la consulta una vez más antes de rechazar la venta, nunca en bucle. El ticket imprime la transacción TSE, su inicio y su fin, el contador de firmas, la firma, el número de serie de la TSE y el de la caja, y el código QR de la TSE. Cuando la TSE no responde, la venta sigue siendo definitiva, el fallo queda registrado y el ticket imprime **Fallo de la TSE: este ticket no está firmado por la TSE**. En la Demo, la caja de la casa de Leipzig es alemana: una taza firmada por la TSE y una segunda vendida mientras la TSE no respondía.
+
 <!-- anchor: user.money.till-categories -->
 ### Agrupar las teclas de la caja en categorías
 
@@ -4573,6 +4580,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Ubicaciones**, donde se guardan las mercancías, y **Cajas**: las cajas del mostrador, cada una con la disposición de sus teclas, y **Dispositivos**: los terminales de caja, cada uno conectado por su código QR o su código (véase [Dispositivos](#dispositivos)).
 
+**Salas de sesiones**: véase [Salas de sesiones](#salas-de-sesiones).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Socios comerciales
 
@@ -4583,7 +4592,55 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Sedes**: las direcciones de la empresa y las plantas de cada una.
 
+**Profesionales**: véase [Profesionales](#profesionales).
+
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](#registros-de-privacidad)).
+
+<!-- anchor: user.sessions.rooms -->
+### Salas de sesiones
+
+**Público:** Administrador/a · Propietario
+
+Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en cada una.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Salas de sesiones**.
+2. Toque **Añadir una sala**, dé a la sala un nombre, su **Tipo de sala** y su **Capacidad**, y guarde.
+
+**Conviene saber**
+
+- La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
+- Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
+- El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera.
+
+**Véase también:** [Profesionales](#profesionales)
+
+<!-- anchor: user.sessions.practitioners -->
+### Profesionales
+
+**Público:** Administrador/a · Propietario
+
+Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Profesionales**.
+2. Toque **Añadir un profesional**, rellene **Nombre mostrado** y **Unas líneas de presentación**, y elija los **Servicios que imparte**.
+3. Añada su horario y sus excepciones (abajo) y guarde.
+
+**Conviene saber**
+
+- Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
+- La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
+- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Horario y excepciones
+
+**Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
+
+**Véase también:** [Salas de sesiones](#salas-de-sesiones) · [Ofrecido como sesión](#ofrecido-como-sesión)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
@@ -5811,6 +5868,11 @@ Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor po
 #### Activo
 
 Al editar un servicio, el interruptor **Activo** decide si todavía se puede vender. Desactívelo para algo que ya no se ofrece; la lista lo atenúa y escribe **Inactivo**.
+
+<!-- anchor: user.money.services.session -->
+#### Ofrecido como sesión
+
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
 <!-- anchor: user.money.accessories -->
 ### Accesorios

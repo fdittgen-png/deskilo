@@ -1,0 +1,4 @@
+{
+  "featureGoodsDeliveryTitle": "Entregas de mercancías",
+  "featureGoodsDeliveryDesc": "Una factura puede emitirse antes de que salgan sus mercancías: salen en una entrega propia, una entrega puede tomar parte de una línea, y la factura de un presupuesto aceptado no vuelve a sacar lo ya entregado. Desactivado, las mercancías salen al emitirse su factura."
+}
