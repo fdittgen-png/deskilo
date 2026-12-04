@@ -302,7 +302,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.counterTillSessions,
-    availableIn: {'FR'},
+    availableIn: featureCountriesFrance,
     defaultOn: false,
     since: 1071,
   ),

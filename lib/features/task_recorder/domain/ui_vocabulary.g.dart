@@ -10638,6 +10638,8 @@ const Set<String> uiLabelKeys = {
   'featureCounterCashReasonsTitle',
   'featureCounterEmbeddedTerminalDesc',
   'featureCounterEmbeddedTerminalTitle',
+  'featureCounterIscaFrDesc',
+  'featureCounterIscaFrTitle',
   'featureCounterOfflineCashDesc',
   'featureCounterOfflineCashTitle',
   'featureCounterReceiptPrinterDesc',
