@@ -118,6 +118,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.counterTagSales,
   // #4369 — a German till's TSE is asked for, under till sessions.
   WorkspaceFeature.counterTseDe,
+  // #4371 — a French till's journal is asked for, under till sessions.
+  WorkspaceFeature.counterIscaFr,
   // #4537 — a count's coded reason is asked for, under the counts.
   WorkspaceFeature.stockCountReasons,
   // #4165 — a customer invoice without a member-month is asked for.
@@ -322,6 +324,7 @@ void main() {
       'tillCategories': true,
       'counterTagSales': true,
       'counterTseDe': true,
+      'counterIscaFr': true,
       'stockCountReasons': true,
       'accountingExportProfiles': true,
       'privacyRecords': true,

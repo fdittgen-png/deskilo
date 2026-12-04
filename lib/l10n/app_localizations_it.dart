@@ -13034,6 +13034,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminali di cassa';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Giornale di cassa (Francia)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.';
 
@@ -44912,6 +44919,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
 
   @override
+  String get tillJournalKept =>
+      'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String get tillJournalOff =>
+      'Questa attività ha in Francia l\'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mese si chiude come AAAA-MM e un anno come AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.',
+      one: 'Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in giacenza';
   }
@@ -45559,6 +45590,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Prova: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).';
 
   @override
   String get tillReadinessOffline =>

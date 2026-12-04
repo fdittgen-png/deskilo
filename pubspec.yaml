@@ -147,6 +147,9 @@ dependencies:
   # #1310 — SHA-256 of every stored file in the workspace export manifest.
   # BSD-3, Dart team, already in the tree transitively; now named directly.
   crypto: ^3.0.7
+  # #4371 — the till journal's ECDSA P-256 signatures, checked with the business's
+  # public key. Pure Dart, MIT, already in the tree transitively; now named directly.
+  pointycastle: ^4.0.0
 
   # XML import file picking (#165) — Flutter-official, BSD-3; the Android
   # implementation rides the Storage Access Framework, no GMS.

@@ -20916,6 +20916,18 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get featureCounterEmbeddedTerminalTitle;
 
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.'**
+  String get featureCounterIscaFrDesc;
+
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal (France)'**
+  String get featureCounterIscaFrTitle;
+
   /// #4373 feature description
   ///
   /// In en, this message translates to:
@@ -71534,6 +71546,30 @@ abstract class AppLocalizations {
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
 
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
+  String get tillJournalKept;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.'**
+  String get tillJournalOff;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A month is closed as YYYY-MM and a year as YYYY.'**
+  String get tillJournalPeriodInvalid;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}'**
+  String tillJournalUnsigned(int entries);
+
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///
   /// In en, this message translates to:
@@ -72571,6 +72607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proof: {evidence}'**
   String tillReadinessEvidence(String evidence);
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.'**
+  String get tillReadinessNotCertified;
 
   /// #4184 the counter readiness
   ///

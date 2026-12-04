@@ -98,6 +98,7 @@
         "configurationTransfer": false,
         "counterCashReasons": false,
         "counterEmbeddedTerminal": false,
+        "counterIscaFr": false,
         "counterOfflineCash": false,
         "counterReceiptPrinter": false,
         "counterReceipts": false,

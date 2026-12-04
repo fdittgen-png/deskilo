@@ -205,6 +205,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.tillCategories => l10n.featureTillCategoriesTitle,
       WorkspaceFeature.counterTagSales => l10n.featureCounterTagSalesTitle,
       WorkspaceFeature.counterTseDe => l10n.featureCounterTseDeTitle,
+      WorkspaceFeature.counterIscaFr => l10n.featureCounterIscaFrTitle,
       WorkspaceFeature.stockCountReasons => l10n.featureStockCountReasonsTitle,
       WorkspaceFeature.goodsDelivery => l10n.featureGoodsDeliveryTitle,
 };

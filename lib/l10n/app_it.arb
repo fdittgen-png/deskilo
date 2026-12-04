@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Motivi di contante",
   "featureCounterEmbeddedTerminalDesc": "Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.",
   "featureCounterEmbeddedTerminalTitle": "Terminali di cassa",
+  "featureCounterIscaFrDesc": "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Giornale di cassa (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"
@@ -26235,6 +26243,27 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillJournalKept": "Il giornale di cassa resta com'è stato scritto: nulla viene modificato o cancellato.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Questa attività ha in Francia l'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Un mese si chiude come AAAA-MM e un anno come AAAA.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.} other{{entries} registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
@@ -26673,6 +26702,10 @@
   "tillReadinessCase": "Paese {country}, caso dichiarato: {declaration}",
   "tillReadinessConfirmed": "Confermata da un professionista fiscale.",
   "tillReadinessEvidence": "Prova: {evidence}",
+  "tillReadinessNotCertified": "Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Una vendita richiede una connessione: la cassa non vende offline, e una vendita la cui risposta è andata persa attende di essere confermata.",
   "tillReadinessOpen": "Disponibilità e impostazioni della cassa",
   "tillReadinessSettings": "Impostazioni della cassa",

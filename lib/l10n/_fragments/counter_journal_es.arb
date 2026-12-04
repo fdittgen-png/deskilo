@@ -1,0 +1,35 @@
+{
+  "tillJournalKept": "El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalOff": "Esta empresa tiene en Francia la obligación de caja registradora: active el diario de caja (Francia) en Ajustes › Funciones antes de que la caja venda, cuente o cierre.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{Un asiento de este periodo espera aún su firma. Se firma en uno o dos minutos; cierre el periodo después.} other{{entries} asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalPeriodInvalid": "Un mes se cierra como AAAA-MM y un año como AAAA.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillReadinessNotCertified": "Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Diario de caja (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrDesc": "Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  }
+}

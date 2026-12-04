@@ -40,6 +40,9 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.counterTseDe:
       'Germany only: off in the head (FR), on in the Leipzig house (ws-2), '
       'where its scenario is performed (#4369); left off in the other houses',
+  WorkspaceFeature.counterIscaFr:
+      '#4371: the server and the flag land first; the Demo\'s French till journal (a sale, a day close, an archive '
+      'verified) arrives with its screens, which turn it on in the head and remove this',
   WorkspaceFeature.recordingPrivacy:
       'recording privacy is the mode itself, not a switch beside it: on, '
       'every name the Demo prints is replaced by an invented one from the '

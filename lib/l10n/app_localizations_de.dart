@@ -13058,6 +13058,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Kassenterminals';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Kassenjournal (Frankreich)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Bei verlorener Verbindung verkauft die Kasse weiter gegen Bargeld, speichert jeden Verkauf auf dem Gerät und sendet die Verkäufe der Reihe nach, sobald die Verbindung zurück ist. Andere Zahlarten warten auf die Verbindung.';
 
@@ -44999,6 +45006,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
 
   @override
+  String get tillJournalKept =>
+      'Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.';
+
+  @override
+  String get tillJournalOff =>
+      'Für dieses Unternehmen gilt in Frankreich eine Kassenpflicht: Schalten Sie das Kassenjournal (Frankreich) unter Einstellungen › Funktionen ein, bevor die Kasse verkauft, zählt oder abschließt.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Ein Monat wird als JJJJ-MM abgeschlossen, ein Jahr als JJJJ.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+      one: 'Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity auf Lager';
   }
@@ -45642,6 +45673,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Nachweis: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).';
 
   @override
   String get tillReadinessOffline =>

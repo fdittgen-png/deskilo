@@ -12936,6 +12936,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Till boards';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Till journal (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.';
 
@@ -44491,6 +44498,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillFailed => 'The till could not do that. Try again.';
 
   @override
+  String get tillJournalKept =>
+      'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String get tillJournalOff =>
+      'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'A month is closed as YYYY-MM and a year as YYYY.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.',
+      one: 'One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in stock';
   }
@@ -45126,6 +45157,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Proof: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
   @override
   String get tillReadinessOffline =>

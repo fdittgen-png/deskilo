@@ -103,6 +103,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterTagSales,
   // #4369 — the TSE is connected on the till drawer, by the owner, with the secrets fiskaly gave them; not in the questionnaire.
   WorkspaceFeature.counterTseDe,
+  // #4371 — the journal is turned on in Features; its key is made by the signer, its closes are made on the till drawer.
+  WorkspaceFeature.counterIscaFr,
   // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
   WorkspaceFeature.stockCountReasons,
   // #4561 — a delivery is made from its invoice or quote; nothing to set up.

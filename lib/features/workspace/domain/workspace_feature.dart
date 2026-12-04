@@ -457,6 +457,7 @@ enum WorkspaceFeature {
   counterTagSales,
   goodsDelivery,
   counterTseDe,
+  counterIscaFr,
   sessionPasses;
 
   /// The key of this feature inside `workspaces.feature_flags`.

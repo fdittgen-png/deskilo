@@ -13026,6 +13026,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminales de caja';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Diario de caja (Francia)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Si se pierde la conexión, la caja sigue vendiendo en efectivo, guarda cada venta en el dispositivo y envía las ventas en orden cuando vuelve la conexión. Los demás medios de pago esperan la conexión.';
 
@@ -44857,6 +44864,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
 
   @override
+  String get tillJournalKept =>
+      'El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.';
+
+  @override
+  String get tillJournalOff =>
+      'Esta empresa tiene en Francia la obligación de caja registradora: active el diario de caja (Francia) en Ajustes › Funciones antes de que la caja venda, cuente o cierre.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mes se cierra como AAAA-MM y un año como AAAA.';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries asientos de este periodo esperan aún su firma. Se firman en uno o dos minutos; cierre el periodo después.',
+      one: 'Un asiento de este periodo espera aún su firma. Se firma en uno o dos minutos; cierre el periodo después.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity en existencias';
   }
@@ -45500,6 +45531,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Prueba: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.';
 
   @override
   String get tillReadinessOffline =>

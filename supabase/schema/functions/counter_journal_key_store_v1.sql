@@ -1,0 +1,26 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.counter_journal_key_store_v1(p_workspace_id uuid, p_public_key text, p_private_key text)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'vault'
+AS $function$
+declare
+  v_id uuid;
+  v_secret uuid;
+  v_name text := public.counter_journal_key_secret_name(p_workspace_id);
+begin
+  update public.counter_journal_keys set retired_at = now() where workspace_id = p_workspace_id and retired_at is null;
+  insert into public.counter_journal_keys (workspace_id, public_key, fingerprint)
+  values (p_workspace_id, p_public_key, encode(extensions.digest(decode(p_public_key, 'base64'), 'sha256'), 'hex'))
+  returning id into v_id;
+  select id into v_secret from vault.secrets where name = v_name;
+  if v_secret is null then
+    perform vault.create_secret(p_private_key, v_name, 'DesKilo till journal signing key');
+  else
+    perform vault.update_secret(v_secret, p_private_key);
+  end if;
+  return v_id;
+end;
+$function$

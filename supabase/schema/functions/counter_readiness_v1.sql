@@ -27,8 +27,11 @@ begin
   for o in select * from public.counter_country_operations x
             where x.country_code = v_country and x.regime = v_regime
             order by array_position(array['issue_receipt', 'correct_receipt', 'reconcile_tender', 'sign_fiscal', 'export_fiscal'], x.operation) loop
-    v_eff := case when o.outcome = 'supported' and o.adapter = any (public.counter_adapters()) then 'supported' else 'unavailable' end;
-    v_why := case when o.outcome <> 'supported' then 'unavailable' when v_eff = 'unavailable' then 'adapter_missing' else '' end;
+    v_eff := case when o.outcome = 'supported' and o.adapter = any (public.counter_adapters())
+                       and public.counter_adapter_on(p_workspace_id, o.adapter) then 'supported' else 'unavailable' end;
+    v_why := case when o.outcome <> 'supported' then 'unavailable'
+                  when not (o.adapter = any (public.counter_adapters())) then 'adapter_missing'
+                  when v_eff = 'unavailable' then 'adapter_off' else '' end;
     v_ops := v_ops || jsonb_build_array(jsonb_build_object(
       'operation', o.operation, 'outcome', v_eff, 'registry_outcome', o.outcome, 'reason', v_why, 'note', o.reason,
       'specification', o.specification, 'specification_version', o.specification_version, 'effective_from', o.effective_from,
