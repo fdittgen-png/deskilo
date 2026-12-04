@@ -5065,6 +5065,45 @@
   "decorWindow": "Ventana",
   "defaultPeriodNone": "Sin preferencia (día completo)",
   "defaultPeriodTitle": "Período de reserva predeterminado",
+  "deliveryNoteDeliveredOn": "Entregado el {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Entregado el",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "Para {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "Para",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "quedan {left} por entregar",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Por entregar",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Explorar el espacio de demostración",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -18719,6 +18758,19 @@
     "description": "#3673 customer statement: reportDocCustomerStatement"
   },
   "reportDocCustomerStatementPeriod": "Extracto de un periodo",
+  "reportDocDeliveryNote": "Albarán",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Albarán {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocGeneralLedger": "Libro mayor",
   "reportDocJournals": "Diarios",
   "reportDocPayments": "Informe de pagos",

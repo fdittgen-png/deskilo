@@ -14153,6 +14153,42 @@ abstract class AppLocalizations {
   /// **'Default booking period'**
   String get defaultPeriodTitle;
 
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on {date}'**
+  String deliveryNoteDeliveredOn(String date);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on'**
+  String get deliveryNoteDeliveredOnLabel;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'For {source}'**
+  String deliveryNoteFor(String source);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get deliveryNoteForLabel;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'{left} left to deliver'**
+  String deliveryNoteLeft(String left);
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Left to deliver'**
+  String get deliveryNoteLeftLabel;
+
   /// #1379 demo entry: demoEntryAction
   ///
   /// In en, this message translates to:
@@ -51569,6 +51605,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statement for a period'**
   String get reportDocCustomerStatementPeriod;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note'**
+  String get reportDocDeliveryNote;
+
+  /// #4561 the delivery note
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note {source}'**
+  String reportDocDeliveryNoteTitle(String source);
 
   /// Report kind (#2376): the general ledger
   ///

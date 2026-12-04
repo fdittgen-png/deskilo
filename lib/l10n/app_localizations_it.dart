@@ -8961,6 +8961,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get defaultPeriodTitle => 'Periodo di prenotazione predefinito';
 
   @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Consegnato il $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Consegnato il';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'Per $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'Per';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left ancora da consegnare';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Da consegnare';
+
+  @override
   String get demoEntryAction => 'Esplora lo spazio dimostrativo';
 
   @override
@@ -32524,6 +32548,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportDocCustomerStatementPeriod => 'Estratto conto di un periodo';
+
+  @override
+  String get reportDocDeliveryNote => 'Documento di trasporto';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Documento di trasporto $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'Libro mastro';
