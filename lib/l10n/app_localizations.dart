@@ -20916,6 +20916,18 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get featureCounterEmbeddedTerminalTitle;
 
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.'**
+  String get featureCounterIscaFrDesc;
+
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal (France)'**
+  String get featureCounterIscaFrTitle;
+
   /// #4373 feature description
   ///
   /// In en, this message translates to:
@@ -22529,6 +22541,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
+
+  /// #3633 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.'**
+  String get featureSessionPassesDesc;
+
+  /// #3633 the feature: what pays for a studio's session
+  ///
+  /// In en, this message translates to:
+  /// **'Session passes'**
+  String get featureSessionPassesTitle;
 
   /// #3630 what the feature does, on the features screen.
   ///
@@ -50130,17 +50154,77 @@ abstract class AppLocalizations {
   /// **'An appointment is for one person.'**
   String get refusalSessionAppointmentCapacity;
 
+  /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.'**
+  String get refusalSessionAppointmentNotTimetabled;
+
+  /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
+  ///
+  /// In en, this message translates to:
+  /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
+  String get refusalSessionBookedChangeWaits;
+
+  /// #3631 a refusal of the timetable: refusalSessionClosedDay
+  ///
+  /// In en, this message translates to:
+  /// **'The business is closed on that day.'**
+  String get refusalSessionClosedDay;
+
   /// #3630 the refusal of the session model (1065): refusalSessionConsent
   ///
   /// In en, this message translates to:
   /// **'Only the practitioner can agree to appear on the public page.'**
   String get refusalSessionConsent;
 
+  /// #3631 a refusal of the timetable: refusalSessionCourseSeriesRequired
+  ///
+  /// In en, this message translates to:
+  /// **'A course is put on the timetable as its series.'**
+  String get refusalSessionCourseSeriesRequired;
+
+  /// #3631 a refusal of the timetable: refusalSessionEntryChanged
+  ///
+  /// In en, this message translates to:
+  /// **'This timetable entry was changed meanwhile: open it again to see what it holds now.'**
+  String get refusalSessionEntryChanged;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'These dates overlap a freeze of the same pass.'**
+  String get refusalSessionFreezeOverlap;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'A freeze starts today or later.'**
+  String get refusalSessionFreezePast;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'This pass cannot be frozen for these dates.'**
+  String get refusalSessionFreezeRefused;
+
   /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
   ///
   /// In en, this message translates to:
   /// **'A practitioner is linked to a member from the member\'s own record.'**
   String get refusalSessionMemberLink;
+
+  /// #3631 a refusal of the timetable: refusalSessionNotARecurrence
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has no session on that day.'**
+  String get refusalSessionNotARecurrence;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing this person holds pays for this session.'**
+  String get refusalSessionNothingToTake;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
@@ -50177,6 +50261,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This service is not offered as a class, an appointment or a course.'**
   String get refusalSessionServiceNotOffered;
+
+  /// #3631 a refusal of the timetable: refusalSessionSharedRoomPending
+  ///
+  /// In en, this message translates to:
+  /// **'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.'**
+  String get refusalSessionSharedRoomPending;
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
@@ -71498,6 +71588,102 @@ abstract class AppLocalizations {
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
 
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}'**
+  String tillJournalArchiveBroken(int count);
+
+  /// #4371 the file type a kept archive is picked as
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal archive (ZIP)'**
+  String get tillJournalArchiveFileType;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'This archive of {period} holds together: every entry is chained on the one before, and every signature holds with the business\'s public key.'**
+  String tillJournalArchiveHolds(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a till journal archive.'**
+  String get tillJournalArchiveUnreadable;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Close {period}'**
+  String tillJournalCloseMonth(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'{period} is closed.'**
+  String tillJournalClosed(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Closed periods'**
+  String get tillJournalClosesTitle;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
+  String get tillJournalKept;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'No month or year is closed yet.'**
+  String get tillJournalNoClose;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.'**
+  String get tillJournalOff;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A month is closed as YYYY-MM and a year as YYYY.'**
+  String get tillJournalPeriodInvalid;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Save the archive'**
+  String get tillJournalSaveArchive;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get tillJournalSigned;
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}'**
+  String tillJournalUnsigned(int entries);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Verify an archive'**
+  String get tillJournalVerify;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for its signature'**
+  String get tillJournalWaitsSignature;
+
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///
   /// In en, this message translates to:
@@ -72535,6 +72721,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proof: {evidence}'**
   String tillReadinessEvidence(String evidence);
+
+  /// #4371 the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.'**
+  String get tillReadinessNotCertified;
 
   /// #4184 the counter readiness
   ///

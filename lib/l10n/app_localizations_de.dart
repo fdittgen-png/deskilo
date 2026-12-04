@@ -13058,6 +13058,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Kassenterminals';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Kassenjournal (Frankreich)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Bei verlorener Verbindung verkauft die Kasse weiter gegen Bargeld, speichert jeden Verkauf auf dem Gerät und sendet die Verkäufe der Reihe nach, sobald die Verbindung zurück ist. Andere Zahlarten warten auf die Verbindung.';
 
@@ -14016,6 +14023,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
+
+  @override
+  String get featureSessionPassesDesc =>
+      'Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.';
+
+  @override
+  String get featureSessionPassesTitle => 'Sitzungskarten';
 
   @override
   String get featureSessionsDesc =>
@@ -31652,12 +31666,52 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin ist für eine Person.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
+
+  @override
+  String get refusalSessionClosedDay =>
+      'Das Unternehmen ist an diesem Tag geschlossen.';
+
+  @override
   String get refusalSessionConsent =>
       'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
 
   @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.';
+
+  @override
+  String get refusalSessionFreezeOverlap =>
+      'Diese Daten überschneiden sich mit einer Pause derselben Karte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Eine Pause beginnt heute oder später.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Diese Karte kann für diese Daten nicht pausiert werden.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Dieser Eintrag hat an diesem Tag keine Sitzung.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -31682,6 +31736,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.';
 
   @override
   String get refusalStockConfig =>
@@ -44976,6 +45034,83 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dieses Archiv ist nicht vollständig: $count Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.',
+      one: 'Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType => 'Kassenjournal-Archiv (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'Dieses Archiv von $period ist vollständig: jeder Eintrag ist mit dem vorigen verkettet und jede Signatur gilt mit dem öffentlichen Schlüssel des Unternehmens.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'Diese Datei ist kein Kassenjournal-Archiv.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return '$period abschließen';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period ist abgeschlossen.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Abgeschlossene Zeiträume';
+
+  @override
+  String get tillJournalKept =>
+      'Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.';
+
+  @override
+  String get tillJournalNoClose =>
+      'Noch kein Monat und kein Jahr ist abgeschlossen.';
+
+  @override
+  String get tillJournalOff =>
+      'Für dieses Unternehmen gilt in Frankreich eine Kassenpflicht: Schalten Sie das Kassenjournal (Frankreich) unter Einstellungen › Funktionen ein, bevor die Kasse verkauft, zählt oder abschließt.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Ein Monat wird als JJJJ-MM abgeschlossen, ein Jahr als JJJJ.';
+
+  @override
+  String get tillJournalSaveArchive => 'Archiv speichern';
+
+  @override
+  String get tillJournalSigned => 'Signiert';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries Einträge dieses Zeitraums warten noch auf ihre Signatur. Sie werden in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+      one: 'Ein Eintrag dieses Zeitraums wartet noch auf seine Signatur. Er wird in ein bis zwei Minuten signiert; schließen Sie den Zeitraum danach erneut ab.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalVerify => 'Ein Archiv prüfen';
+
+  @override
+  String get tillJournalWaitsSignature => 'Wartet auf die Signatur';
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity auf Lager';
   }
@@ -45619,6 +45754,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Nachweis: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).';
 
   @override
   String get tillReadinessOffline =>

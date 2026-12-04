@@ -123,6 +123,11 @@ verify_jwt = true
 [functions.mollie-settlements]
 verify_jwt = true
 
+# #4371 — the French till journal's signer; the database job calls it
+# through the gateway with the anon key and the Vault secret.
+[functions.counter-journal-sign]
+verify_jwt = true
+
 # #3510 — the schedule's side of the Mollie settlements; the database job
 # calls it through the gateway with the anon key and the Vault secret.
 [functions.settlement-poll]

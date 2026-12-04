@@ -17240,6 +17240,14 @@
   "@featureCounterEmbeddedTerminalTitle": {
     "description": "#4466 the till boards feature"
   },
+  "featureCounterIscaFrDesc": "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Till journal (France)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"
@@ -18372,6 +18380,14 @@
   "featureServicesDesc": "Service catalog and consumption tracking.",
   "@featureServicesDesc": {
     "description": "One-line description under the Services switch"
+  },
+  "featureSessionPassesDesc": "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.",
+  "@featureSessionPassesDesc": {
+    "description": "#3633 what the feature does"
+  },
+  "featureSessionPassesTitle": "Session passes",
+  "@featureSessionPassesTitle": {
+    "description": "#3633 the feature: what pays for a studio's session"
   },
   "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
   "@featureSessionsDesc": {
@@ -41202,13 +41218,53 @@
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
   },
+  "refusalSessionAppointmentNotTimetabled": "An appointment is not put on the timetable: it is taken in the practitioner's free time.",
+  "@refusalSessionAppointmentNotTimetabled": {
+    "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
+  },
+  "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
+  "@refusalSessionBookedChangeWaits": {
+    "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
+  },
+  "refusalSessionClosedDay": "The business is closed on that day.",
+  "@refusalSessionClosedDay": {
+    "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
+  },
   "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
   "@refusalSessionConsent": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
   },
+  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "@refusalSessionCourseSeriesRequired": {
+    "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
+  },
+  "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
+  "@refusalSessionEntryChanged": {
+    "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
+  },
+  "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
+  "@refusalSessionFreezeOverlap": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezePast": "A freeze starts today or later.",
+  "@refusalSessionFreezePast": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionFreezeRefused": "This pass cannot be frozen for these dates.",
+  "@refusalSessionFreezeRefused": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionNotARecurrence": "This entry has no session on that day.",
+  "@refusalSessionNotARecurrence": {
+    "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
+  },
+  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "@refusalSessionNothingToTake": {
+    "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {
@@ -41233,6 +41289,10 @@
   "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
   "@refusalSessionServiceNotOffered": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
+  },
+  "refusalSessionSharedRoomPending": "This room is shared with the places that are booked: it cannot hold timetabled sessions yet.",
+  "@refusalSessionSharedRoomPending": {
+    "description": "#3631 a refusal of the timetable: refusalSessionSharedRoomPending"
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {
@@ -57956,6 +58016,95 @@
   "@tillFailed": {
     "description": "#4366 the till"
   },
+  "tillJournalArchiveBroken": "{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveFileType": "Till journal archive (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
+  },
+  "tillJournalArchiveHolds": "This archive of {period} holds together: every entry is chained on the one before, and every signature holds with the business's public key.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "This file is not a till journal archive.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalCloseMonth": "Close {period}",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosed": "{period} is closed.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Closed periods",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalKept": "The till journal is kept as it was written: nothing in it is changed or deleted.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalNoClose": "No month or year is closed yet.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalOff": "This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "A month is closed as YYYY-MM and a year as YYYY.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalSaveArchive": "Save the archive",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Signed",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalVerify": "Verify an archive",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Waits for its signature",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
+  },
   "tillKeyInStock": "{quantity} in stock",
   "@tillKeyInStock": {
     "description": "#4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted",
@@ -58788,6 +58937,10 @@
         "type": "String"
       }
     }
+  },
+  "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "A sale needs a connection: the till does not sell offline, and a sale whose answer was lost waits to be confirmed.",
   "@tillReadinessOffline": {

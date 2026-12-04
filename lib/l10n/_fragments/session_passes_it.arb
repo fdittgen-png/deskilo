@@ -1,0 +1,8 @@
+{
+  "featureSessionPassesTitle": "Carnet di sessioni",
+  "featureSessionPassesDesc": "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date.",
+  "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
+  "refusalSessionFreezeOverlap": "Queste date si sovrappongono a una sospensione dello stesso carnet.",
+  "refusalSessionFreezePast": "Una sospensione inizia oggi o più tardi.",
+  "refusalSessionFreezeRefused": "Questo carnet non può essere sospeso per queste date."
+}

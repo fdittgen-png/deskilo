@@ -15,6 +15,9 @@ const featureCountriesEu = '@eu';
 /// #4369 -- where a German law asks a feature (the TSE at the till, § 146a AO): Germany alone.
 const featureCountriesGermany = {'DE'};
 
+/// #4371 -- where a French law asks a feature (the unalterable till journal, art. 286 I 3° bis CGI): France alone.
+const featureCountriesFrance = {'FR'};
+
 /// Whether a feature declared available in [availableIn] (null = everywhere)
 /// is available in [country] (an ISO 3166-1 alpha-2 code; null or empty
 /// means the country is not known, which restricts nothing).

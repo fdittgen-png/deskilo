@@ -1,0 +1,24 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.counter_journal_sign_v1(p_entry_id uuid, p_signature text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_key uuid;
+begin
+  if p_signature !~ '^[A-Za-z0-9+/]{86}==$' then
+    perform public.refuse('DKL17', '{"reason": "signature_format"}'::jsonb, 'a signature is base64 of r and s (64 bytes)');
+  end if;
+  select k.id into v_key from public.counter_journal_keys k join public.counter_journal_entries e on e.workspace_id = k.workspace_id
+   where e.id = p_entry_id and k.retired_at is null;
+  if v_key is null then
+    perform public.refuse('DKL17', '{"reason": "no_key"}'::jsonb, 'no signing key for this business');
+  end if;
+  update public.counter_journal_entries
+     set signature = p_signature, signature_algo = 1, key_id = v_key, signed_at = now()
+   where id = p_entry_id and signature = '';
+end;
+$function$

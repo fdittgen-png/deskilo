@@ -86,6 +86,7 @@ abstract final class HelpAnchor {
   static const moneyTillDrawerDifference = 'user.money.till-drawer.difference';
   static const moneyTillDrawerDayClose = 'user.money.till-drawer.day-close';
   static const moneyTillDrawerTse = 'user.money.till-drawer.tse'; // #4369 the German TSE
+  static const moneyTillJournal = 'user.money.till-journal'; // #4371 the French till journal
   static const moneyTillLayout = 'user.money.till-layout';
   static const moneyTillLayoutCanvas = 'user.money.till-layout.canvas';
   static const moneyTillLayoutCatalogue = 'user.money.till-layout.catalogue';

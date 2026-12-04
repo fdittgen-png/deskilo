@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Motivi di contante",
   "featureCounterEmbeddedTerminalDesc": "Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.",
   "featureCounterEmbeddedTerminalTitle": "Terminali di cassa",
+  "featureCounterIscaFrDesc": "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Giornale di cassa (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"
@@ -8361,6 +8369,8 @@
   },
   "featureServices": "Servizi",
   "featureServicesDesc": "Catalogo dei servizi e registrazione dei consumi.",
+  "featureSessionPassesDesc": "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date.",
+  "featureSessionPassesTitle": "Carnet di sessioni",
   "featureSessionsDesc": "Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell'azienda nelle sue sale.",
   "featureSessionsTitle": "Lezioni e appuntamenti",
   "featureSettlementFoldDesc": "Le fatture raggruppate in una scompaiono dalle liste come pari e si annidano sotto la fattura di raggruppamento, che porta tutte le loro righe. Su una fattura raggruppata ogni operazione è disattivata; resta solo il suo PDF, timbrato con il numero in cui è stata raggruppata. Disattivato: le fatture raggruppate restano elencate accanto a quella di raggruppamento.",
@@ -18111,14 +18121,25 @@
   },
   "refusalSession": "La sua sessione è scaduta. Acceda di nuovo, poi riprovi.",
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
+  "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
+  "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
+  "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionConsent": "Solo il professionista può acconsentire a comparire nella pagina pubblica.",
+  "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
+  "refusalSessionEntryChanged": "Questa voce dell'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.",
+  "refusalSessionFreezeOverlap": "Queste date si sovrappongono a una sospensione dello stesso carnet.",
+  "refusalSessionFreezePast": "Una sospensione inizia oggi o più tardi.",
+  "refusalSessionFreezeRefused": "Questo carnet non può essere sospeso per queste date.",
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
+  "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
+  "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
+  "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalStockConfig": "Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.",
   "refusalStockCountDecided": "Questo conteggio è già stato deciso ed è definitivo. Conti di nuovo se la cifra è ancora sbagliata.",
   "@refusalStockCountDecided": {
@@ -26229,6 +26250,95 @@
   "tillDrawerTillSave": "Salvare la cassa",
   "tillDrawerTitle": "Cassetto di cassa",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
+  "tillJournalArchiveBroken": "{count, plural, one{Questo archivio non è integro: una registrazione è stata rimossa, modificata o spostata, o la sua firma non è valida.} other{Questo archivio non è integro: {count} registrazioni sono state rimosse, modificate o spostate, o le loro firme non sono valide.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveFileType": "Archivio del giornale di cassa (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
+  },
+  "tillJournalArchiveHolds": "Questo archivio di {period} è integro: ogni registrazione è concatenata alla precedente e ogni firma è valida con la chiave pubblica dell'attività.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "Questo file non è un archivio del giornale di cassa.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalCloseMonth": "Chiudere {period}",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosed": "{period} è chiuso.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Periodi chiusi",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalKept": "Il giornale di cassa resta com'è stato scritto: nulla viene modificato o cancellato.",
+  "@tillJournalKept": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalNoClose": "Nessun mese né anno è ancora chiuso.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalOff": "Questa attività ha in Francia l'obbligo del registratore di cassa: attivi il giornale di cassa (Francia) in Impostazioni › Funzioni prima che la cassa venda, conti o chiuda.",
+  "@tillJournalOff": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalPeriodInvalid": "Un mese si chiude come AAAA-MM e un anno come AAAA.",
+  "@tillJournalPeriodInvalid": {
+    "description": "#4371 the French till journal"
+  },
+  "tillJournalSaveArchive": "Salvare l'archivio",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Firmata",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalUnsigned": "{entries, plural, one{Una registrazione di questo periodo attende ancora la firma. Viene firmata in un paio di minuti; chiuda il periodo dopo.} other{{entries} registrazioni di questo periodo attendono ancora la firma. Vengono firmate in un paio di minuti; chiuda il periodo dopo.}}",
+  "@tillJournalUnsigned": {
+    "description": "#4371 the French till journal",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalVerify": "Verificare un archivio",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Attende la firma",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
+  },
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
@@ -26667,6 +26777,10 @@
   "tillReadinessCase": "Paese {country}, caso dichiarato: {declaration}",
   "tillReadinessConfirmed": "Confermata da un professionista fiscale.",
   "tillReadinessEvidence": "Prova: {evidence}",
+  "tillReadinessNotCertified": "Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).",
+  "@tillReadinessNotCertified": {
+    "description": "#4371 the French till journal"
+  },
   "tillReadinessOffline": "Una vendita richiede una connessione: la cassa non vende offline, e una vendita la cui risposta è andata persa attende di essere confermata.",
   "tillReadinessOpen": "Disponibilità e impostazioni della cassa",
   "tillReadinessSettings": "Impostazioni della cassa",

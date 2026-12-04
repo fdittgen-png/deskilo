@@ -42,6 +42,8 @@ const _switches = <WorkspaceFeature>{
   // data and a service is offered as a session in its sheet; the switch sets
   // nothing up.
   WorkspaceFeature.sessions,
+  // #3633 — the session products are kept with the services; nothing to set up in the questionnaire.
+  WorkspaceFeature.sessionPasses,
   // #4523 — shelf labels and price tags: the format is chosen on a group or an
   // item and the labels are printed from the items; the switch sets nothing up.
   WorkspaceFeature.stockLabels,
@@ -101,6 +103,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.counterTagSales,
   // #4369 — the TSE is connected on the till drawer, by the owner, with the secrets fiskaly gave them; not in the questionnaire.
   WorkspaceFeature.counterTseDe,
+  // #4371 — the journal is turned on in Features; its key is made by the signer, its closes are made on the till drawer.
+  WorkspaceFeature.counterIscaFr,
   // #4537 — a count's reasons are the cash reasons on Master data; nothing to set up.
   WorkspaceFeature.stockCountReasons,
   // #4561 — a delivery is made from its invoice or quote; nothing to set up.

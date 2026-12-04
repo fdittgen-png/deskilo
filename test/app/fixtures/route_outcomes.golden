@@ -186,6 +186,7 @@ signed-out on  /till -> /auth
 signed-out on  /till/categories -> /auth
 signed-out on  /till/day -> /auth
 signed-out on  /till/drawer -> /auth
+signed-out on  /till/journal -> /auth
 signed-out on  /till/layout/:tillId -> /auth
 signed-out on  /till/reasons -> /auth
 signed-out on  /till/receipts -> /auth
@@ -384,6 +385,7 @@ signed-out off /till -> /auth
 signed-out off /till/categories -> /auth
 signed-out off /till/day -> /auth
 signed-out off /till/drawer -> /auth
+signed-out off /till/journal -> /auth
 signed-out off /till/layout/:tillId -> /auth
 signed-out off /till/reasons -> /auth
 signed-out off /till/receipts -> /auth
@@ -582,6 +584,7 @@ no-space on  /till -> /me
 no-space on  /till/categories -> /me
 no-space on  /till/day -> /me
 no-space on  /till/drawer -> /me
+no-space on  /till/journal -> /me
 no-space on  /till/layout/:tillId -> /me
 no-space on  /till/reasons -> /me
 no-space on  /till/receipts -> /me
@@ -780,6 +783,7 @@ no-space off /till -> /me
 no-space off /till/categories -> /me
 no-space off /till/day -> /me
 no-space off /till/drawer -> /me
+no-space off /till/journal -> /me
 no-space off /till/layout/:tillId -> /me
 no-space off /till/reasons -> /me
 no-space off /till/receipts -> /me
@@ -978,6 +982,7 @@ member on  /till -> /calendar
 member on  /till/categories -> /calendar
 member on  /till/day -> /calendar
 member on  /till/drawer -> /calendar
+member on  /till/journal -> /calendar
 member on  /till/layout/:tillId -> /calendar
 member on  /till/reasons -> /calendar
 member on  /till/receipts -> /calendar
@@ -1176,6 +1181,7 @@ member off /till -> /messages
 member off /till/categories -> /messages
 member off /till/day -> /messages
 member off /till/drawer -> /messages
+member off /till/journal -> /messages
 member off /till/layout/:tillId -> /messages
 member off /till/reasons -> /messages
 member off /till/receipts -> /messages
@@ -1374,6 +1380,7 @@ admin on  /till -> /calendar
 admin on  /till/categories -> /calendar
 admin on  /till/day -> /calendar
 admin on  /till/drawer -> /calendar
+admin on  /till/journal -> /calendar
 admin on  /till/layout/:tillId -> /calendar
 admin on  /till/reasons -> /calendar
 admin on  /till/receipts -> /money
@@ -1573,6 +1580,7 @@ admin off /till -> /messages
 admin off /till/categories -> /messages
 admin off /till/day -> /messages
 admin off /till/drawer -> /messages
+admin off /till/journal -> /messages
 admin off /till/layout/:tillId -> /messages
 admin off /till/reasons -> /messages
 admin off /till/receipts -> /messages
@@ -1771,6 +1779,7 @@ owner on  /till -> /money
 owner on  /till/categories -> /money
 owner on  /till/day -> /money
 owner on  /till/drawer -> /money
+owner on  /till/journal -> /money
 owner on  /till/layout/:tillId -> /money
 owner on  /till/reasons -> /money
 owner on  /till/receipts -> /money
@@ -1970,6 +1979,7 @@ owner off /till -> /messages
 owner off /till/categories -> /messages
 owner off /till/day -> /messages
 owner off /till/drawer -> /messages
+owner off /till/journal -> /messages
 owner off /till/layout/:tillId -> /messages
 owner off /till/reasons -> /messages
 owner off /till/receipts -> /messages

@@ -71,6 +71,31 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      testWidgets('#4371 France under a register obligation: off, it says where to turn the journal on; on, never certified',
+          (tester) async {
+        const off = TillOperation(operation: 'issue_receipt', outcome: 'unavailable', reason: 'adapter_off', note: '', adapter: 'isca_fr_v1');
+        await _pump(
+          tester,
+          const TillReadiness(country: 'FR', fiscalObligation: 'register_required', ready: false, operations: [off]),
+          size,
+        );
+        expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-unavailable')), findsOneWidget);
+        expect(find.text(_en.tillJournalOff), findsOneWidget);
+        expect(find.text(_en.tillReadinessAdapterMissing), findsNothing);
+        expect(find.text(_en.tillReadinessNotCertified), findsNothing);
+
+        const on = TillOperation(operation: 'issue_receipt', outcome: 'supported', reason: '', note: '', adapter: 'isca_fr_v1');
+        await _pump(
+          tester,
+          const TillReadiness(country: 'FR', fiscalObligation: 'register_required', ready: true, operations: [on, _sign]),
+          size,
+        );
+        expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-not-certified')), findsOneWidget);
+        expect(find.text(_en.tillReadinessNotCertified), findsOneWidget);
+        expect(find.text(_en.tillJournalOff), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
       testWidgets('a country the registry does not name: nothing is supported, nothing guessed', (tester) async {
         await _pump(
           tester,

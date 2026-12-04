@@ -58,6 +58,7 @@ const Map<String, String> _notExported = {
   // written by #3855's link editor, which adds it there.
   'session_bookings': 'no booking is written yet (S3 adds them to export_my_data)',
   'session_enrolments': 'no enrolment is written yet (S3 adds them to export_my_data)',
+  'session_entitlements': 'no entitlement is sold or granted yet (S4.B, which writes them, adds them to export_my_data)',
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
   'till_terminal_leases':
       '#4454 -- a cashier\'s authorization of a till board: the hash of the board\'s lease token and the '

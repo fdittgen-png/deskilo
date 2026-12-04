@@ -802,6 +802,14 @@ window.SETUP_REGISTRY={
   [
    "counterTseDe",
    false
+  ],
+  [
+   "counterIscaFr",
+   false
+  ],
+  [
+   "sessionPasses",
+   false
   ]
  ],
  "requires": {
@@ -949,7 +957,9 @@ window.SETUP_REGISTRY={
   "sessions": "services",
   "counterTagSales": "counterTillSessions",
   "goodsDelivery": "stockManagement",
-  "counterTseDe": "counterTillSessions"
+  "counterTseDe": "counterTillSessions",
+  "counterIscaFr": "counterTillSessions",
+  "sessionPasses": "sessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -960,6 +970,9 @@ window.SETUP_REGISTRY={
   ],
   "counterTseDe": [
    "DE"
+  ],
+  "counterIscaFr": [
+   "FR"
   ]
  },
  "permissions": [
@@ -2023,6 +2036,7 @@ window.SETUP_PROCESSES=[
      "services",
      "serviceCategories",
      "sessions",
+     "sessionPasses",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
@@ -2038,7 +2052,8 @@ window.SETUP_PROCESSES=[
      "counterStockOnKeys",
      "tillCategories",
      "counterTagSales",
-     "counterTseDe"
+     "counterTseDe",
+     "counterIscaFr"
     ]
    }
   ]
@@ -2479,7 +2494,8 @@ window.SETUP_LEVELS={
       "serviceFulfilment",
       "paymentTermProfiles",
       "invoiceCreditNotes",
-      "sessions"
+      "sessions",
+      "sessionPasses"
      ],
      "needs": {}
     }
@@ -2608,7 +2624,8 @@ window.SETUP_LEVELS={
       "stockCountReasons",
       "counterTagSales",
       "goodsDelivery",
-      "counterTseDe"
+      "counterTseDe",
+      "counterIscaFr"
      ],
      "needs": {
       "money": "invoices"

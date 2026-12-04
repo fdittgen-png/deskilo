@@ -199,7 +199,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         // #4166 — the offers made to them before an invoice.
         WorkspaceFeature.customerQuotes,
         // #4178 — and the engagement a service becomes once it is ordered.
-        WorkspaceFeature.serviceFulfilment, WorkspaceFeature.sessions, // #3630 the sessions a studio gives its services as
+        WorkspaceFeature.serviceFulfilment, WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses, // #3630, #3633 the sessions a studio gives its services as
       },
     ),
   ],
@@ -302,7 +302,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.counterOfflineCash,
         // #4442
         WorkspaceFeature.unitsOfMeasure,
-        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, WorkspaceFeature.tillCategories, WorkspaceFeature.counterTagSales, WorkspaceFeature.counterTseDe, // #4448, #4368, #4466, #4514, #4520, #4530, #4369
+        WorkspaceFeature.counterTillLayout, WorkspaceFeature.counterReceiptPrinter, WorkspaceFeature.counterEmbeddedTerminal, WorkspaceFeature.counterCashReasons, WorkspaceFeature.counterStockOnKeys, WorkspaceFeature.tillCategories, WorkspaceFeature.counterTagSales, WorkspaceFeature.counterTseDe, WorkspaceFeature.counterIscaFr, // #4448, #4368, #4466, #4514, #4520, #4530, #4369
       },
     ),
   ],

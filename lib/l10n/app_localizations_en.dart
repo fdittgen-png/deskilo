@@ -12936,6 +12936,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Till boards';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Till journal (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.';
 
@@ -13887,6 +13894,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
+
+  @override
+  String get featureSessionPassesDesc =>
+      'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Session passes';
 
   @override
   String get featureSessionsDesc =>
@@ -31337,12 +31351,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'An appointment is for one person.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
+
+  @override
+  String get refusalSessionClosedDay => 'The business is closed on that day.';
+
+  @override
   String get refusalSessionConsent =>
       'Only the practitioner can agree to appear on the public page.';
 
   @override
+  String get refusalSessionCourseSeriesRequired =>
+      'A course is put on the timetable as its series.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'This timetable entry was changed meanwhile: open it again to see what it holds now.';
+
+  @override
+  String get refusalSessionFreezeOverlap =>
+      'These dates overlap a freeze of the same pass.';
+
+  @override
+  String get refusalSessionFreezePast => 'A freeze starts today or later.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'This pass cannot be frozen for these dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'This entry has no session on that day.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nothing this person holds pays for this session.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -31366,6 +31418,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'This service is not offered as a class, an appointment or a course.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.';
 
   @override
   String get refusalStockConfig =>
@@ -44469,6 +44525,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillFailed => 'The till could not do that. Try again.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This archive does not hold together: $count entries were removed, changed or moved, or their signatures do not hold.',
+      one: 'This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType => 'Till journal archive (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'This archive of $period holds together: every entry is chained on the one before, and every signature holds with the business\'s public key.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'This file is not a till journal archive.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return 'Close $period';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period is closed.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Closed periods';
+
+  @override
+  String get tillJournalKept =>
+      'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String get tillJournalNoClose => 'No month or year is closed yet.';
+
+  @override
+  String get tillJournalOff =>
+      'This business has a fiscal register obligation in France: turn on the till journal (France) in Settings › Features before the till sells, counts or closes.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'A month is closed as YYYY-MM and a year as YYYY.';
+
+  @override
+  String get tillJournalSaveArchive => 'Save the archive';
+
+  @override
+  String get tillJournalSigned => 'Signed';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.',
+      one: 'One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalVerify => 'Verify an archive';
+
+  @override
+  String get tillJournalWaitsSignature => 'Waits for its signature';
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity in stock';
   }
@@ -45104,6 +45236,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Proof: $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
   @override
   String get tillReadinessOffline =>

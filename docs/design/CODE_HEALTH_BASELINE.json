@@ -84,7 +84,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 571,
+      "lib/features/workspace/domain/workspace_feature.dart": 573,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
@@ -1024,7 +1024,7 @@
 
       "me": 13,
 
-      "money": 321,
+      "money": 322,
 
       "plan": 61,
 

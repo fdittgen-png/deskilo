@@ -13082,6 +13082,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminaux de caisse';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d\'une caisse inaltérable, pas une certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Journal de caisse (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Quand la connexion est perdue, la caisse continue de vendre en espèces, enregistre chaque vente sur l\'appareil et envoie les ventes dans l\'ordre au retour de la connexion. Les autres moyens de paiement attendent la connexion.';
 
@@ -14049,6 +14056,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogue de services et suivi des consommations.';
+
+  @override
+  String get featureSessionPassesDesc =>
+      'Ce qui paie une séance : cartes, essais, séances à l\'unité et abonnements qu\'une personne détient, consommés par la réservation dans l\'ordre que l\'entreprise fixe ; une carte peut être gelée pour des dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Cartes de séances';
 
   @override
   String get featureSessionsDesc =>
@@ -31692,12 +31706,51 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un rendez-vous est pour une seule personne.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Un rendez-vous ne se met pas à l\'emploi du temps : il se prend dans le temps libre de l\'intervenant.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Les séances réservées restent telles quelles pour l\'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.';
+
+  @override
+  String get refusalSessionClosedDay => 'L\'entreprise est fermée ce jour-là.';
+
+  @override
   String get refusalSessionConsent =>
       'Seul l\'intervenant peut accepter de figurer sur la page publique.';
 
   @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Un cycle se met à l\'emploi du temps avec sa série.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
+
+  @override
+  String get refusalSessionFreezeOverlap =>
+      'Ces dates chevauchent un gel de la même carte.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Un gel commence aujourd\'hui ou plus tard.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Cette carte ne peut pas être gelée pour ces dates.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Cette ligne n\'a pas de séance ce jour-là.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Rien de ce que cette personne détient ne paie cette séance.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -31722,6 +31775,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l\'emploi du temps.';
 
   @override
   String get refusalStockConfig =>
@@ -45020,6 +45077,85 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Cette archive n\'est pas intègre : $count écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.',
+      one:
+          'Cette archive n\'est pas intègre : $count écriture a été supprimée, modifiée ou déplacée, ou sa signature n\'est pas valide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType => 'Archive du journal de caisse (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'Cette archive de $period est intègre : chaque écriture est chaînée à la précédente et chaque signature est valide avec la clé publique de l\'entreprise.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'Ce fichier n\'est pas une archive de journal de caisse.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return 'Clôturer $period';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period est clôturé.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Périodes clôturées';
+
+  @override
+  String get tillJournalKept =>
+      'Le journal de caisse est conservé tel qu\'il a été écrit : rien n\'y est modifié ni supprimé.';
+
+  @override
+  String get tillJournalNoClose =>
+      'Aucun mois ni aucune année n\'est encore clôturé.';
+
+  @override
+  String get tillJournalOff =>
+      'Cette entreprise est soumise à l\'obligation de caisse sécurisée en France : activez le journal de caisse (France) dans Paramètres › Fonctions avant que la caisse vende, compte ou clôture.';
+
+  @override
+  String get tillJournalPeriodInvalid =>
+      'Un mois se clôture au format AAAA-MM et une année au format AAAA.';
+
+  @override
+  String get tillJournalSaveArchive => 'Enregistrer l\'archive';
+
+  @override
+  String get tillJournalSigned => 'Signée';
+
+  @override
+  String tillJournalUnsigned(int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other:
+          '$entries écritures de cette période attendent encore leur signature. Elles sont signées en une ou deux minutes ; clôturez la période ensuite.',
+      one:
+          '$entries écriture de cette période attend encore sa signature. Elle est signée en une ou deux minutes ; clôturez la période ensuite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalVerify => 'Vérifier une archive';
+
+  @override
+  String get tillJournalWaitsSignature => 'Attend sa signature';
+
+  @override
   String tillKeyInStock(String quantity) {
     return '$quantity en stock';
   }
@@ -45667,6 +45803,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillReadinessEvidence(String evidence) {
     return 'Preuve : $evidence';
   }
+
+  @override
+  String get tillReadinessNotCertified =>
+      'Conditions techniques d\'un journal de caisse inaltérable (France) : les enregistrements sont chaînés, signés et clôturés par période. Non certifié : aucun certificat (NF 525 ou équivalent) n\'existe pour ce logiciel.';
 
   @override
   String get tillReadinessOffline =>

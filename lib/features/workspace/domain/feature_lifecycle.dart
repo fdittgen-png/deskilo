@@ -138,6 +138,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.paymentTermProfiles: _ownerBeta,
   WorkspaceFeature.serviceCategories: _ownerBeta,
   WorkspaceFeature.sessions: _ownerBeta, // #3630
+  WorkspaceFeature.sessionPasses: _ownerBeta, // #3633
   WorkspaceFeature.accountingExportProfiles: _ownerBeta,
   WorkspaceFeature.privacyRecords: _ownerBeta,
   WorkspaceFeature.vatFilingProfiles: _ownerBeta,
@@ -276,6 +277,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.tillCategories: _ownerBeta,
   WorkspaceFeature.counterTagSales: _ownerBeta,
   WorkspaceFeature.counterTseDe: _ownerBeta,
+  WorkspaceFeature.counterIscaFr: _ownerBeta,
   WorkspaceFeature.organisation: _ownerBeta,
   WorkspaceFeature.standaloneInvoicing: _ownerBeta,
   WorkspaceFeature.billingCustomers: _ownerBeta,

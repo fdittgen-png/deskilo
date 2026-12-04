@@ -1590,6 +1590,12 @@
       "capabilities": []
     },
     {
+      "key": "counterIscaFr",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "counterOfflineCash",
       "maturity": "beta",
       "lifecycle": "active",
@@ -2330,6 +2336,12 @@
     },
     {
       "key": "services",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "sessionPasses",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

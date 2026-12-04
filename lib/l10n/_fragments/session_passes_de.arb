@@ -1,0 +1,8 @@
+{
+  "featureSessionPassesTitle": "Sitzungskarten",
+  "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",
+  "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
+  "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
+  "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
+  "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden."
+}

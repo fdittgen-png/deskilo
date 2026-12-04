@@ -6,6 +6,7 @@
 // own configuration (test/flutter_test_config.dart).
 import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
+import '../features/money/presentation/till_journal_refusal_words.dart';
 import '../features/profile/presentation/app_availability_refusal_words.dart';
 import '../features/sessions/presentation/session_refusal_words.dart';
 import '../features/stock/presentation/stock_refusal_words.dart';
@@ -14,6 +15,7 @@ import '../features/stock/presentation/stock_refusal_words.dart';
 void registerFeatureRefusals() {
   registerMoneyRefusals();
   registerGoodsDeliveryRefusals();
+  registerTillJournalRefusals();
   registerStockRefusals();
   registerAppAvailabilityRefusals();
   registerSessionRefusals();

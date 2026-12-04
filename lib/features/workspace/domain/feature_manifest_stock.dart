@@ -294,4 +294,16 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1069,
   ),
+  // #4371 -- France: a till's records are unalterable, chained, signed and closed by month and year (art. 286 I 3° bis
+  // CGI), the technical conditions a certification audit checks; never a certification. Only in France, asked for,
+  // under till sessions. Off under a declared register obligation: the till does nothing the journal would not see.
+  WorkspaceFeature.counterIscaFr: FeatureManifestEntry(
+    feature: WorkspaceFeature.counterIscaFr,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.counterTillSessions,
+    availableIn: featureCountriesFrance,
+    defaultOn: false,
+    since: 1072,
+  ),
 };
