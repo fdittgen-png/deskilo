@@ -98,4 +98,25 @@ void main() {
     expect(before.withReminder(1, const ReportBands()).addressWindow,
         AddressWindow.right);
   });
+
+  test('"follow the country" can be chosen over a stored window, and takes '
+      'the key off the stored layout', () {
+    const before = InvoicePdfTemplate(
+      header: 'Atelier',
+      addressWindow: AddressWindow.right,
+    );
+
+    final cleared = before.copyWith(addressWindow: () => null);
+
+    expect(cleared.addressWindow, isNull);
+    expect(cleared.header, 'Atelier');
+    expect(
+      cleared.toJson().containsKey(InvoicePdfTemplate.keyAddressWindow),
+      isFalse,
+    );
+    expect(
+      before.copyWith(addressWindow: () => AddressWindow.left).addressWindow,
+      AddressWindow.left,
+    );
+  });
 }
