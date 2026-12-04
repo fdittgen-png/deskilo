@@ -6,7 +6,7 @@
 -- else; booking opens and closes on the rule; a booking keeps the rule and the deadline it was made under; in time what
 -- paid comes back, late the rule decides; a freed place goes to the first person waiting. Rolled back.
 begin;
-select plan(27);
+select plan(44);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
@@ -149,6 +149,73 @@ select is(pg_temp.f(pg_temp.cancel(2, 1015, pg_temp.f(current_setting('t.b5'), '
           'cancelled two hours ahead of a twenty-four-hour deadline is late');
 select is((select sessions_left from public.session_entitlements where id = pg_temp.u(950)), 7,
           'and the session it used stays spent (three booked: 703, 702, 705)');
+
+-- ── a freed place with nothing to pay for it is held, never sold ──
+insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state,
+                             offered_price_minor, currency)
+select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(302), pg_temp.u(502), pg_temp.u(402),
+       date_trunc('hour', now()) + start_after, date_trunc('hour', now()) + start_after + interval '1 hour', 1, 'single', 'scheduled',
+       1500, 'EUR'
+  from (values (6, interval '5 days'), (7, interval '6 days')) v(n, start_after);
+select set_config('t.b6', pg_temp.book(2, 1020, 706, 202), false);
+select is(pg_temp.f(pg_temp.book(3, 1021, 706, 203), 'state'), 'waiting', 'a person with no pass waits for a priced class');
+select pg_temp.cancel(2, 1022, pg_temp.f(current_setting('t.b6'), 'booking_id')::uuid);
+select is(pg_temp.state_of(706, 203), 'offered', 'the freed place is held for them: they hold nothing that pays for it');
+select is((select count(*)::int from public.session_notices where member_id = pg_temp.u(203) and kind = 'session_place_offered'), 1,
+          'and they are told once');
+insert into public.session_entitlements (id, workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
+                                         state, source_kind, granted_by_member_id, grant_reason)
+select pg_temp.u(951), pg_temp.u(101), pg_temp.u(203), pg_temp.u(901),
+       jsonb_build_object('kind', p.kind, 'name', p.name, 'sessions', p.sessions, 'validity_days', p.validity_days,
+                          'category_ids', to_jsonb(p.category_ids)),
+       1, current_date - 1, current_date + 179, 'active', 'grant', pg_temp.u(201), 'bought at the desk'
+  from public.session_entitlement_products p where p.id = pg_temp.u(901);
+select is(pg_temp.f(pg_temp.book(3, 1023, 706, 203), 'state'), 'booked', 'having bought a pass, they take the place held for them');
+select is((select sessions_left from public.session_entitlements where id = pg_temp.u(951)), 0, 'and it pays for it');
+
+-- ── an offer that lapses goes to nobody silently; the job lets it go ──
+select set_config('t.b7', pg_temp.book(2, 1024, 707, 202), false);
+select pg_temp.book(4, 1025, 707, 204);
+select pg_temp.cancel(2, 1026, pg_temp.f(current_setting('t.b7'), 'booking_id')::uuid);
+select is(pg_temp.state_of(707, 204), 'offered', 'the place is held for the next person');
+update public.session_bookings set offered_until = now() - interval '1 minute'
+ where session_id = pg_temp.u(707) and member_id = pg_temp.u(204);
+select is(pg_temp.book(4, 1027, 707, 204), 'ERR DKO08 {"reason": "offer_expired"}', 'a lapsed offer is not taken');
+select is((public.session_offers_tick() ->> 'offers_lapsed')::int, 1, 'the job lets the lapsed offer go');
+select is(pg_temp.state_of(707, 204), 'cancelled', 'and the place is free again');
+select is((public.session_offers_tick() ->> 'offers_lapsed')::int, 0, 'run again, it finds nothing more');
+
+-- ── a class below its smallest number is called off at its check time ──
+insert into public.setting_values (scope, workspace_id, key, value)
+values ('workspace', pg_temp.u(101), 'sessions.min_participants', '2'::jsonb);
+insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
+values (pg_temp.u(708), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401),
+        date_trunc('minute', now()) + interval '90 minutes', date_trunc('minute', now()) + interval '150 minutes', 5, 'single', 'scheduled');
+select pg_temp.book(3, 1028, 708, 203);
+select cmp_ok((public.session_offers_tick() ->> 'sessions_called_off')::int, '>=', 1, 'the job calls off a class below two');
+select is((select state || ':' || state_reason from public.sessions where id = pg_temp.u(708)), 'cancelled:below_minimum',
+          'the class is cancelled, saying why');
+select is(pg_temp.state_of(708, 203), 'cancelled', 'its booking is cancelled');
+select is((select count(*)::int from public.session_notices where session_id = pg_temp.u(708) and kind = 'session_called_off'), 1,
+          'the person is told once');
+
+-- ── a course: every session or none ──
+insert into public.session_course_series (id, workspace_id, service_id, title, occurrences)
+values (pg_temp.u(801), pg_temp.u(101), pg_temp.u(301), 'Yoga for beginners', 3);
+insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, course_series_id, starts_at, ends_at, capacity,
+                             origin, state)
+select pg_temp.u(710 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), pg_temp.u(801),
+       date_trunc('hour', now()) + make_interval(days => 7 + n), date_trunc('hour', now()) + make_interval(days => 7 + n, hours => 1),
+       case when n = 3 then 1 else 5 end, 'single', 'scheduled'
+  from generate_series(1, 3) n;
+select pg_temp.book(4, 1029, 713, 204);
+select is(pg_temp.run_as(2, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1030),
+          pg_temp.u(801), pg_temp.u(202))), 'ERR DKO08 {"reason": "full"}', 'a course whose last session is full is refused');
+select is((select count(*)::int from public.session_bookings where member_id = pg_temp.u(202)
+                                                              and session_id in (pg_temp.u(711), pg_temp.u(712), pg_temp.u(713))), 0,
+          'and none of its sessions is booked');
+select is(pg_temp.f(pg_temp.run_as(3, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
+          pg_temp.u(801), pg_temp.u(203))), 'sessions'), 'ERR DKO08 {"reason": "full"}', 'the same for anyone while it is full');
 
 select * from finish();
 rollback;

@@ -24,12 +24,17 @@
 --     same transaction (S4.A's session_entitlement_take): nothing to take refuses and books nothing. With them off, only a
 --     session offered free is bookable: a priced session is never booked as a future debt. A full session puts the person
 --     on its waiting list where the rule keeps one (waiting consumes nothing).
+--   * book_course_once: a course's every session for one person, or none (one full occurrence refuses all), enrolled once.
 --   * cancel_session_booking: before the stored deadline the cancellation is in time and what paid comes back; after it,
 --     the rule the booking was made under decides (credit: the use stays spent; nothing: it comes back). A waiting entry
---     leaves the list. A freed place goes to the first waiting person in the same transaction, judged again (S3.A part 2
---     brings the offers, their expiry and the smallest-class job).
+--     leaves the list. A freed place goes to the first waiting person in the same transaction, judged again; with nothing
+--     to pay for it, the place is held for them for the rule's time (an offer they accept by booking) and they are told.
+--   * session_notices: what a person is told (a place held for them, a session called off), once, in the transaction that
+--     made it true; S10 delivers them.
+--   * session_offers_tick (every minute): a lapsed offer is let go and the place goes to the next person waiting; at its
+--     check time a session below its smallest class is called off, what paid comes back, each person is told once.
 -- Refusals: DKO08 a booking is refused (reason: not_open, closed, full, waiting_closed, too_many, clash, not_bookable,
--- payment_needed, not_allowed); DKO09 a cancellation is refused (reason: unknown); DKO10 a request id already holds another
+-- payment_needed, not_allowed, offer_expired); DKO09 a cancellation is refused (reason: unknown); DKO10 a request id already holds another
 -- request; DKO03 nothing pays for the session (S4.A); DKN01 the feature is off.
 
 -- ── 1. the rules ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -173,39 +178,72 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.session_may_act_for(uuid, uuid) from public, anon, authenticated;
 
--- ── 5. booking ─────────────────────────────────────────────────────────────────────────────────────────────────────
-create or replace function public.book_session_once(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid)
-returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+-- ── 5. the notices a person is sent ─────────────────────────────────────────────────────────────────────────────────
+-- One row per thing to tell, written in the transaction that made it true; S10 delivers them. A notice is never what
+-- makes a booking: a failed delivery replays nothing.
+create table public.session_notices (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  kind text not null check (kind in ('session_place_offered', 'session_called_off')),
+  booking_id uuid not null,
+  session_id uuid not null,
+  member_id uuid not null,
+  -- what makes this notice one: an offer by its hold time, a call-off by its session
+  occasion text not null,
+  delivered_at timestamptz,
+  unique (workspace_id, booking_id, kind, occasion),
+  foreign key (workspace_id, booking_id) references public.session_bookings (workspace_id, id),
+  foreign key (workspace_id, session_id) references public.sessions (workspace_id, id),
+  foreign key (workspace_id, member_id) references public.members (workspace_id, id)
+);
+select public.ensure_system_columns('session_notices');
+select public.ensure_table_guards('public.session_notices', array['manageServices']);
+create policy session_notices_own on public.session_notices for select to authenticated
+  using (member_id in (select m.id from public.members m where m.user_id = (select auth.uid())));
+
+create or replace function public.session_notice(p_b public.session_bookings, p_kind text, p_occasion text)
+returns void language sql volatile security definer set search_path = public as $fn$
+  insert into public.session_notices (workspace_id, kind, booking_id, session_id, member_id, occasion)
+  values (p_b.workspace_id, p_kind, p_b.id, p_b.session_id, p_b.member_id, p_occasion)
+  on conflict (workspace_id, booking_id, kind, occasion) do nothing
+$fn$;
+revoke execute on function public.session_notice(public.session_bookings, text, text) from public, anon, authenticated;
+
+-- ── 6. booking ─────────────────────────────────────────────────────────────────────────────────────────────────────
+-- One place for [member] in [session], under the person's lock then the session's (the caller holds neither): the
+-- rules, then a place, a place held for them (an offer they accept), or the waiting list where [may_wait] and the rule
+-- keeps one. What pays is taken in the same transaction. A refusal raises and leaves nothing behind.
+create or replace function public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean)
+returns public.session_bookings language plpgsql volatile security definer set search_path = public as $fn$
 declare
-  v_done jsonb;
   v_s public.sessions;
   v_version public.session_rule_versions;
   v_rules jsonb;
   v_live int;
   v_held int;
   v_b public.session_bookings;
-  v_paid jsonb;
-  v_result jsonb;
 begin
-  if not public.feature_effective(p_workspace_id, 'sessions') then
-    perform public.refuse('DKN01', null, 'the sessions are off');
-  end if;
-  if p_request_id is null or p_session_id is null or p_member_id is null
-     or not public.session_may_act_for(p_workspace_id, p_member_id) then
-    perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
-  end if;
-  v_done := public.session_request_begin(p_workspace_id, p_request_id, 'book',
-    md5(concat_ws('|', auth.uid(), p_session_id, p_member_id)));
-  if v_done is not null then
-    return v_done;
-  end if;
   -- the person's lock first, then the session's, in that order for every booking: two bookings of one person (another
-  -- session at the same hour, one place too many) are judged one after the other; the session's lock gives its last place
-  -- to one person
+  -- session at the same hour, one place too many) are judged one after the other; the session's lock gives its last
+  -- place to one person
   perform pg_advisory_xact_lock(hashtextextended('session_member:' || p_member_id::text, 0));
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id for update;
   if v_s.id is null or v_s.state <> 'scheduled' then
     perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this session cannot be booked');
+  end if;
+  -- a place held for this person: accepting it is paying for it
+  select * into v_b from public.session_bookings b
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.member_id = p_member_id and b.state = 'offered'
+   for update;
+  if v_b.id is not null then
+    if now() > v_b.offered_until then
+      perform public.refuse('DKO08', '{"reason": "offer_expired"}'::jsonb, 'the place held for this person has gone');
+    end if;
+    if coalesce(v_s.offered_price_minor, 0) > 0 then
+      perform public.session_entitlement_take(p_workspace_id, v_b.id);
+    end if;
+    update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id returning * into v_b;
+    return v_b;
   end if;
   v_version := public.session_rule_version(p_workspace_id, v_s.service_id);
   v_rules := v_version.rules;
@@ -239,7 +277,7 @@ begin
   select count(*)::int into v_live from public.session_bookings b
    where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered');
   if v_live >= v_s.capacity then
-    if not (v_rules ->> 'waiting_list')::boolean then
+    if not p_may_wait or not (v_rules ->> 'waiting_list')::boolean then
       perform public.refuse('DKO08', '{"reason": "full"}'::jsonb, 'this session is full');
     end if;
     -- waiting consumes nothing
@@ -249,27 +287,96 @@ begin
                        where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state = 'waiting'), 0) + 1,
             v_version.version)
     returning * into v_b;
-  else
-    insert into public.session_bookings (workspace_id, session_id, member_id, state, rule_version, cancel_deadline)
-    values (p_workspace_id, v_s.id, p_member_id, 'booked', v_version.version,
-            v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
-    returning * into v_b;
-    -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03)
-    if coalesce(v_s.offered_price_minor, 0) > 0 then
-      v_paid := public.session_entitlement_take(p_workspace_id, v_b.id);
-    end if;
+    return v_b;
   end if;
-  v_result := jsonb_build_object('booking_id', v_b.id, 'state', v_b.state, 'waiting_position', v_b.waiting_position,
-    'rule_version', v_b.rule_version, 'cancel_deadline', v_b.cancel_deadline, 'paid', v_paid, 'replayed', false);
-  return public.session_request_end(p_workspace_id, p_request_id, v_result);
+  insert into public.session_bookings (workspace_id, session_id, member_id, state, rule_version, cancel_deadline)
+  values (p_workspace_id, v_s.id, p_member_id, 'booked', v_version.version,
+          v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
+  returning * into v_b;
+  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03)
+  if coalesce(v_s.offered_price_minor, 0) > 0 then
+    perform public.session_entitlement_take(p_workspace_id, v_b.id);
+  end if;
+  return v_b;
+end;
+$fn$;
+revoke execute on function public.session_book_core(uuid, uuid, uuid, boolean) from public, anon, authenticated;
+
+create or replace function public.book_session_once(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid)
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_done jsonb;
+  v_b public.session_bookings;
+begin
+  if not public.feature_effective(p_workspace_id, 'sessions') then
+    perform public.refuse('DKN01', null, 'the sessions are off');
+  end if;
+  if p_request_id is null or p_session_id is null or p_member_id is null
+     or not public.session_may_act_for(p_workspace_id, p_member_id) then
+    perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
+  end if;
+  v_done := public.session_request_begin(p_workspace_id, p_request_id, 'book',
+    md5(concat_ws('|', auth.uid(), p_session_id, p_member_id)));
+  if v_done is not null then
+    return v_done;
+  end if;
+  v_b := public.session_book_core(p_workspace_id, p_session_id, p_member_id, true);
+  return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id, 'state', v_b.state,
+    'waiting_position', v_b.waiting_position, 'rule_version', v_b.rule_version, 'cancel_deadline', v_b.cancel_deadline,
+    'paid_ref', v_b.paid_ref, 'replayed', false));
 end;
 $fn$;
 revoke execute on function public.book_session_once(uuid, uuid, uuid, uuid) from public, anon;
 grant execute on function public.book_session_once(uuid, uuid, uuid, uuid) to authenticated;
 
--- ── 6. cancelling, and the freed place ─────────────────────────────────────────────────────────────────────────────
--- The first waiting person of [session] takes a freed place while the rule still moves people in, judged again; with
--- what pays to take and nothing to take, the next one is tried (the offer they must act on comes with S3.A part 2).
+-- A course: every session of the series booked for [member], or none (one full or refused occurrence refuses all), and
+-- the person enrolled once.
+create or replace function public.book_course_once(p_workspace_id uuid, p_request_id uuid, p_series_id uuid, p_member_id uuid)
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_done jsonb;
+  v_enrolment uuid;
+  v_session uuid;
+  v_b public.session_bookings;
+  v_count int := 0;
+begin
+  if not public.feature_effective(p_workspace_id, 'sessions') then
+    perform public.refuse('DKN01', null, 'the sessions are off');
+  end if;
+  if p_request_id is null or p_series_id is null or p_member_id is null
+     or not public.session_may_act_for(p_workspace_id, p_member_id) then
+    perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
+  end if;
+  v_done := public.session_request_begin(p_workspace_id, p_request_id, 'book',
+    md5(concat_ws('|', auth.uid(), 'course', p_series_id, p_member_id)));
+  if v_done is not null then
+    return v_done;
+  end if;
+  insert into public.session_enrolments (workspace_id, course_series_id, member_id)
+  values (p_workspace_id, p_series_id, p_member_id) returning id into v_enrolment;
+  -- the occurrences in a fixed order: two enrolments into one course lock them the same way
+  for v_session in select s.id from public.sessions s
+                    where s.workspace_id = p_workspace_id and s.course_series_id = p_series_id and s.state = 'scheduled'
+                    order by s.starts_at, s.id
+  loop
+    v_b := public.session_book_core(p_workspace_id, v_session, p_member_id, false);
+    update public.session_bookings set enrolment_id = v_enrolment where id = v_b.id;
+    v_count := v_count + 1;
+  end loop;
+  if v_count = 0 then
+    perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this course has no session to book');
+  end if;
+  return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('enrolment_id', v_enrolment,
+    'sessions', v_count, 'replayed', false));
+end;
+$fn$;
+revoke execute on function public.book_course_once(uuid, uuid, uuid, uuid) from public, anon;
+grant execute on function public.book_course_once(uuid, uuid, uuid, uuid) to authenticated;
+
+-- ── 7. cancelling, and the freed place ─────────────────────────────────────────────────────────────────────────────
+-- The first waiting person of [session] takes a freed place while the rule still moves people in, judged again. With
+-- what pays to take and nothing to take, the place is held for them for the rule's time and they are told once: a place
+-- is never sold without the person's act. The caller holds the session's lock. Returns the booking moved, or null.
 create or replace function public.session_promote_first(p_workspace_id uuid, p_session_id uuid)
 returns uuid language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -285,25 +392,31 @@ begin
         >= v_s.capacity then
     return null;
   end if;
-  for v_w in select * from public.session_bookings b
-              where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state = 'waiting'
-              order by b.waiting_position for update
-  loop
-    begin
-      update public.session_bookings
-         set state = 'booked', waiting_position = null,
-             cancel_deadline = v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int)
-       where id = v_w.id;
-      if coalesce(v_s.offered_price_minor, 0) > 0 then
-        perform public.session_entitlement_take(p_workspace_id, v_w.id);
-      end if;
-      return v_w.id;
-    exception when sqlstate 'DKO03' then
-      -- nothing pays for this person now: they stay where they were, the next one is tried
-      null;
-    end;
-  end loop;
-  return null;
+  select * into v_w from public.session_bookings b
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state = 'waiting'
+   order by b.waiting_position limit 1 for update;
+  if v_w.id is null then
+    return null;
+  end if;
+  begin
+    update public.session_bookings
+       set state = 'booked', waiting_position = null,
+           cancel_deadline = v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int)
+     where id = v_w.id;
+    if coalesce(v_s.offered_price_minor, 0) > 0 then
+      perform public.session_entitlement_take(p_workspace_id, v_w.id);
+    end if;
+  exception when sqlstate 'DKO03' then
+    -- nothing pays for this person now: the place is held for them, and they are told
+    update public.session_bookings
+       set state = 'offered', waiting_position = null,
+           offered_until = least(now() + make_interval(mins => (v_rules ->> 'offer_hold_minutes')::int), v_s.starts_at),
+           cancel_deadline = v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int)
+     where id = v_w.id
+    returning * into v_w;
+    perform public.session_notice(v_w, 'session_place_offered', v_w.offered_until::text);
+  end;
+  return v_w.id;
 end;
 $fn$;
 revoke execute on function public.session_promote_first(uuid, uuid) from public, anon, authenticated;
@@ -318,7 +431,6 @@ declare
   v_late boolean;
   v_me uuid;
   v_promoted uuid;
-  v_result jsonb;
 begin
   if not public.feature_effective(p_workspace_id, 'sessions') then
     perform public.refuse('DKN01', null, 'the sessions are off');
@@ -331,7 +443,8 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  -- the session's lock first, then the booking: the order every booking command takes
+  -- the person's lock, then the session's, then the booking: the order every booking command takes
+  perform pg_advisory_xact_lock(hashtextextended('session_member:' || v_b.member_id::text, 0));
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = v_b.session_id for update;
   select * into v_b from public.session_bookings b where b.id = p_booking_id for update;
   if v_b.state = 'cancelled' then
@@ -341,7 +454,7 @@ begin
   end if;
   select r.rules into v_rules from public.session_rule_versions r
    where r.workspace_id = p_workspace_id and r.service_id = v_s.service_id and r.version = v_b.rule_version;
-  v_late := v_b.state <> 'waiting' and v_b.cancel_deadline is not null and now() > v_b.cancel_deadline;
+  v_late := v_b.state = 'booked' and v_b.cancel_deadline is not null and now() > v_b.cancel_deadline;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   update public.session_bookings
      set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
@@ -354,13 +467,82 @@ begin
   if v_b.state in ('booked', 'held', 'offered') then
     v_promoted := public.session_promote_first(p_workspace_id, v_s.id);
   end if;
-  v_result := jsonb_build_object('booking_id', v_b.id, 'state', 'cancelled', 'late', v_late, 'promoted', v_promoted,
-    'replayed', false);
-  return public.session_request_end(p_workspace_id, p_request_id, v_result);
+  return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('booking_id', v_b.id,
+    'state', 'cancelled', 'late', v_late, 'promoted', v_promoted, 'replayed', false));
 end;
 $fn$;
 revoke execute on function public.cancel_session_booking(uuid, uuid, uuid) from public, anon;
 grant execute on function public.cancel_session_booking(uuid, uuid, uuid) to authenticated;
+
+-- ── 8. the job: offers that lapsed, classes below their smallest number ─────────────────────────────────────────────
+-- On the server's clock, each session under its own lock: a lapsed offer is let go and the place goes to the next person
+-- waiting; at its check time a session with fewer participants than its smallest class is called off, what paid every
+-- booking comes back, each person is told once. Run again, it finds nothing more to do.
+create or replace function public.session_offers_tick()
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_s public.sessions;
+  v_b public.session_bookings;
+  v_rules jsonb;
+  v_lapsed int := 0;
+  v_called int := 0;
+begin
+  for v_s in select s.* from public.sessions s
+              where s.state = 'scheduled'
+                and exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state = 'offered'
+                                                                      and b.offered_until <= now())
+              order by s.id
+  loop
+    perform 1 from public.sessions s where s.id = v_s.id for update;
+    for v_b in select * from public.session_bookings b
+                where b.session_id = v_s.id and b.state = 'offered' and b.offered_until <= now() for update
+    loop
+      update public.session_bookings
+         set state = 'cancelled', offered_until = null, cancelled_at = now(), cancelled_late = false
+       where id = v_b.id;
+      v_lapsed := v_lapsed + 1;
+      perform public.session_promote_first(v_s.workspace_id, v_s.id);
+    end loop;
+  end loop;
+  for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > now() order by s.id
+  loop
+    v_rules := public.session_booking_rules(v_s.workspace_id, v_s.service_id);
+    continue when (v_rules ->> 'min_participants')::int = 0
+               or now() < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
+    select * into v_s from public.sessions s where s.id = v_s.id for update;
+    continue when v_s.state <> 'scheduled'
+               or (select count(*) from public.session_bookings b where b.session_id = v_s.id and b.state in ('booked', 'held'))
+                  >= (v_rules ->> 'min_participants')::int;
+    update public.sessions set state = 'cancelled', state_reason = 'below_minimum' where id = v_s.id;
+    for v_b in select * from public.session_bookings b
+                where b.session_id = v_s.id and b.state <> 'cancelled' for update
+    loop
+      update public.session_bookings
+         set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
+             cancelled_at = now(), cancelled_late = false
+       where id = v_b.id;
+      perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
+      perform public.session_notice(v_b, 'session_called_off', v_s.id::text);
+    end loop;
+    v_called := v_called + 1;
+  end loop;
+  return jsonb_build_object('offers_lapsed', v_lapsed, 'sessions_called_off', v_called);
+end;
+$fn$;
+revoke execute on function public.session_offers_tick() from public, anon, authenticated;
+grant execute on function public.session_offers_tick() to service_role;
+
+do $cron$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule('deskilo-session-offers')
+      where exists (select 1 from cron.job where jobname = 'deskilo-session-offers');
+    perform cron.schedule('deskilo-session-offers', '* * * * *', $job$select public.session_offers_tick()$job$);
+  else
+    raise notice 'pg_cron unavailable: an operator runs session_offers_tick() instead';
+  end if;
+end
+$cron$;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1077);
