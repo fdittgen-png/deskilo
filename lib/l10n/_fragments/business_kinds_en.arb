@@ -125,5 +125,18 @@
   "businessKindNoBookingYet": "Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.",
   "@businessKindNoBookingYet": {
     "description": "#3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today"
+  },
+  "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
+  "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
+  "@businessKindKeepPlaces": {
+    "description": "#4619 the kind sheet: places in use are kept unless unticked",
+    "placeholders": {
+      "floors": {
+        "type": "int"
+      }
+    }
+  },
+  "@businessKindHidesNeverDeletes": {
+    "description": "#4619 the kind sheet: switching off hides, never deletes"
   }
 }

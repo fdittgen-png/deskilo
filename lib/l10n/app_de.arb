@@ -3680,6 +3680,8 @@
   "businessKindDescService": "Jedes andere Unternehmen, das seine Leistungen verkauft.",
   "businessKindDescShop": "Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti.",
   "businessKindDescStudio": "Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.",
+  "businessKindHidesNeverDeletes": "Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.",
+  "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
   "businessKindMoreTitle": "Es ist auch … (optional)",
   "businessKindNameCoworking": "Coworking-Space",
   "businessKindNameFreelancer": "Freiberufler:in",

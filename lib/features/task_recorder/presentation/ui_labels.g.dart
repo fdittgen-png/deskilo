@@ -3820,6 +3820,7 @@ Map<String, _Getter> _part8() => {
   'bookPeriodsNoExports': (l) => l.bookPeriodsNoExports,
   'bookTypeAsset': (l) => l.bookTypeAsset,
   'bookingRecoveryResumed': (l) => l.bookingRecoveryResumed,
+  'businessKindHidesNeverDeletes': (l) => l.businessKindHidesNeverDeletes,
   'businessLinkStateRefused': (l) => l.businessLinkStateRefused,
   'caTaxTitle': (l) => l.caTaxTitle,
   'calendarDayEmpty': (l) => l.calendarDayEmpty,
