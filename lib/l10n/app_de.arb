@@ -14952,6 +14952,8 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
+  "navLevelOperations": "Vorgänge",
+  "navLevelSetup": "Einrichtung",
   "navPurchasesGroup": "Einkäufe und Lieferanten",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

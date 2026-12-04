@@ -13450,6 +13450,8 @@ const Set<String> uiLabelKeys = {
   'mySpacesVerified',
   'myVisitsHelp',
   'myVisitsTitle',
+  'navLevelOperations',
+  'navLevelSetup',
   'navPurchasesGroup',
   'navigationClassic',
   'navigationDefault',

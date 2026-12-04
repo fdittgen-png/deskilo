@@ -58,23 +58,32 @@ class LegalIdentity {
   final ReportTemplateRepository _templates;
   final WorkspaceRepository _workspace;
 
-  /// Writes the template, then the identity and its mentions.
+  /// Writes the template when its window changed, then the identity and
+  /// its mentions.
   ///
-  /// [currentTemplate] is read-modify-written rather than replaced, so a
-  /// design saved from the report editor is not clobbered by a screen
-  /// that only means to move the address window (#869).
+  /// [currentTemplate] is the template as it was READ, or null when it was
+  /// not: a template that was never read is never written, so nothing
+  /// stands in for a design the caller did not see. It is read-modify-
+  /// written rather than replaced, so a design saved from the report editor
+  /// is not clobbered by a screen that only means to move the address
+  /// window (#869), and it is left alone when the window of the request is
+  /// the one it already holds. A null window in the request follows the
+  /// country, and clears a stored one.
   ///
   /// Throws whatever the repositories throw: the caller reports it. What
   /// this owns is the ORDER, and the guarantee that comes with it — when
   /// the identity write fails, the only thing left behind is a window.
   Future<void> save(
     LegalIdentityRequest request, {
-    required InvoicePdfTemplate currentTemplate,
+    required InvoicePdfTemplate? currentTemplate,
   }) async {
-    await _templates.setInvoicePdfTemplate(
-      request.workspaceId,
-      currentTemplate.copyWith(addressWindow: request.addressWindow),
-    );
+    if (currentTemplate != null &&
+        currentTemplate.addressWindow != request.addressWindow) {
+      await _templates.setInvoicePdfTemplate(
+        request.workspaceId,
+        currentTemplate.copyWith(addressWindow: () => request.addressWindow),
+      );
+    }
     await _workspace.setLegalIdentity(
       request.workspaceId,
       vatRegime: request.vatRegime,

@@ -377,7 +377,7 @@ class InvoicePdfTemplate {
     ReportBands? invoice,
     ReportBands? proforma,
     ReportBands? statement,
-    AddressWindow? addressWindow,
+    AddressWindow? Function()? addressWindow,
     Map<String, String>? layouts,
     Map<String, String>? texts,
   }) => InvoicePdfTemplate(
@@ -390,7 +390,7 @@ class InvoicePdfTemplate {
     statement: statement ?? this.statement,
     extraDocs: extraDocs,
     translations: translations,
-    addressWindow: addressWindow ?? this.addressWindow,
+    addressWindow: addressWindow == null ? this.addressWindow : addressWindow(),
     layouts: layouts ?? this.layouts,
     texts: texts ?? this.texts,
   );
