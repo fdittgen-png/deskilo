@@ -18,6 +18,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/copy_value.dart';
 import '../../../core/ui/kit/kit_card.dart';
+import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/server_label.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/domain/known_business_kind.dart';
@@ -382,7 +383,7 @@ class PublicWorkspaceView extends ConsumerWidget {
       PublicHostType.person => l.spaceRunByPerson,
     };
     final page = Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         // Back and the bookmark; only a preview says what it is.
         title: preview ? Text(l.portalPreview) : null,
         actions: [

@@ -21,6 +21,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/story.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -32,8 +33,8 @@ import '../../providers/money_providers.dart';
 import '../dunning_hold_actions.dart';
 import '../invoice_email_actions.dart';
 import '../invoice_status.dart';
-import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
 import '../widgets/reminder_evidence_list.dart';
 import 'invoice_details_section.dart';
 import 'invoice_page_bar.dart';
@@ -162,7 +163,7 @@ class InvoicePage extends ConsumerWidget {
       handlers: _keys(context, ref, invoice),
       child: Scaffold(
       key: ValueKey('invoice-page-$invoiceId'),
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         automaticallyImplyLeading: onClose == null,
         title: _numberTitle(l, invoice),
         actions: [
