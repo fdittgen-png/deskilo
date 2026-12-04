@@ -7713,6 +7713,14 @@
   "featureBookingGateTitle": "Buchungsprüfung",
   "featureBookingPoliciesDesc": "Konfigurierbares Buchungsverhalten: vergangene Buchungen, Minutenbuchungen außerhalb der Arbeitszeiten, Admin-Check-out.",
   "featureBookingPoliciesTitle": "Buchungsregeln",
+  "featureBusinessesSummaryDesc": "Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryTitle": "Übersicht meiner Unternehmen",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
   "featureCalendarFileExportDesc": "Erlaubt einem Mitglied, eine seiner eigenen Buchungen als Standard-Kalenderdatei (.ics) für den Kalender zu speichern, den es bereits nutzt. Die Datei enthält nur Zeit, gebuchten Platz und den Namen des Coworking-Spaces — keinen Betrag, keinen Namen, keine Notiz, keinen Link — und sie ist eine Momentaufnahme: Eine spätere Änderung der Buchung aktualisiert eine bereits gespeicherte Datei nicht. In keinen Kalender wird geschrieben, nichts wird synchronisiert. Aus blendet die Schaltfläche aus.",
   "@featureCalendarFileExportDesc": {
     "description": "#1643 calendar file: featureCalendarFileExportDesc"

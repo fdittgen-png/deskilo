@@ -13020,6 +13020,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Règles de réservation';
 
   @override
+  String get featureBusinessesSummaryDesc =>
+      'Une personne qui gère deux entreprises ou plus ouvre l\'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l\'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l\'application s\'ouvre dans la dernière entreprise utilisée.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Synthèse de mes entreprises';
+
+  @override
   String get featureCalendarFileExportDesc =>
       'Permet à un membre d’enregistrer l’une de ses propres réservations sous forme de fichier calendrier standard (.ics) pour l’agenda qu’il utilise déjà. Le fichier ne contient que l’horaire, l’espace réservé et le nom de l’espace de coworking — ni montant, ni nom, ni note, ni lien — et c’est un instantané : une modification ultérieure de la réservation ne met pas à jour un fichier déjà enregistré. Rien n’est écrit dans un agenda et rien ne se synchronise. Désactivée, elle masque le bouton.';
 

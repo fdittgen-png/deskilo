@@ -1789,6 +1789,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Session passes",
     "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates."
+   ],
+   "businessesSummary": [
+    "Summary of my businesses",
+    "A person who runs two or more businesses opens the app on a summary of them all: today's bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used."
    ]
   },
   "process": {
@@ -3998,6 +4002,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Cartes de séances",
     "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates."
+   ],
+   "businessesSummary": [
+    "Synthèse de mes entreprises",
+    "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée."
    ]
   },
   "process": {
@@ -6207,6 +6215,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Sitzungskarten",
     "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden."
+   ],
+   "businessesSummary": [
+    "Übersicht meiner Unternehmen",
+    "Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen."
    ]
   },
   "process": {
@@ -8416,6 +8428,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Bonos de sesiones",
     "Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas."
+   ],
+   "businessesSummary": [
+    "Resumen de mis negocios",
+    "Quien dirige dos o más negocios abre la aplicación en un resumen de todos: las reservas y sesiones del día, lo que le espera y lo que se le debe, cada uno en su moneda. Un toque abre un negocio. Desactivado, la aplicación se abre en el último negocio usado."
    ]
   },
   "process": {
@@ -10625,6 +10641,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Carnet di sessioni",
     "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date."
+   ],
+   "businessesSummary": [
+    "Riepilogo delle mie attività",
+    "Chi gestisce due o più attività apre l'app su un riepilogo di tutte: le prenotazioni e le sessioni del giorno, ciò che lo attende e quanto è dovuto, ciascuna nella propria valuta. Un tocco apre un'attività. Disattivato, l'app si apre nell'ultima attività usata."
    ]
   },
   "process": {

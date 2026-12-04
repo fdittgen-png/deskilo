@@ -20796,6 +20796,18 @@ abstract class AppLocalizations {
   /// **'Booking policies'**
   String get featureBookingPoliciesTitle;
 
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'A person who runs two or more businesses opens the app on a summary of them all: today\'s bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used.'**
+  String get featureBusinessesSummaryDesc;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Summary of my businesses'**
+  String get featureBusinessesSummaryTitle;
+
   /// #1643 calendar file: featureCalendarFileExportDesc
   ///
   /// In en, this message translates to:

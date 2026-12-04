@@ -10654,6 +10654,8 @@ const Set<String> uiLabelKeys = {
   'featureBookingGateTitle',
   'featureBookingPoliciesDesc',
   'featureBookingPoliciesTitle',
+  'featureBusinessesSummaryDesc',
+  'featureBusinessesSummaryTitle',
   'featureCalendarFileExportDesc',
   'featureCalendarFileExportTitle',
   'featureCalendarHubDesc',

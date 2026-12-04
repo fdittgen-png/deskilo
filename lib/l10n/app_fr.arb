@@ -7713,6 +7713,14 @@
   "featureBookingGateTitle": "Garde-fou de réservation",
   "featureBookingPoliciesDesc": "Comportement de réservation configurable : réservations passées, réservations à la minute hors heures, check-out par un admin.",
   "featureBookingPoliciesTitle": "Règles de réservation",
+  "featureBusinessesSummaryDesc": "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryTitle": "Synthèse de mes entreprises",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
   "featureCalendarFileExportDesc": "Permet à un membre d’enregistrer l’une de ses propres réservations sous forme de fichier calendrier standard (.ics) pour l’agenda qu’il utilise déjà. Le fichier ne contient que l’horaire, l’espace réservé et le nom de l’espace de coworking — ni montant, ni nom, ni note, ni lien — et c’est un instantané : une modification ultérieure de la réservation ne met pas à jour un fichier déjà enregistré. Rien n’est écrit dans un agenda et rien ne se synchronise. Désactivée, elle masque le bouton.",
   "@featureCalendarFileExportDesc": {
     "description": "#1643 calendar file: featureCalendarFileExportDesc"

@@ -342,6 +342,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         // #4004 — on from the first level, like the feature itself: an owner
         // who never makes an organisation sees nothing of it.
         WorkspaceFeature.organisation,
+        // #4621 — beside it: the summary a person who runs several businesses opens on.
+        WorkspaceFeature.businessesSummary,
         WorkspaceFeature.navigationStyle,
         WorkspaceFeature.memberAccountMenu,
         WorkspaceFeature.demoMode,

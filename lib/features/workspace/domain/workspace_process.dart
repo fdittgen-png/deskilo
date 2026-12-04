@@ -315,6 +315,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       // #4004 — beside the twins: the businesses a customer runs, each
       // country or currency a house of its own in the organisation.
       WorkspaceFeature.organisation,
+      // #4621 — the summary of every business a person runs, the page they open on.
+      WorkspaceFeature.businessesSummary,
       WorkspaceFeature.deployments,
       WorkspaceFeature.configurationTransfer,
       // #2484 — beside the other ways an administrator shapes the workspace.

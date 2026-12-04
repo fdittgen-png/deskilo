@@ -7713,6 +7713,14 @@
   "featureBookingGateTitle": "Controllo prenotazione",
   "featureBookingPoliciesDesc": "Comportamento di prenotazione configurabile: prenotazioni passate, prenotazioni al minuto fuori orario e check-out da parte degli amministratori.",
   "featureBookingPoliciesTitle": "Regole di prenotazione",
+  "featureBusinessesSummaryDesc": "Chi gestisce due o più attività apre l'app su un riepilogo di tutte: le prenotazioni e le sessioni del giorno, ciò che lo attende e quanto è dovuto, ciascuna nella propria valuta. Un tocco apre un'attività. Disattivato, l'app si apre nell'ultima attività usata.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryTitle": "Riepilogo delle mie attività",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
   "featureCalendarFileExportDesc": "Permette a un membro di salvare una delle proprie prenotazioni come file calendario standard (.ics) per il calendario che già usa. Il file contiene solo l’orario, lo spazio prenotato e il nome dello spazio di coworking — nessun importo, nessun nome, nessuna nota, nessun link — ed è un’istantanea: una modifica successiva della prenotazione non aggiorna un file già salvato. Non viene scritto nulla in alcun calendario e nulla si sincronizza. Disattivata, nasconde il pulsante.",
   "@featureCalendarFileExportDesc": {
     "description": "#1643 calendar file: featureCalendarFileExportDesc"

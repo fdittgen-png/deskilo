@@ -12964,6 +12964,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Políticas de reserva';
 
   @override
+  String get featureBusinessesSummaryDesc =>
+      'Quien dirige dos o más negocios abre la aplicación en un resumen de todos: las reservas y sesiones del día, lo que le espera y lo que se le debe, cada uno en su moneda. Un toque abre un negocio. Desactivado, la aplicación se abre en el último negocio usado.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Resumen de mis negocios';
+
+  @override
   String get featureCalendarFileExportDesc =>
       'Permite a un miembro guardar una de sus propias reservas como archivo de calendario estándar (.ics) para el calendario que ya usa. El archivo solo lleva la hora, el espacio reservado y el nombre del espacio de coworking — sin importe, sin nombre, sin nota, sin enlace — y es una instantánea: un cambio posterior de la reserva no actualiza un archivo ya guardado. No se escribe en ningún calendario y nada se sincroniza. Desactivada, oculta el botón.';
 

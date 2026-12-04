@@ -12877,6 +12877,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Booking policies';
 
   @override
+  String get featureBusinessesSummaryDesc =>
+      'A person who runs two or more businesses opens the app on a summary of them all: today\'s bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Summary of my businesses';
+
+  @override
   String get featureCalendarFileExportDesc =>
       'Lets a member save one of their own bookings as a standard calendar file (.ics) for the calendar they already use. The file carries the time, the booked space and the workspace name only — no amount, no name, no note, no link — and it is a snapshot: a later change to the booking does not update a file already saved. Nothing is written to any calendar and nothing syncs. Off hides the button.';
 

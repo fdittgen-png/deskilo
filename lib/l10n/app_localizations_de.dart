@@ -12998,6 +12998,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Buchungsregeln';
 
   @override
+  String get featureBusinessesSummaryDesc =>
+      'Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Übersicht meiner Unternehmen';
+
+  @override
   String get featureCalendarFileExportDesc =>
       'Erlaubt einem Mitglied, eine seiner eigenen Buchungen als Standard-Kalenderdatei (.ics) für den Kalender zu speichern, den es bereits nutzt. Die Datei enthält nur Zeit, gebuchten Platz und den Namen des Coworking-Spaces — keinen Betrag, keinen Namen, keine Notiz, keinen Link — und sie ist eine Momentaufnahme: Eine spätere Änderung der Buchung aktualisiert eine bereits gespeicherte Datei nicht. In keinen Kalender wird geschrieben, nichts wird synchronisiert. Aus blendet die Schaltfläche aus.';
 
