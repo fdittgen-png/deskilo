@@ -11,7 +11,7 @@ import '../data/supabase_session_booking.dart';
 import '../domain/session_booking.dart';
 
 /// How far ahead the booking page lists sessions.
-const sessionBookingDaysAhead = 14;
+const _daysAhead = 14;
 
 /// Where bookings are read and made. The Demo overrides it.
 final sessionBookingPortProvider = Provider<SessionBookingPort>(
@@ -23,12 +23,12 @@ final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
   (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider)),
 );
 
-/// The sessions of [workspaceId] starting in the next [sessionBookingDaysAhead] days.
+/// The sessions of [workspaceId] starting in the next [_daysAhead] days.
 final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<BookableSession>, String>((ref, workspaceId) {
   final now = ref.watch(clockProvider).now();
   return ref
       .watch(sessionBookingPortProvider)
-      .upcoming(workspaceId, from: now, to: now.add(const Duration(days: sessionBookingDaysAhead)));
+      .upcoming(workspaceId, from: now, to: now.add(const Duration(days: _daysAhead)));
 });
 
 /// The bookings of a member of a business.

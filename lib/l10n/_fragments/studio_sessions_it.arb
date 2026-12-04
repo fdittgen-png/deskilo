@@ -134,7 +134,7 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingWaitingAt": "In lista d'attesa, numero {position}",
+  "sessionBookingWaitingAt": "{position, plural, one{In lista d'attesa, numero {position}} other{In lista d'attesa, numero {position}}}",
   "@sessionBookingWaitingAt": {
     "description": "#3632 the booking page",
     "placeholders": {
@@ -152,7 +152,7 @@
       }
     }
   },
-  "sessionBookingPlacesLeft": "{count, plural, =1{1 posto libero} other{{count} posti liberi}}",
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} posto libero} other{{count} posti liberi}}",
   "@sessionBookingPlacesLeft": {
     "description": "#3632 the booking page",
     "placeholders": {
@@ -161,7 +161,7 @@
       }
     }
   },
-  "sessionBookingFull": "{waiting, plural, =0{Al completo} =1{Al completo · 1 in attesa} other{Al completo · {waiting} in attesa}}",
+  "sessionBookingFull": "{waiting, plural, =0{Al completo} one{Al completo · {waiting} in attesa} other{Al completo · {waiting} in attesa}}",
   "@sessionBookingFull": {
     "description": "#3632 the booking page",
     "placeholders": {
@@ -202,7 +202,7 @@
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingJoined": "È in lista d'attesa, numero {position}. Sarà avvisato se si libera un posto.",
+  "sessionBookingJoined": "{position, plural, one{È in lista d'attesa, numero {position}. Sarà avvisato se si libera un posto.} other{È in lista d'attesa, numero {position}. Sarà avvisato se si libera un posto.}}",
   "@sessionBookingJoined": {
     "description": "#3632 the booking page",
     "placeholders": {

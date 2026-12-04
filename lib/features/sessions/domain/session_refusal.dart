@@ -3,23 +3,24 @@
 // #3632 (studio S3) -- a refused booking command, as the server raises it (1078): the code and the reason its detail
 // names. Pure: the detail may be a JSON text, a map, or anything else, and an unknown code or reason is named, never
 // thrown.
-import 'dart:convert';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/codes/dk_code.dart';
 import 'session_booking_refusal.dart';
 
 /// What a refused booking command was refused for.
 enum SessionRefusalKind {
   /// DKO08: the booking, the reason naming why.
-  booking('DKO08'),
+  booking(DkCode.dko08),
 
   /// DKO09: no such booking for this person.
-  cancel('DKO09'),
+  cancel(DkCode.dko09),
 
   /// DKO10: the request id was sent before for something else.
-  requestReused('DKO10'),
+  requestReused(DkCode.dko10),
 
   /// DKN01: the sessions are off in this business.
-  off('DKN01'),
+  off(DkCode.dkn01),
 
   /// Any other code: not a refusal of a booking.
   other('');
@@ -48,16 +49,13 @@ class SessionRefusal {
   /// The session is full, and the person may still be offered the waiting list.
   bool get full => kind == SessionRefusalKind.booking && reason == SessionBookingRefusal.full;
 
-  static String? _reason(Object? details) {
-    var value = details;
-    if (value is String) {
-      try {
-        value = jsonDecode(value);
-      } on FormatException {
-        // trace-exempt: a detail that is not JSON names no reason
-        return null;
-      }
-    }
-    return value is Map && value['reason'] is String ? value['reason'] as String : null;
-  }
+  /// The reason a detail names: a map's `reason`, or the same in JSON text; anything else names none.
+  static String? _reason(Object? details) => switch (details) {
+    final Map<Object?, Object?> map => JsonReader.of(map, context: 'session_refusal').textOrAbsent(_reasonKey),
+    final String text => _reasonInText.firstMatch(text)?.group(1),
+    _ => null,
+  };
+
+  static const _reasonKey = 'reason';
+  static final _reasonInText = RegExp(r'"reason"\s*:\s*"(\w+)"');
 }

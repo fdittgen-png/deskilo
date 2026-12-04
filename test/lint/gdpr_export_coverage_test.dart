@@ -53,7 +53,7 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
-  // #3630 (S1) -- a person's bookings, enrolments and notices are exported since 1079 (#3632); a practitioner's
+  // #3630 (S1) -- a person's bookings, enrolments and notices are exported since 1080 (#3632); a practitioner's
   // member link is written by #3855's link editor, which adds it there.
   'session_entitlements': 'sold and granted from 1075 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
@@ -283,7 +283,7 @@ const Set<String> _exported = {
   // #3858 — the member's own dated plan changes and pauses (0766, anchored patch).
   'member_term_changes',
   'member_period_terms',
-  'session_bookings', 'session_enrolments', 'session_notices', // #3632 (1079): their sessions and what they were told.
+  'session_bookings', 'session_enrolments', 'session_notices', // #3632 (1080): their sessions and what they were told.
 };
 
 Set<String> _tablesWithAMemberColumn() {

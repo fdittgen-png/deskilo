@@ -154,7 +154,11 @@ class _SessionTile extends ConsumerWidget {
           title: Text(l10n.sessionBookingLateTitle),
           content: Text(l10n.sessionBookingLateBody),
           actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.sessionBookingKeep)),
+            TextButton(
+              key: const ValueKey('session-cancel-keep'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.sessionBookingKeep),
+            ),
             FilledButton(
               key: const ValueKey('session-cancel-late'),
               onPressed: () => Navigator.of(context).pop(true),
@@ -188,7 +192,11 @@ class _SessionTile extends ConsumerWidget {
         AppSnack.error(
           context,
           l10n.sessionBookingLost,
-          action: SnackBarAction(label: l10n.sessionBookingSendAgain, onPressed: () => _run(context, ref, send)),
+          action: SnackBarAction(
+            key: const ValueKey('session-send-again'),
+            label: l10n.sessionBookingSendAgain,
+            onPressed: () => _run(context, ref, send),
+          ),
         );
     }
   }

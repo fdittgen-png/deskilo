@@ -11,6 +11,10 @@ import '../data/supabase_session_resources.dart';
 import '../domain/session_resources.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
+// #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
+export '../domain/session_booking.dart';
+export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
+export 'session_booking_providers.dart' show sessionBookingPortProvider;
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(

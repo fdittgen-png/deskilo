@@ -34951,7 +34951,7 @@ class AppLocalizationsIt extends AppLocalizations {
       waiting,
       locale: localeName,
       other: 'Al completo · $waiting in attesa',
-      one: 'Al completo · 1 in attesa',
+      one: 'Al completo · $waiting in attesa',
       zero: 'Al completo',
     );
     return '$_temp0';
@@ -34967,7 +34967,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sessionBookingJoined(int position) {
-    return 'È in lista d\'attesa, numero $position. Sarà avvisato se si libera un posto.';
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other:
+          'È in lista d\'attesa, numero $position. Sarà avvisato se si libera un posto.',
+      one:
+          'È in lista d\'attesa, numero $position. Sarà avvisato se si libera un posto.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -34997,7 +35005,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count posti liberi',
-      one: '1 posto libero',
+      one: '$count posto libero',
     );
     return '$_temp0';
   }
@@ -35017,7 +35025,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sessionBookingWaitingAt(int position) {
-    return 'In lista d\'attesa, numero $position';
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other: 'In lista d\'attesa, numero $position',
+      one: 'In lista d\'attesa, numero $position',
+    );
+    return '$_temp0';
   }
 
   @override

@@ -2,7 +2,8 @@
 //
 // #3632 -- recovery after a lost answer: the same intent is sent again with the same request id, and the server's first
 // answer comes back (never a second booking); an answer or a refusal ends the intent.
-import 'package:deskilo/core/demo/data/demo_session_booking.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/features/sessions/application/session_booking_commands.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -81,7 +82,7 @@ void main() {
     final first = await commands.book('ws-1', sessionId: 'demo-session-yoga-2', memberId: 'm-1');
     // the Demo seeds a booking of yoga-2 for every person: booking it again is refused
     expect(first, isA<SessionCommandRefused>());
-    expect(((first as SessionCommandRefused).error as PostgrestException).code, 'DKO08');
+    expect(((first as SessionCommandRefused).error as PostgrestException).code, DkCode.dko08);
     await commands.book('ws-1', sessionId: 'demo-session-yoga-2', memberId: 'm-1');
     expect(port.requestIds.toSet(), hasLength(2));
   });

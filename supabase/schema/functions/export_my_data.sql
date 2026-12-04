@@ -13,8 +13,9 @@ begin
   -- #3278: a workspace may turn direct access off; its controllers never are.
   if not coalesce((public.setting_value(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
      and not public.rights_controller(p_workspace_id) then
-    raise exception 'privacy_self_service_off: file a rights request instead'
-      using errcode = '42501';
+    -- DKZ01, the privacy family's first code: the sentence stays for an app that reads it (#3632)
+    perform public.refuse('DKZ01', '{"reason": "privacy_self_service_off"}'::jsonb,
+      'privacy_self_service_off: file a rights request instead');
   end if;
   -- #3858: their dated plan changes and the terms of their invoiced periods
   return jsonb_build_object('term_changes',

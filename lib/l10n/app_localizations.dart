@@ -55425,7 +55425,7 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'{waiting, plural, =0{Full} =1{Full · 1 waiting} other{Full · {waiting} waiting}}'**
+  /// **'{waiting, plural, =0{Full} one{Full · {waiting} waiting} other{Full · {waiting} waiting}}'**
   String sessionBookingFull(int waiting);
 
   /// #3632 the booking page
@@ -55443,7 +55443,7 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'You are on the waiting list, number {position}. You are told if a place frees up.'**
+  /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
   String sessionBookingJoined(int position);
 
   /// #3632 the booking page
@@ -55485,7 +55485,7 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 place left} other{{count} places left}}'**
+  /// **'{count, plural, one{{count} place left} other{{count} places left}}'**
   String sessionBookingPlacesLeft(int count);
 
   /// #3632 the booking page
@@ -55515,7 +55515,7 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'On the waiting list, number {position}'**
+  /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
   String sessionBookingWaitingAt(int position);
 
   /// #3632 the booking page

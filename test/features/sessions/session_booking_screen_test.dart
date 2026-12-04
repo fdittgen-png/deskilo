@@ -6,7 +6,8 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/core/demo/data/demo_session_booking.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
@@ -20,15 +21,16 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 
-Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(800, 1400), DateTime? now}) async {
+Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(800, 1400), _Moving? clock}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final book = DemoSessionBooking(() => now ?? kTestNow);
+  final at = clock ?? _Moving(kTestNow);
+  final book = DemoSessionBooking(at.now);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(sessionBooking: book, clock: FixedClock(now ?? kTestNow)),
+        ...standardTestOverrides(sessionBooking: book, clock: at),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
       ],
       child: const DeskiloApp(),
@@ -75,10 +77,13 @@ void main() {
   });
 
   testWidgets('a late cancellation asks first, and keeping the place cancels nothing', (tester) async {
-    // the evening before yoga-1 (9:00 the next day): past its twelve-hour deadline
-    final evening = DateTime(kTestNow.year, kTestNow.month, kTestNow.day, 22);
-    final book = await _pump(tester, now: evening);
+    final clock = _Moving(kTestNow);
+    final book = await _pump(tester, clock: clock);
     await _tap(tester, _key('session-book-demo-session-yoga-1'));
+    // eleven hours before yoga-1 starts: past its twelve-hour deadline
+    final yoga = (await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 2))))
+        .firstWhere((s) => s.id == 'demo-session-yoga-1');
+    clock.at = yoga.startsAt.subtract(const Duration(hours: 11));
     await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
     expect(find.text('Cancel this late?'), findsOneWidget);
     await tester.tap(find.text('Keep my place'));
@@ -91,8 +96,8 @@ void main() {
     expect(_key('session-book-demo-session-yoga-1'), findsOneWidget);
     final me = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).read(myMemberProvider).value!.id;
     final mine = await book.bookingsOf('ws-1', me);
-    final yoga = mine.where((b) => b.sessionId == 'demo-session-yoga-1' && b.state == SessionBookingState.cancelled);
-    expect(yoga.where((b) => b.cancelledLate), hasLength(2), reason: 'the seeded late one, and this one');
+    final cancelled = mine.where((b) => b.sessionId == 'demo-session-yoga-1' && b.state == SessionBookingState.cancelled);
+    expect(cancelled.where((b) => b.cancelledLate), hasLength(2), reason: 'the seeded late one, and this one');
   });
 
   testWidgets('a refusal is said in words', (tester) async {
@@ -123,5 +128,15 @@ class _Closing extends DemoSessionBooking {
 
   @override
   Future<SessionBookingAnswer> book(String w, {required String requestId, required String sessionId, required String memberId}) =>
-      Future.error(const PostgrestException(message: 'refused', code: 'DKO08', details: '{"reason": "closed"}'));
+      Future.error(const PostgrestException(message: 'refused', code: DkCode.dko08, details: '{"reason": "closed"}'));
+}
+
+/// The time of the page and of the Demo's book, moved by the test.
+class _Moving implements Clock {
+  _Moving(this.at);
+
+  DateTime at;
+
+  @override
+  DateTime now() => at;
 }

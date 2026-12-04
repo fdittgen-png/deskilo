@@ -2,7 +2,7 @@
 //
 // #3632 -- the Demo holds each state of a booking: booked, waiting, given a place from the list, cancelled in time and
 // cancelled late; a full class takes the next person on its list, and a freed place goes to the first person waiting.
-import 'package:deskilo/core/demo/data/demo_session_booking.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
 

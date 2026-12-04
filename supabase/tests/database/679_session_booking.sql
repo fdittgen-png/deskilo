@@ -217,7 +217,7 @@ select is((select count(*)::int from public.session_bookings where member_id = p
 select is(pg_temp.f(pg_temp.run_as(3, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
           pg_temp.u(801), pg_temp.u(203))), 'sessions'), 'ERR DKO08 {"reason": "full"}', 'the same for anyone while it is full');
 
--- ── a person's own sessions are in their data export (1079) ──
+-- ── a person's own sessions are in their data export (1080) ──
 select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_bookings''))::text', pg_temp.u(101))),
           (select count(*)::text from public.session_bookings where member_id = pg_temp.u(203)),
           'a person exports every booking they hold or held');
