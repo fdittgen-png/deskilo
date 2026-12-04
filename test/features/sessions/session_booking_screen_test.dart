@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/demo_session_booking.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -27,7 +28,7 @@ Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(80
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(sessionBooking: book),
+        ...standardTestOverrides(sessionBooking: book, clock: FixedClock(now ?? kTestNow)),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
       ],
       child: const DeskiloApp(),
@@ -52,14 +53,14 @@ void main() {
   for (final size in const [Size(800, 1400), Size(390, 844)]) {
     testWidgets('at ${size.width.toInt()}: a place is booked, and a full class takes the person on its list', (tester) async {
       final book = await _pump(tester, size: size);
-      // ignore: avoid_print
-      print('DBG ${GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri} ${find.byType(AppBar).evaluate().map((e) => (e.widget as AppBar).title).toList()}');
       expect(find.text('Classes'), findsWidgets);
       await _tap(tester, _key('session-book-demo-session-yoga-3'));
       expect(find.text('Your place is booked.'), findsOneWidget);
       expect(_key('session-cancel-demo-session-yoga-3'), findsOneWidget);
       await _tap(tester, _key('session-book-demo-session-pilates-6'));
-      expect(find.textContaining('You are on the waiting list'), findsOneWidget);
+      // the tile says it (the notice waits behind the booking's)
+      expect(find.descendant(of: _key('session-demo-session-pilates-6'), matching: find.textContaining('On the waiting list, number')), findsOneWidget);
+      expect(_key('session-cancel-demo-session-pilates-6'), findsOneWidget);
       final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
       expect(all.firstWhere((s) => s.id == 'demo-session-pilates-6').waiting, greaterThan(0));
       expect(tester.takeException(), isNull);
@@ -76,7 +77,7 @@ void main() {
   testWidgets('a late cancellation asks first, and keeping the place cancels nothing', (tester) async {
     // the evening before yoga-1 (9:00 the next day): past its twelve-hour deadline
     final evening = DateTime(kTestNow.year, kTestNow.month, kTestNow.day, 22);
-    await _pump(tester, now: evening);
+    final book = await _pump(tester, now: evening);
     await _tap(tester, _key('session-book-demo-session-yoga-1'));
     await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
     expect(find.text('Cancel this late?'), findsOneWidget);
@@ -86,7 +87,12 @@ void main() {
     await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
     await tester.tap(_key('session-cancel-late'));
     await tester.pumpAndSettle();
-    expect(find.text('Cancelled late.'), findsOneWidget);
+    // the notice waits behind the booking's: the tile and the book say it
+    expect(_key('session-book-demo-session-yoga-1'), findsOneWidget);
+    final me = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).read(myMemberProvider).value!.id;
+    final mine = await book.bookingsOf('ws-1', me);
+    final yoga = mine.where((b) => b.sessionId == 'demo-session-yoga-1' && b.state == SessionBookingState.cancelled);
+    expect(yoga.where((b) => b.cancelledLate), hasLength(2), reason: 'the seeded late one, and this one');
   });
 
   testWidgets('a refusal is said in words', (tester) async {
