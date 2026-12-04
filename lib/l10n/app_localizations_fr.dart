@@ -31882,6 +31882,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l\'emploi du temps.';
 
   @override
+  String get refusalSessionSubscriptionMoved =>
+      'Cet abonnement a changé depuis que vous l\'avez ouvert : rechargez-le et réessayez.';
+
+  @override
   String get refusalStockConfig =>
       'Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.';
 

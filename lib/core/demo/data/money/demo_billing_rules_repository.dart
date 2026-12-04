@@ -48,4 +48,8 @@ class DemoBillingRules implements BillingRulesRepository {
     _m.billingSweeps.add(workspaceId);
     return 0;
   }
+
+  /// #3633 — the Demo's studio holds no monthly subscription yet (its use case comes with the products editor).
+  @override
+  Future<int> sweepSessionSubscriptions(String workspaceId) async => 0;
 }

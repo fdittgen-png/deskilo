@@ -59,6 +59,7 @@ const Map<String, String> _notExported = {
   'session_bookings': 'no booking is written yet (S3 adds them to export_my_data)',
   'session_notices': 'what a person was told about a booking (a held place, a class called off): the booking itself carries it, and S3\'s app part exports both',
   'session_enrolments': 'no enrolment is written yet (S3 adds them to export_my_data)',
+  'session_subscriptions': 'opened from 1079 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
   'session_entitlements': 'sold and granted from 1075 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
   'till_terminal_leases':
