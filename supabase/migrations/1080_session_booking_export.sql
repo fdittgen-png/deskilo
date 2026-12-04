@@ -14,7 +14,7 @@
 
 -- export_my_data whole (it had taken its patches since its last whole definition): three keys more.
 -- restates 0236: 14 of 162 lines change
-CREATE OR REPLACE FUNCTION public.export_my_data(p_workspace_id uuid)
+create or replace function public.export_my_data(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -176,6 +176,8 @@ begin
   );
 end;
 $function$;
+revoke execute on function public.export_my_data(uuid) from public, anon;
+grant execute on function public.export_my_data(uuid) to authenticated;
 
 create or replace function public.session_places_v1(p_workspace_id uuid, p_from timestamptz, p_to timestamptz)
 returns table (session_id uuid, taken int, waiting int) language sql stable security definer set search_path = public as $fn$
