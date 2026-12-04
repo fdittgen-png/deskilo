@@ -80,6 +80,7 @@ static char s_digest[PROFILE_DIGEST];
 static product_t s_staged[MAX_PRODUCTS];
 static int s_staged_n = -1;   // -1: nothing kept
 static board_layout_t s_layout_staged;
+static void follow_orientation(void);   // #4600, below: a board held the other way restarts turned
 static char s_staged_digest[PROFILE_DIGEST];
 
 // What the screen shows of the basket, from s_local (under s_lock).
@@ -276,7 +277,7 @@ static void net_task(void *arg) {
         snprintf(S.status, sizeof S.status, "%s", n < 0 ? why : (n == 0 ? T(S_ST_NO_PRODUCTS) : T(S_ST_CHOOSE)));
         S.version++;
         xSemaphoreGive(s_lock);
-        if (n < 0) fail("products", why); else trace("%d products", n);
+        if (n < 0) fail("products", why); else { trace("%d products", n); follow_orientation(); }
         pending_t p;
         if (pending_load(&p)) {
             // a payment sent before the restart: settled first, under the binding it was made in, before anything is sold
@@ -383,6 +384,7 @@ static void net_task(void *arg) {
             S.version++;
             xSemaphoreGive(s_lock);
             if (n < 0) fail("products", why); else trace("products read again: %d (%s)", n, step == PROFILE_SAME ? "unchanged" : step == PROFILE_STAGE ? "kept for the next customer" : "taken");
+            if (n >= 0 && step == PROFILE_APPLY) follow_orientation();
             continue;
         }
         if (c.kind == CMD_NEXT) {
@@ -397,6 +399,7 @@ static void net_task(void *arg) {
             }
             S.version++; xSemaphoreGive(s_lock);
             trace("next customer");
+            follow_orientation();
             continue;
         }
         if (phase_now != PH_SELL) continue;   // the basket is frozen from the cash count on
@@ -470,6 +473,23 @@ static bool ui_reset(char *why, int cap) {
     esp_restart();
     return true;
 }
+// #4600 -- the published layout says how the till is held: a board held the other way restarts turned (its screens are
+// laid out for its width when built). Only where a new layout is taken, so never under a basket.
+static bool s_tall;
+static void follow_orientation(void) {
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    bool tall = s_layout.tall;
+    xSemaphoreGive(s_lock);
+    if (tall == s_tall || !BOARD_HAS_TOUCH) return;
+    if (cfg_set_tall(tall) != ESP_OK) {   // never a restart that would not change anything
+        trace("the orientation could not be kept: the screen stays as it is");
+        s_tall = tall;
+        return;
+    }
+    trace("the layout is held %s: the board restarts turned", tall ? "tall" : "wide");
+    vTaskDelay(pdMS_TO_TICKS(300));
+    esp_restart();
+}
 static void ui_layout(board_layout_t *out) { xSemaphoreTake(s_lock, portMAX_DELAY); *out = s_layout; xSemaphoreGive(s_lock); }
 static void save_cal(const touch_cal_t *cal) {
     board_touch_set_cal(cal);
@@ -520,7 +540,11 @@ void app_main(void) {
     s_disp.ver_res = BOARD_LCD_H;
     s_disp.flush_cb = flush;
     s_disp.draw_buf = &s_draw;
+    s_disp.sw_rotate = 1;   // #4600: a board held tall draws turned; LVGL turns the touches with it
     lv_disp_drv_register(&s_disp);
+    s_tall = BOARD_HAS_TOUCH && cfg_tall();
+    // a calibration is taken on the screen as the panel is: a board started to calibrate is not turned this time
+    if (s_tall && !calibrate) lv_disp_set_rotation(NULL, LV_DISP_ROT_270);
     board_on_drawn(drawn, &s_disp);
     lv_indev_drv_init(&s_indev);
     s_indev.type = LV_INDEV_TYPE_POINTER;

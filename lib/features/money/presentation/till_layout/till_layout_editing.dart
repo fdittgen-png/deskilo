@@ -28,8 +28,10 @@ class TillLayoutEditing extends ChangeNotifier {
 
   /// The draft read (or, with none, the published layout as a new draft's start); null asks for a template.
   void loadedWith({TillLayout? draft, TillLayout? published}) {
-    layout = draft ?? (published == null ? null : TillLayout(name: published.name, pages: published.pages));
+    layout = draft ?? (published == null ? null : TillLayout(name: published.name, pages: published.pages, orientation: published.orientation));
     version = draft?.version ?? 0;
+    // #4600 -- opened again as it was held when saved
+    if (layout?.orientation case final held?) size = size.base.held(held);
     dirty = draft == null && published != null;
     loaded = true;
     notifyListeners();
@@ -50,7 +52,7 @@ class TillLayoutEditing extends ChangeNotifier {
     final l = layout!;
     final p = l.pages[page];
     final pages = [...l.pages]..[page] = TillPage(name: p.name, grids: {...p.grids, size: g});
-    layout = TillLayout(name: l.name, pages: pages, version: l.version);
+    layout = l.withPages(pages);
     selected = select;
     dirty = true;
     notifyListeners();
@@ -81,9 +83,23 @@ class TillLayoutEditing extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Another size, held the way the till is held when it was chosen (#4600), else its usual way.
   void showSize(TillLayoutSize s) {
-    size = s;
+    final held = layout?.orientation;
+    size = held == null ? s : s.base.held(held);
     selected = null;
+    notifyListeners();
+  }
+
+  /// #4600 -- the till held [o]: the grid of that orientation is shown, and the layout keeps it (the board turns to it once
+  /// published), a change to save like any other.
+  void turn(TillOrientation o) {
+    size = size.base.held(o);
+    selected = null;
+    if (layout != null && layout!.orientation != o) {
+      layout = layout!.heldAs(o);
+      dirty = true;
+    }
     notifyListeners();
   }
 

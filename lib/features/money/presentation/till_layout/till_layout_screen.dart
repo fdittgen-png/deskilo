@@ -128,7 +128,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     if (to == null || !mounted) return;
     final target = await _port.draft(widget.workspaceId, to.id);
     await _run(
-      (id) => _port.save(widget.workspaceId, requestId: id, tillId: to.id, layout: TillLayout(name: to.name, pages: _edit.layout!.pages), expectedVersion: target?.version ?? 0),
+      (id) => _port.save(widget.workspaceId, requestId: id, tillId: to.id, layout: TillLayout(name: to.name, pages: _edit.layout!.pages, orientation: _edit.layout!.orientation), expectedVersion: target?.version ?? 0),
       l10n.tillLayoutCopied(to.name),
       publish: true,   // this till's own draft keeps its version
     );
@@ -276,6 +276,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
                     selected: _edit.selected,
                     onPage: _edit.showPage,
                     onSize: _edit.showSize,
+                    onTurn: _edit.turn,
                     onSelect: _edit.select,
                     onStep: _edit.step,
                     onRemove: _edit.remove,
@@ -326,6 +327,7 @@ class _Editor extends StatelessWidget {
     required this.selected,
     required this.onPage,
     required this.onSize,
+    required this.onTurn,
     required this.onSelect,
     required this.onStep,
     required this.onRemove,
@@ -341,6 +343,7 @@ class _Editor extends StatelessWidget {
   final int? selected;
   final ValueChanged<int> onPage;
   final ValueChanged<TillLayoutSize> onSize;
+  final ValueChanged<TillOrientation> onTurn;
   final ValueChanged<int> onSelect;
   final ValueChanged<TillCellStep> onStep;
   final VoidCallback onRemove;
@@ -377,7 +380,7 @@ class _Editor extends StatelessWidget {
               selectedIcon: const Icon(Icons.stay_current_portrait),
               onPressed: size.base.held(TillOrientation.tall) == size.base.held(TillOrientation.wide)
                   ? null
-                  : () => onSize(size.base.held(size.orientation == TillOrientation.wide ? TillOrientation.tall : TillOrientation.wide)),
+                  : () => onTurn(size.orientation == TillOrientation.wide ? TillOrientation.tall : TillOrientation.wide),
             ),
             HelpDot(l10n.tillLayoutCanvasHelp, anchor: HelpAnchor.moneyTillLayoutCanvas),
           ],
