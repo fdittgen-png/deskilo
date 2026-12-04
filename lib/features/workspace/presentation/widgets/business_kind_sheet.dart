@@ -15,7 +15,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../../application/business_kind_commands.dart';
 import '../../domain/business_kind.dart';
 import '../../domain/business_kind_proposal.dart';
@@ -397,7 +396,7 @@ class BusinessKindTile extends ConsumerWidget {
     final l10n = context.l10n;
     final kinds = await ref.read(businessKindsProvider.future);
     final current = await ref.read(businessProfileProvider.future);
-    final floors = (await ref.read(levelsProvider.future)).length;
+    final floors = await ref.read(placesInUseProvider.future);
     if (!context.mounted) return false;
     final choice = _Choice(
       kinds,

@@ -6500,7 +6500,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Garder la réservation de places : les $floors étages et leurs réservations restent tels quels',
-      one: 'Garder la réservation de places : l\'étage et ses réservations restent tels quels',
+      one:
+          'Garder la réservation de places : $floors étage et ses réservations restent tels quels',
     );
     return '$_temp0';
   }

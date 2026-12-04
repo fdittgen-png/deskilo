@@ -3681,7 +3681,7 @@
   "businessKindDescShop": "Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette.",
   "businessKindDescStudio": "Cours et ateliers : yoga, danse, musique, art.",
   "businessKindHidesNeverDeletes": "Désactiver une fonction la masque ; rien n'est supprimé, et la réactiver la montre telle qu'elle était.",
-  "businessKindKeepPlaces": "{floors, plural, one{Garder la réservation de places : l'étage et ses réservations restent tels quels} other{Garder la réservation de places : les {floors} étages et leurs réservations restent tels quels}}",
+  "businessKindKeepPlaces": "{floors, plural, one{Garder la réservation de places : {floors} étage et ses réservations restent tels quels} other{Garder la réservation de places : les {floors} étages et leurs réservations restent tels quels}}",
   "businessKindMoreTitle": "C’est aussi… (facultatif)",
   "businessKindNameCoworking": "Espace de coworking",
   "businessKindNameFreelancer": "Indépendant·e",

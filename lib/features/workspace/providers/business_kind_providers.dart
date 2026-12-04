@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3550 — the kinds of business, and the workspace's own.
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../application/business_kind_commands.dart';
@@ -69,3 +69,7 @@ AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
       .watch(workspaceSetupStatusProvider(workspaceId))
       .whenData((s) => noPlaces ? s.withoutSteps(setupStepsNeedingPlaces) : s);
 }
+
+/// #4619 — the business's floors, the places in use a kind sheet keeps by default. Wired by the app from the plan
+/// (feature_sheets_wiring.dart): the workspace never imports it. Without the wiring, none.
+final placesInUseProvider = FutureProvider<int>((ref) async => 0);
