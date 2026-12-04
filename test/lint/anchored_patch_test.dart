@@ -29,10 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // #4611/1072 restates counter_receipt_correct_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
+  // #4611/1070 restates counter_receipt_correct_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
   // 181ef537604f6752554c59fef509a010, equal to its snapshot: 0894's text with 0973's returned-deposit negation carried) and
   // adds only the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.
-  'counter_receipt_correct_v1@1072',
+  'counter_receipt_correct_v1@1070',
   // #4561/1068 restates standalone_invoice_goods_post from the LIVE dev body (pg_get_functiondef at schema 1066, md5
   // 01b4fa5ada72eb66a8b868ffef484419: 0942's text with 0945's track freeze and 0983's sale place carried) and adds only
   // the goodsDelivery skip after the goods_off refusal. The predicted snapshot differs from the live body by those four

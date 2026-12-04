@@ -9,7 +9,7 @@
 //    database checks their right, the draft at this revision, the business's connection, and that the tenders pay the
 //    sale; it makes the transaction once and says what to sign. A transaction signed or failed already is answered as
 //    it is, and nothing reaches the TSE. A correction's transaction is asked the same way
-//    (`counter_tse_correction_begin_v1`, 1072): the database computes what the correction credits and signs that.
+//    (`counter_tse_correction_begin_v1`, 1070): the database computes what the correction credits and signs that.
 // 2. The service role reads the business's secrets (`counter_tse_credentials_resolved`): they never leave this
 //    function, and no log line names them.
 // 3. fiskaly: the access token; the till's client registered once (admin PIN) and kept (`counter_tse_client_v1`); the

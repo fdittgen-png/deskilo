@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4611 (1072): in Germany, under a cash-register obligation, a correction of a till sale is signed by the TSE like a
+-- #4611 (1070): in Germany, under a cash-register obligation, a correction of a till sale is signed by the TSE like a
 -- sale: its own transaction (receipt type RECEIPT, the amounts per VAT rate it credits, negative, computed by the server),
 -- asked by the cashier once per correction request, keeping the original and its till. The correction refuses without a
 -- signed or failed transaction, or when what was signed is not what it credits; signed, it is final and carries the TSE
