@@ -253,7 +253,7 @@ class DrawerEntries {
           route: '/money/purchase-orders'),
   ];
 
-  /// The accounting and VAT sub-group of Finance: the one place the books,
+  /// The accounting and VAT entries of Finance: the one place the books,
   /// their export and import, the VAT and the legal identity are reached.
   List<DrawerEntry> accounting() {
     final invoicing = features.contains(WorkspaceFeature.invoicing);
