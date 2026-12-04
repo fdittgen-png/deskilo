@@ -53,12 +53,8 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
-  // #3630 (S1) -- the studio's session model has no writer of a person's rows yet: S3 brings the booking and enrolment
-  // commands and adds a person's bookings and enrolments to export_my_data with them; a practitioner's member link is
-  // written by #3855's link editor, which adds it there.
-  'session_bookings': 'no booking is written yet (S3 adds them to export_my_data)',
-  'session_notices': 'what a person was told about a booking (a held place, a class called off): the booking itself carries it, and S3\'s app part exports both',
-  'session_enrolments': 'no enrolment is written yet (S3 adds them to export_my_data)',
+  // #3630 (S1) -- a person's bookings, enrolments and notices are exported since 1079 (#3632); a practitioner's
+  // member link is written by #3855's link editor, which adds it there.
   'session_entitlements': 'sold and granted from 1075 while the feature stays off in every business it is not asked for; export_my_data takes them with "what I hold" (#3633 PR 4), the person\'s own read of them',
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',
   'till_terminal_leases':
@@ -287,6 +283,7 @@ const Set<String> _exported = {
   // #3858 — the member's own dated plan changes and pauses (0766, anchored patch).
   'member_term_changes',
   'member_period_terms',
+  'session_bookings', 'session_enrolments', 'session_notices', // #3632 (1079): their sessions and what they were told.
 };
 
 Set<String> _tablesWithAMemberColumn() {

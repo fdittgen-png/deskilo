@@ -6,7 +6,7 @@
 -- else; booking opens and closes on the rule; a booking keeps the rule and the deadline it was made under; in time what
 -- paid comes back, late the rule decides; a freed place goes to the first person waiting. Rolled back.
 begin;
-select plan(44);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
@@ -216,6 +216,16 @@ select is((select count(*)::int from public.session_bookings where member_id = p
           'and none of its sessions is booked');
 select is(pg_temp.f(pg_temp.run_as(3, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
           pg_temp.u(801), pg_temp.u(203))), 'sessions'), 'ERR DKO08 {"reason": "full"}', 'the same for anyone while it is full');
+
+-- ── a person's own sessions are in their data export (1079) ──
+select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_bookings''))::text', pg_temp.u(101))),
+          (select count(*)::text from public.session_bookings where member_id = pg_temp.u(203)),
+          'a person exports every booking they hold or held');
+select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_notices''))::text', pg_temp.u(101))),
+          (select count(*)::text from public.session_notices where member_id = pg_temp.u(203)),
+          'and what they were told about them');
+select is(pg_temp.run_as(3, format('select public.export_my_data(%L) -> ''session_bookings'' @> jsonb_build_array(jsonb_build_object(''member_id'', %L))', pg_temp.u(101), pg_temp.u(202))),
+          'false', 'never another person''s');
 
 select * from finish();
 rollback;
