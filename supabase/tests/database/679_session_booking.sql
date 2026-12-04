@@ -6,7 +6,7 @@
 -- else; booking opens and closes on the rule; a booking keeps the rule and the deadline it was made under; in time what
 -- paid comes back, late the rule decides; a freed place goes to the first person waiting. Rolled back.
 begin;
-select plan(47);
+select plan(49);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
@@ -226,6 +226,11 @@ select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_ele
           'and what they were told about them');
 select is(pg_temp.run_as(3, format('select public.export_my_data(%L) -> ''session_bookings'' @> jsonb_build_array(jsonb_build_object(''member_id'', %L))', pg_temp.u(101), pg_temp.u(202))),
           'false', 'never another person''s');
+
+select is(pg_temp.run_as(2, format('select taken || ''/'' || waiting from public.session_places_v1(%L, now(), now() + interval ''30 days'') where session_id = %L', pg_temp.u(101), pg_temp.u(713))),
+          '1/0', 'a member reads how many places of a session are taken');
+select is(pg_temp.run_as(2, format('select count(*)::text from public.session_places_v1(%L, now(), now() + interval ''1 year'')', pg_temp.u(101))),
+          '0', 'never more than two months at once');
 
 select * from finish();
 rollback;

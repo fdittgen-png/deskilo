@@ -1,11 +1,14 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (export_my_data is patched at an asserted anchor)
+-- (export_my_data is patched at an asserted anchor; one reader is added)
 --
 -- #3632 (S3, app part): a person's own sessions in their data export. export_my_data gains three keys: the bookings
 -- they hold or held (every state, the rule version and deadline each was made under), the courses they are enrolled
 -- in, and what they were told about a booking (a place held for them, a class called off).
+--
+-- session_places_v1: for the booking page, how many places of each session to come are taken and how many people wait.
+-- A member sees only their own bookings (1065), so the count is read here, never a booking of anyone else.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text
@@ -52,6 +55,21 @@ begin
   execute v_next;
 end
 $patch$;
+
+create or replace function public.session_places_v1(p_workspace_id uuid, p_from timestamptz, p_to timestamptz)
+returns table (session_id uuid, taken int, waiting int) language sql stable security definer set search_path = public as $fn$
+  select s.id,
+         (select count(*)::int from public.session_bookings b where b.session_id = s.id and b.state in ('booked', 'held', 'offered')),
+         (select count(*)::int from public.session_bookings b where b.session_id = s.id and b.state = 'waiting')
+    from public.sessions s
+   where s.workspace_id = p_workspace_id and s.state = 'scheduled'
+     and s.starts_at >= p_from and s.starts_at < p_to and p_to - p_from <= interval '62 days'
+     and public.feature_effective(p_workspace_id, 'sessions')
+     and not public.mcp_is_delegated()
+     and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid())
+$fn$;
+revoke execute on function public.session_places_v1(uuid, timestamptz, timestamptz) from public, anon;
+grant execute on function public.session_places_v1(uuid, timestamptz, timestamptz) to authenticated;
 
 notify pgrst, 'reload schema';
 
