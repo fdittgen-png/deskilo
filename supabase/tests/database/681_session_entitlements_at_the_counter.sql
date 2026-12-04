@@ -4,7 +4,7 @@
 -- nothing more; a sale of one to nobody, or a part of a pass, is refused; a correction of the line revokes what it takes
 -- back, the unused first, and the uses already made stay. Rolled back.
 begin;
-select plan(9);
+select plan(11);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -124,5 +124,16 @@ select is(pg_temp.run_as(pg_temp.u(2), format('select (public.counter_receipt_co
     jsonb_build_object('corrects_line_id', (select l.id from public.counter_receipt_lines l where l.receipt_id = current_setting('t.r1')::uuid),
                        'quantity', '1'))))), 'true', 'one pass taken back');
 select is(pg_temp.held(current_setting('t.r1')), 1, 'one of the two is revoked, the other still held');
+-- ── corrected with the passes switched off: still revoked ──
+do $d$ begin perform set_config('t.r3', pg_temp.f(pg_temp.sale(5400, 301, '1', pg_temp.u(203)), 'receipt_id'), false); end $d$;
+select ok(pg_temp.fin(5401, current_setting('t.r3'), 238) like '{%', 'a pass sold with the feature on');
+update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": false}' where id = pg_temp.u(101);
+do $d$ begin perform pg_temp.run_as(pg_temp.u(2), format('select public.counter_receipt_correct_v1(%L, %L, %L, %L::jsonb)::text',
+  pg_temp.u(101), pg_temp.u(5500), current_setting('t.r3'), jsonb_build_object('reason', 'refunded', 'lines', jsonb_build_array(
+    jsonb_build_object('corrects_line_id', (select l.id from public.counter_receipt_lines l where l.receipt_id = current_setting('t.r3')::uuid),
+                       'quantity', '1'))))); end $d$;
+select is((select string_agg(e.state, ',') from public.session_entitlements e join public.counter_receipt_lines l on l.id = e.source_line_id
+            where l.receipt_id = current_setting('t.r3')::uuid), 'revoked',
+  'a corrected counter sale revokes its passes whether or not session passes are on');
 select * from finish();
 rollback;
