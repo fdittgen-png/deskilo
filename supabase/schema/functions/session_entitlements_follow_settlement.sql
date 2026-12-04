@@ -16,7 +16,7 @@ begin
   end if;
   if exists (select 1 from public.invoice_matches m join public.invoices i on i.id = m.invoice_id
               where m.invoice_id = p_invoice_id and m.status = 'confirmed'
-                and (m.paid_cents >= i.total_cents or m.resolution = 'under_accepted')) then
+                and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then
     v_today := public.workspace_today(p_workspace_id);
     update public.session_entitlements e
        set state = 'active', valid_from = v_today,

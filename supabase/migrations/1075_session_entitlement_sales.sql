@@ -11,7 +11,7 @@
 --     line_id: two purchases of the same product are two sales, two lines. Asked again with the same request, the same
 --     invoice and entitlement.
 --   * Activation: sold `settled` (the default), the entitlement is pending until the invoice is settled -- its match
---     (invoice_matches) is confirmed and pays its total, or was accepted as settled for less. An issued invoice, a
+--     (invoice_matches) is confirmed and pays its total, or its remainder was written off by a validated decision. An issued invoice, a
 --     declared payment or a match waiting for its validator activates nothing; the validity starts on the business's day
 --     of activation. A settlement undone (the match removed, back to pending, lowered) puts an unused sale back to pending;
 --     a used one keeps its uses. Sold `on credit`, it is active at once, the invoice open
@@ -176,8 +176,8 @@ revoke execute on function public.session_entitlement_grant_v1(uuid, uuid, uuid,
 grant execute on function public.session_entitlement_grant_v1(uuid, uuid, uuid, uuid, text) to authenticated;
 
 -- ── activation on settlement, and back to pending when it is undone ───────────────────────────────────
--- An invoice is settled when its match is confirmed and pays its total, or was accepted as settled for less
--- (invoice_matches: one per invoice; a match waiting for its validator is `pending` and proves nothing -- nor do the
+-- An invoice is settled when its match is confirmed and pays its total, or its remainder was written off by a validated
+-- decision (writeoff_at; a partial payment alone leaves it open, 0100) (invoice_matches: one per invoice; a match waiting for its validator is `pending` and proves nothing -- nor do the
 -- payment parts it reserves meanwhile). Settled, a pending sale through it is active, valid from the business's day.
 -- No longer settled (the match undone, set back to pending, or lowered), a sale through it that nothing has used yet is
 -- pending again; one already used keeps its uses (a delivered session is never undone), and one sold on credit stays
@@ -194,7 +194,7 @@ begin
   end if;
   if exists (select 1 from public.invoice_matches m join public.invoices i on i.id = m.invoice_id
               where m.invoice_id = p_invoice_id and m.status = 'confirmed'
-                and (m.paid_cents >= i.total_cents or m.resolution = 'under_accepted')) then
+                and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then
     v_today := public.workspace_today(p_workspace_id);
     update public.session_entitlements e
        set state = 'active', valid_from = v_today,
@@ -218,7 +218,7 @@ begin
   end if;
   if tg_op in ('INSERT', 'UPDATE') and (tg_op = 'INSERT' or new.invoice_id is distinct from old.invoice_id
                                         or new.status is distinct from old.status or new.paid_cents is distinct from old.paid_cents
-                                        or new.resolution is distinct from old.resolution) then
+                                        or new.writeoff_at is distinct from old.writeoff_at) then
     perform public.session_entitlements_follow_settlement(new.workspace_id, new.invoice_id);
   end if;
   return null;

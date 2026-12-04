@@ -5,7 +5,7 @@
 -- paid it stays pending, a match that reaches the total activates it once. Sold on credit it is active at once, with who
 -- decided and why, the invoice open. A grant is active with no invoice. A member sells and grants nothing. Rolled back.
 begin;
-select plan(18);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -101,6 +101,13 @@ select is((select (valid_from = public.workspace_today(pg_temp.u(101)))::text ||
              from public.session_entitlements where id = pg_temp.f(current_setting('t.s1'), 'entitlement_id')::uuid),
           'true 180', 'valid from the day it became active, for its 180 days');
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s2'), 'entitlement_id')), 'pending', 'the other sale still waits for its own invoice');
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status)
+values (pg_temp.u(101), pg_temp.f(current_setting('t.s2'), 'invoice_id')::uuid, 9000, 'under_accepted', 'confirmed');
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s2'), 'entitlement_id')), 'pending',
+          'paid in part and accepted, the remainder still owed: pending');
+update public.invoice_matches set writeoff_at = now() where invoice_id = pg_temp.f(current_setting('t.s2'), 'invoice_id')::uuid;
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s2'), 'entitlement_id')), 'active',
+          'the remainder written off by a validated decision: settled, active');
 delete from public.invoice_matches where invoice_id = pg_temp.f(current_setting('t.s1'), 'invoice_id')::uuid;
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'pending',
           'the match undone: an unused pass is pending again');
