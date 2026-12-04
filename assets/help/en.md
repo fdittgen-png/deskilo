@@ -3428,7 +3428,7 @@ Each sale of a German till is then signed when it is finalized; when the till ha
 
 **Audience:** Administrator · Owner
 
-A French business that must use a secure till keeps every till record unalterable, chained and closed by period (art. 286 I 3° bis CGI) (#4371).
+A French business that must use a secure till keeps every till record unalterable, chained and closed by period (art. 286 I 3° bis CGI).
 
 Turn on **Till journal (France)** in Features; it is offered in France only, under till sessions. From then on every sale, correction, reprint (marked duplicata with its number), till opened or closed, cash entry, change to a till or a counter setting and day close is written to the journal once. Each entry is chained to the one before it and signed with the business's key, and nobody can change or delete it, the owner included. The perpetual totals of each till only grow. While a French business declares a fiscal register obligation, its till sells, counts and closes only with the journal on; without it the till says where to turn it on.
 

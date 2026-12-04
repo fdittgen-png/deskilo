@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:deskilo/features/money/providers/till_journal_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:pointycastle/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -18,6 +19,7 @@ import '../../codes/dk_code.dart';
 /// The Demo business's signing key: a fixed scalar, so the Demo's signatures are the same every session.
 final BigInt _demoKey = BigInt.parse('6c0d1f2e3a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5', radix: 16);
 
+@visibleForTesting
 class DemoTillJournal implements TillJournalPort {
   DemoTillJournal(this._today) {
     final day = DateTime(_today.year, _today.month - 1, 15, 9);
@@ -137,4 +139,6 @@ class DemoTillJournal implements TillJournalPort {
 }
 
 /// The Demo's till journal: one book for the session, as of the Demo's [today].
-List<Override> demoTillJournalOverrides(DateTime today) => [tillJournalPortProvider.overrideWithValue(DemoTillJournal(today))];
+List<Override> demoTillJournalOverrides(DateTime today) => [
+  tillJournalPortProvider.overrideWithValue(DemoTillJournal(today)),
+];

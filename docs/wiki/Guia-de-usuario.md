@@ -3596,7 +3596,7 @@ Cada venta de una caja alemana se firma entonces al finalizarla; si la caja aún
 
 **Público:** Administrador/a · Propietario
 
-Una empresa francesa obligada a usar una caja segura mantiene cada registro de caja inalterable, encadenado y cerrado por periodo (art. 286 I 3° bis CGI) (#4371).
+Una empresa francesa obligada a usar una caja segura mantiene cada registro de caja inalterable, encadenado y cerrado por periodo (art. 286 I 3° bis CGI).
 
 Active **Diario de caja (Francia)** en las funciones; solo se ofrece en Francia, con las sesiones de caja. Desde entonces, cada venta, corrección, reimpresión (marcada como duplicado con su número), apertura o cierre de caja, entrada de efectivo, cambio de una caja o de un ajuste de caja y cierre del día se escribe una vez en el diario. Cada asiento está encadenado al anterior y firmado con la clave de la empresa, y nadie puede cambiarlo ni borrarlo, ni siquiera el propietario. Los totales perpetuos de cada caja solo crecen. Mientras una empresa francesa declara una obligación de caja registradora, su caja solo vende, cuenta y cierra con el diario activado; sin él, la caja indica dónde activarlo.
 

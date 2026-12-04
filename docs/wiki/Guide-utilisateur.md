@@ -3596,7 +3596,7 @@ Chaque vente d'une caisse allemande est alors signée à sa finalisation ; si la
 
 **Public:** Administrateur·rice · Propriétaire
 
-Une entreprise française soumise à la caisse sécurisée garde chaque enregistrement de caisse inaltérable, chaîné et clôturé par période (art. 286 I 3° bis CGI) (#4371).
+Une entreprise française soumise à la caisse sécurisée garde chaque enregistrement de caisse inaltérable, chaîné et clôturé par période (art. 286 I 3° bis CGI).
 
 Activez **Journal de caisse (France)** dans les fonctions ; il n'est proposé qu'en France, avec les sessions de caisse. Dès lors, chaque vente, correction, réimpression (marquée duplicata avec son numéro), ouverture ou fermeture de caisse, entrée d'espèces, modification d'une caisse ou d'un paramètre de caisse et clôture du jour est écrite une fois dans le journal. Chaque écriture est chaînée à la précédente et signée avec la clé de l'entreprise, et personne ne peut la modifier ni la supprimer, pas même le propriétaire. Les totaux perpétuels de chaque caisse ne font que croître. Tant qu'une entreprise française déclare une obligation de caisse enregistreuse, sa caisse ne vend, ne compte et ne clôture qu'avec le journal activé ; sans lui, la caisse indique où l'activer.
 

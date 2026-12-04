@@ -3428,7 +3428,7 @@ Ogni vendita di una cassa tedesca viene allora firmata alla chiusura; se la cass
 
 **Destinatari:** Amministratore · Proprietario
 
-Un'attività francese tenuta a una cassa sicura mantiene ogni registrazione di cassa inalterabile, concatenata e chiusa per periodo (art. 286 I 3° bis CGI) (#4371).
+Un'attività francese tenuta a una cassa sicura mantiene ogni registrazione di cassa inalterabile, concatenata e chiusa per periodo (art. 286 I 3° bis CGI).
 
 Attivi **Giornale di cassa (Francia)** nelle funzioni; è offerto solo in Francia, con le sessioni di cassa. Da allora ogni vendita, correzione, ristampa (segnata come duplicato con il suo numero), apertura o chiusura della cassa, movimento di contanti, modifica di una cassa o di un'impostazione di cassa e chiusura del giorno è scritta una volta nel giornale. Ogni registrazione è concatenata alla precedente e firmata con la chiave dell'attività, e nessuno può modificarla né cancellarla, nemmeno il proprietario. I totali perpetui di ogni cassa possono solo crescere. Finché un'attività francese dichiara un obbligo di registratore di cassa, la sua cassa vende, conta e chiude solo con il giornale attivo; senza, la cassa dice dove attivarlo.
 

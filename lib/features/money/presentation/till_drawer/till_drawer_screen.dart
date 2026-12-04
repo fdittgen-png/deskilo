@@ -74,7 +74,7 @@ class TillDrawerScreen extends ConsumerWidget {
           if (canCloseDay)
             TextButton(key: const ValueKey('drawer-day-close'), onPressed: () => context.push('/till/day'), child: Text(l10n.tillDayTitle)),
           if (showJournal)
-            TextButton(key: const ValueKey('drawer-journal'), onPressed: () => context.push('/till/journal'), child: Text(l10n.featureCounterIscaFrTitle)),
+            TextButton(key: const ValueKey('drawer-journal'), onPressed: () => context.push(Routes.tillJournal), child: Text(l10n.featureCounterIscaFrTitle)),
           if (showTse && workspaceId != null)
             TextButton(key: const ValueKey('drawer-tse'), onPressed: () => _openTse(context, ref, workspaceId), child: Text(l10n.tillTseConnectionTitle)),
           HelpDot(l10n.tillDrawerTitle, anchor: HelpAnchor.moneyTillDrawer)],

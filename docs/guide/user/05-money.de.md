@@ -1185,7 +1185,7 @@ Jeder Verkauf einer deutschen Kasse wird dann beim Abschließen signiert; hat di
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Ein französisches Unternehmen mit Pflicht zur sicheren Kasse hält jeden Kassensatz unveränderbar, verkettet und je Zeitraum abgeschlossen (Art. 286 I 3° bis CGI) (#4371).
+Ein französisches Unternehmen mit Pflicht zur sicheren Kasse hält jeden Kassensatz unveränderbar, verkettet und je Zeitraum abgeschlossen (Art. 286 I 3° bis CGI).
 
 Schalten Sie **Kassenjournal (Frankreich)** unter Funktionen ein; es wird nur in Frankreich angeboten, mit Kassensitzungen. Ab dann wird jeder Verkauf, jede Korrektur, jeder Nachdruck (als Duplikat mit seiner Nummer), jedes Öffnen oder Schließen der Kasse, jede Bareinlage oder -entnahme, jede Änderung einer Kasse oder einer Kasseneinstellung und jeder Tagesabschluss einmal ins Journal geschrieben. Jeder Eintrag ist mit dem vorigen verkettet und mit dem Schlüssel des Unternehmens signiert, und niemand kann ihn ändern oder löschen, auch nicht der Inhaber. Die fortlaufenden Summen jeder Kasse wachsen nur. Solange ein französisches Unternehmen eine Kassenpflicht erklärt, verkauft, zählt und schließt seine Kasse nur mit eingeschaltetem Journal; ohne es sagt die Kasse, wo es einzuschalten ist.
 

@@ -245,7 +245,7 @@ List<RouteBase> tillRoutes(RouteEnv env) => [
     ),
     // #4371 — the French till journal: the finances close its months and years and keep and verify its archives.
     GoRoute(
-      path: '/till/journal',
+      path: Routes.tillJournal,
       redirect: env.guard(
         const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterIscaFr], permission: WorkspacePermission.viewFinances, to: '/till/drawer'),
       ),
