@@ -25983,6 +25983,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myVisitsTitle => 'Mes visites';
 
   @override
+  String get navLevelOperations => 'Opérations';
+
+  @override
+  String get navLevelSetup => 'Paramétrage';
+
+  @override
   String get navPurchasesGroup => 'Achats et fournisseurs';
 
   @override

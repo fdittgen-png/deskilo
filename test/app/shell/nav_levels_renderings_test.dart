@@ -1,0 +1,362 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The second levels of the business menu through the app, in its three
+// renderings: the drawer of a phone, the sidebar of a wide window and the
+// flyout of the rail show one tree; a group opens on its operations, and
+// the other levels open when asked or when the page on screen is inside;
+// Tab walks a group in reading order; the breadcrumb names the group, the
+// level and the page.
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/router.dart';
+import 'package:deskilo/app/shell/desk_breadcrumb.dart';
+import 'package:deskilo/app/shell/shell_drawer.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/menu_groups.dart';
+import '../../helpers/mock_providers.dart';
+
+final _en = AppLocalizationsEn();
+
+const _phone = Size(390, 844);
+const _rail = Size(1024, 768);
+const _sidebar = Size(1440, 900);
+
+Finder _key(String k) => find.byKey(ValueKey(k));
+
+/// The app for an owner of a business with every feature, at [size].
+Future<GoRouter> _pump(WidgetTester tester, Size size) async {
+  SharedPreferences.setMockInitialValues({});
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final features = WorkspaceFeature.values.toSet();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(
+          workspace: FakeWorkspaceRepository.withWorkspace(
+            featureFlags: {for (final f in features) f.name: true},
+          ),
+        ),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
+        webShellProvider.overrideWithValue(true),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return ProviderScope.containerOf(
+    tester.element(find.byType(DeskiloApp)),
+  ).read(routerProvider);
+}
+
+Future<void> _go(WidgetTester tester, GoRouter router, String path) async {
+  router.go(path);
+  await tester.pumpAndSettle();
+}
+
+String _bare(String key) =>
+    key.replaceFirst('rail-', '').replaceFirst('drawer-', '');
+
+String? _name(Element e) => switch (e.widget.key) {
+  ValueKey<String>(:final value) => value,
+  _ => null,
+};
+
+/// What a group's open flyout holds, in reading order: its entries, and its
+/// second levels by id. A level drawn open is a heading followed by its
+/// entries; one that opens when asked is a submenu, opened here to be read.
+Future<Object> _flyoutOf(WidgetTester tester, String group) async {
+  await tester.ensureVisible(_key('rail-group-$group'));
+  await tester.pumpAndSettle();
+  await tester.tap(_key('rail-group-$group'));
+  await tester.pumpAndSettle();
+  List<Element> items() => find
+      .byWidgetPredicate(
+        (w) =>
+            w is MenuItemButton ||
+            (w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.startsWith(
+                  'rail-group-$group-',
+                )),
+      )
+      .evaluate()
+      .toList();
+  final direct = <String>[];
+  final levels = <String, List<String>>{};
+  final asked = <String>[];
+  String? level;
+  for (final e in items()) {
+    final name = _name(e)!;
+    if (e.widget is SubmenuButton) {
+      asked.add(name);
+      levels[name.replaceFirst('rail-group-', '')] = [];
+      level = null;
+    } else if (e.widget is MenuItemButton) {
+      (level == null ? direct : levels[level]!).add(_bare(name));
+    } else {
+      level = name.replaceFirst('rail-group-', '');
+      levels[level] = [];
+    }
+  }
+  final shown = items().map(_name).toSet();
+  for (final name in asked) {
+    await tester.tap(_key(name));
+    await tester.pumpAndSettle();
+    levels[name.replaceFirst('rail-group-', '')] = [
+      for (final e in items())
+        if (e.widget is MenuItemButton && !shown.contains(_name(e)))
+          _bare(_name(e)!),
+    ];
+    await tester.tap(_key(name));
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(_key('rail-group-$group'));
+  await tester.pumpAndSettle();
+  expect(find.byType(MenuItemButton), findsNothing, reason: 'flyout closed');
+  expect(direct.isEmpty || levels.isEmpty, isTrue, reason: group);
+  return levels.isEmpty ? direct : levels;
+}
+
+/// The control the keyboard is on: its nearest key.
+String _stop() {
+  final context = FocusManager.instance.primaryFocus?.context;
+  if (context == null || !context.mounted) return '';
+  var name = '';
+  context.visitAncestorElements((e) {
+    final key = e.widget.key;
+    if (key is ValueKey<String>) {
+      name = key.value;
+      return false;
+    }
+    return true;
+  });
+  return name;
+}
+
+/// The stops Tab walks through until it is back where it started.
+Future<List<String>> _tabStops(WidgetTester tester, {int limit = 200}) async {
+  final stops = <String>[];
+  FocusNode? first;
+  for (var i = 0; i < limit; i++) {
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final now = FocusManager.instance.primaryFocus;
+    if (now == first) break;
+    first ??= now;
+    stops.add(_stop());
+  }
+  return stops;
+}
+
+List<String> _crumbs(WidgetTester tester) => [
+  for (final c
+      in tester.widget<DeskBreadcrumb>(find.byType(DeskBreadcrumb)).crumbs)
+    c.label,
+];
+
+void main() {
+  testWidgets('the drawer of a phone shows the tree, a group open on its '
+      'operations', (tester) async {
+    await _pump(tester, _phone);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    expect(_key('shell-drawer'), findsOneWidget);
+
+    await openMenuGroup(tester, 'sales');
+    // Daily work is there at once; what is read or configured waits.
+    expect(menuLevelsOf(tester, 'sales'), [
+      'sales-operations',
+      'sales-reports',
+      'sales-setup',
+    ]);
+    expect(_key('drawer-quotes'), findsOneWidget);
+    expect(_key('drawer-invoices'), findsOneWidget);
+    expect(_key('drawer-billing-customers'), findsOneWidget);
+    expect(_key('drawer-invoice-register'), findsNothing);
+    expect(_key('drawer-payment-methods'), findsNothing);
+    await openMenuGroup(tester, 'sales-setup');
+    expect(_key('drawer-billing'), findsOneWidget);
+    expect(_key('drawer-payment-methods'), findsOneWidget);
+
+    expect(await menuTreeDrawn(tester), menuTargetTree(desk: false));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the sidebar at 1440 and the rail\'s flyouts at 1024 show the '
+      'same tree', (tester) async {
+    final wide = await _pump(tester, _sidebar);
+    await _go(tester, wide, '/reserve');
+    expect(_key('shell-sidebar'), findsOneWidget);
+    final sidebar = await menuTreeDrawn(tester);
+    expect(sidebar, menuTargetTree(desk: true));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final narrow = await _pump(tester, _rail);
+    await _go(tester, narrow, '/reserve');
+    expect(_key('desk-rail'), findsOneWidget);
+    final flyouts = {
+      for (final group in sidebar.keys) group: await _flyoutOf(tester, group),
+    };
+    expect(flyouts, sidebar);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('in a flyout the operations are there at once; reports and '
+      'setup open when asked', (tester) async {
+    final router = await _pump(tester, _rail);
+    await _go(tester, router, '/reserve');
+    await tester.tap(_key('rail-group-sales'));
+    await tester.pumpAndSettle();
+    expect(_key('rail-drawer-quotes'), findsOneWidget);
+    expect(_key('rail-drawer-billing-customers'), findsOneWidget);
+    expect(_key('rail-drawer-payment-methods'), findsNothing);
+    expect(
+      tester.widget(_key('rail-group-sales-operations')),
+      isNot(isA<SubmenuButton>()),
+      reason: 'a heading over its entries, not a control',
+    );
+    expect(find.text(_en.navLevelOperations), findsOneWidget);
+    for (final level in ['sales-reports', 'sales-setup']) {
+      expect(tester.widget(_key('rail-group-$level')), isA<SubmenuButton>());
+    }
+    await tester.tap(_key('rail-group-sales-setup'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('rail-drawer-payment-methods'));
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/payment-methods');
+  });
+
+  testWidgets('on a page inside Setup: the sidebar shows it selected with '
+      'its level open, the flyout too', (tester) async {
+    final wide = await _pump(tester, _sidebar);
+    await _go(tester, wide, '/payment-methods');
+    expect(menuLevelsOf(tester, 'sales'), [
+      'sales-operations',
+      'sales-reports',
+      'sales-setup',
+    ]);
+    expect(
+      tester.widget<ListTile>(_key('drawer-payment-methods')).selected,
+      isTrue,
+    );
+    expect(_key('drawer-quotes'), findsOneWidget, reason: 'operations open');
+    expect(_key('drawer-invoice-register'), findsNothing, reason: 'reports');
+    // Another group stays folded.
+    expect(_key('drawer-stock'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final narrow = await _pump(tester, _rail);
+    await _go(tester, narrow, '/payment-methods');
+    await tester.tap(_key('rail-group-sales'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget(_key('rail-group-sales-setup')),
+      isNot(isA<SubmenuButton>()),
+      reason: 'the level of the page on screen is drawn open',
+    );
+    expect(
+      tester.widget(_key('rail-group-sales-reports')),
+      isA<SubmenuButton>(),
+    );
+    final scheme = Theme.of(
+      tester.element(_key('rail-drawer-payment-methods')),
+    ).colorScheme;
+    Color? background(String key) => tester
+        .widget<MenuItemButton>(_key(key))
+        .style
+        ?.backgroundColor
+        ?.resolve(const {});
+    expect(
+      background('rail-drawer-payment-methods'),
+      scheme.secondaryContainer,
+    );
+    expect(background('rail-drawer-billing'), isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Tab walks a group of the sidebar in reading order: the '
+      'group, each level, the entries of an open level', (tester) async {
+    final router = await _pump(tester, _sidebar);
+    await _go(tester, router, '/payment-methods');
+    final stops = await _tabStops(tester);
+    final from = stops.indexOf('drawer-group-sales-true');
+    final to = stops.indexOf('drawer-group-purchases-false');
+    expect(from, isNonNegative, reason: '$stops');
+    expect(to, greaterThan(from), reason: '$stops');
+    final sales = menuTargetTree(desk: true)['sales']! as Map;
+    expect(stops.sublist(from, to), [
+      'drawer-group-sales-true',
+      'drawer-group-sales-operations-true',
+      for (final key in sales['sales-operations'] as List) 'drawer-$key',
+      'drawer-group-sales-reports-false',
+      'drawer-group-sales-setup-true',
+      for (final key in sales['sales-setup'] as List) 'drawer-$key',
+    ]);
+  });
+
+  testWidgets('Tab walks the drawer of a phone in the same order', (
+    tester,
+  ) async {
+    await _pump(tester, _phone);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await openMenuGroup(tester, 'people');
+    await tester.pumpAndSettle();
+    final stops = await _tabStops(tester);
+    final from = stops.indexOf('drawer-group-people-false');
+    expect(from, isNonNegative, reason: '$stops');
+    expect(stops.sublist(from, from + 4), [
+      'drawer-group-people-false',
+      'drawer-group-people-operations-true',
+      'drawer-members',
+      'drawer-group-people-setup-false',
+    ]);
+  });
+
+  testWidgets('the breadcrumb names the group, the second level and the '
+      'page; a group that lists its entries directly has no level to name', (
+    tester,
+  ) async {
+    final router = await _pump(tester, _sidebar);
+    await _go(tester, router, '/payment-methods');
+    expect(_crumbs(tester), [
+      _en.uxNavSales,
+      _en.navLevelSetup,
+      _en.paymentInstructionsTitle,
+    ]);
+    await _go(tester, router, '/money/quotes');
+    expect(_crumbs(tester), [
+      _en.uxNavSales,
+      _en.navLevelOperations,
+      _en.quotesTitle,
+    ]);
+    await _go(tester, router, '/stock/value');
+    expect(_crumbs(tester), [
+      _en.permModuleStock,
+      _en.uxReportsTitle,
+      _en.stockValueTitle,
+    ]);
+    await _go(tester, router, '/vat');
+    expect(_crumbs(tester).take(3), [
+      _en.uxNavFinance,
+      _en.navLevelSetup,
+      _en.vatTitle,
+    ]);
+    await _go(tester, router, '/money/suppliers');
+    expect(_crumbs(tester), [_en.navPurchasesGroup, _en.bookRoleSuppliers]);
+    await _go(tester, router, '/availability');
+    expect(_crumbs(tester).take(2), [
+      _en.uxNavWorkspace,
+      _en.availabilityTitle,
+    ]);
+  });
+}

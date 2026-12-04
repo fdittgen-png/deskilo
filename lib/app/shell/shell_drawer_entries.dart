@@ -50,8 +50,8 @@ bool entryIsCurrent(DrawerEntry e, String path) {
   return route != null && (path == route || path.startsWith('$route/'));
 }
 
-/// Whether the group [id] holding [entries] (and [sub]) is where [path] is:
-/// one of its entries is current, or the route names the group itself.
+/// Whether the group [id] holding [entries] is where [path] is: one of its
+/// entries is current, or the route names the group itself.
 bool groupIsCurrent(
   String id,
   Iterable<DrawerEntry> entries,
