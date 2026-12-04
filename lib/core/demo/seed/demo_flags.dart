@@ -31,9 +31,6 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.stockTagReads:
       '#4364: the server side is delivered first; its Demo scenario arrives with the screens, '
       'which turn the feature on and add it',
-  WorkspaceFeature.goodsDelivery:
-      '#4561: the server side is delivered first; its Demo scenario arrives with the delivery screens, '
-      'which turn the feature on and add it; until then the Demo\'s goods leave at issue',
   WorkspaceFeature.sessionPasses:
       '#3633: the entitlement model is delivered first; its Demo use case (the reference studio\'s three passes) arrives '
       'with the products editor and "what I hold", which turn the feature on and add it',
