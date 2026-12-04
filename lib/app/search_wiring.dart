@@ -112,11 +112,11 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
     );
   }
 
+  // A page is found under its group's name, whichever second level holds it.
   void group(NavGroup g) {
-    for (final e in g.entries) {
+    for (final e in g.everyEntry) {
       page(e, g.title);
     }
-    g.sub.forEach(group);
   }
 
   for (final e in menu.navigation) {
@@ -129,11 +129,8 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
   // #3617 — the reports that are pages, from their one declaration; one
   // the menu already offers at the same address is not offered twice.
   final routes = {
-    for (final g in menu.groups) ...[
-      for (final e in g.entries) ?e.route,
-      for (final sub in g.sub)
-        for (final e in sub.entries) ?e.route,
-    ],
+    for (final g in menu.groups)
+      for (final e in g.everyEntry) ?e.route,
     for (final e in menu.navigation) ?e.route,
   };
   final member = ref.watch(myMemberProvider).value;

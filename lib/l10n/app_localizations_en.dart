@@ -25728,6 +25728,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
+  String get navLevelOperations => 'Operations';
+
+  @override
+  String get navLevelSetup => 'Setup';
+
+  @override
   String get navPurchasesGroup => 'Purchases & suppliers';
 
   @override

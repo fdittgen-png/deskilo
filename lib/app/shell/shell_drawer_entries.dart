@@ -50,8 +50,8 @@ bool entryIsCurrent(DrawerEntry e, String path) {
   return route != null && (path == route || path.startsWith('$route/'));
 }
 
-/// Whether the group [id] holding [entries] (and [sub]) is where [path] is:
-/// one of its entries is current, or the route names the group itself.
+/// Whether the group [id] holding [entries] is where [path] is: one of its
+/// entries is current, or the route names the group itself.
 bool groupIsCurrent(
   String id,
   Iterable<DrawerEntry> entries,
@@ -253,7 +253,7 @@ class DrawerEntries {
           route: '/money/purchase-orders'),
   ];
 
-  /// The accounting and VAT sub-group of Finance: the one place the books,
+  /// The accounting and VAT entries of Finance: the one place the books,
   /// their export and import, the VAT and the legal identity are reached.
   List<DrawerEntry> accounting() {
     final invoicing = features.contains(WorkspaceFeature.invoicing);

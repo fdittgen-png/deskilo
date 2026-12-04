@@ -4,6 +4,8 @@
   "uxNavFinance": "Geld & Buchhaltung",
   "uxNavWorkspace": "Workspace einrichten",
   "uxNavReporting": "Reporting",
+  "navLevelOperations": "Vorgänge",
+  "navLevelSetup": "Einrichtung",
   "deskNavCollapse": "Menü schmaler",
   "deskNavExpand": "Menü breiter",
   "windowTitle": "{place} — {business} — {app}",

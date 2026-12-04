@@ -25950,6 +25950,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myVisitsTitle => 'Le mie visite';
 
   @override
+  String get navLevelOperations => 'Operazioni';
+
+  @override
+  String get navLevelSetup => 'Configurazione';
+
+  @override
   String get navPurchasesGroup => 'Acquisti e fornitori';
 
   @override
