@@ -14,8 +14,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko02 => details == _roomTaken ? l10n.refusalSessionRoomTaken : l10n.refusalSessionPractitionerTaken,
   DkCode.dko03 => l10n.refusalSessionNothingToTake,
   DkCode.dko04 => switch (_reasonOf(details)) {
-    'overlap' => l10n.refusalSessionFreezeOverlap,
-    'in_the_past' => l10n.refusalSessionFreezePast,
+    _freezeOverlap => l10n.refusalSessionFreezeOverlap,
+    _freezeInThePast => l10n.refusalSessionFreezePast,
     _ => l10n.refusalSessionFreezeRefused,
   },
   _ => null,
@@ -42,3 +42,6 @@ const _practitionerService = 'practitioner_service';
 const _serviceNotOffered = 'service_not_offered';
 const _memberLinkElsewhere = 'member_link_elsewhere';
 const _consentSelfOnly = 'consent_self_only';
+// the reasons of a refused freeze 1074 raises
+const _freezeOverlap = 'overlap';
+const _freezeInThePast = 'in_the_past';
