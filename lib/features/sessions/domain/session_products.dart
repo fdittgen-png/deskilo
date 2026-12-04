@@ -8,6 +8,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import '../../../core/codes/pg_code.dart';
+
 /// What a product is.
 enum SessionProductKind {
   sessionPass('session_pass'),
@@ -240,4 +242,4 @@ abstract interface class SessionProductRepository {
 
 /// The code a change of a product made over a revision that moved is refused with (someone else changed it since it was
 /// read): the update matched no row at that revision.
-const sessionProductMovedCode = '55000';
+const sessionProductMovedCode = PgCode.objectNotInPrerequisiteState;

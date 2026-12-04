@@ -32,35 +32,27 @@ abstract final class SessionProductSheet {
     String workspaceId,
     String currency,
     SessionProduct? product,
-  ) => _open(context, ref, workspaceId, currency, product);
-}
-
-Future<void> _open(
-  BuildContext context,
-  WidgetRef ref,
-  String workspaceId,
-  String currency,
-  SessionProduct? product,
-) async {
-  final l10n = context.l10n;
-  final commands = ref.read(sessionProductCommandsProvider);
-  final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
-  await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
-      submitKey: const ValueKey('session-product-save'),
-      onDispose: form.fields.dispose,
-      validate: () => form.problems(l10n),
-      onSubmit: () async {
-        final refusal = await commands.save(workspaceId, form.draft(), id: product?.id, expectedRevision: product?.revision);
-        ref.invalidate(sessionProductsProvider(workspaceId));
-        return refusal == null || !context.mounted ? null : sessionProductRefusalText(l10n, refusal);
-      },
-      builder: (context, refresh) => form.build(context, workspaceId, refresh),
-    ),
-  );
+  ) async {
+    final l10n = context.l10n;
+    final commands = ref.read(sessionProductCommandsProvider);
+    final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-product-save'),
+        onDispose: form.fields.dispose,
+        validate: () => form.problems(l10n),
+        onSubmit: () async {
+          final refusal = await commands.save(workspaceId, form.draft(), id: product?.id, expectedRevision: product?.revision);
+          ref.invalidate(sessionProductsProvider(workspaceId));
+          return refusal == null || !context.mounted ? null : sessionProductRefusalText(l10n, refusal);
+        },
+        builder: (context, refresh) => form.build(context, workspaceId, refresh),
+      ),
+    );
+  }
 }
 
 /// What the sheet holds while it is open.
@@ -201,19 +193,23 @@ class _ProductForm {
       Text(l10n.sessionProductCategoriesHint, style: text.bodySmall),
       const FormGap.small(),
       Consumer(
-        builder: (context, ref, _) => AppFilterChips<String>(
-          key: const ValueKey('session-product-categories'),
-          choices: [
-            // empty-ok: a picker offers nothing while its list loads; the product's own categories are kept as they are
-            for (final ServiceCategory c in ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const [])
-              AppChoice(value: c.id, label: c.label, key: ValueKey('session-product-category-${c.id}')),
-          ],
-          selected: categories,
-          onToggled: (id) {
-            if (!categories.remove(id)) categories.add(id);
-            refresh();
-          },
-        ),
+        builder: (context, ref, _) {
+          // a picker offers nothing while its list loads; the product's own categories are kept as they are
+          final read = ref.watch(serviceCategoriesProvider(workspaceId));
+          final List<ServiceCategory> all = read.value ?? const []; // empty-ok: loading picker
+          return AppFilterChips<String>(
+            key: const ValueKey('session-product-categories'),
+            choices: [
+              for (final c in all)
+                AppChoice(value: c.id, label: c.label, key: ValueKey('session-product-category-${c.id}')),
+            ],
+            selected: categories,
+            onToggled: (id) {
+              if (!categories.remove(id)) categories.add(id);
+              refresh();
+            },
+          );
+        },
       ),
     ];
   }
@@ -225,8 +221,8 @@ class _ProductForm {
       value: item,
       items: [
         (null, l10n.sessionProductItemNone),
-        // empty-ok: a picker offers nothing while its list loads; the product's own item is kept as it is
-        for (final ServiceItem s in ref.watch(allServicesProvider).value ?? const [])
+        // a picker offers nothing while its list loads; the product's own item is kept as it is
+        for (final ServiceItem s in ref.watch(allServicesProvider).value ?? const []) // empty-ok: loading picker
           if (s.active || s.id == item) (s.id, s.name),
       ],
       onChanged: (v) {
