@@ -161,9 +161,7 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
     final l10n = context.l10n;
     final logger = ref.watch(traceLoggerProvider);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.developerTitle),
         actions: [
           IconButton(

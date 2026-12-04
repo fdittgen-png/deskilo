@@ -151,9 +151,7 @@ class MembersScreen extends ConsumerWidget {
     if (desk case final body?
         when WindowClass.of(context).index >= WindowClass.expanded.index) {
       return Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.membersTitle),
           actions: [
             ...deskActions,
@@ -165,9 +163,7 @@ class MembersScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.membersTitle),
         actions: _appBarActions(context, ref, me, features),
       ),

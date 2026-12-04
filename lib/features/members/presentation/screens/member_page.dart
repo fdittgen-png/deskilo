@@ -58,9 +58,7 @@ class MemberPage extends ConsumerWidget {
     final member = membersAsync.value?.where((m) => m.id == memberId).firstOrNull;
     if (member == null) {
       return Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),),
+        appBar: AppBar(leading: PageBackButton.fallback(context),),
         body: membersAsync.isLoading
             ? const LoadingView()
             : EmptyState(
@@ -319,9 +317,7 @@ class _MemberPageBody extends ConsumerWidget {
     if (!framed) return body;
     return Scaffold(
       key: const ValueKey('member-page'),
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(name, overflow: TextOverflow.ellipsis),
         actions: [
           if (canMessage)

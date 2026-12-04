@@ -59,9 +59,7 @@ class PurchaseOrdersScreen extends ConsumerWidget {
     return ShortcutScope(
       handlers: {if (mayAdd) AppShortcutId.newRecord: add},
       child: Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.purchaseOrdersTitle),
           actions: actions,
         ),

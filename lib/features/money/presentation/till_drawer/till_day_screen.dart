@@ -97,9 +97,7 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
     final today = ref.watch(businessDayProvider);
     final day = isoDay(today);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.tillDayTitle),
         actions: [HelpDot(l10n.tillDayTitle, anchor: HelpAnchor.moneyTillDrawerDayClose)],
       ),

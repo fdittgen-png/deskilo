@@ -53,9 +53,7 @@ class PurchasesHubScreen extends ConsumerWidget {
       return ShortcutScope(
         handlers: {AppShortcutId.newRecord: () => add.open(context, ref)},
         child: Scaffold(
-          appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+          appBar: AppBar(leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.hubPurchasesTitle),
             actions: [
               add,
@@ -74,9 +72,7 @@ class PurchasesHubScreen extends ConsumerWidget {
       );
     }
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubPurchasesTitle),
         actions: [
           HelpDot(l10n.hubPurchasesTitle, anchor: HelpAnchor.moneyPurchases),
@@ -124,9 +120,7 @@ class CashHubScreen extends ConsumerWidget {
       MoneyViewData.gates(ref),
     );
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubCashTitle),
         actions: [HelpDot(l10n.hubCashTitle, anchor: HelpAnchor.moneyCash)],
       ),

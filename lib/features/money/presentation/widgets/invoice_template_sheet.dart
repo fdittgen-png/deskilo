@@ -418,9 +418,7 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         if (leave && mounted) Navigator.of(this.context).pop();
       },
       child: Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           // #1180 — the screen's own name was cut to "Report e…". The
           // help symbol sat INSIDE the title, taking 48 dp of it plus the
           // title's leading spacing, while every other screen puts its

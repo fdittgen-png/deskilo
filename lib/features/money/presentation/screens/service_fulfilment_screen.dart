@@ -89,9 +89,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.engagementsTitle),
         actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
       ),

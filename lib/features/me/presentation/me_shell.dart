@@ -248,9 +248,7 @@ class _MeShellState extends ConsumerState<MeShell> {
               );
     return Scaffold(
       key: const ValueKey('me-shell'),
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

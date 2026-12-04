@@ -110,7 +110,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
     return _outline!;
   }
-
   bool get _templateRefused =>
       _templateId != null &&
       _outlineFor == _templateId &&
@@ -377,9 +376,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
     if (_joinMode) {
       return Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.onboardingTitle),
           actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut],
         ),

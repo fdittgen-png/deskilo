@@ -51,9 +51,7 @@ class ServerChoiceScreen extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.serverChoiceTitle),
         actions: [HelpDot(l10n.helpTopicServer, anchor: HelpAnchor.backendServer)],
       ),

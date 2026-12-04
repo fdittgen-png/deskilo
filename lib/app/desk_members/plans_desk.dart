@@ -181,9 +181,7 @@ class PlanRecord extends ConsumerWidget {
               if (onBand(m, band)) m,
           ];
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Text(band == null ? '' : _shares(context, band)),
         automaticallyImplyLeading: onClose == null,
         actions: [

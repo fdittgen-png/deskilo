@@ -383,9 +383,7 @@ class PublicWorkspaceView extends ConsumerWidget {
       PublicHostType.person => l.spaceRunByPerson,
     };
     final page = Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         // Back and the bookmark; only a preview says what it is.
         title: preview ? Text(l.portalPreview) : null,
         actions: [

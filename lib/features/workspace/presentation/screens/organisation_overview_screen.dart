@@ -80,9 +80,7 @@ class _OrganisationOverviewScreenState
         .firstOrNull
         ?.name;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),title: Text(name ?? l10n.organisationOverviewTitle)),
+      appBar: AppBar(leading: PageBackButton.fallback(context),title: Text(name ?? l10n.organisationOverviewTitle)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

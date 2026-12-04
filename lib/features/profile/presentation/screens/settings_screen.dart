@@ -160,9 +160,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       // have asked the permission matrix since #1307, so a member who
       // administers nothing was always shown their account alone — this
       // stops calling that page Settings.
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(showsMemberAccountMenu(
                 features: features, permissions: perms)
             ? (l10n.memberAccountTitle)

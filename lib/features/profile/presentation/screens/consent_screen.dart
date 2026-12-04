@@ -52,9 +52,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
     // can tell them apart, and it answers the failure with a retry.
     final failure = profileAsync.isLoading ? null : profileAsync.error;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.consentTitle),
         automaticallyImplyLeading: widget.review,
       ),

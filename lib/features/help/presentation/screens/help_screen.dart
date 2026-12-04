@@ -86,9 +86,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
     final languageCode = Localizations.localeOf(context).languageCode;
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.helpTitle),
         actions: [
           // The task wizard (recording, guides, task files) has its own

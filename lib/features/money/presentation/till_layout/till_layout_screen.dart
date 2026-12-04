@@ -198,9 +198,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     final boards = ref.watch(connectedTillBoardsProvider(widget.workspaceId)).value ?? const []; // empty-ok: boards not read (or not the reader's to see) are no board, and the board still refuses the layout itself
     final over = layout != null && boards.any((b) => b.tillId == widget.tillId) ? tillBoardOver(layout) : null;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.tillLayoutTitle),
         actions: [
           if (layout != null)

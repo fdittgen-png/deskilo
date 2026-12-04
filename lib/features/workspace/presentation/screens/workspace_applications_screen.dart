@@ -39,9 +39,7 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
     final provider = workspaceApplicationsProvider(before: _pages.lastOrNull);
     final applications = ref.watch(provider);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.applicationsTitle),
         actions: [
           IconButton(

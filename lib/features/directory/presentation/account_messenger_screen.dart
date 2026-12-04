@@ -119,9 +119,7 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
     );
     void submit(String value) => setState(() => _query = value);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l.portalMessenger),
         actions: [
           IconButton(

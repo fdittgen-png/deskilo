@@ -103,9 +103,7 @@ class PurchaseOrderRecord extends ConsumerWidget {
         ?.where((o) => o.id == orderId)
         .firstOrNull; // empty-ok: an order not read yet shows the loading view
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         automaticallyImplyLeading: onClose == null,
         actions: [
           if (onClose case final close?)

@@ -100,9 +100,7 @@ class _MessageSearchScreenState extends ConsumerState<_MessageSearchScreen> {
         typed.isNotEmpty && people.isEmpty && groups.isEmpty && messages.isEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: TextField(
           key: const ValueKey('message-search-field'),
           controller: _controller,

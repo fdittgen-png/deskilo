@@ -61,9 +61,7 @@ class _BackendScreenState extends ConsumerState<BackendScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.backendServerTitle),
         actions: [HelpDot(topic, anchor: HelpAnchor.backendServer)],
       ),

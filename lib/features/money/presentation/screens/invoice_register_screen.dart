@@ -128,9 +128,7 @@ class _InvoiceRegisterScreenState
     final dateFormat = appFormatOf(context).dates(DateShape.numeric);
 
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.invoiceRegisterTitle),
         actions: [
           // #3614 — the year in the bar, beside the export.

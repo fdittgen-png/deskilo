@@ -96,9 +96,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
         WindowClass.of(context).index >= WindowClass.expanded.index;
     final switches = _switches ?? desk;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.featuresTitle),
         actions: const [HelpDot('Features', anchor: HelpAnchor.featuresSwitch)],
       ),

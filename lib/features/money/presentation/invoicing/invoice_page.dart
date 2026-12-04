@@ -163,9 +163,7 @@ class InvoicePage extends ConsumerWidget {
       handlers: _keys(context, ref, invoice),
       child: Scaffold(
       key: ValueKey('invoice-page-$invoiceId'),
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         automaticallyImplyLeading: onClose == null,
         title: _numberTitle(l, invoice),
         actions: [

@@ -35,9 +35,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.engagementsTitle),
         actions: [
           if (canIssue && workspace != null)

@@ -24,18 +24,14 @@ class ReportEditorScreen extends ConsumerWidget {
           asPage: true,
         ),
       AsyncError(:final error) => Scaffold(
-          appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),),
+          appBar: AppBar(leading: PageBackButton.fallback(context),),
           body: ReadFailureBanner(
             error: error,
             onRetry: () => ref.invalidate(invoicePdfTemplateProvider),
           ),
         ),
       _ => Scaffold(
-          appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),),
+          appBar: AppBar(leading: PageBackButton.fallback(context),),
           body: const Center(child: CircularProgressIndicator()),
         ),
     };

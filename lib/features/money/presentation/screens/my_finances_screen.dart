@@ -92,9 +92,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
     );
     if (hasBusinesses && _face == FinancesFace.businesses) {
       return Scaffold(
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),title: PageTitle(l10n.tabMoney)),
+        appBar: AppBar(leading: PageBackButton.fallback(context),title: PageTitle(l10n.tabMoney)),
         body: Column(
           children: [
             faceSwitch(),
@@ -124,9 +122,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
       child: Scaffold(
         // #3556 — a selection's count, total, Pay and I have paid.
         bottomNavigationBar: const FinanceSelectionBar(),
-        appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+        appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.tabMoney),
           actions: [const InvoiceProcessHelpButton(),
             if (overview.hasValue) OwnFinanceExportMenu(overview: all)], // #2557 C3

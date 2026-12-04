@@ -168,9 +168,7 @@ class PrivacyRequestRecord extends ConsumerWidget {
         m.id: m.name,
     };
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Text(request == null ? '' : rightsKindLabel(l, request.kind)),
         automaticallyImplyLeading: onClose == null,
         actions: [

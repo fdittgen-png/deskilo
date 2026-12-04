@@ -69,9 +69,7 @@ class TillDrawerScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspaceId = this.workspaceId;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.tillDrawerTitle),
         actions: [
           if (canCloseDay)

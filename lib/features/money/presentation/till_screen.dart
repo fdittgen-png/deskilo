@@ -65,9 +65,7 @@ class TillScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final workspaceId = this.workspaceId;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(context.l10n.tillTitle),
         actions: [
           // #4185 -- the receipts the till made: share, correct, give back, take back, settle a card
@@ -288,7 +286,6 @@ class _TillState extends ConsumerState<_Till> {
     _session.offline.addListener(_offlineChanged);
     _cachePrices();
   }
-
   @override
   void didUpdateWidget(_Till old) {
     super.didUpdateWidget(old);

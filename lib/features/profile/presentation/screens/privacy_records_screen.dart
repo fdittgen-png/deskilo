@@ -50,9 +50,7 @@ class PrivacyRecordsScreen extends ConsumerWidget {
     final policies = kind == PrivacyRecordKind.policies;
     final title = policies ? l10n.retentionPoliciesTitle : l10n.dataStoresTitle;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(title),
         actions: [HelpDot(title, anchor: HelpAnchor.settingsPrivacyRecords)],
       ),

@@ -223,9 +223,7 @@ class SupplierRecord extends ConsumerWidget {
     final suppliers = ref.watch(suppliersProvider(workspaceId)).value;
     final supplier = suppliers?.where((s) => s.id == supplierId).firstOrNull;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Text(supplier?.name ?? ''),
         automaticallyImplyLeading: onClose == null,
         actions: [

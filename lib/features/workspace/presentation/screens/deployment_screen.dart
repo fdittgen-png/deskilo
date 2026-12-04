@@ -275,9 +275,7 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final title = PageTitle(l10n.deploymentTitle);
     if (workspace == null) {
-      return Scaffold(appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),title: title), body: const LoadingView());
+      return Scaffold(appBar: AppBar(leading: PageBackButton.fallback(context),title: title), body: const LoadingView());
     }
     if (!_loaded) {
       _loaded = true;
@@ -297,9 +295,7 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     final registry = _registry;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: title,
         // #1022 — the screen's own symbol: a deployment writes
         // the side you stand on, and the guide says so first.

@@ -23,9 +23,7 @@ class MyPaymentTermsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final member = ref.watch(myMemberProvider).value;
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: HelpDotTitle(
           l10n.paymentTermsTitle,
           l10n.helpTopicSettings,

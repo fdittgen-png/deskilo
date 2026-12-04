@@ -157,9 +157,7 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
     final lastYear = TillPeriodKind.year.periodBefore(today);
     final closes = ref.watch(tillPeriodClosesProvider(workspaceId));
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.featureCounterIscaFrTitle),
         actions: [
           HelpDot(

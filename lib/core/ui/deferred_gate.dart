@@ -56,9 +56,7 @@ class _DeferredGateState extends State<DeferredGate> {
           retryKey: widget.retryKey,
         );
         return Scaffold(
-          appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),),
+          appBar: AppBar(leading: PageBackButton.fallback(context),),
           body: Center(
             key: widget.failedKey,
             child: Padding(

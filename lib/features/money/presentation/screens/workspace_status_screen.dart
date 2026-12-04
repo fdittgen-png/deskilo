@@ -104,9 +104,7 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
     String label(String ym) =>
         monthLabel.format(DateTime(int.parse(ym.substring(0, 4)), int.parse(ym.substring(5, 7))));
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.statusTitle),
         actions: [
           if (status.value case final s?)

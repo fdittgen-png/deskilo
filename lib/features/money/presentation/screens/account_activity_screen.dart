@@ -40,9 +40,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
     final provider = accountActivityProvider(_kind, before: _pages.lastOrNull);
     final rows = ref.watch(provider);
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         actions: [
           IconButton(
             key: const ValueKey('account-activity-portal-connections'),

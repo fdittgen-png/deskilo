@@ -141,9 +141,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
     final workspaceCountry =
         ref.watch(currentWorkspaceProvider).value?.countryCode ?? '';
     return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: HelpDotTitle(
           l10n.personalInfoTitle,
           l10n.helpTopicSettings,
