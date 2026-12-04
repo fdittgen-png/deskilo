@@ -261,20 +261,47 @@ class TillPage {
 
 /// A till's layout: its name, its version (the server's, for the optimistic save), its status and its pages.
 class TillLayout {
-  const TillLayout({required this.name, required this.pages, this.version = 0, this.status = TillLayoutStatus.draft});
+  const TillLayout({
+    required this.name,
+    required this.pages,
+    this.version = 0,
+    this.status = TillLayoutStatus.draft,
+    this.orientation,
+  });
 
   final String name;
   final int version;
   final TillLayoutStatus status;
   final List<TillPage> pages;
 
+  /// #4600 -- how the till is held, as chosen in the editor: the editor opens on it again and a till board turns its screen
+  /// to it. Null: never chosen, read as before (the board wide).
+  final TillOrientation? orientation;
+
   /// The layout as the server stores it (the `layout` column): name and status live in their own columns.
-  Map<String, Object?> toJson() => {'pages': [for (final p in pages) p.toJson()]};
+  Map<String, Object?> toJson() => {
+    'pages': [for (final p in pages) p.toJson()],
+    if (orientation != null) 'orientation': orientation!.name,
+  };
 
   factory TillLayout.fromJson(Object? layout, {required String name, int version = 0, TillLayoutStatus status = TillLayoutStatus.draft}) {
-    final pages = JsonReader.orEmpty(layout, context: 'till_layout').listOrAbsent('pages');
-    return TillLayout(name: name, version: version, status: status, pages: [for (final p in pages) TillPage.fromJson(p)]);
+    final r = JsonReader.orEmpty(layout, context: 'till_layout');
+    final pages = r.listOrAbsent('pages');
+    final held = r.stringOr('orientation');
+    return TillLayout(
+      name: name,
+      version: version,
+      status: status,
+      pages: [for (final p in pages) TillPage.fromJson(p)],
+      orientation: TillOrientation.values.where((o) => o.name == held).firstOrNull,
+    );
   }
+
+  /// The same layout with [pages] and held [orientation] (#4600): the edits keep everything else.
+  TillLayout withPages(List<TillPage> pages) =>
+      TillLayout(name: name, pages: pages, version: version, status: status, orientation: orientation);
+  TillLayout heldAs(TillOrientation orientation) =>
+      TillLayout(name: name, pages: pages, version: version, status: status, orientation: orientation);
 
   int get cellCount => pages.fold(0, (a, p) => a + p.grids.values.fold(0, (b, g) => b + g.cells.length));
 

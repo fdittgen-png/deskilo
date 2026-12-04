@@ -10,7 +10,8 @@ import 'package:deskilo/features/money/domain/till_layout.dart';
 /// reading (tillBoardViewOf) written as the board's C writes its own. Past the board's ceiling, no page and `over`.
 Map<String, Object?> boardView(TillLayout layout, List<String> productIds) {
   final view = tillBoardViewOf(layout, productIds.toSet());
-  if (view.over case final over?) return {'over': over.name, 'pages': const <Object?>[], 'sells': false};
+  final tall = {if (layout.orientation == TillOrientation.tall) 'tall': true};   // #4600: the board turns its screen
+  if (view.over case final over?) return {'over': over.name, 'pages': const <Object?>[], 'sells': false, ...tall};
   return {
     'pages': [
       for (final p in view.pages)
@@ -22,6 +23,7 @@ Map<String, Object?> boardView(TillLayout layout, List<String> productIds) {
         },
     ],
     'sells': view.sells,
+    ...tall,
   };
 }
 

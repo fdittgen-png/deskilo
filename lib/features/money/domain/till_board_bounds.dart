@@ -22,12 +22,14 @@ abstract final class TillBoardBounds {
 /// Which ceiling a layout is past.
 enum TillBoardOver { pages, keys }
 
-/// The sizes in the order a board takes them: its 480 x 320 is closest to a tablet's.
-const _sizes = [
-  TillLayoutSize.tablet,
-  TillLayoutSize.phone,
-  TillLayoutSize.desk,
-];
+/// The sizes in the order a board takes them, by the way the layout says the till is held (#4600): wide, the tablet's grid
+/// and the phone's turned wide; tall (the board turned), the tablet's turned tall and the phone's. A layout that says
+/// nothing is read as before: its 480 x 320 is closest to a tablet's. The board's C reads the same lists.
+List<TillLayoutSize> _sizesFor(TillOrientation? held) => switch (held) {
+  null => const [TillLayoutSize.tablet, TillLayoutSize.phone, TillLayoutSize.desk],
+  TillOrientation.wide => const [TillLayoutSize.tablet, TillLayoutSize.phoneWide, TillLayoutSize.desk, TillLayoutSize.phone],
+  TillOrientation.tall => const [TillLayoutSize.tabletTall, TillLayoutSize.phone, TillLayoutSize.tablet, TillLayoutSize.desk],
+};
 
 bool _sells(TillWidgetKind k) =>
     k == TillWidgetKind.itemKey || k == TillWidgetKind.categoryKey;
@@ -35,14 +37,15 @@ bool _sells(TillWidgetKind k) =>
 /// The sizes in the order a board takes them for [layout]: a size laid out with nothing to sell gives way to the first
 /// one that sells.
 List<TillLayoutSize> tillBoardSizeOrder(TillLayout layout) {
-  final first = _sizes.indexWhere(
+  final sizes = _sizesFor(layout.orientation);
+  final first = sizes.indexWhere(
     (s) => layout.pages.any(
       (p) => p.grids[s]?.cells.any((c) => _sells(c.kind)) ?? false,
     ),
   );
   return [
-    for (var k = 0; k < _sizes.length; k++)
-      _sizes[(first.clamp(0, 2) + k) % 3],
+    for (var k = 0; k < sizes.length; k++)
+      sizes[(first.clamp(0, sizes.length - 1) + k) % sizes.length],
   ];
 }
 

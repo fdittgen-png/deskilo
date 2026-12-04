@@ -1,6 +1,6 @@
 {
   "contract": "embedded_till/v1",
-  "about": "A published till layout (till_layouts.layout, as the app writes it) and the products the board sells, and what the board draws: its pages (at most 6, a grid of at most 12 x 12; the tablet grid, else the phone, else the desk, and a size with nothing to sell gives way to the first that sells), each cell at its place; a kind or function it does not know is \"other\"; an item key names the product it sells or null; a category key the page it opens as the board read it, or null, and its label cut to 23 bytes at a whole character. #4452 terminal_bounds: a seventh drawable page, or a grid of more than 24 cells, refuses the layout whole: no page is drawn and `over` names the ceiling (\"pages\" or \"keys\"); a page left out (no readable grid) does not count.",
+  "about": "A published till layout (till_layouts.layout, as the app writes it) and the products the board sells, and what the board draws: its pages (at most 6, a grid of at most 12 x 12; the tablet grid, else the phone, else the desk -- #4600: a layout held `wide` takes the tablet, the phone turned wide, the desk, then the phone; one held `tall` turns the board (`tall`) and takes the tablet turned tall, the phone, the tablet, then the desk -- and a size with nothing to sell gives way to the first that sells), each cell at its place; a kind or function it does not know is \"other\"; an item key names the product it sells or null; a category key the page it opens as the board read it, or null, and its label cut to 23 bytes at a whole character. #4452 terminal_bounds: a seventh drawable page, or a grid of more than 24 cells, refuses the layout whole: no page is drawn and `over` names the ceiling (\"pages\" or \"keys\"); a page left out (no readable grid) does not count.",
   "products": [
     {
       "id": "tea",
@@ -2121,6 +2121,155 @@
                 "col_span": 1,
                 "row_span": 1,
                 "item": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "held_tall_takes_its_turned_grid",
+      "layout": {
+        "orientation": "tall",
+        "pages": [
+          {
+            "name": "Vente",
+            "grids": {
+              "tablet": {
+                "cols": 8,
+                "rows": 6,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              },
+              "tablet_tall": {
+                "cols": 6,
+                "rows": 8,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 2,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "cake",
+                      "label": "Cake"
+                    }
+                  },
+                  {
+                    "kind": "basket",
+                    "col": 0,
+                    "row": 1,
+                    "col_span": 6,
+                    "row_span": 4
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "tall": true,
+        "pages": [
+          {
+            "name": "Vente",
+            "cols": 6,
+            "rows": 8,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 0,
+                "row": 0,
+                "col_span": 2,
+                "row_span": 1,
+                "item": "cake"
+              },
+              {
+                "kind": "basket",
+                "col": 0,
+                "row": 1,
+                "col_span": 6,
+                "row_span": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "held_wide_takes_the_phone_turned",
+      "layout": {
+        "orientation": "wide",
+        "pages": [
+          {
+            "name": "Vente",
+            "grids": {
+              "phone": {
+                "cols": 4,
+                "rows": 8,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 0,
+                    "row": 0,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              },
+              "phone_wide": {
+                "cols": 8,
+                "rows": 4,
+                "cells": [
+                  {
+                    "kind": "item_key",
+                    "col": 3,
+                    "row": 1,
+                    "col_span": 1,
+                    "row_span": 1,
+                    "params": {
+                      "item_id": "tea",
+                      "label": "Tea"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "sells": true,
+        "pages": [
+          {
+            "name": "Vente",
+            "cols": 8,
+            "rows": 4,
+            "cells": [
+              {
+                "kind": "item_key",
+                "col": 3,
+                "row": 1,
+                "col_span": 1,
+                "row_span": 1,
+                "item": "tea"
               }
             ]
           }
