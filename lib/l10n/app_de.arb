@@ -18228,6 +18228,7 @@
   "refusalSessionSaleRefused": "Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.",
   "refusalSessionServiceNotOffered": "Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.",
   "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
+  "refusalSessionSubscriptionMoved": "Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.",
   "refusalStockConfig": "Diese Bestandskonfiguration ist ungültig: Das genannte Feld nennt den Grund.",
   "refusalStockCountDecided": "Diese Zählung ist bereits entschieden und endgültig. Zählen Sie erneut, wenn die Zahl noch falsch ist.",
   "@refusalStockCountDecided": {

@@ -1725,6 +1725,7 @@ Map<String, _Getter> _part3() => {
   'refFilterReset': (l) => l.refFilterReset,
   'refusalAlreadyDecided': (l) => l.refusalAlreadyDecided,
   'refusalSessionBookingPaymentNeeded': (l) => l.refusalSessionBookingPaymentNeeded,
+  'refusalSessionSubscriptionMoved': (l) => l.refusalSessionSubscriptionMoved,
   'reminderEmailLevelChanged': (l) => l.reminderEmailLevelChanged,
   'reminderQueueDoneEmpty': (l) => l.reminderQueueDoneEmpty,
   'reminderQueueRecord': (l) => l.reminderQueueRecord,

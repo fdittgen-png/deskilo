@@ -3,7 +3,7 @@
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
 // the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why. (1075):
-// DKO07 a sale or a grant of a session product refused.
+// DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages.
 import '../../../core/codes/dk_code.dart';
@@ -34,6 +34,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko08 => _bookingWords(l10n, details),
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
+  DkCode.dko11 => l10n.refusalSessionSubscriptionMoved,
   _ => null,
 };
 

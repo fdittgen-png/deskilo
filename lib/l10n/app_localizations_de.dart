@@ -31838,6 +31838,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.';
 
   @override
+  String get refusalSessionSubscriptionMoved =>
+      'Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.';
+
+  @override
   String get refusalStockConfig =>
       'Diese Bestandskonfiguration ist ungültig: Das genannte Feld nennt den Grund.';
 

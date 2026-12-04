@@ -18,9 +18,13 @@ begin
               where m.invoice_id = p_invoice_id and m.status = 'confirmed'
                 and (m.paid_cents >= i.total_cents or m.writeoff_at is not null)) then
     v_today := public.workspace_today(p_workspace_id);
+    -- #3633 S4.B3: a billed month keeps its month; a pass is valid from its activation for its days
     update public.session_entitlements e
-       set state = 'active', valid_from = v_today,
-           valid_until = v_today + (e.product ->> 'validity_days')::int - 1, revision = e.revision + 1
+       set state = 'active',
+           valid_from = case when e.product ->> 'validity_days' is null then e.valid_from else v_today end,
+           valid_until = case when e.product ->> 'validity_days' is null then e.valid_until
+                              else v_today + (e.product ->> 'validity_days')::int - 1 end,
+           revision = e.revision + 1
      where e.source_invoice_id = p_invoice_id and e.state = 'pending';
   else
     update public.session_entitlements e

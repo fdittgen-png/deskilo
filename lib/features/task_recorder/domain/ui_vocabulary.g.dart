@@ -14805,6 +14805,7 @@ const Set<String> uiLabelKeys = {
   'refusalSessionSaleRefused',
   'refusalSessionServiceNotOffered',
   'refusalSessionSharedRoomPending',
+  'refusalSessionSubscriptionMoved',
   'refusalStockConfig',
   'refusalStockCountDecided',
   'refusalStockCountSelf',

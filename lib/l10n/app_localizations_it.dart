@@ -31786,6 +31786,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell\'orario.';
 
   @override
+  String get refusalSessionSubscriptionMoved =>
+      'Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.';
+
+  @override
   String get refusalStockConfig =>
       'Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.';
 
