@@ -85,6 +85,7 @@ import 'data/demo_tse_counter.dart';
 import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_credit_moves.dart';
+import 'data/money/demo_goods_delivery.dart';
 import 'data/money/demo_invoice_goods_catalogue.dart';
 import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
@@ -98,7 +99,7 @@ import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
-import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods;
+import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods, seedDemoDeliveredGoods;
 import 'seed/demo_session_seed.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
@@ -292,10 +293,11 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).reportTemplates,
   ),
   invoiceCommandsProvider.overrideWith((ref) => money(ref).invoiceCommands),
+  // #4165, #4433: sells from the business's goods ledger; #4561: and delivers its goods apart when the business does
   standaloneInvoiceCommandsProvider.overrideWith(
-    // #4433 -- and sells goods from the business's own goods ledger
-    (ref) => money(ref).standaloneInvoiceCommands..goods = stocks.of(ref).ledger,
-  ), // #4165
+    (ref) => demoDeliveringCommands(money(ref), stocks.of(ref).ledger, () => ref.read(goodsOnDeliveryProvider)),
+  ),
+  demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
   invoiceGoodsCatalogueProvider.overrideWith((ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger)), invoiceServiceCatalogueProvider.overrideWith((ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices)), // #4510
   taxReportingRepositoryProvider.overrideWith(
     (ref) => money(ref).taxReporting,
@@ -441,7 +443,9 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-    seeded = key == DemoSpaceKey.home ? seedDemoCreditedGoods(money, ledger, id, now()) : Future.value(); // #4558
+    seeded = key == DemoSpaceKey.home // #4558, #4561
+        ? seedDemoCreditedGoods(money, ledger, id, now()).then((_) => seedDemoDeliveredGoods(money, ledger, id, now()))
+        : Future.value();
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

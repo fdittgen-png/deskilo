@@ -20298,6 +20298,95 @@
   "@gobdProcedureVersionHeading": {
     "description": "Procedure documentation (#2375): heading"
   },
+  "goodsDeliverAction": "Deliver",
+  "@goodsDeliverAction": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverDone": "Delivered.",
+  "@goodsDeliverDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMalformed": "Type a quantity, such as 2 or 1.5.",
+  "@goodsDeliverMalformed": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverMoreThanLeft": "At most {left} is left to deliver.",
+  "@goodsDeliverMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverNegative": "A quantity delivered is not below zero.",
+  "@goodsDeliverNegative": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverNothing": "Type a quantity on at least one line.",
+  "@goodsDeliverNothing": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverQuantity": "Quantity delivered now",
+  "@goodsDeliverQuantity": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverSheetTitle": "Deliver goods",
+  "@goodsDeliverSheetTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveriesTitle": "Deliveries",
+  "@goodsDeliveriesTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalMoreThanLeft": "More than is left to deliver on a line, perhaps delivered meanwhile: read the lines again.",
+  "@goodsDeliveryRefusalMoreThanLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalNotDeliverable": "This document or one of its lines cannot be delivered: only the goods of an issued invoice or an accepted quote are.",
+  "@goodsDeliveryRefusalNotDeliverable": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalOff": "Goods deliveries are off in this business: the invoice took its goods out when it was issued.",
+  "@goodsDeliveryRefusalOff": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
+  "@goodsDeliveryRefusalPiecesWhole": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRow": "{date}: {count, plural, one{1 line} other{{count} lines}}",
+  "@goodsDeliveryRow": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsLineDone": "Delivered in full",
+  "@goodsLineDone": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsLineLeft": "{left} of {ordered} left to deliver",
+  "@goodsLineLeft": {
+    "description": "#4561 the goods delivery of an invoice or a quote",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "ordered": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsToDeliverTitle": "To deliver",
+  "@goodsToDeliverTitle": {
+    "description": "#4561 the goods delivery of an invoice or a quote"
+  },
   "groupAnnounceOnly": "Only admins can post",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"

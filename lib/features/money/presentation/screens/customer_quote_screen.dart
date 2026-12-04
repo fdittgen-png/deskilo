@@ -21,9 +21,11 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../engagements/follow_line_button.dart';
+import '../goods_delivery_section.dart';
 import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
@@ -174,6 +176,18 @@ class _Content extends ConsumerWidget {
       children: [
         ..._header(context, names),
         if (shown != null) ..._offer(context, shown, canFollow: canFollow(ref)),
+        // #4561 — an accepted quote's goods may leave before the invoice
+        if (shown != null &&
+            (quote.status == QuoteStatus.accepted || quote.status == QuoteStatus.converted) &&
+            quote.decision?.revision == shown.revision &&
+            MoneyViewData.gates(ref).goodsDeliveryOn)
+          GoodsDeliverySection(
+            workspaceId: workspaceId,
+            source: GoodsDeliverySource.quote,
+            sourceId: quote.id,
+            lines: goodsLinesOfQuote(shown.lines),
+            canDeliver: canIssue && quote.status == QuoteStatus.accepted,
+          ),
         ..._share(context, ref),
         ..._decision(context),
         if (quote.revisions.length > 1) ..._history(context),

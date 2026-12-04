@@ -139,6 +139,9 @@ class MoneyViewData {
   /// #4178 — service fulfilment is on: an accepted quote line may be followed.
   bool get serviceFulfilmentOn => features.contains(WorkspaceFeature.serviceFulfilment);
 
+  /// #4561 — goods leave on a delivery of their own: an invoice or a quote offers its goods to deliver.
+  bool get goodsDeliveryOn => features.contains(WorkspaceFeature.goodsDelivery);
+
   /// #3308 — passes sold at the desk to guests.
   // #3550 — a pass books a place for its guest.
   bool get guestPassesOn =>
