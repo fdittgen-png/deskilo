@@ -304,6 +304,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     requires: WorkspaceFeature.counterTillSessions,
     availableIn: featureCountriesFrance,
     defaultOn: false,
-    since: 1071,
+    since: 1072,
   ),
 };

@@ -599,7 +599,7 @@ begin
     v_why := case when o.outcome <> 'supported' then 'unavailable'
                   when not (o.adapter = any (public.counter_adapters())) then 'adapter_missing'
                   when v_eff = 'unavailable' then 'adapter_off' else '' end;$a$);
-  if v_def is null then raise exception '1071: the readiness anchor moved' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1072: the readiness anchor moved' using errcode = 'P0001'; end if;
   execute v_def;
 
   select pg_get_functiondef('public.counter_require_operation(uuid, text)'::regprocedure) into v_def;
@@ -612,7 +612,7 @@ $a$,
   elsif not public.counter_adapter_on(p_workspace_id, v_row.adapter) then
     v_why := 'adapter_off';
 $a$);
-  if v_def is null then raise exception '1071: the operation check anchor moved' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1072: the operation check anchor moved' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $patch$;
@@ -677,4 +677,4 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1071);
+select public.set_deskilo_schema_version(1072);

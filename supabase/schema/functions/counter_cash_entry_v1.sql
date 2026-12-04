@@ -16,10 +16,12 @@ declare
   v_approved uuid;
   v_entry public.counter_cash_entries;
   v_result jsonb;
+  v_signed bigint;
+  v_tse public.counter_tse_transactions;
 begin
   v_me := public.counter_till_actor(p_workspace_id);
   if p_request_id is null or p_session_id is null or p_kind is null or p_kind not in ('paid_in', 'paid_out') or p_amount_minor is null or p_amount_minor <= 0 then
-    raise exception 'an entry is recorded with a request id, a session, a kind and an amount' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "entry_shape"}'::jsonb, 'an entry is recorded with a request id, a session, a kind and an amount');
   end if;
   v_reasons := array(select r.code from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and not r.archived and p_kind = any (r.processes)); -- #4514 (0999)
   if btrim(coalesce(p_reason, '')) = '' or not (btrim(p_reason) = any (v_reasons)) then
@@ -47,6 +49,12 @@ begin
         detail = jsonb_build_object('reason', 'above_limit', 'limit_minor', v_limit::text)::text;
     end if;
     v_approved := v_me;
+  end if;
+  -- #4614 -- under Germany's register obligation the cash moved is signed by the TSE first: TRANSFER, CASH, in or out
+  if public.counter_tse_required(p_workspace_id) then
+    v_signed := case when p_kind = 'paid_in' then p_amount_minor else -p_amount_minor end;
+    v_tse := public.counter_tse_transfer_signed(p_workspace_id, p_request_id, v_session.till_id,
+      public.counter_tse_transfer_data(jsonb_build_object('CASH', v_signed), (select w.currency_code from public.workspaces w where w.id = p_workspace_id)));
   end if;
   insert into public.counter_cash_entries (workspace_id, session_id, kind, amount_minor, reason, purchase_document_id, recorded_by_member_id, approved_by_member_id, request_id)
   values (p_workspace_id, v_session.id, p_kind, p_amount_minor, btrim(p_reason), p_purchase_document_id, v_me, v_approved, p_request_id)
