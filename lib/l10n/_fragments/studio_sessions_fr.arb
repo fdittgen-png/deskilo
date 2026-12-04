@@ -66,5 +66,12 @@
   "sessionHoursDateRequired": "Choisissez la date.",
   "sessionHoursEndNotAfterStart": "La fin vient après le début.",
   "sessionHoursOverlap": "Ces horaires touchent d'autres horaires du même jour.",
-  "sessionHoursInvalid": "Des horaires sont à corriger."
+  "sessionHoursInvalid": "Des horaires sont à corriger.",
+  "refusalSessionEntryChanged": "Cette ligne de l'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu'elle contient.",
+  "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
+  "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
+  "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
+  "refusalSessionSharedRoomPending": "Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l'emploi du temps.",
+  "refusalSessionNotARecurrence": "Cette ligne n'a pas de séance ce jour-là.",
+  "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là."
 }

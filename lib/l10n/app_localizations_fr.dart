@@ -31699,12 +31699,35 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un rendez-vous est pour une seule personne.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Un rendez-vous ne se met pas à l\'emploi du temps : il se prend dans le temps libre de l\'intervenant.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Les séances réservées restent telles quelles pour l\'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.';
+
+  @override
+  String get refusalSessionClosedDay => 'L\'entreprise est fermée ce jour-là.';
+
+  @override
   String get refusalSessionConsent =>
       'Seul l\'intervenant peut accepter de figurer sur la page publique.';
 
   @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Un cycle se met à l\'emploi du temps avec sa série.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un intervenant se lie à un membre depuis la fiche du membre.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Cette ligne n\'a pas de séance ce jour-là.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -31729,6 +31752,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Cette prestation n\'est proposée ni en cours, ni en rendez-vous, ni en cycle.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l\'emploi du temps.';
 
   @override
   String get refusalStockConfig =>

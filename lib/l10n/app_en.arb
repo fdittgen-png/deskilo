@@ -41210,13 +41210,37 @@
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
   },
+  "refusalSessionAppointmentNotTimetabled": "An appointment is not put on the timetable: it is taken in the practitioner's free time.",
+  "@refusalSessionAppointmentNotTimetabled": {
+    "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
+  },
+  "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
+  "@refusalSessionBookedChangeWaits": {
+    "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
+  },
+  "refusalSessionClosedDay": "The business is closed on that day.",
+  "@refusalSessionClosedDay": {
+    "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
+  },
   "refusalSessionConsent": "Only the practitioner can agree to appear on the public page.",
   "@refusalSessionConsent": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
   },
+  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "@refusalSessionCourseSeriesRequired": {
+    "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
+  },
+  "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
+  "@refusalSessionEntryChanged": {
+    "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
+  },
+  "refusalSessionNotARecurrence": "This entry has no session on that day.",
+  "@refusalSessionNotARecurrence": {
+    "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
   },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {
@@ -41241,6 +41265,10 @@
   "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
   "@refusalSessionServiceNotOffered": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionServiceNotOffered"
+  },
+  "refusalSessionSharedRoomPending": "This room is shared with the places that are booked: it cannot hold timetabled sessions yet.",
+  "@refusalSessionSharedRoomPending": {
+    "description": "#3631 a refusal of the timetable: refusalSessionSharedRoomPending"
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {

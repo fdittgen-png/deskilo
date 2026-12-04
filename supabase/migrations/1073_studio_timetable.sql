@@ -25,6 +25,9 @@
 --     read is sent back, the whole window is remade in the same transaction. A room linked to a seat waits for the
 --     shared-room guard; moving or cancelling booked sessions waits for the notices of S3.
 --   * the job deskilo-sessions-ahead makes every live entry's sessions ahead, hourly.
+--   * Concurrency: a run and every edit of one entry take the same advisory lock (session_entry:<id>) and the occurrence key
+--     is unique with ON CONFLICT DO NOTHING, so two runs of one window, or a run beside an edit, give one session per
+--     occurrence, made from one revision.
 -- Refusals: DKO01 a timetable row breaks a rule (the detail names it); DKO02 a practitioner or a room is already occupied
 -- (hint: the local day); DKO03 the entry changed since it was read (detail: the current revision); DKO04 moving or
 -- cancelling a booked session waits for the notices; DKN01 the feature is off.
@@ -65,6 +68,7 @@ create table public.session_timetable_entries (
   retired_at timestamptz,
   revision int not null default 1 check (revision >= 1),
   check (valid_until is null or valid_until >= valid_from),
+  check (valid_from >= date '2000-01-01'),
   unique (workspace_id, id),
   foreign key (workspace_id, service_id) references public.services (workspace_id, id),
   foreign key (workspace_id, practitioner_id) references public.session_practitioners (workspace_id, id),
@@ -175,6 +179,7 @@ declare
   v_cancelled int := 0;
   v_affected uuid[] := array[]::uuid[];
   v_detail text;
+  v_start date;
 begin
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
   select * into e from public.session_timetable_entries t where t.id = p_entry_id;
@@ -188,8 +193,10 @@ begin
   end if;
 
   if e.retired_at is null then
-    -- the first recurrence date on or after valid_from
-    v_day := e.valid_from + ((e.weekday - extract(isodow from e.valid_from)::int + 7) % 7);
+    -- the first recurrence date to look at: today for a weekly entry (the past is left as it is), the first day for a course,
+    -- whose sessions are counted from it (at most as many as its series holds, so the walk stays short)
+    v_start := case when v_cap is null then greatest(e.valid_from, v_today) else e.valid_from end;
+    v_day := v_start + ((e.weekday - extract(isodow from v_start)::int + 7) % 7);
     while v_day <= least(coalesce(e.valid_until, p_until), p_until) loop
       v_closed := exists (select 1 from public.closure_days c where c.workspace_id = e.workspace_id and c.day = v_day);
       if not v_closed then
@@ -223,6 +230,11 @@ begin
         else
           v_practitioner := coalesce(x.practitioner_id, e.practitioner_id);
           v_room := coalesce(x.room_id, e.room_id);
+          -- whatever wrote the entry or its exception, a room shared with the places waits for the shared-room guard
+          if exists (select 1 from public.session_rooms r where r.id = v_room and r.seat_id is not null) then
+            raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
+                  detail = 'shared_room_pending', hint = v_on::text;
+          end if;
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
           begin
             if s.id is null then
@@ -423,8 +435,9 @@ begin
                                    where c.workspace_id = p_workspace_id and c.day = (p_change ->> 'moved_to_date')::date) then
     raise exception 'the business is closed that day' using errcode = 'DKO01', detail = 'closed_day';
   end if;
-  if v_kind = 'moved' and exists (select 1 from public.session_rooms r
-                                   where r.id = (p_change ->> 'room_id')::uuid and r.seat_id is not null) then
+  if (p_change ->> 'room_id') is not null and exists (
+       select 1 from public.session_rooms r
+        where r.id = (p_change ->> 'room_id')::uuid and r.workspace_id = p_workspace_id and r.seat_id is not null) then
     raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
           detail = 'shared_room_pending';
   end if;

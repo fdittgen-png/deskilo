@@ -31576,12 +31576,35 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una cita es para una sola persona.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Una cita no va en el horario: se toma en el tiempo libre del profesional.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.';
+
+  @override
+  String get refusalSessionClosedDay => 'La empresa está cerrada ese día.';
+
+  @override
   String get refusalSessionConsent =>
       'Solo el profesional puede aceptar aparecer en la página pública.';
 
   @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Un curso se pone en el horario con su serie.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Esta entrada del horario se ha cambiado mientras tanto: vuelva a abrirla.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Esta entrada no tiene sesión ese día.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -31605,6 +31628,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Este servicio no se ofrece como clase, cita ni curso.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.';
 
   @override
   String get refusalStockConfig =>
