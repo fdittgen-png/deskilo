@@ -12,6 +12,7 @@ begin
     patch := patch || jsonb_build_object(
       'created_datetime', now(), 'created_by_user', auth.uid());
   else
+    -- The creation stamp never moves.
     patch := patch || jsonb_build_object(
       'created_datetime', old.created_datetime,
       'created_by_user', old.created_by_user);
