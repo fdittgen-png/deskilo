@@ -695,6 +695,26 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
+<!-- anchor: user.sessions.booking -->
+### Clases
+
+**Público:** Miembro · Administrador · Propietario
+
+Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
+
+**Pasos**
+
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan.
+2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
+3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
+
+**Bueno saber**
+
+- Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
+- Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
+- Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
+- Un curso se reserva entero: todas sus sesiones, o ninguna.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
 

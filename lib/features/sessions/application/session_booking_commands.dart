@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3632 (studio S3) -- booking and cancelling, with recovery after a lost answer: one request id per intent (this
+// session for this person, this booking), kept until the server has answered. A dropped connection leaves it held, so
+// the next attempt resends the same id and gets the first answer (1078 replays it) instead of a second booking. An
+// answer or a refusal ends the intent; the next tap is a new one.
+import '../../../core/ids/request_id.dart';
+import '../../../core/trace/trace_logger.dart';
+import '../domain/session_booking.dart';
+
+/// The outcome of a booking command: the server's [answer], or [refused] with its code and detail, or [lost] when the
+/// answer never came (the same command can be sent again safely).
+sealed class SessionCommandOutcome {
+  const SessionCommandOutcome();
+}
+
+final class SessionCommandDone extends SessionCommandOutcome {
+  const SessionCommandDone(this.answer);
+
+  final SessionBookingAnswer answer;
+}
+
+final class SessionCommandRefused extends SessionCommandOutcome {
+  const SessionCommandRefused(this.error);
+
+  /// The server's refusal, worded by the feature's refusal table.
+  final Object error;
+}
+
+final class SessionCommandLost extends SessionCommandOutcome {
+  const SessionCommandLost(this.error);
+
+  final Object error;
+}
+
+class SessionBookingCommands {
+  SessionBookingCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
+    : _isLost = isLost ?? isTransientNetworkFailure;
+
+  final SessionBookingPort _port;
+  final String Function() _newId;
+  final bool Function(Object) _isLost;
+
+  /// The request id of each intent still waiting for its answer.
+  final Map<String, String> _pending = {};
+
+  /// Whether [intent] was sent and its answer lost: the page offers to send it again.
+  bool awaitsAnswer(String intent) => _pending.containsKey(intent);
+
+  Future<SessionCommandOutcome> book(String workspaceId, {required String sessionId, required String memberId}) =>
+      _run(
+        'book:$sessionId:$memberId',
+        (id) => _port.book(workspaceId, requestId: id, sessionId: sessionId, memberId: memberId),
+      );
+
+  Future<SessionCommandOutcome> cancel(String workspaceId, {required String bookingId}) =>
+      _run('cancel:$bookingId', (id) => _port.cancel(workspaceId, requestId: id, bookingId: bookingId));
+
+  Future<SessionCommandOutcome> _run(String intent, Future<SessionBookingAnswer> Function(String id) send) async {
+    final id = _pending[intent] ??= _newId();
+    try {
+      final answer = await send(id);
+      _pending.remove(intent);
+      return SessionCommandDone(answer);
+    } on Object catch (e, st) {
+      if (_isLost(e)) {
+        // the request id stays: sent again, the server answers what it did the first time
+        TraceLogger.instance.warn('sessions', 'a booking command lost its answer', error: e, stackTrace: st);
+        return SessionCommandLost(e);
+      }
+      TraceLogger.instance.warn('sessions', 'a booking command was refused', error: e, stackTrace: st);
+      _pending.remove(intent);
+      return SessionCommandRefused(e);
+    }
+  }
+}

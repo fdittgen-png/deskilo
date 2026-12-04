@@ -27,6 +27,7 @@ import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
+import 'package:deskilo/core/demo/data/demo_session_booking.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
@@ -157,7 +158,9 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart' show SessionBookingPort;
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show sessionBookingPortProvider;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
@@ -284,6 +287,8 @@ List<Override> standardTestOverrides({
   SupplierContactRepository? supplierContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
+  // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
+  SessionBookingPort? sessionBooking,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -414,6 +419,7 @@ List<Override> standardTestOverrides({
     sessionResourceRepositoryProvider.overrideWith(
       (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
     ),
+    sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
     // #3853 — the stored originals of the invoices, in memory.
     invoiceOriginalRepositoryProvider.overrideWithValue(

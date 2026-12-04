@@ -34626,6 +34626,101 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingBook => 'Book';
+
+  @override
+  String get sessionBookingBooked => 'Your place is booked.';
+
+  @override
+  String get sessionBookingCancel => 'Cancel booking';
+
+  @override
+  String get sessionBookingCancelled => 'Cancelled in time.';
+
+  @override
+  String get sessionBookingCancelledLate => 'Cancelled late.';
+
+  @override
+  String get sessionBookingFailed => 'That did not work. Try again.';
+
+  @override
+  String sessionBookingFull(int waiting) {
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'Full · $waiting waiting',
+      one: 'Full · 1 waiting',
+      zero: 'Full',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionBookingHeldForYou(String time) {
+    return 'A place is held for you until $time';
+  }
+
+  @override
+  String get sessionBookingJoinList => 'Join the waiting list';
+
+  @override
+  String sessionBookingJoined(int position) {
+    return 'You are on the waiting list, number $position. You are told if a place frees up.';
+  }
+
+  @override
+  String get sessionBookingKeep => 'Keep my place';
+
+  @override
+  String get sessionBookingLateBody =>
+      'The time to cancel in time has passed. Under the business\'s rule, the session this booking used may stay spent.';
+
+  @override
+  String get sessionBookingLateTitle => 'Cancel this late?';
+
+  @override
+  String get sessionBookingLeaveList => 'Leave the list';
+
+  @override
+  String get sessionBookingLost =>
+      'The answer did not arrive. Sending it again is safe: nothing is booked twice.';
+
+  @override
+  String get sessionBookingNone => 'No class is planned in the next two weeks.';
+
+  @override
+  String sessionBookingPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places left',
+      one: '1 place left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingSendAgain => 'Send again';
+
+  @override
+  String get sessionBookingSubtitle =>
+      'The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.';
+
+  @override
+  String get sessionBookingTakePlace => 'Take the place';
+
+  @override
+  String get sessionBookingTitle => 'Classes';
+
+  @override
+  String sessionBookingWaitingAt(int position) {
+    return 'On the waiting list, number $position';
+  }
+
+  @override
+  String get sessionBookingYouAreIn => 'You have a place';
+
+  @override
   String get sessionHoursAdd => 'Add hours';
 
   @override

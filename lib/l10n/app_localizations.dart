@@ -55386,6 +55386,144 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
 
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get sessionBookingBook;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Your place is booked.'**
+  String get sessionBookingBooked;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get sessionBookingCancel;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled in time.'**
+  String get sessionBookingCancelled;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late.'**
+  String get sessionBookingCancelledLate;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get sessionBookingFailed;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{waiting, plural, =0{Full} =1{Full · 1 waiting} other{Full · {waiting} waiting}}'**
+  String sessionBookingFull(int waiting);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'A place is held for you until {time}'**
+  String sessionBookingHeldForYou(String time);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waiting list'**
+  String get sessionBookingJoinList;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list, number {position}. You are told if a place frees up.'**
+  String sessionBookingJoined(int position);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my place'**
+  String get sessionBookingKeep;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The time to cancel in time has passed. Under the business\'s rule, the session this booking used may stay spent.'**
+  String get sessionBookingLateBody;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this late?'**
+  String get sessionBookingLateTitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the list'**
+  String get sessionBookingLeaveList;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: nothing is booked twice.'**
+  String get sessionBookingLost;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'No class is planned in the next two weeks.'**
+  String get sessionBookingNone;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place left} other{{count} places left}}'**
+  String sessionBookingPlacesLeft(int count);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sessionBookingSendAgain;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.'**
+  String get sessionBookingSubtitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Take the place'**
+  String get sessionBookingTakePlace;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get sessionBookingTitle;
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'On the waiting list, number {position}'**
+  String sessionBookingWaitingAt(int position);
+
+  /// #3632 the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'You have a place'**
+  String get sessionBookingYouAreIn;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
   ///
   /// In en, this message translates to:

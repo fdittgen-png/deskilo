@@ -41,6 +41,7 @@ import '../../features/plan/providers/accessory_providers.dart';
 import '../../features/plan/providers/charging_station_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
+import '../../features/sessions/providers/session_booking_providers.dart' show sessionBookingPortProvider;
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
@@ -58,6 +59,7 @@ import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_item_groups.dart';
 import 'data/demo_money.dart';
+import 'data/demo_session_booking.dart';
 import 'data/demo_stock_candidates.dart';
 import 'data/demo_stock_code_resolver.dart';
 import 'data/demo_stock_config_commands.dart';
@@ -307,6 +309,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
       practitioners: demoSessionPractitioners, offered: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .any((s) => s.id == id && s.session.offered))),
+  sessionBookingPortProvider.overrideWith((ref) => demoSessionBookingOf(money(ref), money(ref).clock)), // #3632
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

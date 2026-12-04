@@ -695,6 +695,26 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
+<!-- anchor: user.sessions.booking -->
+### Cours
+
+**Public:** Membre · Administrateur · Propriétaire
+
+Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
+
+**Étapes**
+
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente.
+2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
+3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
+
+**Bon à savoir**
+
+- Quand une place se libère, la première personne en attente la prend. S'il faut d'abord payer, la place lui est réservée un moment : **Prendre la place** la réserve ; passé ce délai, elle va à la personne suivante.
+- Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
+- Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
+- Un cycle se réserve en entier : toutes ses séances, ou aucune.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité
 

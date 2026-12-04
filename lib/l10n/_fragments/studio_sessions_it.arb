@@ -117,5 +117,122 @@
   "refusalSessionRequestReused": "Questa richiesta è già stata inviata per altro. Ricominci.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "sessionBookingTitle": "Lezioni",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "Le lezioni delle prossime due settimane. Prenoti un posto, si iscriva alla lista d'attesa di una lezione al completo o annulli.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "Nessuna lezione è prevista nelle prossime due settimane.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingYouAreIn": "Ha un posto",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "In lista d'attesa, numero {position}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "Un posto è tenuto per lei fino alle {time}",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingPlacesLeft": "{count, plural, =1{1 posto libero} other{{count} posti liberi}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Al completo} =1{Al completo · 1 in attesa} other{Al completo · {waiting} in attesa}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingLeaveList": "Lasciare la lista",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Annullare la prenotazione",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Prendere il posto",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBook": "Prenotare",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoinList": "Lista d'attesa",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "Annullare così tardi?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "Il termine per annullare in tempo è passato. Secondo la regola dell'attività, la sessione usata da questa prenotazione può restare consumata.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingKeep": "Tenere il posto",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "È in lista d'attesa, numero {position}. Sarà avvisato se si libera un posto.",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingCancelledLate": "Annullata in ritardo.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Annullata in tempo.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Il suo posto è prenotato.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "Non ha funzionato. Riprovi.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "La risposta non è arrivata. Inviare di nuovo è sicuro: niente viene prenotato due volte.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSendAgain": "Invia di nuovo",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
   }
 }

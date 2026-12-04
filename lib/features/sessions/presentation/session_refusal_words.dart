@@ -10,6 +10,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_booking_refusal.dart';
+import '../domain/session_refusal.dart';
 
 void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
 
@@ -37,7 +38,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
 };
 
 /// A booking refused (1078): the reason the detail names.
-String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionBookingRefusal.of(_reasonOf(details))) {
+String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionRefusal.of(DkCode.dko08, details).reason) {
   SessionBookingRefusal.notOpen => l10n.refusalSessionBookingNotOpen,
   SessionBookingRefusal.closed => l10n.refusalSessionBookingClosed,
   SessionBookingRefusal.full || SessionBookingRefusal.waitingClosed => l10n.refusalSessionBookingFull,
