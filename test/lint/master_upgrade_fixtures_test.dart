@@ -154,6 +154,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1063_counter_till_drawer_transport.sql': _NoOwnerRows(
     '#4368 a new column on the tills, empty; its write is the drawer-transport command',
   ),
+  '1074_studio_timetable.sql': _NoOwnerRows(
+    '#3631 new tables and empty columns on the sessions; their writes are the timetable commands',
+  ),
 };
 
 /// The owed fixtures: lower it in the same commit that adds one.

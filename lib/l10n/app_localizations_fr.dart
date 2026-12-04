@@ -35094,7 +35094,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionTimetableAdd => 'Ajouter un cours à la semaine';
 
   @override
-  String get sessionTimetableCapacity => 'Places';
+  String get sessionTimetableCapacity => 'Nombre de places';
 
   @override
   String sessionTimetableCapacityRange(String max) {
@@ -35150,7 +35150,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count places',
-      one: '1 place',
+      one: '$count place',
     );
     return '$_temp0';
   }
@@ -35209,7 +35209,7 @@ class AppLocalizationsFr extends AppLocalizations {
       weeks,
       locale: localeName,
       other: 'Les séances sont créées $weeks semaines à l\'avance',
-      one: 'Les séances sont créées 1 semaine à l\'avance',
+      one: 'Les séances sont créées $weeks semaine à l\'avance',
     );
     return '$_temp0';
   }

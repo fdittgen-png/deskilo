@@ -15,7 +15,6 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
@@ -134,23 +133,36 @@ class _Entries extends ConsumerWidget {
         key: const ValueKey('session-timetable-none'),
       );
     }
-    final services = {
-      for (final s
-          in ref.watch(allServicesProvider).value ?? const <ServiceItem>[])
-        s.id: s.name,
-    };
-    final practitioners = {
-      for (final p
-          in ref.watch(sessionPractitionersProvider(workspaceId)).value ??
-              const <SessionPractitioner>[])
-        p.id: p.displayName,
-    };
-    final rooms = {
-      for (final r
-          in ref.watch(sessionRoomsProvider(workspaceId)).value ??
-              const <SessionRoom>[])
-        r.id: r.name,
-    };
+    return AsyncReadBody<List<ServiceItem>>.part(
+      value: ref.watch(allServicesProvider),
+      onRetry: () => ref.invalidate(allServicesProvider),
+      data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
+        value: ref.watch(sessionPractitionersProvider(workspaceId)),
+        onRetry: () =>
+            ref.invalidate(sessionPractitionersProvider(workspaceId)),
+        data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(
+          value: ref.watch(sessionRoomsProvider(workspaceId)),
+          onRetry: () => ref.invalidate(sessionRoomsProvider(workspaceId)),
+          data: (roomList) => _list(
+            context,
+            ref,
+            {for (final s in serviceList) s.id: s.name},
+            {for (final p in practitionerList) p.id: p.displayName},
+            {for (final r in roomList) r.id: r.name},
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _list(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, String> services,
+    Map<String, String> practitioners,
+    Map<String, String> rooms,
+  ) {
+    final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final format = appFormatOf(context);
     final first = weekStartOf(format);
@@ -222,22 +234,6 @@ class _Entries extends ConsumerWidget {
           for (final e in retired) card(e),
         ],
       ],
-    );
-  }
-}
-
-/// Says the outcome of a save, and reads the timetable again.
-void timetableSaved(
-  BuildContext context,
-  WidgetRef ref,
-  String workspaceId,
-  TimetableSaved saved,
-) {
-  ref.invalidate(sessionTimetableProvider(workspaceId));
-  if (context.mounted) {
-    AppSnack.success(
-      context,
-      context.l10n.sessionTimetableSaved(saved.made + saved.changed),
     );
   }
 }

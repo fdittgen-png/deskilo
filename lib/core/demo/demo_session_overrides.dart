@@ -7,15 +7,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/sessions/providers/session_providers.dart';
-import '../../features/workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider;
 import '../time/clock.dart';
 import '../time/workspace_calendar.dart' show workspaceLocationOf;
 import 'data/demo_money.dart';
 import 'seed/demo_session_seed.dart';
 
-/// The overrides of the Demo's sessions; [money] is the Demo business's money.
-List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
+/// The overrides of the Demo's sessions; [money] is the Demo business's money, [zone] its time zone's name.
+List<Override> demoSessionOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+) => [
   sessionResourceRepositoryProvider.overrideWith(
     (ref) => InMemorySessionResources(
       rooms: demoSessionRooms,
@@ -30,9 +31,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
   sessionTimetableRepositoryProvider.overrideWith(
     (ref) => InMemorySessionTimetable(
       today: () => ref.read(clockProvider).now(),
-      location: () => workspaceLocationOf(
-        ref.read(currentWorkspaceProvider).value?.timezone ?? 'UTC',
-      ),
+      location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
     ),
   ),
 ];

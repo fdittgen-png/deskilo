@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/collation.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -63,34 +64,48 @@ class _WhoAndWhere extends ConsumerWidget {
     f.draft
       ..serviceId = s.id
       ..roomNeeded = s.session.delivery != ServiceDelivery.online;
-    if (f.fields.text('duration').isEmpty && s.durationMinutes != null) {
-      f.fields['duration'].text = '${s.durationMinutes}';
+    if (f.fields.text('entryDuration').isEmpty && s.durationMinutes != null) {
+      f.fields['entryDuration'].text = '${s.durationMinutes}';
     }
-    if (f.fields.text('capacity').isEmpty && s.session.usualCapacity != null) {
-      f.fields['capacity'].text = '${s.session.usualCapacity}';
+    if (f.fields.text('entryCapacity').isEmpty &&
+        s.session.usualCapacity != null) {
+      f.fields['entryCapacity'].text = '${s.session.usualCapacity}';
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) =>
+      AsyncReadBody<List<ServiceItem>>.part(
+        value: ref.watch(allServicesProvider),
+        onRetry: () => ref.invalidate(allServicesProvider),
+        data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
+          value: ref.watch(sessionPractitionersProvider(f.workspaceId)),
+          onRetry: () =>
+              ref.invalidate(sessionPractitionersProvider(f.workspaceId)),
+          data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(
+            value: ref.watch(sessionRoomsProvider(f.workspaceId)),
+            onRetry: () => ref.invalidate(sessionRoomsProvider(f.workspaceId)),
+            data: (roomList) =>
+                _choices(context, serviceList, practitionerList, roomList),
+          ),
+        ),
+      );
+
+  Widget _choices(
+    BuildContext context,
+    List<ServiceItem> all,
+    List<SessionPractitioner> practitioners,
+    List<SessionRoom> rooms,
+  ) {
     final l10n = context.l10n;
     final draft = f.draft;
-    final services = _classes(
-      ref.watch(allServicesProvider).value ?? const [],
-      draft.serviceId,
-    );
+    final services = _classes(all, draft.serviceId);
     if (services.isEmpty) {
       return Text(
         l10n.sessionTimetableNoClasses,
         key: const ValueKey('session-timetable-no-classes'),
       );
     }
-    final practitioners =
-        ref.watch(sessionPractitionersProvider(f.workspaceId)).value ??
-        const <SessionPractitioner>[];
-    final rooms =
-        ref.watch(sessionRoomsProvider(f.workspaceId)).value ??
-        const <SessionRoom>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -250,20 +265,22 @@ class _WhenAndHow extends StatelessWidget {
         ),
         AppTextField(
           key: const ValueKey('session-timetable-duration'),
-          controller: fields['duration'],
-          fieldKey: 'duration',
+          controller: fields['entryDuration'],
+          fieldKey: 'entryDuration',
           label: l10n.sessionTimetableDuration,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
+        const FormGap(),
         AppTextField(
           key: const ValueKey('session-timetable-capacity'),
-          controller: fields['capacity'],
-          fieldKey: 'capacity',
+          controller: fields['entryCapacity'],
+          fieldKey: 'entryCapacity',
           label: l10n.sessionTimetableCapacity,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
+        const FormGap(),
         AppDateField(
           key: const ValueKey('session-timetable-from'),
           label: l10n.sessionTimetableFrom,
@@ -273,6 +290,7 @@ class _WhenAndHow extends StatelessWidget {
             if (read.date case final d?) draft.validFrom = d;
           },
         ),
+        const FormGap(),
         AppDateField(
           key: const ValueKey('session-timetable-until'),
           fieldKey: 'until',
@@ -366,11 +384,11 @@ class TimetableSheetDraft {
       if (problems.contains(TimetableProblem.untilBeforeFrom))
         'until': l10n.sessionTimetableUntilBeforeFrom,
       if (problems.contains(TimetableProblem.capacityOutOfRange))
-        'capacity': l10n.sessionTimetableCapacityRange(
+        'entryCapacity': l10n.sessionTimetableCapacityRange(
           '${TimetableLimits.maxCapacity}',
         ),
       if (problems.contains(TimetableProblem.durationOutOfRange))
-        'duration': l10n.sessionTimetableDurationRange(
+        'entryDuration': l10n.sessionTimetableDurationRange(
           '${TimetableLimits.minDurationMinutes}',
           '${TimetableLimits.maxDurationMinutes}',
         ),
@@ -384,10 +402,10 @@ class TimetableSheetDraft {
     courseSeriesId: _held?.courseSeriesId,
     weekday: weekday,
     startMinute: startMinute,
-    durationMinutes: int.tryParse(fields.text('duration')) ?? 0,
+    durationMinutes: int.tryParse(fields.text('entryDuration')) ?? 0,
     bufferBeforeMinutes: _held?.bufferBeforeMinutes ?? 0,
     bufferAfterMinutes: _held?.bufferAfterMinutes ?? 0,
-    capacity: int.tryParse(fields.text('capacity')) ?? 0,
+    capacity: int.tryParse(fields.text('entryCapacity')) ?? 0,
     validFrom: validFrom,
     validUntil: validUntil,
     dstPolicy: dstPolicy,

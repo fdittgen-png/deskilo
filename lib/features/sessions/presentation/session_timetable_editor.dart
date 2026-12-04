@@ -11,19 +11,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/providers/business_day_provider.dart';
 import '../application/session_timetable_commands.dart';
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
 import 'session_timetable_fields.dart';
-import 'session_timetable_screen.dart' show timetableSaved;
 
 /// What the timetable's page does: the sheet of an entry, retiring one, and the weeks ahead.
 abstract final class TimetableEditor {
+  /// Says the outcome of a save, and reads the timetable again.
+  static void _saved(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    TimetableSaved saved,
+  ) {
+    ref.invalidate(sessionTimetableProvider(workspaceId));
+    if (context.mounted) {
+      AppSnack.success(
+        context,
+        context.l10n.sessionTimetableSaved(saved.made + saved.changed),
+      );
+    }
+  }
+
   /// The words of a refusal: the server's, with the day it names.
   static String _refusalWords(
     AppLocalizations l10n,
@@ -60,7 +75,7 @@ abstract final class TimetableEditor {
     if (!context.mounted) return;
     switch (outcome) {
       case (saved: final saved?, refusal: _):
-        timetableSaved(context, ref, workspaceId, saved);
+        _saved(context, ref, workspaceId, saved);
       case (saved: null, :final refusal):
         ref.invalidate(sessionTimetableProvider(workspaceId));
         AppSnack.error(context, _refusalWords(context.l10n, refusal));
@@ -117,14 +132,14 @@ abstract final class TimetableEditor {
     TimetableEntry? held,
   ) async {
     final l10n = context.l10n;
-    final today = ref.read(clockProvider).now();
+    final today = ref.read(businessDayProvider);
     final draft = TimetableSheetDraft.of(
       held,
       DateTime(today.year, today.month, today.day),
     );
     final fields = FormControllers({
-      'duration': held == null ? '' : '${held.durationMinutes}',
-      'capacity': held == null ? '' : '${held.capacity}',
+      'entryDuration': held == null ? '' : '${held.durationMinutes}',
+      'entryCapacity': held == null ? '' : '${held.capacity}',
     });
     final format = appFormatOf(context);
     final first = weekStartOf(format);
@@ -171,7 +186,7 @@ abstract final class TimetableEditor {
       ),
     );
     if (done case final saved? when context.mounted) {
-      timetableSaved(context, ref, workspaceId, saved);
+      _saved(context, ref, workspaceId, saved);
     }
   }
 }

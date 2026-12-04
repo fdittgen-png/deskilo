@@ -58,7 +58,7 @@ class TimetableEntry {
       roomId: r.stringOrNull('room_id'),
       courseSeriesId: r.stringOrNull('course_series_id'),
       weekday: r.integer('weekday'),
-      startMinute: minuteOfClock(r.string('starts_local')),
+      startMinute: _minuteOfClock(r.string('starts_local')),
       durationMinutes: r.integer('duration_minutes'),
       bufferBeforeMinutes: r.intOrNull('buffer_before_minutes') ?? 0,
       bufferAfterMinutes: r.intOrNull('buffer_after_minutes') ?? 0,
@@ -321,7 +321,7 @@ List<TimetableOccurrence> occurrencesOf(
 };
 
 /// `HH:MM[:SS]` as minutes after midnight.
-int minuteOfClock(String clock) {
+int _minuteOfClock(String clock) {
   final parts = clock.split(':');
   return int.parse(parts[0]) * 60 + int.parse(parts[1]);
 }
