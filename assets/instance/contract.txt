@@ -2687,10 +2687,12 @@ constraint session_settings.session_settings_pkey PRIMARY KEY (workspace_id)
 constraint session_settings.session_settings_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_settings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_settings.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_timetable_entries.session_timetable_entries_ahead_failure_check CHECK ((char_length(ahead_failure) <= 200))
 constraint session_timetable_entries.session_timetable_entries_buffer_after_minutes_check CHECK (((buffer_after_minutes >= 0) AND (buffer_after_minutes <= 240)))
 constraint session_timetable_entries.session_timetable_entries_buffer_before_minutes_check CHECK (((buffer_before_minutes >= 0) AND (buffer_before_minutes <= 240)))
 constraint session_timetable_entries.session_timetable_entries_capacity_check CHECK (((capacity >= 1) AND (capacity <= 1000)))
-constraint session_timetable_entries.session_timetable_entries_check CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))
+constraint session_timetable_entries.session_timetable_entries_check CHECK (((ahead_failure IS NULL) = (ahead_failed_at IS NULL)))
+constraint session_timetable_entries.session_timetable_entries_check1 CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))
 constraint session_timetable_entries.session_timetable_entries_dst_policy_check CHECK ((dst_policy = ANY (ARRAY['earlier'::text, 'later'::text])))
 constraint session_timetable_entries.session_timetable_entries_duration_minutes_check CHECK (((duration_minutes >= 5) AND (duration_minutes <= 1440)))
 constraint session_timetable_entries.session_timetable_entries_pkey PRIMARY KEY (id)
@@ -5157,7 +5159,7 @@ routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) 
 routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ee7ac62033e
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:49dec79ab8bc
 routine public.session_generate(p_entry_id uuid, p_until date) -> jsonb | function | definer | volatile | exec:service_role | body:43fe039679f8
-routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:e0a56b1d94ec
+routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:013fe6d00347
 routine public.session_horizon(p_workspace_id uuid) -> date | function | invoker | stable | exec:authenticated,service_role | body:a80bf4c57e72
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
