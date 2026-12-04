@@ -672,6 +672,10 @@ void runDeskWalk(List<DeskWalkPage> pages, {required bool pictures}) {
           isEmpty,
           reason: details.join('\n'),
         );
+        // #4618 -- the page shows the menu or a way back
+        if (walkLanded(tester) == Uri.parse(path).path && !walkWithoutWayBack.containsKey(Uri.parse(path).path)) {
+          expect(wayBackProblem(tester), isNull, reason: path);
+        }
         // A long task (#3608) is its own focus scope: Tab walks the page. A
         // record beside its table is walked with the shell around it (#3891).
         // #3619 — a settings form is a task page that is not a long task.
@@ -777,10 +781,53 @@ void runDeskWalk(List<DeskWalkPage> pages, {required bool pictures}) {
             isEmpty,
             reason: details.join('\n'),
           );
+          // #4618 -- the page shows the menu or a way back
+          if (!forwarded && !walkWithoutWayBack.containsKey(landed)) {
+            expect(wayBackProblem(tester), isNull, reason: '$path as ${persona.name}');
+          }
           semantics.dispose();
         });
       }
     }
   }
 
+}
+
+/// #4618 -- the pages that show no menu and no way back on purpose, each with its reason.
+const walkWithoutWayBack = <String, String>{
+  '/kiosk': 'a shared terminal at the door: leaving it takes the operator\'s code, never a button a passer-by can press',
+};
+
+/// #4618 -- the top left of the page on screen shows the menu or a way back: the desk's navigation (sidebar or rail),
+/// the shell's bottom bar on a tab, Me's sidebar or its destinations at the bottom, or a back, close or menu button at
+/// the start of a bar. Null when it does, else
+/// what is missing.
+String? wayBackProblem(WidgetTester tester) {
+  bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
+  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar')) return null;
+  // Me's own destinations at the bottom, where its menu preference is off
+  if (find.byType(NavigationBar).evaluate().isNotEmpty) return null;
+  final icons = {Icons.menu.codePoint, Icons.menu_open.codePoint, Icons.arrow_back.codePoint, Icons.close.codePoint};
+  final controls = find.byWidgetPredicate(
+    (w) =>
+        w is BackButton ||
+        w is CloseButton ||
+        w is DrawerButton ||
+        (w is IconButton && (w.icon is BackButtonIcon || w.icon is CloseButtonIcon)) ||
+        (w is IconButton && w.icon is Icon && icons.contains((w.icon as Icon).icon?.codePoint)),
+  );
+  for (final e in controls.evaluate()) {
+    final box = e.renderObject as RenderBox?;
+    if (box == null || !box.attached || !box.hasSize || box.size.isEmpty) continue;
+    final at = box.localToGlobal(Offset.zero);
+    var barLeft = 0.0;
+    e.visitAncestorElements((a) {
+      if (a.widget is! AppBar) return true;
+      final bar = a.renderObject as RenderBox?;
+      if (bar != null && bar.hasSize) barLeft = bar.localToGlobal(Offset.zero).dx;
+      return false;
+    });
+    if (at.dx - barLeft < 96 && at.dy < 160) return null;
+  }
+  return 'neither the menu nor a way back at the top left';
 }

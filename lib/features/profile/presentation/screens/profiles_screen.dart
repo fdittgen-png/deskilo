@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
@@ -190,7 +191,7 @@ class ProfilesScreen extends ConsumerWidget {
     final defaultId = ref.watch(defaultWorkspaceIdProvider).value;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.profilesTitle),
         actions: [
           const ApplicationRequestsEntry(), const AccountPortalEntry(),

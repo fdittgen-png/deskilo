@@ -31399,6 +31399,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
   @override
+  String get refusalSessionBookingClash =>
+      'This person is booked in another session at that time.';
+
+  @override
+  String get refusalSessionBookingClosed =>
+      'Booking this session is closed: it starts too soon.';
+
+  @override
+  String get refusalSessionBookingFull =>
+      'This session is full and keeps no waiting list. Choose another session.';
+
+  @override
+  String get refusalSessionBookingNotAllowed =>
+      'You may book only for yourself here.';
+
+  @override
+  String get refusalSessionBookingNotBookable =>
+      'This session cannot be booked: it is not on the schedule.';
+
+  @override
+  String get refusalSessionBookingNotOpen =>
+      'Booking this session is not open yet: try again closer to the day.';
+
+  @override
+  String get refusalSessionBookingPaymentNeeded =>
+      'This session is paid for, and session passes are off here: nothing can pay for it yet.';
+
+  @override
+  String get refusalSessionBookingTooMany =>
+      'This person already holds as many places as the business allows. Cancel one first.';
+
+  @override
+  String get refusalSessionCancelUnknown =>
+      'This booking cannot be cancelled here.';
+
+  @override
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
@@ -31437,12 +31473,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing this person holds pays for this session.';
 
   @override
+  String get refusalSessionOfferExpired =>
+      'The place held for you has gone to the next person.';
+
+  @override
   String get refusalSessionPractitionerService =>
       'This practitioner does not give this service.';
 
   @override
   String get refusalSessionPractitionerTaken =>
       'The practitioner is already busy at that time.';
+
+  @override
+  String get refusalSessionRequestReused =>
+      'This request was already sent for something else. Start again.';
 
   @override
   String get refusalSessionRoomRequired => 'A session on site needs its room.';
@@ -31474,6 +31518,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionSharedRoomPending =>
       'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.';
+
+  @override
+  String get refusalSessionSubscriptionMoved =>
+      'This subscription changed since you opened it: reload it and try again.';
 
   @override
   String get refusalStockConfig =>
@@ -35220,6 +35268,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
 
   @override
+  String get settingHintSessionsBookingClosesMinutes =>
+      'How many minutes before a class its booking closes. 0 keeps it open until the start.';
+
+  @override
+  String get settingHintSessionsBookingOpensDays =>
+      'How many days before a class it can be booked.';
+
+  @override
+  String get settingHintSessionsCancelDeadlineHours =>
+      'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.';
+
+  @override
+  String get settingHintSessionsLateCancelCost =>
+      'credit: the session the booking used stays spent; nothing: it comes back.';
+
+  @override
+  String get settingHintSessionsMaxPlacesPerPerson =>
+      'How many classes to come one person may hold at a time. 0 sets no limit.';
+
+  @override
+  String get settingHintSessionsMinParticipants =>
+      'The fewest participants a class is held for. 0 holds every class.';
+
+  @override
+  String get settingHintSessionsMinParticipantsCheckHours =>
+      'How many hours before a class its number of participants is checked against the smallest class.';
+
+  @override
+  String get settingHintSessionsNoShowCost =>
+      'credit: the session it used stays spent; nothing: it comes back.';
+
+  @override
+  String get settingHintSessionsOfferHoldMinutes =>
+      'How long a place offered to a waiting person who must pay first is held for them.';
+
+  @override
+  String get settingHintSessionsWaitingList =>
+      'A freed place goes to the first person waiting.';
+
+  @override
+  String get settingHintSessionsWaitingPromoteUntilMinutes =>
+      'After this, nobody is moved in from the list without asking.';
+
+  @override
   String get settingHintStockAddressSeparator =>
       'The character between the levels of a place address (site, zone, aisle, bay, shelf): MAG1-SALES-A03-B02-S4 with a dash, MAG1.SALES.A03.B02.S4 with a dot. Only how an address is written changes.';
 
@@ -35669,6 +35761,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelSecurityInvitationExpiryDays => 'Invitation validity';
+
+  @override
+  String get settingLabelSessionsBookingClosesMinutes =>
+      'Classes: booking closes (minutes before)';
+
+  @override
+  String get settingLabelSessionsBookingOpensDays =>
+      'Classes: booking opens (days before)';
+
+  @override
+  String get settingLabelSessionsCancelDeadlineHours =>
+      'Classes: cancel in time until (hours before)';
+
+  @override
+  String get settingLabelSessionsLateCancelCost =>
+      'Classes: what a late cancellation costs';
+
+  @override
+  String get settingLabelSessionsMaxPlacesPerPerson =>
+      'Classes: places one person may hold';
+
+  @override
+  String get settingLabelSessionsMinParticipants =>
+      'Classes: the smallest class';
+
+  @override
+  String get settingLabelSessionsMinParticipantsCheckHours =>
+      'Classes: the smallest class is checked (hours before)';
+
+  @override
+  String get settingLabelSessionsNoShowCost =>
+      'Classes: what a booking nobody came to costs';
+
+  @override
+  String get settingLabelSessionsOfferHoldMinutes =>
+      'Classes: a place offered is held for';
+
+  @override
+  String get settingLabelSessionsWaitingList =>
+      'Classes: a full class keeps a waiting list';
+
+  @override
+  String get settingLabelSessionsWaitingPromoteUntilMinutes =>
+      'Classes: a freed place moves someone in until (minutes before)';
 
   @override
   String get settingLabelStockAddressSeparator =>

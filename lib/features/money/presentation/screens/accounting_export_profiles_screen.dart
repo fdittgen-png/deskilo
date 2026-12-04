@@ -17,6 +17,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_export_profile_commands.dart';
@@ -44,7 +45,7 @@ class AccountingExportProfilesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.accountingExportProfilesTitle),
         actions: [HelpDot(l10n.accountingExportProfilesTitle, anchor: HelpAnchor.moneyAccountingExportProfiles)],
       ),

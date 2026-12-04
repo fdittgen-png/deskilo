@@ -17,16 +17,16 @@ part 'billing_invoice_sweep.g.dart';
 @Riverpod(keepAlive: true)
 Future<int> billingInvoiceSweep(Ref ref, String workspaceId) async {
   final features = ref.read(enabledFeaturesSyncProvider);
-  if (!features.contains(WorkspaceFeature.invoicing) ||
-      !(features.contains(WorkspaceFeature.subscriptionInvoices) ||
-          features.contains(WorkspaceFeature.usageInvoices))) {
-    return 0;
-  }
+  final community = features.contains(WorkspaceFeature.invoicing) &&
+      (features.contains(WorkspaceFeature.subscriptionInvoices) || features.contains(WorkspaceFeature.usageInvoices));
+  // #3633 — the studio's monthly subscriptions, billed by their own run beside the community's
+  final studio = features.contains(WorkspaceFeature.sessionPasses);
+  if (!community && !studio) return 0;
   final me = ref.read(myMemberProvider).value;
   if (me == null || !(me.isAdmin || me.isOwner)) return 0;
-  return traced(
-    'money',
-    'sweep billing invoices',
-    () => ref.read(billingRulesRepositoryProvider).sweepBillingInvoices(workspaceId),
-  );
+  final repository = ref.read(billingRulesRepositoryProvider);
+  return traced('money', 'sweep billing invoices', () async {
+    final raised = community ? await repository.sweepBillingInvoices(workspaceId) : 0;
+    return raised + (studio ? await repository.sweepSessionSubscriptions(workspaceId) : 0);
+  });
 }

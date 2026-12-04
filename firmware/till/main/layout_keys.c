@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char *const SIZES[] = {"tablet", "phone", "desk"};   // the board's 480 x 320 is closest to a tablet's
+#include "board_layout.h"
 
 typedef struct { int row, col; const char *id; } key_t;
 
@@ -17,9 +17,11 @@ int layout_item_ids(const cJSON *layout, char out[][40], int max) {
     int n = 0;
     const cJSON *pages = cJSON_GetObjectItemCaseSensitive(layout, "pages");
     const cJSON *page;
+    const char *const *sizes;   // #4600: the sizes in the order the board takes them for the way the till is held
+    int ns = board_layout_sizes(layout, &sizes);
     cJSON_ArrayForEach(page, pages) {
         const cJSON *grids = cJSON_GetObjectItemCaseSensitive(page, "grids"), *grid = NULL;
-        for (int s = 0; s < 3 && !cJSON_IsObject(grid); s++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[s]);
+        for (int s = 0; s < ns && !cJSON_IsObject(grid); s++) grid = cJSON_GetObjectItemCaseSensitive(grids, sizes[s]);
         const cJSON *cells = cJSON_GetObjectItemCaseSensitive(grid, "cells");
         key_t keys[64];
         int k = 0;

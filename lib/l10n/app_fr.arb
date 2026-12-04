@@ -18164,6 +18164,42 @@
   "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
   "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
+  "refusalSessionBookingClash": "Cette personne est réservée dans une autre séance à cette heure.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "La réservation de cette séance est close : elle commence trop tôt.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Cette séance est complète et n'a pas de liste d'attente. Choisissez une autre séance.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Vous ne pouvez réserver que pour vous-même ici.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Cette séance ne peut pas être réservée : elle n'est pas au planning.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "La réservation de cette séance n'est pas encore ouverte : réessayez plus près du jour.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Cette séance est payante et les carnets de séances sont désactivés ici : rien ne peut encore la payer.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Cette personne détient déjà autant de places que l'entreprise le permet. Annulez-en une d'abord.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Cette réservation ne peut pas être annulée ici.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
@@ -18174,8 +18210,16 @@
   "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
   "refusalSessionNotARecurrence": "Cette ligne n'a pas de séance ce jour-là.",
   "refusalSessionNothingToTake": "Rien de ce que cette personne détient ne paie cette séance.",
+  "refusalSessionOfferExpired": "La place qui vous était réservée est passée à la personne suivante.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
+  "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionRoomRequired": "Une séance sur place a besoin de sa salle.",
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRule": "Cette modification enfreint une règle des cours et rendez-vous.",
@@ -18184,6 +18228,7 @@
   "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici.",
   "refusalSessionServiceNotOffered": "Cette prestation n'est proposée ni en cours, ni en rendez-vous, ni en cycle.",
   "refusalSessionSharedRoomPending": "Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l'emploi du temps.",
+  "refusalSessionSubscriptionMoved": "Cet abonnement a changé depuis que vous l'avez ouvert : rechargez-le et réessayez.",
   "refusalStockConfig": "Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.",
   "refusalStockCountDecided": "Ce comptage est déjà décidé et reste définitif. Comptez à nouveau si le chiffre est toujours faux.",
   "@refusalStockCountDecided": {
@@ -21049,6 +21094,50 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsBookingClosesMinutes": "Combien de minutes avant un cours les réservations ferment. 0 les laisse ouvertes jusqu'au début.",
+  "@settingHintSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsBookingOpensDays": "Combien de jours avant un cours il peut être réservé.",
+  "@settingHintSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCancelDeadlineHours": "Jusqu'à combien d'heures avant un cours une annulation est à temps. Une réservation garde le délai sous lequel elle a été faite.",
+  "@settingHintSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsLateCancelCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
+  "@settingHintSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMaxPlacesPerPerson": "Combien de cours à venir une personne peut détenir à la fois. 0 ne fixe aucune limite.",
+  "@settingHintSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipants": "Le nombre minimum de participants pour qu'un cours ait lieu. 0 maintient chaque cours.",
+  "@settingHintSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipantsCheckHours": "Combien d'heures avant un cours son nombre de participants est comparé au minimum.",
+  "@settingHintSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsNoShowCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
+  "@settingHintSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsOfferHoldMinutes": "Combien de temps une place proposée à une personne en attente qui doit d'abord payer lui est réservée.",
+  "@settingHintSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
+  "@settingHintSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingPromoteUntilMinutes": "Ensuite, personne n'est inscrit depuis la liste sans le demander.",
+  "@settingHintSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
   "settingHintStockAddressSeparator": "Le caractère entre les niveaux d'une adresse d'emplacement (site, zone, allée, travée, étagère) : MAG1-SALES-A03-B02-S4 avec un tiret, MAG1.SALES.A03.B02.S4 avec un point. Seule l'écriture de l'adresse change.",
   "settingHintStockAllowNegative": "Désactivé : un mouvement qui laisserait moins que rien à un endroit est refusé. Activé : il est enregistré, et l'endroit affiche une quantité négative jusqu'à l'arrivée de marchandises.",
   "settingHintStockCycleCountHighValueMinor": "La valeur, en unités mineures de la devise de l’entreprise, à partir de laquelle ce qu’un lieu contient d’un article est de forte valeur pour un plan d’inventaire tournant sans seuil propre.",
@@ -21319,6 +21408,50 @@
   "settingLabelSecurityInvitationExpiryDays": "Validité d'une invitation",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSessionsBookingClosesMinutes": "Cours : clôture des réservations (minutes avant)",
+  "@settingLabelSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsBookingOpensDays": "Cours : ouverture des réservations (jours avant)",
+  "@settingLabelSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCancelDeadlineHours": "Cours : annulation à temps jusqu'à (heures avant)",
+  "@settingLabelSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsLateCancelCost": "Cours : coût d'une annulation tardive",
+  "@settingLabelSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxPlacesPerPerson": "Cours : places par personne",
+  "@settingLabelSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipants": "Cours : le plus petit groupe",
+  "@settingLabelSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipantsCheckHours": "Cours : le minimum est vérifié (heures avant)",
+  "@settingLabelSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsNoShowCost": "Cours : coût d'une réservation sans venue",
+  "@settingLabelSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsOfferHoldMinutes": "Cours : une place proposée est réservée pendant",
+  "@settingLabelSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",
+  "@settingLabelSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Cours : une place libérée est attribuée jusqu'à (minutes avant)",
+  "@settingLabelSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
   },
   "settingLabelStockAddressSeparator": "Séparateur dans l'adresse d'un emplacement",
   "settingLabelStockAllowNegative": "Le stock peut passer sous zéro",

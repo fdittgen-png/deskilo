@@ -7,5 +7,6 @@
   "refusalSessionFreezeRefused": "Cette carte ne peut pas être gelée pour ces dates.",
   "refusalSessionSaleCurrency": "Un produit de séances se vend dans la devise de l'entreprise.",
   "refusalSessionSaleReason": "Indiquez pourquoi : une vente à crédit ou une attribution a besoin d'un motif.",
-  "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici."
+  "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici.",
+  "refusalSessionSubscriptionMoved": "Cet abonnement a changé depuis que vous l'avez ouvert : rechargez-le et réessayez."
 }

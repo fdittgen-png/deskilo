@@ -7,5 +7,6 @@
   "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas.",
   "refusalSessionSaleCurrency": "Un producto de sesiones se vende en la moneda del negocio.",
   "refusalSessionSaleReason": "Indique por qué: una venta a crédito o una concesión necesita un motivo.",
-  "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí."
+  "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí.",
+  "refusalSessionSubscriptionMoved": "Esta suscripción cambió desde que la abrió: vuelva a cargarla e inténtelo de nuevo."
 }

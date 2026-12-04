@@ -19,6 +19,7 @@ import '../../core/navigation/list_detail_route.dart';
 import '../../core/storage/pane_width_store.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
+import '../../core/ui/kit/page_back_button.dart';
 import '../../core/ui/kit/page_bar.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/fee_band.dart';
@@ -180,7 +181,7 @@ class PlanRecord extends ConsumerWidget {
               if (onBand(m, band)) m,
           ];
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: Text(band == null ? '' : _shares(context, band)),
         automaticallyImplyLeading: onClose == null,
         actions: [

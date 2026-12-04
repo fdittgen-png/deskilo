@@ -142,6 +142,7 @@ static cJSON *board_view(const board_layout_t *l, const product_t *products) {
     cJSON *view = cJSON_CreateObject(), *pages = cJSON_AddArrayToObject(view, "pages");
     cJSON_AddBoolToObject(view, "sells", board_layout_sells(l));
     if (l->over[0]) cJSON_AddStringToObject(view, "over", l->over);
+    if (l->tall) cJSON_AddTrueToObject(view, "tall");   // #4600: the board turns its screen
     for (int i = 0; i < l->n_pages; i++) {
         const bl_page_t *p = &l->pages[i];
         cJSON *page = cJSON_CreateObject(), *cells = cJSON_CreateArray();

@@ -5,7 +5,12 @@
 #include <string.h>
 #include "text_copy.h"
 
-static const char *const SIZES[] = {"tablet", "phone", "desk"};   // the board's 480 x 320 is closest to a tablet's
+// #4600 -- the sizes in the order the board takes them, by the way the layout says the till is held: wide, the tablet's
+// grid and the phone's turned wide; tall (the board turned), the tablet's turned tall and the phone's. A layout that says
+// nothing is read as before: its 480 x 320 is closest to a tablet's.
+static const char *const PLAIN[] = {"tablet", "phone", "desk"};
+static const char *const WIDE[] = {"tablet", "phone_wide", "desk", "phone"};
+static const char *const TALL[] = {"tablet_tall", "phone", "tablet", "desk"};
 
 static const struct { const char *wire; bl_kind_t kind; } KINDS[] = {
     {"item_key", BL_ITEM}, {"category_key", BL_CATEGORY}, {"function_key", BL_FUNCTION}, {"keypad", BL_KEYPAD},
@@ -76,20 +81,36 @@ static bool size_sells(const cJSON *pages, const char *size) {
     return false;
 }
 
+bool board_layout_tall(const cJSON *layout) {
+    const char *o = str_of(layout, "orientation");
+    return o && !strcmp(o, "tall");
+}
+
+int board_layout_sizes(const cJSON *layout, const char *const **sizes) {
+    const char *o = str_of(layout, "orientation");
+    if (o && !strcmp(o, "tall")) { *sizes = TALL; return 4; }
+    if (o && !strcmp(o, "wide")) { *sizes = WIDE; return 4; }
+    *sizes = PLAIN;
+    return 3;
+}
+
 int board_layout_read(const cJSON *layout, const product_t *products, int n, board_layout_t *out) {
     memset(out, 0, sizeof *out);
+    out->tall = board_layout_tall(layout);
+    const char *const *sizes;
+    int ns = board_layout_sizes(layout, &sizes);
     const cJSON *pages = cJSON_GetObjectItemCaseSensitive(layout, "pages"), *page;
     // the board's width first; a size laid out with nothing to sell gives way to the first one that sells (an owner who
     // lays out the phone only still sees the keys on the board)
     int first = 0, at = -1;
     int8_t src[BL_MAX_PAGES];   // the layout's index of each page the board read
-    for (int s = 0; s < 3; s++)
-        if (size_sells(pages, SIZES[s])) { first = s; break; }
+    for (int s = 0; s < ns; s++)
+        if (size_sells(pages, sizes[s])) { first = s; break; }
     cJSON_ArrayForEach(page, pages) {
         at++;
         if (at > INT8_MAX) break;
         const cJSON *grids = cJSON_GetObjectItemCaseSensitive(page, "grids"), *grid = NULL;
-        for (int k = 0; k < 3 && !cJSON_IsObject(grid); k++) grid = cJSON_GetObjectItemCaseSensitive(grids, SIZES[(first + k) % 3]);
+        for (int k = 0; k < ns && !cJSON_IsObject(grid); k++) grid = cJSON_GetObjectItemCaseSensitive(grids, sizes[(first + k) % ns]);
         int cols = int_of(grid, "cols", 0), rows = int_of(grid, "rows", 0);
         if (cols < 1 || rows < 1 || cols > BL_MAX_GRID || rows > BL_MAX_GRID) continue;
         // #4452 terminal_bounds -- one page or one key past the ceiling: the layout is refused whole, never drawn in part
@@ -97,6 +118,7 @@ int board_layout_read(const cJSON *layout, const product_t *products, int n, boa
                          : cJSON_GetArraySize(cJSON_GetObjectItemCaseSensitive(grid, "cells")) > BL_MAX_CELLS ? "keys" : NULL;
         if (over) {
             memset(out, 0, sizeof *out);
+            out->tall = board_layout_tall(layout);
             snprintf(out->over, sizeof out->over, "%s", over);
             return -1;
         }
