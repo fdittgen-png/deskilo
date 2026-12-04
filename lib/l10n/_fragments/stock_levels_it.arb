@@ -2,7 +2,6 @@
   "stockPlaceKindSite": "Sede",
   "stockPlaceKindAisle": "Corsia",
   "stockPlaceKindBay": "Campata",
-  "stockPlacesSearch": "Cerchi un’ubicazione per indirizzo, nome o codice a barre",
   "stockPlaceReceives": "Riceve dai fornitori",
   "stockPlaceReceivesHelp": "Disattivato: la merce arriva qui solo per trasferimento da un'altra sede.",
   "stockPlaceReceivesYes": "riceve dai fornitori",
@@ -18,5 +17,7 @@
   "settingLabelStockAddressSeparator": "Separatore nell'indirizzo di un’ubicazione",
   "settingHintStockAddressSeparator": "Il carattere tra i livelli dell'indirizzo di un’ubicazione (sede, zona, corsia, campata, scaffale): MAG1-SALES-A03-B02-S4 con il trattino, MAG1.SALES.A03.B02.S4 con il punto. Cambia solo come si scrive l'indirizzo.",
   "stockPlacesPrintLabels": "Stampa le etichette",
-  "stockPlacesLabelsNone": "Non c’è nessuna ubicazione per cui stampare un’etichetta."
+  "stockPlacesLabelsNone": "Non c’è nessuna ubicazione per cui stampare un’etichetta.",
+  "stockPlacesColKind": "Tipo",
+  "stockPlacesEmpty": "Ancora nessuna ubicazione. Inizi da una sede, poi aggiunga ciò che contiene."
 }

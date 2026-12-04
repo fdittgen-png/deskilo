@@ -161,73 +161,111 @@ class VatRateRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              key: ValueKey('vat-rate-label-$index'),
-              controller: draft.label,
-              maxLength: TextLimits.vatRateLabel,
-              decoration: InputDecoration(
-                labelText: l10n.vatRateLabelField,
-                counterText: '',
-                suffixIcon: HelpDot(
-                  l10n.helpTopicVat,
-                  anchor: HelpAnchor.moneyVatRates,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          SizedBox(
-            width: 112,
-            child: TextField(
-              key: ValueKey('vat-rate-percent-$index'),
-              controller: draft.percent,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-              ],
-              decoration: InputDecoration(labelText: l10n.vatRatePercentField),
-            ),
-          ),
-          if (options.groupsOn) ...[
-            const SizedBox(width: AppSpacing.sm),
-            SizedBox(width: 150, child: _groupPicker(l10n)),
-          ],
-          // The new value from a date, as a new version.
-          if (options.historyOn)
-            IconButton(
-              key: ValueKey('vat-rate-law-$index'),
-              tooltip: l10n.vatChangeByLaw,
-              icon: const Icon(Icons.update_outlined),
-              onPressed: actions.onChangeByLaw,
-            ),
-          // A star rather than a radio: it reads as "this is the one" at a
-          // glance and stays one tap either way.
-          IconButton(
-            key: ValueKey('vat-rate-default-$index'),
-            tooltip: l10n.vatRateDefaultTooltip,
-            icon: Icon(
-              isDefault ? Icons.star : Icons.star_border,
-              color: isDefault ? Theme.of(context).colorScheme.primary : null,
-            ),
-            onPressed: actions.onDefault,
-          ),
-          IconButton(
-            key: ValueKey('vat-rate-remove-$index'),
-            tooltip: l10n.vatRateRemoveTooltip,
-            icon: const Icon(Icons.delete_outline),
-            onPressed: actions.onRemove,
-          ),
+    final name = TextField(
+      key: ValueKey('vat-rate-label-$index'),
+      controller: draft.label,
+      maxLength: TextLimits.vatRateLabel,
+      decoration: InputDecoration(
+        labelText: l10n.vatRateLabelField,
+        counterText: '',
+        suffixIcon: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRates),
+      ),
+    );
+    final percent = SizedBox(
+      width: _percentWidth,
+      child: TextField(
+        key: ValueKey('vat-rate-percent-$index'),
+        controller: draft.percent,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
         ],
+        decoration: InputDecoration(labelText: l10n.vatRatePercentField),
+      ),
+    );
+    final buttons = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // The new value from a date, as a new version.
+        if (options.historyOn)
+          IconButton(
+            key: ValueKey('vat-rate-law-$index'),
+            tooltip: l10n.vatChangeByLaw,
+            icon: const Icon(Icons.update_outlined),
+            onPressed: actions.onChangeByLaw,
+          ),
+        // A star rather than a radio: it reads as "this is the one" at a
+        // glance and stays one tap either way.
+        IconButton(
+          key: ValueKey('vat-rate-default-$index'),
+          tooltip: l10n.vatRateDefaultTooltip,
+          icon: Icon(
+            isDefault ? Icons.star : Icons.star_border,
+            color: isDefault ? Theme.of(context).colorScheme.primary : null,
+          ),
+          onPressed: actions.onDefault,
+        ),
+        IconButton(
+          key: ValueKey('vat-rate-remove-$index'),
+          tooltip: l10n.vatRateRemoveTooltip,
+          icon: const Icon(Icons.delete_outline),
+          onPressed: actions.onRemove,
+        ),
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // One line where the room holds the name uncut beside the rest.
+          if (box.maxWidth >= _oneLineMinWidth) {
+            return Row(
+              children: [
+                Expanded(flex: 3, child: name),
+                const SizedBox(width: AppSpacing.sm),
+                percent,
+                if (options.groupsOn) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(flex: 2, child: _groupPicker(l10n)),
+                ],
+                const SizedBox(width: AppSpacing.xs),
+                buttons,
+              ],
+            );
+          }
+          // Otherwise the name has a line of its own; the rate and the
+          // group share the next; the buttons end the block.
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              name,
+              const SizedBox(height: AppSpacing.sm),
+              Row(
+                children: [
+                  percent,
+                  if (options.groupsOn) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(child: _groupPicker(l10n)),
+                  ] else ...[
+                    const Spacer(),
+                    buttons,
+                  ],
+                ],
+              ),
+              if (options.groupsOn)
+                Align(alignment: AlignmentDirectional.centerEnd, child: buttons),
+            ],
+          );
+        },
       ),
     );
   }
+
+  // content-fit: a rate's name of three words beside its percent, its group and its three buttons
+  static const double _oneLineMinWidth = 560;
+
+  /// The percent field: five digits, a separator and the label.
+  static const double _percentWidth = 112;
 
   Widget _groupPicker(AppLocalizations l10n) =>
       DropdownButtonFormField<VatGroup>(
@@ -285,16 +323,11 @@ class VatRateValidityLines extends StatelessWidget {
 }
 
 /// With groups on: the exemption reason of every exempt or out-of-scope
-/// rate, then the country's examples of each group.
-class VatGroupSection extends StatelessWidget {
-  const VatGroupSection({
-    super.key,
-    required this.drafts,
-    required this.countryCode,
-  });
+/// rate.
+class VatExemptionFields extends StatelessWidget {
+  const VatExemptionFields({super.key, required this.drafts});
 
   final List<VatRateDraft> drafts;
-  final String countryCode;
 
   @override
   Widget build(BuildContext context) {
@@ -311,27 +344,32 @@ class VatGroupSection extends StatelessWidget {
               label: '${draft.label.text} · ${l10n.vatExemptionReasonField}',
               onChanged: (wording) => draft.exemption.text = wording,
             ),
-        Padding(
-          key: const ValueKey('vat-group-examples'),
-          padding: const EdgeInsets.only(
-            top: AppSpacing.sm,
-            bottom: AppSpacing.md,
+      ],
+    );
+  }
+}
+
+/// The country's examples of each group, one line a group.
+class VatGroupExamples extends StatelessWidget {
+  const VatGroupExamples({super.key, required this.countryCode});
+
+  final String countryCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      key: const ValueKey('vat-group-examples'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final e in vatGroupExamples(countryCode))
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: Text(
+              '${_vatGroupName(l10n, e.group)} — ${e.example}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.vatGroupExamples,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              for (final e in vatGroupExamples(countryCode))
-                Text(
-                  '${_vatGroupName(l10n, e.group)} — ${e.example}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-            ],
-          ),
-        ),
       ],
     );
   }

@@ -15018,6 +15018,7 @@
   "nfcConfigEnable": "Activar registro por credencial NFC",
   "nfcConfigEnableDesc": "Muestra la opción de acercar la tarjeta en los quioscos y en el gestor de credenciales.",
   "nfcConfigIntro": "Los miembros se registran en un quiosco de pared acercando una tarjeta RFID/NFC. Registre la tarjeta de cada miembro en Miembros y planes; en el quiosco la acercan para reservar o registrarse.",
+  "nfcConfigSectionCheckIn": "Registro con tarjeta",
   "nfcConfigTitle": "Credenciales RFID / NFC",
   "noPlacesBusinessExampleApproveBookings": "Por ejemplo: un cliente pide el jueves y la responsable lo confirma.",
   "noPlacesBusinessExamplePublicPage": "Por ejemplo: alguien que busca una consulta cerca encuentra su página y le escribe.",
@@ -16631,6 +16632,10 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
+  "privacySectionData": "Sus datos",
+  "privacySectionDevice": "En este dispositivo",
+  "privacySectionPolicy": "Consentimiento y política",
+  "privacySectionRequests": "Solicitudes de derechos",
   "privacySelfServiceOff": "Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.",
   "privacySpaceNotice": "El aviso de privacidad de este espacio",
   "@privacySpaceNotice": {
@@ -23472,9 +23477,10 @@
   "@stockPlacesAdd": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlacesColKind": "Tipo",
+  "stockPlacesEmpty": "Aún no hay ninguna ubicación. Empiece por una sede y añada después lo que contiene.",
   "stockPlacesLabelsNone": "No hay ninguna ubicación para la que imprimir una etiqueta.",
   "stockPlacesPrintLabels": "Imprimir etiquetas",
-  "stockPlacesSearch": "Buscar una ubicación por dirección, nombre o código de barras",
   "stockPlacesTitle": "Ubicaciones",
   "@stockPlacesTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -24805,9 +24811,13 @@
   "@suppliersFieldPostalCode": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identificador fiscal (NIF-IVA con prefijo de país)",
+  "suppliersFieldTaxId": "Identificador fiscal",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "NIF-IVA con prefijo de país.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersHeld": "En espera: {amount}",
   "@suppliersHeld": {
@@ -24912,6 +24922,14 @@
   },
   "suppliersSavedOpen": "Abrir",
   "suppliersSearch": "Buscar por nombre, número o NIF",
+  "suppliersSectionCompany": "Empresa",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Impuestos",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
   "suppliersStanding": "Última factura el {date} · {amount} este año",
   "suppliersTaxUnverified": "Identificador fiscal no verificado",
   "@suppliersTaxUnverified": {

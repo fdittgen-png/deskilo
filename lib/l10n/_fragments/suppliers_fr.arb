@@ -75,9 +75,13 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identifiant fiscal (n° de TVA avec préfixe pays)",
+  "suppliersFieldTaxId": "Identifiant fiscal",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "N° de TVA avec préfixe pays.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersFieldGroup": "C’est un identifiant de groupe TVA",
   "@suppliersFieldGroup": {
@@ -98,6 +102,14 @@
   "suppliersFieldContact": "Contact",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
+  },
+  "suppliersSectionCompany": "Entreprise",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Fiscalité",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersTaxVerified": "Identifiant fiscal vérifié",
   "@suppliersTaxVerified": {

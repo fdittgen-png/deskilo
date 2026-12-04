@@ -25839,6 +25839,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members check in at a wall-mounted kiosk by tapping an RFID/NFC card. Register each member\'s card in Members & plans; at the kiosk they tap to reserve or check in.';
 
   @override
+  String get nfcConfigSectionCheckIn => 'Badge check-in';
+
+  @override
   String get nfcConfigTitle => 'RFID / NFC badges';
 
   @override
@@ -28818,6 +28821,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRetentionPolicyNone => 'None recorded';
+
+  @override
+  String get privacySectionData => 'Your data';
+
+  @override
+  String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionPolicy => 'Consent and policy';
+
+  @override
+  String get privacySectionRequests => 'Rights requests';
 
   @override
   String get privacySelfServiceOff =>
@@ -39643,13 +39658,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlacesAdd => 'Add a place';
 
   @override
+  String get stockPlacesColKind => 'Kind';
+
+  @override
+  String get stockPlacesEmpty =>
+      'No place yet. Start with a site, then add what is inside it.';
+
+  @override
   String get stockPlacesLabelsNone => 'There is no place to print a label for.';
 
   @override
   String get stockPlacesPrintLabels => 'Print labels';
-
-  @override
-  String get stockPlacesSearch => 'Find a place by address, name or barcode';
 
   @override
   String get stockPlacesTitle => 'Places';
@@ -41585,8 +41604,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersFieldPostalCode => 'Postal code';
 
   @override
-  String get suppliersFieldTaxId =>
-      'Tax identifier (VAT number with country prefix)';
+  String get suppliersFieldTaxId => 'Tax identifier';
+
+  @override
+  String get suppliersFieldTaxIdHelp => 'VAT number with its country prefix.';
 
   @override
   String suppliersHeld(String amount) {
@@ -41658,6 +41679,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suppliersSearch => 'Search by name, number or tax ID';
+
+  @override
+  String get suppliersSectionCompany => 'Company';
+
+  @override
+  String get suppliersSectionTax => 'Tax';
 
   @override
   String suppliersStanding(String date, String amount) {

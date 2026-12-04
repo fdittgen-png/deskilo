@@ -100,5 +100,6 @@
       }
     }
   },
-  "kioskBlockedContactHint": "Occupato da {name} — può scrivergli dall'app sul suo telefono."
+  "kioskBlockedContactHint": "Occupato da {name} — può scrivergli dall'app sul suo telefono.",
+  "nfcConfigSectionCheckIn": "Check-in con badge"
 }

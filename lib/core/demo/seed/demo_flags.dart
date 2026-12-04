@@ -31,6 +31,9 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.stockTagReads:
       '#4364: the server side is delivered first; its Demo scenario arrives with the screens, '
       'which turn the feature on and add it',
+  WorkspaceFeature.goodsDelivery:
+      '#4561: the server side is delivered first; its Demo scenario arrives with the delivery screens, '
+      'which turn the feature on and add it; until then the Demo\'s goods leave at issue',
   WorkspaceFeature.mtdSubmission:
       'UK only: off in the head, on in the London house (ws-3), where its '
       'scenario is performed (#4009); left off in the other houses',

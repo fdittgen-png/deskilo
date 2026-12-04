@@ -30,7 +30,11 @@ import 'capacity_evidence.dart';
 /// Shown only when the feature is on and the reader holds viewAnalytics
 /// (#1921); the server checks both again.
 class CapacityKpiCard extends ConsumerStatefulWidget {
-  const CapacityKpiCard({super.key});
+  const CapacityKpiCard({super.key, this.framed = true});
+
+  /// Whether the figure draws its own card and title; false inside a
+  /// section that names it.
+  final bool framed;
 
   @override
   ConsumerState<CapacityKpiCard> createState() => _CapacityKpiCardState();
@@ -67,50 +71,55 @@ class _CapacityKpiCardState extends ConsumerState<CapacityKpiCard> {
     final kpi = ref.watch(provider);
     final monthLabel = DateFormat.yMMMM(locale).format(_month);
 
+    final framed = widget.framed;
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            if (framed)
+              Expanded(
+                child: Text(
+                  l10n.capacityKpiTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            IconButton(
+              key: const ValueKey('capacity-kpi-previous'),
+              tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
+              icon: const Icon(Icons.chevron_left),
+              onPressed: () => _shift(-1),
+            ),
+            Text(monthLabel, key: const ValueKey('capacity-kpi-month')),
+            IconButton(
+              key: const ValueKey('capacity-kpi-next'),
+              tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
+              icon: const Icon(Icons.chevron_right),
+              onPressed: () => _shift(1),
+            ),
+          ],
+        ),
+        switch (kpi) {
+          AsyncData(:final value) => _Figure(kpi: value),
+          // #4414 kept: a forbidden figure as itself, the rest is shared
+          AsyncError(:final error) => _Failure(
+            error: error,
+            onRetry: () => ref.invalidate(provider),
+          ),
+          _ => const LoadingView(),
+        },
+      ],
+    );
+    if (!framed) {
+      return KeyedSubtree(
+        key: const ValueKey('capacity-kpi-card'),
+        child: content,
+      );
+    }
     return Card(
       key: const ValueKey('capacity-kpi-card'),
       margin: AppSpacing.mdAll,
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.capacityKpiTitle,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  key: const ValueKey('capacity-kpi-previous'),
-                  tooltip: MaterialLocalizations.of(context)
-                      .previousMonthTooltip,
-                  icon: const Icon(Icons.chevron_left),
-                  onPressed: () => _shift(-1),
-                ),
-                Text(monthLabel, key: const ValueKey('capacity-kpi-month')),
-                IconButton(
-                  key: const ValueKey('capacity-kpi-next'),
-                  tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
-                  icon: const Icon(Icons.chevron_right),
-                  onPressed: () => _shift(1),
-                ),
-              ],
-            ),
-            switch (kpi) {
-              AsyncData(:final value) => _Figure(kpi: value),
-              // #4414 kept: a forbidden figure as itself, the rest is shared
-              AsyncError(:final error) => _Failure(
-                error: error,
-                onRetry: () => ref.invalidate(provider),
-              ),
-              _ => const LoadingView(),
-            },
-          ],
-        ),
-      ),
+      child: Padding(padding: AppSpacing.mdAll, child: content),
     );
   }
 }

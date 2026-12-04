@@ -75,9 +75,13 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
-  "suppliersFieldTaxId": "Identificador fiscal (NIF-IVA con prefijo de país)",
+  "suppliersFieldTaxId": "Identificador fiscal",
   "@suppliersFieldTaxId": {
     "description": "#2567 suppliers"
+  },
+  "suppliersFieldTaxIdHelp": "NIF-IVA con prefijo de país.",
+  "@suppliersFieldTaxIdHelp": {
+    "description": "#4608 the supplier form: what the tax identifier is, under its field"
   },
   "suppliersFieldGroup": "Es un identificador de grupo de IVA",
   "@suppliersFieldGroup": {
@@ -98,6 +102,14 @@
   "suppliersFieldContact": "Contacto",
   "@suppliersFieldContact": {
     "description": "#2567 suppliers"
+  },
+  "suppliersSectionCompany": "Empresa",
+  "@suppliersSectionCompany": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
+  },
+  "suppliersSectionTax": "Impuestos",
+  "@suppliersSectionTax": {
+    "description": "#4608 the supplier form: the name of a group of its fields"
   },
   "suppliersTaxVerified": "Identificador fiscal verificado",
   "@suppliersTaxVerified": {
