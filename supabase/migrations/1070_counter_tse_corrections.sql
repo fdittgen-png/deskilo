@@ -278,4 +278,4 @@ update public.counter_country_operations
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1072);
+select public.set_deskilo_schema_version(1070);
