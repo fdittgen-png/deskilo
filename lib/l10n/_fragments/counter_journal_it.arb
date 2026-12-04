@@ -23,5 +23,13 @@
   "tillReadinessNotCertified": "Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Giornale di cassa (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrDesc": "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
   }
 }

@@ -12936,6 +12936,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Till boards';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Till journal (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.';
 

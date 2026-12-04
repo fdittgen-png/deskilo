@@ -17240,6 +17240,14 @@
   "@featureCounterEmbeddedTerminalTitle": {
     "description": "#4466 the till boards feature"
   },
+  "featureCounterIscaFrDesc": "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Till journal (France)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "When the connection is lost the till keeps selling for cash, records each sale on the device and sends the sales in order once the connection returns. Other ways to pay wait for the connection.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"

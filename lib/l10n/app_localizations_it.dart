@@ -13034,6 +13034,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminali di cassa';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Giornale di cassa (Francia)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.';
 

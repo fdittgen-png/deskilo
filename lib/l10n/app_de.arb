@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Bargeldgründe",
   "featureCounterEmbeddedTerminalDesc": "Ein Kassenterminal, den kleinen Bildschirm an der Theke, der Zahlungen annimmt, mit diesem Unternehmen verbinden: Einstellungen › Geräte liest seinen QR-Code oder seinen eingetippten Code und zeigt, welches Terminal es ist. Aus: keine Geräteseite.",
   "featureCounterEmbeddedTerminalTitle": "Kassenterminals",
+  "featureCounterIscaFrDesc": "Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Kassenjournal (Frankreich)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Bei verlorener Verbindung verkauft die Kasse weiter gegen Bargeld, speichert jeden Verkauf auf dem Gerät und sendet die Verkäufe der Reihe nach, sobald die Verbindung zurück ist. Andere Zahlarten warten auf die Verbindung.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"

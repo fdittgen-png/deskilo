@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Motivi di contante",
   "featureCounterEmbeddedTerminalDesc": "Collegare un terminale di cassa, il piccolo schermo al banco che incassa, a questa attività: Impostazioni › Dispositivi legge il suo codice QR o il codice digitato e mostra di quale terminale si tratta. Disattivato: nessuna pagina dei dispositivi.",
   "featureCounterEmbeddedTerminalTitle": "Terminali di cassa",
+  "featureCounterIscaFrDesc": "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Giornale di cassa (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Quando la connessione cade, la cassa continua a vendere in contanti, registra ogni vendita sul dispositivo e invia le vendite in ordine al ritorno della connessione. Gli altri metodi di pagamento attendono la connessione.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"

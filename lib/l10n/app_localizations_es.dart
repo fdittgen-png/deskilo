@@ -13026,6 +13026,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminales de caja';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Diario de caja (Francia)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Si se pierde la conexión, la caja sigue vendiendo en efectivo, guarda cada venta en el dispositivo y envía las ventas en orden cuando vuelve la conexión. Los demás medios de pago esperan la conexión.';
 

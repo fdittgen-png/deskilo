@@ -23,5 +23,13 @@
   "tillReadinessNotCertified": "Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Diario de caja (Francia)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrDesc": "Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
   }
 }

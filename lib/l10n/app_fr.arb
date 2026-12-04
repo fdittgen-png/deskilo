@@ -7736,6 +7736,14 @@
   "featureCounterCashReasonsTitle": "Motifs d'espèces",
   "featureCounterEmbeddedTerminalDesc": "Relier un terminal de caisse, le petit écran du comptoir qui encaisse, à cette entreprise : Paramètres › Appareils lit son code QR ou son code saisi et indique de quel terminal il s'agit. Désactivé : pas de page des appareils.",
   "featureCounterEmbeddedTerminalTitle": "Terminaux de caisse",
+  "featureCounterIscaFrDesc": "Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d'une caisse inaltérable, pas une certification.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Journal de caisse (France)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
   "featureCounterOfflineCashDesc": "Quand la connexion est perdue, la caisse continue de vendre en espèces, enregistre chaque vente sur l'appareil et envoie les ventes dans l'ordre au retour de la connexion. Les autres moyens de paiement attendent la connexion.",
   "@featureCounterOfflineCashDesc": {
     "description": "#4373 feature description"

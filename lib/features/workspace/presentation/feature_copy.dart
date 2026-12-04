@@ -210,6 +210,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.tillCategories => l10n.featureTillCategoriesDesc,
       WorkspaceFeature.counterTagSales => l10n.featureCounterTagSalesDesc,
       WorkspaceFeature.counterTseDe => l10n.featureCounterTseDeDesc,
+      WorkspaceFeature.counterIscaFr => l10n.featureCounterIscaFrDesc,
       WorkspaceFeature.stockCountReasons => l10n.featureStockCountReasonsDesc,
       WorkspaceFeature.goodsDelivery => l10n.featureGoodsDeliveryDesc,
 };

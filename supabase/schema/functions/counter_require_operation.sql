@@ -21,6 +21,8 @@ begin
     v_why := 'unavailable';
   elsif not (v_row.adapter = any (public.counter_adapters())) then
     v_why := 'adapter_missing';
+  elsif not public.counter_adapter_on(p_workspace_id, v_row.adapter) then
+    v_why := 'adapter_off';
   end if;
   if v_why is not null then
     raise exception 'this operation is not supported here: %', p_operation using errcode = 'DKL01',

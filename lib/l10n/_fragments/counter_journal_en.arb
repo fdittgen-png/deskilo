@@ -23,5 +23,13 @@
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
+  },
+  "featureCounterIscaFrTitle": "Till journal (France)",
+  "@featureCounterIscaFrTitle": {
+    "description": "#4371 the feature: the French till journal"
+  },
+  "featureCounterIscaFrDesc": "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.",
+  "@featureCounterIscaFrDesc": {
+    "description": "#4371 the feature: the French till journal"
   }
 }

@@ -13082,6 +13082,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Terminaux de caisse';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d\'une caisse inaltérable, pas une certification.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Journal de caisse (France)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Quand la connexion est perdue, la caisse continue de vendre en espèces, enregistre chaque vente sur l\'appareil et envoie les ventes dans l\'ordre au retour de la connexion. Les autres moyens de paiement attendent la connexion.';
 

@@ -13058,6 +13058,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCounterEmbeddedTerminalTitle => 'Kassenterminals';
 
   @override
+  String get featureCounterIscaFrDesc =>
+      'Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung.';
+
+  @override
+  String get featureCounterIscaFrTitle => 'Kassenjournal (Frankreich)';
+
+  @override
   String get featureCounterOfflineCashDesc =>
       'Bei verlorener Verbindung verkauft die Kasse weiter gegen Bargeld, speichert jeden Verkauf auf dem Gerät und sendet die Verkäufe der Reihe nach, sobald die Verbindung zurück ist. Andere Zahlarten warten auf die Verbindung.';
 

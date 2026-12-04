@@ -20916,6 +20916,18 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get featureCounterEmbeddedTerminalTitle;
 
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.'**
+  String get featureCounterIscaFrDesc;
+
+  /// #4371 the feature: the French till journal
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal (France)'**
+  String get featureCounterIscaFrTitle;
+
   /// #4373 feature description
   ///
   /// In en, this message translates to:

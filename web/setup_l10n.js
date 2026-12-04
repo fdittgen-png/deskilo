@@ -1752,6 +1752,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE at the till (Germany)",
     "A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage."
+   ],
+   "counterIscaFr": [
+    "Till journal (France)",
+    "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification."
    ]
   },
   "process": {
@@ -3924,6 +3928,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE à la caisse (Allemagne)",
     "Une caisse allemande fait signer chaque vente par une TSE en ligne (fiskaly SIGN DE) : le propriétaire connecte la TSS sous « Tiroir-caisse », et le ticket imprime ce que la TSE a signé, ou la panne."
+   ],
+   "counterIscaFr": [
+    "Journal de caisse (France)",
+    "Une caisse française garde chaque vente, correction, duplicata et clôture dans un journal chaîné et signé, clôturé par mois et par année, avec des archives vérifiables : les conditions techniques d'une caisse inaltérable, pas une certification."
    ]
   },
   "process": {
@@ -6096,6 +6104,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE an der Kasse (Deutschland)",
     "Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall."
+   ],
+   "counterIscaFr": [
+    "Kassenjournal (Frankreich)",
+    "Eine französische Kasse hält jeden Verkauf, jede Korrektur, jeden Nachdruck und jeden Abschluss in einem verketteten, signierten Journal fest, abgeschlossen je Monat und Jahr, mit prüfbaren Archiven: die technischen Bedingungen einer unveränderbaren Kasse, keine Zertifizierung."
    ]
   },
   "process": {
@@ -8268,6 +8280,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE en la caja (Alemania)",
     "Una caja alemana hace firmar cada venta por una TSE en la nube (fiskaly SIGN DE): el propietario conecta la TSS en «Cajón de caja», y el ticket imprime lo que la TSE firmó, o el fallo."
+   ],
+   "counterIscaFr": [
+    "Diario de caja (Francia)",
+    "Una caja francesa guarda cada venta, corrección, duplicado y cierre en un diario encadenado y firmado, cerrado por mes y por año, con archivos verificables: las condiciones técnicas de una caja inalterable, no una certificación."
    ]
   },
   "process": {
@@ -10440,6 +10456,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE alla cassa (Germania)",
     "Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto."
+   ],
+   "counterIscaFr": [
+    "Giornale di cassa (Francia)",
+    "Una cassa francese conserva ogni vendita, correzione, duplicato e chiusura in un giornale concatenato e firmato, chiuso per mese e per anno, con archivi verificabili: le condizioni tecniche di una cassa inalterabile, non una certificazione."
    ]
   },
   "process": {
