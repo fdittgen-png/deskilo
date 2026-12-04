@@ -28913,7 +28913,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get privacyRetentionPolicyNone => 'Ninguna registrada';
 
   @override
-  String get privacySectionData => 'Tus datos';
+  String get privacySectionData => 'Sus datos';
 
   @override
   String get privacySectionDevice => 'En este dispositivo';

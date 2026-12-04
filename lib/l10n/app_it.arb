@@ -16530,7 +16530,7 @@
   "@privacyRetentionPolicyNone": {
     "description": "#4534 privacy records: privacyRetentionPolicyNone"
   },
-  "privacySectionData": "I tuoi dati",
+  "privacySectionData": "I suoi dati",
   "privacySectionDevice": "Su questo dispositivo",
   "privacySectionPolicy": "Consenso e informativa",
   "privacySectionRequests": "Richieste sui diritti",

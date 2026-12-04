@@ -11,19 +11,16 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/form_submit_keys.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/company_lookup.dart';
 import '../../domain/supplier_prefill.dart';
+import 'supplier_form_parts.dart';
 import 'supplier_lookup_dialog.dart';
 import 'supplier_save_step.dart';
 
@@ -70,16 +67,6 @@ Future<SupplierDialogResult?> showSupplierDialog(
     reference: reference,
   ),
 );
-
-abstract final class _SupplierFormMetrics {
-  // content-fit: a postal code and a city on one line, each wide enough for its label and a value; in a
-  // narrower form the two follow each other
-  static const double pairMinWidth = 400;
-
-  /// The postal code is the shorter of the two.
-  static const int postalFlex = 2;
-  static const int cityFlex = 3;
-}
 
 /// The form's field keys → the widget keys the recorder and the tests
 /// drive, in the order the fields appear.
@@ -345,227 +332,111 @@ class _SupplierDialogState extends State<_SupplierDialog> {
 
   void _open(Supplier supplier) => _done(SupplierDialogOpenExisting(supplier));
 
-  /// The lookup's verdict, source and time, read as one announcement.
-  Widget _reviewHeader(BuildContext context, SupplierPrefill prefill) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final result = prefill.result;
-    final at = result.lookedUpAt;
-    final provider = supplierLookupProviderName(l10n, result.providerId);
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            key: const ValueKey('supplier-review-status'),
-            supplierLookupStatusText(l10n, result),
-            style: theme.textTheme.titleSmall,
-          ),
-          if (at != null)
-            Text(
-              key: const ValueKey('supplier-review-source'),
-              l10n.supplierLookupSource(
-                provider,
-                appFormatOf(context).dateTime(at),
-              ),
-              style: theme.textTheme.bodySmall,
-            ),
-          Text(
-            result.retrieval == LookupRetrieval.notReturned
-                ? l10n.supplierLookupNothingReturned
-                : l10n.supplierLookupReviewHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const FormGap(),
-        ],
-      ),
-    );
-  }
-
-  /// The postal code and the city: on one line where the form is wide enough for both.
-  Widget _postalAndCity(AppLocalizations l10n) {
-    final postal = _field(l10n, 'postalCode', l10n.suppliersFieldPostalCode, maxLength: TextLimits.supplierPostalCode);
-    final city = _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final paired = box.maxWidth >= _SupplierFormMetrics.pairMinWidth;
-        // one tree for both, so a field keeps its focus when the window is resized
-        return Flex(
-          direction: paired ? Axis.horizontal : Axis.vertical,
-          crossAxisAlignment: paired ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              flex: paired ? _SupplierFormMetrics.postalFlex : 0,
-              fit: paired ? FlexFit.tight : FlexFit.loose,
-              child: postal,
-            ),
-            if (paired) const SizedBox(width: AppSpacing.md),
-            Flexible(
-              flex: paired ? _SupplierFormMetrics.cityFlex : 0,
-              fit: paired ? FlexFit.tight : FlexFit.loose,
-              child: city,
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final prefill = _prefill;
-    final media = MediaQuery.of(context);
-    // The keyboard when it is up, otherwise the system navigation bar.
-    final bottom = media.viewInsets.bottom > 0 ? media.viewInsets.bottom : media.viewPadding.bottom;
-    return FormSubmitKeys(
+    return SupplierFormFrame(
+      title: widget.supplier == null ? l10n.suppliersAdd : l10n.suppliersEdit,
+      busy: _step.value.busy,
       onSubmit: _submit,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: bottom),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, AppSpacing.md),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      widget.supplier == null ? l10n.suppliersAdd : l10n.suppliersEdit,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const FormGap(),
-                    if (widget.lookupWorkspaceId != null) ...[
-                      // the shortcut first: it fills most of what follows
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: FilledButton.tonalIcon(
-                          key: const ValueKey('supplier-find-details'),
-                          onPressed: _lookup,
-                          icon: const Icon(Icons.travel_explore_outlined),
-                          label: Text(l10n.supplierLookupFind),
-                        ),
-                      ),
-                      const FormGap.small(),
-                      Text(
-                        l10n.supplierLookupManualHint,
-                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                      ),
-                    ],
-                    if (prefill != null) ...[const FormGap(), _reviewHeader(context, prefill)],
-                    FormSection(
-                      title: l10n.suppliersSectionCompany,
-                      children: [
-                        _field(
-                          l10n,
-                          'name',
-                          l10n.suppliersFieldName,
-                          maxLength: TextLimits.supplierName,
-                          autofocus: prefill == null,
-                        ),
-                        _field(
-                          l10n,
-                          'number',
-                          l10n.suppliersFieldNumber,
-                          helper: l10n.suppliersFieldNumberHelp,
-                          maxLength: TextLimits.supplierNumber,
-                        ),
-                        _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
-                      ],
-                    ),
-                    FormSection(
-                      title: l10n.suppliersSectionTax,
-                      children: [
-                        _field(
-                          l10n,
-                          'taxId',
-                          l10n.suppliersFieldTaxId,
-                          helper: l10n.suppliersFieldTaxIdHelp,
-                          maxLength: TextLimits.supplierTaxIdEntered,
-                        ),
-                        CheckboxListTile(
-                          key: const ValueKey('supplier-group'),
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          value: _group,
-                          title: Text(l10n.suppliersFieldGroup),
-                          onChanged: (v) => _chosen(() => _group = v ?? false),
-                        ),
-                      ],
-                    ),
-                    FormSection(
-                      title: l10n.suppliersSectionAddress,
-                      children: [
-                        _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
-                        _postalAndCity(l10n),
-                        CountryField(
-                          textKey: ValueKey(_widgetKeys['countryCode']!),
-                          controller: _fields['countryCode'],
-                          label: l10n.suppliersFieldCountry,
-                          helper: _helper(l10n, 'countryCode'),
-                          error: _step.value.countryError,
-                          enabled: !_step.value.busy,
-                          list: CountryList.postal, // #4536: a supplier anywhere
-                        ),
-                        ValueListenableBuilder(
-                          valueListenable: _fields['countryCode'],
-                          builder: (context, country, _) => AddressRegionField(
-                            key: ValueKey('supplier-region-${country.text.trim().toUpperCase()}'),
-                            fieldKey: 'supplier-region',
-                            country: country.text.trim().toUpperCase(),
-                            value: _region,
-                            error: _regionError,
-                            enabled: !_step.value.busy,
-                            onChanged: (v) {
-                              TaskSession.maybeOf(context)?.markChanged();
-                              _setRegion(v);
-                              _onEdited();
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                    SupplierSaveStatus(key: _statusKey, state: _step.value, onOpen: _open),
-                  ],
-                ),
-              ),
+      children: [
+        if (widget.lookupWorkspaceId != null) ...[
+          // the shortcut first: it fills most of what follows
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              key: const ValueKey('supplier-find-details'),
+              onPressed: _lookup,
+              icon: const Icon(Icons.travel_explore_outlined),
+              label: Text(l10n.supplierLookupFind),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 0, AppSpacing.xl, AppSpacing.lg),
-              // Side by side while they fit; stacked when they do not.
-              child: OverflowBar(
-                alignment: MainAxisAlignment.end,
-                spacing: AppSpacing.sm,
-                overflowSpacing: AppSpacing.sm,
-                overflowAlignment: OverflowBarAlignment.end,
-                overflowDirection: VerticalDirection.up,
-                children: [
-                  TextButton(
-                    key: const ValueKey('supplier-cancel'),
-                    // the task asks before typed work is left
-                    onPressed: _step.value.busy ? null : () => Navigator.of(context).maybePop(),
-                    child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-                  ),
-                  FilledButton(
-                    key: const ValueKey('supplier-save'),
-                    onPressed: _step.value.busy ? null : _submit,
-                    child: Text(MaterialLocalizations.of(context).saveButtonLabel),
-                  ),
-                ],
+          ),
+          const FormGap.small(),
+          Text(
+            l10n.supplierLookupManualHint,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ],
+        if (prefill != null) ...[const FormGap(), SupplierReviewHeader(prefill: prefill)],
+        FormSection(
+          title: l10n.suppliersSectionCompany,
+          children: [
+            _field(
+              l10n,
+              'name',
+              l10n.suppliersFieldName,
+              maxLength: TextLimits.supplierName,
+              autofocus: prefill == null,
+            ),
+            _field(
+              l10n,
+              'number',
+              l10n.suppliersFieldNumber,
+              helper: l10n.suppliersFieldNumberHelp,
+              maxLength: TextLimits.supplierNumber,
+            ),
+            _field(l10n, 'contact', l10n.suppliersFieldContact, maxLength: TextLimits.supplierContact),
+          ],
+        ),
+        FormSection(
+          title: l10n.suppliersSectionTax,
+          children: [
+            _field(
+              l10n,
+              'taxId',
+              l10n.suppliersFieldTaxId,
+              helper: l10n.suppliersFieldTaxIdHelp,
+              maxLength: TextLimits.supplierTaxIdEntered,
+            ),
+            CheckboxListTile(
+              key: const ValueKey('supplier-group'),
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _group,
+              title: Text(l10n.suppliersFieldGroup),
+              onChanged: (v) => _chosen(() => _group = v ?? false),
+            ),
+          ],
+        ),
+        FormSection(
+          title: l10n.suppliersSectionAddress,
+          children: [
+            _field(l10n, 'street', l10n.siteStreet, maxLength: TextLimits.supplierStreet),
+            SupplierPostalAndCity(
+              postal: _field(l10n, 'postalCode', l10n.suppliersFieldPostalCode, maxLength: TextLimits.supplierPostalCode),
+              city: _field(l10n, 'city', l10n.suppliersFieldCity, maxLength: TextLimits.supplierCity),
+            ),
+            CountryField(
+              textKey: ValueKey(_widgetKeys['countryCode']!),
+              controller: _fields['countryCode'],
+              label: l10n.suppliersFieldCountry,
+              helper: _helper(l10n, 'countryCode'),
+              error: _step.value.countryError,
+              enabled: !_step.value.busy,
+              list: CountryList.postal, // #4536: a supplier anywhere
+            ),
+            ValueListenableBuilder(
+              valueListenable: _fields['countryCode'],
+              builder: (context, country, _) => AddressRegionField(
+                key: ValueKey('supplier-region-${country.text.trim().toUpperCase()}'),
+                fieldKey: 'supplier-region',
+                country: country.text.trim().toUpperCase(),
+                value: _region,
+                error: _regionError,
+                enabled: !_step.value.busy,
+                onChanged: (v) {
+                  TaskSession.maybeOf(context)?.markChanged();
+                  _setRegion(v);
+                  _onEdited();
+                },
               ),
             ),
           ],
         ),
-      ),
+        SupplierSaveStatus(key: _statusKey, state: _step.value, onOpen: _open),
+      ],
     );
   }
 }

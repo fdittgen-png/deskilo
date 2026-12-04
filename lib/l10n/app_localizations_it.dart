@@ -28952,7 +28952,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyRetentionPolicyNone => 'Nessuna registrata';
 
   @override
-  String get privacySectionData => 'I tuoi dati';
+  String get privacySectionData => 'I suoi dati';
 
   @override
   String get privacySectionDevice => 'Su questo dispositivo';

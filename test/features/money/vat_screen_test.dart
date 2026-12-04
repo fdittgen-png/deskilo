@@ -384,13 +384,13 @@ void main() {
   ) async {
     await pumpVat(tester);
     await tester.tap(find.byKey(const ValueKey('vat-seed')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     final label = find.byKey(const ValueKey('vat-rate-label-0'));
     final percent = find.byKey(const ValueKey('vat-rate-percent-0'));
     await tester.enterText(label, 'Standard rate, typed');
 
     await tester.binding.setSurfaceSize(const Size(1440, 900));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(tester.takeException(), isNull);
     expect(
       tester.getRect(label).center.dy,
@@ -400,7 +400,7 @@ void main() {
     expect(tester.getRect(label).right, lessThan(tester.getRect(percent).left));
 
     await tester.binding.setSurfaceSize(const Size(390, 900));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(tester.takeException(), isNull);
     expect(
       tester.getRect(label).bottom,
