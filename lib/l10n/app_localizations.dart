@@ -22542,6 +22542,18 @@ abstract class AppLocalizations {
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
 
+  /// #3633 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.'**
+  String get featureSessionPassesDesc;
+
+  /// #3633 the feature: what pays for a studio's session
+  ///
+  /// In en, this message translates to:
+  /// **'Session passes'**
+  String get featureSessionPassesTitle;
+
   /// #3630 what the feature does, on the features screen.
   ///
   /// In en, this message translates to:
@@ -50148,11 +50160,35 @@ abstract class AppLocalizations {
   /// **'Only the practitioner can agree to appear on the public page.'**
   String get refusalSessionConsent;
 
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'These dates overlap a freeze of the same pass.'**
+  String get refusalSessionFreezeOverlap;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'A freeze starts today or later.'**
+  String get refusalSessionFreezePast;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'This pass cannot be frozen for these dates.'**
+  String get refusalSessionFreezeRefused;
+
   /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
   ///
   /// In en, this message translates to:
   /// **'A practitioner is linked to a member from the member\'s own record.'**
   String get refusalSessionMemberLink;
+
+  /// #3633 the words of a session entitlement's refusal (1074)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing this person holds pays for this session.'**
+  String get refusalSessionNothingToTake;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///

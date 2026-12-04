@@ -200,3 +200,4 @@ counterTagSales | everywhere | y y y y y y y y y y
 goodsDelivery | everywhere | y y y y y y y y y y
 counterTseDe | DE | y n n n n n n n n y
 counterIscaFr | FR | n y n n n n n n n y
+sessionPasses | everywhere | y y y y y y y y y y

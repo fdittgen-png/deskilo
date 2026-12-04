@@ -42,6 +42,8 @@ const _switches = <WorkspaceFeature>{
   // data and a service is offered as a session in its sheet; the switch sets
   // nothing up.
   WorkspaceFeature.sessions,
+  // #3633 — the session products are kept with the services; nothing to set up in the questionnaire.
+  WorkspaceFeature.sessionPasses,
   // #4523 — shelf labels and price tags: the format is chosen on a group or an
   // item and the labels are printed from the items; the switch sets nothing up.
   WorkspaceFeature.stockLabels,

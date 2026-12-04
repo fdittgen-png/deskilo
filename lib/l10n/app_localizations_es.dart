@@ -13997,6 +13997,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Catálogo de servicios y registro de consumos.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas.';
+
+  @override
+  String get featureSessionPassesTitle => 'Bonos de sesiones';
+
+  @override
   String get featureSessionsDesc =>
       'Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.';
 
@@ -31580,8 +31587,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo el profesional puede aceptar aparecer en la página pública.';
 
   @override
+  String get refusalSessionFreezeOverlap =>
+      'Estas fechas se solapan con una congelación del mismo bono.';
+
+  @override
+  String get refusalSessionFreezePast =>
+      'Una congelación empieza hoy o más tarde.';
+
+  @override
+  String get refusalSessionFreezeRefused =>
+      'Este bono no se puede congelar para estas fechas.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un profesional se vincula a un miembro desde la ficha del miembro.';
+
+  @override
+  String get refusalSessionNothingToTake =>
+      'Nada de lo que tiene esta persona paga esta sesión.';
 
   @override
   String get refusalSessionPractitionerService =>
