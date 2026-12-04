@@ -14,8 +14,7 @@ import '../domain/counter_till.dart';
 /// The table of the counter's receipts, read by this file and by the counter's book.
 const String counterReceiptsTable = 'counter_receipts';
 
-/// #4369 -- the edge function that signs a German sale at the business's TSE.
-@visibleForTesting
+/// #4369 -- the edge function that signs a German sale, or a correction (#4611), at the business's TSE.
 const String tseFunction = 'counter-tse-de';
 
 class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
