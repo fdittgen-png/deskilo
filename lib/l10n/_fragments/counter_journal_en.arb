@@ -31,5 +31,73 @@
   "featureCounterIscaFrDesc": "A French till keeps every sale, correction, reprint and close in a chained, signed journal closed by month and year, with archives you can verify: the technical conditions of an unalterable till, not a certification.",
   "@featureCounterIscaFrDesc": {
     "description": "#4371 the feature: the French till journal"
+  },
+  "tillJournalCloseMonth": "Close {period}",
+  "@tillJournalCloseMonth": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalClosesTitle": "Closed periods",
+  "@tillJournalClosesTitle": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalNoClose": "No month or year is closed yet.",
+  "@tillJournalNoClose": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSigned": "Signed",
+  "@tillJournalSigned": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalWaitsSignature": "Waits for its signature",
+  "@tillJournalWaitsSignature": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalSaveArchive": "Save the archive",
+  "@tillJournalSaveArchive": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalVerify": "Verify an archive",
+  "@tillJournalVerify": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalClosed": "{period} is closed.",
+  "@tillJournalClosed": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveHolds": "This archive of {period} holds together: every entry is chained on the one before, and every signature holds with the business's public key.",
+  "@tillJournalArchiveHolds": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalArchiveBroken": "{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}",
+  "@tillJournalArchiveBroken": {
+    "description": "#4371 the till journal screen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalArchiveUnreadable": "This file is not a till journal archive.",
+  "@tillJournalArchiveUnreadable": {
+    "description": "#4371 the till journal screen"
+  },
+  "tillJournalArchiveFileType": "Till journal archive (ZIP)",
+  "@tillJournalArchiveFileType": {
+    "description": "#4371 the file type a kept archive is picked as"
   }
 }

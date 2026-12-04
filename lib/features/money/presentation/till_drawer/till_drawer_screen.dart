@@ -39,7 +39,7 @@ import 'tse_connection_sheet.dart';
 
 /// The drawer screen. [canManage] is whether the person may add and edit tills (the sites' managers).
 class TillDrawerScreen extends ConsumerWidget {
-  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false});
+  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false, this.showJournal = false});
 
   /// The open business; null while it is being read.
   final String? workspaceId;
@@ -60,6 +60,9 @@ class TillDrawerScreen extends ConsumerWidget {
   final bool showTse;
   final bool ownsTse;
 
+  /// #4371 -- the French till journal: its closes and archives, for whoever sees the finances where it is on.
+  final bool showJournal;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -70,6 +73,8 @@ class TillDrawerScreen extends ConsumerWidget {
         actions: [
           if (canCloseDay)
             TextButton(key: const ValueKey('drawer-day-close'), onPressed: () => context.push('/till/day'), child: Text(l10n.tillDayTitle)),
+          if (showJournal)
+            TextButton(key: const ValueKey('drawer-journal'), onPressed: () => context.push('/till/journal'), child: Text(l10n.featureCounterIscaFrTitle)),
           if (showTse && workspaceId != null)
             TextButton(key: const ValueKey('drawer-tse'), onPressed: () => _openTse(context, ref, workspaceId), child: Text(l10n.tillTseConnectionTitle)),
           HelpDot(l10n.tillDrawerTitle, anchor: HelpAnchor.moneyTillDrawer)],

@@ -71510,11 +71510,59 @@ abstract class AppLocalizations {
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
 
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}'**
+  String tillJournalArchiveBroken(int count);
+
+  /// #4371 the file type a kept archive is picked as
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal archive (ZIP)'**
+  String get tillJournalArchiveFileType;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'This archive of {period} holds together: every entry is chained on the one before, and every signature holds with the business\'s public key.'**
+  String tillJournalArchiveHolds(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a till journal archive.'**
+  String get tillJournalArchiveUnreadable;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Close {period}'**
+  String tillJournalCloseMonth(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'{period} is closed.'**
+  String tillJournalClosed(String period);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Closed periods'**
+  String get tillJournalClosesTitle;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
   /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
   String get tillJournalKept;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'No month or year is closed yet.'**
+  String get tillJournalNoClose;
 
   /// #4371 the French till journal
   ///
@@ -71528,11 +71576,35 @@ abstract class AppLocalizations {
   /// **'A month is closed as YYYY-MM and a year as YYYY.'**
   String get tillJournalPeriodInvalid;
 
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Save the archive'**
+  String get tillJournalSaveArchive;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get tillJournalSigned;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
   /// **'{entries, plural, one{One entry of this period still waits for its signature. It is signed within a minute or two; close the period again then.} other{{entries} entries of this period still wait for their signature. They are signed within a minute or two; close the period again then.}}'**
   String tillJournalUnsigned(int entries);
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Verify an archive'**
+  String get tillJournalVerify;
+
+  /// #4371 the till journal screen
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for its signature'**
+  String get tillJournalWaitsSignature;
 
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///

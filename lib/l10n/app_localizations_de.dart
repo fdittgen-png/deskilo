@@ -44983,8 +44983,49 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dieses Archiv ist nicht vollständig: $count Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.',
+      one: 'Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType => 'Kassenjournal-Archiv (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'Dieses Archiv von $period ist vollständig: jeder Eintrag ist mit dem vorigen verkettet und jede Signatur gilt mit dem öffentlichen Schlüssel des Unternehmens.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'Diese Datei ist kein Kassenjournal-Archiv.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return '$period abschließen';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period ist abgeschlossen.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Abgeschlossene Zeiträume';
+
+  @override
   String get tillJournalKept =>
       'Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.';
+
+  @override
+  String get tillJournalNoClose =>
+      'Noch kein Monat und kein Jahr ist abgeschlossen.';
 
   @override
   String get tillJournalOff =>
@@ -44993,6 +45034,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillJournalPeriodInvalid =>
       'Ein Monat wird als JJJJ-MM abgeschlossen, ein Jahr als JJJJ.';
+
+  @override
+  String get tillJournalSaveArchive => 'Archiv speichern';
+
+  @override
+  String get tillJournalSigned => 'Signiert';
 
   @override
   String tillJournalUnsigned(int entries) {
@@ -45005,6 +45052,12 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillJournalVerify => 'Ein Archiv prüfen';
+
+  @override
+  String get tillJournalWaitsSignature => 'Wartet auf die Signatur';
 
   @override
   String tillKeyInStock(String quantity) {

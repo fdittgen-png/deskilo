@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/till_journal_period.dart';
 
+/// The port and its types, and the chain they hold, for a Demo or a test that answers in its place.
+export '../domain/till_journal.dart';
+export '../domain/till_journal_period.dart';
+
 /// #4371 -- the French till journal's server: its month and year closes and their archives. The app wires the live one
 /// (`tillJournalPortFromApp`); the Demo and the tests replace it.
 final tillJournalPortProvider = Provider<TillJournalPort>(

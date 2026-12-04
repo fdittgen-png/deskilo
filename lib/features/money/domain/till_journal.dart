@@ -15,10 +15,8 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
-import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The previous hash of the first entry of every stream.
-@visibleForTesting
 const String tillJournalGenesis =
     '0000000000000000000000000000000000000000000000000000000000000000';
 
@@ -107,7 +105,6 @@ class TillJournalEntry {
 }
 
 /// The hash an entry must carry, computed from what it states.
-@visibleForTesting
 String tillJournalHash({
   required int position,
   required String previousHash,

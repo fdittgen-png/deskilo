@@ -44896,8 +44896,49 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';
 
   @override
+  String tillJournalArchiveBroken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Questo archivio non è integro: $count registrazioni sono state rimosse, modificate o spostate, o le loro firme non sono valide.',
+      one: 'Questo archivio non è integro: una registrazione è stata rimossa, modificata o spostata, o la sua firma non è valida.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillJournalArchiveFileType =>
+      'Archivio del giornale di cassa (ZIP)';
+
+  @override
+  String tillJournalArchiveHolds(String period) {
+    return 'Questo archivio di $period è integro: ogni registrazione è concatenata alla precedente e ogni firma è valida con la chiave pubblica dell\'attività.';
+  }
+
+  @override
+  String get tillJournalArchiveUnreadable =>
+      'Questo file non è un archivio del giornale di cassa.';
+
+  @override
+  String tillJournalCloseMonth(String period) {
+    return 'Chiudere $period';
+  }
+
+  @override
+  String tillJournalClosed(String period) {
+    return '$period è chiuso.';
+  }
+
+  @override
+  String get tillJournalClosesTitle => 'Periodi chiusi';
+
+  @override
   String get tillJournalKept =>
       'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String get tillJournalNoClose => 'Nessun mese né anno è ancora chiuso.';
 
   @override
   String get tillJournalOff =>
@@ -44906,6 +44947,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillJournalPeriodInvalid =>
       'Un mese si chiude come AAAA-MM e un anno come AAAA.';
+
+  @override
+  String get tillJournalSaveArchive => 'Salvare l\'archivio';
+
+  @override
+  String get tillJournalSigned => 'Firmata';
 
   @override
   String tillJournalUnsigned(int entries) {
@@ -44918,6 +44965,12 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillJournalVerify => 'Verificare un archivio';
+
+  @override
+  String get tillJournalWaitsSignature => 'Attende la firma';
 
   @override
   String tillKeyInStock(String quantity) {

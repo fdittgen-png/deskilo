@@ -137,6 +137,7 @@ import '../time/clock.dart';
 import '../webmcp/webmcp_device_switch.dart';
 import 'data/demo_no_backend.dart';
 import 'data/demo_setup_repository.dart';
+import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
 import 'data/instance_repository.dart';
@@ -279,7 +280,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // holds answers per space (demo_space_routing.dart).
       workspaceListRepositoryProvider.overrideWithValue(fixture.workspaces),
       ...demoSpaceOverrides(fixture),
-      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), // #3308, #3673, #4448, #4368
+      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
       placeFeedbackRepositoryProvider.overrideWithValue(FakePlaceFeedbackRepository()),
       usagePreparationProvider.overrideWithValue(const FakeUsagePreparation()), // #2590
       viesRepositoryProvider.overrideWithValue(DemoViesRepository(vatIdOf: (memberId) => demoVatIdOf(fixture.profiles, memberId), now: () => fixture.seededAt)), // #2354 #3963

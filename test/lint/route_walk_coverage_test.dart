@@ -40,6 +40,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/till': '#4366 keys, a basket, two dialogs; widget tests render it at phone, tablet and desk',
   '/till/reasons': '#4514 a list of reasons and its sheet; widget tests render it at phone and desk',
   '/till/categories': '#4530 a list of till categories and its sheet; widget tests render it at phone and desk',
+  '/till/journal': '#4371 the closes and archives of the French till journal; widget tests render it at phone and desk',
   '/till/day': '#4367 a list of closed days and a full-screen report; widget tests render it at phone and desk',
   '/till/receipts': '#4185 the receipts the till made with their sheets; widget tests render them at phone and desk',
   '/till/drawer': '#4367 the tills with their sessions and four sheets; widget tests render them at phone and desk',

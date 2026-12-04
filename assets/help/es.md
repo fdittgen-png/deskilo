@@ -3424,6 +3424,18 @@ En Alemania, una venta en caja es definitiva en cuanto una TSE (dispositivo téc
 
 Cada venta de una caja alemana se firma entonces al finalizarla; si la caja aún no ha alcanzado la TSE, la consulta una vez más antes de rechazar la venta, nunca en bucle. El ticket imprime la transacción TSE, su inicio y su fin, el contador de firmas, la firma, el número de serie de la TSE y el de la caja, y el código QR de la TSE. Cuando la TSE no responde, la venta sigue siendo definitiva, el fallo queda registrado y el ticket imprime **Fallo de la TSE: este ticket no está firmado por la TSE**. Una corrección de una venta alemana (una devolución o la anulación de sus líneas) se firma del mismo modo, como su propia transacción con los importes que abona, negativos, y su ticket los imprime; si la TSE no responde, es definitiva con su fallo. El dinero devuelto por una corrección y el efectivo que entra en el cajón o sale de él se firman también, cada uno como su propia transacción; si la TSE no responde, se registran con el fallo. En la Demo, la caja de la casa de Leipzig es alemana: una taza firmada por la TSE y devuelta, la devolución firmada también, y una segunda vendida mientras la TSE no respondía.
 
+### Llevar el diario de caja (Francia)
+
+**Público:** Administrador/a · Propietario
+
+Una empresa francesa obligada a usar una caja segura mantiene cada registro de caja inalterable, encadenado y cerrado por periodo (art. 286 I 3° bis CGI) (#4371).
+
+Active **Diario de caja (Francia)** en las funciones; solo se ofrece en Francia, con las sesiones de caja. Desde entonces, cada venta, corrección, reimpresión (marcada como duplicado con su número), apertura o cierre de caja, entrada de efectivo, cambio de una caja o de un ajuste de caja y cierre del día se escribe una vez en el diario. Cada asiento está encadenado al anterior y firmado con la clave de la empresa, y nadie puede cambiarlo ni borrarlo, ni siquiera el propietario. Los totales perpetuos de cada caja solo crecen. Mientras una empresa francesa declara una obligación de caja registradora, su caja solo vende, cuenta y cierra con el diario activado; sin él, la caja indica dónde activarlo.
+
+Quien puede ver las finanzas abre **Diario de caja (Francia)** desde el cajón de caja. El primer botón cierra el mes pasado y el segundo el año pasado: un periodo se cierra una vez, después de terminar, y solo cuando todos sus asientos están firmados (las firmas llegan en uno o dos minutos). Cada periodo cerrado se lista; **Guardar el archivo** lo conserva como un fichero que la empresa guarda. **Verificar un archivo** vuelve a leer un archivo conservado y dice si cada asiento sigue encadenado al anterior y si cada firma es válida con la clave pública de la empresa: se detecta un asiento borrado, cambiado o movido.
+
+Esto es lo que cubre el diario: las condiciones técnicas de una caja inalterable. No es una certificación: no existe certificado (NF 525 o equivalente) para este software, y el estado de preparación de la caja lo dice. En la demo, la empresa de referencia cierra el mes pasado de su mostrador y verifica el archivo.
+
 ### Agrupar las teclas de la caja en categorías
 
 **Público:** Administrador/a · Propietario
