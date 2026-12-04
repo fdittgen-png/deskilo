@@ -64,11 +64,6 @@ class NavGroup {
   bool opensAt(String path) => open || holds(path);
 }
 
-/// The groups after the destinations, in menu order: reporting, people,
-/// sales, purchases, stock, finance, workspace. Each names its entries by
-/// key under the level they belong to, in the order they are shown, and
-/// holds only those [entries] offers this person: a financial permission
-/// does not depend on an unrelated administration door.
 /// One group of the menu: its entries by level, as drawer keys.
 typedef _GroupSpec = ({
   String id,
@@ -80,19 +75,36 @@ typedef _GroupSpec = ({
 });
 
 /// The menu's groups below Reporting, in order.
-List<_GroupSpec> _groupSpecs(AppLocalizations labels) => [
-    (
-      id: 'people',
-      title: labels.uxNavPeople,
-      icon: Icons.group_outlined,
+List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
+  // The group [id] with its entries under each level; a level not named is empty.
+  _GroupSpec group(
+    String id,
+    String title,
+    IconData icon, {
+    List<String> operations = const [],
+    List<String> reports = const [],
+    List<String> setup = const [],
+  }) => (
+    id: id,
+    title: title,
+    icon: icon,
+    operations: operations,
+    reports: reports,
+    setup: setup,
+  );
+
+  return [
+    group(
+      'people',
+      labels.uxNavPeople,
+      Icons.group_outlined,
       operations: ['drawer-members'],
-      reports: [],
       setup: ['drawer-roles', 'drawer-nfc-config'],
     ),
-    (
-      id: 'sales',
-      title: labels.uxNavSales,
-      icon: Icons.sell_outlined,
+    group(
+      'sales',
+      labels.uxNavSales,
+      Icons.sell_outlined,
       operations: [
         'drawer-quotes',
         'drawer-invoices',
@@ -111,10 +123,10 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) => [
         'drawer-payment-config',
       ],
     ),
-    (
-      id: 'purchases',
-      title: labels.navPurchasesGroup,
-      icon: Icons.shopping_cart_outlined,
+    group(
+      'purchases',
+      labels.navPurchasesGroup,
+      Icons.shopping_cart_outlined,
       operations: [
         'drawer-purchases',
         'drawer-purchase-orders',
@@ -122,15 +134,13 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) => [
         'drawer-purchases-to-pay',
         'drawer-suppliers',
       ],
-      reports: [],
-      setup: [],
     ),
     // Every item, stock, warehouse and logistics page and setting, in one
     // group directly below Purchases, and only there.
-    (
-      id: 'stock',
-      title: labels.permModuleStock,
-      icon: Icons.inventory_2_outlined,
+    group(
+      'stock',
+      labels.permModuleStock,
+      Icons.inventory_2_outlined,
       operations: [
         'drawer-stock',
         'drawer-stock-movements',
@@ -149,10 +159,10 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) => [
       ],
     ),
     // The cash page on a phone, its doors at the desk; then the books.
-    (
-      id: 'finance',
-      title: labels.uxNavFinance,
-      icon: Icons.receipt_long_outlined,
+    group(
+      'finance',
+      labels.uxNavFinance,
+      Icons.receipt_long_outlined,
       operations: [
         'drawer-cash',
         'drawer-cash-in-out',
@@ -163,19 +173,18 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) => [
       reports: ['drawer-accounting-export'],
       setup: ['drawer-vat', 'drawer-legal-identity'],
     ),
-    (
-      id: 'workspace',
-      title: labels.uxNavWorkspace,
-      icon: Icons.business_outlined,
+    group(
+      'workspace',
+      labels.uxNavWorkspace,
+      Icons.business_outlined,
       operations: [
         'drawer-setup-guide',
         'drawer-master-data',
         'drawer-availability',
       ],
-      reports: [],
-      setup: [],
     ),
-];
+  ];
+}
 
 /// [spec] as a group of the entries [pick] finds: a level is there only while
 /// it holds an entry for this person; a single level would hold everything the
@@ -202,6 +211,11 @@ NavGroup _grouped(
         ]);
 }
 
+/// The groups after the destinations, in menu order: reporting, people,
+/// sales, purchases, stock, finance, workspace. Each names its entries by
+/// key under the level they belong to, in the order they are shown, and
+/// holds only those [entries] offers this person: a financial permission
+/// does not depend on an unrelated administration door.
 List<NavGroup> navGroupsOf(
   DrawerEntries entries, {
   required List<DrawerEntry> administration,
