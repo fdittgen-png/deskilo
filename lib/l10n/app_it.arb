@@ -3096,6 +3096,7 @@
   "billingAccessReasonTooLong": "Il motivo è troppo lungo. Lo accorci; non è stato modificato nulla.",
   "billingAccessRequestReused": "Questa richiesta è già stata usata per un altro invito. Chiuda questa finestra e la riapra; non è stato modificato nulla.",
   "billingAccessRevoke": "Terminare l'accesso",
+  "billingAccessRevokeAsk": "Terminare questo accesso alle fatture di {name}? D'ora in poi l'account non le legge più. Nulla viene cancellato.",
   "billingAccessRevokeNote": "Terminare l'accesso non cancella nulla: le fatture e la loro cronologia restano come sono.",
   "billingAccessRevoked": "Accesso terminato il {date}",
   "billingAccessSectionNote": "Fatture che un'azienda ha emesso a Suo nome, lette con l'accesso che Le ha dato. Non sono conteggiate con ciò che deve come membro.",
@@ -3126,16 +3127,20 @@
   "billingCustomerEmail": "E-mail per le fatture",
   "billingCustomerEmailInvalid": "Non sembra un indirizzo e-mail.",
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
+  "billingCustomerIdentity": "Identità",
   "billingCustomerLastName": "Cognome",
   "billingCustomerLegalId": "Numero di iscrizione al registro",
   "billingCustomerLinkAction": "Collega alla sua azienda",
   "billingCustomerLinkCodeField": "Il codice di collegamento che le ha dato",
   "billingCustomerLinkConflict": "Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla.",
+  "billingCustomerLinkEndAsk": "Terminare il collegamento tra {name} e la sua azienda? Il cliente non è più indicato come azienda verificata. Le fatture e l'accesso con account restano come sono.",
   "billingCustomerLinkIntro": "Se il cliente è un’azienda che usa questa app, gli chieda un codice di collegamento: conferma o rifiuta. Un collegamento non concede nulla a nessuna delle due parti.",
   "billingCustomerLinkNone": "Non collegato a un’azienda.",
+  "billingCustomerLinkSection": "Collegamento aziendale",
   "billingCustomerLinkSend": "Chiedi all’azienda",
   "billingCustomerLinkTarget": "Questo codice non apre alcuna richiesta: potrebbe essere scritto male, usato, scaduto o revocato, oppure essere della Sua azienda. Chieda un nuovo codice all’azienda. Non è stato salvato nulla.",
   "billingCustomerLinkVerified": "Azienda verificata",
+  "billingCustomerManage": "Gestire",
   "billingCustomerNameNeeded": "Inserire un'azienda o un nome.",
   "billingCustomerNewTitle": "Nuovo cliente fatturato",
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
@@ -6535,6 +6540,10 @@
         "type": "String"
       }
     }
+  },
+  "engagementLastStep": "Ultimo passo",
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "engagementNoInvoice": "Non ancora fatturato. Seguire il lavoro non cambia nulla nei conti.",
   "@engagementNoInvoice": {

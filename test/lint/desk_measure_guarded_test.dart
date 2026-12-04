@@ -49,7 +49,6 @@ const _notGuardedYet = <String, String>{
   '/till/journal': '#4371 the closes of the French till journal and their archives: its widget tests render it at phone and desk widths',
   '/till/day': '#4367 a list of closed days and a full-screen report: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/till/receipts': '#4185 a list of receipts with its sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
-  '/till/drawer': '#4367 a list of cards and four sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/stock/transfers': '#4170 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.

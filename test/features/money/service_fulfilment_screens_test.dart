@@ -9,6 +9,7 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
+import 'package:deskilo/core/navigation/list_detail_route.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -115,15 +116,22 @@ Future<_Setup> _open(
       GoRoute(
         path: '/money/engagements',
         builder: (_, _) => const ServiceFulfilmentsScreen(),
+        routes: [
+          // as the app's router: beside the list on a large window, a page
+          // of its own below it
+          GoRoute(
+            path: ':id',
+            pageBuilder: (context, s) => recordPage(
+              context,
+              s,
+              (id) => ServiceFulfilmentScreen(fulfilmentId: id),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: '/money/quotes/:id',
         builder: (_, s) => CustomerQuoteScreen(quoteId: s.pathParameters['id']!),
-      ),
-      GoRoute(
-        path: '/money/engagements/:id',
-        builder: (_, s) =>
-            ServiceFulfilmentScreen(fulfilmentId: s.pathParameters['id']!),
       ),
     ],
   );
@@ -232,11 +240,16 @@ void main() {
           final s = await _open(tester, size, '/money/engagements');
           final id = (await s.repo.fulfilments(s.workspaceId)).single.id;
 
-          expect(find.text('3 session · Coaching'), findsOneWidget);
-          expect(
-            find.text('Atelier Lumi · ${_en.engagementDirect}'),
-            findsOneWidget,
-          );
+          // a card says it in two lines, a table row in a cell each
+          final words = name == 'phone'
+              ? [
+                  '3 session · Coaching',
+                  'Atelier Lumi · ${_en.engagementDirect}',
+                ]
+              : ['Coaching', '3 session', 'Atelier Lumi', _en.engagementDirect];
+          for (final word in words) {
+            expect(find.text(word), findsOneWidget);
+          }
           expect(find.byKey(ValueKey('engagement-state-$id')), findsOneWidget);
           expect(find.text(_en.engagementStateOrdered), findsOneWidget);
           expect(find.byKey(const ValueKey('engagement-new')), findsOneWidget);
@@ -304,7 +317,10 @@ void main() {
         expect(all.single.scope.description, 'Workshop');
         expect(all.single.scope.quantity, '2');
         expect(all.single.scope.unit, 'kg');
-        expect(find.text('2 kg · Workshop'), findsOneWidget);
+        for (final word
+            in name == 'phone' ? ['2 kg · Workshop'] : ['2 kg', 'Workshop']) {
+          expect(find.text(word), findsOneWidget);
+        }
       });
 
       testWidgets(

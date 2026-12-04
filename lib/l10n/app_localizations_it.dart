@@ -5430,6 +5430,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingAccessRevoke => 'Terminare l\'accesso';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'Terminare questo accesso alle fatture di $name? D\'ora in poi l\'account non le legge più. Nulla viene cancellato.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Terminare l\'accesso non cancella nulla: le fatture e la loro cronologia restano come sono.';
 
@@ -5534,6 +5539,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo cliente non è più tra quelli dell\'attività. Non è stato salvato nulla.';
 
   @override
+  String get billingCustomerIdentity => 'Identità';
+
+  @override
   String get billingCustomerLastName => 'Cognome';
 
   @override
@@ -5551,11 +5559,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'Terminare il collegamento tra $name e la sua azienda? Il cliente non è più indicato come azienda verificata. Le fatture e l\'accesso con account restano come sono.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Se il cliente è un’azienda che usa questa app, gli chieda un codice di collegamento: conferma o rifiuta. Un collegamento non concede nulla a nessuna delle due parti.';
 
   @override
   String get billingCustomerLinkNone => 'Non collegato a un’azienda.';
+
+  @override
+  String get billingCustomerLinkSection => 'Collegamento aziendale';
 
   @override
   String get billingCustomerLinkSend => 'Chiedi all’azienda';
@@ -5566,6 +5582,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Azienda verificata';
+
+  @override
+  String get billingCustomerManage => 'Gestire';
 
   @override
   String get billingCustomerNameNeeded => 'Inserire un\'azienda o un nome.';
@@ -11051,6 +11070,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String engagementFromQuote(String reference) {
     return 'Dal preventivo $reference';
   }
+
+  @override
+  String get engagementLastStep => 'Ultimo passo';
 
   @override
   String get engagementNoInvoice =>

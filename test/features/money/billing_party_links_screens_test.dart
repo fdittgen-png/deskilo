@@ -240,10 +240,16 @@ void main() {
         ).invalidate(billingCustomersProvider(here));
         await tester.pumpAndSettle();
 
+        // the customer's record, then the door of its link
+        await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-lindner')));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.byKey(const ValueKey('billing-customer-link-c-lindner')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('billing-customer-link-c-lindner')));
         await tester.pumpAndSettle();
         expect(find.text(_en.billingCustomerLinkIntro), findsOneWidget);
-        expect(find.text(_en.billingCustomerLinkNone), findsOneWidget);
+        // the task says it, and the record under it
+        expect(find.text(_en.billingCustomerLinkNone), findsWidgets);
 
         final code = (await links.makeCode(_practice, 'code-1')).text!;
         await tester.enterText(find.byKey(const ValueKey('billing-link-code')), 'Lindner');
@@ -259,13 +265,22 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('billing-link-ask')));
         await tester.pumpAndSettle();
         expect(links.calls, contains('request'));
-        expect(find.text(_en.businessLinkStateRequested), findsOneWidget);
+        expect(find.text(_en.businessLinkStateRequested), findsWidgets);
         expect(find.byKey(const ValueKey('billing-link-ask')), findsNothing);
         expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
+        // ending asks first, naming the customer; a no ends nothing
         await tester.tap(find.byKey(const ValueKey('billing-link-end')));
         await tester.pumpAndSettle();
-        expect(find.text(_en.billingCustomerLinkNone), findsOneWidget);
+        expect(find.text(_en.billingCustomerLinkEndAsk('Lindner Beratung')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('billing-link-end-cancel')));
+        await tester.pumpAndSettle();
+        expect(links.calls, isNot(contains('revoke')));
+        await tester.tap(find.byKey(const ValueKey('billing-link-end')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('billing-link-end-confirm')));
+        await tester.pumpAndSettle();
+        expect(find.text(_en.billingCustomerLinkNone), findsWidgets);
       });
 
       testWidgets('a confirmed link marks the row "Verified business"',

@@ -17,6 +17,7 @@ import 'package:deskilo/features/money/providers/billing_customer_providers.dart
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -80,8 +81,16 @@ Future<(FakeBillingAccessRepository, String)> _openSeller(
   return (access, ws);
 }
 
+/// The customer's record, then the door of its account access.
 Future<void> _openAccessDialog(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('billing-customer-access-c-1')));
+  final door = find.byKey(const ValueKey('billing-customer-access-c-1'));
+  if (door.evaluate().isEmpty) {
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
+    await _settle(tester);
+  }
+  await tester.ensureVisible(door);
+  await _settle(tester);
+  await tester.tap(door);
   await _settle(tester);
 }
 
@@ -110,8 +119,48 @@ void main() {
           findsOneWidget,
         );
 
-        // Closed and opened again: the code is gone, the grant remains.
+        // The code is read nowhere else: leaving before it was copied asks,
+        // and staying keeps it.
         await tester.tap(find.byKey(const ValueKey('billing-access-close')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+        await _settle(tester);
+        expect(find.text(code), findsOneWidget);
+        await tester.tapAt(const Offset(4, 4));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+        await _settle(tester);
+        expect(find.text(code), findsOneWidget);
+
+        // Copied, then closed and opened again: the code is gone, the grant
+        // remains.
+        String? copied;
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied = (call.arguments as Map)['text'] as String?;
+            }
+            return null;
+          },
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            SystemChannels.platform,
+            null,
+          ),
+        );
+        await tester.tap(find.byKey(const ValueKey('billing-access-copy')));
+        await _settle(tester);
+        expect(copied, code);
+        await tester.tap(find.byKey(const ValueKey('billing-access-close')));
+        await _settle(tester);
+        expect(
+          find.byKey(const ValueKey('unsaved-changes-dialog')),
+          findsNothing,
+        );
+        // the word that it was copied leaves the foot of the page
+        await tester.pump(const Duration(seconds: 6));
         await _settle(tester);
         await _openAccessDialog(tester);
         expect(find.byKey(const ValueKey('billing-access-code')), findsNothing);
@@ -121,8 +170,26 @@ void main() {
           findsOneWidget,
         );
 
+        // Ending asks first, naming the customer; a no ends nothing.
         await tester.tap(
           find.byKey(ValueKey('billing-access-revoke-${grant.id}')),
+        );
+        await _settle(tester);
+        expect(
+          find.text(_en.billingAccessRevokeAsk('Atelier Lumi')),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('billing-access-end-cancel')),
+        );
+        await _settle(tester);
+        expect((await access.grantsOf(ws, 'c-1')).single.revokedAt, isNull);
+        await tester.tap(
+          find.byKey(ValueKey('billing-access-revoke-${grant.id}')),
+        );
+        await _settle(tester);
+        await tester.tap(
+          find.byKey(const ValueKey('billing-access-end-confirm')),
         );
         await _settle(tester);
         expect(
@@ -178,9 +245,16 @@ void main() {
           find.byKey(const ValueKey('billing-access-retry')),
           findsOneWidget,
         );
+        expect(find.text(_en.billingAccessFailed), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('billing-access-retry')));
         await _settle(tester);
         expect(find.text(_en.billingAccessNone), findsOneWidget);
+        // the failure's sentence went with the read that answered
+        expect(find.text(_en.billingAccessFailed), findsNothing);
+        expect(
+          find.byKey(const ValueKey('billing-access-problem')),
+          findsNothing,
+        );
       });
     });
 
