@@ -34,5 +34,9 @@
   "refusalSessionSaleRefused": "This session product cannot be sold or granted here.",
   "@refusalSessionSaleRefused": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSubscriptionMoved": "This subscription changed since you opened it: reload it and try again.",
+  "@refusalSessionSubscriptionMoved": {
+    "description": "#3633 a subscription change at a revision that moved (1079)"
   }
 }

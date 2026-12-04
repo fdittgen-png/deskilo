@@ -41358,6 +41358,10 @@
   "@refusalSessionSharedRoomPending": {
     "description": "#3631 a refusal of the timetable: refusalSessionSharedRoomPending"
   },
+  "refusalSessionSubscriptionMoved": "This subscription changed since you opened it: reload it and try again.",
+  "@refusalSessionSubscriptionMoved": {
+    "description": "#3633 a subscription change at a revision that moved (1079)"
+  },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {
     "description": "#4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail."

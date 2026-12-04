@@ -81,4 +81,10 @@ class SupabaseBillingRulesRepository implements BillingRulesRepository {
     );
     return (result as num?)?.toInt() ?? 0;
   }
+
+  @override
+  Future<int> sweepSessionSubscriptions(String workspaceId) async {
+    final result = await _client.rpc<dynamic>('session_subscriptions_bill_due', params: {'p_workspace_id': workspaceId});
+    return (result as num?)?.toInt() ?? 0;
+  }
 }

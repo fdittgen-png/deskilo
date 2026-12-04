@@ -18184,6 +18184,7 @@
   "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
+  "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo hai aperto: ricaricalo e riprova.",
   "refusalStockConfig": "Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.",
   "refusalStockCountDecided": "Questo conteggio è già stato deciso ed è definitivo. Conti di nuovo se la cifra è ancora sbagliata.",
   "@refusalStockCountDecided": {

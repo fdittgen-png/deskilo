@@ -50334,6 +50334,12 @@ abstract class AppLocalizations {
   /// **'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.'**
   String get refusalSessionSharedRoomPending;
 
+  /// #3633 a subscription change at a revision that moved (1079)
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription changed since you opened it: reload it and try again.'**
+  String get refusalSessionSubscriptionMoved;
+
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
   /// In en, this message translates to:

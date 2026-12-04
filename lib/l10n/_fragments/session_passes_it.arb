@@ -7,5 +7,6 @@
   "refusalSessionFreezeRefused": "Questo carnet non può essere sospeso per queste date.",
   "refusalSessionSaleCurrency": "Un prodotto di sessioni si vende nella valuta dell'attività.",
   "refusalSessionSaleReason": "Indica il motivo: una vendita a credito o un'assegnazione ha bisogno di un motivo.",
-  "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui."
+  "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
+  "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo hai aperto: ricaricalo e riprova."
 }

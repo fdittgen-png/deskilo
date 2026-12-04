@@ -31476,6 +31476,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.';
 
   @override
+  String get refusalSessionSubscriptionMoved =>
+      'This subscription changed since you opened it: reload it and try again.';
+
+  @override
   String get refusalStockConfig =>
       'This stock configuration is not valid: the field it names says why.';
 
