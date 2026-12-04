@@ -93,9 +93,11 @@ import 'data/series_previewer.dart';
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
+import 'demo_goods_delivery_overrides.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods;
+import 'seed/demo_goods_delivery_seed.dart';
 import 'seed/demo_session_seed.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
@@ -289,10 +291,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).reportTemplates,
   ),
   invoiceCommandsProvider.overrideWith((ref) => money(ref).invoiceCommands),
-  standaloneInvoiceCommandsProvider.overrideWith(
-    // #4433 -- and sells goods from the business's own goods ledger
-    (ref) => money(ref).standaloneInvoiceCommands..goods = stocks.of(ref).ledger,
-  ), // #4165
+  ...demoGoodsDeliveryOverrides(money, (ref) => stocks.of(ref).ledger), // #4165, #4433: sells from the business's goods ledger; #4561 deliveries
   invoiceGoodsCatalogueProvider.overrideWith((ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger)), invoiceServiceCatalogueProvider.overrideWith((ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices)), // #4510
   taxReportingRepositoryProvider.overrideWith(
     (ref) => money(ref).taxReporting,
@@ -438,7 +437,7 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-    seeded = key == DemoSpaceKey.home ? seedDemoCreditedGoods(money, ledger, id, now()) : Future.value(); // #4558
+    seeded = key == DemoSpaceKey.home ? seedDemoCreditedGoods(money, ledger, id, now()).then((_) => seedDemoDeliveredGoods(money, ledger, id, now())) : Future.value(); // #4558, #4561
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

@@ -25,6 +25,17 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
 
   /// The goods ledger the invoices sell from; none refuses a goods line as the server does with the ledger off.
   DemoInvoiceGoods? goods;
+
+  /// #4561 -- goods leave on deliveries of their own (goodsDelivery on): the issue takes nothing out of the store.
+  bool Function() goodsOnDelivery = _never;
+  static bool _never() => false;
+
+  /// #4561 -- what the deliveries of an invoice took out of a line, when goods leave on deliveries: a credit gives back
+  /// no more than that, as the server bounds it.
+  ExactQuantity Function(String invoiceId, String lineId)? deliveredOf;
+
+  /// The invoices issued with their goods on deliveries: only theirs are bounded by what was delivered.
+  final Set<String> _onDelivery = {};
   final Map<String, ({StandaloneDraft draft, int revision, String? invoiceId})>
   _drafts = {};
   var _next = 1;
@@ -173,7 +184,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
       missing.addAll(built.missing);
       if (built.line != null) lines.add(built.line!);
     }
-    final sold = missing.isEmpty ? _sold(d.lines) : const <({int n, String itemId, ExactQuantity quantity})>[];
+    final sold = missing.isEmpty && !goodsOnDelivery() ? _sold(d.lines) : const <({int n, String itemId, ExactQuantity quantity})>[];
     if (sold.isNotEmpty) {
       final short = goods!.shortLine([for (final s in sold) (itemId: s.itemId, quantity: s.quantity)]);
       if (short != null) missing.add('line_${sold[short].n}_stock_not_enough');
@@ -251,7 +262,8 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     final invoiceLines = [for (final l in p['lines']! as List) invoiceLineFromSnapshot(l as Map)];
     final locale = _frozenLocale(workspaceId, d.draft.subjectMemberId);
     // #4433, #4436 -- the goods leave the store, and what each line took is frozen with the invoice
-    final sold = _sold(d.draft.lines);
+    if (goodsOnDelivery()) _onDelivery.add(id);
+    final sold = _onDelivery.contains(id) ? const <({int n, String itemId, ExactQuantity quantity})>[] : _sold(d.draft.lines);
     final took = sold.isEmpty ? const <int, List<LineTrack>>{} : await goods!.sellOnInvoice(id, sold);
     _m.invoices.insert(
       0,
@@ -416,6 +428,17 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     return taken;
   }
 
+  /// #4561 -- the item and unit of an issued invoice's goods line, as its draft named them; null for another line.
+  ({String itemId, String unitCode})? goodsLineOf(String invoiceId, String lineId) {
+    for (final d in _drafts.values) {
+      if (d.invoiceId != invoiceId) continue;
+      for (final l in d.draft.lines) {
+        if (l.lineId == lineId && l.supply == 'goods' && l.itemId != null) return (itemId: l.itemId!, unitCode: l.unitCode);
+      }
+    }
+    return null;
+  }
+
   /// #4558 -- the goods the credited lines sold come back to the main store, linked to the credit note.
   Future<void> _returnGoods(String creditId, String invoiceId, List<InvoiceLine> credited) async {
     final sold = {
@@ -429,7 +452,10 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
       final c = line.commercial! as CommercialLineV1;
       final l = sold[c.creditsLineId];
       if (l == null) continue;
-      final q = ExactQuantity.parse(c.quantity.text);
+      final credited = ExactQuantity.parse(c.quantity.text);
+      final out = _onDelivery.contains(invoiceId) ? deliveredOf?.call(invoiceId, c.creditsLineId) : null;
+      final q = out != null && out < credited ? out : credited;
+      if (q.isZero) continue;
       back.add((itemId: l.itemId!, quantity: goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q));
     }
     if (back.isNotEmpty) await goods?.returnOnCredit(creditId, back);

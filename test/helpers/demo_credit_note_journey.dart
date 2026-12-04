@@ -8,7 +8,9 @@ import 'package:deskilo/core/demo/data/money/demo_standalone_invoice_commands.da
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
+import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -21,7 +23,7 @@ import 'real_async.dart';
 const _mugs = 'demo-item-mugs';
 const _main = 'demo-place-main';
 
-/// The owner sells three mugs on an invoice, credits one of them: the credit
+/// The owner sells three mugs on an invoice, delivers them (#4561), credits one of them: the credit
 /// note cites the invoice and the line, the mug is back in the main store, the
 /// same request answers the same credit note, more than is left is refused, and
 /// the credited invoice is no longer marked erroneous.
@@ -40,6 +42,19 @@ Future<bool> creditNoteJourney() => withDemoSession((fixture, outbox, c) async {
   final commands = c.read(standaloneInvoiceCommandsProvider);
   final ledger =
       (commands as DemoStandaloneInvoiceCommands).goods! as DemoStockLedger;
+  // #4561 -- and its goods seeds: the mugs invoice's delivery takes mugs out of the store; the ledger starts them; they land before the sale here
+  await untilReal(() async {
+    for (final i
+        in await c.read(invoiceQueriesProvider).fetchInvoices('ws-1')) {
+      if (goodsLinesOf(i.lines).any((g) => g.quantity.text == '20')) {
+        return (await c
+                .read(goodsDeliveryPortProvider)
+                .deliveries('ws-1', GoodsDeliverySource.invoice, i.id))
+            .isNotEmpty;
+      }
+    }
+    return false;
+  }, what: 'the demo goods seeds');
   final saved = await commands.saveDraft(
     workspaceId: 'ws-1',
     draft: StandaloneDraft(
@@ -66,10 +81,22 @@ Future<bool> creditNoteJourney() => withDemoSession((fixture, outbox, c) async {
     revision: saved.revision,
     requestId: 'scenario-credit-sale',
   );
-  final sold = ledger.balance(_mugs, _main);
   final invoices = c.read(invoiceQueriesProvider);
   final invoice = (await invoices.fetchInvoices('ws-1'))
       .firstWhere((i) => i.id == issued.invoiceId);
+  // #4561 -- the reference business delivers its goods apart: the three mugs leave on their delivery
+  await c
+      .read(goodsDeliveryPortProvider)
+      .deliver(
+        'ws-1',
+        GoodsDeliverySource.invoice,
+        invoice.id,
+        lines: {
+          goodsLinesOf(invoice.lines).single.lineId: ExactQuantity.parse('3'),
+        },
+        requestId: 'scenario-credit-delivery',
+      );
+  final sold = ledger.balance(_mugs, _main);
   final line = creditableLines(invoice, [invoice]).single;
   final attempt = CreditNoteAttempt(
     workspaceId: 'ws-1',
