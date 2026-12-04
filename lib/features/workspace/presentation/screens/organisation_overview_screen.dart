@@ -21,6 +21,7 @@ import '../../../../core/session/session_source.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/organisation_overview.dart';
@@ -79,7 +80,7 @@ class _OrganisationOverviewScreenState
         .firstOrNull
         ?.name;
     return Scaffold(
-      appBar: AppBar(title: Text(name ?? l10n.organisationOverviewTitle)),
+      appBar: AppBar(leading: PageBackButton.fallback(context),title: Text(name ?? l10n.organisationOverviewTitle)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

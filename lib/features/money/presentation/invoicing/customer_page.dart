@@ -18,6 +18,7 @@ import '../../../../core/theme/personal_theme.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/split_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -117,7 +118,7 @@ class CustomerPage extends StatelessWidget {
         ? null
         : row?.action;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(name),
         automaticallyImplyLeading: onClose == null,
         actions: [

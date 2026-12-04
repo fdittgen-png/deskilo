@@ -139,6 +139,20 @@ void main() {
     semantics.dispose();
   });
 
+  // #4618 -- the walk fails on a page with neither the menu nor a way back at its top left.
+  testWidgets('the way-back guard fails on a bar with nothing at its start, and holds with a back', (tester) async {
+    tester.view
+      ..physicalSize = const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(appBar: AppBar(title: const Text('Stuck')))));
+    expect(wayBackProblem(tester), isNotNull);
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(appBar: AppBar(leading: const BackButton(), title: const Text('Free')))),
+    );
+    expect(wayBackProblem(tester), isNull);
+  });
+
   // #4095 -- a control half scrolled out is measured as the control it is:
   // its visible part is not its size. A small control inside the viewport
   // is still named.
