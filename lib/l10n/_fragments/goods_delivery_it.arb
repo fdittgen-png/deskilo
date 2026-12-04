@@ -89,5 +89,57 @@
   "goodsDeliveryRefusalPiecesWhole": "Una riga i cui pezzi sono nominati si consegna per intero.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "reportDocDeliveryNote": "Documento di trasporto",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Documento di trasporto {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOn": "Consegnato il {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteFor": "Per {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeft": "{left} ancora da consegnare",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Consegnato il",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteForLabel": "Per",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeftLabel": "Da consegnare",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
   }
 }

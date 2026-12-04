@@ -17,7 +17,7 @@ end;
 $$;
 
 select is((select feature_profile from public.business_kinds where code = 'coworking'),
-          '{}'::jsonb, 'coworking proposes nothing: today''s defaults');
+          '{"placeBooking": true}'::jsonb, 'coworking proposes its places: switching back to it restores them (1076, #4619)');
 select is((select count(*)::int from public.business_kinds
             where code in ('studio', 'practice', 'salon', 'freelancer', 'shop', 'service')
               and feature_profile -> 'placeBooking' = 'false'::jsonb),

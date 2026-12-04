@@ -3145,6 +3145,16 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 - Los artículos en existencias no son servicios: elíjalos con **Vendido de las existencias** en la línea.
 - Un servicio que no es uno de sus servicios activos se rechaza al guardar el presupuesto o el borrador, y se nombra la línea.
 
+### Entregar mercancías aparte de la factura
+
+**Público:** Administrador/a · Propietario
+
+Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o las entrega sobre un presupuesto aceptado antes de facturarlo.
+
+Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
+
+Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
+
 ### Servicios en curso
 
 **Público:** Administrador/a · Propietario

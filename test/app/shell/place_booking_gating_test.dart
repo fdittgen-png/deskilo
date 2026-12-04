@@ -13,7 +13,9 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
+import 'package:deskilo/features/workspace/domain/business_kind_proposal.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,7 +39,7 @@ const _placeRoutes = <(String, String)>[
 /// The setup steps that set places up.
 const _placeSteps = {'places', 'first_booking'};
 
-Future<GoRouter> _pump(WidgetTester tester, {required bool places}) async {
+Future<GoRouter> _pump(WidgetTester tester, {required bool places, Map<String, dynamic> more = const {}}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(
@@ -47,6 +49,7 @@ Future<GoRouter> _pump(WidgetTester tester, {required bool places}) async {
             'accessorySupplements': true,
             'guestPasses': true,
             'invoicing': true,
+            ...more,
           },
         ),
       ),
@@ -111,4 +114,16 @@ void main() {
       }
     });
   }
+
+  // #4619 — the owner's symptom: left coworking for a studio (place booking off), came back, and Reserve stayed hidden.
+  // Switching back to coworking proposes the places on, so Reserve and the floor plan come back.
+  testWidgets('#4619 coworking, a studio, coworking again: /reserve is reachable again', (tester) async {
+    final asStudio = resolveEnabledFeatures(const {'placeBooking': false});
+    final back = proposalFor(profile: const {'placeBooking': true}, raw: asStudio);
+    expect(back.flags['placeBooking'], isTrue, reason: 'coworking proposes its places (1076)');
+    final router = await _pump(tester, places: false, more: back.flags);
+    expect(await _visit(tester, router, '/reserve'), '/reserve');
+    expect(find.byType(ShellCenterButton), findsOneWidget);
+    expect(tester.widget<ShellCenterButton>(find.byType(ShellCenterButton)).icon, Icons.event_seat_outlined);
+  });
 }

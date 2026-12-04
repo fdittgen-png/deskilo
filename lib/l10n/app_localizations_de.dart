@@ -6481,6 +6481,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.';
 
   @override
+  String get businessKindHidesNeverDeletes =>
+      'Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.';
+
+  @override
+  String businessKindKeepPlaces(int floors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      floors,
+      locale: localeName,
+      other:
+          'Platzbuchung behalten: die $floors Etagen und ihre Buchungen bleiben, wie sie sind',
+      one: 'Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get businessKindMoreTitle => 'Es ist auch … (optional)';
 
   @override
@@ -8976,6 +8992,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get defaultPeriodTitle => 'Standard-Buchungszeitraum';
+
+  @override
+  String deliveryNoteDeliveredOn(String date) {
+    return 'Geliefert am $date';
+  }
+
+  @override
+  String get deliveryNoteDeliveredOnLabel => 'Geliefert am';
+
+  @override
+  String deliveryNoteFor(String source) {
+    return 'Zu $source';
+  }
+
+  @override
+  String get deliveryNoteForLabel => 'Zu';
+
+  @override
+  String deliveryNoteLeft(String left) {
+    return '$left noch zu liefern';
+  }
+
+  @override
+  String get deliveryNoteLeftLabel => 'Noch zu liefern';
 
   @override
   String get demoEntryAction => 'Den Demobereich erkunden';
@@ -31734,6 +31774,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Änderung verstößt gegen eine Regel der Kurse und Termine.';
 
   @override
+  String get refusalSessionSaleCurrency =>
+      'Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.';
+
+  @override
+  String get refusalSessionSaleReason =>
+      'Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.';
+
+  @override
+  String get refusalSessionSaleRefused =>
+      'Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.';
+
+  @override
   String get refusalSessionServiceNotOffered =>
       'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
 
@@ -32583,6 +32635,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDocCustomerStatementPeriod =>
       'Kontoauszug für einen Zeitraum';
+
+  @override
+  String get reportDocDeliveryNote => 'Lieferschein';
+
+  @override
+  String reportDocDeliveryNoteTitle(String source) {
+    return 'Lieferschein $source';
+  }
 
   @override
   String get reportDocGeneralLedger => 'Hauptbuch';

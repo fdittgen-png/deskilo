@@ -48,6 +48,10 @@ class LetterStrings {
     this.expectedOn = 'Expected delivery',
     this.quote = 'Quote',
     this.validUntil = 'Valid until',
+    this.deliveryNote = 'Delivery note',
+    this.deliveredOn = 'Delivered on',
+    this.deliveredFor = 'For',
+    this.left = 'Left to deliver',
   });
 
   final String invoice, proforma, statement, agreement, payments, usage, status,
@@ -55,13 +59,13 @@ class LetterStrings {
       reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
       paymentsLabel,
       balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
-      purchaseOrder, expectedOn, quote, validUntil;
+      purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left;
 }
 
 /// The kinds a person receives — the ones the standard binds.
 bool isPersonFacingKind(String kindId) =>
     const {'invoice', 'proforma', 'statement', 'agreement', 'payments', 'usage', 'status',
-        'purchase_order', 'quote'}
+        'purchase_order', 'quote', 'delivery_note'}
         .contains(kindId) ||
     RegExp(r'^r\d+$').hasMatch(kindId);
 
@@ -232,7 +236,7 @@ $simpleLines
     </table>''',
     // #3307 — the order the space sends its supplier, at the supplier's
     // address in the window.
-    'purchase_order' || 'quote' => _salesBody(kindId, s, title, linesTable),
+    'purchase_order' || 'quote' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
     'status' => '''
     <text style="heading">$title — {{ status_from }} → {{ status_to }}</text>
     <text style="small">{{ workspace }} · {{ issued }}</text>
@@ -333,15 +337,17 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
       'status' => s.status,
       'purchase_order' => s.purchaseOrder,
       'quote' => s.quote,
+      'delivery_note' => s.deliveryNote,
       _ => '${s.reminder} $level',
     };
 
 /// The body of the document a business sends before or after trading: a
-/// purchase order to a supplier, a quote to a customer.
-String _salesBody(String kindId, LetterStrings s, String title, String lines) =>
-    kindId == 'quote'
-    ? _quoteBody(s, title, lines)
-    : _purchaseOrderBody(s, title, lines);
+/// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
+String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
+  'quote' => _quoteBody(s, title, lines),
+  'delivery_note' => _deliveryNoteBody(s, title), // #4561
+  _ => _purchaseOrderBody(s, title, lines),
+};
 
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''
@@ -366,6 +372,23 @@ $_valueColumns
       <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
+    <spacer size="6mm"/>
+    <text>${_esc(s.regards)}</text>
+    <text>{{ issued_by }}</text>''';
+
+/// #4561 — the body of a delivery note: when the goods left and the document they were sold on, each line with what
+/// this delivery took and what is left of it, and the regards. No price: the note goes with the goods.
+String _deliveryNoteBody(LetterStrings s, String title) =>
+    '''
+    <text style="heading">$title</text>
+    <text style="small">${_esc(s.deliveredOn)} {{ delivered }} · ${_esc(s.deliveredFor)} {{ source }}</text>
+    {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    <spacer size="4mm"/>
+    <table>
+      <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>
+      <row bold="true"><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.left)}</cell></row>
+      {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>{% endfor %}
+    </table>
     <spacer size="6mm"/>
     <text>${_esc(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
