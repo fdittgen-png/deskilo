@@ -13693,6 +13693,7 @@
   "masterDataServicesDesc": "Les services que vous vendez",
   "masterDataSessionPractitionersDesc": "Qui donne les séances.",
   "masterDataSessionRoomsDesc": "Les salles des séances.",
+  "masterDataSessionTimetableDesc": "Les cours de la semaine et les séances qu'ils créent.",
   "masterDataSitesDesc": "Vos adresses et les niveaux de chacune",
   "masterDataSupplierContactRolesDesc": "Les rôles des contacts d’un fournisseur : commandes, factures, livraison, comptabilité, les vôtres.",
   "@masterDataSupplierContactRolesDesc": {

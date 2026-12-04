@@ -104,5 +104,6 @@
   "sessionTimetableUntilBeforeFrom": "El último día va después del primero.",
   "sessionTimetableCapacityRange": "Plazas de 1 a {max}.",
   "sessionTimetableDurationRange": "De {min} a {max} minutos.",
-  "sessionTimetableRefusedOn": "{words} ({day})"
+  "sessionTimetableRefusedOn": "{words} ({day})",
+  "masterDataSessionTimetableDesc": "Las clases de la semana y sus sesiones."
 }

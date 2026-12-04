@@ -29700,6 +29700,10 @@
   "@masterDataSessionRoomsDesc": {
     "description": "#3630 the rooms and practitioners editors: masterDataSessionRoomsDesc"
   },
+  "masterDataSessionTimetableDesc": "The weekly classes and the sessions they make.",
+  "@masterDataSessionTimetableDesc": {
+    "description": "#3631 the timetable: masterDataSessionTimetableDesc"
+  },
   "masterDataSitesDesc": "Your addresses and the levels at each",
   "@masterDataSitesDesc": {
     "description": "#4485 one line under the Sites card"

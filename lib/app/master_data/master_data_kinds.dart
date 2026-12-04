@@ -181,6 +181,13 @@ enum MasterDataKind {
     Icons.badge_outlined,
     [WorkspaceFeature.sessions],
   ),
+  // #3631 -- the weekly classes and the sessions they make
+  sessionTimetable(
+    MasterDataGroup.organisation,
+    Routes.sessionTimetable,
+    Icons.calendar_view_week_outlined,
+    [WorkspaceFeature.sessions],
+  ),
   sites(
     MasterDataGroup.organisation,
     Routes.settingsSites,
@@ -224,6 +231,7 @@ enum MasterDataKind {
     vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
     sessionRooms => l10n.sessionRoomsTitle,
     sessionPractitioners => l10n.sessionPractitionersTitle,
+    sessionTimetable => l10n.sessionTimetableTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -252,6 +260,7 @@ enum MasterDataKind {
     vatFilingProfiles => l10n.vatFilingProfilesSubtitle,
     sessionRooms => l10n.masterDataSessionRoomsDesc,
     sessionPractitioners => l10n.masterDataSessionPractitionersDesc,
+    sessionTimetable => l10n.masterDataSessionTimetableDesc,
     sites => l10n.masterDataSitesDesc,
   };
 

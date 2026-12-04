@@ -501,5 +501,9 @@
         "type": "String"
       }
     }
+  },
+  "masterDataSessionTimetableDesc": "The weekly classes and the sessions they make.",
+  "@masterDataSessionTimetableDesc": {
+    "description": "#3631 the timetable: masterDataSessionTimetableDesc"
   }
 }

@@ -35742,6 +35742,12 @@ abstract class AppLocalizations {
   /// **'The rooms sessions are given in.'**
   String get masterDataSessionRoomsDesc;
 
+  /// #3631 the timetable: masterDataSessionTimetableDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly classes and the sessions they make.'**
+  String get masterDataSessionTimetableDesc;
+
   /// #4485 one line under the Sites card
   ///
   /// In en, this message translates to:

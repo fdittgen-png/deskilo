@@ -158,6 +158,7 @@ import 'package:deskilo/features/reservations/providers/default_period_controlle
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
@@ -198,6 +199,7 @@ import 'package:deskilo/features/workspace/providers/workspace_roles_providers.d
 import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/widgets.dart' show Center, Color, ColoredBox, Text, Widget;
 import 'package:flutter_riverpod/misc.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import 'demo_money.dart';
 import 'fake_accessory_repository.dart';
@@ -284,6 +286,7 @@ List<Override> standardTestOverrides({
   SupplierContactRepository? supplierContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
+  SessionTimetableRepository? sessionTimetable,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -413,6 +416,10 @@ List<Override> standardTestOverrides({
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
     sessionResourceRepositoryProvider.overrideWith(
       (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
+    ),
+    // #3631 -- the timetable, in memory: none until a test gives some.
+    sessionTimetableRepositoryProvider.overrideWith(
+      (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
     ),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
     // #3853 — the stored originals of the invoices, in memory.

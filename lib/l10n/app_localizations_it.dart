@@ -22677,6 +22677,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataSessionRoomsDesc => 'Le sale delle sessioni.';
 
   @override
+  String get masterDataSessionTimetableDesc =>
+      'Le lezioni della settimana e le loro sessioni.';
+
+  @override
   String get masterDataSitesDesc => 'Gli indirizzi e i piani di ciascuno';
 
   @override

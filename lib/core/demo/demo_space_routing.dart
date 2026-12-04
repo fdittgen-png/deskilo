@@ -41,7 +41,6 @@ import '../../features/plan/providers/accessory_providers.dart';
 import '../../features/plan/providers/charging_station_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
-import '../../features/sessions/providers/session_providers.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/domain/member.dart';
@@ -97,10 +96,10 @@ import 'data/series_previewer.dart';
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
+import 'demo_session_overrides.dart';
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods, seedDemoDeliveredGoods;
-import 'seed/demo_session_seed.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -303,10 +302,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).taxReporting,
   ),
   commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),
-  sessionResourceRepositoryProvider.overrideWith((ref) => InMemorySessionResources(rooms: demoSessionRooms, // #3630
-      practitioners: demoSessionPractitioners, offered: (ws, id) async =>
-          (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
-              .any((s) => s.id == id && s.session.offered))),
+  ...demoSessionOverrides(money), // #3630, #3631
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

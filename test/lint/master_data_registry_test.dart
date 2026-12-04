@@ -38,6 +38,7 @@ const Map<String, String> _masterDataEditors = {
   '/money/supplier-contact-roles': '#4518 the roles of a supplier\'s contacts',
   '/sessions/rooms': '#3630 the rooms sessions are given in',
   '/sessions/practitioners': '#3630 who gives the sessions, and the services each gives',
+  '/sessions/timetable': '#3631 the weekly classes and the sessions they make',
   '/settings/sites': '#945 the sites',
 };
 
