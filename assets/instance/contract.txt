@@ -5163,7 +5163,8 @@ routine public.session_entitlement_rules() -> trigger | function | invoker | vol
 routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9da11c98f6a9
 routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
 routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:25264437ee02
-routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:e51e5c2a5842
+routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:9062e189d182
+routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:d5d71a435879
 routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ee7ac62033e
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:49dec79ab8bc
 routine public.session_generate(p_entry_id uuid, p_until date) -> jsonb | function | definer | volatile | exec:service_role | body:43fe039679f8
@@ -5947,6 +5948,7 @@ trigger invoice_match_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_
 trigger invoice_matches.book_period_match_guard CREATE TRIGGER book_period_match_guard BEFORE INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION book_period_match_guard()
 trigger invoice_matches.invoice_matches_history CREATE TRIGGER invoice_matches_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()
 trigger invoice_matches.invoice_matches_refuse_moved CREATE TRIGGER invoice_matches_refuse_moved BEFORE INSERT OR UPDATE OF payment_ledger_id, credit_ledger_id ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION refuse_match_of_moved_credit()
+trigger invoice_matches.session_entitlements_on_settlement CREATE TRIGGER session_entitlements_on_settlement AFTER INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION session_entitlements_on_settlement()
 trigger invoice_matches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_maturities.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_maturities FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_originals.invoice_originals_no_delete CREATE TRIGGER invoice_originals_no_delete BEFORE DELETE ON public.invoice_originals FOR EACH ROW EXECUTE FUNCTION invoice_originals_kept()

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (four nullable columns on session_entitlements; three commands; one trigger on the payment matches; no row changes)
+-- (four nullable columns on session_entitlements; two commands; one trigger on the invoice matches; no row changes)
 --
 -- #3633 (v3, studio S4.B1) -- selling and granting what pays for a session.
 --   * session_entitlement_sell_v1: whoever issues invoices sells a session product to a person -- one standalone invoice
@@ -10,10 +10,11 @@
 --     mapping and that service's VAT rate when it has one. The entitlement keeps the invoice and the line's commercial
 --     line_id: two purchases of the same product are two sales, two lines. Asked again with the same request, the same
 --     invoice and entitlement.
---   * Activation: sold `settled` (the default), the entitlement is pending until the invoice is settled -- the matched
---     payments (invoice_match_payments, the authoritative match of a confirmed payment) reach its total. An issued
---     invoice, or a declared payment waiting for its validator, activates nothing; a second match never activates twice;
---     the validity starts on the business's day of activation. Sold `on credit`, it is active at once, the invoice open
+--   * Activation: sold `settled` (the default), the entitlement is pending until the invoice is settled -- its match
+--     (invoice_matches) is confirmed and pays its total, or was accepted as settled for less. An issued invoice, a
+--     declared payment or a match waiting for its validator activates nothing; the validity starts on the business's day
+--     of activation. A settlement undone (the match removed, back to pending, lowered) puts an unused sale back to pending;
+--     a used one keeps its uses. Sold `on credit`, it is active at once, the invoice open
 --     as visible debt, with who decided and why (the right to manage billing beside issuing).
 --   * session_entitlement_grant_v1: whoever manages the services grants a product for free -- active at once, no invoice
 --     (a free grant makes no zero invoice), with who granted and why.
@@ -168,34 +169,57 @@ $fn$;
 revoke execute on function public.session_entitlement_grant_v1(uuid, uuid, uuid, uuid, text) from public, anon;
 grant execute on function public.session_entitlement_grant_v1(uuid, uuid, uuid, uuid, text) to authenticated;
 
--- ── activation on settlement ──────────────────────────────────────────────────────────────────────────
--- A pending sale is active once the payments matched to its invoice reach the invoice's total; its validity starts on
--- the business's day of activation. Only while the feature is on: a match is never refused because of it.
-create or replace function public.session_entitlements_on_settlement()
-returns trigger language plpgsql security definer set search_path = public as $fn$
+-- ── activation on settlement, and back to pending when it is undone ───────────────────────────────────
+-- An invoice is settled when its match is confirmed and pays its total, or was accepted as settled for less
+-- (invoice_matches: one per invoice; a match waiting for its validator is `pending` and proves nothing -- nor do the
+-- payment parts it reserves meanwhile). Settled, a pending sale through it is active, valid from the business's day.
+-- No longer settled (the match undone, set back to pending, or lowered), a sale through it that nothing has used yet is
+-- pending again; one already used keeps its uses (a delivered session is never undone), and one sold on credit stays
+-- as it was decided. Only while the feature is on: a match is never refused because of it.
+create or replace function public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_today date;
 begin
-  if not exists (select 1 from public.session_entitlements e where e.source_invoice_id = new.invoice_id and e.state = 'pending') then
-    return new;
+  if p_invoice_id is null
+     or not exists (select 1 from public.session_entitlements e where e.source_invoice_id = p_invoice_id)
+     or not public.feature_effective(p_workspace_id, 'sessionPasses') then
+    return;
   end if;
-  if not public.feature_effective(new.workspace_id, 'sessionPasses') then
-    return new;
+  if exists (select 1 from public.invoice_matches m join public.invoices i on i.id = m.invoice_id
+              where m.invoice_id = p_invoice_id and m.status = 'confirmed'
+                and (m.paid_cents >= i.total_cents or m.resolution = 'under_accepted')) then
+    v_today := public.workspace_today(p_workspace_id);
+    update public.session_entitlements e
+       set state = 'active', valid_from = v_today,
+           valid_until = v_today + (e.product ->> 'validity_days')::int - 1, revision = e.revision + 1
+     where e.source_invoice_id = p_invoice_id and e.state = 'pending';
+  else
+    update public.session_entitlements e
+       set state = 'pending', revision = e.revision + 1
+     where e.source_invoice_id = p_invoice_id and e.state = 'active' and e.credit_by_member_id is null
+       and not exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used');
   end if;
-  if (select coalesce(sum(m.amount_cents), 0) from public.invoice_match_payments m where m.invoice_id = new.invoice_id)
-     < (select i.total_cents from public.invoices i where i.id = new.invoice_id) then
-    return new;
+end;
+$fn$;
+revoke execute on function public.session_entitlements_follow_settlement(uuid, uuid) from public, anon, authenticated;
+
+create or replace function public.session_entitlements_on_settlement()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  if tg_op in ('UPDATE', 'DELETE') then
+    perform public.session_entitlements_follow_settlement(old.workspace_id, old.invoice_id);
   end if;
-  v_today := public.workspace_today(new.workspace_id);
-  update public.session_entitlements e
-     set state = 'active', valid_from = v_today,
-         valid_until = v_today + (e.product ->> 'validity_days')::int - 1, revision = e.revision + 1
-   where e.source_invoice_id = new.invoice_id and e.state = 'pending';
-  return new;
+  if tg_op in ('INSERT', 'UPDATE') and (tg_op = 'INSERT' or new.invoice_id is distinct from old.invoice_id
+                                        or new.status is distinct from old.status or new.paid_cents is distinct from old.paid_cents
+                                        or new.resolution is distinct from old.resolution) then
+    perform public.session_entitlements_follow_settlement(new.workspace_id, new.invoice_id);
+  end if;
+  return null;
 end;
 $fn$;
 revoke execute on function public.session_entitlements_on_settlement() from public, anon, authenticated;
-create trigger session_entitlements_on_settlement after insert or update of amount_cents on public.invoice_match_payments
+create trigger session_entitlements_on_settlement after insert or update or delete on public.invoice_matches
   for each row execute function public.session_entitlements_on_settlement();
 
 notify pgrst, 'reload schema';

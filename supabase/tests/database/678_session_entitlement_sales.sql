@@ -5,7 +5,7 @@
 -- paid it stays pending, a match that reaches the total activates it once. Sold on credit it is active at once, with who
 -- decided and why, the invoice open. A grant is active with no invoice. A member sells and grants nothing. Rolled back.
 begin;
-select plan(16);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -37,16 +37,12 @@ $f$;
 create function pg_temp.f(p text, k text) returns text language sql immutable as $f$
   select case when p like '{%' then p::jsonb ->> k else p end
 $f$;
--- a confirmed payment of [p_cents] matched to [p_invoice], as the server's match writes it
-create function pg_temp.pay(p_invoice text, p_cents int) returns void language plpgsql as $f$
-declare v_pay uuid;
-begin
-  insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
-  values (pg_temp.u(101), pg_temp.u(203), 'credit', 'payment', p_cents, 'bank transfer', to_char(now(), 'YYYY-MM'))
-  returning id into v_pay;
-  insert into public.invoice_match_payments (workspace_id, invoice_id, payment_ledger_id, amount_cents, resolution)
-  values (pg_temp.u(101), p_invoice::uuid, v_pay, p_cents, 'exact');
-end $f$;
+-- the invoice's match as the server keeps it: [p_cents] paid, confirmed or still waiting for its validator
+create function pg_temp.match(p_invoice text, p_cents int, p_status text default 'confirmed') returns void language sql as $f$
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status)
+  values (pg_temp.u(101), p_invoice::uuid, p_cents, 'exact', p_status)
+  on conflict (invoice_id) do update set paid_cents = excluded.paid_cents, status = excluded.status
+$f$;
 create function pg_temp.state_of(p_entitlement text) returns text language sql as $f$
   select state from public.session_entitlements where id = p_entitlement::uuid
 $f$;
@@ -94,14 +90,20 @@ select isnt(pg_temp.f(current_setting('t.s2'), 'invoice_id'), pg_temp.f(current_
             'the same pass bought twice is two sales, two invoices');
 
 -- ── settlement ──
-select pg_temp.pay(pg_temp.f(current_setting('t.s1'), 'invoice_id'), 5000);
+select pg_temp.match(pg_temp.f(current_setting('t.s1'), 'invoice_id'), 5000);
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'pending', 'part of the money: still pending');
-select pg_temp.pay(pg_temp.f(current_setting('t.s1'), 'invoice_id'), 7000);
-select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'active', 'the whole of it: active');
+select pg_temp.match(pg_temp.f(current_setting('t.s1'), 'invoice_id'), 12000, 'pending');
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'pending',
+          'the whole of it, but waiting for its validator: still pending');
+select pg_temp.match(pg_temp.f(current_setting('t.s1'), 'invoice_id'), 12000, 'confirmed');
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'active', 'the whole of it, confirmed: active');
 select is((select (valid_from = public.workspace_today(pg_temp.u(101)))::text || ' ' || (valid_until - valid_from + 1)::text
              from public.session_entitlements where id = pg_temp.f(current_setting('t.s1'), 'entitlement_id')::uuid),
           'true 180', 'valid from the day it became active, for its 180 days');
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s2'), 'entitlement_id')), 'pending', 'the other sale still waits for its own invoice');
+delete from public.invoice_matches where invoice_id = pg_temp.f(current_setting('t.s1'), 'invoice_id')::uuid;
+select is(pg_temp.state_of(pg_temp.f(current_setting('t.s1'), 'entitlement_id')), 'pending',
+          'the match undone: an unused pass is pending again');
 
 -- ── on credit, and the grant ──
 select is(pg_temp.sell(1, 1103, 203, 901, 'credit', ''), 'ERR DKO07 {"reason": "credit_reason"}', 'a sale on credit says why');
