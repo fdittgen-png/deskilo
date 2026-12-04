@@ -24,5 +24,7 @@
   "businessKindNoChange": "Die Funktionen bleiben, wie sie sind.",
   "businessKindConsentTitle": "Noch nicht stabil — nur eingeschaltet, wenn Sie es ankreuzen",
   "businessKindConsentLater": "Sie können sie später unter Funktionen einschalten.",
-  "businessKindNoBookingYet": "Die Buchung von Kursen und Terminen ist nicht Teil dieser Version. Heute erhalten Sie: Ihre Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und Ihre öffentliche Seite."
+  "businessKindNoBookingYet": "Die Buchung von Kursen und Terminen ist nicht Teil dieser Version. Heute erhalten Sie: Ihre Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und Ihre öffentliche Seite.",
+  "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
+  "businessKindHidesNeverDeletes": "Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor."
 }

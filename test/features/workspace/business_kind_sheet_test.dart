@@ -9,6 +9,8 @@ import 'dart:io';
 
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/settings/settings.dart';
+import 'package:deskilo/features/plan/domain/level.dart';
+import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/workspace/domain/business_kind.dart';
 import 'package:deskilo/features/workspace/domain/business_profile.dart';
 import 'package:deskilo/features/workspace/domain/feature_operation.dart';
@@ -113,6 +115,7 @@ Future<(_Kinds, FakeWorkspaceRepository)> _open(
   Map<String, dynamic> flags = const {},
   FakeSettingsRepository? settings,
   List<BusinessKind> extra = const [],
+  int floors = 0,
 }) async {
   tester.view.physicalSize = const Size(900, 3000);
   tester.view.devicePixelRatio = 1;
@@ -125,6 +128,10 @@ Future<(_Kinds, FakeWorkspaceRepository)> _open(
     overrides: [
       ...standardTestOverrides(workspace: workspace),
       businessKindRepositoryProvider.overrideWithValue(kinds),
+      // #4619 — the business's floors: places in use
+      levelsProvider.overrideWith((ref) async => [
+        for (var i = 0; i < floors; i++) Level(id: 'level-$i', workspaceId: 'ws-1', name: 'Floor $i', sortOrder: i),
+      ]),
       settingsRepositoryProvider.overrideWithValue(settings ?? FakeSettingsRepository(const [])),
       businessProfileProvider.overrideWith(
         (ref) async => const BusinessProfile(kind: 'coworking'),
@@ -286,6 +293,25 @@ void main() {
     expect(workspace.flagWrites.length, before);
     expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
     expect(find.textContaining('updated while you were choosing'), findsOneWidget);
+  });
+
+  testWidgets('#4619 — with floors, a kind without places keeps place booking unless the owner unticks it, and says it '
+      'hides, never deletes', (tester) async {
+    final (_, workspace) = await _open(tester, floors: 3);
+    await _tap(tester, 'business-kind-studio');
+    expect(find.byKey(const ValueKey('business-kind-hides-never-deletes')), findsOneWidget);
+    expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('business-kind-keep-places'))).value, isTrue,
+        reason: 'places in use are kept by default');
+    await _tap(tester, 'business-kind-save');
+    expect(workspace.flagWrites.any((w) => w.containsKey('placeBooking')), isFalse, reason: 'kept: place booking is not written off');
+  });
+
+  testWidgets('#4619 — unticked, place booking is switched off as the kind proposes', (tester) async {
+    final (_, workspace) = await _open(tester, floors: 3);
+    await _tap(tester, 'business-kind-studio');
+    await _tap(tester, 'business-kind-keep-places');
+    await _tap(tester, 'business-kind-save');
+    expect(workspace.flagWrites.last['placeBooking'], isFalse);
   });
 
   testWidgets('#3730 — a kind whose profile names a feature this app does '

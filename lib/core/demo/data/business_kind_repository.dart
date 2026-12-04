@@ -57,7 +57,7 @@ class DemoBusinessKindRepository implements BusinessKindRepository {
 
   @override
   Future<List<BusinessKind>> kinds() async => const [
-    BusinessKind(code: 'coworking', sortOrder: 10),
+    BusinessKind(code: 'coworking', sortOrder: 10, profile: {'placeBooking': true}), // #4619 switching back restores the places
     BusinessKind(code: 'studio', sortOrder: 20, profile: demoNoPlacesProfile),
     BusinessKind(code: 'practice', sortOrder: 30, profile: demoNoPlacesProfile),
     BusinessKind(code: 'salon', sortOrder: 40, profile: demoNoPlacesProfile),
