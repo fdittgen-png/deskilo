@@ -130,6 +130,7 @@ signed-out on  /server-update -> /auth
 signed-out on  /server/new-instance -> (open)
 signed-out on  /server/new-instance/first-start -> /server
 signed-out on  /services -> /auth
+signed-out on  /sessions/book -> /auth
 signed-out on  /sessions/practitioners -> /auth
 signed-out on  /sessions/rooms -> /auth
 signed-out on  /settings -> /auth
@@ -329,6 +330,7 @@ signed-out off /server-update -> /auth
 signed-out off /server/new-instance -> (open)
 signed-out off /server/new-instance/first-start -> /server
 signed-out off /services -> /auth
+signed-out off /sessions/book -> /auth
 signed-out off /sessions/practitioners -> /auth
 signed-out off /sessions/rooms -> /auth
 signed-out off /settings -> /auth
@@ -528,6 +530,7 @@ no-space on  /server-update -> /me
 no-space on  /server/new-instance -> (open)
 no-space on  /server/new-instance/first-start -> /server
 no-space on  /services -> /me
+no-space on  /sessions/book -> /me
 no-space on  /sessions/practitioners -> /me
 no-space on  /sessions/rooms -> /me
 no-space on  /settings -> (open)
@@ -727,6 +730,7 @@ no-space off /server-update -> /me
 no-space off /server/new-instance -> (open)
 no-space off /server/new-instance/first-start -> /server
 no-space off /services -> /me
+no-space off /sessions/book -> /me
 no-space off /sessions/practitioners -> /me
 no-space off /sessions/rooms -> /me
 no-space off /settings -> (open)
@@ -926,6 +930,7 @@ member on  /server-update -> /reserve
 member on  /server/new-instance -> (open)
 member on  /server/new-instance/first-start -> /server
 member on  /services -> /calendar
+member on  /sessions/book -> /calendar
 member on  /sessions/practitioners -> /calendar
 member on  /sessions/rooms -> /calendar
 member on  /settings -> (open)
@@ -1125,6 +1130,7 @@ member off /server-update -> /messages
 member off /server/new-instance -> /server
 member off /server/new-instance/first-start -> /server
 member off /services -> /messages
+member off /sessions/book -> /messages
 member off /sessions/practitioners -> /messages
 member off /sessions/rooms -> /messages
 member off /settings -> (open)
@@ -1324,6 +1330,7 @@ admin on  /server-update -> /reserve
 admin on  /server/new-instance -> (open)
 admin on  /server/new-instance/first-start -> /server
 admin on  /services -> (open)
+admin on  /sessions/book -> /calendar
 admin on  /sessions/practitioners -> /calendar
 admin on  /sessions/rooms -> /calendar
 admin on  /settings -> (open)
@@ -1524,6 +1531,7 @@ admin off /server-update -> /messages
 admin off /server/new-instance -> /server
 admin off /server/new-instance/first-start -> /server
 admin off /services -> /messages
+admin off /sessions/book -> /messages
 admin off /sessions/practitioners -> /messages
 admin off /sessions/rooms -> /messages
 admin off /settings -> (open)
@@ -1723,6 +1731,7 @@ owner on  /server-update -> /reserve
 owner on  /server/new-instance -> (open)
 owner on  /server/new-instance/first-start -> /server
 owner on  /services -> (open)
+owner on  /sessions/book -> /calendar
 owner on  /sessions/practitioners -> /calendar
 owner on  /sessions/rooms -> /calendar
 owner on  /settings -> (open)
@@ -1923,6 +1932,7 @@ owner off /server-update -> /messages
 owner off /server/new-instance -> /server
 owner off /server/new-instance/first-start -> /server
 owner off /services -> /messages
+owner off /sessions/book -> /messages
 owner off /sessions/practitioners -> /messages
 owner off /sessions/rooms -> /messages
 owner off /settings -> (open)
