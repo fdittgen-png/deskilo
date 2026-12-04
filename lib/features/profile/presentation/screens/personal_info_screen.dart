@@ -15,6 +15,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../workspace/domain/workspace_field.dart';
 import '../../../workspace/presentation/widgets/workspace_fields_section.dart';
 import '../../../workspace/providers/workspace_fields_providers.dart';
@@ -140,7 +141,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
     final workspaceCountry =
         ref.watch(currentWorkspaceProvider).value?.countryCode ?? '';
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: HelpDotTitle(
           l10n.personalInfoTitle,
           l10n.helpTopicSettings,

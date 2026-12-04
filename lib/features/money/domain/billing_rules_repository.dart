@@ -28,4 +28,8 @@ abstract interface class BillingRulesRepository {
   /// Runs both invoice runs for this workspace NOW instead of waiting for
   /// the nightly clock, and answers how many documents it raised.
   Future<int> sweepBillingInvoices(String workspaceId);
+
+  /// #3633 — bills the studio's monthly subscriptions that are due (the month each is in, the coming one in the advance
+  /// window), apart from the community's runs; answers how many months it billed.
+  Future<int> sweepSessionSubscriptions(String workspaceId);
 }

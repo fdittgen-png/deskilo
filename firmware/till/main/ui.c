@@ -432,7 +432,7 @@ static void build_common(const char *title) {
     // stay readable (the trace box keeps the whole text too)
     lv_obj_set_style_text_font(s_status, &till_font_14, 0);
     lv_label_set_long_mode(s_status, LV_LABEL_LONG_WRAP);
-    lv_obj_set_size(s_status, 200, 36);
+    lv_obj_set_size(s_status, LV_MIN(200, lv_disp_get_hor_res(NULL) - 262), 36);   // #4600: narrower on a turned screen
     lv_obj_align(s_status, LV_ALIGN_TOP_LEFT, 150, 6);
     lv_label_set_text(s_status, "");
 }

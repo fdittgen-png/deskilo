@@ -18166,6 +18166,42 @@
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
+  "refusalSessionBookingClash": "Questa persona è prenotata in un'altra sessione a quell'ora.",
+  "@refusalSessionBookingClash": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingClosed": "La prenotazione di questa sessione è chiusa: inizia troppo presto.",
+  "@refusalSessionBookingClosed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingFull": "Questa sessione è al completo e non ha lista d'attesa. Scelga un'altra sessione.",
+  "@refusalSessionBookingFull": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotAllowed": "Qui può prenotare solo per sé.",
+  "@refusalSessionBookingNotAllowed": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotBookable": "Questa sessione non può essere prenotata: non è in calendario.",
+  "@refusalSessionBookingNotBookable": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingNotOpen": "La prenotazione di questa sessione non è ancora aperta: riprovi più vicino al giorno.",
+  "@refusalSessionBookingNotOpen": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingPaymentNeeded": "Questa sessione è a pagamento e i carnet di sessioni sono disattivati qui: niente può ancora pagarla.",
+  "@refusalSessionBookingPaymentNeeded": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionBookingTooMany": "Questa persona ha già tanti posti quanti l'attività consente. Ne annulli prima uno.",
+  "@refusalSessionBookingTooMany": {
+    "description": "#3632 a session booking refused"
+  },
+  "refusalSessionCancelUnknown": "Questa prenotazione non può essere annullata qui.",
+  "@refusalSessionCancelUnknown": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionConsent": "Solo il professionista può acconsentire a comparire nella pagina pubblica.",
   "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
@@ -18176,8 +18212,16 @@
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
+  "refusalSessionOfferExpired": "Il posto tenuto per lei è passato alla persona successiva.",
+  "@refusalSessionOfferExpired": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
+  "refusalSessionRequestReused": "Questa richiesta è già stata inviata per altro. Ricominci.",
+  "@refusalSessionRequestReused": {
+    "description": "#3632 a session booking refused"
+  },
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
@@ -18186,6 +18230,7 @@
   "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
+  "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.",
   "refusalStockConfig": "Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.",
   "refusalStockCountDecided": "Questo conteggio è già stato deciso ed è definitivo. Conti di nuovo se la cifra è ancora sbagliata.",
   "@refusalStockCountDecided": {

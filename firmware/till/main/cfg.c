@@ -38,6 +38,25 @@ bool cfg_complete(void) {
 }
 
 
+bool cfg_tall(void) {
+    nvs_handle_t h;
+    uint8_t v = 0;
+    if (nvs_open(NS, NVS_READONLY, &h) != ESP_OK) return false;
+    if (nvs_get_u8(h, "tall", &v) != ESP_OK) v = 0;
+    nvs_close(h);
+    return v == 1;
+}
+
+esp_err_t cfg_set_tall(bool tall) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open(NS, NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    e = nvs_set_u8(h, "tall", tall ? 1 : 0);
+    if (e == ESP_OK) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
 esp_err_t cfg_erase(void) {
     nvs_handle_t h;
     esp_err_t e = nvs_open(NS, NVS_READWRITE, &h);

@@ -332,6 +332,10 @@ const List<ExportSource> workspaceExportSources = [
       'shelf_life_days',
       // #3630 — how it is offered as a session.
       'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery',
+      // #3632 — the booking rules a service sets for itself.
+      'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost',
+      'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes',
+      'session_min_participants',
     },
   ),
   ...workspaceMoneyExportSources,
@@ -411,9 +415,14 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
+  // #3632 — the rules a booking was made under, its requests and what each person was told.
+  ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'),
+  ExportSource.everyColumn('session_notices'),
   // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
   ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
+  ExportSource.everyColumn('session_subscriptions'), ExportSource.everyColumn('session_subscription_periods'),
+  ExportSource.everyColumn('session_subscription_changes'),
   // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
   ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
   ExportSource.everyColumn('session_settings'),

@@ -36,7 +36,7 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/pending_report_test.c" "$here/../../main/pending_report.c" "$here/../../main/enroll.c" -o "$out/pending_report_test"
 "$out/pending_report_test"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
-  "$here/layout_keys_test.c" "$here/../../main/layout_keys.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/layout_keys_test"
+  "$here/layout_keys_test.c" "$here/../../main/layout_keys.c" "$here/../../main/board_layout.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/layout_keys_test"
 "$out/layout_keys_test"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/board_layout_test.c" "$here/../../main/board_layout.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/board_layout_test"

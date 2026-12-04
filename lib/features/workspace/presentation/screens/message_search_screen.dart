@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/debouncer.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../domain/conversation.dart';
 import '../../domain/member.dart';
@@ -99,7 +100,7 @@ class _MessageSearchScreenState extends ConsumerState<_MessageSearchScreen> {
         typed.isNotEmpty && people.isEmpty && groups.isEmpty && messages.isEmpty;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: PageBackButton.fallback(context),
         title: TextField(
           key: const ValueKey('message-search-field'),
           controller: _controller,
