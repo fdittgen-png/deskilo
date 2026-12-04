@@ -199,6 +199,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         // #4166 — the offers made to them before an invoice.
         WorkspaceFeature.customerQuotes,
         // #4178 — and the engagement a service becomes once it is ordered.
+        WorkspaceFeature.sessionPasses, // #3633 what pays for a session
         WorkspaceFeature.serviceFulfilment, WorkspaceFeature.sessions, // #3630 the sessions a studio gives its services as
       },
     ),

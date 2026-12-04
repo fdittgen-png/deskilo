@@ -108,7 +108,8 @@ void main() {
     // #4372 — counterTagSales: the till's NFC reader and batch tags are asked for.
     // #4561 — goodsDelivery: goods leaving on a delivery of their own is asked for.
     // #4369 — counterTseDe: a German till's TSE is asked for.
-    expect(onCount, featureManifest.length - 93);
+    // #3633 — sessionPasses: what pays for a session is asked for.
+    expect(onCount, featureManifest.length - 94);
   });
 
   testWidgets(

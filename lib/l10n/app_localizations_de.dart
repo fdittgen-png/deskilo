@@ -14018,6 +14018,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.';
+
+  @override
+  String get featureSessionPassesTitle => 'Sitzungskarten';
+
+  @override
   String get featureSessionsDesc =>
       'Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.';
 

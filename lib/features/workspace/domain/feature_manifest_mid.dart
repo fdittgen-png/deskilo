@@ -338,6 +338,16 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     requires: WorkspaceFeature.services,
     defaultOn: false,
   ),
+  // #3633 — what pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking.
+  // Off: sessions are paid as offered.
+  WorkspaceFeature.sessionPasses: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionPasses,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+    since: 1074,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

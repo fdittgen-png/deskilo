@@ -802,6 +802,10 @@ window.SETUP_REGISTRY={
   [
    "counterTseDe",
    false
+  ],
+  [
+   "sessionPasses",
+   false
   ]
  ],
  "requires": {
@@ -949,7 +953,8 @@ window.SETUP_REGISTRY={
   "sessions": "services",
   "counterTagSales": "counterTillSessions",
   "goodsDelivery": "stockManagement",
-  "counterTseDe": "counterTillSessions"
+  "counterTseDe": "counterTillSessions",
+  "sessionPasses": "sessions"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2023,6 +2028,7 @@ window.SETUP_PROCESSES=[
      "services",
      "serviceCategories",
      "sessions",
+     "sessionPasses",
      "accessorySupplements",
      "priceNegotiations",
      "memberPaymentTerms",
@@ -2479,7 +2485,8 @@ window.SETUP_LEVELS={
       "serviceFulfilment",
       "paymentTermProfiles",
       "invoiceCreditNotes",
-      "sessions"
+      "sessions",
+      "sessionPasses"
      ],
      "needs": {}
     }

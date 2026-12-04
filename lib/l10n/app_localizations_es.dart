@@ -13990,6 +13990,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Catálogo de servicios y registro de consumos.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas.';
+
+  @override
+  String get featureSessionPassesTitle => 'Bonos de sesiones';
+
+  @override
   String get featureSessionsDesc =>
       'Un servicio se ofrece como clase, cita o curso, impartido por los profesionales de la empresa en sus salas.';
 

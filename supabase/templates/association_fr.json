@@ -215,6 +215,7 @@
         "serviceCategories": false,
         "serviceFulfilment": false,
         "services": true,
+        "sessionPasses": false,
         "sessions": false,
         "settlementFold": false,
         "setupGuide": true,

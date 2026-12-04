@@ -13997,6 +13997,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Catalogo dei servizi e registrazione dei consumi.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell\'ordine che l\'attività stabilisce; un carnet può essere congelato per alcune date.';
+
+  @override
+  String get featureSessionPassesTitle => 'Carnet di sessioni';
+
+  @override
   String get featureSessionsDesc =>
       'Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell\'azienda nelle sue sale.';
 

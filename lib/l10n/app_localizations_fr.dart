@@ -14051,6 +14051,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Catalogue de services et suivi des consommations.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'Ce qui paie une séance : cartes, essais, séances à l\'unité et abonnements qu\'une personne détient, consommés par la réservation dans l\'ordre que l\'entreprise fixe ; une carte peut être gelée pour des dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Cartes de séances';
+
+  @override
   String get featureSessionsDesc =>
       'Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l\'entreprise dans ses salles.';
 

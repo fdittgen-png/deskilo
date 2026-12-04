@@ -13889,6 +13889,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
 
   @override
+  String get featureSessionPassesDesc =>
+      'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.';
+
+  @override
+  String get featureSessionPassesTitle => 'Session passes';
+
+  @override
   String get featureSessionsDesc =>
       'A service is offered as a class, an appointment or a course, given by the business\'s practitioners in its rooms.';
 

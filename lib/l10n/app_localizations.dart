@@ -22530,6 +22530,18 @@ abstract class AppLocalizations {
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
 
+  /// #3633 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.'**
+  String get featureSessionPassesDesc;
+
+  /// #3633 the feature: what pays for a studio's session
+  ///
+  /// In en, this message translates to:
+  /// **'Session passes'**
+  String get featureSessionPassesTitle;
+
   /// #3630 what the feature does, on the features screen.
   ///
   /// In en, this message translates to:

@@ -1752,6 +1752,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE at the till (Germany)",
     "A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage."
+   ],
+   "sessionPasses": [
+    "Session passes",
+    "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates."
    ]
   },
   "process": {
@@ -3924,6 +3928,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE à la caisse (Allemagne)",
     "Une caisse allemande fait signer chaque vente par une TSE en ligne (fiskaly SIGN DE) : le propriétaire connecte la TSS sous « Tiroir-caisse », et le ticket imprime ce que la TSE a signé, ou la panne."
+   ],
+   "sessionPasses": [
+    "Cartes de séances",
+    "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates."
    ]
   },
   "process": {
@@ -6096,6 +6104,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE an der Kasse (Deutschland)",
     "Eine deutsche Kasse lässt jeden Verkauf von einer Cloud-TSE (fiskaly SIGN DE) signieren: Der Inhaber verbindet die TSS unter „Kassenschublade“, und der Beleg druckt, was die TSE signiert hat, oder den Ausfall."
+   ],
+   "sessionPasses": [
+    "Sitzungskarten",
+    "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden."
    ]
   },
   "process": {
@@ -8268,6 +8280,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE en la caja (Alemania)",
     "Una caja alemana hace firmar cada venta por una TSE en la nube (fiskaly SIGN DE): el propietario conecta la TSS en «Cajón de caja», y el ticket imprime lo que la TSE firmó, o el fallo."
+   ],
+   "sessionPasses": [
+    "Bonos de sesiones",
+    "Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas."
    ]
   },
   "process": {
@@ -10440,6 +10456,10 @@ window.SETUP_L10N={
    "counterTseDe": [
     "TSE alla cassa (Germania)",
     "Una cassa tedesca fa firmare ogni vendita da una TSE cloud (fiskaly SIGN DE): il titolare collega la TSS in «Cassetto di cassa», e lo scontrino stampa ciò che la TSE ha firmato, o il guasto."
+   ],
+   "sessionPasses": [
+    "Carnet di sessioni",
+    "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date."
    ]
   },
   "process": {

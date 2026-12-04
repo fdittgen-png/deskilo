@@ -8361,6 +8361,8 @@
   },
   "featureServices": "Services",
   "featureServicesDesc": "Catalogue de services et suivi des consommations.",
+  "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
+  "featureSessionPassesTitle": "Cartes de séances",
   "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
   "featureSessionsTitle": "Cours et rendez-vous",
   "featureSettlementFoldDesc": "Les factures regroupées en une seule disparaissent des listes et se rangent sous la facture de regroupement, qui porte toutes leurs lignes. Sur une facture regroupée, toute opération est désactivée ; il ne reste que son PDF, tamponné du numéro dans lequel elle a été regroupée. Désactivé : les factures regroupées restent listées à côté de la facture de regroupement.",

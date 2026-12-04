@@ -19,6 +19,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.publicListings,
   // #3630 — classes and appointments: proposed by the studio, salon and practice kinds, asked for elsewhere.
   WorkspaceFeature.sessions,
+  // #3633 — what pays for a session is asked for, under the sessions.
+  WorkspaceFeature.sessionPasses,
   // #1279 — selling carnets is an offer a workspace makes on purpose.
   WorkspaceFeature.carnets,
   // #1289 — colours are a statement a workspace makes on purpose.
@@ -326,6 +328,7 @@ void main() {
       'vatFilingProfiles': true,
       'invoiceCreditNotes': true,
       'sessions': true, // #3630
+      'sessionPasses': true, // #3633
       'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,

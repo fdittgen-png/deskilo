@@ -10905,6 +10905,8 @@ const Set<String> uiLabelKeys = {
   'featureServiceFulfilmentTitle',
   'featureServices',
   'featureServicesDesc',
+  'featureSessionPassesDesc',
+  'featureSessionPassesTitle',
   'featureSessionsDesc',
   'featureSessionsTitle',
   'featureSettlementFoldDesc',
