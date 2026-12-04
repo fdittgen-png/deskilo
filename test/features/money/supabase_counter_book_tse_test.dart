@@ -154,4 +154,42 @@ void main() {
     expect(await _correct(s.book), 'K-2');
     expect(s.calls, ['/rest/v1/rpc/counter_receipt_correct_v1']);
   });
+
+  test('#4614 an unsigned German refund asks the TSE once for its transfer and is recorded once more', () async {
+    final s = _server([
+      _json(_unsigned, 400),
+      _json({
+        'correction_id': _original,
+        'refunded_minor': '238',
+        'left_minor': '0',
+        'replayed': false,
+      }, 200),
+    ]);
+    await s.book.refund(
+      _ws,
+      requestId: _request,
+      correctionId: _original,
+      parts: const [
+        CounterRefundPart(kind: 'cash', amountMinor: 238, tillId: _line),
+      ],
+    );
+    expect(s.calls, [
+      '/rest/v1/rpc/counter_refund_v1',
+      '/functions/v1/$tseFunction',
+      '/rest/v1/rpc/counter_refund_v1',
+    ]);
+    expect(s.asked.single, {
+      'workspace_id': _ws,
+      'transfer': {
+        'request_id': _request,
+        'call': {
+          'kind': 'refund',
+          'correction_id': _original,
+          'refunds': [
+            {'kind': 'cash', 'amount_minor': 238, 'till_id': _line},
+          ],
+        },
+      },
+    });
+  });
 }

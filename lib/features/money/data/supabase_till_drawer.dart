@@ -6,6 +6,7 @@ import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
+import 'tse_signed_command.dart';
 
 /// #4367 -- the till sessions' commands and the table reads behind the port. A refusal is thrown as the server sent it
 /// (`knownRefusalText` and the drawer's own words read its code and reason); an answer of the wrong shape throws.
@@ -118,17 +119,32 @@ class SupabaseTillDrawer implements TillDrawerPort {
         'p_archived': archived,
       }));
 
+  /// #4614 -- cash paid in or out of a German till the TSE has not signed yet is signed once and recorded once more.
   @override
   Future<DrawerEntryMade> cashEntry(String workspaceId, {required String requestId, required String sessionId, required DrawerEntry entry}) async =>
-      DrawerEntryMade.fromJson(await _call('counter_cash_entry_v1', {
-        'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_session_id': sessionId,
-        'p_kind': entry.kind,
-        'p_amount_minor': entry.amountMinor,
-        'p_reason': entry.reason,
-        'p_purchase_document_id': entry.purchaseDocumentId,
-      }));
+      DrawerEntryMade.fromJson(await tseSignedCommand(_client, workspaceId,
+          command: () => _call('counter_cash_entry_v1', {
+                'p_workspace_id': workspaceId,
+                'p_request_id': requestId,
+                'p_session_id': sessionId,
+                'p_kind': entry.kind,
+                'p_amount_minor': entry.amountMinor,
+                'p_reason': entry.reason,
+                'p_purchase_document_id': entry.purchaseDocumentId,
+              }),
+          ask: {
+            'transfer': {
+              'request_id': requestId,
+              'call': {
+                'kind': entry.kind,
+                'session_id': sessionId,
+                'amount_minor': entry.amountMinor,
+                'reason': entry.reason,
+                'purchase_document_id': entry.purchaseDocumentId,
+              },
+            },
+          },
+          what: 'the cash entry'));
 
   @override
   Future<DrawerCash> expected(String workspaceId, {required String sessionId}) async =>
