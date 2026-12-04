@@ -10139,6 +10139,18 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// #4619 the kind sheet: switching off hides, never deletes
+  ///
+  /// In en, this message translates to:
+  /// **'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.'**
+  String get businessKindHidesNeverDeletes;
+
+  /// #4619 the kind sheet: places in use are kept unless unticked
+  ///
+  /// In en, this message translates to:
+  /// **'{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}'**
+  String businessKindKeepPlaces(int floors);
+
   /// #3550 the optional further kinds below the primary one
   ///
   /// In en, this message translates to:

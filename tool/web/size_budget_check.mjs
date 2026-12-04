@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #3622 -- compares a first-load trace and the build folder with the ceilings
-// in tool/web/size_budget.json. Exits 1 on a breach and says which number.
+// in tool/web/size_budget.json and says which number is over. The budget is a
+// recommendation (owner, 4 Dec 2026): a breach is a build warning, never a failure.
 //
 //   node tool/web/first_load_trace.mjs --json trace.json
 //   node tool/web/size_budget_check.mjs --trace trace.json [--dir build/web]
@@ -39,7 +40,11 @@ for (const [key, rule] of Object.entries(budgets)) {
   failed ||= over;
   const slack = ((rule.max - value) / rule.max * 100).toFixed(1);
   console.log(`${over ? 'FAIL' : 'ok  '} ${key}: ${value} / ${rule.max} (${slack}% headroom)`);
-  if (over) console.log(`     measures: ${rule.measures}\n     raise: ${rule.raise}`);
+  if (over) {
+    console.log(`     measures: ${rule.measures}\n     raise: ${rule.raise}`);
+    console.log(`::warning title=Web size budget::${key} ${value} is over its recommended ceiling ${rule.max}`);
+  }
   else if (value < rule.max * 0.95) console.log('     note: 5% or more below the ceiling -- lower it in tool/web/size_budget.json');
 }
-process.exit(failed ? 1 : 0);
+if (failed) console.log('over a recommended ceiling: a warning only, the build goes on');
+process.exit(0);

@@ -3680,6 +3680,8 @@
   "businessKindDescService": "Cualquier otro negocio que vende sus servicios.",
   "businessKindDescShop": "Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio.",
   "businessKindDescStudio": "Clases y cursos: yoga, danza, música, arte.",
+  "businessKindHidesNeverDeletes": "Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.",
+  "businessKindKeepPlaces": "{floors, plural, one{Mantener la reserva de puestos: la planta y sus reservas quedan como están} other{Mantener la reserva de puestos: las {floors} plantas y sus reservas quedan como están}}",
   "businessKindMoreTitle": "También es… (opcional)",
   "businessKindNameCoworking": "Espacio de coworking",
   "businessKindNameFreelancer": "Profesional independiente",

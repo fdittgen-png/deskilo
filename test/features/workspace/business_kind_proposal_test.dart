@@ -66,4 +66,40 @@ void main() {
     expect(p.applicable, isFalse);
     expect(p.isEmpty, isFalse);
   });
+
+  // #4619 — what the kinds propose, and the way back
+  const studio = {'placeBooking': false, 'moneyTab': true, 'services': true, 'invoicing': true};
+  const coworking = {'placeBooking': true};
+  Set<WorkspaceFeature> apply(Set<WorkspaceFeature> raw, Map<String, bool> flags) => {
+    for (final f in raw)
+      if (flags[f.dbKey] != false) f,
+    for (final e in flags.entries)
+      if (e.value) WorkspaceFeature.values.byName(e.key),
+  };
+
+  test('#4619 coworking, a studio, coworking again: the places come back as they were', () {
+    final before = effectiveFeatures(_fresh);
+    expect(before, contains(WorkspaceFeature.placeBooking));
+    final asStudio = apply(_fresh, proposalFor(profile: studio, raw: _fresh).flags);
+    expect(effectiveFeatures(asStudio), isNot(contains(WorkspaceFeature.placeBooking)));
+    final back = proposalFor(profile: coworking, raw: asStudio);
+    expect(back.switchesOn, contains(WorkspaceFeature.placeBooking), reason: 'switching back proposes the places');
+    final after = effectiveFeatures(apply(asStudio, back.flags));
+    for (final f in before) {
+      expect(after, contains(f), reason: '${f.name} is effective again');
+    }
+  });
+
+  test('#4619 a feature kept is never written off', () {
+    final p = proposalFor(profile: studio, raw: _fresh, kept: {WorkspaceFeature.placeBooking});
+    expect(p.flags.containsKey('placeBooking'), isFalse);
+    expect(p.switchesOff, isNot(contains(WorkspaceFeature.placeBooking)));
+  });
+
+  test('#4619 a further kind that needs a feature keeps it on: the kinds\' on-requests are joined', () {
+    final joined = combinedProfile(studio, [coworking]);
+    expect(joined['placeBooking'], isTrue);
+    expect(joined['invoicing'], isTrue);
+    expect(combinedProfile(coworking, [studio])['placeBooking'], isTrue, reason: 'a further kind\'s off changes nothing');
+  });
 }
